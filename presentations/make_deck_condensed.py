@@ -747,9 +747,11 @@ def c_close(prs, D, F):
            else "")
         + " Done since the deck of 2026-11-01: every result downstream of BV-BRC gene data "
         "is re-scored (2026-11-16) on the repaired gene-family cache, and every number here is "
-        "the re-scored one; the revised manuscript, with the 0.995 results and the Stage E and "
-        "Stage O sections written in, was pushed to the prFBA_paper main branch before the "
-        "re-score, and its re-scored revision is the first open item; both depth-100 deployment "
+        "the re-scored one; the manuscript is re-numbered on it, checked by four independent "
+        "verifications and pushed to the prFBA_paper main branch on 2026-11-17; both "
+        "ModelSEEDpy fixes (MSProbability.prFBA's single-model path, which the tuned objective "
+        f"calls, pull request #{MD.MSPROB_PR}, and the gapfill reversals, #{MD.REVERSALS_PR}) are merged "
+        "into freiburgermsu/ModelSEEDpy main (2026-11-17); both depth-100 deployment "
         f"builds are in KBase since {MD.KBASE_D100['first']}, and since "
         f"{MD.KBASE_D100['date']} as the BV-BRC-only rebuilds from the repaired cache "
         f"(codiffusion, {kc['n']:,} genomes, GenomeSet {kc['ref']}, "
@@ -760,9 +762,7 @@ def c_close(prs, D, F):
         # PLACEHOLDER: make_deck.integration_sentence() is what the integration pass updates
         # (as in s15_next)
         "The tuned objective is E3's p, the linear cost, gapfilled reactions at p = 0 and "
-        "exchange weight 1. " + MD.integration_sentence(D) + " The ModelSEEDpy fix for "
-        "MSProbability.prFBA (branch fix-prfba-single-model) is open for review as "
-        f"freiburgermsu/ModelSEEDpy pull request #{MD.MSPROB_PR} (opened 2026-11-12). The five-reaction template fix and the two curated direction "
+        "exchange weight 1. " + MD.integration_sentence(D) + " The five-reaction template fix and the two curated direction "
         "branches are open upstream as ModelSEED/ModelSEEDTemplates pull requests "
         f"{MD.TEMPLATE_PRS_OPEN} (filed 2026-10-27, awaiting review); the seven-reaction branch "
         f"fix-draft-atp-loops is open upstream as pull request #{MD.DRAFT_LOOPS_PR} (opened "

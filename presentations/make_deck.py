@@ -528,7 +528,7 @@ PFE_WITHIN_UNION_F1 = (lambda st: {
 # the MSProbability.prFBA failure points (s06g): WEIGHTED_OBJECTIVE_RESULTS.md section 11 and
 # PR_ModelSEEDpy_prfba_single_model.md ("What was broken, and the fix"; "Tests"); branch
 # fix-prfba-single-model (b6857a0, 09856f5 on c2e31a0), pushed to freiburgermsu/ModelSEEDpy and
-# open as pull request #20 (opened 2026-11-12; gh, 2026-11-17). (failure on c2e31a0, state on the
+# merged as pull request #20 into main on 2026-11-17 (4db2435; gh, 2026-12-01). (failure on c2e31a0, state on the
 # branch, still open?)
 MSPROB_FAILURES = [
     ("A single-model call raises, three ways", "runs", False),
@@ -548,9 +548,9 @@ MSPROB_TESTS = {"released_failed": 9, "branch_passed": 12}
 # Integrated 2026-11-12 (E3 is the builders' default for n >= 2; the tuned objective is
 # prfba_objective.run_prfba). The item then held the BV-BRC builds' KBase upload, done
 # 2026-11-15 (KBASE_D100); since the 2026-11 re-score it holds the manuscript's re-scored
-# revision (the pushed manuscript predates the re-score; prFBA_paper is re-numbered from
-# manuscript_numbers/number_diff.md).
-INTEGRATION_STATUS = "Manuscript: re-scored revision"
+# revision, pushed to prFBA_paper main on 2026-11-17 (38706bd) after four independent
+# verifications; since then it holds the upstream template fixes still in review.
+INTEGRATION_STATUS = "Template fixes: PRs #11–#13 in review"
 INTEGRATION_PLACEHOLDER = False
 E3_GATE_JSON = os.path.join(REPO, "region_validation_d100", "data", "pfunc_e3_gate.json")
 # the gate's first pass, before the cache repair (the pre-repair pfunc_e3_gate.json, kept in
@@ -566,15 +566,15 @@ E3_FLUX_JSON = os.path.join(REPO, "deployment_d100", "downstream_e3", "results_b
 # short text for c_close's strip). ModelSEED/ModelSEEDTemplates PRs #11-#13 (the five-reaction
 # fix and the two curated direction branches) are open upstream since 2026-10-27 (gh pr list,
 # 2026-11-12); fix-draft-atp-loops opened 2026-11-12 as ModelSEED/ModelSEEDTemplates #15
-# (stacked on #11); fix-prfba-single-model opened 2026-11-12 as freiburgermsu/ModelSEEDpy #20.
+# (stacked on #11); fix-prfba-single-model opened 2026-11-12 as freiburgermsu/ModelSEEDpy #20,
+# merged 2026-11-17 (4db2435), with #19 (e6f94f6); #11-#13 and #15 still open (gh, 2026-12-01).
 MSPROB_PR = 20
 DRAFT_LOOPS_PR = 15
-OPEN_ITEMS = [("MSProbability fix: PR #20 in review", "MSProbability: PR #20"),
-              ("Seven-reaction fix: PR #15 in review", "Seven-reaction: PR #15"),
+OPEN_ITEMS = [("Seven-reaction fix: PR #15 in review", "Seven-reaction: PR #15"),
               ("GTDB accession map: deferred", "GTDB map: deferred")]
 TEMPLATE_PRS_OPEN = "#11–#13"           # ModelSEED/ModelSEEDTemplates, filed 2026-10-27
 # the ModelSEEDpy fork's gapfill-reversal fix (s24): branch fix-gapfill-reversals (e1254ba),
-# opened 2026-10-29 as freiburgermsu/ModelSEEDpy PR #19 into atp-safe-and-drain-fixes (open)
+# opened 2026-10-29 as freiburgermsu/ModelSEEDpy PR #19, merged into main 2026-11-17 (e6f94f6)
 REVERSALS_PR = 19
 
 def sg(x, d=3):
@@ -2587,9 +2587,9 @@ def s15_next(prs, D):
     # integration placeholder the integration pass replaces (see INTEGRATION_STATUS above).
     integ, integ_pending = integration_status(D)
     cols = [("Done since Nov 1", MINT, ["E3 + tuned objective shipped",
-                                        "Re-scored on repaired BV-BRC data",
-                                        "BV-BRC builds in KBase",
-                                        f"0.995 scored · {n_real} MAGs cleared"]),
+                                        "Re-scored; manuscript revised",
+                                        f"ModelSEEDpy PRs #{REVERSALS_PR}, #{MSPROB_PR} merged",
+                                        "BV-BRC builds in KBase"]),
             ("Open", AMBER, [integ] + [full for full, _ in OPEN_ITEMS])]
     gap = 0.4
     cw = (W - 2 * M - gap) / 2
@@ -2629,9 +2629,12 @@ def s15_next(prs, D):
         "Done since the deck of 2026-11-01. First, every result downstream of BV-BRC gene "
         "data is re-scored (2026-11-16) on the repaired gene-family cache of 2026-11-13; "
         "alignments and 16S work are reused, and every number in this deck is the re-scored "
-        "one. The revised manuscript, with the 0.995 results and the Stage E and Stage O "
-        "sections written in, was pushed to the prFBA_paper main branch before the re-score; "
-        "its re-scored revision is the first open item. Second, both depth-100 deployment "
+        "one. The manuscript is re-numbered on the re-score, with the claims whose meaning it "
+        "changed rewritten, checked by four independent verifications and pushed to the "
+        "prFBA_paper main branch on 2026-11-17 (38706bd). Second, both ModelSEEDpy fixes are "
+        f"merged into freiburgermsu/ModelSEEDpy main (2026-11-17): MSProbability.prFBA's "
+        f"single-model path (pull request #{MSPROB_PR}, 4db2435), which the tuned objective "
+        f"calls, and the gapfill-reversal fix (#{REVERSALS_PR}, e6f94f6). Third, both depth-100 deployment "
         "builds are in KBase since "
         f"{KBASE_D100['first']}, and since {KBASE_D100['date']} as the BV-BRC-only rebuilds from "
         f"the repaired gene-family cache (version 2 of the same objects): the codiffusion build "
@@ -2640,18 +2643,14 @@ def s15_next(prs, D):
         f"{ke['asvs']:,} ASVs) as GenomeSet {ke['ref']} in a new narrative, with "
         f"{KBASE_D100['failed']} failed uploads (deployment_d100/logs/kbase_upload_bvbrc_d100.log; "
         f"the {KBASE_D100['first']} GenomeSets {kc['ref_1104']} and {ke['ref_1104']} keep the "
-        "earlier mixed-annotation versions). Third, self-exclusion is scored at 0.995 "
-        "beside 0.987, for taxonomy and gene capture, with the real-ASV bracket. Fourth, the "
+        "earlier mixed-annotation versions). Fourth, self-exclusion is scored at 0.995 "
+        "beside 0.987, for taxonomy and gene capture, with the real-ASV bracket. Fifth, the "
         f"collaborators gave permission to use the {n_real} real MAGs. "
-        "Fifth, the Stage E estimator (E3) and the tuned objective (E3's p, linear cost, "
+        "Sixth, the Stage E estimator (E3) and the tuned objective (E3's p, linear cost, "
         "gapfilled reactions at p = 0, exchange weight 1) are integrated. "
         # PLACEHOLDER (INTEGRATION_STATUS): integration_sentence() is what the integration
         # pass rewrites.
-        + integration_sentence(D) + " Open. The manuscript's re-scored revision: prFBA_paper "
-        "is re-numbered from manuscript_numbers/number_diff.md, including the claims whose "
-        "meaning the re-score changes. The ModelSEEDpy fix for "
-        "MSProbability.prFBA (branch fix-prfba-single-model) is open for review as "
-        f"freiburgermsu/ModelSEEDpy pull request #{MSPROB_PR} (opened 2026-11-12). The five-reaction template fix and the two curated direction "
+        + integration_sentence(D) + " Open. The five-reaction template fix and the two curated direction "
         "branches are open upstream as ModelSEED/ModelSEEDTemplates pull requests "
         f"{TEMPLATE_PRS_OPEN} (filed 2026-10-27, awaiting review); the seven-reaction branch "
         "fix-draft-atp-loops (7fd1ab1, 1f84188, 627ffaa) is open upstream as pull request "
@@ -3665,8 +3664,8 @@ def s06d_wobj(prs, D):
              "as shipped; the test used a corrected copy, checked on every amplicon against the "
              "released source run with its two failing lines corrected "
              f"({chk['released_check']['pass']} of {chk['released_check']['n']}); a fix is pushed on "
-             "ModelSEEDpy branch fix-prfba-single-model (b6857a0, 09856f5), open as "
-             f"freiburgermsu/ModelSEEDpy pull request #{MSPROB_PR} (opened 2026-11-12). "
+             "ModelSEEDpy branch fix-prfba-single-model (b6857a0, 09856f5), merged into "
+             f"freiburgermsu/ModelSEEDpy main as pull request #{MSPROB_PR} on 2026-11-17. "
              "Truth is an annotation-level proxy; the decision rules were amended after a "
              "10-amplicon smoke, before the full run.")
     return s
@@ -3894,7 +3893,7 @@ def s24_audit(prs, D):
               for r in D["tax"]["regions"].values())
     sel = D["sel_legacy_abst"]
     rows = [["Fault caught", "Status"],
-            ["ModelSEEDpy fork drops gapfill reversals", f"fixed · fork PR #{REVERSALS_PR} open"],
+            ["ModelSEEDpy fork drops gapfill reversals", f"fixed · fork PR #{REVERSALS_PR} merged"],
             ["ModelSEEDpy builds free demand sources", "rerun on the fix (A-C13)"],
             [f"Legacy abstentions: {tax:,} vs {sel:,}", "open"],
             ["Source-taxon mismatch, k-means/random", "open"]]
@@ -3928,7 +3927,7 @@ def s24_audit(prs, D):
         "and the fork is fixed on a branch whose own build_and_gapfill now reproduces the "
         "harness's models, while the unfixed builder returned all four test models unable to "
         "grow (PR text: region_validation/shared_reference/PR_ModelSEEDpy_gapfill_reversals.md; "
-        f"opened on 2026-10-29 as freiburgermsu/ModelSEEDpy PR #{REVERSALS_PR}, still open). "
+        f"opened on 2026-10-29 as freiburgermsu/ModelSEEDpy PR #{REVERSALS_PR}, merged into main on 2026-11-17). "
         "The editable ModelSEEDpy install moved under the first A-C12 launch, so both passes "
         "were rerun pinned to the pre-registered commit, which reproduces every stored row; "
         "the commits it had moved to fix two real build defects (demand reactions built as "
@@ -4996,7 +4995,7 @@ def s06e_msprob(prs, D):
         if still_open:
             for r in tbl.cell(i, 1).text_frame.paragraphs[0].runs:
                 r.font.color.rgb = AMBER_TXT
-    takeaway(s, f"Pull request #{MSPROB_PR} open for review", M, BODY_TOP + 0.1 + 0.6 * len(rows)
+    takeaway(s, f"Pull request #{MSPROB_PR} merged (2026-11-17)", M, BODY_TOP + 0.1 + 0.6 * len(rows)
              + 0.35, W - 2 * M, h=0.5)
     footer(s, f"New tests: all {MSPROB_TESTS['released_failed']} then written fail on c2e31a0; "
               f"{MSPROB_TESTS['branch_passed']} of {MSPROB_TESTS['branch_passed']} pass on the "
@@ -5019,7 +5018,7 @@ def s06e_msprob(prs, D):
         "silently. The test therefore ran a documented faithful copy, checked against the "
         f"released source on every amplicon ({rc['pass']} of {rc['n']} identical). The fix is "
         "branch fix-prfba-single-model of freiburgermsu/ModelSEEDpy (b6857a0 and 09856f5 on "
-        f"c2e31a0), open as pull request #{MSPROB_PR} (opened 2026-11-12): a single model runs (bare or in a "
+        f"c2e31a0), merged into main as pull request #{MSPROB_PR} on 2026-11-17 (4db2435): a single model runs (bare or in a "
         "list), add_medium is skipped when environment is None, the package is built once, the "
         "print moves under printLP, a no-growth or infeasible model raises (new keyword "
         "min_growth), and the two policy questions become opt-in keywords whose defaults keep "

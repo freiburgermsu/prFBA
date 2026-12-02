@@ -45,7 +45,7 @@ def _mutate(rng, s, rate):
     return "".join(rng.choice("ACGT".replace(c, "")) if rng.random() < rate else c for c in s)
 
 
-def _make_db(tmp, seqs=None, exclude=None):
+def _make_db(tmp, seqs=None, exclude=None, index=False):
     """Write MAG and reference FASTAs + lineage files, run `build`, return the DB dir."""
     rng = random.Random(7)
     seqs = seqs or {g: _rand_seq(rng, 3000) for g in list(LIN) + ["GCA_000000001.1",
@@ -67,6 +67,8 @@ def _make_db(tmp, seqs=None, exclude=None):
             "--genome-groups", os.path.join(tmp, "groups.json"), "--out", out]
     if exclude:
         argv += ["--exclude", exclude]
+    if not index:
+        argv += ["--no-index"]
     M.main(argv)
     return out, seqs
 
@@ -203,7 +205,8 @@ def test_end_to_end_minimap2():
         seqs["GCA_000000001.1"] = _mutate(rng, seqs["magA"], 0.01)   # same species as magA
         extra = _rand_seq(rng, 2000)                                    # reference-only region
         seqs["GCA_000000001.1"] += extra
-        db, _ = _make_db(tmp, seqs)
+        db, _ = _make_db(tmp, seqs, index=True)
+        assert os.path.exists(os.path.join(db, "db.map-ont.mmi"))   # classify reuses it
         reads = {
             "own": seqs["magB"][1000:2500],                       # magB leaf
             "shared": shared[100:1400],                           # tie G1/G2 -> f__F1

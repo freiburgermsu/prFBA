@@ -167,8 +167,103 @@ protein clade profiler (README §5.4: 5.0% of all reads as clade mass) or the br
 5. Not done here:
    - decoy references (same-genus genomes that belong to no MAG), which would let the LCA climb for unbinned
      congeners;
-   - CAN_1, CAN_3, CAN_4 and CAN_5;
+   - CAN_1, CAN_3, CAN_4 and CAN_5 (done 2026-12-02 evening, §8);
    - a Bracken-style redistribution of clade mass onto leaves (allowed only as a labelled upper bound).
+
+## 8. Nucleotide LCA vs Kaiju on the survey's reads (CAN_1–CAN_5, 2026-12-02, 5:17–5:27 PM CST)
+
+The other session's protein survey runs Kaiju on the five seeded 100k-read subsamples CAN_1–CAN_5
+(`/scratch1/afreiburger/kbdl_readsurvey/CAN_*.sub100k.fastq`, copies of `work/reads/`).
+- **Against UniRef90:** not run yet. It waits on the BERDL export (49–50 of 69 parts done as of 4:55 PM CST; FM's
+  maintenance stop at about 7 PM CST interrupts it), so there is nothing to compare with yet.
+  `scripts/nt_vs_kaiju.py --kaiju-taxonomy DIR` compares a Kaiju output on another taxonomy at genus and family by
+  name, once that survey exists.
+- **Against the MAG proteins:** the pilot's Kaiju DB (`work/db/full`, the 291 MAGs' pyrodigal proteins) shares the
+  nucleotide DB's taxonomy exactly (`diff` of `nodes.dmp` and `names.dmp`: identical). So every read is compared
+  taxid for taxid.
+- **Runs:**
+  - Kaiju (greedy, defaults) on CAN_1, CAN_3, CAN_4 and CAN_5, about 30 s each; CAN_2 is the pilot's run;
+  - `mag_read_lca.py` at default knobs on all five, with the 291-MAG DB and with the reference-extended DB.
+
+**Per sample** (`work/nt_lca/cmp/nt_vs_kaiju_CAN_*.json`):
+
+| sample | reads | leaf calls, nt (291 MAGs) | nt (+ references) | Kaiju | same MAG when both call a leaf | L1 of renormalized per-MAG leaf shares, nt vs Kaiju | Kaiju leaf calls on reads with no nt MAG hit (% of all reads) |
+|---|---|---|---|---|---|---|---|
+| CAN_1 | 99,647 | 67.4% | 69.9% | 79.3% | 94.3% | 0.25 | 7.3% |
+| CAN_2 | 100,087 | 62.8% | 65.4% | 77.6% | 93.7% | 0.28 | 9.0% |
+| CAN_3 | 100,300 | 64.3% | 66.7% | 78.2% | 93.9% | 0.27 | 8.3% |
+| CAN_4 | 99,897 | 75.5% | 78.4% | 85.0% | 97.3% | 0.14 | 5.4% |
+| CAN_5 | 100,547 | 76.3% | 78.8% | 85.0% | 97.9% | 0.13 | 5.4% |
+
+- The reference gain repeats in every sample: +2.4 to +2.9 points of leaf credit. Step 1 measured +2.5 to +3.2.
+- Kaiju makes 9–15 points more leaf calls than the nucleotide classifier. Two sources:
+  - **Reads the nucleotide classifier demotes.** These match their MAG below 95% identity, and Kaiju calls a leaf
+    on the same lineage. In CAN_2, 14.7% of the recovered reads fall here.
+  - **Reads with no nucleotide MAG hit at all.** Kaiju calls a leaf on 5.4–9.0% of all reads that align to no MAG
+    at ≥ 80% over ≥ 200 bp. §3 measured these calls as false 74% of the time when the organism is absent. So this
+    is Kaiju's **reach**, not credit.
+- When both call a leaf, they agree on the MAG 93.7–97.9% of the time. The disagreements are the pilot's §5.1
+  "another MAG's leaf" class.
+- **Kaiju inflates the same minor MAGs in every sample**, all in the two dominant families:
+
+  | MAG | genus | Kaiju ÷ nt leaf reads |
+  |---|---|---|
+  | coasm_bin.476 | *Accumulibacter* | ×2.4–7.9 |
+  | coasm_bin.529 | *Azonexus* | ×4.7–6.8 |
+  | coasm_bin.365 | *Contendibacter* | ×6.5–7.2 |
+  | CAN_4_bin.116 | *Competibacter* | ×5.3–5.8 |
+  | CAN_4_bin.25 | *Competibacter_A* | ×13 in CAN_1 |
+  | coasm_bin.55 | *Competibacter* | ×2.4 in CAN_4 (the pilot's 2.2× case) |
+
+  This is the leave-out mechanism at work in the full data: reads of abundant unbinned relatives land on a minor
+  congener's leaf.
+- **The reads the references recover are reads Kaiju cannot place correctly.** In CAN_2, 1,296 reads with no
+  nucleotide hit to any MAG reach a MAG leaf at ≥ 95% identity to that MAG's same-species reference (§6's 1,323
+  counts the truth split's leftover instead). Kaiju puts:
+  - 44 on the same MAG;
+  - 199 on another MAG of the same genus and 191 of the same family;
+  - 282 on MAGs from another order, class, phylum or domain;
+  - 580 below the leaf, or nowhere.
+
+  Across samples, the two agree on the MAG for 4.6–11.9% of the leftover reads both place at a leaf. The reads come
+  from genes the MAG assembly lacks (the reference carries them). A MAG-protein database has no right answer for
+  them, so Kaiju returns the nearest homolog in another MAG, often an unrelated one: a mobile or horizontally
+  transferred gene is the likely case.
+
+## 9. Hardware: GPU measured, not adopted; cached index adopted (2026-12-02)
+
+**Where the time goes.** FM, 6 threads, CAN_2's 100,087 reads against the 1.04 Gb MAG DB
+(`work/nt_lca/bench/`):
+
+| step | wall time |
+|---|---|
+| minimap2 index build | 23.5 s (7.3 GB peak) |
+| minimap2 seeding + chaining (`-x map-ont`, no `-c`) | 24.9 s |
+| minimap2 base-level alignment (`-c`) on top of that | +34.8 s (59.7 s in total) |
+| `classify` end to end, index built on the fly | 102 s |
+| `classify` end to end, cached index | **61 s, identical calls** |
+
+**GPU test** (`scripts/bench_gpu_rescore.py`). `gpusw`, prFBA's GPU Smith-Waterman package (the CUDA tier of
+`align_hits.py`), was tried as a drop-in for the base-level step:
+- **Setup:** take minimap2's chained candidate windows, orient each read, and score every (read, window) pair on the
+  RTX 5070 Ti. The scheme is minimap2-like: match 2, mismatch −4, gap −6/−2, local.
+- **Agreement:** the GPU scores pick the same best genome as minimap2 for 99.78% of reads, and the identical tie set
+  for 99.75%. Correctness is not the obstacle.
+- **Speed:** all 72,840 reads ≤ 6 kb (131,314 pairs, 1.07 × 10¹² DP cells) took **60.6 s** at 17.6 GCUPS. The CPU
+  base-level alignment does all 100k reads in 34.8 s.
+- **Long reads:** 27% of the reads are over 6 kb, and `gpusw` refuses them. Its maximum query is about 6,100 bases.
+- **Why:**
+  - `gpusw` scores one pair per CUDA thread and keeps a query-length DP row in that thread's local memory
+    (48 KiB);
+  - it fills the full DP matrix, while minimap2's ksw2 fills only a band around the chain;
+  - so long queries leave the GPU under-occupied: 17.6 GCUPS here, against the package's 77 GCUPS on 16S
+    amplicons.
+- **Verdict:** no GPU path. A GPU win on long reads needs a banded, tiled kernel or a GPU minimap2 (NVIDIA Parabricks
+  ships one, as a container). Both are outside this repo.
+- **The speedup adopted is the cached index.** `build` now writes `db.<preset>.mmi` by default (`--no-index` skips
+  it), and `classify` reuses it: −40% wall time.
+- Short Illumina reads (`--preset sr`, 150–250 bp) are the one regime where `gpusw`'s shape fits (short queries,
+  high occupancy). Untested.
 
 ## Files
 
@@ -179,6 +274,10 @@ protein clade profiler (README §5.4: 5.0% of all reads as clade mass) or the br
 | `scripts/run_nt_lca.sh` | the two lanes: `mag` (acceptance, 291-MAG DB, LOO A/B), `ext` (+152 references, LOO A/B) |
 | `scripts/rescore_nt_lca.sh`, `scripts/calibrate_nt_lca.sh` | re-decide saved PAFs under new knobs; calibrate both DBs |
 | `scripts/nt_lca_compare.py` | read-by-read comparison of two runs |
+| `scripts/run_nt_lca_5samples.sh` | CAN_1, CAN_3, CAN_4, CAN_5: lanes `mag`, `ext` (nucleotide) and `kaiju` (MAG-protein Kaiju) |
+| `scripts/nt_vs_kaiju.py` | nucleotide LCA vs Kaiju per read: agreement matrix, per-MAG leaf shares, by read status; `--kaiju-taxonomy` for a Kaiju DB on another taxonomy |
+| `scripts/bench_gpu_rescore.py` | the `gpusw` GPU rescoring benchmark of §9 |
+| `work/nt_lca/cmp/`, `work/nt_lca/bench/` | §8 comparison JSONs; §9 timing logs and GPU benchmark JSONs |
 | `nt_lca_knobs_ont_strict.json`, `nt_lca_knobs_ont_strict_q.json` | calibrated strict profiles |
 | `work/nt_lca/db_{mag,ext}*/` | DBs (`db.fna` kept for the two full DBs; leave-out DBs keep only taxonomy and genomes.tsv) |
 | `work/nt_lca/refs/`, `work/nt_lca/meta/refs_manifest.tsv` | the 152 step-1 references (113 copied from poplar's GTDB r232 tree, 39 linked from `work/kbdl_members`) and their GTDB lineages |

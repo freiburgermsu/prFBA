@@ -42,6 +42,16 @@ Decisions, made explicitly:
   all thresholds against self-inclusion and leave-one-MAG-out truth; recalibrate per platform.
 * **Leaf credit and clade mass are reported apart, never summed**, as read counts (no genome
   length normalization), like kaiju2table.
+* **Hardware: CPU minimap2, cached index; no GPU path (measured).** Per 100k nanopore reads on 6
+  threads: index build 24 s, chaining 25 s, base-level alignment 35 s. `gpusw` (the repo's GPU
+  Smith-Waterman, the CUDA tier of `align_hits.py`) was tested as a drop-in for the base-level
+  step (`kaiju_read_recruitment/scripts/bench_gpu_rescore.py`): its scores pick the same best
+  genome as minimap2 for 99.8% of reads, but it took 60.6 s for the 73% of reads <= 6 kb (17.6
+  GCUPS, RTX 5070 Ti) and cannot take longer reads: it runs one pair per CUDA thread with a
+  query-length DP row in 48 KiB of local memory, and its DP is unbanded where minimap2's is
+  banded. Beating the CPU here needs a banded GPU kernel or a GPU minimap2. `build` writes the
+  minimap2 index instead, and `classify` reuses it: 61 s instead of 102 s, identical calls.
+  Short Illumina reads (`--preset sr`) are where `gpusw` runs at full speed; untested.
 
 Subcommands
 -----------
@@ -902,7 +912,8 @@ def main(argv=None):
     s.add_argument("--exclude-groups", action="store_true",
                    help="also leave out references grouped to an excluded MAG")
     s.add_argument("--allow-missing-lineage", action="store_true")
-    s.add_argument("--index", action="store_true", help="also write a minimap2 index")
+    s.add_argument("--no-index", dest="index", action="store_false",
+                   help="skip writing the minimap2 index (classify then indexes db.fna on every run)")
     s.add_argument("--preset", default="map-ont")
     s.add_argument("--threads", type=int, default=4)
     s.add_argument("--out", required=True)

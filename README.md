@@ -138,6 +138,32 @@ outranked the true match for ~24 MAGs. ANI classes follow Table S6: `>=95` same 
 BV-BRC hits carry real BV-BRC genome_ids, so the synthetic-genome merge
 (`select_references.py` → `build_synthetic_genomes.py`, PGFam gene provider) works end-to-end.
 
+## Metagenome reads → MAGs — Kaiju-style LCA against genomes (`mag_read_lca.py`)
+
+`mag_read_lca.py` classifies **reads** the way Kaiju does (all best-scoring database hits → their
+lowest common ancestor), but against **genomic DNA instead of proteins**, and with the MAG logic
+above: a synthetic GTDB tree whose leaves are the MAGs, same-species reference genomes credited
+to the MAG they belong to (`genome_groups`, from the skani search), one alignment per genome, and
+identity **tiers** that cap how deep a read may go (species leaf ≥ `t_species`, else family; below
+the floor, unclassified). minimap2 (`-c`, secondaries kept so ties survive) is the seed-and-extend
+engine; ties are decided on alignment score, tiers on read identity. Leaf credit and clade mass
+are reported in separate columns, as read counts.
+
+```bash
+python mag_read_lca.py build --genomes MAG_DIR [--genomes REF_DIR ...] --taxonomy mag_taxonomy.json \
+    [--taxonomy refs_manifest.tsv] [--genome-groups genome_groups.json] [--exclude @loo.txt] --out DB
+python mag_read_lca.py classify --db DB --reads R.fastq --out OUT/sample [--preset sr] [--knobs-json K]
+python mag_read_lca.py calibrate --db DB --split reads_split.tsv --full OUT/sample \
+    --loo A:OUT/looA:@loo_A.txt --out calibration.json
+```
+
+`classify` writes `.reads.tsv` (columns 1–3 are Kaiju's `C/U`, read, taxid, so `kaiju2table` and
+`kaiju2krona` read it with the DB's `nodes.dmp`/`names.dmp`), `.mags.tsv` (per-MAG leaf reads,
+split into own-contig and reference-only), `.nodes.tsv`, `.rank_{genus,family}.tsv`,
+`.summary.json` and a slim `.paf.gz` that `calibrate` and `--paf` reruns reuse. Thresholds are
+per platform: the defaults and the leave-one-MAG-out calibration on CAN_2 nanopore reads are in
+`kaiju_read_recruitment/NUCLEOTIDE_LCA.md`. Tests: `tests/test_mag_read_lca.py`.
+
 ## Source annotation of the synthetic genomes: BV-BRC (PATRIC) only (since 2026-11-13)
 
 BV-BRC's `genome_feature` API returns two annotations per genome:

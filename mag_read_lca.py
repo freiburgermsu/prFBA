@@ -1,0 +1,939 @@
+#!/usr/bin/env python
+"""
+mag_read_lca.py — Kaiju-style read classification against GENOMES (nucleotide), built on
+prFBA's MAG logic.
+
+Kaiju (Menzel, Ng & Krogh, Nat Commun 7:11257, 2016) classifies a read by its best-scoring
+match in a protein database: every database sequence that ties at the best score is kept, and
+the read goes to the lowest common ancestor (LCA) of their taxa. This module does the same thing
+with genomic DNA instead of proteins, and adds prFBA's rules for MAGs (`mag_skani_hits.py`,
+`select_references.py`):
+
+| Kaiju (protein)                              | here (nucleotide)                                        |
+|----------------------------------------------|----------------------------------------------------------|
+| six-frame peptides, best single fragment     | the read itself, both strands; its best local alignment  |
+| FM-index seeds + greedy extension, score>=65 | minimap2 seed-chain-extend (`-c`), alignment score AS    |
+| all best-score proteins -> LCA (max 20)      | all genomes tied at the best AS -> LCA (`tie_as`, exact) |
+| nodes.dmp of NCBI taxa                       | synthetic GTDB tree; each MAG is a species leaf          |
+| no notion of distance (score cut-off only)   | identity TIERS cap the depth (prFBA tiered abstention)   |
+| kaiju2table read counts per taxon            | per-node and per-MAG read counts, leaf and clade kept apart |
+
+Decisions, made explicitly:
+* **Ties on AS, tiers on identity.** AS is Kaiju's tie rule and minimap2's own primary/secondary
+  basis; read identity (gap-compressed, 1 - `de`) is prFBA's tier rule, the analog of 16S
+  identity for an ASV and of skani ANI for a MAG.
+* **One alignment per genome** (the genome_id dedup stage of `select_references.py`): repeats
+  inside one genome are not ties.
+* **Reference genomes credit the MAG whose species they belong to** (`genome_groups`, from the
+  step-1 skani search: ANI >= 95%, AF >= 50%, same species as exactly one MAG). A grouped
+  reference's contigs carry its MAG's leaf taxid, so a read that matches only the reference is
+  still a leaf call for that MAG. Any other reference becomes its own leaf under its GTDB
+  lineage (one leaf per GTDB species: species dedup by taxonomy), which lets the LCA climb for
+  reads of unbinned relatives.
+* **Tiers:** a read keeps a leaf call only if its best identity >= `t_species`; below that it is
+  capped at its genus node, below `t_genus` at its family node, and below `t_family` it is
+  unclassified (prFBA abstains below the family floor). The per-read thresholds are NOT the
+  genome-ANI `ANI_KNOBS`: sequencing error lowers a read's identity to its own genome, and local
+  identity scatters around ANI. 0.95 for species credit is backed by step 1 (80% moves reads
+  across species). `t_genus` defaults to 0.95 too, from `calibrate` on CAN_2 nanopore reads
+  (kaiju_read_recruitment/NUCLEOTIDE_LCA.md): a 0.85-0.95 genus band put 19% of the reads of an
+  absent single-MAG genus on ANOTHER genus's node, so a read below species identity goes to its
+  family node unless an LCA tie already climbed to a genus. The `calibrate` subcommand measures
+  all thresholds against self-inclusion and leave-one-MAG-out truth; recalibrate per platform.
+* **Leaf credit and clade mass are reported apart, never summed**, as read counts (no genome
+  length normalization), like kaiju2table.
+
+Subcommands
+-----------
+  build      genome FASTA dirs + lineages + genome groups -> DB dir
+             (db.fna with contigs renamed '<genome>::<contig>', genomes.tsv, nodes.dmp,
+             names.dmp, taxa.tsv, build_info.json). --exclude drops genomes from db.fna only;
+             the taxonomy always holds every genome, so taxids agree across leave-out DBs.
+  classify   reads -> minimap2 -> slim PAF (PREFIX.paf.gz) -> per-read Kaiju-format output
+             (PREFIX.reads.tsv; columns 1-3 are Kaiju's C/U, read, taxid) + PREFIX.nodes.tsv,
+             PREFIX.mags.tsv, PREFIX.rank_genus.tsv, PREFIX.rank_family.tsv, PREFIX.summary.json.
+             --paf reuses a saved PAF; --index uses a prebuilt minimap2 index (incl. the legacy
+             EmilyKin combined_full_ont.mmi: 'CAN_1_bin_107::contig' names resolve to
+             CAN_1_bin.107, 'fig|' 16S targets are skipped).
+  calibrate  truth labels (a recovered/leftover split) + a full-DB classification + leave-one-
+             MAG-out classifications -> threshold curves and the thresholds that hold false
+             leaf credit at a target rate.
+
+Usage
+-----
+  python mag_read_lca.py build --genomes ~/Documents/EmilyKin/dereplicated_genomes \
+      --genomes refs/ --taxonomy mag_taxonomy.json --taxonomy manifest.tsv \
+      --genome-groups genome_groups_exclusive.json --out DB [--exclude @loo_A.txt]
+  python mag_read_lca.py classify --db DB --reads R.fastq --out OUT/CAN_2 --threads 8
+  python mag_read_lca.py calibrate --db DB --split reads_split.tsv --full OUT/CAN_2 \
+      --loo A:OUT/loo_A:@loo_A.txt --loo B:OUT/loo_B:@loo_B.txt --out OUT/calibration.json
+
+Interpreter: ~/Documents/py_venv/bin/python
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import glob
+import gzip
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from collections import Counter, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from mag_skani_hits import ACC_RE, RANKS, split_lineage, stem  # noqa: E402
+
+MINIMAP2_DEFAULT = os.path.expanduser(
+    "~/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2")
+
+# node ranks written to nodes.dmp (Kaiju/NCBI vocabulary); RANKS[0] 'domain' -> 'superkingdom'
+DMP_RANK = dict(zip(RANKS, ["superkingdom", "phylum", "class", "order", "family", "genus", "species"]))
+PFX = dict(zip(RANKS, ["d__", "p__", "c__", "o__", "f__", "g__", "s__"]))
+TREE_RANKS = RANKS[:-1]          # domain .. genus are internal nodes; the leaf is species rank
+
+DEFAULT_READ_KNOBS = dict(
+    min_block=200,     # alignment block length floor (the recovered rule, leftover_reads_analysis)
+    id_floor=0.80,     # a hit below this identity does not count at all (the recovered rule)
+    cov_min=0.0,       # aligned fraction of the read (q_span/read_len); 0 = off (AF analog)
+    tie_as=0,          # genomes with AS >= best_AS - tie_as tie (Kaiju: exact ties, 0)
+    tie_frac=0.0,      # ... or AS >= (1 - tie_frac) * best_AS: a relative tie band (prFBA identity
+                       #   band analog; ~0.03 of AS is ~1 point of identity with map-ont scoring)
+    t_species=0.95,    # best identity >= this keeps a leaf (species) call   [step 1: 95% identity]
+    t_genus=0.95,      # >= this: at most the genus node  [calibrated, CAN_2 ONT: 0.85 -> 19% wrong genus]
+    t_family=0.80,     # >= this: at most the family node; below: unclassified (= id_floor)
+    species_gate="identity",  # 'identity' or 'deficit' (expected identity from Phred - identity)
+    t_deficit=0.02,    # deficit gate: leaf call only if exp_identity - identity <= this
+    max_ties=20,       # Kaiju's max_matches_SI: tie lists longer than this are flagged
+)
+TIER_RANK = {"species": "species", "genus": "genus", "family": "family"}
+
+
+def log(msg):
+    print(f"[mag_read_lca] {msg}", file=sys.stderr, flush=True)
+
+
+def _open(path, mode="rt"):
+    """Open plain or gzip text by content (gzip magic bytes), not by file name; writes go by name."""
+    if "r" in mode:
+        with open(path, "rb") as fh:
+            gz = fh.read(2) == b"\x1f\x8b"
+    else:
+        gz = path.endswith(".gz")
+    return gzip.open(path, mode) if gz else open(path, mode)
+
+
+def _id_list(arg):
+    """'a,b,c' or '@file' (comma/whitespace separated) -> set of ids."""
+    if not arg:
+        return set()
+    if arg.startswith("@"):
+        arg = open(arg[1:]).read()
+    return {x for x in re.split(r"[,\s]+", arg) if x}
+
+
+# =========================================================================== taxonomy
+class Taxonomy:
+    """parent/rank/name maps over integer taxids (1 = root), with LCA and rank ancestors."""
+
+    def __init__(self, parent, rank, name):
+        self.parent, self.rank, self.name = parent, rank, name
+        self._depth = {}
+
+    @classmethod
+    def from_dmp(cls, db):
+        parent, rank, name = {}, {}, {}
+        with open(os.path.join(db, "nodes.dmp")) as fh:
+            for line in fh:
+                f = [x.strip() for x in line.split("|")]
+                parent[int(f[0])], rank[int(f[0])] = int(f[1]), f[2]
+        with open(os.path.join(db, "names.dmp")) as fh:
+            for line in fh:
+                f = [x.strip() for x in line.split("|")]
+                name[int(f[0])] = f[1]
+        return cls(parent, rank, name)
+
+    def depth(self, t):
+        d = self._depth.get(t)
+        if d is None:
+            d = 0 if t == 1 else self.depth(self.parent[t]) + 1
+            self._depth[t] = d
+        return d
+
+    def lineage(self, t):
+        out = [t]
+        while t != 1:
+            t = self.parent[t]
+            out.append(t)
+        return out          # leaf .. root
+
+    def lca(self, taxids):
+        taxids = list(taxids)
+        if not taxids:
+            return None
+        a = taxids[0]
+        for b in taxids[1:]:
+            da, db_ = self.depth(a), self.depth(b)
+            while da > db_:
+                a, da = self.parent[a], da - 1
+            while db_ > da:
+                b, db_ = self.parent[b], db_ - 1
+            while a != b:
+                a, b = self.parent[a], self.parent[b]
+        return a
+
+    def ancestor_at_rank(self, t, rank):
+        for x in self.lineage(t):
+            if self.rank.get(x) == rank:
+                return x
+        return None
+
+    def cap(self, t, rank):
+        """t, or its ancestor at `rank` when t lies below that rank."""
+        anc = self.ancestor_at_rank(t, rank)
+        return anc if anc is not None else t
+
+    def is_ancestor_or_self(self, a, t):
+        return a in self.lineage(t)
+
+
+def build_tree(lineages, mags, groups):
+    """Synthetic GTDB tree with MAG leaves (the build_kaiju_mag_db.py construction, generalized).
+
+    lineages : genome -> {domain..species} (split_lineage dict; '' where unknown)
+    mags     : set of MAG ids (each is its own species-rank leaf, named by the MAG id)
+    groups   : reference genome -> MAG (the reference shares that MAG's leaf)
+
+    Nodes are path-keyed (a name under two different parents stays two nodes). A blank rank gets
+    a placeholder unique to that genome, so two genomes with no genus name never share a genus.
+    An ungrouped reference becomes a leaf per GTDB species ('s__<species>'), or its own leaf when
+    the species is blank. Returns (parent, rank, name, genome2leaf)."""
+    parent, rank, name = {1: 1}, {1: "no rank"}, {1: "root"}
+    key2id = {}
+
+    def node(key, par, rk, label):
+        if key not in key2id:
+            t = len(parent) + 1
+            key2id[key] = t
+            parent[t], rank[t], name[t] = par, rk, label
+        return key2id[key]
+
+    def path_node(genome, lin):
+        par, path = 1, []
+        for r in TREE_RANKS:
+            nm = (lin.get(r) or "").strip()
+            if r == "domain" and not nm:
+                nm = "Bacteria"
+            label = PFX[r] + nm if nm else f"{PFX[r]}unnamed[{genome}]"
+            path.append(label)
+            par = node(tuple(path), par, DMP_RANK[r], label)
+        return par, path
+
+    genome2leaf = {}
+    for g in sorted(mags):
+        par, path = path_node(g, lineages.get(g, {}))
+        genome2leaf[g] = node(("MAG", g), par, "species", g)
+    for g in sorted(set(lineages) - set(mags)):
+        if g in groups:
+            continue
+        lin = lineages[g]
+        par, path = path_node(g, lin)
+        sp = (lin.get("species") or "").strip()
+        key = tuple(path) + (("s__" + sp),) if sp else ("REF", g)
+        genome2leaf[g] = node(key, par, "species", "s__" + sp if sp else g)
+    for ref, mag in sorted(groups.items()):
+        if mag not in genome2leaf:
+            raise SystemExit(f"genome group {ref} -> {mag}: MAG not in the genome set")
+        genome2leaf[ref] = genome2leaf[mag]
+    return parent, rank, name, genome2leaf
+
+
+def load_lineages(paths):
+    """genome -> split_lineage dict, from any mix of:
+    * JSON {genome: {phylum, class, ..., genus[, species]}} (EmilyKin mag_taxonomy.json);
+    * GTDB-Tk summary TSV (user_genome, classification);
+    * a manifest TSV with 'accession' and 'taxonomy' columns (KBDL GTDB load manifests);
+    * a GTDB taxonomy TSV (no header: 'RS_GCF_x.1<TAB>d__..;s__..')."""
+    out = {}
+    for path in paths or []:
+        if path.endswith(".json"):
+            for g, ranks in json.load(open(path)).items():
+                lin = {r: "" for r in RANKS}
+                for r in RANKS:
+                    v = ranks.get(r) or ranks.get(r.capitalize()) or ""
+                    if r == "domain" and not v:
+                        v = ranks.get("superkingdom") or ranks.get("Kingdom") or ""
+                    lin[r] = re.sub(r"^[dpcofgs]__", "", str(v))
+                out[g] = lin
+            continue
+        with _open(path) as fh:
+            first = fh.readline().rstrip("\n").split("\t")
+            if "user_genome" in first and "classification" in first:
+                iu, ic = first.index("user_genome"), first.index("classification")
+            elif "accession" in first and "taxonomy" in first:
+                iu, ic = first.index("accession"), first.index("taxonomy")
+            else:
+                iu, ic = 0, 1
+                out[re.sub(r"^(GB|RS)_", "", first[0])] = split_lineage(first[1])
+            for line in fh:
+                f = line.rstrip("\n").split("\t")
+                if len(f) > max(iu, ic):
+                    out[re.sub(r"^(GB|RS)_", "", f[iu])] = split_lineage(f[ic])
+    return out
+
+
+# =========================================================================== build
+def genome_files(dirs):
+    """genome id -> FASTA path. id = GCA/GCF accession when the file name has one, else the stem."""
+    files = {}
+    for d in dirs:
+        paths = sorted(sum((glob.glob(os.path.join(d, e)) for e in
+                            ("*.fa", "*.fna", "*.fasta", "*.fa.gz", "*.fna.gz", "*.fasta.gz")), []))
+        if not paths:
+            raise SystemExit(f"no FASTA files under {d}")
+        for p in paths:
+            m = ACC_RE.search(os.path.basename(p))
+            g = m.group(1) if m else stem(p)
+            if g in files:
+                raise SystemExit(f"duplicate genome id {g}: {files[g]} and {p}")
+            files[g] = p
+    return files
+
+
+def cmd_build(a):
+    files = genome_files(a.genomes)
+    lineages = load_lineages(a.taxonomy)
+    groups = json.load(open(a.genome_groups)) if a.genome_groups else {}
+    groups = {r: m for r, m in groups.items() if r in files}
+    mag_dirs = set(a.mags or [a.genomes[0]])
+    mags = {g for g, p in files.items() if os.path.dirname(os.path.abspath(p)) in
+            {os.path.abspath(d) for d in mag_dirs}}
+    missing = sorted(g for g in files if g not in lineages)
+    if missing and not a.allow_missing_lineage:
+        raise SystemExit(f"{len(missing)} genomes have no lineage (e.g. {missing[:5]}); "
+                         f"add --taxonomy or pass --allow-missing-lineage")
+    for g in files:
+        lineages.setdefault(g, {r: "" for r in RANKS})
+    lineages = {g: lineages[g] for g in files}
+    exclude = _id_list(a.exclude)
+    unknown = exclude - set(files)
+    if unknown:
+        raise SystemExit(f"--exclude ids not in the genome set: {sorted(unknown)}")
+    if a.exclude_groups:     # also drop references grouped to an excluded MAG
+        exclude |= {r for r, m in groups.items() if m in exclude}
+
+    parent, rank, name, genome2leaf = build_tree(lineages, mags, groups)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "nodes.dmp"), "w") as fn, \
+         open(os.path.join(a.out, "names.dmp"), "w") as fm, \
+         open(os.path.join(a.out, "taxa.tsv"), "w") as ft:
+        ft.write("taxid\tparent\trank\tname\n")
+        for t in sorted(parent):
+            fn.write(f"{t}\t|\t{parent[t]}\t|\t{rank[t]}\t|\n")
+            fm.write(f"{t}\t|\t{name[t]}\t|\t\t|\tscientific name\t|\n")
+            ft.write(f"{t}\t{parent[t]}\t{rank[t]}\t{name[t]}\n")
+
+    t0 = time.time()
+    rows, n_contigs_total, bases_total = [], 0, 0
+    with open(os.path.join(a.out, "db.fna"), "w") as fo:
+        for g in sorted(files):
+            inc = g not in exclude
+            n, L = 0, 0
+            with _open(files[g]) as fh:
+                for line in fh:
+                    if line.startswith(">"):
+                        n += 1
+                        if inc:
+                            fo.write(f">{g}::{line[1:].split()[0]}\n")
+                    else:
+                        L += len(line.strip())
+                        if inc:
+                            fo.write(line)
+            if inc:
+                n_contigs_total += n
+                bases_total += L
+            rows.append(dict(genome=g, kind="mag" if g in mags else "ref", included=int(inc),
+                             leaf_taxid=genome2leaf[g], leaf_name=name[genome2leaf[g]],
+                             group=groups.get(g, ""), n_contigs=n, length=L, path=files[g]))
+    with open(os.path.join(a.out, "genomes.tsv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t")
+        w.writeheader()
+        w.writerows(rows)
+    info = dict(genomes=len(files), mags=len(mags), refs=len(files) - len(mags),
+                refs_grouped=len(groups), excluded=sorted(exclude),
+                db_contigs=n_contigs_total, db_bases=bases_total, taxonomy_nodes=len(parent),
+                missing_lineage=missing, taxonomy_sources=a.taxonomy,
+                genome_groups=a.genome_groups, write_seconds=round(time.time() - t0, 1))
+    if a.index:
+        mm = a.minimap2 or MINIMAP2_DEFAULT
+        cmd = [mm, "-x", a.preset, "-I", "64G", "-t", str(a.threads), "-d",
+               os.path.join(a.out, f"db.{a.preset}.mmi"), os.path.join(a.out, "db.fna")]
+        log("indexing: " + " ".join(cmd))
+        subprocess.run(cmd, check=True)
+        info["index"] = cmd
+    json.dump(info, open(os.path.join(a.out, "build_info.json"), "w"), indent=1)
+    log(json.dumps({k: v for k, v in info.items() if k != "excluded"}))
+
+
+class GenomeTable:
+    def __init__(self, db):
+        self.rows = {}
+        with open(os.path.join(db, "genomes.tsv")) as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                r["leaf_taxid"] = int(r["leaf_taxid"])
+                self.rows[r["genome"]] = r
+        # legacy combined-index names ('CAN_1_bin_107' for CAN_1_bin.107)
+        self.alias = {g.replace(".", "_"): g for g in self.rows}
+
+    def resolve(self, target):
+        """PAF target name -> genome id, or None for a target outside the DB (e.g. 'fig|' 16S)."""
+        if "::" not in target or target.startswith("fig|"):
+            return None
+        g = target.split("::", 1)[0]
+        if g in self.rows:
+            return g
+        return self.alias.get(g)
+
+
+# =========================================================================== reads + PAF
+_PHRED_ERR = None
+
+
+def expected_identity(qual):
+    """Mean per-base accuracy implied by the Phred string (1 - mean error probability)."""
+    global _PHRED_ERR
+    import numpy as np
+    if _PHRED_ERR is None:
+        _PHRED_ERR = 10.0 ** (-(np.arange(256) - 33).clip(0, 93) / 10.0)
+    q = np.frombuffer(qual.encode() if isinstance(qual, str) else qual, dtype=np.uint8)
+    return float(1.0 - _PHRED_ERR[q].mean()) if len(q) else None
+
+
+def read_fastx(path):
+    """Yield (read_id, length, expected_identity or None) from FASTQ or FASTA (plain or .gz)."""
+    with _open(path) as fh:
+        line = fh.readline()
+        if line.startswith(">"):
+            rid, n = line[1:].split()[0], 0
+            for line in fh:
+                if line.startswith(">"):
+                    yield rid, n, None
+                    rid, n = line[1:].split()[0], 0
+                else:
+                    n += len(line.strip())
+            yield rid, n, None
+            return
+        while line:
+            seq = fh.readline().rstrip("\n")
+            fh.readline()
+            qual = fh.readline().rstrip("\n")
+            yield line[1:].split()[0], len(seq), expected_identity(qual)
+            line = fh.readline()
+
+
+def _tag(fields, key):
+    for t in fields[12:]:
+        if t.startswith(key):
+            return t[len(key):]
+    return None
+
+
+def parse_paf_line(f):
+    """PAF fields -> (read, read_len, target, AS, nmatch, identity, block, q_span)."""
+    nmatch, blen = int(f[9]), int(f[10])
+    de = _tag(f, "de:f:")
+    ident = 1.0 - float(de) if de is not None else (nmatch / blen if blen else 0.0)
+    AS = _tag(f, "AS:i:")
+    AS = int(AS) if AS is not None else nmatch
+    return f[0], int(f[1]), f[5], AS, nmatch, ident, blen, int(f[3]) - int(f[2])
+
+
+def collect_hits(lines, gt, knobs, slim_out=None):
+    """PAF lines -> read -> {genome: (AS, nmatch, identity, block, q_span)} (best alignment per
+    genome, reliability-gated), plus the set of reads with any in-DB alignment at all."""
+    k = {**DEFAULT_READ_KNOBS, **(knobs or {})}
+    hits, any_aln, skipped = defaultdict(dict), set(), Counter()
+    for line in lines:
+        f = line.rstrip("\n").split("\t")
+        if len(f) < 12:
+            continue
+        if slim_out is not None:
+            keep = [t for t in f[12:] if t[:5] in ("tp:A:", "de:f:", "AS:i:", "NM:i:")]
+            slim_out.write("\t".join(f[:12] + keep) + "\n")
+        g = gt.resolve(f[5])
+        if g is None:
+            skipped["target_outside_db"] += 1
+            continue
+        rid, rlen, _, AS, nm, ident, blen, qspan = parse_paf_line(f)
+        if blen <= 0:
+            continue
+        any_aln.add(rid)
+        if blen < k["min_block"] or ident < k["id_floor"] or (rlen and qspan / rlen < k["cov_min"]):
+            continue
+        prev = hits[rid].get(g)
+        if prev is None or (AS, nm) > prev[:2]:
+            hits[rid][g] = (AS, nm, ident, blen, qspan)
+    return hits, any_aln, skipped
+
+
+# =========================================================================== decision
+def resolve_read(read_hits, gt, tax, knobs):
+    """Tier-independent part of the decision: the tie set and its LCA (Kaiju's rule).
+
+    read_hits : {genome: (AS, nmatch, identity, block, q_span)} after the reliability gate
+    Returns None when nothing passed, else a dict with best_AS, best_identity, best genome,
+    the tied genomes and leaves, the LCA taxid, and the runner-up leaf's AS/identity."""
+    if not read_hits:
+        return None
+    k = {**DEFAULT_READ_KNOBS, **(knobs or {})}
+    order = sorted(read_hits.items(), key=lambda kv: (-kv[1][0], -kv[1][1], kv[0]))
+    best_g, best = order[0]
+    cut = min(best[0] - k["tie_as"], best[0] * (1.0 - k["tie_frac"]))
+    tied = [g for g, h in order if h[0] >= cut]
+    leaves = sorted({gt.rows[g]["leaf_taxid"] for g in tied})
+    lca = tax.lca(leaves)
+    best_id = max(read_hits[g][2] for g in tied)
+    # runner-up: the best alignment to a leaf outside the tie set (margin diagnostics)
+    second = next(((g, h) for g, h in order if gt.rows[g]["leaf_taxid"] not in leaves), None)
+    return dict(best_genome=best_g, best_AS=best[0], best_identity=best_id, block=best[3],
+                q_span=best[4], tied=tied, leaves=leaves, lca=lca,
+                second_genome=second[0] if second else "",
+                second_AS=second[1][0] if second else None,
+                second_identity=second[1][2] if second else None)
+
+
+def tier_of(identity, knobs):
+    if identity >= knobs["t_species"]:
+        return "species"
+    if identity >= knobs["t_genus"]:
+        return "genus"
+    if identity >= knobs["t_family"]:
+        return "family"
+    return "below"
+
+
+def apply_tiers(pre, tax, knobs, exp_identity=None):
+    """Tier cap on top of the LCA -> (C/U, taxid, tier, reason).
+
+    The final node is the LCA, or its ancestor at the tier's rank when the LCA is deeper than
+    the read's identity supports (prFBA's tiered abstention). With species_gate='deficit' the
+    species tier needs (expected identity from Phred - identity) <= t_deficit instead of
+    identity >= t_species, so a low-quality read of the MAG's own population is not demoted for
+    its sequencing error alone."""
+    k = {**DEFAULT_READ_KNOBS, **(knobs or {})}
+    if pre is None:
+        return "U", 0, "none", "no_hit"
+    ident = pre["best_identity"]
+    tier = tier_of(ident, k)
+    if k["species_gate"] == "deficit" and tier != "below" and exp_identity is not None:
+        tier = "species" if (exp_identity - ident) <= k["t_deficit"] else (
+            "genus" if ident >= k["t_genus"] else "family")
+    if tier == "below":
+        return "U", 0, tier, "below_family_floor"
+    node = tax.cap(pre["lca"], TIER_RANK[tier])
+    lca_is_leaf = tax.rank.get(pre["lca"]) == "species"
+    if node == pre["lca"]:
+        reason = "leaf" if lca_is_leaf else "lca"
+    else:
+        reason = "tier_cap" if lca_is_leaf else "lca+tier_cap"
+    return "C", node, tier, reason
+
+
+# =========================================================================== classify
+def run_minimap2(a, target):
+    mm = a.minimap2 or MINIMAP2_DEFAULT
+    cmd = [mm, "-c", "-x", a.preset, "--secondary=yes", "-t", str(a.threads)] + \
+        a.mm_args.split() + [target, a.reads]
+    log("running: " + " ".join(cmd))
+    errf = open(a.out + ".minimap2.log", "w")
+    return subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=errf, text=True, bufsize=1 << 20), cmd
+
+
+def classify(a):
+    db = a.db
+    gt, tax = GenomeTable(db), Taxonomy.from_dmp(db)
+    knobs = {**DEFAULT_READ_KNOBS, **(json.load(open(a.knobs_json)) if a.knobs_json else {})}
+    for kk in DEFAULT_READ_KNOBS:
+        v = getattr(a, kk, None)
+        if v is not None:
+            knobs[kk] = v
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
+    t0 = time.time()
+    mm_cmd = None
+    if a.paf:
+        with _open(a.paf) as fh:
+            hits, any_aln, skipped = collect_hits(fh, gt, knobs)
+    else:
+        target = a.index or (os.path.join(db, f"db.{a.preset}.mmi")
+                             if os.path.exists(os.path.join(db, f"db.{a.preset}.mmi"))
+                             else os.path.join(db, "db.fna"))
+        proc, mm_cmd = run_minimap2(a, target)
+        with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
+            hits, any_aln, skipped = collect_hits(proc.stdout, gt, knobs, slim_out=slim)
+        if proc.wait() != 0:
+            raise SystemExit(f"minimap2 failed, see {a.out}.minimap2.log")
+    map_s = round(time.time() - t0, 1)
+    write_outputs(a.out, a.reads, hits, any_aln, gt, tax, knobs,
+                  extra=dict(minimap2=mm_cmd, paf=a.paf, index=a.index, db=os.path.abspath(db),
+                             map_seconds=map_s, targets_skipped=dict(skipped)))
+
+
+def write_outputs(out, reads, hits, any_aln, gt, tax, knobs, extra=None):
+    n = 0
+    status = Counter()
+    by_tier = Counter()
+    direct = Counter()
+    leaf_own, leaf_ref = Counter(), Counter()
+    with open(out + ".reads.tsv", "w") as fo:
+        fo.write("#status\tread_id\ttaxid\tbest_AS\tbest_identity\tblock\tq_cov\tread_len\t"
+                 "exp_identity\tn_tied\ttied_genomes\tlca_taxid\ttier\treason\tbest_genome\t"
+                 "second_genome\tsecond_AS\tsecond_identity\tnode_name\tnode_rank\n")
+        for rid, rlen, expid in read_fastx(reads):
+            n += 1
+            pre = resolve_read(hits.get(rid), gt, tax, knobs)
+            cu, node, tier, reason = apply_tiers(pre, tax, knobs, expid)
+            if pre is None and rid in any_aln:
+                reason = "subthreshold"
+            status[reason] += 1
+            by_tier[tier if cu == "C" else "U"] += 1
+            if cu == "C":
+                direct[node] += 1
+                if tax.rank.get(node) == "species":
+                    own = any(gt.rows[g]["kind"] == "mag" and gt.rows[g]["leaf_taxid"] == node
+                              for g in pre["tied"])
+                    (leaf_own if own else leaf_ref)[node] += 1
+            tied = pre["tied"] if pre else []
+            fo.write("\t".join(str(x) for x in (
+                cu, rid, node,
+                pre["best_AS"] if pre else "", f"{pre['best_identity']:.4f}" if pre else "",
+                pre["block"] if pre else "",
+                f"{pre['q_span'] / rlen:.3f}" if pre and rlen else "", rlen,
+                f"{expid:.4f}" if expid is not None else "",
+                len(tied), ",".join(tied[:knobs["max_ties"]]) + (",..." if len(tied) > knobs["max_ties"] else ""),
+                pre["lca"] if pre else "", tier if cu == "C" else "", reason,
+                pre["best_genome"] if pre else "",
+                pre["second_genome"] if pre else "",
+                pre["second_AS"] if pre and pre["second_AS"] is not None else "",
+                f"{pre['second_identity']:.4f}" if pre and pre["second_identity"] is not None else "",
+                tax.name.get(node, "unclassified") if cu == "C" else "unclassified",
+                tax.rank.get(node, "") if cu == "C" else "")) + "\n")
+
+    # per-node table (kaiju2table-like, plus cumulative clade counts)
+    clade = Counter()
+    for t, c in direct.items():
+        for x in tax.lineage(t):
+            clade[x] += c
+    with open(out + ".nodes.tsv", "w") as fh:
+        fh.write("taxid\trank\tname\treads_direct\treads_clade\tpct_direct\tpct_clade\tlineage\n")
+        for t in sorted(clade, key=lambda x: (-clade[x], x)):
+            lin = ";".join(tax.name[x] for x in reversed(tax.lineage(t)) if x != 1)
+            fh.write(f"{t}\t{tax.rank[t]}\t{tax.name[t]}\t{direct[t]}\t{clade[t]}\t"
+                     f"{100 * direct[t] / max(n, 1):.4f}\t{100 * clade[t] / max(n, 1):.4f}\t{lin}\n")
+    # per-MAG table: leaf credit (own contigs vs grouped references) kept apart from clade mass
+    mag_rows = [r for r in gt.rows.values() if r["kind"] == "mag"]
+    with open(out + ".mags.tsv", "w") as fh:
+        fh.write("mag\tleaf_taxid\tgenus\tfamily\tnt_leaf\tnt_leaf_own\tnt_leaf_ref\tpct_leaf\t"
+                 "genus_node_reads\tfamily_node_reads\tin_db\n")
+        for r in sorted(mag_rows, key=lambda r: (-direct[r["leaf_taxid"]], r["genome"])):
+            t = r["leaf_taxid"]
+            gn, fn = tax.ancestor_at_rank(t, "genus"), tax.ancestor_at_rank(t, "family")
+            fh.write(f"{r['genome']}\t{t}\t{tax.name.get(gn, '')}\t{tax.name.get(fn, '')}\t"
+                     f"{direct[t]}\t{leaf_own[t]}\t{leaf_ref[t]}\t{100 * direct[t] / max(n, 1):.4f}\t"
+                     f"{direct.get(gn, 0)}\t{direct.get(fn, 0)}\t{r['included']}\n")
+    # kaiju2table analog at genus and family: reads at or below a node of that rank, summed to it
+    rank_tables = {}
+    for rk in ("genus", "family"):
+        cnt, above = Counter(), 0
+        for t, c in direct.items():
+            anc = tax.ancestor_at_rank(t, rk)
+            if anc is None:
+                above += c
+            else:
+                cnt[anc] += c
+        unc = n - sum(direct.values())
+        with open(out + f".rank_{rk}.tsv", "w") as fh:
+            fh.write("taxon_name\ttaxid\treads\tpercent\n")
+            for t, c in cnt.most_common():
+                fh.write(f"{tax.name[t]}\t{t}\t{c}\t{100 * c / max(n, 1):.4f}\n")
+            fh.write(f"cannot be assigned to a {rk}\tNA\t{above}\t{100 * above / max(n, 1):.4f}\n")
+            fh.write(f"unclassified\tNA\t{unc}\t{100 * unc / max(n, 1):.4f}\n")
+        rank_tables[rk] = dict(assigned=sum(cnt.values()), cannot_be_assigned=above, unclassified=unc)
+    summary = dict(
+        reads=n, classified=n - status["no_hit"] - status["subthreshold"] - status["below_family_floor"],
+        by_reason=dict(status), by_tier=dict(by_tier),
+        leaf_reads=sum(leaf_own.values()) + sum(leaf_ref.values()),
+        leaf_reads_own=sum(leaf_own.values()), leaf_reads_ref_only=sum(leaf_ref.values()),
+        any_db_alignment=len(any_aln), reliable_hit=len(hits),
+        rank_tables=rank_tables, knobs=knobs, **(extra or {}))
+    summary["pct"] = {kk: round(100 * v / max(n, 1), 3) for kk, v in
+                      (("classified", summary["classified"]), ("leaf", summary["leaf_reads"]),
+                       ("leaf_ref_only", summary["leaf_reads_ref_only"]),
+                       ("reliable_hit", summary["reliable_hit"]),
+                       ("any_db_alignment", summary["any_db_alignment"]))}
+    json.dump(summary, open(out + ".summary.json", "w"), indent=1)
+    log(f"reads {n}: reliable hit {summary['pct']['reliable_hit']}%, classified "
+        f"{summary['pct']['classified']}%, leaf {summary['pct']['leaf']}% "
+        f"(ref-only {summary['pct']['leaf_ref_only']}%); tiers {dict(by_tier)}")
+    return summary
+
+
+# =========================================================================== calibrate
+def _load_pre(prefix, gt, tax, knobs):
+    """A classify run (PREFIX.paf.gz + PREFIX.reads.tsv) -> read -> (pre, read_len, exp_identity,
+    read_hits); read_hits lets a sweep re-resolve ties under other knobs."""
+    with _open(prefix + ".paf.gz") as fh:
+        hits, _, _ = collect_hits(fh, gt, knobs)
+    out = {}
+    with open(prefix + ".reads.tsv") as fh:
+        for line in fh:
+            if line.startswith("#"):
+                continue
+            f = line.rstrip("\n").split("\t")
+            h = hits.get(f[1])
+            out[f[1]] = (resolve_read(h, gt, tax, knobs), int(f[7]), float(f[8]) if f[8] else None, h)
+    return out
+
+
+def _strata(rlen, edges):
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        if lo <= rlen < hi:
+            return f"{lo}-{hi if hi < 10**9 else 'inf'}"
+    return "other"
+
+
+def cmd_calibrate(a):
+    gt, tax = GenomeTable(a.db), Taxonomy.from_dmp(a.db)
+    base = {**DEFAULT_READ_KNOBS, **(json.load(open(a.knobs_json)) if a.knobs_json else {})}
+    truth, status = {}, {}
+    with open(a.split) as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            status[r["read_id"]] = r["status"]
+            if r["status"] == "recovered":
+                truth[r["read_id"]] = r["best_mag"]
+    log(f"truth: {len(truth)} recovered, {sum(v == 'leftover' for v in status.values())} leftover")
+    full = _load_pre(a.full, gt, tax, base)
+    loos = []
+    for spec in a.loo or []:
+        tag, prefix, mags = spec.split(":", 2)
+        ex = _id_list(mags)
+        pre = _load_pre(prefix, gt, tax, base)
+        loos.append((tag, {r: v for r, v in pre.items() if truth.get(r) in ex}))
+        log(f"LOO {tag}: {len(loos[-1][1])} reads of {len(ex)} excluded MAGs")
+    leaf_of = {g: r["leaf_taxid"] for g, r in gt.rows.items()}
+    edges = [0, 500, 1000, 3000, 10**9]
+
+    def outcome(rid, v, knobs):
+        pre, rlen, expid = v[:3]
+        cu, node, tier, reason = apply_tiers(pre, tax, knobs, expid)
+        tl = leaf_of.get(truth.get(rid))
+        if cu == "U":
+            return "unclassified"
+        if node == tl:
+            return "right_leaf"
+        if tax.rank.get(node) == "species":
+            return "wrong_leaf"
+        return "right_clade" if tax.is_ancestor_or_self(node, tl) else "wrong_clade"
+
+    def sweep(gate, grid, key):
+        rows = []
+        for t in grid:
+            kn = {**base, "species_gate": gate, key: t}
+            if gate == "identity":
+                kn["t_genus"] = min(kn["t_genus"], t)
+                kn["t_family"] = min(kn["t_family"], kn["t_genus"])
+            row = {key: round(t, 4)}
+            for nm, reads in [("own", {r: full[r] for r in truth if r in full})] + \
+                    [(f"loo_{tg}", rs) for tg, rs in loos]:
+                c = Counter(outcome(r, v, kn) for r, v in reads.items())
+                tot = max(sum(c.values()), 1)
+                row[nm] = {o: round(c[o] / tot, 4) for o in
+                           ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
+                row[nm]["n"] = sum(c.values())
+                if nm == "own":
+                    leaf_calls = c["right_leaf"] + c["wrong_leaf"]
+                    row[nm]["leaf_precision"] = round(c["right_leaf"] / leaf_calls, 4) if leaf_calls else None
+            if loos:
+                pooled = Counter()
+                for _, rs in loos:
+                    pooled.update(outcome(r, v, kn) for r, v in rs.items())
+                tot = max(sum(pooled.values()), 1)
+                row["loo_pooled"] = {o: round(pooled[o] / tot, 4) for o in
+                                     ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
+                row["loo_pooled"]["n"] = tot
+            rows.append(row)
+        return rows
+
+    id_grid = [round(0.80 + 0.005 * i, 3) for i in range(41)]
+    res = dict(knobs=base, n_truth=len(truth), loo={tg: len(rs) for tg, rs in loos})
+    res["identity_gate"] = sweep("identity", id_grid, "t_species")
+    # relative tie band (Kaiju's LCA over near-equal hits): re-resolve every read per band value
+    if loos:
+        own_reads = {r: full[r] for r in truth if r in full}
+        res["tie_band"] = []
+        for tf in (0.0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08):
+            kn = {**base, "tie_frac": tf}
+            row = {"tie_frac": tf}
+            for nm, reads in [("own", own_reads)] + [(f"loo_{tg}", rs) for tg, rs in loos]:
+                c = Counter(outcome(r, (resolve_read(v[3], gt, tax, kn),) + tuple(v[1:3]), kn)
+                            for r, v in reads.items())
+                tot = max(sum(c.values()), 1)
+                row[nm] = {o: round(c[o] / tot, 4) for o in
+                           ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
+            n_loo = sum(len(rs) for _, rs in loos)
+            row["loo_pooled"] = {o: round(sum(row[f"loo_{tg}"][o] * len(rs) for tg, rs in loos) / max(n_loo, 1), 4)
+                                 for o in ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
+            res["tie_band"].append(row)
+            log(f"tie_frac {tf}: own right_leaf {row['own']['right_leaf']}, LOO pooled wrong_leaf "
+                f"{row['loo_pooled']['wrong_leaf']}, right_leaf {row['loo_pooled']['right_leaf']}")
+    have_q = any(v[2] is not None for v in full.values())
+    if have_q:
+        def_grid = [round(-0.02 + 0.0025 * i, 4) for i in range(41)]
+        res["deficit_gate"] = sweep("deficit", def_grid, "t_deficit")
+    targets = [float(x) for x in a.targets.split(",")]
+    if loos:
+        res["chosen"] = {}
+        for tg in targets:
+            # identity gate: lowest t_species that holds pooled LOO wrong-leaf <= target
+            ok = [r for r in res["identity_gate"] if r["loo_pooled"]["wrong_leaf"] <= tg]
+            pick = min(ok, key=lambda r: r["t_species"]) if ok else None
+            entry = {"identity": None if not pick else {
+                "t_species": pick["t_species"], "own_right_leaf": pick["own"]["right_leaf"],
+                "own_leaf_precision": pick["own"]["leaf_precision"],
+                "loo_wrong_leaf": pick["loo_pooled"]["wrong_leaf"],
+                "loo_right_leaf": pick["loo_pooled"]["right_leaf"]}}
+            if have_q:
+                ok = [r for r in res["deficit_gate"] if r["loo_pooled"]["wrong_leaf"] <= tg]
+                pick = max(ok, key=lambda r: r["t_deficit"]) if ok else None
+                entry["deficit"] = None if not pick else {
+                    "t_deficit": pick["t_deficit"], "own_right_leaf": pick["own"]["right_leaf"],
+                    "own_leaf_precision": pick["own"]["leaf_precision"],
+                    "loo_wrong_leaf": pick["loo_pooled"]["wrong_leaf"],
+                    "loo_right_leaf": pick["loo_pooled"]["right_leaf"]}
+            res["chosen"][str(tg)] = entry
+        # genus/family tiers: at each species threshold (default + chosen), grid over
+        # (t_genus, t_family) and keep the pair that classifies the most leave-out reads to the
+        # RIGHT clade/leaf while holding pooled wrong-clade calls (another lineage's genus or
+        # family node) <= target.
+        res["clade_tiers"] = {}
+        sp_values = sorted({base["t_species"]} | {e["identity"]["t_species"] for e in res["chosen"].values()
+                                                  if e["identity"]})
+        own_reads = {r: full[r] for r in truth if r in full}
+        for tsp in sp_values:
+            grid_rows = []
+            for i in range(int(round((tsp - 0.80) / 0.01)) + 1):
+                tg_ = round(min(0.80 + 0.01 * i, tsp), 3)
+                for j in range(int(round((tg_ - 0.80) / 0.01)) + 1):
+                    tf_ = round(0.80 + 0.01 * j, 3)
+                    kn = {**base, "t_species": tsp, "t_genus": tg_, "t_family": tf_}
+                    pooled = Counter()
+                    for _, rs in loos:
+                        pooled.update(outcome(r, v, kn) for r, v in rs.items())
+                    tot = max(sum(pooled.values()), 1)
+                    # an own read is unclassified only when its best identity is below t_family
+                    own_u = sum(v[0] is None or v[0]["best_identity"] < tf_ for v in own_reads.values())
+                    grid_rows.append(dict(t_genus=tg_, t_family=tf_,
+                                          loo={o: round(c / tot, 4) for o, c in pooled.items()},
+                                          own_unclassified=round(own_u / max(len(own_reads), 1), 4)))
+            picks = {}
+            for tg in targets:
+                ok = [g for g in grid_rows if g["loo"].get("wrong_clade", 0) <= tg]
+                if ok:
+                    picks[str(tg)] = max(ok, key=lambda g: (g["loo"].get("right_clade", 0)
+                                                            + g["loo"].get("right_leaf", 0),
+                                                            -g["t_genus"], -g["t_family"]))
+            res["clade_tiers"][str(tsp)] = dict(grid=grid_rows, chosen=picks)
+        # per read-length stratum at the default and chosen identity thresholds
+        strata = {}
+        for t in sorted({base["t_species"]} | {e["identity"]["t_species"] for e in res["chosen"].values()
+                                                if e["identity"]}):
+            kn = {**base, "t_species": t}
+            per = defaultdict(Counter)
+            for _, rs in loos:
+                for r, v in rs.items():
+                    per[("loo", _strata(v[1], edges))][outcome(r, v, kn)] += 1
+            for r in truth:
+                if r in full:
+                    per[("own", _strata(full[r][1], edges))][outcome(r, full[r], kn)] += 1
+            strata[str(t)] = {f"{s}|{st}": dict(c, n=sum(c.values())) for (s, st), c in sorted(per.items())}
+        res["length_strata"] = strata
+    # what the leftover becomes (reads the strict nucleotide rule did not recover)
+    left = [r for r, s in status.items() if s == "leftover" and r in full]
+    lc = Counter()
+    for r in left:
+        pre, rlen, expid = full[r][:3]
+        cu, node, tier, reason = apply_tiers(pre, tax, base, expid)
+        lc["U:" + reason if cu == "U" else ("leaf" if tax.rank.get(node) == "species" else "clade:" + tax.rank.get(node, ""))] += 1
+    res["leftover_at_default_knobs"] = dict(n=len(left), outcomes=dict(lc))
+    json.dump(res, open(a.out, "w"), indent=1)
+    log(f"wrote {a.out}")
+    if loos:
+        for tg, e in res["chosen"].items():
+            log(f"target wrong-leaf <= {tg}: {json.dumps(e)}")
+        for tsp, ct in res["clade_tiers"].items():
+            for tg, g in ct["chosen"].items():
+                log(f"t_species {tsp}, target wrong-clade <= {tg}: {json.dumps(g)}")
+
+
+# =========================================================================== main
+def _add_knob_args(s):
+    s.add_argument("--knobs-json", help="JSON of DEFAULT_READ_KNOBS overrides")
+    for kk, v in DEFAULT_READ_KNOBS.items():
+        s.add_argument("--" + kk.replace("_", "-"), dest=kk, default=None,
+                       type=type(v) if not isinstance(v, bool) else int)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--minimap2", help=f"minimap2 binary (default {MINIMAP2_DEFAULT})")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("build", help="genomes + lineages + genome groups -> DB dir")
+    s.add_argument("--genomes", action="append", required=True, help="FASTA dir (repeatable)")
+    s.add_argument("--mags", action="append",
+                   help="which --genomes dir(s) hold MAGs (default: the first --genomes)")
+    s.add_argument("--taxonomy", action="append", help="lineage source (repeatable; see load_lineages)")
+    s.add_argument("--genome-groups", help="JSON {reference genome: MAG} (same-species references)")
+    s.add_argument("--exclude", help="genome ids to leave out of db.fna: 'a,b' or @file")
+    s.add_argument("--exclude-groups", action="store_true",
+                   help="also leave out references grouped to an excluded MAG")
+    s.add_argument("--allow-missing-lineage", action="store_true")
+    s.add_argument("--index", action="store_true", help="also write a minimap2 index")
+    s.add_argument("--preset", default="map-ont")
+    s.add_argument("--threads", type=int, default=4)
+    s.add_argument("--out", required=True)
+    s.set_defaults(fn=cmd_build)
+
+    s = sub.add_parser("classify", help="reads -> Kaiju-format calls + tables")
+    s.add_argument("--db", required=True)
+    s.add_argument("--reads", required=True, help="FASTQ/FASTA (.gz ok); defines the read set")
+    s.add_argument("--out", required=True, help="output prefix")
+    s.add_argument("--paf", help="reuse this PAF instead of running minimap2")
+    s.add_argument("--index", help="minimap2 target to use instead of DB/db.fna")
+    s.add_argument("--preset", default="map-ont", help="minimap2 -x preset (sr for Illumina)")
+    s.add_argument("--mm-args", default="-N 50 -p 0.5",
+                   help="extra minimap2 args; -N must be large enough to keep every tie")
+    s.add_argument("--threads", type=int, default=4)
+    _add_knob_args(s)
+    s.set_defaults(fn=classify)
+
+    s = sub.add_parser("calibrate", help="threshold curves from self-inclusion + leave-one-MAG-out")
+    s.add_argument("--db", required=True, help="full DB (taxonomy and genomes.tsv)")
+    s.add_argument("--split", required=True, help="truth TSV: read_id, status, best_mag")
+    s.add_argument("--full", required=True, help="classify prefix of the full-DB run")
+    s.add_argument("--loo", action="append", help="TAG:PREFIX:MAGS (MAGS 'a,b' or @file)")
+    s.add_argument("--targets", default="0.05,0.10", help="pooled LOO wrong-leaf targets")
+    s.add_argument("--knobs-json")
+    s.add_argument("--out", required=True)
+    s.set_defaults(fn=cmd_calibrate)
+
+    a = ap.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

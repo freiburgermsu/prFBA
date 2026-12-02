@@ -1,0 +1,5 @@
+{
+ "_note": "CAN_2 nanopore calibration (2026-12-02, NUCLEOTIDE_LCA.md): Phred-aware species gate; pooled leave-one-MAG-out false leaf credit 4.6%, own-read leaf recall 52.3%; needs FASTQ qualities",
+ "species_gate": "deficit",
+ "t_deficit": 0.005
+}

@@ -1,0 +1,6 @@
+{
+ "_note": "CAN_2 nanopore calibration (2026-12-02, NUCLEOTIDE_LCA.md): pooled leave-one-MAG-out false leaf credit <= 5% including the near-conspecific Competibacter MAGs; own-read leaf recall 49.9%",
+ "t_species": 0.985,
+ "t_genus": 0.98,
+ "t_family": 0.80
+}

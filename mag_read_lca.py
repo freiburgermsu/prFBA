@@ -862,6 +862,20 @@ def _keep_index_on_gpu(idx_dir, frac=0.5):
     return need < frac * avail_bytes()
 
 
+def lean_keep_mask(read_ordinal, mate, score, columns, min_columns):
+    """Lean candidate store: keep rows aligning >= min_columns columns, plus each (read, mate)'s best row
+    (highest score, then most columns, then first). All rows of a read must be in the arrays given."""
+    import numpy as np  # noqa: PLC0415
+    keep = columns >= min_columns
+    if read_ordinal.size:
+        key = read_ordinal.astype(np.int64) * 2 + (mate.astype(np.int64) - 1)
+        o = np.lexsort((-columns.astype(np.int64), -score.astype(np.int64), key))
+        k = key[o]
+        first = np.r_[True, k[1:] != k[:-1]]
+        keep[o[first]] = True
+    return keep
+
+
 class MappingStore:
     """Every scored GPU candidate, appended to a zstd parquet file (one row group per batch), all
     numeric: read_ordinal (0-based position of the read/pair in the input FASTQ), mate (1/2), gid
@@ -870,8 +884,11 @@ class MappingStore:
     PREFIX.meta.json (genomes; contigs per part with their global id offsets): the complete mapping
     record, re-decidable without recomputation."""
 
-    def __init__(self, path):
-        self.path, self.w, self.rows, self.base = path, None, 0, 0
+    def __init__(self, path, min_columns=0):
+        # min_columns > 0 = lean store: keep a candidate only if it aligns >= min_columns columns or is its
+        # mate's best (highest score, then most columns); identity (= matches / columns) is not stored
+        self.path, self.w, self.rows, self.base, self.min_columns = path, None, 0, 0, int(min_columns or 0)
+        self.rows_scored = 0
 
     def _meta(self, index):
         offs, o = [], 0
@@ -882,7 +899,10 @@ class MappingStore:
         meta = dict(index_dir=os.path.abspath(index.dir), k=index.k, w=index.w, genomes=index.genomes.tolist(),
                     contig_part_offsets=offs, contigs=[c for p in index.parts for c in p["contig"].tolist()],
                     columns=["read_ordinal", "mate", "gid", "contig_id", "strand", "ref_end", "query_end", "score",
-                             "matches", "columns", "identity", "seeds"])
+                             "matches", "columns"] + ([] if self.min_columns else ["identity"]) + ["seeds"],
+                    stored=("every scored candidate" if not self.min_columns else
+                            f"candidates aligning >= {self.min_columns} columns, plus each mate's best candidate "
+                            "(highest score, then most columns); identity = matches / columns"))
         json.dump(meta, open(self.path.replace(".parquet", "") + ".meta.json", "w"))
 
     def write(self, b, res, index):
@@ -896,14 +916,19 @@ class MappingStore:
             r = res["read"].astype(np.int64)
             unit = r % n if b["paired"] else r
             cid = np.asarray(self.part_off, np.int64)[res["part"].astype(np.int64)] + res["contig"].astype(np.int64)
-            t = pa.table({
+            cols = {
                 "read_ordinal": unit + self.base,
                 "mate": ((r >= n).astype(np.int8) + 1) if b["paired"] else np.ones(r.size, np.int8),
                 "gid": res["gid"].astype(np.int32), "contig_id": cid.astype(np.int32),
                 "strand": res["strand"].astype(np.int8), "ref_end": (res["wstart"] + res["end_ref"]).astype(np.int64),
                 "query_end": res["end_query"].astype(np.int32), "score": res["score"].astype(np.int32),
                 "matches": res["matches"].astype(np.int32), "columns": res["columns"].astype(np.int32),
-                "identity": res["identity"].astype(np.float32), "seeds": res["seeds"].astype(np.int32)})
+                "identity": res["identity"].astype(np.float32), "seeds": res["seeds"].astype(np.int32)}
+            self.rows_scored += r.size
+            if self.min_columns:
+                keep = lean_keep_mask(cols["read_ordinal"], cols["mate"], cols["score"], cols["columns"], self.min_columns)
+                cols = {k: v[keep] for k, v in cols.items() if k != "identity"}
+            t = pa.table(cols)
             if self.w is None:
                 self.w = pq.ParquetWriter(self.path, t.schema, compression="zstd")
             self.w.write_table(t)
@@ -1265,7 +1290,7 @@ def classify(a):
         idx = cached_seed_index(idx_dir)
         stream = seedmap.map_stream(idx, a.reads, getattr(a, "reads2", None), GPU_SCHEME, batch=a.gpu_reads_batch,
                                     want_err=knobs.get("species_gate") == "deficit")
-        store = MappingStore(a.out + ".mappings.parquet")
+        store = MappingStore(a.out + ".mappings.parquet", getattr(a, "store_min_columns", 0))
         decisions, unres = [], None
         upre = getattr(a, "unresolved_prefix", None)
         if upre:
@@ -1297,8 +1322,12 @@ def classify(a):
                     h.close()
         if upre and "unresolved_written" not in summ:
             summ["unresolved_written"] = int(gpu_records.unresolved_count[0])
-        summ.update(mapping_rows=store.rows, wall_seconds=round(time.time() - t0, 1),
-                    mapping_note="every scored candidate is in PREFIX.mappings.parquet (no text PAF on this backend)")
+        summ.update(mapping_rows=store.rows, mapping_rows_scored=store.rows_scored, store_min_columns=store.min_columns,
+                    wall_seconds=round(time.time() - t0, 1),
+                    mapping_note=("every scored candidate is in PREFIX.mappings.parquet (no text PAF on this backend)"
+                                  if not store.min_columns else
+                                  f"PREFIX.mappings.parquet holds candidates aligning >= {store.min_columns} columns plus "
+                                  "each mate's best (lean store; no text PAF on this backend)"))
         json.dump(summ, open(a.out + ".summary.json", "w"), indent=1)
         return summ
     backend = choose_backend(a.backend)
@@ -1739,8 +1768,9 @@ def _unassembled_gpu(a):
         _gz = gzip
     o1 = _gz.open(a.out + ".unassembled_1.fq.gz", "wb", compresslevel=1)
     o2 = _gz.open(a.out + ".unassembled_2.fq.gz", "wb", compresslevel=1)
-    store = MappingStore(a.out + ".assembly.mappings.parquet")
+    store = MappingStore(a.out + ".assembly.mappings.parquet", getattr(a, "store_min_columns", 0))
     n = n_un = mates_aligned = 0
+    un_flags = []                                   # per raw pair: True = unassembled (goes on to the cascade)
     for b, res, _ in seedmap.map_stream(idx, a.reads, a.reads2, GPU_SCHEME, batch=a.gpu_reads_batch):
         store.write(b, res, idx)
         nb = b["n"]
@@ -1751,6 +1781,7 @@ def _unassembled_gpu(a):
             assembled[(res["read"][ok].astype(np.int64)) % nb] = True
             mates_aligned += int(np.unique(res["read"][ok]).size)
         un = np.flatnonzero(~assembled)
+        un_flags.append(~assembled)
         w1, w2 = seedmap.raw_records(b, un)
         o1.write(w1)
         o2.write(w2)
@@ -1759,6 +1790,9 @@ def _unassembled_gpu(a):
     for h in (o1, o2):
         h.close()
     store.close()
+    # which raw pairs went on: bit i (np.packbits, big bit order) = pair i of the input is unassembled; the
+    # cascade's original_ordinal j is the j-th set bit, so any later tier maps back to the raw reads
+    np.save(a.out + ".unassembled.mask.npy", np.packbits(np.concatenate(un_flags) if un_flags else np.zeros(0, bool)))
     idx.release()
     del idx
     shutil.rmtree(idx_dir, ignore_errors=True)
@@ -1766,6 +1800,8 @@ def _unassembled_gpu(a):
                 backend="gpu", min_qcov=a.min_qcov, min_id=a.min_id, pairs=n, unassembled_pairs=n_un,
                 unassembled_share=round(n_un / max(n, 1), 5), mapping_rows=store.rows,
                 mates_aligned=mates_aligned, mates_aligned_share=round(mates_aligned / max(2 * n, 1), 5),
+                unassembled_mask=os.path.basename(a.out) + ".unassembled.mask.npy",
+                mapping_rows_scored=store.rows_scored, store_min_columns=store.min_columns,
                 rule=("unassembled = no mate has a gpusw.seedmap candidate covering >= min_qcov of the mate at "
                       ">= min_id gap-compressed identity on a contig >= min_contig"),
                 seconds=round(time.time() - t0, 1))
@@ -2014,6 +2050,7 @@ def main(argv=None):
                    help="cpu: minimap2 -c; cuda: minimap2 chaining + banded gpusw.warp scoring; gpu: all mapping on "
                         "the GPU (gpusw.seedmap); auto: gpu for paired reads, cuda for single reads, when available")
     s.add_argument("--gpu-reads-batch", type=int, default=0, help="gpu: reads (pairs) per GPU batch (0 = size from free GPU memory)")
+    s.add_argument("--store-min-columns", type=int, default=0, help="gpu: lean mapping store: keep candidates aligning >= N columns plus each mate's best (0 = keep every scored candidate)")
     s.add_argument("--gpu-band-min", type=int, default=500, help="cuda: band half-width floor (bases)")
     s.add_argument("--gpu-band-frac", type=float, default=0.05, help="cuda: band half-width as a fraction of read length")
     s.add_argument("--gpu-pad", type=int, default=50, help="cuda: bases added to each side of the genome window")
@@ -2029,6 +2066,7 @@ def main(argv=None):
     s.add_argument("--min-contig", type=int, default=1000, help="only contigs >= this length count (0 = all)")
     s.add_argument("--backend", choices=["auto", "cpu", "gpu"], default="auto")
     s.add_argument("--gpu-reads-batch", type=int, default=0)
+    s.add_argument("--store-min-columns", type=int, default=0, help="gpu: lean mapping store: keep candidates aligning >= N columns plus each mate's best (0 = keep every scored candidate)")
     s.add_argument("--min-id", type=float, default=0.9, help="gpu: identity a mate's alignment needs to count")
     s.add_argument("--min-qcov", type=float, default=0.5,
                    help="a mate counts as assembled if its chain spans >= this fraction of it (0.5 reproduces "
@@ -2052,6 +2090,7 @@ def main(argv=None):
     s.add_argument("--preset", default="sr")
     s.add_argument("--backend", choices=["auto", "cpu", "cuda", "gpu"], default="auto")
     s.add_argument("--gpu-reads-batch", type=int, default=0)
+    s.add_argument("--store-min-columns", type=int, default=0, help="gpu: lean mapping store: keep candidates aligning >= N columns plus each mate's best (0 = keep every scored candidate)")
     s.add_argument("--gpu-band-min", type=int, default=500)
     s.add_argument("--gpu-band-frac", type=float, default=0.05)
     s.add_argument("--gpu-pad", type=int, default=50)

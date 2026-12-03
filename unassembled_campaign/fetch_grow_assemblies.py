@@ -22,7 +22,7 @@ for d in sorted(glob.glob(f"{G}/*")):
     t0 = time.time()
     for attempt in range(4):
         try:
-            r = requests.get(f"{meta['handle_url']}/node/{meta['node']}?download", headers=H, stream=True, timeout=300)
+            r = requests.get(f"{meta['handle_url'].replace('://services.kbase.us', '://kbase.us')}/node/{meta['node']}?download", headers=H, stream=True, timeout=300)
             r.raise_for_status()
             h = hashlib.md5()
             with open(dst + ".part", "wb") as fo:

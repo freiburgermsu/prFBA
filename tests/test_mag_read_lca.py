@@ -265,12 +265,6 @@ def _end_to_end(backend):
         shutil.rmtree(tmp)
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name)
-
 
 def test_paired_streaming_and_cascade():
     """Paired reads (pair = unit), streaming classify, build --include, and a two-tier cascade, on the
@@ -335,5 +329,44 @@ def _paired_cascade(backend, calls="text"):
         assert man["tiers"][0]["reads_in"] == 4 and man["tiers"][0]["passed_on"] == 3
         for t in ("own", "dataset"):
             assert os.path.exists(f"{out}.{t}.paf.gz") or os.path.exists(f"{out}.{t}.mappings.parquet")
+        if backend == "gpu" and calls == "parquet":
+            # lean store: same calls; stored rows = the full store pruned by lean_keep_mask; no identity column
+            import numpy as np
+            import pyarrow.parquet as pq
+            lean = os.path.join(tmp, "lean", "s")
+            M.main(["cascade", "--tier", f"own={os.path.join(tmp, 'db_t1')}", "--tier", f"dataset={db_all}",
+                    "--reads", os.path.join(tmp, "r1.fq"), "--reads2", os.path.join(tmp, "r2.fq"), "--out", lean,
+                    "--min-block", "50", "--cov-min", "0.8", "--backend", "gpu", "--calls", "parquet",
+                    "--store-min-columns", "50"])
+            assert pq.read_table(lean + ".final.parquet").to_pandas().equals(pq.read_table(out + ".final.parquet").to_pandas())
+            for t in ("own", "dataset"):
+                full = pq.read_table(f"{out}.{t}.mappings.parquet").to_pydict()
+                got = pq.read_table(f"{lean}.{t}.mappings.parquet")
+                assert "identity" not in got.column_names
+                f = {k: np.asarray(v) for k, v in full.items()}
+                keep = M.lean_keep_mask(f["read_ordinal"], f["mate"], f["score"], f["columns"], 50)
+                exp = sorted(zip(*(f[k][keep].tolist() for k in got.column_names)))
+                assert sorted(zip(*(got[k].to_pylist() for k in got.column_names))) == exp
+                meta = json.load(open(f"{lean}.{t}.mappings.meta.json"))
+                assert "identity" not in meta["columns"] and "50" in meta["stored"]
     finally:
         shutil.rmtree(tmp)
+
+
+def test_lean_keep_mask():
+    import numpy as np
+    ro = np.array([0, 0, 0, 1, 1, 2, 2, 2])
+    mate = np.array([1, 1, 2, 1, 1, 1, 2, 2], np.int8)
+    score = np.array([40, 60, 30, 80, 80, 300, 20, 25])
+    cols = np.array([20, 30, 19, 40, 45, 150, 19, 21])
+    keep = M.lean_keep_mask(ro, mate, score, cols, 50)
+    # read 0 mate 1: best = score 60; mate 2: its only row; read 1: tie on score -> most columns (45);
+    # read 2 mate 1: 150 columns; mate 2: best = score 25
+    assert keep.tolist() == [False, True, True, False, True, True, False, True]
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            fn()
+            print("ok", name)

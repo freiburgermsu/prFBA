@@ -845,6 +845,9 @@ def cached_seed_index(idx_dir):
     """One SeedIndex per index directory per process (a worker reuses it across samples)."""
     from gpusw import seedmap  # noqa: PLC0415
     key = os.path.abspath(idx_dir)
+    for k_, v_ in _SEED_CACHE.items():          # at most one index resident on the GPU per process
+        if k_ != key:
+            v_.release()
     if key not in _SEED_CACHE:
         if len(_SEED_CACHE) >= 2:                  # keep host RAM bounded: the dataset index + one more
             _SEED_CACHE.pop(next(k for k in _SEED_CACHE if k != key))

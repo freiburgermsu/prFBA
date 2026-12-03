@@ -42,16 +42,18 @@ Decisions, made explicitly:
   all thresholds against self-inclusion and leave-one-MAG-out truth; recalibrate per platform.
 * **Leaf credit and clade mass are reported apart, never summed**, as read counts (no genome
   length normalization), like kaiju2table.
-* **Hardware: CPU minimap2, cached index; no GPU path (measured).** Per 100k nanopore reads on 6
-  threads: index build 24 s, chaining 25 s, base-level alignment 35 s. `gpusw` (the repo's GPU
-  Smith-Waterman, the CUDA tier of `align_hits.py`) was tested as a drop-in for the base-level
-  step (`kaiju_read_recruitment/scripts/bench_gpu_rescore.py`): its scores pick the same best
-  genome as minimap2 for 99.8% of reads, but it took 60.6 s for the 73% of reads <= 6 kb (17.6
-  GCUPS, RTX 5070 Ti) and cannot take longer reads: it runs one pair per CUDA thread with a
-  query-length DP row in 48 KiB of local memory, and its DP is unbanded where minimap2's is
-  banded. Beating the CPU here needs a banded GPU kernel or a GPU minimap2. `build` writes the
-  minimap2 index instead, and `classify` reuses it: 61 s instead of 102 s, identical calls.
-  Short Illumina reads (`--preset sr`) are where `gpusw` runs at full speed; untested.
+* **Hardware: GPU backend (`--backend auto`, the default, picks it when present).** minimap2 does
+  seeding and chaining on the CPU (no `-c`); each candidate (read, genome window) pair is then
+  scored on the GPU by `gpusw.warp` (gpuSW branch `warp-cooperative-kernel`): one pair per
+  32-thread warp, the read split across lanes in registers, an anti-diagonal wavefront passed by
+  register shuffles, long reads in 256-column strips, a diagonal band from the chain
+  (half-width max(500, 5% of the read)), and the matches / gap-compressed columns carried along
+  the optimal path, so identity = minimap2's 1 - de. CAN_2 (100,087 nanopore reads, RTX 5070
+  Ti, 6 CPU threads): 42.5 s end to end against 61 s for `--backend cpu` (minimap2 -c, cached
+  index); GPU scoring 5.6 s for 170,733 pairs (up to 115 kb), chaining 21.5 s. 98.6% of reads
+  get the identical call; leave-one-MAG-out false credit 18.6% vs 18.5% at 0.95, 4.4% vs 4.3% at
+  0.985. The earlier one-pair-per-thread `gpusw` kernel was slower than the CPU (17.6 GCUPS,
+  6 kb cap). `build` also writes the minimap2 index; both backends reuse it.
 
 Subcommands
 -----------
@@ -554,13 +556,174 @@ def apply_tiers(pre, tax, knobs, exp_identity=None):
 
 
 # =========================================================================== classify
-def run_minimap2(a, target):
+def run_minimap2(a, target, base_level=True):
     mm = a.minimap2 or MINIMAP2_DEFAULT
-    cmd = [mm, "-c", "-x", a.preset, "--secondary=yes", "-t", str(a.threads)] + \
+    cmd = [mm] + (["-c"] if base_level else []) + ["-x", a.preset, "--secondary=yes", "-t", str(a.threads)] + \
         a.mm_args.split() + [target, a.reads]
     log("running: " + " ".join(cmd))
     errf = open(a.out + ".minimap2.log", "w")
     return subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=errf, text=True, bufsize=1 << 20), cmd
+
+
+# ---------------------------------------------------------------- GPU backend (gpusw.warp)
+GPU_SCHEME = dict(match=2, mismatch=-4, gap_open=-6, gap_extend=-2)   # minimap2 map-ont-like, one-piece gaps
+
+
+def gpu_available():
+    try:
+        from gpusw import warp  # noqa: PLC0415
+        return warp.warp_available()
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def choose_backend(requested):
+    """'cpu' -> minimap2 -c; 'cuda' -> minimap2 chaining + gpusw.warp scoring; 'auto' -> cuda when
+    gpusw.warp and a CUDA device are present, else cpu."""
+    if requested == "cpu":
+        return "cpu"
+    ok = gpu_available()
+    if requested == "cuda" and not ok:
+        raise SystemExit("--backend cuda: gpusw.warp (gpuSW branch warp-cooperative-kernel) or a CUDA GPU is missing")
+    return "cuda" if ok else "cpu"
+
+
+def genome_codes(db):
+    """DB contigs as one uint8 code array (A0 C1 G2 T3, other 4) + {contig: (offset, length)},
+    cached beside db.fna as db.codes.npy / db.contigs.tsv and memory-mapped."""
+    import numpy as np  # noqa: PLC0415
+    fna, npy, tsv = (os.path.join(db, x) for x in ("db.fna", "db.codes.npy", "db.contigs.tsv"))
+    if not (os.path.exists(npy) and os.path.exists(tsv) and os.path.getmtime(npy) >= os.path.getmtime(fna)):
+        from gpusw.warp import encode_dna  # noqa: PLC0415
+        log("caching genome codes for the GPU backend")
+        chunks, rows, off = [], [], 0
+        name, buf = None, []
+        with open(fna) as fh:
+            for line in list(fh) + [">"]:
+                if line.startswith(">"):
+                    if name is not None:
+                        c = encode_dna("".join(buf))
+                        chunks.append(c)
+                        rows.append(f"{name}\t{off}\t{len(c)}\n")
+                        off += len(c)
+                    name, buf = line[1:].strip(), []
+                else:
+                    buf.append(line.strip())
+        np.save(npy + ".tmp.npy", np.concatenate(chunks))
+        os.replace(npy + ".tmp.npy", npy)
+        with open(tsv, "w") as fo:
+            fo.writelines(rows)
+    codes = np.load(npy, mmap_mode="r")
+    contigs = {}
+    with open(tsv) as fh:
+        for line in fh:
+            n, o, l_ = line.rstrip("\n").split("\t")
+            contigs[n] = (int(o), int(l_))
+    return codes, contigs
+
+
+def read_seqs(path):
+    """Yield (read_id, sequence) from FASTQ or FASTA (plain or .gz)."""
+    with _open(path) as fh:
+        line = fh.readline()
+        if line.startswith(">"):
+            rid, buf = line[1:].split()[0], []
+            for line in fh:
+                if line.startswith(">"):
+                    yield rid, "".join(buf)
+                    rid, buf = line[1:].split()[0], []
+                else:
+                    buf.append(line.strip())
+            yield rid, "".join(buf)
+            return
+        while line:
+            seq = fh.readline().rstrip("\n")
+            fh.readline()
+            fh.readline()
+            yield line[1:].split()[0], seq
+            line = fh.readline()
+
+
+def gpu_hits(a, gt, knobs, target, slim):
+    """minimap2 chaining (no base-level alignment) -> per (read, genome) best chain -> oriented read
+    and genome window (chain span + the read's overhangs + pad) -> banded warp-kernel score and
+    gap-compressed identity on the GPU. Returns (hits, any_aln, skipped, stats) like collect_hits;
+    writes the slim PAF with the GPU's AS / de so calibrate and --paf reruns work unchanged."""
+    import numpy as np  # noqa: PLC0415
+    from gpusw import warp  # noqa: PLC0415
+    k = knobs
+    t0 = time.time()
+    codes, contigs = genome_codes(a.db)
+    t_codes = time.time() - t0
+    proc, cmd = run_minimap2(a, target, base_level=False)
+    cand, any_aln, skipped = defaultdict(dict), set(), Counter()
+    for line in proc.stdout:
+        f = line.rstrip("\n").split("\t")
+        if len(f) < 12:
+            continue
+        g = gt.resolve(f[5])
+        if g is None:
+            skipped["target_outside_db"] += 1
+            continue
+        any_aln.add(f[0])
+        s1 = _tag(f, "s1:i:")
+        s1 = int(s1) if s1 is not None else int(f[9])
+        prev = cand[f[0]].get(g)
+        if prev is None or s1 > prev[0]:
+            cand[f[0]][g] = (s1, int(f[1]), int(f[2]), int(f[3]), f[4], f[5], int(f[7]), int(f[8]))
+    if proc.wait() != 0:
+        raise SystemExit(f"minimap2 failed, see {a.out}.minimap2.log")
+    t_chain = time.time() - t0 - t_codes
+    hits = defaultdict(dict)
+    batch = []
+    st = Counter()
+
+    def run_batch():
+        Q = [b[2] for b in batch]
+        bands = np.maximum(a.gpu_band_min, (a.gpu_band_frac * np.fromiter((len(q) for q in Q), float, len(Q))).astype(np.int64))
+        tg = time.time()
+        o = warp.score_pairs(Q, [b[3] for b in batch], GPU_SCHEME, diag=[b[4] for b in batch], band=bands)
+        st["gpu_seconds"] += time.time() - tg
+        st["pairs"] += len(batch)
+        st["cells_computed"] += int(o["cells"])
+        for (rid, g, _, _, _, c), sc, m, col, idn in zip(batch, o["score"], o["matches"], o["columns"], o["identity"]):
+            sc, m, col, idn = int(sc), int(m), int(col), float(idn)
+            _, qlen, qs, qe, strand, tname, ts, te = c
+            slim.write(f"{rid}\t{qlen}\t{qs}\t{qe}\t{strand}\t{tname}\t{contigs[tname][1]}\t{ts}\t{te}\t"
+                       f"{m}\t{col}\t255\ttp:A:P\tde:f:{(1.0 - idn) if col else 1.0:.6f}\tAS:i:{sc}\n")
+            if col <= 0 or col < k["min_block"] or idn < k["id_floor"] or (qlen and (qe - qs) / qlen < k["cov_min"]):
+                continue
+            prev = hits[rid].get(g)
+            if prev is None or (sc, m) > prev[:2]:
+                hits[rid][g] = (sc, m, idn, col, qe - qs)
+        batch.clear()
+
+    for rid, seq in read_seqs(a.reads):
+        cs = cand.get(rid)
+        if not cs:
+            continue
+        fwd = warp.encode_dna(seq)
+        rev = None
+        for g, c in cs.items():
+            _, qlen, qs, qe, strand, tname, ts, te = c
+            coff, clen = contigs[tname]
+            if strand == "+":
+                start, q = ts - qs, fwd
+                lo, hi = start - a.gpu_pad, te + (qlen - qe) + a.gpu_pad
+            else:
+                rev = warp.revcomp_codes(fwd) if rev is None else rev
+                start, q = ts - (qlen - qe), rev
+                lo, hi = start - a.gpu_pad, te + qs + a.gpu_pad
+            lo, hi = max(lo, 0), min(hi, clen)
+            batch.append((rid, g, q, np.asarray(codes[coff + lo:coff + hi]), start - lo, c))
+        if len(batch) >= a.gpu_batch:
+            run_batch()
+    if batch:
+        run_batch()
+    stats = dict(backend="cuda", minimap2=cmd, codes_seconds=round(t_codes, 1), chain_seconds=round(t_chain, 1),
+                 gpu_seconds=round(st["gpu_seconds"], 1), pairs=st["pairs"], cells_computed=st["cells_computed"],
+                 gpu_scheme=GPU_SCHEME, band_min=a.gpu_band_min, band_frac=a.gpu_band_frac, pad=a.gpu_pad)
+    return hits, any_aln, skipped, stats
 
 
 def classify(a):
@@ -573,23 +736,31 @@ def classify(a):
             knobs[kk] = v
     os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
     t0 = time.time()
-    mm_cmd = None
+    mm_cmd, extra = None, {}
     if a.paf:
         with _open(a.paf) as fh:
             hits, any_aln, skipped = collect_hits(fh, gt, knobs)
+        extra["backend"] = "paf"
     else:
         target = a.index or (os.path.join(db, f"db.{a.preset}.mmi")
                              if os.path.exists(os.path.join(db, f"db.{a.preset}.mmi"))
                              else os.path.join(db, "db.fna"))
-        proc, mm_cmd = run_minimap2(a, target)
-        with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
-            hits, any_aln, skipped = collect_hits(proc.stdout, gt, knobs, slim_out=slim)
-        if proc.wait() != 0:
-            raise SystemExit(f"minimap2 failed, see {a.out}.minimap2.log")
+        backend = choose_backend(a.backend)
+        if backend == "cuda":
+            with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
+                hits, any_aln, skipped, extra = gpu_hits(a, gt, knobs, target, slim)
+            mm_cmd = extra.pop("minimap2")
+        else:
+            proc, mm_cmd = run_minimap2(a, target)
+            with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
+                hits, any_aln, skipped = collect_hits(proc.stdout, gt, knobs, slim_out=slim)
+            if proc.wait() != 0:
+                raise SystemExit(f"minimap2 failed, see {a.out}.minimap2.log")
+            extra["backend"] = "cpu"
     map_s = round(time.time() - t0, 1)
     write_outputs(a.out, a.reads, hits, any_aln, gt, tax, knobs,
                   extra=dict(minimap2=mm_cmd, paf=a.paf, index=a.index, db=os.path.abspath(db),
-                             map_seconds=map_s, targets_skipped=dict(skipped)))
+                             map_seconds=map_s, targets_skipped=dict(skipped), **extra))
 
 
 def write_outputs(out, reads, hits, any_aln, gt, tax, knobs, extra=None):
@@ -926,6 +1097,13 @@ def main(argv=None):
     s.add_argument("--paf", help="reuse this PAF instead of running minimap2")
     s.add_argument("--index", help="minimap2 target to use instead of DB/db.fna")
     s.add_argument("--preset", default="map-ont", help="minimap2 -x preset (sr for Illumina)")
+    s.add_argument("--backend", choices=["auto", "cpu", "cuda"], default="auto",
+                   help="cpu: minimap2 -c; cuda: minimap2 chaining + banded gpusw.warp scoring on the GPU; "
+                        "auto: cuda when gpusw.warp and a CUDA GPU are present")
+    s.add_argument("--gpu-band-min", type=int, default=500, help="cuda: band half-width floor (bases)")
+    s.add_argument("--gpu-band-frac", type=float, default=0.05, help="cuda: band half-width as a fraction of read length")
+    s.add_argument("--gpu-pad", type=int, default=50, help="cuda: bases added to each side of the genome window")
+    s.add_argument("--gpu-batch", type=int, default=200000, help="cuda: read/window pairs per GPU call")
     s.add_argument("--mm-args", default="-N 50 -p 0.5",
                    help="extra minimap2 args; -N must be large enough to keep every tie")
     s.add_argument("--threads", type=int, default=4)

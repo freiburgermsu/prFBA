@@ -230,7 +230,7 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
   them, so Kaiju returns the nearest homolog in another MAG, often an unrelated one: a mobile or horizontally
   transferred gene is the likely case.
 
-## 9. Hardware: GPU measured, not adopted; cached index adopted (2026-12-02)
+## 9. Hardware: the per-thread GPU kernel lost; a warp-cooperative kernel won (2026-12-02)
 
 **Where the time goes.** FM, 6 threads, CAN_2's 100,087 reads against the 1.04 Gb MAG DB
 (`work/nt_lca/bench/`):
@@ -258,12 +258,56 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
   - it fills the full DP matrix, while minimap2's ksw2 fills only a band around the chain;
   - so long queries leave the GPU under-occupied: 17.6 GCUPS here, against the package's 77 GCUPS on 16S
     amplicons.
-- **Verdict:** no GPU path. A GPU win on long reads needs a banded, tiled kernel or a GPU minimap2 (NVIDIA Parabricks
-  ships one, as a container). Both are outside this repo.
-- **The speedup adopted is the cached index.** `build` now writes `db.<preset>.mmi` by default (`--no-index` skips
-  it), and `classify` reuses it: −40% wall time.
-- Short Illumina reads (`--preset sr`, 150–250 bp) are the one regime where `gpusw`'s shape fits (short queries,
-  high occupancy). Untested.
+- **Verdict on that kernel:** not usable for reads. The fix is in the kernel's shape, not the GPU (below).
+- **Cached index:** `build` now writes `db.<preset>.mmi` by default (`--no-index` skips it), and `classify`
+  reuses it: −40% wall time on either backend.
+
+**Warp-cooperative kernel (`gpusw.warp`, gpuSW branch `warp-cooperative-kernel`, 7:05–7:20 PM CST).**
+- **Design:**
+  - one (read, window) pair per 32-thread warp instead of per thread;
+  - each lane holds K = 8 read columns of the DP row in registers;
+  - window rows stream through as an anti-diagonal wavefront, and the left-neighbour cell arrives by
+    `__shfl_up_sync`;
+  - reads longer than 256 bases run as strips handing off through a per-warp buffer;
+  - persistent warps take pairs longest-first from an atomic counter;
+  - along the optimal path it carries matches and gap-compressed columns, so identity is minimap2's 1 − `de`;
+  - an optional diagonal band comes from the minimap2 chain.
+- **Correctness:** scores bit-exact with `gpusw.cpu_reference_score`; score, matches, columns and end cell
+  bit-exact with a new pure-Python oracle (tests at K = 1/4/8, multi-strip and N bases). A band wider than the pair
+  reproduces the full matrix bit for bit.
+- **Speed on all 165,650 CAN_2 pairs** (reads up to 115 kb, no length cap):
+
+  | kernel | time | DP cells computed | throughput |
+  |---|---|---|---|
+  | `gpusw`, one pair per thread (≤ 6 kb reads only) | 60.6 s | 1.07 × 10¹² | 17.6 GCUPS |
+  | `gpusw.warp`, full matrix | 38.0 s | 3.83 × 10¹² | 100.8 GCUPS |
+  | `gpusw.warp`, band max(500, 5% of read) | **8.3 s** | 0.79 × 10¹² | 95 GCUPS |
+  | minimap2 base-level alignment, CPU, 6 threads | 34.8 s | (banded) | — |
+
+  Same best genome as minimap2 for 99.5% of reads; identity within 0.005 of minimap2's for 95.6% of pairs.
+
+**GPU backend in `mag_read_lca.py classify` (`--backend auto`, the default, uses it when present).**
+- **How:** minimap2 chains on the CPU (no `-c`); the best chain per (read, genome) defines an oriented read and a
+  genome window (chain span, the read's overhangs, ±50 bp); `gpusw.warp` scores them banded. The slim PAF carries
+  the GPU's AS and `de`, so `calibrate` and `--paf` reruns work unchanged. Genome sequences are cached once as
+  `db.codes.npy`.
+- **CAN_2 (100,087 reads):**
+
+  | backend | wall time | breakdown |
+  |---|---|---|
+  | `--backend cuda` | **42.5 s** | 7.6 s one-time sequence cache, 21.5 s chaining, 5.6 s GPU scoring (170,733 pairs) |
+  | `--backend cpu`, cached index | 61 s | |
+  | index rebuilt every run | 102 s | |
+
+  Chaining is now the bottleneck.
+- **Agreement with the CPU backend:**
+  - 98.6% of reads get the identical call; the rest sit at the 0.95 and 0.80 thresholds;
+  - leave-one-MAG-out false leaf credit: 18.6% vs 18.5% at 0.95, and 4.4% vs 4.3% at 0.985;
+  - the same thresholds are chosen;
+  - own-read leaf precision against the CPU truth labels is 0.9955, a genuine cross-check this time, since the
+    aligners differ.
+- **Install:** the venv runs the gpuSW branch as an editable install (`uv pip install -e ~/Documents/gpuSW-warp`,
+  gpusw 0.2.0 + `warp`). No other prFBA code imports `gpusw`.
 
 ## Files
 
@@ -276,7 +320,7 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
 | `scripts/nt_lca_compare.py` | read-by-read comparison of two runs |
 | `scripts/run_nt_lca_5samples.sh` | CAN_1, CAN_3, CAN_4, CAN_5: lanes `mag`, `ext` (nucleotide) and `kaiju` (MAG-protein Kaiju) |
 | `scripts/nt_vs_kaiju.py` | nucleotide LCA vs Kaiju per read: agreement matrix, per-MAG leaf shares, by read status; `--kaiju-taxonomy` for a Kaiju DB on another taxonomy |
-| `scripts/bench_gpu_rescore.py` | the `gpusw` GPU rescoring benchmark of §9 |
+| `scripts/bench_gpu_rescore.py` | the GPU rescoring benchmark of §9 (`--kernel thread|warp`, `--band-min`) |
 | `work/nt_lca/cmp/`, `work/nt_lca/bench/` | §8 comparison JSONs; §9 timing logs and GPU benchmark JSONs |
 | `nt_lca_knobs_ont_strict.json`, `nt_lca_knobs_ont_strict_q.json` | calibrated strict profiles |
 | `work/nt_lca/db_{mag,ext}*/` | DBs (`db.fna` kept for the two full DBs; leave-out DBs keep only taxonomy and genomes.tsv) |

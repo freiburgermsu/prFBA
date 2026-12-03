@@ -164,10 +164,12 @@ split into own-contig and reference-only), `.nodes.tsv`, `.rank_{genus,family}.t
 per platform: the defaults and the leave-one-MAG-out calibration on CAN_2 nanopore reads are in
 `kaiju_read_recruitment/NUCLEOTIDE_LCA.md`. Tests: `tests/test_mag_read_lca.py`.
 
-`build` also writes the minimap2 index (`--no-index` skips it), and `classify` reuses it: 61 s
-instead of 102 s per 100k nanopore reads, same calls. There is no GPU path, by measurement: the
-`gpusw` kernel picks the same best genome as minimap2 for 99.8% of reads but is slower than
-minimap2's banded CPU alignment and cannot take reads over ~6 kb (`NUCLEOTIDE_LCA.md` §9).
+`build` also writes the minimap2 index (`--no-index` skips it), and `classify` reuses it.
+`--backend auto` (default) runs the alignment scoring on the GPU when `gpusw.warp` (gpuSW branch
+`warp-cooperative-kernel`) and a CUDA device are present: minimap2 chains on the CPU, a
+warp-cooperative banded kernel scores each read/genome window and returns minimap2-style
+identity. Per 100k nanopore reads: 42.5 s (GPU) vs 61 s (`--backend cpu`, cached index) vs
+102 s (index rebuilt), with 98.6% identical calls (`NUCLEOTIDE_LCA.md` §9).
 
 ## Source annotation of the synthetic genomes: BV-BRC (PATRIC) only (since 2026-11-13)
 

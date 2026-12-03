@@ -33,6 +33,8 @@ def main():
     ap.add_argument("--kernel", choices=["thread", "warp"], default="thread",
                     help="gpusw one-pair-per-thread kernel, or gpusw.warp (one pair per warp)")
     ap.add_argument("--K", type=int, default=8, help="warp kernel: query columns per lane")
+    ap.add_argument("--band-min", type=int, default=0, help="warp kernel: band half-width floor (0 = full DP)")
+    ap.add_argument("--band-frac", type=float, default=0.05, help="warp kernel: band half-width as a fraction of read length")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -81,7 +83,7 @@ def main():
                 rseq[rid] = s
     load_s = time.time() - t0
     # pairs
-    Q, R, meta = [], [], []
+    Q, R, meta, DG = [], [], [], []
     for r, c in cand.items():
         s = rseq[r]
         for g, (AS, qlen, qs, qe, strand, tname, ts, te) in c.items():
@@ -92,6 +94,8 @@ def main():
                 lo, hi, q = ts - (qlen - qe) - a.pad, te + qs + a.pad, s.translate(COMP)[::-1]
             Q.append(q)
             R.append(T[max(lo, 0):min(hi, len(T))])
+            # expected row of read column j: j + (alignment-implied read start in the window)
+            DG.append((ts - qs if strand == "+" else ts - (qlen - qe)) - max(lo, 0))
             meta.append((r, g, AS))
     cells = sum(len(q) * len(t) for q, t in zip(Q, R))
     sch = gpusw.Scheme(mode="local", match=2, mismatch=-4, gap_open=-6, gap_extend=-2)
@@ -100,7 +104,10 @@ def main():
         from gpusw import warp
         warp.score_pairs(Q[:50], R[:50], sch, K=a.K)                          # JIT warm-up
         t0 = time.time()
-        o = warp.score_pairs(Q, R, sch, K=a.K)
+        bands = None
+        if a.band_min:
+            bands = np.maximum(a.band_min, (a.band_frac * np.array([len(x) for x in Q])).astype(int))
+        o = warp.score_pairs(Q, R, sch, K=a.K, diag=DG if bands is not None else None, band=bands)
         sc, ident = o["score"], o["identity"]
     else:
         gpusw.align_pairs(Q[:50], R[:50], scheme=sch, return_ids=False)      # JIT warm-up
@@ -143,6 +150,8 @@ def main():
                best_genome_agrees=round(same_best / len(per), 4),
                tie_set_identical=round(same_ties / len(per), 4),
                kernel=a.kernel, K=a.K if a.kernel == "warp" else None,
+               band=None if not (a.kernel == "warp" and a.band_min) else dict(min=a.band_min, frac=a.band_frac),
+               cells_computed=int(o["cells"]) if a.kernel == "warp" else cells,
                identity_minus_minimap2=None if not id_err else dict(
                    median=round(float(np.median(id_err)), 4),
                    abs_within_0_005=round(float(np.mean(np.abs(id_err) <= 0.005)), 4),

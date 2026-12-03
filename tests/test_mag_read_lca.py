@@ -190,6 +190,17 @@ def test_deficit_gate():
 
 
 def test_end_to_end_minimap2():
+    _end_to_end("cpu")
+
+
+def test_end_to_end_gpu():
+    if not M.gpu_available():
+        print("skip: no gpusw.warp / CUDA GPU")
+        return
+    _end_to_end("cuda")
+
+
+def _end_to_end(backend):
     mm = M.MINIMAP2_DEFAULT
     if not os.path.exists(mm) and not shutil.which("minimap2"):
         print("skip: no minimap2")
@@ -220,7 +231,7 @@ def test_end_to_end_minimap2():
                 fh.write(f"@{r}\n{s}\n+\n{'I' * len(s)}\n")
         out = os.path.join(tmp, "out", "s")
         M.main(["--minimap2", mm, "classify", "--db", db, "--reads", rf, "--out", out,
-                "--threads", "2", "--preset", "map-ont"])
+                "--threads", "2", "--preset", "map-ont", "--backend", backend])
         calls = {}
         for line in open(out + ".reads.tsv"):
             if line.startswith("#"):

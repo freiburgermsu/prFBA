@@ -854,9 +854,9 @@ def cached_seed_index(idx_dir):
 
 def _keep_index_on_gpu(idx_dir, frac=0.5):
     """Keep every part resident when the index takes < frac of the card's free memory."""
-    import cupy as cp  # noqa: PLC0415
+    from gpusw.seedmap import avail_bytes  # noqa: PLC0415
     need = sum(os.path.getsize(os.path.join(idx_dir, f)) for f in os.listdir(idx_dir) if f.endswith(".npz"))
-    return need < frac * cp.cuda.Device().mem_info[0]
+    return need < frac * avail_bytes()
 
 
 class MappingStore:

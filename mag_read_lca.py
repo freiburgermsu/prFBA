@@ -332,6 +332,12 @@ def cmd_build(a):
         lineages.setdefault(g, {r: "" for r in RANKS})
     lineages = {g: lineages[g] for g in files}
     exclude = _id_list(a.exclude)
+    if getattr(a, "include", None):
+        inc = _id_list(a.include)
+        missing_inc = inc - set(files)
+        if missing_inc:
+            raise SystemExit(f"--include ids not in the genome set: {sorted(missing_inc)[:10]}")
+        exclude |= set(files) - inc
     unknown = exclude - set(files)
     if unknown:
         raise SystemExit(f"--exclude ids not in the genome set: {sorted(unknown)}")
@@ -425,6 +431,28 @@ def expected_identity(qual):
     return float(1.0 - _PHRED_ERR[q].mean()) if len(q) else None
 
 
+_MATE = re.compile(r"/[12]$")
+
+
+def norm_id(name):
+    """Read/pair id as minimap2 reports it: first word, a trailing /1 or /2 dropped."""
+    return _MATE.sub("", name)
+
+
+def read_pairs(path1, path2=None):
+    """Yield (id, length, expected_identity) per read, or per PAIR when path2 is given: the pair is
+    the unit (id without /1 /2; length and Phred identity from mate 1)."""
+    if path2 is None:
+        for rid, n, e in read_fastx(path1):
+            yield norm_id(rid), n, e
+        return
+    for (r1, n1, e1), (r2, _, _) in zip(read_fastx(path1), read_fastx(path2)):
+        a, b = norm_id(r1), norm_id(r2)
+        if a != b:
+            raise SystemExit(f"mate files out of step: {r1} vs {r2}")
+        yield a, n1, e1
+
+
 def read_fastx(path):
     """Yield (read_id, length, expected_identity or None) from FASTQ or FASTA (plain or .gz)."""
     with _open(path) as fh:
@@ -490,6 +518,60 @@ def collect_hits(lines, gt, knobs, slim_out=None):
         if prev is None or (AS, nm) > prev[:2]:
             hits[rid][g] = (AS, nm, ident, blen, qspan)
     return hits, any_aln, skipped
+
+
+def paf_groups(lines, gt, knobs, slim_out=None, skipped=None):
+    """Consecutive PAF lines of one read (minimap2 keeps input order) -> (id, hits, any_aln), with
+    the same per-genome best alignment and reliability gate as collect_hits, in O(1) memory."""
+    k = {**DEFAULT_READ_KNOBS, **(knobs or {})}
+    cur, hits, anyal = None, {}, False
+    for line in lines:
+        f = line.rstrip("\n").split("\t")
+        if len(f) < 12:
+            continue
+        if slim_out is not None:
+            keep = [t for t in f[12:] if t[:5] in ("tp:A:", "de:f:", "AS:i:", "NM:i:")]
+            slim_out.write("\t".join(f[:12] + keep) + "\n")
+        q = norm_id(f[0])
+        if q != cur:
+            if cur is not None:
+                yield cur, hits, anyal
+            cur, hits, anyal = q, {}, False
+        g = gt.resolve(f[5])
+        if g is None:
+            if skipped is not None:
+                skipped["target_outside_db"] += 1
+            continue
+        _, rlen, _, AS, nm, ident, blen, qspan = parse_paf_line(f)
+        if blen <= 0:
+            continue
+        anyal = True
+        if blen < k["min_block"] or ident < k["id_floor"] or (rlen and qspan / rlen < k["cov_min"]):
+            continue
+        prev = hits.get(g)
+        if prev is None or (AS, nm) > prev[:2]:
+            hits[g] = (AS, nm, ident, blen, qspan)
+    if cur is not None:
+        yield cur, hits, anyal
+
+
+def stream_records(groups, reads):
+    """Merge PAF groups (in read order) with the read stream -> (id, len, exp_identity, hits, any_aln).
+    Fails if the PAF holds a read the read stream never reaches (order mismatch)."""
+    g = next(groups, None)
+    for rid, rlen, expid in reads:
+        if g is not None and g[0] == rid:
+            yield rid, rlen, expid, g[1], g[2]
+            g = next(groups, None)
+        else:
+            yield rid, rlen, expid, {}, False
+    if g is not None:
+        raise SystemExit(f"PAF read {g[0]} is not in the read file at that position: PAF and reads out of order")
+
+
+def dict_records(reads, hits, any_aln):
+    for rid, rlen, expid in reads:
+        yield rid, rlen, expid, hits.get(rid, {}), rid in any_aln
 
 
 # =========================================================================== decision
@@ -559,7 +641,7 @@ def apply_tiers(pre, tax, knobs, exp_identity=None):
 def run_minimap2(a, target, base_level=True):
     mm = a.minimap2 or MINIMAP2_DEFAULT
     cmd = [mm] + (["-c"] if base_level else []) + ["-x", a.preset, "--secondary=yes", "-t", str(a.threads)] + \
-        a.mm_args.split() + [target, a.reads]
+        a.mm_args.split() + [target, a.reads] + ([a.reads2] if getattr(a, "reads2", None) else [])
     log("running: " + " ".join(cmd))
     errf = open(a.out + ".minimap2.log", "w")
     return subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=errf, text=True, bufsize=1 << 20), cmd
@@ -737,47 +819,61 @@ def classify(a):
     os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
     t0 = time.time()
     mm_cmd, extra = None, {}
+    reads = lambda: read_pairs(a.reads, getattr(a, "reads2", None))  # noqa: E731
+    skipped = Counter()
     if a.paf:
         with _open(a.paf) as fh:
-            hits, any_aln, skipped = collect_hits(fh, gt, knobs)
-        extra["backend"] = "paf"
-    else:
-        target = a.index or (os.path.join(db, f"db.{a.preset}.mmi")
-                             if os.path.exists(os.path.join(db, f"db.{a.preset}.mmi"))
-                             else os.path.join(db, "db.fna"))
-        backend = choose_backend(a.backend)
-        if backend == "cuda":
-            with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
-                hits, any_aln, skipped, extra = gpu_hits(a, gt, knobs, target, slim)
-            mm_cmd = extra.pop("minimap2")
-        else:
-            proc, mm_cmd = run_minimap2(a, target)
-            with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
-                hits, any_aln, skipped = collect_hits(proc.stdout, gt, knobs, slim_out=slim)
-            if proc.wait() != 0:
-                raise SystemExit(f"minimap2 failed, see {a.out}.minimap2.log")
-            extra["backend"] = "cpu"
-    map_s = round(time.time() - t0, 1)
-    write_outputs(a.out, a.reads, hits, any_aln, gt, tax, knobs,
-                  extra=dict(minimap2=mm_cmd, paf=a.paf, index=a.index, db=os.path.abspath(db),
-                             map_seconds=map_s, targets_skipped=dict(skipped), **extra))
+            summ = write_outputs(a.out, stream_records(paf_groups(fh, gt, knobs, skipped=skipped), reads()),
+                                 gt, tax, knobs, gz=a.gz, extra=dict(backend="paf", paf=a.paf, db=os.path.abspath(db)))
+        return summ
+    target = a.index or (os.path.join(db, f"db.{a.preset}.mmi")
+                         if os.path.exists(os.path.join(db, f"db.{a.preset}.mmi"))
+                         else os.path.join(db, "db.fna"))
+    backend = choose_backend(a.backend)
+    if backend == "cuda" and getattr(a, "reads2", None):
+        log("paired reads: using the CPU backend (GPU scoring of short reads is negligible next to chaining)")
+        backend = "cpu"
+    if backend == "cuda":
+        with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
+            hits, any_aln, skipped, extra = gpu_hits(a, gt, knobs, target, slim)
+        mm_cmd = extra.pop("minimap2")
+        records = dict_records(reads(), hits, any_aln)
+        extra["map_seconds"] = round(time.time() - t0, 1)
+        return write_outputs(a.out, records, gt, tax, knobs, gz=a.gz,
+                             extra=dict(minimap2=mm_cmd, index=a.index, db=os.path.abspath(db),
+                                        targets_skipped=dict(skipped), **extra))
+    proc, mm_cmd = run_minimap2(a, target)
+    with gzip.open(a.out + ".paf.gz", "wt", compresslevel=1) as slim:
+        summ = write_outputs(a.out, stream_records(paf_groups(proc.stdout, gt, knobs, slim_out=slim,
+                                                              skipped=skipped), reads()),
+                             gt, tax, knobs, gz=a.gz,
+                             extra=dict(backend="cpu", minimap2=mm_cmd, index=a.index, db=os.path.abspath(db)))
+    if proc.wait() != 0:
+        raise SystemExit(f"minimap2 failed, see {a.out}.minimap2.log")
+    summ.update(targets_skipped=dict(skipped), wall_seconds=round(time.time() - t0, 1))
+    json.dump(summ, open(a.out + ".summary.json", "w"), indent=1)
+    return summ
 
 
-def write_outputs(out, reads, hits, any_aln, gt, tax, knobs, extra=None):
-    n = 0
+def write_outputs(out, records, gt, tax, knobs, extra=None, gz=False):
+    """Decide each record (id, len, exp_identity, hits, any_aln) and write PREFIX.reads.tsv[.gz] plus the
+    per-node / per-MAG / per-rank tables and PREFIX.summary.json. Streams: memory does not grow with reads."""
+    n = n_any = n_hit = 0
     status = Counter()
     by_tier = Counter()
     direct = Counter()
     leaf_own, leaf_ref = Counter(), Counter()
-    with open(out + ".reads.tsv", "w") as fo:
+    with (gzip.open(out + ".reads.tsv.gz", "wt", compresslevel=3) if gz else open(out + ".reads.tsv", "w")) as fo:
         fo.write("#status\tread_id\ttaxid\tbest_AS\tbest_identity\tblock\tq_cov\tread_len\t"
                  "exp_identity\tn_tied\ttied_genomes\tlca_taxid\ttier\treason\tbest_genome\t"
                  "second_genome\tsecond_AS\tsecond_identity\tnode_name\tnode_rank\n")
-        for rid, rlen, expid in read_fastx(reads):
+        for rid, rlen, expid, rhits, ranyal in records:
             n += 1
-            pre = resolve_read(hits.get(rid), gt, tax, knobs)
+            n_any += bool(ranyal)
+            n_hit += bool(rhits)
+            pre = resolve_read(rhits or None, gt, tax, knobs)
             cu, node, tier, reason = apply_tiers(pre, tax, knobs, expid)
-            if pre is None and rid in any_aln:
+            if pre is None and ranyal:
                 reason = "subthreshold"
             status[reason] += 1
             by_tier[tier if cu == "C" else "U"] += 1
@@ -848,7 +944,7 @@ def write_outputs(out, reads, hits, any_aln, gt, tax, knobs, extra=None):
         by_reason=dict(status), by_tier=dict(by_tier),
         leaf_reads=sum(leaf_own.values()) + sum(leaf_ref.values()),
         leaf_reads_own=sum(leaf_own.values()), leaf_reads_ref_only=sum(leaf_ref.values()),
-        any_db_alignment=len(any_aln), reliable_hit=len(hits),
+        any_db_alignment=n_any, reliable_hit=n_hit,
         rank_tables=rank_tables, knobs=knobs, **(extra or {}))
     summary["pct"] = {kk: round(100 * v / max(n, 1), 3) for kk, v in
                       (("classified", summary["classified"]), ("leaf", summary["leaf_reads"]),
@@ -869,7 +965,8 @@ def _load_pre(prefix, gt, tax, knobs):
     with _open(prefix + ".paf.gz") as fh:
         hits, _, _ = collect_hits(fh, gt, knobs)
     out = {}
-    with open(prefix + ".reads.tsv") as fh:
+    rp = prefix + ".reads.tsv" if os.path.exists(prefix + ".reads.tsv") else prefix + ".reads.tsv.gz"
+    with _open(rp) as fh:
         for line in fh:
             if line.startswith("#"):
                 continue
@@ -1059,6 +1156,210 @@ def cmd_calibrate(a):
                 log(f"t_species {tsp}, target wrong-clade <= {tg}: {json.dumps(g)}")
 
 
+# =========================================================================== pass 0: unassembled pairs
+def cmd_unassembled(a):
+    """Pass 0: map read pairs to the sample's own assembly (minimap2 -x sr, contigs >= --min-contig) and
+    write the pairs with NO mate aligned (the salterns pilot's 'unassembled' rule) to PREFIX.unassembled_
+    {1,2}.fq.gz. The own-assembly alignments are kept as PREFIX.assembly.paf.gz (the mapping of every
+    assembled pair), with a summary JSON. Streams in read order; O(1) memory."""
+    mm = a.minimap2 or MINIMAP2_DEFAULT
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
+    target = a.assembly
+    if a.min_contig > 0:                       # contigs >= min_contig only
+        flt = a.out + ".asm_ge%d.fa" % a.min_contig
+        if not os.path.exists(flt):
+            with _open(a.assembly) as fi, open(flt + ".tmp", "w") as fo:
+                name, buf = None, []
+                for line in list(fi) + [">"]:
+                    if line.startswith(">"):
+                        if name is not None and sum(len(x) for x in buf) >= a.min_contig:
+                            fo.write(name + "".join(x + "\n" for x in buf))
+                        name, buf = line, []
+                    else:
+                        buf.append(line.strip())
+            os.replace(flt + ".tmp", flt)
+        target = flt
+    cmd = [mm, "-x", "sr", "--secondary=no", "-t", str(a.threads), target, a.reads, a.reads2]
+    log("pass 0: " + " ".join(cmd))
+    t0 = time.time()
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=open(a.out + ".assembly.minimap2.log", "w"),
+                            text=True, bufsize=1 << 20)
+
+    def groups():
+        """Pair ids with at least one mate aligned over >= min_qcov of its length (chain span)."""
+        cur, ok = None, False
+        with gzip.open(a.out + ".assembly.paf.gz", "wt", compresslevel=1) as slim:
+            for line in proc.stdout:
+                f = line.split("\t", 12)
+                if len(f) < 12:
+                    continue
+                slim.write("\t".join(f[:12]) + "\n")
+                q = norm_id(f[0])
+                if q != cur:
+                    if cur is not None and ok:
+                        yield cur
+                    cur, ok = q, False
+                if int(f[1]) and (int(f[3]) - int(f[2])) / int(f[1]) >= a.min_qcov:
+                    ok = True
+            if cur is not None and ok:
+                yield cur
+    n = n_un = 0
+    f1, f2 = _open(a.reads), _open(a.reads2)
+    o1 = gzip.open(a.out + ".unassembled_1.fq.gz", "wt", compresslevel=1)
+    o2 = gzip.open(a.out + ".unassembled_2.fq.gz", "wt", compresslevel=1)
+    g = groups()
+    nxt = next(g, None)
+    while True:
+        r1 = _fq_record(f1)
+        if r1 is None:
+            break
+        r2 = _fq_record(f2)
+        n += 1
+        rid = norm_id(r1[1:].split(None, 1)[0])
+        if nxt == rid:
+            nxt = next(g, None)
+        else:
+            o1.write(r1)
+            o2.write(r2)
+            n_un += 1
+    for h in (f1, f2, o1, o2):
+        h.close()
+    if nxt is not None:
+        raise SystemExit(f"pass 0: PAF read {nxt} not found in read order")
+    if proc.wait() != 0:
+        raise SystemExit(f"minimap2 failed, see {a.out}.assembly.minimap2.log")
+    summ = dict(reads=a.reads, reads2=a.reads2, assembly=os.path.abspath(a.assembly), min_contig=a.min_contig,
+                minimap2=cmd, pairs=n, unassembled_pairs=n_un, unassembled_share=round(n_un / max(n, 1), 5),
+                min_qcov=a.min_qcov,
+                rule=("unassembled = neither mate has a minimap2 -x sr alignment (chain span >= min_qcov of the mate) "
+                      "to a contig >= min_contig; calibrated against the salterns pilot's Bowtie2 end-to-end rule"),
+                seconds=round(time.time() - t0, 1))
+    json.dump(summ, open(a.out + ".unassembled.json", "w"), indent=1)
+    log(f"pass 0: {n_un}/{n} pairs unassembled ({100 * n_un / max(n, 1):.2f}%)")
+    return summ
+
+
+# =========================================================================== cascade
+_RANK_DEPTH = {"species": 7, "genus": 6, "family": 5, "order": 4, "class": 3, "phylum": 2, "superkingdom": 1}
+
+
+def _reads_rows(prefix):
+    rp = prefix + ".reads.tsv.gz" if os.path.exists(prefix + ".reads.tsv.gz") else prefix + ".reads.tsv"
+    with _open(rp) as fh:
+        for line in fh:
+            if not line.startswith("#"):
+                yield line.rstrip("\n").split("\t")
+
+
+def _fq_record(fh):
+    h = fh.readline()
+    return None if not h else h + fh.readline() + fh.readline() + fh.readline()
+
+
+def _write_unresolved(prefix, reads1, reads2, out1, out2):
+    """Stream this tier's per-read calls and its input FASTQ(s) in lockstep (same order) and copy the
+    reads (pairs) without a leaf call into the next tier's FASTQ(s). O(1) memory."""
+    n = 0
+    f1, f2 = _open(reads1), (_open(reads2) if reads2 else None)
+    o1 = gzip.open(out1, "wt", compresslevel=1)
+    o2 = gzip.open(out2, "wt", compresslevel=1) if reads2 else None
+    try:
+        for f in _reads_rows(prefix):
+            r1 = _fq_record(f1)
+            r2 = _fq_record(f2) if f2 else None
+            if r1 is None or norm_id(r1[1:].split(None, 1)[0]) != f[1]:
+                raise SystemExit(f"{prefix}: per-read calls and {reads1} are out of step at {f[1]}")
+            if not (f[0] == "C" and f[19] == "species"):
+                o1.write(r1)
+                if o2:
+                    o2.write(r2)
+                n += 1
+    finally:
+        for h in (f1, f2, o1, o2):
+            if h:
+                h.close()
+    return n
+
+
+def cmd_cascade(a):
+    """Staggered classification: tier 1 (e.g. the sample's own MAGs) -> tier 2 (the dataset's other
+    MAGs) -> tier 3 (external genomes). A read (pair) stops at the first tier that gives it a leaf
+    (species-level MAG/genome) call; the rest go on. Every tier keeps its full slim PAF (all candidate
+    alignments) and per-read calls, so thresholds and tier rules can be re-decided without remapping.
+    The final call per read: the first tier with a leaf, else the deepest clade call (earlier tier on
+    equal depth), else unclassified."""
+    tiers = []
+    for spec in a.tier:
+        name, db = spec.split("=", 1)
+        tiers.append((name, db))
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
+    r1, r2 = a.reads, a.reads2
+    manifest = dict(reads=a.reads, reads2=a.reads2, tiers=[], started=time.strftime("%Y-%m-%d %H:%M:%S %Z"))
+    t0 = time.time()
+    for i, (name, db) in enumerate(tiers):
+        pref = f"{a.out}.{name}"
+        ns = argparse.Namespace(**{**vars(a), "db": db, "reads": r1, "reads2": r2, "out": pref, "paf": None,
+                                   "index": None, "gz": True})
+        if os.path.exists(pref + ".summary.json") and a.resume:
+            summ = json.load(open(pref + ".summary.json"))
+            log(f"tier {name}: reusing {pref}.summary.json")
+        else:
+            summ = classify(ns)
+        entry = dict(name=name, db=os.path.abspath(db), reads_in=summ["reads"],
+                     leaf=summ["leaf_reads"], classified=summ["classified"],
+                     build_info=json.load(open(os.path.join(db, "build_info.json"))))
+        if i + 1 < len(tiers):
+            n1, n2 = f"{a.out}.{name}.unresolved_1.fq.gz", (f"{a.out}.{name}.unresolved_2.fq.gz" if r2 else None)
+            entry["passed_on"] = _write_unresolved(pref, r1, r2, n1, n2)
+            r1, r2 = n1, n2
+        manifest["tiers"].append(entry)
+        log(f"tier {name}: {entry['reads_in']} in, {entry['leaf']} leaf, {entry.get('passed_on', 0)} passed on")
+    # merge: stream every tier's reads in order (each later tier holds a subset, in order)
+    streams = [_reads_rows(f"{a.out}.{name}") for name, _ in tiers]
+    heads = [next(s_, None) for s_ in streams]
+    final = Counter()
+    with gzip.open(a.out + ".final.tsv.gz", "wt", compresslevel=3) as fo:
+        fo.write("#read_id\tfinal_tier\tstatus\tnode_name\tnode_rank\ttaxid\tbest_genome\tbest_identity\t"
+                 "best_AS\treason\t" + "\t".join(f"{n}_call" for n, _ in tiers) + "\n")
+        while heads[0] is not None:
+            rid = heads[0][1]
+            rows = []
+            for k in range(len(tiers)):
+                if heads[k] is not None and heads[k][1] == rid:
+                    rows.append(heads[k])
+                    heads[k] = next(streams[k], None)
+                else:
+                    rows.append(None)
+            pick, best_depth = None, 0
+            for k, f in enumerate(rows):
+                if f is None or f[0] != "C":
+                    continue
+                d = _RANK_DEPTH.get(f[19], 0)
+                if d == 7:
+                    pick = k
+                    break
+                if d > best_depth:
+                    pick, best_depth = k, d
+            calls = [("-" if f is None else (f"{f[18]}|{f[19]}" if f[0] == "C" else "U:" + f[13])) for f in rows]
+            if pick is None:
+                fo.write(f"{rid}\t\tU\tunclassified\t\t0\t\t\t\t{rows[0][13]}\t" + "\t".join(calls) + "\n")
+                final["U"] += 1
+            else:
+                f = rows[pick]
+                fo.write(f"{rid}\t{tiers[pick][0]}\tC\t{f[18]}\t{f[19]}\t{f[2]}\t{f[14]}\t{f[4]}\t{f[3]}\t{f[13]}\t"
+                         + "\t".join(calls) + "\n")
+                final[f"{tiers[pick][0]}:{'leaf' if f[19] == 'species' else 'clade'}"] += 1
+    manifest.update(final=dict(final), seconds=round(time.time() - t0, 1),
+                    knobs={k: v for k, v in vars(a).items() if k in DEFAULT_READ_KNOBS and v is not None},
+                    note=("Per tier: PREFIX.<tier>.paf.gz holds every candidate alignment (before the reliability "
+                          "gate and the identity tiers), PREFIX.<tier>.reads.tsv.gz the per-read call. Re-decide "
+                          "with `classify --paf PREFIX.<tier>.paf.gz --reads <that tier's input>` under other knobs; "
+                          "no remapping needed."))
+    json.dump(manifest, open(a.out + ".manifest.json", "w"), indent=1)
+    log(f"cascade done: {dict(final)}")
+    return manifest
+
+
 # =========================================================================== main
 def _add_knob_args(s):
     s.add_argument("--knobs-json", help="JSON of DEFAULT_READ_KNOBS overrides")
@@ -1080,6 +1381,8 @@ def main(argv=None):
     s.add_argument("--taxonomy", action="append", help="lineage source (repeatable; see load_lineages)")
     s.add_argument("--genome-groups", help="JSON {reference genome: MAG} (same-species references)")
     s.add_argument("--exclude", help="genome ids to leave out of db.fna: 'a,b' or @file")
+    s.add_argument("--include", help="ONLY these genome ids go into db.fna ('a,b' or @file); the taxonomy still "
+                   "covers every genome, so taxids agree across tier DBs built from the same genome set")
     s.add_argument("--exclude-groups", action="store_true",
                    help="also leave out references grouped to an excluded MAG")
     s.add_argument("--allow-missing-lineage", action="store_true")
@@ -1093,6 +1396,8 @@ def main(argv=None):
     s = sub.add_parser("classify", help="reads -> Kaiju-format calls + tables")
     s.add_argument("--db", required=True)
     s.add_argument("--reads", required=True, help="FASTQ/FASTA (.gz ok); defines the read set")
+    s.add_argument("--reads2", help="mate-2 FASTQ: reads are pairs (minimap2 paired mode); the pair is the unit")
+    s.add_argument("--gz", action="store_true", help="write PREFIX.reads.tsv.gz")
     s.add_argument("--out", required=True, help="output prefix")
     s.add_argument("--paf", help="reuse this PAF instead of running minimap2")
     s.add_argument("--index", help="minimap2 target to use instead of DB/db.fna")
@@ -1109,6 +1414,35 @@ def main(argv=None):
     s.add_argument("--threads", type=int, default=4)
     _add_knob_args(s)
     s.set_defaults(fn=classify)
+
+    s = sub.add_parser("unassembled", help="pass 0: read pairs with no mate on the sample's own assembly")
+    s.add_argument("--assembly", required=True, help="the sample's assembly contigs FASTA")
+    s.add_argument("--min-contig", type=int, default=1000, help="only contigs >= this length count (0 = all)")
+    s.add_argument("--min-qcov", type=float, default=0.5,
+                   help="a mate counts as assembled if its chain spans >= this fraction of it (0.5 reproduces "
+                        "Bowtie2 end-to-end on the salterns pilot: 50.2%% vs 49.8%% unassembled, Jaccard 0.955)")
+    s.add_argument("--reads", required=True)
+    s.add_argument("--reads2", required=True)
+    s.add_argument("--out", required=True)
+    s.add_argument("--threads", type=int, default=8)
+    s.set_defaults(fn=cmd_unassembled)
+
+    s = sub.add_parser("cascade", help="staggered tiers: own-sample MAGs -> dataset MAGs -> external genomes")
+    s.add_argument("--tier", action="append", required=True, help="NAME=DB_DIR, in priority order (repeatable)")
+    s.add_argument("--reads", required=True)
+    s.add_argument("--reads2")
+    s.add_argument("--out", required=True, help="output prefix")
+    s.add_argument("--resume", action="store_true", help="reuse finished tiers")
+    s.add_argument("--preset", default="sr")
+    s.add_argument("--backend", choices=["auto", "cpu", "cuda"], default="auto")
+    s.add_argument("--gpu-band-min", type=int, default=500)
+    s.add_argument("--gpu-band-frac", type=float, default=0.05)
+    s.add_argument("--gpu-pad", type=int, default=50)
+    s.add_argument("--gpu-batch", type=int, default=200000)
+    s.add_argument("--mm-args", default="-N 50 -p 0.5")
+    s.add_argument("--threads", type=int, default=8)
+    _add_knob_args(s)
+    s.set_defaults(fn=cmd_cascade)
 
     s = sub.add_parser("calibrate", help="threshold curves from self-inclusion + leave-one-MAG-out")
     s.add_argument("--db", required=True, help="full DB (taxonomy and genomes.tsv)")

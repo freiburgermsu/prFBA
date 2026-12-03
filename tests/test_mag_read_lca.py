@@ -11,6 +11,7 @@ Interpreter: ~/Documents/py_venv/bin/python
 """
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import random
@@ -269,3 +270,49 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
             print("ok", name)
+
+
+def test_paired_streaming_and_cascade():
+    """Paired reads (pair = unit), streaming classify, build --include, and a two-tier cascade."""
+    mm = M.MINIMAP2_DEFAULT if os.path.exists(M.MINIMAP2_DEFAULT) else shutil.which("minimap2")
+    if not mm:
+        print("skip: no minimap2")
+        return
+    tmp = tempfile.mkdtemp()
+    try:
+        rng = random.Random(21)
+        seqs = {g: _rand_seq(rng, 5000) for g in list(LIN) + ["GCA_000000001.1", "GCA_000000002.1",
+                                                               "GCA_000000003.1"]}
+        db_all, _ = _make_db(tmp, seqs)                     # every genome (tier 2)
+        open(os.path.join(tmp, "t1.txt"), "w").write("magA\n")
+        mdir, rdir = os.path.join(tmp, "mags"), os.path.join(tmp, "refs")
+        M.main(["build", "--genomes", mdir, "--genomes", rdir, "--taxonomy", os.path.join(tmp, "mag_tax.json"),
+                "--taxonomy", os.path.join(tmp, "refs.tsv"), "--genome-groups", os.path.join(tmp, "groups.json"),
+                "--include", "@" + os.path.join(tmp, "t1.txt"), "--out", os.path.join(tmp, "db_t1"), "--no-index"])
+        assert open(os.path.join(tmp, "db_t1", "names.dmp")).read() == open(os.path.join(db_all, "names.dmp")).read()
+
+        def rc(x):
+            return x.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+        pairs = {"pA": ("magA", 100), "pB": ("magB", 2000), "pC": ("magC", 3000), "pN": (None, 0)}
+        with open(os.path.join(tmp, "r1.fq"), "w") as f1, open(os.path.join(tmp, "r2.fq"), "w") as f2:
+            for name, (g, pos) in pairs.items():
+                s_ = seqs[g] if g else _rand_seq(rng, 5000)
+                a_, b_ = s_[pos:pos + 150], rc(s_[pos + 250:pos + 400])
+                f1.write(f"@{name}/1\n{a_}\n+\n{'I' * 150}\n")
+                f2.write(f"@{name}/2\n{b_}\n+\n{'I' * 150}\n")
+        out = os.path.join(tmp, "o", "s")
+        M.main(["--minimap2", mm, "cascade", "--tier", f"own={os.path.join(tmp, 'db_t1')}",
+                "--tier", f"dataset={db_all}", "--reads", os.path.join(tmp, "r1.fq"),
+                "--reads2", os.path.join(tmp, "r2.fq"), "--out", out, "--threads", "2",
+                "--min-block", "50", "--cov-min", "0.8"])
+        final = {l.split("\t")[0]: l.rstrip("\n").split("\t") for l in gzip.open(out + ".final.tsv.gz", "rt")
+                 if not l.startswith("#")}
+        assert final["pA"][1:4] == ["own", "C", "magA"], final["pA"]
+        assert final["pB"][1:4] == ["dataset", "C", "magB"], final["pB"]
+        assert final["pC"][1:4] == ["dataset", "C", "magC"], final["pC"]
+        assert final["pN"][2] == "U"
+        man = json.load(open(out + ".manifest.json"))
+        assert man["tiers"][0]["reads_in"] == 4 and man["tiers"][0]["passed_on"] == 3
+        assert os.path.exists(out + ".own.paf.gz") and os.path.exists(out + ".dataset.paf.gz")
+    finally:
+        shutil.rmtree(tmp)

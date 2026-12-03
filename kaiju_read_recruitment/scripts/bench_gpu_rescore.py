@@ -30,6 +30,9 @@ def main():
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--pad", type=int, default=50)
     ap.add_argument("--max-len", type=int, default=0, help="skip reads longer than this (0 = keep all)")
+    ap.add_argument("--kernel", choices=["thread", "warp"], default="thread",
+                    help="gpusw one-pair-per-thread kernel, or gpusw.warp (one pair per warp)")
+    ap.add_argument("--K", type=int, default=8, help="warp kernel: query columns per lane")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -92,15 +95,39 @@ def main():
             meta.append((r, g, AS))
     cells = sum(len(q) * len(t) for q, t in zip(Q, R))
     sch = gpusw.Scheme(mode="local", match=2, mismatch=-4, gap_open=-6, gap_extend=-2)
-    gpusw.align_pairs(Q[:50], R[:50], scheme=sch, return_ids=False)          # JIT warm-up
-    t0 = time.time()
-    sc = gpusw.align_pairs(Q, R, scheme=sch, return_ids=False)
-    sc = np.asarray(getattr(sc, "scores", sc)).ravel()
+    ident = None
+    if a.kernel == "warp":
+        from gpusw import warp
+        warp.score_pairs(Q[:50], R[:50], sch, K=a.K)                          # JIT warm-up
+        t0 = time.time()
+        o = warp.score_pairs(Q, R, sch, K=a.K)
+        sc, ident = o["score"], o["identity"]
+    else:
+        gpusw.align_pairs(Q[:50], R[:50], scheme=sch, return_ids=False)      # JIT warm-up
+        t0 = time.time()
+        sc = gpusw.align_pairs(Q, R, scheme=sch, return_ids=False)
+        sc = np.asarray(getattr(sc, "scores", sc)).ravel()
     gpu_s = time.time() - t0
     # agreement with minimap2 AS
     per = defaultdict(list)
     for (r, g, AS), s in zip(meta, sc):
         per[r].append((g, AS, int(s)))
+    # identity of the GPU's best pair per read vs minimap2's (1 - de) for that read/genome
+    id_err = []
+    if ident is not None:
+        mm_id = {}
+        with gzip.open(a.run + ".paf.gz", "rt") as fh:
+            for line in fh:
+                f = line.rstrip("\n").split("\t")
+                if f[0] in cand:
+                    g = f[5].split("::", 1)[0]
+                    AS = int(next(t[5:] for t in f[12:] if t.startswith("AS:i:")))
+                    de = float(next(t[5:] for t in f[12:] if t.startswith("de:f:")))
+                    if AS == cand[f[0]][g][0]:
+                        mm_id[(f[0], g)] = 1 - de
+        for (r, g, AS), v in zip(meta, ident):
+            if (r, g) in mm_id:
+                id_err.append(v - mm_id[(r, g)])
     same_best = same_ties = multi = 0
     for r, hs in per.items():
         bm = max(h[1] for h in hs); bg = max(h[2] for h in hs)
@@ -115,6 +142,11 @@ def main():
                gcups=round(cells / gpu_s / 1e9, 1),
                best_genome_agrees=round(same_best / len(per), 4),
                tie_set_identical=round(same_ties / len(per), 4),
+               kernel=a.kernel, K=a.K if a.kernel == "warp" else None,
+               identity_minus_minimap2=None if not id_err else dict(
+                   median=round(float(np.median(id_err)), 4),
+                   abs_within_0_005=round(float(np.mean(np.abs(id_err) <= 0.005)), 4),
+                   abs_within_0_01=round(float(np.mean(np.abs(id_err) <= 0.01)), 4)),
                gpu=gpusw.gpu_info() if hasattr(gpusw, "gpu_info") else None)
     json.dump(res, open(a.out, "w"), indent=1, default=str)
     print(json.dumps(res, indent=1, default=str))

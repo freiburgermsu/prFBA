@@ -1,0 +1,47 @@
+\documentclass[9pt]{extarticle}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{booktabs,array,xcolor,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\pagestyle{empty}
+\definecolor{acc}{HTML}{1F5A85}
+\newcommand{\hd}[1]{\vspace{4pt}{\color{acc}\bfseries #1}\par\vspace{1pt}}
+\begin{document}
+{\Large\bfseries\color{acc} Crediting metagenome reads to MAGs: nucleotide or protein?}\\[1pt]
+{\small EmilyKin wastewater catalogue (291 dereplicated MAGs), samples CAN\_1--5 $\cdot$ prFBA \texttt{mag\_read\_lca.py} vs Kaiju 1.10.4 $\cdot$ 2 Dec 2026, 7 PM CST}
+
+\hd{What was compared}
+\textbf{Nucleotide (prFBA):} Kaiju's rule (every best-scoring hit $\rightarrow$ lowest common ancestor) applied to genome DNA. Reads align to the MAGs (minimap2, or the new GPU kernel). Each MAG is a species leaf in a GTDB tree, and 152 same-species reference genomes count toward their MAG. A read is credited to a MAG only at $\geq$95\% identity, otherwise it goes to the family. \textbf{Protein:} Kaiju against the 291 MAGs' 992k proteins, on the same taxonomy, so every read is compared taxid for taxid. \textbf{Reads:} 5$\times$100k nanopore and 5$\times$250--323k Illumina 150\,bp. \textbf{Decisive test:} remove 17 MAGs and count how many of their reads each method credits to a \emph{different} MAG.
+
+\hd{1. Leave-one-MAG-out: wrong-MAG credit (lower is better)}
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & Kaiju (protein) & nucleotide, no identity cutoff & nucleotide, 95\% & nucleotide, strict & strict cutoff\\\midrule
+Nanopore (CAN\_2, 41,730 reads) & \textbf{74.4\%} & 63.5\% & 18.5\% (4.0\%$^*$) & \textbf{4.3\%} & 98.5\%\\
+Illumina (CAN\_2, 136,351 reads) & \textbf{45.0\%} & 30.0\% & 19.4\% (6.3\%$^*$) & \textbf{3.2\%} & 99.5\%\\
+\bottomrule\end{tabular}\\[1pt]
+{\footnotesize $^*$without CAN\_2\_bin.85, a \textit{Competibacter} MAG at 97.5\% ANI to two others: one species split in two by the catalogue. It causes 84\% of the nucleotide errors. Kaiju's errors are spread across all MAGs (per-MAG median 42\%). A MAG's own reads kept at its leaf: nucleotide 80\% (95\% cutoff) to 50\% (strict); Kaiju 78\% on nanopore and 64\% on Illumina (precision 0.90 and 0.95).}
+
+\hd{2. Same reads, both methods (five samples)}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Nanopore & Illumina 150\,bp\\\midrule
+Reads credited to a MAG: nucleotide / nucleotide + references / Kaiju & 63--76 / 65--79 / 78--85\% & 60--80 / 63--82 / 55--70\%\\
+Same MAG when both credit one & 93.7--97.9\% & 97.1--98.9\%\\
+Unassembled reads (no nucleotide match to any MAG) & 13--21\% (median 0.4--0.8\,kb) & 15--29\%\\
+\quad credited to a MAG: nucleotide + references / Kaiju & 6--10 / 39--43\% & 11--13 / 22--26\%\\
+\quad same MAG when both credit one & 5--12\% & 7--13\%\\
+\bottomrule\end{tabular}\\[1pt]
+{\footnotesize Kaiju inflates the same minor \textit{Accumulibacter}, \textit{Azonexus}, \textit{Contendibacter} and \textit{Competibacter} MAGs $\times$2--16 in every sample. Same-species references add +2.4 to +3.6 points, and a removed MAG's references recover 78\% of its reads with 3\% wrong credit. On unassembled reads the methods disagree because those reads come from genes the MAG assembly lacks, so a MAG-protein database has no right answer for them.}
+
+\hd{3. GPU acceleration}
+The original \texttt{gpusw} kernel runs one read pair per GPU thread. It stopped at 6\,kb and reached 17.6\,GCUPS, slower than minimap2 on the CPU. A new \textbf{warp-cooperative kernel} (\texttt{gpusw.warp}) spreads each pair across 32 threads. It keeps the working row in registers, passes boundary cells by register shuffle as a diagonal front, and handles long reads in strips. It also returns the identity minimap2 reports.
+On 165,650 CAN\_2 pairs (up to 115\,kb) on an RTX 5070 Ti it reached \textbf{100.8\,GCUPS (5.7$\times$)} with no length cap. It picks the same best genome as minimap2 for 99.6\% of reads and matches minimap2's identity within 0.005 for 95.9\%. Scores and counts are bit-exact with the CPU reference implementations. Because it still fills the full DP matrix, it ties minimap2's alignment step (38\,s vs 35\,s); banding it is the next step. Separately, caching the minimap2 index cut each run from 102 to 61\,s.
+
+\hd{Verdict}
+\colorbox{acc!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{
+\textbf{To credit reads to MAGs (abundance), use nucleotide mapping, on both platforms.} Protein-level credit from a MAG-only database is wrong for 45--74\% of the reads of an absent organism, and no score cutoff fixes it. Nucleotide mapping with an identity cutoff holds wrong credit near 4\%: 95\% for most MAGs; 98.5\% (nanopore) or 99.5\% (Illumina) where near-identical MAGs share a species. Same-species references are the only legitimate way to add unassembled reads to a MAG.\\[2pt]
+\textbf{Protein mapping has two real advantages, neither of them MAG credit.} (1)~\emph{Reach:} it places reads from organisms too divergent for nucleotide matching (below about 80\% DNA identity), about 40\% of unassembled nanopore reads. Report these as genus- or family-level \emph{clade mass}, never as MAG abundance. (2)~\emph{Profiling against broad databases} (UniRef90; that survey is still pending) to identify what the 80\% of unassembled reads that match nothing are. Protein is weakest on short reads: 150\,bp gives at most 50 amino acids, so Kaiju credits fewer Illumina reads and is still wrong for 45\% of an absent organism's reads.\\[2pt]
+\textbf{In practice:} use nucleotide mapping with tiers and same-species references for abundance. Use protein mapping only on the reads that remain, as a clade profile. Merge near-identical MAG groups such as the \textit{Competibacter} trio in the catalogue rather than tightening the cutoff for everyone.}}
+
+{\footnotesize\textbf{Limits:} one catalogue; the leave-one-MAG-out test on CAN\_2 only; the nucleotide self-check is circular (its truth labels come from the same aligner); the cutoffs are platform-specific. Code: prFBA \texttt{mag\_read\_lca.py}, branch \texttt{hardware-aware-alignment-dispatch}; gpuSW branch \texttt{warp-cooperative-kernel}; details in \texttt{NUCLEOTIDE\_LCA.md} and \texttt{UNASSEMBLED\_READS.md}.}
+\end{document}

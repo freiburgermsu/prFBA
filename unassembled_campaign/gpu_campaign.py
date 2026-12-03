@@ -26,6 +26,8 @@ ap.add_argument("--min-contig", type=int, default=1000)
 ap.add_argument("--only", default="")
 ap.add_argument("--batch", type=int, default=0)
 ap.add_argument("--gpu-share", type=int, default=1, help="workers sharing this GPU (caps each one's memory pool)")
+ap.add_argument("--stage", default="", help="copy each sample's reads + assembly to this local dir first (for hosts that "
+                "see the inputs over a network mount, e.g. TF via sshfs); removed after the sample")
 a = ap.parse_args()
 from gpusw import seedmap as _sm  # noqa: E402
 _sm.share_gpu(a.gpu_share)
@@ -65,6 +67,20 @@ for S, r1, r2, asm, own in rows:
         t0 = time.time()
         ev(f"start {S}")
         pre = os.path.join(D, S)
+        staged = None
+        if a.stage and not os.path.exists(pre + ".unassembled.json"):
+            staged = os.path.join(a.stage, S)
+            os.makedirs(staged, exist_ok=True)
+            t1 = time.time()
+            loc = []
+            for f in (r1, r2, asm):
+                dst = os.path.join(staged, os.path.basename(f) if f != asm else "assembly.fa")
+                if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(f):
+                    shutil.copyfile(f, dst + ".part")
+                    os.replace(dst + ".part", dst)
+                loc.append(dst)
+            r1, r2, asm = loc
+            ev(f"staged {S} locally in {time.time() - t1:.0f} s")
         if not os.path.exists(pre + ".unassembled.json"):
             M.main(["unassembled", "--backend", "gpu", "--assembly", asm, "--min-contig", str(a.min_contig),
                     "--min-qcov", str(a.min_qcov), "--min-id", str(a.min_id), "--reads", r1, "--reads2", r2,
@@ -87,6 +103,8 @@ for S, r1, r2, asm, own in rows:
                 os.remove(p)
         for f in (pre + ".own.unresolved.ordinals.npy",):
             pass                                   # kept: maps tier-2 reads back to the tier-1 input
+        if staged:
+            shutil.rmtree(staged, ignore_errors=True)
         m = json.load(open(pre + ".manifest.json"))
         u = json.load(open(pre + ".unassembled.json"))
         ev(f"done {S} in {time.time() - t0:.0f} s: pairs {u['pairs']}, unassembled {u['unassembled_pairs']} "

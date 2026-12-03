@@ -286,6 +286,24 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
 
   Same best genome as minimap2 for 99.5% of reads; identity within 0.005 of minimap2's for 95.6% of pairs.
 
+**Tuning sweep** (7:57 PM CST, after FM's reboot; 30,000 CAN_2 reads, 58,051 pairs, banded):
+- **Threads per pair:** fixed at 32, the warp, NVIDIA's lockstep unit, and the only scope of
+  `__shfl_sync`. A bigger group per pair would trade shuffles for shared-memory barriers on every row and lengthen
+  the wavefront fill. With tens of thousands of pairs, the GPU is already full.
+- **Columns per lane K:**
+
+  | K | 2 | 4 | 8 (default) | 12 | 16 |
+  |---|---|---|---|---|---|
+  | time | 0.86 s | **0.72 s** | 0.80 s | 0.97 s | 1.02 s |
+
+  - Higher K costs registers and resident warps.
+  - Unbanded, every K is bit-exact. Banded, K moves the strip-level band edges, so 0.03–0.18% of pairs score
+    differently from K = 2.
+- **Threads per block** (64 / 128 / 256): no effect, except that 256 slows K ≥ 12 (register file).
+- **Short reads** (50,860 pairs, 150 bp read vs 250 bp window): about 0.05 s at any K (~35 GCUPS). The one-pair-per-
+  thread `gpusw` call took 0.36 s, but that time includes its Python string encoding. Either way scoring is
+  negligible next to chaining.
+
 **GPU backend in `mag_read_lca.py classify` (`--backend auto`, the default, uses it when present).**
 - **How:** minimap2 chains on the CPU (no `-c`); the best chain per (read, genome) defines an oriented read and a
   genome window (chain span, the read's overhangs, ±50 bp); `gpusw.warp` scores them banded. The slim PAF carries

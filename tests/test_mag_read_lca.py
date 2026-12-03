@@ -278,9 +278,10 @@ def test_paired_streaming_and_cascade():
     _paired_cascade("cpu")
     if M.gpu_seed_available():
         _paired_cascade("gpu")
+        _paired_cascade("gpu", calls="parquet")
 
 
-def _paired_cascade(backend):
+def _paired_cascade(backend, calls="text"):
     mm = M.MINIMAP2_DEFAULT if os.path.exists(M.MINIMAP2_DEFAULT) else shutil.which("minimap2")
     if not mm:
         print("skip: no minimap2")
@@ -311,9 +312,21 @@ def _paired_cascade(backend):
         M.main(["--minimap2", mm, "cascade", "--tier", f"own={os.path.join(tmp, 'db_t1')}",
                 "--tier", f"dataset={db_all}", "--reads", os.path.join(tmp, "r1.fq"),
                 "--reads2", os.path.join(tmp, "r2.fq"), "--out", out, "--threads", "2",
-                "--min-block", "50", "--cov-min", "0.8", "--backend", backend])
-        final = {l.split("\t")[0]: l.rstrip("\n").split("\t") for l in gzip.open(out + ".final.tsv.gz", "rt")
-                 if not l.startswith("#")}
+                "--min-block", "50", "--cov-min", "0.8", "--backend", backend, "--calls", calls])
+        if calls == "parquet":
+            import pyarrow.parquet as pq
+            ft = pq.read_table(out + ".final.parquet").to_pydict()
+            tn = ["own", "dataset"]
+            final = {}
+            for rid, ti, tx, d in zip(ft["read_id"], ft["final_tier"], ft["taxid"], ft["depth"]):
+                if ti < 0:
+                    final[rid] = [rid, "", "U", "unclassified"]
+                else:
+                    tax_ = M.Taxonomy.from_dmp(os.path.join(tmp, "db_t1"))
+                    final[rid] = [rid, tn[ti], "C", tax_.name[tx]]
+        else:
+            final = {l.split("\t")[0]: l.rstrip("\n").split("\t") for l in gzip.open(out + ".final.tsv.gz", "rt")
+                     if not l.startswith("#")}
         assert final["pA"][1:4] == ["own", "C", "magA"], final["pA"]
         assert final["pB"][1:4] == ["dataset", "C", "magB"], final["pB"]
         assert final["pC"][1:4] == ["dataset", "C", "magC"], final["pC"]

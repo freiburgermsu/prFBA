@@ -25,7 +25,10 @@ ap.add_argument("--min-id", type=float, default=0.9)
 ap.add_argument("--min-contig", type=int, default=1000)
 ap.add_argument("--only", default="")
 ap.add_argument("--batch", type=int, default=0)
+ap.add_argument("--gpu-share", type=int, default=1, help="workers sharing this GPU (caps each one's memory pool)")
 a = ap.parse_args()
+from gpusw import seedmap as _sm  # noqa: E402
+_sm.share_gpu(a.gpu_share)
 host = socket.gethostname()
 os.makedirs(a.out, exist_ok=True)
 
@@ -38,10 +41,14 @@ def ev(msg):
 
 
 rows = [l.rstrip("\n").split("\t") for l in open(a.samples)][1:]
+rows = rows + rows          # second sweep: retry samples that failed (e.g. out of GPU memory) once
 only = set(x for x in a.only.split(",") if x)
 ds_info = json.load(open(os.path.join(a.dataset_db, "build_info.json")))
 KN = ["--min-block", "50", "--cov-min", "0.8"]
 for S, r1, r2, asm, own in rows:
+    if os.path.exists(os.path.join(a.out, "STOP")):
+        ev("STOP file present: exiting before the next sample")
+        break
     if only and S not in only:
         continue
     D = os.path.join(a.out, S)
@@ -68,7 +75,7 @@ for S, r1, r2, asm, own in rows:
         M.main(["cascade", "--tier", f"own={own_db}", "--tier", f"dataset={a.dataset_db}",
                 "--reads", pre + ".unassembled_1.fq.gz", "--reads2", pre + ".unassembled_2.fq.gz",
                 "--out", pre, "--backend", "gpu", "--gpu-reads-batch", str(a.batch), "--resume",
-                "--keep-unresolved"] + KN)
+                "--keep-unresolved", "--calls", "parquet"] + KN)
         for f in (pre + ".unassembled_1.fq.gz", pre + ".unassembled_2.fq.gz",
                   pre + ".own.unresolved_1.fq.gz", pre + ".own.unresolved_2.fq.gz"):
             if os.path.exists(f):
@@ -78,6 +85,8 @@ for S, r1, r2, asm, own in rows:
             p = os.path.join(own_db, f)
             if os.path.exists(p):
                 os.remove(p)
+        for f in (pre + ".own.unresolved.ordinals.npy",):
+            pass                                   # kept: maps tier-2 reads back to the tier-1 input
         m = json.load(open(pre + ".manifest.json"))
         u = json.load(open(pre + ".unassembled.json"))
         ev(f"done {S} in {time.time() - t0:.0f} s: pairs {u['pairs']}, unassembled {u['unassembled_pairs']} "
@@ -85,6 +94,11 @@ for S, r1, r2, asm, own in rows:
     except Exception:
         ev(f"FAILED {S}: {traceback.format_exc().splitlines()[-1]}")
         open(os.path.join(D, "FAILED"), "a").write(traceback.format_exc())
+        try:
+            import cupy as _cp
+            _cp.get_default_memory_pool().free_all_blocks()
+        except Exception:  # noqa: BLE001
+            pass
     finally:
         shutil.rmtree(lock, ignore_errors=True)
 ev("worker finished")

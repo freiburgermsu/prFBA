@@ -676,26 +676,32 @@ def choose_backend(requested):
 
 def genome_codes(db):
     """DB contigs as one uint8 code array (A0 C1 G2 T3, other 4) + {contig: (offset, length)},
-    cached beside db.fna as db.codes.npy / db.contigs.tsv and memory-mapped."""
+    cached beside db.fna as db.codes.npy / db.contigs.tsv and memory-mapped. Built by streaming db.fna
+    into a disk-backed array (memory stays flat for multi-Gbp databases)."""
     import numpy as np  # noqa: PLC0415
     fna, npy, tsv = (os.path.join(db, x) for x in ("db.fna", "db.codes.npy", "db.contigs.tsv"))
     if not (os.path.exists(npy) and os.path.exists(tsv) and os.path.getmtime(npy) >= os.path.getmtime(fna)):
-        from gpusw.warp import encode_dna  # noqa: PLC0415
+        from gpusw.warp import _LUT  # noqa: PLC0415
         log("caching genome codes for the GPU backend")
-        chunks, rows, off = [], [], 0
-        name, buf = None, []
-        with open(fna) as fh:
-            for line in list(fh) + [">"]:
-                if line.startswith(">"):
+        total = json.load(open(os.path.join(db, "build_info.json")))["db_bases"]
+        mm = np.lib.format.open_memmap(npy + ".tmp.npy", mode="w+", dtype=np.uint8, shape=(int(total),))
+        off, rows, name, start = 0, [], None, 0
+        with open(fna, "rb") as fh:
+            for line in fh:
+                if line.startswith(b">"):
                     if name is not None:
-                        c = encode_dna("".join(buf))
-                        chunks.append(c)
-                        rows.append(f"{name}\t{off}\t{len(c)}\n")
-                        off += len(c)
-                    name, buf = line[1:].strip(), []
+                        rows.append(f"{name}\t{start}\t{off - start}\n")
+                    name, start = line[1:].strip().decode(), off
                 else:
-                    buf.append(line.strip())
-        np.save(npy + ".tmp.npy", np.concatenate(chunks))
+                    seq = line.rstrip(b"\r\n")
+                    mm[off:off + len(seq)] = _LUT[np.frombuffer(seq, dtype=np.uint8)]
+                    off += len(seq)
+            if name is not None:
+                rows.append(f"{name}\t{start}\t{off - start}\n")
+        mm.flush()
+        del mm
+        if off != total:
+            raise SystemExit(f"genome_codes: {off} bases read, build_info says {total}")
         os.replace(npy + ".tmp.npy", npy)
         with open(tsv, "w") as fo:
             fo.writelines(rows)
@@ -906,12 +912,33 @@ class MappingStore:
             self.w.close()
 
 
-def gpu_records(stream, knobs, store, index):
+def gpu_records(stream, knobs, store, index, decisions=None, unresolved=None):
     """Batches from seedmap.map_stream -> (id, len, exp_identity, hits, any_aln) records in read
-    order for write_outputs, with the reliability gate applied to each unit's best per genome."""
+    order for write_outputs, with the reliability gate applied to each unit's best per genome.
+    With ``unresolved`` = (writer1, writer2|None) and ``decisions`` (the list write_outputs appends
+    each read's is-leaf decision to), the original FASTQ records of every read without a leaf call
+    are written as each batch completes (no second pass over the reads)."""
     import numpy as np  # noqa: PLC0415
+    from gpusw import seedmap  # noqa: PLC0415
     k = knobs
+    prev = None
+
+    def flush(pb):
+        if pb is None or unresolved is None:
+            return
+        n_ = pb["n"]
+        dec = np.asarray(decisions[-n_:], dtype=bool) if n_ else np.zeros(0, bool)
+        un = np.flatnonzero(~dec)
+        recs = seedmap.raw_records(pb, un)
+        unresolved[0].write(recs[0])
+        if unresolved[1] is not None and len(recs) > 1:
+            unresolved[1].write(recs[1])
+        unresolved_count[0] += un.size
+    unresolved_count = [0]
+    gpu_records.unresolved_count = unresolved_count
     for b, res, best in stream:
+        flush(prev)
+        prev = b
         store.write(b, res, index)
         n = b["n"]
         u, sc, col, idn = best["unit"], best["score"], best["columns"], best["identity"]
@@ -919,7 +946,7 @@ def gpu_records(stream, knobs, store, index):
         anyal = np.zeros(n, bool)
         anyal[u[sc > 0]] = True
         ok = (sc > 0) & (col >= k["min_block"]) & (idn >= k["id_floor"]) & (col >= k["cov_min"] * np.maximum(L, 1))
-        u2, g2, s2, m2, i2, c2 = u[ok], best["genome"][ok], sc[ok], best["matches"][ok], idn[ok], col[ok]
+        u2, g2, s2, m2, i2, c2 = u[ok], index.genomes[best["gid"][ok].astype(np.int64)], sc[ok], best["matches"][ok], idn[ok], col[ok]
         st = np.searchsorted(u2, np.arange(n), "left")
         en = np.searchsorted(u2, np.arange(n), "right")
         err = b["err"]
@@ -929,6 +956,283 @@ def gpu_records(stream, knobs, store, index):
             hits = {str(g2[j]): (int(s2[j]), int(m2[j]), float(i2[j]), int(c2[j]), int(c2[j]))
                     for j in range(s0, s1)} if s1 > s0 else {}
             yield b["ids"][i], int(lens1[i]), (1.0 - float(err[i]) if err is not None else None), hits, bool(anyal[i])
+    flush(prev)
+
+
+RANKS7 = ["superkingdom", "phylum", "class", "order", "family", "genus", "species"]
+
+
+class _VecTax:
+    """numpy views of the taxonomy: anc[t, r] = ancestor of t at rank r (0 if none), depth[t] = rank
+    index of t (-1 for root / unranked)."""
+
+    def __init__(self, tax):
+        import numpy as np  # noqa: PLC0415
+        m = max(tax.parent) + 1
+        self.anc = np.zeros((m, 7), np.int64)
+        self.depth = np.full(m, -1, np.int64)
+        for t in tax.parent:
+            r = tax.rank.get(t)
+            if r in RANKS7:
+                self.depth[t] = RANKS7.index(r)
+            for x in tax.lineage(t):
+                rx = tax.rank.get(x)
+                if rx in RANKS7:
+                    self.anc[t, RANKS7.index(rx)] = x
+        self.names = np.array([tax.name.get(t, "") for t in range(m)], dtype=object)
+        self.ranks = np.array([tax.rank.get(t, "") for t in range(m)], dtype=object)
+
+
+REASONS = ["no_hit", "subthreshold", "below_family_floor", "leaf", "lca", "tier_cap", "lca+tier_cap"]
+TIERS = ["", "family", "genus", "species", "below"]
+
+
+def _decide_batch(b, best, k, vt, leaf_of, is_mag):
+    """Vectorized resolve_read + apply_tiers for one GPU batch. Returns per-unit numpy arrays (length n)."""
+    import numpy as np  # noqa: PLC0415
+    nb = b["n"]
+    expid = (1.0 - b["err"].astype(np.float64)) if b.get("err") is not None else None
+    u, sc, col, idn, gid = (best["unit"].astype(np.int64), best["score"].astype(np.int64),
+                            best["columns"].astype(np.int64), best["identity"].astype(np.float64),
+                            best["gid"].astype(np.int64))
+    mt = best["matches"].astype(np.int64)
+    L = b["lens"][best["read"].astype(np.int64)].astype(np.int64)
+    anyal = np.zeros(nb, bool)
+    anyal[u[sc > 0]] = True
+    ok = (sc > 0) & (col >= k["min_block"]) & (idn >= k["id_floor"]) & (col >= k["cov_min"] * np.maximum(L, 1))
+    u, sc, col, idn, gid, mt = u[ok], sc[ok], col[ok], idn[ok], gid[ok], mt[ok]
+    o = np.lexsort((gid, -mt, -sc, u))
+    u, sc, col, idn, gid, mt = u[o], sc[o], col[o], idn[o], gid[o], mt[o]
+    R = dict(n=nb, expid=expid, anyal=anyal)
+    uu, st = np.unique(u, return_index=True)
+    R["uu"] = uu
+    if uu.size == 0:
+        return R
+    bestsc = sc[st]
+    cut = np.minimum(bestsc - k["tie_as"], bestsc * (1.0 - k["tie_frac"]))
+    grp = np.repeat(np.arange(uu.size), np.diff(np.append(st, u.size)))
+    tied = sc >= cut[grp]
+    leaf = leaf_of[gid]
+    tg = grp[tied]
+    tst = np.flatnonzero(np.r_[True, tg[1:] != tg[:-1]])
+    ntied = np.diff(np.append(tst, tg.size))
+    tleaf = leaf[tied]
+    lca = np.ones(uu.size, np.int64)
+    done = np.zeros(uu.size, bool)
+    for r in range(6, -1, -1):
+        a_ = vt.anc[tleaf, r]
+        mn, mx = np.minimum.reduceat(a_, tst), np.maximum.reduceat(a_, tst)
+        sh = (mn == mx) & (mn != 0) & ~done
+        lca[sh] = mn[sh]
+        done |= sh
+    bident = np.maximum.reduceat(idn[tied], tst)
+    sgid = np.full(uu.size, -1, np.int64)
+    sas = np.full(uu.size, -1, np.int64)
+    sid = np.full(uu.size, np.nan)
+    nt = np.flatnonzero(~tied)
+    if nt.size:
+        base = int(leaf.max()) + 1
+        key_t = np.unique(tg * base + tleaf)
+        cand = nt[~np.isin(grp[nt] * base + leaf[nt], key_t)]
+        if cand.size:
+            g1, f1 = np.unique(grp[cand], return_index=True)
+            rows = cand[f1]
+            sgid[g1], sas[g1], sid[g1] = gid[rows], sc[rows], idn[rows]
+    tier = np.where(bident >= k["t_species"], 3, np.where(bident >= k["t_genus"], 2,
+                                                          np.where(bident >= k["t_family"], 1, 4)))
+    if k["species_gate"] == "deficit" and expid is not None:
+        ex = expid[uu]
+        nb_ = tier != 4
+        tier = np.where(nb_ & ((ex - bident) <= k["t_deficit"]), 3,
+                        np.where(nb_ & (bident >= k["t_genus"]), 2, np.where(nb_, 1, 4)))
+    capr = np.choose(np.minimum(tier, 3), [6, 4, 5, 6])          # family->4, genus->5, species/none->6
+    dl = vt.depth[lca]
+    node = np.where(dl > capr, vt.anc[lca, np.minimum(capr, 6)], lca)
+    lca_leaf = dl == 6
+    reason = np.where(node == lca, np.where(lca_leaf, 3, 4), np.where(lca_leaf, 5, 6))
+    below = tier == 4
+    reason[below] = 2
+    node[below] = 0
+    isleaf = (~below) & (vt.depth[node] == 6)
+    own_rows = is_mag[gid[tied]] & (leaf[tied] == node[tg])
+    own = np.maximum.reduceat(own_rows.astype(np.int8), tst).astype(bool)
+    R.update(st=st, bestsc=bestsc, bident=bident, col_best=col[st], gid_best=gid[st], ntied=ntied, tst=tst,
+             tgid=gid[tied], lca=lca, tier=tier, node=node, reason=reason, below=below, isleaf=isleaf, own=own,
+             sgid=sgid, sas=sas, sid=sid)
+    return R
+
+
+def gpu_write_outputs(out, stream, gt, tax, knobs, store, index, unresolved=None, gz=True, extra=None,
+                      calls="parquet", ordinals_in=None):
+    """Vectorized decisions for the GPU backend (the rules of resolve_read/apply_tiers, computed per batch
+    with numpy). calls="text" writes PREFIX.reads.tsv[.gz] byte-identical to write_outputs(gpu_records(...));
+    calls="parquet" writes PREFIX.calls.parquet (numeric columns + PREFIX.calls.meta.json), no per-row
+    formatting. Unresolved pairs (no leaf call) go to the ``unresolved`` writers with their original-read
+    ordinals in PREFIX's unresolved ordinals file (``ordinals_in`` maps this tier's reads to the originals)."""
+    import numpy as np  # noqa: PLC0415
+    import pyarrow as pa  # noqa: PLC0415
+    import pyarrow.parquet as pq  # noqa: PLC0415
+    from gpusw import seedmap  # noqa: PLC0415
+    k = {**DEFAULT_READ_KNOBS, **(knobs or {})}
+    vt = _VecTax(tax)
+    names = index.genomes
+    leaf_of = np.array([gt.rows[str(g)]["leaf_taxid"] if str(g) in gt.rows else 0 for g in names], np.int64)
+    is_mag = np.array([gt.rows[str(g)]["kind"] == "mag" if str(g) in gt.rows else False for g in names], bool)
+    status, by_tier, direct, leaf_own, leaf_ref = Counter(), Counter(), Counter(), Counter(), Counter()
+    n = n_any = n_hit = 0
+    unres_ord = []
+    pw = sink = None
+    if calls == "text":
+        import pyarrow.csv as pcsv  # noqa: PLC0415
+        path = out + ".reads.tsv" + (".gz" if gz else "")
+        sink = pa.CompressedOutputStream(path, "gzip") if gz else pa.OSFile(path, "wb")
+        sink.write(("#status\tread_id\ttaxid\tbest_AS\tbest_identity\tblock\tq_cov\tread_len\texp_identity\t"
+                    "n_tied\ttied_genomes\tlca_taxid\ttier\treason\tbest_genome\tsecond_genome\tsecond_AS\t"
+                    "second_identity\tnode_name\tnode_rank\n").encode())
+        wopts = pcsv.WriteOptions(include_header=False, delimiter="\t", quoting_style="none")
+    else:
+        json.dump(dict(genomes=names.tolist(), reasons=REASONS, tiers=TIERS, db=extra.get("db") if extra else None,
+                       columns=dict(read_ordinal="0-based position of the read (pair) in this tier's input",
+                                    original_ordinal="position in the cascade's first-tier input",
+                                    status="1 classified, 0 unclassified", taxid="final node (0 = unclassified)",
+                                    best_gid="index into genomes", tied_gids="all genomes tied at the best AS")),
+                  open(out + ".calls.meta.json", "w"))
+
+    def fmt(a, f):
+        return np.char.mod(f, a).astype(object) if a.size else np.zeros(0, object)
+
+    base = 0
+    for b, res, best in stream:
+        if store is not None:
+            store.write(b, res, index)
+        R = _decide_batch(b, best, k, vt, leaf_of, is_mag)
+        nb, uu = R["n"], R["uu"]
+        lens1 = b["lens"][:nb]
+        n += nb
+        n_any += int(R["anyal"].sum())
+        n_hit += int(uu.size)
+        status_c = np.zeros(nb, np.int8)
+        node_all = np.zeros(nb, np.int64)
+        reason_all = np.where(R["anyal"], 1, 0).astype(np.int8)
+        leafunit = np.zeros(nb, bool)
+        if uu.size:
+            status_c[uu] = np.where(R["below"], 0, 1)
+            node_all[uu] = R["node"]
+            reason_all[uu] = R["reason"]
+            leafunit[uu[R["isleaf"]]] = True
+        ords = np.arange(base, base + nb, dtype=np.int64)
+        orig = ordinals_in[ords] if ordinals_in is not None else ords
+        base += nb
+        if calls == "text":
+            cols = ["cu", "rid", "node", "bas", "bid", "blk", "qcov", "rlen", "expid", "ntied", "tied", "lca", "tier",
+                    "reason", "bgen", "sgen", "sas", "sid", "nname", "nrank"]
+            C = {c: np.full(nb, "", object) for c in cols}
+            C["rid"] = np.asarray(b["ids"], object)
+            C["rlen"] = lens1.astype(str).astype(object)
+            C["expid"] = fmt(R["expid"], "%.4f") if R["expid"] is not None else np.full(nb, "", object)
+            C["cu"] = np.where(status_c == 1, "C", "U").astype(object)
+            C["node"] = node_all.astype(str).astype(object)
+            C["ntied"][:] = "0"
+            C["nname"][:] = "unclassified"
+            C["reason"] = np.asarray(REASONS, object)[reason_all]
+            if uu.size:
+                tst, ntied, tnames = R["tst"], R["ntied"], names[R["tgid"]].astype(object)
+                tied_str = np.empty(uu.size, object)
+                single = ntied == 1
+                tied_str[single] = tnames[tst[single]]
+                for j in np.flatnonzero(~single):
+                    lst = list(tnames[tst[j]:tst[j] + ntied[j]])
+                    tied_str[j] = ",".join(lst[:k["max_ties"]]) + (",..." if len(lst) > k["max_ties"] else "")
+                C["bas"][uu] = R["bestsc"].astype(str)
+                C["bid"][uu] = fmt(R["bident"], "%.4f")
+                C["blk"][uu] = R["col_best"].astype(str)
+                C["qcov"][uu] = np.where(lens1[uu] > 0, fmt(R["col_best"] / np.maximum(lens1[uu], 1), "%.3f"), "")
+                C["ntied"][uu] = ntied.astype(str)
+                C["tied"][uu] = tied_str
+                C["lca"][uu] = R["lca"].astype(str)
+                C["tier"][uu] = np.where(R["below"], "", np.asarray(TIERS, object)[R["tier"]])
+                C["bgen"][uu] = names[R["gid_best"]].astype(object)
+                hs = R["sgid"] >= 0
+                sg = np.full(uu.size, "", object)
+                sg[hs] = names[R["sgid"][hs]]
+                C["sgen"][uu] = sg
+                sa = np.full(uu.size, "", object)
+                sa[hs] = R["sas"][hs].astype(str)
+                C["sas"][uu] = sa
+                si = np.full(uu.size, "", object)
+                si[hs] = fmt(R["sid"][hs], "%.4f")
+                C["sid"][uu] = si
+                C["nname"][uu] = np.where(R["below"], "unclassified", vt.names[R["node"]])
+                C["nrank"][uu] = np.where(R["below"], "", vt.ranks[R["node"]])
+            pcsv.write_csv(pa.table({c: pa.array(C[c], pa.string()) for c in cols}), sink, write_options=wopts)
+        else:
+            def full(v, fill, dt, idx=uu):
+                a_ = np.full(nb, fill, dt)
+                if idx.size:
+                    a_[idx] = v
+                return a_
+            tier_all = full(R.get("tier", np.zeros(0)), 0, np.int8)
+            if uu.size:
+                tier_all[uu[R["below"]]] = 4
+            offs = np.zeros(nb + 1, np.int32)
+            if uu.size:
+                cnt = np.zeros(nb, np.int32)
+                cnt[uu] = R["ntied"]
+                np.cumsum(cnt, out=offs[1:])
+            tied_vals = R["tgid"].astype(np.int32) if uu.size else np.zeros(0, np.int32)
+            t = pa.table({
+                "read_ordinal": ords, "original_ordinal": orig, "read_id": pa.array(b["ids"], pa.string()),
+                "status": status_c, "taxid": node_all.astype(np.int32),
+                "node_depth": np.where(status_c == 1, vt.depth[node_all] + 1, 0).astype(np.int8),
+                "lca": full(R.get("lca", np.zeros(0)), 0, np.int32), "tier": tier_all, "reason": reason_all,
+                "best_gid": full(R.get("gid_best", np.zeros(0)), -1, np.int32),
+                "best_AS": full(R.get("bestsc", np.zeros(0)), -1, np.int32),
+                "best_identity": full(R.get("bident", np.zeros(0)), np.nan, np.float32),
+                "block": full(R.get("col_best", np.zeros(0)), -1, np.int32),
+                "n_tied": full(R.get("ntied", np.zeros(0)), 0, np.int16),
+                "tied_gids": pa.ListArray.from_arrays(pa.array(offs), pa.array(tied_vals)),
+                "second_gid": full(R.get("sgid", np.zeros(0)), -1, np.int32),
+                "second_AS": full(R.get("sas", np.zeros(0)), -1, np.int32),
+                "second_identity": full(R.get("sid", np.zeros(0)), np.nan, np.float32),
+                "read_len": lens1.astype(np.int32),
+                "exp_identity": (R["expid"].astype(np.float32) if R["expid"] is not None else np.full(nb, np.nan, np.float32))})
+            if pw is None:
+                pw = pq.ParquetWriter(out + ".calls.parquet", t.schema, compression="zstd")
+            pw.write_table(t)
+        # counters
+        for rc, cnt in zip(*np.unique(reason_all, return_counts=True)):
+            status[REASONS[int(rc)]] += int(cnt)
+        by_tier["U"] += int((status_c == 0).sum())
+        if uu.size:
+            keep = ~R["below"]
+            for t_, cnt in zip(*np.unique(R["tier"][keep], return_counts=True)):
+                by_tier[TIERS[int(t_)]] += int(cnt)
+            for t_, cnt in zip(*np.unique(R["node"][keep], return_counts=True)):
+                direct[int(t_)] += int(cnt)
+            for t_, cnt in zip(*np.unique(R["node"][R["isleaf"] & R["own"]], return_counts=True)):
+                leaf_own[int(t_)] += int(cnt)
+            for t_, cnt in zip(*np.unique(R["node"][R["isleaf"] & ~R["own"]], return_counts=True)):
+                leaf_ref[int(t_)] += int(cnt)
+        if unresolved is not None:
+            un = np.flatnonzero(~leafunit)
+            recs = seedmap.raw_records(b, un)
+            unresolved[0].write(recs[0])
+            if unresolved[1] is not None and len(recs) > 1:
+                unresolved[1].write(recs[1])
+            unres_ord.append(orig[un])
+    if sink is not None:
+        sink.close()
+    if pw is not None:
+        pw.close()
+    ex = dict(extra or {})
+    if unresolved is not None:
+        uo = np.concatenate(unres_ord) if unres_ord else np.zeros(0, np.int64)
+        ex["unresolved_written"] = int(uo.size)
+        ex["unresolved_ordinals"] = uo
+    ex["calls_format"] = calls
+    return _write_tables(out, n, status, by_tier, direct, leaf_own, leaf_ref, n_any, n_hit, gt, tax, k,
+                         {kk: v for kk, v in ex.items() if kk != "unresolved_ordinals"}) | (
+        {"_unresolved_ordinals": ex["unresolved_ordinals"]} if "unresolved_ordinals" in ex else {})
 
 
 def classify(a):
@@ -959,12 +1263,37 @@ def classify(a):
         stream = seedmap.map_stream(idx, a.reads, getattr(a, "reads2", None), GPU_SCHEME, batch=a.gpu_reads_batch,
                                     want_err=knobs.get("species_gate") == "deficit")
         store = MappingStore(a.out + ".mappings.parquet")
+        decisions, unres = [], None
+        upre = getattr(a, "unresolved_prefix", None)
+        if upre:
+            try:
+                from isal import igzip as _gz  # noqa: PLC0415
+            except ImportError:
+                _gz = gzip
+            unres = (_gz.open(upre + "_1.fq.gz", "wb", compresslevel=1),
+                     _gz.open(upre + "_2.fq.gz", "wb", compresslevel=1) if getattr(a, "reads2", None) else None)
+        ex = dict(backend="gpu", db=os.path.abspath(db), gpu_index=idx_dir, gpu_scheme=GPU_SCHEME,
+                  seed=dict(k=idx.k, w=idx.w))
         try:
-            summ = write_outputs(a.out, gpu_records(stream, knobs, store, idx), gt, tax, knobs, gz=a.gz,
-                                 extra=dict(backend="gpu", db=os.path.abspath(db), gpu_index=idx_dir,
-                                            gpu_scheme=GPU_SCHEME, seed=dict(k=idx.k, w=idx.w)))
+            if os.environ.get("MAG_READ_LCA_LOOP"):       # the per-read Python path (reference for checks)
+                summ = write_outputs(a.out, gpu_records(stream, knobs, store, idx, decisions, unres), gt, tax, knobs,
+                                     gz=a.gz, on_decision=decisions.append, extra=ex)
+            else:
+                import numpy as np  # noqa: PLC0415
+                oin = getattr(a, "ordinals_in", None)
+                summ = gpu_write_outputs(a.out, stream, gt, tax, knobs, store, idx, unresolved=unres, gz=a.gz, extra=ex,
+                                         calls=getattr(a, "calls", "text") or "text",
+                                         ordinals_in=np.load(oin) if oin else None)
+                uo = summ.pop("_unresolved_ordinals", None)
+                if upre and uo is not None:
+                    np.save(upre + ".ordinals.npy", uo)
         finally:
             store.close()
+            for h in (unres or ()):
+                if h is not None:
+                    h.close()
+        if upre and "unresolved_written" not in summ:
+            summ["unresolved_written"] = int(gpu_records.unresolved_count[0])
         summ.update(mapping_rows=store.rows, wall_seconds=round(time.time() - t0, 1),
                     mapping_note="every scored candidate is in PREFIX.mappings.parquet (no text PAF on this backend)")
         json.dump(summ, open(a.out + ".summary.json", "w"), indent=1)
@@ -995,7 +1324,7 @@ def classify(a):
     return summ
 
 
-def write_outputs(out, records, gt, tax, knobs, extra=None, gz=False):
+def write_outputs(out, records, gt, tax, knobs, extra=None, gz=False, on_decision=None):
     """Decide each record (id, len, exp_identity, hits, any_aln) and write PREFIX.reads.tsv[.gz] plus the
     per-node / per-MAG / per-rank tables and PREFIX.summary.json. Streams: memory does not grow with reads."""
     n = n_any = n_hit = 0
@@ -1017,6 +1346,8 @@ def write_outputs(out, records, gt, tax, knobs, extra=None, gz=False):
                 reason = "subthreshold"
             status[reason] += 1
             by_tier[tier if cu == "C" else "U"] += 1
+            if on_decision is not None:
+                on_decision(cu == "C" and tax.rank.get(node) == "species")
             if cu == "C":
                 direct[node] += 1
                 if tax.rank.get(node) == "species":
@@ -1039,6 +1370,11 @@ def write_outputs(out, records, gt, tax, knobs, extra=None, gz=False):
                 tax.name.get(node, "unclassified") if cu == "C" else "unclassified",
                 tax.rank.get(node, "") if cu == "C" else "")) + "\n")
 
+    return _write_tables(out, n, status, by_tier, direct, leaf_own, leaf_ref, n_any, n_hit, gt, tax, knobs, extra)
+
+
+def _write_tables(out, n, status, by_tier, direct, leaf_own, leaf_ref, n_any, n_hit, gt, tax, knobs, extra):
+    """Per-node, per-MAG and per-rank tables plus PREFIX.summary.json from the decision counters."""
     # per-node table (kaiju2table-like, plus cumulative clade counts)
     clade = Counter()
     for t, c in direct.items():
@@ -1401,7 +1737,7 @@ def _unassembled_gpu(a):
     o1 = _gz.open(a.out + ".unassembled_1.fq.gz", "wb", compresslevel=1)
     o2 = _gz.open(a.out + ".unassembled_2.fq.gz", "wb", compresslevel=1)
     store = MappingStore(a.out + ".assembly.mappings.parquet")
-    n = n_un = 0
+    n = n_un = mates_aligned = 0
     for b, res, _ in seedmap.map_stream(idx, a.reads, a.reads2, GPU_SCHEME, batch=a.gpu_reads_batch):
         store.write(b, res, idx)
         nb = b["n"]
@@ -1410,6 +1746,7 @@ def _unassembled_gpu(a):
             L = b["lens"][res["read"].astype(np.int64)]
             ok = (res["columns"] >= a.min_qcov * L) & (res["identity"] >= a.min_id) & (res["score"] > 0)
             assembled[(res["read"][ok].astype(np.int64)) % nb] = True
+            mates_aligned += int(np.unique(res["read"][ok]).size)
         un = np.flatnonzero(~assembled)
         w1, w2 = seedmap.raw_records(b, un)
         o1.write(w1)
@@ -1419,10 +1756,13 @@ def _unassembled_gpu(a):
     for h in (o1, o2):
         h.close()
     store.close()
+    idx.release()
+    del idx
     shutil.rmtree(idx_dir, ignore_errors=True)
     summ = dict(reads=a.reads, reads2=a.reads2, assembly=os.path.abspath(a.assembly), min_contig=a.min_contig,
                 backend="gpu", min_qcov=a.min_qcov, min_id=a.min_id, pairs=n, unassembled_pairs=n_un,
                 unassembled_share=round(n_un / max(n, 1), 5), mapping_rows=store.rows,
+                mates_aligned=mates_aligned, mates_aligned_share=round(mates_aligned / max(2 * n, 1), 5),
                 rule=("unassembled = no mate has a gpusw.seedmap candidate covering >= min_qcov of the mate at "
                       ">= min_id gap-compressed identity on a contig >= min_contig"),
                 seconds=round(time.time() - t0, 1))
@@ -1473,6 +1813,50 @@ def _write_unresolved(prefix, reads1, reads2, out1, out2):
     return n
 
 
+def _merge_parquet_calls(out, names):
+    """Vectorized cascade merge over original reads: the first tier with a leaf (species) call wins, else
+    the deepest clade call (earlier tier on equal depth), else unclassified. Writes PREFIX.final.parquet."""
+    import numpy as np  # noqa: PLC0415
+    import pyarrow as pa  # noqa: PLC0415
+    import pyarrow.parquet as pq  # noqa: PLC0415
+    cols = ["original_ordinal", "read_id", "status", "taxid", "node_depth", "best_gid", "best_identity", "best_AS"]
+    T = [pq.read_table(f"{out}.{nm}.calls.parquet", columns=cols) for nm in names]
+    N = T[0].num_rows
+    ids = T[0].column("read_id")
+    pick_tier = np.full(N, -1, np.int8)
+    pick_depth = np.zeros(N, np.int8)
+    fields = {c: np.zeros(N, np.int64) for c in ("taxid", "best_gid", "best_AS")}
+    fields["best_identity"] = np.full(N, np.nan)
+    for ti, t in enumerate(T):
+        o = t.column("original_ordinal").to_numpy()
+        stc = t.column("status").to_numpy() == 1
+        d = np.where(stc, t.column("node_depth").to_numpy(), 0).astype(np.int8)   # 7 species ... 1 superkingdom
+        cur = pick_depth[o]
+        better = stc & (((d == 7) & (cur != 7)) | ((cur != 7) & (d > cur)))
+        sel = o[better]
+        pick_tier[sel] = ti
+        pick_depth[sel] = d[better]
+        for c in ("taxid", "best_gid", "best_AS"):
+            fields[c][sel] = t.column(c).to_numpy()[better]
+        fields["best_identity"][sel] = t.column("best_identity").to_numpy()[better]
+    final = Counter()
+    for ti, nm in enumerate(names):
+        m = pick_tier == ti
+        final[f"{nm}:leaf"] += int((m & (pick_depth == 7)).sum())
+        final[f"{nm}:clade"] += int((m & (pick_depth != 7)).sum())
+    final["U"] += int((pick_tier < 0).sum())
+    pq.write_table(pa.table({"original_ordinal": np.arange(N, dtype=np.int64), "read_id": ids,
+                             "final_tier": pick_tier, "final_tier_name_index": pick_tier,
+                             "taxid": fields["taxid"].astype(np.int32), "best_gid": fields["best_gid"].astype(np.int32),
+                             "best_AS": fields["best_AS"].astype(np.int32),
+                             "best_identity": fields["best_identity"].astype(np.float32),
+                             "depth": pick_depth}), out + ".final.parquet", compression="zstd")
+    json.dump(dict(tiers=names, depth="7 species leaf, 6 genus, 5 family, 1 higher, 0 unclassified",
+                   final_tier="index into tiers (-1 = unclassified)", taxid="node in that tier's DB taxonomy",
+                   best_gid="index into that tier's calls.meta.json genomes"), open(out + ".final.meta.json", "w"))
+    return final
+
+
 def cmd_cascade(a):
     """Staggered classification: tier 1 (e.g. the sample's own MAGs) -> tier 2 (the dataset's other
     MAGs) -> tier 3 (external genomes). A read (pair) stops at the first tier that gives it a leaf
@@ -1486,12 +1870,16 @@ def cmd_cascade(a):
         tiers.append((name, db))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
     r1, r2 = a.reads, a.reads2
+    ords_in = None
     manifest = dict(reads=a.reads, reads2=a.reads2, tiers=[], started=time.strftime("%Y-%m-%d %H:%M:%S %Z"))
     t0 = time.time()
     for i, (name, db) in enumerate(tiers):
         pref = f"{a.out}.{name}"
+        want_unres = i + 1 < len(tiers) or getattr(a, "keep_unresolved", False)
         ns = argparse.Namespace(**{**vars(a), "db": db, "reads": r1, "reads2": r2, "out": pref, "paf": None,
-                                   "index": None, "gz": True})
+                                   "index": None, "gz": True,
+                                   "unresolved_prefix": f"{a.out}.{name}.unresolved" if want_unres else None,
+                                   "ordinals_in": ords_in})
         if os.path.exists(pref + ".summary.json") and a.resume:
             summ = json.load(open(pref + ".summary.json"))
             log(f"tier {name}: reusing {pref}.summary.json")
@@ -1500,12 +1888,28 @@ def cmd_cascade(a):
         entry = dict(name=name, db=os.path.abspath(db), reads_in=summ["reads"],
                      leaf=summ["leaf_reads"], classified=summ["classified"],
                      build_info=json.load(open(os.path.join(db, "build_info.json"))))
-        if i + 1 < len(tiers) or getattr(a, "keep_unresolved", False):
+        if want_unres:
             n1, n2 = f"{a.out}.{name}.unresolved_1.fq.gz", (f"{a.out}.{name}.unresolved_2.fq.gz" if r2 else None)
-            entry["passed_on"] = _write_unresolved(pref, r1, r2, n1, n2)
+            if "unresolved_written" in summ and os.path.exists(n1):
+                entry["passed_on"] = summ["unresolved_written"]          # written inline by the GPU pass
+            else:
+                entry["passed_on"] = _write_unresolved(pref, r1, r2, n1, n2)
             r1, r2 = n1, n2
+            on = f"{a.out}.{name}.unresolved.ordinals.npy"
+            ords_in = on if os.path.exists(on) else None
         manifest["tiers"].append(entry)
         log(f"tier {name}: {entry['reads_in']} in, {entry['leaf']} leaf, {entry.get('passed_on', 0)} passed on")
+    if all(os.path.exists(f"{a.out}.{name}.calls.parquet") for name, _ in tiers):
+        final = _merge_parquet_calls(a.out, [name for name, _ in tiers])
+        manifest.update(final=dict(final), seconds=round(time.time() - t0, 1),
+                        knobs={k: v for k, v in vars(a).items() if k in DEFAULT_READ_KNOBS and v is not None},
+                        note=("Per tier: PREFIX.<tier>.mappings.parquet (+ .meta.json) holds every scored candidate, "
+                              "PREFIX.<tier>.calls.parquet (+ .meta.json) the per-read call; PREFIX.final.parquet the "
+                              "merged call per original read (original_ordinal = position in the first tier's input). "
+                              "Thresholds and tier rules can be re-decided from the mappings without remapping."))
+        json.dump(manifest, open(a.out + ".manifest.json", "w"), indent=1)
+        log(f"cascade done: {dict(final)}")
+        return manifest
     # merge: stream every tier's reads in order (each later tier holds a subset, in order)
     streams = [_reads_rows(f"{a.out}.{name}") for name, _ in tiers]
     heads = [next(s_, None) for s_ in streams]
@@ -1590,6 +1994,8 @@ def main(argv=None):
     s.add_argument("--reads", required=True, help="FASTQ/FASTA (.gz ok); defines the read set")
     s.add_argument("--reads2", help="mate-2 FASTQ: reads are pairs (minimap2 paired mode); the pair is the unit")
     s.add_argument("--gz", action="store_true", help="write PREFIX.reads.tsv.gz")
+    s.add_argument("--calls", choices=["text", "parquet"], default="text",
+                   help="gpu backend: per-read calls as PREFIX.reads.tsv[.gz] (text) or PREFIX.calls.parquet")
     s.add_argument("--out", required=True, help="output prefix")
     s.add_argument("--paf", help="reuse this PAF instead of running minimap2")
     s.add_argument("--index", help="minimap2 target to use instead of DB/db.fna")
@@ -1629,6 +2035,8 @@ def main(argv=None):
     s.add_argument("--reads2")
     s.add_argument("--out", required=True, help="output prefix")
     s.add_argument("--resume", action="store_true", help="reuse finished tiers")
+    s.add_argument("--calls", choices=["text", "parquet"], default="text",
+                   help="gpu backend: per-read calls as text or parquet (parquet: vectorized merge, far less CPU)")
     s.add_argument("--keep-unresolved", action="store_true",
                    help="also write the last tier's unresolved reads (the input of a later tier)")
     s.add_argument("--preset", default="sr")

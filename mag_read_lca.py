@@ -381,7 +381,11 @@ def cmd_build(a):
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t")
         w.writeheader()
         w.writerows(rows)
-    info = dict(genomes=len(files), mags=len(mags), refs=len(files) - len(mags),
+    src = sum((["--genomes", d] for d in a.genomes), []) + sum((["--mags", d] for d in (a.mags or [])), []) + \
+        sum((["--taxonomy", t] for t in (a.taxonomy or [])), []) + \
+        (["--genome-groups", a.genome_groups] if a.genome_groups else []) + \
+        (["--allow-missing-lineage"] if a.allow_missing_lineage else [])
+    info = dict(argv=src, genomes=len(files), mags=len(mags), refs=len(files) - len(mags),
                 refs_grouped=len(groups), excluded=sorted(exclude),
                 db_contigs=n_contigs_total, db_bases=bases_total, taxonomy_nodes=len(parent),
                 missing_lineage=missing, taxonomy_sources=a.taxonomy,
@@ -808,6 +812,125 @@ def gpu_hits(a, gt, knobs, target, slim):
     return hits, any_aln, skipped, stats
 
 
+# ---------------------------------------------------------------- GPU-native backend (gpusw.seedmap)
+def gpu_seed_available():
+    try:
+        from gpusw import seedmap  # noqa: F401,PLC0415
+        return gpu_available()
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def gpu_seed_index(db, part_bp=400_000_000):
+    """DB_DIR/gpu_index_k19w10: minimizer index parts (<= 400 Mbp each, sized for an 8 GB card)."""
+    from gpusw import seedmap  # noqa: PLC0415
+    d = os.path.join(db, "gpu_index_k19w10")
+    if not os.path.exists(os.path.join(d, "index.json")):
+        codes, contigs = genome_codes(db)
+        clist = sorted(((n, o, l_) for n, (o, l_) in contigs.items()), key=lambda x: x[1])
+        seedmap.build_index(codes, clist, d, part_bp=part_bp, log=log)
+    return d
+
+
+_SEED_CACHE: dict = {}
+
+
+def cached_seed_index(idx_dir):
+    """One SeedIndex per index directory per process (a worker reuses it across samples)."""
+    from gpusw import seedmap  # noqa: PLC0415
+    key = os.path.abspath(idx_dir)
+    if key not in _SEED_CACHE:
+        if len(_SEED_CACHE) >= 2:                  # keep host RAM bounded: the dataset index + one more
+            _SEED_CACHE.pop(next(k for k in _SEED_CACHE if k != key))
+        _SEED_CACHE[key] = seedmap.SeedIndex(idx_dir, keep_on_gpu=_keep_index_on_gpu(idx_dir))
+    return _SEED_CACHE[key]
+
+
+def _keep_index_on_gpu(idx_dir, frac=0.5):
+    """Keep every part resident when the index takes < frac of the card's free memory."""
+    import cupy as cp  # noqa: PLC0415
+    need = sum(os.path.getsize(os.path.join(idx_dir, f)) for f in os.listdir(idx_dir) if f.endswith(".npz"))
+    return need < frac * cp.cuda.Device().mem_info[0]
+
+
+class MappingStore:
+    """Every scored GPU candidate, appended to a zstd parquet file (one row group per batch), all
+    numeric: read_ordinal (0-based position of the read/pair in the input FASTQ), mate (1/2), gid
+    (genome id), contig_id (global contig id), strand, ref_end, query_end, score, matches, columns
+    (gap-compressed), identity, seeds (votes). Genome and contig names go once into
+    PREFIX.meta.json (genomes; contigs per part with their global id offsets): the complete mapping
+    record, re-decidable without recomputation."""
+
+    def __init__(self, path):
+        self.path, self.w, self.rows, self.base = path, None, 0, 0
+
+    def _meta(self, index):
+        offs, o = [], 0
+        for p in index.parts:
+            offs.append(o)
+            o += int(p["contig"].size)
+        self.part_off = offs
+        meta = dict(index_dir=os.path.abspath(index.dir), k=index.k, w=index.w, genomes=index.genomes.tolist(),
+                    contig_part_offsets=offs, contigs=[c for p in index.parts for c in p["contig"].tolist()],
+                    columns=["read_ordinal", "mate", "gid", "contig_id", "strand", "ref_end", "query_end", "score",
+                             "matches", "columns", "identity", "seeds"])
+        json.dump(meta, open(self.path.replace(".parquet", "") + ".meta.json", "w"))
+
+    def write(self, b, res, index):
+        import numpy as np  # noqa: PLC0415
+        import pyarrow as pa  # noqa: PLC0415
+        import pyarrow.parquet as pq  # noqa: PLC0415
+        if self.w is None and not hasattr(self, "part_off"):
+            self._meta(index)
+        n = b["n"]
+        if res["read"].size:
+            r = res["read"].astype(np.int64)
+            unit = r % n if b["paired"] else r
+            cid = np.asarray(self.part_off, np.int64)[res["part"].astype(np.int64)] + res["contig"].astype(np.int64)
+            t = pa.table({
+                "read_ordinal": unit + self.base,
+                "mate": ((r >= n).astype(np.int8) + 1) if b["paired"] else np.ones(r.size, np.int8),
+                "gid": res["gid"].astype(np.int32), "contig_id": cid.astype(np.int32),
+                "strand": res["strand"].astype(np.int8), "ref_end": (res["wstart"] + res["end_ref"]).astype(np.int64),
+                "query_end": res["end_query"].astype(np.int32), "score": res["score"].astype(np.int32),
+                "matches": res["matches"].astype(np.int32), "columns": res["columns"].astype(np.int32),
+                "identity": res["identity"].astype(np.float32), "seeds": res["seeds"].astype(np.int32)})
+            if self.w is None:
+                self.w = pq.ParquetWriter(self.path, t.schema, compression="zstd")
+            self.w.write_table(t)
+            self.rows += t.num_rows
+        self.base += n
+
+    def close(self):
+        if self.w is not None:
+            self.w.close()
+
+
+def gpu_records(stream, knobs, store, index):
+    """Batches from seedmap.map_stream -> (id, len, exp_identity, hits, any_aln) records in read
+    order for write_outputs, with the reliability gate applied to each unit's best per genome."""
+    import numpy as np  # noqa: PLC0415
+    k = knobs
+    for b, res, best in stream:
+        store.write(b, res, index)
+        n = b["n"]
+        u, sc, col, idn = best["unit"], best["score"], best["columns"], best["identity"]
+        L = b["lens"][best["read"].astype(np.int64)]
+        anyal = np.zeros(n, bool)
+        anyal[u[sc > 0]] = True
+        ok = (sc > 0) & (col >= k["min_block"]) & (idn >= k["id_floor"]) & (col >= k["cov_min"] * np.maximum(L, 1))
+        u2, g2, s2, m2, i2, c2 = u[ok], best["genome"][ok], sc[ok], best["matches"][ok], idn[ok], col[ok]
+        st = np.searchsorted(u2, np.arange(n), "left")
+        en = np.searchsorted(u2, np.arange(n), "right")
+        err = b["err"]
+        lens1 = b["lens"][:n]
+        for i in range(n):
+            s0, s1 = int(st[i]), int(en[i])
+            hits = {str(g2[j]): (int(s2[j]), int(m2[j]), float(i2[j]), int(c2[j]), int(c2[j]))
+                    for j in range(s0, s1)} if s1 > s0 else {}
+            yield b["ids"][i], int(lens1[i]), (1.0 - float(err[i]) if err is not None else None), hits, bool(anyal[i])
+
+
 def classify(a):
     db = a.db
     gt, tax = GenomeTable(db), Taxonomy.from_dmp(db)
@@ -829,6 +952,23 @@ def classify(a):
     target = a.index or (os.path.join(db, f"db.{a.preset}.mmi")
                          if os.path.exists(os.path.join(db, f"db.{a.preset}.mmi"))
                          else os.path.join(db, "db.fna"))
+    if a.backend == "gpu" or (a.backend == "auto" and getattr(a, "reads2", None) and gpu_seed_available()):
+        from gpusw import seedmap  # noqa: PLC0415
+        idx_dir = gpu_seed_index(db)
+        idx = cached_seed_index(idx_dir)
+        stream = seedmap.map_stream(idx, a.reads, getattr(a, "reads2", None), GPU_SCHEME, batch=a.gpu_reads_batch,
+                                    want_err=knobs.get("species_gate") == "deficit")
+        store = MappingStore(a.out + ".mappings.parquet")
+        try:
+            summ = write_outputs(a.out, gpu_records(stream, knobs, store, idx), gt, tax, knobs, gz=a.gz,
+                                 extra=dict(backend="gpu", db=os.path.abspath(db), gpu_index=idx_dir,
+                                            gpu_scheme=GPU_SCHEME, seed=dict(k=idx.k, w=idx.w)))
+        finally:
+            store.close()
+        summ.update(mapping_rows=store.rows, wall_seconds=round(time.time() - t0, 1),
+                    mapping_note="every scored candidate is in PREFIX.mappings.parquet (no text PAF on this backend)")
+        json.dump(summ, open(a.out + ".summary.json", "w"), indent=1)
+        return summ
     backend = choose_backend(a.backend)
     if backend == "cuda" and getattr(a, "reads2", None):
         log("paired reads: using the CPU backend (GPU scoring of short reads is negligible next to chaining)")
@@ -1162,8 +1302,10 @@ def cmd_unassembled(a):
     write the pairs with NO mate aligned (the salterns pilot's 'unassembled' rule) to PREFIX.unassembled_
     {1,2}.fq.gz. The own-assembly alignments are kept as PREFIX.assembly.paf.gz (the mapping of every
     assembled pair), with a summary JSON. Streams in read order; O(1) memory."""
-    mm = a.minimap2 or MINIMAP2_DEFAULT
     os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
+    if a.backend == "gpu" or (a.backend == "auto" and gpu_seed_available()):
+        return _unassembled_gpu(a)
+    mm = a.minimap2 or MINIMAP2_DEFAULT
     target = a.assembly
     if a.min_contig > 0:                       # contigs >= min_contig only
         flt = a.out + ".asm_ge%d.fa" % a.min_contig
@@ -1239,6 +1381,56 @@ def cmd_unassembled(a):
     return summ
 
 
+def _unassembled_gpu(a):
+    """GPU pass 0: index the assembly (contigs >= min_contig), map pairs with gpusw.seedmap, call a
+    pair assembled when a mate has a candidate covering >= qcov of the mate at >= min_id identity;
+    write the other pairs' original FASTQ records; keep every candidate in assembly.mappings.parquet."""
+    import shutil  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    from gpusw import seedmap  # noqa: PLC0415
+    t0 = time.time()
+    idx_dir = a.out + ".asm_gpu_index"
+    if not os.path.exists(os.path.join(idx_dir, "index.json")):
+        seedmap.build_index_from_fasta([a.assembly], idx_dir, genome_of_path=lambda p: "assembly",
+                                       min_len=a.min_contig, part_bp=400_000_000, log=log)
+    idx = seedmap.SeedIndex(idx_dir, keep_on_gpu=_keep_index_on_gpu(idx_dir))
+    try:
+        from isal import igzip as _gz  # noqa: PLC0415
+    except ImportError:
+        _gz = gzip
+    o1 = _gz.open(a.out + ".unassembled_1.fq.gz", "wb", compresslevel=1)
+    o2 = _gz.open(a.out + ".unassembled_2.fq.gz", "wb", compresslevel=1)
+    store = MappingStore(a.out + ".assembly.mappings.parquet")
+    n = n_un = 0
+    for b, res, _ in seedmap.map_stream(idx, a.reads, a.reads2, GPU_SCHEME, batch=a.gpu_reads_batch):
+        store.write(b, res, idx)
+        nb = b["n"]
+        assembled = np.zeros(nb, bool)
+        if res["read"].size:
+            L = b["lens"][res["read"].astype(np.int64)]
+            ok = (res["columns"] >= a.min_qcov * L) & (res["identity"] >= a.min_id) & (res["score"] > 0)
+            assembled[(res["read"][ok].astype(np.int64)) % nb] = True
+        un = np.flatnonzero(~assembled)
+        w1, w2 = seedmap.raw_records(b, un)
+        o1.write(w1)
+        o2.write(w2)
+        n += nb
+        n_un += un.size
+    for h in (o1, o2):
+        h.close()
+    store.close()
+    shutil.rmtree(idx_dir, ignore_errors=True)
+    summ = dict(reads=a.reads, reads2=a.reads2, assembly=os.path.abspath(a.assembly), min_contig=a.min_contig,
+                backend="gpu", min_qcov=a.min_qcov, min_id=a.min_id, pairs=n, unassembled_pairs=n_un,
+                unassembled_share=round(n_un / max(n, 1), 5), mapping_rows=store.rows,
+                rule=("unassembled = no mate has a gpusw.seedmap candidate covering >= min_qcov of the mate at "
+                      ">= min_id gap-compressed identity on a contig >= min_contig"),
+                seconds=round(time.time() - t0, 1))
+    json.dump(summ, open(a.out + ".unassembled.json", "w"), indent=1)
+    log(f"pass 0 (gpu): {n_un}/{n} pairs unassembled ({100 * n_un / max(n, 1):.2f}%)")
+    return summ
+
+
 # =========================================================================== cascade
 _RANK_DEPTH = {"species": 7, "genus": 6, "family": 5, "order": 4, "class": 3, "phylum": 2, "superkingdom": 1}
 
@@ -1308,7 +1500,7 @@ def cmd_cascade(a):
         entry = dict(name=name, db=os.path.abspath(db), reads_in=summ["reads"],
                      leaf=summ["leaf_reads"], classified=summ["classified"],
                      build_info=json.load(open(os.path.join(db, "build_info.json"))))
-        if i + 1 < len(tiers):
+        if i + 1 < len(tiers) or getattr(a, "keep_unresolved", False):
             n1, n2 = f"{a.out}.{name}.unresolved_1.fq.gz", (f"{a.out}.{name}.unresolved_2.fq.gz" if r2 else None)
             entry["passed_on"] = _write_unresolved(pref, r1, r2, n1, n2)
             r1, r2 = n1, n2
@@ -1402,9 +1594,10 @@ def main(argv=None):
     s.add_argument("--paf", help="reuse this PAF instead of running minimap2")
     s.add_argument("--index", help="minimap2 target to use instead of DB/db.fna")
     s.add_argument("--preset", default="map-ont", help="minimap2 -x preset (sr for Illumina)")
-    s.add_argument("--backend", choices=["auto", "cpu", "cuda"], default="auto",
-                   help="cpu: minimap2 -c; cuda: minimap2 chaining + banded gpusw.warp scoring on the GPU; "
-                        "auto: cuda when gpusw.warp and a CUDA GPU are present")
+    s.add_argument("--backend", choices=["auto", "cpu", "cuda", "gpu"], default="auto",
+                   help="cpu: minimap2 -c; cuda: minimap2 chaining + banded gpusw.warp scoring; gpu: all mapping on "
+                        "the GPU (gpusw.seedmap); auto: gpu for paired reads, cuda for single reads, when available")
+    s.add_argument("--gpu-reads-batch", type=int, default=0, help="gpu: reads (pairs) per GPU batch (0 = size from free GPU memory)")
     s.add_argument("--gpu-band-min", type=int, default=500, help="cuda: band half-width floor (bases)")
     s.add_argument("--gpu-band-frac", type=float, default=0.05, help="cuda: band half-width as a fraction of read length")
     s.add_argument("--gpu-pad", type=int, default=50, help="cuda: bases added to each side of the genome window")
@@ -1418,6 +1611,9 @@ def main(argv=None):
     s = sub.add_parser("unassembled", help="pass 0: read pairs with no mate on the sample's own assembly")
     s.add_argument("--assembly", required=True, help="the sample's assembly contigs FASTA")
     s.add_argument("--min-contig", type=int, default=1000, help="only contigs >= this length count (0 = all)")
+    s.add_argument("--backend", choices=["auto", "cpu", "gpu"], default="auto")
+    s.add_argument("--gpu-reads-batch", type=int, default=0)
+    s.add_argument("--min-id", type=float, default=0.9, help="gpu: identity a mate's alignment needs to count")
     s.add_argument("--min-qcov", type=float, default=0.5,
                    help="a mate counts as assembled if its chain spans >= this fraction of it (0.5 reproduces "
                         "Bowtie2 end-to-end on the salterns pilot: 50.2%% vs 49.8%% unassembled, Jaccard 0.955)")
@@ -1433,8 +1629,11 @@ def main(argv=None):
     s.add_argument("--reads2")
     s.add_argument("--out", required=True, help="output prefix")
     s.add_argument("--resume", action="store_true", help="reuse finished tiers")
+    s.add_argument("--keep-unresolved", action="store_true",
+                   help="also write the last tier's unresolved reads (the input of a later tier)")
     s.add_argument("--preset", default="sr")
-    s.add_argument("--backend", choices=["auto", "cpu", "cuda"], default="auto")
+    s.add_argument("--backend", choices=["auto", "cpu", "cuda", "gpu"], default="auto")
+    s.add_argument("--gpu-reads-batch", type=int, default=0)
     s.add_argument("--gpu-band-min", type=int, default=500)
     s.add_argument("--gpu-band-frac", type=float, default=0.05)
     s.add_argument("--gpu-pad", type=int, default=50)

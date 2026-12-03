@@ -273,7 +273,14 @@ if __name__ == "__main__":
 
 
 def test_paired_streaming_and_cascade():
-    """Paired reads (pair = unit), streaming classify, build --include, and a two-tier cascade."""
+    """Paired reads (pair = unit), streaming classify, build --include, and a two-tier cascade, on the
+    CPU backend and (when available) the GPU-native backend."""
+    _paired_cascade("cpu")
+    if M.gpu_seed_available():
+        _paired_cascade("gpu")
+
+
+def _paired_cascade(backend):
     mm = M.MINIMAP2_DEFAULT if os.path.exists(M.MINIMAP2_DEFAULT) else shutil.which("minimap2")
     if not mm:
         print("skip: no minimap2")
@@ -304,7 +311,7 @@ def test_paired_streaming_and_cascade():
         M.main(["--minimap2", mm, "cascade", "--tier", f"own={os.path.join(tmp, 'db_t1')}",
                 "--tier", f"dataset={db_all}", "--reads", os.path.join(tmp, "r1.fq"),
                 "--reads2", os.path.join(tmp, "r2.fq"), "--out", out, "--threads", "2",
-                "--min-block", "50", "--cov-min", "0.8"])
+                "--min-block", "50", "--cov-min", "0.8", "--backend", backend])
         final = {l.split("\t")[0]: l.rstrip("\n").split("\t") for l in gzip.open(out + ".final.tsv.gz", "rt")
                  if not l.startswith("#")}
         assert final["pA"][1:4] == ["own", "C", "magA"], final["pA"]
@@ -313,6 +320,7 @@ def test_paired_streaming_and_cascade():
         assert final["pN"][2] == "U"
         man = json.load(open(out + ".manifest.json"))
         assert man["tiers"][0]["reads_in"] == 4 and man["tiers"][0]["passed_on"] == 3
-        assert os.path.exists(out + ".own.paf.gz") and os.path.exists(out + ".dataset.paf.gz")
+        for t in ("own", "dataset"):
+            assert os.path.exists(f"{out}.{t}.paf.gz") or os.path.exists(f"{out}.{t}.mappings.parquet")
     finally:
         shutil.rmtree(tmp)

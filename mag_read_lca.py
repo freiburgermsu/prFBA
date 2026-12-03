@@ -1880,8 +1880,15 @@ def cmd_cascade(a):
                                    "index": None, "gz": True,
                                    "unresolved_prefix": f"{a.out}.{name}.unresolved" if want_unres else None,
                                    "ordinals_in": ords_in})
-        if os.path.exists(pref + ".summary.json") and a.resume:
-            summ = json.load(open(pref + ".summary.json"))
+        prev = json.load(open(pref + ".summary.json")) if (a.resume and os.path.exists(pref + ".summary.json")) else None
+        want = getattr(a, "calls", "text") or "text"
+        reusable = prev is not None and prev.get("calls_format", "text") == want and (
+            want != "parquet" or os.path.exists(pref + ".calls.parquet"))
+        if reusable and want_unres:
+            reusable = os.path.exists(f"{a.out}.{name}.unresolved_1.fq.gz") and (
+                want != "parquet" or os.path.exists(f"{a.out}.{name}.unresolved.ordinals.npy"))
+        if reusable:
+            summ = prev
             log(f"tier {name}: reusing {pref}.summary.json")
         else:
             summ = classify(ns)

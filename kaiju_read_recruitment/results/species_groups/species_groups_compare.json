@@ -1,0 +1,2469 @@
+{
+ "pools": {
+  "mag": {
+   "legacy calibration_mag.json (all, ungrouped)|all": {
+    "0.95": {
+     "wrong_leaf": 0.1849,
+     "right_leaf": 0.0,
+     "right_clade": 0.4209,
+     "wrong_clade": 0.0457,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.975": {
+     "wrong_leaf": 0.0875,
+     "right_leaf": 0.0,
+     "right_clade": 0.5103,
+     "wrong_clade": 0.0537,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.985": {
+     "wrong_leaf": 0.0432,
+     "right_leaf": 0.0,
+     "right_clade": 0.5506,
+     "wrong_clade": 0.0577,
+     "unclassified": 0.3485,
+     "n": 41730
+    }
+   },
+   "recheck: new code, ungrouped DB|all": {
+    "0.95": {
+     "wrong_leaf": 0.1849,
+     "right_leaf": 0.0,
+     "right_clade": 0.4209,
+     "wrong_clade": 0.0457,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.975": {
+     "wrong_leaf": 0.0875,
+     "right_leaf": 0.0,
+     "right_clade": 0.5103,
+     "wrong_clade": 0.0537,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.985": {
+     "wrong_leaf": 0.0432,
+     "right_leaf": 0.0,
+     "right_clade": 0.5506,
+     "wrong_clade": 0.0577,
+     "unclassified": 0.3485,
+     "n": 41730
+    }
+   },
+   "recheck: new code, ungrouped DB|absent": {
+    "0.95": {
+     "wrong_leaf": 0.1849,
+     "right_leaf": 0.0,
+     "right_clade": 0.4209,
+     "wrong_clade": 0.0457,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.975": {
+     "wrong_leaf": 0.0875,
+     "right_leaf": 0.0,
+     "right_clade": 0.5103,
+     "wrong_clade": 0.0537,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.985": {
+     "wrong_leaf": 0.0432,
+     "right_leaf": 0.0,
+     "right_clade": 0.5506,
+     "wrong_clade": 0.0577,
+     "unclassified": 0.3485,
+     "n": 41730
+    }
+   },
+   "recheck: new code, ungrouped DB|present": {
+    "0.95": null,
+    "0.975": null,
+    "0.985": null
+   },
+   "grouped A+B|all": {
+    "0.95": {
+     "wrong_leaf": 0.0403,
+     "right_leaf": 0.1524,
+     "right_clade": 0.4134,
+     "wrong_clade": 0.0455,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.975": {
+     "wrong_leaf": 0.0204,
+     "right_leaf": 0.0728,
+     "right_clade": 0.5048,
+     "wrong_clade": 0.0535,
+     "unclassified": 0.3485,
+     "n": 41730
+    },
+    "0.985": {
+     "wrong_leaf": 0.0149,
+     "right_leaf": 0.0324,
+     "right_clade": 0.5467,
+     "wrong_clade": 0.0575,
+     "unclassified": 0.3485,
+     "n": 41730
+    }
+   },
+   "grouped A+B|absent": {
+    "0.95": {
+     "wrong_leaf": 0.0406,
+     "right_leaf": 0.0,
+     "right_clade": 0.4803,
+     "wrong_clade": 0.0491,
+     "unclassified": 0.4301,
+     "n": 30301
+    },
+    "0.975": {
+     "wrong_leaf": 0.018,
+     "right_leaf": 0.0,
+     "right_clade": 0.4965,
+     "wrong_clade": 0.0554,
+     "unclassified": 0.4301,
+     "n": 30301
+    },
+    "0.985": {
+     "wrong_leaf": 0.0127,
+     "right_leaf": 0.0,
+     "right_clade": 0.4986,
+     "wrong_clade": 0.0586,
+     "unclassified": 0.4301,
+     "n": 30301
+    }
+   },
+   "grouped A+B|present": {
+    "0.95": {
+     "wrong_leaf": 0.0395,
+     "right_leaf": 0.5564,
+     "right_clade": 0.2361,
+     "wrong_clade": 0.0358,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.975": {
+     "wrong_leaf": 0.0267,
+     "right_leaf": 0.2656,
+     "right_clade": 0.5268,
+     "wrong_clade": 0.0486,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.985": {
+     "wrong_leaf": 0.0206,
+     "right_leaf": 0.1184,
+     "right_clade": 0.6741,
+     "wrong_clade": 0.0546,
+     "unclassified": 0.1323,
+     "n": 11429
+    }
+   },
+   "grouped A+B|set A": {
+    "0.95": {
+     "wrong_leaf": 0.0485,
+     "right_leaf": 0.2415,
+     "right_clade": 0.4349,
+     "wrong_clade": 0.0256,
+     "unclassified": 0.2495,
+     "n": 26328
+    },
+    "0.975": {
+     "wrong_leaf": 0.0223,
+     "right_leaf": 0.1153,
+     "right_clade": 0.5798,
+     "wrong_clade": 0.033,
+     "unclassified": 0.2495,
+     "n": 26328
+    },
+    "0.985": {
+     "wrong_leaf": 0.0161,
+     "right_leaf": 0.0514,
+     "right_clade": 0.6461,
+     "wrong_clade": 0.0369,
+     "unclassified": 0.2495,
+     "n": 26328
+    }
+   },
+   "grouped A+B|set B": {
+    "0.95": {
+     "wrong_leaf": 0.0262,
+     "right_leaf": 0.0,
+     "right_clade": 0.3766,
+     "wrong_clade": 0.0795,
+     "unclassified": 0.5177,
+     "n": 15402
+    },
+    "0.975": {
+     "wrong_leaf": 0.0171,
+     "right_leaf": 0.0,
+     "right_clade": 0.3766,
+     "wrong_clade": 0.0886,
+     "unclassified": 0.5177,
+     "n": 15402
+    },
+    "0.985": {
+     "wrong_leaf": 0.0128,
+     "right_leaf": 0.0,
+     "right_clade": 0.3766,
+     "wrong_clade": 0.0928,
+     "unclassified": 0.5177,
+     "n": 15402
+    }
+   },
+   "grouped A+B+C|absent": {
+    "0.95": {
+     "wrong_leaf": 0.0594,
+     "right_leaf": 0.0,
+     "right_clade": 0.4869,
+     "wrong_clade": 0.058,
+     "unclassified": 0.3956,
+     "n": 52393
+    },
+    "0.975": {
+     "wrong_leaf": 0.0323,
+     "right_leaf": 0.0,
+     "right_clade": 0.4963,
+     "wrong_clade": 0.0757,
+     "unclassified": 0.3956,
+     "n": 52393
+    },
+    "0.985": {
+     "wrong_leaf": 0.0215,
+     "right_leaf": 0.0,
+     "right_clade": 0.4975,
+     "wrong_clade": 0.0853,
+     "unclassified": 0.3956,
+     "n": 52393
+    }
+   },
+   "grouped A+B+C|present": {
+    "0.95": {
+     "wrong_leaf": 0.0395,
+     "right_leaf": 0.5564,
+     "right_clade": 0.2361,
+     "wrong_clade": 0.0358,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.975": {
+     "wrong_leaf": 0.0267,
+     "right_leaf": 0.2656,
+     "right_clade": 0.5268,
+     "wrong_clade": 0.0486,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.985": {
+     "wrong_leaf": 0.0206,
+     "right_leaf": 0.1184,
+     "right_clade": 0.6741,
+     "wrong_clade": 0.0546,
+     "unclassified": 0.1323,
+     "n": 11429
+    }
+   },
+   "grouped A+B+C|set C alone": {
+    "0.95": {
+     "wrong_leaf": 0.0852,
+     "right_leaf": 0.0,
+     "right_clade": 0.4961,
+     "wrong_clade": 0.0703,
+     "unclassified": 0.3484,
+     "n": 22092
+    },
+    "0.975": {
+     "wrong_leaf": 0.052,
+     "right_leaf": 0.0,
+     "right_clade": 0.4961,
+     "wrong_clade": 0.1036,
+     "unclassified": 0.3484,
+     "n": 22092
+    },
+    "0.985": {
+     "wrong_leaf": 0.0336,
+     "right_leaf": 0.0,
+     "right_clade": 0.4961,
+     "wrong_clade": 0.1219,
+     "unclassified": 0.3484,
+     "n": 22092
+    }
+   }
+  },
+  "ext": {
+   "legacy calibration_ext.json (all, ungrouped)|all": {
+    "0.95": {
+     "wrong_leaf": 0.2031,
+     "right_leaf": 0.2168,
+     "right_clade": 0.3139,
+     "wrong_clade": 0.0399,
+     "unclassified": 0.2263,
+     "n": 41730
+    },
+    "0.975": {
+     "wrong_leaf": 0.0923,
+     "right_leaf": 0.1665,
+     "right_clade": 0.4637,
+     "wrong_clade": 0.0513,
+     "unclassified": 0.2263,
+     "n": 41730
+    },
+    "0.985": {
+     "wrong_leaf": 0.0434,
+     "right_leaf": 0.1135,
+     "right_clade": 0.5589,
+     "wrong_clade": 0.0579,
+     "unclassified": 0.2263,
+     "n": 41730
+    }
+   },
+   "recheck: new code, ungrouped DB|all": {
+    "0.95": {
+     "wrong_leaf": 0.2031,
+     "right_leaf": 0.2168,
+     "right_clade": 0.3139,
+     "wrong_clade": 0.0399,
+     "unclassified": 0.2263,
+     "n": 41730
+    },
+    "0.975": {
+     "wrong_leaf": 0.0923,
+     "right_leaf": 0.1665,
+     "right_clade": 0.4637,
+     "wrong_clade": 0.0513,
+     "unclassified": 0.2263,
+     "n": 41730
+    },
+    "0.985": {
+     "wrong_leaf": 0.0434,
+     "right_leaf": 0.1135,
+     "right_clade": 0.5589,
+     "wrong_clade": 0.0579,
+     "unclassified": 0.2263,
+     "n": 41730
+    }
+   },
+   "recheck: new code, ungrouped DB|absent": {
+    "0.95": {
+     "wrong_leaf": 0.2696,
+     "right_leaf": 0.0,
+     "right_clade": 0.382,
+     "wrong_clade": 0.051,
+     "unclassified": 0.2974,
+     "n": 30127
+    },
+    "0.975": {
+     "wrong_leaf": 0.1207,
+     "right_leaf": 0.0,
+     "right_clade": 0.516,
+     "wrong_clade": 0.0658,
+     "unclassified": 0.2974,
+     "n": 30127
+    },
+    "0.985": {
+     "wrong_leaf": 0.0552,
+     "right_leaf": 0.0,
+     "right_clade": 0.5729,
+     "wrong_clade": 0.0744,
+     "unclassified": 0.2974,
+     "n": 30127
+    }
+   },
+   "recheck: new code, ungrouped DB|present": {
+    "0.95": {
+     "wrong_leaf": 0.0304,
+     "right_leaf": 0.7799,
+     "right_clade": 0.1369,
+     "wrong_clade": 0.0112,
+     "unclassified": 0.0416,
+     "n": 11603
+    },
+    "0.975": {
+     "wrong_leaf": 0.0184,
+     "right_leaf": 0.5986,
+     "right_clade": 0.3278,
+     "wrong_clade": 0.0135,
+     "unclassified": 0.0416,
+     "n": 11603
+    },
+    "0.985": {
+     "wrong_leaf": 0.0125,
+     "right_leaf": 0.4083,
+     "right_clade": 0.5225,
+     "wrong_clade": 0.0152,
+     "unclassified": 0.0416,
+     "n": 11603
+    }
+   },
+   "grouped A+B|all": {
+    "0.95": {
+     "wrong_leaf": 0.0473,
+     "right_leaf": 0.3798,
+     "right_clade": 0.3069,
+     "wrong_clade": 0.0397,
+     "unclassified": 0.2263,
+     "n": 41730
+    },
+    "0.975": {
+     "wrong_leaf": 0.0248,
+     "right_leaf": 0.239,
+     "right_clade": 0.4588,
+     "wrong_clade": 0.0511,
+     "unclassified": 0.2263,
+     "n": 41730
+    },
+    "0.985": {
+     "wrong_leaf": 0.016,
+     "right_leaf": 0.1445,
+     "right_clade": 0.5555,
+     "wrong_clade": 0.0578,
+     "unclassified": 0.2263,
+     "n": 41730
+    }
+   },
+   "grouped A+B|absent": {
+    "0.95": {
+     "wrong_leaf": 0.0521,
+     "right_leaf": 0.0,
+     "right_clade": 0.4404,
+     "wrong_clade": 0.0632,
+     "unclassified": 0.4444,
+     "n": 18698
+    },
+    "0.975": {
+     "wrong_leaf": 0.0219,
+     "right_leaf": 0.0,
+     "right_clade": 0.4591,
+     "wrong_clade": 0.0746,
+     "unclassified": 0.4444,
+     "n": 18698
+    },
+    "0.985": {
+     "wrong_leaf": 0.0144,
+     "right_leaf": 0.0,
+     "right_clade": 0.4612,
+     "wrong_clade": 0.08,
+     "unclassified": 0.4444,
+     "n": 18698
+    }
+   },
+   "grouped A+B|present": {
+    "0.95": {
+     "wrong_leaf": 0.0434,
+     "right_leaf": 0.6882,
+     "right_clade": 0.1985,
+     "wrong_clade": 0.0206,
+     "unclassified": 0.0493,
+     "n": 23032
+    },
+    "0.975": {
+     "wrong_leaf": 0.0271,
+     "right_leaf": 0.4331,
+     "right_clade": 0.4584,
+     "wrong_clade": 0.0321,
+     "unclassified": 0.0493,
+     "n": 23032
+    },
+    "0.985": {
+     "wrong_leaf": 0.0172,
+     "right_leaf": 0.2617,
+     "right_clade": 0.632,
+     "wrong_clade": 0.0398,
+     "unclassified": 0.0493,
+     "n": 23032
+    }
+   },
+   "grouped A+B|set A": {
+    "0.95": {
+     "wrong_leaf": 0.0554,
+     "right_leaf": 0.5471,
+     "right_clade": 0.2806,
+     "wrong_clade": 0.0186,
+     "unclassified": 0.0983,
+     "n": 26328
+    },
+    "0.975": {
+     "wrong_leaf": 0.0275,
+     "right_leaf": 0.3486,
+     "right_clade": 0.4967,
+     "wrong_clade": 0.0289,
+     "unclassified": 0.0983,
+     "n": 26328
+    },
+    "0.985": {
+     "wrong_leaf": 0.0171,
+     "right_leaf": 0.2105,
+     "right_clade": 0.6381,
+     "wrong_clade": 0.036,
+     "unclassified": 0.0983,
+     "n": 26328
+    }
+   },
+   "grouped A+B|set B": {
+    "0.95": {
+     "wrong_leaf": 0.0334,
+     "right_leaf": 0.0939,
+     "right_clade": 0.3518,
+     "wrong_clade": 0.0756,
+     "unclassified": 0.4452,
+     "n": 15402
+    },
+    "0.975": {
+     "wrong_leaf": 0.02,
+     "right_leaf": 0.0518,
+     "right_clade": 0.3939,
+     "wrong_clade": 0.0891,
+     "unclassified": 0.4452,
+     "n": 15402
+    },
+    "0.985": {
+     "wrong_leaf": 0.014,
+     "right_leaf": 0.0316,
+     "right_clade": 0.4141,
+     "wrong_clade": 0.0951,
+     "unclassified": 0.4452,
+     "n": 15402
+    }
+   },
+   "grouped A+B+C|absent": {
+    "0.95": {
+     "wrong_leaf": 0.0942,
+     "right_leaf": 0.0,
+     "right_clade": 0.4924,
+     "wrong_clade": 0.058,
+     "unclassified": 0.3553,
+     "n": 40790
+    },
+    "0.975": {
+     "wrong_leaf": 0.0459,
+     "right_leaf": 0.0,
+     "right_clade": 0.501,
+     "wrong_clade": 0.0977,
+     "unclassified": 0.3553,
+     "n": 40790
+    },
+    "0.985": {
+     "wrong_leaf": 0.0262,
+     "right_leaf": 0.0,
+     "right_clade": 0.502,
+     "wrong_clade": 0.1165,
+     "unclassified": 0.3553,
+     "n": 40790
+    }
+   },
+   "grouped A+B+C|present": {
+    "0.95": {
+     "wrong_leaf": 0.0434,
+     "right_leaf": 0.6882,
+     "right_clade": 0.1985,
+     "wrong_clade": 0.0206,
+     "unclassified": 0.0493,
+     "n": 23032
+    },
+    "0.975": {
+     "wrong_leaf": 0.0271,
+     "right_leaf": 0.4331,
+     "right_clade": 0.4584,
+     "wrong_clade": 0.0321,
+     "unclassified": 0.0493,
+     "n": 23032
+    },
+    "0.985": {
+     "wrong_leaf": 0.0172,
+     "right_leaf": 0.2617,
+     "right_clade": 0.632,
+     "wrong_clade": 0.0398,
+     "unclassified": 0.0493,
+     "n": 23032
+    }
+   },
+   "grouped A+B+C|set C alone": {
+    "0.95": {
+     "wrong_leaf": 0.1299,
+     "right_leaf": 0.0,
+     "right_clade": 0.5365,
+     "wrong_clade": 0.0537,
+     "unclassified": 0.2799,
+     "n": 22092
+    },
+    "0.975": {
+     "wrong_leaf": 0.0663,
+     "right_leaf": 0.0,
+     "right_clade": 0.5365,
+     "wrong_clade": 0.1173,
+     "unclassified": 0.2799,
+     "n": 22092
+    },
+    "0.985": {
+     "wrong_leaf": 0.0362,
+     "right_leaf": 0.0,
+     "right_clade": 0.5365,
+     "wrong_clade": 0.1474,
+     "unclassified": 0.2799,
+     "n": 22092
+    }
+   }
+  }
+ },
+ "chosen": {
+  "mag|legacy|0.05": {
+   "identity": {
+    "t_species": 0.985,
+    "own_right_leaf": 0.4988,
+    "own_leaf_precision": 0.9994,
+    "loo_wrong_leaf": 0.0432,
+    "loo_right_leaf": 0.0
+   },
+   "deficit": {
+    "t_deficit": 0.005,
+    "own_right_leaf": 0.5234,
+    "own_leaf_precision": 0.9991,
+    "loo_wrong_leaf": 0.0463,
+    "loo_right_leaf": 0.0
+   }
+  },
+  "mag|legacy|0.1": {
+   "identity": {
+    "t_species": 0.975,
+    "own_right_leaf": 0.6425,
+    "own_leaf_precision": 0.9995,
+    "loo_wrong_leaf": 0.0875,
+    "loo_right_leaf": 0.0
+   },
+   "deficit": {
+    "t_deficit": 0.0175,
+    "own_right_leaf": 0.702,
+    "own_leaf_precision": 0.9993,
+    "loo_wrong_leaf": 0.099,
+    "loo_right_leaf": 0.0
+   }
+  },
+  "mag|recheck|0.05": {
+   "identity": {
+    "t_species": 0.985,
+    "own_right_leaf": 0.4988,
+    "own_leaf_precision": 0.9994,
+    "loo_wrong_leaf": 0.0432,
+    "loo_right_leaf": 0.0,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.0432,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": null,
+    "loo_present_right_leaf": null
+   },
+   "deficit": {
+    "t_deficit": 0.005,
+    "own_right_leaf": 0.5234,
+    "own_leaf_precision": 0.9991,
+    "loo_wrong_leaf": 0.0463,
+    "loo_right_leaf": 0.0,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.0463,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": null,
+    "loo_present_right_leaf": null
+   }
+  },
+  "mag|recheck|0.1": {
+   "identity": {
+    "t_species": 0.975,
+    "own_right_leaf": 0.6425,
+    "own_leaf_precision": 0.9995,
+    "loo_wrong_leaf": 0.0875,
+    "loo_right_leaf": 0.0,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.0875,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": null,
+    "loo_present_right_leaf": null
+   },
+   "deficit": {
+    "t_deficit": 0.0175,
+    "own_right_leaf": 0.702,
+    "own_leaf_precision": 0.9993,
+    "loo_wrong_leaf": 0.099,
+    "loo_right_leaf": 0.0,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.099,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": null,
+    "loo_present_right_leaf": null
+   }
+  },
+  "mag|grouped A+B|0.05": {
+   "identity": {
+    "t_species": 0.945,
+    "own_right_leaf": 0.8206,
+    "own_leaf_precision": 0.9997,
+    "loo_wrong_leaf": 0.0453,
+    "loo_right_leaf": 0.1588,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0469,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0409,
+    "loo_present_right_leaf": 0.5799
+   },
+   "deficit": {
+    "t_deficit": 0.04,
+    "own_right_leaf": 0.8441,
+    "own_leaf_precision": 0.9996,
+    "loo_wrong_leaf": 0.0472,
+    "loo_right_leaf": 0.1574,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.049,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0423,
+    "loo_present_right_leaf": 0.5746
+   }
+  },
+  "mag|grouped A+B|0.1": {
+   "identity": {
+    "t_species": 0.915,
+    "own_right_leaf": 0.8689,
+    "own_leaf_precision": 0.9992,
+    "loo_wrong_leaf": 0.0823,
+    "loo_right_leaf": 0.1735,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0939,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0514,
+    "loo_present_right_leaf": 0.6334
+   },
+   "deficit": {
+    "t_deficit": 0.0725,
+    "own_right_leaf": 0.9008,
+    "own_leaf_precision": 0.9991,
+    "loo_wrong_leaf": 0.0872,
+    "loo_right_leaf": 0.1798,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0997,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.054,
+    "loo_present_right_leaf": 0.6565
+   }
+  },
+  "mag|grouped A+B, all-pool rule|0.05": 0.945,
+  "mag|grouped A+B, all-pool rule|0.1": 0.905,
+  "mag|grouped A+B+C|0.05": {
+   "identity": {
+    "t_species": 0.96,
+    "own_right_leaf": 0.7658,
+    "own_leaf_precision": 0.9998,
+    "loo_wrong_leaf": 0.0456,
+    "loo_right_leaf": 0.0856,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0479,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0351,
+    "loo_present_right_leaf": 0.4782
+   },
+   "deficit": {
+    "t_deficit": 0.0225,
+    "own_right_leaf": 0.7551,
+    "own_leaf_precision": 0.9997,
+    "loo_wrong_leaf": 0.0445,
+    "loo_right_leaf": 0.066,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.047,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0329,
+    "loo_present_right_leaf": 0.3684
+   }
+  },
+  "mag|grouped A+B+C|0.1": {
+   "identity": {
+    "t_species": 0.92,
+    "own_right_leaf": 0.8637,
+    "own_leaf_precision": 0.9993,
+    "loo_wrong_leaf": 0.0875,
+    "loo_right_leaf": 0.1129,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0958,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0497,
+    "loo_present_right_leaf": 0.6302
+   },
+   "deficit": {
+    "t_deficit": 0.065,
+    "own_right_leaf": 0.8929,
+    "own_leaf_precision": 0.9992,
+    "loo_wrong_leaf": 0.0908,
+    "loo_right_leaf": 0.1163,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0994,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0514,
+    "loo_present_right_leaf": 0.6497
+   }
+  },
+  "ext|legacy|0.05": {
+   "identity": {
+    "t_species": 0.985,
+    "own_right_leaf": 0.5102,
+    "own_leaf_precision": 0.9856,
+    "loo_wrong_leaf": 0.0434,
+    "loo_right_leaf": 0.1135
+   },
+   "deficit": {
+    "t_deficit": 0.005,
+    "own_right_leaf": 0.5361,
+    "own_leaf_precision": 0.9855,
+    "loo_wrong_leaf": 0.0456,
+    "loo_right_leaf": 0.1097
+   }
+  },
+  "ext|legacy|0.1": {
+   "identity": {
+    "t_species": 0.975,
+    "own_right_leaf": 0.646,
+    "own_leaf_precision": 0.9807,
+    "loo_wrong_leaf": 0.0923,
+    "loo_right_leaf": 0.1665
+   },
+   "deficit": {
+    "t_deficit": 0.015,
+    "own_right_leaf": 0.6794,
+    "own_leaf_precision": 0.9808,
+    "loo_wrong_leaf": 0.0893,
+    "loo_right_leaf": 0.1688
+   }
+  },
+  "ext|recheck|0.05": {
+   "identity": {
+    "t_species": 0.985,
+    "own_right_leaf": 0.5102,
+    "own_leaf_precision": 0.9856,
+    "loo_wrong_leaf": 0.0434,
+    "loo_right_leaf": 0.1135,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.0552,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0125,
+    "loo_present_right_leaf": 0.4083
+   },
+   "deficit": {
+    "t_deficit": 0.005,
+    "own_right_leaf": 0.5361,
+    "own_leaf_precision": 0.9855,
+    "loo_wrong_leaf": 0.0456,
+    "loo_right_leaf": 0.1097,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.0582,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.013,
+    "loo_present_right_leaf": 0.3945
+   }
+  },
+  "ext|recheck|0.1": {
+   "identity": {
+    "t_species": 0.975,
+    "own_right_leaf": 0.646,
+    "own_leaf_precision": 0.9807,
+    "loo_wrong_leaf": 0.0923,
+    "loo_right_leaf": 0.1665,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.1207,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0184,
+    "loo_present_right_leaf": 0.5986
+   },
+   "deficit": {
+    "t_deficit": 0.015,
+    "own_right_leaf": 0.6794,
+    "own_leaf_precision": 0.9808,
+    "loo_wrong_leaf": 0.0893,
+    "loo_right_leaf": 0.1688,
+    "gate_pool": "all",
+    "loo_absent_wrong_leaf": 0.1161,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0197,
+    "loo_present_right_leaf": 0.6071
+   }
+  },
+  "ext|grouped A+B|0.05": {
+   "identity": {
+    "t_species": 0.955,
+    "own_right_leaf": 0.7834,
+    "own_leaf_precision": 0.9764,
+    "loo_wrong_leaf": 0.0427,
+    "loo_right_leaf": 0.3636,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0452,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0406,
+    "loo_present_right_leaf": 0.6588
+   },
+   "deficit": {
+    "t_deficit": 0.0325,
+    "own_right_leaf": 0.8125,
+    "own_leaf_precision": 0.978,
+    "loo_wrong_leaf": 0.044,
+    "loo_right_leaf": 0.3653,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0481,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0407,
+    "loo_present_right_leaf": 0.6619
+   }
+  },
+  "ext|grouped A+B|0.1": {
+   "identity": {
+    "t_species": 0.925,
+    "own_right_leaf": 0.8451,
+    "own_leaf_precision": 0.9652,
+    "loo_wrong_leaf": 0.0764,
+    "loo_right_leaf": 0.4193,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0963,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0602,
+    "loo_present_right_leaf": 0.7597
+   },
+   "deficit": {
+    "t_deficit": 0.06,
+    "own_right_leaf": 0.8739,
+    "own_leaf_precision": 0.9671,
+    "loo_wrong_leaf": 0.0759,
+    "loo_right_leaf": 0.4316,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0972,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0586,
+    "loo_present_right_leaf": 0.782
+   }
+  },
+  "ext|grouped A+B, all-pool rule|0.05": 0.95,
+  "ext|grouped A+B, all-pool rule|0.1": 0.905,
+  "ext|grouped A+B+C|0.05": {
+   "identity": {
+    "t_species": 0.975,
+    "own_right_leaf": 0.6555,
+    "own_leaf_precision": 0.9842,
+    "loo_wrong_leaf": 0.0391,
+    "loo_right_leaf": 0.1563,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0459,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0271,
+    "loo_present_right_leaf": 0.4331
+   },
+   "deficit": {
+    "t_deficit": 0.0125,
+    "own_right_leaf": 0.6605,
+    "own_leaf_precision": 0.9853,
+    "loo_wrong_leaf": 0.0382,
+    "loo_right_leaf": 0.1385,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0453,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0257,
+    "loo_present_right_leaf": 0.3839
+   }
+  },
+  "ext|grouped A+B+C|0.1": {
+   "identity": {
+    "t_species": 0.95,
+    "own_right_leaf": 0.8001,
+    "own_leaf_precision": 0.9739,
+    "loo_wrong_leaf": 0.0759,
+    "loo_right_leaf": 0.2483,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0942,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0434,
+    "loo_present_right_leaf": 0.6882
+   },
+   "deficit": {
+    "t_deficit": 0.0375,
+    "own_right_leaf": 0.83,
+    "own_leaf_precision": 0.976,
+    "loo_wrong_leaf": 0.0782,
+    "loo_right_leaf": 0.2523,
+    "gate_pool": "absent",
+    "loo_absent_wrong_leaf": 0.0973,
+    "loo_absent_right_leaf": 0.0,
+    "loo_present_wrong_leaf": 0.0443,
+    "loo_present_right_leaf": 0.699
+   }
+  }
+ },
+ "per_sample": {
+  "CAN_1|mag": {
+   "before": 67148,
+   "after": 67839,
+   "reads": 99647,
+   "pct_before": 67.386,
+   "pct_after": 68.079
+  },
+  "CAN_1|ext": {
+   "before": 69624,
+   "after": 70279,
+   "reads": 99647,
+   "pct_before": 69.871,
+   "pct_after": 70.528
+  },
+  "CAN_2|mag": {
+   "before": 62887,
+   "after": 63615,
+   "reads": 100087,
+   "pct_before": 62.832,
+   "pct_after": 63.56
+  },
+  "CAN_2|ext": {
+   "before": 65425,
+   "after": 66130,
+   "reads": 100087,
+   "pct_before": 65.368,
+   "pct_after": 66.073
+  },
+  "CAN_3|mag": {
+   "before": 64489,
+   "after": 65191,
+   "reads": 100300,
+   "pct_before": 64.296,
+   "pct_after": 64.996
+  },
+  "CAN_3|ext": {
+   "before": 66889,
+   "after": 67567,
+   "reads": 100300,
+   "pct_before": 66.689,
+   "pct_after": 67.365
+  },
+  "CAN_4|mag": {
+   "before": 75404,
+   "after": 75581,
+   "reads": 99897,
+   "pct_before": 75.482,
+   "pct_after": 75.659
+  },
+  "CAN_4|ext": {
+   "before": 78295,
+   "after": 78465,
+   "reads": 99897,
+   "pct_before": 78.376,
+   "pct_after": 78.546
+  },
+  "CAN_5|mag": {
+   "before": 76681,
+   "after": 76820,
+   "reads": 100547,
+   "pct_before": 76.264,
+   "pct_after": 76.402
+  },
+  "CAN_5|ext": {
+   "before": 79245,
+   "after": 79385,
+   "reads": 100547,
+   "pct_before": 78.814,
+   "pct_after": 78.953
+  }
+ },
+ "sum_check": {
+  "grp_ext_CAN_1": {
+   "sum_nt_leaf": 70279,
+   "leaf_reads": 70279,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_ext_CAN_3": {
+   "sum_nt_leaf": 67567,
+   "leaf_reads": 67567,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_ext_CAN_4": {
+   "sum_nt_leaf": 78465,
+   "leaf_reads": 78465,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_ext_CAN_5": {
+   "sum_nt_leaf": 79385,
+   "leaf_reads": 79385,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_ext_full": {
+   "sum_nt_leaf": 66130,
+   "leaf_reads": 66130,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_ext_looA": {
+   "sum_nt_leaf": 15863,
+   "leaf_reads": 15863,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_ext_looB": {
+   "sum_nt_leaf": 1961,
+   "leaf_reads": 1961,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_ext_looC": {
+   "sum_nt_leaf": 2870,
+   "leaf_reads": 2870,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_CAN_1": {
+   "sum_nt_leaf": 67839,
+   "leaf_reads": 67839,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_CAN_3": {
+   "sum_nt_leaf": 65191,
+   "leaf_reads": 65191,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_CAN_4": {
+   "sum_nt_leaf": 75581,
+   "leaf_reads": 75581,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_CAN_5": {
+   "sum_nt_leaf": 76820,
+   "leaf_reads": 76820,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_full": {
+   "sum_nt_leaf": 63615,
+   "leaf_reads": 63615,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_looA": {
+   "sum_nt_leaf": 7636,
+   "leaf_reads": 7636,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_looB": {
+   "sum_nt_leaf": 403,
+   "leaf_reads": 403,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "grp_mag_looC": {
+   "sum_nt_leaf": 1883,
+   "leaf_reads": 1883,
+   "equal": true,
+   "shared_rows": 23
+  },
+  "ext_CAN_1": {
+   "sum_nt_leaf": 69624,
+   "leaf_reads": 69624,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "ext_CAN_3": {
+   "sum_nt_leaf": 66889,
+   "leaf_reads": 66889,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "ext_CAN_4": {
+   "sum_nt_leaf": 78295,
+   "leaf_reads": 78295,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "ext_CAN_5": {
+   "sum_nt_leaf": 79245,
+   "leaf_reads": 79245,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "ext_full": {
+   "sum_nt_leaf": 65425,
+   "leaf_reads": 65425,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "ext_looA": {
+   "sum_nt_leaf": 15570,
+   "leaf_reads": 15570,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "ext_looB": {
+   "sum_nt_leaf": 1953,
+   "leaf_reads": 1953,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "mag_CAN_1": {
+   "sum_nt_leaf": 67148,
+   "leaf_reads": 67148,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "mag_CAN_3": {
+   "sum_nt_leaf": 64489,
+   "leaf_reads": 64489,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "mag_CAN_4": {
+   "sum_nt_leaf": 75404,
+   "leaf_reads": 75404,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "mag_CAN_5": {
+   "sum_nt_leaf": 76681,
+   "leaf_reads": 76681,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "mag_full": {
+   "sum_nt_leaf": 62887,
+   "leaf_reads": 62887,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "mag_looA": {
+   "sum_nt_leaf": 7321,
+   "leaf_reads": 7321,
+   "equal": true,
+   "shared_rows": 0
+  },
+  "mag_looB": {
+   "sum_nt_leaf": 396,
+   "leaf_reads": 396,
+   "equal": true,
+   "shared_rows": 0
+  }
+ },
+ "per_mag": {
+  "mag|ungrouped (recheck)|A|CAN_1_bin.210": {
+   "leaf_taxid": 41,
+   "leaf_name": "CAN_1_bin.210",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 1128,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.266,
+     "right_clade": 0.6764,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0461,
+     "right_clade": 0.8963,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.985": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0213,
+     "right_clade": 0.9158,
+     "wrong_clade": 0.016,
+     "unclassified": 0.047,
+     "n": 1128
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   }
+  },
+  "mag|ungrouped (recheck)|A|CAN_2_bin.85": {
+   "leaf_taxid": 96,
+   "leaf_name": "CAN_2_bin.85",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.5685,
+     "right_clade": 0.2635,
+     "wrong_clade": 0.0358,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2725,
+     "right_clade": 0.5467,
+     "wrong_clade": 0.0486,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.985": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1247,
+     "right_clade": 0.6884,
+     "wrong_clade": 0.0546,
+     "unclassified": 0.1323,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_5_bin.106",
+    "share": 0.3332
+   },
+   "top_wrong_genome": {
+    "name": "CAN_5_bin.106",
+    "share": 0.3332
+   }
+  },
+  "mag|ungrouped (recheck)|B|coasm_bin.365": {
+   "leaf_taxid": 527,
+   "leaf_name": "coasm_bin.365",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 461,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2191,
+     "right_clade": 0.4599,
+     "wrong_clade": 0.0499,
+     "unclassified": 0.2711,
+     "n": 461
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1345,
+     "right_clade": 0.4599,
+     "wrong_clade": 0.1345,
+     "unclassified": 0.2711,
+     "n": 461
+    },
+    "0.985": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0781,
+     "right_clade": 0.4599,
+     "wrong_clade": 0.1909,
+     "unclassified": 0.2711,
+     "n": 461
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_2_bin.85",
+    "share": 0.154
+   },
+   "top_wrong_genome": {
+    "name": "CAN_2_bin.85",
+    "share": 0.154
+   }
+  },
+  "mag|grouped A+B|A|CAN_1_bin.210": {
+   "leaf_taxid": 41,
+   "leaf_name": "CAN_1_bin.210",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 1128,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.915": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.6525,
+     "right_clade": 0.2917,
+     "wrong_clade": 0.0089,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.945": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.3378,
+     "right_clade": 0.6055,
+     "wrong_clade": 0.0098,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.266,
+     "right_clade": 0.6764,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   }
+  },
+  "mag|grouped A+B|A|CAN_2_bin.85": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "present",
+   "conspecifics_in_db": [
+    "CAN_4_bin.192",
+    "CAN_5_bin.106"
+   ],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 8371,
+   "outcomes": {
+    "0.915": {
+     "right_leaf": 0.6334,
+     "wrong_leaf": 0.0514,
+     "right_clade": 0.1549,
+     "wrong_clade": 0.0281,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.945": {
+     "right_leaf": 0.5799,
+     "wrong_leaf": 0.0409,
+     "right_clade": 0.2122,
+     "wrong_clade": 0.0346,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.95": {
+     "right_leaf": 0.5564,
+     "wrong_leaf": 0.0395,
+     "right_clade": 0.2361,
+     "wrong_clade": 0.0358,
+     "unclassified": 0.1323,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.386",
+    "share": 0.0101
+   },
+   "top_wrong_genome": {
+    "name": "CAN_4_bin.140",
+    "share": 0.0101
+   }
+  },
+  "mag|grouped A+B|B|coasm_bin.365": {
+   "leaf_taxid": 527,
+   "leaf_name": "coasm_bin.365",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 461,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.915": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.269,
+     "right_clade": 0.423,
+     "wrong_clade": 0.0369,
+     "unclassified": 0.2711,
+     "n": 461
+    },
+    "0.945": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2473,
+     "right_clade": 0.4403,
+     "wrong_clade": 0.0412,
+     "unclassified": 0.2711,
+     "n": 461
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2278,
+     "right_clade": 0.4599,
+     "wrong_clade": 0.0412,
+     "unclassified": 0.2711,
+     "n": 461
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_5_bin.106",
+    "share": 0.2234
+   },
+   "top_wrong_genome": {
+    "name": "CAN_2_bin.85",
+    "share": 0.1627
+   }
+  },
+  "mag|grouped A+B+C|A|CAN_1_bin.210": {
+   "leaf_taxid": 41,
+   "leaf_name": "CAN_1_bin.210",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 1128,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.92": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.6117,
+     "right_clade": 0.3324,
+     "wrong_clade": 0.0089,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.266,
+     "right_clade": 0.6764,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.96": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1498,
+     "right_clade": 0.7926,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   }
+  },
+  "mag|grouped A+B+C|A|CAN_2_bin.85": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "present",
+   "conspecifics_in_db": [
+    "CAN_4_bin.192",
+    "CAN_5_bin.106"
+   ],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 8371,
+   "outcomes": {
+    "0.92": {
+     "right_leaf": 0.6302,
+     "wrong_leaf": 0.0497,
+     "right_clade": 0.1592,
+     "wrong_clade": 0.0286,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.95": {
+     "right_leaf": 0.5564,
+     "wrong_leaf": 0.0395,
+     "right_clade": 0.2361,
+     "wrong_clade": 0.0358,
+     "unclassified": 0.1323,
+     "n": 11429
+    },
+    "0.96": {
+     "right_leaf": 0.4782,
+     "wrong_leaf": 0.0351,
+     "right_clade": 0.3143,
+     "wrong_clade": 0.0402,
+     "unclassified": 0.1323,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.386",
+    "share": 0.0101
+   },
+   "top_wrong_genome": {
+    "name": "CAN_4_bin.140",
+    "share": 0.0101
+   }
+  },
+  "mag|grouped A+B+C|B|coasm_bin.365": {
+   "leaf_taxid": 527,
+   "leaf_name": "coasm_bin.365",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 461,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.92": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2668,
+     "right_clade": 0.4252,
+     "wrong_clade": 0.0369,
+     "unclassified": 0.2711,
+     "n": 461
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2278,
+     "right_clade": 0.4599,
+     "wrong_clade": 0.0412,
+     "unclassified": 0.2711,
+     "n": 461
+    },
+    "0.96": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1974,
+     "right_clade": 0.4599,
+     "wrong_clade": 0.0716,
+     "unclassified": 0.2711,
+     "n": 461
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_5_bin.106",
+    "share": 0.2234
+   },
+   "top_wrong_genome": {
+    "name": "CAN_2_bin.85",
+    "share": 0.1627
+   }
+  },
+  "mag|grouped A+B+C|C|CAN_2_bin.85": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.92": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.125,
+     "right_clade": 0.444,
+     "wrong_clade": 0.0737,
+     "unclassified": 0.3573,
+     "n": 11429
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0999,
+     "right_clade": 0.4536,
+     "wrong_clade": 0.0892,
+     "unclassified": 0.3573,
+     "n": 11429
+    },
+    "0.96": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.09,
+     "right_clade": 0.4536,
+     "wrong_clade": 0.099,
+     "unclassified": 0.3573,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.138",
+    "share": 0.0217
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.138",
+    "share": 0.0217
+   }
+  },
+  "mag|grouped A+B+C|C|CAN_4_bin.192": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 4904,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.92": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1011,
+     "right_clade": 0.5259,
+     "wrong_clade": 0.0334,
+     "unclassified": 0.3395,
+     "n": 4904
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0773,
+     "right_clade": 0.5328,
+     "wrong_clade": 0.0504,
+     "unclassified": 0.3395,
+     "n": 4904
+    },
+    "0.96": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0618,
+     "right_clade": 0.5328,
+     "wrong_clade": 0.0659,
+     "unclassified": 0.3395,
+     "n": 4904
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.365",
+    "share": 0.023
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.365",
+    "share": 0.023
+   }
+  },
+  "mag|grouped A+B+C|C|CAN_5_bin.106": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 5759,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.92": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.086,
+     "right_clade": 0.5433,
+     "wrong_clade": 0.0325,
+     "unclassified": 0.3383,
+     "n": 5759
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0629,
+     "right_clade": 0.5491,
+     "wrong_clade": 0.0498,
+     "unclassified": 0.3383,
+     "n": 5759
+    },
+    "0.96": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0484,
+     "right_clade": 0.5491,
+     "wrong_clade": 0.0642,
+     "unclassified": 0.3383,
+     "n": 5759
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.365",
+    "share": 0.0168
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.365",
+    "share": 0.0168
+   }
+  },
+  "ext|ungrouped (recheck)|A|CAN_1_bin.210": {
+   "leaf_taxid": 41,
+   "leaf_name": "CAN_1_bin.210",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 1128,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.266,
+     "right_clade": 0.6764,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0461,
+     "right_clade": 0.8963,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.985": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0213,
+     "right_clade": 0.9158,
+     "wrong_clade": 0.016,
+     "unclassified": 0.047,
+     "n": 1128
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   }
+  },
+  "ext|ungrouped (recheck)|A|CAN_2_bin.85": {
+   "leaf_taxid": 96,
+   "leaf_name": "CAN_2_bin.85",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.626,
+     "right_clade": 0.2866,
+     "wrong_clade": 0.0303,
+     "unclassified": 0.057,
+     "n": 11429
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2829,
+     "right_clade": 0.6091,
+     "wrong_clade": 0.051,
+     "unclassified": 0.057,
+     "n": 11429
+    },
+    "0.985": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1223,
+     "right_clade": 0.7557,
+     "wrong_clade": 0.0649,
+     "unclassified": 0.057,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_5_bin.106",
+    "share": 0.3944
+   },
+   "top_wrong_genome": {
+    "name": "CAN_5_bin.106",
+    "share": 0.2928
+   }
+  },
+  "ext|ungrouped (recheck)|B|coasm_bin.365": {
+   "leaf_taxid": 527,
+   "leaf_name": "coasm_bin.365",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 461,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2885,
+     "right_clade": 0.5315,
+     "wrong_clade": 0.0347,
+     "unclassified": 0.1453,
+     "n": 461
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1171,
+     "right_clade": 0.5315,
+     "wrong_clade": 0.2061,
+     "unclassified": 0.1453,
+     "n": 461
+    },
+    "0.985": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0586,
+     "right_clade": 0.5315,
+     "wrong_clade": 0.2646,
+     "unclassified": 0.1453,
+     "n": 461
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_2_bin.85",
+    "share": 0.1258
+   },
+   "top_wrong_genome": {
+    "name": "CAN_2_bin.85",
+    "share": 0.1258
+   }
+  },
+  "ext|grouped A+B|A|CAN_1_bin.210": {
+   "leaf_taxid": 41,
+   "leaf_name": "CAN_1_bin.210",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 1128,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.925": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.5629,
+     "right_clade": 0.3812,
+     "wrong_clade": 0.0089,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.266,
+     "right_clade": 0.6764,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.955": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2199,
+     "right_clade": 0.7225,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   }
+  },
+  "ext|grouped A+B|A|CAN_2_bin.85": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "present",
+   "conspecifics_in_db": [
+    "CAN_4_bin.192",
+    "CAN_5_bin.106",
+    "GCA_035447285.1"
+   ],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 9917,
+   "outcomes": {
+    "0.925": {
+     "right_leaf": 0.698,
+     "wrong_leaf": 0.0768,
+     "right_clade": 0.1437,
+     "wrong_clade": 0.0244,
+     "unclassified": 0.057,
+     "n": 11429
+    },
+    "0.95": {
+     "right_leaf": 0.5951,
+     "wrong_leaf": 0.0565,
+     "right_clade": 0.2611,
+     "wrong_clade": 0.0303,
+     "unclassified": 0.057,
+     "n": 11429
+    },
+    "0.955": {
+     "right_leaf": 0.5534,
+     "wrong_leaf": 0.053,
+     "right_clade": 0.3027,
+     "wrong_clade": 0.0338,
+     "unclassified": 0.057,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_4_bin.72",
+    "share": 0.0323
+   },
+   "top_wrong_genome": {
+    "name": "GCA_037045535.1",
+    "share": 0.0129
+   }
+  },
+  "ext|grouped A+B|B|coasm_bin.365": {
+   "leaf_taxid": 527,
+   "leaf_name": "coasm_bin.365",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 461,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.925": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.4469,
+     "right_clade": 0.3861,
+     "wrong_clade": 0.0217,
+     "unclassified": 0.1453,
+     "n": 461
+    },
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2993,
+     "right_clade": 0.5315,
+     "wrong_clade": 0.0239,
+     "unclassified": 0.1453,
+     "n": 461
+    },
+    "0.955": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.256,
+     "right_clade": 0.5315,
+     "wrong_clade": 0.0672,
+     "unclassified": 0.1453,
+     "n": 461
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_5_bin.106",
+    "share": 0.2625
+   },
+   "top_wrong_genome": {
+    "name": "CAN_2_bin.85",
+    "share": 0.1367
+   }
+  },
+  "ext|grouped A+B+C|A|CAN_1_bin.210": {
+   "leaf_taxid": 41,
+   "leaf_name": "CAN_1_bin.210",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 1128,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.266,
+     "right_clade": 0.6764,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0461,
+     "right_clade": 0.8963,
+     "wrong_clade": 0.0106,
+     "unclassified": 0.047,
+     "n": 1128
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.277",
+    "share": 0.2314
+   }
+  },
+  "ext|grouped A+B+C|A|CAN_2_bin.85": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "present",
+   "conspecifics_in_db": [
+    "CAN_4_bin.192",
+    "CAN_5_bin.106",
+    "GCA_035447285.1"
+   ],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 9917,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.5951,
+     "wrong_leaf": 0.0565,
+     "right_clade": 0.2611,
+     "wrong_clade": 0.0303,
+     "unclassified": 0.057,
+     "n": 11429
+    },
+    "0.975": {
+     "right_leaf": 0.265,
+     "wrong_leaf": 0.0358,
+     "right_clade": 0.5911,
+     "wrong_clade": 0.051,
+     "unclassified": 0.057,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_4_bin.72",
+    "share": 0.0323
+   },
+   "top_wrong_genome": {
+    "name": "GCA_037045535.1",
+    "share": 0.0129
+   }
+  },
+  "ext|grouped A+B+C|B|coasm_bin.365": {
+   "leaf_taxid": 527,
+   "leaf_name": "coasm_bin.365",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 461,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.2993,
+     "right_clade": 0.5315,
+     "wrong_clade": 0.0239,
+     "unclassified": 0.1453,
+     "n": 461
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1236,
+     "right_clade": 0.5315,
+     "wrong_clade": 0.1996,
+     "unclassified": 0.1453,
+     "n": 461
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_5_bin.106",
+    "share": 0.2625
+   },
+   "top_wrong_genome": {
+    "name": "CAN_2_bin.85",
+    "share": 0.1367
+   }
+  },
+  "ext|grouped A+B+C|C|CAN_2_bin.85": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 11429,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1454,
+     "right_clade": 0.5084,
+     "wrong_clade": 0.0684,
+     "unclassified": 0.2778,
+     "n": 11429
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0857,
+     "right_clade": 0.5084,
+     "wrong_clade": 0.1281,
+     "unclassified": 0.2778,
+     "n": 11429
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_4_bin.72",
+    "share": 0.0649
+   },
+   "top_wrong_genome": {
+    "name": "GCA_037045535.1",
+    "share": 0.0205
+   }
+  },
+  "ext|grouped A+B+C|C|CAN_4_bin.192": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 4904,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1234,
+     "right_clade": 0.5489,
+     "wrong_clade": 0.04,
+     "unclassified": 0.2877,
+     "n": 4904
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0496,
+     "right_clade": 0.5489,
+     "wrong_clade": 0.1138,
+     "unclassified": 0.2877,
+     "n": 4904
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_4_bin.72",
+    "share": 0.0622
+   },
+   "top_wrong_genome": {
+    "name": "coasm_bin.365",
+    "share": 0.023
+   }
+  },
+  "ext|grouped A+B+C|C|CAN_5_bin.106": {
+   "leaf_taxid": 204,
+   "leaf_name": "CAN_5_bin.106",
+   "state": "absent",
+   "conspecifics_in_db": [],
+   "n_reads": 5759,
+   "reads_hitting_conspecific": 0,
+   "outcomes": {
+    "0.95": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.1047,
+     "right_clade": 0.5817,
+     "wrong_clade": 0.0361,
+     "unclassified": 0.2775,
+     "n": 5759
+    },
+    "0.975": {
+     "right_leaf": 0.0,
+     "wrong_leaf": 0.0418,
+     "right_clade": 0.5817,
+     "wrong_clade": 0.099,
+     "unclassified": 0.2775,
+     "n": 5759
+    }
+   },
+   "top_wrong_leaf": {
+    "name": "CAN_4_bin.72",
+    "share": 0.05
+   },
+   "top_wrong_genome": {
+    "name": "GCA_035446685.1",
+    "share": 0.0194
+   }
+  }
+ },
+ "calibration_grp_mag.json|meta": {
+  "gate_pool": "absent",
+  "loo": {
+   "A": 26328,
+   "B": 15402
+  },
+  "present_reads": 11429,
+  "present_mags": [
+   {
+    "tag": "A",
+    "mag": "CAN_2_bin.85",
+    "n_reads": 11429,
+    "leaf_name": "CAN_5_bin.106",
+    "conspecifics_in_db": [
+     "CAN_4_bin.192",
+     "CAN_5_bin.106"
+    ],
+    "tested_absent": false
+   }
+  ],
+  "truth_not_in_db": 0
+ },
+ "calibration_grp_mag_abc.json|meta": {
+  "gate_pool": "absent",
+  "loo": {
+   "A": 26328,
+   "B": 15402,
+   "C": 22092
+  },
+  "present_reads": 11429,
+  "present_mags": [
+   {
+    "tag": "A",
+    "mag": "CAN_2_bin.85",
+    "n_reads": 11429,
+    "leaf_name": "CAN_5_bin.106",
+    "conspecifics_in_db": [
+     "CAN_4_bin.192",
+     "CAN_5_bin.106"
+    ],
+    "tested_absent": true
+   }
+  ],
+  "truth_not_in_db": 0
+ },
+ "calibration_grp_ext.json|meta": {
+  "gate_pool": "absent",
+  "loo": {
+   "A": 26328,
+   "B": 15402
+  },
+  "present_reads": 23032,
+  "present_mags": [
+   {
+    "tag": "A",
+    "mag": "CAN_1_bin.98",
+    "n_reads": 4179,
+    "leaf_name": "CAN_1_bin.98",
+    "conspecifics_in_db": [
+     "GCA_041917575.1",
+     "GCF_029255225.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_2_bin.125",
+    "n_reads": 2464,
+    "leaf_name": "CAN_2_bin.125",
+    "conspecifics_in_db": [
+     "GCA_041906405.1",
+     "GCA_050789195.1",
+     "GCF_022447425.1",
+     "GCF_022965715.1",
+     "GCF_024170055.1",
+     "GCF_027941875.1",
+     "GCF_030148245.1",
+     "GCF_032055725.1",
+     "GCF_032073925.1",
+     "GCF_037046485.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_2_bin.85",
+    "n_reads": 11429,
+    "leaf_name": "CAN_5_bin.106",
+    "conspecifics_in_db": [
+     "CAN_4_bin.192",
+     "CAN_5_bin.106",
+     "GCA_035447285.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_3_bin.221",
+    "n_reads": 1717,
+    "leaf_name": "CAN_3_bin.221",
+    "conspecifics_in_db": [
+     "GCA_035437225.1",
+     "GCA_035437645.1",
+     "GCA_035439945.1",
+     "GCA_035440905.1",
+     "GCA_937967595.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_5_bin.40",
+    "n_reads": 1159,
+    "leaf_name": "CAN_5_bin.40",
+    "conspecifics_in_db": [
+     "GCA_034675305.1",
+     "GCA_034676285.1",
+     "GCA_034676425.1",
+     "GCA_050258695.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "B",
+    "mag": "CAN_2_bin.159",
+    "n_reads": 504,
+    "leaf_name": "CAN_2_bin.159",
+    "conspecifics_in_db": [
+     "GCA_937907515.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "B",
+    "mag": "CAN_5_bin.177",
+    "n_reads": 1580,
+    "leaf_name": "CAN_5_bin.177",
+    "conspecifics_in_db": [
+     "GCA_036820965.1"
+    ],
+    "tested_absent": false
+   }
+  ],
+  "truth_not_in_db": 0
+ },
+ "calibration_grp_ext_abc.json|meta": {
+  "gate_pool": "absent",
+  "loo": {
+   "A": 26328,
+   "B": 15402,
+   "C": 22092
+  },
+  "present_reads": 23032,
+  "present_mags": [
+   {
+    "tag": "A",
+    "mag": "CAN_1_bin.98",
+    "n_reads": 4179,
+    "leaf_name": "CAN_1_bin.98",
+    "conspecifics_in_db": [
+     "GCA_041917575.1",
+     "GCF_029255225.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_2_bin.125",
+    "n_reads": 2464,
+    "leaf_name": "CAN_2_bin.125",
+    "conspecifics_in_db": [
+     "GCA_041906405.1",
+     "GCA_050789195.1",
+     "GCF_022447425.1",
+     "GCF_022965715.1",
+     "GCF_024170055.1",
+     "GCF_027941875.1",
+     "GCF_030148245.1",
+     "GCF_032055725.1",
+     "GCF_032073925.1",
+     "GCF_037046485.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_2_bin.85",
+    "n_reads": 11429,
+    "leaf_name": "CAN_5_bin.106",
+    "conspecifics_in_db": [
+     "CAN_4_bin.192",
+     "CAN_5_bin.106",
+     "GCA_035447285.1"
+    ],
+    "tested_absent": true
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_3_bin.221",
+    "n_reads": 1717,
+    "leaf_name": "CAN_3_bin.221",
+    "conspecifics_in_db": [
+     "GCA_035437225.1",
+     "GCA_035437645.1",
+     "GCA_035439945.1",
+     "GCA_035440905.1",
+     "GCA_937967595.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "A",
+    "mag": "CAN_5_bin.40",
+    "n_reads": 1159,
+    "leaf_name": "CAN_5_bin.40",
+    "conspecifics_in_db": [
+     "GCA_034675305.1",
+     "GCA_034676285.1",
+     "GCA_034676425.1",
+     "GCA_050258695.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "B",
+    "mag": "CAN_2_bin.159",
+    "n_reads": 504,
+    "leaf_name": "CAN_2_bin.159",
+    "conspecifics_in_db": [
+     "GCA_937907515.1"
+    ],
+    "tested_absent": false
+   },
+   {
+    "tag": "B",
+    "mag": "CAN_5_bin.177",
+    "n_reads": 1580,
+    "leaf_name": "CAN_5_bin.177",
+    "conspecifics_in_db": [
+     "GCA_036820965.1"
+    ],
+    "tested_absent": false
+   }
+  ],
+  "truth_not_in_db": 0
+ }
+}

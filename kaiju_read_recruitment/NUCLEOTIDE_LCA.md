@@ -159,6 +159,29 @@ protein clade profiler (README §5.4: 5.0% of all reads as clade mass) or the br
    them that reads can climb to. Until then, use the strict profile for comparisons that involve *Competibacter*.
    `--genome-groups` can already map a MAG onto another MAG's leaf, but `.mags.tsv` would then list the shared leaf
    under both MAGs, so this is not finished.
+   - Branch `species-groups` (worktree `~/Documents/prFBA-species-groups`, not merged, 2026-12-04): `.mags.tsv`
+     credits a shared leaf on one row (`species_rep`), and `calibrate` reports species-present and species-absent
+     leave-out reads apart (`loo_pooled_present`, `loo_pooled_absent`).
+   - Label the A+B absent pool on a grouped DB as "A+B, CAN_2_bin.85 tested as present": CAN_5_bin.106 and
+     CAN_4_bin.192 stay in the set-A DB, so it is the 4.0% set aside above, not a successor to 18.5%. A
+     whole-species absence test needs the trio held out together (set C: `build --exclude @loo_C.txt
+     --exclude-species`, passed to `calibrate` as LOO_DB) before any threshold is chosen from the absent pool.
+   - Measured 2026-12-04 on the saved CAN_2 runs (`results/species_groups/species_groups_results.md`). False leaf
+     credit at t_species 0.95, as separate pools: mag lane 18.5% (legacy A+B) / 4.1% (grouped A+B, absent) / 8.5% (set
+     C alone) / **5.9% (grouped A+B+C, absent, n 52,393)**; ext lane 20.3% / 5.2% / 13.0% / **9.4% (n 40,790)**.
+     CAN_2_bin.85 with its conspecifics in the DB lands on the shared leaf 55.6% of the time (mag). The 5% rule on
+     the A+B+C absent pool picks t_species 0.96 (mag, own leaf recall 76.6%) and 0.975 (ext, 65.5%), against 0.985
+     (recall ~50%) before; keeping wrong-clade calls at or below 5% needs t_family 0.81–0.85. Per-sample leaf credit
+     rises 0.14–0.73 points with classified reads unchanged (trio ties move from the genus node to the shared leaf).
+     The ext lane's set C excess comes from same-species references of *Competibacter_A* CAN_4_bin.72, not from the
+     grouping, and six reference-backed MAGs (11,603 reads) are still tested only as present.
+   - Reading `.mags.tsv` with species groups: join tiers and samples on `leaf_taxid`, not on `mag` or `species_rep`
+     (the credited row depends on which members a DB holds); do not filter on `in_db` before summing `nt_leaf`; on the
+     credited row `nt_leaf_own` counts reads tied to any MAG on the shared leaf.
+   - Merging the branch is a cut-over. TF's GROW worker imports the main-tree `mag_read_lca.py` over sshfs; the
+     `mag_pipeline/runs/code_snapshots/*` copies symlink that file, and `recruit.py` keys each recruitment DB on its
+     sha256, so a merge rebuilds those DBs and fails in-flight read stages with a key mismatch. Build no
+     `--member-leaves drop` dataset DB until every worker that replays its argv runs the merged code.
 3. **Add the references.** At 0.95 they recover 78% of a missing MAG's reads at 3% false credit, and they add 2.5
    points of leaf credit per sample. The 155 MAGs without a same-species reference need the GEM/SPIRE search (README §8).
 4. **Recalibrate per platform.** These thresholds are for Q17–22 nanopore reads in one sample. Illumina reads

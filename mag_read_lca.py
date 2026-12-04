@@ -24,12 +24,40 @@ Decisions, made explicitly:
   identity for an ASV and of skani ANI for a MAG.
 * **One alignment per genome** (the genome_id dedup stage of `select_references.py`): repeats
   inside one genome are not ties.
-* **Reference genomes credit the MAG whose species they belong to** (`genome_groups`, from the
-  step-1 skani search: ANI >= 95%, AF >= 50%, same species as exactly one MAG). A grouped
-  reference's contigs carry its MAG's leaf taxid, so a read that matches only the reference is
-  still a leaf call for that MAG. Any other reference becomes its own leaf under its GTDB
-  lineage (one leaf per GTDB species: species dedup by taxonomy), which lets the LCA climb for
-  reads of unbinned relatives.
+* **Genome groups: a genome shares the leaf of the genome it is grouped to** (`--genome-groups`,
+  JSON {genome: target genome}). A reference of the same species as one MAG (the step-1 skani
+  search: ANI >= 95%, AF >= 50%, same species as exactly one MAG) carries that MAG's leaf taxid,
+  so a read that matches only the reference is still a leaf call for that MAG. A MAG grouped to
+  another MAG (a species split across catalogue MAGs, e.g. the campaigns' MAG -> representative
+  species_groups.json) shares the representative's leaf the same way. Chains resolve to their
+  root (A -> B -> C puts A and B on C's leaf, whatever the key order); a cycle is an error. Any
+  other reference becomes its own leaf under its GTDB lineage (one leaf per GTDB species:
+  species dedup by taxonomy), which lets the LCA climb for reads of unbinned relatives.
+  - A grouped MAG still gets its own path and leaf node, unused (`--member-leaves keep`, the
+    default), so taxids stay identical to an ungrouped build of the same genomes and across
+    leave-out and per-sample DBs (the campaigns replay build_info argv and merge taxids across
+    tier DBs). `--member-leaves drop` removes those unused nodes after numbering: the surviving
+    taxids keep their numbers (gaps, not renumbering), and the flag is recorded in argv. Code
+    from before this flag cannot replay that argv ("unrecognized arguments"): build no drop
+    dataset DB while a campaign worker that replays it (gpu_campaign.py, wetland_handoff_worker.py,
+    run_project.sh) still runs the older module.
+  - The shared leaf keeps the representative's name even in a DB that leaves the representative
+    out (`--exclude`, `--include`): the tree never depends on which genomes are in db.fna, so
+    reads.tsv's node_name can name a genome that is not in that DB.
+  - `.mags.tsv` puts a shared leaf's reads on ONE row (`species_rep`), never under every member:
+    the representative when it is in the DB, else the included member with the longest assembly
+    (then fewest contigs, then id), else the representative (reads that only grouped references
+    could give). The other members show 0 leaf reads; `species_group_size` and
+    `species_group_in_db` say how many MAG rows share the leaf and how many are in the DB.
+    Reading it:
+    - the credited row depends on which members a DB holds (an own-tier DB built with --include
+      and the dataset DB of the same sample can credit different rows), so join .mags.tsv across
+      tiers or samples on `leaf_taxid` (identical in every DB of a genome set), never on `mag` or
+      `species_rep`;
+    - do not filter on `in_db` before summing `nt_leaf`: a credited row can have in_db 0 when no
+      member is in the DB, and its reads are then reference-only;
+    - on the credited row `nt_leaf_own` counts reads tied to ANY MAG's contigs on the shared leaf,
+      not only that row's MAG.
 * **Tiers:** a read keeps a leaf call only if its best identity >= `t_species`; below that it is
   capped at its genus node, below `t_genus` at its family node, and below `t_family` it is
   unclassified (prFBA abstains below the family floor). The per-read thresholds are NOT the
@@ -61,6 +89,9 @@ Subcommands
              (db.fna with contigs renamed '<genome>::<contig>', genomes.tsv, nodes.dmp,
              names.dmp, taxa.tsv, build_info.json). --exclude drops genomes from db.fna only;
              the taxonomy always holds every genome, so taxids agree across leave-out DBs.
+             --exclude-groups also drops the genomes grouped (directly or through a chain) to an
+             excluded one; --exclude-species also drops every genome on an excluded genome's
+             leaf (the species absent, not just the MAG).
   classify   reads -> minimap2 -> slim PAF (PREFIX.paf.gz) -> per-read Kaiju-format output
              (PREFIX.reads.tsv; columns 1-3 are Kaiju's C/U, read, taxid) + PREFIX.nodes.tsv,
              PREFIX.mags.tsv, PREFIX.rank_genus.tsv, PREFIX.rank_family.tsv, PREFIX.summary.json.
@@ -69,7 +100,16 @@ Subcommands
              CAN_1_bin.107, 'fig|' 16S targets are skipped).
   calibrate  truth labels (a recovered/leftover split) + a full-DB classification + leave-one-
              MAG-out classifications -> threshold curves and the thresholds that hold false
-             leaf credit at a target rate.
+             leaf credit at a target rate. With genome groups, a left-out MAG whose leaf keeps
+             another genome in the leave-out DB is a species-PRESENT test (recruitment to the
+             shared leaf), else species-ABSENT (false credit); the two pools are reported apart
+             (loo_pooled_present / loo_pooled_absent) beside the legacy pooled numbers. A --db
+             where MAGs share a leaf needs an explicit --gate-pool (the legacy 'all' blends
+             species-present successes into the pool that picks thresholds). An absent pool from
+             leave-out sets that hold out only part of a split species tests that species only
+             as present (loo_present_mags lists them): it is not a whole-species absence test.
+             Hold the whole group out (build --exclude ... --exclude-species, passed as LOO_DB)
+             before choosing thresholds from the absent pool.
 
 Usage
 -----
@@ -79,6 +119,9 @@ Usage
   python mag_read_lca.py classify --db DB --reads R.fastq --out OUT/CAN_2 --threads 8
   python mag_read_lca.py calibrate --db DB --split reads_split.tsv --full OUT/CAN_2 \
       --loo A:OUT/loo_A:@loo_A.txt --loo B:OUT/loo_B:@loo_B.txt --out OUT/calibration.json
+      (--loo TAG:PREFIX:MAGS:LOO_DB names the leave-out DB, whose included flags decide which
+      left-out MAGs still have a conspecific in the DB; --gate-pool absent picks thresholds on
+      the species-absent reads only)
 
 Interpreter: ~/Documents/py_venv/bin/python
 """
@@ -213,17 +256,46 @@ class Taxonomy:
         return a in self.lineage(t)
 
 
-def build_tree(lineages, mags, groups):
+def resolve_groups(groups, genome_set=None):
+    """Genome group map {genome: target genome} -> {genome: root}: each key is followed through the
+    map until a genome that is not itself a key. A self-map (A: A) is dropped; a cycle is an error.
+    The result does not depend on key order, and a star-shaped map (no target is also a key, as in
+    the campaigns' MAG -> representative maps) comes back unchanged. genome_set (optional) only
+    makes the cycle error name the genomes in the cycle that are outside the build's genome set."""
+    roots = {}
+    for k in groups:
+        x, seen = k, [k]
+        while x in groups and groups[x] != x:
+            x = groups[x]
+            if x in seen:
+                msg = "genome group cycle: " + " -> ".join(seen + [x])
+                outside = sorted(set(seen) - set(genome_set)) if genome_set is not None else []
+                if outside:
+                    msg += (f" ({outside[:10]} not in this genome set: chains resolve over the whole "
+                            f"--genome-groups map)")
+                raise SystemExit(msg)
+            seen.append(x)
+        if x != k:
+            roots[k] = x
+    return roots
+
+
+def build_tree(lineages, mags, groups, member_leaves="keep"):
     """Synthetic GTDB tree with MAG leaves (the build_kaiju_mag_db.py construction, generalized).
 
     lineages : genome -> {domain..species} (split_lineage dict; '' where unknown)
     mags     : set of MAG ids (each is its own species-rank leaf, named by the MAG id)
-    groups   : reference genome -> MAG (the reference shares that MAG's leaf)
+    groups   : genome -> target genome (the genome shares the target's leaf; chains resolve to
+               their root, see resolve_groups)
+    member_leaves : 'keep' (default) or 'drop' the nodes no genome's leaf uses after grouping
 
     Nodes are path-keyed (a name under two different parents stays two nodes). A blank rank gets
     a placeholder unique to that genome, so two genomes with no genus name never share a genus.
     An ungrouped reference becomes a leaf per GTDB species ('s__<species>'), or its own leaf when
-    the species is blank. Returns (parent, rank, name, genome2leaf)."""
+    the species is blank. A grouped MAG still gets its own path and leaf, so numbering is the same
+    as without groups; 'drop' deletes the unused nodes AFTER numbering (gaps, never renumbering),
+    so the surviving taxids still agree with 'keep' DBs. Returns (parent, rank, name, genome2leaf)."""
+    groups = resolve_groups(groups)
     parent, rank, name = {1: 1}, {1: "no rank"}, {1: "root"}
     key2id = {}
 
@@ -257,10 +329,20 @@ def build_tree(lineages, mags, groups):
         sp = (lin.get("species") or "").strip()
         key = tuple(path) + (("s__" + sp),) if sp else ("REF", g)
         genome2leaf[g] = node(key, par, "species", "s__" + sp if sp else g)
-    for ref, mag in sorted(groups.items()):
-        if mag not in genome2leaf:
-            raise SystemExit(f"genome group {ref} -> {mag}: MAG not in the genome set")
-        genome2leaf[ref] = genome2leaf[mag]
+    for k, root in sorted(groups.items()):
+        if root not in genome2leaf:
+            raise SystemExit(f"genome group {k} -> {root}: target not in the genome set")
+        genome2leaf[k] = genome2leaf[root]
+    if member_leaves == "drop":
+        # keep only root and the lineages of leaves some genome uses (genome2leaf covers every
+        # genome, excluded ones too, so the pruned tree does not depend on --exclude/--include)
+        keep = {1}
+        for t in set(genome2leaf.values()):
+            while t not in keep:
+                keep.add(t)
+                t = parent[t]
+        for t in [t for t in parent if t not in keep]:
+            del parent[t], rank[t], name[t]
     return parent, rank, name, genome2leaf
 
 
@@ -319,8 +401,13 @@ def genome_files(dirs):
 def cmd_build(a):
     files = genome_files(a.genomes)
     lineages = load_lineages(a.taxonomy)
-    groups = json.load(open(a.genome_groups)) if a.genome_groups else {}
-    groups = {r: m for r, m in groups.items() if r in files}
+    raw = json.load(open(a.genome_groups)) if a.genome_groups else {}
+    # chains resolve on the whole map, before the genome-set filter, so a chain whose middle genome
+    # is not in this genome set still reaches its root
+    roots = resolve_groups(raw, files)
+    groups = {r: m for r, m in raw.items() if r in files and r in roots}   # direct targets (genomes.tsv 'group')
+    tree_groups = {r: roots[r] for r in groups}
+    member_leaves = getattr(a, "member_leaves", None) or "keep"
     mag_dirs = set(a.mags or [a.genomes[0]])
     mags = {g for g, p in files.items() if os.path.dirname(os.path.abspath(p)) in
             {os.path.abspath(d) for d in mag_dirs}}
@@ -341,10 +428,23 @@ def cmd_build(a):
     unknown = exclude - set(files)
     if unknown:
         raise SystemExit(f"--exclude ids not in the genome set: {sorted(unknown)}")
-    if a.exclude_groups:     # also drop references grouped to an excluded MAG
-        exclude |= {r for r, m in groups.items() if m in exclude}
 
-    parent, rank, name, genome2leaf = build_tree(lineages, mags, groups)
+    # the tree is pure (it never depends on --exclude/--include); the closures below need its leaves
+    parent, rank, name, genome2leaf = build_tree(lineages, mags, tree_groups, member_leaves)
+    if a.exclude_groups:     # also drop genomes grouped to an excluded one, through chains too
+        drop = set(exclude)
+        while True:
+            more = {k for k, m in raw.items() if m in drop} - drop
+            if not more:
+                break
+            drop |= more
+        exclude |= drop & set(files)
+    if getattr(a, "exclude_species", False):
+        # the species absent, not just the MAG: every genome on an explicitly excluded genome's leaf.
+        # Only explicit --exclude ids: closing over the --include complement would drop a sample's own
+        # member MAG whenever its representative is outside the sample.
+        leaves = {genome2leaf[g] for g in _id_list(a.exclude)}
+        exclude |= {g for g in files if genome2leaf[g] in leaves}
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "nodes.dmp"), "w") as fn, \
          open(os.path.join(a.out, "names.dmp"), "w") as fm, \
@@ -384,12 +484,19 @@ def cmd_build(a):
     src = sum((["--genomes", d] for d in a.genomes), []) + sum((["--mags", d] for d in (a.mags or [])), []) + \
         sum((["--taxonomy", t] for t in (a.taxonomy or [])), []) + \
         (["--genome-groups", a.genome_groups] if a.genome_groups else []) + \
-        (["--allow-missing-lineage"] if a.allow_missing_lineage else [])
+        (["--allow-missing-lineage"] if a.allow_missing_lineage else []) + \
+        (["--member-leaves", member_leaves] if member_leaves != "keep" else [])
+    # argv holds only what shapes the taxonomy (replayed by the campaigns into per-sample DBs);
+    # the selection flags (--exclude, --include, --exclude-groups, --exclude-species) stay out of it
     info = dict(argv=src, genomes=len(files), mags=len(mags), refs=len(files) - len(mags),
                 refs_grouped=len(groups), excluded=sorted(exclude),
                 db_contigs=n_contigs_total, db_bases=bases_total, taxonomy_nodes=len(parent),
                 missing_lineage=missing, taxonomy_sources=a.taxonomy,
-                genome_groups=a.genome_groups, write_seconds=round(time.time() - t0, 1))
+                genome_groups=a.genome_groups, write_seconds=round(time.time() - t0, 1),
+                member_leaves=member_leaves, mags_grouped=sum(g in mags for g in groups),
+                group_chains={k: tree_groups[k] for k in sorted(groups) if tree_groups[k] != groups[k]},
+                exclude_groups=bool(a.exclude_groups),
+                exclude_species=bool(getattr(a, "exclude_species", False)))
     if a.index:
         mm = a.minimap2 or MINIMAP2_DEFAULT
         cmd = [mm, "-x", a.preset, "-I", "64G", "-t", str(a.threads), "-d",
@@ -419,6 +526,37 @@ class GenomeTable:
         if g in self.rows:
             return g
         return self.alias.get(g)
+
+
+def mag_leaf_credit(gt):
+    """Which MAG row of .mags.tsv carries each leaf's reads -> (credit, size, in_db), keyed by leaf
+    taxid: the credited genome, the number of MAG rows on the leaf, and how many of them are in the DB.
+
+    Groups are read from shared leaf_taxid, not from the 'group' column, so DBs built before chains
+    and member-leaf credit existed (the campaigns' MAG -> representative DBs) work unchanged. The
+    nominal representative (the leaf's one ungrouped MAG, or the MAG the leaf is named after) carries
+    the reads when it is in the DB. Otherwise the included member with the longest assembly, then
+    fewest contigs, then id: the DB has no CheckM2 score, members are conspecific so length mostly
+    tracks completeness, and the key comes from genomes.tsv alone, so a given subset of members
+    credits the same row in every sample. With no member in the DB the nominal row keeps the reads
+    (they can only come from grouped references), so none are lost."""
+    by_leaf = defaultdict(list)
+    for r in gt.rows.values():
+        if r["kind"] == "mag":
+            by_leaf[r["leaf_taxid"]].append(r)
+    credit, size, in_db = {}, {}, {}
+    for t, rows in by_leaf.items():
+        inc = [r for r in rows if str(r["included"]) == "1"]
+        roots = [r for r in rows if not r["group"]]
+        nominal = roots[0] if len(roots) == 1 else next((r for r in rows if r["genome"] == r["leaf_name"]), None)
+        if nominal is not None and str(nominal["included"]) == "1":
+            pick = nominal
+        elif inc:
+            pick = min(inc, key=lambda r: (-int(r["length"]), int(r["n_contigs"]), r["genome"]))
+        else:
+            pick = nominal or min(rows, key=lambda r: r["genome"])
+        credit[t], size[t], in_db[t] = pick["genome"], len(rows), len(inc)
+    return credit, size, in_db
 
 
 # =========================================================================== reads + PAF
@@ -1418,17 +1556,29 @@ def _write_tables(out, n, status, by_tier, direct, leaf_own, leaf_ref, n_any, n_
             lin = ";".join(tax.name[x] for x in reversed(tax.lineage(t)) if x != 1)
             fh.write(f"{t}\t{tax.rank[t]}\t{tax.name[t]}\t{direct[t]}\t{clade[t]}\t"
                      f"{100 * direct[t] / max(n, 1):.4f}\t{100 * clade[t] / max(n, 1):.4f}\t{lin}\n")
-    # per-MAG table: leaf credit (own contigs vs grouped references) kept apart from clade mass
+    # per-MAG table: leaf credit (own contigs vs grouped references) kept apart from clade mass.
+    # A leaf shared by grouped MAGs is credited on ONE row (species_rep); the other members show 0,
+    # so nt_leaf sums over rows without double counting. genus/family_node_reads are node counts,
+    # repeated on every row under that node (never to be summed across rows).
     mag_rows = [r for r in gt.rows.values() if r["kind"] == "mag"]
+    credit, gsize, gin = mag_leaf_credit(gt)
+    nt_leaf_sum = credited = 0
     with open(out + ".mags.tsv", "w") as fh:
         fh.write("mag\tleaf_taxid\tgenus\tfamily\tnt_leaf\tnt_leaf_own\tnt_leaf_ref\tpct_leaf\t"
-                 "genus_node_reads\tfamily_node_reads\tin_db\n")
-        for r in sorted(mag_rows, key=lambda r: (-direct[r["leaf_taxid"]], r["genome"])):
+                 "genus_node_reads\tfamily_node_reads\tin_db\t"
+                 "species_rep\tspecies_group_size\tspecies_group_in_db\n")
+        for r in sorted(mag_rows, key=lambda r: (-direct[r["leaf_taxid"]], credit[r["leaf_taxid"]],
+                                                 r["genome"] != credit[r["leaf_taxid"]], r["genome"])):
             t = r["leaf_taxid"]
+            mine = r["genome"] == credit[t]
+            nl, no, nr = (direct[t], leaf_own[t], leaf_ref[t]) if mine else (0, 0, 0)
+            nt_leaf_sum += nl
+            credited += mine
             gn, fn = tax.ancestor_at_rank(t, "genus"), tax.ancestor_at_rank(t, "family")
             fh.write(f"{r['genome']}\t{t}\t{tax.name.get(gn, '')}\t{tax.name.get(fn, '')}\t"
-                     f"{direct[t]}\t{leaf_own[t]}\t{leaf_ref[t]}\t{100 * direct[t] / max(n, 1):.4f}\t"
-                     f"{direct.get(gn, 0)}\t{direct.get(fn, 0)}\t{r['included']}\n")
+                     f"{nl}\t{no}\t{nr}\t{100 * nl / max(n, 1):.4f}\t"
+                     f"{direct.get(gn, 0)}\t{direct.get(fn, 0)}\t{r['included']}\t"
+                     f"{credit[t]}\t{gsize[t]}\t{gin[t]}\n")
     # kaiju2table analog at genus and family: reads at or below a node of that rank, summed to it
     rank_tables = {}
     for rk in ("genus", "family"):
@@ -1454,6 +1604,9 @@ def _write_tables(out, n, status, by_tier, direct, leaf_own, leaf_ref, n_any, n_
         leaf_reads_own=sum(leaf_own.values()), leaf_reads_ref_only=sum(leaf_ref.values()),
         any_db_alignment=n_any, reliable_hit=n_hit,
         rank_tables=rank_tables, knobs=knobs, **(extra or {}))
+    # .mags.tsv totals: leaf_reads here can be below summary leaf_reads (reads on an ungrouped
+    # reference-species leaf have no MAG row), never above it
+    summary["mags_table"] = dict(rows=len(mag_rows), credited_rows=credited, leaf_reads=nt_leaf_sum)
     summary["pct"] = {kk: round(100 * v / max(n, 1), 3) for kk, v in
                       (("classified", summary["classified"]), ("leaf", summary["leaf_reads"]),
                        ("leaf_ref_only", summary["leaf_reads_ref_only"]),
@@ -1467,11 +1620,23 @@ def _write_tables(out, n, status, by_tier, direct, leaf_own, leaf_ref, n_any, n_
 
 
 # =========================================================================== calibrate
-def _load_pre(prefix, gt, tax, knobs):
+def _count_targets(lines, gt, counter):
+    """Pass PAF lines through, counting each line's target genome (before any gate) into counter."""
+    for line in lines:
+        f = line.split("\t", 12)
+        if len(f) >= 12:
+            g = gt.resolve(f[5])
+            if g is not None:
+                counter[g] += 1
+        yield line
+
+
+def _load_pre(prefix, gt, tax, knobs, targets=None):
     """A classify run (PREFIX.paf.gz + PREFIX.reads.tsv) -> read -> (pre, read_len, exp_identity,
-    read_hits); read_hits lets a sweep re-resolve ties under other knobs."""
+    read_hits); read_hits lets a sweep re-resolve ties under other knobs. targets (a Counter, optional)
+    receives every PAF alignment's target genome, so a leave-out run can be checked against its DB."""
     with _open(prefix + ".paf.gz") as fh:
-        hits, _, _ = collect_hits(fh, gt, knobs)
+        hits, _, _ = collect_hits(fh if targets is None else _count_targets(fh, gt, targets), gt, knobs)
     out = {}
     rp = prefix + ".reads.tsv" if os.path.exists(prefix + ".reads.tsv") else prefix + ".reads.tsv.gz"
     with _open(rp) as fh:
@@ -1491,25 +1656,132 @@ def _strata(rlen, edges):
     return "other"
 
 
+OUTCOMES = ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")
+
+
+def _shares(c):
+    """Outcome counts -> shares and n; an empty pool is only {'n': 0} (never a 0/1 rate)."""
+    tot = sum(c.values())
+    if not tot:
+        return {"n": 0}
+    out = {o: round(c[o] / tot, 4) for o in OUTCOMES}
+    out["n"] = tot
+    return out
+
+
+def _loo_spec(spec, gt):
+    """--loo TAG:PREFIX:MAGS[:LOO_DB] -> (tag, prefix, MAG set, LOO_DB or None, genomes in the leave-out DB).
+
+    With LOO_DB, its included flags say which genomes the leave-out run could hit (only the flags: its
+    leaves are never used, so an ungrouped leave-out DB works against a grouped --db). Without it,
+    every --db genome but MAGS (the implicit assumption of the original two-field spec)."""
+    parts = spec.split(":", 3)        # paths containing ':' are not supported
+    if len(parts) < 3:
+        raise SystemExit(f"--loo {spec}: expected TAG:PREFIX:MAGS[:LOO_DB]")
+    tag, prefix, mags = parts[:3]
+    loo_db = parts[3] if len(parts) > 3 and parts[3] else None
+    ex = _id_list(mags)
+    unknown = sorted(ex - set(gt.rows))
+    if unknown:
+        raise SystemExit(f"--loo {tag}: MAGs not in the --db genomes.tsv: {unknown[:10]}")
+    if loo_db:
+        lt = GenomeTable(loo_db)
+        if set(lt.rows) != set(gt.rows):
+            raise SystemExit(f"--loo {tag}: {loo_db} holds another genome set than --db")
+        still = sorted(m for m in ex if str(lt.rows[m]["included"]) == "1")
+        if still:
+            raise SystemExit(f"--loo {tag}: {still[:10]} are included in {loo_db}; not a leave-out DB for them")
+        in_db = {g for g, r in lt.rows.items() if str(r["included"]) == "1"}
+    else:
+        in_db = set(gt.rows) - ex
+    return tag, prefix, ex, loo_db, in_db
+
+
 def cmd_calibrate(a):
     gt, tax = GenomeTable(a.db), Taxonomy.from_dmp(a.db)
     base = {**DEFAULT_READ_KNOBS, **(json.load(open(a.knobs_json)) if a.knobs_json else {})}
-    truth, status = {}, {}
+    leaf_of = {g: r["leaf_taxid"] for g, r in gt.rows.items()}
+    mag_shared = sum(c > 1 for c in mag_leaf_credit(gt)[1].values())              # leaves shared by 2+ MAGs
+    gate_pool = getattr(a, "gate_pool", None)
+    if gate_pool is None:
+        # the legacy default 'all' stays for DBs whose MAGs have their own leaves (db_mag, db_ext); with MAGs
+        # grouped onto one leaf it would fit thresholds on species-present successes too, so ask
+        if a.loo and mag_shared:
+            raise SystemExit(f"--db {a.db}: {mag_shared} leaves are shared by two or more MAGs, so the leave-out "
+                             "pool mixes species-present and species-absent reads; pass --gate-pool absent "
+                             "(thresholds from species-absent reads only) or --gate-pool all (the legacy blend)")
+        gate_pool = "all"
+    truth, status, not_in_db = {}, {}, Counter()
     with open(a.split) as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             status[r["read_id"]] = r["status"]
             if r["status"] == "recovered":
-                truth[r["read_id"]] = r["best_mag"]
-    log(f"truth: {len(truth)} recovered, {sum(v == 'leftover' for v in status.values())} leftover")
+                if r["best_mag"] in gt.rows:
+                    truth[r["read_id"]] = r["best_mag"]
+                else:      # no leaf in --db to score against (outcome would fail on lineage(None))
+                    not_in_db[r["best_mag"]] += 1
+    log(f"truth: {len(truth)} recovered, {sum(v == 'leftover' for v in status.values())} leftover"
+        + (f"; {sum(not_in_db.values())} recovered reads of {len(not_in_db)} MAGs not in --db dropped"
+           if not_in_db else ""))
+    # species state of each left-out MAG in its leave-out DB: PRESENT when another genome on its --db leaf
+    # (a conspecific MAG or a grouped reference) is still in that DB, so its reads test recruitment to the
+    # shared leaf; ABSENT otherwise, so its reads test false leaf credit. Validated before any PAF is read.
+    specs, loo_meta = [], {}
+    by_leaf = defaultdict(set)
+    for spec in a.loo or []:
+        tag, prefix, ex, loo_db, in_db = _loo_spec(spec, gt)
+        if tag in loo_meta:
+            raise SystemExit(f"--loo tag {tag} given twice")
+        by_leaf.clear()
+        for g in in_db:
+            by_leaf[leaf_of[g]].add(g)
+        mates = {m: sorted(by_leaf[leaf_of[m]] - {m}) for m in ex}
+        state = {m: "present" if mates[m] else "absent" for m in ex}
+        assumed_present = [] if loo_db else sorted(m for m in ex if state[m] == "present")
+        if assumed_present:
+            # without LOO_DB the states assume the leave-out DB dropped only MAGS: an assumed 'absent' is always
+            # right, an assumed 'present' is wrong if that DB also dropped the conspecific
+            log(f"WARNING: --loo {tag} has no LOO_DB: species states assume its leave-out DB dropped only its MAGS; "
+                f"{len(assumed_present)} MAGs assumed species-present ({', '.join(assumed_present[:5])}), wrong if "
+                "that DB also dropped their conspecifics (--exclude-groups / --exclude-species)")
+        if assumed_present and gate_pool == "absent":
+            raise SystemExit(f"--gate-pool absent: --loo {tag} has no LOO_DB, so {assumed_present[:10]} would only be "
+                             "assumed species-present; give the leave-out DB as the 4th field (TAG:PREFIX:MAGS:LOO_DB)")
+        loo_meta[tag] = dict(db=loo_db, state_source="loo_db" if loo_db else "assumed", in_db=in_db, mags=ex,
+                             mates=mates, state=state)
+        specs.append((tag, prefix, ex))
     full = _load_pre(a.full, gt, tax, base)
     loos = []
-    for spec in a.loo or []:
-        tag, prefix, mags = spec.split(":", 2)
-        ex = _id_list(mags)
-        pre = _load_pre(prefix, gt, tax, base)
+    for tag, prefix, ex in specs:
+        meta, targets = loo_meta[tag], Counter()
+        pre = _load_pre(prefix, gt, tax, base, targets)
+        # the run must not align to a genome its leave-out DB lacks (else the states above describe another DB)
+        outside = {g: c for g, c in targets.items() if g not in meta["in_db"]}
+        if outside:
+            eg = sorted(outside, key=lambda g: (-outside[g], g))[:5]
+            raise SystemExit(f"--loo {tag}: {prefix}.paf.gz aligns {sum(outside.values())} times to {len(outside)} "
+                             f"genomes {'its LOO_DB excludes' if meta['db'] else 'among its MAGS'} (e.g. {eg}); "
+                             "wrong LOO_DB or MAGS for this run")
         loos.append((tag, {r: v for r, v in pre.items() if truth.get(r) in ex}))
-        log(f"LOO {tag}: {len(loos[-1][1])} reads of {len(ex)} excluded MAGs")
-    leaf_of = {g: r["leaf_taxid"] for g, r in gt.rows.items()}
+        st = meta["state"]
+        # how many of each left-out MAG's reads reach a conspecific still in the DB (gated hits): a
+        # species-present MAG whose reads never do suggests the run's DB lacked the conspecific after all
+        n_m, n_hit = Counter(), Counter()
+        for r, v in loos[-1][1].items():
+            m = truth[r]
+            n_m[m] += 1
+            n_hit[m] += bool(v[3] and not set(meta["mates"][m]).isdisjoint(v[3]))
+        meta["n_reads"], meta["reads_hitting_conspecific"] = n_m, n_hit
+        for m in sorted(m for m in ex if st[m] == "present" and n_m[m] and not n_hit[m]):
+            log(f"WARNING: --loo {tag}: {m} is species-present ({meta['state_source']}) but none of its {n_m[m]} "
+                f"reads hits a conspecific ({', '.join(meta['mates'][m][:5])}); its leave-out DB may have dropped "
+                "them: check LOO_DB")
+        log(f"LOO {tag}: {len(loos[-1][1])} reads of {len(ex)} excluded MAGs "
+            f"({sum(s == 'present' for s in st.values())} with a conspecific still in the DB)")
+    pool_of = {tg: {r: loo_meta[tg]["state"][truth[r]] for r in rs} for tg, rs in loos}
+    if loos and gate_pool == "absent" and not any(p == "absent" for d in pool_of.values() for p in d.values()):
+        raise SystemExit("--gate-pool absent: no leave-out read belongs to a species absent from its leave-out DB")
+    own_reads = {r: full[r] for r in truth if r in full}
     edges = [0, 500, 1000, 3000, 10**9]
 
     def outcome(rid, v, knobs):
@@ -1524,54 +1796,78 @@ def cmd_calibrate(a):
             return "wrong_leaf"
         return "right_clade" if tax.is_ancestor_or_self(node, tl) else "wrong_clade"
 
+    def id_knobs(t, gate="identity", key="t_species"):
+        kn = {**base, "species_gate": gate, key: t}
+        if gate == "identity":
+            kn["t_genus"] = min(kn["t_genus"], t)
+            kn["t_family"] = min(kn["t_family"], kn["t_genus"])
+        return kn
+
+    def add_pools(row, per_read):
+        """per_read: (tag, read, outcome) over every leave-out read -> species-absent / -present pools."""
+        pools = {"absent": Counter(), "present": Counter()}
+        for tg, r, o in per_read:
+            pools[pool_of[tg][r]][o] += 1
+        if pools["absent"]["right_leaf"]:      # impossible when every genome on the leaf was out of the run's DB
+            raise SystemExit(f"{pools['absent']['right_leaf']} species-absent leave-out reads were called at their "
+                             f"own leaf (at {'='.join(map(str, next(iter(row.items()))))}): a --loo spec's MAGS or "
+                             "LOO_DB do not match its run")
+        row["loo_pooled_absent"] = _shares(pools["absent"])
+        row["loo_pooled_present"] = _shares(pools["present"])
+
     def sweep(gate, grid, key):
         rows = []
         for t in grid:
-            kn = {**base, "species_gate": gate, key: t}
-            if gate == "identity":
-                kn["t_genus"] = min(kn["t_genus"], t)
-                kn["t_family"] = min(kn["t_family"], kn["t_genus"])
+            kn = id_knobs(t, gate, key)
             row = {key: round(t, 4)}
-            for nm, reads in [("own", {r: full[r] for r in truth if r in full})] + \
-                    [(f"loo_{tg}", rs) for tg, rs in loos]:
-                c = Counter(outcome(r, v, kn) for r, v in reads.items())
+            c = Counter(outcome(r, v, kn) for r, v in own_reads.items())
+            tot = max(sum(c.values()), 1)
+            row["own"] = {o: round(c[o] / tot, 4) for o in OUTCOMES}
+            row["own"]["n"] = sum(c.values())
+            leaf_calls = c["right_leaf"] + c["wrong_leaf"]
+            row["own"]["leaf_precision"] = round(c["right_leaf"] / leaf_calls, 4) if leaf_calls else None
+            pooled, per_read = Counter(), []
+            for tg, rs in loos:
+                oc = {r: outcome(r, v, kn) for r, v in rs.items()}
+                c = Counter(oc.values())
                 tot = max(sum(c.values()), 1)
-                row[nm] = {o: round(c[o] / tot, 4) for o in
-                           ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
-                row[nm]["n"] = sum(c.values())
-                if nm == "own":
-                    leaf_calls = c["right_leaf"] + c["wrong_leaf"]
-                    row[nm]["leaf_precision"] = round(c["right_leaf"] / leaf_calls, 4) if leaf_calls else None
+                row[f"loo_{tg}"] = {o: round(c[o] / tot, 4) for o in OUTCOMES}
+                row[f"loo_{tg}"]["n"] = sum(c.values())
+                pooled.update(c)
+                per_read += [(tg, r, o) for r, o in oc.items()]
             if loos:
-                pooled = Counter()
-                for _, rs in loos:
-                    pooled.update(outcome(r, v, kn) for r, v in rs.items())
                 tot = max(sum(pooled.values()), 1)
-                row["loo_pooled"] = {o: round(pooled[o] / tot, 4) for o in
-                                     ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
+                row["loo_pooled"] = {o: round(pooled[o] / tot, 4) for o in OUTCOMES}
                 row["loo_pooled"]["n"] = tot
+                add_pools(row, per_read)
             rows.append(row)
         return rows
 
     id_grid = [round(0.80 + 0.005 * i, 3) for i in range(41)]
     res = dict(knobs=base, n_truth=len(truth), loo={tg: len(rs) for tg, rs in loos})
+    res["gate_pool"] = gate_pool
+    res["truth_not_in_db"] = sum(not_in_db.values())
+    res["truth_not_in_db_mags"] = sorted(not_in_db)
     res["identity_gate"] = sweep("identity", id_grid, "t_species")
     # relative tie band (Kaiju's LCA over near-equal hits): re-resolve every read per band value
     if loos:
-        own_reads = {r: full[r] for r in truth if r in full}
         res["tie_band"] = []
         for tf in (0.0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08):
             kn = {**base, "tie_frac": tf}
             row = {"tie_frac": tf}
+            per_read = []
             for nm, reads in [("own", own_reads)] + [(f"loo_{tg}", rs) for tg, rs in loos]:
-                c = Counter(outcome(r, (resolve_read(v[3], gt, tax, kn),) + tuple(v[1:3]), kn)
-                            for r, v in reads.items())
+                oc = {r: outcome(r, (resolve_read(v[3], gt, tax, kn),) + tuple(v[1:3]), kn) for r, v in reads.items()}
+                c = Counter(oc.values())
                 tot = max(sum(c.values()), 1)
-                row[nm] = {o: round(c[o] / tot, 4) for o in
-                           ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
+                row[nm] = {o: round(c[o] / tot, 4) for o in OUTCOMES}
+                if nm != "own":
+                    per_read += [(nm[4:], r, o) for r, o in oc.items()]
             n_loo = sum(len(rs) for _, rs in loos)
+            # legacy: a read-weighted mean of the rounded per-set shares (kept as is); the pools are counts
             row["loo_pooled"] = {o: round(sum(row[f"loo_{tg}"][o] * len(rs) for tg, rs in loos) / max(n_loo, 1), 4)
-                                 for o in ("right_leaf", "wrong_leaf", "right_clade", "wrong_clade", "unclassified")}
+                                 for o in OUTCOMES}
+            add_pools(row, per_read)
             res["tie_band"].append(row)
             log(f"tie_frac {tf}: own right_leaf {row['own']['right_leaf']}, LOO pooled wrong_leaf "
                 f"{row['loo_pooled']['wrong_leaf']}, right_leaf {row['loo_pooled']['right_leaf']}")
@@ -1581,33 +1877,38 @@ def cmd_calibrate(a):
         res["deficit_gate"] = sweep("deficit", def_grid, "t_deficit")
     targets = [float(x) for x in a.targets.split(",")]
     if loos:
-        res["chosen"] = {}
-        for tg in targets:
-            # identity gate: lowest t_species that holds pooled LOO wrong-leaf <= target
-            ok = [r for r in res["identity_gate"] if r["loo_pooled"]["wrong_leaf"] <= tg]
-            pick = min(ok, key=lambda r: r["t_species"]) if ok else None
-            entry = {"identity": None if not pick else {
-                "t_species": pick["t_species"], "own_right_leaf": pick["own"]["right_leaf"],
+        # thresholds are fitted on the gate pool: every leave-out read (legacy) or only reads of species
+        # absent from their leave-out DB (a present species' reads landing on its shared leaf are right)
+        pk = "loo_pooled" if gate_pool == "all" else "loo_pooled_absent"
+
+        def picked(pick, key):
+            return None if not pick else {
+                key: pick[key], "own_right_leaf": pick["own"]["right_leaf"],
                 "own_leaf_precision": pick["own"]["leaf_precision"],
                 "loo_wrong_leaf": pick["loo_pooled"]["wrong_leaf"],
-                "loo_right_leaf": pick["loo_pooled"]["right_leaf"]}}
+                "loo_right_leaf": pick["loo_pooled"]["right_leaf"], "gate_pool": gate_pool,
+                "loo_absent_wrong_leaf": pick["loo_pooled_absent"].get("wrong_leaf"),
+                "loo_absent_right_leaf": pick["loo_pooled_absent"].get("right_leaf"),
+                "loo_present_wrong_leaf": pick["loo_pooled_present"].get("wrong_leaf"),
+                "loo_present_right_leaf": pick["loo_pooled_present"].get("right_leaf")}
+        res["chosen"] = {}
+        for tg in targets:
+            # identity gate: lowest t_species that holds the gate pool's wrong-leaf share <= target
+            ok = [r for r in res["identity_gate"] if r[pk]["wrong_leaf"] <= tg]
+            entry = {"identity": picked(min(ok, key=lambda r: r["t_species"]) if ok else None, "t_species")}
             if have_q:
-                ok = [r for r in res["deficit_gate"] if r["loo_pooled"]["wrong_leaf"] <= tg]
-                pick = max(ok, key=lambda r: r["t_deficit"]) if ok else None
-                entry["deficit"] = None if not pick else {
-                    "t_deficit": pick["t_deficit"], "own_right_leaf": pick["own"]["right_leaf"],
-                    "own_leaf_precision": pick["own"]["leaf_precision"],
-                    "loo_wrong_leaf": pick["loo_pooled"]["wrong_leaf"],
-                    "loo_right_leaf": pick["loo_pooled"]["right_leaf"]}
+                ok = [r for r in res["deficit_gate"] if r[pk]["wrong_leaf"] <= tg]
+                entry["deficit"] = picked(max(ok, key=lambda r: r["t_deficit"]) if ok else None, "t_deficit")
             res["chosen"][str(tg)] = entry
         # genus/family tiers: at each species threshold (default + chosen), grid over
-        # (t_genus, t_family) and keep the pair that classifies the most leave-out reads to the
-        # RIGHT clade/leaf while holding pooled wrong-clade calls (another lineage's genus or
-        # family node) <= target.
+        # (t_genus, t_family) and keep the pair that classifies the most leave-out reads (of the gate
+        # pool) to the RIGHT clade/leaf while holding pooled wrong-clade calls (another lineage's genus
+        # or family node) <= target.
+        gate_reads = [(r, v) for tg_, rs in loos for r, v in rs.items()
+                      if gate_pool == "all" or pool_of[tg_][r] == "absent"]
         res["clade_tiers"] = {}
         sp_values = sorted({base["t_species"]} | {e["identity"]["t_species"] for e in res["chosen"].values()
                                                   if e["identity"]})
-        own_reads = {r: full[r] for r in truth if r in full}
         for tsp in sp_values:
             grid_rows = []
             for i in range(int(round((tsp - 0.80) / 0.01)) + 1):
@@ -1615,9 +1916,7 @@ def cmd_calibrate(a):
                 for j in range(int(round((tg_ - 0.80) / 0.01)) + 1):
                     tf_ = round(0.80 + 0.01 * j, 3)
                     kn = {**base, "t_species": tsp, "t_genus": tg_, "t_family": tf_}
-                    pooled = Counter()
-                    for _, rs in loos:
-                        pooled.update(outcome(r, v, kn) for r, v in rs.items())
+                    pooled = Counter(outcome(r, v, kn) for r, v in gate_reads)
                     tot = max(sum(pooled.values()), 1)
                     # an own read is unclassified only when its best identity is below t_family
                     own_u = sum(v[0] is None or v[0]["best_identity"] < tf_ for v in own_reads.values())
@@ -1634,18 +1933,54 @@ def cmd_calibrate(a):
             res["clade_tiers"][str(tsp)] = dict(grid=grid_rows, chosen=picks)
         # per read-length stratum at the default and chosen identity thresholds
         strata = {}
-        for t in sorted({base["t_species"]} | {e["identity"]["t_species"] for e in res["chosen"].values()
-                                                if e["identity"]}):
+        for t in sp_values:
             kn = {**base, "t_species": t}
             per = defaultdict(Counter)
-            for _, rs in loos:
+            for tg_, rs in loos:
                 for r, v in rs.items():
-                    per[("loo", _strata(v[1], edges))][outcome(r, v, kn)] += 1
+                    o, s_ = outcome(r, v, kn), _strata(v[1], edges)
+                    per[("loo", s_)][o] += 1
+                    per[("loo_" + pool_of[tg_][r], s_)][o] += 1
             for r in truth:
                 if r in full:
                     per[("own", _strata(full[r][1], edges))][outcome(r, full[r], kn)] += 1
             strata[str(t)] = {f"{s}|{st}": dict(c, n=sum(c.values())) for (s, st), c in sorted(per.items())}
         res["length_strata"] = strata
+        # per left-out MAG: its species state, outcomes at the default and chosen t_species, and where its
+        # false leaf calls go (the 'main recipient' of NUCLEOTIDE_LCA.md section 3)
+        res["loo_species"] = {}
+        for tag, rs in loos:
+            meta, by_mag = loo_meta[tag], defaultdict(dict)
+            for r, v in rs.items():
+                by_mag[truth[r]][r] = v
+            mags_out = {}
+            for m in sorted(meta["mags"]):
+                rm = by_mag.get(m, {})
+                wrong_reads = [v for r, v in rm.items() if outcome(r, v, base) == "wrong_leaf"]
+                top = Counter(apply_tiers(v[0], tax, base, v[2])[1] for v in wrong_reads).most_common(1)
+                # top_wrong_leaf names the leaf (a shared leaf carries the representative's name); the genome
+                # that took the reads is the best hit (highest AS) of those reads
+                top_g = Counter(v[0]["best_genome"] for v in wrong_reads).most_common(1)
+                mags_out[m] = dict(
+                    leaf_taxid=leaf_of[m], leaf_name=tax.name.get(leaf_of[m], ""), state=meta["state"][m],
+                    conspecifics_in_db=meta["mates"][m], n_reads=len(rm),
+                    reads_hitting_conspecific=meta["reads_hitting_conspecific"][m],
+                    outcomes={str(t): _shares(Counter(outcome(r, v, id_knobs(t)) for r, v in rm.items()))
+                              for t in sp_values},
+                    top_wrong_leaf=dict(name=tax.name.get(top[0][0], ""), share=round(top[0][1] / len(rm), 4))
+                    if top else None,
+                    top_wrong_genome=dict(name=top_g[0][0], share=round(top_g[0][1] / len(rm), 4))
+                    if top_g else None)
+            res["loo_species"][tag] = dict(db=meta["db"], state_source=meta["state_source"], mags=mags_out)
+        # species-present tests, apart: their reads are in loo_pooled (and chosen.*.loo_wrong_leaf) but not in
+        # loo_pooled_absent. tested_absent: some leave-out set holds that whole species out (a MAG on the same
+        # --db leaf is species-absent there); without one, the absent pool has no near-conspecific stress case
+        absent_leaves = {leaf_of[m] for meta in loo_meta.values() for m, s in meta["state"].items() if s == "absent"}
+        res["loo_present_mags"] = [
+            dict(tag=tag, mag=m, n_reads=sp["n_reads"], leaf_name=sp["leaf_name"],
+                 conspecifics_in_db=sp["conspecifics_in_db"], tested_absent=sp["leaf_taxid"] in absent_leaves)
+            for tag, d in res["loo_species"].items() for m, sp in d["mags"].items() if sp["state"] == "present"]
+        res["loo_pooled_present_reads"] = sum(p == "present" for d in pool_of.values() for p in d.values())
     # what the leftover becomes (reads the strict nucleotide rule did not recover)
     left = [r for r, s in status.items() if s == "leftover" and r in full]
     lc = Counter()
@@ -1657,8 +1992,26 @@ def cmd_calibrate(a):
     json.dump(res, open(a.out, "w"), indent=1)
     log(f"wrote {a.out}")
     if loos:
+        row = next((r for r in res["identity_gate"] if r["t_species"] == round(base["t_species"], 4)), None)
+        if row:
+            log(f"t_species {base['t_species']}: LOO wrong_leaf all {row['loo_pooled']['wrong_leaf']} "
+                f"(n {row['loo_pooled']['n']}), species absent {row['loo_pooled_absent'].get('wrong_leaf')} "
+                f"(n {row['loo_pooled_absent']['n']}), species present right_leaf "
+                f"{row['loo_pooled_present'].get('right_leaf')} (n {row['loo_pooled_present']['n']}); "
+                f"{res['loo_pooled_present_reads']} of {row['loo_pooled']['n']} leave-out reads "
+                f"({100 * res['loo_pooled_present_reads'] / max(row['loo_pooled']['n'], 1):.1f}%) are species-present "
+                "tests, outside the absent pool")
+        if res["loo_pooled_present_reads"]:
+            log(f"WARNING: loo_pooled and chosen.*.loo_wrong_leaf include {res['loo_pooled_present_reads']} "
+                "species-present reads (a left-out MAG's conspecific stayed in the DB); species-absent false leaf "
+                "credit is loo_pooled_absent")
+        untested = sorted({(p["leaf_name"], p["mag"]) for p in res["loo_present_mags"] if not p["tested_absent"]})
+        if untested:
+            log(f"WARNING: {len(untested)} left-out MAGs are tested only as species-present (no leave-out set holds "
+                f"their whole species out): {', '.join(f'{m} (leaf {s})' for s, m in untested[:10])}; the absent pool "
+                "has no near-conspecific stress case for them")
         for tg, e in res["chosen"].items():
-            log(f"target wrong-leaf <= {tg}: {json.dumps(e)}")
+            log(f"target wrong-leaf <= {tg} (gate pool {gate_pool}): {json.dumps(e)}")
         for tsp, ct in res["clade_tiers"].items():
             for tg, g in ct["chosen"].items():
                 log(f"t_species {tsp}, target wrong-clade <= {tg}: {json.dumps(g)}")
@@ -2021,12 +2374,21 @@ def main(argv=None):
     s.add_argument("--mags", action="append",
                    help="which --genomes dir(s) hold MAGs (default: the first --genomes)")
     s.add_argument("--taxonomy", action="append", help="lineage source (repeatable; see load_lineages)")
-    s.add_argument("--genome-groups", help="JSON {reference genome: MAG} (same-species references)")
+    s.add_argument("--genome-groups", help="JSON {genome: target genome}: the genome shares the target's leaf "
+                   "(same-species references -> their MAG; MAG -> representative MAG); chains resolve to their root")
+    s.add_argument("--member-leaves", choices=["keep", "drop"], default="keep",
+                   help="keep (default) or drop the leaf and path nodes a grouped MAG no longer uses; drop leaves "
+                        "gaps in the taxids (no renumbering) and is recorded in build_info argv, which code from before "
+                        "this flag cannot replay: build no drop dataset DB while a campaign worker that replays its argv "
+                        "(gpu_campaign.py, wetland_handoff_worker.py, run_project.sh) runs the older module")
     s.add_argument("--exclude", help="genome ids to leave out of db.fna: 'a,b' or @file")
     s.add_argument("--include", help="ONLY these genome ids go into db.fna ('a,b' or @file); the taxonomy still "
                    "covers every genome, so taxids agree across tier DBs built from the same genome set")
     s.add_argument("--exclude-groups", action="store_true",
-                   help="also leave out references grouped to an excluded MAG")
+                   help="also leave out genomes grouped to an excluded genome (directly or through a chain)")
+    s.add_argument("--exclude-species", action="store_true",
+                   help="also leave out every genome that shares an --exclude genome's leaf (the species absent); "
+                        "closes over explicit --exclude ids only, never the --include complement")
     s.add_argument("--allow-missing-lineage", action="store_true")
     s.add_argument("--no-index", dest="index", action="store_false",
                    help="skip writing the minimap2 index (classify then indexes db.fna on every run)")
@@ -2104,8 +2466,14 @@ def main(argv=None):
     s.add_argument("--db", required=True, help="full DB (taxonomy and genomes.tsv)")
     s.add_argument("--split", required=True, help="truth TSV: read_id, status, best_mag")
     s.add_argument("--full", required=True, help="classify prefix of the full-DB run")
-    s.add_argument("--loo", action="append", help="TAG:PREFIX:MAGS (MAGS 'a,b' or @file)")
+    s.add_argument("--loo", action="append",
+                   help="TAG:PREFIX:MAGS[:LOO_DB] (MAGS 'a,b' or @file; LOO_DB = the leave-out run's DB, whose "
+                        "included flags decide species present/absent; without it, every --db genome but MAGS)")
     s.add_argument("--targets", default="0.05,0.10", help="pooled LOO wrong-leaf targets")
+    s.add_argument("--gate-pool", choices=["all", "absent"], default=None,
+                   help="leave-out reads the chosen thresholds and the clade-tier grid are fitted on: all (legacy) or "
+                        "only reads of MAGs whose species is absent from the leave-out DB. Default all, except that a "
+                        "--db where two or more MAGs share a leaf requires an explicit choice")
     s.add_argument("--knobs-json")
     s.add_argument("--out", required=True)
     s.set_defaults(fn=cmd_calibrate)

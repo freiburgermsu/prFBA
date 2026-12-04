@@ -115,9 +115,19 @@ for S, r1, r2, asm, own in rows:
                     "--min-qcov", str(a.min_qcov), "--min-id", str(a.min_id), "--reads", r1, "--reads2", r2,
                     "--out", pre, "--gpu-reads-batch", str(a.batch)] + LEAN)
         own_db = os.path.join(D, "db_own")
-        if not os.path.exists(os.path.join(own_db, "genomes.tsv")):
-            M.main(["build"] + ds_info["argv"] + ["--include", own, "--out", own_db, "--no-index"])
-        M.main(["cascade", "--tier", f"own={own_db}", "--tier", f"dataset={a.dataset_db}",
+        # a sample with no MAGs of its own (an empty own list: GROW NASQAN2011_031, NASQAN2011_451, NASQAN2016_159) skips
+        # tier 1, as wetland_handoff_worker.py does; an empty db_own made `classify` fail ("need at least one array to
+        # concatenate", NASQAN2016_159 on FM, 2026-12-04)
+        own_names = ([x.strip() for x in open(own[1:]) if x.strip()] if own.startswith("@")
+                     else [x for x in own.split(",") if x.strip()])
+        tiers = []
+        if own_names:
+            if not os.path.exists(os.path.join(own_db, "genomes.tsv")):
+                M.main(["build"] + ds_info["argv"] + ["--include", own, "--out", own_db, "--no-index"])
+            tiers = ["--tier", f"own={own_db}"]
+        else:
+            ev(f"{S}: no MAGs of its own; tier own skipped")
+        M.main(["cascade"] + tiers + ["--tier", f"dataset={a.dataset_db}",
                 "--reads", pre + ".unassembled_1.fq.gz", "--reads2", pre + ".unassembled_2.fq.gz",
                 "--out", pre, "--backend", "gpu", "--gpu-reads-batch", str(a.batch), "--resume",
                 "--calls", "parquet"] + ([] if a.lean else ["--keep-unresolved"]) + KN + LEAN)

@@ -1,0 +1,6502 @@
+{
+ "method": "coverm",
+ "tool_versions": {
+  "coverm": "coverm 0.7.0",
+  "minimap2": "2.30-r1287",
+  "samtools": "samtools 1.23.1"
+ },
+ "parameters": {
+  "mapper": "minimap2-ont",
+  "reference": "concatenated, prebuilt minimap2 -x map-ont index",
+  "preset": "map-ont",
+  "min_read_aligned_length": 200,
+  "separator": "~",
+  "min_read_percent_identity": 95.0,
+  "min_read_aligned_percent": 0.0,
+  "min_covered_fraction": 0,
+  "threads": 16
+ },
+ "genomes": [
+  "CAN_1_bin.107",
+  "CAN_1_bin.148",
+  "CAN_1_bin.174",
+  "CAN_1_bin.177",
+  "CAN_1_bin.180",
+  "CAN_1_bin.195",
+  "CAN_1_bin.2",
+  "CAN_1_bin.210",
+  "CAN_1_bin.48",
+  "CAN_1_bin.61",
+  "CAN_1_bin.77",
+  "CAN_1_bin.84",
+  "CAN_2_bin.173",
+  "CAN_2_bin.176",
+  "CAN_2_bin.23",
+  "CAN_2_bin.56",
+  "CAN_2_bin.6",
+  "CAN_2_bin.66",
+  "CAN_2_bin.85",
+  "CAN_3_bin.10",
+  "CAN_3_bin.124",
+  "CAN_3_bin.150",
+  "CAN_3_bin.182",
+  "CAN_3_bin.202",
+  "CAN_3_bin.203",
+  "CAN_3_bin.205",
+  "CAN_3_bin.208",
+  "CAN_3_bin.227",
+  "CAN_3_bin.27",
+  "CAN_3_bin.43",
+  "CAN_4_bin.102",
+  "CAN_4_bin.107",
+  "CAN_4_bin.112",
+  "CAN_4_bin.116",
+  "CAN_4_bin.140",
+  "CAN_4_bin.142",
+  "CAN_4_bin.154",
+  "CAN_4_bin.192",
+  "CAN_4_bin.197",
+  "CAN_4_bin.208",
+  "CAN_4_bin.219",
+  "CAN_4_bin.220",
+  "CAN_4_bin.236",
+  "CAN_4_bin.25",
+  "CAN_4_bin.35",
+  "CAN_4_bin.38",
+  "CAN_4_bin.44",
+  "CAN_4_bin.62",
+  "CAN_4_bin.70",
+  "CAN_4_bin.76",
+  "CAN_4_bin.84",
+  "CAN_4_bin.92",
+  "CAN_5_bin.1",
+  "CAN_5_bin.100",
+  "CAN_5_bin.110",
+  "CAN_5_bin.112",
+  "CAN_5_bin.132",
+  "CAN_5_bin.145",
+  "CAN_5_bin.146",
+  "CAN_5_bin.147",
+  "CAN_5_bin.149",
+  "CAN_5_bin.150",
+  "CAN_5_bin.167",
+  "CAN_5_bin.169",
+  "CAN_5_bin.173",
+  "CAN_5_bin.2",
+  "CAN_5_bin.52",
+  "CAN_5_bin.62",
+  "CAN_5_bin.67",
+  "CAN_5_bin.70",
+  "CAN_5_bin.9",
+  "CAN_5_bin.90",
+  "CAN_5_bin.97",
+  "GCA_026129625.1",
+  "GCA_027492715.1",
+  "GCA_029560175.1",
+  "GCA_029573475.1",
+  "GCA_030603965.1",
+  "GCA_030834915.1",
+  "GCA_033812595.1",
+  "GCA_034003505.1",
+  "GCA_034005165.1",
+  "GCA_034379495.1",
+  "GCA_034675305.1",
+  "GCA_034676285.1",
+  "GCA_034676425.1",
+  "GCA_035324265.1",
+  "GCA_035324595.1",
+  "GCA_035328115.1",
+  "GCA_035328905.1",
+  "GCA_035330325.1",
+  "GCA_035331425.1",
+  "GCA_035332165.1",
+  "GCA_035333465.1",
+  "GCA_035333785.1",
+  "GCA_035334545.1",
+  "GCA_035387385.1",
+  "GCA_035436585.1",
+  "GCA_035436605.1",
+  "GCA_035436685.1",
+  "GCA_035437175.1",
+  "GCA_035437225.1",
+  "GCA_035437285.1",
+  "GCA_035437445.1",
+  "GCA_035437645.1",
+  "GCA_035439945.1",
+  "GCA_035440045.1",
+  "GCA_035440065.1",
+  "GCA_035440645.1",
+  "GCA_035440755.1",
+  "GCA_035440905.1",
+  "GCA_035440945.1",
+  "GCA_035441065.1",
+  "GCA_035441145.1",
+  "GCA_035443985.1",
+  "GCA_035446685.1",
+  "GCA_035447285.1",
+  "GCA_036625335.1",
+  "GCA_036731425.1",
+  "GCA_036745335.1",
+  "GCA_036769135.1",
+  "GCA_036794225.1",
+  "GCA_036820965.1",
+  "GCA_037045535.1",
+  "GCA_037442025.1",
+  "GCA_040275365.1",
+  "GCA_040275925.1",
+  "GCA_040275935.1",
+  "GCA_040774085.1",
+  "GCA_041396065.1",
+  "GCA_041397565.1",
+  "GCA_041595255.1",
+  "GCA_041695095.1",
+  "GCA_041859215.1",
+  "GCA_041906405.1",
+  "GCA_041914185.1",
+  "GCA_041916535.1",
+  "GCA_041916935.1",
+  "GCA_041917255.1",
+  "GCA_041917575.1",
+  "GCA_041917635.1",
+  "GCA_041918675.1",
+  "GCA_044220555.1",
+  "GCA_044222055.1",
+  "GCA_044222385.1",
+  "GCA_044228565.1",
+  "GCA_046293615.1",
+  "GCA_046330085.1",
+  "GCA_047637995.1",
+  "GCA_048499755.1",
+  "GCA_048593925.1",
+  "GCA_049291435.1",
+  "GCA_049292575.1",
+  "GCA_049294015.1",
+  "GCA_050258695.1",
+  "GCA_050789195.1",
+  "GCA_937871385.1",
+  "GCA_937873585.1",
+  "GCA_937873605.1",
+  "GCA_937894695.1",
+  "GCA_937907515.1",
+  "GCA_937919855.1",
+  "GCA_937928745.1",
+  "GCA_937941695.1",
+  "GCA_937941725.1",
+  "GCA_937942955.1",
+  "GCA_937967315.1",
+  "GCA_937967595.1",
+  "GCA_937973645.1",
+  "GCA_937982315.1",
+  "GCA_937982345.1",
+  "GCA_938001925.1",
+  "GCA_938004755.1",
+  "GCA_943370795.1",
+  "GCA_947473915.1",
+  "GCA_963169405.1",
+  "GCA_963169435.1",
+  "GCA_963169715.1",
+  "GCA_963204875.1",
+  "GCA_964390215.1",
+  "GCA_964405285.1",
+  "GCA_964431995.1",
+  "GCA_964437565.1",
+  "GCA_964477615.1",
+  "GCA_964479665.1",
+  "GCA_964501555.1",
+  "GCA_964555315.1",
+  "GCA_964562455.1",
+  "GCA_964615145.1",
+  "GCA_965231145.1",
+  "GCA_965283735.1",
+  "GCA_965284145.1",
+  "GCF_000024165.1",
+  "GCF_016790105.1",
+  "GCF_022447425.1",
+  "GCF_022760965.1",
+  "GCF_022965715.1",
+  "GCF_024170055.1",
+  "GCF_027941875.1",
+  "GCF_029255225.1",
+  "GCF_030148245.1",
+  "GCF_030837635.1",
+  "GCF_032055725.1",
+  "GCF_032073925.1",
+  "GCF_032229525.1",
+  "GCF_032229825.1",
+  "GCF_035439065.1",
+  "GCF_035439985.1",
+  "GCF_035440265.1",
+  "GCF_036732845.1",
+  "GCF_037046485.1",
+  "GCF_039807515.1",
+  "GCF_040275745.1",
+  "GCF_041909695.1",
+  "GCF_041916735.1",
+  "GCF_041916855.1",
+  "GCF_041917535.1",
+  "GCF_042659045.1",
+  "GCF_043632995.1",
+  "GCF_047637735.1",
+  "GCF_051715465.1",
+  "GCF_930633485.1",
+  "GCF_930633515.1",
+  "GCF_937893235.1",
+  "GCF_963887635.1",
+  "coasm_bin.103",
+  "coasm_bin.108",
+  "coasm_bin.110",
+  "coasm_bin.112",
+  "coasm_bin.114",
+  "coasm_bin.115",
+  "coasm_bin.118",
+  "coasm_bin.125",
+  "coasm_bin.13",
+  "coasm_bin.132",
+  "coasm_bin.134",
+  "coasm_bin.135",
+  "coasm_bin.138",
+  "coasm_bin.139",
+  "coasm_bin.147",
+  "coasm_bin.15",
+  "coasm_bin.150",
+  "coasm_bin.153",
+  "coasm_bin.156",
+  "coasm_bin.178",
+  "coasm_bin.181",
+  "coasm_bin.183",
+  "coasm_bin.188",
+  "coasm_bin.196",
+  "coasm_bin.2",
+  "coasm_bin.201",
+  "coasm_bin.202",
+  "coasm_bin.206",
+  "coasm_bin.208",
+  "coasm_bin.209",
+  "coasm_bin.213",
+  "coasm_bin.214",
+  "coasm_bin.219",
+  "coasm_bin.22",
+  "coasm_bin.221",
+  "coasm_bin.223",
+  "coasm_bin.226",
+  "coasm_bin.231",
+  "coasm_bin.233",
+  "coasm_bin.237",
+  "coasm_bin.238",
+  "coasm_bin.24",
+  "coasm_bin.246",
+  "coasm_bin.248",
+  "coasm_bin.25",
+  "coasm_bin.251",
+  "coasm_bin.255",
+  "coasm_bin.256",
+  "coasm_bin.258",
+  "coasm_bin.261",
+  "coasm_bin.262",
+  "coasm_bin.265",
+  "coasm_bin.268",
+  "coasm_bin.27",
+  "coasm_bin.271",
+  "coasm_bin.277",
+  "coasm_bin.28",
+  "coasm_bin.280",
+  "coasm_bin.286",
+  "coasm_bin.290",
+  "coasm_bin.293",
+  "coasm_bin.298",
+  "coasm_bin.305",
+  "coasm_bin.312",
+  "coasm_bin.313",
+  "coasm_bin.315",
+  "coasm_bin.318",
+  "coasm_bin.322",
+  "coasm_bin.324",
+  "coasm_bin.325",
+  "coasm_bin.335",
+  "coasm_bin.337",
+  "coasm_bin.338",
+  "coasm_bin.340",
+  "coasm_bin.348",
+  "coasm_bin.358",
+  "coasm_bin.362",
+  "coasm_bin.365",
+  "coasm_bin.367",
+  "coasm_bin.373",
+  "coasm_bin.383",
+  "coasm_bin.385",
+  "coasm_bin.386",
+  "coasm_bin.389",
+  "coasm_bin.392",
+  "coasm_bin.393",
+  "coasm_bin.395",
+  "coasm_bin.40",
+  "coasm_bin.400",
+  "coasm_bin.407",
+  "coasm_bin.41",
+  "coasm_bin.411",
+  "coasm_bin.414",
+  "coasm_bin.425",
+  "coasm_bin.426",
+  "coasm_bin.437",
+  "coasm_bin.441",
+  "coasm_bin.447",
+  "coasm_bin.448",
+  "coasm_bin.466",
+  "coasm_bin.468",
+  "coasm_bin.469",
+  "coasm_bin.47",
+  "coasm_bin.471",
+  "coasm_bin.473",
+  "coasm_bin.479",
+  "coasm_bin.481",
+  "coasm_bin.482",
+  "coasm_bin.492",
+  "coasm_bin.495",
+  "coasm_bin.496",
+  "coasm_bin.499",
+  "coasm_bin.502",
+  "coasm_bin.51",
+  "coasm_bin.512",
+  "coasm_bin.514",
+  "coasm_bin.519",
+  "coasm_bin.529",
+  "coasm_bin.532",
+  "coasm_bin.538",
+  "coasm_bin.54",
+  "coasm_bin.540",
+  "coasm_bin.542",
+  "coasm_bin.543",
+  "coasm_bin.547",
+  "coasm_bin.548",
+  "coasm_bin.55",
+  "coasm_bin.555",
+  "coasm_bin.556",
+  "coasm_bin.558",
+  "coasm_bin.561",
+  "coasm_bin.563",
+  "coasm_bin.572",
+  "coasm_bin.60",
+  "coasm_bin.61",
+  "coasm_bin.70",
+  "coasm_bin.74",
+  "coasm_bin.75",
+  "coasm_bin.82",
+  "coasm_bin.84",
+  "coasm_bin.86",
+  "coasm_bin.88",
+  "coasm_bin.92"
+ ],
+ "samples": {
+  "CAN_2_sub100k": {
+   "sample": "CAN_2_sub100k",
+   "total_reads": 100087,
+   "total_reads_source": "counted",
+   "reads_assigned": 60045,
+   "fraction_assigned": 0.5999280625855505,
+   "n_genomes_detected": 342
+  }
+ },
+ "abundances": [
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_2_bin.85",
+   "read_count": 9667,
+   "relative_abundance": 0.09658597020592084,
+   "taxonomic_abundance": 0.2032166086067879,
+   "mean_coverage": 8.849312,
+   "covered_fraction": 0.95326,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.236",
+   "read_count": 7758,
+   "relative_abundance": 0.07751256406925974,
+   "taxonomic_abundance": 0.12648604076681622,
+   "mean_coverage": 5.507987,
+   "covered_fraction": 0.9552038,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.192",
+   "read_count": 4966,
+   "relative_abundance": 0.04961683335498117,
+   "taxonomic_abundance": 0.14857669161987916,
+   "mean_coverage": 6.469951,
+   "covered_fraction": 0.95842516,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035447285.1",
+   "read_count": 2094,
+   "relative_abundance": 0.020921798035708934,
+   "taxonomic_abundance": 0.027923910095910796,
+   "mean_coverage": 1.2159803,
+   "covered_fraction": 0.28092462,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_029255225.1",
+   "read_count": 2048,
+   "relative_abundance": 0.020462197887837583,
+   "taxonomic_abundance": 0.021425737795312382,
+   "mean_coverage": 0.93300956,
+   "covered_fraction": 0.5789414,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.481",
+   "read_count": 1327,
+   "relative_abundance": 0.013258465135332262,
+   "taxonomic_abundance": 0.016123582933560164,
+   "mean_coverage": 0.70212084,
+   "covered_fraction": 0.5005741,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.77",
+   "read_count": 1315,
+   "relative_abundance": 0.013138569444583213,
+   "taxonomic_abundance": 0.015814862801723912,
+   "mean_coverage": 0.68867725,
+   "covered_fraction": 0.49135554,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041917575.1",
+   "read_count": 1133,
+   "relative_abundance": 0.011320151468222647,
+   "taxonomic_abundance": 0.008346793572868418,
+   "mean_coverage": 0.36347118,
+   "covered_fraction": 0.23960197,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.203",
+   "read_count": 1110,
+   "relative_abundance": 0.011090351394286971,
+   "taxonomic_abundance": 0.017952368263535176,
+   "mean_coverage": 0.7817575,
+   "covered_fraction": 0.543118,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.210",
+   "read_count": 986,
+   "relative_abundance": 0.009851429256546805,
+   "taxonomic_abundance": 0.01680276635096359,
+   "mean_coverage": 0.7316967,
+   "covered_fraction": 0.5145919,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_041917535.1",
+   "read_count": 938,
+   "relative_abundance": 0.009371846493550611,
+   "taxonomic_abundance": 0.004645592704017372,
+   "mean_coverage": 0.20229793,
+   "covered_fraction": 0.1617739,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_035440265.1",
+   "read_count": 884,
+   "relative_abundance": 0.008832315885179893,
+   "taxonomic_abundance": 0.006385068069025759,
+   "mean_coverage": 0.27804548,
+   "covered_fraction": 0.11116043,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_036820965.1",
+   "read_count": 847,
+   "relative_abundance": 0.008462637505370327,
+   "taxonomic_abundance": 0.010424239609779097,
+   "mean_coverage": 0.45393607,
+   "covered_fraction": 0.34033293,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_036731425.1",
+   "read_count": 786,
+   "relative_abundance": 0.007853167744062665,
+   "taxonomic_abundance": 0.004437173391696133,
+   "mean_coverage": 0.19322206,
+   "covered_fraction": 0.1469072,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_2_bin.176",
+   "read_count": 771,
+   "relative_abundance": 0.007703298130626355,
+   "taxonomic_abundance": 0.008407963542316672,
+   "mean_coverage": 0.3661349,
+   "covered_fraction": 0.30336943,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.84",
+   "read_count": 704,
+   "relative_abundance": 0.007033880523944169,
+   "taxonomic_abundance": 0.007151120136448278,
+   "mean_coverage": 0.31140414,
+   "covered_fraction": 0.26183197,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.208",
+   "read_count": 662,
+   "relative_abundance": 0.0066142456063224995,
+   "taxonomic_abundance": 0.009648334330010248,
+   "mean_coverage": 0.42014834,
+   "covered_fraction": 0.34336686,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.147",
+   "read_count": 600,
+   "relative_abundance": 0.005994784537452416,
+   "taxonomic_abundance": 0.008770484229813079,
+   "mean_coverage": 0.3819213,
+   "covered_fraction": 0.311533,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_2_bin.6",
+   "read_count": 453,
+   "relative_abundance": 0.004526062325776574,
+   "taxonomic_abundance": 0.006283434871622909,
+   "mean_coverage": 0.27361974,
+   "covered_fraction": 0.23854356,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_2_bin.23",
+   "read_count": 420,
+   "relative_abundance": 0.004196349176216692,
+   "taxonomic_abundance": 0.005860805156739917,
+   "mean_coverage": 0.25521582,
+   "covered_fraction": 0.22356613,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_048593925.1",
+   "read_count": 418,
+   "relative_abundance": 0.00417636656109185,
+   "taxonomic_abundance": 0.0023602463437593433,
+   "mean_coverage": 0.10277977,
+   "covered_fraction": 0.09417598,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937907515.1",
+   "read_count": 411,
+   "relative_abundance": 0.004106427408154905,
+   "taxonomic_abundance": 0.01029050349972406,
+   "mean_coverage": 0.44811237,
+   "covered_fraction": 0.3546131,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_027941875.1",
+   "read_count": 401,
+   "relative_abundance": 0.004006514332530698,
+   "taxonomic_abundance": 0.006744791727450491,
+   "mean_coverage": 0.29371008,
+   "covered_fraction": 0.21689378,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035436605.1",
+   "read_count": 340,
+   "relative_abundance": 0.003397044571223036,
+   "taxonomic_abundance": 0.004553098075736627,
+   "mean_coverage": 0.19827014,
+   "covered_fraction": 0.17761967,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_030148245.1",
+   "read_count": 337,
+   "relative_abundance": 0.003367070648535774,
+   "taxonomic_abundance": 0.005792494725719036,
+   "mean_coverage": 0.25224116,
+   "covered_fraction": 0.2002736,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_032055725.1",
+   "read_count": 322,
+   "relative_abundance": 0.0032172010350994635,
+   "taxonomic_abundance": 0.00603619541369583,
+   "mean_coverage": 0.2628534,
+   "covered_fraction": 0.19543235,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_037045535.1",
+   "read_count": 321,
+   "relative_abundance": 0.0032072097275370427,
+   "taxonomic_abundance": 0.0029211627375056036,
+   "mean_coverage": 0.12720555,
+   "covered_fraction": 0.018200532,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_034676285.1",
+   "read_count": 319,
+   "relative_abundance": 0.0031872271124122015,
+   "taxonomic_abundance": 0.006725957020521058,
+   "mean_coverage": 0.2928899,
+   "covered_fraction": 0.238007,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035437285.1",
+   "read_count": 319,
+   "relative_abundance": 0.0031872271124122015,
+   "taxonomic_abundance": 0.0013446829326944827,
+   "mean_coverage": 0.058555838,
+   "covered_fraction": 0.05036536,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041917255.1",
+   "read_count": 304,
+   "relative_abundance": 0.003037357498975891,
+   "taxonomic_abundance": 0.0051535974829521195,
+   "mean_coverage": 0.22441961,
+   "covered_fraction": 0.19633716,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035437225.1",
+   "read_count": 296,
+   "relative_abundance": 0.0029574270384765252,
+   "taxonomic_abundance": 0.005324044255111159,
+   "mean_coverage": 0.23184192,
+   "covered_fraction": 0.18184331,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.148",
+   "read_count": 287,
+   "relative_abundance": 0.002867505270414739,
+   "taxonomic_abundance": 0.005180574805384293,
+   "mean_coverage": 0.22559437,
+   "covered_fraction": 0.19770059,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_034675305.1",
+   "read_count": 277,
+   "relative_abundance": 0.0027675921947905324,
+   "taxonomic_abundance": 0.005391410861051205,
+   "mean_coverage": 0.23477548,
+   "covered_fraction": 0.19141799,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.174",
+   "read_count": 269,
+   "relative_abundance": 0.0026876617342911665,
+   "taxonomic_abundance": 0.015978432740337768,
+   "mean_coverage": 0.6958001,
+   "covered_fraction": 0.51605725,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.348",
+   "read_count": 269,
+   "relative_abundance": 0.0026876617342911665,
+   "taxonomic_abundance": 0.0017035303264614414,
+   "mean_coverage": 0.07418228,
+   "covered_fraction": 0.07134002,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035439945.1",
+   "read_count": 253,
+   "relative_abundance": 0.0025278008132924358,
+   "taxonomic_abundance": 0.005237157004159815,
+   "mean_coverage": 0.22805831,
+   "covered_fraction": 0.17366469,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_022965715.1",
+   "read_count": 253,
+   "relative_abundance": 0.0025278008132924358,
+   "taxonomic_abundance": 0.004295119679590522,
+   "mean_coverage": 0.18703616,
+   "covered_fraction": 0.15634547,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.542",
+   "read_count": 252,
+   "relative_abundance": 0.002517809505730015,
+   "taxonomic_abundance": 0.002467945282204818,
+   "mean_coverage": 0.10746965,
+   "covered_fraction": 0.099691436,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.70",
+   "read_count": 251,
+   "relative_abundance": 0.002507818198167594,
+   "taxonomic_abundance": 0.002161903684612572,
+   "mean_coverage": 0.0941427,
+   "covered_fraction": 0.090491526,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041906405.1",
+   "read_count": 251,
+   "relative_abundance": 0.002507818198167594,
+   "taxonomic_abundance": 0.004004164815899895,
+   "mean_coverage": 0.17436618,
+   "covered_fraction": 0.13221575,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035446685.1",
+   "read_count": 239,
+   "relative_abundance": 0.0023879225074185458,
+   "taxonomic_abundance": 0.0027313032516705473,
+   "mean_coverage": 0.11893789,
+   "covered_fraction": 0.024916222,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.40",
+   "read_count": 235,
+   "relative_abundance": 0.0023479572771688633,
+   "taxonomic_abundance": 0.006027421973984559,
+   "mean_coverage": 0.26247135,
+   "covered_fraction": 0.2325393,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_036732845.1",
+   "read_count": 231,
+   "relative_abundance": 0.0023079920469191804,
+   "taxonomic_abundance": 0.005578892412893062,
+   "mean_coverage": 0.24293959,
+   "covered_fraction": 0.21189767,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.180",
+   "read_count": 228,
+   "relative_abundance": 0.0022780181242319183,
+   "taxonomic_abundance": 0.0013113073258864572,
+   "mean_coverage": 0.057102457,
+   "covered_fraction": 0.053744543,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035440645.1",
+   "read_count": 226,
+   "relative_abundance": 0.002258035509107077,
+   "taxonomic_abundance": 0.0018849551851215446,
+   "mean_coverage": 0.082082644,
+   "covered_fraction": 0.07559811,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_050258695.1",
+   "read_count": 223,
+   "relative_abundance": 0.0022280615864198145,
+   "taxonomic_abundance": 0.003589067330372476,
+   "mean_coverage": 0.15629026,
+   "covered_fraction": 0.1440317,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_032073925.1",
+   "read_count": 207,
+   "relative_abundance": 0.0020682006654210838,
+   "taxonomic_abundance": 0.0030752027984966876,
+   "mean_coverage": 0.13391341,
+   "covered_fraction": 0.116525374,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_040275925.1",
+   "read_count": 200,
+   "relative_abundance": 0.0019982615124841388,
+   "taxonomic_abundance": 0.0012035613798998515,
+   "mean_coverage": 0.05241053,
+   "covered_fraction": 0.048315287,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_034676425.1",
+   "read_count": 196,
+   "relative_abundance": 0.001958296282234456,
+   "taxonomic_abundance": 0.0029000837477258044,
+   "mean_coverage": 0.12628764,
+   "covered_fraction": 0.11229027,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.27",
+   "read_count": 196,
+   "relative_abundance": 0.001958296282234456,
+   "taxonomic_abundance": 0.0026637058563859163,
+   "mean_coverage": 0.11599428,
+   "covered_fraction": 0.11083941,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.177",
+   "read_count": 195,
+   "relative_abundance": 0.0019483049746720352,
+   "taxonomic_abundance": 0.0031589317948648842,
+   "mean_coverage": 0.13755949,
+   "covered_fraction": 0.12849973,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.227",
+   "read_count": 190,
+   "relative_abundance": 0.001898348436859932,
+   "taxonomic_abundance": 0.004344301922306471,
+   "mean_coverage": 0.18917786,
+   "covered_fraction": 0.17433834,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937967595.1",
+   "read_count": 188,
+   "relative_abundance": 0.0018783658217350905,
+   "taxonomic_abundance": 0.0030346518476270365,
+   "mean_coverage": 0.13214757,
+   "covered_fraction": 0.11883207,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.208",
+   "read_count": 188,
+   "relative_abundance": 0.0018783658217350905,
+   "taxonomic_abundance": 0.0023034103915253487,
+   "mean_coverage": 0.10030478,
+   "covered_fraction": 0.041877385,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_024170055.1",
+   "read_count": 184,
+   "relative_abundance": 0.0018384005914854078,
+   "taxonomic_abundance": 0.00291368240704742,
+   "mean_coverage": 0.12687981,
+   "covered_fraction": 0.111456014,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.389",
+   "read_count": 184,
+   "relative_abundance": 0.0018384005914854078,
+   "taxonomic_abundance": 0.0012935250642965544,
+   "mean_coverage": 0.056328107,
+   "covered_fraction": 0.05485514,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_036625335.1",
+   "read_count": 182,
+   "relative_abundance": 0.0018184179763605663,
+   "taxonomic_abundance": 0.0009290031920594102,
+   "mean_coverage": 0.040454563,
+   "covered_fraction": 0.036830675,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_963169715.1",
+   "read_count": 178,
+   "relative_abundance": 0.0017784527461108836,
+   "taxonomic_abundance": 0.0017158237055496092,
+   "mean_coverage": 0.07471761,
+   "covered_fraction": 0.072478436,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_050789195.1",
+   "read_count": 175,
+   "relative_abundance": 0.0017484788234236215,
+   "taxonomic_abundance": 0.0031953834217642195,
+   "mean_coverage": 0.13914682,
+   "covered_fraction": 0.11655297,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_035439985.1",
+   "read_count": 175,
+   "relative_abundance": 0.0017484788234236215,
+   "taxonomic_abundance": 0.001772469974202881,
+   "mean_coverage": 0.07718434,
+   "covered_fraction": 0.06829281,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.205",
+   "read_count": 168,
+   "relative_abundance": 0.0016785396704866765,
+   "taxonomic_abundance": 0.0030522827757064113,
+   "mean_coverage": 0.13291533,
+   "covered_fraction": 0.123045914,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035437645.1",
+   "read_count": 167,
+   "relative_abundance": 0.001668548362924256,
+   "taxonomic_abundance": 0.0028338997017945825,
+   "mean_coverage": 0.123405576,
+   "covered_fraction": 0.110115394,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_965283735.1",
+   "read_count": 165,
+   "relative_abundance": 0.0016485657477994145,
+   "taxonomic_abundance": 0.002368076188030917,
+   "mean_coverage": 0.10312073,
+   "covered_fraction": 0.09672341,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.10",
+   "read_count": 158,
+   "relative_abundance": 0.0015786265948624697,
+   "taxonomic_abundance": 0.0031711544444822733,
+   "mean_coverage": 0.13809174,
+   "covered_fraction": 0.13205294,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_043632995.1",
+   "read_count": 143,
+   "relative_abundance": 0.0014287569814261593,
+   "taxonomic_abundance": 0.0021673330900593354,
+   "mean_coverage": 0.09437913,
+   "covered_fraction": 0.08657475,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.51",
+   "read_count": 141,
+   "relative_abundance": 0.0014087743663013178,
+   "taxonomic_abundance": 0.0019042573495533011,
+   "mean_coverage": 0.08292318,
+   "covered_fraction": 0.07820276,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.116",
+   "read_count": 140,
+   "relative_abundance": 0.0013987830587388972,
+   "taxonomic_abundance": 0.002919102397207488,
+   "mean_coverage": 0.12711583,
+   "covered_fraction": 0.11726132,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_022447425.1",
+   "read_count": 140,
+   "relative_abundance": 0.0013987830587388972,
+   "taxonomic_abundance": 0.0019455080169731478,
+   "mean_coverage": 0.08471949,
+   "covered_fraction": 0.07341533,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.147",
+   "read_count": 139,
+   "relative_abundance": 0.0013887917511764764,
+   "taxonomic_abundance": 0.0024285671086314757,
+   "mean_coverage": 0.10575488,
+   "covered_fraction": 0.037466627,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.43",
+   "read_count": 136,
+   "relative_abundance": 0.0013588178284892143,
+   "taxonomic_abundance": 0.0022771226814332596,
+   "mean_coverage": 0.09916005,
+   "covered_fraction": 0.09073721,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.70",
+   "read_count": 134,
+   "relative_abundance": 0.001338835213364373,
+   "taxonomic_abundance": 0.0008452153386673164,
+   "mean_coverage": 0.03680592,
+   "covered_fraction": 0.03636428,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.74",
+   "read_count": 132,
+   "relative_abundance": 0.0013188525982395316,
+   "taxonomic_abundance": 0.0018988120988679552,
+   "mean_coverage": 0.08268606,
+   "covered_fraction": 0.07912733,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.132",
+   "read_count": 130,
+   "relative_abundance": 0.0012988699831146902,
+   "taxonomic_abundance": 0.0018007220345970304,
+   "mean_coverage": 0.07841461,
+   "covered_fraction": 0.0740419,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.512",
+   "read_count": 129,
+   "relative_abundance": 0.0012888786755522695,
+   "taxonomic_abundance": 0.001187056382324452,
+   "mean_coverage": 0.0516918,
+   "covered_fraction": 0.05023151,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.156",
+   "read_count": 128,
+   "relative_abundance": 0.001278887367989849,
+   "taxonomic_abundance": 0.0006523102831559666,
+   "mean_coverage": 0.028405637,
+   "covered_fraction": 0.027155327,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.392",
+   "read_count": 125,
+   "relative_abundance": 0.0012489134453025868,
+   "taxonomic_abundance": 0.0020760050387641487,
+   "mean_coverage": 0.09040214,
+   "covered_fraction": 0.08863788,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.28",
+   "read_count": 117,
+   "relative_abundance": 0.0011689829848032212,
+   "taxonomic_abundance": 0.0009858589852878047,
+   "mean_coverage": 0.042930417,
+   "covered_fraction": 0.04245322,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035440905.1",
+   "read_count": 115,
+   "relative_abundance": 0.0011490003696783798,
+   "taxonomic_abundance": 0.0019949233454450697,
+   "mean_coverage": 0.08687134,
+   "covered_fraction": 0.07511702,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.365",
+   "read_count": 115,
+   "relative_abundance": 0.0011490003696783798,
+   "taxonomic_abundance": 0.0017679304281693147,
+   "mean_coverage": 0.07698666,
+   "covered_fraction": 0.018796284,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_039807515.1",
+   "read_count": 114,
+   "relative_abundance": 0.0011390090621159591,
+   "taxonomic_abundance": 0.0015584645263575874,
+   "mean_coverage": 0.067865215,
+   "covered_fraction": 0.062734134,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.563",
+   "read_count": 112,
+   "relative_abundance": 0.0011190264469911177,
+   "taxonomic_abundance": 0.0017374122690166042,
+   "mean_coverage": 0.07565771,
+   "covered_fraction": 0.06644587,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_041916735.1",
+   "read_count": 111,
+   "relative_abundance": 0.001109035139428697,
+   "taxonomic_abundance": 0.0018379930210799236,
+   "mean_coverage": 0.08003762,
+   "covered_fraction": 0.07465165,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.88",
+   "read_count": 107,
+   "relative_abundance": 0.0010690699091790142,
+   "taxonomic_abundance": 0.0012508794647426377,
+   "mean_coverage": 0.054471053,
+   "covered_fraction": 0.051609926,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_042659045.1",
+   "read_count": 104,
+   "relative_abundance": 0.001039095986491752,
+   "taxonomic_abundance": 0.001907811046177615,
+   "mean_coverage": 0.08307793,
+   "covered_fraction": 0.07584006,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.411",
+   "read_count": 104,
+   "relative_abundance": 0.001039095986491752,
+   "taxonomic_abundance": 0.0013166555991188504,
+   "mean_coverage": 0.057335354,
+   "covered_fraction": 0.05463879,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.277",
+   "read_count": 103,
+   "relative_abundance": 0.0010291046789293315,
+   "taxonomic_abundance": 0.0023714464013852585,
+   "mean_coverage": 0.10326749,
+   "covered_fraction": 0.09420203,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_032229825.1",
+   "read_count": 102,
+   "relative_abundance": 0.0010191133713669108,
+   "taxonomic_abundance": 0.0017940488927420427,
+   "mean_coverage": 0.07812402,
+   "covered_fraction": 0.07147766,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_2_bin.56",
+   "read_count": 100,
+   "relative_abundance": 0.0009991307562420694,
+   "taxonomic_abundance": 0.0013079404882568575,
+   "mean_coverage": 0.056955844,
+   "covered_fraction": 0.054685194,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_037046485.1",
+   "read_count": 98,
+   "relative_abundance": 0.000979148141117228,
+   "taxonomic_abundance": 0.0016143666429002876,
+   "mean_coverage": 0.07029954,
+   "covered_fraction": 0.058718238,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937942955.1",
+   "read_count": 96,
+   "relative_abundance": 0.0009591655259923866,
+   "taxonomic_abundance": 0.0006484176591747658,
+   "mean_coverage": 0.028236128,
+   "covered_fraction": 0.027801827,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.2",
+   "read_count": 94,
+   "relative_abundance": 0.0009391829108675452,
+   "taxonomic_abundance": 0.0018910479319621035,
+   "mean_coverage": 0.08234796,
+   "covered_fraction": 0.07558068,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.202",
+   "read_count": 93,
+   "relative_abundance": 0.0009291916033051245,
+   "taxonomic_abundance": 0.0018709621401080008,
+   "mean_coverage": 0.0814733,
+   "covered_fraction": 0.07841124,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035440945.1",
+   "read_count": 92,
+   "relative_abundance": 0.0009192002957427039,
+   "taxonomic_abundance": 0.0007157263955478126,
+   "mean_coverage": 0.031167168,
+   "covered_fraction": 0.029056747,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.496",
+   "read_count": 89,
+   "relative_abundance": 0.0008892263730554418,
+   "taxonomic_abundance": 0.0018080000512118533,
+   "mean_coverage": 0.07873154,
+   "covered_fraction": 0.07681985,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.208",
+   "read_count": 87,
+   "relative_abundance": 0.0008692437579306003,
+   "taxonomic_abundance": 0.0017028097125676065,
+   "mean_coverage": 0.0741509,
+   "covered_fraction": 0.0688523,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.145",
+   "read_count": 86,
+   "relative_abundance": 0.0008592524503681797,
+   "taxonomic_abundance": 0.0006268951175352014,
+   "mean_coverage": 0.027298903,
+   "covered_fraction": 0.026224347,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_963169405.1",
+   "read_count": 86,
+   "relative_abundance": 0.0008592524503681797,
+   "taxonomic_abundance": 0.0006671808328894349,
+   "mean_coverage": 0.029053193,
+   "covered_fraction": 0.028776418,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035387385.1",
+   "read_count": 85,
+   "relative_abundance": 0.000849261142805759,
+   "taxonomic_abundance": 0.001988238124466176,
+   "mean_coverage": 0.086580224,
+   "covered_fraction": 0.080776975,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_047637735.1",
+   "read_count": 84,
+   "relative_abundance": 0.0008392698352433383,
+   "taxonomic_abundance": 0.0017612455746162433,
+   "mean_coverage": 0.07669556,
+   "covered_fraction": 0.07413244,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_044228565.1",
+   "read_count": 83,
+   "relative_abundance": 0.0008292785276809176,
+   "taxonomic_abundance": 0.0014094590028749458,
+   "mean_coverage": 0.06137659,
+   "covered_fraction": 0.0150065385,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.196",
+   "read_count": 81,
+   "relative_abundance": 0.0008092959125560762,
+   "taxonomic_abundance": 0.0009413534073294532,
+   "mean_coverage": 0.040992368,
+   "covered_fraction": 0.018383168,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.293",
+   "read_count": 80,
+   "relative_abundance": 0.0007993046049936556,
+   "taxonomic_abundance": 0.0006811576193103454,
+   "mean_coverage": 0.029661829,
+   "covered_fraction": 0.028018957,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035440045.1",
+   "read_count": 79,
+   "relative_abundance": 0.0007893132974312348,
+   "taxonomic_abundance": 0.0009929554246541075,
+   "mean_coverage": 0.04323944,
+   "covered_fraction": 0.010282446,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964390215.1",
+   "read_count": 79,
+   "relative_abundance": 0.0007893132974312348,
+   "taxonomic_abundance": 0.0013116790230338635,
+   "mean_coverage": 0.057118643,
+   "covered_fraction": 0.054356836,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.138",
+   "read_count": 78,
+   "relative_abundance": 0.0007793219898688141,
+   "taxonomic_abundance": 0.0011714186474741817,
+   "mean_coverage": 0.051010836,
+   "covered_fraction": 0.020166032,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.441",
+   "read_count": 77,
+   "relative_abundance": 0.0007693306823063934,
+   "taxonomic_abundance": 0.00103528632399129,
+   "mean_coverage": 0.04508279,
+   "covered_fraction": 0.044816688,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_937893235.1",
+   "read_count": 76,
+   "relative_abundance": 0.0007593393747439728,
+   "taxonomic_abundance": 0.0007851082173021837,
+   "mean_coverage": 0.034188483,
+   "covered_fraction": 0.03293158,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.139",
+   "read_count": 75,
+   "relative_abundance": 0.000749348067181552,
+   "taxonomic_abundance": 0.0004503809509173373,
+   "mean_coverage": 0.019612381,
+   "covered_fraction": 0.01943513,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.335",
+   "read_count": 73,
+   "relative_abundance": 0.0007293654520567107,
+   "taxonomic_abundance": 0.0008884763764734569,
+   "mean_coverage": 0.038689774,
+   "covered_fraction": 0.03697692,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035441145.1",
+   "read_count": 70,
+   "relative_abundance": 0.0006993915293694486,
+   "taxonomic_abundance": 0.0008656508739759477,
+   "mean_coverage": 0.03769581,
+   "covered_fraction": 0.021359412,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.153",
+   "read_count": 70,
+   "relative_abundance": 0.0006993915293694486,
+   "taxonomic_abundance": 0.0008325866835163702,
+   "mean_coverage": 0.03625599,
+   "covered_fraction": 0.03570287,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.237",
+   "read_count": 69,
+   "relative_abundance": 0.0006894002218070279,
+   "taxonomic_abundance": 0.0009915780371030488,
+   "mean_coverage": 0.04317946,
+   "covered_fraction": 0.042539798,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_2_bin.173",
+   "read_count": 68,
+   "relative_abundance": 0.0006794089142446072,
+   "taxonomic_abundance": 0.001543988523064845,
+   "mean_coverage": 0.06723484,
+   "covered_fraction": 0.06511401,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_044222385.1",
+   "read_count": 66,
+   "relative_abundance": 0.0006594262991197658,
+   "taxonomic_abundance": 0.001525418592368551,
+   "mean_coverage": 0.06642619,
+   "covered_fraction": 0.062842354,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.271",
+   "read_count": 66,
+   "relative_abundance": 0.0006594262991197658,
+   "taxonomic_abundance": 0.000993224334427747,
+   "mean_coverage": 0.04325115,
+   "covered_fraction": 0.043077286,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.114",
+   "read_count": 65,
+   "relative_abundance": 0.0006494349915573451,
+   "taxonomic_abundance": 0.0010359568301886194,
+   "mean_coverage": 0.045111988,
+   "covered_fraction": 0.04451626,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_051715465.1",
+   "read_count": 64,
+   "relative_abundance": 0.0006394436839949245,
+   "taxonomic_abundance": 0.0014844611766830663,
+   "mean_coverage": 0.06464265,
+   "covered_fraction": 0.061314892,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.318",
+   "read_count": 63,
+   "relative_abundance": 0.0006294523764325037,
+   "taxonomic_abundance": 0.0006825097693002402,
+   "mean_coverage": 0.02972071,
+   "covered_fraction": 0.02954413,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.324",
+   "read_count": 63,
+   "relative_abundance": 0.0006294523764325037,
+   "taxonomic_abundance": 0.0012787807942253615,
+   "mean_coverage": 0.05568605,
+   "covered_fraction": 0.04196693,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.75",
+   "read_count": 62,
+   "relative_abundance": 0.000619461068870083,
+   "taxonomic_abundance": 0.0010995817093398298,
+   "mean_coverage": 0.04788261,
+   "covered_fraction": 0.04780581,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.47",
+   "read_count": 61,
+   "relative_abundance": 0.0006094697613076624,
+   "taxonomic_abundance": 0.0008686446366113075,
+   "mean_coverage": 0.037826177,
+   "covered_fraction": 0.037425492,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.48",
+   "read_count": 60,
+   "relative_abundance": 0.0005994784537452417,
+   "taxonomic_abundance": 0.005962881102258546,
+   "mean_coverage": 0.25966084,
+   "covered_fraction": 0.22287583,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041916935.1",
+   "read_count": 60,
+   "relative_abundance": 0.0005994784537452417,
+   "taxonomic_abundance": 0.0010868258329979389,
+   "mean_coverage": 0.04732714,
+   "covered_fraction": 0.04702739,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.233",
+   "read_count": 60,
+   "relative_abundance": 0.0005994784537452417,
+   "taxonomic_abundance": 0.0008904878491372171,
+   "mean_coverage": 0.038777366,
+   "covered_fraction": 0.037139487,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.154",
+   "read_count": 59,
+   "relative_abundance": 0.0005894871461828209,
+   "taxonomic_abundance": 0.0004976129892253814,
+   "mean_coverage": 0.021669157,
+   "covered_fraction": 0.0170811,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.27",
+   "read_count": 57,
+   "relative_abundance": 0.0005695045310579796,
+   "taxonomic_abundance": 0.0008677128217620359,
+   "mean_coverage": 0.0377856,
+   "covered_fraction": 0.037683263,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.107",
+   "read_count": 54,
+   "relative_abundance": 0.0005395306083707175,
+   "taxonomic_abundance": 0.0014703521628943834,
+   "mean_coverage": 0.064028256,
+   "covered_fraction": 0.05627645,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.150",
+   "read_count": 54,
+   "relative_abundance": 0.0005395306083707175,
+   "taxonomic_abundance": 0.0006752818833460372,
+   "mean_coverage": 0.029405963,
+   "covered_fraction": 0.029050343,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.255",
+   "read_count": 54,
+   "relative_abundance": 0.0005395306083707175,
+   "taxonomic_abundance": 0.0010894285856661117,
+   "mean_coverage": 0.04744048,
+   "covered_fraction": 0.027812136,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937928745.1",
+   "read_count": 53,
+   "relative_abundance": 0.0005295393008082968,
+   "taxonomic_abundance": 0.0004667904637071868,
+   "mean_coverage": 0.020326953,
+   "covered_fraction": 0.020286025,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.286",
+   "read_count": 53,
+   "relative_abundance": 0.0005295393008082968,
+   "taxonomic_abundance": 0.0005500467897192072,
+   "mean_coverage": 0.02395245,
+   "covered_fraction": 0.023832496,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_2_bin.66",
+   "read_count": 52,
+   "relative_abundance": 0.000519547993245876,
+   "taxonomic_abundance": 0.0013081292992012526,
+   "mean_coverage": 0.056964066,
+   "covered_fraction": 0.0567735,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.140",
+   "read_count": 52,
+   "relative_abundance": 0.000519547993245876,
+   "taxonomic_abundance": 0.0007284634872445424,
+   "mean_coverage": 0.03172182,
+   "covered_fraction": 0.00989258,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_044220555.1",
+   "read_count": 52,
+   "relative_abundance": 0.000519547993245876,
+   "taxonomic_abundance": 0.0009414914675821535,
+   "mean_coverage": 0.04099838,
+   "covered_fraction": 0.039620288,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.231",
+   "read_count": 52,
+   "relative_abundance": 0.000519547993245876,
+   "taxonomic_abundance": 0.00021390392349779076,
+   "mean_coverage": 0.009314704,
+   "covered_fraction": 0.009148146,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_040275745.1",
+   "read_count": 51,
+   "relative_abundance": 0.0005095566856834554,
+   "taxonomic_abundance": 0.0007662501099406977,
+   "mean_coverage": 0.033367284,
+   "covered_fraction": 0.03304528,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.400",
+   "read_count": 50,
+   "relative_abundance": 0.0004995653781210347,
+   "taxonomic_abundance": 0.0007144517724064069,
+   "mean_coverage": 0.031111663,
+   "covered_fraction": 0.030965276,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.529",
+   "read_count": 49,
+   "relative_abundance": 0.000489574070558614,
+   "taxonomic_abundance": 0.0005974418502717489,
+   "mean_coverage": 0.026016325,
+   "covered_fraction": 0.011605757,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.54",
+   "read_count": 49,
+   "relative_abundance": 0.000489574070558614,
+   "taxonomic_abundance": 0.000507655839224205,
+   "mean_coverage": 0.022106485,
+   "covered_fraction": 0.020936223,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937873605.1",
+   "read_count": 48,
+   "relative_abundance": 0.0004795827629961933,
+   "taxonomic_abundance": 0.0005584949657213549,
+   "mean_coverage": 0.024320336,
+   "covered_fraction": 0.024048025,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_034005165.1",
+   "read_count": 47,
+   "relative_abundance": 0.0004695914554337726,
+   "taxonomic_abundance": 0.0008958548840506574,
+   "mean_coverage": 0.03901108,
+   "covered_fraction": 0.038304307,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964477615.1",
+   "read_count": 47,
+   "relative_abundance": 0.0004695914554337726,
+   "taxonomic_abundance": 0.0006962444680325336,
+   "mean_coverage": 0.030318804,
+   "covered_fraction": 0.02943191,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_930633485.1",
+   "read_count": 47,
+   "relative_abundance": 0.0004695914554337726,
+   "taxonomic_abundance": 0.0005006613145953413,
+   "mean_coverage": 0.0218019,
+   "covered_fraction": 0.021799173,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.540",
+   "read_count": 47,
+   "relative_abundance": 0.0004695914554337726,
+   "taxonomic_abundance": 0.0005355518410325065,
+   "mean_coverage": 0.02332125,
+   "covered_fraction": 0.019616667,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_041916855.1",
+   "read_count": 46,
+   "relative_abundance": 0.00045960014787135194,
+   "taxonomic_abundance": 0.0007527016501720439,
+   "mean_coverage": 0.0327773,
+   "covered_fraction": 0.03261285,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.2",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "taxonomic_abundance": 0.0015835917449542988,
+   "mean_coverage": 0.06895941,
+   "covered_fraction": 0.06447163,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_040275365.1",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "taxonomic_abundance": 0.00036349932617389734,
+   "mean_coverage": 0.015829016,
+   "covered_fraction": 0.002925094,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.13",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "taxonomic_abundance": 0.000612051481743211,
+   "mean_coverage": 0.026652519,
+   "covered_fraction": 0.026581699,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.256",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "taxonomic_abundance": 0.0007854430570467984,
+   "mean_coverage": 0.034203064,
+   "covered_fraction": 0.032265037,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.386",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "taxonomic_abundance": 0.0007016264296200017,
+   "mean_coverage": 0.030553168,
+   "covered_fraction": 0.030337289,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.61",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "taxonomic_abundance": 0.0007400654857558557,
+   "mean_coverage": 0.032227043,
+   "covered_fraction": 0.031335972,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.62",
+   "read_count": 43,
+   "relative_abundance": 0.00042962622518408986,
+   "taxonomic_abundance": 0.0005958646290016285,
+   "mean_coverage": 0.025947643,
+   "covered_fraction": 0.024991233,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_963887635.1",
+   "read_count": 43,
+   "relative_abundance": 0.00042962622518408986,
+   "taxonomic_abundance": 0.00031776695932337056,
+   "mean_coverage": 0.013837545,
+   "covered_fraction": 0.008943875,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.322",
+   "read_count": 43,
+   "relative_abundance": 0.00042962622518408986,
+   "taxonomic_abundance": 0.0008701203794621526,
+   "mean_coverage": 0.03789044,
+   "covered_fraction": 0.028317427,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.268",
+   "read_count": 42,
+   "relative_abundance": 0.00041963491762166913,
+   "taxonomic_abundance": 0.0007062741825582127,
+   "mean_coverage": 0.03075556,
+   "covered_fraction": 0.030541219,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.183",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "taxonomic_abundance": 0.0005618398496580765,
+   "mean_coverage": 0.024465993,
+   "covered_fraction": 0.024285976,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.312",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "taxonomic_abundance": 0.0005729198968248081,
+   "mean_coverage": 0.024948487,
+   "covered_fraction": 0.024644047,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.325",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "taxonomic_abundance": 0.00026487564478853536,
+   "mean_coverage": 0.011534329,
+   "covered_fraction": 0.011553064,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.395",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "taxonomic_abundance": 0.0007127749557743502,
+   "mean_coverage": 0.031038644,
+   "covered_fraction": 0.029949801,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_036769135.1",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "taxonomic_abundance": 0.0007018269981907077,
+   "mean_coverage": 0.030561902,
+   "covered_fraction": 0.029718127,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_040774085.1",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "taxonomic_abundance": 0.00040844751446334447,
+   "mean_coverage": 0.017786339,
+   "covered_fraction": 0.007739578,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937982345.1",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "taxonomic_abundance": 0.00038260978618290877,
+   "mean_coverage": 0.016661204,
+   "covered_fraction": 0.016578544,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.226",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "taxonomic_abundance": 0.0006961502003450194,
+   "mean_coverage": 0.030314699,
+   "covered_fraction": 0.029861793,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.315",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "taxonomic_abundance": 0.0006062111105142918,
+   "mean_coverage": 0.026398193,
+   "covered_fraction": 0.013646991,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.124",
+   "read_count": 37,
+   "relative_abundance": 0.00036967837980956565,
+   "taxonomic_abundance": 0.0008305582633365597,
+   "mean_coverage": 0.03616766,
+   "covered_fraction": 0.03467835,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.362",
+   "read_count": 37,
+   "relative_abundance": 0.00036967837980956565,
+   "taxonomic_abundance": 0.000696979687102802,
+   "mean_coverage": 0.03035082,
+   "covered_fraction": 0.030104447,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035443985.1",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "taxonomic_abundance": 0.00034200351476289964,
+   "mean_coverage": 0.014892955,
+   "covered_fraction": 0.01062314,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937967315.1",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "taxonomic_abundance": 0.0005859741688625721,
+   "mean_coverage": 0.025516951,
+   "covered_fraction": 0.025376508,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_930633515.1",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "taxonomic_abundance": 0.0004523627309818391,
+   "mean_coverage": 0.01969868,
+   "covered_fraction": 0.018281559,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.115",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "taxonomic_abundance": 0.0003093783063044231,
+   "mean_coverage": 0.013472251,
+   "covered_fraction": 0.010381179,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.305",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "taxonomic_abundance": 0.0003414995902477207,
+   "mean_coverage": 0.014871011,
+   "covered_fraction": 0.01481935,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.82",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "taxonomic_abundance": 0.0005323096755772101,
+   "mean_coverage": 0.023180066,
+   "covered_fraction": 0.022466298,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.220",
+   "read_count": 35,
+   "relative_abundance": 0.0003496957646847243,
+   "taxonomic_abundance": 0.0007381432286745541,
+   "mean_coverage": 0.032143336,
+   "covered_fraction": 0.029206302,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.214",
+   "read_count": 34,
+   "relative_abundance": 0.0003397044571223036,
+   "taxonomic_abundance": 0.0007013232803525539,
+   "mean_coverage": 0.030539967,
+   "covered_fraction": 0.030456912,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.44",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "taxonomic_abundance": 0.0003669576757973443,
+   "mean_coverage": 0.015979614,
+   "covered_fraction": 0.015918782,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.471",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "taxonomic_abundance": 0.0009845495715138572,
+   "mean_coverage": 0.042873397,
+   "covered_fraction": 0.040719856,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.547",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "taxonomic_abundance": 0.0009115024705057858,
+   "mean_coverage": 0.039692473,
+   "covered_fraction": 0.01581243,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.558",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "taxonomic_abundance": 0.0006006613501466371,
+   "mean_coverage": 0.026156522,
+   "covered_fraction": 0.025837587,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.201",
+   "read_count": 32,
+   "relative_abundance": 0.00031972184199746223,
+   "taxonomic_abundance": 7.750807302955519e-05,
+   "mean_coverage": 0.0033751824,
+   "covered_fraction": 0.0029371297,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.60",
+   "read_count": 32,
+   "relative_abundance": 0.00031972184199746223,
+   "taxonomic_abundance": 0.00037290055883066383,
+   "mean_coverage": 0.016238404,
+   "covered_fraction": 0.015410614,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.134",
+   "read_count": 31,
+   "relative_abundance": 0.0003097305344350415,
+   "taxonomic_abundance": 0.0007992547314888474,
+   "mean_coverage": 0.03480451,
+   "covered_fraction": 0.03277902,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.61",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "taxonomic_abundance": 0.0003160836438470833,
+   "mean_coverage": 0.013764243,
+   "covered_fraction": 0.013322777,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.100",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "taxonomic_abundance": 0.00041923134752502254,
+   "mean_coverage": 0.018255934,
+   "covered_fraction": 0.018284433,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.146",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "taxonomic_abundance": 0.001301027876622236,
+   "mean_coverage": 0.056654826,
+   "covered_fraction": 0.054870393,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041397565.1",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "taxonomic_abundance": 0.0005004413183842853,
+   "mean_coverage": 0.02179232,
+   "covered_fraction": 0.021171777,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.492",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "taxonomic_abundance": 0.00045246795255167823,
+   "mean_coverage": 0.019703262,
+   "covered_fraction": 0.019519445,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_1_bin.195",
+   "read_count": 28,
+   "relative_abundance": 0.0002797566117477794,
+   "taxonomic_abundance": 0.0012022628051876598,
+   "mean_coverage": 0.052353982,
+   "covered_fraction": 0.044538494,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.150",
+   "read_count": 28,
+   "relative_abundance": 0.0002797566117477794,
+   "taxonomic_abundance": 0.00044131249123493545,
+   "mean_coverage": 0.019217484,
+   "covered_fraction": 0.017555533,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041396065.1",
+   "read_count": 28,
+   "relative_abundance": 0.0002797566117477794,
+   "taxonomic_abundance": 0.0002603639771892303,
+   "mean_coverage": 0.011337863,
+   "covered_fraction": 0.011230534,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035437175.1",
+   "read_count": 27,
+   "relative_abundance": 0.00026976530418535875,
+   "taxonomic_abundance": 0.00022465682389806042,
+   "mean_coverage": 0.009782952,
+   "covered_fraction": 0.009207832,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041595255.1",
+   "read_count": 27,
+   "relative_abundance": 0.00026976530418535875,
+   "taxonomic_abundance": 0.00042660576748995086,
+   "mean_coverage": 0.018577062,
+   "covered_fraction": 0.017715696,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.468",
+   "read_count": 27,
+   "relative_abundance": 0.00026976530418535875,
+   "taxonomic_abundance": 0.0006429205555202584,
+   "mean_coverage": 0.02799675,
+   "covered_fraction": 0.02797074,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.338",
+   "read_count": 26,
+   "relative_abundance": 0.000259773996622938,
+   "taxonomic_abundance": 0.0006007743565510845,
+   "mean_coverage": 0.026161443,
+   "covered_fraction": 0.026137237,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_034379495.1",
+   "read_count": 25,
+   "relative_abundance": 0.00024978268906051735,
+   "taxonomic_abundance": 0.00044714677697367414,
+   "mean_coverage": 0.019471545,
+   "covered_fraction": 0.018995238,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.519",
+   "read_count": 25,
+   "relative_abundance": 0.00024978268906051735,
+   "taxonomic_abundance": 0.0003039367528414131,
+   "mean_coverage": 0.013235292,
+   "covered_fraction": 0.013154978,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.110",
+   "read_count": 24,
+   "relative_abundance": 0.00023979138149809664,
+   "taxonomic_abundance": 0.0002718108990394516,
+   "mean_coverage": 0.011836333,
+   "covered_fraction": 0.011781878,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.15",
+   "read_count": 24,
+   "relative_abundance": 0.00023979138149809664,
+   "taxonomic_abundance": 0.00023673865756908323,
+   "mean_coverage": 0.01030907,
+   "covered_fraction": 0.010296312,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.437",
+   "read_count": 24,
+   "relative_abundance": 0.00023979138149809664,
+   "taxonomic_abundance": 0.00034354080143896715,
+   "mean_coverage": 0.014959898,
+   "covered_fraction": 0.015052553,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_030834915.1",
+   "read_count": 23,
+   "relative_abundance": 0.00022980007393567597,
+   "taxonomic_abundance": 0.00021307863917284996,
+   "mean_coverage": 0.009278766,
+   "covered_fraction": 0.009231625,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937982315.1",
+   "read_count": 23,
+   "relative_abundance": 0.00022980007393567597,
+   "taxonomic_abundance": 9.37080979868643e-05,
+   "mean_coverage": 0.004080632,
+   "covered_fraction": 0.004068007,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_943370795.1",
+   "read_count": 23,
+   "relative_abundance": 0.00022980007393567597,
+   "taxonomic_abundance": 0.0002946781732601247,
+   "mean_coverage": 0.012832116,
+   "covered_fraction": 0.012674279,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_022760965.1",
+   "read_count": 23,
+   "relative_abundance": 0.00022980007393567597,
+   "taxonomic_abundance": 0.0005144435720074986,
+   "mean_coverage": 0.022402065,
+   "covered_fraction": 0.02237007,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937919855.1",
+   "read_count": 22,
+   "relative_abundance": 0.00021980876637325527,
+   "taxonomic_abundance": 0.00036168539081780975,
+   "mean_coverage": 0.015750026,
+   "covered_fraction": 0.015501463,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.313",
+   "read_count": 22,
+   "relative_abundance": 0.00021980876637325527,
+   "taxonomic_abundance": 0.00011434195827227465,
+   "mean_coverage": 0.0049791583,
+   "covered_fraction": 0.0049679186,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.67",
+   "read_count": 21,
+   "relative_abundance": 0.00020981745881083457,
+   "taxonomic_abundance": 0.0003316229085769975,
+   "mean_coverage": 0.014440919,
+   "covered_fraction": 0.014010449,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.125",
+   "read_count": 21,
+   "relative_abundance": 0.00020981745881083457,
+   "taxonomic_abundance": 0.00044973014792972464,
+   "mean_coverage": 0.019584041,
+   "covered_fraction": 0.018385995,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_000024165.1",
+   "read_count": 20,
+   "relative_abundance": 0.0001998261512484139,
+   "taxonomic_abundance": 0.00010948951929773744,
+   "mean_coverage": 0.004767853,
+   "covered_fraction": 0.0043140645,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.538",
+   "read_count": 20,
+   "relative_abundance": 0.0001998261512484139,
+   "taxonomic_abundance": 0.0003709396761098009,
+   "mean_coverage": 0.016153015,
+   "covered_fraction": 0.016087428,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.25",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "taxonomic_abundance": 0.0003387668377308226,
+   "mean_coverage": 0.01475201,
+   "covered_fraction": 0.014749606,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.173",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "taxonomic_abundance": 0.0003468320871338721,
+   "mean_coverage": 0.015103221,
+   "covered_fraction": 0.01505691,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.502",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "taxonomic_abundance": 0.0005578190859213755,
+   "mean_coverage": 0.024290904,
+   "covered_fraction": 0.024307732,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.548",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "taxonomic_abundance": 0.0003125234943067666,
+   "mean_coverage": 0.013609212,
+   "covered_fraction": 0.013517211,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.262",
+   "read_count": 18,
+   "relative_abundance": 0.0001798435361235725,
+   "taxonomic_abundance": 0.00031018377259907777,
+   "mean_coverage": 0.013507326,
+   "covered_fraction": 0.013486242,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.469",
+   "read_count": 18,
+   "relative_abundance": 0.0001798435361235725,
+   "taxonomic_abundance": 0.0004270210505255186,
+   "mean_coverage": 0.018595146,
+   "covered_fraction": 0.018595675,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_047637995.1",
+   "read_count": 17,
+   "relative_abundance": 0.0001698522285611518,
+   "taxonomic_abundance": 0.00044779147150699226,
+   "mean_coverage": 0.019499619,
+   "covered_fraction": 0.019433413,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.118",
+   "read_count": 17,
+   "relative_abundance": 0.0001698522285611518,
+   "taxonomic_abundance": 0.0003065927363255805,
+   "mean_coverage": 0.01335095,
+   "covered_fraction": 0.013128135,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_027492715.1",
+   "read_count": 16,
+   "relative_abundance": 0.00015986092099873111,
+   "taxonomic_abundance": 0.00030433752255700294,
+   "mean_coverage": 0.013252744,
+   "covered_fraction": 0.013280205,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964405285.1",
+   "read_count": 16,
+   "relative_abundance": 0.00015986092099873111,
+   "taxonomic_abundance": 0.00017575801575778598,
+   "mean_coverage": 0.0076535945,
+   "covered_fraction": 0.0077071763,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_032229525.1",
+   "read_count": 16,
+   "relative_abundance": 0.00015986092099873111,
+   "taxonomic_abundance": 7.950147523209625e-05,
+   "mean_coverage": 0.0034619875,
+   "covered_fraction": 0.001839065,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_040275935.1",
+   "read_count": 15,
+   "relative_abundance": 0.0001498696134363104,
+   "taxonomic_abundance": 0.00018128732658202258,
+   "mean_coverage": 0.007894375,
+   "covered_fraction": 0.0027272587,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041914185.1",
+   "read_count": 15,
+   "relative_abundance": 0.0001498696134363104,
+   "taxonomic_abundance": 0.00023329886294965848,
+   "mean_coverage": 0.01015928,
+   "covered_fraction": 0.009998171,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041917635.1",
+   "read_count": 15,
+   "relative_abundance": 0.0001498696134363104,
+   "taxonomic_abundance": 0.00015600679956098826,
+   "mean_coverage": 0.006793504,
+   "covered_fraction": 0.0066173626,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964431995.1",
+   "read_count": 15,
+   "relative_abundance": 0.0001498696134363104,
+   "taxonomic_abundance": 0.00028814506657163163,
+   "mean_coverage": 0.012547624,
+   "covered_fraction": 0.011168215,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.358",
+   "read_count": 15,
+   "relative_abundance": 0.0001498696134363104,
+   "taxonomic_abundance": 0.00017055796439848907,
+   "mean_coverage": 0.007427152,
+   "covered_fraction": 0.007421671,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.142",
+   "read_count": 14,
+   "relative_abundance": 0.0001398783058738897,
+   "taxonomic_abundance": 0.00011494335856167803,
+   "mean_coverage": 0.005005347,
+   "covered_fraction": 0.004980514,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937973645.1",
+   "read_count": 14,
+   "relative_abundance": 0.0001398783058738897,
+   "taxonomic_abundance": 0.000166890159092261,
+   "mean_coverage": 0.007267433,
+   "covered_fraction": 0.0070665935,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_965284145.1",
+   "read_count": 14,
+   "relative_abundance": 0.0001398783058738897,
+   "taxonomic_abundance": 0.00014537274763573943,
+   "mean_coverage": 0.0063304314,
+   "covered_fraction": 0.0063282624,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.290",
+   "read_count": 14,
+   "relative_abundance": 0.0001398783058738897,
+   "taxonomic_abundance": 0.0004810919167702594,
+   "mean_coverage": 0.020949727,
+   "covered_fraction": 0.020671668,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.107",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.00019601024002729878,
+   "mean_coverage": 0.008535502,
+   "covered_fraction": 0.008555957,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.1",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.0003774509898542134,
+   "mean_coverage": 0.016436558,
+   "covered_fraction": 0.016435776,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.97",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.00018154564989915928,
+   "mean_coverage": 0.007905624,
+   "covered_fraction": 0.007921665,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035324265.1",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 8.489224815006362e-05,
+   "mean_coverage": 0.0036967352,
+   "covered_fraction": 0.003692818,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035324595.1",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.0001259301254977927,
+   "mean_coverage": 0.005483779,
+   "covered_fraction": 0.0054780417,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035436585.1",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 5.6122365359009454e-05,
+   "mean_coverage": 0.002443916,
+   "covered_fraction": 0.0024368018,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_036745335.1",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.00018916346650719662,
+   "mean_coverage": 0.008237351,
+   "covered_fraction": 0.008144275,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.206",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.0004849669502402212,
+   "mean_coverage": 0.02111847,
+   "covered_fraction": 0.018899646,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.367",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.00019655719929190563,
+   "mean_coverage": 0.00855932,
+   "covered_fraction": 0.0076328074,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.426",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.00038370276318345305,
+   "mean_coverage": 0.016708799,
+   "covered_fraction": 0.016029103,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.473",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "taxonomic_abundance": 0.00015687900645983835,
+   "mean_coverage": 0.0068314853,
+   "covered_fraction": 0.006813646,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.112",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "taxonomic_abundance": 0.00016775790865660527,
+   "mean_coverage": 0.0073052202,
+   "covered_fraction": 0.0073049483,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_963204875.1",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "taxonomic_abundance": 0.00027039899642521776,
+   "mean_coverage": 0.01177485,
+   "covered_fraction": 0.009221814,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964479665.1",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "taxonomic_abundance": 0.00015755193996400577,
+   "mean_coverage": 0.006860789,
+   "covered_fraction": 0.006841504,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.219",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "taxonomic_abundance": 0.000184114714212257,
+   "mean_coverage": 0.008017497,
+   "covered_fraction": 0.008018907,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.55",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "taxonomic_abundance": 0.00028944134487243463,
+   "mean_coverage": 0.012604072,
+   "covered_fraction": 0.012602712,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937873585.1",
+   "read_count": 11,
+   "relative_abundance": 0.00010990438318662763,
+   "taxonomic_abundance": 0.000383777832871756,
+   "mean_coverage": 0.016712068,
+   "covered_fraction": 0.015073812,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_963169435.1",
+   "read_count": 11,
+   "relative_abundance": 0.00010990438318662763,
+   "taxonomic_abundance": 0.00015826213503936939,
+   "mean_coverage": 0.0068917153,
+   "covered_fraction": 0.006866396,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964437565.1",
+   "read_count": 11,
+   "relative_abundance": 0.00010990438318662763,
+   "taxonomic_abundance": 8.567340922657823e-05,
+   "mean_coverage": 0.0037307518,
+   "covered_fraction": 0.0017250136,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.38",
+   "read_count": 10,
+   "relative_abundance": 9.991307562420695e-05,
+   "taxonomic_abundance": 9.279122129367743e-05,
+   "mean_coverage": 0.0040407055,
+   "covered_fraction": 0.0040301965,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_046330085.1",
+   "read_count": 10,
+   "relative_abundance": 9.991307562420695e-05,
+   "taxonomic_abundance": 0.00017407556143576953,
+   "mean_coverage": 0.00758033,
+   "covered_fraction": 0.0060189716,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041859215.1",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "taxonomic_abundance": 0.0001773357238671208,
+   "mean_coverage": 0.0077222977,
+   "covered_fraction": 0.007611589,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041916535.1",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "taxonomic_abundance": 0.0001029674216054427,
+   "mean_coverage": 0.0044838404,
+   "covered_fraction": 0.004480021,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_041909695.1",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "taxonomic_abundance": 0.000191886022957528,
+   "mean_coverage": 0.008355908,
+   "covered_fraction": 0.0083252415,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.135",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "taxonomic_abundance": 8.085409598632582e-05,
+   "mean_coverage": 0.003520889,
+   "covered_fraction": 0.0034928103,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.447",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "taxonomic_abundance": 0.00040765316279981205,
+   "mean_coverage": 0.017751748,
+   "covered_fraction": 0.017685905,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_026129625.1",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "taxonomic_abundance": 0.0001240840771248428,
+   "mean_coverage": 0.0054033906,
+   "covered_fraction": 0.005335375,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937894695.1",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "taxonomic_abundance": 0.0002133216569080797,
+   "mean_coverage": 0.0092893485,
+   "covered_fraction": 0.0092732515,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_016790105.1",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "taxonomic_abundance": 6.323431468783281e-05,
+   "mean_coverage": 0.0027536144,
+   "covered_fraction": 0.0024816648,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCF_030837635.1",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "taxonomic_abundance": 0.0001540228608697808,
+   "mean_coverage": 0.006707111,
+   "covered_fraction": 0.0065887133,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.265",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "taxonomic_abundance": 0.0001283901676802026,
+   "mean_coverage": 0.0055909045,
+   "covered_fraction": 0.005568576,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.337",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "taxonomic_abundance": 0.0001652986403648334,
+   "mean_coverage": 0.0071981284,
+   "covered_fraction": 0.0071941474,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.84",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "taxonomic_abundance": 0.00021627868844327413,
+   "mean_coverage": 0.009418116,
+   "covered_fraction": 0.009373605,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.90",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "taxonomic_abundance": 0.0009076526286687601,
+   "mean_coverage": 0.039524827,
+   "covered_fraction": 0.039273366,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035441065.1",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "taxonomic_abundance": 0.00013522764532700255,
+   "mean_coverage": 0.0058886507,
+   "covered_fraction": 0.005888358,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_048499755.1",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "taxonomic_abundance": 6.300226690980782e-05,
+   "mean_coverage": 0.0027435096,
+   "covered_fraction": 0.0027411978,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.108",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "taxonomic_abundance": 6.760938255208084e-05,
+   "mean_coverage": 0.002944132,
+   "covered_fraction": 0.002359752,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.178",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "taxonomic_abundance": 7.584264659798739e-05,
+   "mean_coverage": 0.0033026594,
+   "covered_fraction": 0.0032918395,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.532",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "taxonomic_abundance": 0.000635844944605253,
+   "mean_coverage": 0.027688634,
+   "covered_fraction": 0.027644955,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.92",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "taxonomic_abundance": 0.0001070616750994112,
+   "mean_coverage": 0.0046621296,
+   "covered_fraction": 0.004646196,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_029560175.1",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "taxonomic_abundance": 0.00014779232475306566,
+   "mean_coverage": 0.0064357948,
+   "covered_fraction": 0.0063236873,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035328905.1",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "taxonomic_abundance": 0.0001553124956524358,
+   "mean_coverage": 0.0067632697,
+   "covered_fraction": 0.0051859803,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035332165.1",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "taxonomic_abundance": 5.334986655379239e-05,
+   "mean_coverage": 0.0023231842,
+   "covered_fraction": 0.0023042154,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_036794225.1",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "taxonomic_abundance": 0.00013066283647174712,
+   "mean_coverage": 0.0056898706,
+   "covered_fraction": 0.005677263,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.261",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "taxonomic_abundance": 0.00014338301969142058,
+   "mean_coverage": 0.0062437863,
+   "covered_fraction": 0.006240328,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.35",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 0.00020866592394029238,
+   "mean_coverage": 0.009086609,
+   "covered_fraction": 0.008997788,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_030603965.1",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 2.955056162117711e-05,
+   "mean_coverage": 0.0012868148,
+   "covered_fraction": 0.0012795887,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_046293615.1",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 0.00022507095872793362,
+   "mean_coverage": 0.009800986,
+   "covered_fraction": 0.009780514,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_049294015.1",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 9.329054150402166e-05,
+   "mean_coverage": 0.004062449,
+   "covered_fraction": 0.0040407674,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937941695.1",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 3.491674686240359e-05,
+   "mean_coverage": 0.0015204918,
+   "covered_fraction": 0.0015108002,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.103",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 7.90795991994311e-05,
+   "mean_coverage": 0.0034436164,
+   "covered_fraction": 0.0034380958,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.373",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 4.12455142726901e-05,
+   "mean_coverage": 0.0017960856,
+   "covered_fraction": 0.0017958684,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.414",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 0.00011462574190248005,
+   "mean_coverage": 0.004991516,
+   "covered_fraction": 0.0050575887,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.482",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 9.208329507276605e-05,
+   "mean_coverage": 0.004009878,
+   "covered_fraction": 0.00400973,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.543",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "taxonomic_abundance": 3.5591914774852396e-05,
+   "mean_coverage": 0.0015498928,
+   "covered_fraction": 0.001549797,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_029573475.1",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 5.3398155492478064e-05,
+   "mean_coverage": 0.002325287,
+   "covered_fraction": 0.0018760388,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035330325.1",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 5.704163032004078e-05,
+   "mean_coverage": 0.0024839465,
+   "covered_fraction": 0.0024684353,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035334545.1",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 7.345289986460289e-05,
+   "mean_coverage": 0.003198595,
+   "covered_fraction": 0.003184656,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035436685.1",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 2.0980647339916892e-05,
+   "mean_coverage": 0.00091362756,
+   "covered_fraction": 0.00090669974,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_037442025.1",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 4.0486221921831936e-05,
+   "mean_coverage": 0.0017630213,
+   "covered_fraction": 0.0017554436,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_049291435.1",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 8.113416631931536e-05,
+   "mean_coverage": 0.003533085,
+   "covered_fraction": 0.0034549835,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.209",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 6.934386896334687e-05,
+   "mean_coverage": 0.0030196623,
+   "covered_fraction": 0.0030179261,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.22",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 4.9235450567829403e-05,
+   "mean_coverage": 0.002144017,
+   "covered_fraction": 0.0021342617,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.280",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 3.048189881687985e-05,
+   "mean_coverage": 0.001327371,
+   "covered_fraction": 0.0013460009,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.340",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 2.1567414436667935e-05,
+   "mean_coverage": 0.00093917904,
+   "covered_fraction": 0.00093762897,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.448",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 1.6055315445432255e-05,
+   "mean_coverage": 0.00069914805,
+   "covered_fraction": 0.00069893635,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.479",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 0.00011183543442694212,
+   "mean_coverage": 0.0048700087,
+   "covered_fraction": 0.0048394008,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.572",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 9.475131864184536e-05,
+   "mean_coverage": 0.0041260603,
+   "covered_fraction": 0.004136987,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.92",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "taxonomic_abundance": 0.00010774450843307612,
+   "mean_coverage": 0.0046918644,
+   "covered_fraction": 0.0046899715,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.112",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 2.015487020509201e-05,
+   "mean_coverage": 0.0008776681,
+   "covered_fraction": 0.00087560393,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.70",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 2.7156561933900384e-05,
+   "mean_coverage": 0.0011825652,
+   "covered_fraction": 0.0011802188,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.9",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 4.333405679907306e-05,
+   "mean_coverage": 0.0018870337,
+   "covered_fraction": 0.0018819604,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035328115.1",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 7.576518175260582e-05,
+   "mean_coverage": 0.0032992861,
+   "covered_fraction": 0.0032879175,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_937871385.1",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 0.00014714544173969384,
+   "mean_coverage": 0.0064076255,
+   "covered_fraction": 0.0063003264,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964615145.1",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 2.1982989116481968e-05,
+   "mean_coverage": 0.00095727574,
+   "covered_fraction": 0.0009519651,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_965231145.1",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 0.00015703599832802873,
+   "mean_coverage": 0.0068383217,
+   "covered_fraction": 0.0068373955,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.188",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 2.6892823678708653e-05,
+   "mean_coverage": 0.0011710804,
+   "covered_fraction": 0.0011699289,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.298",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 9.051660514527515e-06,
+   "mean_coverage": 0.00039416546,
+   "covered_fraction": 0.00039185418,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.385",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 8.077537041109174e-05,
+   "mean_coverage": 0.0035174608,
+   "covered_fraction": 0.0035054537,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.555",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 1.7363183734515046e-05,
+   "mean_coverage": 0.00075610075,
+   "covered_fraction": 0.0007558052,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.556",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "taxonomic_abundance": 9.594953787993123e-06,
+   "mean_coverage": 0.00041782382,
+   "covered_fraction": 0.00041779169,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_3_bin.182",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 1.5125442211989932e-05,
+   "mean_coverage": 0.0006586556,
+   "covered_fraction": 0.00065472163,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.62",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 7.504339898537385e-05,
+   "mean_coverage": 0.0032678552,
+   "covered_fraction": 0.0032474408,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.84",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 8.138910242965347e-05,
+   "mean_coverage": 0.0035441865,
+   "covered_fraction": 0.0035261118,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.110",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 2.8482068958861268e-05,
+   "mean_coverage": 0.001240286,
+   "covered_fraction": 0.001251577,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.132",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 1.0340916159662178e-05,
+   "mean_coverage": 0.00045030765,
+   "covered_fraction": 0.00044719363,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.2",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 3.964887454786525e-05,
+   "mean_coverage": 0.001726558,
+   "covered_fraction": 0.0017264351,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035331425.1",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 5.417019292654459e-06,
+   "mean_coverage": 0.00023589063,
+   "covered_fraction": 0.00023325229,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035333785.1",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 3.893426117698941e-05,
+   "mean_coverage": 0.0016954393,
+   "covered_fraction": 0.0016846297,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035437445.1",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 1.5799717968614153e-05,
+   "mean_coverage": 0.00068801775,
+   "covered_fraction": 0.00068467663,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035440755.1",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 1.751233909884081e-05,
+   "mean_coverage": 0.0007625959,
+   "covered_fraction": 0.00038599127,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_041918675.1",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 2.9144670908190044e-05,
+   "mean_coverage": 0.0012691398,
+   "covered_fraction": 0.0012682581,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_049292575.1",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 6.258846276317463e-05,
+   "mean_coverage": 0.00272549,
+   "covered_fraction": 0.0027066958,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964555315.1",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 3.264389206153659e-05,
+   "mean_coverage": 0.0014215176,
+   "covered_fraction": 0.0014216551,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.248",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 1.8850520018257006e-05,
+   "mean_coverage": 0.0008208686,
+   "covered_fraction": 0.00068124937,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.514",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "taxonomic_abundance": 1.9499854450786446e-05,
+   "mean_coverage": 0.00084914465,
+   "covered_fraction": 0.00084659917,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.197",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 5.224590122475231e-05,
+   "mean_coverage": 0.0022751107,
+   "covered_fraction": 0.0022739393,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_4_bin.76",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 0.00011329387841079469,
+   "mean_coverage": 0.0049335184,
+   "covered_fraction": 0.0049062283,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.167",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 4.7589437998143323e-05,
+   "mean_coverage": 0.0020723394,
+   "covered_fraction": 0.0020658863,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.169",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 3.6051132753112367e-06,
+   "mean_coverage": 0.000156989,
+   "covered_fraction": 0.00015686058,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "CAN_5_bin.52",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 1.489230134214383e-05,
+   "mean_coverage": 0.0006485032,
+   "covered_fraction": 0.0006474559,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_034003505.1",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 2.8329805401720637e-06,
+   "mean_coverage": 0.00012336555,
+   "covered_fraction": 0.00012263286,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_035440065.1",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 1.1083869084206089e-05,
+   "mean_coverage": 0.00048266043,
+   "covered_fraction": 0.00050058414,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "GCA_964501555.1",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 4.317799957031797e-05,
+   "mean_coverage": 0.001880238,
+   "covered_fraction": 0.0018734549,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.181",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 3.2747793194827114e-06,
+   "mean_coverage": 0.00014260421,
+   "covered_fraction": 0.00014227758,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.213",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 2.0164411794412865e-05,
+   "mean_coverage": 0.0008780836,
+   "covered_fraction": 0.00060322875,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.221",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 6.054350842136427e-05,
+   "mean_coverage": 0.00263644,
+   "covered_fraction": 0.002626077,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.223",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 8.707302374347013e-05,
+   "mean_coverage": 0.0037916997,
+   "covered_fraction": 0.0037685784,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.238",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 1.4134418069313884e-05,
+   "mean_coverage": 0.00061550026,
+   "covered_fraction": 0.0006118978,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.24",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 0.00012712225006005244,
+   "mean_coverage": 0.0055356915,
+   "covered_fraction": 0.005530161,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.393",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 3.1893828988050387e-06,
+   "mean_coverage": 0.00013888552,
+   "covered_fraction": 0.0001384245,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.425",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 1.6426442623531958e-05,
+   "mean_coverage": 0.00071530923,
+   "covered_fraction": 0.00071527815,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.466",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 2.1370441127632364e-06,
+   "mean_coverage": 9.306016e-05,
+   "covered_fraction": 9.299684e-05,
+   "ani": null
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "genome": "coasm_bin.495",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "taxonomic_abundance": 3.0854976107531005e-05,
+   "mean_coverage": 0.0013436171,
+   "covered_fraction": 0.0013368282,
+   "ani": null
+  }
+ ],
+ "group_abundances": [
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.85",
+   "read_count": 9667,
+   "relative_abundance": 0.09658597020592084,
+   "members_detected": [
+    "CAN_2_bin.85"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.236",
+   "read_count": 7758,
+   "relative_abundance": 0.07751256406925974,
+   "members_detected": [
+    "CAN_4_bin.236"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.192",
+   "read_count": 4966,
+   "relative_abundance": 0.04961683335498117,
+   "members_detected": [
+    "CAN_4_bin.192"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.185",
+   "read_count": 3571,
+   "relative_abundance": 0.0356789593054043,
+   "members_detected": [
+    "GCA_035437285.1",
+    "GCA_035440645.1",
+    "GCA_036731425.1",
+    "GCA_048593925.1",
+    "GCF_035440265.1",
+    "GCF_041917535.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.98",
+   "read_count": 3181,
+   "relative_abundance": 0.03178234935606023,
+   "members_detected": [
+    "GCA_041917575.1",
+    "GCF_029255225.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.125",
+   "read_count": 2368,
+   "relative_abundance": 0.02365941630781221,
+   "members_detected": [
+    "GCA_041906405.1",
+    "GCA_050789195.1",
+    "GCF_022447425.1",
+    "GCF_022965715.1",
+    "GCF_024170055.1",
+    "GCF_027941875.1",
+    "GCF_030148245.1",
+    "GCF_032055725.1",
+    "GCF_032073925.1",
+    "GCF_037046485.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.106",
+   "read_count": 2094,
+   "relative_abundance": 0.020921798035708934,
+   "members_detected": [
+    "GCA_035447285.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.481",
+   "read_count": 1327,
+   "relative_abundance": 0.013258465135332262,
+   "members_detected": [
+    "coasm_bin.481"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.77",
+   "read_count": 1315,
+   "relative_abundance": 0.013138569444583213,
+   "members_detected": [
+    "CAN_1_bin.77"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.203",
+   "read_count": 1110,
+   "relative_abundance": 0.011090351394286971,
+   "members_detected": [
+    "CAN_3_bin.203"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.221",
+   "read_count": 1019,
+   "relative_abundance": 0.010181142406106687,
+   "members_detected": [
+    "GCA_035437225.1",
+    "GCA_035437645.1",
+    "GCA_035439945.1",
+    "GCA_035440905.1",
+    "GCA_937967595.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.40",
+   "read_count": 1015,
+   "relative_abundance": 0.010141177175857004,
+   "members_detected": [
+    "GCA_034675305.1",
+    "GCA_034676285.1",
+    "GCA_034676425.1",
+    "GCA_050258695.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.210",
+   "read_count": 986,
+   "relative_abundance": 0.009851429256546805,
+   "members_detected": [
+    "CAN_1_bin.210"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.177",
+   "read_count": 847,
+   "relative_abundance": 0.008462637505370327,
+   "members_detected": [
+    "GCA_036820965.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.72",
+   "read_count": 832,
+   "relative_abundance": 0.008312767891934017,
+   "members_detected": [
+    "GCA_035440045.1",
+    "GCA_035446685.1",
+    "GCA_037045535.1",
+    "GCA_040275365.1",
+    "GCA_040275935.1",
+    "GCA_040774085.1",
+    "GCA_044228565.1",
+    "GCA_964437565.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.176",
+   "read_count": 771,
+   "relative_abundance": 0.007703298130626355,
+   "members_detected": [
+    "CAN_2_bin.176"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.84",
+   "read_count": 704,
+   "relative_abundance": 0.007033880523944169,
+   "members_detected": [
+    "CAN_1_bin.84"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.208",
+   "read_count": 662,
+   "relative_abundance": 0.0066142456063224995,
+   "members_detected": [
+    "CAN_4_bin.208"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.147",
+   "read_count": 600,
+   "relative_abundance": 0.005994784537452416,
+   "members_detected": [
+    "CAN_5_bin.147"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.6",
+   "read_count": 453,
+   "relative_abundance": 0.004526062325776574,
+   "members_detected": [
+    "CAN_2_bin.6"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.23",
+   "read_count": 420,
+   "relative_abundance": 0.004196349176216692,
+   "members_detected": [
+    "CAN_2_bin.23"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.159",
+   "read_count": 411,
+   "relative_abundance": 0.004106427408154905,
+   "members_detected": [
+    "GCA_937907515.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.250",
+   "read_count": 382,
+   "relative_abundance": 0.003816679488844705,
+   "members_detected": [
+    "GCA_036625335.1",
+    "GCA_040275925.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.13",
+   "read_count": 349,
+   "relative_abundance": 0.0034869663392848222,
+   "members_detected": [
+    "GCF_032229825.1",
+    "GCF_042659045.1",
+    "GCF_043632995.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.5",
+   "read_count": 340,
+   "relative_abundance": 0.003397044571223036,
+   "members_detected": [
+    "GCA_035436605.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.216",
+   "read_count": 304,
+   "relative_abundance": 0.003037357498975891,
+   "members_detected": [
+    "GCA_041917255.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.148",
+   "read_count": 287,
+   "relative_abundance": 0.002867505270414739,
+   "members_detected": [
+    "CAN_1_bin.148"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.174",
+   "read_count": 269,
+   "relative_abundance": 0.0026876617342911665,
+   "members_detected": [
+    "CAN_1_bin.174"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.348",
+   "read_count": 269,
+   "relative_abundance": 0.0026876617342911665,
+   "members_detected": [
+    "coasm_bin.348"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.542",
+   "read_count": 252,
+   "relative_abundance": 0.002517809505730015,
+   "members_detected": [
+    "coasm_bin.542"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.70",
+   "read_count": 251,
+   "relative_abundance": 0.002507818198167594,
+   "members_detected": [
+    "CAN_5_bin.70"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.151",
+   "read_count": 246,
+   "relative_abundance": 0.0024578616603554908,
+   "members_detected": [
+    "GCA_964431995.1",
+    "GCF_036732845.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.64",
+   "read_count": 245,
+   "relative_abundance": 0.0024478703527930704,
+   "members_detected": [
+    "GCA_035441145.1",
+    "GCF_035439985.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.40",
+   "read_count": 235,
+   "relative_abundance": 0.0023479572771688633,
+   "members_detected": [
+    "coasm_bin.40"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.180",
+   "read_count": 228,
+   "relative_abundance": 0.0022780181242319183,
+   "members_detected": [
+    "CAN_1_bin.180"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.222",
+   "read_count": 225,
+   "relative_abundance": 0.0022480442015446562,
+   "members_detected": [
+    "GCF_039807515.1",
+    "GCF_041916735.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.238",
+   "read_count": 214,
+   "relative_abundance": 0.0021381398183580288,
+   "members_detected": [
+    "GCA_035436585.1",
+    "GCA_035440945.1",
+    "GCA_937982315.1",
+    "GCA_963169405.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.27",
+   "read_count": 196,
+   "relative_abundance": 0.001958296282234456,
+   "members_detected": [
+    "coasm_bin.27"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.177",
+   "read_count": 195,
+   "relative_abundance": 0.0019483049746720352,
+   "members_detected": [
+    "CAN_1_bin.177"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.227",
+   "read_count": 190,
+   "relative_abundance": 0.001898348436859932,
+   "members_detected": [
+    "CAN_3_bin.227"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.208",
+   "read_count": 188,
+   "relative_abundance": 0.0018783658217350905,
+   "members_detected": [
+    "coasm_bin.208"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.389",
+   "read_count": 184,
+   "relative_abundance": 0.0018384005914854078,
+   "members_detected": [
+    "coasm_bin.389"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.423",
+   "read_count": 178,
+   "relative_abundance": 0.0017784527461108836,
+   "members_detected": [
+    "GCA_963169715.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.205",
+   "read_count": 168,
+   "relative_abundance": 0.0016785396704866765,
+   "members_detected": [
+    "CAN_3_bin.205"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.399",
+   "read_count": 165,
+   "relative_abundance": 0.0016485657477994145,
+   "members_detected": [
+    "GCA_965283735.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.539",
+   "read_count": 160,
+   "relative_abundance": 0.001598609209987311,
+   "members_detected": [
+    "GCF_047637735.1",
+    "GCF_937893235.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.10",
+   "read_count": 158,
+   "relative_abundance": 0.0015786265948624697,
+   "members_detected": [
+    "CAN_3_bin.10"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.51",
+   "read_count": 141,
+   "relative_abundance": 0.0014087743663013178,
+   "members_detected": [
+    "coasm_bin.51"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.116",
+   "read_count": 140,
+   "relative_abundance": 0.0013987830587388972,
+   "members_detected": [
+    "CAN_4_bin.116"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.147",
+   "read_count": 139,
+   "relative_abundance": 0.0013887917511764764,
+   "members_detected": [
+    "coasm_bin.147"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.43",
+   "read_count": 136,
+   "relative_abundance": 0.0013588178284892143,
+   "members_detected": [
+    "CAN_3_bin.43"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.70",
+   "read_count": 134,
+   "relative_abundance": 0.001338835213364373,
+   "members_detected": [
+    "coasm_bin.70"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.74",
+   "read_count": 132,
+   "relative_abundance": 0.0013188525982395316,
+   "members_detected": [
+    "coasm_bin.74"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.132",
+   "read_count": 130,
+   "relative_abundance": 0.0012988699831146902,
+   "members_detected": [
+    "coasm_bin.132"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.512",
+   "read_count": 129,
+   "relative_abundance": 0.0012888786755522695,
+   "members_detected": [
+    "coasm_bin.512"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.156",
+   "read_count": 128,
+   "relative_abundance": 0.001278887367989849,
+   "members_detected": [
+    "coasm_bin.156"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.392",
+   "read_count": 125,
+   "relative_abundance": 0.0012489134453025868,
+   "members_detected": [
+    "coasm_bin.392"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.28",
+   "read_count": 117,
+   "relative_abundance": 0.0011689829848032212,
+   "members_detected": [
+    "coasm_bin.28"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.365",
+   "read_count": 115,
+   "relative_abundance": 0.0011490003696783798,
+   "members_detected": [
+    "coasm_bin.365"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.563",
+   "read_count": 112,
+   "relative_abundance": 0.0011190264469911177,
+   "members_detected": [
+    "coasm_bin.563"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.88",
+   "read_count": 107,
+   "relative_abundance": 0.0010690699091790142,
+   "members_detected": [
+    "coasm_bin.88"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.411",
+   "read_count": 104,
+   "relative_abundance": 0.001039095986491752,
+   "members_detected": [
+    "coasm_bin.411"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.277",
+   "read_count": 103,
+   "relative_abundance": 0.0010291046789293315,
+   "members_detected": [
+    "coasm_bin.277"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.56",
+   "read_count": 100,
+   "relative_abundance": 0.0009991307562420694,
+   "members_detected": [
+    "CAN_2_bin.56"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.518",
+   "read_count": 96,
+   "relative_abundance": 0.0009591655259923866,
+   "members_detected": [
+    "GCA_937942955.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.2",
+   "read_count": 94,
+   "relative_abundance": 0.0009391829108675452,
+   "members_detected": [
+    "coasm_bin.2"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.202",
+   "read_count": 93,
+   "relative_abundance": 0.0009291916033051245,
+   "members_detected": [
+    "CAN_3_bin.202"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.496",
+   "read_count": 89,
+   "relative_abundance": 0.0008892263730554418,
+   "members_detected": [
+    "coasm_bin.496"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.208",
+   "read_count": 87,
+   "relative_abundance": 0.0008692437579306003,
+   "members_detected": [
+    "CAN_3_bin.208"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.145",
+   "read_count": 86,
+   "relative_abundance": 0.0008592524503681797,
+   "members_detected": [
+    "CAN_5_bin.145"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.215",
+   "read_count": 85,
+   "relative_abundance": 0.000849261142805759,
+   "members_detected": [
+    "GCA_035387385.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.131",
+   "read_count": 84,
+   "relative_abundance": 0.0008392698352433384,
+   "members_detected": [
+    "GCA_030603965.1",
+    "GCA_035443985.1",
+    "GCF_963887635.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.394",
+   "read_count": 83,
+   "relative_abundance": 0.0008292785276809175,
+   "members_detected": [
+    "GCF_930633485.1",
+    "GCF_930633515.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.161",
+   "read_count": 82,
+   "relative_abundance": 0.0008192872201184969,
+   "members_detected": [
+    "GCA_035437175.1",
+    "GCA_041917635.1",
+    "GCA_937982345.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.196",
+   "read_count": 81,
+   "relative_abundance": 0.0008092959125560762,
+   "members_detected": [
+    "coasm_bin.196"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.293",
+   "read_count": 80,
+   "relative_abundance": 0.0007993046049936556,
+   "members_detected": [
+    "coasm_bin.293"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.321",
+   "read_count": 79,
+   "relative_abundance": 0.0007893132974312348,
+   "members_detected": [
+    "GCA_964390215.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.138",
+   "read_count": 78,
+   "relative_abundance": 0.0007793219898688141,
+   "members_detected": [
+    "coasm_bin.138"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.441",
+   "read_count": 77,
+   "relative_abundance": 0.0007693306823063934,
+   "members_detected": [
+    "coasm_bin.441"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.139",
+   "read_count": 75,
+   "relative_abundance": 0.000749348067181552,
+   "members_detected": [
+    "coasm_bin.139"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.335",
+   "read_count": 73,
+   "relative_abundance": 0.0007293654520567107,
+   "members_detected": [
+    "coasm_bin.335"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.153",
+   "read_count": 70,
+   "relative_abundance": 0.0006993915293694486,
+   "members_detected": [
+    "coasm_bin.153"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.237",
+   "read_count": 69,
+   "relative_abundance": 0.0006894002218070279,
+   "members_detected": [
+    "coasm_bin.237"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.173",
+   "read_count": 68,
+   "relative_abundance": 0.0006794089142446072,
+   "members_detected": [
+    "CAN_2_bin.173"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.218",
+   "read_count": 66,
+   "relative_abundance": 0.0006594262991197658,
+   "members_detected": [
+    "GCA_044222385.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.271",
+   "read_count": 66,
+   "relative_abundance": 0.0006594262991197658,
+   "members_detected": [
+    "coasm_bin.271"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.114",
+   "read_count": 65,
+   "relative_abundance": 0.0006494349915573451,
+   "members_detected": [
+    "coasm_bin.114"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.364",
+   "read_count": 64,
+   "relative_abundance": 0.0006394436839949245,
+   "members_detected": [
+    "GCF_051715465.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.318",
+   "read_count": 63,
+   "relative_abundance": 0.0006294523764325037,
+   "members_detected": [
+    "coasm_bin.318"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.324",
+   "read_count": 63,
+   "relative_abundance": 0.0006294523764325037,
+   "members_detected": [
+    "coasm_bin.324"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.121",
+   "read_count": 62,
+   "relative_abundance": 0.000619461068870083,
+   "members_detected": [
+    "GCA_044220555.1",
+    "GCA_046330085.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.75",
+   "read_count": 62,
+   "relative_abundance": 0.000619461068870083,
+   "members_detected": [
+    "coasm_bin.75"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.47",
+   "read_count": 61,
+   "relative_abundance": 0.0006094697613076624,
+   "members_detected": [
+    "coasm_bin.47"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.485",
+   "read_count": 61,
+   "relative_abundance": 0.0006094697613076624,
+   "members_detected": [
+    "GCA_034379495.1",
+    "GCA_937967315.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.48",
+   "read_count": 60,
+   "relative_abundance": 0.0005994784537452417,
+   "members_detected": [
+    "CAN_1_bin.48"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.203",
+   "read_count": 60,
+   "relative_abundance": 0.0005994784537452417,
+   "members_detected": [
+    "GCA_041916935.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.233",
+   "read_count": 60,
+   "relative_abundance": 0.0005994784537452417,
+   "members_detected": [
+    "coasm_bin.233"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.154",
+   "read_count": 59,
+   "relative_abundance": 0.0005894871461828209,
+   "members_detected": [
+    "CAN_4_bin.154"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.27",
+   "read_count": 57,
+   "relative_abundance": 0.0005695045310579796,
+   "members_detected": [
+    "CAN_3_bin.27"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.107",
+   "read_count": 54,
+   "relative_abundance": 0.0005395306083707175,
+   "members_detected": [
+    "CAN_1_bin.107"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.150",
+   "read_count": 54,
+   "relative_abundance": 0.0005395306083707175,
+   "members_detected": [
+    "coasm_bin.150"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.255",
+   "read_count": 54,
+   "relative_abundance": 0.0005395306083707175,
+   "members_detected": [
+    "coasm_bin.255"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.286",
+   "read_count": 53,
+   "relative_abundance": 0.0005295393008082968,
+   "members_detected": [
+    "coasm_bin.286"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.551",
+   "read_count": 53,
+   "relative_abundance": 0.0005295393008082968,
+   "members_detected": [
+    "GCA_937928745.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_2_bin.66",
+   "read_count": 52,
+   "relative_abundance": 0.000519547993245876,
+   "members_detected": [
+    "CAN_2_bin.66"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.140",
+   "read_count": 52,
+   "relative_abundance": 0.000519547993245876,
+   "members_detected": [
+    "CAN_4_bin.140"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.231",
+   "read_count": 52,
+   "relative_abundance": 0.000519547993245876,
+   "members_detected": [
+    "coasm_bin.231"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.497",
+   "read_count": 51,
+   "relative_abundance": 0.0005095566856834554,
+   "members_detected": [
+    "GCF_040275745.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.400",
+   "read_count": 50,
+   "relative_abundance": 0.0004995653781210347,
+   "members_detected": [
+    "coasm_bin.400"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.249",
+   "read_count": 49,
+   "relative_abundance": 0.000489574070558614,
+   "members_detected": [
+    "GCA_937973645.1",
+    "GCA_963204875.1",
+    "GCF_022760965.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.529",
+   "read_count": 49,
+   "relative_abundance": 0.000489574070558614,
+   "members_detected": [
+    "coasm_bin.529"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.54",
+   "read_count": 49,
+   "relative_abundance": 0.000489574070558614,
+   "members_detected": [
+    "coasm_bin.54"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.259",
+   "read_count": 48,
+   "relative_abundance": 0.0004795827629961933,
+   "members_detected": [
+    "GCA_937873605.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.336",
+   "read_count": 47,
+   "relative_abundance": 0.0004695914554337726,
+   "members_detected": [
+    "GCA_034005165.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.350",
+   "read_count": 47,
+   "relative_abundance": 0.0004695914554337726,
+   "members_detected": [
+    "GCA_964477615.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.540",
+   "read_count": 47,
+   "relative_abundance": 0.0004695914554337726,
+   "members_detected": [
+    "coasm_bin.540"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.171",
+   "read_count": 46,
+   "relative_abundance": 0.00045960014787135194,
+   "members_detected": [
+    "GCF_041916855.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.420",
+   "read_count": 45,
+   "relative_abundance": 0.00044960884030893127,
+   "members_detected": [
+    "GCA_041397565.1",
+    "GCA_041914185.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.2",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "members_detected": [
+    "CAN_1_bin.2"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.13",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "members_detected": [
+    "coasm_bin.13"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.256",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "members_detected": [
+    "coasm_bin.256"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.386",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "members_detected": [
+    "coasm_bin.386"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.61",
+   "read_count": 44,
+   "relative_abundance": 0.00043961753274651054,
+   "members_detected": [
+    "coasm_bin.61"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.62",
+   "read_count": 43,
+   "relative_abundance": 0.00042962622518408986,
+   "members_detected": [
+    "CAN_5_bin.62"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.322",
+   "read_count": 43,
+   "relative_abundance": 0.00042962622518408986,
+   "members_detected": [
+    "coasm_bin.322"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.166",
+   "read_count": 42,
+   "relative_abundance": 0.00041963491762166913,
+   "members_detected": [
+    "GCA_041859215.1",
+    "GCA_937919855.1",
+    "GCA_963169435.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.268",
+   "read_count": 42,
+   "relative_abundance": 0.00041963491762166913,
+   "members_detected": [
+    "coasm_bin.268"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.183",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "members_detected": [
+    "coasm_bin.183"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.312",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "members_detected": [
+    "coasm_bin.312"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.325",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "members_detected": [
+    "coasm_bin.325"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.395",
+   "read_count": 41,
+   "relative_abundance": 0.00040964361005924846,
+   "members_detected": [
+    "coasm_bin.395"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.207",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "members_detected": [
+    "GCA_036769135.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.226",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "members_detected": [
+    "coasm_bin.226"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.315",
+   "read_count": 40,
+   "relative_abundance": 0.0003996523024968278,
+   "members_detected": [
+    "coasm_bin.315"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.142",
+   "read_count": 39,
+   "relative_abundance": 0.0003896609949344071,
+   "members_detected": [
+    "GCA_026129625.1",
+    "GCA_029560175.1",
+    "GCA_029573475.1",
+    "GCA_035328115.1",
+    "GCA_035330325.1",
+    "GCA_035331425.1",
+    "GCA_035332165.1",
+    "GCA_035333785.1",
+    "GCA_035334545.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.124",
+   "read_count": 37,
+   "relative_abundance": 0.00036967837980956565,
+   "members_detected": [
+    "CAN_3_bin.124"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.289",
+   "read_count": 37,
+   "relative_abundance": 0.00036967837980956565,
+   "members_detected": [
+    "GCA_943370795.1",
+    "GCA_965284145.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.362",
+   "read_count": 37,
+   "relative_abundance": 0.00036967837980956565,
+   "members_detected": [
+    "coasm_bin.362"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.115",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "members_detected": [
+    "coasm_bin.115"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.305",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "members_detected": [
+    "coasm_bin.305"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.82",
+   "read_count": 36,
+   "relative_abundance": 0.000359687072247145,
+   "members_detected": [
+    "coasm_bin.82"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.220",
+   "read_count": 35,
+   "relative_abundance": 0.0003496957646847243,
+   "members_detected": [
+    "CAN_4_bin.220"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.347",
+   "read_count": 34,
+   "relative_abundance": 0.00033970445712230363,
+   "members_detected": [
+    "GCA_036794225.1",
+    "GCF_000024165.1",
+    "GCF_016790105.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.214",
+   "read_count": 34,
+   "relative_abundance": 0.0003397044571223036,
+   "members_detected": [
+    "coasm_bin.214"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.44",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "members_detected": [
+    "CAN_4_bin.44"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.471",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "members_detected": [
+    "coasm_bin.471"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.547",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "members_detected": [
+    "coasm_bin.547"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.558",
+   "read_count": 33,
+   "relative_abundance": 0.0003297131495598829,
+   "members_detected": [
+    "coasm_bin.558"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.201",
+   "read_count": 32,
+   "relative_abundance": 0.00031972184199746223,
+   "members_detected": [
+    "coasm_bin.201"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.60",
+   "read_count": 32,
+   "relative_abundance": 0.00031972184199746223,
+   "members_detected": [
+    "coasm_bin.60"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.134",
+   "read_count": 31,
+   "relative_abundance": 0.0003097305344350415,
+   "members_detected": [
+    "coasm_bin.134"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.61",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "members_detected": [
+    "CAN_1_bin.61"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.100",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "members_detected": [
+    "CAN_5_bin.100"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.146",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "members_detected": [
+    "CAN_5_bin.146"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.492",
+   "read_count": 30,
+   "relative_abundance": 0.0002997392268726208,
+   "members_detected": [
+    "coasm_bin.492"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_1_bin.195",
+   "read_count": 28,
+   "relative_abundance": 0.0002797566117477794,
+   "members_detected": [
+    "CAN_1_bin.195"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.150",
+   "read_count": 28,
+   "relative_abundance": 0.0002797566117477794,
+   "members_detected": [
+    "CAN_3_bin.150"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.103",
+   "read_count": 28,
+   "relative_abundance": 0.0002797566117477794,
+   "members_detected": [
+    "GCA_030834915.1",
+    "GCA_937941695.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.157",
+   "read_count": 28,
+   "relative_abundance": 0.0002797566117477794,
+   "members_detected": [
+    "GCA_041396065.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.468",
+   "read_count": 27,
+   "relative_abundance": 0.00026976530418535875,
+   "members_detected": [
+    "coasm_bin.468"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.521",
+   "read_count": 27,
+   "relative_abundance": 0.00026976530418535875,
+   "members_detected": [
+    "GCA_041595255.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.278",
+   "read_count": 26,
+   "relative_abundance": 0.000259773996622938,
+   "members_detected": [
+    "GCA_035324265.1",
+    "GCA_035324595.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.338",
+   "read_count": 26,
+   "relative_abundance": 0.000259773996622938,
+   "members_detected": [
+    "coasm_bin.338"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.519",
+   "read_count": 25,
+   "relative_abundance": 0.00024978268906051735,
+   "members_detected": [
+    "coasm_bin.519"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.417",
+   "read_count": 24,
+   "relative_abundance": 0.00023979138149809667,
+   "members_detected": [
+    "GCA_027492715.1",
+    "GCF_030837635.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.110",
+   "read_count": 24,
+   "relative_abundance": 0.00023979138149809664,
+   "members_detected": [
+    "coasm_bin.110"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.15",
+   "read_count": 24,
+   "relative_abundance": 0.00023979138149809664,
+   "members_detected": [
+    "coasm_bin.15"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.437",
+   "read_count": 24,
+   "relative_abundance": 0.00023979138149809664,
+   "members_detected": [
+    "coasm_bin.437"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.313",
+   "read_count": 22,
+   "relative_abundance": 0.00021980876637325527,
+   "members_detected": [
+    "coasm_bin.313"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.67",
+   "read_count": 21,
+   "relative_abundance": 0.00020981745881083457,
+   "members_detected": [
+    "CAN_5_bin.67"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.125",
+   "read_count": 21,
+   "relative_abundance": 0.00020981745881083457,
+   "members_detected": [
+    "coasm_bin.125"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.538",
+   "read_count": 20,
+   "relative_abundance": 0.0001998261512484139,
+   "members_detected": [
+    "coasm_bin.538"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.25",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "members_detected": [
+    "CAN_4_bin.25"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.173",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "members_detected": [
+    "CAN_5_bin.173"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.502",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "members_detected": [
+    "coasm_bin.502"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.548",
+   "read_count": 19,
+   "relative_abundance": 0.0001898348436859932,
+   "members_detected": [
+    "coasm_bin.548"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.262",
+   "read_count": 18,
+   "relative_abundance": 0.0001798435361235725,
+   "members_detected": [
+    "coasm_bin.262"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.449",
+   "read_count": 18,
+   "relative_abundance": 0.0001798435361235725,
+   "members_detected": [
+    "GCA_035328905.1",
+    "GCA_937871385.1",
+    "GCF_041909695.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.469",
+   "read_count": 18,
+   "relative_abundance": 0.0001798435361235725,
+   "members_detected": [
+    "coasm_bin.469"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.118",
+   "read_count": 17,
+   "relative_abundance": 0.0001698522285611518,
+   "members_detected": [
+    "coasm_bin.118"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.133",
+   "read_count": 17,
+   "relative_abundance": 0.0001698522285611518,
+   "members_detected": [
+    "GCA_047637995.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.10",
+   "read_count": 16,
+   "relative_abundance": 0.00015986092099873111,
+   "members_detected": [
+    "GCA_964405285.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.476",
+   "read_count": 16,
+   "relative_abundance": 0.00015986092099873111,
+   "members_detected": [
+    "GCF_032229525.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.489",
+   "read_count": 16,
+   "relative_abundance": 0.00015986092099873111,
+   "members_detected": [
+    "GCA_037442025.1",
+    "GCA_964479665.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.358",
+   "read_count": 15,
+   "relative_abundance": 0.0001498696134363104,
+   "members_detected": [
+    "coasm_bin.358"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.142",
+   "read_count": 14,
+   "relative_abundance": 0.0001398783058738897,
+   "members_detected": [
+    "CAN_4_bin.142"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.290",
+   "read_count": 14,
+   "relative_abundance": 0.0001398783058738897,
+   "members_detected": [
+    "coasm_bin.290"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.117",
+   "read_count": 13,
+   "relative_abundance": 0.00012988699831146904,
+   "members_detected": [
+    "GCA_046293615.1",
+    "GCA_937894695.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.107",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "CAN_4_bin.107"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.1",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "CAN_5_bin.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.97",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "CAN_5_bin.97"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.105",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "GCA_036745335.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.206",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "coasm_bin.206"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.367",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "coasm_bin.367"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.426",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "coasm_bin.426"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.473",
+   "read_count": 13,
+   "relative_abundance": 0.000129886998311469,
+   "members_detected": [
+    "coasm_bin.473"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.112",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "members_detected": [
+    "CAN_5_bin.112"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.219",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "members_detected": [
+    "coasm_bin.219"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.55",
+   "read_count": 12,
+   "relative_abundance": 0.00011989569074904832,
+   "members_detected": [
+    "coasm_bin.55"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.93",
+   "read_count": 11,
+   "relative_abundance": 0.00010990438318662763,
+   "members_detected": [
+    "GCA_937873585.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.38",
+   "read_count": 10,
+   "relative_abundance": 9.991307562420695e-05,
+   "members_detected": [
+    "CAN_4_bin.38"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.135",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "members_detected": [
+    "coasm_bin.135"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.279",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "members_detected": [
+    "GCA_041916535.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.447",
+   "read_count": 9,
+   "relative_abundance": 8.992176806178625e-05,
+   "members_detected": [
+    "coasm_bin.447"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.265",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "members_detected": [
+    "coasm_bin.265"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.337",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "members_detected": [
+    "coasm_bin.337"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.84",
+   "read_count": 8,
+   "relative_abundance": 7.993046049936556e-05,
+   "members_detected": [
+    "coasm_bin.84"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.90",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "members_detected": [
+    "CAN_5_bin.90"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.108",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "members_detected": [
+    "coasm_bin.108"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.178",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "members_detected": [
+    "coasm_bin.178"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.240",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "members_detected": [
+    "GCA_048499755.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.532",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "members_detected": [
+    "coasm_bin.532"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.579",
+   "read_count": 7,
+   "relative_abundance": 6.993915293694486e-05,
+   "members_detected": [
+    "GCA_035441065.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.11",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452417e-05,
+   "members_detected": [
+    "GCA_035436685.1",
+    "GCA_035437445.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.31",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452417e-05,
+   "members_detected": [
+    "GCA_049291435.1",
+    "GCA_049292575.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.92",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "members_detected": [
+    "CAN_4_bin.92"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.261",
+   "read_count": 6,
+   "relative_abundance": 5.994784537452416e-05,
+   "members_detected": [
+    "coasm_bin.261"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.35",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "members_detected": [
+    "CAN_4_bin.35"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.103",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "members_detected": [
+    "coasm_bin.103"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.260",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "members_detected": [
+    "GCA_049294015.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.373",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "members_detected": [
+    "coasm_bin.373"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.414",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "members_detected": [
+    "coasm_bin.414"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.482",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "members_detected": [
+    "coasm_bin.482"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.543",
+   "read_count": 5,
+   "relative_abundance": 4.995653781210347e-05,
+   "members_detected": [
+    "coasm_bin.543"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.209",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.209"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.22",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.22"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.280",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.280"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.340",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.340"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.448",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.448"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.479",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.479"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.572",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.572"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.92",
+   "read_count": 4,
+   "relative_abundance": 3.996523024968278e-05,
+   "members_detected": [
+    "coasm_bin.92"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.85",
+   "read_count": 3,
+   "relative_abundance": 2.9973922687262084e-05,
+   "members_detected": [
+    "GCA_035440065.1",
+    "GCA_035440755.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.112",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "CAN_4_bin.112"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.70",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "CAN_4_bin.70"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.9",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "CAN_5_bin.9"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.188",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "coasm_bin.188"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.298",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "coasm_bin.298"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.385",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "coasm_bin.385"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.388",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "GCA_965231145.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.409",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "GCA_964615145.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.555",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "coasm_bin.555"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.556",
+   "read_count": 3,
+   "relative_abundance": 2.997392268726208e-05,
+   "members_detected": [
+    "coasm_bin.556"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_3_bin.182",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "CAN_3_bin.182"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.195",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "GCA_964555315.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.62",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "CAN_4_bin.62"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.84",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "CAN_4_bin.84"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.110",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "CAN_5_bin.110"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.132",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "CAN_5_bin.132"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.2",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "CAN_5_bin.2"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.248",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "coasm_bin.248"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.484",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "GCA_041918675.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.514",
+   "read_count": 2,
+   "relative_abundance": 1.998261512484139e-05,
+   "members_detected": [
+    "coasm_bin.514"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.197",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "CAN_4_bin.197"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_4_bin.76",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "CAN_4_bin.76"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.167",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "CAN_5_bin.167"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.169",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "CAN_5_bin.169"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.180",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "GCA_034003505.1"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "CAN_5_bin.52",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "CAN_5_bin.52"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.181",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.181"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.213",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.213"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.221",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.221"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.223",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.223"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.238",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.238"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.24",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.24"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.393",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.393"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.425",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.425"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.466",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.466"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.495",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "coasm_bin.495"
+   ]
+  },
+  {
+   "sample": "CAN_2_sub100k",
+   "group": "coasm_bin.53",
+   "read_count": 1,
+   "relative_abundance": 9.991307562420695e-06,
+   "members_detected": [
+    "GCA_964501555.1"
+   ]
+  }
+ ],
+ "_acceptance": {
+  "wall_seconds": 302.6,
+  "params": {
+   "samples": [
+    {
+     "sample": "CAN_2_sub100k",
+     "reads_1": {
+      "object_id": "ref:ad4ba85c7ec5c00d5f48d9b9b4812537536ee2314231b0089705aa37be7c82d6"
+     }
+    }
+   ],
+   "genomes": [
+    {
+     "object_id": "f13537d72621cf0532efb51b5242575a4d62d0bc9bfa0bc2df5657087016da1e"
+    }
+   ],
+   "method": "coverm",
+   "preset": "map-ont",
+   "min_read_percent_identity": 95.0,
+   "min_read_aligned_percent": 0.0,
+   "min_read_aligned_length": 200,
+   "genome_groups": {
+    "GCA_035436605.1": "CAN_1_bin.5",
+    "GCA_041917575.1": "CAN_1_bin.98",
+    "GCF_029255225.1": "CAN_1_bin.98",
+    "GCF_037046485.1": "CAN_2_bin.125",
+    "GCA_041906405.1": "CAN_2_bin.125",
+    "GCA_050789195.1": "CAN_2_bin.125",
+    "GCF_022447425.1": "CAN_2_bin.125",
+    "GCF_022965715.1": "CAN_2_bin.125",
+    "GCF_024170055.1": "CAN_2_bin.125",
+    "GCF_027941875.1": "CAN_2_bin.125",
+    "GCF_030148245.1": "CAN_2_bin.125",
+    "GCF_032055725.1": "CAN_2_bin.125",
+    "GCF_032073925.1": "CAN_2_bin.125",
+    "GCF_036732845.1": "CAN_2_bin.151",
+    "GCA_964431995.1": "CAN_2_bin.151",
+    "GCA_937907515.1": "CAN_2_bin.159",
+    "GCF_032229825.1": "CAN_3_bin.13",
+    "GCF_042659045.1": "CAN_3_bin.13",
+    "GCF_043632995.1": "CAN_3_bin.13",
+    "GCA_041917255.1": "CAN_3_bin.216",
+    "GCA_035437225.1": "CAN_3_bin.221",
+    "GCA_035437645.1": "CAN_3_bin.221",
+    "GCA_035439945.1": "CAN_3_bin.221",
+    "GCA_035440905.1": "CAN_3_bin.221",
+    "GCA_937967595.1": "CAN_3_bin.221",
+    "GCA_030834915.1": "CAN_4_bin.103",
+    "GCA_937941695.1": "CAN_4_bin.103",
+    "GCA_035436685.1": "CAN_4_bin.11",
+    "GCA_035437445.1": "CAN_4_bin.11",
+    "GCA_938004755.1": "CAN_4_bin.11",
+    "GCA_044222055.1": "CAN_4_bin.152",
+    "GCF_035439065.1": "CAN_4_bin.152",
+    "GCA_041859215.1": "CAN_4_bin.166",
+    "GCA_937919855.1": "CAN_4_bin.166",
+    "GCA_963169435.1": "CAN_4_bin.166",
+    "GCA_964555315.1": "CAN_4_bin.195",
+    "GCA_035436585.1": "CAN_4_bin.238",
+    "GCA_035440945.1": "CAN_4_bin.238",
+    "GCA_937982315.1": "CAN_4_bin.238",
+    "GCA_963169405.1": "CAN_4_bin.238",
+    "GCA_035441145.1": "CAN_4_bin.64",
+    "GCF_035439985.1": "CAN_4_bin.64",
+    "GCA_037045535.1": "CAN_4_bin.72",
+    "GCA_035440045.1": "CAN_4_bin.72",
+    "GCA_035446685.1": "CAN_4_bin.72",
+    "GCA_040275365.1": "CAN_4_bin.72",
+    "GCA_040275935.1": "CAN_4_bin.72",
+    "GCA_040774085.1": "CAN_4_bin.72",
+    "GCA_044228565.1": "CAN_4_bin.72",
+    "GCA_964437565.1": "CAN_4_bin.72",
+    "GCA_035447285.1": "CAN_5_bin.106",
+    "GCA_036820965.1": "CAN_5_bin.177",
+    "GCA_034003505.1": "CAN_5_bin.180",
+    "GCA_034675305.1": "CAN_5_bin.40",
+    "GCA_034676285.1": "CAN_5_bin.40",
+    "GCA_034676425.1": "CAN_5_bin.40",
+    "GCA_050258695.1": "CAN_5_bin.40",
+    "GCA_964405285.1": "coasm_bin.10",
+    "GCA_036745335.1": "coasm_bin.105",
+    "GCA_041695095.1": "coasm_bin.117",
+    "GCA_046293615.1": "coasm_bin.117",
+    "GCA_937894695.1": "coasm_bin.117",
+    "GCA_947473915.1": "coasm_bin.117",
+    "GCA_044220555.1": "coasm_bin.121",
+    "GCA_046330085.1": "coasm_bin.121",
+    "GCA_030603965.1": "coasm_bin.131",
+    "GCA_035443985.1": "coasm_bin.131",
+    "GCF_963887635.1": "coasm_bin.131",
+    "GCA_047637995.1": "coasm_bin.133",
+    "GCA_026129625.1": "coasm_bin.142",
+    "GCA_029560175.1": "coasm_bin.142",
+    "GCA_029573475.1": "coasm_bin.142",
+    "GCA_035328115.1": "coasm_bin.142",
+    "GCA_035330325.1": "coasm_bin.142",
+    "GCA_035331425.1": "coasm_bin.142",
+    "GCA_035332165.1": "coasm_bin.142",
+    "GCA_035333465.1": "coasm_bin.142",
+    "GCA_035333785.1": "coasm_bin.142",
+    "GCA_035334545.1": "coasm_bin.142",
+    "GCA_041396065.1": "coasm_bin.157",
+    "GCA_035437175.1": "coasm_bin.161",
+    "GCA_041917635.1": "coasm_bin.161",
+    "GCA_937982345.1": "coasm_bin.161",
+    "GCF_041916855.1": "coasm_bin.171",
+    "GCA_035437285.1": "coasm_bin.185",
+    "GCA_035440645.1": "coasm_bin.185",
+    "GCA_036731425.1": "coasm_bin.185",
+    "GCA_048593925.1": "coasm_bin.185",
+    "GCF_035440265.1": "coasm_bin.185",
+    "GCF_041917535.1": "coasm_bin.185",
+    "GCA_041916935.1": "coasm_bin.203",
+    "GCA_036769135.1": "coasm_bin.207",
+    "GCA_035387385.1": "coasm_bin.215",
+    "GCA_044222385.1": "coasm_bin.218",
+    "GCF_041916735.1": "coasm_bin.222",
+    "GCF_039807515.1": "coasm_bin.222",
+    "GCA_048499755.1": "coasm_bin.240",
+    "GCF_022760965.1": "coasm_bin.249",
+    "GCA_937973645.1": "coasm_bin.249",
+    "GCA_963204875.1": "coasm_bin.249",
+    "GCA_036625335.1": "coasm_bin.250",
+    "GCA_040275925.1": "coasm_bin.250",
+    "GCA_937873605.1": "coasm_bin.259",
+    "GCA_049294015.1": "coasm_bin.260",
+    "GCA_035324265.1": "coasm_bin.278",
+    "GCA_035324595.1": "coasm_bin.278",
+    "GCA_041916535.1": "coasm_bin.279",
+    "GCA_965284145.1": "coasm_bin.289",
+    "GCA_943370795.1": "coasm_bin.289",
+    "GCA_049291435.1": "coasm_bin.31",
+    "GCA_049292575.1": "coasm_bin.31",
+    "GCA_964562455.1": "coasm_bin.314",
+    "GCA_033812595.1": "coasm_bin.320",
+    "GCA_964390215.1": "coasm_bin.321",
+    "GCA_034005165.1": "coasm_bin.336",
+    "GCF_000024165.1": "coasm_bin.347",
+    "GCA_036794225.1": "coasm_bin.347",
+    "GCF_016790105.1": "coasm_bin.347",
+    "GCA_964477615.1": "coasm_bin.350",
+    "GCF_051715465.1": "coasm_bin.364",
+    "GCA_965231145.1": "coasm_bin.388",
+    "GCF_930633485.1": "coasm_bin.394",
+    "GCF_930633515.1": "coasm_bin.394",
+    "GCA_965283735.1": "coasm_bin.399",
+    "GCA_964615145.1": "coasm_bin.409",
+    "GCA_027492715.1": "coasm_bin.417",
+    "GCF_030837635.1": "coasm_bin.417",
+    "GCA_041397565.1": "coasm_bin.420",
+    "GCA_041914185.1": "coasm_bin.420",
+    "GCA_963169715.1": "coasm_bin.423",
+    "GCA_035328905.1": "coasm_bin.449",
+    "GCA_937871385.1": "coasm_bin.449",
+    "GCF_041909695.1": "coasm_bin.449",
+    "GCF_032229525.1": "coasm_bin.476",
+    "GCA_041918675.1": "coasm_bin.484",
+    "GCA_034379495.1": "coasm_bin.485",
+    "GCA_937967315.1": "coasm_bin.485",
+    "GCA_964479665.1": "coasm_bin.489",
+    "GCA_037442025.1": "coasm_bin.489",
+    "GCF_040275745.1": "coasm_bin.497",
+    "GCA_937942955.1": "coasm_bin.518",
+    "GCA_041595255.1": "coasm_bin.521",
+    "GCA_964501555.1": "coasm_bin.53",
+    "GCA_938001925.1": "coasm_bin.535",
+    "GCF_047637735.1": "coasm_bin.539",
+    "GCF_937893235.1": "coasm_bin.539",
+    "GCA_937928745.1": "coasm_bin.551",
+    "GCA_937941725.1": "coasm_bin.578",
+    "GCA_035441065.1": "coasm_bin.579",
+    "GCA_035440755.1": "coasm_bin.85",
+    "GCA_035440065.1": "coasm_bin.85",
+    "GCA_937873585.1": "coasm_bin.93"
+   }
+  }
+ }
+}

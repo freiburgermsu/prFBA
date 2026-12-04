@@ -1,0 +1,2104 @@
+{
+ "n_reads": 100087,
+ "leftover_no_mag_alignment": 14889,
+ "pct_of_all": 14.876057829688172,
+ "leftover_subthreshold_alignment": 6310,
+ "kaiju_calls": {
+  "unclassified": 9867,
+  "leaf call (demoted to genus)": 4490,
+  "internal: genus": 291,
+  "internal: family": 87,
+  "internal: superkingdom": 64,
+  "internal: class": 33,
+  "internal: phylum": 30,
+  "internal: order": 27
+ },
+ "classified_frac": 0.3372959903284304,
+ "leaf_call_score_quartiles": [
+  107,
+  131,
+  174
+ ],
+ "by_read_length": {
+  "0-200": {
+   "unclassified": 921,
+   "classified": 241
+  },
+  "1000-3000": {
+   "unclassified": 2228,
+   "classified": 1473
+  },
+  "200-500": {
+   "unclassified": 3578,
+   "classified": 1225
+  },
+  "500-1000": {
+   "unclassified": 2046,
+   "classified": 926
+  },
+  ">=3000": {
+   "unclassified": 1094,
+   "classified": 1157
+  }
+ },
+ "clade_mass_pct_of_all_reads": 5.0176346578476725,
+ "genus_nodes": [
+  {
+   "genus": "g__Competibacter",
+   "clade_reads": 577,
+   "pct_of_all_reads": 0.576498446351674,
+   "nt_recovered_reads_of_genus_MAGs": 22863,
+   "clade_over_nt": 0.025237282946245023
+  },
+  {
+   "genus": "g__Accumulibacter",
+   "clade_reads": 365,
+   "pct_of_all_reads": 0.36468272602835533,
+   "nt_recovered_reads_of_genus_MAGs": 8500,
+   "clade_over_nt": 0.04294117647058823
+  },
+  {
+   "genus": "g__Competibacter_A",
+   "clade_reads": 363,
+   "pct_of_all_reads": 0.3626844645158712,
+   "nt_recovered_reads_of_genus_MAGs": 1105,
+   "clade_over_nt": 0.32850678733031674
+  },
+  {
+   "genus": "g__Zoogloea",
+   "clade_reads": 176,
+   "pct_of_all_reads": 0.1758470130986042,
+   "nt_recovered_reads_of_genus_MAGs": 1811,
+   "clade_over_nt": 0.09718387631143015
+  },
+  {
+   "genus": "g__Azonexus",
+   "clade_reads": 171,
+   "pct_of_all_reads": 0.17085135931739387,
+   "nt_recovered_reads_of_genus_MAGs": 654,
+   "clade_over_nt": 0.26146788990825687
+  },
+  {
+   "genus": "g__Kaistella",
+   "clade_reads": 137,
+   "pct_of_all_reads": 0.1368809136051635,
+   "nt_recovered_reads_of_genus_MAGs": 46,
+   "clade_over_nt": 2.9782608695652173
+  },
+  {
+   "genus": "g__Contendibacter",
+   "clade_reads": 123,
+   "pct_of_all_reads": 0.12289308301777453,
+   "nt_recovered_reads_of_genus_MAGs": 461,
+   "clade_over_nt": 0.2668112798264642
+  },
+  {
+   "genus": "g__Flavobacterium",
+   "clade_reads": 108,
+   "pct_of_all_reads": 0.1079061216741435,
+   "nt_recovered_reads_of_genus_MAGs": 375,
+   "clade_over_nt": 0.288
+  },
+  {
+   "genus": "g__Hydrogenophaga",
+   "clade_reads": 88,
+   "pct_of_all_reads": 0.0879235065493021,
+   "nt_recovered_reads_of_genus_MAGs": 505,
+   "clade_over_nt": 0.17425742574257425
+  },
+  {
+   "genus": "g__Defluviicoccus",
+   "clade_reads": 84,
+   "pct_of_all_reads": 0.08392698352433382,
+   "nt_recovered_reads_of_genus_MAGs": 184,
+   "clade_over_nt": 0.45652173913043476
+  },
+  {
+   "genus": "g__Thauera",
+   "clade_reads": 81,
+   "pct_of_all_reads": 0.08092959125560763,
+   "nt_recovered_reads_of_genus_MAGs": 10184,
+   "clade_over_nt": 0.007953652788688138
+  },
+  {
+   "genus": "g__Hoeflea",
+   "clade_reads": 65,
+   "pct_of_all_reads": 0.06494349915573451,
+   "nt_recovered_reads_of_genus_MAGs": 127,
+   "clade_over_nt": 0.5118110236220472
+  },
+  {
+   "genus": "g__JACTMJ01",
+   "clade_reads": 50,
+   "pct_of_all_reads": 0.04995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 316,
+   "clade_over_nt": 0.15822784810126583
+  },
+  {
+   "genus": "g__Denitratimonas",
+   "clade_reads": 48,
+   "pct_of_all_reads": 0.04795827629961933,
+   "nt_recovered_reads_of_genus_MAGs": 256,
+   "clade_over_nt": 0.1875
+  },
+  {
+   "genus": "g__Niveibacterium",
+   "clade_reads": 46,
+   "pct_of_all_reads": 0.04596001478713519,
+   "nt_recovered_reads_of_genus_MAGs": 352,
+   "clade_over_nt": 0.13068181818181818
+  },
+  {
+   "genus": "g__SHZI01",
+   "clade_reads": 45,
+   "pct_of_all_reads": 0.04496088403089312,
+   "nt_recovered_reads_of_genus_MAGs": 451,
+   "clade_over_nt": 0.09977827050997783
+  },
+  {
+   "genus": "g__Desulfobacillus",
+   "clade_reads": 44,
+   "pct_of_all_reads": 0.04396175327465105,
+   "nt_recovered_reads_of_genus_MAGs": 736,
+   "clade_over_nt": 0.059782608695652176
+  },
+  {
+   "genus": "g__Azoarcus_F",
+   "clade_reads": 44,
+   "pct_of_all_reads": 0.04396175327465105,
+   "nt_recovered_reads_of_genus_MAGs": 83,
+   "clade_over_nt": 0.5301204819277109
+  },
+  {
+   "genus": "g__Phreatobacter",
+   "clade_reads": 42,
+   "pct_of_all_reads": 0.04196349176216691,
+   "nt_recovered_reads_of_genus_MAGs": 82,
+   "clade_over_nt": 0.5121951219512195
+  },
+  {
+   "genus": "g__Pseudogemmobacter",
+   "clade_reads": 42,
+   "pct_of_all_reads": 0.04196349176216691,
+   "nt_recovered_reads_of_genus_MAGs": 547,
+   "clade_over_nt": 0.07678244972577697
+  },
+  {
+   "genus": "g__Inhella",
+   "clade_reads": 41,
+   "pct_of_all_reads": 0.04096436100592485,
+   "nt_recovered_reads_of_genus_MAGs": 162,
+   "clade_over_nt": 0.25308641975308643
+  },
+  {
+   "genus": "g__Dokdonella",
+   "clade_reads": 40,
+   "pct_of_all_reads": 0.03996523024968278,
+   "nt_recovered_reads_of_genus_MAGs": 1837,
+   "clade_over_nt": 0.021774632553075667
+  },
+  {
+   "genus": "g__Aurantibacillus",
+   "clade_reads": 38,
+   "pct_of_all_reads": 0.03796696873719864,
+   "nt_recovered_reads_of_genus_MAGs": 208,
+   "clade_over_nt": 0.18269230769230768
+  },
+  {
+   "genus": "g__JACTMZ01",
+   "clade_reads": 38,
+   "pct_of_all_reads": 0.03796696873719864,
+   "nt_recovered_reads_of_genus_MAGs": 213,
+   "clade_over_nt": 0.1784037558685446
+  },
+  {
+   "genus": "g__Chelatococcus",
+   "clade_reads": 37,
+   "pct_of_all_reads": 0.03696783798095657,
+   "nt_recovered_reads_of_genus_MAGs": 111,
+   "clade_over_nt": 0.3333333333333333
+  },
+  {
+   "genus": "g__Villigracilis",
+   "clade_reads": 37,
+   "pct_of_all_reads": 0.03696783798095657,
+   "nt_recovered_reads_of_genus_MAGs": 105,
+   "clade_over_nt": 0.3523809523809524
+  },
+  {
+   "genus": "g__Brevundimonas",
+   "clade_reads": 35,
+   "pct_of_all_reads": 0.03496957646847243,
+   "nt_recovered_reads_of_genus_MAGs": 383,
+   "clade_over_nt": 0.09138381201044386
+  },
+  {
+   "genus": "g__Proximibacter",
+   "clade_reads": 32,
+   "pct_of_all_reads": 0.03197218419974622,
+   "nt_recovered_reads_of_genus_MAGs": 853,
+   "clade_over_nt": 0.03751465416178194
+  },
+  {
+   "genus": "g__Sulfuritalea",
+   "clade_reads": 32,
+   "pct_of_all_reads": 0.03197218419974622,
+   "nt_recovered_reads_of_genus_MAGs": 52,
+   "clade_over_nt": 0.6153846153846154
+  },
+  {
+   "genus": "g__Simplicispira",
+   "clade_reads": 32,
+   "pct_of_all_reads": 0.03197218419974622,
+   "nt_recovered_reads_of_genus_MAGs": 1237,
+   "clade_over_nt": 0.025869037995149554
+  },
+  {
+   "genus": "g__CADEDV01",
+   "clade_reads": 32,
+   "pct_of_all_reads": 0.03197218419974622,
+   "nt_recovered_reads_of_genus_MAGs": 48,
+   "clade_over_nt": 0.6666666666666666
+  },
+  {
+   "genus": "g__Pseudofulvimonas",
+   "clade_reads": 29,
+   "pct_of_all_reads": 0.028974791931020014,
+   "nt_recovered_reads_of_genus_MAGs": 116,
+   "clade_over_nt": 0.25
+  },
+  {
+   "genus": "g__UBA2316",
+   "clade_reads": 29,
+   "pct_of_all_reads": 0.028974791931020014,
+   "nt_recovered_reads_of_genus_MAGs": 242,
+   "clade_over_nt": 0.11983471074380166
+  },
+  {
+   "genus": "g__Ottowia",
+   "clade_reads": 28,
+   "pct_of_all_reads": 0.027975661174777944,
+   "nt_recovered_reads_of_genus_MAGs": 164,
+   "clade_over_nt": 0.17073170731707318
+  },
+  {
+   "genus": "g__Niabella",
+   "clade_reads": 28,
+   "pct_of_all_reads": 0.027975661174777944,
+   "nt_recovered_reads_of_genus_MAGs": 175,
+   "clade_over_nt": 0.16
+  },
+  {
+   "genus": "g__Ravibacter",
+   "clade_reads": 28,
+   "pct_of_all_reads": 0.027975661174777944,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 28.0
+  },
+  {
+   "genus": "g__JADKFD01",
+   "clade_reads": 26,
+   "pct_of_all_reads": 0.025977399662293805,
+   "nt_recovered_reads_of_genus_MAGs": 127,
+   "clade_over_nt": 0.2047244094488189
+  },
+  {
+   "genus": "g__DUSC01",
+   "clade_reads": 26,
+   "pct_of_all_reads": 0.025977399662293805,
+   "nt_recovered_reads_of_genus_MAGs": 101,
+   "clade_over_nt": 0.25742574257425743
+  },
+  {
+   "genus": "g__Mariniflexile",
+   "clade_reads": 26,
+   "pct_of_all_reads": 0.025977399662293805,
+   "nt_recovered_reads_of_genus_MAGs": 45,
+   "clade_over_nt": 0.5777777777777777
+  },
+  {
+   "genus": "g__GCA-2794515",
+   "clade_reads": 25,
+   "pct_of_all_reads": 0.024978268906051735,
+   "nt_recovered_reads_of_genus_MAGs": 220,
+   "clade_over_nt": 0.11363636363636363
+  },
+  {
+   "genus": "g__Aquimonas",
+   "clade_reads": 25,
+   "pct_of_all_reads": 0.024978268906051735,
+   "nt_recovered_reads_of_genus_MAGs": 264,
+   "clade_over_nt": 0.0946969696969697
+  },
+  {
+   "genus": "g__Flexifilum",
+   "clade_reads": 24,
+   "pct_of_all_reads": 0.023979138149809665,
+   "nt_recovered_reads_of_genus_MAGs": 107,
+   "clade_over_nt": 0.22429906542056074
+  },
+  {
+   "genus": "g__Casimicrobium",
+   "clade_reads": 24,
+   "pct_of_all_reads": 0.023979138149809665,
+   "nt_recovered_reads_of_genus_MAGs": 80,
+   "clade_over_nt": 0.3
+  },
+  {
+   "genus": "g__Mesorhizobium_G",
+   "clade_reads": 24,
+   "pct_of_all_reads": 0.023979138149809665,
+   "nt_recovered_reads_of_genus_MAGs": 43,
+   "clade_over_nt": 0.5581395348837209
+  },
+  {
+   "genus": "g__Leptovillus",
+   "clade_reads": 24,
+   "pct_of_all_reads": 0.023979138149809665,
+   "nt_recovered_reads_of_genus_MAGs": 1482,
+   "clade_over_nt": 0.016194331983805668
+  },
+  {
+   "genus": "g__JJ008",
+   "clade_reads": 23,
+   "pct_of_all_reads": 0.022980007393567595,
+   "nt_recovered_reads_of_genus_MAGs": 19,
+   "clade_over_nt": 1.2105263157894737
+  },
+  {
+   "genus": "g__Pseudoxanthomonas_A",
+   "clade_reads": 23,
+   "pct_of_all_reads": 0.022980007393567595,
+   "nt_recovered_reads_of_genus_MAGs": 2978,
+   "clade_over_nt": 0.007723304231027535
+  },
+  {
+   "genus": "g__GCA-013693735",
+   "clade_reads": 23,
+   "pct_of_all_reads": 0.022980007393567595,
+   "nt_recovered_reads_of_genus_MAGs": 217,
+   "clade_over_nt": 0.10599078341013825
+  },
+  {
+   "genus": "g__Prosthecobacter",
+   "clade_reads": 22,
+   "pct_of_all_reads": 0.021980876637325526,
+   "nt_recovered_reads_of_genus_MAGs": 39,
+   "clade_over_nt": 0.5641025641025641
+  },
+  {
+   "genus": "g__DAOTWC01",
+   "clade_reads": 22,
+   "pct_of_all_reads": 0.021980876637325526,
+   "nt_recovered_reads_of_genus_MAGs": 26,
+   "clade_over_nt": 0.8461538461538461
+  },
+  {
+   "genus": "g__Arctic95D-9",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_genus_MAGs": 93,
+   "clade_over_nt": 0.22580645161290322
+  },
+  {
+   "genus": "g__UBA2377",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_genus_MAGs": 145,
+   "clade_over_nt": 0.14482758620689656
+  },
+  {
+   "genus": "g__SpSt-398",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_genus_MAGs": 680,
+   "clade_over_nt": 0.030882352941176472
+  },
+  {
+   "genus": "g__M3007",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_genus_MAGs": 154,
+   "clade_over_nt": 0.13636363636363635
+  },
+  {
+   "genus": "g__Mesorhizobium_A",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_genus_MAGs": 16,
+   "clade_over_nt": 1.3125
+  },
+  {
+   "genus": "g__JABFRJ01",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_genus_MAGs": 185,
+   "clade_over_nt": 0.11351351351351352
+  },
+  {
+   "genus": "g__UBA5066",
+   "clade_reads": 20,
+   "pct_of_all_reads": 0.01998261512484139,
+   "nt_recovered_reads_of_genus_MAGs": 2320,
+   "clade_over_nt": 0.008620689655172414
+  },
+  {
+   "genus": "g__ELB16-189",
+   "clade_reads": 20,
+   "pct_of_all_reads": 0.01998261512484139,
+   "nt_recovered_reads_of_genus_MAGs": 141,
+   "clade_over_nt": 0.14184397163120568
+  },
+  {
+   "genus": "g__Novosphingobium",
+   "clade_reads": 20,
+   "pct_of_all_reads": 0.01998261512484139,
+   "nt_recovered_reads_of_genus_MAGs": 17,
+   "clade_over_nt": 1.1764705882352942
+  },
+  {
+   "genus": "g__UBA1573",
+   "clade_reads": 20,
+   "pct_of_all_reads": 0.01998261512484139,
+   "nt_recovered_reads_of_genus_MAGs": 615,
+   "clade_over_nt": 0.032520325203252036
+  },
+  {
+   "genus": "g__JAEUWI01",
+   "clade_reads": 19,
+   "pct_of_all_reads": 0.01898348436859932,
+   "nt_recovered_reads_of_genus_MAGs": 38,
+   "clade_over_nt": 0.5
+  },
+  {
+   "genus": "g__Flavitalea",
+   "clade_reads": 19,
+   "pct_of_all_reads": 0.01898348436859932,
+   "nt_recovered_reads_of_genus_MAGs": 163,
+   "clade_over_nt": 0.1165644171779141
+  },
+  {
+   "genus": "g__JAEXTR01",
+   "clade_reads": 19,
+   "pct_of_all_reads": 0.01898348436859932,
+   "nt_recovered_reads_of_genus_MAGs": 126,
+   "clade_over_nt": 0.15079365079365079
+  },
+  {
+   "genus": "g__Allobosea",
+   "clade_reads": 17,
+   "pct_of_all_reads": 0.01698522285611518,
+   "nt_recovered_reads_of_genus_MAGs": 271,
+   "clade_over_nt": 0.06273062730627306
+  },
+  {
+   "genus": "g__UBA1934",
+   "clade_reads": 17,
+   "pct_of_all_reads": 0.01698522285611518,
+   "nt_recovered_reads_of_genus_MAGs": 34,
+   "clade_over_nt": 0.5
+  },
+  {
+   "genus": "g__Luteimonas",
+   "clade_reads": 17,
+   "pct_of_all_reads": 0.01698522285611518,
+   "nt_recovered_reads_of_genus_MAGs": 236,
+   "clade_over_nt": 0.07203389830508475
+  },
+  {
+   "genus": "g__Sediminibacterium",
+   "clade_reads": 17,
+   "pct_of_all_reads": 0.01698522285611518,
+   "nt_recovered_reads_of_genus_MAGs": 129,
+   "clade_over_nt": 0.13178294573643412
+  },
+  {
+   "genus": "g__JAAEKA01",
+   "clade_reads": 17,
+   "pct_of_all_reads": 0.01698522285611518,
+   "nt_recovered_reads_of_genus_MAGs": 19,
+   "clade_over_nt": 0.8947368421052632
+  },
+  {
+   "genus": "g__SCUB01",
+   "clade_reads": 16,
+   "pct_of_all_reads": 0.01598609209987311,
+   "nt_recovered_reads_of_genus_MAGs": 50,
+   "clade_over_nt": 0.32
+  },
+  {
+   "genus": "g__Nemorincola",
+   "clade_reads": 16,
+   "pct_of_all_reads": 0.01598609209987311,
+   "nt_recovered_reads_of_genus_MAGs": 153,
+   "clade_over_nt": 0.10457516339869281
+  },
+  {
+   "genus": "g__Pseudoxanthomonas",
+   "clade_reads": 16,
+   "pct_of_all_reads": 0.01598609209987311,
+   "nt_recovered_reads_of_genus_MAGs": 504,
+   "clade_over_nt": 0.031746031746031744
+  },
+  {
+   "genus": "g__2-12-FULL-35-15",
+   "clade_reads": 16,
+   "pct_of_all_reads": 0.01598609209987311,
+   "nt_recovered_reads_of_genus_MAGs": 58,
+   "clade_over_nt": 0.27586206896551724
+  },
+  {
+   "genus": "g__Runella",
+   "clade_reads": 16,
+   "pct_of_all_reads": 0.01598609209987311,
+   "nt_recovered_reads_of_genus_MAGs": 46,
+   "clade_over_nt": 0.34782608695652173
+  },
+  {
+   "genus": "g__JAEUKH01",
+   "clade_reads": 15,
+   "pct_of_all_reads": 0.01498696134363104,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 15.0
+  },
+  {
+   "genus": "g__Arvimicrobium",
+   "clade_reads": 15,
+   "pct_of_all_reads": 0.01498696134363104,
+   "nt_recovered_reads_of_genus_MAGs": 76,
+   "clade_over_nt": 0.19736842105263158
+  },
+  {
+   "genus": "g__JAYRSJ01",
+   "clade_reads": 15,
+   "pct_of_all_reads": 0.01498696134363104,
+   "nt_recovered_reads_of_genus_MAGs": 174,
+   "clade_over_nt": 0.08620689655172414
+  },
+  {
+   "genus": "g__JBDHTQ01",
+   "clade_reads": 15,
+   "pct_of_all_reads": 0.01498696134363104,
+   "nt_recovered_reads_of_genus_MAGs": 7,
+   "clade_over_nt": 2.142857142857143
+  },
+  {
+   "genus": "g__JAFEBO01",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 583,
+   "clade_over_nt": 0.024013722126929673
+  },
+  {
+   "genus": "g__Dokdonella_A",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 40,
+   "clade_over_nt": 0.35
+  },
+  {
+   "genus": "g__UBA2386",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 100,
+   "clade_over_nt": 0.14
+  },
+  {
+   "genus": "g__Leadbetterella",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 8,
+   "clade_over_nt": 1.75
+  },
+  {
+   "genus": "g__Gemmobacter",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 148,
+   "clade_over_nt": 0.0945945945945946
+  },
+  {
+   "genus": "g__Thermomonas",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 98,
+   "clade_over_nt": 0.14285714285714285
+  },
+  {
+   "genus": "g__BA12",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 2,
+   "clade_over_nt": 7.0
+  },
+  {
+   "genus": "g__Caldilinea",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_genus_MAGs": 59,
+   "clade_over_nt": 0.23728813559322035
+  },
+  {
+   "genus": "g__Amaricoccus",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_genus_MAGs": 67,
+   "clade_over_nt": 0.19402985074626866
+  },
+  {
+   "genus": "g__JAFIGV01",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_genus_MAGs": 255,
+   "clade_over_nt": 0.050980392156862744
+  },
+  {
+   "genus": "g__JAIUNP01",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_genus_MAGs": 259,
+   "clade_over_nt": 0.05019305019305019
+  },
+  {
+   "genus": "g__OLB9",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_genus_MAGs": 3,
+   "clade_over_nt": 4.333333333333333
+  },
+  {
+   "genus": "g__JAABRT01",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_genus_MAGs": 43,
+   "clade_over_nt": 0.3023255813953488
+  },
+  {
+   "genus": "g__JADZAI01",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_genus_MAGs": 103,
+   "clade_over_nt": 0.1262135922330097
+  },
+  {
+   "genus": "g__UBA6663",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_genus_MAGs": 67,
+   "clade_over_nt": 0.19402985074626866
+  },
+  {
+   "genus": "g__Pseudoxanthomonas_B",
+   "clade_reads": 12,
+   "pct_of_all_reads": 0.011989569074904833,
+   "nt_recovered_reads_of_genus_MAGs": 23,
+   "clade_over_nt": 0.5217391304347826
+  },
+  {
+   "genus": "g__Kapaibacterium",
+   "clade_reads": 12,
+   "pct_of_all_reads": 0.011989569074904833,
+   "nt_recovered_reads_of_genus_MAGs": 205,
+   "clade_over_nt": 0.05853658536585366
+  },
+  {
+   "genus": "g__UBA1930",
+   "clade_reads": 12,
+   "pct_of_all_reads": 0.011989569074904833,
+   "nt_recovered_reads_of_genus_MAGs": 47,
+   "clade_over_nt": 0.2553191489361702
+  },
+  {
+   "genus": "g__Solilutibacter",
+   "clade_reads": 12,
+   "pct_of_all_reads": 0.011989569074904833,
+   "nt_recovered_reads_of_genus_MAGs": 123,
+   "clade_over_nt": 0.0975609756097561
+  },
+  {
+   "genus": "g__UTCHB3",
+   "clade_reads": 11,
+   "pct_of_all_reads": 0.010990438318662763,
+   "nt_recovered_reads_of_genus_MAGs": 136,
+   "clade_over_nt": 0.08088235294117647
+  },
+  {
+   "genus": "g__Sulfuricystis",
+   "clade_reads": 11,
+   "pct_of_all_reads": 0.010990438318662763,
+   "nt_recovered_reads_of_genus_MAGs": 16,
+   "clade_over_nt": 0.6875
+  },
+  {
+   "genus": "g__UBA2336",
+   "clade_reads": 11,
+   "pct_of_all_reads": 0.010990438318662763,
+   "nt_recovered_reads_of_genus_MAGs": 58,
+   "clade_over_nt": 0.1896551724137931
+  },
+  {
+   "genus": "g__PHOS-HE28",
+   "clade_reads": 11,
+   "pct_of_all_reads": 0.010990438318662763,
+   "nt_recovered_reads_of_genus_MAGs": 59,
+   "clade_over_nt": 0.1864406779661017
+  },
+  {
+   "genus": "g__CAZAIE01",
+   "clade_reads": 11,
+   "pct_of_all_reads": 0.010990438318662763,
+   "nt_recovered_reads_of_genus_MAGs": 3,
+   "clade_over_nt": 3.6666666666666665
+  },
+  {
+   "genus": "g__Chlorobium",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_genus_MAGs": 8,
+   "clade_over_nt": 1.25
+  },
+  {
+   "genus": "g__Lysobacter_I",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_genus_MAGs": 1580,
+   "clade_over_nt": 0.006329113924050633
+  },
+  {
+   "genus": "g__UBA5195",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_genus_MAGs": 3,
+   "clade_over_nt": 3.3333333333333335
+  },
+  {
+   "genus": "g__Neotabrizicola",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_genus_MAGs": 10,
+   "clade_over_nt": 1.0
+  },
+  {
+   "genus": "g__unnamed[CAN_5_bin.52]",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_genus_MAGs": 6,
+   "clade_over_nt": 1.6666666666666667
+  },
+  {
+   "genus": "g__Xiheimicrobium",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_genus_MAGs": 289,
+   "clade_over_nt": 0.03460207612456748
+  },
+  {
+   "genus": "g__JBHYGK01",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_genus_MAGs": 76,
+   "clade_over_nt": 0.13157894736842105
+  },
+  {
+   "genus": "g__Arenimonas",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_genus_MAGs": 58,
+   "clade_over_nt": 0.15517241379310345
+  },
+  {
+   "genus": "g__GCA-2702655",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 9.0
+  },
+  {
+   "genus": "g__Fen-1058",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_genus_MAGs": 7,
+   "clade_over_nt": 1.2857142857142858
+  },
+  {
+   "genus": "g__UBA5072",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_genus_MAGs": 6,
+   "clade_over_nt": 1.5
+  },
+  {
+   "genus": "g__JALNZU01",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_genus_MAGs": 139,
+   "clade_over_nt": 0.06474820143884892
+  },
+  {
+   "genus": "g__UBA2329",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_genus_MAGs": 265,
+   "clade_over_nt": 0.033962264150943396
+  },
+  {
+   "genus": "g__JAAFHL01",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_genus_MAGs": 91,
+   "clade_over_nt": 0.0989010989010989
+  },
+  {
+   "genus": "g__Vicingus",
+   "clade_reads": 8,
+   "pct_of_all_reads": 0.007993046049936555,
+   "nt_recovered_reads_of_genus_MAGs": 17,
+   "clade_over_nt": 0.47058823529411764
+  },
+  {
+   "genus": "g__MWBB01",
+   "clade_reads": 8,
+   "pct_of_all_reads": 0.007993046049936555,
+   "nt_recovered_reads_of_genus_MAGs": 85,
+   "clade_over_nt": 0.09411764705882353
+  },
+  {
+   "genus": "g__JAEULV01",
+   "clade_reads": 8,
+   "pct_of_all_reads": 0.007993046049936555,
+   "nt_recovered_reads_of_genus_MAGs": 1213,
+   "clade_over_nt": 0.006595218466611707
+  },
+  {
+   "genus": "g__QYQL01",
+   "clade_reads": 8,
+   "pct_of_all_reads": 0.007993046049936555,
+   "nt_recovered_reads_of_genus_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "genus": "g__Paracoccus",
+   "clade_reads": 8,
+   "pct_of_all_reads": 0.007993046049936555,
+   "nt_recovered_reads_of_genus_MAGs": 24,
+   "clade_over_nt": 0.3333333333333333
+  },
+  {
+   "genus": "g__JAFLBI01",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 9,
+   "clade_over_nt": 0.7777777777777778
+  },
+  {
+   "genus": "g__JAYREN01",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 226,
+   "clade_over_nt": 0.030973451327433628
+  },
+  {
+   "genus": "g__Polluticoccus",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 50,
+   "clade_over_nt": 0.14
+  },
+  {
+   "genus": "g__UBA2287",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 28,
+   "clade_over_nt": 0.25
+  },
+  {
+   "genus": "g__CFX2",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 780,
+   "clade_over_nt": 0.008974358974358974
+  },
+  {
+   "genus": "g__JACKCG01",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 24,
+   "clade_over_nt": 0.2916666666666667
+  },
+  {
+   "genus": "g__unnamed[coasm_bin.265]",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 12,
+   "clade_over_nt": 0.5833333333333334
+  },
+  {
+   "genus": "g__JAFLCM01",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 62,
+   "clade_over_nt": 0.11290322580645161
+  },
+  {
+   "genus": "g__Anaerolinea",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 19,
+   "clade_over_nt": 0.3684210526315789
+  },
+  {
+   "genus": "g__M30B19",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_genus_MAGs": 42,
+   "clade_over_nt": 0.16666666666666666
+  },
+  {
+   "genus": "g__Tabrizicola",
+   "clade_reads": 6,
+   "pct_of_all_reads": 0.005994784537452416,
+   "nt_recovered_reads_of_genus_MAGs": 10,
+   "clade_over_nt": 0.6
+  },
+  {
+   "genus": "g__OLB10",
+   "clade_reads": 6,
+   "pct_of_all_reads": 0.005994784537452416,
+   "nt_recovered_reads_of_genus_MAGs": 45,
+   "clade_over_nt": 0.13333333333333333
+  },
+  {
+   "genus": "g__Fuscibacter",
+   "clade_reads": 6,
+   "pct_of_all_reads": 0.005994784537452416,
+   "nt_recovered_reads_of_genus_MAGs": 73,
+   "clade_over_nt": 0.0821917808219178
+  },
+  {
+   "genus": "g__Phnomibacter",
+   "clade_reads": 6,
+   "pct_of_all_reads": 0.005994784537452416,
+   "nt_recovered_reads_of_genus_MAGs": 21,
+   "clade_over_nt": 0.2857142857142857
+  },
+  {
+   "genus": "g__PGYR01",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 36,
+   "clade_over_nt": 0.1388888888888889
+  },
+  {
+   "genus": "g__UBA2392",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 89,
+   "clade_over_nt": 0.056179775280898875
+  },
+  {
+   "genus": "g__UBA2796",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 33,
+   "clade_over_nt": 0.15151515151515152
+  },
+  {
+   "genus": "g__unnamed[CAN_4_bin.38]",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 14,
+   "clade_over_nt": 0.35714285714285715
+  },
+  {
+   "genus": "g__Patescibacterium",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 31,
+   "clade_over_nt": 0.16129032258064516
+  },
+  {
+   "genus": "g__IGN3",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 5.0
+  },
+  {
+   "genus": "g__unnamed[CAN_5_bin.67]",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_genus_MAGs": 31,
+   "clade_over_nt": 0.16129032258064516
+  },
+  {
+   "genus": "g__JBBRGG01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 23,
+   "clade_over_nt": 0.17391304347826086
+  },
+  {
+   "genus": "g__JADKHR01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 111,
+   "clade_over_nt": 0.036036036036036036
+  },
+  {
+   "genus": "g__CAIKZJ01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 2,
+   "clade_over_nt": 2.0
+  },
+  {
+   "genus": "g__BA9",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 6,
+   "clade_over_nt": 0.6666666666666666
+  },
+  {
+   "genus": "g__Leptolinea",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 4,
+   "clade_over_nt": 1.0
+  },
+  {
+   "genus": "g__UBA5532",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 291,
+   "clade_over_nt": 0.013745704467353952
+  },
+  {
+   "genus": "g__CAIVPM01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 6,
+   "clade_over_nt": 0.6666666666666666
+  },
+  {
+   "genus": "g__DAIPLR01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 75,
+   "clade_over_nt": 0.05333333333333334
+  },
+  {
+   "genus": "g__JBGAHK01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 4.0
+  },
+  {
+   "genus": "g__CALMUP01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 22,
+   "clade_over_nt": 0.18181818181818182
+  },
+  {
+   "genus": "g__Leptonema",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 28,
+   "clade_over_nt": 0.14285714285714285
+  },
+  {
+   "genus": "g__UBA8950",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 4,
+   "clade_over_nt": 1.0
+  },
+  {
+   "genus": "g__CAIVAT01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_genus_MAGs": 2,
+   "clade_over_nt": 2.0
+  },
+  {
+   "genus": "g__Ch132",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 6,
+   "clade_over_nt": 0.5
+  },
+  {
+   "genus": "g__OLB5",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 1718,
+   "clade_over_nt": 0.0017462165308498253
+  },
+  {
+   "genus": "g__unnamed[CAN_5_bin.132]",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 6,
+   "clade_over_nt": 0.5
+  },
+  {
+   "genus": "g__Albidovulum",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 4,
+   "clade_over_nt": 0.75
+  },
+  {
+   "genus": "g__JALHNF01",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 7,
+   "clade_over_nt": 0.42857142857142855
+  },
+  {
+   "genus": "g__CALBKH01",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 14,
+   "clade_over_nt": 0.21428571428571427
+  },
+  {
+   "genus": "g__Herpetosiphon",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 4,
+   "clade_over_nt": 0.75
+  },
+  {
+   "genus": "g__JADLGF01",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "genus": "g__Bealeia",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 35,
+   "clade_over_nt": 0.08571428571428572
+  },
+  {
+   "genus": "g__JANWYT01",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 193,
+   "clade_over_nt": 0.015544041450777202
+  },
+  {
+   "genus": "g__JAKRSD01",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_genus_MAGs": 21,
+   "clade_over_nt": 0.14285714285714285
+  },
+  {
+   "genus": "g__JBGAWT01",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 14,
+   "clade_over_nt": 0.14285714285714285
+  },
+  {
+   "genus": "g__UBA9973",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "genus": "g__unnamed[coasm_bin.447]",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 9,
+   "clade_over_nt": 0.2222222222222222
+  },
+  {
+   "genus": "g__JAFDZO01",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 48,
+   "clade_over_nt": 0.041666666666666664
+  },
+  {
+   "genus": "g__JAGOPC01",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 4,
+   "clade_over_nt": 0.5
+  },
+  {
+   "genus": "g__Brojett037",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 2.0
+  },
+  {
+   "genus": "g__Pararhodobacter",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 211,
+   "clade_over_nt": 0.009478672985781991
+  },
+  {
+   "genus": "g__UBA924",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 3,
+   "clade_over_nt": 0.6666666666666666
+  },
+  {
+   "genus": "g__UBA6170",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 2.0
+  },
+  {
+   "genus": "g__CAZOZK01",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 2,
+   "clade_over_nt": 0.5
+  },
+  {
+   "genus": "g__JBDLIL01",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "genus": "g__unnamed[CAN_5_bin.169]",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 1,
+   "clade_over_nt": 1.0
+  },
+  {
+   "genus": "g__Rhabdaerophilum",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 16,
+   "clade_over_nt": 0.0625
+  },
+  {
+   "genus": "g__JARKPB01",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 3,
+   "clade_over_nt": 0.3333333333333333
+  },
+  {
+   "genus": "g__UBA1364",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "genus": "g__UBA2396",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 57,
+   "clade_over_nt": 0.017543859649122806
+  },
+  {
+   "genus": "g__unnamed[CAN_5_bin.110]",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 4,
+   "clade_over_nt": 0.25
+  },
+  {
+   "genus": "g__UBA9002",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 10,
+   "clade_over_nt": 0.1
+  },
+  {
+   "genus": "g__JAHFLJ01",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_genus_MAGs": 0,
+   "clade_over_nt": null
+  }
+ ],
+ "family_rollup": [
+  {
+   "family": "f__Competibacteraceae",
+   "clade_reads": 1085,
+   "pct_of_all_reads": 1.0840568705226452,
+   "nt_recovered_reads_of_family_MAGs": 24429,
+   "clade_over_nt": 0.04441442547791559
+  },
+  {
+   "family": "f__Rhodocyclaceae",
+   "clade_reads": 1054,
+   "pct_of_all_reads": 1.0530838170791412,
+   "nt_recovered_reads_of_family_MAGs": 23287,
+   "clade_over_nt": 0.04526130459054408
+  },
+  {
+   "family": "f__Chitinophagaceae",
+   "clade_reads": 209,
+   "pct_of_all_reads": 0.2088183280545925,
+   "nt_recovered_reads_of_family_MAGs": 1755,
+   "clade_over_nt": 0.11908831908831909
+  },
+  {
+   "family": "f__Burkholderiaceae_C",
+   "clade_reads": 205,
+   "pct_of_all_reads": 0.20482180502962422,
+   "nt_recovered_reads_of_family_MAGs": 2242,
+   "clade_over_nt": 0.09143621766280106
+  },
+  {
+   "family": "f__Xanthomonadaceae",
+   "clade_reads": 204,
+   "pct_of_all_reads": 0.20382267427338216,
+   "nt_recovered_reads_of_family_MAGs": 6196,
+   "clade_over_nt": 0.0329244673983215
+  },
+  {
+   "family": "f__Rhizobiaceae",
+   "clade_reads": 154,
+   "pct_of_all_reads": 0.1538661364612787,
+   "nt_recovered_reads_of_family_MAGs": 363,
+   "clade_over_nt": 0.42424242424242425
+  },
+  {
+   "family": "f__Weeksellaceae",
+   "clade_reads": 137,
+   "pct_of_all_reads": 0.1368809136051635,
+   "nt_recovered_reads_of_family_MAGs": 46,
+   "clade_over_nt": 2.9782608695652173
+  },
+  {
+   "family": "f__Flavobacteriaceae",
+   "clade_reads": 134,
+   "pct_of_all_reads": 0.1338835213364373,
+   "nt_recovered_reads_of_family_MAGs": 420,
+   "clade_over_nt": 0.319047619047619
+  },
+  {
+   "family": "f__Rhodobacteraceae",
+   "clade_reads": 110,
+   "pct_of_all_reads": 0.10990438318662764,
+   "nt_recovered_reads_of_family_MAGs": 1094,
+   "clade_over_nt": 0.10054844606946983
+  },
+  {
+   "family": "f__Beijerinckiaceae",
+   "clade_reads": 103,
+   "pct_of_all_reads": 0.10291046789293315,
+   "nt_recovered_reads_of_family_MAGs": 880,
+   "clade_over_nt": 0.11704545454545455
+  },
+  {
+   "family": "f__Phototrophicaceae",
+   "clade_reads": 94,
+   "pct_of_all_reads": 0.09391829108675452,
+   "nt_recovered_reads_of_family_MAGs": 1381,
+   "clade_over_nt": 0.06806661839246922
+  },
+  {
+   "family": "f__Defluviicoccaceae",
+   "clade_reads": 84,
+   "pct_of_all_reads": 0.08392698352433382,
+   "nt_recovered_reads_of_family_MAGs": 184,
+   "clade_over_nt": 0.45652173913043476
+  },
+  {
+   "family": "f__Spirosomataceae",
+   "clade_reads": 59,
+   "pct_of_all_reads": 0.05894871461828209,
+   "nt_recovered_reads_of_family_MAGs": 55,
+   "clade_over_nt": 1.0727272727272728
+  },
+  {
+   "family": "f__Rhodanobacteraceae",
+   "clade_reads": 54,
+   "pct_of_all_reads": 0.05395306083707175,
+   "nt_recovered_reads_of_family_MAGs": 1877,
+   "clade_over_nt": 0.02876931273308471
+  },
+  {
+   "family": "f__Villigracilaceae",
+   "clade_reads": 51,
+   "pct_of_all_reads": 0.05095566856834554,
+   "nt_recovered_reads_of_family_MAGs": 112,
+   "clade_over_nt": 0.45535714285714285
+  },
+  {
+   "family": "f__Bryobacteraceae",
+   "clade_reads": 50,
+   "pct_of_all_reads": 0.04995653781210347,
+   "nt_recovered_reads_of_family_MAGs": 316,
+   "clade_over_nt": 0.15822784810126583
+  },
+  {
+   "family": "f__GCA-2729495",
+   "clade_reads": 45,
+   "pct_of_all_reads": 0.04496088403089312,
+   "nt_recovered_reads_of_family_MAGs": 451,
+   "clade_over_nt": 0.09977827050997783
+  },
+  {
+   "family": "f__Saprospiraceae",
+   "clade_reads": 43,
+   "pct_of_all_reads": 0.04296262251840898,
+   "nt_recovered_reads_of_family_MAGs": 422,
+   "clade_over_nt": 0.1018957345971564
+  },
+  {
+   "family": "f__Phreatobacteraceae",
+   "clade_reads": 42,
+   "pct_of_all_reads": 0.04196349176216691,
+   "nt_recovered_reads_of_family_MAGs": 82,
+   "clade_over_nt": 0.5121951219512195
+  },
+  {
+   "family": "f__Ignavibacteriaceae",
+   "clade_reads": 40,
+   "pct_of_all_reads": 0.03996523024968278,
+   "nt_recovered_reads_of_family_MAGs": 326,
+   "clade_over_nt": 0.12269938650306748
+  },
+  {
+   "family": "f__Aurantibacillaceae",
+   "clade_reads": 38,
+   "pct_of_all_reads": 0.03796696873719864,
+   "nt_recovered_reads_of_family_MAGs": 208,
+   "clade_over_nt": 0.18269230769230768
+  },
+  {
+   "family": "f__JACTMZ01",
+   "clade_reads": 38,
+   "pct_of_all_reads": 0.03796696873719864,
+   "nt_recovered_reads_of_family_MAGs": 213,
+   "clade_over_nt": 0.1784037558685446
+  },
+  {
+   "family": "f__Caulobacteraceae",
+   "clade_reads": 35,
+   "pct_of_all_reads": 0.03496957646847243,
+   "nt_recovered_reads_of_family_MAGs": 383,
+   "clade_over_nt": 0.09138381201044386
+  },
+  {
+   "family": "f__Cyclobacteriaceae",
+   "clade_reads": 33,
+   "pct_of_all_reads": 0.03297131495598829,
+   "nt_recovered_reads_of_family_MAGs": 199,
+   "clade_over_nt": 0.1658291457286432
+  },
+  {
+   "family": "f__UBA2363",
+   "clade_reads": 29,
+   "pct_of_all_reads": 0.028974791931020014,
+   "nt_recovered_reads_of_family_MAGs": 116,
+   "clade_over_nt": 0.25
+  },
+  {
+   "family": "f__Bdellovibrionaceae",
+   "clade_reads": 29,
+   "pct_of_all_reads": 0.028974791931020014,
+   "nt_recovered_reads_of_family_MAGs": 242,
+   "clade_over_nt": 0.11983471074380166
+  },
+  {
+   "family": "f__UBA1924",
+   "clade_reads": 26,
+   "pct_of_all_reads": 0.025977399662293805,
+   "nt_recovered_reads_of_family_MAGs": 725,
+   "clade_over_nt": 0.03586206896551724
+  },
+  {
+   "family": "f__SZUA-5",
+   "clade_reads": 26,
+   "pct_of_all_reads": 0.025977399662293805,
+   "nt_recovered_reads_of_family_MAGs": 127,
+   "clade_over_nt": 0.2047244094488189
+  },
+  {
+   "family": "f__Casimicrobiaceae",
+   "clade_reads": 24,
+   "pct_of_all_reads": 0.023979138149809665,
+   "nt_recovered_reads_of_family_MAGs": 80,
+   "clade_over_nt": 0.3
+  },
+  {
+   "family": "f__Promineifilaceae",
+   "clade_reads": 24,
+   "pct_of_all_reads": 0.023979138149809665,
+   "nt_recovered_reads_of_family_MAGs": 1482,
+   "clade_over_nt": 0.016194331983805668
+  },
+  {
+   "family": "f__Verrucomicrobiaceae",
+   "clade_reads": 22,
+   "pct_of_all_reads": 0.021980876637325526,
+   "nt_recovered_reads_of_family_MAGs": 39,
+   "clade_over_nt": 0.5641025641025641
+  },
+  {
+   "family": "f__DEV007",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_family_MAGs": 93,
+   "clade_over_nt": 0.22580645161290322
+  },
+  {
+   "family": "f__Opitutaceae",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_family_MAGs": 145,
+   "clade_over_nt": 0.14482758620689656
+  },
+  {
+   "family": "f__Hyphomicrobiaceae",
+   "clade_reads": 21,
+   "pct_of_all_reads": 0.020981745881083456,
+   "nt_recovered_reads_of_family_MAGs": 185,
+   "clade_over_nt": 0.11351351351351352
+  },
+  {
+   "family": "f__UBA5066",
+   "clade_reads": 20,
+   "pct_of_all_reads": 0.01998261512484139,
+   "nt_recovered_reads_of_family_MAGs": 2320,
+   "clade_over_nt": 0.008620689655172414
+  },
+  {
+   "family": "f__Sphingomonadaceae",
+   "clade_reads": 20,
+   "pct_of_all_reads": 0.01998261512484139,
+   "nt_recovered_reads_of_family_MAGs": 17,
+   "clade_over_nt": 1.1764705882352942
+  },
+  {
+   "family": "f__Micavibrionaceae",
+   "clade_reads": 20,
+   "pct_of_all_reads": 0.01998261512484139,
+   "nt_recovered_reads_of_family_MAGs": 615,
+   "clade_over_nt": 0.032520325203252036
+  },
+  {
+   "family": "f__JAEUWI01",
+   "clade_reads": 19,
+   "pct_of_all_reads": 0.01898348436859932,
+   "nt_recovered_reads_of_family_MAGs": 38,
+   "clade_over_nt": 0.5
+  },
+  {
+   "family": "f__Ancalomicrobiaceae",
+   "clade_reads": 19,
+   "pct_of_all_reads": 0.01898348436859932,
+   "nt_recovered_reads_of_family_MAGs": 1231,
+   "clade_over_nt": 0.015434606011372868
+  },
+  {
+   "family": "f__Anaerolineaceae",
+   "clade_reads": 18,
+   "pct_of_all_reads": 0.01798435361235725,
+   "nt_recovered_reads_of_family_MAGs": 33,
+   "clade_over_nt": 0.5454545454545454
+  },
+  {
+   "family": "f__JAAEKA01",
+   "clade_reads": 17,
+   "pct_of_all_reads": 0.01698522285611518,
+   "nt_recovered_reads_of_family_MAGs": 19,
+   "clade_over_nt": 0.8947368421052632
+  },
+  {
+   "family": "f__Xanthobacteraceae",
+   "clade_reads": 16,
+   "pct_of_all_reads": 0.01598609209987311,
+   "nt_recovered_reads_of_family_MAGs": 50,
+   "clade_over_nt": 0.32
+  },
+  {
+   "family": "f__2-12-FULL-35-15",
+   "clade_reads": 16,
+   "pct_of_all_reads": 0.01598609209987311,
+   "nt_recovered_reads_of_family_MAGs": 58,
+   "clade_over_nt": 0.27586206896551724
+  },
+  {
+   "family": "f__Ga0077539",
+   "clade_reads": 15,
+   "pct_of_all_reads": 0.01498696134363104,
+   "nt_recovered_reads_of_family_MAGs": 1,
+   "clade_over_nt": 15.0
+  },
+  {
+   "family": "f__Holophagaceae",
+   "clade_reads": 15,
+   "pct_of_all_reads": 0.01498696134363104,
+   "nt_recovered_reads_of_family_MAGs": 311,
+   "clade_over_nt": 0.04823151125401929
+  },
+  {
+   "family": "f__UBA2400",
+   "clade_reads": 15,
+   "pct_of_all_reads": 0.01498696134363104,
+   "nt_recovered_reads_of_family_MAGs": 7,
+   "clade_over_nt": 2.142857142857143
+  },
+  {
+   "family": "f__UBA2386",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_family_MAGs": 100,
+   "clade_over_nt": 0.14
+  },
+  {
+   "family": "f__BA12",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_family_MAGs": 2,
+   "clade_over_nt": 7.0
+  },
+  {
+   "family": "f__Caldilineaceae",
+   "clade_reads": 14,
+   "pct_of_all_reads": 0.013987830587388972,
+   "nt_recovered_reads_of_family_MAGs": 59,
+   "clade_over_nt": 0.23728813559322035
+  },
+  {
+   "family": "f__Gemmatimonadaceae",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_family_MAGs": 43,
+   "clade_over_nt": 0.3023255813953488
+  },
+  {
+   "family": "f__Micropepsaceae",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_family_MAGs": 103,
+   "clade_over_nt": 0.1262135922330097
+  },
+  {
+   "family": "f__UBA6663",
+   "clade_reads": 13,
+   "pct_of_all_reads": 0.012988699831146902,
+   "nt_recovered_reads_of_family_MAGs": 67,
+   "clade_over_nt": 0.19402985074626866
+  },
+  {
+   "family": "f__Kapaibacteriaceae",
+   "clade_reads": 12,
+   "pct_of_all_reads": 0.011989569074904833,
+   "nt_recovered_reads_of_family_MAGs": 205,
+   "clade_over_nt": 0.05853658536585366
+  },
+  {
+   "family": "f__PHOS-HE28",
+   "clade_reads": 11,
+   "pct_of_all_reads": 0.010990438318662763,
+   "nt_recovered_reads_of_family_MAGs": 59,
+   "clade_over_nt": 0.1864406779661017
+  },
+  {
+   "family": "f__UBA5297",
+   "clade_reads": 11,
+   "pct_of_all_reads": 0.010990438318662763,
+   "nt_recovered_reads_of_family_MAGs": 3,
+   "clade_over_nt": 3.6666666666666665
+  },
+  {
+   "family": "f__Chlorobiaceae",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_family_MAGs": 8,
+   "clade_over_nt": 1.25
+  },
+  {
+   "family": "f__Myxococcaceae",
+   "clade_reads": 10,
+   "pct_of_all_reads": 0.009991307562420695,
+   "nt_recovered_reads_of_family_MAGs": 289,
+   "clade_over_nt": 0.03460207612456748
+  },
+  {
+   "family": "f__Lacipirellulaceae",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_family_MAGs": 1,
+   "clade_over_nt": 9.0
+  },
+  {
+   "family": "f__Fen-1058",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_family_MAGs": 7,
+   "clade_over_nt": 1.2857142857142858
+  },
+  {
+   "family": "f__UBA10428",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_family_MAGs": 6,
+   "clade_over_nt": 1.5
+  },
+  {
+   "family": "f__F082",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_family_MAGs": 139,
+   "clade_over_nt": 0.06474820143884892
+  },
+  {
+   "family": "f__J057",
+   "clade_reads": 9,
+   "pct_of_all_reads": 0.008992176806178625,
+   "nt_recovered_reads_of_family_MAGs": 91,
+   "clade_over_nt": 0.0989010989010989
+  },
+  {
+   "family": "f__Vicingaceae",
+   "clade_reads": 8,
+   "pct_of_all_reads": 0.007993046049936555,
+   "nt_recovered_reads_of_family_MAGs": 17,
+   "clade_over_nt": 0.47058823529411764
+  },
+  {
+   "family": "f__Terrimicrobiaceae",
+   "clade_reads": 8,
+   "pct_of_all_reads": 0.007993046049936555,
+   "nt_recovered_reads_of_family_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "family": "f__Tenuifilaceae",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_family_MAGs": 28,
+   "clade_over_nt": 0.25
+  },
+  {
+   "family": "f__Tepidaquicellaceae",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_family_MAGs": 60,
+   "clade_over_nt": 0.11666666666666667
+  },
+  {
+   "family": "f__Pirellulaceae",
+   "clade_reads": 7,
+   "pct_of_all_reads": 0.006993915293694486,
+   "nt_recovered_reads_of_family_MAGs": 42,
+   "clade_over_nt": 0.16666666666666666
+  },
+  {
+   "family": "f__OLB10",
+   "clade_reads": 6,
+   "pct_of_all_reads": 0.005994784537452416,
+   "nt_recovered_reads_of_family_MAGs": 45,
+   "clade_over_nt": 0.13333333333333333
+  },
+  {
+   "family": "f__UBA2268",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_family_MAGs": 36,
+   "clade_over_nt": 0.1388888888888889
+  },
+  {
+   "family": "f__UBA2392",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_family_MAGs": 89,
+   "clade_over_nt": 0.056179775280898875
+  },
+  {
+   "family": "f__PJMF01",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_family_MAGs": 5,
+   "clade_over_nt": 1.0
+  },
+  {
+   "family": "f__UBA2796",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_family_MAGs": 33,
+   "clade_over_nt": 0.15151515151515152
+  },
+  {
+   "family": "f__Salinispiraceae",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_family_MAGs": 14,
+   "clade_over_nt": 0.35714285714285715
+  },
+  {
+   "family": "f__Patescibacteriaceae",
+   "clade_reads": 5,
+   "pct_of_all_reads": 0.004995653781210347,
+   "nt_recovered_reads_of_family_MAGs": 31,
+   "clade_over_nt": 0.16129032258064516
+  },
+  {
+   "family": "f__FEN-1173",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_family_MAGs": 111,
+   "clade_over_nt": 0.036036036036036036
+  },
+  {
+   "family": "f__UBA2023",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_family_MAGs": 291,
+   "clade_over_nt": 0.013745704467353952
+  },
+  {
+   "family": "f__UBA12059",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_family_MAGs": 75,
+   "clade_over_nt": 0.05333333333333334
+  },
+  {
+   "family": "f__Fimbriimonadaceae",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_family_MAGs": 1,
+   "clade_over_nt": 4.0
+  },
+  {
+   "family": "f__CAIVKH01",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_family_MAGs": 22,
+   "clade_over_nt": 0.18181818181818182
+  },
+  {
+   "family": "f__Leptonemataceae",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_family_MAGs": 28,
+   "clade_over_nt": 0.14285714285714285
+  },
+  {
+   "family": "f__FEN-979",
+   "clade_reads": 4,
+   "pct_of_all_reads": 0.0039965230249682775,
+   "nt_recovered_reads_of_family_MAGs": 2,
+   "clade_over_nt": 2.0
+  },
+  {
+   "family": "f__OLB5",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_family_MAGs": 1718,
+   "clade_over_nt": 0.0017462165308498253
+  },
+  {
+   "family": "f__CALDDN01",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_family_MAGs": 6,
+   "clade_over_nt": 0.5
+  },
+  {
+   "family": "f__UBA5272",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_family_MAGs": 7,
+   "clade_over_nt": 0.42857142857142855
+  },
+  {
+   "family": "f__Herpetosiphonaceae",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_family_MAGs": 4,
+   "clade_over_nt": 0.75
+  },
+  {
+   "family": "f__UBA6265",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_family_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "family": "f__UBA9655",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_family_MAGs": 35,
+   "clade_over_nt": 0.08571428571428572
+  },
+  {
+   "family": "f__CAIKAF01",
+   "clade_reads": 3,
+   "pct_of_all_reads": 0.002997392268726208,
+   "nt_recovered_reads_of_family_MAGs": 21,
+   "clade_over_nt": 0.14285714285714285
+  },
+  {
+   "family": "f__UBA1018",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_family_MAGs": 14,
+   "clade_over_nt": 0.14285714285714285
+  },
+  {
+   "family": "f__UBA9973",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_family_MAGs": 0,
+   "clade_over_nt": null
+  },
+  {
+   "family": "f__unnamed[coasm_bin.447]",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_family_MAGs": 9,
+   "clade_over_nt": 0.2222222222222222
+  },
+  {
+   "family": "f__Absconditicoccaceae",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_family_MAGs": 6,
+   "clade_over_nt": 0.3333333333333333
+  },
+  {
+   "family": "f__J137",
+   "clade_reads": 2,
+   "pct_of_all_reads": 0.0019982615124841388,
+   "nt_recovered_reads_of_family_MAGs": 2,
+   "clade_over_nt": 1.0
+  },
+  {
+   "family": "f__MWDO01",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_family_MAGs": 1,
+   "clade_over_nt": 1.0
+  },
+  {
+   "family": "f__2-01-FULL-56-20",
+   "clade_reads": 1,
+   "pct_of_all_reads": 0.0009991307562420694,
+   "nt_recovered_reads_of_family_MAGs": 0,
+   "clade_over_nt": null
+  }
+ ],
+ "higher_nodes": [
+  {
+   "node": "superkingdom:d__Bacteria",
+   "reads": 64
+  },
+  {
+   "node": "phylum:p__Pseudomonadota",
+   "reads": 28
+  },
+  {
+   "node": "family:f__Rhodocyclaceae",
+   "reads": 28
+  },
+  {
+   "node": "family:f__Competibacteraceae",
+   "reads": 22
+  },
+  {
+   "node": "class:c__Gammaproteobacteria",
+   "reads": 18
+  },
+  {
+   "node": "order:o__Burkholderiales",
+   "reads": 13
+  },
+  {
+   "node": "family:f__Xanthomonadaceae",
+   "reads": 8
+  },
+  {
+   "node": "order:o__Rhizobiales",
+   "reads": 8
+  },
+  {
+   "node": "class:c__Bacteroidia",
+   "reads": 8
+  },
+  {
+   "node": "family:f__Ancalomicrobiaceae",
+   "reads": 7
+  },
+  {
+   "node": "class:c__Alphaproteobacteria",
+   "reads": 7
+  },
+  {
+   "node": "family:f__Rhodobacteraceae",
+   "reads": 6
+  },
+  {
+   "node": "order:o__Xanthomonadales",
+   "reads": 5
+  },
+  {
+   "node": "family:f__Chitinophagaceae",
+   "reads": 4
+  },
+  {
+   "node": "family:f__Rhizobiaceae",
+   "reads": 3
+  },
+  {
+   "node": "family:f__Cyclobacteriaceae",
+   "reads": 2
+  },
+  {
+   "node": "family:f__Beijerinckiaceae",
+   "reads": 2
+  },
+  {
+   "node": "phylum:p__Planctomycetota",
+   "reads": 1
+  },
+  {
+   "node": "family:f__Burkholderiaceae_C",
+   "reads": 1
+  },
+  {
+   "node": "family:f__Anaerolineaceae",
+   "reads": 1
+  },
+  {
+   "node": "order:o__Tepidaquicellales",
+   "reads": 1
+  },
+  {
+   "node": "phylum:p__Bacteroidota",
+   "reads": 1
+  },
+  {
+   "node": "family:f__Spirosomataceae",
+   "reads": 1
+  },
+  {
+   "node": "family:f__Ignavibacteriaceae",
+   "reads": 1
+  },
+  {
+   "node": "family:f__Phototrophicaceae",
+   "reads": 1
+  }
+ ]
+}

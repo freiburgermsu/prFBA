@@ -24,6 +24,19 @@ sys.path.insert(0, os.path.expanduser("~/Documents/prFBA"))
 from mag_read_lca import Taxonomy  # noqa: E402
 
 
+def scientific_names(db):
+    """taxid -> scientific name from DB/names.dmp. mag_read_lca.Taxonomy.from_dmp keeps the LAST name line per taxid,
+    which for NCBI's names.dmp is an authority, synonym or common name ('Hydrogenophaga Willems et al. 1989',
+    'bacteria'), not the scientific name. MAG-DB names.dmp files have one line per taxid, so they are unaffected."""
+    out = {}
+    with open(os.path.join(db, "names.dmp")) as fh:
+        for line in fh:
+            f = [x.strip() for x in line.split("|")]
+            if len(f) < 4 or f[3] in ("", "scientific name"):
+                out[int(f[0])] = f[1]
+    return out
+
+
 def nt_calls(prefix):
     out = {}
     with open(prefix + ".reads.tsv") as fh:
@@ -46,7 +59,10 @@ def kaiju_calls(path):
 
 
 def norm(name):
-    return re.sub(r"_[A-Z]+$", "", re.sub(r"^[a-z]__", "", name or "")).casefold()
+    """Rank prefix, quotes and 'Candidatus ' removed, GTDB '_A' suffix stripped, casefolded."""
+    n = re.sub(r"^[a-z]__", "", name or "").replace('"', "").strip()
+    n = re.sub(r"^Candidatus\s+", "", n)
+    return re.sub(r"_[A-Z]+$", "", n).casefold()
 
 
 def main():
@@ -61,6 +77,8 @@ def main():
     a = ap.parse_args()
     tax = Taxonomy.from_dmp(a.db)
     ktax = Taxonomy.from_dmp(a.kaiju_taxonomy) if a.kaiju_taxonomy else tax
+    if a.kaiju_taxonomy:
+        ktax.name.update(scientific_names(a.kaiju_taxonomy))
     same_tax = not a.kaiju_taxonomy
     NT, K = nt_calls(a.nt), kaiju_calls(a.kaiju)
     EXT = nt_calls(a.nt_ext) if a.nt_ext else None

@@ -1,0 +1,1242 @@
+{
+ "CAN_1_bin.107": {
+  "best_ani": 0.8664000000000001,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Ignavibacteriales",
+  "family": "Ignavibacteriaceae",
+  "genus": "JAEXTR01"
+ },
+ "CAN_1_bin.148": {
+  "best_ani": 0.9009999999999999,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Rhodanobacteraceae",
+  "genus": "Dokdonella"
+ },
+ "CAN_1_bin.180": {
+  "best_ani": 0,
+  "phylum": "Bdellovibrionota",
+  "class": "Bdellovibrionia",
+  "order": "Bdellovibrionales",
+  "family": "Bdellovibrionaceae",
+  "genus": "UBA2316"
+ },
+ "CAN_1_bin.195": {
+  "best_ani": 0.9165000000000001,
+  "phylum": "Patescibacteriota",
+  "class": "Patescibacteriia",
+  "order": "Patescibacteriales",
+  "family": "Patescibacteriaceae",
+  "genus": "Patescibacterium"
+ },
+ "CAN_1_bin.210": {
+  "best_ani": 0.9467,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Rhodanobacteraceae",
+  "genus": "Dokdonella"
+ },
+ "CAN_1_bin.2": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Tepidaquicellales",
+  "family": "Tepidaquicellaceae",
+  "genus": "JAFDZO01"
+ },
+ "CAN_1_bin.48": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Minisyncoccia",
+  "order": "UBA6257",
+  "family": "GWB1-50-10",
+  "genus": "CAYHLH01"
+ },
+ "CAN_1_bin.77": {
+  "best_ani": 0.92,
+  "phylum": "Acidobacteriota",
+  "class": "Thermoanaerobaculia",
+  "order": "UBA5066",
+  "family": "UBA5066",
+  "genus": "UBA5066"
+ },
+ "CAN_2_bin.56": {
+  "best_ani": 0.9117000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Zoogloea"
+ },
+ "CAN_2_bin.66": {
+  "best_ani": 0.9079,
+  "phylum": "Verrucomicrobiota",
+  "class": "Verrucomicrobiia",
+  "order": "Chthoniobacterales",
+  "family": "JACTMZ01",
+  "genus": "JACTMZ01"
+ },
+ "CAN_2_bin.6": {
+  "best_ani": 0.9025,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Desulfobacillus"
+ },
+ "CAN_3_bin.10": {
+  "best_ani": 0.9306,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhodobacterales",
+  "family": "Rhodobacteraceae",
+  "genus": "Pseudogemmobacter"
+ },
+ "CAN_3_bin.124": {
+  "best_ani": 0.8678,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Thermomonas"
+ },
+ "CAN_3_bin.202": {
+  "best_ani": 0.8514,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "Flavitalea"
+ },
+ "CAN_3_bin.205": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "Niabella"
+ },
+ "CAN_3_bin.208": {
+  "best_ani": 0.8571,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Proximibacter"
+ },
+ "CAN_3_bin.227": {
+  "best_ani": 0.9003,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Kapaibacteriales",
+  "family": "Kapaibacteriaceae",
+  "genus": "Kapaibacterium"
+ },
+ "CAN_3_bin.43": {
+  "best_ani": 0.8856999999999999,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Luteimonas"
+ },
+ "CAN_4_bin.107": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Caldilineales",
+  "family": "Caldilineaceae",
+  "genus": "Caldilinea"
+ },
+ "CAN_4_bin.140": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Beijerinckiaceae",
+  "genus": "GCA-013693735"
+ },
+ "CAN_4_bin.154": {
+  "best_ani": 0.8819,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Aquimonas"
+ },
+ "CAN_4_bin.197": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Tepidaquicellales",
+  "family": "Tepidaquicellaceae",
+  "genus": "CAIKZJ01"
+ },
+ "CAN_4_bin.208": {
+  "best_ani": 0.8593000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Proximibacter"
+ },
+ "CAN_4_bin.219": {
+  "best_ani": 0.9336,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "DAOTWC01"
+ },
+ "CAN_4_bin.220": {
+  "best_ani": 0.8502,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Beijerinckiaceae",
+  "genus": "JAIUNP01"
+ },
+ "CAN_4_bin.25": {
+  "best_ani": 0.8704999999999999,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Competibacterales",
+  "family": "Competibacteraceae",
+  "genus": "Competibacter_A"
+ },
+ "CAN_4_bin.35": {
+  "best_ani": 0.8602,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Caulobacterales",
+  "family": "Caulobacteraceae",
+  "genus": "Brevundimonas"
+ },
+ "CAN_4_bin.38": {
+  "best_ani": 0,
+  "phylum": "Spirochaetota",
+  "class": "Spirochaetia",
+  "order": "DSM-27196",
+  "family": "Salinispiraceae",
+  "genus": null
+ },
+ "CAN_4_bin.44": {
+  "best_ani": 0.9084,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Rhizobiaceae",
+  "genus": "DUSC01"
+ },
+ "CAN_4_bin.62": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Anaerolineaceae",
+  "genus": "JARKPB01"
+ },
+ "CAN_4_bin.70": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "DAOTWC01"
+ },
+ "CAN_4_bin.76": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Dojkabacteria",
+  "order": "J137",
+  "family": "J137",
+  "genus": "Brojett037"
+ },
+ "CAN_4_bin.92": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "Flexifilum"
+ },
+ "CAN_5_bin.100": {
+  "best_ani": 0.9135,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Ignavibacteriales",
+  "family": "Ignavibacteriaceae",
+  "genus": "JAEXTR01"
+ },
+ "CAN_5_bin.110": {
+  "best_ani": 0.8937999999999999,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Ancalomicrobiaceae",
+  "genus": null
+ },
+ "CAN_5_bin.112": {
+  "best_ani": 0.9449,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "JJ008"
+ },
+ "CAN_5_bin.145": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "J057",
+  "family": "J057",
+  "genus": "JAAFHL01"
+ },
+ "CAN_5_bin.146": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Gracilibacteria",
+  "order": "BD1-5",
+  "family": "UBA6164",
+  "genus": "Altimarinus"
+ },
+ "CAN_5_bin.149": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "JAFIGV01"
+ },
+ "CAN_5_bin.150": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Minisyncoccia",
+  "order": "UBA6257",
+  "family": "2-01-FULL-56-20",
+  "genus": "JAHFLJ01"
+ },
+ "CAN_5_bin.167": {
+  "best_ani": 0.9357,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Tepidaquicellales",
+  "family": "OLB5",
+  "genus": "OLB5"
+ },
+ "CAN_5_bin.169": {
+  "best_ani": 0,
+  "phylum": "Spirochaetota",
+  "class": "GWE2-31-10",
+  "order": "GWE2-31-10",
+  "family": "MWDO01",
+  "genus": null
+ },
+ "CAN_5_bin.1": {
+  "best_ani": 0.8669,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Beijerinckiaceae",
+  "genus": "Rhabdaerophilum"
+ },
+ "CAN_5_bin.2": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "UBA2400",
+  "family": "UBA2400",
+  "genus": "JBDHTQ01"
+ },
+ "CAN_5_bin.67": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": null
+ },
+ "CAN_5_bin.70": {
+  "best_ani": 0.8929,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Azonexus"
+ },
+ "CAN_5_bin.9": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Villigracilaceae",
+  "genus": "UBA5195"
+ },
+ "coasm_bin.103": {
+  "best_ani": 0.9464,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "DAOTWC01"
+ },
+ "coasm_bin.112": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Microgenomatia",
+  "order": "UBA10105",
+  "family": "UBA927",
+  "genus": "UBA927"
+ },
+ "coasm_bin.114": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "B-17B0",
+  "family": "Aurantibacillaceae",
+  "genus": "Aurantibacillus"
+ },
+ "coasm_bin.118": {
+  "best_ani": 0.9155,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Beijerinckiaceae",
+  "genus": "GCA-013693735"
+ },
+ "coasm_bin.125": {
+  "best_ani": 0.9465,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Flavobacteriales",
+  "family": "Flavobacteriaceae",
+  "genus": "Flavobacterium"
+ },
+ "coasm_bin.135": {
+  "best_ani": 0.8923000000000001,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "Nemorincola"
+ },
+ "coasm_bin.138": {
+  "best_ani": 0.9070999999999999,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Hyphomicrobiaceae",
+  "genus": "JABFRJ01"
+ },
+ "coasm_bin.139": {
+  "best_ani": 0.9114,
+  "phylum": "Planctomycetota",
+  "class": "UBA1135",
+  "order": "UBA1135",
+  "family": "UBA2386",
+  "genus": "UBA2386"
+ },
+ "coasm_bin.13": {
+  "best_ani": 0.8918,
+  "phylum": "Acidobacteriota",
+  "class": "Terriglobia",
+  "order": "Bryobacterales",
+  "family": "Bryobacteraceae",
+  "genus": "JACTMJ01"
+ },
+ "coasm_bin.147": {
+  "best_ani": 0.8817,
+  "phylum": "Acidobacteriota",
+  "class": "Holophagae",
+  "order": "Holophagales",
+  "family": "Holophagaceae",
+  "genus": "JAYREN01"
+ },
+ "coasm_bin.150": {
+  "best_ani": 0.8381000000000001,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Ignavibacteriales",
+  "family": "Ignavibacteriaceae",
+  "genus": "JAGUXE01"
+ },
+ "coasm_bin.156": {
+  "best_ani": 0.8512000000000001,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Saprospiraceae",
+  "genus": "M3007"
+ },
+ "coasm_bin.178": {
+  "best_ani": 0.8954000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Ancalomicrobiaceae",
+  "genus": "CALBKH01"
+ },
+ "coasm_bin.183": {
+  "best_ani": 0,
+  "phylum": "Gemmatimonadota",
+  "class": "Gemmatimonadetes",
+  "order": "Gemmatimonadales",
+  "family": "Gemmatimonadaceae",
+  "genus": "JAABRT01"
+ },
+ "coasm_bin.188": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Bacteroidales",
+  "family": "UBA10428",
+  "genus": "UBA5072"
+ },
+ "coasm_bin.196": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Beijerinckiaceae",
+  "genus": "JAIUNP01"
+ },
+ "coasm_bin.202": {
+  "best_ani": 0.8828,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhodobacterales",
+  "family": "Rhodobacteraceae",
+  "genus": "Albidovulum"
+ },
+ "coasm_bin.206": {
+  "best_ani": 0,
+  "phylum": "Bdellovibrionota",
+  "class": "UBA1018",
+  "order": "UBA1018",
+  "family": "UBA1018",
+  "genus": "JBGAWT01"
+ },
+ "coasm_bin.208": {
+  "best_ani": 0.8703,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Niveibacterium"
+ },
+ "coasm_bin.209": {
+  "best_ani": 0.9157,
+  "phylum": "Chloroflexota",
+  "class": "Chloroflexia",
+  "order": "Chloroflexales",
+  "family": "Herpetosiphonaceae",
+  "genus": "Herpetosiphon"
+ },
+ "coasm_bin.214": {
+  "best_ani": 0.9218999999999999,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Desulfobacillus"
+ },
+ "coasm_bin.219": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhodobacterales",
+  "family": "Rhodobacteraceae",
+  "genus": "Paracoccus"
+ },
+ "coasm_bin.221": {
+  "best_ani": 0.8656999999999999,
+  "phylum": "Patescibacteriota",
+  "class": "Microgenomatia",
+  "order": "UBA1400",
+  "family": "PJMF01",
+  "genus": "CAZOZK01"
+ },
+ "coasm_bin.223": {
+  "best_ani": 0.9218000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "UBA1934"
+ },
+ "coasm_bin.22": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Anaerolineaceae",
+  "genus": "Leptolinea"
+ },
+ "coasm_bin.231": {
+  "best_ani": 0,
+  "phylum": "Acidobacteriota",
+  "class": "Terriglobia",
+  "order": "Bryobacterales",
+  "family": "Bryobacteraceae",
+  "genus": "JACTMJ01"
+ },
+ "coasm_bin.233": {
+  "best_ani": 0.9136,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Steroidobacterales",
+  "family": "GCA-2729495",
+  "genus": "SHZI01"
+ },
+ "coasm_bin.237": {
+  "best_ani": 0,
+  "phylum": "Acidobacteriota",
+  "class": "Holophagae",
+  "order": "Holophagales",
+  "family": "Holophagaceae",
+  "genus": "MWBB01"
+ },
+ "coasm_bin.246": {
+  "best_ani": 0.9083,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Sulfuricystis"
+ },
+ "coasm_bin.248": {
+  "best_ani": 0.9451,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhodobacterales",
+  "family": "Rhodobacteraceae",
+  "genus": "Neotabrizicola"
+ },
+ "coasm_bin.24": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Gracilibacteria",
+  "order": "Absconditabacterales",
+  "family": "Absconditicoccaceae",
+  "genus": "JBDHUW01"
+ },
+ "coasm_bin.255": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Burkholderiaceae_C",
+  "genus": "Hydrogenophaga"
+ },
+ "coasm_bin.256": {
+  "best_ani": 0.8751000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Azonexus"
+ },
+ "coasm_bin.258": {
+  "best_ani": 0,
+  "phylum": "Myxococcota_A",
+  "class": "Polyangia",
+  "order": "Polyangiales",
+  "family": "Ga0077539",
+  "genus": "JAEUKH01"
+ },
+ "coasm_bin.25": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Minisyncoccia",
+  "order": "Phycocordibacterales",
+  "family": "UBA9973",
+  "genus": "UBA9973"
+ },
+ "coasm_bin.261": {
+  "best_ani": 0.9148000000000001,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "Flexifilum"
+ },
+ "coasm_bin.265": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": null
+ },
+ "coasm_bin.268": {
+  "best_ani": 0.9027,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "Polluticoccus"
+ },
+ "coasm_bin.271": {
+  "best_ani": 0.9264,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Casimicrobiaceae",
+  "genus": "Casimicrobium"
+ },
+ "coasm_bin.27": {
+  "best_ani": 0,
+  "phylum": "Planctomycetota",
+  "class": "Phycisphaerae",
+  "order": "Phycisphaerales",
+  "family": "UBA1924",
+  "genus": "JAFEBO01"
+ },
+ "coasm_bin.286": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "B-17B0",
+  "family": "Aurantibacillaceae",
+  "genus": "Aurantibacillus"
+ },
+ "coasm_bin.290": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Xanthobacteraceae",
+  "genus": "SCUB01"
+ },
+ "coasm_bin.298": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Bacteroidales",
+  "family": "FEN-979",
+  "genus": "CAIVAT01"
+ },
+ "coasm_bin.2": {
+  "best_ani": 0.8643000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Burkholderiaceae_C",
+  "genus": "Ottowia"
+ },
+ "coasm_bin.305": {
+  "best_ani": 0,
+  "phylum": "Hydrogenedentota",
+  "class": "Hydrogenedentia",
+  "order": "Hydrogenedentales",
+  "family": "JAEUWI01",
+  "genus": "JAEUWI01"
+ },
+ "coasm_bin.312": {
+  "best_ani": 0.9375,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Flavobacteriales_F",
+  "family": "PHOS-HE28",
+  "genus": "PHOS-HE28"
+ },
+ "coasm_bin.315": {
+  "best_ani": 0.8493999999999999,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Villigracilaceae",
+  "genus": "Villigracilis"
+ },
+ "coasm_bin.318": {
+  "best_ani": 0.8854000000000001,
+  "phylum": "Acidobacteriota",
+  "class": "Thermoanaerobaculia",
+  "order": "UBA5066",
+  "family": "UBA5066",
+  "genus": "UBA5066"
+ },
+ "coasm_bin.322": {
+  "best_ani": 0.9084,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "Nemorincola"
+ },
+ "coasm_bin.324": {
+  "best_ani": 0.9052,
+  "phylum": "Verrucomicrobiota",
+  "class": "Verrucomicrobiia",
+  "order": "Chthoniobacterales",
+  "family": "JACTMZ01",
+  "genus": "JACTMZ01"
+ },
+ "coasm_bin.335": {
+  "best_ani": 0.8552,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Burkholderiaceae_C",
+  "genus": "Inhella"
+ },
+ "coasm_bin.337": {
+  "best_ani": 0.9014,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Tepidaquicellales",
+  "family": "Tepidaquicellaceae",
+  "genus": "UBA9002"
+ },
+ "coasm_bin.340": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Rhizobiaceae",
+  "genus": "Mesorhizobium_A"
+ },
+ "coasm_bin.358": {
+  "best_ani": 0,
+  "phylum": "Planctomycetota",
+  "class": "Phycisphaerae",
+  "order": "Phycisphaerales",
+  "family": "UBA1924",
+  "genus": "JBBRGG01"
+ },
+ "coasm_bin.365": {
+  "best_ani": 0.9285,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Competibacterales",
+  "family": "Competibacteraceae",
+  "genus": "Contendibacter"
+ },
+ "coasm_bin.373": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Cytophagales",
+  "family": "Spirosomataceae",
+  "genus": "Leadbetterella"
+ },
+ "coasm_bin.383": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Microgenomatia",
+  "order": "UBA1400",
+  "family": "PJMF01",
+  "genus": "UBA1364"
+ },
+ "coasm_bin.385": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Microgenomatia",
+  "order": "UBA1400",
+  "family": "PJMF01",
+  "genus": "UBA924"
+ },
+ "coasm_bin.386": {
+  "best_ani": 0.8489,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Beijerinckiaceae",
+  "genus": "GCA-013693735"
+ },
+ "coasm_bin.389": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "JANWYT01"
+ },
+ "coasm_bin.393": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Ignavibacteriales",
+  "family": "Ignavibacteriaceae",
+  "genus": "IGN3"
+ },
+ "coasm_bin.395": {
+  "best_ani": 0.8486,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Denitratimonas"
+ },
+ "coasm_bin.400": {
+  "best_ani": 0,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "2-12-FULL-35-15",
+  "family": "2-12-FULL-35-15",
+  "genus": "2-12-FULL-35-15"
+ },
+ "coasm_bin.407": {
+  "best_ani": 0.8556,
+  "phylum": "Patescibacteriota",
+  "class": "Microgenomatia",
+  "order": "UBA1400",
+  "family": "PJMF01",
+  "genus": "CAZOZK01"
+ },
+ "coasm_bin.40": {
+  "best_ani": 0.9484999999999999,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "JAFIGV01"
+ },
+ "coasm_bin.411": {
+  "best_ani": 0.9229,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Aquimonas"
+ },
+ "coasm_bin.414": {
+  "best_ani": 0.9213,
+  "phylum": "Verrucomicrobiota",
+  "class": "Verrucomicrobiia",
+  "order": "Chthoniobacterales",
+  "family": "JACTMZ01",
+  "genus": "JACTMZ01"
+ },
+ "coasm_bin.41": {
+  "best_ani": 0.8617,
+  "phylum": "Patescibacteriota",
+  "class": "Dojkabacteria",
+  "order": "J137",
+  "family": "J137",
+  "genus": "JAMQHH01"
+ },
+ "coasm_bin.425": {
+  "best_ani": 0.8565999999999999,
+  "phylum": "Bacteroidota",
+  "class": "Rhodothermia",
+  "order": "Rhodothermales",
+  "family": "BA12",
+  "genus": "BA12"
+ },
+ "coasm_bin.426": {
+  "best_ani": 0.8623999999999999,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "DAOTWC01"
+ },
+ "coasm_bin.437": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Rhizobiaceae",
+  "genus": "Mesorhizobium_G"
+ },
+ "coasm_bin.447": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Dojkabacteria",
+  "order": "J137",
+  "family": null,
+  "genus": null
+ },
+ "coasm_bin.448": {
+  "best_ani": 0.9016,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Villigracilaceae",
+  "genus": "Villigracilis"
+ },
+ "coasm_bin.466": {
+  "best_ani": 0.9494,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Tepidaquicellales",
+  "family": "OLB5",
+  "genus": "OLB5"
+ },
+ "coasm_bin.469": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "UBA2363",
+  "genus": "Pseudofulvimonas"
+ },
+ "coasm_bin.471": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Solilutibacter"
+ },
+ "coasm_bin.473": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Anaerolineaceae",
+  "genus": "Anaerolinea"
+ },
+ "coasm_bin.479": {
+  "best_ani": 0.8693000000000001,
+  "phylum": "Patescibacteriota",
+  "class": "Minisyncoccia",
+  "order": "Phycocordibacterales",
+  "family": "DATDWN01",
+  "genus": "JBAYWK01"
+ },
+ "coasm_bin.481": {
+  "best_ani": 0.9309000000000001,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Promineifilales",
+  "family": "Promineifilaceae",
+  "genus": "Leptovillus"
+ },
+ "coasm_bin.482": {
+  "best_ani": 0.9065000000000001,
+  "phylum": "Bacteroidota",
+  "class": "Ignavibacteria",
+  "order": "Ignavibacteriales",
+  "family": "Ignavibacteriaceae",
+  "genus": "BA9"
+ },
+ "coasm_bin.495": {
+  "best_ani": 0,
+  "phylum": "Armatimonadota",
+  "class": "Fimbriimonadia",
+  "order": "Fimbriimonadales",
+  "family": "Fimbriimonadaceae",
+  "genus": "JBGAHK01"
+ },
+ "coasm_bin.496": {
+  "best_ani": 0.8737,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Rhodanobacteraceae",
+  "genus": "Dokdonella"
+ },
+ "coasm_bin.499": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Dojkabacteria",
+  "order": "J137",
+  "family": "J137",
+  "genus": "JAMQHH01"
+ },
+ "coasm_bin.502": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Pseudoxanthomonas_B"
+ },
+ "coasm_bin.512": {
+  "best_ani": 0.883,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "GCA-2794515"
+ },
+ "coasm_bin.514": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Rhizobiaceae",
+  "genus": "Mesorhizobium_G"
+ },
+ "coasm_bin.519": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Aggregatilineales",
+  "family": "Phototrophicaceae",
+  "genus": "Flexifilum"
+ },
+ "coasm_bin.529": {
+  "best_ani": 0.8731,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Rhodocyclaceae",
+  "genus": "Azonexus"
+ },
+ "coasm_bin.532": {
+  "best_ani": 0.9473999999999999,
+  "phylum": "Patescibacteriota",
+  "class": "Minisyncoccia",
+  "order": "Phycocordibacterales",
+  "family": "UBA5272",
+  "genus": "JALHNF01"
+ },
+ "coasm_bin.538": {
+  "best_ani": 0.9020999999999999,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhodospirillales",
+  "family": "Defluviicoccaceae",
+  "genus": "Defluviicoccus"
+ },
+ "coasm_bin.540": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Rhizobiaceae",
+  "genus": "Hoeflea"
+ },
+ "coasm_bin.542": {
+  "best_ani": 0,
+  "phylum": "Planctomycetota",
+  "class": "Phycisphaerae",
+  "order": "Phycisphaerales",
+  "family": "UBA1924",
+  "genus": "JAFEBO01"
+ },
+ "coasm_bin.543": {
+  "best_ani": 0.8512000000000001,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Fen-1058",
+  "family": "Fen-1058",
+  "genus": "Fen-1058"
+ },
+ "coasm_bin.547": {
+  "best_ani": 0,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "UBA9655",
+  "family": "UBA9655",
+  "genus": "Bealeia"
+ },
+ "coasm_bin.555": {
+  "best_ani": 0.8934000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhizobiales",
+  "family": "Rhizobiaceae",
+  "genus": "DUSC01"
+ },
+ "coasm_bin.556": {
+  "best_ani": 0.9109,
+  "phylum": "Myxococcota",
+  "class": "Myxococcia",
+  "order": "Myxococcales",
+  "family": "UBA5297",
+  "genus": "CAZAIE01"
+ },
+ "coasm_bin.558": {
+  "best_ani": 0.8734000000000001,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Xanthomonadales",
+  "family": "Xanthomonadaceae",
+  "genus": "Denitratimonas"
+ },
+ "coasm_bin.55": {
+  "best_ani": 0.8852,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Competibacterales",
+  "family": "Competibacteraceae",
+  "genus": "Competibacter"
+ },
+ "coasm_bin.561": {
+  "best_ani": 0,
+  "phylum": "Patescibacteriota",
+  "class": "Microgenomatia",
+  "order": "UBA1400",
+  "family": "PJMF01",
+  "genus": "JBDLIL01"
+ },
+ "coasm_bin.563": {
+  "best_ani": 0.9275,
+  "phylum": "Pseudomonadota",
+  "class": "Gammaproteobacteria",
+  "order": "Burkholderiales",
+  "family": "Burkholderiaceae_C",
+  "genus": "Hydrogenophaga"
+ },
+ "coasm_bin.572": {
+  "best_ani": 0.9163,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Villigracilaceae",
+  "genus": "UBA8950"
+ },
+ "coasm_bin.60": {
+  "best_ani": 0,
+  "phylum": "Planctomycetota",
+  "class": "Planctomycetia",
+  "order": "Pirellulales",
+  "family": "Pirellulaceae",
+  "genus": "M30B19"
+ },
+ "coasm_bin.61": {
+  "best_ani": 0.8353,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Chitinophagales",
+  "family": "Chitinophagaceae",
+  "genus": "UBA1930"
+ },
+ "coasm_bin.70": {
+  "best_ani": 0.8828,
+  "phylum": "Verrucomicrobiota",
+  "class": "Verrucomicrobiia",
+  "order": "Opitutales",
+  "family": "Opitutaceae",
+  "genus": "UBA2377"
+ },
+ "coasm_bin.74": {
+  "best_ani": 0.9144,
+  "phylum": "Bacteroidota",
+  "class": "Bacteroidia",
+  "order": "Bacteroidales",
+  "family": "F082",
+  "genus": "JALNZU01"
+ },
+ "coasm_bin.84": {
+  "best_ani": 0.9087000000000001,
+  "phylum": "Bacteroidota",
+  "class": "Chlorobiia",
+  "order": "Chlorobiales",
+  "family": "Chlorobiaceae",
+  "genus": "Chlorobium"
+ },
+ "coasm_bin.88": {
+  "best_ani": 0.9401,
+  "phylum": "Pseudomonadota",
+  "class": "Alphaproteobacteria",
+  "order": "Rhodospirillales",
+  "family": "Defluviicoccaceae",
+  "genus": "Defluviicoccus"
+ },
+ "coasm_bin.92": {
+  "best_ani": 0,
+  "phylum": "Chloroflexota",
+  "class": "Anaerolineae",
+  "order": "Anaerolineales",
+  "family": "Anaerolineaceae",
+  "genus": "Ch132"
+ }
+}

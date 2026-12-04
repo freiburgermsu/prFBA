@@ -1,0 +1,273 @@
+{
+ "nt": "out/mag_CAN_4",
+ "kaiju": "../uniref90_survey/CAN_4_sub100k.kaiju.out",
+ "same_taxonomy": false,
+ "all": {
+  "reads": 13448,
+  "matrix": {
+   "nt_U|kaiju_U": {
+    "reads": 6245,
+    "pct": 46.44
+   },
+   "nt_U|kaiju_leaf": {
+    "reads": 4663,
+    "pct": 34.67
+   },
+   "nt_U|kaiju_clade": {
+    "reads": 2458,
+    "pct": 18.28
+   },
+   "family_different": {
+    "reads": 29,
+    "pct": 0.22
+   },
+   "family_same": {
+    "reads": 25,
+    "pct": 0.19
+   },
+   "both_classified_above_family": {
+    "reads": 16,
+    "pct": 0.12
+   },
+   "nt_clade|kaiju_U": {
+    "reads": 11,
+    "pct": 0.08
+   },
+   "genus_same": {
+    "reads": 1,
+    "pct": 0.01
+   }
+  }
+ },
+ "by_status": {
+  "no_hit": {
+   "reads": 9678,
+   "matrix": {
+    "nt_U|kaiju_U": {
+     "reads": 5108,
+     "pct": 52.78
+    },
+    "nt_U|kaiju_leaf": {
+     "reads": 3066,
+     "pct": 31.68
+    },
+    "nt_U|kaiju_clade": {
+     "reads": 1504,
+     "pct": 15.54
+    }
+   }
+  },
+  "nt_hit": {
+   "reads": 82,
+   "matrix": {
+    "family_different": {
+     "reads": 29,
+     "pct": 35.37
+    },
+    "family_same": {
+     "reads": 25,
+     "pct": 30.49
+    },
+    "both_classified_above_family": {
+     "reads": 16,
+     "pct": 19.51
+    },
+    "nt_clade|kaiju_U": {
+     "reads": 11,
+     "pct": 13.41
+    },
+    "genus_same": {
+     "reads": 1,
+     "pct": 1.22
+    }
+   }
+  },
+  "subthreshold": {
+   "reads": 3688,
+   "matrix": {
+    "nt_U|kaiju_leaf": {
+     "reads": 1597,
+     "pct": 43.3
+    },
+    "nt_U|kaiju_U": {
+     "reads": 1137,
+     "pct": 30.83
+    },
+    "nt_U|kaiju_clade": {
+     "reads": 954,
+     "pct": 25.87
+    }
+   }
+  }
+ },
+ "ext_all": {
+  "reads": 13448,
+  "matrix": {
+   "nt_U|kaiju_U": {
+    "reads": 5744,
+    "pct": 42.71
+   },
+   "nt_U|kaiju_leaf": {
+    "reads": 3401,
+    "pct": 25.29
+   },
+   "nt_U|kaiju_clade": {
+    "reads": 1849,
+    "pct": 13.75
+   },
+   "genus_same": {
+    "reads": 852,
+    "pct": 6.34
+   },
+   "family_same": {
+    "reads": 353,
+    "pct": 2.62
+   },
+   "both_classified_above_family": {
+    "reads": 303,
+    "pct": 2.25
+   },
+   "nt_clade|kaiju_U": {
+    "reads": 263,
+    "pct": 1.96
+   },
+   "nt_leaf|kaiju_U": {
+    "reads": 249,
+    "pct": 1.85
+   },
+   "family_different": {
+    "reads": 218,
+    "pct": 1.62
+   },
+   "genus_different": {
+    "reads": 216,
+    "pct": 1.61
+   }
+  }
+ },
+ "ext_by_status": {
+  "no_hit": {
+   "reads": 9678,
+   "matrix": {
+    "nt_U|kaiju_U": {
+     "reads": 4676,
+     "pct": 48.32
+    },
+    "nt_U|kaiju_leaf": {
+     "reads": 2178,
+     "pct": 22.5
+    },
+    "nt_U|kaiju_clade": {
+     "reads": 1032,
+     "pct": 10.66
+    },
+    "genus_same": {
+     "reads": 649,
+     "pct": 6.71
+    },
+    "nt_clade|kaiju_U": {
+     "reads": 225,
+     "pct": 2.32
+    },
+    "both_classified_above_family": {
+     "reads": 225,
+     "pct": 2.32
+    },
+    "nt_leaf|kaiju_U": {
+     "reads": 207,
+     "pct": 2.14
+    },
+    "family_same": {
+     "reads": 199,
+     "pct": 2.06
+    },
+    "genus_different": {
+     "reads": 156,
+     "pct": 1.61
+    },
+    "family_different": {
+     "reads": 131,
+     "pct": 1.35
+    }
+   }
+  },
+  "nt_hit": {
+   "reads": 82,
+   "matrix": {
+    "family_different": {
+     "reads": 26,
+     "pct": 31.71
+    },
+    "family_same": {
+     "reads": 20,
+     "pct": 24.39
+    },
+    "genus_same": {
+     "reads": 15,
+     "pct": 18.29
+    },
+    "nt_clade|kaiju_U": {
+     "reads": 10,
+     "pct": 12.2
+    },
+    "both_classified_above_family": {
+     "reads": 6,
+     "pct": 7.32
+    },
+    "genus_different": {
+     "reads": 4,
+     "pct": 4.88
+    },
+    "nt_leaf|kaiju_U": {
+     "reads": 1,
+     "pct": 1.22
+    }
+   }
+  },
+  "subthreshold": {
+   "reads": 3688,
+   "matrix": {
+    "nt_U|kaiju_leaf": {
+     "reads": 1223,
+     "pct": 33.16
+    },
+    "nt_U|kaiju_U": {
+     "reads": 1068,
+     "pct": 28.96
+    },
+    "nt_U|kaiju_clade": {
+     "reads": 817,
+     "pct": 22.15
+    },
+    "genus_same": {
+     "reads": 188,
+     "pct": 5.1
+    },
+    "family_same": {
+     "reads": 134,
+     "pct": 3.63
+    },
+    "both_classified_above_family": {
+     "reads": 72,
+     "pct": 1.95
+    },
+    "family_different": {
+     "reads": 61,
+     "pct": 1.65
+    },
+    "genus_different": {
+     "reads": 56,
+     "pct": 1.52
+    },
+    "nt_leaf|kaiju_U": {
+     "reads": 41,
+     "pct": 1.11
+    },
+    "nt_clade|kaiju_U": {
+     "reads": 28,
+     "pct": 0.76
+    }
+   }
+  }
+ }
+}

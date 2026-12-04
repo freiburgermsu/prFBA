@@ -1,0 +1,57 @@
+[
+ {
+  "sample": "CAN_1",
+  "reads": 99647,
+  "mag_only_assigned": 0.6565,
+  "with_refs_assigned": 0.682,
+  "gain_points": 2.55,
+  "mags_with_refs_x": 1.121,
+  "other_mags_change": -834,
+  "other_mags_change_pct": -2.23,
+  "L1_shift": 0.087
+ },
+ {
+  "sample": "CAN_2",
+  "reads": 100087,
+  "mag_only_assigned": 0.6105,
+  "with_refs_assigned": 0.6367,
+  "gain_points": 2.62,
+  "mags_with_refs_x": 1.156,
+  "other_mags_change": -898,
+  "other_mags_change_pct": -2.33,
+  "L1_shift": 0.095
+ },
+ {
+  "sample": "CAN_3",
+  "reads": 100300,
+  "mag_only_assigned": 0.6239,
+  "with_refs_assigned": 0.6491,
+  "gain_points": 2.52,
+  "mags_with_refs_x": 1.146,
+  "other_mags_change": -922,
+  "other_mags_change_pct": -2.36,
+  "L1_shift": 0.093
+ },
+ {
+  "sample": "CAN_4",
+  "reads": 99897,
+  "mag_only_assigned": 0.7402,
+  "with_refs_assigned": 0.772,
+  "gain_points": 3.18,
+  "mags_with_refs_x": 1.079,
+  "other_mags_change": -300,
+  "other_mags_change_pct": -1.01,
+  "L1_shift": 0.075
+ },
+ {
+  "sample": "CAN_5",
+  "reads": 100547,
+  "mag_only_assigned": 0.754,
+  "with_refs_assigned": 0.7817,
+  "gain_points": 2.77,
+  "mags_with_refs_x": 1.07,
+  "other_mags_change": -213,
+  "other_mags_change_pct": -0.64,
+  "L1_shift": 0.053
+ }
+]

@@ -1,0 +1,1191 @@
+{
+ "tool_versions": {
+  "kaiju": "kaiju 1.10.4",
+  "minimap2": "2.30-r1287"
+ },
+ "parameters": {
+  "mode": "greedy",
+  "min_length": 11,
+  "seg": true,
+  "threads": 4,
+  "top_n": 30,
+  "mismatches": 3,
+  "min_score": 65,
+  "evalue": 0.01,
+  "subtract_preset": "map-ont",
+  "subtract_min_identity": 0.8,
+  "subtract_min_aligned_length": 200
+ },
+ "db": {
+  "object_id": "ref:47bbda833fe0032ddb7b7c2c401bbd24e8b05a5468f043035e50b98eafe92354",
+  "name": "uniref90_2026_03",
+  "kaiju_version": "kaiju 1.10.4",
+  "db_sequences": 122418394,
+  "db_residues": 45537521183
+ },
+ "samples": {
+  "CAN_2_sub100k": {
+   "sample": "CAN_2_sub100k",
+   "total_reads": 100087,
+   "total_fragments": 100087,
+   "subtracted_fragments": 78890,
+   "surveyed_fragments": 21197,
+   "classified": 13444,
+   "unclassified": 7753,
+   "by_domain": {
+    "Bacteria": 13260,
+    "Archaea": 8,
+    "Eukaryota": 145,
+    "Viruses": 6,
+    "other": 25
+   },
+   "ranks": {
+    "species": [
+     {
+      "taxid": 221280,
+      "name": "Candidatus Competibacter phosphatis",
+      "fragments": 2851,
+      "fraction_of_surveyed": 0.13450016511770532
+     },
+     {
+      "taxid": 1400860,
+      "name": "Candidatus Contendibacter odensensis",
+      "fragments": 317,
+      "fraction_of_surveyed": 0.014954946454686984
+     },
+     {
+      "taxid": 1400862,
+      "name": "Candidatus Competibacter denitrificans",
+      "fragments": 265,
+      "fraction_of_surveyed": 0.012501769118271453
+     },
+     {
+      "taxid": 517423,
+      "name": "Cloacibacterium rupense",
+      "fragments": 212,
+      "fraction_of_surveyed": 0.010001415294617164
+     },
+     {
+      "taxid": 2053492,
+      "name": "Accumulibacter sp.",
+      "fragments": 204,
+      "fraction_of_surveyed": 0.009624003396707081
+     },
+     {
+      "taxid": 551760,
+      "name": "Aromatoleum aromaticum",
+      "fragments": 171,
+      "fraction_of_surveyed": 0.008067179317827994
+     },
+     {
+      "taxid": 164330,
+      "name": "Thauera aminoaromatica",
+      "fragments": 160,
+      "fraction_of_surveyed": 0.007548237958201632
+     },
+     {
+      "taxid": 1905334,
+      "name": "Thauera sp.",
+      "fragments": 142,
+      "fraction_of_surveyed": 0.0066990611879039486
+     },
+     {
+      "taxid": 164400,
+      "name": "Thauera phenylacetica",
+      "fragments": 140,
+      "fraction_of_surveyed": 0.006604708213426428
+     },
+     {
+      "taxid": 522306,
+      "name": "Candidatus Accumulibacter regalis",
+      "fragments": 135,
+      "fraction_of_surveyed": 0.006368825777232627
+     },
+     {
+      "taxid": 2944810,
+      "name": "Thauera sp. GDN1",
+      "fragments": 125,
+      "fraction_of_surveyed": 0.005897060904845025
+     },
+     {
+      "taxid": 239,
+      "name": "Flavobacterium sp.",
+      "fragments": 92,
+      "fraction_of_surveyed": 0.004340236825965939
+     },
+     {
+      "taxid": 82788,
+      "name": "Thauera mechernichensis",
+      "fragments": 88,
+      "fraction_of_surveyed": 0.0041515308770108976
+     },
+     {
+      "taxid": 327160,
+      "name": "Candidatus Accumulibacter phosphatis",
+      "fragments": 86,
+      "fraction_of_surveyed": 0.004057177902533377
+     },
+     {
+      "taxid": 76113,
+      "name": "Thauera terpenica",
+      "fragments": 70,
+      "fraction_of_surveyed": 0.003302354106713214
+     },
+     {
+      "taxid": 3142262,
+      "name": "Thauera sp. JM12B12",
+      "fragments": 64,
+      "fraction_of_surveyed": 0.0030192951832806528
+     },
+     {
+      "taxid": 3398230,
+      "name": "Thauera sp. WH-1",
+      "fragments": 60,
+      "fraction_of_surveyed": 0.002830589234325612
+     },
+     {
+      "taxid": 237258,
+      "name": "Cloacibacterium normanense",
+      "fragments": 56,
+      "fraction_of_surveyed": 0.002641883285370571
+     },
+     {
+      "taxid": 128785,
+      "name": "Pseudoxanthomonas mexicana",
+      "fragments": 55,
+      "fraction_of_surveyed": 0.002594706798131811
+     },
+     {
+      "taxid": 1134435,
+      "name": "Thauera humireducens",
+      "fragments": 55,
+      "fraction_of_surveyed": 0.002594706798131811
+     },
+     {
+      "taxid": 86174,
+      "name": "Thauera butanivorans",
+      "fragments": 50,
+      "fraction_of_surveyed": 0.00235882436193801
+     },
+     {
+      "taxid": 2665146,
+      "name": "Thauera sinica",
+      "fragments": 45,
+      "fraction_of_surveyed": 0.002122941925744209
+     },
+     {
+      "taxid": 296842,
+      "name": "Solidesulfovibrio carbinolicus",
+      "fragments": 36,
+      "fraction_of_surveyed": 0.0016983535405953672
+     },
+     {
+      "taxid": 49181,
+      "name": "Zoogloea sp.",
+      "fragments": 31,
+      "fraction_of_surveyed": 0.0014624711044015663
+     },
+     {
+      "taxid": 2734609,
+      "name": "Denitromonas sp.",
+      "fragments": 31,
+      "fraction_of_surveyed": 0.0014624711044015663
+     },
+     {
+      "taxid": 41977,
+      "name": "Parazoarcus communis",
+      "fragments": 28,
+      "fraction_of_surveyed": 0.0013209416426852856
+     },
+     {
+      "taxid": 2019431,
+      "name": "Thauera propionica",
+      "fragments": 27,
+      "fraction_of_surveyed": 0.0012737651554465255
+     },
+     {
+      "taxid": 1913682,
+      "name": "Cloacibacterium sp.",
+      "fragments": 24,
+      "fraction_of_surveyed": 0.0011322356937302448
+     },
+     {
+      "taxid": 96773,
+      "name": "Thauera chlorobenzoica",
+      "fragments": 22,
+      "fraction_of_surveyed": 0.0010378827192527244
+     },
+     {
+      "taxid": 3460294,
+      "name": "Thauera sp. ZXT1-4",
+      "fragments": 22,
+      "fraction_of_surveyed": 0.0010378827192527244
+     }
+    ],
+    "genus": [
+     {
+      "taxid": 221279,
+      "name": "Candidatus Competibacter",
+      "fragments": 3123,
+      "fraction_of_surveyed": 0.1473321696466481
+     },
+     {
+      "taxid": 33057,
+      "name": "Thauera",
+      "fragments": 1952,
+      "fraction_of_surveyed": 0.09208850309005992
+     },
+     {
+      "taxid": 327159,
+      "name": "Candidatus Accumulibacter",
+      "fragments": 750,
+      "fraction_of_surveyed": 0.03538236542907015
+     },
+     {
+      "taxid": 501783,
+      "name": "Cloacibacterium",
+      "fragments": 467,
+      "fraction_of_surveyed": 0.022031419540501015
+     },
+     {
+      "taxid": 1400859,
+      "name": "Candidatus Contendibacter",
+      "fragments": 317,
+      "fraction_of_surveyed": 0.014954946454686984
+     },
+     {
+      "taxid": 237,
+      "name": "Flavobacterium",
+      "fragments": 291,
+      "fraction_of_surveyed": 0.013728357786479219
+     },
+     {
+      "taxid": 551759,
+      "name": "Aromatoleum",
+      "fragments": 241,
+      "fraction_of_surveyed": 0.011369533424541209
+     },
+     {
+      "taxid": 83618,
+      "name": "Pseudoxanthomonas",
+      "fragments": 158,
+      "fraction_of_surveyed": 0.007453884983724112
+     },
+     {
+      "taxid": 349,
+      "name": "Zoogloea",
+      "fragments": 67,
+      "fraction_of_surveyed": 0.0031608246449969335
+     },
+     {
+      "taxid": 85413,
+      "name": "Allobosea",
+      "fragments": 67,
+      "fraction_of_surveyed": 0.0031608246449969335
+     },
+     {
+      "taxid": 286,
+      "name": "Pseudomonas",
+      "fragments": 63,
+      "fraction_of_surveyed": 0.0029721186960418927
+     },
+     {
+      "taxid": 68287,
+      "name": "Mesorhizobium",
+      "fragments": 56,
+      "fraction_of_surveyed": 0.002641883285370571
+     },
+     {
+      "taxid": 47420,
+      "name": "Hydrogenophaga",
+      "fragments": 53,
+      "fraction_of_surveyed": 0.002500353823654291
+     },
+     {
+      "taxid": 12916,
+      "name": "Acidovorax",
+      "fragments": 50,
+      "fraction_of_surveyed": 0.00235882436193801
+     },
+     {
+      "taxid": 59732,
+      "name": "Chryseobacterium",
+      "fragments": 48,
+      "fraction_of_surveyed": 0.0022644713874604896
+     },
+     {
+      "taxid": 2910984,
+      "name": "Solidesulfovibrio",
+      "fragments": 45,
+      "fraction_of_surveyed": 0.002122941925744209
+     },
+     {
+      "taxid": 40323,
+      "name": "Stenotrophomonas",
+      "fragments": 43,
+      "fraction_of_surveyed": 0.0020285889512666887
+     },
+     {
+      "taxid": 12960,
+      "name": "Azoarcus",
+      "fragments": 43,
+      "fraction_of_surveyed": 0.0020285889512666887
+     },
+     {
+      "taxid": 68,
+      "name": "Lysobacter",
+      "fragments": 38,
+      "fraction_of_surveyed": 0.0017927065150728876
+     },
+     {
+      "taxid": 914,
+      "name": "Nitrosomonas",
+      "fragments": 38,
+      "fraction_of_surveyed": 0.0017927065150728876
+     },
+     {
+      "taxid": 73029,
+      "name": "Dechloromonas",
+      "fragments": 36,
+      "fraction_of_surveyed": 0.0016983535405953672
+     },
+     {
+      "taxid": 413,
+      "name": "Methylococcus",
+      "fragments": 36,
+      "fraction_of_surveyed": 0.0016983535405953672
+     },
+     {
+      "taxid": 93681,
+      "name": "Roseateles",
+      "fragments": 35,
+      "fraction_of_surveyed": 0.001651177053356607
+     },
+     {
+      "taxid": 139331,
+      "name": "Denitromonas",
+      "fragments": 35,
+      "fraction_of_surveyed": 0.001651177053356607
+     },
+     {
+      "taxid": 146936,
+      "name": "Azonexus",
+      "fragments": 34,
+      "fraction_of_surveyed": 0.0016040005661178468
+     },
+     {
+      "taxid": 374,
+      "name": "Bradyrhizobium",
+      "fragments": 31,
+      "fraction_of_surveyed": 0.0014624711044015663
+     },
+     {
+      "taxid": 32008,
+      "name": "Burkholderia",
+      "fragments": 30,
+      "fraction_of_surveyed": 0.001415294617162806
+     },
+     {
+      "taxid": 104781,
+      "name": "Adineta",
+      "fragments": 29,
+      "fraction_of_surveyed": 0.001368118129924046
+     },
+     {
+      "taxid": 231623,
+      "name": "Rotaria",
+      "fragments": 28,
+      "fraction_of_surveyed": 0.0013209416426852856
+     },
+     {
+      "taxid": 165697,
+      "name": "Sphingopyxis",
+      "fragments": 28,
+      "fraction_of_surveyed": 0.0013209416426852856
+     }
+    ],
+    "family": [
+     {
+      "taxid": 1400857,
+      "name": "Candidatus Competibacteraceae",
+      "fragments": 3493,
+      "fraction_of_surveyed": 0.16478746992498938
+     },
+     {
+      "taxid": 2008794,
+      "name": "Zoogloeaceae",
+      "fragments": 2238,
+      "fraction_of_surveyed": 0.10558097844034534
+     },
+     {
+      "taxid": 2762318,
+      "name": "Weeksellaceae",
+      "fragments": 575,
+      "fraction_of_surveyed": 0.027126480162287116
+     },
+     {
+      "taxid": 32033,
+      "name": "Lysobacteraceae",
+      "fragments": 396,
+      "fraction_of_surveyed": 0.01868188894654904
+     },
+     {
+      "taxid": 80864,
+      "name": "Comamonadaceae",
+      "fragments": 344,
+      "fraction_of_surveyed": 0.01622871161013351
+     },
+     {
+      "taxid": 49546,
+      "name": "Flavobacteriaceae",
+      "fragments": 333,
+      "fraction_of_surveyed": 0.015709770250507148
+     },
+     {
+      "taxid": 75787,
+      "name": "Rhodocyclaceae",
+      "fragments": 296,
+      "fraction_of_surveyed": 0.01396424022267302
+     },
+     {
+      "taxid": 563835,
+      "name": "Chitinophagaceae",
+      "fragments": 183,
+      "fraction_of_surveyed": 0.008633297164693117
+     },
+     {
+      "taxid": 1046,
+      "name": "Chromatiaceae",
+      "fragments": 181,
+      "fraction_of_surveyed": 0.008538944190215596
+     },
+     {
+      "taxid": 403,
+      "name": "Methylococcaceae",
+      "fragments": 175,
+      "fraction_of_surveyed": 0.008255885266783036
+     },
+     {
+      "taxid": 2975441,
+      "name": "Sphaerotilaceae",
+      "fragments": 160,
+      "fraction_of_surveyed": 0.007548237958201632
+     },
+     {
+      "taxid": 135621,
+      "name": "Pseudomonadaceae",
+      "fragments": 127,
+      "fraction_of_surveyed": 0.0059914138793225455
+     },
+     {
+      "taxid": 119060,
+      "name": "Burkholderiaceae",
+      "fragments": 121,
+      "fraction_of_surveyed": 0.005708354955889984
+     },
+     {
+      "taxid": 31989,
+      "name": "Paracoccaceae",
+      "fragments": 114,
+      "fraction_of_surveyed": 0.005378119545218663
+     },
+     {
+      "taxid": 69277,
+      "name": "Phyllobacteriaceae",
+      "fragments": 94,
+      "fraction_of_surveyed": 0.004434589800443459
+     },
+     {
+      "taxid": 75682,
+      "name": "Oxalobacteraceae",
+      "fragments": 84,
+      "fraction_of_surveyed": 0.003962824928055857
+     },
+     {
+      "taxid": 82115,
+      "name": "Rhizobiaceae",
+      "fragments": 84,
+      "fraction_of_surveyed": 0.003962824928055857
+     },
+     {
+      "taxid": 2008795,
+      "name": "Azonexaceae",
+      "fragments": 78,
+      "fraction_of_surveyed": 0.0036797660046232958
+     },
+     {
+      "taxid": 194924,
+      "name": "Desulfovibrionaceae",
+      "fragments": 70,
+      "fraction_of_surveyed": 0.003302354106713214
+     },
+     {
+      "taxid": 2831100,
+      "name": "Alloboseaceae",
+      "fragments": 67,
+      "fraction_of_surveyed": 0.0031608246449969335
+     },
+     {
+      "taxid": 84566,
+      "name": "Sphingobacteriaceae",
+      "fragments": 60,
+      "fraction_of_surveyed": 0.002830589234325612
+     },
+     {
+      "taxid": 1775411,
+      "name": "Rhodanobacteraceae",
+      "fragments": 56,
+      "fraction_of_surveyed": 0.002641883285370571
+     },
+     {
+      "taxid": 206379,
+      "name": "Nitrosomonadaceae",
+      "fragments": 48,
+      "fraction_of_surveyed": 0.0022644713874604896
+     },
+     {
+      "taxid": 41294,
+      "name": "Nitrobacteraceae",
+      "fragments": 43,
+      "fraction_of_surveyed": 0.0020285889512666887
+     },
+     {
+      "taxid": 213483,
+      "name": "Pseudobdellovibrionaceae",
+      "fragments": 40,
+      "fraction_of_surveyed": 0.001887059489550408
+     },
+     {
+      "taxid": 2854170,
+      "name": "Roseobacteraceae",
+      "fragments": 37,
+      "fraction_of_surveyed": 0.0017455300278341275
+     },
+     {
+      "taxid": 84642,
+      "name": "Aeromonadaceae",
+      "fragments": 33,
+      "fraction_of_surveyed": 0.0015568240788790867
+     },
+     {
+      "taxid": 506,
+      "name": "Alcaligenaceae",
+      "fragments": 31,
+      "fraction_of_surveyed": 0.0014624711044015663
+     },
+     {
+      "taxid": 76892,
+      "name": "Caulobacteraceae",
+      "fragments": 30,
+      "fraction_of_surveyed": 0.001415294617162806
+     },
+     {
+      "taxid": 2829815,
+      "name": "Azospirillaceae",
+      "fragments": 30,
+      "fraction_of_surveyed": 0.001415294617162806
+     }
+    ],
+    "order": [
+     {
+      "taxid": 206389,
+      "name": "Rhodocyclales",
+      "fragments": 2683,
+      "fraction_of_surveyed": 0.12657451526159363
+     },
+     {
+      "taxid": 200644,
+      "name": "Flavobacteriales",
+      "fragments": 939,
+      "fraction_of_surveyed": 0.04429872151719583
+     },
+     {
+      "taxid": 80840,
+      "name": "Burkholderiales",
+      "fragments": 794,
+      "fraction_of_surveyed": 0.0374581308675756
+     },
+     {
+      "taxid": 356,
+      "name": "Hyphomicrobiales",
+      "fragments": 521,
+      "fraction_of_surveyed": 0.024578949851394066
+     },
+     {
+      "taxid": 135614,
+      "name": "Lysobacterales",
+      "fragments": 456,
+      "fraction_of_surveyed": 0.021512478180874654
+     },
+     {
+      "taxid": 135613,
+      "name": "Chromatiales",
+      "fragments": 225,
+      "fraction_of_surveyed": 0.010614709628721046
+     },
+     {
+      "taxid": 1853229,
+      "name": "Chitinophagales",
+      "fragments": 183,
+      "fraction_of_surveyed": 0.008633297164693117
+     },
+     {
+      "taxid": 135618,
+      "name": "Methylococcales",
+      "fragments": 177,
+      "fraction_of_surveyed": 0.008350238241260556
+     },
+     {
+      "taxid": 204455,
+      "name": "Rhodobacterales",
+      "fragments": 169,
+      "fraction_of_surveyed": 0.007972826343350474
+     },
+     {
+      "taxid": 72274,
+      "name": "Pseudomonadales",
+      "fragments": 143,
+      "fraction_of_surveyed": 0.006746237675142709
+     },
+     {
+      "taxid": 32003,
+      "name": "Nitrosomonadales",
+      "fragments": 141,
+      "fraction_of_surveyed": 0.0066518847006651885
+     },
+     {
+      "taxid": 768507,
+      "name": "Cytophagales",
+      "fragments": 125,
+      "fraction_of_surveyed": 0.005897060904845025
+     },
+     {
+      "taxid": 204441,
+      "name": "Rhodospirillales",
+      "fragments": 97,
+      "fraction_of_surveyed": 0.004576119262159739
+     },
+     {
+      "taxid": 204457,
+      "name": "Sphingomonadales",
+      "fragments": 81,
+      "fraction_of_surveyed": 0.0038212954663395765
+     },
+     {
+      "taxid": 213115,
+      "name": "Desulfovibrionales",
+      "fragments": 71,
+      "fraction_of_surveyed": 0.0033495305939519743
+     },
+     {
+      "taxid": 200666,
+      "name": "Sphingobacteriales",
+      "fragments": 70,
+      "fraction_of_surveyed": 0.003302354106713214
+     },
+     {
+      "taxid": 135619,
+      "name": "Oceanospirillales",
+      "fragments": 67,
+      "fraction_of_surveyed": 0.0031608246449969335
+     },
+     {
+      "taxid": 91347,
+      "name": "Enterobacterales",
+      "fragments": 60,
+      "fraction_of_surveyed": 0.002830589234325612
+     },
+     {
+      "taxid": 206351,
+      "name": "Neisseriales",
+      "fragments": 50,
+      "fraction_of_surveyed": 0.00235882436193801
+     },
+     {
+      "taxid": 2691354,
+      "name": "Pirellulales",
+      "fragments": 42,
+      "fraction_of_surveyed": 0.0019814124640279286
+     },
+     {
+      "taxid": 213118,
+      "name": "Desulfobacterales",
+      "fragments": 42,
+      "fraction_of_surveyed": 0.0019814124640279286
+     },
+     {
+      "taxid": 213481,
+      "name": "Bdellovibrionales",
+      "fragments": 40,
+      "fraction_of_surveyed": 0.001887059489550408
+     },
+     {
+      "taxid": 3024411,
+      "name": "Desulfobulbales",
+      "fragments": 37,
+      "fraction_of_surveyed": 0.0017455300278341275
+     },
+     {
+      "taxid": 1385,
+      "name": "Caryophanales",
+      "fragments": 36,
+      "fraction_of_surveyed": 0.0016983535405953672
+     },
+     {
+      "taxid": 3120395,
+      "name": "Acetobacterales",
+      "fragments": 35,
+      "fraction_of_surveyed": 0.001651177053356607
+     },
+     {
+      "taxid": 135624,
+      "name": "Aeromonadales",
+      "fragments": 33,
+      "fraction_of_surveyed": 0.0015568240788790867
+     },
+     {
+      "taxid": 1161,
+      "name": "Nostocales",
+      "fragments": 33,
+      "fraction_of_surveyed": 0.0015568240788790867
+     },
+     {
+      "taxid": 85006,
+      "name": "Micrococcales",
+      "fragments": 31,
+      "fraction_of_surveyed": 0.0014624711044015663
+     },
+     {
+      "taxid": 204458,
+      "name": "Caulobacterales",
+      "fragments": 30,
+      "fraction_of_surveyed": 0.001415294617162806
+     },
+     {
+      "taxid": 104779,
+      "name": "Adinetida",
+      "fragments": 29,
+      "fraction_of_surveyed": 0.001368118129924046
+     }
+    ],
+    "class": [
+     {
+      "taxid": 1236,
+      "name": "Gammaproteobacteria",
+      "fragments": 4869,
+      "fraction_of_surveyed": 0.22970231636552343
+     },
+     {
+      "taxid": 28216,
+      "name": "Betaproteobacteria",
+      "fragments": 4532,
+      "fraction_of_surveyed": 0.21380384016606124
+     },
+     {
+      "taxid": 28211,
+      "name": "Alphaproteobacteria",
+      "fragments": 1004,
+      "fraction_of_surveyed": 0.047365193187715246
+     },
+     {
+      "taxid": 117743,
+      "name": "Flavobacteriia",
+      "fragments": 939,
+      "fraction_of_surveyed": 0.04429872151719583
+     },
+     {
+      "taxid": 1853228,
+      "name": "Chitinophagia",
+      "fragments": 183,
+      "fraction_of_surveyed": 0.008633297164693117
+     },
+     {
+      "taxid": 768503,
+      "name": "Cytophagia",
+      "fragments": 125,
+      "fraction_of_surveyed": 0.005897060904845025
+     },
+     {
+      "taxid": 3028117,
+      "name": "Cyanophyceae",
+      "fragments": 115,
+      "fraction_of_surveyed": 0.0054252960324574235
+     },
+     {
+      "taxid": 1760,
+      "name": "Actinomycetes",
+      "fragments": 94,
+      "fraction_of_surveyed": 0.004434589800443459
+     },
+     {
+      "taxid": 203683,
+      "name": "Planctomycetia",
+      "fragments": 92,
+      "fraction_of_surveyed": 0.004340236825965939
+     },
+     {
+      "taxid": 3031449,
+      "name": "Desulfovibrionia",
+      "fragments": 71,
+      "fraction_of_surveyed": 0.0033495305939519743
+     },
+     {
+      "taxid": 117747,
+      "name": "Sphingobacteriia",
+      "fragments": 70,
+      "fraction_of_surveyed": 0.003302354106713214
+     },
+     {
+      "taxid": 2816136,
+      "name": "Eurotatoria",
+      "fragments": 63,
+      "fraction_of_surveyed": 0.0029721186960418927
+     },
+     {
+      "taxid": 3031651,
+      "name": "Desulfuromonadia",
+      "fragments": 44,
+      "fraction_of_surveyed": 0.0020757654385054488
+     },
+     {
+      "taxid": 3024418,
+      "name": "Desulfobacteria",
+      "fragments": 42,
+      "fraction_of_surveyed": 0.0019814124640279286
+     },
+     {
+      "taxid": 91061,
+      "name": "Bacilli",
+      "fragments": 41,
+      "fraction_of_surveyed": 0.0019342359767891683
+     },
+     {
+      "taxid": 3031418,
+      "name": "Bdellovibrionia",
+      "fragments": 40,
+      "fraction_of_surveyed": 0.001887059489550408
+     },
+     {
+      "taxid": 3031451,
+      "name": "Desulfobulbia",
+      "fragments": 37,
+      "fraction_of_surveyed": 0.0017455300278341275
+     },
+     {
+      "taxid": 186801,
+      "name": "Clostridia",
+      "fragments": 33,
+      "fraction_of_surveyed": 0.0015568240788790867
+     },
+     {
+      "taxid": 203494,
+      "name": "Verrucomicrobiia",
+      "fragments": 32,
+      "fraction_of_surveyed": 0.0015096475916403264
+     },
+     {
+      "taxid": 200643,
+      "name": "Bacteroidia",
+      "fragments": 28,
+      "fraction_of_surveyed": 0.0013209416426852856
+     },
+     {
+      "taxid": 292625,
+      "name": "Anaerolineae",
+      "fragments": 27,
+      "fraction_of_surveyed": 0.0012737651554465255
+     },
+     {
+      "taxid": 414999,
+      "name": "Opitutia",
+      "fragments": 27,
+      "fraction_of_surveyed": 0.0012737651554465255
+     },
+     {
+      "taxid": 2364196,
+      "name": "Candidatus Thermofontia",
+      "fragments": 20,
+      "fraction_of_surveyed": 0.000943529744775204
+     },
+     {
+      "taxid": 3118682,
+      "name": "Leptospiria",
+      "fragments": 17,
+      "fraction_of_surveyed": 0.0008020002830589234
+     },
+     {
+      "taxid": 203693,
+      "name": "Nitrospiria",
+      "fragments": 16,
+      "fraction_of_surveyed": 0.0007548237958201632
+     },
+     {
+      "taxid": 1813735,
+      "name": "Vicinamibacteria",
+      "fragments": 15,
+      "fraction_of_surveyed": 0.000707647308581403
+     },
+     {
+      "taxid": 204432,
+      "name": "Terriglobia",
+      "fragments": 15,
+      "fraction_of_surveyed": 0.000707647308581403
+     },
+     {
+      "taxid": 1807140,
+      "name": "Acidithiobacillia",
+      "fragments": 15,
+      "fraction_of_surveyed": 0.000707647308581403
+     },
+     {
+      "taxid": 2517206,
+      "name": "Candidatus Brocadiia",
+      "fragments": 13,
+      "fraction_of_surveyed": 0.0006132943341038826
+     },
+     {
+      "taxid": 32015,
+      "name": "Myxococcia",
+      "fragments": 12,
+      "fraction_of_surveyed": 0.0005661178468651224
+     }
+    ],
+    "phylum": [
+     {
+      "taxid": 1224,
+      "name": "Pseudomonadota",
+      "fragments": 10743,
+      "fraction_of_surveyed": 0.5068170024060008
+     },
+     {
+      "taxid": 976,
+      "name": "Bacteroidota",
+      "fragments": 1377,
+      "fraction_of_surveyed": 0.0649620229277728
+     },
+     {
+      "taxid": 200940,
+      "name": "Thermodesulfobacteriota",
+      "fragments": 208,
+      "fraction_of_surveyed": 0.009812709345662122
+     },
+     {
+      "taxid": 1117,
+      "name": "Cyanobacteriota",
+      "fragments": 115,
+      "fraction_of_surveyed": 0.0054252960324574235
+     },
+     {
+      "taxid": 203682,
+      "name": "Planctomycetota",
+      "fragments": 110,
+      "fraction_of_surveyed": 0.005189413596263622
+     },
+     {
+      "taxid": 201174,
+      "name": "Actinomycetota",
+      "fragments": 102,
+      "fraction_of_surveyed": 0.004812001698353541
+     },
+     {
+      "taxid": 1239,
+      "name": "Bacillota",
+      "fragments": 86,
+      "fraction_of_surveyed": 0.004057177902533377
+     },
+     {
+      "taxid": 200795,
+      "name": "Chloroflexota",
+      "fragments": 82,
+      "fraction_of_surveyed": 0.0038684719535783366
+     },
+     {
+      "taxid": 74201,
+      "name": "Verrucomicrobiota",
+      "fragments": 67,
+      "fraction_of_surveyed": 0.0031608246449969335
+     },
+     {
+      "taxid": 10190,
+      "name": "Rotifera",
+      "fragments": 63,
+      "fraction_of_surveyed": 0.0029721186960418927
+     },
+     {
+      "taxid": 2818505,
+      "name": "Myxococcota",
+      "fragments": 46,
+      "fraction_of_surveyed": 0.0021701184129829694
+     },
+     {
+      "taxid": 3018035,
+      "name": "Bdellovibrionota",
+      "fragments": 45,
+      "fraction_of_surveyed": 0.002122941925744209
+     },
+     {
+      "taxid": 57723,
+      "name": "Acidobacteriota",
+      "fragments": 37,
+      "fraction_of_surveyed": 0.0017455300278341275
+     },
+     {
+      "taxid": 40117,
+      "name": "Nitrospirota",
+      "fragments": 26,
+      "fraction_of_surveyed": 0.0012265886682077652
+     },
+     {
+      "taxid": 203691,
+      "name": "Spirochaetota",
+      "fragments": 23,
+      "fraction_of_surveyed": 0.0010850592064914847
+     },
+     {
+      "taxid": 6656,
+      "name": "Arthropoda",
+      "fragments": 16,
+      "fraction_of_surveyed": 0.0007548237958201632
+     },
+     {
+      "taxid": 142182,
+      "name": "Gemmatimonadota",
+      "fragments": 13,
+      "fraction_of_surveyed": 0.0006132943341038826
+     },
+     {
+      "taxid": 3071909,
+      "name": "Candidatus Moduliflexota",
+      "fragments": 13,
+      "fraction_of_surveyed": 0.0006132943341038826
+     },
+     {
+      "taxid": 1802339,
+      "name": "Candidatus Tectimicrobiota",
+      "fragments": 11,
+      "fraction_of_surveyed": 0.0005189413596263622
+     },
+     {
+      "taxid": 1297,
+      "name": "Deinococcota",
+      "fragments": 10,
+      "fraction_of_surveyed": 0.000471764872387602
+     },
+     {
+      "taxid": 5878,
+      "name": "Ciliophora",
+      "fragments": 10,
+      "fraction_of_surveyed": 0.000471764872387602
+     },
+     {
+      "taxid": 1134404,
+      "name": "Ignavibacteriota",
+      "fragments": 9,
+      "fraction_of_surveyed": 0.0004245883851488418
+     },
+     {
+      "taxid": 6231,
+      "name": "Nematoda",
+      "fragments": 8,
+      "fraction_of_surveyed": 0.0003774118979100816
+     },
+     {
+      "taxid": 28890,
+      "name": "Methanobacteriota",
+      "fragments": 8,
+      "fraction_of_surveyed": 0.0003774118979100816
+     },
+     {
+      "taxid": 134625,
+      "name": "Kiritimatiellota",
+      "fragments": 7,
+      "fraction_of_surveyed": 0.0003302354106713214
+     },
+     {
+      "taxid": 4890,
+      "name": "Ascomycota",
+      "fragments": 6,
+      "fraction_of_surveyed": 0.0002830589234325612
+     },
+     {
+      "taxid": 35493,
+      "name": "Streptophyta",
+      "fragments": 6,
+      "fraction_of_surveyed": 0.0002830589234325612
+     },
+     {
+      "taxid": 2731618,
+      "name": "Uroviricota",
+      "fragments": 5,
+      "fraction_of_surveyed": 0.000235882436193801
+     },
+     {
+      "taxid": 1090,
+      "name": "Chlorobiota",
+      "fragments": 5,
+      "fraction_of_surveyed": 0.000235882436193801
+     },
+     {
+      "taxid": 3041,
+      "name": "Chlorophyta",
+      "fragments": 5,
+      "fraction_of_surveyed": 0.000235882436193801
+     }
+    ],
+    "superkingdom": [
+     {
+      "taxid": 2,
+      "name": "Bacteria",
+      "fragments": 13260,
+      "fraction_of_surveyed": 0.6255602207859603
+     },
+     {
+      "taxid": 2759,
+      "name": "Eukaryota",
+      "fragments": 145,
+      "fraction_of_surveyed": 0.00684059064962023
+     },
+     {
+      "taxid": 2157,
+      "name": "Archaea",
+      "fragments": 8,
+      "fraction_of_surveyed": 0.0003774118979100816
+     },
+     {
+      "taxid": 2731341,
+      "name": "Duplodnaviria",
+      "fragments": 5,
+      "fraction_of_surveyed": 0.000235882436193801
+     },
+     {
+      "taxid": 2732004,
+      "name": "Varidnaviria",
+      "fragments": 1,
+      "fraction_of_surveyed": 4.71764872387602e-05
+     }
+    ]
+   },
+   "ranks_other": {
+    "species": 4257,
+    "genus": 3868,
+    "family": 2117,
+    "order": 1033,
+    "class": 308,
+    "phylum": 49,
+    "superkingdom": 0
+   },
+   "classified_above": {
+    "species": 3523,
+    "genus": 1344,
+    "family": 1706,
+    "order": 4971,
+    "class": 505,
+    "phylum": 133,
+    "superkingdom": 25
+   }
+  }
+ },
+ "_acceptance": {
+  "wall_seconds": 468.9
+ }
+}

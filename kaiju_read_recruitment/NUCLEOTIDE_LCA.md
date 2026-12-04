@@ -327,6 +327,77 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
 - **Install:** the venv runs the gpuSW branch as an editable install (`uv pip install -e ~/Documents/gpuSW-warp`,
   gpusw 0.2.0 + `warp`). No other prFBA code imports `gpusw`.
 
+## 10. What the leftover is: full UniRef90 Kaiju survey (CAN_1–CAN_5, 2026-12-04, 9:45–10:28 AM CST)
+
+**Run.**
+- Database: UniRef90 2026_03 from BERDL. The export finished 2026-12-03 at 1:29 AM CST: 121,494,192 representatives, of
+  which 515 low-complexity records were removed by KBDL's ProteinSet validator. Built with `KBDLBuildProteinSurveyDB` on
+  poplar: 122.4 M Kaiju sequences after splitting, 45.5 G residues, a 67 GB `kaiju.fmi`, 3 h 13 min, 121 GB peak RSS.
+- Survey: `KBDLReadProteinSurvey` on the five seeded 100k-read nanopore subsamples, with the same parameters as the
+  2026-12-01 smoke test (Kaiju greedy, defaults).
+  - First it subtracts every read that aligns to one of the 291 MAGs (minimap2 map-ont, ≥ 80% identity over
+    ≥ 200 bp). That reproduces the pilot's strict leftover: CAN_2 subtracted 78,890 reads, against 78,888.
+  - Then Kaiju classifies only the rest.
+  - Each sample took 7–17 min at 4 threads and 73 GB RSS.
+- Outputs: `work/uniref90_survey/`. Analysis: `scripts/uniref90_leftover_profile.py` → `leftover_profile.json`.
+
+**Result 1: UniRef90 classifies 54–64% of the leftover; 6–8% of all reads stay unknown.**
+
+| sample | leftover reads (% of all) | UniRef90 classifies | at species / genus / family / above | MAG-protein Kaiju classifies the same reads | only UniRef90 / only MAG-protein | still unclassified (% of all reads) |
+|---|---|---|---|---|---|---|
+| CAN_1 | 17,462 (17.5%) | 59.9% | 8,055 / 1,440 / 272 / 691 | 47.3% | 3,349 / 1,142 | 7.0% |
+| CAN_2 | 21,197 (21.2%) | 63.4% | 9,921 / 2,181 / 450 / 892 | 49.8% | 4,253 / 1,359 | 7.7% |
+| CAN_3 | 19,793 (19.7%) | 63.8% | 9,465 / 1,841 / 444 / 875 | 48.9% | 4,087 / 1,149 | 7.1% |
+| CAN_4 | 13,448 (13.5%) | 53.5% | 5,120 / 1,271 / 179 / 622 | 45.3% | 2,175 / 1,079 | 6.3% |
+| CAN_5 | 13,885 (13.8%) | 55.9% | 5,210 / 1,657 / 124 / 773 | 44.1% | 2,785 / 1,151 | 6.1% |
+
+- The 3% UniRef90 slice of the smoke test classified 16% of CAN_2's leftover; the full database classifies 63%.
+- Its spurious eukaryotic hits (598 in CAN_2, e.g. *Symbiodinium*) shrink to 145. That was the sparse-database artifact.
+
+**Result 2: the leftover is bacterial.**
+- Pooled over the five samples (85,785 leftover reads, 51,483 classified):
+  - Bacteria 50,863;
+  - Eukaryota 443 (0.5% of the leftover);
+  - Archaea 52;
+  - viruses 19;
+  - 106 above the domain.
+- So the unassigned mass is not a hidden eukaryote, phage or plasmid fraction. It is bacteria that the catalogue does
+  not cover at ≥ 80% DNA identity.
+
+**Result 3: about 60% of genus-level calls fall in genera the catalogue already has.**
+- Of reads Kaiju places at genus or below, 55–61% per sample fall in one of the catalogue's 178 GTDB genera. At family
+  level the figure is 36–49%.
+- Pooled, the leading genera are catalogue genera: *Competibacter* 10,234 reads, *Accumulibacter* 7,129, *Thauera*
+  4,934, *Contendibacter* 1,069, *Flavobacterium*, *Pseudoxanthomonas*, *Hydrogenophaga*.
+  - These are strain or species relatives of binned MAGs: the §3 "relative, not the MAG" class.
+  - Report them as **clade mass** under the MAG's genus, never as MAG abundance.
+- The rest are genera with no MAG: *Cloacibacterium* 1,068 reads, *Aromatoleum* 676, *Pseudomonas* 376,
+  *Methylomonas* 260, *Phototrophicus*, *Acidovorax*, *Nitrosomonas*, *Roseateles*, *Stenotrophomonas*,
+  *Dechloromonas*, *Burkholderia*.
+  - These are candidates for unbinned organisms, and for prFBA lineage-level members (README §6 step 4).
+- **Caveat:** the comparison is by name, NCBI against GTDB, after stripping prefixes, quotes, "Candidatus" and the GTDB
+  "_A" suffix. GTDB renames some NCBI genera and has placeholder genera with no NCBI name (for example, part of
+  *Dechloromonas* is likely placed in *Azonexus* in GTDB). So "not in the catalogue" is an upper bound.
+- **Per-read Kaiju species calls are not species abundances.** §3 showed that protein-level leaf calls go to the
+  nearest relative. Use the genus and family roll-up.
+
+**Result 4: nucleotide and protein do not compete on these reads.**
+- `scripts/nt_vs_kaiju.py --kaiju-taxonomy` compares the nucleotide classifier (291 MAGs, default knobs) with UniRef90
+  Kaiju on the same leftover reads. The nucleotide classifier places only 0.2–1.0% of them: 51–208 reads per sample,
+  all clade calls from sub-threshold alignments.
+  - Where both reach a family, they disagree more often than they agree (e.g. CAN_2: 68 same, 116 different).
+  - These are the weakest nucleotide calls; the sample is too small to tune on.
+- So the division of labour in §7 holds:
+  - nucleotide tiers credit MAGs;
+  - UniRef90 Kaiju profiles the 13–21% of reads that the MAGs do not explain, at genus and family level.
+- Bug fixed on the way (2026-12-04): `mag_read_lca.Taxonomy.from_dmp` keeps the last `names.dmp` line per taxid. For
+  NCBI's dump, that is an authority, synonym or common name, not the scientific name ("Hydrogenophaga Willems et al.
+  1989", "bacteria").
+  - The two analysis scripts now read scientific names themselves (`scientific_names()`).
+  - The shared module is unchanged, because the campaign workers import it live, and its MAG databases have one name
+    per taxid.
+  - The earlier same-taxonomy comparisons in §8 are unaffected.
+
 ## Files
 
 | path | what |
@@ -338,6 +409,9 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
 | `scripts/nt_lca_compare.py` | read-by-read comparison of two runs |
 | `scripts/run_nt_lca_5samples.sh` | CAN_1, CAN_3, CAN_4, CAN_5: lanes `mag`, `ext` (nucleotide) and `kaiju` (MAG-protein Kaiju) |
 | `scripts/nt_vs_kaiju.py` | nucleotide LCA vs Kaiju per read: agreement matrix, per-MAG leaf shares, by read status; `--kaiju-taxonomy` for a Kaiju DB on another taxonomy |
+| `results/uniref90_survey/` (tracked copy of the small files) and `work/uniref90_survey/` | §10: UniRef90 Kaiju outputs per sample (`CAN_k_sub100k.kaiju.out`), survey JSONs and logs, the build record, the NCBI taxonomy the index uses, `leftover_profile.json` |
+| `scripts/uniref90_leftover_profile.py` | §10 analysis: rank reached, domain, catalogue-genus share, UniRef90 vs MAG-protein reach |
+| `scripts/uniref90_chain.sh` | export → conform → copy to poplar → build chain (FM unit `kbdl-uniref90-chain`; poplar calls only through an existing ControlMaster) |
 | `scripts/bench_gpu_rescore.py` | the GPU rescoring benchmark of §9 (`--kernel thread|warp`, `--band-min`) |
 | `work/nt_lca/cmp/`, `work/nt_lca/bench/` | §8 comparison JSONs; §9 timing logs and GPU benchmark JSONs |
 | `nt_lca_knobs_ont_strict.json`, `nt_lca_knobs_ont_strict_q.json` | calibrated strict profiles |

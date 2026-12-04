@@ -1,0 +1,8 @@
+{
+ "leftover": 21199,
+ "no MAG alignment": 13727,
+ "id<0.80": 2965,
+ "id>=0.80, block<200 (read<200bp)": 2323,
+ "no MAG alignment (read<200bp)": 1162,
+ "id>=0.80, block<200 (read>=200bp)": 1022
+}

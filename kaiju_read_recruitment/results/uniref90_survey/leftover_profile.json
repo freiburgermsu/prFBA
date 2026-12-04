@@ -1,0 +1,475 @@
+{
+ "catalogue_genera": 178,
+ "catalogue_families": 98,
+ "samples": {
+  "CAN_1": {
+   "leftover_reads": 17462,
+   "classified": 10458,
+   "pct_classified": 59.9,
+   "rank_reached": {
+    "species": 8055,
+    "genus": 1440,
+    "family": 272,
+    "above_family": 691,
+    "unclassified": 7004
+   },
+   "domain": {
+    "Bacteria": 10340,
+    "Eukaryota": 85,
+    "other": 19,
+    "Archaea": 9,
+    "Viruses": 5
+   },
+   "genus_level": {
+    "other_genus": 3920,
+    "catalogue_genus": 5570
+   },
+   "family_level": {
+    "other_family": 4546,
+    "catalogue_family": 4287
+   },
+   "pct_of_genus_calls_in_catalogue": 58.7,
+   "pct_of_family_calls_in_catalogue": 48.5,
+   "vs_mag_protein_db": {
+    "reads_in_both": 17462,
+    "mag_protein_classified": 8251,
+    "uniref90_classified": 10458,
+    "only_uniref90": 3349,
+    "only_mag_protein": 1142,
+    "pct_mag_protein": 47.3,
+    "pct_uniref90": 59.9
+   }
+  },
+  "CAN_2": {
+   "leftover_reads": 21197,
+   "classified": 13444,
+   "pct_classified": 63.4,
+   "rank_reached": {
+    "species": 9921,
+    "genus": 2181,
+    "family": 450,
+    "above_family": 892,
+    "unclassified": 7753
+   },
+   "domain": {
+    "Bacteria": 13260,
+    "Eukaryota": 145,
+    "other": 25,
+    "Archaea": 8,
+    "Viruses": 6
+   },
+   "genus_level": {
+    "catalogue_genus": 7316,
+    "other_genus": 4784
+   },
+   "family_level": {
+    "catalogue_family": 5466,
+    "other_family": 6272
+   },
+   "pct_of_genus_calls_in_catalogue": 60.5,
+   "pct_of_family_calls_in_catalogue": 46.6,
+   "vs_mag_protein_db": {
+    "reads_in_both": 21197,
+    "mag_protein_classified": 10550,
+    "uniref90_classified": 13444,
+    "only_uniref90": 4253,
+    "only_mag_protein": 1359,
+    "pct_mag_protein": 49.8,
+    "pct_uniref90": 63.4
+   }
+  },
+  "CAN_3": {
+   "leftover_reads": 19793,
+   "classified": 12625,
+   "pct_classified": 63.8,
+   "rank_reached": {
+    "species": 9465,
+    "genus": 1841,
+    "family": 444,
+    "above_family": 875,
+    "unclassified": 7168
+   },
+   "domain": {
+    "Bacteria": 12464,
+    "Eukaryota": 131,
+    "other": 18,
+    "Archaea": 9,
+    "Viruses": 3
+   },
+   "genus_level": {
+    "catalogue_genus": 6708,
+    "other_genus": 4594
+   },
+   "family_level": {
+    "other_family": 5864,
+    "catalogue_family": 5205
+   },
+   "pct_of_genus_calls_in_catalogue": 59.4,
+   "pct_of_family_calls_in_catalogue": 47.0,
+   "vs_mag_protein_db": {
+    "reads_in_both": 19793,
+    "mag_protein_classified": 9687,
+    "uniref90_classified": 12625,
+    "only_uniref90": 4087,
+    "only_mag_protein": 1149,
+    "pct_mag_protein": 48.9,
+    "pct_uniref90": 63.8
+   }
+  },
+  "CAN_4": {
+   "leftover_reads": 13448,
+   "classified": 7192,
+   "pct_classified": 53.5,
+   "rank_reached": {
+    "species": 5120,
+    "genus": 1271,
+    "family": 179,
+    "above_family": 622,
+    "unclassified": 6256
+   },
+   "domain": {
+    "Bacteria": 7120,
+    "Eukaryota": 34,
+    "other": 20,
+    "Archaea": 17,
+    "Viruses": 1
+   },
+   "genus_level": {
+    "other_genus": 2848,
+    "catalogue_genus": 3537
+   },
+   "family_level": {
+    "catalogue_family": 1795,
+    "other_family": 2754
+   },
+   "pct_of_genus_calls_in_catalogue": 55.4,
+   "pct_of_family_calls_in_catalogue": 39.5,
+   "vs_mag_protein_db": {
+    "reads_in_both": 13448,
+    "mag_protein_classified": 6096,
+    "uniref90_classified": 7192,
+    "only_uniref90": 2175,
+    "only_mag_protein": 1079,
+    "pct_mag_protein": 45.3,
+    "pct_uniref90": 53.5
+   }
+  },
+  "CAN_5": {
+   "leftover_reads": 13885,
+   "classified": 7764,
+   "pct_classified": 55.9,
+   "rank_reached": {
+    "species": 5210,
+    "genus": 1657,
+    "family": 124,
+    "above_family": 773,
+    "unclassified": 6121
+   },
+   "domain": {
+    "Bacteria": 7679,
+    "Eukaryota": 48,
+    "other": 24,
+    "Archaea": 9,
+    "Viruses": 4
+   },
+   "genus_level": {
+    "other_genus": 2685,
+    "catalogue_genus": 4175
+   },
+   "family_level": {
+    "other_family": 2609,
+    "catalogue_family": 1449
+   },
+   "pct_of_genus_calls_in_catalogue": 60.9,
+   "pct_of_family_calls_in_catalogue": 35.7,
+   "vs_mag_protein_db": {
+    "reads_in_both": 13885,
+    "mag_protein_classified": 6130,
+    "uniref90_classified": 7764,
+    "only_uniref90": 2785,
+    "only_mag_protein": 1151,
+    "pct_mag_protein": 44.1,
+    "pct_uniref90": 55.9
+   }
+  }
+ },
+ "top_genera_pooled": [
+  {
+   "genus": "Candidatus Competibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 10234
+  },
+  {
+   "genus": "Candidatus Accumulibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 7129
+  },
+  {
+   "genus": "Thauera",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 4934
+  },
+  {
+   "genus": "Candidatus Contendibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 1069
+  },
+  {
+   "genus": "Cloacibacterium",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 1068
+  },
+  {
+   "genus": "Aromatoleum",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 676
+  },
+  {
+   "genus": "Flavobacterium",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 671
+  },
+  {
+   "genus": "Pseudoxanthomonas",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 427
+  },
+  {
+   "genus": "Pseudomonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 376
+  },
+  {
+   "genus": "Hydrogenophaga",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 359
+  },
+  {
+   "genus": "Methylomonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 260
+  },
+  {
+   "genus": "Azonexus",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 219
+  },
+  {
+   "genus": "Zoogloea",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 198
+  },
+  {
+   "genus": "Mesorhizobium",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 191
+  },
+  {
+   "genus": "Allobosea",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "reads": 176
+  },
+  {
+   "genus": "Phototrophicus",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 171
+  },
+  {
+   "genus": "Acidovorax",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 161
+  },
+  {
+   "genus": "Nitrosomonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 160
+  },
+  {
+   "genus": "Roseateles",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 158
+  },
+  {
+   "genus": "Stenotrophomonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 155
+  },
+  {
+   "genus": "Dechloromonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 138
+  },
+  {
+   "genus": "Burkholderia",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 135
+  },
+  {
+   "genus": "Thiocapsa",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 125
+  },
+  {
+   "genus": "Methylococcus",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 123
+  },
+  {
+   "genus": "Solidesulfovibrio",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "reads": 120
+  }
+ ],
+ "top_genera_not_in_catalogue_pooled": [
+  {
+   "genus": "Cloacibacterium",
+   "domain": "Bacteria",
+   "reads": 1068
+  },
+  {
+   "genus": "Aromatoleum",
+   "domain": "Bacteria",
+   "reads": 676
+  },
+  {
+   "genus": "Pseudomonas",
+   "domain": "Bacteria",
+   "reads": 376
+  },
+  {
+   "genus": "Methylomonas",
+   "domain": "Bacteria",
+   "reads": 260
+  },
+  {
+   "genus": "Phototrophicus",
+   "domain": "Bacteria",
+   "reads": 171
+  },
+  {
+   "genus": "Acidovorax",
+   "domain": "Bacteria",
+   "reads": 161
+  },
+  {
+   "genus": "Nitrosomonas",
+   "domain": "Bacteria",
+   "reads": 160
+  },
+  {
+   "genus": "Roseateles",
+   "domain": "Bacteria",
+   "reads": 158
+  },
+  {
+   "genus": "Stenotrophomonas",
+   "domain": "Bacteria",
+   "reads": 155
+  },
+  {
+   "genus": "Dechloromonas",
+   "domain": "Bacteria",
+   "reads": 138
+  },
+  {
+   "genus": "Burkholderia",
+   "domain": "Bacteria",
+   "reads": 135
+  },
+  {
+   "genus": "Thiocapsa",
+   "domain": "Bacteria",
+   "reads": 125
+  },
+  {
+   "genus": "Methylococcus",
+   "domain": "Bacteria",
+   "reads": 123
+  },
+  {
+   "genus": "Solidesulfovibrio",
+   "domain": "Bacteria",
+   "reads": 120
+  },
+  {
+   "genus": "Chryseobacterium",
+   "domain": "Bacteria",
+   "reads": 118
+  },
+  {
+   "genus": "Bradyrhizobium",
+   "domain": "Bacteria",
+   "reads": 114
+  },
+  {
+   "genus": "Azospira",
+   "domain": "Bacteria",
+   "reads": 114
+  },
+  {
+   "genus": "Propionivibrio",
+   "domain": "Bacteria",
+   "reads": 111
+  },
+  {
+   "genus": "Xanthomonas",
+   "domain": "Bacteria",
+   "reads": 110
+  },
+  {
+   "genus": "Aeromonas",
+   "domain": "Bacteria",
+   "reads": 106
+  },
+  {
+   "genus": "Desulfobulbus",
+   "domain": "Bacteria",
+   "reads": 105
+  },
+  {
+   "genus": "Denitromonas",
+   "domain": "Bacteria",
+   "reads": 105
+  },
+  {
+   "genus": "Paraburkholderia",
+   "domain": "Bacteria",
+   "reads": 104
+  },
+  {
+   "genus": "Parazoarcus",
+   "domain": "Bacteria",
+   "reads": 104
+  },
+  {
+   "genus": "Rhodoferax",
+   "domain": "Bacteria",
+   "reads": 102
+  }
+ ]
+}

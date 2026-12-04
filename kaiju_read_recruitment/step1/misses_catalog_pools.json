@@ -1,0 +1,1552 @@
+[
+ {
+  "mag": "CAN_1_bin.107",
+  "genus": "JAEXTR01",
+  "best_ani": 0.8664,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_1_bin.148",
+  "genus": "Dokdonella",
+  "best_ani": 0.901,
+  "spire_same_genus": 57,
+  "spire_hq": 28,
+  "smag_same_genus": 6,
+  "gem_same_genus": 11,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "CAN_1_bin.180",
+  "genus": "UBA2316",
+  "best_ani": 0,
+  "spire_same_genus": 1,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 2,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_1_bin.195",
+  "genus": "Patescibacterium",
+  "best_ani": 0.9165,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_1_bin.2",
+  "genus": "JAFDZO01",
+  "best_ani": 0,
+  "spire_same_genus": 7,
+  "spire_hq": 4,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_1_bin.210",
+  "genus": "Dokdonella",
+  "best_ani": 0.9467,
+  "spire_same_genus": 57,
+  "spire_hq": 28,
+  "smag_same_genus": 6,
+  "gem_same_genus": 11,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "CAN_1_bin.48",
+  "genus": "CAYHLH01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_1_bin.77",
+  "genus": "UBA5066",
+  "best_ani": 0.92,
+  "spire_same_genus": 14,
+  "spire_hq": 3,
+  "smag_same_genus": 1,
+  "gem_same_genus": 2,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_2_bin.56",
+  "genus": "Zoogloea",
+  "best_ani": 0.9117,
+  "spire_same_genus": 125,
+  "spire_hq": 35,
+  "smag_same_genus": 0,
+  "gem_same_genus": 2,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "CAN_2_bin.6",
+  "genus": "Desulfobacillus",
+  "best_ani": 0.9025,
+  "spire_same_genus": 71,
+  "spire_hq": 15,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_2_bin.66",
+  "genus": "JACTMZ01",
+  "best_ani": 0.9079,
+  "spire_same_genus": 71,
+  "spire_hq": 16,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_3_bin.10",
+  "genus": "Pseudogemmobacter",
+  "best_ani": 0.9306,
+  "spire_same_genus": 1,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 2
+ },
+ {
+  "mag": "CAN_3_bin.124",
+  "genus": "Thermomonas",
+  "best_ani": 0.8678,
+  "spire_same_genus": 132,
+  "spire_hq": 32,
+  "smag_same_genus": 24,
+  "gem_same_genus": 10,
+  "atb_same_genus": 5
+ },
+ {
+  "mag": "CAN_3_bin.202",
+  "genus": "Flavitalea",
+  "best_ani": 0.8514,
+  "spire_same_genus": 44,
+  "spire_hq": 12,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_3_bin.205",
+  "genus": "Niabella",
+  "best_ani": 0,
+  "spire_same_genus": 90,
+  "spire_hq": 57,
+  "smag_same_genus": 7,
+  "gem_same_genus": 14,
+  "atb_same_genus": 8
+ },
+ {
+  "mag": "CAN_3_bin.208",
+  "genus": "Proximibacter",
+  "best_ani": 0.8571,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_3_bin.227",
+  "genus": "Kapaibacterium",
+  "best_ani": 0.9003,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_3_bin.43",
+  "genus": "Luteimonas",
+  "best_ani": 0.8857,
+  "spire_same_genus": 168,
+  "spire_hq": 58,
+  "smag_same_genus": 15,
+  "gem_same_genus": 28,
+  "atb_same_genus": 2
+ },
+ {
+  "mag": "CAN_4_bin.107",
+  "genus": "Caldilinea",
+  "best_ani": 0,
+  "spire_same_genus": 32,
+  "spire_hq": 15,
+  "smag_same_genus": 0,
+  "gem_same_genus": 5,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.140",
+  "genus": "GCA-013693735",
+  "best_ani": 0,
+  "spire_same_genus": 1,
+  "spire_hq": 1,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.154",
+  "genus": "Aquimonas",
+  "best_ani": 0.8819,
+  "spire_same_genus": 5,
+  "spire_hq": 5,
+  "smag_same_genus": 0,
+  "gem_same_genus": 1,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "CAN_4_bin.197",
+  "genus": "CAIKZJ01",
+  "best_ani": 0,
+  "spire_same_genus": 17,
+  "spire_hq": 2,
+  "smag_same_genus": 2,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.208",
+  "genus": "Proximibacter",
+  "best_ani": 0.8593,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.219",
+  "genus": "DAOTWC01",
+  "best_ani": 0.9336,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.220",
+  "genus": "JAIUNP01",
+  "best_ani": 0.8502,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.25",
+  "genus": "Competibacter_A",
+  "best_ani": 0.8705,
+  "spire_same_genus": 18,
+  "spire_hq": 7,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.35",
+  "genus": "Brevundimonas",
+  "best_ani": 0.8602,
+  "spire_same_genus": 653,
+  "spire_hq": 340,
+  "smag_same_genus": 65,
+  "gem_same_genus": 160,
+  "atb_same_genus": 105
+ },
+ {
+  "mag": "CAN_4_bin.38",
+  "genus": null,
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.44",
+  "genus": "DUSC01",
+  "best_ani": 0.9084,
+  "spire_same_genus": 10,
+  "spire_hq": 7,
+  "smag_same_genus": 2,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.62",
+  "genus": "JARKPB01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.70",
+  "genus": "DAOTWC01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.76",
+  "genus": "Brojett037",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_4_bin.92",
+  "genus": "Flexifilum",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.1",
+  "genus": "Rhabdaerophilum",
+  "best_ani": 0.8669,
+  "spire_same_genus": 21,
+  "spire_hq": 11,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.100",
+  "genus": "JAEXTR01",
+  "best_ani": 0.9135,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.110",
+  "genus": null,
+  "best_ani": 0.8938,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.112",
+  "genus": "JJ008",
+  "best_ani": 0.9449,
+  "spire_same_genus": 388,
+  "spire_hq": 172,
+  "smag_same_genus": 14,
+  "gem_same_genus": 68,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.145",
+  "genus": "JAAFHL01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.146",
+  "genus": "Altimarinus",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.149",
+  "genus": "JAFIGV01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.150",
+  "genus": "JAHFLJ01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.167",
+  "genus": "OLB5",
+  "best_ani": 0.9357,
+  "spire_same_genus": 8,
+  "spire_hq": 5,
+  "smag_same_genus": 1,
+  "gem_same_genus": 4,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.169",
+  "genus": null,
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.2",
+  "genus": "JBDHTQ01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.67",
+  "genus": null,
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "CAN_5_bin.70",
+  "genus": "Azonexus",
+  "best_ani": 0.8929,
+  "spire_same_genus": 187,
+  "spire_hq": 46,
+  "smag_same_genus": 10,
+  "gem_same_genus": 0,
+  "atb_same_genus": 8
+ },
+ {
+  "mag": "CAN_5_bin.9",
+  "genus": "UBA5195",
+  "best_ani": 0,
+  "spire_same_genus": 42,
+  "spire_hq": 10,
+  "smag_same_genus": 3,
+  "gem_same_genus": 5,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.103",
+  "genus": "DAOTWC01",
+  "best_ani": 0.9464,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.112",
+  "genus": "UBA927",
+  "best_ani": 0,
+  "spire_same_genus": 16,
+  "spire_hq": 5,
+  "smag_same_genus": 1,
+  "gem_same_genus": 17,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.114",
+  "genus": "Aurantibacillus",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.118",
+  "genus": "GCA-013693735",
+  "best_ani": 0.9155,
+  "spire_same_genus": 1,
+  "spire_hq": 1,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.125",
+  "genus": "Flavobacterium",
+  "best_ani": 0.9465,
+  "spire_same_genus": 823,
+  "spire_hq": 310,
+  "smag_same_genus": 82,
+  "gem_same_genus": 104,
+  "atb_same_genus": 502
+ },
+ {
+  "mag": "coasm_bin.13",
+  "genus": "JACTMJ01",
+  "best_ani": 0.8918,
+  "spire_same_genus": 4,
+  "spire_hq": 2,
+  "smag_same_genus": 2,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.135",
+  "genus": "Nemorincola",
+  "best_ani": 0.8923,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.138",
+  "genus": "JABFRJ01",
+  "best_ani": 0.9071,
+  "spire_same_genus": 1,
+  "spire_hq": 1,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.139",
+  "genus": "UBA2386",
+  "best_ani": 0.9114,
+  "spire_same_genus": 39,
+  "spire_hq": 13,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.147",
+  "genus": "JAYREN01",
+  "best_ani": 0.8817,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.150",
+  "genus": "JAGUXE01",
+  "best_ani": 0.8381,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.156",
+  "genus": "M3007",
+  "best_ani": 0.8512,
+  "spire_same_genus": 168,
+  "spire_hq": 84,
+  "smag_same_genus": 1,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.178",
+  "genus": "CALBKH01",
+  "best_ani": 0.8954,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.183",
+  "genus": "JAABRT01",
+  "best_ani": 0,
+  "spire_same_genus": 1,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.188",
+  "genus": "UBA5072",
+  "best_ani": 0,
+  "spire_same_genus": 12,
+  "spire_hq": 2,
+  "smag_same_genus": 7,
+  "gem_same_genus": 1,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.196",
+  "genus": "JAIUNP01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.2",
+  "genus": "Ottowia",
+  "best_ani": 0.8643,
+  "spire_same_genus": 414,
+  "spire_hq": 86,
+  "smag_same_genus": 0,
+  "gem_same_genus": 18,
+  "atb_same_genus": 2
+ },
+ {
+  "mag": "coasm_bin.202",
+  "genus": "Albidovulum",
+  "best_ani": 0.8828,
+  "spire_same_genus": 89,
+  "spire_hq": 42,
+  "smag_same_genus": 1,
+  "gem_same_genus": 1,
+  "atb_same_genus": 3
+ },
+ {
+  "mag": "coasm_bin.206",
+  "genus": "JBGAWT01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.208",
+  "genus": "Niveibacterium",
+  "best_ani": 0.8703,
+  "spire_same_genus": 2,
+  "spire_hq": 0,
+  "smag_same_genus": 1,
+  "gem_same_genus": 0,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.209",
+  "genus": "Herpetosiphon",
+  "best_ani": 0.9157,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 2,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.214",
+  "genus": "Desulfobacillus",
+  "best_ani": 0.9219,
+  "spire_same_genus": 71,
+  "spire_hq": 15,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.219",
+  "genus": "Paracoccus",
+  "best_ani": 0,
+  "spire_same_genus": 291,
+  "spire_hq": 115,
+  "smag_same_genus": 5,
+  "gem_same_genus": 13,
+  "atb_same_genus": 87
+ },
+ {
+  "mag": "coasm_bin.22",
+  "genus": "Leptolinea",
+  "best_ani": 0,
+  "spire_same_genus": 2,
+  "spire_hq": 0,
+  "smag_same_genus": 2,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.221",
+  "genus": "CAZOZK01",
+  "best_ani": 0.8657,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.223",
+  "genus": "UBA1934",
+  "best_ani": 0.9218,
+  "spire_same_genus": 3,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 1,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.231",
+  "genus": "JACTMJ01",
+  "best_ani": 0,
+  "spire_same_genus": 4,
+  "spire_hq": 2,
+  "smag_same_genus": 2,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.233",
+  "genus": "SHZI01",
+  "best_ani": 0.9136,
+  "spire_same_genus": 20,
+  "spire_hq": 5,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.237",
+  "genus": "MWBB01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.24",
+  "genus": "JBDHUW01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.246",
+  "genus": "Sulfuricystis",
+  "best_ani": 0.9083,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.248",
+  "genus": "Neotabrizicola",
+  "best_ani": 0.9451,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.25",
+  "genus": "UBA9973",
+  "best_ani": 0,
+  "spire_same_genus": 171,
+  "spire_hq": 82,
+  "smag_same_genus": 65,
+  "gem_same_genus": 19,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.255",
+  "genus": "Hydrogenophaga",
+  "best_ani": 0,
+  "spire_same_genus": 116,
+  "spire_hq": 38,
+  "smag_same_genus": 12,
+  "gem_same_genus": 16,
+  "atb_same_genus": 6
+ },
+ {
+  "mag": "coasm_bin.256",
+  "genus": "Azonexus",
+  "best_ani": 0.8751,
+  "spire_same_genus": 187,
+  "spire_hq": 46,
+  "smag_same_genus": 10,
+  "gem_same_genus": 0,
+  "atb_same_genus": 8
+ },
+ {
+  "mag": "coasm_bin.258",
+  "genus": "JAEUKH01",
+  "best_ani": 0,
+  "spire_same_genus": 1,
+  "spire_hq": 1,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.261",
+  "genus": "Flexifilum",
+  "best_ani": 0.9148,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.265",
+  "genus": null,
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.268",
+  "genus": "Polluticoccus",
+  "best_ani": 0.9027,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.27",
+  "genus": "JAFEBO01",
+  "best_ani": 0,
+  "spire_same_genus": 9,
+  "spire_hq": 5,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.271",
+  "genus": "Casimicrobium",
+  "best_ani": 0.9264,
+  "spire_same_genus": 71,
+  "spire_hq": 15,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.286",
+  "genus": "Aurantibacillus",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.290",
+  "genus": "SCUB01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.298",
+  "genus": "CAIVAT01",
+  "best_ani": 0,
+  "spire_same_genus": 40,
+  "spire_hq": 24,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.305",
+  "genus": "JAEUWI01",
+  "best_ani": 0,
+  "spire_same_genus": 3,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.312",
+  "genus": "PHOS-HE28",
+  "best_ani": 0.9375,
+  "spire_same_genus": 207,
+  "spire_hq": 115,
+  "smag_same_genus": 7,
+  "gem_same_genus": 27,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.315",
+  "genus": "Villigracilis",
+  "best_ani": 0.8494,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.318",
+  "genus": "UBA5066",
+  "best_ani": 0.8854,
+  "spire_same_genus": 14,
+  "spire_hq": 3,
+  "smag_same_genus": 1,
+  "gem_same_genus": 2,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.322",
+  "genus": "Nemorincola",
+  "best_ani": 0.9084,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.324",
+  "genus": "JACTMZ01",
+  "best_ani": 0.9052,
+  "spire_same_genus": 71,
+  "spire_hq": 16,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.335",
+  "genus": "Inhella",
+  "best_ani": 0.8552,
+  "spire_same_genus": 6,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.337",
+  "genus": "UBA9002",
+  "best_ani": 0.9014,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 2,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.340",
+  "genus": "Mesorhizobium_A",
+  "best_ani": 0,
+  "spire_same_genus": 18,
+  "spire_hq": 10,
+  "smag_same_genus": 0,
+  "gem_same_genus": 5,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.358",
+  "genus": "JBBRGG01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.365",
+  "genus": "Contendibacter",
+  "best_ani": 0.9285,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.373",
+  "genus": "Leadbetterella",
+  "best_ani": 0,
+  "spire_same_genus": 22,
+  "spire_hq": 11,
+  "smag_same_genus": 3,
+  "gem_same_genus": 11,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.383",
+  "genus": "UBA1364",
+  "best_ani": 0,
+  "spire_same_genus": 17,
+  "spire_hq": 9,
+  "smag_same_genus": 0,
+  "gem_same_genus": 1,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.385",
+  "genus": "UBA924",
+  "best_ani": 0,
+  "spire_same_genus": 11,
+  "spire_hq": 8,
+  "smag_same_genus": 0,
+  "gem_same_genus": 13,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.386",
+  "genus": "GCA-013693735",
+  "best_ani": 0.8489,
+  "spire_same_genus": 1,
+  "spire_hq": 1,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.389",
+  "genus": "JANWYT01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.393",
+  "genus": "IGN3",
+  "best_ani": 0,
+  "spire_same_genus": 16,
+  "spire_hq": 7,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.395",
+  "genus": "Denitratimonas",
+  "best_ani": 0.8486,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.40",
+  "genus": "JAFIGV01",
+  "best_ani": 0.9485,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.400",
+  "genus": "2-12-FULL-35-15",
+  "best_ani": 0,
+  "spire_same_genus": 33,
+  "spire_hq": 20,
+  "smag_same_genus": 9,
+  "gem_same_genus": 5,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.407",
+  "genus": "CAZOZK01",
+  "best_ani": 0.8556,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.41",
+  "genus": "JAMQHH01",
+  "best_ani": 0.8617,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.411",
+  "genus": "Aquimonas",
+  "best_ani": 0.9229,
+  "spire_same_genus": 5,
+  "spire_hq": 5,
+  "smag_same_genus": 0,
+  "gem_same_genus": 1,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.414",
+  "genus": "JACTMZ01",
+  "best_ani": 0.9213,
+  "spire_same_genus": 71,
+  "spire_hq": 16,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.425",
+  "genus": "BA12",
+  "best_ani": 0.8566,
+  "spire_same_genus": 7,
+  "spire_hq": 6,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.426",
+  "genus": "DAOTWC01",
+  "best_ani": 0.8624,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.437",
+  "genus": "Mesorhizobium_G",
+  "best_ani": 0,
+  "spire_same_genus": 8,
+  "spire_hq": 3,
+  "smag_same_genus": 3,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.447",
+  "genus": null,
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.448",
+  "genus": "Villigracilis",
+  "best_ani": 0.9016,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.466",
+  "genus": "OLB5",
+  "best_ani": 0.9494,
+  "spire_same_genus": 8,
+  "spire_hq": 5,
+  "smag_same_genus": 1,
+  "gem_same_genus": 4,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.469",
+  "genus": "Pseudofulvimonas",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.471",
+  "genus": "Solilutibacter",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.473",
+  "genus": "Anaerolinea",
+  "best_ani": 0,
+  "spire_same_genus": 2,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 1,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.479",
+  "genus": "JBAYWK01",
+  "best_ani": 0.8693,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.481",
+  "genus": "Leptovillus",
+  "best_ani": 0.9309,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.482",
+  "genus": "BA9",
+  "best_ani": 0.9065,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.495",
+  "genus": "JBGAHK01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.496",
+  "genus": "Dokdonella",
+  "best_ani": 0.8737,
+  "spire_same_genus": 57,
+  "spire_hq": 28,
+  "smag_same_genus": 6,
+  "gem_same_genus": 11,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.499",
+  "genus": "JAMQHH01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.502",
+  "genus": "Pseudoxanthomonas_B",
+  "best_ani": 0,
+  "spire_same_genus": 9,
+  "spire_hq": 1,
+  "smag_same_genus": 4,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.512",
+  "genus": "GCA-2794515",
+  "best_ani": 0.883,
+  "spire_same_genus": 1,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 6,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.514",
+  "genus": "Mesorhizobium_G",
+  "best_ani": 0,
+  "spire_same_genus": 8,
+  "spire_hq": 3,
+  "smag_same_genus": 3,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.519",
+  "genus": "Flexifilum",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.529",
+  "genus": "Azonexus",
+  "best_ani": 0.8731,
+  "spire_same_genus": 187,
+  "spire_hq": 46,
+  "smag_same_genus": 10,
+  "gem_same_genus": 0,
+  "atb_same_genus": 8
+ },
+ {
+  "mag": "coasm_bin.532",
+  "genus": "JALHNF01",
+  "best_ani": 0.9474,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.538",
+  "genus": "Defluviicoccus",
+  "best_ani": 0.9021,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.540",
+  "genus": "Hoeflea",
+  "best_ani": 0,
+  "spire_same_genus": 31,
+  "spire_hq": 24,
+  "smag_same_genus": 0,
+  "gem_same_genus": 14,
+  "atb_same_genus": 3
+ },
+ {
+  "mag": "coasm_bin.542",
+  "genus": "JAFEBO01",
+  "best_ani": 0,
+  "spire_same_genus": 9,
+  "spire_hq": 5,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.543",
+  "genus": "Fen-1058",
+  "best_ani": 0.8512,
+  "spire_same_genus": 7,
+  "spire_hq": 0,
+  "smag_same_genus": 8,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.547",
+  "genus": "Bealeia",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.55",
+  "genus": "Competibacter",
+  "best_ani": 0.8852,
+  "spire_same_genus": 20,
+  "spire_hq": 2,
+  "smag_same_genus": 0,
+  "gem_same_genus": 4,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.555",
+  "genus": "DUSC01",
+  "best_ani": 0.8934,
+  "spire_same_genus": 10,
+  "spire_hq": 7,
+  "smag_same_genus": 2,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.556",
+  "genus": "CAZAIE01",
+  "best_ani": 0.9109,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.558",
+  "genus": "Denitratimonas",
+  "best_ani": 0.8734,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.561",
+  "genus": "JBDLIL01",
+  "best_ani": 0,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.563",
+  "genus": "Hydrogenophaga",
+  "best_ani": 0.9275,
+  "spire_same_genus": 116,
+  "spire_hq": 38,
+  "smag_same_genus": 12,
+  "gem_same_genus": 16,
+  "atb_same_genus": 6
+ },
+ {
+  "mag": "coasm_bin.572",
+  "genus": "UBA8950",
+  "best_ani": 0.9163,
+  "spire_same_genus": 27,
+  "spire_hq": 12,
+  "smag_same_genus": 0,
+  "gem_same_genus": 3,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.60",
+  "genus": "M30B19",
+  "best_ani": 0,
+  "spire_same_genus": 7,
+  "spire_hq": 1,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.61",
+  "genus": "UBA1930",
+  "best_ani": 0.8353,
+  "spire_same_genus": 33,
+  "spire_hq": 18,
+  "smag_same_genus": 0,
+  "gem_same_genus": 11,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.70",
+  "genus": "UBA2377",
+  "best_ani": 0.8828,
+  "spire_same_genus": 3,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.74",
+  "genus": "JALNZU01",
+  "best_ani": 0.9144,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ },
+ {
+  "mag": "coasm_bin.84",
+  "genus": "Chlorobium",
+  "best_ani": 0.9087,
+  "spire_same_genus": 387,
+  "spire_hq": 176,
+  "smag_same_genus": 5,
+  "gem_same_genus": 122,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.88",
+  "genus": "Defluviicoccus",
+  "best_ani": 0.9401,
+  "spire_same_genus": 0,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 1
+ },
+ {
+  "mag": "coasm_bin.92",
+  "genus": "Ch132",
+  "best_ani": 0,
+  "spire_same_genus": 4,
+  "spire_hq": 0,
+  "smag_same_genus": 0,
+  "gem_same_genus": 0,
+  "atb_same_genus": 0
+ }
+]

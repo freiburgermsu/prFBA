@@ -1,0 +1,1949 @@
+{
+ "n_reads": 100087,
+ "recovered": 78888,
+ "leftover": 21199,
+ "leftover_with_subthreshold_mag_aln": 6310,
+ "recovered_relation": {
+  "own_leaf": 61512,
+  "ancestor:genus": 7407,
+  "other_leaf(shared:genus)": 3971,
+  "unclassified": 1516,
+  "other_leaf(shared:family)": 1390,
+  "other_leaf(shared:class)": 610,
+  "ancestor:phylum": 515,
+  "ancestor:family": 454,
+  "other_leaf(shared:superkingdom)": 388,
+  "other_leaf(shared:phylum)": 314,
+  "off_lineage:genus": 233,
+  "other_leaf(shared:order)": 196,
+  "ancestor:superkingdom": 167,
+  "ancestor:class": 120,
+  "ancestor:order": 62,
+  "off_lineage:family": 21,
+  "off_lineage:order": 6,
+  "off_lineage:phylum": 3,
+  "off_lineage:class": 3
+ },
+ "recovered_relation_by_score": {
+  "100-124": {
+   "own_leaf": 596,
+   "ancestor:genus": 169,
+   "other_leaf(shared:genus)": 45,
+   "other_leaf(shared:family)": 33,
+   "ancestor:family": 30,
+   "other_leaf(shared:class)": 23,
+   "other_leaf(shared:phylum)": 14,
+   "ancestor:class": 14,
+   "ancestor:superkingdom": 10,
+   "other_leaf(shared:superkingdom)": 10,
+   "off_lineage:genus": 8,
+   "other_leaf(shared:order)": 8,
+   "ancestor:phylum": 6,
+   "off_lineage:family": 3,
+   "ancestor:order": 3,
+   "off_lineage:order": 1
+  },
+  "125-149": {
+   "own_leaf": 709,
+   "ancestor:genus": 170,
+   "other_leaf(shared:genus)": 52,
+   "other_leaf(shared:family)": 46,
+   "ancestor:family": 28,
+   "other_leaf(shared:superkingdom)": 24,
+   "other_leaf(shared:class)": 16,
+   "other_leaf(shared:order)": 16,
+   "ancestor:phylum": 13,
+   "other_leaf(shared:phylum)": 12,
+   "ancestor:superkingdom": 10,
+   "off_lineage:genus": 8,
+   "ancestor:class": 8,
+   "ancestor:order": 2,
+   "off_lineage:family": 1,
+   "off_lineage:order": 1
+  },
+  "150-199": {
+   "own_leaf": 1581,
+   "ancestor:genus": 341,
+   "other_leaf(shared:family)": 113,
+   "other_leaf(shared:genus)": 87,
+   "other_leaf(shared:class)": 71,
+   "other_leaf(shared:order)": 36,
+   "other_leaf(shared:phylum)": 35,
+   "ancestor:family": 35,
+   "other_leaf(shared:superkingdom)": 26,
+   "ancestor:phylum": 18,
+   "off_lineage:genus": 17,
+   "ancestor:class": 15,
+   "ancestor:superkingdom": 7,
+   "ancestor:order": 4,
+   "off_lineage:family": 3
+  },
+  "200-299": {
+   "own_leaf": 4397,
+   "ancestor:genus": 583,
+   "other_leaf(shared:family)": 330,
+   "other_leaf(shared:genus)": 311,
+   "other_leaf(shared:class)": 89,
+   "ancestor:family": 62,
+   "off_lineage:genus": 48,
+   "other_leaf(shared:order)": 47,
+   "other_leaf(shared:phylum)": 46,
+   "other_leaf(shared:superkingdom)": 42,
+   "ancestor:phylum": 42,
+   "ancestor:class": 13,
+   "ancestor:superkingdom": 13,
+   "off_lineage:family": 8,
+   "ancestor:order": 6,
+   "off_lineage:order": 1
+  },
+  "300-499": {
+   "own_leaf": 10756,
+   "ancestor:genus": 1289,
+   "other_leaf(shared:genus)": 533,
+   "other_leaf(shared:family)": 432,
+   "other_leaf(shared:class)": 177,
+   "other_leaf(shared:superkingdom)": 79,
+   "other_leaf(shared:phylum)": 76,
+   "ancestor:phylum": 74,
+   "off_lineage:genus": 72,
+   "ancestor:family": 68,
+   "other_leaf(shared:order)": 49,
+   "ancestor:superkingdom": 34,
+   "ancestor:class": 19,
+   "ancestor:order": 16,
+   "off_lineage:family": 3,
+   "off_lineage:order": 1
+  },
+  "80-99": {
+   "own_leaf": 245,
+   "ancestor:genus": 74,
+   "other_leaf(shared:family)": 20,
+   "other_leaf(shared:genus)": 19,
+   "ancestor:family": 16,
+   "other_leaf(shared:class)": 13,
+   "off_lineage:genus": 10,
+   "other_leaf(shared:phylum)": 9,
+   "other_leaf(shared:superkingdom)": 8,
+   "ancestor:phylum": 3,
+   "ancestor:class": 2,
+   "ancestor:superkingdom": 2,
+   "ancestor:order": 2,
+   "other_leaf(shared:order)": 2,
+   "off_lineage:family": 1,
+   "off_lineage:phylum": 1
+  },
+  ">=500": {
+   "own_leaf": 43228,
+   "ancestor:genus": 4781,
+   "other_leaf(shared:genus)": 2924,
+   "other_leaf(shared:family)": 416,
+   "ancestor:phylum": 359,
+   "other_leaf(shared:class)": 221,
+   "ancestor:family": 215,
+   "other_leaf(shared:superkingdom)": 199,
+   "other_leaf(shared:phylum)": 122,
+   "ancestor:superkingdom": 91,
+   "off_lineage:genus": 70,
+   "ancestor:class": 49,
+   "other_leaf(shared:order)": 38,
+   "ancestor:order": 29,
+   "off_lineage:class": 3,
+   "off_lineage:phylum": 2,
+   "off_lineage:family": 2,
+   "off_lineage:order": 2
+  },
+  "U": {
+   "unclassified": 1516
+  }
+ },
+ "loo_runs": {
+  "A": {
+   "excluded": [
+    "CAN_1_bin.210",
+    "CAN_1_bin.77",
+    "CAN_1_bin.98",
+    "CAN_2_bin.125",
+    "CAN_2_bin.23",
+    "CAN_2_bin.85",
+    "CAN_3_bin.221",
+    "CAN_4_bin.208",
+    "CAN_5_bin.40",
+    "coasm_bin.481"
+   ],
+   "relation": {
+    "other_leaf(shared:genus)": 16896,
+    "ancestor:genus": 2934,
+    "unclassified": 2113,
+    "other_leaf(shared:family)": 1648,
+    "other_leaf(shared:class)": 996,
+    "other_leaf(shared:superkingdom)": 465,
+    "other_leaf(shared:phylum)": 370,
+    "ancestor:phylum": 270,
+    "other_leaf(shared:order)": 190,
+    "ancestor:family": 158,
+    "off_lineage:genus": 142,
+    "ancestor:superkingdom": 54,
+    "ancestor:class": 32,
+    "off_lineage:family": 30,
+    "ancestor:order": 16,
+    "off_lineage:order": 6,
+    "off_lineage:class": 5,
+    "off_lineage:phylum": 3
+   }
+  },
+  "B": {
+   "excluded": [
+    "CAN_1_bin.84",
+    "CAN_2_bin.159",
+    "CAN_3_bin.203",
+    "CAN_4_bin.236",
+    "CAN_5_bin.147",
+    "CAN_5_bin.177",
+    "coasm_bin.365"
+   ],
+   "relation": {
+    "other_leaf(shared:family)": 7992,
+    "unclassified": 2562,
+    "off_lineage:genus": 1751,
+    "other_leaf(shared:order)": 943,
+    "other_leaf(shared:class)": 782,
+    "other_leaf(shared:phylum)": 417,
+    "other_leaf(shared:superkingdom)": 368,
+    "ancestor:family": 346,
+    "off_lineage:family": 84,
+    "ancestor:order": 43,
+    "ancestor:class": 39,
+    "ancestor:phylum": 38,
+    "ancestor:superkingdom": 31,
+    "off_lineage:class": 4,
+    "off_lineage:order": 2
+   }
+  }
+ },
+ "loo_relation": {
+  "other_leaf(shared:genus)": 16896,
+  "other_leaf(shared:family)": 9640,
+  "unclassified": 4675,
+  "ancestor:genus": 2934,
+  "off_lineage:genus": 1893,
+  "other_leaf(shared:class)": 1778,
+  "other_leaf(shared:order)": 1133,
+  "other_leaf(shared:superkingdom)": 833,
+  "other_leaf(shared:phylum)": 787,
+  "ancestor:family": 504,
+  "ancestor:phylum": 308,
+  "off_lineage:family": 114,
+  "ancestor:superkingdom": 85,
+  "ancestor:class": 71,
+  "ancestor:order": 59,
+  "off_lineage:class": 9,
+  "off_lineage:order": 8,
+  "off_lineage:phylum": 3
+ },
+ "loo_relation_by_score": {
+  "100-124": {
+   "other_leaf(shared:family)": 691,
+   "other_leaf(shared:genus)": 382,
+   "other_leaf(shared:class)": 253,
+   "off_lineage:genus": 180,
+   "other_leaf(shared:order)": 147,
+   "other_leaf(shared:superkingdom)": 128,
+   "other_leaf(shared:phylum)": 104,
+   "ancestor:genus": 83,
+   "ancestor:family": 63,
+   "ancestor:superkingdom": 17,
+   "off_lineage:family": 16,
+   "ancestor:order": 10,
+   "ancestor:class": 9,
+   "ancestor:phylum": 5,
+   "off_lineage:order": 3,
+   "off_lineage:class": 3
+  },
+  "125-149": {
+   "other_leaf(shared:family)": 768,
+   "other_leaf(shared:genus)": 486,
+   "other_leaf(shared:class)": 176,
+   "off_lineage:genus": 157,
+   "other_leaf(shared:order)": 135,
+   "ancestor:genus": 117,
+   "other_leaf(shared:phylum)": 87,
+   "other_leaf(shared:superkingdom)": 72,
+   "ancestor:family": 42,
+   "off_lineage:family": 34,
+   "ancestor:superkingdom": 13,
+   "ancestor:order": 10,
+   "ancestor:phylum": 9,
+   "ancestor:class": 6,
+   "off_lineage:order": 2,
+   "off_lineage:class": 1
+  },
+  "150-199": {
+   "other_leaf(shared:family)": 1545,
+   "other_leaf(shared:genus)": 1003,
+   "other_leaf(shared:class)": 328,
+   "off_lineage:genus": 311,
+   "other_leaf(shared:order)": 251,
+   "ancestor:genus": 168,
+   "other_leaf(shared:phylum)": 123,
+   "other_leaf(shared:superkingdom)": 116,
+   "ancestor:family": 80,
+   "ancestor:phylum": 20,
+   "off_lineage:family": 19,
+   "ancestor:class": 17,
+   "ancestor:order": 15,
+   "ancestor:superkingdom": 10,
+   "off_lineage:order": 1
+  },
+  "200-299": {
+   "other_leaf(shared:family)": 2637,
+   "other_leaf(shared:genus)": 2209,
+   "off_lineage:genus": 493,
+   "ancestor:genus": 368,
+   "other_leaf(shared:class)": 322,
+   "other_leaf(shared:order)": 258,
+   "other_leaf(shared:phylum)": 132,
+   "ancestor:family": 119,
+   "other_leaf(shared:superkingdom)": 116,
+   "ancestor:phylum": 27,
+   "ancestor:order": 13,
+   "ancestor:class": 12,
+   "ancestor:superkingdom": 11,
+   "off_lineage:family": 11,
+   "off_lineage:order": 1
+  },
+  "300-499": {
+   "other_leaf(shared:genus)": 3963,
+   "other_leaf(shared:family)": 2440,
+   "ancestor:genus": 616,
+   "off_lineage:genus": 429,
+   "other_leaf(shared:class)": 286,
+   "other_leaf(shared:order)": 185,
+   "other_leaf(shared:superkingdom)": 109,
+   "other_leaf(shared:phylum)": 101,
+   "ancestor:family": 98,
+   "ancestor:phylum": 53,
+   "off_lineage:family": 22,
+   "ancestor:class": 15,
+   "ancestor:superkingdom": 12,
+   "ancestor:order": 7,
+   "off_lineage:phylum": 1
+  },
+  "80-99": {
+   "other_leaf(shared:family)": 315,
+   "other_leaf(shared:genus)": 179,
+   "other_leaf(shared:class)": 101,
+   "other_leaf(shared:superkingdom)": 80,
+   "off_lineage:genus": 78,
+   "other_leaf(shared:order)": 75,
+   "other_leaf(shared:phylum)": 44,
+   "ancestor:genus": 39,
+   "ancestor:family": 30,
+   "ancestor:phylum": 8,
+   "off_lineage:family": 7,
+   "ancestor:class": 4,
+   "ancestor:superkingdom": 3,
+   "off_lineage:class": 2,
+   "ancestor:order": 1,
+   "off_lineage:order": 1
+  },
+  ">=500": {
+   "other_leaf(shared:genus)": 8674,
+   "ancestor:genus": 1543,
+   "other_leaf(shared:family)": 1244,
+   "other_leaf(shared:class)": 312,
+   "off_lineage:genus": 245,
+   "other_leaf(shared:superkingdom)": 212,
+   "other_leaf(shared:phylum)": 196,
+   "ancestor:phylum": 186,
+   "other_leaf(shared:order)": 82,
+   "ancestor:family": 72,
+   "ancestor:superkingdom": 19,
+   "ancestor:class": 8,
+   "off_lineage:family": 5,
+   "off_lineage:class": 3,
+   "ancestor:order": 3,
+   "off_lineage:phylum": 2
+  },
+  "U": {
+   "unclassified": 4675
+  }
+ },
+ "tau_curve": [
+  {
+   "tau": 65,
+   "recovered_own_leaf_frac": 0.7797383632491633,
+   "recovered_leaf_precision": 0.8995481200918384,
+   "loo_false_leaf_frac": 0.7444763958782651,
+   "leftover_leaf_frac": 0.4358696164913439,
+   "leftover_leaf_reads": 9240
+  },
+  {
+   "tau": 80,
+   "recovered_own_leaf_frac": 0.7797383632491633,
+   "recovered_leaf_precision": 0.8995481200918384,
+   "loo_false_leaf_frac": 0.7444763958782651,
+   "leftover_leaf_frac": 0.4358696164913439,
+   "leftover_leaf_reads": 9240
+  },
+  {
+   "tau": 100,
+   "recovered_own_leaf_frac": 0.7766326944528953,
+   "recovered_leaf_precision": 0.9001248806288107,
+   "loo_false_leaf_frac": 0.7254493170381021,
+   "leftover_leaf_frac": 0.3949714609179678,
+   "leftover_leaf_reads": 8373
+  },
+  {
+   "tau": 125,
+   "recovered_own_leaf_frac": 0.7690776797485042,
+   "recovered_leaf_precision": 0.9010187715338006,
+   "loo_false_leaf_frac": 0.6845914210400191,
+   "leftover_leaf_frac": 0.3166658804660597,
+   "leftover_leaf_reads": 6713
+  },
+  {
+   "tau": 150,
+   "recovered_own_leaf_frac": 0.7600902545380793,
+   "recovered_leaf_precision": 0.9022133281172416,
+   "loo_false_leaf_frac": 0.6432782171099928,
+   "leftover_leaf_frac": 0.2557667814519553,
+   "leftover_leaf_reads": 5422
+  },
+  {
+   "tau": 200,
+   "recovered_own_leaf_frac": 0.7400491836527735,
+   "recovered_leaf_precision": 0.9049634176587301,
+   "loo_false_leaf_frac": 0.5626168224299065,
+   "leftover_leaf_frac": 0.16113967639983018,
+   "leftover_leaf_reads": 3416
+  },
+  {
+   "tau": 300,
+   "recovered_own_leaf_frac": 0.684311935909137,
+   "recovered_leaf_precision": 0.9111223628691983,
+   "loo_false_leaf_frac": 0.4266474958063743,
+   "leftover_leaf_frac": 0.05641775555450729,
+   "leftover_leaf_reads": 1196
+  }
+ ],
+ "loo_reads": 41730,
+ "leftover_kaiju": {
+  "leaf 100-124": 1660,
+  "leaf 125-149": 1291,
+  "leaf 150-199": 2006,
+  "leaf 200-299": 2220,
+  "leaf 300-499": 1081,
+  "leaf 80-99": 867,
+  "leaf >=500": 115,
+  "node:class": 66,
+  "node:family": 206,
+  "node:genus": 839,
+  "node:order": 47,
+  "node:phylum": 64,
+  "node:superkingdom": 89,
+  "unclassified": 10648
+ },
+ "leftover_by_length": {
+  "0-200": {
+   "classified": 2246,
+   "unclassified": 1239
+  },
+  "1000-3000": {
+   "unclassified": 2383,
+   "classified": 2620
+  },
+  "200-500": {
+   "unclassified": 3679,
+   "classified": 1593
+  },
+  "500-1000": {
+   "unclassified": 2125,
+   "classified": 1244
+  },
+  ">=3000": {
+   "unclassified": 1222,
+   "classified": 2848
+  }
+ },
+ "leftover_leaf_vs_nt_subthreshold": {
+  "leaf_with_subthreshold_aln_same_mag": 3022,
+  "leaf_no_nt_aln": 4490,
+  "leaf_with_subthreshold_aln_other_mag": 1728
+ },
+ "abundance_effect": {
+  "65": {
+   "reads_added_to_mags": 9240,
+   "reads_added_frac_of_all": 0.09231968187676722,
+   "clade_mass_reads": 1311,
+   "clade_mass_frac_of_all": 0.01309860421433353,
+   "mag_read_share_before": 0.7881942709842437,
+   "mag_read_share_after": 0.880513952861011,
+   "L1_shift_renormalized_read_share": 0.11169344990134107,
+   "L1_shift_renormalized_per_length_share": 0.1138007022909974,
+   "max_abs_shift_top30_pts": 1.2716240354213344,
+   "largest_relative_gain_mags(R_nt>=50)": [
+    [
+     "coasm_bin.55",
+     2.208,
+     231,
+     510,
+     "98.640000"
+    ],
+    [
+     "coasm_bin.251",
+     1.458,
+     83,
+     121,
+     "62.940000"
+    ],
+    [
+     "coasm_bin.131",
+     1.361,
+     83,
+     113,
+     "52.420000"
+    ],
+    [
+     "coasm_bin.347",
+     1.137,
+     51,
+     58,
+     "100.000000"
+    ],
+    [
+     "coasm_bin.15",
+     1.115,
+     52,
+     58,
+     "99.860000"
+    ],
+    [
+     "coasm_bin.538",
+     1.08,
+     50,
+     54,
+     "85.920000"
+    ],
+    [
+     "coasm_bin.540",
+     0.929,
+     127,
+     118,
+     "83.240000"
+    ],
+    [
+     "coasm_bin.256",
+     0.764,
+     72,
+     55,
+     "82.840000"
+    ],
+    [
+     "CAN_4_bin.72",
+     0.717,
+     293,
+     210,
+     "63.190000"
+    ],
+    [
+     "coasm_bin.476",
+     0.672,
+     238,
+     160,
+     "99.980000"
+    ]
+   ],
+   "top_clade_nodes": [
+    [
+     "genus:g__Competibacter",
+     311
+    ],
+    [
+     "genus:g__Accumulibacter",
+     119
+    ],
+    [
+     "genus:g__Zoogloea",
+     92
+    ],
+    [
+     "superkingdom:d__Bacteria",
+     89
+    ],
+    [
+     "family:f__Rhodocyclaceae",
+     80
+    ],
+    [
+     "phylum:p__Pseudomonadota",
+     61
+    ],
+    [
+     "family:f__Competibacteraceae",
+     51
+    ],
+    [
+     "class:c__Gammaproteobacteria",
+     43
+    ],
+    [
+     "genus:g__Competibacter_A",
+     35
+    ],
+    [
+     "genus:g__Hydrogenophaga",
+     29
+    ],
+    [
+     "order:o__Burkholderiales",
+     24
+    ],
+    [
+     "genus:g__Dokdonella",
+     23
+    ]
+   ]
+  },
+  "80": {
+   "reads_added_to_mags": 9240,
+   "reads_added_frac_of_all": 0.09231968187676722,
+   "clade_mass_reads": 1311,
+   "clade_mass_frac_of_all": 0.01309860421433353,
+   "mag_read_share_before": 0.7881942709842437,
+   "mag_read_share_after": 0.880513952861011,
+   "L1_shift_renormalized_read_share": 0.11169344990134107,
+   "L1_shift_renormalized_per_length_share": 0.1138007022909974,
+   "max_abs_shift_top30_pts": 1.2716240354213344,
+   "largest_relative_gain_mags(R_nt>=50)": [
+    [
+     "coasm_bin.55",
+     2.208,
+     231,
+     510,
+     "98.640000"
+    ],
+    [
+     "coasm_bin.251",
+     1.458,
+     83,
+     121,
+     "62.940000"
+    ],
+    [
+     "coasm_bin.131",
+     1.361,
+     83,
+     113,
+     "52.420000"
+    ],
+    [
+     "coasm_bin.347",
+     1.137,
+     51,
+     58,
+     "100.000000"
+    ],
+    [
+     "coasm_bin.15",
+     1.115,
+     52,
+     58,
+     "99.860000"
+    ],
+    [
+     "coasm_bin.538",
+     1.08,
+     50,
+     54,
+     "85.920000"
+    ],
+    [
+     "coasm_bin.540",
+     0.929,
+     127,
+     118,
+     "83.240000"
+    ],
+    [
+     "coasm_bin.256",
+     0.764,
+     72,
+     55,
+     "82.840000"
+    ],
+    [
+     "CAN_4_bin.72",
+     0.717,
+     293,
+     210,
+     "63.190000"
+    ],
+    [
+     "coasm_bin.476",
+     0.672,
+     238,
+     160,
+     "99.980000"
+    ]
+   ],
+   "top_clade_nodes": [
+    [
+     "genus:g__Competibacter",
+     311
+    ],
+    [
+     "genus:g__Accumulibacter",
+     119
+    ],
+    [
+     "genus:g__Zoogloea",
+     92
+    ],
+    [
+     "superkingdom:d__Bacteria",
+     89
+    ],
+    [
+     "family:f__Rhodocyclaceae",
+     80
+    ],
+    [
+     "phylum:p__Pseudomonadota",
+     61
+    ],
+    [
+     "family:f__Competibacteraceae",
+     51
+    ],
+    [
+     "class:c__Gammaproteobacteria",
+     43
+    ],
+    [
+     "genus:g__Competibacter_A",
+     35
+    ],
+    [
+     "genus:g__Hydrogenophaga",
+     29
+    ],
+    [
+     "order:o__Burkholderiales",
+     24
+    ],
+    [
+     "genus:g__Dokdonella",
+     23
+    ]
+   ]
+  },
+  "100": {
+   "reads_added_to_mags": 8373,
+   "reads_added_frac_of_all": 0.08365721822014847,
+   "clade_mass_reads": 2178,
+   "clade_mass_frac_of_all": 0.02176106787095227,
+   "mag_read_share_before": 0.7881942709842437,
+   "mag_read_share_after": 0.8718514892043921,
+   "L1_shift_renormalized_read_share": 0.10164355849641403,
+   "L1_shift_renormalized_per_length_share": 0.10366734909000516,
+   "max_abs_shift_top30_pts": 1.1517735241624334,
+   "largest_relative_gain_mags(R_nt>=50)": [
+    [
+     "coasm_bin.55",
+     2.1,
+     231,
+     485,
+     "98.640000"
+    ],
+    [
+     "coasm_bin.251",
+     1.361,
+     83,
+     113,
+     "62.940000"
+    ],
+    [
+     "coasm_bin.131",
+     1.277,
+     83,
+     106,
+     "52.420000"
+    ],
+    [
+     "coasm_bin.15",
+     1.019,
+     52,
+     53,
+     "99.860000"
+    ],
+    [
+     "coasm_bin.538",
+     0.96,
+     50,
+     48,
+     "85.920000"
+    ],
+    [
+     "coasm_bin.347",
+     0.922,
+     51,
+     47,
+     "100.000000"
+    ],
+    [
+     "coasm_bin.540",
+     0.913,
+     127,
+     116,
+     "83.240000"
+    ],
+    [
+     "coasm_bin.256",
+     0.694,
+     72,
+     50,
+     "82.840000"
+    ],
+    [
+     "CAN_4_bin.72",
+     0.686,
+     293,
+     201,
+     "63.190000"
+    ],
+    [
+     "coasm_bin.255",
+     0.625,
+     80,
+     50,
+     "85.340000"
+    ]
+   ],
+   "top_clade_nodes": [
+    [
+     "genus:g__Competibacter",
+     381
+    ],
+    [
+     "genus:g__Accumulibacter",
+     204
+    ],
+    [
+     "genus:g__Zoogloea",
+     116
+    ],
+    [
+     "superkingdom:d__Bacteria",
+     89
+    ],
+    [
+     "family:f__Rhodocyclaceae",
+     80
+    ],
+    [
+     "genus:g__Competibacter_A",
+     72
+    ],
+    [
+     "phylum:p__Pseudomonadota",
+     61
+    ],
+    [
+     "genus:g__Azonexus",
+     52
+    ],
+    [
+     "family:f__Competibacteraceae",
+     51
+    ],
+    [
+     "class:c__Gammaproteobacteria",
+     43
+    ],
+    [
+     "genus:g__Hydrogenophaga",
+     43
+    ],
+    [
+     "genus:g__Thauera",
+     35
+    ]
+   ]
+  },
+  "125": {
+   "reads_added_to_mags": 6713,
+   "reads_added_frac_of_all": 0.06707164766653012,
+   "clade_mass_reads": 3838,
+   "clade_mass_frac_of_all": 0.038346638424570624,
+   "mag_read_share_before": 0.7881942709842437,
+   "mag_read_share_after": 0.8552659186507738,
+   "L1_shift_renormalized_read_share": 0.08104671587914859,
+   "L1_shift_renormalized_per_length_share": 0.08363251010454573,
+   "max_abs_shift_top30_pts": 0.9270387841588623,
+   "largest_relative_gain_mags(R_nt>=50)": [
+    [
+     "coasm_bin.55",
+     1.818,
+     231,
+     420,
+     "98.640000"
+    ],
+    [
+     "coasm_bin.251",
+     1.169,
+     83,
+     97,
+     "62.940000"
+    ],
+    [
+     "coasm_bin.131",
+     1.072,
+     83,
+     89,
+     "52.420000"
+    ],
+    [
+     "coasm_bin.15",
+     0.75,
+     52,
+     39,
+     "99.860000"
+    ],
+    [
+     "coasm_bin.540",
+     0.732,
+     127,
+     93,
+     "83.240000"
+    ],
+    [
+     "coasm_bin.347",
+     0.706,
+     51,
+     36,
+     "100.000000"
+    ],
+    [
+     "CAN_4_bin.72",
+     0.611,
+     293,
+     179,
+     "63.190000"
+    ],
+    [
+     "coasm_bin.256",
+     0.556,
+     72,
+     40,
+     "82.840000"
+    ],
+    [
+     "coasm_bin.539",
+     0.51,
+     255,
+     130,
+     "99.980000"
+    ],
+    [
+     "coasm_bin.125",
+     0.483,
+     120,
+     58,
+     "51.240000"
+    ]
+   ],
+   "top_clade_nodes": [
+    [
+     "genus:g__Competibacter",
+     530
+    ],
+    [
+     "genus:g__Accumulibacter",
+     340
+    ],
+    [
+     "genus:g__Competibacter_A",
+     171
+    ],
+    [
+     "genus:g__Zoogloea",
+     148
+    ],
+    [
+     "genus:g__Azonexus",
+     104
+    ],
+    [
+     "genus:g__Thauera",
+     95
+    ],
+    [
+     "superkingdom:d__Bacteria",
+     89
+    ],
+    [
+     "genus:g__Hydrogenophaga",
+     80
+    ],
+    [
+     "family:f__Rhodocyclaceae",
+     80
+    ],
+    [
+     "phylum:p__Pseudomonadota",
+     61
+    ],
+    [
+     "genus:g__Contendibacter",
+     55
+    ],
+    [
+     "family:f__Competibacteraceae",
+     51
+    ]
+   ]
+  },
+  "150": {
+   "reads_added_to_mags": 5422,
+   "reads_added_frac_of_all": 0.054172869603445,
+   "clade_mass_reads": 5129,
+   "clade_mass_frac_of_all": 0.05124541648765574,
+   "mag_read_share_before": 0.7881942709842437,
+   "mag_read_share_after": 0.8423671405876887,
+   "L1_shift_renormalized_read_share": 0.06545940777013992,
+   "L1_shift_renormalized_per_length_share": 0.06812835076334116,
+   "max_abs_shift_top30_pts": 0.7597191220087063,
+   "largest_relative_gain_mags(R_nt>=50)": [
+    [
+     "coasm_bin.55",
+     1.641,
+     231,
+     379,
+     "98.640000"
+    ],
+    [
+     "coasm_bin.251",
+     0.988,
+     83,
+     82,
+     "62.940000"
+    ],
+    [
+     "coasm_bin.131",
+     0.904,
+     83,
+     75,
+     "52.420000"
+    ],
+    [
+     "coasm_bin.15",
+     0.577,
+     52,
+     30,
+     "99.860000"
+    ],
+    [
+     "CAN_4_bin.72",
+     0.539,
+     293,
+     158,
+     "63.190000"
+    ],
+    [
+     "coasm_bin.347",
+     0.529,
+     51,
+     27,
+     "100.000000"
+    ],
+    [
+     "coasm_bin.540",
+     0.465,
+     127,
+     59,
+     "83.240000"
+    ],
+    [
+     "coasm_bin.539",
+     0.451,
+     255,
+     115,
+     "99.980000"
+    ],
+    [
+     "coasm_bin.125",
+     0.408,
+     120,
+     49,
+     "51.240000"
+    ],
+    [
+     "coasm_bin.476",
+     0.395,
+     238,
+     94,
+     "99.980000"
+    ]
+   ],
+   "top_clade_nodes": [
+    [
+     "genus:g__Competibacter",
+     670
+    ],
+    [
+     "genus:g__Accumulibacter",
+     432
+    ],
+    [
+     "genus:g__Competibacter_A",
+     265
+    ],
+    [
+     "genus:g__Zoogloea",
+     193
+    ],
+    [
+     "genus:g__Thauera",
+     154
+    ],
+    [
+     "genus:g__Azonexus",
+     152
+    ],
+    [
+     "genus:g__Hydrogenophaga",
+     92
+    ],
+    [
+     "genus:g__Contendibacter",
+     92
+    ],
+    [
+     "superkingdom:d__Bacteria",
+     89
+    ],
+    [
+     "family:f__Rhodocyclaceae",
+     80
+    ],
+    [
+     "genus:g__Defluviicoccus",
+     66
+    ],
+    [
+     "phylum:p__Pseudomonadota",
+     61
+    ]
+   ]
+  },
+  "200": {
+   "reads_added_to_mags": 3416,
+   "reads_added_frac_of_all": 0.03413030663322909,
+   "clade_mass_reads": 7135,
+   "clade_mass_frac_of_all": 0.07128797945787166,
+   "mag_read_share_before": 0.7881942709842437,
+   "mag_read_share_after": 0.8223245776174728,
+   "L1_shift_renormalized_read_share": 0.04185753414924686,
+   "L1_shift_renormalized_per_length_share": 0.04441032459962186,
+   "max_abs_shift_top30_pts": 0.496813488398537,
+   "largest_relative_gain_mags(R_nt>=50)": [
+    [
+     "coasm_bin.55",
+     1.173,
+     231,
+     271,
+     "98.640000"
+    ],
+    [
+     "coasm_bin.251",
+     0.699,
+     83,
+     58,
+     "62.940000"
+    ],
+    [
+     "coasm_bin.131",
+     0.542,
+     83,
+     45,
+     "52.420000"
+    ],
+    [
+     "CAN_4_bin.72",
+     0.403,
+     293,
+     118,
+     "63.190000"
+    ],
+    [
+     "coasm_bin.15",
+     0.385,
+     52,
+     20,
+     "99.860000"
+    ],
+    [
+     "coasm_bin.539",
+     0.353,
+     255,
+     90,
+     "99.980000"
+    ],
+    [
+     "coasm_bin.125",
+     0.308,
+     120,
+     37,
+     "51.240000"
+    ],
+    [
+     "coasm_bin.256",
+     0.278,
+     72,
+     20,
+     "82.840000"
+    ],
+    [
+     "coasm_bin.476",
+     0.273,
+     238,
+     65,
+     "99.980000"
+    ],
+    [
+     "coasm_bin.497",
+     0.254,
+     67,
+     17,
+     "98.390000"
+    ]
+   ],
+   "top_clade_nodes": [
+    [
+     "genus:g__Competibacter",
+     926
+    ],
+    [
+     "genus:g__Accumulibacter",
+     632
+    ],
+    [
+     "genus:g__Competibacter_A",
+     413
+    ],
+    [
+     "genus:g__Zoogloea",
+     275
+    ],
+    [
+     "genus:g__Thauera",
+     263
+    ],
+    [
+     "genus:g__Azonexus",
+     215
+    ],
+    [
+     "genus:g__Contendibacter",
+     152
+    ],
+    [
+     "genus:g__Hydrogenophaga",
+     124
+    ],
+    [
+     "genus:g__Kaistella",
+     96
+    ],
+    [
+     "genus:g__Defluviicoccus",
+     93
+    ],
+    [
+     "genus:g__Flavobacterium",
+     92
+    ],
+    [
+     "superkingdom:d__Bacteria",
+     89
+    ]
+   ]
+  },
+  "300": {
+   "reads_added_to_mags": 1196,
+   "reads_added_frac_of_all": 0.01194960384465515,
+   "clade_mass_reads": 9355,
+   "clade_mass_frac_of_all": 0.0934686822464456,
+   "mag_read_share_before": 0.7881942709842437,
+   "mag_read_share_after": 0.8001438748288988,
+   "L1_shift_renormalized_read_share": 0.016961333182047126,
+   "L1_shift_renormalized_per_length_share": 0.018575623532371445,
+   "max_abs_shift_top30_pts": 0.1913890805081614,
+   "largest_relative_gain_mags(R_nt>=50)": [
+    [
+     "coasm_bin.55",
+     0.524,
+     231,
+     121,
+     "98.640000"
+    ],
+    [
+     "coasm_bin.251",
+     0.289,
+     83,
+     24,
+     "62.940000"
+    ],
+    [
+     "CAN_4_bin.72",
+     0.232,
+     293,
+     68,
+     "63.190000"
+    ],
+    [
+     "coasm_bin.125",
+     0.158,
+     120,
+     19,
+     "51.240000"
+    ],
+    [
+     "coasm_bin.539",
+     0.153,
+     255,
+     39,
+     "99.980000"
+    ],
+    [
+     "coasm_bin.497",
+     0.149,
+     67,
+     10,
+     "98.390000"
+    ],
+    [
+     "coasm_bin.131",
+     0.145,
+     83,
+     12,
+     "52.420000"
+    ],
+    [
+     "coasm_bin.529",
+     0.135,
+     223,
+     30,
+     "88.960000"
+    ],
+    [
+     "CAN_4_bin.116",
+     0.115,
+     540,
+     62,
+     "98.190000"
+    ],
+    [
+     "coasm_bin.293",
+     0.108,
+     93,
+     10,
+     "92.380000"
+    ]
+   ],
+   "top_clade_nodes": [
+    [
+     "genus:g__Competibacter",
+     1250
+    ],
+    [
+     "genus:g__Accumulibacter",
+     894
+    ],
+    [
+     "genus:g__Competibacter_A",
+     565
+    ],
+    [
+     "genus:g__Thauera",
+     432
+    ],
+    [
+     "genus:g__Zoogloea",
+     334
+    ],
+    [
+     "genus:g__Azonexus",
+     277
+    ],
+    [
+     "genus:g__Contendibacter",
+     214
+    ],
+    [
+     "genus:g__Kaistella",
+     176
+    ],
+    [
+     "genus:g__Flavobacterium",
+     161
+    ],
+    [
+     "genus:g__Hydrogenophaga",
+     154
+    ],
+    [
+     "genus:g__Desulfobacillus",
+     114
+    ],
+    [
+     "genus:g__Hoeflea",
+     107
+    ]
+   ]
+  }
+ },
+ "loo_per_excluded_mag": {
+  "CAN_1_bin.210": {
+   "set": "A",
+   "genus": "g__Dokdonella",
+   "reads": 1128,
+   "leaf_calls": 1017,
+   "leaf_calls_score>=200": 941,
+   "top_recipients": [
+    [
+     "coasm_bin.277",
+     628,
+     "g__Dokdonella"
+    ],
+    [
+     "CAN_1_bin.148",
+     248,
+     "g__Dokdonella"
+    ],
+    [
+     "coasm_bin.496",
+     97,
+     "g__Dokdonella"
+    ],
+    [
+     "CAN_4_bin.140",
+     16,
+     "g__GCA-013693735"
+    ]
+   ]
+  },
+  "CAN_1_bin.77": {
+   "set": "A",
+   "genus": "g__UBA5066",
+   "reads": 1398,
+   "leaf_calls": 1210,
+   "leaf_calls_score>=200": 1008,
+   "top_recipients": [
+    [
+     "CAN_2_bin.176",
+     961,
+     "g__UBA5066"
+    ],
+    [
+     "coasm_bin.318",
+     167,
+     "g__UBA5066"
+    ],
+    [
+     "CAN_1_bin.107",
+     7,
+     "g__JAEXTR01"
+    ],
+    [
+     "coasm_bin.556",
+     6,
+     "g__CAZAIE01"
+    ]
+   ]
+  },
+  "CAN_1_bin.98": {
+   "set": "A",
+   "genus": "g__Accumulibacter",
+   "reads": 4179,
+   "leaf_calls": 3393,
+   "leaf_calls_score>=200": 2582,
+   "top_recipients": [
+    [
+     "coasm_bin.476",
+     874,
+     "g__Accumulibacter"
+    ],
+    [
+     "CAN_4_bin.64",
+     822,
+     "g__Accumulibacter"
+    ],
+    [
+     "coasm_bin.185",
+     635,
+     "g__Accumulibacter"
+    ],
+    [
+     "coasm_bin.250",
+     571,
+     "g__Accumulibacter"
+    ]
+   ]
+  },
+  "CAN_2_bin.125": {
+   "set": "A",
+   "genus": "g__Pseudoxanthomonas_A",
+   "reads": 2464,
+   "leaf_calls": 2326,
+   "leaf_calls_score>=200": 2069,
+   "top_recipients": [
+    [
+     "CAN_3_bin.13",
+     2060,
+     "g__Pseudoxanthomonas_A"
+    ],
+    [
+     "coasm_bin.367",
+     33,
+     "g__Luteimonas"
+    ],
+    [
+     "CAN_3_bin.43",
+     33,
+     "g__Luteimonas"
+    ],
+    [
+     "CAN_2_bin.159",
+     27,
+     "g__Pseudoxanthomonas"
+    ]
+   ]
+  },
+  "CAN_2_bin.23": {
+   "set": "A",
+   "genus": "g__Zoogloea",
+   "reads": 679,
+   "leaf_calls": 606,
+   "leaf_calls_score>=200": 556,
+   "top_recipients": [
+    [
+     "CAN_2_bin.56",
+     177,
+     "g__Zoogloea"
+    ],
+    [
+     "CAN_3_bin.150",
+     144,
+     "g__Zoogloea"
+    ],
+    [
+     "coasm_bin.222",
+     122,
+     "g__Zoogloea"
+    ],
+    [
+     "CAN_4_bin.116",
+     72,
+     "g__Competibacter"
+    ]
+   ]
+  },
+  "CAN_2_bin.85": {
+   "set": "A",
+   "genus": "g__Competibacter",
+   "reads": 11429,
+   "leaf_calls": 8384,
+   "leaf_calls_score>=200": 7388,
+   "top_recipients": [
+    [
+     "CAN_5_bin.106",
+     3627,
+     "g__Competibacter"
+    ],
+    [
+     "CAN_4_bin.192",
+     1874,
+     "g__Competibacter"
+    ],
+    [
+     "coasm_bin.365",
+     423,
+     "g__Contendibacter"
+    ],
+    [
+     "coasm_bin.55",
+     398,
+     "g__Competibacter"
+    ]
+   ]
+  },
+  "CAN_3_bin.221": {
+   "set": "A",
+   "genus": "g__OLB5",
+   "reads": 1717,
+   "leaf_calls": 872,
+   "leaf_calls_score>=200": 628,
+   "top_recipients": [
+    [
+     "coasm_bin.466",
+     542,
+     "g__OLB5"
+    ],
+    [
+     "CAN_5_bin.167",
+     219,
+     "g__OLB5"
+    ],
+    [
+     "coasm_bin.337",
+     18,
+     "g__UBA9002"
+    ],
+    [
+     "CAN_1_bin.2",
+     15,
+     "g__JAFDZO01"
+    ]
+   ]
+  },
+  "CAN_4_bin.208": {
+   "set": "A",
+   "genus": "g__Proximibacter",
+   "reads": 724,
+   "leaf_calls": 623,
+   "leaf_calls_score>=200": 549,
+   "top_recipients": [
+    [
+     "CAN_3_bin.208",
+     529,
+     "g__Proximibacter"
+    ],
+    [
+     "coasm_bin.529",
+     8,
+     "g__Azonexus"
+    ],
+    [
+     "CAN_4_bin.195",
+     7,
+     "g__Azonexus"
+    ],
+    [
+     "coasm_bin.256",
+     7,
+     "g__Azonexus"
+    ]
+   ]
+  },
+  "CAN_5_bin.40": {
+   "set": "A",
+   "genus": "g__Simplicispira",
+   "reads": 1159,
+   "leaf_calls": 987,
+   "leaf_calls_score>=200": 768,
+   "top_recipients": [
+    [
+     "coasm_bin.249",
+     710,
+     "g__Simplicispira"
+    ],
+    [
+     "coasm_bin.2",
+     74,
+     "g__Ottowia"
+    ],
+    [
+     "coasm_bin.51",
+     26,
+     "g__Hydrogenophaga"
+    ],
+    [
+     "coasm_bin.563",
+     21,
+     "g__Hydrogenophaga"
+    ]
+   ]
+  },
+  "coasm_bin.481": {
+   "set": "A",
+   "genus": "g__Leptovillus",
+   "reads": 1451,
+   "leaf_calls": 1147,
+   "leaf_calls_score>=200": 712,
+   "top_recipients": [
+    [
+     "coasm_bin.10",
+     893,
+     "g__Leptovillus"
+    ],
+    [
+     "CAN_4_bin.107",
+     15,
+     "g__Caldilinea"
+    ],
+    [
+     "coasm_bin.260",
+     14,
+     "g__JAAEKA01"
+    ],
+    [
+     "coasm_bin.543",
+     14,
+     "g__Fen-1058"
+    ]
+   ]
+  },
+  "CAN_1_bin.84": {
+   "set": "B",
+   "genus": "g__CFX2",
+   "reads": 780,
+   "leaf_calls": 553,
+   "leaf_calls_score>=200": 243,
+   "top_recipients": [
+    [
+     "coasm_bin.313",
+     146,
+     "g__JACKCG01"
+    ],
+    [
+     "coasm_bin.325",
+     76,
+     "g__Flexifilum"
+    ],
+    [
+     "coasm_bin.519",
+     72,
+     "g__Flexifilum"
+    ],
+    [
+     "CAN_4_bin.70",
+     40,
+     "g__DAOTWC01"
+    ]
+   ]
+  },
+  "CAN_2_bin.159": {
+   "set": "B",
+   "genus": "g__Pseudoxanthomonas",
+   "reads": 504,
+   "leaf_calls": 391,
+   "leaf_calls_score>=200": 259,
+   "top_recipients": [
+    [
+     "CAN_3_bin.13",
+     72,
+     "g__Pseudoxanthomonas_A"
+    ],
+    [
+     "CAN_2_bin.125",
+     47,
+     "g__Pseudoxanthomonas_A"
+    ],
+    [
+     "coasm_bin.367",
+     43,
+     "g__Luteimonas"
+    ],
+    [
+     "CAN_3_bin.43",
+     36,
+     "g__Luteimonas"
+    ]
+   ]
+  },
+  "CAN_3_bin.203": {
+   "set": "B",
+   "genus": "g__JAEULV01",
+   "reads": 1213,
+   "leaf_calls": 704,
+   "leaf_calls_score>=200": 333,
+   "top_recipients": [
+    [
+     "coasm_bin.178",
+     129,
+     "g__CALBKH01"
+    ],
+    [
+     "coasm_bin.394",
+     35,
+     "g__Chelatococcus"
+    ],
+    [
+     "coasm_bin.420",
+     30,
+     "g__Arvimicrobium"
+    ],
+    [
+     "CAN_5_bin.1",
+     28,
+     "g__Rhabdaerophilum"
+    ]
+   ]
+  },
+  "CAN_4_bin.236": {
+   "set": "B",
+   "genus": "g__Thauera",
+   "reads": 10184,
+   "leaf_calls": 6859,
+   "leaf_calls_score>=200": 4156,
+   "top_recipients": [
+    [
+     "coasm_bin.131",
+     1144,
+     "g__Azoarcus_F"
+    ],
+    [
+     "CAN_3_bin.216",
+     737,
+     "g__Zoogloea"
+    ],
+    [
+     "coasm_bin.529",
+     466,
+     "g__Azonexus"
+    ],
+    [
+     "coasm_bin.208",
+     346,
+     "g__Niveibacterium"
+    ]
+   ]
+  },
+  "CAN_5_bin.147": {
+   "set": "B",
+   "genus": "g__SpSt-398",
+   "reads": 680,
+   "leaf_calls": 504,
+   "leaf_calls_score>=200": 248,
+   "top_recipients": [
+    [
+     "coasm_bin.492",
+     154,
+     "g__CADEDV01"
+    ],
+    [
+     "CAN_5_bin.112",
+     98,
+     "g__JJ008"
+    ],
+    [
+     "CAN_3_bin.205",
+     33,
+     "g__Niabella"
+    ],
+    [
+     "coasm_bin.364",
+     32,
+     "g__Sediminibacterium"
+    ]
+   ]
+  },
+  "CAN_5_bin.177": {
+   "set": "B",
+   "genus": "g__Lysobacter_I",
+   "reads": 1580,
+   "leaf_calls": 1135,
+   "leaf_calls_score>=200": 734,
+   "top_recipients": [
+    [
+     "coasm_bin.449",
+     140,
+     "g__Thermomonas"
+    ],
+    [
+     "coasm_bin.367",
+     116,
+     "g__Luteimonas"
+    ],
+    [
+     "CAN_3_bin.43",
+     94,
+     "g__Luteimonas"
+    ],
+    [
+     "CAN_2_bin.125",
+     69,
+     "g__Pseudoxanthomonas_A"
+    ]
+   ]
+  },
+  "coasm_bin.365": {
+   "set": "B",
+   "genus": "g__Contendibacter",
+   "reads": 461,
+   "leaf_calls": 356,
+   "leaf_calls_score>=200": 304,
+   "top_recipients": [
+    [
+     "CAN_4_bin.72",
+     65,
+     "g__Competibacter_A"
+    ],
+    [
+     "CAN_2_bin.85",
+     64,
+     "g__Competibacter"
+    ],
+    [
+     "coasm_bin.55",
+     50,
+     "g__Competibacter"
+    ],
+    [
+     "CAN_4_bin.25",
+     40,
+     "g__Competibacter_A"
+    ]
+   ]
+  }
+ },
+ "mixture_overall_alpha": 0.19978354978354979,
+ "mixture_by_length": {
+  "0-200": {
+   "n_own": 8,
+   "n_loo_false": 2,
+   "n_leftover_leaf": 1846,
+   "alpha_own_like": 1.0,
+   "median_score_own": 135,
+   "median_score_loo_false": 146,
+   "median_score_leftover_leaf": 202
+  },
+  "200-500": {
+   "n_own": 11042,
+   "n_loo_false": 3961,
+   "n_leftover_leaf": 1403,
+   "alpha_own_like": 0.0,
+   "median_score_own": 354,
+   "median_score_loo_false": 194,
+   "median_score_leftover_leaf": 133
+  },
+  "500-1000": {
+   "n_own": 9264,
+   "n_loo_false": 4192,
+   "n_leftover_leaf": 1097,
+   "alpha_own_like": 0.0,
+   "median_score_own": 545,
+   "median_score_loo_false": 249,
+   "median_score_leftover_leaf": 140
+  },
+  "1000-3000": {
+   "n_own": 18094,
+   "n_loo_false": 9435,
+   "n_leftover_leaf": 2334,
+   "alpha_own_like": 0.0,
+   "median_score_own": 832,
+   "median_score_loo_false": 342,
+   "median_score_leftover_leaf": 162
+  },
+  ">=3000": {
+   "n_own": 23104,
+   "n_loo_false": 13477,
+   "n_leftover_leaf": 2560,
+   "alpha_own_like": 0.0,
+   "median_score_own": 1218,
+   "median_score_loo_false": 496,
+   "median_score_leftover_leaf": 188
+  }
+ }
+}

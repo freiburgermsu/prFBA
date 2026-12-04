@@ -1,0 +1,22 @@
+{
+ "object_id": "ref:122b53d7c3af49a503cb82ab1917ced1b468925f8b60643eb13af961daf30bf3",
+ "name": "uniref90_2026_03_subset3.5M",
+ "visibility": "private",
+ "kaiju_version": "kaiju 1.10.4",
+ "sources": [
+  "e03014f0067001df1e21598bedd10e879d20753b14ec2a9e540642e561974f3f"
+ ],
+ "taxonomy": "5631f881d8d68df9a7527aec1eeef1aac11bb2a39f2d6965e419fb91e68eb777",
+ "sequences_in": 3554960,
+ "db_sequences": 3671716,
+ "db_residues": 4684096099,
+ "records_split": 54957,
+ "pieces_dropped_short": 22696,
+ "min_piece_length": 11,
+ "taxid_remapped_merged": 3406,
+ "taxid_unknown": 14,
+ "unknown_taxid": "root",
+ "_acceptance": {
+  "wall_seconds": 998.3
+ }
+}

@@ -1,0 +1,633 @@
+# Orchestrator checklist (mag_pipeline build, 2026-12-03 CST)
+
+Running (1:55 PM CST):
+- unit magp-refine-R2A_B_H2O (rule competitive, max_iter 5) -> runs/R2A_B_H2O/refine.log
+- workflows: length study wf_6df17747-cc3 (W4), wave2 wf_bb4c118e-f10 (W3 planted + W5 recruit),
+  core-verify wf_19f61de6-c46 (tests + review of my modules), wave3 wf_e9d69a4b-b56 (W6a refdb/fragments, W6b cluster)
+- clone ready, NOT launched: runs/R2A_B_H2O.combined (combined-rule loop)
+
+Before launching anything heavy:
+- FM headroom: hold the combined-rule loop and checkm1-final until the agents' pilots are done.
+- checkm1-final as a unit with -p MemoryMax=30G under /usr/bin/time -v (20 GB is an estimate);
+  verify unchanged MAGs reproduce their baseline CheckM1 exactly (else 0 vs final is not like with like).
+
+W3 (planted benchmark), before its full run / before freezing the default rule:
+- report distinct recipient-donor PAIRS per relation class (not just contigs); if same-genus /
+  same-family are thin, say so beside the criterion and lean on the panel arm for those classes
+  (cross-sample donors only fair to alignment-only rules: no depth).
+- report the criterion with and without R2A_B_H2O (three audit conditions were tuned on it:
+  minority-anchor threshold, GUNC-fail gate, coherent-alternative clade).
+- do not retune the QC gate on the pilot; W3's gate check at 50-70% completeness is the arbiter.
+
+W5 (recruit) before accepting recruit/bins:
+- split RECRUITED by winner type (MAG-contig leaf vs grouped reference);
+- run qc.gate on recruit/bins vs final/bins per MAG (CheckM2+GUNC); if MAG-leaf recruits raise
+  contamination, restrict FASTA additions to reference wins over regions the MAG does not already
+  cover, or gate/revert per MAG like the loop.
+
+Then: pipeline.py (end-to-end driver), README results, final report to the user.
+
+## Pilot results (4:05 PM CST)
+- competitive loop: done (runs/R2A_B_H2O, pre-fix code); KEEP 11->12, HQ 7->9; CheckM1 fixed-marker
+  contamination median -2.1 (10 better, 0 worse of 18 changed); unchanged MAGs reproduce baseline.
+- combined loop: done (runs/R2A_B_H2O.combined, pre-fix code); KEEP 11->14 (Bin.019, Bin.072_sub via
+  GUNC flip only: CheckM1 contamination -0.5 / 0.0, circular); CheckM1 fixed-marker median -0.5.
+- pre-fix code snapshot: runs/code_snapshot_prefix_2026-12-03/ (sha256 in SHA256SUMS).
+
+## Core-verify triage (review/core_verify_2026-12-03.json: 8 confirmed majors, 3 refuted, 50 unverified minors)
+Batch A (changes decisions; me, contig_audit.py; measure on iter0 PAFs first, one fix at a time):
+- [11,24,44,58] cross-domain competitor ('' shared rank) treated as same-family: measure known-no-shared vs
+  unknown among built MAGs' no-own rows; sentinel if unknowns exist; DESIGN 4.3.
+- [26,12,17,52] parse_paf: clip matches (never > length); aln_frac definition (all vs kept) + 10% tolerance
+  measured, chosen, dated in DESIGN 4.2; check recruit/fragsearch/cluster consistency.
+- [45,46,14,28,34] cap: never CONVERGED with pending KEEP_CAPPED; list in unapplied (why=capped); prefix vs
+  first-fit replayed both ways before choosing.
+- [13,30,51] FLOOR status; [16,37] round evidence to 6 digits before decide; [15,29] evidence channels.
+- [32,49] missing ref DNA: raise, not relabel abstained.
+- remove each strict xfail marker in the same edit as its fix.
+Then: rerun competitive + combined into new clone dirs (keep current two as pre-fix), CheckM1 final+fixed,
+gunc_corroboration on newly flagged rows, recompute W3 planted pilot numbers before the full benchmark.
+Batch B (no number changes; workflow on disjoint files after Batch A; accept only when the pinned test flips):
+- runs/common hardening [0,1,2,3,4,5,6,7,8,9,53]; qc [18,19,20,21,22,33,47,48]; refs [10,42,43];
+  refine [23,27,35,50]; provenance [36,38,54]; synth cache fallback [39]; audit/replay CLI params [41].
+- DESIGN-only notes: own PAFs [25], QC input names [40], KEEP_SHORT/min_len [31], run settings home [36d].
+Not now (report to user): Q-gate corroboration [59], refuted science majors [55,56,57], TNF length
+normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z <= -3).
+
+## Batch A done (4:31 PM CST): contig_audit fixes 1-6 + refine (why=capped, invariant, report line, AUDIT_VERSION)
+- iter0 attribution (both rules): rank 'none' flips 4 contigs to REMOVE_COMPETITOR (Bin.020 x3 Poseidonia,
+  Bin.066_sub x1 SOKP01; GUNC puts all 4 outside the MAG clade); parse_paf V2 flips Bin.058 NODE_1458
+  KEEP_AMBIGUOUS -> KEEP_OWN; prefix cap holds back 5 (competitive: Bin.054_sub x3, Bin.055 x2) / 6 (combined:
+  + Bin.005 NODE_720) contigs; rounding, one-sided tnf_z: no change; no cap exemption, no FLOOR at iter0.
+- reruns launched 4:32 PM CST: units magp-refine-v2 (runs/R2A_B_H2O.v2, competitive) and magp-refine-v2-combined
+  (runs/R2A_B_H2O.v2.combined); each chains refine -> checkm1-final -> checkm1-fixed (8 threads, MemoryMax 30G).
+- DO NOT edit core modules (refine, qc, contig_audit, common, runs, refs, synth) until both units finish:
+  finalize and the checkm1 processes import them later (mixed-version results). Batch B waits.
+- length study full run launched 4:27 PM CST: unit lenstudy-full (THREADS 12, MEM_CAP 45G), work/full.
+- queued: recruit.aggregate_blocks + fragsearch.aggregate_blocks still use pairwise-sum overlap / unclipped
+  matches (docstrings claim parity with contig_audit); recruit COMP_COV uses |tnf_z| (two-sided). After wave2/3.
+
+## Batch B launched 4:49 PM CST in staging copies (workflow wf_7d878aad-7af)
+- staging: scratchpad/batchB/{A,B,C}/prFBA (code copies; runs/, cache/, top-level prFBA entries are symlinks);
+  baseline copies + BASELINE_SHA256SUMS of the owned files in scratchpad/batchB/.
+- A = runs/common/refs [0-10,38,42,43,53,54]; B = qc/synth/refine [18-23,27,33,35,36ac,39,47,48,50];
+  C = contig_audit CLI params + audit.json stamps [41,36b,54b].
+- MERGE only after both v2 units finish: check the live files still match BASELINE_SHA256SUMS, copy each
+  group's owned files in, add `init --reset` (synth.py init CLI -> runs.init_run(reset=)), apply the
+  groups' cross_group_requests and design_notes, run the full suite in the live tree.
+- DESIGN-only notes done 4:50 PM CST: [40] QC inputs keep original ids (DESIGN 2), [36d] refine settings
+  live in refine_state.json (DESIGN 2 layout), [31] KEEP_SHORT / min_len before any channel (DESIGN 4.4).
+- comparison script ready: tools/compare_runs.py (label=run_dir ...; pairs in order for the contig diff).
+- pipeline.py review + the post-wave queue (aggregate_blocks parity, recruit two-sided tnf_z, fragments
+  deciding L*, _classify labels, cluster block_len docs) run after wave2/wave3 finish.
+
+## Wave2 done (5:00 PM CST): W3 planted + W5 recruit fixed (test_planted 34, test_recruit 30 pass)
+- decided + DESIGN-noted (5:05 PM CST): W5 evidence rule (aln_frac excl. inserted bases, identity 1-de over
+  the union; call_evidence.tsv; head parquet) -> DESIGN 7; recruit COMP_COV tnf_z one-sided (code + test;
+  0 pilot contigs affected) -> DESIGN 7; W3 dose rule nested_band_to_target + panel scope `sample` deciding
+  + criterion without R2A_B_H2O -> DESIGN 6; full_run.sh evidence/score stages now run both scopes and the
+  without-R2A_B_H2O score (score_sample/criterion.json feeds checkm2_subset).
+- W3b launched 5:08 PM CST (wf_c2b992bd-cc1): panel-arm driver (step1/GUNC/audit/score), gate freshness key,
+  pilot, full-run plan.
+- after the Batch B merge: rerun test_planted, `run_planted search --redo` + `sample-step1` (step-1 records
+  are keyed by FASTA sha only); check unmapped_hits 'reason'->'match_type' consumers in validation/planted.
+- pipeline.py: `--args recruit=--reads-max-pairs N` writes read_assignments.head<N>.parquet, so cluster
+  finds no canonical parquet -> fix the driver/README after wave3 (cluster CLI may change).
+- recruit open: Bin.055 +1.03 Mbp on 0.68 Mbp -> check first in recruit-qc; R2_restored_H2O lacks its
+  unassembled mask (reads stage fails there); CLUSTER_CREDIT only toy-tested.
+- planted full run, early stages launched 5:10 PM CST: unit planted-full-early (step1 -> chimeras -> search ->
+  gunc; 12 threads, MemoryMax 40G) from code snapshot runs/code_snapshots/planted_early_2026-12-03
+  (full_run.sh now honours PLANTED_ROOT); outputs in validation/planted/work. Evidence/score after the
+  Batch B merge (evidence is keyed on contig_audit.py + qc.py sha, PAFs cached).
+- 5:50 PM CST: planted-full-early failed at `search`: skani 0.3.2 builds its full marker index (~38 GB, ~5 min)
+  above 50 query files, not 100 (measured: 50 none, 51 index). step1 + chimeras done (3 samples with 52-60 bins
+  hit 37.8 GB under MemoryMax 40G). Fixed run_planted.MAX_SEARCH_QUERIES = 50 (+ docs, test); relaunched
+  search -> gunc 5:52 PM CST as unit planted-full-early2 (snapshot planted_early2_2026-12-03).
+- PRODUCTION BUG to fix after the Batch B merge: synth.skani_search runs ONE mag_skani_hits call over all MAGs,
+  so a sample with > 50 MAGs builds the full index (38 GB) inside refine (MemoryMax 30G, EXPECT_GB 15) ->
+  chunk into <= 50-MAG calls and merge the hits JSON (same path), with a test; tell W3b (panel_run uses
+  RP.MAX_SEARCH_QUERIES as its chunk: now 50).
+
+## 6:20 PM CST: length study done, cluster rule re-choice (W6c) launched
+- lenstudy-full finished 5:50 PM CST: deciding L* (excl_v4, common set) E1 150 (censored: ladder floor, all
+  8 variants), E2 2000 (primary 1000 has excl_v4 n=8). Resolve rate binds, not length; population view below V4
+  at every L. DESIGN 8.3 notes added (result + reads decision: reads stay out of step 7 on the engine ground,
+  read arm queued, user's call).
+- pilot diagnostics (not for choosing): 100% of informative read pairs have best_id >= 0.80 (step 7 would take
+  them all); confusable groups share nearest references (g1,g2,g3,g8; g5 2/3; g6,g7 only at AF<=3%; g4 distinct)
+  -> C4 cannot pass by construction -> A7 makes C4 non-gating (disclosed: pilot2 prompted it).
+- DESIGN 9 notes added: W6b notes (cap, k0=0, tiers, imports, A1-A6, -N 50 residual, tiers) + why the k rule
+  is re-chosen + confusable organisms.
+- W6c workflow wf_8809fb01-fd3 (task w0dwq5s4z): A1 cluster.py rules (genome, nbhd-pre-90/85/80,
+  nbhd-post-85, cohit, refset; ani stage; W6a partial-build + progress fixes) -> A2 tune designs (3 x 6 Gbp,
+  300k pairs), sim tune / tune-select, TUNING.md (pre-declared selection), README A7, CRITERION v3, run_tune_fm.sh;
+  B fragments deciding L* + reads-gate text + _classify + fragsearch docstring + read_arm.py; C pipeline.py
+  (--skip-reads, reads-max-pairs, provenance). Baseline copies: scratchpad/w6c_baseline (+ w6c_BASELINE_SHA256SUMS).
+- then: launch run_tune_fm.sh (FM, ~1 h), tune-select, set DEFAULT_RULE, fill A7 placeholder, preregister,
+  full cluster_sim on poplar; launch run_read_arm_fm.sh (FM ~1.3 h, 35 GB) when FM has room.
+- v2 removal totals checked (6:20 PM CST): 1477 / 1468 vs prefix 1469 / 1459 (close; Batch A's few flips).
+- 6:35 PM CST planted-full-early2 FAILED at search's dose-0 check: 86 of 336 dose-0 skani records differ from
+  their recipients'. 80 are in the three samples with > 50 bins (R2A_C_D2, R2_C_D1, R2_restored_C_black):
+  their sample step 1 ran ONE skani call (> 50 queries -> full marker index), the chimeras ran in <= 50 chunks
+  (no index); the no-index mode finds extra very-low-AF hits (AF 0.02-0.05%, e.g. ANI 100 at AF 0.03%):
+  chimera_superset 62, other 18. 6 are order-only at exact ANI ties (R2A_B_H2O 2, R2_B_D1 1, R2_C_D2 3).
+  Selection uses the exact-tie union (ANI_KNOBS), so tie order should not change selections.
+  FIX after the Batch B merge + W3b: (1) synth.skani_search chunks <= 50 MAGs per call and merges the hits JSON,
+  canonical order per MAG (-ANI, -AF_query, -AF_ref, gid) [production: > 50-MAG samples otherwise run in index
+  mode inside refine]; (2) planted: same canonical order in the chimera path and in check_dose0_records;
+  (3) rerun sample-step1 for all samples (chunked), then search (chimera records keyed by FASTA sha are reused),
+  then gunc -> evidence -> score. Chimera searches themselves are already in the no-index mode.
+- 6:39 PM CST v2 units done (refine + checkm1-final + checkm1-fixed, both success). runs/COMPARE_prefix_vs_v2.md:
+  v2-competitive KEEP 11->12, HQ 7->9, 1477 contigs / 4.17 Mbp; CheckM1 fixed-marker contamination median -2.12
+  (10 better, 0 worse of 18; final set -2.10) = prefix; contig diffs: +9 (Bin.055 5, Bin.020 3 Poseidonia,
+  Bin.066_sub 1 SOKP01), -1 (Bin.054_sub, cap). v2-combined KEEP 11->15 (prefix 14): Bin.005 MAX_ITER, 7 contigs
+  0.12 Mbp, KEEP flip with CheckM2/CheckM1 contamination unchanged (GUNC-circular, like Bin.019 / Bin.072_sub);
+  CheckM1 fixed median -0.47 (8 better, 0 worse of 19; final set -0.51).
+  Bin.005 (v2-combined): 231 kb, 17 contigs, CheckM2 30.3% / 0.01; peeled one contig per iteration (TAXONOMY x4,
+  COMPETITOR x2, COMP_COV x2) to 10 contigs / 115 kb; CheckM2 switched specific -> general at iteration 2 and
+  completeness ROSE 28 -> 51% (model-switch artefact), GUNC flipped pass at iteration 4 -> KEEP; the gate accepted
+  each step because completeness did not drop. Report: combined-rule KEEP gains are artefacts (GUNC-circular +
+  CheckM2 model switch on a tiny bin); CheckM1 fixed contamination +0.0. Gate caveat for the user (not now [59]).
+- 7:50 PM CST poplar pre-staging STOPPED: FM -> poplar upload runs at ~1-1.5 MB/s (rsync 6.5 GB in 83 min; scp of
+  50 MB took 96 s while rsync ran), so the 42 GB REFDB copy would take ~8-9 h and starves other sessions' transfers.
+  6.5 GB sit in poplar:/scratch1/afreiburger/magp_refdb/refdb (rsync resumes incrementally; list in
+  runs/poplar_prestage/). Consequence: cluster_sim tuning + full validation run on FM (run_full_fm.sh, MemoryMax 48G,
+  needs 88 GB available); production step-8 read mapping (13.8M pairs x 41.9 Gbp REFDB) is too big for FM
+  tonight -> run the production cluster stage on a read subsample (--max-read-pairs) and say so.
+
+## 7:58 PM CST: Batch B agents hung; continuation launched; planted + DESIGN edits
+- Batch B (wf_7d878aad-7af, task www9rlfgk) STOPPED 7:57 PM CST: three of its agents hung on a turn that sent several
+  Edits to one file at once (fix B 7:09 PM, repair C 7:34 PM, repair A 7:52 PM CST); no edit of those turns was
+  applied (staging copies checked: B's qc.py 6:04 PM, C as after fix, A as after fix). The same kind of turn kept
+  working in W6c and W3b, so the hang is specific to that run. Results kept: fix A, fix C, reviews A and C
+  (scratchpad/batchB_partial_results.json; resume inputs scratchpad/batchB/resume_inputs/{A,C}.json).
+- Continuation wf_12fa39ed-654 (task woe73986w, script workflows/scripts/magp-batchB2.js): fix B (resume: items
+  18/33/47, 19-23, 27, 35, 36ac, 39, 50 done; 48's tests written, qc.py untouched) -> 2 reviews -> repair B;
+  repair C and repair A from scratch with the stored reviews. Tool rule: one Edit per file per turn.
+- Merge after it ends, as planned (BASELINE_SHA256SUMS check, owned files, init --reset, cross-group requests:
+  refine --param validation (contig_audit.parse_params), qc._gunc_table/_contig_files kept (contig_audit
+  gunc_files), planted evidence re-key (plib.audit_code hashes contig_audit.py + qc.py: rerun evidence),
+  unmapped_hits 'reason' -> 'match_type' (fragments.translate_skani fallback; refs alias), fragments TIE_BAND,
+  refine STATE = RU.RUN_STATE, in-place writers list (pipeline.py, fragments.py, fragsearch.py, refine.py,
+  plib.py, cluster_sim/sim.py ...)).
+- planted (orchestrator, 7:55 PM CST): run_planted._hit_sig compares hits in canonical order (-ANI, -AF_query,
+  -AF_ref, gid) [exact-ANI tie order carries no information]; '<= 100 per call' texts -> MAX_SEARCH_QUERIES; the
+  docstring no longer says the index leaves hits unchanged; score_planted beside text: 'each regime audits each
+  dose-0 MAG once per class'. New test test_dose0_check_ignores_hit_order_at_exact_ties_only (fails on the old
+  signature, passes now). Still to do: synth.skani_search chunking + canonical order (after the merge), then
+  sample-step1 for all samples, search --redo (all chimeras, ~40 min: one code version for every record), gunc,
+  evidence, score.
+- DESIGN 6: two dated decisions added (donor regimes of the panel arm; skani mode + canonical order of every
+  step-1 search).
+- 8:00 PM CST unit planted-panel-early (snapshot panel_early_2026-12-03, MemoryMax 32G, 12 threads): panel ->
+  panel-search -> panel-gunc -> panel-refs (none depends on the Batch B code; panel-evidence/score/gate/beside
+  after the merge).
+- 8:03 PM CST unit planted-gunc-full (same snapshot, MemoryMax 24G, 12 threads): real-chimera `gunc` stage for all
+  13 samples (keyed by chimera FASTA sha; chimera pairs come from GTDB-Tk lineages, not from step 1, so the
+  coming sample-step1 rerun does not touch them).
+- 8:02 PM CST checked (read-only): 450 sample step-1 records (116 with exact-ANI ties) x 3 random tie orders ->
+  0 selection changes; the 6 order-only dose-0 records have identical selections. Canonical order is safe.
+  Draft for after the merge: scratchpad/synth_patch/skani_search.py (chunked calls <= 50, canonical_record,
+  full-index log check, skani_calls.json; single call keeps the old layout).
+- 8:12 PM CST W6c fix B done (fragments deciding-rule refusal, read_arm verdict row declared + like_for_like,
+  mid_occ caveat, launcher guards; test_read_arm 13, test_fragments 31 pass). Decision 8:15 PM CST: the read
+  arm's verdict stays on the all-pairs row (pre-declared); first-3-pairs row reported beside it (DESIGN 8.3).
+- 8:15 PM CST unit lenstudy-readarm launched from snapshot readarm_2026-12-03 (MemoryMax 44G, 12 threads,
+  niceness 19; ~0.6-1.3 h). DESIGN 8.3 (floors, outcome codes, read arm) and 7 (driver head-subsample
+  refusal) updated from W6c-B/C. DESIGN 9 rule text waits for W6c-A's fix round.
+- W6c-B leftovers: README (length_study ~line 140) and run_full_fm.sh header say nice 10 but units run at 19
+  (A2 owns run_full_fm.sh: fix after W6c); old pilot2/pilot_regress/prereg_check records carry the old
+  fragsearch.py sha (superseded; prepare the full cluster_sim design only now).
+
+## 8:35 PM CST: W6c-A2 done (reviews running); Batch B2 repair A + C done; tuning gate amendment
+- W6c-A2 (tuning harness) returned 8:22 PM CST: TUNING.md (frozen 7:54 PM CST at the first plan-only prepare),
+  tune.py, run_tune_fm.sh (DESIGNS=/UNIT= env: can run one design per unit), sim tune/tune-select/preregister.
+  Harness pilot (never an input) chose refset; every nbhd/cohit rule failed the UNPAIRED pooled-C1 gate.
+- DECISION (orchestrator, ~8:30 PM CST, before any real tune design ran): Amendment 1 of TUNING.md = the C1
+  gate is PAIRED over the sources both the rule and genome answer (mean cell_r - cell_genome >= -0.02).
+  Recomputed on the harness pilot: identical eligibility (nbhd -0.0226, cohit -0.0361 paired) -> outcome-
+  neutral there. Draft: scratchpad/tune_amend/{PLAN.md,TUNING_section8.md}. Apply AFTER W6c fix A ends and
+  BEFORE run_tune_fm.sh (prepare stamps TUNING.md's sha; check_inputs refuses a design prepared under another).
+- Tuning run plan: three units (DESIGNS=1/2/3, UNIT=magp-clustersim-tune1/2/3), staggered so the ~31 GB map
+  phases do not overlap; tune stage CPU-bound 2-4 GB (est. 1-4 h per design). Freeze cluster.py, sim.py,
+  score.py, scorer.py, tune.py, TUNING.md from launch to tune-select.
+- Batch B2: repair C done (contig_audit sha c6899b32...; 671 pass in staging), repair A done (runs.py: reset
+  replaces iter0, staged init, later-stage refusal, source-inside-deletion refusal; 690 pass in staging).
+  Fix B (resume) -> reviews -> repair B still running.
+- Cross-group fragments.py edits applied in the live tree (8:33 PM CST): translate_skani writes match_type
+  (fallback to reason), best_hit_unmapped uses round(gap, 6) > TIE_BAND; test_fragments e2f boundary case
+  (31 pass). After the merge: assert fragments.TIE_BAND == refs.TIE_BAND (refs gains TIE_BAND in group A).
+- Not-now hygiene (defer; sim.py and fragsearch.py are frozen/bound for cluster_sim): in-place writers list
+  from repair A (pipeline.py:192/:210, fragments.py:1019, fragsearch.py:328/:335, refine.py:977-986,
+  plib.py:285/:328, sim.py:456-464, gunc_rescore.py:37).
+
+## 10:20 PM CST: reviews in, fixes running; Amendment 1 wording settled
+
+- W6c review A1 (done 9:05 PM CST): no major; minor 1 cluster.py ani stage runs skani before the
+  cluster-stage parameter check; minor 2 = A2 minor 1 (results.json `code` equality across
+  designs). Fix A running since 9:04 PM CST (agent a9c9ad6aecd01e3a0).
+- Batch B2 reviews B:correctness (3 minors: k=0 QC restage, refine --param validation, step1.json
+  acc_map/taxonomy stamps) and B:contract (no defect; 129 gate decisions replayed, 0 flips).
+  Repair B running since 9:05 PM CST (agent aae503a0961f102ec). Staging B already has the
+  acc_map/taxonomy stamps (synth.py:322-323).
+- BASELINE_SHA256SUMS lists runs common refs qc synth refine contig_audit __main__ DESIGN and the
+  four test files; NOT fragments.py/test_fragments.py. Live listed files == baseline (checked).
+- Amendment 1: advisor reconcile with review A2 minor 3 -> apply, as a dated deviation from the
+  7:54 PM CST freeze, prompted by the harness pilot (exception to section 5), numbers disclosed
+  (nbhd-pre-90/80 gap -0.0454 -> -0.0226, 0.0026 below the line), paired choice governs,
+  unpaired reported. Draft: scratchpad/tune_amend/TUNING_section8.md. Apply only after fix A
+  returns; diff fix A's tune.py/TUNING.md against the drafts' base; after applying, rerun the
+  amended apply_rule on work/tune_pilot/tune/results.json and confirm the section-8 numbers.
+- DESIGN 9: confusable-groups bullet replaced (A2 text a); A7 note and skani-screen note added.
+  Still to add: (c) rule-tuning bullet in paired form, after Amendment 1 lands.
+- REPORT: Amendment 1 bullet rewritten (deviation, prompted by pilot, numbers).
+- Post-merge integration items: synth `init --reset` (+ runs.py refusal names it); refine
+  --param via contig_audit.parse_params/check_params, `want` from the validated dict, STATE =
+  RU.RUN_STATE; fragments imports refs.TIE_BAND (or equality test) + _quarantine_unreadable
+  docstring; standin.compare ignores audit_status fields; README line 83 qc_input_stamp.json;
+  then `refine --report-only` on runs/R2A_B_H2O.v2 before the production recruit (final/ gains
+  audit_status; recruit stamps final/selection.json).
+- planted-gunc-full: 12 of 13 samples re-scored by 10:08 PM CST; R2_restored_C_black running.
+- Correction: my chat status lines between 9:00 and 10:15 PM CST carried guessed times; check
+  `date` before stating a time.
+
+## 10:52 PM CST: Batch B merged; W6c done; Amendment 1 applied; integration pass running
+
+- Batch B merged into the live tree 10:26:29 PM CST (backup scratchpad/pre_merge_backup);
+  full live suite 910 passed, 3 skipped (10:28 PM CST).
+- Integration workflow wf_d3a40834-cae (task w85tq87w9): I1 refine --param via
+  contig_audit.parse_params + STATE; I2 synth init --reset + skani <=50-MAG chunks + canonical
+  order; I3 fragments TIE_BAND from refs + docstring; I4 standin.compare ignores audit_status +
+  README; then R1/R2 reviews + I5 DESIGN notes, repairs, verify. Pre-integration copies:
+  scratchpad/pre_integration/.
+- W6c complete (fix A: rule switch refused before skani; --redo ani forces skani; source
+  digests after crash; code freeze: prepare stamps tune.py, sim tune records CODE_KEYS code,
+  tune-select requires equal code across designs and to current files; prereg binds it).
+- Amendment 1 applied from 10:44 PM CST: tune.py d56fbed9..., TUNING.md 6b00223e... (header
+  deviation clause, 4 step 2a/3, decision bullets, 7, new 8 incl. the W6c-A input refusals),
+  README section 2 sentence + section 5 paragraph + section 8 hash row (section 2 now
+  502fd6f5424c3462), test appended (33 passed, 1 skipped; mutation check fails as intended),
+  DESIGN 9 'Rule tuning' + 'W6c-A review fixes' bullets. Pilot numbers reproduced by the
+  amended apply_rule (refset under both gates). Review workflow wf_e21d6a2e-5ff (task
+  wgfmi78xp) running.
+- run_tune_fm.sh patched (PRFBA overridable; inner script per unit; serial maps, background
+  tunes, memory wait, MemoryMax 45G). Pre-patch copy:
+  scratchpad/tune_amend/run_tune_fm.sh.before_launcher_patch. Dry run OK.
+- Launch plan: after the integration pass + amendment review are clean: snapshot
+  tools/code_snapshot.sh tune_2026-12-03; launch with
+  PRFBA=<snapshot>/prFBA WORKROOT=<live cluster_sim>/work bash <snapshot>/.../run_tune_fm.sh.
+  Freeze cluster.py (except DEFAULT_RULE), sim.py, score.py, length_study/scorer.py, tune.py,
+  TUNING.md in the live tree until the sign-off.
+- planted-gunc-full finished 10:25:30 PM CST (13/13 samples). Next planted stages after the
+  integration pass (step1 for >50-bin samples with chunked skani; re-apply for the rest;
+  evidence; score; panel; checkm2 subset).
+- Production: refine --report-only on runs/R2A_B_H2O.v2 (audit_status), then driver --adopt
+  recruit -> recruit-qc -> fragments -> cluster (genome, provisional; rerun after the decision).
+
+## 12:07 AM CST (2026-12-04): agent hang, relaunches, two snapshots
+
+- Write/Edit HANG in workflow agents since about 11:07 PM CST (2026-12-03): R1, R2, I5 (integration)
+  and the Amendment 1 implementation reviewer each stalled ~50 min on ONE Write/Edit that never
+  ran (files absent; DESIGN.md untouched since 10:49 PM CST). Bash writes kept working (the
+  integrity reviewer finished 11:17 PM CST). My own Write/Edit work. Workaround in every new
+  prompt: no Write/Edit/NotebookEdit; heredocs + python patch scripts with exactly-once asserts.
+- Amendment 1 integrity review: no major; 8 minor + 3 nit (scratchpad/amend_review_integrity.json):
+  s8 'does not see' overstated, s8 understates (8:27 PM recompute, pilot C3: nbhd-pre-80 0.948
+  would win had it passed, A2's objection unrecorded), governance sentence, README s2 A7 note /
+  heading / header, tune.py docstring stale, README s3 'TUNING.md unchanged', s8 timeline,
+  test count 34, nits (never-an-input, C1_GATE in s4 constants, REPORT PENDING).
+- Relaunched: integration wf_d3a40834-cae resumed (task w3hr95sls; I1-I4 cached; review/repair/
+  verify prompts carry the tool workaround). New wf_997aa679-ed2 (task wky3n4ix0): implementation
+  review rerun (resolve its predecessor's 28 C2-knife-edge text-vs-code mismatches) -> fix owner
+  (TUNING.md dated 'Review edits' bullet in s8, tune.py docstring, cluster_sim README + s8 hash row)
+  -> accuracy + mechanics verifiers, up to 2 repair rounds. Pre-fix copies: scratchpad/amend_fix/pre.
+  DESIGN 9 and REPORT proposals come back to me (apply after I5 finishes DESIGN.md).
+- Plan change: TWO snapshots. tune_2026-12-04 as soon as the amendment fix is verified (tuning
+  code does not depend on the integration files); prod_2026-12-04 after the integration pass
+  (planted chain + production steps 6-7, runs/prod_v2_steps6to7.sh: checkm1-fixed reruns because
+  the driver cannot adopt it, and its finalize refreshes final/ = the report-only step).
+- Done meanwhile: length_study README + run_full_fm.sh niceness 19 wording; recruit_holdout README
+  note on standin.compare's new keys (I4's cross request).
+
+## 1:28 AM CST (2026-12-04): planted guard done; pre-launch review running
+
+- R2 minor (b) DONE: validation/planted/run_planted.py gains indexed_search_logs(skani_dir) and a
+  guard in sample_step1 (before anything is written): a stored step-1 search whose log (iter0/skani
+  or iter0/skani/c<NNN>) carries skani's full-index line is refused, naming the remedy.
+  tests/test_planted.py +2 tests: 55 passed (1:23 AM CST); mutant with the guard disabled fails the
+  sample_step1 test. Read-only scan of the 13 samples: the guard fires on exactly R2A_C_D2 (52 bins),
+  R2_C_D1 (60) and R2_restored_C_black (53), postmerge_chain.sh's FRESH set, which it moves aside
+  first; the pilot run (--from-run for R2A_B_H2O) and the other 10 are clean.
+- Pre-launch review wf_0522a0d7-6c2 (task wr0zdxuj3; read-only): planted guard + chain, production
+  6-7 launcher (memory vs measured peaks, adopt plan), FM capacity for the three units.
+- Amendment fix wf_997aa679-ed2: mechanics r1 PASS (1:25 AM CST): tune.py docstring-only, 33 passed
+  + 1 skipped, README s1 1bc723fb / s2 22be7da3, plan-only prepare stamps TUNING.md 59ae3477 and
+  tune.py 0e0d1a17; 4 nits (s4 omits REFERENCE=genome and DETERMINISTIC=(refset,); review-edit
+  bullet omits the README header; 'review' vs 'reviews'; README s2 wording, hashed: leave).
+  FROZEN_SHA256SUMS_0005.txt is stale for tune.py/TUNING.md/README.md by design: write a new list
+  at the snapshot. Accuracy r1 still running.
+- I5 cross requests decided: pipeline.py run_stage and fragments progress log in_place=True (apply
+  with tests after the integration verify); fragsearch.py NOT edited (its sha256 is bound into the
+  cluster calibration: cluster.py fragsearch_sha256); refs 'reason' alias kept; synth stage label
+  skipped; contig_audit.py comment not edited (plib.AUDIT_CODE). R2A_B_H2O.v2 holds only skani
+  query symlinks (60), no symlinked logs: the in_place hygiene does not change the production run.
+- Ready: scratchpad/amend_fix/apply/apply_proposals.py (dry run OK: DESIGN 5 + REPORT 1
+  replacements; refuses unless TUNING.md/tune.py still have the cited shas).
+
+## 1:55 AM CST (2026-12-04): FM capacity review (wf_0522a0d7-6c2, 'capacity'): go with stagger
+
+- Measured: FM 152-161 GiB available, load 22-28 (others ~17 cores: codif lanes ~11, wetland kbsteal
+  MEGAHIT 4.5-14.6, GROW 1); codif lanes hold 42 GiB in swap (swap 44.5/60 used). Peaks of ours:
+  4-Gbp -I map 35.0-39.3 GiB RSS (lenstudy map-e1 / read_arm), above run_tune_fm's 31 GB model;
+  planted stages <= 13 GiB (gunc 8.9 GiB, 2h22m at 16 thr); checkm1-fixed 0.3, recruit pilot 1.8 (100k
+  pairs; full pool 27.08M pairs unmeasured), fragments E1 ~35 / E2 skani 36 GiB RSS (mostly mmap).
+- PLAN: (a) tuning now, TUNE_GB=8 (MemoryMax 53G, launch needs 93 GiB), THREADS 8 (pre-registered);
+  (b) planted chain now, PLANTED_THREADS=10, + -p MemorySwapMax=0 -p CPUWeight=50; (c) production in
+  two parts: c1 = --until recruit-qc now (THREADS 8, 48G); c2 = fragments only after tune3's map
+  ("tune3: tune started in the background" in work/tune_fm.log) and MemAvailable >= 80 GiB
+  (pipeline EXPECT_GB fragments=None: no driver wait, fragments' own guard fails fast).
+  CPUWeight=50 on all (nice does not lower a unit's share vs other units; tuning launcher is frozen:
+  `systemctl --user set-property --runtime magp-clustersim-tune CPUWeight=50` after launch).
+  Keep projected load <= ~60 (GPU-capped GROW worker; crash diagnosis 12-03).
+- Not done: asking the wetland session to hold FM steals (its steal.py starts a 70 GB MEGAHIT at
+  >= 60 GiB available once SRR21679863 is collected): a cross-campaign priority call for the user.
+  Check its events.log for a new 'START ... on fm' before c2.
+
+## 2:07 AM CST (2026-12-04): in_place follow-ups applied live
+
+- scratchpad/inplace_fix/patches/inplace_patch.py applied to the live tree at 2:06:53 AM CST
+  (pre-apply copies: scratchpad/followups/pre_live/): pipeline.run_stage checks its append-mode
+  stage log with in_place=True before it makes logs/; fragments._append_progress checks the
+  progress log in place. 3 new tests (test_pipeline 2, test_fragments 1), each failing on the old
+  code for the expected reason. I5's pilot gate (test_contig_audit: PILOT_AUDIT_ITER0 =
+  runs/R2A_B_H2O.v2/iter0, skip unless audit_version matches) applied with patch -p1.
+- Targeted 266 passed (2:07:02 AM CST); whole suite (excluding test_cluster*) 872 passed, 0 skipped
+  (2:07:31 AM CST). Snapshots taken after this carry the fixes (prod_2026-12-04 not taken yet).
+
+## 2:13 AM CST (2026-12-04): production part 1 launched (magp-prod-v2)
+
+- Prod pre-launch review (wf_0522a0d7-6c2, agent a5b8e3f9ac8891f1d): go-with-fixes. Done: launcher
+  now stops (exit 3) when recruit/qc/gate.json reverts any MAG (fragments/cluster read final/bins
+  + ungated recruit/bins and drop RECRUITED contigs: a revert needs a code decision before step 7);
+  UNTIL knob (recruit-qc default | fragments); launched a copy kept in the snapshot's top dir;
+  --setenv MAGP_GTDB_SKANI_DB (E2 key tree-independent) and GIT_OPTIONAL_LOCKS=0; header updated.
+  Old launcher: scratchpad/followups/prod_v2_steps6to7.sh.pre_gate; new 074e2f1a.
+- Snapshot runs/code_snapshots/prod_2026-12-04 (2:12 AM CST): every .py equals live; vs the
+  reviewed hashes only pipeline.py (9483c5f5) and fragments.py (5152518d) differ (the 2:06 AM
+  in_place fixes). From the snapshot: test_pipeline + test_fragments + test_core_io 295 passed;
+  dry run (--until recruit-qc --threads 8) = refine/checkm1-final adopted, checkm1-fixed, recruit
+  --reads, recruit-qc; no writes.
+- Launched 2:13:47 AM CST: systemd-run --user --unit magp-prod-v2 --collect -p LimitNOFILE=1048576
+  -p MemoryMax=48G -p MemorySwapMax=0 -p CPUWeight=50 --nice=10 SNAP=<snap>/prFBA THREADS=8
+  UNTIL=recruit-qc MAGP_GTDB_SKANI_DB=.../skani_gtdb_r226-v0.3 GIT_OPTIONAL_LOCKS=0
+  bash <snap>/prod_v2_steps6to7.sh. FM then: 150 GiB available, load 26.
+- Part 2 (magp-prod-v2-frag, UNTIL=fragments, SAME snapshot and copy) after tune3's map has
+  started and MemAvailable >= 80 GiB; check gate.json (the unit exits 3 on a revert) and the
+  wetland steal (MicrobiomeNotebooks/wetland/reasm1k/kbase/steal.log; fm max_mine 3,
+  70 GB, min_avail_gb 60) first. Keep the prod snapshot until steps 7-9 are done.
+- Open from the review, not done: EXPECT_GB['fragments'] = 38 (driver wait) and OUTPUTS['recruit']
+  listing read_assignments.parquet when reads are used (code changes; report as not-now).
+
+## 2:15 AM CST (2026-12-04): docs_patch2 applied (DESIGN 9d4529d9 -> 71465bb0, README f21d7564 -> eff41f6a)
+
+- DESIGN 2: in-place writers bullet (what is fixed, what stays open on purpose), init item 1 names
+  I2r's remedy, deletion sentence narrowed to outputs/leftovers (own temp names removed directly);
+  4.4 precedence reworded (shortcuts > --param > --params-json); 6: best_af_ref 0.48 -> 0.64 in the
+  canonical-order note, top-tie wording (Bin.019_sub: an AF-failing hit shares the top ANI).
+  README: skani_calls.json / c<NNN>/ / canonical-order layout line.
+- HELD for the planted canonical-on-read pass (wf_589ef03e-4fb): DESIGN 6 'Stored runs are not
+  re-searched...' bullet, the 'Competitors: 1 of 562' bullet (planted reach: 160 R2_B_D1
+  chimeras' sample-scope panel), and the 'Open:' bullet (docs_patch1 item 3, to be revised).
+  Pre copies: scratchpad/followups/{DESIGN,README}.md.pre_docs2.*
+
+## 2:16 AM CST (2026-12-04): stale finals refreshed (refine --report-only, prod_2026-12-04 snapshot)
+
+- R2A_B_H2O, R2A_B_H2O.combined, R2A_B_H2O.v2.combined (pre copies without bins + bins sha256:
+  scratchpad/finals_refresh/<run>/before/). final/bins byte-identical in all three; qc/ untouched.
+  * R2A_B_H2O: audit_status concoct.bin.031_sub IDENTITY_CONFLICT, metabat2.bin.023_sub
+    MINORITY_ANCHOR (manifest + selection, with flags); _meta.code added; REPORT gains 'Flagged
+    contigs still in the final MAGs: gate_rejected 129' (capped 0).
+  * .combined: audit_status on 4 (Bin.055 + concoct.bin.031_sub IDENTITY_CONFLICT; Bin.019 +
+    metabat2.bin.023_sub MINORITY_ANCHOR); REPORT line 'gate_rejected 140, capped 2';
+    unapplied_removals.tsv gains 2 KEEP_CAPPED rows (Bin.005 NODE_303 37,502 bp, NODE_783
+    21,638 bp; cap 25% reached, GUNC 0.00 of 13 / 4 genes in clade 1117 Cyanobacteria).
+  * .v2.combined: the same 4 audit_status; REPORT only re-stamped (it had the line already).
+- .v2 itself: refreshed by checkm1-fixed in magp-prod-v2 (running). After it: regenerate
+  runs/COMPARE_prefix_vs_v2.md (tools/compare_runs.py), then DESIGN 5.5 (676-680) + README
+  192-197 with the refresh time and these deltas.
+
+## ~2:00 AM CST (2026-12-04, recorded 2:19 AM): decision D1, planted benchmark canonicalizes on read
+
+- Reverses the earlier 'disclose, do not canonicalize' choice for the planted benchmark. Reason:
+  the planted pre-launch review measured a far larger reach than DESIGN 6's 1-of-562 MAG note:
+  526/1,679 chimera raw records and 104/450 sample-bin records differ from synth.canonical_record
+  (exact-ANI ties only); the sample-scope panel of all 160 R2_B_D1 chimeras changes (competitor
+  2851652.3 Thalassococcus_B arenae -> 871652.3 Poseidonocella sedimentorum, both 82.83% ANI,
+  AF_q 1.02, via R2_B_D1__metabat2.bin.015); 1 chimera each in R2_C_D1 and R2_restored_C_black
+  in both scopes; 1 of 4,320 panel-arm units. No evidence exists yet for 12 of 13 samples or
+  the panel arm, so canonicalizing now costs nothing; production step 1 already uses canonical
+  order (synth.skani_search), so the benchmark then measures what production does.
+- Implemented by the planted-fix workflow wf_589ef03e-4fb (PA: canonical order on read in
+  sample_step1, load_chimera_step1/plan_chimeras, panel_run Step1.raw and served_skani; prefetch-
+  refs; guard nits; panel score missing-DNA refusal. PB: checkm2 --scope sample + scope refusal,
+  fidelity in both scopes and gating, score_planted refuses panel_missing_dna, NEED_FREE_WAIT_MIN,
+  chain runs prefetch-refs, header launch line). Then reviewers RC/RX, repair, verify.
+- To record after it lands: DESIGN 6 (the 'Stored runs...' and 'Competitors: 1 of 562' bullets,
+  the Open bullet), the REPORT's decision list, PA's re-measured numbers in the chain header.
+
+## 2:25 AM CST (2026-12-04): Amendment-1 record final; proposals applied; TUNING LAUNCHED
+
+- wf_997aa679-ed2: verify r2 mechanics PASS (2 nits, proposals only), accuracy PASS (0 major,
+  1 minor: DESIGN (4) omitted paired C1 from what a lost answer can move; 3 nits, none needing a
+  TUNING.md edit). Workflow STOPPED by me at 2:24 AM CST during repair r2 (agent a40ac59b847979e29
+  had only read files: no file changed; stamped files verified unchanged) so that nothing could
+  touch a stamped file after the snapshot. I applied the minor + both mechanics nits to
+  proposals.py myself (scratchpad/amend_fix/apply/orch_r2_patch.py; pre copy proposals.py.
+  pre_orch_r2.b1dad154), CITED -> c67789a2. Not done (optional nits): README line 21 header
+  wording, TUNING.md 'never an input of tune-select' / C2 'makes no cluster impure' (would need a
+  new dated step).
+- apply_proposals.py 2:24:59 AM CST: DESIGN 71465bb0 -> ed41b3d9 (5 in section 9), REPORT 4308c532
+  -> f81d1c8d (Steps 8-9 bullet); then REPORT line 142 'before tune1, tune2 or tune3 was
+  prepared' -> bf6bd6ef.
+- FROZEN_SHA256SUMS_0006.txt (15 files; scratchpad/amend_fix/ and runs/code_snapshots/
+  tune_2026-12-04/): TUNING.md c67789a2, tune.py 0e0d1a17, README 719f0388, test_cluster_tune
+  b2bd4334, cluster 31267867, sim 346e2ab2, score ff72e826, prereg 1b477484, scorer 22ece261,
+  fragsearch 82bf79ff, run_tune_fm 7d72bf5b (+ simulate, study, run_full_fm, test_cluster).
+  Snapshot tune_2026-12-04: frozen files == list. DRY_RUN OK.
+- Launched 2:25:19 AM CST from the snapshot: TUNE_GB=8, THREADS 8, -I 4G, MemoryMax 53G,
+  MemorySwapMax 0, nice 10; CPUWeight=50 set at runtime. FM: 148 GiB available, load 27.
+  Log: validation/cluster_sim/work/tune_fm.log. After: tune-select (paired vs unpaired), code-
+  equality check, DEFAULT_RULE, README 'Chosen rule' line, tests, sim preregister, full run.
+- Frozen until sign-off (do not edit): the 15 files of FROZEN_SHA256SUMS_0006.txt.
+
+## 2:27 AM CST (2026-12-04): .v2 final refreshed by checkm1-fixed; COMPARE + DESIGN 5.5 + README
+
+- magp-prod-v2 checkm1-fixed done 2:24:16 AM CST (exit 0, 629 s, peak 0.33 GB); its finalize
+  rewrote .v2/final at 2:24:15. COMPARE_prefix_vs_v2.md regenerated 2:26 AM CST (pre copy
+  scratchpad/finals_refresh/COMPARE_prefix_vs_v2.md.pre_refresh): only prefix-combined's
+  flagged-but-kept cell changed ('capped 2, gate_rejected 140'); every v2 number unchanged (so
+  the CheckM1 fixed-marker medians came back as at 6:39 PM CST).
+- DESIGN 5.5 bullet (ed41b3d9 -> dd8237fd) and README final/ paragraph (eff41f6a -> 1cb5b532)
+  record the refresh (times, what changed). Pre copies in scratchpad/finals_refresh/.
+- Tuning: tune1 prepared 2:26:26 AM CST (exit 0), mapping (147 GB available).
+- Next: holdout (run_holdout.sh) after c1 finishes (recruit writes into .v2's run dir).
+
+## 2:33 AM CST (2026-12-04): durable records; tuning handoff checked; holdout
+
+- Every `scratchpad/<path>` cited in this file now has a durable copy at
+  runs/orchestrator_records_2026-12-04/scratchpad/<path> (README there; 237 MB; no FASTAs,
+  replays or files > 5 MB). Copy new evidence there too before citing it.
+- .v2 final/bins checked against the prod reviewer's pre-replay sums (scratchpad/prelaunch/prod/
+  replay/final_before.sha256): 28/28 identical, so DESIGN 5.5's 'byte-identical' holds for all 4.
+- Tuning snapshot -> live handoff: tune1/config.json records snapshot paths for its inputs and
+  for TUNING.md / tune.py, but every check compares sha256 by fixed key: check_tune_stamps
+  (sha only), tune.check_inputs (CODE_KEYS shas; tune_py sha), prereg.code_entry (relpath to
+  PRFBA -> tree-independent), prereg.tuning_problems (shas). So: run tune-select FROM THE LIVE
+  TREE (cwd ~/Documents/prFBA, live --works and --out, as run_tune_fm.sh documents; from the
+  snapshot, --out would land in the snapshot's own copy dir). Keep runs/code_snapshots/
+  tune_2026-12-04 until the sign-off; any relaunch of the tuning uses it (stage fingerprints may
+  carry the snapshot's input paths). sim preregister and the full run: both from the live tree.
+- If magp-prod-v2 exits 3 (gate revert): the fix goes upstream of the frozen cluster.py: in
+  fragments.pool_inputs / pipeline (feed recruit/bins_gated and treat a reverted MAG's RECRUITED
+  contigs as unbinned), then a fresh prod snapshot for part 2 (c1 writes no fragments keys).
+
+## 7:11 AM CST (2026-12-04): prod part 1 exit 3 (gate); TUNING DECIDED nbhd-pre-85; switch; prereg; tests
+
+- magp-prod-v2 (part 1): recruit 2:24:16-2:37:44 (peak 3.53 GB), recruit-qc done 2:52:30 (peak
+  8.65 GB), then exit 3 BY DESIGN: recruit/qc/gate.json (2:52:29; gate max_completeness_drop 2.0,
+  max_contamination_rise 1.0, q_weight 5.0) accepted 13 of 18 changed MAGs and reverted 5:
+  maxbin2.Bin.036 (dComp -0.02, dCont +1.05), Bin.049 (+11.01, +3.88), Bin.055 (+42.51, +4.58,
+  GUNC fail), metabat2.bin.017 (+4.24, +3.48, GUNC fail), bin.043 (+19.61, +1.72). Part 2 waits
+  for the upstream gate fix (fragments.pool_inputs/pipeline: recruit/bins_gated; a reverted MAG's
+  RECRUITED contigs become unbinned), then a fresh prod snapshot.
+- tune-select (live tree) 6:59:14 AM CST -> validation/cluster_sim/TUNE_DECISION.json (00b9d3ee):
+  chosen nbhd-pre-85, bindable; all 7 rules eligible, 38 common cells; tie rule (mean C3 within
+  0.01 of the best, nbhd-pre-80 0.8747) -> the first in RULE_ORDER. Scores (mean C3): genome 0.246,
+  nbhd-pre-90 0.5334, nbhd-pre-85 0.8654, nbhd-pre-80 0.8747, nbhd-post-85 0.8729, cohit 0.6953,
+  refset 0.4144; paired C1 vs genome: -0.0026, -0.0089, -0.0101, -0.0105, -0.0122, +0.0035.
+  nbhd-pre-85: pooled C1 0.2141 (genome 0.2313), answer rate 0.7288 (genome 0.644).
+  unpaired_gate.chosen is also nbhd-pre-85, so Amendment 1's 'if the two differ' branch is moot.
+- Switch 7:00:09 AM CST: cluster.py DEFAULT_RULE "genome" -> "nbhd-pre-85" (31267867 -> 1b2aa994;
+  rule-free sha 40b29afccd24 == the decision's); cluster_sim README 'Chosen rule' line (719f0388
+  -> 2a6c0e7e). Pre copies scratchpad/rule_switch/. sim preregister 7:01:42 AM CST:
+  PREREGISTRATION.json 89092061 (rule nbhd-pre-85). The tuning freeze ended here.
+- Tests: 11 test_cluster.py tests assumed the default rule is 'genome' (tests of genome behaviour
+  through the default). 7:07 AM CST: they name rule="genome"; the pins (DEFAULT_RULE, CLI default)
+  name nbhd-pre-85; test_calibration_label_per_rule's default line is rule-generic (test_cluster.py
+  c902841f -> e77de174, 17 edits, scratchpad/rule_switch/patch_test_cluster.py; pre copy there).
+  Whole suite 7:08-7:10 AM CST: 1021 passed, 1 skipped. Tests that call CL.run with the default
+  rule and no fake_skani now run the real prFBA/bin/skani on the toy targets (cache in tmp_path).
+- Production cluster from the prod_2026-12-04 snapshot still defaults to 'genome': pass
+  --rule nbhd-pre-85, or take a new snapshot. Production clustering under nbhd-pre-85 is labelled
+  'uncalibrated' until the full cluster_sim run writes CALIBRATION.json for it.
+- FM 7:10 AM CST: load 62.6 (target <= ~60), MemAvailable 138 GiB.
+- Next: read wf_589ef03e-4fb's verify result; planted chain; full cluster_sim run; gate fix
+  (workflow + review); holdout; report.
+
+## 7:30 AM CST (2026-12-04): cluster_sim FULL run, planted chain and gate-fix workflow LAUNCHED
+
+- poplar is not usable for the cluster_sim mapping: load 423 on 336 threads and our other
+  sessions' jobs (diamond x7, megahit, blastp) already hold ~120 threads, so two 32-thread jobs
+  would break the 160-thread cap. FM variant instead.
+- cluster_sim import closure (computed by importing sim/score/tune/simulate/prereg/cluster/synth/
+  refdb/study/scorer): cluster, common, fragsearch, refdb, refs, runs, synth, the two __init__s,
+  validation/cluster_sim/*, validation/length_study/*, prFBA/mag_skani_hits.py. NOT recruit,
+  fragments, pipeline, qc, contig_audit. Hashes: scratchpad/clustersim_full/CLOSURE_SHA256SUMS.txt
+  (cluster 1b2aa994, common 647da88f, fragsearch 82bf79ff, refdb 96188467, refs 540e2dc1, runs
+  802fac1e, synth 23da87bf). Do not edit these until the full run ends (three processes over
+  hours, lazy imports).
+- 7:20:01 AM CST run_full_fm.sh -> unit magp-clustersim-full (8 threads, -I 4G, MemoryMax 48G,
+  MemorySwapMax 0, nice 10; CPUWeight=50 set at runtime). FM 128 GB available, load ~55. prepare
+  done by 7:23:07 (pool 19,407 contigs + 1,979,756 read pairs; 9,633 target files); mapping from
+  7:23:07. Rule: cluster.DEFAULT_RULE (nbhd-pre-85; sim cluster uses it without --rule).
+  Log validation/cluster_sim/work/full/run_fm.log; result work/full/score.json + REPORT.md.
+- Planted cross-requests applied 7:22 AM CST (patch -p1; pre copies scratchpad/planted_launch/
+  pre_apply/): readme2 (README fe93a11c -> 9a87f759), launch2 (launch_full.sh 8e63d5ba ->
+  0156124b), gate2 (gate_check.py b3f7316f -> 75233094: gate_check.checkm2 now polls via
+  checkm2_subset.wait_for_memory), tp2 (test_planted.py 1689a7de -> 922e5006). Each equals PB's
+  patched copy. test_planted + test_planted_chain: 89 passed (7:22:47-7:23:20 AM CST). Not
+  applied: PA's two optional diffs, PA's superseded score_planted diff, the 10# leading-zero fix.
+- Snapshot planted_2026-12-04 (7:24:26 AM CST): every planted-closure file has the verified hash
+  (run_planted 02bdc329, panel_run a2f0f1ff, score_planted e166c1b7, checkm2_subset 158023cb,
+  plib 23cdb35d, make_chimeras 6e2df1a5, panel_arm 38a9c23a, gate_check 75233094, full_run.sh
+  b23555d8, postmerge_chain.sh dac566b2, panel_gate.sh 5b667bf3, synth/refs/common/contig_audit/
+  qc/runs as above). Its recruit/fragments/pipeline copies may be mid-gate-fix; the chain never
+  imports them (closure checked).
+- 7:24:54 AM CST unit planted-postmerge: documented launch line + NEED_GB=80 (MemoryMax 40 + the
+  40 GB FM keeps free), PLANTED_THREADS=10. Log: journalctl --user -u planted-postmerge.
+  R2A_C_D2 fresh step 1 took 83 s. Watch: prefetch-refs (373 genomes, BV-BRC), fidelity-genomes
+  (2583990.3), the `search` stage (first runtime check of the FRESH samples' dose-0 equality).
+- DESIGN.md section 6 (7:26 AM CST, dd8237fd -> d51aacdd; scratchpad/planted_launch/
+  design6_patch.py, pre copy there): the 'Competitors', 'Stored runs' and indexed-samples bullets
+  revised; new block 'Decisions of 2026-12-04' (D1-D5 from PA's and PB's repair notes, wording
+  fix 5 applied; relaunch; launch).
+- Gate-fix workflow wf_42dfb8aa-68b (task wgu66vtw1, from 7:22 AM CST): recruit_qc rewrites
+  recruit/contig_assignments.tsv in place (RECRUITED rows of reverted MAGs -> GATE_REVERTED, a
+  non-credited status; pre-gate copy kept; shas in gate.json); fragments uses bins_gated and
+  refuses a table that does not match the gate; pipeline checks before fragments and cluster
+  (cluster.py frozen: it pools any non-credited status). Reads not gated (their DB leaves are the
+  final MAGs). Implement -> 3 reviews -> repair -> verify. Pre hashes scratchpad/gatefix/
+  PRE_SHA256SUMS.txt. Holdout waits for this (it imports recruit.py): same snapshot as part 2.
+- Doc-verify workflow wf_e9a4d3e8-289 (task wfznioa75, 7:29 AM CST): read-only check of the hand-
+  applied edits (docs_patch1/2, 5.5 + README final/, the new section 6 block, the section 9 r2
+  sentence and REPORT tuning texts; stale texts now that the rule is decided).
+- Sequencing on FM (advisor): do not stack the sim (48G), the chain (40G) and prod part 2
+  (fragments: >= 78 GB available) while three megahit steal jobs may grow to 70 GB each. Part 2
+  and production cluster wait for the sim to finish.
+
+## 8:08 AM CST (2026-12-04): cluster_sim FULL run PASSED; doc-verify findings applied; salterns question
+- magp-clustersim-full: done 8:02:04 AM CST, exit 0. PASS (criterion v3): C1 +0.175 [0.127, 0.227]
+  n 47 (related stratum, cluster 0.805 vs V4 0.629); C2 purity 0.873; C3 ARI 0.723; C4 0 of 8
+  (reported). v2 (C4 gating) fails C4; v1 as declared fails C1 (-0.018, n 102); both reported.
+  CALIBRATION.json written 8:02:04; live-tree label `cluster_sim_pass 2026-12-04 08:02:04 CST
+  (tier not certified)` (cluster.py 1b2aa994, fragsearch.py 82bf79ff, nbhd-pre-85; checked 8:03).
+  Counting caution: 2,203 clusters (1,913 eligible, 290 too small) from 120 sources; 1,913 led by
+  95 sources (median 6, max 374); merged identical consensus sets 1,781; tiers: species 850 (wrong
+  by construction), genus 454/1,063 right. The cluster_sim closure freeze ends with the run.
+- Doc-verify workflow (wfznioa75) done: 43 findings (1 major, 26 minor, 16 nit) on DESIGN,
+  README, REPORT, cluster_sim README; all applied 8:07:55 AM CST, updated for the PASS
+  (scratchpad/docverify/apply/apply_docverify.py; pre copies in scratchpad/docverify/apply/pre/):
+  DESIGN d51aacdd -> 1512d45c (25), README 1cb5b532 -> 93052ac9 (2), REPORT bf6bd6ef -> 75cea6ec
+  (6; steps 8-9 section now carries tuning + full validation), cluster_sim README 2a6c0e7e ->
+  c9f833d3 (12; sections 1-2 hashes unchanged, asserted: 1bc723fb / 01a2093e). TUNING.md untouched.
+- 7:59:49 AM CST: fragments.estimate() (planning call for the salterns answer: pilot step 7 at
+  8 threads, floors 150/2000 -> E1 1.07-1.95 h, E2 0.1 h, builds 1.97-11.21 h, 8,878-50,455 keys)
+  refreshed cache/refdb/manifest.* as a side effect: cache/ref_contigs gained genomes at 7:31:30
+  (planted prefetch-refs), so the stamp had changed. REFDB now 12,424 genomes / 43.02 Gbp (panel
+  9,997, cache 525, sludge 1,902). Deterministic cache refresh (atomic writes); the next reader
+  would have rebuilt it the same way. Lesson: estimate() is not read-only.
+- Salterns session (peer) asked for a count of new organisms from steps 7-9: none exists (steps
+  7-9 never ran on real data). Answer drafted (scratchpad/salterns_answer/draft_v2.md) and under
+  adversarial verification (workflow w7xyk0bmm) before sending.
+- Next: gate-fix workflow (wgu66vtw1) -> apply -> fresh prod snapshot -> regate -> part 2
+  (fragments) when MemAvailable >= 80 GiB (sim memory now free); planted chain still running.
+
+## 9:34 AM CST (2026-12-04): coarse-taxonomy question answered; salterns reply sent; gate fix in repair
+- User asked (about 8:11 AM CST) whether a coarser taxonomic level would make the clustering more
+  meaningful. Post-hoc analysis of the 16 cluster_sim runs (FULL + tune1-3 x 5 seeds), two
+  workflows: w7c3qnpca (A collapse by rank, B independent implementation, R reconcile, C critic)
+  and wx7vap2ly (D abundance cut-offs chosen on tune and applied to FULL, E reproduction, C2
+  critic; C2's re-implementation matched 15,488/15,488 cells). Convention: named taxa only
+  (A's per-source UNNAMED classes are off-spec; use the *_named fields).
+  FULL TOP read_pair: genus 737 groups (249 unnamed, 68 name a present genus) for 85 genera;
+  family 416 (194, 65) for 74; order 241 (101, 54) for 62; class 184 (125, 32) for 36; phylum 37
+  (0, 24) for 26; reads labelled right 76/84/87/86/93%. Tune: genus 1.6x and family 1.25x the
+  truth, recall 0.55/0.62. Cut-offs (D): FULL TOP family at 1e-3: 68 kept, 52 right, recall
+  0.703; genus at 3e-3: 45 kept, 36 right; clusters at 3e-3: 42 kept, 40 organisms. With a
+  cut-off, best-hit labelling ties or beats clustering at every rank (tune F1 at t*); coarse
+  groups mix organisms (30%/38% of reads at genus/family t*). Rank-level step-8 neighbourhoods
+  would start near 1,337 (genus) / 562 (family) groups (BESTHIT units >= 9 pairs; inferred).
+  Answer to the user: no rank gives a usable count; a coarse-rank count is a taxonomic profile;
+  offered a reporting-step family/order profile (GTDB, cut-off) outside cluster.py; not built.
+- REPORT_2026-12-03.md 75cea6ec -> 525e818c at 9:34 AM CST: coarse-taxonomy paragraph and table
+  in the steps 8-9 section; "median 6 clusters per source" now "a median of 6 for each of those
+  95" (pre copy scratchpad/report/pre_coarse/).
+- Salterns reply: verified (w7xyk0bmm, 4 lenses), corrected to named-only counts and C2's
+  wording, sent 9:33 AM CST to the "Salterns session review" session
+  (scratchpad/salterns_answer/draft_v4.md). Peer asked for answers only; no actions taken.
+- Records mirrored 9:30 AM CST: scratchpad/coarse_tax/ and scratchpad/salterns_answer/ (8.1 MB).
+- Gate-fix workflow wgu66vtw1 (wf_42dfb8aa-68b): implement done ~8:26, three reviews done
+  8:47-9:02, repair running since 9:02. FM MemAvailable 145 GiB at 9:32. planted-postmerge
+  active (audit step, 9:33).
+- Next: unchanged (gate fix -> apply -> snapshot prod_gate_2026-12-04 -> regate -> part 2 at
+  >= 80 GiB -> holdout -> production cluster with --max-read-pairs 2000000).

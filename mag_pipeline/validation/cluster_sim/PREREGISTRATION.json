@@ -1,0 +1,222 @@
+{
+ "kind": "cluster_sim preregistration",
+ "created": "2026-12-04 07:01:42 CST",
+ "readme_sections_sha256": {
+  "1": "1bc723fbbe229f58a7a9156ca2cc9e1cd943e15ba0847d16d75801b2b3716216",
+  "2": "01a2093ec88349d5777e49de79596256f78ccbbc85a30dbda58d65a0b2fd04c8"
+ },
+ "design": {
+  "criterion": {
+   "amended": "2026-12-03 17:33 CST, after the pilot (14:46-14:49 CST) and the reviewers' findings, before any full-run simulation; design grounds in README section 2 (A1-A6); C1's min_pairs changes from 10 to 20",
+   "gate_kinds": [
+    "read_pair"
+   ],
+   "C1": "related stratum (sources with an 80-95% ANI, AF_query >= 15 relative among the targets, fixed at prepare): paired conditional gene-capture F1, representative-cluster consensus - V4 exclude_0.987 (d100 union), over read pairs; a source answers only when it holds a strict majority (> 0.5) of its representative cluster's read pairs and the cell is ok; scorer.paired_stats with min_pairs 20, B 2000, seed 1729: n >= 20 and the 95% CI of the mean difference above -0.02",
+   "C2": "fragment-weighted purity of the clusters with a consensus genome, read pairs, >= 0.80",
+   "C3": "adjusted Rand index over clustered read pairs >= 0.50",
+   "tier": "not certified: tier calibration is reported (score.json tier_calibration), never gating; CALIBRATION.json says tier not_certified",
+   "majority": 0.5,
+   "min_pairs": 20,
+   "margin": 0.02,
+   "B": 2000,
+   "seed": 1729,
+   "purity_min": 0.8,
+   "ari_min": 0.5,
+   "sep_share": 0.5,
+   "sep_groups_frac": 0.8,
+   "sep_groups_min": 5,
+   "original": {
+    "fixed": "2026-12-03 14:07 CST, before any simulation was run",
+    "C1": "paired conditional gene-capture F1 (representative-cluster consensus - V4 exclude_0.987, d100 union) over sources where both answered: scorer.paired_stats n >= 10 and holds (95% bootstrap CI of the mean difference above -0.02; B 2000, seed 1729)",
+    "C2": "fragment-weighted purity of the clusters with a consensus genome >= 0.80",
+    "C3": "adjusted Rand index over clustered fragments >= 0.50",
+    "min_pairs": 10,
+    "margin": 0.02,
+    "purity_min": 0.8,
+    "ari_min": 0.5
+   },
+   "version": 3,
+   "amended_a7": "2026-12-03 7:54 PM CST (README section 2, A7), before any full-run simulation and before the sign-off: C4 becomes a reported diagnostic, not gating (the full plan's confusable members share their nearest targets, groups_nearest.tsv); the step-8 clustering rule is chosen on the tune designs by TUNING.md's rule and bound by cluster.rule_binding(); A5 updated (length study done, reads not routed in step 7)",
+   "gating": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "reported": [
+    "C4"
+   ],
+   "C4": "reported, not gating (A7): confusable stratum: a group is separated when each member with clustered read pairs has more than half of them in clusters it leads (plurality source) and at least 2 members have clustered read pairs; >= 80% of the evaluable groups are separated, with >= 5 evaluable groups",
+   "PASS": "C1, C2 and C3 hold (C4 reported)",
+   "v2_PASS": "C1, C2, C3 and C4 hold (17:33 amendment; computed and reported)"
+  },
+  "criterion_sha256": "97f119929af3c95356f31b6cfd031f667e8b7a7b876f690af67fc77ac7efeee5",
+  "sizes": {
+   "n_sources": 60,
+   "n_related": 40,
+   "n_groups": 8,
+   "n_pairs": 2000000,
+   "n_frags": 20000
+  },
+  "strata": {
+   "related_ani": [
+    80.0,
+    95.0
+   ],
+   "related_af_query": 15.0,
+   "related_min": 2,
+   "group_rank": "Genus",
+   "group_min": 2,
+   "group_max": 3,
+   "ani95_rev": 95.0
+  },
+  "seed_key": "clustersim-v1",
+  "sigma": 1.5,
+  "sample": "sim",
+  "simulator": {
+   "read_len": 150,
+   "insert_mean": 300,
+   "insert_sd": 30,
+   "insert_min": 160,
+   "sub_rate": 0.005,
+   "frag_min": 300,
+   "frag_max": 2000
+  }
+ },
+ "inputs": {
+  "v4_cells": {
+   "path": "/home/freiburger/Documents/prFBA/region_validation_d100/data/gene_capture_cells.csv",
+   "size": 20615549,
+   "sha256": "edc735d1a07730a94e9be67bc377956c2e3f2e2a1a7e269af18045f2da5f26f7"
+  },
+  "truth": {
+   "path": "/home/freiburger/Documents/prFBA/region_validation/data/benchmark_truth.json",
+   "size": 22941746,
+   "sha256": "23954af5566bbb569204517e8a48797cbce8bd1c606ea5eaf33d9266c6178fb4"
+  },
+  "pgfams": {
+   "path": "/home/freiburger/Documents/prFBA/mag_validation/pgfam_panel.json",
+   "size": 108059066,
+   "sha256": "cd5c3f49b13f897af0d39db1fb6cbfdf10058da5569d2802db18ee151d617015"
+  },
+  "contig_counts": {
+   "path": "/home/freiburger/Documents/prFBA/mag_validation/data/contig_counts.tsv",
+   "size": 235465,
+   "sha256": "fd074ff86b5e2a00b0b8dbeb755fa576c3f613f795e242c966d545a539c583a6"
+  },
+  "hits_n500": {
+   "path": "/home/freiburger/Documents/prFBA/mag_validation/hits_n500",
+   "n": 20,
+   "bytes": 175651553,
+   "sha256": "8b5a1ce2d987741322e1413c3ac79e976388d13d63612a4f58df2bc98dade8c8",
+   "contents_hashed": true
+  },
+  "contigs": {
+   "path": "/home/freiburger/Documents/prFBA/mag_validation/contigs",
+   "n": 9997,
+   "bytes": 33574191301,
+   "sha256": "a95157b2a3caa4ee5dec481d4a417c1d57af5997bcec8136173dcc3f96b9fd09",
+   "contents_hashed": false
+  }
+ },
+ "code": {
+  "files": {
+   "mag_pipeline/validation/cluster_sim/sim.py": "346e2ab20e99d227483d26f888a714c076bdc636a5b438f30a2af187e691b9e9",
+   "mag_pipeline/validation/cluster_sim/simulate.py": "b2bd51447e12c40075a7319a56d361f1e309a6e8b2aa8c48d21e0f2f5bb1fd7f",
+   "mag_pipeline/validation/cluster_sim/score.py": "ff72e826d9a362a641564779ad131fda9cd1fbe5c18df5008c924fcb4f889b38",
+   "mag_pipeline/validation/cluster_sim/prereg.py": "1b477484a140dd49831c981ea4f5f8e027ee60d8f2332be08c29f89c839d9689",
+   "mag_pipeline/validation/cluster_sim/tune.py": "0e0d1a1713e3b132c0600fd636e14ceb038f7f21e5fd0825b1314f5e30f393f6",
+   "mag_pipeline/validation/cluster_sim/TUNING.md": "c67789a230da31bf56c739077ab1c4c1ca091cbc42c87b0803bc225f4707f20a",
+   "mag_pipeline/validation/length_study/scorer.py": "22ece261d74d14348fb529d225307e83aaf349e54762aa818d1060708829d3b5",
+   "mag_pipeline/validation/length_study/study.py": "17cd5653f40dfab7aef4273530d1c8004af2caa746d4b0a2332656d999ca81db"
+  },
+  "cluster": {
+   "constants": {
+    "cap_rule": "bound-2026-12-03",
+    "contig_minimap2": [
+     "map-ont",
+     "-c",
+     "-N",
+     "50",
+     "-p",
+     "0.5"
+    ],
+    "k0_min_best": 10,
+    "k0_zero_policy": "unclustered-2026-12-03",
+    "k_grid_max": 24,
+    "kmeans_batch": 4096,
+    "kmeans_n_init": 3,
+    "max_consensus": 5,
+    "max_tophits": 50,
+    "min_bp": 5000,
+    "min_members": 20,
+    "read_minimap2": [
+     "sr",
+     "-c",
+     "-N",
+     "50",
+     "-p",
+     "0.5",
+     "--secondary=yes",
+     "--frag=no"
+    ],
+    "rule": "nbhd-pre-85",
+    "rule_params": {
+     "ani": {
+      "options": [
+       "-E",
+       "--min-af",
+       "0"
+      ],
+      "tool": "skani triangle",
+      "version": "skani 0.3.2"
+     },
+     "k0_unit": "neighbourhood",
+     "nbhd_af_min": 15.0,
+     "nbhd_linkage": "single",
+     "nbhd_nodes": "informative_tophit_genomes",
+     "nbhd_tau": 85.0,
+     "projection": "max"
+    },
+    "seed": 1729,
+    "silhouette_sample": 20000,
+    "support_rel": 0.5,
+    "tier_tol": 1e-06,
+    "tiers": [
+     [
+      "species",
+      0.95
+     ],
+     [
+      "genus",
+      0.85
+     ],
+     [
+      "family",
+      0.8
+     ]
+    ],
+    "tophit_ratio": 0.9
+   },
+   "cluster_py_sha256": "1b2aa99424b2e27fcef98c34899c0776a95a51768cfacc96bd025ec08f6ddc33",
+   "fragsearch_py_sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864"
+  }
+ },
+ "note": "written by `sim preregister`: running it is the sign-off of the full-run design (README section 2, A6, A7). A non-pilot prepare refuses unless its design, inputs, code and README sections 1-2 match this record.",
+ "tuning": {
+  "path": "/home/freiburger/Documents/prFBA/mag_pipeline/validation/cluster_sim/TUNE_DECISION.json",
+  "sha256": "00b9d3eeb7c71399d07c120391112f135961c38ff32f3a07e40e1f483b2d93e3",
+  "kind": "cluster_sim tune decision",
+  "chosen": "nbhd-pre-85",
+  "how": "eligible rule with the highest mean C3 (0.8747); 3 rules within 0.01 of it (nbhd-pre-85, nbhd-pre-80, nbhd-post-85): the first in RULE_ORDER wins",
+  "bindable": true,
+  "pilot": false,
+  "tuning_md_sha256": "c67789a230da31bf56c739077ab1c4c1ca091cbc42c87b0803bc225f4707f20a",
+  "tune_py_sha256": "0e0d1a1713e3b132c0600fd636e14ceb038f7f21e5fd0825b1314f5e30f393f6",
+  "code": {
+   "cluster_py_rule_free": "40b29afccd24d19f614db318816699ce9514aed0f020f4b70f651ff802cba522",
+   "sim_py": "346e2ab20e99d227483d26f888a714c076bdc636a5b438f30a2af187e691b9e9",
+   "score_py": "ff72e826d9a362a641564779ad131fda9cd1fbe5c18df5008c924fcb4f889b38",
+   "scorer_py": "22ece261d74d14348fb529d225307e83aaf349e54762aa818d1060708829d3b5"
+  }
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "passed": true,
+ "date": "2026-12-04 08:02:04 CST",
+ "work": "/home/freiburger/Documents/prFBA/mag_pipeline/validation/cluster_sim/work/full",
+ "criterion": {
+  "amended": "2026-12-03 17:33 CST, after the pilot (14:46-14:49 CST) and the reviewers' findings, before any full-run simulation; design grounds in README section 2 (A1-A6); C1's min_pairs changes from 10 to 20",
+  "gate_kinds": [
+   "read_pair"
+  ],
+  "C1": "related stratum (sources with an 80-95% ANI, AF_query >= 15 relative among the targets, fixed at prepare): paired conditional gene-capture F1, representative-cluster consensus - V4 exclude_0.987 (d100 union), over read pairs; a source answers only when it holds a strict majority (> 0.5) of its representative cluster's read pairs and the cell is ok; scorer.paired_stats with min_pairs 20, B 2000, seed 1729: n >= 20 and the 95% CI of the mean difference above -0.02",
+  "C2": "fragment-weighted purity of the clusters with a consensus genome, read pairs, >= 0.80",
+  "C3": "adjusted Rand index over clustered read pairs >= 0.50",
+  "tier": "not certified: tier calibration is reported (score.json tier_calibration), never gating; CALIBRATION.json says tier not_certified",
+  "majority": 0.5,
+  "min_pairs": 20,
+  "margin": 0.02,
+  "B": 2000,
+  "seed": 1729,
+  "purity_min": 0.8,
+  "ari_min": 0.5,
+  "sep_share": 0.5,
+  "sep_groups_frac": 0.8,
+  "sep_groups_min": 5,
+  "original": {
+   "fixed": "2026-12-03 14:07 CST, before any simulation was run",
+   "C1": "paired conditional gene-capture F1 (representative-cluster consensus - V4 exclude_0.987, d100 union) over sources where both answered: scorer.paired_stats n >= 10 and holds (95% bootstrap CI of the mean difference above -0.02; B 2000, seed 1729)",
+   "C2": "fragment-weighted purity of the clusters with a consensus genome >= 0.80",
+   "C3": "adjusted Rand index over clustered fragments >= 0.50",
+   "min_pairs": 10,
+   "margin": 0.02,
+   "purity_min": 0.8,
+   "ari_min": 0.5
+  },
+  "version": 3,
+  "amended_a7": "2026-12-03 7:54 PM CST (README section 2, A7), before any full-run simulation and before the sign-off: C4 becomes a reported diagnostic, not gating (the full plan's confusable members share their nearest targets, groups_nearest.tsv); the step-8 clustering rule is chosen on the tune designs by TUNING.md's rule and bound by cluster.rule_binding(); A5 updated (length study done, reads not routed in step 7)",
+  "gating": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "reported": [
+   "C4"
+  ],
+  "C4": "reported, not gating (A7): confusable stratum: a group is separated when each member with clustered read pairs has more than half of them in clusters it leads (plurality source) and at least 2 members have clustered read pairs; >= 80% of the evaluable groups are separated, with >= 5 evaluable groups",
+  "PASS": "C1, C2 and C3 hold (C4 reported)",
+  "v2_PASS": "C1, C2, C3 and C4 hold (17:33 amendment; computed and reported)"
+ },
+ "verdict": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": false,
+  "gating": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "reported": [
+   "C4"
+  ],
+  "unavailable": [],
+  "unavailable_reported": [],
+  "passed": true,
+  "criterion_version": 3,
+  "applies": true,
+  "note": null
+ },
+ "rule_constants": {
+  "cap_rule": "bound-2026-12-03",
+  "contig_minimap2": [
+   "map-ont",
+   "-c",
+   "-N",
+   "50",
+   "-p",
+   "0.5"
+  ],
+  "k0_min_best": 10,
+  "k0_zero_policy": "unclustered-2026-12-03",
+  "k_grid_max": 24,
+  "kmeans_batch": 4096,
+  "kmeans_n_init": 3,
+  "max_consensus": 5,
+  "max_tophits": 50,
+  "min_bp": 5000,
+  "min_members": 20,
+  "read_minimap2": [
+   "sr",
+   "-c",
+   "-N",
+   "50",
+   "-p",
+   "0.5",
+   "--secondary=yes",
+   "--frag=no"
+  ],
+  "rule": "nbhd-pre-85",
+  "rule_params": {
+   "ani": {
+    "options": [
+     "-E",
+     "--min-af",
+     "0"
+    ],
+    "tool": "skani triangle",
+    "version": "skani 0.3.2"
+   },
+   "k0_unit": "neighbourhood",
+   "nbhd_af_min": 15.0,
+   "nbhd_linkage": "single",
+   "nbhd_nodes": "informative_tophit_genomes",
+   "nbhd_tau": 85.0,
+   "projection": "max"
+  },
+  "seed": 1729,
+  "silhouette_sample": 20000,
+  "support_rel": 0.5,
+  "tier_tol": 1e-06,
+  "tiers": [
+   [
+    "species",
+    0.95
+   ],
+   [
+    "genus",
+    0.85
+   ],
+   [
+    "family",
+    0.8
+   ]
+  ],
+  "tophit_ratio": 0.9
+ },
+ "cluster_py_sha256": "1b2aa99424b2e27fcef98c34899c0776a95a51768cfacc96bd025ec08f6ddc33",
+ "fragsearch_py_sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+ "tier": "not_certified",
+ "certifies": {
+  "clustering": true,
+  "gene_capture": true,
+  "tier": false
+ },
+ "preregistration": {
+  "path": "/home/freiburger/Documents/prFBA/mag_pipeline/validation/cluster_sim/PREREGISTRATION.json",
+  "sha256": "89092061ad24a04b38c6a2cc4d98afcd3a7de2ec3bc99bc8614a6105e2e2f13e"
+ },
+ "provenance": {
+  "git_head": "9cd6af35904695f1dd21dc20458e6093129c7967",
+  "dirty": true,
+  "files": {
+   "mag_pipeline/__init__.py": {
+    "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38",
+    "git_status": "??"
+   },
+   "mag_pipeline/__main__.py": {
+    "sha256": "abd518a27d1a061b207bb444a5b8845cafafb7afe32b7d25f669ec9f002ba8e9",
+    "git_status": "??"
+   },
+   "mag_pipeline/cluster.py": {
+    "sha256": "1b2aa99424b2e27fcef98c34899c0776a95a51768cfacc96bd025ec08f6ddc33",
+    "git_status": "??"
+   },
+   "mag_pipeline/common.py": {
+    "sha256": "647da88f2698b594133a86ac5512a4c7815914db74a4c3e9a22c4a5bfbaa3c4e",
+    "git_status": "??"
+   },
+   "mag_pipeline/contig_audit.py": {
+    "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308",
+    "git_status": "??"
+   },
+   "mag_pipeline/fragments.py": {
+    "sha256": "ea3276365134c5d9217da53999299ec6eb9f5903b01b213011a6ed99e4471e92",
+    "git_status": "??"
+   },
+   "mag_pipeline/fragsearch.py": {
+    "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+    "git_status": "??"
+   },
+   "mag_pipeline/pipeline.py": {
+    "sha256": "cde81f510cb03675b152cdd85d0ba6cf48c9c3d53375473b1373b445e12738c2",
+    "git_status": "??"
+   },
+   "mag_pipeline/qc.py": {
+    "sha256": "8b9112b78c6269fea7cb027c5114385e7a567c2bbe0dc2aa8b319e99bb74a470",
+    "git_status": "??"
+   },
+   "mag_pipeline/recruit.py": {
+    "sha256": "cbe536e5e1e8b1a01643bf4eb8ed802f15ea7bcf01f2689909f295c8cf38606d",
+    "git_status": "??"
+   },
+   "mag_pipeline/refdb.py": {
+    "sha256": "961884677d1836edca5e0ed4c8172c7915c2c633f4de3c62819c97faa85b8caf",
+    "git_status": "??"
+   },
+   "mag_pipeline/refine.py": {
+    "sha256": "57f38feb860be5951012a4292a43d575d1892b1228c3fb0eaf062250a1f04b2a",
+    "git_status": "??"
+   },
+   "mag_pipeline/refs.py": {
+    "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063",
+    "git_status": "??"
+   },
+   "mag_pipeline/runs.py": {
+    "sha256": "802fac1ee62089e03f02611cfd5fbf3d8422c86f9a966900a02ddfbfbacefa39",
+    "git_status": "??"
+   },
+   "mag_pipeline/synth.py": {
+    "sha256": "23da87bf56808a98597b6d418a4f818af3965ecb8d6f2c39eb6d09c391bc2d75",
+    "git_status": "??"
+   },
+   "mag_skani_hits.py": {
+    "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87",
+    "git_status": ""
+   },
+   "select_references.py": {
+    "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+    "git_status": ""
+   },
+   "build_synthetic_genomes.py": {
+    "sha256": "4324ff411d207153d0e339c81e1a0edbde4cb5b3f724c969bca0a9b53891275a",
+    "git_status": ""
+   },
+   "prefetch_gene_families.py": {
+    "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+    "git_status": ""
+   },
+   "mag_read_lca.py": {
+    "sha256": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072",
+    "git_status": ""
+   },
+   "pfunc_estimator.py": {
+    "sha256": "87d9bcdc56f330aa5922e1eee5fb52a1ae852e7c81fd7c24f4a1317d64d50868",
+    "git_status": ""
+   },
+   "mag_pipeline/validation/cluster_sim/score.py": {
+    "sha256": "ff72e826d9a362a641564779ad131fda9cd1fbe5c18df5008c924fcb4f889b38",
+    "git_status": "??"
+   },
+   "mag_pipeline/validation/cluster_sim/prereg.py": {
+    "sha256": "1b477484a140dd49831c981ea4f5f8e027ee60d8f2332be08c29f89c839d9689",
+    "git_status": "??"
+   }
+  },
+  "external_modules": {
+   "bvbrc_to_kbase_genome": {
+    "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+    "sha256": "066f41f11fbf1b3c76b9f12c8288e7916b557f6ca2cef587293f2e5f1500c12b"
+   }
+  },
+  "recorded": "2026-12-04 08:02:03 CST"
+ }
+}

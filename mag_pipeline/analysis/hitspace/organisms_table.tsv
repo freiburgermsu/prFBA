@@ -1,0 +1,121 @@
+i	gid	species	genus	family	phylum	role	relative	n_rel_targets	sim_pairs	pairs_clustered	pairs_nohit	pairs_uninf	contigs	contigs_clustered	cover90_genomes	cover90_nbhds	cover90_clusters	clusters_led
+0	1032240.8	Aliarcobacter thereius	Aliarcobacter	Arcobacteraceae	Campylobacterota	related	1	5	211	178	30	1	1	1	3	2	3	1
+1	105751.58	Aeromonas bestiarum	Aeromonas	Aeromonadaceae	Pseudomonadota	related	1	2	9398	5758	3520	23	96	84	2	1	1	3
+2	1094508.22	Thermoanaerobacterium saccharolyticum	Thermoanaerobacterium	Thermoanaerobacteraceae	Bacillota	base	1	5	1122	940	171	0	11	10	4	1	1	1
+3	1182568.3	Deinococcus puniceus	Deinococcus	Deinococcaceae	Deinococcota	base	0	0	2935	995	1902	15	28	23	38	23	12	14
+4	1222016.3	Caldicellulosiruptor changbaiensis	Caldicellulosiruptor	Caldicellulosiruptoraceae	Bacillota	confusable	1	4	9050	6031	2925	0	81	71	4	1	1	0
+5	1232428.89	Megasphaera massiliensis	Megasphaera	Veillonellaceae	Bacillota	base	1	1	12662	7762	4748	34	115	97	2	2	2	11
+6	1287055.27	Brachyspira hampsonii	Brachyspira	Brachyspiraceae	Spirochaetota	related	1	5	18666	15803	2644	18	181	175	5	1	1	13
+7	1295371.5	Vulcanisaeta sp. JCM 16159	Vulcanisaeta	Thermoproteaceae	Thermoproteota	confusable	1	1	15175	7318	7695	1	160	131	3	3	4	16
+8	1295372.5	Vulcanisaeta sp. JCM 16161	Vulcanisaeta	Thermoproteaceae	Thermoproteota	confusable	1	1	2478	1061	1387	0	23	16	3	3	4	0
+9	1437605.6	Bifidobacterium actinocoloniiforme	Bifidobacterium	Bifidobacteriaceae	Actinomycetota	base	0	0	1593	282	1289	6	14	7	91	87	16	2
+10	1497.4	Andreesenella formicacetica	Andreesenella	Natronincolaceae	Bacillota	base	1	1	4539	1347	3142	7	39	31	38	35	3	3
+11	1502943.54	Veillonella seminalis	Veillonella	Veillonellaceae	Bacillota	related	1	3	914	465	436	2	8	7	5	3	3	1
+12	156203.3	Petrotoga olearia	Petrotoga	Petrotogaceae	Thermotogota	base	1	6	79029	73900	4251	5	814	792	5	1	1	24
+13	1582439.9	Nitrosopumilus piranensis	Nitrosopumilus	Nitrosopumilaceae	Nitrososphaerota	confusable	1	2	4796	2440	2319	0	43	31	15	7	11	16
+14	1604901.3	Inconstantimicrobium mannanitabidum	Inconstantimicrobium	Clostridiaceae	Bacillota	base	0	0	5066	678	4293	35	50	14	183	153	8	3
+15	165813.31	Sporanaerobacter acetigenes	Sporanaerobacter	Sporanaerobacteraceae	Bacillota	base	1	1	2613	1696	890	1	27	23	2	2	2	3
+16	1660063.4	Campylobacter sp. RM16187	Campylobacter	Campylobacteraceae	Campylobacterota	related	1	3	126532	88490	36531	272	1206	1051	3	1	1	32
+17	166793.3	Solirubrobacter pauli	Solirubrobacter	Solirubrobacteraceae	Actinomycetota	related	1	2	7764	4686	2986	16	68	61	8	4	4	7
+18	1675036.30	Megasphaera hexanoica	Megasphaera	Veillonellaceae	Bacillota	related	1	3	1135	679	442	7	7	7	7	2	3	1
+19	1797112.3	Olsenella sp. kh2p3	Olsenella	Atopobiaceae	Actinomycetota	related	1	9	4583	3556	978	1	30	25	6	1	1	3
+20	180344.3	Vagococcus elongatus	Vagococcus	Enterococcaceae	Bacillota	base	0	0	3729	522	3155	14	35	6	203	177	5	0
+21	1851427.3	Faecalibacterium butyricigenerans	Faecalibacterium	Oscillospiraceae	Bacillota	related	1	2	517	300	208	4	6	5	18	13	3	2
+22	1852375.3	Acidaminococcus massiliensis	Acidaminococcus	Acidaminococcaceae	Bacillota	related	1	3	26889	14811	11820	12	259	210	4	2	3	11
+23	1871008.3	Eggerthella timonensis	Eggerthella	Eggerthellaceae	Actinomycetota	confusable	1	1	8249	4830	3337	11	80	69	10	5	15	28
+24	1872104.6	Acidianus sp.	Acidianus	Sulfolobaceae	Thermoproteota	related	1	2	9323	7327	1892	0	90	84	2	2	2	7
+25	1896213.3	Fibrobacter sp. UWH9	Fibrobacter	Fibrobacteraceae	Fibrobacterota	base	0	0	19648	6115	13338	20	187	108	13	3	6	12
+26	1926649.3	Pseudokineococcus basanitobsidens	Pseudokineococcus	Kineosporiaceae	Actinomycetota	base	0	0	12395	4449	7599	222	120	72	420	311	86	35
+27	1945874.3	Fibrobacter sp. UWB16	Fibrobacter	Fibrobacteraceae	Fibrobacterota	confusable	1	5	430	333	90	0	4	2	4	1	1	0
+28	1948572.3	Epsilonproteobacteria bacterium UBA4036			Campylobacterota	base	0	0	247	60	185	0	3	2	36	24	21	0
+29	1953075.3	Salinisphaeraceae bacterium UBA4764		Salinisphaeraceae	Pseudomonadota	base	0	0	2114	158	1932	4	25	9	105	104	11	0
+30	1961921.3	Natronococcus sp. JC468	Natronococcus	Natrialbaceae	Methanobacteriota	related	1	2	20714	14368	5806	327	185	160	71	34	58	66
+31	1964356.3	Fibrobacter sp. UWB4	Fibrobacter	Fibrobacteraceae	Fibrobacterota	confusable	1	5	23409	15361	7814	6	232	194	5	1	2	14
+32	1964358.3	Fibrobacter sp. UWB2	Fibrobacter	Fibrobacteraceae	Fibrobacterota	confusable	1	5	1292	1052	217	0	8	6	5	1	1	0
+33	1965234.14	Ureaplasma sp.	Ureaplasma	Mycoplasmoidaceae	Mycoplasmatota	base	0	0	517	58	449	2	4	2	36	36	2	0
+34	1967783.3	Chlamydia poikilotherma	Chlamydia	Chlamydiaceae	Chlamydiota	related	1	10	3902	3640	216	0	38	38	3	1	1	1
+35	1973903.3	Anaerolineae bacterium CG_4_9_14_0_8_um_filter_58_9			Chloroflexota	base	0	0	2053	215	1811	2	22	6	130	128	10	0
+36	1974866.3	Candidatus Saccharibacteria bacterium CG_4_10_14_0_2_um_filter_52_9			Candidatus Saccharimonadota	base	0	0	1535	127	1395	3	18	1	76	76	10	0
+37	199738.9	uncultured Chlamydia sp.	Chlamydia	Chlamydiaceae	Chlamydiota	base	1	1	1078	225	843	0	9	8	1	1	1	1
+38	2011099.13	Aliarcobacter vitoriensis	Aliarcobacter	Arcobacteraceae	Campylobacterota	related	1	4	2236	1571	625	17	20	19	15	6	14	3
+39	2022697.3	Nitrosopumilales archaeon CG_4_9_14_0_8_um_filter_34_10			Nitrososphaerota	related	1	2	1922	1017	898	0	17	11	10	7	10	4
+40	2026777.112	Phycisphaeraceae bacterium		Phycisphaeraceae	Planctomycetota	base	0	0	481298	46862	428879	682	4652	963	690	601	301	374
+41	202948.12	Actinobacillus equuli	Actinobacillus	Pasteurellaceae	Pseudomonadota	related	1	2	8043	4759	3193	20	72	56	2	1	1	4
+42	2056317.21	ANME-2 cluster archaeon			Methanobacteriota	base	1	1	7551	5804	1687	0	67	62	1	1	2	4
+43	2149.3	Mesoplasma entomophilum	Mesoplasma	Entomoplasmataceae	Mycoplasmatota	confusable	1	2	4648	3521	1076	3	45	41	1	1	1	2
+44	2151.16	Mesoplasma florum	Mesoplasma	Entomoplasmataceae	Mycoplasmatota	confusable	1	2	2135	1232	875	0	16	14	2	2	4	4
+45	2152888.3	Paraburkholderia agricolaris	Paraburkholderia	Burkholderiaceae	Pseudomonadota	related	1	2	9541	5311	4120	11	115	93	3	2	4	9
+46	219745.3	Mesoplasma tabanidae	Mesoplasma	Entomoplasmataceae	Mycoplasmatota	confusable	1	2	663	347	309	0	9	7	2	2	4	0
+47	224999.3	Tepidanaerobacter syntrophicus	Tepidanaerobacter	Tepidanaerobacteraceae	Bacillota	base	0	0	17564	1634	15678	67	162	29	289	255	22	11
+48	2292884.3	Firmicutes bacterium AF12-30			Bacillota	base	1	1	3409	1851	1515	10	34	30	17	11	4	3
+49	2305508.6	Mucilaginibacter celer	Mucilaginibacter	Sphingobacteriaceae	Bacteroidota	base	0	0	11775	2459	9195	5	121	56	26	25	5	9
+50	2321133.8	Halarcobacter sp.	Halarcobacter	Arcobacteraceae	Campylobacterota	base	0	0	71906	31941	38834	446	717	539	38	18	87	153
+51	2490953.3	Veillonella sp. 3627	Veillonella	Veillonellaceae	Bacillota	related	1	6	1060	858	192	1	15	14	4	1	1	1
+52	2501589.5	uncultured Candidatus Actinomarinales bacterium			Actinomycetota	base	0	0	2599	195	2378	0	28	6	67	67	4	0
+53	2527874.3	Jeotgalicoccus sp. S0W5	Jeotgalicoccus	Staphylococcaceae	Bacillota	base	0	0	8165	1660	6403	15	70	43	142	123	8	9
+54	2541727.3	Christiangramia bathymodioli	Christiangramia	Flavobacteriaceae	Bacteroidota	base	1	1	15763	5599	9987	14	161	124	16	14	18	30
+55	2614127.3	Anaerococcus sp. Marseille-P9784	Anaerococcus	Peptoniphilaceae	Bacillota	base	1	1	38151	34873	2496	401	382	373	23	12	34	95
+56	2720403.3	Cyanobacteria bacterium CRU_2_1			Cyanobacteriota	base	0	0	69844	10185	58818	140	676	198	177	136	67	94
+57	2739057.3	Halorubrum salinarum	Halorubrum	Haloferacaceae	Methanobacteriota	related	1	32	36665	33210	2790	264	359	346	22	1	1	20
+58	2771369.3	Collibacillus ludicampi	Collibacillus	Alicyclobacillaceae	Bacillota	base	0	0	29581	2032	26817	452	270	30	419	376	14	7
+59	2775597.3	Cyanobacteria bacterium MAG IRC3_bin_20			Cyanobacteriota	related	1	7	14924	11334	3435	9	167	157	5	1	1	1
+60	2782166.3	Microbacterium abyssi	Microbacterium	Microbacteriaceae	Actinomycetota	base	1	1	2920	1794	1089	13	35	33	10	10	3	3
+61	2787120.4	Holdemania sp. 1001302B_160321_E10	Holdemania	Erysipelotrichaceae	Bacillota	related	1	2	13591	8877	4548	39	145	116	1	1	2	9
+62	2787122.4	Streptococcus sp. 1001283B150225_161107_H12	Streptococcus	Streptococcaceae	Bacillota	related	1	9	18963	17619	1050	104	191	187	8	1	2	18
+63	2793323.4	Cyanobacteria bacterium OH_HFB_136			Cyanobacteriota	base	0	0	13155	927	12088	8	124	24	140	134	6	6
+64	2796139.3	Methylacidimicrobium sp. B4	Methylacidimicrobium		Verrucomicrobiota	base	0	0	7212	1626	5506	5	80	48	92	88	4	3
+65	2810034.3	Leptospira ainazelensis	Leptospira	Leptospiraceae	Spirochaetota	base	1	3	36238	20917	14941	4	346	313	5	2	4	25
+66	2833581.3	Lederbergia citrea	Lederbergia	Bacillaceae	Bacillota	base	0	0	32730	4813	27379	192	302	105	379	309	23	31
+67	2838502.5	Candidatus Blautia stercoripullorum	Blautia	Lachnospiraceae	Bacillota	related	1	3	328	234	91	1	5	3	3	1	1	1
+68	2873263.10	Marinicella meishanensis	Marinicella	Marinicellaceae	Pseudomonadota	base	0	0	14961	1299	13479	5	139	42	288	274	20	7
+69	2881276.9	Fusicatenibacter faecihominis	Fusicatenibacter	Lachnospiraceae	Bacillota	related	1	2	12695	6675	5812	79	134	108	99	60	14	27
+70	2927945.17	Byssovorax sp.	Byssovorax	Polyangiaceae	Myxococcota	base	0	0	32876	7759	24681	78	331	160	282	206	74	37
+71	2944935.3	Nitrospira sp. BO4	Nitrospira	Nitrospiraceae	Nitrospirota	base	0	0	5840	758	5020	3	56	27	71	69	6	6
+72	2949993.8	Haloplanus halophilus	Haloplanus	Haloferacaceae	Methanobacteriota	related	1	5	2570	1824	675	43	20	16	74	38	53	10
+73	29507.12	Leptospira kirschneri	Leptospira	Leptospiraceae	Spirochaetota	related	1	4	43582	39148	3926	48	389	382	4	1	1	14
+74	2994442.3	Spartinivicinus marinus	Spartinivicinus	Zooshikellaceae	Pseudomonadota	base	0	0	13151	420	12554	41	117	13	245	236	15	0
+75	2996786.3	Myxococcus sp. MISCRS1	Myxococcus	Myxococcaceae	Myxococcota	related	1	6	6752	4231	2429	8	53	46	9	3	8	16
+76	2996959.3	Coriobacteriaceae bacterium AM20-24AC		Coprobacillaceae	Bacillota	base	1	55	379	368	8	1	4	4	32	1	1	1
+77	2996997.3	Erysipelotrichaceae bacterium AF98-31		Erysipelotrichaceae	Bacillota	related	1	3	748	571	169	2	6	2	3	1	1	1
+78	301953.3	Caldicellulosiruptor acetigenus	Caldicellulosiruptor	Caldicellulosiruptoraceae	Bacillota	confusable	1	2	1128	825	292	0	12	11	3	1	1	0
+79	3024416.52	Desulfatiglandales bacterium			Thermodesulfobacteriota	base	0	0	3308	100	3157	5	33	5	61	61	1	0
+80	3028293.3	Methanimicrococcus hacksteinii	Methanimicrococcus	Methanosarcinaceae	Methanobacteriota	base	0	0	237	93	144	0	1	1	3	3	3	1
+81	3028300.3	Methanorbis rubei	Methanorbis	Methanocorpusculaceae	Methanobacteriota	related	1	2	754	584	163	0	11	10	2	1	1	1
+82	3044166.7	Bdellovibrio bacteriopascens	Bdellovibrio	Pseudobdellovibrionaceae	Bdellovibrionota	base	0	0	8011	1838	6107	2	73	47	12	8	11	13
+83	3050454.5	Ignisphaera cupida	Ignisphaera	Desulfurococcaceae	Thermoproteota	base	0	0	359	12	342	0	6	1	8	8	2	0
+84	3058040.3	Kitasatospora brasiliensis	Kitasatospora	Streptomycetaceae	Actinomycetota	related	1	8	8752	6112	2516	50	81	76	28	5	9	13
+85	3058421.4	Ureibacillus aquaedulcis	Ureibacillus	Caryophanaceae	Bacillota	base	0	0	8716	2073	6542	13	80	49	105	83	5	6
+86	3073100.3	Candidatus Cetobacterium colombiensis	Cetobacterium	Fusobacteriaceae	Fusobacteriota	base	1	1	1413	565	833	1	9	9	34	23	3	3
+87	3076528.3	Candidatus Zeuxoniibacter abyssi	Candidatus Zeuxoniibacter	Candidatus Persebacteraceae	Pseudomonadota	base	0	0	6009	249	5682	13	58	5	158	158	9	0
+88	3076529.3	Candidatus Nitrosoabyssus spongiisocia	Candidatus Nitrosoabyssus	Nitrosopumilaceae	Nitrososphaerota	base	0	0	199	9	189	0	2	1	7	7	6	0
+89	3101443.3	Candidatus Methanogranum sp.	Candidatus Methanogranum	Methanomassiliicoccaceae	Thermoplasmatota	base	0	0	640	128	501	2	4	2	56	54	6	0
+90	3108499.4	Halorientalis halophila	Halorientalis	Haloarculaceae	Methanobacteriota	related	1	3	295	168	112	13	7	5	54	41	44	1
+91	3110691.3	Parvimonas sp. D2	Parvimonas	Peptoniphilaceae	Bacillota	confusable	1	3	21660	14783	6622	43	235	215	4	2	2	11
+92	3110694.3	Parvimonas sp. M13	Parvimonas	Peptoniphilaceae	Bacillota	confusable	1	3	2765	1801	938	0	26	23	5	3	2	0
+93	3125782.3	Methanolobus sp. WCC1	Methanolobus	Methanosarcinaceae	Methanobacteriota	base	1	2	1031	483	535	0	14	9	6	6	4	3
+94	3125783.3	Methanolobus sp. ZRKC2	Methanolobus	Methanosarcinaceae	Methanobacteriota	base	0	0	2531	432	2064	3	25	14	20	16	4	2
+95	3126691.3	Halovenus anhuiensis	Halovenus	Haloarculaceae	Methanobacteriota	base	0	0	3231	1119	2029	45	31	20	204	110	94	3
+96	3133158.3	Lachnospira intestinalis	Lachnospira	Lachnospiraceae	Bacillota	base	0	0	588	152	422	3	8	7	51	45	7	0
+97	3153639.3	Floridanema evergladense	Floridanema	Aerosakkonemataceae	Cyanobacteriota	confusable	1	1	1000	531	456	1	9	9	2	2	2	0
+98	3153654.3	Floridanema aerugineum	Floridanema	Aerosakkonemataceae	Cyanobacteriota	confusable	1	1	5382	3762	1559	5	52	38	1	1	1	1
+99	31899.23	Caldicellulosiruptor bescii	Caldicellulosiruptor	Caldicellulosiruptoraceae	Bacillota	confusable	1	3	11603	8937	2549	2	108	88	3	1	1	2
+100	3378070.3	Fusobacterium sp. MFO224	Fusobacterium	Fusobacteriaceae	Fusobacteriota	related	1	2	4133	2340	1761	0	34	26	2	1	1	1
+101	3385973.3	Saccharopolyspora antibiotica	Saccharopolyspora	Pseudonocardiaceae	Actinomycetota	base	0	0	4296	1689	2487	73	52	32	230	162	46	8
+102	3388845.4	Parvimonas pharyngis	Parvimonas	Peptoniphilaceae	Bacillota	confusable	1	3	13500	7325	6024	8	138	120	8	5	3	8
+103	349750.5	Sneathiella chinensis	Sneathiella	Sneathiellaceae	Pseudomonadota	base	0	0	8453	1040	7299	12	83	24	360	341	28	5
+104	3569260.3	Nitrosopumilus sp. S6	Nitrosopumilus	Nitrosopumilaceae	Nitrososphaerota	confusable	1	3	858	571	277	0	6	6	9	4	6	0
+105	35699.3	Thermoanaerobacter brockii	Thermoanaerobacter	Thermoanaerobacteraceae	Bacillota	related	1	7	2902	2592	270	12	28	27	6	1	1	2
+106	35746.12	Haloferax gibbonsii	Haloferax	Haloferacaceae	Methanobacteriota	related	1	7	7558	6812	663	9	71	66	6	1	1	3
+107	387638.3	Persicobacter psychrovividus	Persicobacter	Persicobacteraceae	Bacteroidota	base	0	0	1623	57	1544	3	17	1	47	44	1	0
+108	413816.8	Halorubrum halophilum	Halorubrum	Haloferacaceae	Methanobacteriota	related	1	14	126603	95769	28022	1544	1224	1095	49	7	105	283
+109	458033.11	Chloracidobacterium thermophilum	Chloracidobacterium	Chloracidobacteriaceae	Acidobacteriota	base	1	1	17846	15330	2318	4	160	151	1	1	1	4
+110	46124.75	Granulicatella adiacens	Granulicatella	Carnobacteriaceae	Bacillota	related	1	2	947	515	420	3	8	8	4	3	2	1
+111	46175.3	Microtetraspora niveoalba	Microtetraspora	Streptosporangiaceae	Actinomycetota	related	1	3	7444	5721	1609	27	76	72	5	2	3	8
+112	51589.7	Haloarcula hispanica	Haloarcula	Haloarculaceae	Methanobacteriota	related	1	16	18814	17425	1176	30	191	187	12	1	1	4
+113	51670.3	Hyphomicrobium facile	Hyphomicrobium	Hyphomicrobiaceae	Pseudomonadota	base	0	0	1222	126	1083	4	15	4	87	85	16	0
+114	564117.3	Marinobacter antarcticus	Marinobacter	Marinobacteraceae	Pseudomonadota	base	0	0	95803	25514	69257	89	951	665	123	102	37	89
+115	642589.19	Caproiciproducens galactitolivorans	Caproiciproducens	Acutalibacteraceae	Bacillota	base	0	0	35051	7473	27200	33	324	163	276	239	26	38
+116	651561.23	Chryseobacterium arthrosphaerae	Chryseobacterium	Weeksellaceae	Bacteroidota	related	1	7	3524	1670	1791	23	33	27	13	7	6	8
+117	689904.5	Tissierella carlieri	Tissierella	Tissierellaceae	Bacillota	base	0	0	3475	1447	1986	5	38	30	25	22	5	6
+118	84112.751	Eggerthella lenta	Eggerthella	Eggerthellaceae	Actinomycetota	confusable	1	1	2783	1565	1183	4	19	16	19	9	18	1
+119	88190.7	Thermus antranikianii	Thermus	Thermaceae	Deinococcota	related	1	24	7117	6621	417	9	75	74	6	1	1	1

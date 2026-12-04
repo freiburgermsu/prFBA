@@ -1,0 +1,33 @@
+{
+ "pairs_total": 1979756,
+ "pairs_clustered": 872489,
+ "pairs_nohit": 1100872,
+ "pairs_uninf": 6395,
+ "contigs_total": 19407,
+ "contigs_clustered": 11918,
+ "drawn": 130322,
+ "floor": 300,
+ "purity": 0.8728,
+ "ari": 0.7229,
+ "n_clusters": 2203,
+ "n_eligible": 1913,
+ "n_neighbourhoods": 6225,
+ "layout_nodes": 8235,
+ "isolated_nodes": 581,
+ "exemplars": {
+  "relative": 62,
+  "norelative": 66
+ },
+ "median_cover90": {
+  "relative": {
+   "genomes": 5.0,
+   "nbhds": 2.0,
+   "clusters": 2.0
+  },
+  "norelative": {
+   "genomes": 98.5,
+   "nbhds": 87.5,
+   "clusters": 10.0
+  }
+ }
+}

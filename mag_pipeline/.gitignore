@@ -1,0 +1,21 @@
+# Run directories and caches are regenerable data (see DESIGN.md section 2). Of runs/, only the
+# orchestration notes are tracked: run outputs, frozen code snapshots (runs/code_snapshots) and
+# the scratch records mirror (runs/orchestrator_records_*) stay local.
+runs/*
+!runs/ORCHESTRATOR_TODO.md
+!runs/COMPARE_prefix_vs_v2.md
+!runs/prod_v2_steps6to7.sh
+cache/
+validation/*/work/
+validation/*/data/
+*.paf
+*.paf.gz
+*.mmi
+*.log
+__pycache__/
+.pytest_cache/
+# Hit-space map: the bulky inputs are regenerable with analysis/hitspace/hitspace_prep.py (it reads
+# validation/cluster_sim/work, which stays local); the published page carries them.
+*.npz
+analysis/hitspace/site/points.csv
+analysis/hitspace/site/genomes.json

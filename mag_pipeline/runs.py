@@ -1,0 +1,402 @@
+"""mag_pipeline.runs: run directories, input staging and iteration bookkeeping
+(DESIGN.md sections 2 and 3.1).
+
+A run is one sample's bins taken through the pipeline:
+
+    runs/<run_id>/run.json            inputs, stamps, settings, code provenance
+    runs/<run_id>/iter<k>/bins/*.fa   the MAGs as they stand at iteration k (all MAGs)
+    runs/<run_id>/iter<k>/membership.tsv
+    runs/<run_id>/final/ ...           written by refine.py when the loop stops
+
+init_run() stages the source bins into iter0/bins, renaming every contig '<mag>|<contig>'.
+"""
+from __future__ import annotations
+
+import os
+import shutil
+
+from . import common as C
+
+MEMBERSHIP_COLUMNS = ("mag", "contig", "original_contig", "length")
+BIG_FILE = 500 * 1024 * 1024   # inputs above this are stamped by size/mtime only (no sha256)
+RUN_STATE = "refine_state.json"  # refine.STATE (refine imports this module, not the reverse)
+PIPELINE_JSON = "pipeline.json"  # pipeline.PIPELINE_JSON: the driver's stage records
+LATER_STAGE_DIRS = ("recruit", "fragments", "clusters")   # steps 6-9's outputs (pipeline.OUTPUTS)
+# directory inputs: their other files are stamped too, at most DIR_STAMP_DEPTH levels below
+# the directory and at most DIR_STAMP_MAX_FILES of them (then 'truncated'); sha256 up to
+# DIR_HASH_MAX, size and mtime only above (pilot: 120 files, 0.46 GB hashed in 0.4-0.7 s)
+DIR_STAMP_DEPTH = 2
+DIR_STAMP_MAX_FILES = 20_000
+DIR_HASH_MAX = 256 * 1024 * 1024
+
+
+def salterns_inputs(sample, rollout=C.ROLLOUT):
+    """Input paths of one sample of the local salterns rollout (read-only)."""
+    s = sample
+    return {
+        "sample": s,
+        "bins_src": f"{rollout}/{s}/dastool/out/{s}_DASTool_bins",
+        "contig2bin": f"{rollout}/{s}/dastool/out/{s}_DASTool_contig2bin.tsv",
+        "assembly": f"{rollout}/{s}/asm/contigs.fa",
+        "assembly_sub1kb": f"{rollout}/{s}/asm/spades/scaffolds.fasta",
+        "depth_dir": f"{rollout}/{s}/depth",
+        "depth_table": f"{rollout}/{s}/depth/metabat_depth.txt",
+        "own_library": s,
+        "reads1": f"{rollout}/reads/{s}/map_1.fq.gz",
+        "reads2": f"{rollout}/reads/{s}/map_2.fq.gz",
+        "read_platform": "illumina_pe151",
+        "campaign_dir": f"{C.DOCS}/unassembled_nt_lca/salterns/runs/{s}",
+        "baseline_bins_tsv": f"{rollout}/{s}/keep/bins.tsv",
+        "baseline_qc_dir": f"{rollout}/qc/new/{s}",
+    }
+
+
+def _stamp(path):
+    """Stamp of an input path: a file -> common.file_stamp (size and mtime only above BIG_FILE);
+    a directory -> {path, n_files, files: {name: sha256}} of its top-level bin FASTAs plus
+    _other_files_stamp() of everything else in it (e.g. depth_dir/<lib>.d1000.txt,
+    baseline_qc_dir/checkm1/qa.tsv)."""
+    if not path or not os.path.exists(path):
+        return None
+    if os.path.isdir(path):
+        files = C.list_fastas(path)
+        out = {"path": os.path.abspath(path), "n_files": len(files),
+               "files": {os.path.basename(f): C.sha256_file(f) for f in files}}
+        out.update(_other_files_stamp(path, skip={os.path.basename(f) for f in files}))
+        return out
+    st = os.stat(path)
+    if st.st_size > BIG_FILE:
+        return {"path": os.path.abspath(path), "size": st.st_size, "mtime_ns": st.st_mtime_ns}
+    return C.file_stamp(path)
+
+
+def _other_files_stamp(top, skip=()):
+    """{n_other_files, other_files: {relative path: {size, mtime_ns, sha256}}, truncated}: every
+    regular file under `top` but the top-level names in `skip`, at most DIR_STAMP_DEPTH
+    directory levels down (symlinked directories are not entered), walked in sorted order and
+    stopped after DIR_STAMP_MAX_FILES files (truncated: true). sha256 is None above
+    DIR_HASH_MAX; a file that cannot be read gets 'error' instead."""
+    other, truncated = {}, False
+    for d, dirs, names in os.walk(top):
+        rel = os.path.relpath(d, top)
+        depth = 0 if rel == os.curdir else rel.count(os.sep) + 1
+        dirs[:] = sorted(dirs) if depth < DIR_STAMP_DEPTH else []
+        for n in sorted(names):
+            p = os.path.join(d, n)
+            if (depth == 0 and n in skip) or not os.path.isfile(p):
+                continue
+            if len(other) >= DIR_STAMP_MAX_FILES:
+                truncated = True
+                break
+            key = os.path.relpath(p, top)
+            try:
+                st = os.stat(p)
+                other[key] = {"size": st.st_size, "mtime_ns": st.st_mtime_ns,
+                              "sha256": C.sha256_file(p) if st.st_size <= DIR_HASH_MAX else None}
+            except OSError as exc:
+                other[key] = {"error": f"{type(exc).__name__}: {exc}"}
+        if truncated:
+            break
+    return {"n_other_files": len(other), "other_files": other, "truncated": truncated}
+
+
+def iter_dir(run_dir, k):
+    return os.path.join(os.path.abspath(run_dir), f"iter{k}")
+
+
+def bins_dir(run_dir, k):
+    return os.path.join(iter_dir(run_dir, k), "bins")
+
+
+def list_mags(bins):
+    return [C.fasta_stem(p) for p in C.list_fastas(bins)]
+
+
+def load_run(run_dir):
+    return C.read_json(os.path.join(run_dir, "run.json"))
+
+
+def write_membership(bins, path):
+    """membership.tsv for a bins directory: one row per contig (frozen columns)."""
+    rows = []
+    for f in C.list_fastas(bins):
+        mag = C.fasta_stem(f)
+        for name, _, seq in C.read_fasta(f):
+            m, contig = C.split_contig_name(name)
+            if m != mag:
+                raise ValueError(f"{f}: contig {name} does not carry the MAG id {mag}")
+            rows.append({"mag": mag, "contig": name, "original_contig": contig,
+                         "length": len(seq)})
+    C.write_tsv(path, rows, MEMBERSHIP_COLUMNS)
+    return rows
+
+
+def _bin_fastas(src_dir, sample):
+    """src_dir's bin FASTAs (C.list_fastas) after the source checks stage_bins makes before it
+    creates anything: a missing directory (os.listdir's error), none there (FileNotFoundError),
+    two that map to one MAG id (ValueError: b1.fa and b1.fna, or b1.fa and b1.fa.gz; the second
+    would overwrite the first). init_run makes them before a reset deletes anything."""
+    fastas = C.list_fastas(src_dir)
+    if not fastas:
+        raise FileNotFoundError(f"no bin FASTAs under {src_dir}")
+    by_mag = {}
+    for f in fastas:
+        by_mag.setdefault(C.mag_id(sample, C.fasta_stem(f)), []).append(os.path.basename(f))
+    clash = {m: names for m, names in by_mag.items() if len(names) > 1}
+    if clash:
+        raise ValueError(f"{src_dir}: FASTAs that map to one MAG id: {clash}")
+    return fastas
+
+
+def stage_bins(src_dir, sample, out_bins):
+    """Copy every bin FASTA of src_dir to out_bins/<sample>__<bin>.fa with contigs renamed
+    '<mag>|<first word of the source header>'. Returns {mag: (n_contigs, bp)}. Before anything
+    is created it refuses a source without FASTAs, two FASTAs that map to one MAG id
+    (_bin_fastas) and a target under a forbidden root."""
+    fastas = _bin_fastas(src_dir, sample)
+    C.check_writable(os.path.join(out_bins, "x"))
+    os.makedirs(out_bins, exist_ok=True)
+    staged = {}
+    for f in fastas:
+        mag = C.mag_id(sample, C.fasta_stem(f))
+        recs, seen = [], set()
+        for name, _, seq in C.read_fasta(f):
+            if name in seen:
+                raise ValueError(f"{f}: duplicate contig {name}")
+            seen.add(name)
+            recs.append((C.contig_name(mag, name), seq))
+        C.write_fasta(os.path.join(out_bins, f"{mag}.fa"), recs)
+        staged[mag] = (len(recs), sum(len(s) for _, s in recs))
+    return staged
+
+
+def loop_state(run_dir):
+    """What a refine loop leaves in run_dir: refine_state.json, iter<k> for k >= 1 and final/
+    (names present, in that order)."""
+    if not os.path.isdir(run_dir):
+        return []
+    names = os.listdir(run_dir)
+    iters = sorted((int(n[4:]), n) for n in names
+                   if n.startswith("iter") and n[4:].isdecimal() and int(n[4:]) >= 1)
+    return ([n for n in (RUN_STATE, "final") if n in names]
+            + [n for _, n in iters])
+
+
+def later_stages(run_dir):
+    """What the stages after the refine loop leave in run_dir: recruit/, fragments/, clusters/,
+    and a pipeline.json whose records of stages other than init say 'done' (the driver skips
+    those). Descriptions of those present (an unreadable pipeline.json counts too); init_run
+    refuses them, reset or not, because a reset deletes only loop_state()."""
+    if not os.path.isdir(run_dir):
+        return []
+    out = [f"{d}/" for d in LATER_STAGE_DIRS if os.path.lexists(os.path.join(run_dir, d))]
+    pj = os.path.join(run_dir, PIPELINE_JSON)
+    if os.path.lexists(pj):
+        try:
+            done = sorted(s for s, r in (C.read_json(pj).get("stages") or {}).items()
+                          if s != "init" and isinstance(r, dict) and r.get("status") == "done")
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            out.append(f"{PIPELINE_JSON} (unreadable: {type(exc).__name__}: {exc})")
+        else:
+            if done:
+                out.append(f"{PIPELINE_JSON} (stages done: {', '.join(done)})")
+    return out
+
+
+def _remove(path):
+    """Delete a file, a directory tree, or a symlink (the link itself, never its target)."""
+    C.check_writable(path)
+    if os.path.isdir(path) and not os.path.islink(path):
+        shutil.rmtree(path)
+    else:
+        os.remove(path)
+
+
+def _inside(path, top):
+    return path == top or path.startswith(top.rstrip(os.sep) + os.sep)
+
+
+def _deleted_source(src, doomed):
+    """The entry of `doomed` (paths init_run is about to remove) that bins_src lies in, else
+    None: src or one of its ancestors is that entry (compared by physical_path, so another
+    spelling of the run dir counts), or src resolves (realpath) into a doomed real directory,
+    which rmtree empties. A doomed symlink is only unlinked; what it points to survives."""
+    chain, p = set(), os.path.abspath(src)
+    while True:
+        chain.add(C.physical_path(p))
+        if os.path.dirname(p) == p:
+            break
+        p = os.path.dirname(p)
+    real = os.path.realpath(src)
+    for d in doomed:
+        if C.physical_path(d) in chain or (not os.path.islink(d)
+                                           and _inside(real, os.path.realpath(d))):
+            return d
+    return None
+
+
+def init_run(run_dir, inputs, *, settings=None, force=False, reset=False):
+    """Create run_dir/run.json and iter0 (staged bins + membership). `inputs` is a dict like
+    salterns_inputs(); 'sample' and 'bins_src' are required, the rest are optional and only
+    the stages that need them read them. Nothing is created under a forbidden root.
+
+    Refused (FileExistsError, ValueError, PermissionError) before anything changes:
+      * an existing run.json without force (force re-initialises: iter0 is replaced);
+      * later_stages() (recruit/, fragments/, clusters/, stages done in pipeline.json), reset
+        or not: the run went past the loop, the driver would skip those stages, and a reset
+        deletes only the loop's state; use a new run dir or clone-run;
+      * loop_state() (refine_state.json, iter<k> with k >= 1, final/) without reset: the new
+        iter0 would sit under the old loop's state and refine would resume it. reset=True
+        deletes exactly those leftovers and replaces iter0; it does not imply force (an
+        existing run.json still needs it);
+      * a bins_src that stage_bins refuses (missing, no FASTAs, two FASTAs of one MAG id) or
+        that lies in what this call deletes (a leftover, or the iter0 it replaces).
+    The new iter0 (bins and membership.tsv) is staged into a temporary sibling, and run.json's
+    record built, before anything is deleted: a failure there (a duplicate contig, an I/O
+    error, an interrupt) leaves the run dir as it was. Then the leftovers go, refine_state.json
+    last; the old iter0 is moved aside, run.json written, the new iter0 moved in and the old
+    one removed. An error in between removes the temporary directory and, while run.json is
+    still the old one, moves the old iter0 back; a crash leaves the previous run or no iter0
+    (refine fails loudly), never new bins under an old run.json or an old loop's state. An
+    existing iter0 without force or reset (no run.json, no loop state) is staged where it is,
+    as before."""
+    for key in ("sample", "bins_src"):
+        if not inputs.get(key):
+            raise ValueError(f"inputs need {key!r}")
+    run_dir = os.path.abspath(run_dir)
+    rj = os.path.join(run_dir, "run.json")
+    C.check_writable(rj)
+    if os.path.exists(rj) and not force:
+        # the remedy as the init CLI takes it (synth.add_cli), for what run_dir holds: none
+        # re-initialises a run that went past the loop (refused below, force and reset or not)
+        later = later_stages(run_dir)
+        if later:
+            raise FileExistsError(
+                f"{rj} exists and {run_dir} holds outputs of the stages after the refine loop "
+                f"({'; '.join(later)}), which no init replaces: use a new run dir or "
+                "`clone-run` (iteration 0 into a new run dir)")
+        remedy = ("`init --force --reset` (runs.init_run(..., force=True, reset=True))"
+                  if loop_state(run_dir) else "`init --force` (runs.init_run(..., force=True))")
+        raise FileExistsError(f"{rj} exists (use {remedy} to re-initialise)")
+    later = later_stages(run_dir)
+    if later:
+        raise FileExistsError(
+            f"{run_dir} holds outputs of the stages after the refine loop ({'; '.join(later)}); "
+            "re-staging iter0 under them would mix two runs (the driver skips a stage that "
+            "pipeline.json records as done) and a reset deletes only the loop's state. Use a "
+            "new run dir or `clone-run` (iteration 0 into a new run dir)")
+    left = loop_state(run_dir)
+    if left and not reset:
+        # the remedy as the init CLI takes it (synth.add_cli): --force only when run.json exists
+        remedy = ("`init --force --reset` (runs.init_run(..., force=True, reset=True))"
+                  if os.path.exists(rj) else "`init --reset` (runs.init_run(..., reset=True))")
+        raise FileExistsError(
+            f"{run_dir} holds a refine loop's state ({', '.join(left)}); re-staging iter0 under "
+            "it would mix two runs (refine resumes refine_state.json). Use a new run dir, "
+            f"`clone-run` (iteration 0 into a new run dir), or {remedy} to delete them first")
+    src, sample = inputs["bins_src"], inputs["sample"]
+    _bin_fastas(src, sample)
+    it0 = iter_dir(run_dir, 0)
+    replace = (force or reset) and os.path.lexists(it0)
+    hit = _deleted_source(src, [os.path.join(run_dir, n) for n in left]
+                          + ([it0] if replace else []))
+    if hit:
+        raise ValueError(f"bins_src {src} lies in {hit}, which this init deletes; copy the bins "
+                         "out of the run dir first")
+    in_place = os.path.lexists(it0) and not replace
+    stage = it0 if in_place else os.path.join(run_dir, f".iter0.new.{os.getpid()}")
+    C.check_writable(os.path.join(stage, "bins", "x"))
+    if not in_place and os.path.lexists(stage):        # left by a crashed init with this pid
+        _remove(stage)
+    try:
+        staged = stage_bins(src, sample, os.path.join(stage, "bins"))
+        write_membership(os.path.join(stage, "bins"), os.path.join(stage, "membership.tsv"))
+        run = {
+            "run_id": os.path.basename(os.path.normpath(run_dir)),
+            "sample": sample,
+            "created": C.now_ct(),
+            "inputs": inputs,
+            "input_stamps": {k: _stamp(v) for k, v in inputs.items()
+                             if isinstance(v, str) and os.path.exists(v)},
+            "n_mags": len(staged),
+            "mags": {m: {"n_contigs": n, "bp": bp} for m, (n, bp) in sorted(staged.items())},
+            "settings": settings or {},
+            "code": C.code_provenance(),
+        }
+    except BaseException:
+        if not in_place:
+            shutil.rmtree(stage, ignore_errors=True)
+        raise
+    old, aside = os.path.join(run_dir, f".iter0.old.{os.getpid()}"), False
+    try:
+        for name in reversed(left):    # refine_state.json last: midway, the old loop resumes
+            _remove(os.path.join(run_dir, name))
+        if replace:
+            if os.path.lexists(old):
+                _remove(old)
+            os.rename(it0, old)
+            aside = True
+        C.write_json(rj, run)
+        aside = False                  # from here run.json describes the new iter0
+        if not in_place:
+            os.rename(stage, it0)
+    except BaseException:
+        if aside:                      # run.json is still the old one: so is iter0
+            os.rename(old, it0)
+        if not in_place:
+            shutil.rmtree(stage, ignore_errors=True)
+        raise
+    if left:
+        C.log(f"reset {run_dir}: deleted {', '.join(left)}", "init")
+    if replace:
+        _remove(old)
+    C.log(f"initialised {run_dir}: {len(staged)} MAGs", "init")
+    return run
+
+
+def carry_forward(prev_bins, new_bins, mags):
+    """Hard-link (or copy) the given MAGs' FASTAs from prev_bins into new_bins unchanged. new_bins
+    is checked before it is created (also when mags is empty). Each destination is replaced
+    atomically: linked (or copied) to '<dst>.tmp.<pid>', then os.replace'd onto dst, so a
+    failure (e.g. a missing source) leaves an existing destination untouched, and a symlink at
+    dst (dangling or not) is replaced, never written through."""
+    C.check_writable(os.path.join(new_bins, "x"))
+    os.makedirs(new_bins, exist_ok=True)
+    for m in mags:
+        src, dst = os.path.join(prev_bins, f"{m}.fa"), os.path.join(new_bins, f"{m}.fa")
+        C.check_writable(dst)
+        tmp = f"{dst}.tmp.{os.getpid()}"
+        if os.path.lexists(tmp):          # left by a crashed carry of a process with this pid
+            os.remove(tmp)
+        try:
+            try:
+                os.link(src, tmp)
+            except OSError:
+                shutil.copy2(src, tmp)
+            os.replace(tmp, dst)
+        finally:
+            # os.replace is a no-op when tmp and dst are already links to one file (a repeated
+            # carry) and leaves tmp behind; after a failure tmp may hold a partial copy
+            if os.path.lexists(tmp):
+                os.remove(tmp)
+
+
+def write_pruned(prev_bins, new_bins, mag, remove):
+    """new_bins/<mag>.fa = prev_bins/<mag>.fa without the contigs in `remove` (pipeline names).
+    Returns (n_kept, bp_kept, n_removed, bp_removed)."""
+    remove = set(remove)
+    keep, seen, nr, bpr = [], set(), 0, 0
+    for name, _, seq in C.read_fasta(os.path.join(prev_bins, f"{mag}.fa")):
+        seen.add(name)
+        if name in remove:
+            nr += 1
+            bpr += len(seq)
+        else:
+            keep.append((name, seq))
+    missing = remove - seen
+    if missing:
+        raise KeyError(f"{mag}: contigs to remove not in the MAG: {sorted(missing)[:5]}")
+    if not keep:
+        raise ValueError(f"{mag}: refusing to write an empty MAG")
+    C.write_fasta(os.path.join(new_bins, f"{mag}.fa"), keep)
+    return len(keep), sum(len(s) for _, s in keep), nr, bpr

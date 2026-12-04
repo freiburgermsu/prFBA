@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read hit space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical explainer and report for one scientist, graphics-desk plain
+   IDEA a journal figure plate: one large panel, lettered parts, a caption and a methods note
+   PICTURE the read map: every clustered read pair and contig placed among the reference genomes it hits
+   COLOUR white ground, ink; data blue (has a relative) and orange (no relative), green as the third cluster; night #0f1217
+   TYPE Literata for titles and text, tabular figures in numbers
+   LAYOUT title and figures across the top, map left with the organism panel right; phone: title, map, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--muted:light-dark(#4d5462,#a5abb7);--rule:light-dark(#d9dce2,#2b303a);--panel:light-dark(#f5f6f8,#161a21);--dot:light-dark(#cdd1d8,#3b414c);--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--link:light-dark(#0b4f8a,#8dbbea)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;font-weight:700;max-width:24em}
+h2{font-size:clamp(22px,2.2vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 6px}
+.lede{font-size:17px;max-width:62em;margin:0 0 18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.figs div{padding:10px 14px 12px 0}
+.figs b{display:block;font-size:clamp(24px,2.4vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:14px;color:var(--muted);display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 10px}
+.ctl label{font-size:15px}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:6px;min-height:44px;padding:6px 10px}
+select{max-width:100%}
+button{cursor:pointer}
+button:hover{background:var(--panel)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+input[type=checkbox]{width:20px;height:20px;vertical-align:-4px;accent-color:var(--link)}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.mapbox{position:relative;border:1px solid var(--rule);border-radius:6px;background:var(--bg);height:clamp(360px,62vh,640px);overflow:hidden}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;padding:0;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.status{position:absolute;left:12px;top:10px;font-size:14px;color:var(--muted)}
+.key{position:absolute;left:10px;bottom:8px;font-size:14px;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 8px;border-radius:6px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 0;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;z-index:5;background:var(--bg);color:var(--ink);border:1px solid var(--muted);border-radius:6px;padding:7px 9px;font-size:13.5px;line-height:1.4;max-width:300px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none}
+aside{background:var(--panel);border-radius:6px;padding:14px 16px;font-size:15px;align-self:stretch;overflow:auto;max-height:clamp(360px,62vh,640px)}
+aside h3{margin:0 0 4px;font-size:18px;line-height:1.25}
+aside .sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.kv{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:0 0 10px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.fig{position:relative;height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Literata,Georgia,serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:8px 40px}
+.prose p,.prose li{max-width:68ch}
+.prose ul{padding-left:1.2em}
+.note{font-size:14px;color:var(--muted);max-width:90ch}
+.sortable th button{border:0;background:none;padding:0;min-height:0;font-weight:600;font-size:14px;color:var(--ink);text-align:inherit}
+tr.pick{cursor:pointer}
+tr.pick:hover td{background:var(--panel)}
+tr.on td{background:color-mix(in srgb,var(--c1) 12%,transparent)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+img{max-width:100%;height:auto}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px 22px;margin:10px 0}
+.dpanel{position:relative;height:230px}
+.dpanel>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.ln{display:inline-block;width:22px;height:3px;border-radius:2px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}aside{max-height:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}.mapbox{height:420px}.figs b{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Reads gather into one spot only when the reference set holds a close relative</h1>
+<p class="lede">In the 120-organism simulation, each read pair or contig is placed among the reference genomes it hits.
+An organism with a relative in the reference set puts 90% of its clustered read pairs on a median of 5 genomes and in 2 clusters.
+An organism without one spreads the same share over a median of 98.5 genomes and 10 clusters, and most of its reads get no hit at all.
+Step 8's clustering can only gather what lands together.</p>
+<div class="figs">
+ <div><b>5 vs 98.5</b><span>genomes holding 90% of an organism's read pairs (median; with vs without a relative)</span></div>
+ <div><b>2 vs 10</b><span>clusters holding 90% of them (median)</span></div>
+ <div><b>74% vs 17%</b><span>of each group's read pairs clustered at all</span></div>
+ <div><b>984</b><span>of the 1,913 eligible clusters led by the 44 organisms with no relative</span></div>
+</div>
+</div></header>
+
+<section class="band" id="map-sec" style="padding-top:0"><div class="wrap">
+<div class="ctl">
+ <label for="org">Organism</label>
+ <select id="org"><option value="-1">All organisms, coloured by group</option></select>
+ <span class="quick"><button type="button" id="exA">Typical with a relative</button><button type="button" id="exB">Typical without one</button></span>
+ <label><input type="checkbox" id="showR" checked> read pairs</label>
+ <label><input type="checkbox" id="showC" checked> contigs</label>
+</div>
+<div class="grid">
+ <div class="mapbox" id="mapbox">
+  <canvas id="map" aria-label="Map of clustered read pairs and contigs placed among reference genomes"></canvas>
+  <canvas id="over" aria-hidden="true"></canvas>
+  <div class="status" id="status">Loading the map data…</div>
+  <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset view">⟲</button></div>
+  <div class="key" id="key"></div>
+  <div class="tip" id="tip" role="status"></div>
+ </div>
+ <aside id="info" aria-live="polite"></aside>
+</div>
+<p class="note">Drag to pan, scroll or use + and − to zoom, hover a dot for its read, click a dot to follow its organism.
+Each dot sits at the score-weighted centre of the genomes in its top-hit set; dots sharing the same set are spread in a small disc, so big discs are piles of identical hit sets, not big genomes.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Across all 120 organisms, the split holds</h2>
+<p class="note" style="margin-top:0">One dot per organism, from all of its clustered read pairs; the black tick is each group's median. Click a dot to show that organism on the map.</p>
+<div class="fig" id="stripbox"><svg id="strip" role="img" aria-label="Genomes and clusters holding 90 percent of each organism's read pairs, by group"></svg></div>
+</div></section>
+
+<section class="band" id="why"><div class="wrap prose">
+<h2>How reads were identified, and why a read keeps only its best hit</h2>
+<p class="note" style="margin-top:0">Each step names its dataset. Rates from different datasets are not comparable.</p>
+<h3>From the first leftover count to step 8</h3>
+<ol>
+<li><b>Leftover reads</b> (CAN_1–5 nanopore reads against the 291-MAG catalogue).
+A read counted as recovered at ≥ 80% identity over ≥ 200 bp.
+13–21% of each sample's reads were left over, and about 71% of the leftover aligned to nothing in the catalogue.</li>
+<li><b>Protein search with Kaiju</b> (100,087 CAN_2 nanopore reads against the proteins of the 291 MAGs, 1 December).
+When a read's own MAG was in the database, Kaiju named that MAG 78% of the time.
+When the MAG was removed (leave-one-MAG-out, 17 MAGs), 74.4% of its reads (31,067 of 41,730) went to another MAG's species leaf.
+No score cut-off fixed this: 42.7% were still false at score 300.
+So a protein hit in a MAG-only database shows a relative of a MAG, not the MAG itself.</li>
+<li><b>Nucleotide LCA</b> (the same leave-one-out sets, minimap2, <code>mag_read_lca.py</code>).
+A read goes to the lowest common ancestor of the genomes tied exactly at its best alignment score, and its identity caps how deep the call can go.
+Exact ties are rare (1.5% of classified reads), so the identity cap does the work.
+False species credit fell from 63.5% with no cap to 4.3% at 0.985 identity for nanopore reads; Illumina reads need 0.995 (3.2%).</li>
+<li><b>GPU campaign</b> (salterns Illumina read pairs; totals summed here over the 39 per-sample manifests).
+Pairs that their own sample's assembly does not cover, 53.7% of raw pairs, went through the same rule against the sample's MAGs and then the 1,455-MAG catalogue.
+82.7% of them stayed unclassified.
+Of the pairs that reached the catalogue tier, 65.6% aligned to a MAG below the gate and 20.9% aligned to nothing.
+The campaign calls species at 0.95 identity, below the 0.995 that the Illumina test asks for; that disagreement is still open.</li>
+<li><b>Step 6, recruitment</b> (production run R2A_B_H2O.v2, 4 December).
+Unbinned contigs and read pairs are mapped to the sample's 28 final MAGs and 85 reference genomes (113 genomes, 0.21 Gbp).
+The references' DNA stands in for the probabilistic genomes, which have no sequence of their own.
+A read pair counts each genome by its best single alignment (step 8 sums the two mates) and is credited only by a species call at ≥ 0.995 identity.
+Of 19,253,881 unbinned pairs, 191,793 (1.0%) were recruited and 17,456,756 (90.7%) stayed unclassified; only 10.5% aligned to any of the 113 genomes.
+Of 50,463 unbinned contigs, 735 were recruited; the contamination gate then reverted five MAGs, leaving 284 contigs in 13 MAGs.</li>
+<li><b>Step 8, clustering</b> (the 120-organism simulation on this page).
+Each read pair gets a top-hit set: the genomes scoring at least 0.9 × its best, with both mates' scores summed, against 9,633 references from which its own species was removed.
+56% of pairs had no hit (1,100,872 of 1,979,756), and 6,395 hit more than 50 genomes and count as uninformative.</li>
+</ol>
+
+<h3>Best hit for a read, composite for a genome</h3>
+<p>Most probabilistic genomes are not really merged.
+Each builder keeps the references tied at the best score and pools their annotations, and ties are rare.
+A V4 16S genome pools a median of 1 reference (mean 2.90; 55% use one), under self-exclusion.
+A MAG's genome comes from skani against GTDB, where exact ANI ties almost never occur, so it is its closest reference's annotation (22 of 22 resolved pilot MAGs).
+A step-7 contig uses the references tied at its best alignment score: a median of 1.
+Only step 9 merges for real: a cluster's genome pools the references with at least half of the cluster's top support, up to 5 (mean 2.29, median 2, in the simulation).</p>
+<p>A read cannot carry a genome of its own, because one 150-bp read covers one locus.
+In the length study, a single 150-bp window resolved to a reference only 14–23% of the time, against V4's 88% answer rate.
+A resolved read pair is as good as V4 (gene-capture F1 0.639 vs 0.601, +0.038 [0.015, 0.060]), but only 12.8% of pairs resolve, so reads stay out of step 7 (decision of 3 December, 8:55 PM CST).
+A read therefore keeps its best hit, or the LCA of exact ties, as a label.
+Pooling many reads into one genome is step 9's job, and it works only if a cluster holds one organism's reads.</p>
+
+<h3>Why clustering cannot gather a new organism's reads</h3>
+<ul>
+<li><b>Most reads point at one genome.</b> 63% of informative fragments (554,743 of 884,407) have a one-genome top-hit set (mean 1.92 genomes). So k-means separates reads by which reference won, not by which organism they came from.</li>
+<li><b>The hit genomes are mostly unconnected.</b> Joining them at skani ANI ≥ 85% gives 6,225 neighbourhoods from 8,235 genomes, and 5,221 of those neighbourhoods are a single genome.</li>
+<li><b>Without a relative, reads scatter or vanish.</b> The 44 organisms without a relative got no hit for 83.2% of their read pairs (25.2% for the 76 with one), and only 16.6% were clustered (74.4%). The pairs that did hit spread 90% over a median of 98.5 genomes (5 for organisms with a relative).</li>
+<li><b>Their clusters are fragments or a catch-all.</b> These 44 lead 984 of the 1,913 eligible clusters. Cluster 3 has 43,687 members, its best-supported reference is in the top hits of only 0.2% of them, and its silhouette is −0.098. It is the main cluster of 33 of the 44.</li>
+<li><b>Even organisms with a relative leave slivers.</b> 717 of the 929 eligible clusters they lead hold under 1% of the lead organism's clustered fragments, and three organisms lead 444 of the 929 (<i>Halorubrum halophilum</i> alone 283). Across all 1,913 eligible clusters, 1,482 are such slivers. Eligibility is a fixed size (≥ 20 members or ≥ 5 kb), so the scattered tail of a well-sampled organism keeps adding eligible clusters; the next section shows this depth effect.</li>
+<li><b>Close congeners are not separated.</b> In all 8 groups of confusable congeners, the members' reads share one main cluster led by one member, while the other members' reads spread over 20–150 clusters (criterion C4: 0 of 8, reported, not gating).</li>
+<li><b>Where it works.</b> Purity 0.873 and ARI 0.723 overall, carried by the organisms with a relative. For the 47 scored organisms with a relative, cluster genomes captured genes better than V4 genomes (F1 0.805 vs 0.629, +0.175 [0.127, 0.227]). This is not like-for-like: the cluster arm kept relatives at 80–95% ANI that V4's 0.987 exclusion removed. Over all sources, the criterion as first declared did not hold (−0.018 [−0.083, 0.047], n 102).</li>
+</ul>
+</div></section>
+
+<section class="band" id="depth"><div class="wrap">
+<h2>Depth, not rank, drives the over-count</h2>
+<p class="lede" style="font-size:16px">To separate depth from rank, the simulation's fragments were subsampled to 1/2, 1/4, 1/8, 1/16 and 1/32 (two draws each) and clustered again with the production rule.
+Nothing was re-mapped, because a read's top-hit set does not depend on the other reads.
+Each panel divides the units counted at one level by the true number of taxa there (named taxa only); 1 means as many units as taxa, not that they are the right ones.</p>
+<div class="legend" aria-hidden="true">
+ <span><i class="ln" style="background:var(--c1)"></i>clusters, production rule</span>
+ <span><i class="ln" style="background:var(--c4)"></i>clusters, k0 threshold scaled with depth (V1)</span>
+ <span><i class="ln" style="background:var(--c2)"></i>best hit, taxa with ≥ 10 read pairs</span>
+ <span><i class="ln" style="background:var(--c3)"></i>best hit, taxa with ≥ 0.1% of read pairs</span>
+</div>
+<div class="dgrid" id="dgrid"></div>
+<p class="note">x: informative fragments (log scale), from 1/32 of the pool to all 884,407. y: units counted per true taxon (log scale); the dashed line is 1. Bands span the two draws. Organism level: eligible clusters per organism present. Hover a point for its counts.</p>
+<div class="prose">
+<ul>
+<li><b>Depth drives the count at every rank.</b> With the production rule, eligible clusters per organism fall from 15.9 at full depth to 0.81–0.86 at 1/32. Per true genus they fall from 8.67 to 0.73–0.82, per family from 5.62 to 0.66–0.74 and per phylum from 1.42 to 0.73–0.77. Coarser ranks lower the ratio but keep the trend; phylum is the flattest.</li>
+<li><b>A ratio near 1 is not accuracy.</b> At 1/16 the production rule gives 1.2–1.3 eligible clusters per organism, but only 56–65 of 119–120 organisms lead one, and purity and ARI fall from 0.873 and 0.723 to 0.79–0.80 and 0.55–0.56. Shallower is not better.</li>
+<li><b>The spread explains it.</b> Organisms with a relative keep 90% of their clustered pairs in 2 clusters and on 5 genomes down to 1/8, and in 1–2 clusters on 4–5 genomes below that. Organisms without one grow from 1 cluster and 12–13 genomes at 1/32 to 10 clusters and 98.5 genomes at full depth: each extra read can land on another distant genome.</li>
+<li><b>Best hit per read pair.</b> Counting every best-hit taxon over-counts and grows with depth (11.7 to 26.1 groups per true genus); a fixed floor of 10 read pairs also grows (1.6 to 15.3). A floor of 0.1% of read pairs stays at 0.85–0.99 per true taxon at every depth and rank, but by construction: uniform subsampling keeps proportions. It is still not a right count. At full depth it keeps 74 genera with 54 right (85 true), 69 families with 54 right (74 true) and 24 phyla, all right (26 true). Grouping clusters by their lead reference at the same floor gives 68 families with 52 right.</li>
+<li><b>Three exploratory variants</b>, outside cluster.py (nothing in the pipeline changed). V1 raises the k0 threshold with depth, to 1 best hit per 10,000 informative fragments: 0.81 to 2.62 eligible clusters per organism across depths, but ARI 0.589 instead of 0.723 at full depth, and at 1/16 and 1/32 its floor of 10 makes it the production rule. V2 (1 per 1,000) is flat but under-counts: 0.59–0.92 per organism, and at full depth only 49 organisms lead a cluster (ARI 0.473). V3 merges clusters whose lead references share an ANI-85 neighbourhood: it halves the count (964 at full depth) but keeps the trend.</li>
+<li><b>Richness control, two draws.</b> All reads of 40 organisms against 120 organisms cut to the same number of rows gave 1,085 vs 1,242 eligible clusters in one draw and 314 vs 722 in the other: a third of the organisms, 13% and 57% fewer clusters. The draws match on rows, not on informative fragments (297k vs 415k; 357k vs 307k), and the first 40-organism draw inflates every method (27.1 clusters per organism; V1 8.9; V2 1.8; 0.1% best hit 1.4–1.9 per true taxon). Composition matters; two draws cannot say more.</li>
+<li><b>What it means.</b> Neither a coarser rank nor a different depth turns the cluster count into an organism count. A depth-relative floor makes counts depth-stable, but they still depend on composition, and labelling each read pair by its best hit then does as well as clustering. A coarse count is a taxonomic profile with an abundance floor, not a census of new organisms.</li>
+</ul>
+</div>
+<h3>Spread and accuracy by depth (production rule)</h3>
+<p class="note" style="margin-top:0">Depth as a fraction of the pool, with the draw in brackets. Spread: medians over organisms of the clusters and best-hit genomes that hold 90% of each organism's clustered read pairs.</p>
+<div class="scroll"><table id="ctab"></table></div>
+<h3>Variants at full depth</h3>
+<div class="scroll"><table id="vtab"></table></div>
+<h3>Richness control</h3>
+<div class="scroll"><table id="rtab"></table></div>
+<details><summary>Every point in the panels</summary><div class="scroll"><table id="dtab"></table></div>
+<p class="note">At the organism level, "right" counts the organisms that lead at least one eligible cluster. Values are means of the two draws.</p></details>
+<p class="note">Files: mag_pipeline/analysis/depth_rank/ (PLAN.md written before the runs, depth_rank.py, summarize.py, results/SUMMARY.md). cluster.py's own functions were imported read-only.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Every organism</h2>
+<p class="note" style="margin-top:0">Pooled read pairs exclude the pairs used to build the simulated contigs. "Led" counts eligible clusters in which the organism is the majority source. Click a row to show it on the map.</p>
+<div class="scroll"><table class="sortable" id="otab"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap note">
+<h2 style="color:var(--ink)">How the map is made</h2>
+<p>Data: the cluster_sim FULL design (120 simulated organisms, 2,000,000 read pairs and 20,000 contigs, mapped to 9,633 references from which each organism's own species was removed) and its validated step-8 run (rule nbhd-pre-85: 2,203 clusters, 1,913 eligible, purity 0.873, ARI 0.723; recomputed here from the truth join as 0.8728 and 0.7229).
+Each read pair or contig has a top-hit set: the genomes scoring at least 0.9 × its best hit. Sets of more than 50 genomes count as uninformative.
+The 8,235 reference genomes that appear in any informative set are laid out with UMAP from two things step 8 also uses: how often reads hit two genomes together (Jaccard of co-occurrence) and skani links of at least 85% ANI over at least 15% aligned fraction.
+581 of those genomes share no read and no ANI link with any other; they are placed only beside their NCBI relatives (lineage enters as a weak tie-breaker), so the distance between separate islands means nothing.
+Not drawn: 1,100,872 of the 1,979,756 pooled read pairs had no hit and 6,395 hit more than 50 genomes.
+Drawn: all 11,918 clustered contigs and 118,404 of the 872,489 clustered read pairs, sampled in proportion with at least 300 per organism.
+The typical organisms are the median of each group by clusters holding 90%, among organisms with at least 1,000 clustered read pairs.</p>
+<p>Files: mag_pipeline/analysis/hitspace/hitspace_prep.py (layout and tables), make_figure.py (static figure), site/ (this page and its data). Exploratory analysis, 4 December 2026; nothing in the pipeline was changed.</p>
+<details><summary>Static figure</summary><img src="hitspace_map.png" alt="Static version of the read map with the two typical organisms and the per-organism spread" loading="lazy"></details>
+</div></footer>
+<span id="probe" style="display:none"></span>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US');
+const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
+const S = {n: 0, org: [], gen: new Map(), clu: [], meta: null, sel: -1, showR: true, showC: true, col: {}, v: null, hov: -1, sort: {k: 'pooled', d: -1}};
+const cv = $('#map'), ov = $('#over'), box = $('#mapbox'), tip = $('#tip');
+const status = t => { $('#status').textContent = t; };
+
+async function getText(url, label) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  if (!r.body) return r.text();
+  const rd = r.body.getReader(), dec = new TextDecoder(), parts = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await rd.read();
+    if (done) break;
+    parts.push(dec.decode(value, {stream: true})); got += value.length;
+    if (label) status(`Loading ${label}: ${(got / 1e6).toFixed(1)} MB received`);
+  }
+  parts.push(dec.decode());
+  return parts.join('');
+}
+function parsePoints(txt) {
+  const lines = txt.split('\n');
+  const head = lines[0].trim().split(',');
+  const ix = Object.fromEntries(head.map((h, i) => [h, i]));
+  const rows = lines.slice(1).filter(l => l.length > 2);
+  const n = rows.length;
+  S.n = n;
+  S.X = new Float32Array(n); S.Y = new Float32Array(n); S.O = new Int16Array(n); S.C = new Int32Array(n);
+  S.K = new Uint8Array(n); S.B = new Int32Array(n); S.I = new Uint16Array(n); S.N = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const f = rows[i].split(',');
+    S.X[i] = +f[ix.x]; S.Y[i] = +f[ix.y]; S.O[i] = +f[ix.o]; S.C[i] = +f[ix.c];
+    S.K[i] = +f[ix.k]; S.B[i] = +f[ix.b]; S.I[i] = +f[ix.id]; S.N[i] = +f[ix.n];
+  }
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < n; i++) { const x = S.X[i], y = S.Y[i]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  S.bb = [x0, y0, x1, y1];
+  const cell = 6, gw = Math.ceil((x1 - x0) / cell) + 1, gh = Math.ceil((y1 - y0) / cell) + 1;
+  const cnt = new Int32Array(gw * gh + 1), cid = new Int32Array(n);
+  for (let i = 0; i < n; i++) { const c = Math.floor((S.X[i] - x0) / cell) + gw * Math.floor((S.Y[i] - y0) / cell); cid[i] = c; cnt[c + 1]++; }
+  for (let c = 0; c < gw * gh; c++) cnt[c + 1] += cnt[c];
+  const fill = cnt.slice(), idx = new Int32Array(n);
+  for (let i = 0; i < n; i++) idx[fill[cid[i]]++] = i;
+  S.grid = {cell, gw, gh, start: cnt, idx};
+}
+function resolveColors() {
+  const p = $('#probe');
+  for (const k of ['ink', 'muted', 'dot', 'c1', 'c2', 'c3', 'bg']) { p.style.color = `var(--${k})`; p.style.display = 'inline'; S.col[k] = getComputedStyle(p).color; }
+  p.style.display = 'none';
+}
+const vis = i => S.K[i] ? S.showR : S.showC;
+function resetView() {
+  const W = box.clientWidth, H = box.clientHeight, pad = 14, [x0, y0, x1, y1] = S.bb;
+  const a = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  S.a0 = a;
+  S.v = {a, tx: (W - a * (x1 - x0)) / 2 - a * x0, ty: (H + a * (y1 - y0)) / 2 + a * y0};
+}
+function sizeCanvas(c) {
+  const W = box.clientWidth, H = box.clientHeight, d = Math.min(2, window.devicePixelRatio || 1);
+  if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+  return [g, W, H];
+}
+function topClusters(o) { return (S.org[o]?.top_clusters || []).slice(0, 3).map(t => t[0]); }
+function draw() {
+  if (!S.n) return;
+  const [g, W, H] = sizeCanvas(cv), {a, tx, ty} = S.v, z = a / S.a0;
+  const sz = Math.max(1.3, Math.min(3.2, 1.3 * Math.sqrt(z)));
+  const pass = (test, color, s, alpha) => {
+    g.fillStyle = color; g.globalAlpha = alpha;
+    for (let i = 0; i < S.n; i++) {
+      if (!vis(i) || !test(i)) continue;
+      const x = a * S.X[i] + tx, y = -a * S.Y[i] + ty;
+      if (x < -5 || y < -5 || x > W + 5 || y > H + 5) continue;
+      g.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+  };
+  const sel = S.sel;
+  if (sel < 0) {
+    pass(i => S.rel[S.O[i]] === 1, S.col.c1, sz, 0.55);
+    pass(i => S.rel[S.O[i]] === 0, S.col.c2, sz, 0.55);
+  } else {
+    const top = topClusters(sel), s2 = sz * 1.9;
+    pass(i => S.O[i] !== sel, S.col.dot, sz, 0.75);
+    pass(i => S.O[i] === sel && !top.includes(S.C[i]), S.col.ink, s2, 0.85);
+    ['c1', 'c2', 'c3'].forEach((k, j) => { if (top[j] !== undefined) pass(i => S.O[i] === sel && S.C[i] === top[j], S.col[k], s2, 0.9); });
+  }
+  g.globalAlpha = 1;
+  drawKey(); drawOver();
+}
+function drawKey() {
+  const sel = S.sel, k = $('#key');
+  if (sel < 0) {
+    k.innerHTML = `<span class="sw" style="background:var(--c1)"></span>has a relative (${S.nRel[1]})&nbsp;&nbsp;<span class="sw" style="background:var(--c2)"></span>no relative (${S.nRel[0]})`;
+  } else {
+    const top = topClusters(sel);
+    k.innerHTML = top.map((c, j) => `<span class="sw" style="background:var(--c${j + 1})"></span>cluster ${esc(c)}`).join('&nbsp;&nbsp;') + `&nbsp;&nbsp;<span class="sw" style="background:var(--ink)"></span>its other clusters`;
+  }
+}
+function drawOver() {
+  const [g] = sizeCanvas(ov);
+  if (S.hov < 0) return;
+  const {a, tx, ty} = S.v, i = S.hov, x = a * S.X[i] + tx, y = -a * S.Y[i] + ty;
+  g.strokeStyle = S.col.ink; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6, 0, 2 * Math.PI); g.stroke();
+  g.strokeStyle = S.col.bg; g.lineWidth = 1; g.beginPath(); g.arc(x, y, 8, 0, 2 * Math.PI); g.stroke();
+}
+function nearest(px, py) {
+  const {a, tx, ty} = S.v, G = S.grid, [x0, y0] = S.bb;
+  const dx = (px - tx) / a, dy = (ty - py) / a, r = 9 / a;
+  const cx0 = Math.max(0, Math.floor((dx - r - x0) / G.cell)), cx1 = Math.min(G.gw - 1, Math.floor((dx + r - x0) / G.cell));
+  const cy0 = Math.max(0, Math.floor((dy - r - y0) / G.cell)), cy1 = Math.min(G.gh - 1, Math.floor((dy + r - y0) / G.cell));
+  let best = -1, bd = r * r;
+  for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
+    const c = cx + G.gw * cy;
+    for (let j = G.start[c]; j < G.start[c + 1]; j++) {
+      const i = G.idx[j];
+      if (!vis(i)) continue;
+      let d = (S.X[i] - dx) ** 2 + (S.Y[i] - dy) ** 2;
+      if (S.sel >= 0 && S.O[i] !== S.sel) d *= 4;
+      if (d < bd) { bd = d; best = i; }
+    }
+  }
+  return best;
+}
+function showTip(i, px, py) {
+  if (i < 0) { tip.style.display = 'none'; return; }
+  const o = S.org[S.O[i]], c = S.clu[S.C[i]], gm = S.gen.get(S.B[i]);
+  const mo = c && c.mo != null ? S.org[c.mo] : null;
+  tip.innerHTML = `<b>${S.K[i] ? 'Read pair' : 'Contig'}</b> from <i>${esc(o.species)}</i> (${o.relative ? 'has a relative' : 'no relative'})<br>` +
+    `Best hit: <i>${esc(gm ? gm.sp : '?')}</i>, ${(S.I[i] / 10).toFixed(1)}% identity; ${S.N[i]} genome${S.N[i] > 1 ? 's' : ''} in its top-hit set<br>` +
+    `Cluster ${esc(S.C[i])}: ${fmt(c ? c.n : 0)} members${c && !c.el ? ' (too small)' : ''}` + (mo ? `, ${Math.round(100 * c.ms)}% from <i>${esc(mo.species)}</i>` : '');
+  tip.style.display = 'block';
+  const W = box.clientWidth, H = box.clientHeight, w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(W - w - 6, Math.max(6, px + 14)) + 'px';
+  tip.style.top = (py + 16 + h > H ? Math.max(6, py - h - 12) : py + 16) + 'px';
+}
+function setSel(o, scroll) {
+  S.sel = o;
+  $('#org').value = String(o);
+  draw(); renderInfo(); drawStrip(); markRows();
+  if (scroll) $('#map-sec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+function med(a) { const s = a.filter(x => x != null).sort((p, q) => p - q), m = s.length; return m ? (m % 2 ? s[(m - 1) / 2] : (s[m / 2 - 1] + s[m / 2]) / 2) : null; }
+function renderInfo() {
+  const el = $('#info'), sel = S.sel;
+  if (sel < 0) {
+    const grp = [1, 0].map(r => {
+      const g = S.org.filter(o => o.relative === r), pool = g.reduce((s, o) => s + o.pooled, 0), cl = g.reduce((s, o) => s + o.pairs_clustered, 0);
+      return `<h3 style="font-size:16px;margin-top:12px"><span class="sw" style="background:var(--c${r ? 1 : 2})"></span>${r ? 'Has a relative' : 'No relative'} · ${g.length} organisms</h3>
+        <dl class="kv"><dt>Read pairs clustered</dt><dd>${pc(cl, pool)}</dd><dt>Genomes holding 90% (median)</dt><dd>${med(g.map(o => o.cover90_genomes))}</dd><dt>Clusters holding 90% (median)</dt><dd>${med(g.map(o => o.cover90_clusters))}</dd></dl>`;
+    }).join('');
+    const ex = S.meta ? [['relative', 'with a relative'], ['norelative', 'without one']].map(([k, w]) => { const o = S.org[S.meta.exemplars[k]];
+      return `<li>Typical ${w}: <i>${esc(o.species)}</i>, 90% of its read pairs on ${o.cover90_genomes} genomes and in ${o.cover90_clusters} clusters; ${pc(o.pairs_nohit, o.pooled)} had no hit.</li>`; }).join('') : '';
+    el.innerHTML = `<h3>Two kinds of organism</h3><p class="sub">Blue organisms have a relative in the reference set (another genome at 80% ANI or more over at least 15% of the genome); orange ones do not.</p>${grp}
+      <p class="sub" style="margin-top:12px">Blue spots are piles of reads on a relative. The orange haze is reads of organisms without one, each landing on whichever distant genome it matches best.</p>
+      <ul class="sub" style="padding-left:1.1em">${ex}</ul><p class="sub">Typical means the median organism of its group among those with at least 1,000 clustered read pairs, so it spreads more than the group's median above.</p><p class="sub">Pick an organism above, or click a dot.</p>`;
+    return;
+  }
+  const o = S.org[sel], top = (o.top_clusters || []).slice(0, 6), tg = (o.top_genomes || []).slice(0, 6);
+  const crow = top.map(([c, n], j) => { const cl = S.clu[c] || {}, mo = cl.mo != null ? S.org[cl.mo] : null;
+    return `<tr><td>${j < 3 ? `<span class="sw" style="background:var(--c${j + 1})"></span>` : '<span class="sw" style="background:var(--ink)"></span>'}${esc(c)}</td><td class="n">${fmt(n)}</td><td class="n">${fmt(cl.n || 0)}</td><td>${mo ? (cl.mo === sel ? 'this organism' : '<i>' + esc(mo.species) + '</i>') : ''} ${cl.ms != null ? Math.round(100 * cl.ms) + '%' : ''}</td></tr>`; }).join('');
+  const grow = tg.map(([gidx, n]) => { const gm = S.gen.get(gidx); return `<tr><td><i>${esc(gm ? gm.sp : gidx)}</i></td><td class="n">${fmt(n)}</td></tr>`; }).join('');
+  el.innerHTML = `<h3><i>${esc(o.species)}</i></h3><p class="sub">${o.relative ? 'Has a relative in the reference set' : 'No relative in the reference set'} · ${esc(o.family || 'family unnamed')}, ${esc(o.phylum || '')}</p>
+    <dl class="kv"><dt>Pooled read pairs</dt><dd>${fmt(o.pooled)}</dd><dt>No hit</dt><dd>${pc(o.pairs_nohit, o.pooled)}</dd><dt>Clustered</dt><dd>${fmt(o.pairs_clustered)}</dd>
+    <dt>Genomes holding 90%</dt><dd>${o.cover90_genomes ?? '–'}</dd><dt>ANI-85 neighbourhoods holding 90%</dt><dd>${o.cover90_nbhds ?? '–'}</dd><dt>Clusters holding 90%</dt><dd>${o.cover90_clusters ?? '–'}</dd><dt>Eligible clusters it leads</dt><dd>${o.clusters_led}</dd></dl>
+    <div class="scroll"><table><thead><tr><th>Cluster</th><th class="n">Its pairs</th><th class="n">Size</th><th>Majority source</th></tr></thead><tbody>${crow}</tbody></table></div>
+    <h3 style="font-size:15px">Most frequent best-hit genomes</h3><div class="scroll"><table><tbody>${grow}</tbody></table></div>`;
+}
+function drawStrip() {
+  const s = $('#strip'), W = s.clientWidth, H = s.clientHeight;
+  if (!W || !S.org.length) return;
+  const narrow = W < 560, facets = [['cover90_genomes', narrow ? 'Genomes, 90%' : 'Genomes holding 90% of its read pairs', 1000], ['cover90_clusters', narrow ? 'Clusters, 90%' : 'Clusters holding 90%', 400]];
+  const L = narrow ? 62 : 96, gap = 24, fw = (W - L - gap) / 2, top = 30, rowH = (H - top - 36) / 2;
+  let out = '';
+  facets.forEach(([key, title, mx], f) => {
+    const x0 = L + f * (fw + gap), sx = v => x0 + 8 + (fw - 16) * Math.log10(Math.max(1, v)) / Math.log10(mx);
+    out += `<text x="${x0}" y="16" style="font-weight:600">${esc(title)}</text>`;
+    for (const t of [1, 10, 100, 1000].filter(t => t <= mx)) out += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${top}" y2="${H - 30}" stroke="var(--rule)"/><text x="${sx(t)}" y="${H - 12}" text-anchor="middle" style="fill:var(--muted)">${t}</text>`;
+    [1, 0].forEach((r, ri) => {
+      const cy = top + rowH * ri + rowH / 2, g = S.org.filter(o => o.relative === r && o[key] != null);
+      if (f === 0) out += `<text x="${L - 8}" y="${cy + 4}" text-anchor="end">${r ? (narrow ? 'relative' : 'has a relative') : (narrow ? 'none' : 'no relative')}</text>`;
+      g.forEach(o => { const j = ((o.i * 7919) % 97) / 97 - 0.5, on = o.i === S.sel;
+        out += `<circle data-o="${o.i}" cx="${sx(o[key]).toFixed(1)}" cy="${(cy + j * rowH * 0.6).toFixed(1)}" r="${on ? 7 : 4.5}" fill="var(--c${r ? 1 : 2})" fill-opacity="${on ? 1 : 0.75}" stroke="${on ? 'var(--ink)' : 'var(--bg)'}" stroke-width="${on ? 2 : 1}" style="cursor:pointer"><title>${esc(o.species)}: ${o[key]}</title></circle>`; });
+      const m = med(g.map(o => o[key]));
+      out += `<line x1="${sx(m)}" x2="${sx(m)}" y1="${cy - rowH * 0.42}" y2="${cy + rowH * 0.42}" stroke="var(--ink)" stroke-width="2.5"/><text x="${sx(m) + 6}" y="${cy - rowH * 0.3}">median ${m}</text>`;
+    });
+  });
+  s.innerHTML = out;
+}
+const SER = [['clusters', 'V0', 'c1'], ['besthit_ge10', 'besthit', 'c2'], ['besthit_ge0.1pct', 'besthit', 'c3'], ['clusters', 'V1', 'c4']];
+const kfmt = v => v >= 1e6 ? (v / 1e6) + 'M' : (v / 1e3) + 'k';
+const fm1 = v => v == null ? '–' : (Number.isInteger(+v) ? fmt(v) : Number(v).toFixed(1));
+function drawDepth() {
+  const host = $('#dgrid');
+  if (!host || !S.depth) return;
+  const D = S.depth;
+  if (!host.children.length) host.innerHTML = D.levels.map(l => `<div class="dpanel"><svg data-l="${esc(l)}" role="img" aria-label="${esc(l)}: units counted per true taxon against depth"></svg></div>`).join('');
+  let lo = Infinity, hi = -Infinity;
+  for (const sr of D.series) for (const p of sr.pts) { lo = Math.min(lo, p.lo); hi = Math.max(hi, p.hi); }
+  const y0 = Math.log10(Math.min(0.5, lo) * 0.85), y1 = Math.log10(hi * 1.15), x0 = Math.log10(2e4), x1 = Math.log10(1.3e6);
+  for (const svg of host.querySelectorAll('svg')) {
+    const lev = svg.dataset.l, W = svg.clientWidth, H = svg.clientHeight;
+    if (!W) continue;
+    const L = 38, R = 12, T = 24, B = 30;
+    const xs = v => L + (W - L - R) * (Math.log10(v) - x0) / (x1 - x0), ys = v => T + (H - T - B) * (1 - (Math.log10(v) - y0) / (y1 - y0));
+    let o = `<text x="${L}" y="15" style="font-weight:600">${esc(lev === 'Organism' ? 'Organism (clusters only)' : lev)}</text>`;
+    for (const t of [0.5, 1, 2, 5, 10, 20, 50].filter(t => Math.log10(t) >= y0 && Math.log10(t) <= y1)) o += `<line x1="${L}" x2="${W - R}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--rule)" ${t === 1 ? 'stroke-dasharray="3 3" style="stroke:var(--muted)"' : ''}/><text x="${L - 6}" y="${ys(t) + 4}" text-anchor="end" style="fill:var(--muted);font-size:12px">${t}</text>`;
+    for (const t of [3e4, 1e5, 3e5, 1e6]) o += `<text x="${xs(t)}" y="${H - 10}" text-anchor="middle" style="fill:var(--muted);font-size:12px">${kfmt(t)}</text>`;
+    for (const [m, v, c] of SER) {
+      const sr = D.series.find(q => q.level === lev && q.method === m && q.variant === v);
+      if (!sr) continue;
+      const P = sr.pts;
+      o += `<path d="M${P.map(p => `${xs(p.x).toFixed(1)},${ys(p.hi).toFixed(1)}`).join('L')}L${P.slice().reverse().map(p => `${xs(p.x).toFixed(1)},${ys(p.lo).toFixed(1)}`).join('L')}Z" fill="var(--${c})" fill-opacity="0.15" stroke="none"/>`;
+      o += `<path d="M${P.map(p => `${xs(p.x).toFixed(1)},${ys(p.y).toFixed(1)}`).join('L')}" fill="none" stroke="var(--${c})" stroke-width="2"/>`;
+      for (const p of P) o += `<circle cx="${xs(p.x).toFixed(1)}" cy="${ys(p.y).toFixed(1)}" r="3.5" fill="var(--${c})" stroke="var(--bg)" stroke-width="1"/><circle cx="${xs(p.x).toFixed(1)}" cy="${ys(p.y).toFixed(1)}" r="10" fill="transparent"><title>${esc(sr.label)}: ${p.y.toFixed(2)} ${lev === 'Organism' ? 'eligible clusters per organism' : 'per true taxon'} at ${fmt(Math.round(p.x))} informative fragments; ${lev === 'Organism' ? `${fm1(p.tp)} of ${fm1(p.n_true)} organisms lead one of ${fm1(p.units)} clusters` : `${fm1(p.tp)} right of ${fm1(p.units)} counted, ${fm1(p.n_true)} true`}${p.n > 1 ? ' (mean of ' + p.n + ' draws)' : ''}</title></circle>`;
+    }
+    svg.innerHTML = o;
+  }
+}
+function renderDepthTables() {
+  const D = S.depth, f2 = v => Number(v).toFixed(2), f3 = v => Number(v).toFixed(3);
+  const rt = $('#rtab');
+  if (rt) rt.innerHTML = `<thead><tr><th>Draw</th><th class="n">Organisms</th><th class="n">Read-pair rows</th><th class="n">Informative</th><th class="n">Eligible clusters</th><th class="n">Per organism</th><th class="n">Genus units per true genus</th><th class="n">Family: right / counted / true (best hit, 0.1%)</th></tr></thead><tbody>` +
+    D.richness.map(r => `<tr><td>${esc(r.type === 'richness40' ? '40 organisms, all their reads' : '120 organisms, same number of rows')} (${esc(r.job.slice(-2))})</td><td class="n">${r.organisms}</td><td class="n">${fmt(r.rows)}</td><td class="n">${fmt(r.informative)}</td><td class="n">${fmt(r.eligible)}</td><td class="n">${f2(r.per_org)}</td><td class="n">${f2(r.genus_ratio)}</td><td class="n">${esc(r.bh_family)}</td></tr>`).join('') + '</tbody>';
+  const vt = $('#vtab');
+  if (vt) vt.innerHTML = `<thead><tr><th>Variant</th><th class="n">k0 threshold</th><th class="n">k0</th><th class="n">k</th><th class="n">Eligible clusters</th><th class="n">Organisms leading one</th><th class="n">Genus units</th><th class="n">Family units</th><th class="n">Purity</th><th class="n">ARI</th></tr></thead><tbody>` +
+    D.variants_full.map(v => `<tr><td>${esc(v.variant)}</td><td class="n">${v.k0_min_best}</td><td class="n">${fmt(v.k0)}</td><td class="n">${fmt(v.k)}</td><td class="n">${fmt(v.eligible)}</td><td class="n">${v.leading}</td><td class="n">${esc(v.genus)}</td><td class="n">${esc(v.family)}</td><td class="n">${f3(v.purity)}</td><td class="n">${f3(v.ari)}</td></tr>`).join('') + '</tbody>';
+  const ct = $('#ctab'), frac = f => f >= 1 ? 'all' : '1/' + Math.round(1 / f);
+  if (ct && D.cover) ct.innerHTML = `<thead><tr><th rowspan="2">Depth</th><th class="n" rowspan="2">Informative fragments</th><th class="n" rowspan="2">Eligible clusters</th><th class="n" rowspan="2">Per organism</th><th class="n" rowspan="2">Organisms leading one</th><th class="n" rowspan="2">Purity</th><th class="n" rowspan="2">Completeness</th><th class="n" rowspan="2">ARI</th><th class="n" colspan="2">Clusters holding 90%</th><th class="n" colspan="2">Genomes holding 90%</th></tr><tr><th class="n">with a relative</th><th class="n">without</th><th class="n">with</th><th class="n">without</th></tr></thead><tbody>` +
+    D.cover.map(r => `<tr><td style="white-space:nowrap">${frac(r.f)}${r.job.endsWith('_r0') ? '' : ' (' + r.job.slice(-1) + ')'}</td><td class="n">${fmt(r.informative)}</td><td class="n">${fmt(r.eligible)}</td><td class="n">${f2(r.per_org)}</td><td class="n">${r.leading} of ${r.present}</td><td class="n">${f3(r.purity)}</td><td class="n">${f3(r.completeness)}</td><td class="n">${f3(r.ari)}</td><td class="n">${r.cl_rel}</td><td class="n">${r.cl_no}</td><td class="n">${r.g_rel}</td><td class="n">${r.g_no}</td></tr>`).join('') + '</tbody>';
+  const dt = $('#dtab');
+  if (dt) dt.innerHTML = `<thead><tr><th>Level</th><th>Method</th><th class="n">Informative fragments</th><th class="n">Units per true taxon</th><th class="n">Right / counted / true</th></tr></thead><tbody>` +
+    D.series.flatMap(sr => sr.pts.map(p => `<tr><td>${esc(sr.level)}</td><td>${esc(sr.label)}</td><td class="n">${fmt(Math.round(p.x))}</td><td class="n">${f2(p.y)}</td><td class="n">${fm1(p.tp)} / ${fm1(p.units)} / ${fm1(p.n_true)}</td></tr>`)).join('') + '</tbody>';
+}
+function markRows() { for (const tr of document.querySelectorAll('#otab tbody tr')) tr.classList.toggle('on', +tr.dataset.o === S.sel); }
+const COLS = [['species', 'Organism', 0], ['relative', 'Relative', 0], ['pooled', 'Pooled pairs', 1], ['nohit', 'No hit', 1], ['pairs_clustered', 'Clustered', 1], ['cover90_genomes', 'Genomes 90%', 1], ['cover90_clusters', 'Clusters 90%', 1], ['clusters_led', 'Led', 1]];
+function renderTable() {
+  const t = $('#otab'), {k, d} = S.sort;
+  t.tHead.innerHTML = '<tr>' + COLS.map(([c, h, n]) => `<th class="${n ? 'n' : ''}" aria-sort="${c === k ? (d > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-k="${c}">${h}${c === k ? (d > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('') + '</tr>';
+  const rows = S.org.slice().sort((p, q) => { const a = p[k], b = q[k]; return (typeof a === 'string' ? a.localeCompare(b) : (a ?? -1) - (b ?? -1)) * d; });
+  t.tBodies[0].innerHTML = rows.map(o => `<tr class="pick" data-o="${o.i}"><td><i>${esc(o.species)}</i></td><td>${o.relative ? 'yes' : 'no'}</td><td class="n">${fmt(o.pooled)}</td><td class="n">${Math.round(100 * o.nohit)}%</td><td class="n">${fmt(o.pairs_clustered)}</td><td class="n">${o.cover90_genomes ?? '–'}</td><td class="n">${o.cover90_clusters ?? '–'}</td><td class="n">${o.clusters_led}</td></tr>`).join('');
+  markRows();
+}
+async function start() {
+  try {
+    const [org, clu, meta] = await Promise.all(['organisms.json', 'clusters.json', 'meta.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })));
+    org.forEach(o => { o.pooled = o.pairs_clustered + o.pairs_nohit + o.pairs_uninf; o.nohit = o.pooled ? o.pairs_nohit / o.pooled : 0; });
+    S.org = org; S.clu = clu; S.meta = meta;
+    S.rel = new Int8Array(org.length); org.forEach(o => { S.rel[o.i] = o.relative; });
+    S.nRel = [org.filter(o => !o.relative).length, org.filter(o => o.relative).length];
+    const sel = $('#org');
+    for (const r of [1, 0]) {
+      const og = document.createElement('optgroup'); og.label = r ? `Has a relative (${S.nRel[1]})` : `No relative (${S.nRel[0]})`;
+      org.filter(o => o.relative === r).sort((p, q) => p.species.localeCompare(q.species)).forEach(o => { const op = document.createElement('option'); op.value = String(o.i); op.textContent = o.species; og.appendChild(op); });
+      sel.appendChild(og);
+    }
+    renderInfo(); renderTable(); resolveColors(); drawStrip();
+    fetch('depth.json').then(r => r.ok ? r.json() : null).then(d => { if (d) { S.depth = d; drawDepth(); renderDepthTables(); } }).catch(() => {});
+    const pts = await getText('points.csv', 'map points');
+    status('Building the map…');
+    await new Promise(r => setTimeout(r, 0));
+    parsePoints(pts);
+    status('');
+    resetView(); draw();
+    const gens = await getText('genomes.json', '');
+    JSON.parse(gens).forEach(g => S.gen.set(g.i, g));
+    renderInfo();
+  } catch (e) { status('The map data did not load: ' + e.message); }
+}
+$('#org').addEventListener('change', e => setSel(+e.target.value, false));
+$('#exA').addEventListener('click', () => S.meta && setSel(S.meta.exemplars.relative, false));
+$('#exB').addEventListener('click', () => S.meta && setSel(S.meta.exemplars.norelative, false));
+$('#showR').addEventListener('change', e => { S.showR = e.target.checked; draw(); });
+$('#showC').addEventListener('change', e => { S.showC = e.target.checked; draw(); });
+const zoomAt = (f, px, py) => { if (!S.v) return; const a2 = Math.min(S.a0 * 80, Math.max(S.a0, S.v.a * f)), r = a2 / S.v.a; S.v = {a: a2, tx: px - r * (px - S.v.tx), ty: py - r * (py - S.v.ty)}; S.hov = -1; tip.style.display = 'none'; draw(); };
+$('#zin').addEventListener('click', () => zoomAt(1.6, box.clientWidth / 2, box.clientHeight / 2));
+$('#zout').addEventListener('click', () => zoomAt(1 / 1.6, box.clientWidth / 2, box.clientHeight / 2));
+$('#zreset').addEventListener('click', () => { if (S.n) { resetView(); draw(); } });
+ov.addEventListener('wheel', e => { if (!S.n) return; e.preventDefault(); const r = box.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+let drag = null;
+ov.addEventListener('pointerdown', e => { if (!S.n) return; drag = {x: e.clientX, y: e.clientY, moved: false, tx: S.v.tx, ty: S.v.ty}; ov.setPointerCapture(e.pointerId); });
+ov.addEventListener('pointermove', e => {
+  if (!S.n) return;
+  const r = box.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; if (drag.moved) { S.v.tx = drag.tx + dx; S.v.ty = drag.ty + dy; tip.style.display = 'none'; S.hov = -1; draw(); return; } }
+  const i = nearest(px, py); if (i !== S.hov) { S.hov = i; drawOver(); } showTip(i, px, py);
+});
+ov.addEventListener('pointerup', e => { if (drag && !drag.moved && S.hov >= 0) setSel(S.O[S.hov], false); drag = null; });
+ov.addEventListener('pointercancel', () => { drag = null; });
+ov.addEventListener('pointerleave', () => { if (!drag) { S.hov = -1; drawOver(); tip.style.display = 'none'; } });
+$('#strip').addEventListener('click', e => { const o = e.target.closest('circle[data-o]'); if (o) setSel(+o.dataset.o, true); });
+$('#otab').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]');
+  if (b) { const k = b.dataset.k; S.sort = {k, d: S.sort.k === k ? -S.sort.d : (k === 'species' ? 1 : -1)}; renderTable(); return; }
+  const tr = e.target.closest('tr[data-o]'); if (tr) setSel(+tr.dataset.o, true);
+});
+const ro = new ResizeObserver(() => { if (S.n) { const keep = S.v && S.v.a !== S.a0; if (!keep) resetView(); draw(); } drawStrip(); drawDepth(); });
+ro.observe(box); ro.observe($('#stripbox')); if ($('#dgrid')) ro.observe($('#dgrid'));
+const retheme = () => { resolveColors(); draw(); drawStrip(); drawDepth(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+const mo = new MutationObserver(retheme);
+mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+const fromHash = () => { if (!S.meta) return; const h = location.hash; if (h === '#typical-with') setSel(S.meta.exemplars.relative, false); else if (h === '#typical-without') setSel(S.meta.exemplars.norelative, false); };
+window.addEventListener('hashchange', fromHash);
+start().then(fromHash);
+}
+</script>
+</body>
+</html>

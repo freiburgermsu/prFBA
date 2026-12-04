@@ -14,22 +14,50 @@ mkdir -p "$TMPD"
 lg() { echo "[$(date '+%F %T %Z')] $*" >> "$H/redownload.log"; }; export -f lg
 
 
-part() {   # url partfile start end   (verbatim from reasm1k_driver.sh)
-  local url=$1 p=$2 s=$3 e=$4 want have t; want=$(( e - s + 1 ))
-  for t in 1 2 3 4 5 6 7 8; do
+# part/pget (2026-12-03, Documents session; the same code as reasm1k_driver.sh's). Since about 08:00 CST ENA has refused
+# most new HTTPS connections from all of our hosts (poplar, FM, TF; FM even with none of its own open), and connections
+# that do open often crawl at ~10 KB/s. The old part() gave a range 8 tries (~6 min), then pget threw away every finished
+# range. Now a range is retried until PART_TRIES tries in a row bring no new bytes (backoff up to 60 s; any new bytes
+# reset the count), curl -f keeps HTTP error bodies out of the part files, a transfer under 20 KB/s for 2 min is dropped
+# and resumed on a new connection, and an incomplete file keeps its finished ranges for the next pget. Only an md5
+# mismatch starts a file over. A parts dir records its NPART (dirs from before: 16) and is restarted under another.
+# ENA also answers some files with "301 Moved Permanently" to <file>/, an empty directory listing (HTML, 200), and curl -L
+# appended that page to the part file as data (seen 2026-12-03 for SRR5823773_2, SRR7151614_1/_2, SRR9617297_1/_2,
+# SRR23247709_1 and SRR11595477_1; the first four samples also failed their downloads on 11-29; 6 of 70 pending files at
+# 13:55 CST). Now redirects are not followed, the bytes of any response other than 206 Partial Content are cut off
+# again, and such a file (or a 403/404/410/416) is given up at its first answer (pget's probe or any range's) instead of
+# holding the sample for PART_TRIES tries per range.
+PART_TRIES=${PART_TRIES:-40}; export PART_TRIES
+part() {   # url partfile start end
+  local url=$1 p=$2 s=$3 e=$4 want have code t=0 last=-1; want=$(( e - s + 1 ))
+  while :; do
     have=$(stat -c %s "$p" 2>/dev/null || echo 0)
+    [ "$have" -gt "$want" ] && { rm -f "$p"; have=0; last=0; }
     [ "$have" -eq "$want" ] && return 0
-    [ "$have" -gt "$want" ] && { rm -f "$p"; have=0; }
-    curl -s -L --max-time 14400 -r $(( s + have ))-"$e" "$url" >> "$p"; sleep $(( t * 10 ))
+    [ "$have" -gt "$last" ] && { last=$have; t=0; }
+    [ "$t" -ge "$PART_TRIES" ] && return 1
+    sleep $(( t == 0 ? 1 : (t < 6 ? t * 10 : 60) ))
+    t=$(( t + 1 ))
+    code=$(curl -s -f --connect-timeout 60 --speed-limit 20000 --speed-time 120 --max-time 14400 -w '%{stderr}%{http_code}' \
+                -r $(( s + have ))-"$e" "$url" 2>&1 >> "$p")
+    [ "$code" = 206 ] || truncate -s "$have" "$p"   # only a 206 carries our bytes (see above: ENA's 301s)
+    case $code in 3??|403|404|410|416) return 1;; esac   # not a file at ENA now: no use retrying
   done
-  [ "$(stat -c %s "$p" 2>/dev/null || echo 0)" -eq "$want" ]
 }
 pget() {   # url size md5 out
-  local url=$1 size=$2 md5=$3 out=$4 i
-  mkdir -p "$out.parts"
+  local url=$1 size=$2 md5=$3 out=$4 i code
+  for ((i = 0; i < 10; i++)); do   # a file ENA shows as a directory (301) or lacks (404) would hold the sample ~40 min a pget
+    code=$(curl -s -o /dev/null --connect-timeout 60 -r 0-0 -w '%{http_code}' "$url"); [ "$code" != 000 ] && break; sleep 10
+  done
+  case $code in 3??|403|404|410|416) echo "[$(date '+%F %T')] pget: $url answers $code: not a file at ENA now" >&2; return 1;; esac
+  [ "$(cat "$out.parts/npart" 2>/dev/null || echo 16)" = "$NPART" ] || rm -rf "$out.parts"
+  mkdir -p "$out.parts"; echo "$NPART" > "$out.parts/npart"
   for ((i = 0; i < NPART; i++)); do
     echo "$url $out.parts/$i $(( size * i / NPART )) $(( size * (i + 1) / NPART - 1 ))"
   done | xargs -P "$NPART" -n 4 bash -c 'part "$@"' _
+  for ((i = 0; i < NPART; i++)); do   # a range still short: keep the finished ones for the next pget
+    [ "$(stat -c %s "$out.parts/$i" 2>/dev/null || echo 0)" -eq $(( size * (i + 1) / NPART - size * i / NPART )) ] || return 1
+  done
   for ((i = 0; i < NPART; i++)); do cat "$out.parts/$i"; done > "$out"
   if [ "$(stat -c %s "$out")" -eq "$size" ] && [ "$(md5sum "$out" | cut -d' ' -f1)" = "$md5" ]; then rm -rf "$out.parts"; return 0; fi
   rm -rf "$out" "$out.parts"; return 1

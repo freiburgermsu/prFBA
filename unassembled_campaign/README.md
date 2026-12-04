@@ -76,7 +76,7 @@ second_*, read_len.
 | unit / process | host | what |
 |---|---|---|
 | `unasm-salterns-fm1`, `unasm-salterns-fm2` | FM (systemd --user) | `gpu_campaign.py`, salterns (15 local samples), GPU share 3 |
-| `unasm-grow-fm1`, `unasm-grow-fm2` | FM | `gpu_campaign.py --lean`, GROW, start when the salterns units end |
+| `unasm-grow-fm1`, `unasm-grow-fm2` | FM | `gpu_campaign.py --lean`, GROW. Since 2026-12-03 ~11 PM CST only `unasm-grow-fm1` runs, started by `fm-gpu-guard` (`~/Documents/maintenance_2026-12-03/fm_gpu_guard.sh`) and only while FM's 5070 Ti is capped at 250 W (clock locked at 1500 MHz). The guard freezes it if the caps go. It reads `grow/meta/samples_fm_mid.tsv` (from mid-list) with `--out grow/runs`, no `--stage`, `--gpu-share 2`, and shares TF's `.lock` claims. `fm2` stays off |
 | `unasm-grow-tf` | TF | `gpu_campaign.py --lean --stage --local-out`, GROW (`samples_tf.tsv`, local index); FM<->TF moves ~5-10 MB/s, so TF computes locally and copies each finished sample back |
 | `unasm-wetland-fm` | FM | `wetland_handoff_worker.py`, consumes `wetland/handoff/` (FM and TF driver handoffs) |
 | wetland drivers | FM, TF | `reasm1k_driver.sh` restarted 22:20 CST 12-02 with `UNASM_HANDOFF` set (queue cap 4; when full, reads are deleted as before: `HANDOFF_SKIP`) |
@@ -85,10 +85,152 @@ second_*, read_len.
 | tmux `unasm_w0`, `unasm_w1` | poplar | `wetland_handoff_worker.py --lean`, one per H100 |
 | `salterns-lean` | FM | post-hoc lean conversion of salterns samples |
 
+### Since 2026-12-03: no GPU jobs on FM; GPU work on poplar's two H100 NVL and TF
+
+FM lost power twice on 2026-12-03 (1:32 and 8:19 AM CST) with GPU workers on top of a full CPU load, most likely a PSU
+protection trip (`~/Documents/maintenance_2026-12-03/`). Andrew: no GPU jobs on FM until he upgrades the PSU, and run all GPU
+work on TF and especially on poplar's H100s. The FM GPU units above (`unasm-salterns-fm*`, `unasm-grow-fm*`,
+`unasm-wetland-fm`) stay stopped. Scripts are in `poplar_grow/`; every poplar worker uses `--gpu-share 4`, so up to 4 workers
+(wetland + GROW) share one card without restarts. CPU thread pools are pinned to 2 (the 160-thread cap on poplar).
+
+| unit / process | host | what |
+|---|---|---|
+| tmux `unasm_w0`…`unasm_w3` | poplar | `wetland_poplar_worker.sh` (`wetland_handoff_worker.py --lean`, two per H100: w0/w2 on GPU 0, w1/w3 on GPU 1). Tier 2 is `db/wetland_reps`. The 12-02 `db/wetland` indexed all 13,164 MAGs (41 Gbp; `build_db.py` omitted `--include @meta/reps.txt`), not the 6,198 representatives of FM's `wetland/db_dataset`. `build_db_reps.py` rebuilt it, and `db_fingerprint.py` must equal FM's |
+| tmux `unasm_fwd` | poplar | `fwd_loop.sh`: every 15 min, `redownload_handoff.sh` on `meta/fmtf_forward.tsv` (own staging `redownload_fwd/`) |
+| `wetland-forward-poplar` | FM (user service) | `wetland_forward_poplar.sh`: runs the FM/TF drivers finish after the hook. Their 1 kb assembly goes to poplar `asm/` and their ENA line to `meta/fmtf_forward.tsv`; poplar re-downloads the reads from ENA |
+| tmux `unasm_g0`, `unasm_g1` | poplar | `grow_poplar_worker.sh` (`gpu_campaign.py --lean` on `/scratch1/afreiburger/unasm_grow/meta/samples_poplar.tsv`, FM's list reversed). Tier 2 is `unasm_grow/db_dataset`, rebuilt on poplar from the same 2,206 MAGs (fingerprint = FM's) |
+| tmux `unasm_gfetch` | poplar | `grow_poplar_fetch.sh`: GROW reads from ENA (JOBS 1, MAXQ 6), once each sample's assembly has arrived |
+| `grow-poplar-sync` | FM (user service) | `grow_poplar_sync.sh`: FM/TF claims become stubs on poplar and back, so TF (top of the list) and poplar (bottom) never take the same sample. Copies poplar's finished samples into `grow/runs/`; pushes assemblies 10 ahead |
+| `unasm-grow-tf` | TF | RTX 4060 Ti; stopped 3:28-10:51 PM CST 12-03 for the salterns loop, then relaunched (see "Evening" below). GPU time per sample is small; the rest is staging over the FM link (~18 min for 6 GB) and CPU work |
+
+Poplar performance notes (2026-12-03):
+- **`NUMPY_MADVISE_HUGEPAGE=0` is required there** (both worker scripts export it). numpy madvises large arrays for
+  transparent huge pages, and poplar's THP defrag is `madvise` with ~2 TB of page cache. Every fresh large allocation then
+  stalled in direct compaction: touching 1.36 GB took 5-19 s instead of 1.4 s. Workers sat at 100% kernel time with idle GPUs,
+  and loading the tier-2 index ran at 10-20 MB/s.
+- **Index load:** the 62 GB `db/wetland_reps` index (49 parts) is read once per worker process from `/scratch1`
+  (netapp NFS) and pinned. `seedmap.load_npz` reads each npz member at its offset (2x `np.load`). `SeedIndex._pin` allocates
+  exact-size pinned buffers, because CuPy's pinned pool rounds every buffer up to a power of two: the index held 103 GB, now
+  ~65 GB. Copies to the GPU run at ~57 GB/s from pinned memory and 8-11 GB/s from pageable memory. w0/w1 started before
+  the exact-pinning change and keep ~103 GB until their next restart. A load takes 10-15 min when NFS is busy and a few
+  minutes from page cache. Warm it with parallel `dd` of the parts.
+- **Throughput:** a wetland run takes ~15-30 min. The GPU part is a few minutes; the rest is CPU (gz reads and writes,
+  LCA, parquet), niced on a node at load 300-500 on 336 threads. So GPU utilization stays bursty (a 75 s sample averaged
+  0-6%). Two workers per card overlap the CPU phases. Inputs (ENA ~5 MB/s from poplar) limit the rate once the handoff
+  queue is empty. The first poplar result was SRR10156758 at 12:24 PM CST: 2,870,007 pairs; 38,020 dataset leaf,
+  682,205 clade, 2,055,801 unresolved.
+- **Queue race (fixed 12:46 PM):** a worker works through the READY list it read before its previous run. A run another
+  worker had since finished (handoff dir removed) raised `FileNotFoundError` at the claim `mkdir` and killed the worker
+  process, costing a full index reload. `wetland_handoff_worker.py` now skips such runs (claim and mtime sort).
+  Workers started earlier keep the old code until their next restart.
+- **Per-run split** (output mtimes, index already resident). SRR10156724: pass 0 ~1.5 min, dataset-tier mapping ~6.4 min,
+  then LCA and writing ~9.2 min on the CPU, finalize ~10 s. A restarted worker first spends 14-20 min loading the index.
+  A run with own MAGs first builds `db_own`. `cmd_build` reads every genome file, including excluded ones (13,164 MAGs,
+  39 GB from NFS at ~20 MB/s), so the first such run on a cold cache took ~30 min longer.
+- **ENA outage (since ~08:00 AM CST, 12-03).** ftp.sra.ebi.ac.uk (one address, 193.62.193.165) refuses most HTTPS
+  connections with a reset after ~90 ms. This hits poplar, FM and TF alike: FM, with no connections of its own open, got 3
+  of 8 accepted at 1:40 PM. Connections that do open run at 10 KB/s to 0.9 MB/s. ENA also answers some files with
+  "301 Moved Permanently" pointing to `<file>/`, an empty directory listing. That happened for 6 of 70 pending files at
+  1:55 PM (SRR5823773_2, SRR7151614_1/_2, SRR9617297_1/_2, SRR11595477_1); several of these samples also failed on 11-29.
+  `curl -L` appended that listing to the part file, so the md5 failed and the file started over. FTP did no better. The
+  old `part()` gave each range 8 tries (~6 min), then `pget` discarded every finished range and the sample lost one of its
+  two attempts. Download failures in the poplar main driver rose from 0 per hour before 08:00 to 14 in the 12:00 hour.
+- **New `part()`/`pget()` (12-03, 1:41-2:07 PM).** The same code is in poplar's `reasm1k_driver.sh`, `redownload_handoff.sh`
+  and `poplar_grow/grow_poplar_fetch.sh`; the reference copy is `~/Documents/maintenance_2026-12-03/poplar_scripts/`. It:
+  - keeps only bytes from 206 responses and does not follow redirects;
+  - retries a range until `PART_TRIES` (40) tries in a row bring no new bytes, with backoff up to 60 s; any progress
+    resets the count;
+  - drops a transfer slower than 20 KB/s for 2 min and resumes it on a new connection;
+  - keeps finished ranges for the next `pget` and records `NPART` in the parts dir;
+  - gives up a file at its first 3xx/403/404/410/416 answer.
+
+  It was tested on poplar against real ENA files: kill and resume, an oversized part, an NPART mismatch, a give-up that
+  keeps finished ranges, and a 301 file. The first production file to finish was SRR23247709_2, md5 OK, at ~2:03 PM. The
+  running drivers (started 1:55 PM) give up such files only after one probe at the start of `pget`. The per-range give-up
+  is in the file on disk and takes effect at their next restart.
+- **Queue limits.** Every feeder counts READY runs, claimed ones included, so with 4 workers the old `MAXQ=6` let at most
+  2 runs wait. The new limits are `unasm_redl` MAXQ 10 with 3 downloads, now looped every 30 min (redownload_list.tsv:
+  227 + the 9 runs whose reads were deleted after their assembly = 236); `unasm_fwd` MAXQ 10 (`fwd_loop.sh`); and the
+  linker MAXQ 20, so a finished driver run's reads are not deleted for lack of queue room.
+- **Poplar drivers (restarted 1:55 PM):** tmux `wetland_main` (JOBS 5) and `wetland_big` (JOBS 1), both THREADS 24 at nice
+  10, with the new downloader. MEGAHIT and minimap2 run in at most `cat /scratch1/afreiburger/wetland_reasm1k/cpu_slots`
+  samples at once (3, lowered to 2 at 2:42 PM: our poplar threads peaked at 153 of 160 while the Bakta job ran 16-thread
+  DIAMONDs; back to 3 when Bakta ends). The slots are flocks in
+  `/dev/shm/afreiburger_reasm1k_slots`, and the file is read at every wait, so `echo 5 > .../cpu_slots` takes effect
+  without a restart. 60 samples whose only failure was one ENA download had `FAILED` renamed to `FAILED.ena_20261203` so
+  they get two fresh attempts. The 44 samples reassigned to TF keep their markers.
+- **GROW from FM (since 2:18 PM).** The FM user service `grow-poplar-push` (`poplar_grow/grow_poplar_push.sh`) sends GROW
+  read pairs from FM's ENA-md5-checked copies in `/mnt/cold/Documents/GROW_raw_metagenomes`. Measured 2.7-12 MB/s: the
+  ControlMaster runs FM -> TF -> login.kbase.us -> poplar because Argonne drops FM's own address (since 2026-12-02), and the
+  FM -> TF leg over Tailscale is the limit: a second stream on that leg halves the push, while TF's upload has headroom; the
+  leg carries 6-12 MB/s in total. A GROW sample is 12-33 GB: about 0.5-3.5 h this way, 2-3 h from ENA at its current
+  ~3.5 MB/s. Once FM's address is unblocked, close both TF-routed masters (`ssh -O exit poplar; ssh -O exit login-gce`;
+  a surviving login-gce master would carry the new login through TF again) and log in again through `poplar-conn`, then
+  check the route from the master's peer address. Tested end to end on a scratch
+  layout (2:31 PM: resume of a cut file, assembly, READY and fetch.log line; a fetcher-held sample is refused). It
+  takes the next sample in poplar's order that nobody holds, marks `reads/<S>.part/FM_PUSH` (the fetcher skips those), and
+  queues it exactly like the fetcher. The fetcher keeps its 4 started samples.
+
+Paused 2:45 PM CST at Andrew's request (session "Job status across machines and project ETAs"): `STOP_FETCH` and
+`STOP_REDOWNLOAD` are in place, so the 1 kb re-assembly drivers get ENA to themselves. Don't restart those feeds unless he
+says so. GROW on poplar is then fed by `grow-poplar-push` alone. The poplar GROW path was tested at 2:53 PM (500k pairs of
+pringlecreek, exit 0 in 1171 s, scratch output dir). First full GROW sample on poplar: pringlecreek, pushed in 7,831 s
+(3.6 MB/s), run on g1 in 11,525 s (4:31-7:43 PM). Its results are 14 GB (one 8.2 GB parquet), about half the input, and come
+back to FM over the same TF route. So each sample moves ~43 GB through TF, which keeps about one GROW worker busy, not two,
+until FM has a direct route. `grow_poplar_sync.sh` copies results with `--partial-dir=.rsync-partial` since 8:11 PM, so a
+copy cut by its 2 h timeout resumes instead of starting the file over.
+
+Stop on poplar: wetland workers `touch /scratch1/afreiburger/unasm_wetland/out/STOP`; GROW workers
+`touch /scratch1/afreiburger/unasm_grow/out/STOP`; GROW fetcher `touch /scratch1/afreiburger/unasm_grow/reads/STOP_FETCH`;
+forward loop `touch /scratch1/afreiburger/unasm_wetland/handoff/STOP_REDOWNLOAD` (also stops `unasm_redl`); GROW push
+from FM `systemctl --user stop grow-poplar-push` (a cut transfer resumes). The poplar drivers have no stop file: stop
+one between samples by `tmux kill-session -t =wetland_main` while no MEGAHIT runs (it resumes with `--continue`
+anyway), and check that `flock -n <B>/driver.lock true` succeeds before a relaunch.
+
 Stop a worker cleanly between samples: `touch <out>/STOP` (salterns: `salterns/runs/STOP`; GROW: `grow/runs/STOP`;
 wetland: `wetland/out/STOP`; poplar: `/scratch1/afreiburger/unasm_wetland/out/STOP`). Poplar sidecars:
 `touch handoff/STOP_LINKER`, `handoff/STOP_REDOWNLOAD`. To stop the FM/TF handoff, restart the driver without
 `UNASM_HANDOFF`.
+
+### Why the GPUs run in bursts (diagnosed 2026-12-03, 3:00 PM CST)
+
+`seedmap.map_stream` is a generator. Its consumer (per-read decisions, parquet and gz writes, all on one CPU thread) must
+finish batch N before the GPU maps batch N+1; `prefetch` overlaps only FASTQ parsing. So within a tier the GPU works for
+seconds, then waits. Between tiers and samples it waits for minutes: the unresolved reads are rewritten, `db_own` is built,
+the index reloads after a restart, and samples are staged. A run's speed is set by the CPU side, so more workers per card (or
+a parallel CPU side) add throughput; more GPU does not.
+
+### Evening 2026-12-03: more work for poplar's H100s (Andrew, 10:44 PM CST: "maximize the use of poplar's H100s")
+
+- **Salterns:** 4 more workers, tmux `unasm_s2`, `unasm_s3`, `unasm_s4` (GPU 0) and `unasm_s5` (GPU 1), started 10:47 PM. Same
+  `samples_poplar.tsv` and `runs/` as the other session's `unasm_s0`/`unasm_s1` (mkdir claims share the list), `--gpu-share 12`
+  (~7 GB pool cap; salterns ran in ~5 GB on FM), thread pins at 2, nice 10. Logs: `unasm_salterns/logs/worker_s<N>.log`.
+  GPU slots are bounded by the sum of the pool caps, not by a count of 4.
+- **Wetland reads from KBase (`kb_handoff_feeder.py`, tmux `unasm_kbfeed`, started 10:55 PM).** ENA still refused
+  port 443 from poplar at 10:46 PM, and the wetland workers had 1 queued run. poplar reaches KBase directly (~70 MB/s) and
+  has `~/.kbase/token`. Every wetland run's reads are in ws 261700 as `<run>_reads` (781 libraries, one interleaved fastq.gz
+  each; map in `meta/ws261700_reads.json`). The feeder downloads them, de-interleaves them in pair order (pigz | paste |
+  cut), checks pair counts against KBase's read_count and the mate names, adds the 1 kb assembly, and queues the run like a
+  driver handoff (MAXQ 10, 2 jobs). Lists: `meta/redownload_list.tsv` (223 feedable) and `meta/fmtf_forward.tsv` (6).
+  Tested on SRR19116070: 7,889,568 pairs, the same as ENA's count; 18 s download, 113 s de-interleave. Stop:
+  `touch handoff/STOP_KBFEED`. Keep the ENA feeders (`unasm_redl`, `unasm_fwd`) stopped while it runs: they stage in another
+  directory and could fetch the same run.
+- **TF GROW relaunched 10:51 PM CST** with the original `systemd-run` line. First the 2,206 GROW MAGs (5.16 GB) and the
+  taxonomy were copied to `TF:~/tf_runs/unasm_db/grow/meta/`, and `grow/tf_localize_build_info.py` pointed TF's
+  `db_dataset/build_info.json` at them (original kept as `.fm`, mtime kept). A rebuilt `db_own` for NASQAN2014_185 matched
+  FM's (genomes.tsv apart from paths, taxa, nodes, names), built in 10 s. While the copy ran, the FM->poplar push fell from
+  ~7.5 to ~4.9 MB/s, so TF's staging takes part of the same link.
+
+### Morning 2026-12-04: salterns done, the H100s go to wetland (Andrew: "as the salterns jobs finish, fill the h100 queue with wetlands jobs")
+
+- The poplar salterns list was finished, so `unasm_s2`…`unasm_s5` were closed (the salterns session agreed); `unasm_s0`/`unasm_s1`
+  belong to the other session.
+- **Two more wetland workers, tmux `unasm_w6` and `unasm_w7`** (GPU 1, `SHARE=8`), started 7:34 AM CST. Each took a run
+  at once (SRR5828269, SRR20218972). Wetland now has 8 workers: w0, w2, w4 and w5 on GPU 0, and w1, w3, w6 and w7 on GPU 1,
+  beside GROW's g0 and g1. At 7:40 AM GPU 0 held 71 GB and GPU 1 44 GB, and 12 runs waited READY. A wetland worker's RSS
+  is ~65 GB once its index is loaded.
+- Our running threads on poplar were 149–161 (5 samples, 7:38 AM): Bakta's DIAMOND/blastp/hmmsearch ~117, one
+  MEGAHIT 24, GPU workers ~10. So the 160-thread cap leaves no room for more CPU jobs, and the reasm1k `cpu_slots` stays at 2.
 
 ## Pending
 

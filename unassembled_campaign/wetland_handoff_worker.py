@@ -47,9 +47,17 @@ def ev(msg):
         fh.write(line + "\n")
 
 
+def mtime(f):
+    """READY's mtime; a run that another worker finished meanwhile (its handoff dir removed) sorts last."""
+    try:
+        return os.path.getmtime(f)
+    except FileNotFoundError:
+        return float("inf")
+
+
 ev(f"worker start (handoff {a.handoff})")
 while not os.path.exists(os.path.join(a.out, "STOP")):
-    ready = sorted(glob.glob(os.path.join(a.handoff, "*", "READY")), key=os.path.getmtime)
+    ready = sorted(glob.glob(os.path.join(a.handoff, "*", "READY")), key=mtime)
     took = False
     if shutil.disk_usage(a.out).free < a.min_free_gb * 1e9:
         ev(f"waiting: under {a.min_free_gb:.0f} GB free on {a.out}")
@@ -59,8 +67,8 @@ while not os.path.exists(os.path.join(a.out, "STOP")):
         run = os.path.basename(h)
         try:
             os.mkdir(os.path.join(h, ".lock"))
-        except FileExistsError:
-            continue
+        except (FileExistsError, FileNotFoundError):  # claimed, or finished and removed by another worker since the glob
+            continue                                   # (FileNotFoundError killed poplar's w0 on 2026-12-03 with 4 workers)
         took = True
         D = os.path.join(a.out, "runs", run)
         os.makedirs(D, exist_ok=True)

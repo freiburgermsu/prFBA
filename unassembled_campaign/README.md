@@ -231,6 +231,10 @@ a parallel CPU side) add throughput; more GPU does not.
   is ~65 GB once its index is loaded.
 - Our running threads on poplar were 149–161 (5 samples, 7:38 AM): Bakta's DIAMOND/blastp/hmmsearch ~117, one
   MEGAHIT 24, GPU workers ~10. So the 160-thread cap leaves no room for more CPU jobs, and the reasm1k `cpu_slots` stays at 2.
+- **`cpu_slots` 2 -> 1 at 11:05 AM CST** (Documents session). The salterns Kaiju job (tmux `salterns_kaiju`, 16 threads,
+  ~1.5-2 days, started 10:51 AM by the prFBA session) runs beside two MEGAHITs and the Bakta job, and our running threads
+  were 111, 135, 150 and 172 in four samples (11:00-11:02 AM). All three drivers (`wetland_main`, `wetland_big`,
+  `wetland_rescue`) read the one slot file; running jobs keep their slots. Restore 2 when `salterns_kaiju` ends.
 
 ## Pending
 

@@ -7,7 +7,7 @@ import argparse
 import importlib
 import sys
 
-STAGE_MODULES = ("synth", "contig_audit", "qc", "refine", "recruit", "fragments", "cluster",
+STAGE_MODULES = ("synth", "contig_audit", "qc", "refine", "recruit", "fragments", "cluster", "cluster_merge",
                  "cluster_reads", "cluster_pool", "clearinghouse", "novel_db", "pipeline")
 
 

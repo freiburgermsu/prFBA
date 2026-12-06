@@ -1521,6 +1521,34 @@ designs have numbers.
   only at AF <= 3%; the recomputation corrects both. Under A7 in the cluster_sim README, C4 is
   a reported diagnostic, not a gate.
 
+### 9.0 Step 8b: the V3 merge in production (`cluster_merge.py`; Andrew, 2026-12-06 ~12:27 PM CST)
+
+Andrew: "yes, make V3 production for now and explore other non-reference methods of merging clusters
+on their coverage and internal likeness".
+
+* **Why.** At the depth of a real sample, nbhd-pre-85 splits an organism into many clusters
+  (cluster_sim FULL: 15.94 eligible clusters per organism present). Raising the seeding threshold
+  with depth (V1) loses rare organisms: 78 of 120 lead a cluster, against 95. V3 merges after
+  clustering instead, and keeps them: 8.03 per organism, 94 leading, purity 0.871 (0.873), ARI
+  0.730 (0.723) (`analysis/depth_rank`, exploratory).
+* **What.** Stage `cluster-merge`, after `cluster` in `pipeline.STAGES`.
+  * It reads `<run>/clusters/`; the cluster stage must have used nbhd-pre-85.
+  * It merges the clusters whose lead genomes (first consensus reference) lie in one ANI-85
+    neighbourhood. That is `cluster.merge_by_lead` over `cluster.neighbourhoods`, using the cluster
+    stage's own skani table; cluster.py is imported read-only.
+  * It rebuilds one genome per built merged cluster in `<run>/clusters_v3/`
+    (keys `<sample>__clusterv3.<NNNN>`).
+  * cluster-pool pools `clusters_v3/`: the driver passes `--clusters-subdir clusters_v3`.
+  * clearinghouse is unchanged: it reads only the no-hit fragments, which the merge does not touch.
+* **Check.** On the validated FULL run, the stage reproduces depth-rank's V3 exactly:
+  2,203 → 1,032 clusters, 964 eligible, the same partition (`tests/test_cluster_merge.py`).
+* **Calibration: `uncalibrated`.** cluster_sim's pass is bound to nbhd-pre-85 without the merge.
+  V3's evidence is the exploratory depth-rank study on the same FULL design, not a
+  pre-registered test. A pre-registered check of V3 on a fresh simulated design would be needed
+  before its genomes carry a calibration label.
+* **Next.** Non-reference merges (coverage, composition) are being explored in
+  `analysis/cluster_merge/` (bar fixed in its PLAN.md before scoring).
+
 ### 9.1 After step 9: the pool and the clearinghouse (decision 8 and a request, 2026-12-05)
 
 * **`cluster-pool`** (`cluster_pool.py`; Andrew's decision 8). Every built cluster genome is QC'd

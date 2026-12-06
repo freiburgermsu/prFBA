@@ -144,13 +144,13 @@ def _final_mags(run_dir):
     return out
 
 
-def _cluster_table(run_dir):
-    return C.read_tsv(os.path.join(run_dir, "clusters", "clusters.tsv"))
+def _cluster_table(run_dir, sub="clusters"):
+    return C.read_tsv(os.path.join(run_dir, sub, "clusters.tsv"))
 
 
-def _fragments(run_dir):
+def _fragments(run_dir, sub="clusters"):
     import pyarrow.parquet as pq
-    t = pq.read_table(os.path.join(run_dir, "clusters", "fragment_clusters.parquet"),
+    t = pq.read_table(os.path.join(run_dir, sub, "fragment_clusters.parquet"),
                       columns=["fragment", "kind", "length", "cluster"]).to_pydict()
     return list(zip(t["fragment"], t["kind"], t["length"],
                     [None if c is None or c != c else int(c) for c in t["cluster"]]))
@@ -204,15 +204,17 @@ def write_bins(members, sources, sample, out_dir):
 
 
 # ----------------------------------------------------------------------------------- the stage
-def run(run_dir, *, threads=8, dry_run=False, force=False):
+def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clusters"):
+    """clusters_subdir: the step-8 output to pool: 'clusters' (cluster stage) or 'clusters_v3'
+    (cluster-merge, V3; the driver's choice since 2026-12-06)."""
     run_dir = os.path.abspath(run_dir)
     out = os.path.join(run_dir, "pool")
     plan = C.read_json(os.path.join(run_dir, "recruit", "plan.json"))
     groups = plan["groups"]
     mags = _final_mags(run_dir)
-    synth_man = C.read_json(os.path.join(run_dir, "clusters", "synth", "manifest.json"))
-    table = [r for r in _cluster_table(run_dir) if r["status"] == "built"]
-    frags = _fragments(run_dir)
+    synth_man = C.read_json(os.path.join(run_dir, clusters_subdir, "synth", "manifest.json"))
+    table = [r for r in _cluster_table(run_dir, clusters_subdir) if r["status"] == "built"]
+    frags = _fragments(run_dir, clusters_subdir)
     mem = member_contigs(frags)
     rp = read_pair_counts(frags)
     mag_refs = {m: e["genomes"] for m, e in mags.items() if e["genomes"]}
@@ -221,7 +223,7 @@ def run(run_dir, *, threads=8, dry_run=False, force=False):
         cl, key = int(r["cluster"]), r["genome_key"]
         e = synth_man.get(key)
         if not e or e.get("status") != "built":
-            raise ValueError(f"{key}: built in clusters.tsv but not in clusters/synth/manifest.json")
+            raise ValueError(f"{key}: built in {clusters_subdir}/clusters.tsv but not in {clusters_subdir}/synth/manifest.json")
         built = e.get("built_refs") or e.get("genomes") or []
         on_ref = mag_reference_hits(r["top_gids"].split(";"), groups)
         same = same_reference_mags(built, mag_refs)
@@ -271,7 +273,7 @@ def run(run_dir, *, threads=8, dry_run=False, force=False):
         _meta=dict(stage="mag_pipeline cluster-pool (decision 8)", created=C.now_ct(), run_dir=run_dir,
                    rule="MAGs: final KEEP (CheckM2 >= 50 / < 10, GUNC pass). Cluster genomes: the same filters "
                         "on the cluster's member-contig bin; flagged, and pooled only if they pass.",
-                   summary=summ, code=C.code_provenance()),
+                   clusters_subdir=clusters_subdir, summary=summ, code=C.code_provenance()),
         **pool))
     write_report(os.path.join(out, "REPORT.md"), run_dir, summ, crow)
     C.log(f"pool: {summ['pool_mags']} MAGs + {summ['pool_clusters']} cluster genomes "
@@ -341,4 +343,7 @@ def add_cli(sub):
     p.add_argument("--threads", type=int, default=8)
     p.add_argument("--dry-run", action="store_true", help="count and flag only; run no QC")
     p.add_argument("--force", action="store_true", help="rewrite the bins and rerun CheckM2 and GUNC")
-    p.set_defaults(fn=lambda a: run(a.run_dir, threads=a.threads, dry_run=a.dry_run, force=a.force))
+    p.add_argument("--clusters-subdir", default="clusters",
+                   help="step-8 output to pool: clusters (default) or clusters_v3 (cluster-merge)")
+    p.set_defaults(fn=lambda a: run(a.run_dir, threads=a.threads, dry_run=a.dry_run, force=a.force,
+                                    clusters_subdir=a.clusters_subdir))

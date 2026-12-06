@@ -23,6 +23,9 @@ directory (so a stage sees the code on disk when it starts):
                     with --skip-reads (reads stay out of step 7 and go to step 8 unrouted,
                     DESIGN 8.3) and no --min-len-* (the floors are the length study's L*)
     cluster         steps 8-9: top-hit clustering of what is left, one genome per cluster
+    cluster-merge   step 8b (V3, 2026-12-06): clusters whose lead references share an ANI-85
+                    neighbourhood are merged and their genomes rebuilt in clusters_v3/
+                    (uncalibrated; cluster_merge.py); cluster-pool pools clusters_v3/
 
 Reads and step 7 (DESIGN 8.3, decision 2026-12-03 CST): the driver always passes fragments
 --skip-reads and records why in the fragments stage record of pipeline.json ('decisions'), chosen
@@ -125,10 +128,13 @@ from . import common as C
 PIPELINE_JSON = "pipeline.json"
 REPORT = "PIPELINE_REPORT.md"
 STAGES = ("refine", "checkm1-final", "checkm1-fixed", "recruit", "recruit-qc", "fragments",
-          "cluster", "cluster-pool", "clearinghouse")
+          "cluster", "cluster-merge", "cluster-pool", "clearinghouse")
+#: the step-8 output cluster-pool pools: cluster-merge's (V3, Andrew 2026-12-06 ~12:27 PM CST:
+#: "yes, make V3 production for now")
+POOL_CLUSTERS_SUBDIR = "clusters_v3"
 # expected peak RSS (GB) for the driver's memory wait; None = the stage guards itself
 EXPECT_GB = {"init": 1, "refine": 15, "checkm1-final": 16, "checkm1-fixed": 6, "recruit": 20,
-             "recruit-qc": 16, "fragments": None, "cluster": None, "cluster-pool": 16,
+             "recruit-qc": 16, "fragments": None, "cluster": None, "cluster-merge": 8, "cluster-pool": 16,
              "clearinghouse": 24}
 # files that a finished stage leaves (checked after exit 0: a missing one fails the stage)
 OUTPUTS = {"init": ("run.json",),
@@ -139,6 +145,7 @@ OUTPUTS = {"init": ("run.json",),
            "recruit-qc": ("recruit/qc/gate.json",),
            "fragments": ("fragments/summary.json",),
            "cluster": ("clusters/summary.json",),
+           "cluster-merge": ("clusters_v3/summary.json",),
            "cluster-pool": ("pool/manifest.json",),
            "clearinghouse": ("clearinghouse/summary.json",)}
 TIME_BIN = "/usr/bin/time"
@@ -213,9 +220,13 @@ def stage_argv(stage, a):
     elif stage == "cluster":
         argv = ["cluster", "--run-dir", rd, "--threads", t] + (["--no-reads"] if a.no_reads
                                                                else [])
+    elif stage == "cluster-merge":
+        # V3 (2026-12-06): merge clusters whose lead references share an ANI-85 neighbourhood
+        argv = ["cluster-merge", "--run-dir", rd, "--threads", t]
     elif stage == "cluster-pool":
-        # decision 8 (2026-12-05): QC the cluster genomes like MAGs, flag, pool those that pass
-        argv = ["cluster-pool", "--run-dir", rd, "--threads", t]
+        # decision 8 (2026-12-05): QC the cluster genomes like MAGs, flag, pool those that pass;
+        # since 2026-12-06 the V3-merged clusters (cluster-merge)
+        argv = ["cluster-pool", "--run-dir", rd, "--threads", t, "--clusters-subdir", POOL_CLUSTERS_SUBDIR]
     elif stage == "clearinghouse":
         # step 8's no-hits against the clearinghouse (2026-12-05): export, reads, summary on FM;
         # the contig search runs on poplar (clearinghouse/contigs/run_skani.sh), then summarize

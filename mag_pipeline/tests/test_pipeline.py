@@ -189,7 +189,7 @@ def test_plan_redo_until_only(run_dir):
         st["stages"][s] = {"status": "done"}
     got = PL.plan(str(run_dir), st, args(run_dir, redo="recruit"))
     assert [s for s, act in got if act == "run"] == ["recruit", "recruit-qc", "fragments",
-                                                     "cluster", "cluster-pool", "clearinghouse"]
+                                                     "cluster", "cluster-merge", "cluster-pool", "clearinghouse"]
     got = PL.plan(str(run_dir), st, args(run_dir, until="checkm1-fixed", redo="refine"))
     assert [s for s, _ in got] == ["refine", "checkm1-final", "checkm1-fixed"]
     assert all(act == "run" for _, act in got)
@@ -238,7 +238,7 @@ def test_run_stops_at_the_first_failure(run_dir, fake):
     fake.fail = set()
     assert PL.run(args(run_dir)) == 0
     assert [c[0] for c in fake.calls][4:] == ["recruit", "recruit-qc", "fragments", "cluster",
-                                              "cluster-pool", "clearinghouse"]
+                                              "cluster-merge", "cluster-pool", "clearinghouse"]
 
 
 def test_exit_zero_without_the_stage_outputs_is_a_failure(run_dir, fake):
@@ -356,7 +356,7 @@ def test_a_recorded_head_recruit_refuses_a_later_cluster(run_dir, fake):
         PL.run(args(run_dir, dry_run=True, redo="recruit",
                     stage_args={"recruit": "--reads-max-pairs 5"}))
     assert PL.run(args(run_dir, stage_args={"cluster": "--no-reads"})) == 0
-    assert [c[0] for c in fake.calls][n:] == ["cluster", "cluster-pool", "clearinghouse"]
+    assert [c[0] for c in fake.calls][n:] == ["cluster", "cluster-merge", "cluster-pool", "clearinghouse"]
     assert "--no-reads" in fake.calls[n][1]
 
 
@@ -572,7 +572,7 @@ def test_a_recruit_rerun_clears_the_gate_so_recruit_qc_must_follow(run_dir, fake
     n = len(fake.calls)
     assert PL.run(args(run_dir, redo="recruit")) == 0
     assert [c[0] for c in fake.calls[n:]] == ["recruit", "recruit-qc", "fragments", "cluster",
-                                           "cluster-pool", "clearinghouse"]
+                                           "cluster-merge", "cluster-pool", "clearinghouse"]
     assert PL.load(str(run_dir))["stages"]["cluster"]["gate"]["state"] == "applied"
 
 

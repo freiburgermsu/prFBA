@@ -1,0 +1,519 @@
+"""MAGs with no reference even in the clearinghouse, and a database of their own annotations
+(Andrew, 2026-12-06: "yes, if constructed MAGs have no reference genomes in even the expansive
+clearinghouse database, use their own annotations to create a new database and then report how
+many of these such MAGs exist"). The rule was declared before any hit: analysis/novel_mags/RULE.md.
+
+  python -m mag_pipeline novel-db collect  --stage iter0|final [--root R] [--out O]
+  python -m mag_pipeline novel-db search   --stage S --db gtdb_r232[=PATH] [--db novel_reps[=PATH]]
+  python -m mag_pipeline novel-db classify --stage S
+  python -m mag_pipeline novel-db annotate --stage S          # class C: Prodigal + RAST service
+  python -m mag_pipeline novel-db build    --stage S          # genomes, skani DB, species clusters
+
+collect: step 1's abstained MAGs of each sample (iteration 0, or each <S>.<tag> run's final
+iteration once its lane status reads DONE, which the lane writes only after gate-check 'applied').
+search: step 1's skani command against the clearinghouse databases, cached by the query FASTA's
+sha256. classify: classes A (a qualifying hit with a BV-BRC PATRIC genome), B (qualifying hits,
+none with one) and C (no qualifying hit: ANI >= 83 with AF_query >= 15 in neither database).
+annotate/build: class C only. Writes only under --out (default runs/novel_mag_db).
+"""
+import collections
+import concurrent.futures as cf
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+
+from . import common as C
+
+STAGE = "novel-db"
+PKG = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(PKG, "runs", "salterns_all")
+OUT = os.path.join(PKG, "runs", "novel_mag_db")
+TAG = "combined_031"
+DBS = {"gtdb_r232": os.path.join(C.DOCS, "gtdbtk_data", "release232", "skani", "database"),
+       "novel_reps": "/mnt/warm/clearinghouse_db/novel_reps_skani"}
+DB_SIZES = {"novel_reps": {"markers.bin": 2241892749, "sketches.db": 25070462147, "index.db": 8286796}}
+ANI_MIN, AF_MIN = 83.0, 15.0                       # step 1's abstention test (refs.AF_SELECT_MIN, t_family)
+CH_ANI, CH_AF = 80.0, 50.0                         # clearinghouse.py's contig rule (reported only)
+TIERS = (("species", 95.0), ("genus", 85.0), ("family", 83.0))
+TOPK = 100
+PRODIGAL = os.environ.get("MAGP_PRODIGAL", os.path.join(C.ROLLOUT_LOCAL, "envs", "checkm2", "bin", "prodigal"))
+GTDBTK = [os.path.join(C.DOCS, "salterns", "reassembly_2026", "gtdbtk", f"gtdbtk.{d}.summary.tsv")
+          for d in ("bac120", "ar53")]
+NUMERIC_GID = re.compile(r"^\d+\.\d+$")
+SOURCE = "MAG self-annotation (RAST service)"
+
+Q_COLS = ("stage", "sample", "mag", "run_dir", "iteration", "fasta", "sha256", "bp", "n_contigs",
+          "keep", "hq", "checkm2_completeness", "checkm2_contamination")
+CLASS_COLS = Q_COLS + ("class", "n_qualifying", "best_db", "best_ref", "best_ani", "best_af_query",
+                       "best_af_ref", "best_tier", "bvbrc_genome_id", "ch_rule_hit",
+                       "best_any_db", "best_any_ref", "best_any_ani", "best_any_af_query")
+
+
+def _p(out, *a):
+    return os.path.join(os.path.abspath(out), *a)
+
+
+# ------------------------------------------------------------------------------- collect
+def _samples(root):
+    return sorted(s for s in os.listdir(root)
+                  if "." not in s and os.path.exists(os.path.join(root, s, "iter0", "step1.json")))
+
+
+def _last_iter(run_dir):
+    ks = [int(d[4:]) for d in os.listdir(run_dir) if re.fullmatch(r"iter\d+", d)]
+    return max(ks)
+
+
+def collect(stage, root=ROOT, out=OUT, tag=TAG):
+    """The abstained MAGs of one stage -> <out>/<stage>/queries.tsv. 'final' takes only samples
+    whose <S>.<tag> lane status is DONE; the others are listed in pending.txt."""
+    rows, pending = [], []
+    for s in _samples(root):
+        if stage == "iter0":
+            rd, k = os.path.join(root, s), 0
+            step1 = C.read_json(os.path.join(rd, "iter0", "step1.json"))
+            ab = step1["abstained"]
+            bins = os.path.join(rd, "iter0", "bins")
+            qc = {r["mag"]: r for r in C.read_tsv(os.path.join(rd, "iter0", "qc", "qc.tsv"))}
+            q = lambda m: (qc[m]["keep"], qc[m]["hq"], qc[m]["checkm2_completeness"],     # noqa: E731
+                           qc[m]["checkm2_contamination"])
+        elif stage == "final":
+            rd = os.path.join(root, f"{s}.{tag}")
+            st = os.path.join(root, "status", f"{s}.refine.{tag}")
+            if not (os.path.exists(st) and open(st).read().startswith("DONE")):
+                pending.append(s)
+                continue
+            k = _last_iter(rd)
+            man = C.read_json(os.path.join(rd, "final", "manifest.json"))
+            ab = sorted(m for m, e in man.items() if not m.startswith("_") and e.get("status") == "abstained")
+            bins = os.path.join(rd, "final", "bins")
+            rs = {r["mag"]: r for r in C.read_tsv(os.path.join(rd, "final", "refine_summary.tsv"))}
+            q = lambda m: (rs[m]["keep_final"], rs[m]["hq_final"], rs[m]["checkm2_completeness_final"],  # noqa: E731
+                           rs[m]["checkm2_contamination_final"])
+        else:
+            raise ValueError(f"stage {stage!r}: iter0 or final")
+        for m in ab:
+            fa = os.path.join(bins, f"{m}.fa")
+            lens = C.fasta_lengths(fa)
+            keep, hq, comp, cont = q(m)
+            rows.append(dict(stage=stage, sample=s, mag=m, run_dir=rd, iteration=k, fasta=fa,
+                             sha256=C.sha256_file(fa), bp=sum(lens.values()), n_contigs=len(lens),
+                             keep=keep, hq=hq, checkm2_completeness=comp, checkm2_contamination=cont))
+    d = _p(out, stage)
+    os.makedirs(d, exist_ok=True)
+    C.write_tsv(os.path.join(d, "queries.tsv"), rows, Q_COLS)
+    with C.atomic_open(os.path.join(d, "pending.txt")) as fh:
+        fh.write("".join(f"{s}\n" for s in pending))
+    C.log(f"{stage}: {len(rows)} abstained MAGs in {len({r['sample'] for r in rows})} samples"
+          + (f"; {len(pending)} samples pending" if pending else ""), STAGE)
+    return rows
+
+
+# -------------------------------------------------------------------------------- search
+def _check_db(name, path):
+    for f, n in DB_SIZES.get(name, {}).items():
+        got = os.path.getsize(os.path.join(path, f)) if os.path.exists(os.path.join(path, f)) else None
+        if got != n:
+            raise RuntimeError(f"{name}: {f} is {got} bytes, expected {n} (copy incomplete?)")
+    if not os.path.exists(os.path.join(path, "sketches.db")):
+        raise RuntimeError(f"{name}: no skani database at {path}")
+
+
+def search(stage, dbs, out=OUT, threads=8):
+    """skani search of the stage's queries not yet in each database's cache (search_cache/<db>/<sha>.tsv,
+    the header plus that query's rows; header only = no hit)."""
+    qs = C.read_tsv(_p(out, stage, "queries.tsv"))
+    shas = {}
+    for r in qs:
+        shas.setdefault(r["sha256"], r["fasta"])
+    qdir = _p(out, "query_fasta")
+    os.makedirs(qdir, exist_ok=True)
+    for sha, fa in shas.items():                   # stable query names: <sha>.fa (a copy: bins change)
+        dst = os.path.join(qdir, f"{sha}.fa")
+        if not os.path.exists(dst):
+            shutil.copyfile(fa, dst + ".tmp")
+            if C.sha256_file(dst + ".tmp") != sha:
+                raise RuntimeError(f"{fa} changed while it was copied")
+            os.replace(dst + ".tmp", dst)
+    for name, path in dbs.items():
+        _check_db(name, path)
+        cache = _p(out, "search_cache", name)
+        os.makedirs(cache, exist_ok=True)
+        todo = sorted(s for s in shas if not os.path.exists(os.path.join(cache, f"{s}.tsv")))
+        C.log(f"{name}: {len(shas) - len(todo)} cached, {len(todo)} to search", STAGE)
+        if not todo:
+            continue
+        work = _p(out, "work", f"{stage}.{name}")
+        os.makedirs(work, exist_ok=True)
+        lst = os.path.join(work, "queries.txt")
+        with C.atomic_open(lst) as fh:
+            fh.write("".join(os.path.join(qdir, f"{s}.fa") + "\n" for s in todo))
+        raw = os.path.join(work, "skani.tsv")
+        C.run([C.SKANI, "search", "-d", path, "--ql", lst, "-o", raw, "-t", str(threads),
+               "-n", str(TOPK), "--min-af", "0"], log_path=os.path.join(work, "skani.log"), stage=STAGE)
+        with open(raw) as fh:
+            header = fh.readline()
+            by = collections.defaultdict(list)
+            for line in fh:
+                q = line.split("\t")[1]
+                by[os.path.basename(q)[:-3]].append(line)
+        for s in todo:
+            with C.atomic_open(os.path.join(cache, f"{s}.tsv")) as fh:
+                fh.write(header + "".join(by.get(s, [])))
+        C.write_json(os.path.join(cache, f"{stage}.search.json"),
+                     dict(db=name, path=path, n_queries=len(todo), n_with_hits=len(by), created=C.now_ct(),
+                          command=f"skani search -d {path} --ql <list> -o <tsv> -t {threads} -n {TOPK} --min-af 0",
+                          skani=C.tool_version(C.SKANI, "--version")))
+
+
+# ------------------------------------------------------------------------------ classify
+def _ref_id(ref_file):
+    base = os.path.basename(ref_file)
+    m = re.search(r"(GC[AF]_\d{9}\.\d+)", base)
+    return m.group(1) if m else re.sub(r"(_genomic)?\.(fa|fna|fasta)(\.gz)?$", "", base)
+
+
+def tier(ani):
+    for t, x in TIERS:
+        if ani >= x:
+            return t
+    return "below"
+
+
+def classify_hits(hits, amap):
+    """hits: [(db, ref_id, ani, af_query, af_ref)] -> (class, qualifying hits sorted best first,
+    BV-BRC genome id of the best resolvable qualifying hit or '')."""
+    qual = sorted((h for h in hits if h[2] >= ANI_MIN and h[3] >= AF_MIN), key=lambda h: (-h[2], -h[3]))
+    if not qual:
+        return "C", qual, ""
+    for db, ref, *_ in qual:
+        if db == "gtdb_r232":
+            gid = (amap.get(ref) or {}).get("bvbrc_genome_id") or ""
+        else:
+            gid = ref if NUMERIC_GID.match(ref) else ""
+        if gid:
+            return "A", qual, gid
+    return "B", qual, ""
+
+
+def _hits(out, sha, dbs):
+    hits = []
+    for name in dbs:
+        p = _p(out, "search_cache", name, f"{sha}.tsv")
+        if not os.path.exists(p):
+            raise RuntimeError(f"{sha}: not searched against {name}")
+        for r in C.read_tsv(p):
+            hits.append((name, _ref_id(r["Ref_file"]), float(r["ANI"]), float(r["Align_fraction_query"]),
+                         float(r["Align_fraction_ref"])))
+    return hits
+
+
+def classify(stage, out=OUT, dbs=tuple(DBS)):
+    from . import refs
+    amap = refs.acc_map()
+    rows = []
+    for r in C.read_tsv(_p(out, stage, "queries.tsv")):
+        hits = _hits(out, r["sha256"], dbs)
+        cls, qual, gid = classify_hits(hits, amap)
+        best = qual[0] if qual else None
+        anyb = max(hits, key=lambda h: (h[2], h[3])) if hits else None
+        rows.append(dict(r, **{"class": cls, "n_qualifying": len(qual),
+                               "best_db": best and best[0], "best_ref": best and best[1],
+                               "best_ani": best and best[2], "best_af_query": best and best[3],
+                               "best_af_ref": best and best[4], "best_tier": best and tier(best[2]),
+                               "bvbrc_genome_id": gid,
+                               "ch_rule_hit": any(h[2] >= CH_ANI and h[3] >= CH_AF for h in hits),
+                               "best_any_db": anyb and anyb[0], "best_any_ref": anyb and anyb[1],
+                               "best_any_ani": anyb and anyb[2], "best_any_af_query": anyb and anyb[3]}))
+    C.write_tsv(_p(out, stage, "classes.tsv"), rows, CLASS_COLS)
+    summ = summarize(rows)
+    summ.update(stage=stage, dbs=list(dbs), created=C.now_ct(),
+                rule=dict(ani_min=ANI_MIN, af_query_min=AF_MIN, tiers=dict(TIERS), ch_rule=[CH_ANI, CH_AF]))
+    C.write_json(_p(out, stage, "summary.json"), summ)
+    return summ
+
+
+def summarize(rows):
+    def cnt(sel):
+        c = collections.Counter(r["class"] for r in rows if sel(r))
+        return {k: c.get(k, 0) for k in "ABC"} | {"total": sum(c.values())}
+    flag = lambda r, k: str(r[k]) == "1"      # noqa: E731
+    out = {"all": cnt(lambda r: True), "keep": cnt(lambda r: flag(r, "keep")), "hq": cnt(lambda r: flag(r, "hq")),
+           "samples": len({r["sample"] for r in rows})}
+    per = collections.defaultdict(collections.Counter)
+    for r in rows:
+        per[r["sample"]][r["class"]] += 1
+    out["per_sample"] = {s: dict(c) for s, c in sorted(per.items())}
+    b = [r for r in rows if r["class"] == "B"]
+    out["B_by_db"] = dict(collections.Counter(r["best_db"] for r in b))
+    out["A_B_tier"] = dict(collections.Counter(f"{r['class']}:{r['best_tier']}" for r in rows if r["class"] != "C"))
+    return out
+
+
+# ------------------------------------------------------------------------------ annotate
+def _prodigal(fa, d):
+    faa, gff = os.path.join(d, "genes.faa"), os.path.join(d, "genes.gff")
+    if os.path.exists(faa) and os.path.exists(gff):
+        return
+    os.makedirs(d, exist_ok=True)
+    C.run([PRODIGAL, "-p", "meta", "-g", "11", "-q", "-i", fa, "-a", faa + ".tmp", "-f", "gff",
+           "-o", gff + ".tmp"], log_path=os.path.join(d, "prodigal.log"), stage=STAGE)
+    os.replace(gff + ".tmp", gff)
+    os.replace(faa + ".tmp", faa)
+
+
+def proteins(faa):
+    """(protein id, sequence without the stop '*') in file order."""
+    return [(n, s.rstrip("*")) for n, _, s in C.read_fasta(faa)]
+
+
+def md5(seq):
+    return hashlib.md5(seq.encode()).hexdigest()
+
+
+def read_rast_cache(path):
+    if not os.path.exists(path):
+        return {}
+    return {r["protein_md5"]: r["function"] for r in C.read_tsv(path)}
+
+
+def annotate(stage, out=OUT, threads=8, chunk=5000, client=None):
+    """Prodigal on each class-C query (annot/<sha>/), then RAST functions for every protein md5 not in
+    rast_functions.tsv (the service sees md5 ids and sequences only)."""
+    rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] == "C"]
+    shas = sorted({r["sha256"] for r in rows})
+    qdir = _p(out, "query_fasta")
+    with cf.ThreadPoolExecutor(threads) as ex:
+        list(ex.map(lambda s: _prodigal(os.path.join(qdir, f"{s}.fa"), _p(out, "annot", s)), shas))
+    cache_p = _p(out, "rast_functions.tsv")
+    cache = read_rast_cache(cache_p)
+    need = {}
+    for s in shas:
+        for _, seq in proteins(_p(out, "annot", s, "genes.faa")):
+            h = md5(seq)
+            if h not in cache:
+                need[h] = seq
+    C.log(f"{len(shas)} class-C genomes; {len(need)} protein md5s to annotate ({len(cache)} cached)", STAGE)
+    if need:
+        if client is None:
+            from modelseedpy.core.rast_client import RastClient
+            client = RastClient()
+        items = sorted(need.items())
+        for i in range(0, len(items), chunk):
+            part = dict(items[i:i + chunk])
+            for k in range(4):
+                try:
+                    res = client.annotate_protein_batch(part)
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    C.log(f"RAST chunk {i // chunk}: retry {k}: {type(exc).__name__}: {str(exc)[:160]}", STAGE)
+                    import time
+                    time.sleep(20 * (k + 1))
+            else:
+                raise RuntimeError("RAST service failed 4 times")
+            cache.update({h: res.get(h, "") for h in part})
+            C.write_tsv(cache_p, ({"protein_md5": h, "function": f} for h, f in sorted(cache.items())),
+                        ("protein_md5", "function"))
+            C.log(f"RAST: {min(i + chunk, len(items))}/{len(items)}", STAGE)
+    C.write_json(_p(out, "rast_service.json"),
+                 dict(url="https://tutorial.theseed.org/services/genome_annotation", method="GenomeAnnotation.run_pipeline",
+                      stages=getattr(client, "stages", None) if client is not None else _client_stages(),
+                      client="modelseedpy.core.rast_client.RastClient", ids="protein md5", updated=C.now_ct(),
+                      n_proteins=len(cache)))
+    return len(need)
+
+
+def _client_stages():
+    try:
+        from modelseedpy.core.rast_client import RastClient
+        return RastClient().stages
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# --------------------------------------------------------------------------------- build
+def _gff_genes(gff):
+    """prodigal GFF -> {protein id: (contig, start, end, strand)}; prodigal's protein ids are
+    <contig>_<n> with n the gene's ordinal on that contig."""
+    genes, n = {}, collections.Counter()
+    for line in open(gff):
+        if line.startswith("#"):
+            continue
+        f = line.rstrip("\n").split("\t")
+        if len(f) < 9 or f[2] != "CDS":
+            continue
+        n[f[0]] += 1
+        genes[f"{f[0]}_{n[f[0]]}"] = (f[0], int(f[3]), int(f[4]), f[6])
+    return genes
+
+
+def _gtdbtk_taxonomy():
+    tax = {}
+    for p in GTDBTK:
+        if not os.path.exists(p):
+            continue
+        for r in C.read_tsv(p):
+            g = r["user_genome"]
+            if ".fasta__" in g:
+                b, s = g.split(".fasta__", 1)
+                tax[C.mag_id(s, b)] = r["classification"]
+    return tax
+
+
+def genome_id(sha):
+    return f"nmag_{sha[:16]}"
+
+
+def build_genome(row, out, rast, taxonomy=""):
+    """One class-C MAG -> its genome in the step-1 genome schema (one feature per called gene)."""
+    sha, gid = row["sha256"], genome_id(row["sha256"])
+    contigs = {n: s for n, _, s in C.read_fasta(_p(out, "query_fasta", f"{sha}.fa"))}
+    genes = _gff_genes(_p(out, "annot", sha, "genes.gff"))
+    feats, cdss, n_fun = [], [], 0
+    for i, (pid, seq) in enumerate(proteins(_p(out, "annot", sha, "genes.faa")), 1):
+        ctg, a, b, strand = genes[pid]
+        fn = rast.get(md5(seq), "")
+        n_fun += bool(fn)
+        fid = f"{gid}_{i}"
+        loc = [[ctg, a if strand == "+" else b, strand, b - a + 1]]
+        common = dict(type="CDS", aliases=[["prodigal_id", pid]], functions=[fn] if fn else [],
+                      dna_sequence="", dna_sequence_length=b - a + 1, location=loc, md5="",
+                      ontology_terms={"RAST": [fn]} if fn else {}, protein_md5=md5(seq),
+                      protein_translation=seq, protein_translation_length=len(seq), warnings=[],
+                      probability=1.0)
+        feats.append(dict(id=fid, cdss=[f"{fid}.CDS"], **common, selection_provenance="self_annotation",
+                          source_genome_count=0))
+        cdss.append(dict(id=f"{fid}.CDS", parent_gene=fid, **common))
+    gc = sum(s.count("G") + s.count("C") for s in contigs.values())
+    bp = sum(len(s) for s in contigs.values())
+    lin = [t.split("__", 1)[-1] for t in taxonomy.split(";") if t.split("__", 1)[-1]]
+    domain = lin[0] if lin else "Unknown"
+    g = dict(id=gid, scientific_name=lin[-1] if lin else "unclassified MAG", taxonomy="; ".join(lin),
+             domain=domain, genetic_code=11, dna_size=bp, num_contigs=len(contigs),
+             contig_ids=list(contigs), contig_lengths=[len(s) for s in contigs.values()],
+             gc_content=round(100.0 * gc / bp, 5) if bp else 0.0, md5="", molecule_type="DNA",
+             source=SOURCE, source_id=row["mag"], assembly_ref="", features=feats, non_coding_features=[],
+             cdss=cdss, mrnas=[], feature_counts={"CDS": len(feats), "gene": len(feats),
+                                                  "protein_encoding_gene": len(feats), "non_coding_features": 0},
+             publications=[], genome_tiers=["User"], taxon_ref="",
+             warnings=["MAG self-annotation: the bins' observed gene content (Prodigal 2.6.3 -p meta -g 11, "
+                       "RAST service functions), not a completed genome; every feature has probability 1.0 "
+                       "and no reference genome stands behind it (n_references 0)"])
+    return g, dict(genome_id=gid, n_features=len(feats), n_with_function=n_fun)
+
+
+def _species_clusters(members, out, threads):
+    """Greedy species clusters of the class-C genomes: by CheckM2 completeness - 5 x contamination,
+    a genome joins the first representative with ANI >= 95 and AF >= 50 both ways."""
+    lst = _p(out, "db", "fna.txt")
+    with C.atomic_open(lst) as fh:
+        fh.write("".join(_p(out, "db", "fna", f"{m['genome_id']}.fna") + "\n" for m in members))
+    edges_p = _p(out, "db", "triangle.tsv")
+    C.run([C.SKANI, "triangle", "-l", lst, "-E", "-o", edges_p, "-t", str(threads)],
+          log_path=_p(out, "db", "skani.log"), stage=STAGE)
+    close = collections.defaultdict(set)
+    for r in C.read_tsv(edges_p):
+        a, b = (os.path.basename(r[k])[:-4] for k in ("Ref_file", "Query_file"))
+        if float(r["ANI"]) >= 95.0 and min(float(r["Align_fraction_ref"]), float(r["Align_fraction_query"])) >= 50.0:
+            close[a].add(b)
+            close[b].add(a)
+    score = lambda m: float(m["checkm2_completeness"] or 0) - 5 * float(m["checkm2_contamination"] or 0)  # noqa: E731
+    reps, of = [], {}
+    for m in sorted(members, key=lambda m: (-score(m), m["genome_id"])):
+        g = m["genome_id"]
+        rep = next((r for r in reps if r in close[g]), None)
+        if rep is None:
+            reps.append(g)
+            rep = g
+        of[g] = rep
+    return of
+
+
+def build(stage, out=OUT, threads=8):
+    rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] == "C"]
+    rast = read_rast_cache(_p(out, "rast_functions.tsv"))
+    tax = _gtdbtk_taxonomy()
+    by_sha = {}
+    for r in rows:
+        by_sha.setdefault(r["sha256"], r)
+    members = []
+    for sha, r in sorted(by_sha.items()):
+        gid = genome_id(sha)
+        gp = _p(out, "db", "genomes", f"{gid}.json")
+        fna = _p(out, "db", "fna", f"{gid}.fna")
+        g, info = build_genome(r, out, rast, tax.get(r["mag"], ""))
+        if info["n_features"] and not os.path.exists(gp):
+            C.write_json(gp, g, indent=None)
+        if not os.path.exists(fna):
+            os.makedirs(os.path.dirname(fna), exist_ok=True)
+            shutil.copyfile(_p(out, "query_fasta", f"{sha}.fa"), fna)
+        members.append(dict(info, sha256=sha, mag=r["mag"], sample=r["sample"], keep=r["keep"], hq=r["hq"],
+                            checkm2_completeness=r["checkm2_completeness"],
+                            checkm2_contamination=r["checkm2_contamination"], bp=r["bp"],
+                            gtdbtk_r232=tax.get(r["mag"], ""), genome_path=gp, fna=fna))
+    of = _species_clusters(members, out, threads) if len(members) > 1 else {m["genome_id"]: m["genome_id"] for m in members}
+    for m in members:
+        m["species_cluster"] = of[m["genome_id"]]
+        m["is_representative"] = of[m["genome_id"]] == m["genome_id"]
+    cols = ("genome_id", "mag", "sample", "sha256", "keep", "hq", "checkm2_completeness", "checkm2_contamination",
+            "bp", "n_features", "n_with_function", "gtdbtk_r232", "species_cluster", "is_representative",
+            "genome_path", "fna")
+    C.write_tsv(_p(out, "db", "manifest.tsv"), members, cols)
+    sk = _p(out, "db", "skani")
+    if os.path.exists(sk):
+        shutil.rmtree(sk)
+    C.run([C.SKANI, "sketch", "-l", _p(out, "db", "fna.txt"), "-o", sk, "-t", str(threads)],
+          log_path=_p(out, "db", "skani.log"), stage=STAGE)
+    keep_cl = {m["species_cluster"] for m in members if str(m["keep"]) == "1"}
+    s = dict(stage=stage, created=C.now_ct(), genomes=len(members), species_clusters=len(set(of.values())),
+             species_clusters_with_keep=len(keep_cl), keep=sum(str(m["keep"]) == "1" for m in members),
+             hq=sum(str(m["hq"]) == "1" for m in members),
+             features_median=sorted(m["n_features"] for m in members)[len(members) // 2] if members else 0,
+             with_function_frac_median=sorted(m["n_with_function"] / max(1, m["n_features"]) for m in members)[len(members) // 2] if members else 0,
+             gtdbtk_matched=sum(bool(m["gtdbtk_r232"]) for m in members))
+    C.write_json(_p(out, "db", f"build.{stage}.json"), s)
+    C.log(f"database: {s}", STAGE)
+    return s
+
+
+# ----------------------------------------------------------------------------------- CLI
+def _dbs(items):
+    out = {}
+    for x in items or list(DBS):
+        name, _, path = x.partition("=")
+        out[name] = path or DBS[name]
+    return out
+
+
+def add_cli(sub):
+    p = sub.add_parser(STAGE, help="abstained MAGs vs the clearinghouse; self-annotated database of the rest")
+    sp = p.add_subparsers(dest="action", required=True)
+
+    def common(q):
+        q.add_argument("--stage", required=True, choices=("iter0", "final"))
+        q.add_argument("--out", default=OUT)
+        return q
+    c = common(sp.add_parser("collect"))
+    c.add_argument("--root", default=ROOT)
+    c.add_argument("--tag", default=TAG)
+    c.set_defaults(fn=lambda a: collect(a.stage, a.root, a.out, a.tag))
+    s = common(sp.add_parser("search"))
+    s.add_argument("--db", action="append", help="name[=path] (default: both)")
+    s.add_argument("--threads", type=int, default=8)
+    s.set_defaults(fn=lambda a: search(a.stage, _dbs(a.db), a.out, a.threads))
+    k = common(sp.add_parser("classify"))
+    k.add_argument("--db", action="append")
+    k.set_defaults(fn=lambda a: print(json.dumps(classify(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))
+    n = common(sp.add_parser("annotate"))
+    n.add_argument("--threads", type=int, default=8)
+    n.set_defaults(fn=lambda a: annotate(a.stage, a.out, a.threads))
+    b = common(sp.add_parser("build"))
+    b.add_argument("--threads", type=int, default=8)
+    b.set_defaults(fn=lambda a: build(a.stage, a.out, a.threads))
+
+
+if __name__ == "__main__":
+    sys.exit("run as: python -m mag_pipeline novel-db ...")

@@ -893,3 +893,18 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - Andrew asked the salterns session about CheckM2/refine on TF; I listed what ties a run to FM (home-dir paths in run.json
   and stamps, absolute snapshot symlinks, the shared genome cache, mtime/hard-link stamps, the minimap2 path in recruit's
   DB key, tool/DB versions) and asked for an identity rerun of R1_A_D1.combined_031 on TF before any production there.
+- 11:14 AM CST: R1_A_D1.combined_031 FAILED at checkm1-fixed (0 s): its baseline CheckM1 (rollout_poplar/qc/new/R1_A_D1,
+  imported from binning_test) had qa.tsv but no out/lineage.ms; SF2_C_D1 the same (the other 37 have it). refine
+  (4,894 s, 11.24 GB) and checkm1-final (1,441 s, 13.92 GB) are done. The salterns session (staging owner) copied the two
+  lineage.ms from poplar binning_test/qc/new/<S>/checkm1/out/ (qa.tsv md5s equal the staged ones), fixed stage_poplar.sh,
+  and requeued R1_A_D1 at the head of queue.refine.combined_031.txt (11:24 AM CST). checkm1-fixed needs only lineage.ms.
+- 11:21 AM CST: Andrew (this session): "yes, if constructed MAGs have no reference genomes in even the expansive
+  clearinghouse database, use their own annotations to create a new database and then report how many of these such MAGs
+  exist". Rule declared before any hit: analysis/novel_mags/RULE.md (classes A: a qualifying clearinghouse hit with a
+  BV-BRC PATRIC genome; B: qualifying hits, none with one; C: none at ANI >= 83 with AF_query >= 15). Code novel_db.py
+  (`python -m mag_pipeline novel-db collect|search|classify|annotate|build`), tests/test_novel_db.py; output only under
+  runs/novel_mag_db/. Iteration 0, provisional: 491 of 1,394 MAGs abstained in 39 samples (347 KEEP, 179 HQ); final
+  counts come from each <S>.combined_031 run after its lane reads DONE (abstention changes in refine: R1_A_D1 22 -> 20).
+  gtdb_r232 = GTDB-Tk r232's skani database on FM (index.db and metadata.tsv md5 equal poplar's); novel_reps copied from
+  poplar to /mnt/warm/clearinghouse_db/novel_reps_skani (unit ch-novelreps-copy, ~4 MB/s, ETA ~1:10 PM CST). Search unit
+  novel-db-search-gtdb (8 threads, nice 10, MemoryMax 48G) started 11:23 AM CST.

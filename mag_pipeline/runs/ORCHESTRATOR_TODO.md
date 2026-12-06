@@ -791,4 +791,16 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   /mnt/warm/magp_gpu_gate (19,253,881 pairs); CPU self-check of compare_gpu_cpu.py reproduces summary.json
   (agreement 1.0000). The GPU classify runs on poplar from run_gpu.sh in /scratch1/afreiburger/magp_gpu_gate.
   The route for the 18 R1/SF2 samples is designed after it passes.
+- 8:06 PM CST: decision-2 gate criterion declared (analysis/decision2/criterion.json) before any GPU output;
+  smoke test (200k pairs, GPU 0) 8:06:13-8:06:44 PM: plumbing OK (ids, knobs echoed), not gated.
+- 8:07 PM CST: salterns session asked about cluster.0027 vs Bin.015 (shared NCBI taxid 1899355): skani finds no ANI
+  (< ~80%) between cluster.0027's contigs and Bin.015 or 1899355.40; 1899355.102 is a step-6 decoy for Bin.015.
+- 8:10 PM CST: cluster-pool and clearinghouse added to pipeline.STAGES after cluster (clearinghouse local = export +
+  reads + summarize; runs.LATER_STAGE_DIRS += pool, clearinghouse); tests updated; all pass.
+- 8:15:36-8:18:54 PM CST: full GPU gate run on poplar GPU 1 (GPU 0 busy with a GROW campaign job). Gate PASSED:
+  G1 19,253,881 common; G2 0 wrong MAG; G3 credited Jaccard 0.940; G4 total +3.6%, 9 MAGs +1.1..+4.8%.
+- 8:17-8:32 PM CST: route regression on FM (recruit-reads-job -> tools/reads_job_remote.py --backend cpu ->
+  recruit-import-reads into a scratch copy): parquet equal row for row. tests/test_reads_job.py 12 pass.
+- Open: step 8 for R1/SF2 (copy 105 GB of raw reads to FM, or --no-reads) is Andrew's; clearinghouse contigs still
+  wait behind poplar's Bakta run (tmux ch_step8_skani).
 

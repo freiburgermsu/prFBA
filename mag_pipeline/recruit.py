@@ -1644,6 +1644,172 @@ def recruit_reads(run_dir, *, bins_dir=None, out_dir=None, threads=4, params=Non
     return summ[sec]
 
 
+# ============================================================ reads classified on another host
+#: Files of a read job (decision 2, 2026-12-05): step 6's read sub-step for samples whose raw reads
+#: live on another host (the 18 salterns R1/SF2 samples, reads on poplar). FM writes the job
+#: (export_reads_job: the pool mask and what the classify must match); the reads host extracts the
+#: pairs and classifies them (tools/reads_job_remote.py, GPU or CPU backend) and writes a manifest;
+#: FM imports the calls (import_reads) after checking them against the job, and writes the same
+#: parquet, summary section and done file as recruit_reads.
+READS_JOB_DIR = os.path.join("reads", "job")
+READS_JOB = "job.json"
+READS_JOB_MASK = "unbinned.mask.npy"
+IMPORT_BACKENDS = ("gpu", "cpu")
+
+
+def _read_job_context(run_dir, bins_dir, out_dir, threads, params):
+    F = load_final(run_dir)
+    bins_dir = os.path.abspath(bins_dir or F["bins"])
+    out_dir = os.path.abspath(out_dir or os.path.join(F["run_dir"], "recruit"))
+    check_out_dir(out_dir, F["run_dir"], bins_dir)
+    sp = os.path.join(out_dir, "summary.json")
+    if not os.path.exists(sp) or not C.read_json(sp).get("db_key"):
+        raise RuntimeError(f"{out_dir}: no contig stage (summary.json db_key): run recruit first")
+    old = C.read_json(sp)
+    ctx = _prepare(F, bins_dir=bins_dir, out_dir=out_dir, threads=threads, params=params,
+                   expect_db_key=old["db_key"])
+    final_orig = {C.split_contig_name(n)[1]
+                  for recs in mag_contigs(F["bins"]).values() for n, _ in recs}
+    mask, mstats = unbinned_pair_mask(F["run"]["inputs"]["campaign_dir"], F["sample"], final_orig)
+    packed = np.packbits(mask)
+    return dict(F=F, bins_dir=bins_dir, out_dir=out_dir, sp=sp, ctx=ctx, final_orig=final_orig,
+                mask=mask, mstats=mstats, packed=packed,
+                mask_sha=hashlib.sha256(packed.tobytes()).hexdigest())
+
+
+def export_reads_job(run_dir, *, bins_dir=None, out_dir=None, threads=4, params=None,
+                     reads1=None, reads2=None):
+    """Write <out>/reads/job/{job.json, unbinned.mask.npy}: what a reads host needs to classify
+    this run's unbinned pairs as recruit_reads would (the packed pool mask, its sha256 and
+    popcount, the DB key, preset, knobs and mag_read_lca's sha256). reads1/reads2: the raw read
+    paths on the reads host (default run.json's inputs). The DB itself (out/db, without *.mmi)
+    is copied to the host separately; the job names its key."""
+    J = _read_job_context(run_dir, bins_dir, out_dir, threads, params)
+    p, inp = J["ctx"]["params"], J["F"]["run"]["inputs"]
+    jd = os.path.join(J["out_dir"], READS_JOB_DIR)
+    os.makedirs(jd, exist_ok=True)
+    tmp = os.path.join(jd, READS_JOB_MASK + ".tmp.npy")
+    np.save(tmp, J["packed"])
+    os.replace(tmp, os.path.join(jd, READS_JOB_MASK))
+    job = {"stage": "recruit reads job (classified on the reads host)", "created": C.now_ct(),
+           "sample": J["F"]["sample"], "pairs": int(J["mask"].size),
+           "unbinned_pairs": int(J["mask"].sum()), "mask_sha256": J["mask_sha"],
+           "mask_file": READS_JOB_MASK, "pool": J["mstats"],
+           "db_key": _db_key(J["ctx"]["db"]), "preset": p["read_preset"],
+           "knobs": p["read_knobs"], "mm_args": p["mm_args"],
+           "mag_read_lca_sha256": C.sha256_file(LCA_SCRIPT),
+           "reads1": reads1 or inp["reads1"], "reads2": reads2 or inp["reads2"],
+           "out_prefix": "reads_all",
+           # recruit's own classify command (classify_cmd) with placeholders; the host swaps in
+           # its paths and the backend (tools/reads_job_remote.py)
+           "classify_args": classify_cmd("{DB}", "{R1}", "{OUT}", preset=p["read_preset"],
+                                         threads="{THREADS}", knobs=p["read_knobs"], reads2="{R2}",
+                                         mm_args=p["mm_args"])[4:]}
+    C.write_json(os.path.join(jd, READS_JOB), job)
+    C.log(f"{job['sample']}: read job -> {jd} ({job['unbinned_pairs']:,} of {job['pairs']:,} "
+          f"pairs; DB {str(job['db_key'])[:12]})", "recruit")
+    return job
+
+
+def import_problems(job, manifest, cls_summary, want):
+    """Why a reads host's result cannot be imported (empty list: it can). job: the job.json the
+    host ran; manifest: what the host wrote (reads_job_remote.py); cls_summary: mag_read_lca's
+    <prefix>.summary.json; want: what FM computes now (db_key, mask_sha256, unbinned_pairs,
+    preset, knobs, mag_read_lca_sha256)."""
+    out = []
+    for k in ("db_key", "mask_sha256", "unbinned_pairs", "preset", "mag_read_lca_sha256"):
+        if job.get(k) != want[k]:
+            out.append(f"job.json {k} {job.get(k)!r} != the run's now {want[k]!r}")
+        if manifest.get(k) != want[k]:
+            out.append(f"manifest {k} {manifest.get(k)!r} != the run's now {want[k]!r}")
+    if manifest.get("pairs_written") != want["unbinned_pairs"]:
+        out.append(f"the host extracted {manifest.get('pairs_written')} pairs, the pool has "
+                   f"{want['unbinned_pairs']}")
+    if cls_summary.get("reads") != want["unbinned_pairs"]:
+        out.append(f"classify saw {cls_summary.get('reads')} pairs, the pool has "
+                   f"{want['unbinned_pairs']}")
+    kn = cls_summary.get("knobs") or {}
+    for k, v in (want["knobs"] or {}).items():
+        if kn.get(k) != v:
+            out.append(f"classify knob {k} = {kn.get(k)!r}, step 6 uses {v!r}")
+    if cls_summary.get("backend") not in IMPORT_BACKENDS or \
+            manifest.get("backend") != cls_summary.get("backend"):
+        out.append(f"backend {cls_summary.get('backend')!r} (manifest {manifest.get('backend')!r}); "
+                   f"importable: {IMPORT_BACKENDS}")
+    return out
+
+
+def import_reads(run_dir, calls_prefix, *, bins_dir=None, out_dir=None, threads=4, params=None):
+    """Import a reads host's classification of this run's unbinned pairs (calls_prefix:
+    <prefix>.reads.tsv.gz, <prefix>.summary.json and <prefix>.manifest.json, as
+    tools/reads_job_remote.py writes them) after checking it against the run as it is now
+    (import_problems: DB key, pool mask sha256 and popcount, preset, knobs, mag_read_lca sha256;
+    RuntimeError naming every mismatch, before anything is written). Writes what recruit_reads
+    writes for the whole pool: read_assignments.parquet, summary.json 'reads' (with the backend and
+    the import record) and the done file (key.db = the DB key, so a contig rerun keeps the table
+    only while the DB is unchanged)."""
+    t0 = time.time()
+    J = _read_job_context(run_dir, bins_dir, out_dir, threads, params)
+    ctx, p, S = J["ctx"], J["ctx"]["params"], J["F"]["sample"]
+    jd = os.path.join(J["out_dir"], READS_JOB_DIR)
+    job = C.read_json(os.path.join(jd, READS_JOB))
+    manifest = C.read_json(calls_prefix + ".manifest.json")
+    cls = C.read_json(calls_prefix + ".summary.json")
+    reads_tsv = calls_prefix + ".reads.tsv.gz"
+    db_key = _db_key(ctx["db"])
+    want = {"db_key": db_key, "mask_sha256": J["mask_sha"], "unbinned_pairs": int(J["mask"].sum()),
+            "preset": p["read_preset"], "knobs": p["read_knobs"],
+            "mag_read_lca_sha256": C.sha256_file(LCA_SCRIPT)}
+    probs = import_problems(job, manifest, cls, want)
+    if probs:
+        raise RuntimeError(f"{S}: refusing to import {calls_prefix}: " + "; ".join(probs))
+    out_pq, sec, done = reads_paths(J["out_dir"], None)
+    C.check_writable(out_pq)
+    meta = {"subsample_pairs": None, "pairs_written": manifest["pairs_written"],
+            "unbinned_pairs": J["mstats"]["unbinned_pairs"], "pool_mask_sha256": J["mask_sha"],
+            "db_key": db_key, "sample": S, "backend": cls["backend"], "imported": True}
+    by_status, by_mag = write_read_assignments(reads_tsv, out_pq, ctx["genome_leaf"], ctx["leaves"],
+                                               metadata=meta)
+    n = int(sum(by_status.values()))
+    if n != want["unbinned_pairs"]:
+        os.remove(out_pq)
+        raise RuntimeError(f"{S}: {reads_tsv} holds {n} calls, the pool has {want['unbinned_pairs']}")
+    cd, inp = J["F"]["run"]["inputs"]["campaign_dir"], J["F"]["run"]["inputs"]
+    rkey = {"db": db_key, "reads1": manifest.get("reads1_stamp"), "reads2": manifest.get("reads2_stamp"),
+            "campaign": {f: _stamp_fast(os.path.join(cd, f"{S}.{x}")) for f, x in (
+                ("unassembled_json", "unassembled.json"), ("mask", "unassembled.mask.npy"),
+                ("mappings", "assembly.mappings.parquet"),
+                ("meta", "assembly.mappings.meta.json"))},
+            "binned": _key_hash(sorted(J["final_orig"])), "preset": p["read_preset"],
+            "knobs": p["read_knobs"], "mm_args": p["mm_args"], "max_pairs": None,
+            "imported_backend": cls["backend"]}
+    summ = C.read_json(J["sp"])
+    summ[sec] = {
+        "created": C.now_ct(), "subsample": None, "parquet": os.path.basename(out_pq),
+        "bins_dir": J["bins_dir"], "pool": J["mstats"], "pool_mask_sha256": J["mask_sha"],
+        "classified_pairs": n, "pairs_written": manifest["pairs_written"], "fastq_reused": False,
+        "by_status": dict(by_status), "recruited_by_mag": dict(by_mag.most_common()),
+        "knobs": p["read_knobs"], "preset": p["read_preset"],
+        "classify": {**{k: cls.get(k) for k in ("reads", "classified", "by_reason", "by_tier",
+                                                 "leaf_reads", "wall_seconds")},
+                     "backend": cls["backend"]},
+        "imported": {"from": os.path.abspath(calls_prefix), "host": manifest.get("host"),
+                     "reads1": inp.get("reads1"), "reads_on_host": [job["reads1"], job["reads2"]],
+                     "manifest": manifest, "files": {x: C.file_stamp(calls_prefix + x) for x in (
+                         ".reads.tsv.gz", ".summary.json", ".manifest.json")},
+                     "import_seconds": round(time.time() - t0, 1)},
+        "note": "read pairs are a membership table (abundance credit); they never change a FASTA. "
+                "Classified on the reads host and imported (recruit import-reads)",
+        "db_key": db_key, "code": C.code_provenance(),
+    }
+    C.write_json(J["sp"], summ)
+    C.write_json(done, {"hash": _key_hash(rkey), "key": rkey, "parquet": _stamp_fast(out_pq),
+                        "reads": summ[sec], "created": C.now_ct()})
+    C.log(f"{S}: reads imported ({cls['backend']} backend on {manifest.get('host')}) "
+          f"{dict(by_status)}", "recruit")
+    return summ[sec]
+
+
 # ============================================================================ gate
 #: recruit-qc's outputs that describe one gate decision over one contig table (paths relative to
 #: out_dir), in the order clear_gate_state deletes them: gate.json first, so a deletion cut short
@@ -2178,6 +2344,28 @@ def add_cli(sub):
                         "to read_assignments.head<N>.parquet, never the canonical parquet)")
     p.add_argument("--keep-fastq", action="store_true")
     p.set_defaults(fn=_cli_recruit)
+    j = sub.add_parser("recruit-reads-job", help="write the read job for a reads host (decision 2)")
+    j.add_argument("--run-dir", required=True)
+    j.add_argument("--out-dir")
+    j.add_argument("--bins-dir")
+    j.add_argument("--threads", type=int, default=4)
+    j.add_argument("--param", action="append", metavar="KEY=VALUE")
+    j.add_argument("--reads1", help="raw reads 1 on the reads host (default run.json's)")
+    j.add_argument("--reads2")
+    j.set_defaults(fn=lambda a: export_reads_job(
+        a.run_dir, bins_dir=a.bins_dir, out_dir=a.out_dir, threads=a.threads,
+        params=_params_from(argparse_ns(a)), reads1=a.reads1, reads2=a.reads2))
+    m = sub.add_parser("recruit-import-reads", help="import a reads host's classification (decision 2)")
+    m.add_argument("--run-dir", required=True)
+    m.add_argument("--calls", required=True, help="prefix of <prefix>.{reads.tsv.gz,summary.json,"
+                                                  "manifest.json}")
+    m.add_argument("--out-dir")
+    m.add_argument("--bins-dir")
+    m.add_argument("--threads", type=int, default=4)
+    m.add_argument("--param", action="append", metavar="KEY=VALUE")
+    m.set_defaults(fn=lambda a: import_reads(
+        a.run_dir, a.calls, bins_dir=a.bins_dir, out_dir=a.out_dir, threads=a.threads,
+        params=_params_from(argparse_ns(a))))
     q = sub.add_parser("recruit-qc", help="CheckM2 + GUNC of the MAGs that gained contigs")
     q.add_argument("--run-dir", required=True)
     q.add_argument("--out-dir")
@@ -2187,6 +2375,14 @@ def add_cli(sub):
                    help="override a qc.GATE entry (repeatable; unknown keys refused; recorded in "
                         "qc/gate.json)")
     q.set_defaults(fn=_cli_qc)
+
+
+def argparse_ns(a):
+    """The job/import subcommands take --param only; _params_from reads the other options too."""
+    for k in ("no_comp_cov", "exclusive_rule"):
+        if not hasattr(a, k):
+            setattr(a, k, None)
+    return a
 
 
 def _cli_out_dir(a, bins_dir=None):

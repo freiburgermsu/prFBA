@@ -1,0 +1,16 @@
+{
+ "declared": "2026-12-05 8:06 PM CST, before any GPU classify output existed (smoke test started 8:06:13 PM CST; full run not started)",
+ "question": "Can step 6's read sub-step for the 18 salterns R1/SF2 samples run on mag_read_lca's GPU backend (gpusw.seedmap, poplar H100) instead of the CPU backend (minimap2) every other sample used?",
+ "data": "the pilot R2A_B_H2O.v2's 19,253,881 step-6 unbinned pairs, same DB, preset sr, knobs cov_min 0.8, min_block 50, t_species 0.995; statuses from recruit.read_status with the run's own leaves",
+ "gates": {
+  "G1_same_pairs": "pairs_common == 19,253,881 and only_cpu == only_gpu == 0 (hard)",
+  "G2_wrong_mag": "of pairs RECRUITED under both backends, those credited to a different MAG <= 0.5%",
+  "G3_credited_set": "Jaccard of the credited sets (RECRUITED or CLUSTER_CREDIT: what step 8 removes from its pool) >= 0.90",
+  "G4_per_mag": "total RECRUITED within +-5% of CPU; and for every MAG with >= 1,000 CPU-RECRUITED pairs, its GPU count within +-10% of its CPU count"
+ },
+  "limits": {"G2_max_wrong_mag_frac": 0.005, "G3_min_credited_jaccard": 0.90, "G4_total_rel": 0.05, "G4_per_mag_rel": 0.10, "G4_min_cpu_pairs": 1000},
+ "why": "The read sub-step gives abundance credit only (reads never join a FASTA) and decides which pairs step 8 may pool. G2 guards the credit going to the wrong MAG, G4 the size of each MAG's credit, G3 the step-8 pool. Exact status identity is not required: the two backends align differently (minimap2 chaining vs seed-and-extend; coverage measured as query span vs alignment columns).",
+ "reported_not_gated": "the full status confusion matrix (DECOY, LOW_IDENTITY, AMBIGUOUS, UNCLASSIFIED shifts) and the runtime",
+ "on_pass": "the GPU route is used for the 18 R1/SF2 samples; every R1/SF2 read section records backend gpu. Caveat carried to the user: those 18 would be the only samples on this backend, so a residual backend effect is confounded with the sample group.",
+ "on_fail": "report to Andrew; the alternatives are the CPU backend on poplar (after the wetland Bakta run frees CPU) or copying the reads to FM"
+}

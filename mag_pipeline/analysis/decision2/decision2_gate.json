@@ -1,0 +1,381 @@
+{
+ "pairs_cpu": 19253881,
+ "pairs_gpu": 19253881,
+ "pairs_common": 19253881,
+ "only_cpu": 0,
+ "only_gpu": 0,
+ "status_agreement": 0.9772578837482168,
+ "by_status_cpu": {
+  "LOW_IDENTITY": 1438571,
+  "UNCLASSIFIED": 17456756,
+  "DECOY": 159086,
+  "RECRUITED": 191793,
+  "AMBIGUOUS": 7675
+ },
+ "by_status_gpu": {
+  "LOW_IDENTITY": 1839485,
+  "UNCLASSIFIED": 17043697,
+  "DECOY": 164079,
+  "RECRUITED": 198670,
+  "AMBIGUOUS": 7950
+ },
+ "confusion": {
+  "UNCLASSIFIED -> UNCLASSIFIED": 17042168,
+  "LOW_IDENTITY -> LOW_IDENTITY": 1420144,
+  "UNCLASSIFIED -> LOW_IDENTITY": 414588,
+  "RECRUITED -> RECRUITED": 189158,
+  "DECOY -> DECOY": 156944,
+  "LOW_IDENTITY -> RECRUITED": 9512,
+  "AMBIGUOUS -> AMBIGUOUS": 7593,
+  "LOW_IDENTITY -> DECOY": 7135,
+  "RECRUITED -> LOW_IDENTITY": 2577,
+  "DECOY -> LOW_IDENTITY": 2094,
+  "LOW_IDENTITY -> UNCLASSIFIED": 1516,
+  "LOW_IDENTITY -> AMBIGUOUS": 264,
+  "AMBIGUOUS -> LOW_IDENTITY": 82,
+  "RECRUITED -> AMBIGUOUS": 47,
+  "DECOY -> AMBIGUOUS": 46,
+  "RECRUITED -> UNCLASSIFIED": 11,
+  "DECOY -> UNCLASSIFIED": 2
+ },
+ "recruited": {
+  "cpu": 191793,
+  "gpu": 198670,
+  "both": 189158,
+  "both_same_mag": 189158,
+  "only_cpu": 2635,
+  "only_gpu": 9512,
+  "jaccard": 0.9396587268075806
+ },
+ "credited": {
+  "cpu": 191793,
+  "gpu": 198670,
+  "both": 189158,
+  "jaccard": 0.9396587268075806
+ },
+ "recruited_by_mag": {
+  "R2A_B_H2O__maxbin2.Bin.015": {
+   "cpu": 111542,
+   "gpu": 115751
+  },
+  "R2A_B_H2O__maxbin2.Bin.025": {
+   "cpu": 29497,
+   "gpu": 30902
+  },
+  "R2A_B_H2O__maxbin2.Bin.049": {
+   "cpu": 16587,
+   "gpu": 17170
+  },
+  "R2A_B_H2O__maxbin2.Bin.055": {
+   "cpu": 12284,
+   "gpu": 12522
+  },
+  "R2A_B_H2O__metabat2.bin.043": {
+   "cpu": 5261,
+   "gpu": 5319
+  },
+  "R2A_B_H2O__maxbin2.Bin.060": {
+   "cpu": 5226,
+   "gpu": 5355
+  },
+  "R2A_B_H2O__maxbin2.Bin.028": {
+   "cpu": 4197,
+   "gpu": 4300
+  },
+  "R2A_B_H2O__metabat2.bin.017": {
+   "cpu": 1556,
+   "gpu": 1609
+  },
+  "R2A_B_H2O__maxbin2.Bin.066_sub": {
+   "cpu": 1467,
+   "gpu": 1484
+  },
+  "R2A_B_H2O__metabat2.bin.028": {
+   "cpu": 821,
+   "gpu": 838
+  },
+  "R2A_B_H2O__maxbin2.Bin.027": {
+   "cpu": 784,
+   "gpu": 797
+  },
+  "R2A_B_H2O__maxbin2.Bin.054_sub": {
+   "cpu": 517,
+   "gpu": 534
+  },
+  "R2A_B_H2O__metabat2.bin.004": {
+   "cpu": 447,
+   "gpu": 459
+  },
+  "R2A_B_H2O__maxbin2.Bin.017": {
+   "cpu": 439,
+   "gpu": 448
+  },
+  "R2A_B_H2O__maxbin2.Bin.072_sub": {
+   "cpu": 276,
+   "gpu": 286
+  },
+  "R2A_B_H2O__maxbin2.Bin.020": {
+   "cpu": 249,
+   "gpu": 255
+  },
+  "R2A_B_H2O__metabat2.bin.016": {
+   "cpu": 240,
+   "gpu": 246
+  },
+  "R2A_B_H2O__concoct.bin.090": {
+   "cpu": 82,
+   "gpu": 84
+  },
+  "R2A_B_H2O__maxbin2.Bin.019": {
+   "cpu": 74,
+   "gpu": 74
+  },
+  "R2A_B_H2O__maxbin2.Bin.036": {
+   "cpu": 49,
+   "gpu": 44
+  },
+  "R2A_B_H2O__maxbin2.Bin.030": {
+   "cpu": 39,
+   "gpu": 34
+  },
+  "R2A_B_H2O__maxbin2.Bin.033": {
+   "cpu": 39,
+   "gpu": 37
+  },
+  "R2A_B_H2O__metabat2.bin.045": {
+   "cpu": 36,
+   "gpu": 36
+  },
+  "R2A_B_H2O__metabat2.bin.023_sub": {
+   "cpu": 27,
+   "gpu": 29
+  },
+  "R2A_B_H2O__maxbin2.Bin.058": {
+   "cpu": 25,
+   "gpu": 26
+  },
+  "R2A_B_H2O__metabat2.bin.050": {
+   "cpu": 23,
+   "gpu": 22
+  },
+  "R2A_B_H2O__maxbin2.Bin.005": {
+   "cpu": 9,
+   "gpu": 9
+  }
+ },
+ "criterion": {
+  "declared": "2026-12-05 8:06 PM CST, before any GPU classify output existed (smoke test started 8:06:13 PM CST; full run not started)",
+  "question": "Can step 6's read sub-step for the 18 salterns R1/SF2 samples run on mag_read_lca's GPU backend (gpusw.seedmap, poplar H100) instead of the CPU backend (minimap2) every other sample used?",
+  "data": "the pilot R2A_B_H2O.v2's 19,253,881 step-6 unbinned pairs, same DB, preset sr, knobs cov_min 0.8, min_block 50, t_species 0.995; statuses from recruit.read_status with the run's own leaves",
+  "gates": {
+   "G1_same_pairs": "pairs_common == 19,253,881 and only_cpu == only_gpu == 0 (hard)",
+   "G2_wrong_mag": "of pairs RECRUITED under both backends, those credited to a different MAG <= 0.5%",
+   "G3_credited_set": "Jaccard of the credited sets (RECRUITED or CLUSTER_CREDIT: what step 8 removes from its pool) >= 0.90",
+   "G4_per_mag": "total RECRUITED within +-5% of CPU; and for every MAG with >= 1,000 CPU-RECRUITED pairs, its GPU count within +-10% of its CPU count"
+  },
+  "limits": {
+   "G2_max_wrong_mag_frac": 0.005,
+   "G3_min_credited_jaccard": 0.9,
+   "G4_total_rel": 0.05,
+   "G4_per_mag_rel": 0.1,
+   "G4_min_cpu_pairs": 1000
+  },
+  "why": "The read sub-step gives abundance credit only (reads never join a FASTA) and decides which pairs step 8 may pool. G2 guards the credit going to the wrong MAG, G4 the size of each MAG's credit, G3 the step-8 pool. Exact status identity is not required: the two backends align differently (minimap2 chaining vs seed-and-extend; coverage measured as query span vs alignment columns).",
+  "reported_not_gated": "the full status confusion matrix (DECOY, LOW_IDENTITY, AMBIGUOUS, UNCLASSIFIED shifts) and the runtime",
+  "on_pass": "the GPU route is used for the 18 R1/SF2 samples; every R1/SF2 read section records backend gpu. Caveat carried to the user: those 18 would be the only samples on this backend, so a residual backend effect is confounded with the sample group.",
+  "on_fail": "report to Andrew; the alternatives are the CPU backend on poplar (after the wetland Bakta run frees CPU) or copying the reads to FM"
+ },
+ "verdict": {
+  "gates": {
+   "G1_same_pairs": {
+    "pass_": true,
+    "pairs_common": 19253881,
+    "expected": 19253881,
+    "only_cpu": 0,
+    "only_gpu": 0
+   },
+   "G2_wrong_mag": {
+    "pass_": true,
+    "frac": 0.0,
+    "n": 0
+   },
+   "G3_credited_set": {
+    "pass_": true,
+    "jaccard": 0.9396587268075806
+   },
+   "G4_per_mag": {
+    "pass_": true,
+    "total_rel": 0.03585636597790326,
+    "mags_checked": 9,
+    "mags_outside": {}
+   }
+  },
+  "all_pass": true
+ },
+ "_meta": {
+  "created": "2026-12-05 20:22:12 CST",
+  "run": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2",
+  "cpu": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/reads_all.reads.tsv.gz",
+   "sha256": "d6e2a9a3a591d2942b73a082f49cea007edc6a0bb949678c1fe34d7c7c352dca",
+   "size": 152030549,
+   "mtime_ns": 1796373407408072912
+  },
+  "gpu": {
+   "path": "/mnt/warm/magp_gpu_gate/gpu/reads_all.reads.tsv.gz",
+   "sha256": "18dfdd60c66aea02d6067b4b4f7081d60e49611820a9f8eb0a64b1f9a7371db5",
+   "size": 108887087,
+   "mtime_ns": 1796523601899780117
+  },
+  "gpu_summary": {
+   "reads": 19253881,
+   "classified": 2210184,
+   "by_reason": {
+    "no_hit": 13520579,
+    "subthreshold": 3523118,
+    "leaf": 362749,
+    "lca": 31573,
+    "tier_cap": 1798984,
+    "lca+tier_cap": 16878
+   },
+   "by_tier": {
+    "U": 17043697,
+    "family": 745471,
+    "genus": 1094014,
+    "species": 370699
+   },
+   "leaf_reads": 362749,
+   "leaf_reads_own": 1236,
+   "leaf_reads_ref_only": 361513,
+   "any_db_alignment": 5733302,
+   "reliable_hit": 2210184,
+   "rank_tables": {
+    "genus": {
+     "assigned": 1463067,
+     "cannot_be_assigned": 747117,
+     "unclassified": 17043697
+    },
+    "family": {
+     "assigned": 2207189,
+     "cannot_be_assigned": 2995,
+     "unclassified": 17043697
+    }
+   },
+   "knobs": {
+    "min_block": 50,
+    "id_floor": 0.8,
+    "cov_min": 0.8,
+    "tie_as": 0,
+    "tie_frac": 0.0,
+    "t_species": 0.995,
+    "t_genus": 0.95,
+    "t_family": 0.8,
+    "species_gate": "identity",
+    "t_deficit": 0.02,
+    "max_ties": 20
+   },
+   "backend": "gpu",
+   "db": "/scratch1/afreiburger/magp_gpu_gate/R2A_B_H2O/db",
+   "gpu_index": "/scratch1/afreiburger/magp_gpu_gate/R2A_B_H2O/db/gpu_index_k19w10",
+   "gpu_scheme": {
+    "match": 2,
+    "mismatch": -4,
+    "gap_open": -6,
+    "gap_extend": -2
+   },
+   "seed": {
+    "k": 19,
+    "w": 10
+   },
+   "calls_format": "text",
+   "pct": {
+    "classified": 11.479,
+    "leaf": 1.884,
+    "leaf_ref_only": 1.878,
+    "reliable_hit": 11.479,
+    "any_db_alignment": 29.777
+   },
+   "mapping_rows": 17188009,
+   "mapping_rows_scored": 17188009,
+   "store_min_columns": 0,
+   "wall_seconds": 196.1,
+   "mapping_note": "every scored candidate is in PREFIX.mappings.parquet (no text PAF on this backend)"
+  },
+  "cpu_classify": {
+   "reads": 19253881,
+   "classified": 1797125,
+   "by_reason": {
+    "tier_cap": 1415090,
+    "no_hit": 17236990,
+    "leaf": 350879,
+    "subthreshold": 219766,
+    "lca": 26394,
+    "lca+tier_cap": 4762
+   },
+   "by_tier": {
+    "genus": 1100877,
+    "U": 17456756,
+    "species": 358554,
+    "family": 337694
+   },
+   "leaf_reads": 350879,
+   "leaf_reads_own": 1339,
+   "leaf_reads_ref_only": 349540,
+   "any_db_alignment": 2016891,
+   "reliable_hit": 1797125,
+   "rank_tables": {
+    "genus": {
+     "assigned": 1457868,
+     "cannot_be_assigned": 339257,
+     "unclassified": 17456756
+    },
+    "family": {
+     "assigned": 1795787,
+     "cannot_be_assigned": 1338,
+     "unclassified": 17456756
+    }
+   },
+   "knobs": {
+    "min_block": 50,
+    "id_floor": 0.8,
+    "cov_min": 0.8,
+    "tie_as": 0,
+    "tie_frac": 0.0,
+    "t_species": 0.995,
+    "t_genus": 0.95,
+    "t_family": 0.8,
+    "species_gate": "identity",
+    "t_deficit": 0.02,
+    "max_ties": 20
+   },
+   "backend": "cpu",
+   "minimap2": [
+    "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+    "-c",
+    "-x",
+    "sr",
+    "--secondary=yes",
+    "-t",
+    "8",
+    "-N",
+    "50",
+    "-p",
+    "0.5",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/db/db.fna",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/unbinned_all_1.fq.gz",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/unbinned_all_2.fq.gz"
+   ],
+   "index": null,
+   "db": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/db",
+   "pct": {
+    "classified": 9.334,
+    "leaf": 1.822,
+    "leaf_ref_only": 1.815,
+    "reliable_hit": 9.334,
+    "any_db_alignment": 10.475
+   },
+   "targets_skipped": {},
+   "wall_seconds": 584.8
+  }
+ }
+}

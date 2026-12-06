@@ -1,0 +1,56 @@
+{
+ "sample": "R2A_B_H2O",
+ "db_key": "d6a49f5e957b3321537474588cb85fd8b6d5299155257ce338a927f3f0f465d5",
+ "mask_sha256": "0f5aa8da1f5b80c23c51ab22d98441f6956a4e6e2d762256e1c64e6d9fa47529",
+ "unbinned_pairs": 19253881,
+ "preset": "sr",
+ "mag_read_lca_sha256": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072",
+ "pairs_written": 19253881,
+ "backend": "cpu",
+ "host": "frankensteinsmonster",
+ "created": "2026-12-05 20:31:07 CST",
+ "reads1_stamp": {
+  "path": "/home/freiburger/Documents/salterns_rollout_local/rollout/reads/R2A_B_H2O/map_1.fq.gz",
+  "size": 2883105606,
+  "mtime_ns": 1794600505154720000
+ },
+ "reads2_stamp": {
+  "path": "/home/freiburger/Documents/salterns_rollout_local/rollout/reads/R2A_B_H2O/map_2.fq.gz",
+  "size": 2694178940,
+  "mtime_ns": 1794600505163732000
+ },
+ "gpusw_sha256": {},
+ "cmd": [
+  "/home/freiburger/Documents/py_venv/bin/python",
+  "/home/freiburger/Documents/prFBA/mag_read_lca.py",
+  "--minimap2",
+  "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+  "classify",
+  "--db",
+  "/mnt/warm/magp_gpu_gate/regress/recruit/db",
+  "--reads",
+  "/mnt/warm/magp_gpu_gate/regress/remote/unbinned_1.fq.gz",
+  "--out",
+  "/mnt/warm/magp_gpu_gate/regress/remote/reads_all",
+  "--backend",
+  "cpu",
+  "--preset",
+  "sr",
+  "--threads",
+  "8",
+  "--gz",
+  "--reads2",
+  "/mnt/warm/magp_gpu_gate/regress/remote/unbinned_2.fq.gz",
+  "--cov-min",
+  "0.8",
+  "--min-block",
+  "50",
+  "--t-species",
+  "0.995"
+ ],
+ "cuda_visible_devices": null,
+ "timings": {
+  "extract_s": 155.8,
+  "classify_s": 673.3
+ }
+}

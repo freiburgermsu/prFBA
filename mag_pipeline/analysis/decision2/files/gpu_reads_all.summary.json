@@ -1,0 +1,74 @@
+{
+ "reads": 19253881,
+ "classified": 2210184,
+ "by_reason": {
+  "no_hit": 13520579,
+  "subthreshold": 3523118,
+  "leaf": 362749,
+  "lca": 31573,
+  "tier_cap": 1798984,
+  "lca+tier_cap": 16878
+ },
+ "by_tier": {
+  "U": 17043697,
+  "family": 745471,
+  "genus": 1094014,
+  "species": 370699
+ },
+ "leaf_reads": 362749,
+ "leaf_reads_own": 1236,
+ "leaf_reads_ref_only": 361513,
+ "any_db_alignment": 5733302,
+ "reliable_hit": 2210184,
+ "rank_tables": {
+  "genus": {
+   "assigned": 1463067,
+   "cannot_be_assigned": 747117,
+   "unclassified": 17043697
+  },
+  "family": {
+   "assigned": 2207189,
+   "cannot_be_assigned": 2995,
+   "unclassified": 17043697
+  }
+ },
+ "knobs": {
+  "min_block": 50,
+  "id_floor": 0.8,
+  "cov_min": 0.8,
+  "tie_as": 0,
+  "tie_frac": 0.0,
+  "t_species": 0.995,
+  "t_genus": 0.95,
+  "t_family": 0.8,
+  "species_gate": "identity",
+  "t_deficit": 0.02,
+  "max_ties": 20
+ },
+ "backend": "gpu",
+ "db": "/scratch1/afreiburger/magp_gpu_gate/R2A_B_H2O/db",
+ "gpu_index": "/scratch1/afreiburger/magp_gpu_gate/R2A_B_H2O/db/gpu_index_k19w10",
+ "gpu_scheme": {
+  "match": 2,
+  "mismatch": -4,
+  "gap_open": -6,
+  "gap_extend": -2
+ },
+ "seed": {
+  "k": 19,
+  "w": 10
+ },
+ "calls_format": "text",
+ "pct": {
+  "classified": 11.479,
+  "leaf": 1.884,
+  "leaf_ref_only": 1.878,
+  "reliable_hit": 11.479,
+  "any_db_alignment": 29.777
+ },
+ "mapping_rows": 17188009,
+ "mapping_rows_scored": 17188009,
+ "store_min_columns": 0,
+ "wall_seconds": 196.1,
+ "mapping_note": "every scored candidate is in PREFIX.mappings.parquet (no text PAF on this backend)"
+}

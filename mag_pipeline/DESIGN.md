@@ -1076,6 +1076,37 @@ shortfall is reported.
     each run's `MINORITY_ANCHOR` and `IDENTITY_CONFLICT` MAGs). Statuses and removals are equal
     (1,469, 1,459, 1,477 and 1,468 contigs), with no FASTA differences, 28 MAGs each.
 
+* **Reads classified on another host (decision 2, Andrew 2026-12-05: "process these via the
+  poplar gpus").** This applies to samples whose raw reads exist only on another host, such as
+  the 18 salterns R1/SF2 samples on poplar. Their lane runs step 6 on FM with `--no-reads` (the
+  contig stage and the gate). The read sub-step then runs on the reads host in three moves:
+  1. `recruit-reads-job` on FM writes `recruit/reads/job/` with:
+     * the packed pool mask (`unbinned_pair_mask`, computed from the campaign files on FM);
+     * `job.json`, holding the mask's sha256 and popcount, the DB key, the preset and knobs,
+       mag_read_lca.py's sha256, the raw-read paths on the host, and recruit's own classify
+       arguments (`classify_cmd`) with placeholders.
+  2. The job and `recruit/db` (without `*.mmi`) are copied to the host.
+     `tools/reads_job_remote.py` (standard library + numpy) then:
+     * refuses unless the mask, mag_read_lca.py and `db/build_key.json` match the job;
+     * extracts the pairs as `extract_pairs` does (raw ordinal as the read id; the extraction
+       is tested byte-identical);
+     * classifies them with the job's arguments and the chosen backend (`gpu` or `cpu`);
+     * writes `<prefix>.manifest.json`.
+  3. `recruit-import-reads --calls <prefix>` on FM recomputes the mask and the DB key, then
+     checks the job, the manifest and mag_read_lca's summary against them (`import_problems`:
+     DB key, mask sha256 and popcount, pairs extracted and classified, knobs, preset,
+     mag_read_lca sha256, backend). It refuses before writing if any check fails. Otherwise it
+     writes what `recruit --reads` writes for the whole pool: `read_assignments.parquet`,
+     summary.json `reads` (with `classify.backend` and an `imported` record), and the done file
+     (`key.db` = the DB key). A contig rerun therefore keeps the table only while the DB is
+     unchanged (`_drop_stale_reads`).
+
+  The GPU backend is used only after the equivalence gate in
+  `analysis/decision2/` (criterion declared 2026-12-05, 8:06 PM CST, before any GPU output).
+  Step 8 still reads raw pairs by file position (`cluster.py` `extract_pairs`). It therefore
+  needs the raw FASTQs on FM (`cluster --reads1/--reads2`), or runs `--no-reads`; that choice
+  is open.
+
 ## 8. Step 7: own genomes for long fragments (`fragments.py`, `validation/length_study/`)
 
 ### 8.1 Pre-declared floor
@@ -1474,6 +1505,10 @@ designs have numbers.
   there is no sylph database of them). Calls are recorded in `<run>/clearinghouse/`; REFDB, the
   clusters and the genomes are unchanged. The skani databases are on poplar, so `export` writes the
   queries and a script for that host, and `summarize` reads the hit tables copied back.
+* Both are driver stages after `cluster` (`pipeline.STAGES`; 2026-12-05). `cluster-pool` runs as
+  above. `clearinghouse` runs `clearinghouse local` (export, the sylph reads profile against
+  `MAGP_CH_SYLPH_DB`, and the summary); its contig search stays a poplar batch. With
+  `cluster --no-reads` there are no no-hit pairs, so the reads part is skipped.
 
 ## 10. Compute placement
 

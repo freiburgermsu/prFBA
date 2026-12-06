@@ -21,7 +21,7 @@ MEMBERSHIP_COLUMNS = ("mag", "contig", "original_contig", "length")
 BIG_FILE = 500 * 1024 * 1024   # inputs above this are stamped by size/mtime only (no sha256)
 RUN_STATE = "refine_state.json"  # refine.STATE (refine imports this module, not the reverse)
 PIPELINE_JSON = "pipeline.json"  # pipeline.PIPELINE_JSON: the driver's stage records
-LATER_STAGE_DIRS = ("recruit", "fragments", "clusters")   # steps 6-9's outputs (pipeline.OUTPUTS)
+LATER_STAGE_DIRS = ("recruit", "fragments", "clusters", "pool", "clearinghouse")   # steps 6-9 and after (pipeline.OUTPUTS)
 # directory inputs: their other files are stamped too, at most DIR_STAMP_DEPTH levels below
 # the directory and at most DIR_STAMP_MAX_FILES of them (then 'truncated'); sha256 up to
 # DIR_HASH_MAX, size and mtime only above (pilot: 120 files, 0.46 GB hashed in 0.4-0.7 s)
@@ -183,7 +183,7 @@ def loop_state(run_dir):
 
 
 def later_stages(run_dir):
-    """What the stages after the refine loop leave in run_dir: recruit/, fragments/, clusters/,
+    """What the stages after the refine loop leave in run_dir: recruit/, fragments/, clusters/, pool/, clearinghouse/,
     and a pipeline.json whose records of stages other than init say 'done' (the driver skips
     those). Descriptions of those present (an unreadable pipeline.json counts too); init_run
     refuses them, reset or not, because a reset deletes only loop_state()."""

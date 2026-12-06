@@ -1,0 +1,303 @@
+{
+ "pairs_cpu": 200000,
+ "pairs_gpu": 200000,
+ "pairs_common": 200000,
+ "only_cpu": 0,
+ "only_gpu": 0,
+ "status_agreement": 0.97727,
+ "by_status_cpu": {
+  "LOW_IDENTITY": 15833,
+  "UNCLASSIFIED": 180971,
+  "DECOY": 1430,
+  "RECRUITED": 1705,
+  "AMBIGUOUS": 61
+ },
+ "by_status_gpu": {
+  "LOW_IDENTITY": 20045,
+  "UNCLASSIFIED": 176642,
+  "DECOY": 1493,
+  "RECRUITED": 1758,
+  "AMBIGUOUS": 62
+ },
+ "confusion": {
+  "UNCLASSIFIED -> UNCLASSIFIED": 176629,
+  "LOW_IDENTITY -> LOW_IDENTITY": 15666,
+  "UNCLASSIFIED -> LOW_IDENTITY": 4342,
+  "RECRUITED -> RECRUITED": 1682,
+  "DECOY -> DECOY": 1416,
+  "LOW_IDENTITY -> DECOY": 77,
+  "LOW_IDENTITY -> RECRUITED": 76,
+  "AMBIGUOUS -> AMBIGUOUS": 61,
+  "RECRUITED -> LOW_IDENTITY": 23,
+  "DECOY -> LOW_IDENTITY": 14,
+  "LOW_IDENTITY -> UNCLASSIFIED": 13,
+  "LOW_IDENTITY -> AMBIGUOUS": 1
+ },
+ "recruited": {
+  "cpu": 1705,
+  "gpu": 1758,
+  "both": 1682,
+  "both_same_mag": 1682,
+  "only_cpu": 23,
+  "only_gpu": 76,
+  "jaccard": 0.9444132509825941
+ },
+ "credited": {
+  "cpu": 1705,
+  "gpu": 1758,
+  "both": 1682,
+  "jaccard": 0.9444132509825941
+ },
+ "recruited_by_mag": {
+  "R2A_B_H2O__maxbin2.Bin.015": {
+   "cpu": 930,
+   "gpu": 955
+  },
+  "R2A_B_H2O__maxbin2.Bin.025": {
+   "cpu": 296,
+   "gpu": 302
+  },
+  "R2A_B_H2O__maxbin2.Bin.049": {
+   "cpu": 150,
+   "gpu": 156
+  },
+  "R2A_B_H2O__maxbin2.Bin.055": {
+   "cpu": 128,
+   "gpu": 137
+  },
+  "R2A_B_H2O__metabat2.bin.043": {
+   "cpu": 52,
+   "gpu": 53
+  },
+  "R2A_B_H2O__maxbin2.Bin.060": {
+   "cpu": 40,
+   "gpu": 42
+  },
+  "R2A_B_H2O__maxbin2.Bin.028": {
+   "cpu": 35,
+   "gpu": 37
+  },
+  "R2A_B_H2O__metabat2.bin.017": {
+   "cpu": 20,
+   "gpu": 20
+  },
+  "R2A_B_H2O__maxbin2.Bin.066_sub": {
+   "cpu": 15,
+   "gpu": 15
+  },
+  "R2A_B_H2O__maxbin2.Bin.054_sub": {
+   "cpu": 8,
+   "gpu": 8
+  },
+  "R2A_B_H2O__maxbin2.Bin.027": {
+   "cpu": 6,
+   "gpu": 7
+  },
+  "R2A_B_H2O__maxbin2.Bin.017": {
+   "cpu": 5,
+   "gpu": 5
+  },
+  "R2A_B_H2O__maxbin2.Bin.020": {
+   "cpu": 5,
+   "gpu": 5
+  },
+  "R2A_B_H2O__metabat2.bin.028": {
+   "cpu": 3,
+   "gpu": 3
+  },
+  "R2A_B_H2O__concoct.bin.090": {
+   "cpu": 3,
+   "gpu": 2
+  },
+  "R2A_B_H2O__metabat2.bin.004": {
+   "cpu": 3,
+   "gpu": 4
+  },
+  "R2A_B_H2O__maxbin2.Bin.019": {
+   "cpu": 2,
+   "gpu": 2
+  },
+  "R2A_B_H2O__metabat2.bin.023_sub": {
+   "cpu": 1,
+   "gpu": 1
+  },
+  "R2A_B_H2O__maxbin2.Bin.072_sub": {
+   "cpu": 1,
+   "gpu": 2
+  },
+  "R2A_B_H2O__metabat2.bin.050": {
+   "cpu": 1,
+   "gpu": 1
+  },
+  "R2A_B_H2O__metabat2.bin.016": {
+   "cpu": 1,
+   "gpu": 1
+  }
+ },
+ "_meta": {
+  "created": "2026-12-05 20:08:43 CST",
+  "run": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2",
+  "cpu": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/reads_all.reads.tsv.gz",
+   "sha256": "d6e2a9a3a591d2942b73a082f49cea007edc6a0bb949678c1fe34d7c7c352dca",
+   "size": 152030549,
+   "mtime_ns": 1796373407408072912
+  },
+  "gpu": {
+   "path": "/mnt/warm/magp_gpu_gate/smoke/reads_head200k.reads.tsv.gz",
+   "sha256": "2999a5ded732ccb839b51110e93023f86f378b8a43506242ae0cbfcb1034e083",
+   "size": 1121138,
+   "mtime_ns": 1796522863173160030
+  },
+  "gpu_summary": {
+   "reads": 200000,
+   "classified": 23358,
+   "by_reason": {
+    "no_hit": 140131,
+    "subthreshold": 36511,
+    "leaf": 3251,
+    "lca": 320,
+    "tier_cap": 19624,
+    "lca+tier_cap": 163
+   },
+   "by_tier": {
+    "U": 176642,
+    "family": 8011,
+    "genus": 12034,
+    "species": 3313
+   },
+   "leaf_reads": 3251,
+   "leaf_reads_own": 17,
+   "leaf_reads_ref_only": 3234,
+   "any_db_alignment": 59869,
+   "reliable_hit": 23358,
+   "rank_tables": {
+    "genus": {
+     "assigned": 15324,
+     "cannot_be_assigned": 8034,
+     "unclassified": 176642
+    },
+    "family": {
+     "assigned": 23320,
+     "cannot_be_assigned": 38,
+     "unclassified": 176642
+    }
+   },
+   "knobs": {
+    "min_block": 50,
+    "id_floor": 0.8,
+    "cov_min": 0.8,
+    "tie_as": 0,
+    "tie_frac": 0.0,
+    "t_species": 0.995,
+    "t_genus": 0.95,
+    "t_family": 0.8,
+    "species_gate": "identity",
+    "t_deficit": 0.02,
+    "max_ties": 20
+   },
+   "backend": "gpu",
+   "db": "/scratch1/afreiburger/magp_gpu_gate/R2A_B_H2O/db",
+   "gpu_index": "/scratch1/afreiburger/magp_gpu_gate/R2A_B_H2O/db/gpu_index_k19w10",
+   "gpu_scheme": {
+    "match": 2,
+    "mismatch": -4,
+    "gap_open": -6,
+    "gap_extend": -2
+   },
+   "seed": {
+    "k": 19,
+    "w": 10
+   },
+   "calls_format": "text",
+   "pct": {
+    "classified": 11.679,
+    "leaf": 1.625,
+    "leaf_ref_only": 1.617,
+    "reliable_hit": 11.679,
+    "any_db_alignment": 29.934
+   },
+   "mapping_rows": 179248,
+   "mapping_rows_scored": 179248,
+   "store_min_columns": 0,
+   "wall_seconds": 29.7,
+   "mapping_note": "every scored candidate is in PREFIX.mappings.parquet (no text PAF on this backend)"
+  },
+  "cpu_classify": {
+   "reads": 19253881,
+   "classified": 1797125,
+   "by_reason": {
+    "tier_cap": 1415090,
+    "no_hit": 17236990,
+    "leaf": 350879,
+    "subthreshold": 219766,
+    "lca": 26394,
+    "lca+tier_cap": 4762
+   },
+   "by_tier": {
+    "genus": 1100877,
+    "U": 17456756,
+    "species": 358554,
+    "family": 337694
+   },
+   "leaf_reads": 350879,
+   "leaf_reads_own": 1339,
+   "leaf_reads_ref_only": 349540,
+   "any_db_alignment": 2016891,
+   "reliable_hit": 1797125,
+   "rank_tables": {
+    "genus": {
+     "assigned": 1457868,
+     "cannot_be_assigned": 339257,
+     "unclassified": 17456756
+    },
+    "family": {
+     "assigned": 1795787,
+     "cannot_be_assigned": 1338,
+     "unclassified": 17456756
+    }
+   },
+   "knobs": {
+    "min_block": 50,
+    "id_floor": 0.8,
+    "cov_min": 0.8,
+    "tie_as": 0,
+    "tie_frac": 0.0,
+    "t_species": 0.995,
+    "t_genus": 0.95,
+    "t_family": 0.8,
+    "species_gate": "identity",
+    "t_deficit": 0.02,
+    "max_ties": 20
+   },
+   "backend": "cpu",
+   "minimap2": [
+    "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+    "-c",
+    "-x",
+    "sr",
+    "--secondary=yes",
+    "-t",
+    "8",
+    "-N",
+    "50",
+    "-p",
+    "0.5",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/db/db.fna",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/unbinned_all_1.fq.gz",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/unbinned_all_2.fq.gz"
+   ],
+   "index": null,
+   "db": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/db",
+   "pct": {
+    "classified": 9.334,
+    "leaf": 1.822,
+    "leaf_ref_only": 1.815,
+    "reliable_hit": 9.334,
+    "any_db_alignment": 10.475
+   },
+   "targets_skipped": {},
+   "wall_seconds": 584.8
+  }
+ }
+}

@@ -1,0 +1,7 @@
+[2026-12-05 20:06:13 CST] smoke start (GPU 0); mag_read_lca.py 8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072
+[2026-12-05 20:06:44 CST] smoke done rc=0
+[2026-12-05 20:12:27 CST] fastqs complete
+[2026-12-05 20:13:31 CST] waiter restarted to use GPU 1 (GPU 0 busy with a GROW campaign job)
+[2026-12-05 20:13:31 CST] fastqs complete
+[2026-12-05 20:15:36 CST] full start (GPU 1); mag_read_lca.py 8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072
+[2026-12-05 20:18:54 CST] full done rc=0

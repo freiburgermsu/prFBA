@@ -125,10 +125,11 @@ from . import common as C
 PIPELINE_JSON = "pipeline.json"
 REPORT = "PIPELINE_REPORT.md"
 STAGES = ("refine", "checkm1-final", "checkm1-fixed", "recruit", "recruit-qc", "fragments",
-          "cluster")
+          "cluster", "cluster-pool", "clearinghouse")
 # expected peak RSS (GB) for the driver's memory wait; None = the stage guards itself
 EXPECT_GB = {"init": 1, "refine": 15, "checkm1-final": 16, "checkm1-fixed": 6, "recruit": 20,
-             "recruit-qc": 16, "fragments": None, "cluster": None}
+             "recruit-qc": 16, "fragments": None, "cluster": None, "cluster-pool": 16,
+             "clearinghouse": 24}
 # files that a finished stage leaves (checked after exit 0: a missing one fails the stage)
 OUTPUTS = {"init": ("run.json",),
            "refine": ("final/REPORT.md", "final/refine_summary.tsv"),
@@ -137,7 +138,9 @@ OUTPUTS = {"init": ("run.json",),
            "recruit": ("recruit/summary.json",),
            "recruit-qc": ("recruit/qc/gate.json",),
            "fragments": ("fragments/summary.json",),
-           "cluster": ("clusters/summary.json",)}
+           "cluster": ("clusters/summary.json",),
+           "cluster-pool": ("pool/manifest.json",),
+           "clearinghouse": ("clearinghouse/summary.json",)}
 TIME_BIN = "/usr/bin/time"
 # why the driver passes fragments --skip-reads (recorded in the fragments stage record)
 SKIP_READS_WHY = ("reads stay out of step 7 and go to step 8 unrouted (DESIGN 8.3, decision "
@@ -210,6 +213,13 @@ def stage_argv(stage, a):
     elif stage == "cluster":
         argv = ["cluster", "--run-dir", rd, "--threads", t] + (["--no-reads"] if a.no_reads
                                                                else [])
+    elif stage == "cluster-pool":
+        # decision 8 (2026-12-05): QC the cluster genomes like MAGs, flag, pool those that pass
+        argv = ["cluster-pool", "--run-dir", rd, "--threads", t]
+    elif stage == "clearinghouse":
+        # step 8's no-hits against the clearinghouse (2026-12-05): export, reads, summary on FM;
+        # the contig search runs on poplar (clearinghouse/contigs/run_skani.sh), then summarize
+        argv = ["clearinghouse", "local", "--run-dir", rd, "--threads", t]
     else:
         raise ValueError(f"unknown stage {stage}")
     return argv + shlex.split((a.stage_args or {}).get(stage, ""))
@@ -644,6 +654,9 @@ def write_report(run_dir, st=None):
         ("Step 6: recruitment gate (`recruit/qc/gate.json`)", None, "recruit/qc/gate.json"),
         ("Step 7: fragments (`fragments/summary.json`)", None, "fragments/summary.json"),
         ("Steps 8-9: clusters (`clusters/summary.json`)", None, "clusters/summary.json"),
+        ("Pool: cluster genomes QC'd as MAGs (`pool/manifest.json`)", None, "pool/manifest.json"),
+        ("Clearinghouse: step 8's no-hits (`clearinghouse/summary.json`)", None,
+         "clearinghouse/summary.json"),
     ]
     for title, lines, js in sections:
         L += ["", f"## {title}", ""]

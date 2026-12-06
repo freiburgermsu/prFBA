@@ -12,6 +12,7 @@ which would need the step-6 and cluster validations rerun).
   python -m mag_pipeline clearinghouse contigs   --run-dir R --db gtdb_r232=<skani db> --db novel_reps=<skani db>
   python -m mag_pipeline clearinghouse reads     --run-dir R --sylph-db <gtdb-r232-c200-dbv2.syl2db>
   python -m mag_pipeline clearinghouse summarize --run-dir R
+  python -m mag_pipeline clearinghouse local     --run-dir R      # export + reads + summarize (FM; pipeline stage)
 
 Representatives (analysis/clearinghouse_capture/README.md): GTDB r232 species representatives (199,923,
 skani and sylph databases) and the clearinghouse's novel_all_representatives (78,132 genomes outside GTDB's
@@ -45,6 +46,7 @@ AF_MIN = 50.0
 LENGTH_STRATA = ((1000, 2000), (2000, 3000), (3000, 5000), (5000, 10000), (10000, 20000), (20000, None))
 SKANI = os.environ.get("MAGP_SKANI", "skani")
 SYLPH = os.environ.get("MAGP_SYLPH", os.path.expanduser("~/opt/sylph-1.0.0/bin/sylph"))
+SYLPH_DB = os.environ.get("MAGP_CH_SYLPH_DB", "/mnt/warm/clearinghouse_db/gtdb-r232-c200-dbv2.syl2db")
 POPLAR_DBS = {"gtdb_r232": "/scratch1/afreiburger/kbdl_refs/gtdb_r232_skani",
               "novel_reps": "/scratch1/chenry/kbdl/skani_dbs/ad1c32979e1b4cc897c5f32631e2cc9e"}
 POPLAR_SKANI = "/scratch1/afreiburger/clearinghouse_capture/bin/skani"
@@ -127,7 +129,8 @@ def export(run_dir):
     con, rd = _no_hit(run_dir)
     z = np.load(os.path.join(work, "pool.npz"))
     names = z["contig_names"]
-    ords = z["read_ordinal"]
+    ords = z["read_ordinal"] if "read_ordinal" in z.files else np.zeros(0, dtype=np.int64)
+    reads_fa = os.path.join(work, "queries_reads.fa.gz")
     # contigs: queries_contigs.fa holds c<j> for pool.npz contig_names[j]
     od = _out(run_dir, "contigs")
     os.makedirs(od, exist_ok=True)
@@ -148,7 +151,7 @@ def export(run_dir):
     n_pairs = 0
     with C.atomic_open(os.path.join(rdir, "nohit_1.fa.gz")) as f1, \
             C.atomic_open(os.path.join(rdir, "nohit_2.fa.gz")) as f2:
-        for n, _, s in C.read_fasta(os.path.join(work, "queries_reads.fa.gz")):
+        for n, _, s in (C.read_fasta(reads_fa) if os.path.exists(reads_fa) else ()):
             j, mate = n[1:].split("/")
             o = int(ords[int(j)])
             if o in rd:
@@ -205,6 +208,9 @@ def contigs(run_dir, dbs, threads=8):
 
 def reads(run_dir, sylph_db, threads=8):
     rdir = _out(run_dir, "reads")
+    if not C.read_json(_out(run_dir, "export.json"))["read_pairs"]["n"]:
+        C.log("no no-hit read pairs (cluster ran contigs only, or every pair hit): nothing to profile", STAGE)
+        return None
     sk = os.path.join(rdir, "sketch")
     if os.path.isdir(sk):
         shutil.rmtree(sk)
@@ -273,8 +279,11 @@ def summarize(run_dir):
                             pending=None if tables else "no hit tables yet (run contigs/run_skani.sh where the "
                                                         "skani databases are)"))
     prof = _out(run_dir, "reads", "profile_gtdb_r232.tsv")
-    res["reads"] = (summarize_reads(prof, ex["read_pairs"]["n"]) if os.path.isfile(prof)
-                    else dict(n_pairs=ex["read_pairs"]["n"], pending="no sylph profile yet"))
+    if not ex["read_pairs"]["n"]:
+        res["reads"] = dict(n_pairs=0)
+    else:
+        res["reads"] = (summarize_reads(prof, ex["read_pairs"]["n"]) if os.path.isfile(prof)
+                        else dict(n_pairs=ex["read_pairs"]["n"], pending="no sylph profile yet"))
     res["reads"]["note"] = ex["read_pairs"]["note"]
     # per-contig calls
     if tables:
@@ -285,6 +294,14 @@ def summarize(run_dir):
     C.write_json(_out(run_dir, "summary.json"), res)
     C.log(f"summary -> {_out(run_dir, 'summary.json')}", STAGE)
     return res
+
+
+def local(run_dir, sylph_db=SYLPH_DB, threads=8):
+    """What runs on FM (the driver's clearinghouse stage): export, the reads profile, and the summary. The
+    contig search needs the skani databases on poplar: contigs/run_skani.sh there, then `summarize` again."""
+    export(run_dir)
+    reads(run_dir, sylph_db, threads)
+    return summarize(run_dir)
 
 
 def add_cli(sub):
@@ -303,6 +320,11 @@ def add_cli(sub):
     r.add_argument("--sylph-db", required=True)
     r.add_argument("--threads", type=int, default=8)
     r.set_defaults(fn=lambda a: reads(a.run_dir, a.sylph_db, a.threads))
+    lo = sp.add_parser("local", help="export + reads + summarize (what runs on FM; the driver's stage)")
+    lo.add_argument("--run-dir", required=True)
+    lo.add_argument("--sylph-db", default=SYLPH_DB)
+    lo.add_argument("--threads", type=int, default=8)
+    lo.set_defaults(fn=lambda a: local(a.run_dir, a.sylph_db, a.threads))
     s = sp.add_parser("summarize")
     s.add_argument("--run-dir", required=True)
     s.set_defaults(fn=lambda a: summarize(a.run_dir))

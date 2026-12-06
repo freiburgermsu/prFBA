@@ -40,8 +40,15 @@ the pilot's step-6/7 tables (`runs/step8_reads_pilot/run`) and only read the pil
    therefore the same bytes as the pilot's, so the rest of step 8 does not depend on where the
    pairs came from.
 
-## For the 18 samples
+## For the 18 samples (proposed; awaits Andrew's go)
 
+* The sparse step has not yet run on poplar. Its time and memory above were measured on FM's local
+  disk with isal; poplar's NFS under load may be slower, and the script falls back to gzip
+  without isal.
+* The raw pair count check works for imported samples: `recruit-import-reads` writes
+  `reads.pool.pairs` (the decision-2 regression copy: 27,080,937).
+* The driver can pass the sparse paths to cluster (`--args 'cluster=...'`). The after-pool check is
+  not wired into it, so the sequence below is manual for now.
 * Order per sample:
   1. lane steps 1–6 with the contig stage and gate on FM;
   2. the decision-2 read route (GPU on poplar), then `recruit-import-reads`;
@@ -55,7 +62,7 @@ the pilot's step-6/7 tables (`runs/step8_reads_pilot/run`) and only read the pil
 * The step on poplar uses one core for about 3 minutes per sample. It is a CPU job, so under the
   wetland-Bakta exception in CLAUDE.md ("Add no other CPU jobs on poplar") it waits for Andrew's go
   or for Bakta to finish. Run it under nice, in tmux.
-* Neither alternative is needed any more: copying 105 GB to FM, or `--no-reads`.
+* If Andrew approves, neither alternative is needed: copying 105 GB to FM, or `--no-reads`.
 * Running all of step 8 on poplar was the other option:
   * It would need REFDB there (about 41 GB; poplar holds a partial 6.3 GB copy from 12-03), the
     pipeline's Python stack in a new poplar venv, and 32-thread mapping plus skani. The Bakta

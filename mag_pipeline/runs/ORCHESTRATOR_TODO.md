@@ -833,4 +833,5 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 11:32:59-11:37:39 PM CST: step-8 sparse-route pilot check on FM PASSED (analysis/step8_reads/RESULT.md): pool.npz
   and queries_reads/queries_contigs byte-identical to the pilot's; sparse pair 451 MB vs 5.58 GB raw; remote step
   2 min 41 s, 1 core, 64 MB. Scratch copy runs/step8_reads_pilot (deletable). Pass --reads1/--reads2 as absolute
-  paths in production.
+  paths in production. PROPOSED, not decided: needs Andrew's go (CPU job on poplar under the Bakta exception); not yet
+  run on poplar; manual sequence (after-pool check not in the driver).

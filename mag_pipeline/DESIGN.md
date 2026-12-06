@@ -1105,8 +1105,8 @@ shortfall is reported.
   `analysis/decision2/` (criterion declared 2026-12-05, 8:06 PM CST, before any GPU output).
   Andrew accepted the GPU backend's one-directional +3.6% on 2026-12-05, 11:20 PM CST ("yes keep
   the gpu route").
-* **Step 8's read pairs from another host (2026-12-05, after Andrew asked why those samples cannot
-  run on the machine that has the reads).** Step 8 reads raw reads only in its pool stage, to pull
+* **Step 8's read pairs from another host (proposed 2026-12-05, after Andrew asked why those
+  samples cannot run on the machine that has the reads; awaits his go).** Step 8 reads raw reads only in its pool stage, to pull
   the `--max-read-pairs` pairs it samples by raw pair ordinal (`cluster.build_pool`,
   `extract_pairs`; cluster.py is never edited). REFDB, minimap2 and skani stay on FM, so only the
   sampled pairs leave the reads host (`cluster_reads.py`, `tools/sparse_pairs_remote.py`):

@@ -97,9 +97,9 @@ The pilot, built by `prod_2026-12-04` and regated by prod_gate's gate code, impo
   RECRUITED Jaccard 0.944, no wrong MAG.
 * `files/regress.sh`, `files/regress_result.json` and `files/regress_cpu_manifest.json`: the route regression.
 
-## Step 8 for these samples (resolved 2026-12-05)
+## Step 8 for these samples (proposed 2026-12-05, awaiting Andrew's go)
 
-Step 8 reads raw pairs by file position (`cluster.py`, which is never edited). Copying the 105 GB
-to FM, or running `cluster --no-reads`, are no longer needed. Only the 2 M sampled pairs leave poplar,
+Step 8 reads raw pairs by file position (`cluster.py`, which is never edited). The proposal
+replaces copying the 105 GB to FM, and replaces `cluster --no-reads`: only the 2 M sampled pairs leave poplar,
 as a position-preserving sparse FASTQ pair that cluster.py reads unchanged. The pilot check is
 byte-identical: `analysis/step8_reads/RESULT.md`.

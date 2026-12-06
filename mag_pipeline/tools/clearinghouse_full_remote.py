@@ -234,7 +234,9 @@ def main(argv=None):
                  f"{a.workers} workers x {a.threads} threads, chunk {a.chunk} files / {a.chunk_bytes} B, "
                  f"mag db {a.mag_db}")
     n_ok = n_fail = 0
-    with cf.ThreadPoolExecutor(a.workers) as ex:
+    # processes, not threads: tarfile streaming is Python code under one GIL, and 16 threads of it
+    # held one core on poplar (2026-12-06 12:44 PM CST: the driver at 97% CPU, skani mostly idle)
+    with cf.ProcessPoolExecutor(a.workers) as ex:
         pending, it = set(), iter(todo)
 
         def submit():

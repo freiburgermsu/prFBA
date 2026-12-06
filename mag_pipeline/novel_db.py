@@ -215,13 +215,66 @@ def classify_hits(hits, amap, self_refs=frozenset()):
     if not qual:
         return "B-self", allq, ""
     for db, ref, *_ in qual:
-        if db == "gtdb_r232":
+        if re.match(r"^GC[AF]_\d{9}\.\d+$", ref):        # any database (RULE amendment 1): step 1's map
             gid = (amap.get(ref) or {}).get("bvbrc_genome_id") or ""
         else:
             gid = ref if NUMERIC_GID.match(ref) else ""
         if gid:
             return "A", qual, gid
     return "B", qual, ""
+
+
+#: KBDL genome ids that are accessions on their own; any other member keeps its archive as a prefix
+GLOBAL_ID = re.compile(r"^(GC[AF]_\d{9}\.\d+|SAM[NED][A-Z]?\d+|MGYG\d+|spire_mag_\d+|\d+\.\d+)$")
+
+
+def full_ref_id(query_file):
+    """'<archive>/<member path>' of a full-search row -> a collision-free genome id: the accession
+    (GCA/GCF, SAMN/SAMEA, MGYG, spire_mag_N, BV-BRC numeric) when the member name is one, else
+    '<archive>/<member stem>' (wetland, GROW, kbasemag, Ga... bins share names across archives)."""
+    archive, _, member = query_file.partition("/")
+    rid = _ref_id(member)
+    return rid if GLOBAL_ID.match(rid) else f"{archive}/{rid}"
+
+
+def ingest_full(full_out, manifest, out=OUT, name="clearinghouse_all"):
+    """The full search's rows (full_out/hits/*.tsv: MAG database as Ref_file, clearinghouse genome as
+    Query_file) -> search_cache/<name>/<MAG sha>.tsv in the orientation of the other databases
+    (Ref_file = genome id, Query_file = MAG, Align_fraction_query = the MAG's aligned fraction;
+    skani is symmetric, RESULT.md), one row per (MAG, genome) with the highest ANI; refs_archive.tsv
+    maps each genome id to its archive (provenance). Every MAG of the manifest gets a file, empty
+    or not, so 'no hit' is explicit. Returns counts."""
+    import glob
+    sha_of = {r["ref_file"]: r["sha256"] for r in C.read_tsv(manifest)}
+    best, arch, n_rows, files = {}, {}, 0, 0
+    for f in sorted(glob.glob(os.path.join(full_out, "hits", "*.tsv"))):
+        files += 1
+        for r in C.read_tsv(f):
+            n_rows += 1
+            sha = sha_of[r["Ref_file"]]
+            gid = full_ref_id(r["Query_file"])
+            arch.setdefault(gid, r["Query_file"].split("/", 1)[0])
+            row = {"Ref_file": gid, "Query_file": sha, "ANI": r["ANI"],
+                   "Align_fraction_ref": r["Align_fraction_query"], "Align_fraction_query": r["Align_fraction_ref"],
+                   "Ref_name": r["Query_name"], "Query_name": r["Ref_name"], "source_file": r["Query_file"]}
+            k = (sha, gid)
+            if k not in best or float(row["ANI"]) > float(best[k]["ANI"]):
+                best[k] = row
+    d = _p(out, "search_cache", name)
+    os.makedirs(d, exist_ok=True)
+    by = collections.defaultdict(list)
+    for (sha, _), row in best.items():
+        by[sha].append(row)
+    cols = ("Ref_file", "Query_file", "ANI", "Align_fraction_ref", "Align_fraction_query", "Ref_name",
+            "Query_name", "source_file")
+    for sha in set(sha_of.values()):
+        C.write_tsv(os.path.join(d, f"{sha}.tsv"), sorted(by.get(sha, []), key=lambda r: -float(r["ANI"])), cols)
+    C.write_tsv(_p(out, "refs_archive.tsv"), ({"ref": k, "archive": v} for k, v in sorted(arch.items())),
+                ("ref", "archive"))
+    rec = dict(full_out=full_out, manifest=manifest, hit_files=files, rows=n_rows, pairs=len(best),
+               mags_with_rows=len(by), genomes=len(arch), created=C.now_ct())
+    C.write_json(_p(out, f"ingest_{name}.json"), rec)
+    return rec
 
 
 def _hits(out, sha, dbs):
@@ -231,7 +284,8 @@ def _hits(out, sha, dbs):
         if not os.path.exists(p):
             raise RuntimeError(f"{sha}: not searched against {name}")
         for r in C.read_tsv(p):
-            hits.append((name, _ref_id(r["Ref_file"]), float(r["ANI"]), float(r["Align_fraction_query"]),
+            rid = r["Ref_file"] if name == "clearinghouse_all" else _ref_id(r["Ref_file"])   # ingest_full's ids
+            hits.append((name, rid, float(r["ANI"]), float(r["Align_fraction_query"]),
                          float(r["Align_fraction_ref"])))
     return hits
 
@@ -639,7 +693,7 @@ def _dbs(items):
     out = {}
     for x in items or list(DBS):
         name, _, path = x.partition("=")
-        out[name] = path or DBS[name]
+        out[name] = path or DBS.get(name, "")      # clearinghouse_all: rows ingested, no database
     return out
 
 
@@ -659,6 +713,11 @@ def add_cli(sub):
     s.add_argument("--db", action="append", help="name[=path] (default: both)")
     s.add_argument("--threads", type=int, default=8)
     s.set_defaults(fn=lambda a: search(a.stage, _dbs(a.db), a.out, a.threads))
+    g = sp.add_parser("ingest-full", help="the poplar full search's rows -> search_cache/clearinghouse_all")
+    g.add_argument("--full-out", required=True, help="a copy of the driver's --out (hits/ is read)")
+    g.add_argument("--manifest", required=True, help="magdb manifest (ref_file, sha256)")
+    g.add_argument("--out", default=OUT)
+    g.set_defaults(fn=lambda a: print(json.dumps(ingest_full(a.full_out, a.manifest, a.out), indent=1)))
     v = common(sp.add_parser("provenance"))
     v.add_argument("--db", action="append")
     v.set_defaults(fn=lambda a: print(json.dumps(provenance(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))

@@ -93,3 +93,32 @@ def test_provenance_archive_and_cited_ids(monkeypatch):
     monkeypatch.setattr(N, "biosample_record", lambda bs: ("<DESCRIPTION>isolate</DESCRIPTION>", "ena"))
     assert N.provenance_of("GCA_964393495.1", ours)["self_derived"] == "0"
     assert N.provenance_of("spire_mag_01758601", ours)["self_derived"] == "unknown"
+
+
+def test_full_ref_ids_and_ingest(tmp_path):
+    assert N.full_ref_id("gtdb.r232_new.v1.group_01242/GCF_049542295.1.fna") == "GCF_049542295.1"
+    assert N.full_ref_id("atb.assembly.r0.2.batch.368_002/SAMD00555923.fa") == "SAMD00555923"
+    assert N.full_ref_id("bvbrc_02925/360837.12.fna") == "360837.12"
+    assert N.full_ref_id("spire_001892/spire_mag_01758601.fa") == "spire_mag_01758601"
+    assert N.full_ref_id("wetland_mags_A1/bin.1.fa") == "wetland_mags_A1/bin.1"
+    assert N.full_ref_id("Ga0673275_contigs.fna.gz/Ga0673275_contigs.fna.gz") == \
+        "Ga0673275_contigs.fna.gz/Ga0673275_contigs"
+    # a GCA hit found in the full search resolves through step 1's map like a gtdb_r232 hit
+    assert N.classify_hits([("clearinghouse_all", "GCA_000000001.1", 90.0, 20.0, 20.0)], AMAP)[0] == "A"
+    full = tmp_path / "full"
+    (full / "hits").mkdir(parents=True)
+    hdr = "Ref_file\tQuery_file\tANI\tAlign_fraction_ref\tAlign_fraction_query\tRef_name\tQuery_name\n"
+    (full / "hits" / "x.tsv").write_text(hdr +
+        "/fm/bins/m1.fa\twetland_mags_A1/bin.1.fa\t97.0\t40.0\t30.0\tm1c\tw1c\n"
+        "/fm/bins/m1.fa\twetland_mags_A2/bin.1.fa\t99.0\t60.0\t50.0\tm1c\tw2c\n")
+    man = tmp_path / "man.tsv"
+    man.write_text("ref_file\tsha256\n/fm/bins/m1.fa\t" + "a" * 64 + "\n/fm/bins/m2.fa\t" + "b" * 64 + "\n")
+    out = tmp_path / "out"
+    rec = N.ingest_full(str(full), str(man), str(out))
+    assert rec["pairs"] == 2 and rec["genomes"] == 2 and rec["mags_with_rows"] == 1
+    hits = N._hits(str(out), "a" * 64, ["clearinghouse_all"])
+    # the MAG's aligned fraction is the full search's Align_fraction_ref
+    assert sorted(hits) == [("clearinghouse_all", "wetland_mags_A1/bin.1", 97.0, 40.0, 30.0),
+                            ("clearinghouse_all", "wetland_mags_A2/bin.1", 99.0, 60.0, 50.0)]
+    assert N._hits(str(out), "b" * 64, ["clearinghouse_all"]) == []
+    assert N._archive_of(str(out), "wetland_mags_A2/bin.1") == "wetland_mags_A2"

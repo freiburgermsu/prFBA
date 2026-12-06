@@ -864,3 +864,10 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (10:20 AM: "Driver/library version mismatch"); (3) cross-GPU check first: pilot's 19,253,881 unbinned pairs on FM's
   RTX 5070 Ti (16 GB; the H100 run held ~42 GB) vs the H100 calls in analysis/decision2. Fallback: poplar with an
   extracted-pairs addition to reads_job_remote.py (~80 GB transfer). TF's GPU is an 8 GB RTX 4060 Ti.
+- 10:25 AM CST: the salterns session corrected the "run everything on gpu" time to ~10:15 AM CST. It relayed a further
+  instruction from Andrew (~10:25 AM CST, its thread): "use FM within bounds that keeps it's wattage below 200W until PSU
+  swap" (fm_gpu_guard.sh pattern: -pl 250, -lgc 210,1500, freeze if draw > 200 W, SM > 1600 MHz or the cap is lost).
+  Not acted on: FM's driver has a module/library mismatch (595.99.02 vs 595.112, needs sudo + stopped gdm or the reboot),
+  and I asked Andrew to confirm in this session before any CUDA job on FM. The cross-GPU check runs under such a guard.
+- 10:25 AM CST: timer magp-lane1-stop-mon stops lane 1 at Mon 12-07 3:00 PM CST (lane 2 has magp-lane2-stop-mon at the
+  same time; PAUSE at 6:00 AM stops new samples). After the reboot: requeue RUNNING samples at the head, rm PAUSE, relaunch.

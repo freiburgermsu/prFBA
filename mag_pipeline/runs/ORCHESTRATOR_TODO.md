@@ -858,3 +858,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (magp-refine-combined031-lane2, MemoryMax 80G, CPUWeight 50, nice 10; R1_A_D2 at 10:11:29). The 21 get CPU read calls in
   the lane; a GPU re-import later replaces them cleanly (told the salterns session). Backend for all 39 is put to Andrew
   by the salterns session; lane behaviour unchanged until he answers.
+- Before 10:20 AM CST (Andrew via the salterns session; its relay said ~10:50): "run everything on gpu". Plan for the 21:
+  reads_job_remote.py --backend gpu ON FM after the PSU swap (no transfer), then recruit-import-reads, from snapshot
+  reads_route_2026-12-05. Preconditions: (1) Andrew says the PSU is replaced (CLAUDE.md ban); (2) nvidia-smi healthy
+  (10:20 AM: "Driver/library version mismatch"); (3) cross-GPU check first: pilot's 19,253,881 unbinned pairs on FM's
+  RTX 5070 Ti (16 GB; the H100 run held ~42 GB) vs the H100 calls in analysis/decision2. Fallback: poplar with an
+  extracted-pairs addition to reads_job_remote.py (~80 GB transfer). TF's GPU is an 8 GB RTX 4060 Ti.

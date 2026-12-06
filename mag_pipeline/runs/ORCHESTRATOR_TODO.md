@@ -871,3 +871,13 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   and I asked Andrew to confirm in this session before any CUDA job on FM. The cross-GPU check runs under such a guard.
 - 10:25 AM CST: timer magp-lane1-stop-mon stops lane 1 at Mon 12-07 3:00 PM CST (lane 2 has magp-lane2-stop-mon at the
   same time; PAUSE at 6:00 AM stops new samples). After the reboot: requeue RUNNING samples at the head, rm PAUSE, relaunch.
+- ~10:45 AM CST (relayed by the salterns session): Andrew wants step 8 on all uncredited pairs (no --max-read-pairs cap) for
+  all 39 + the pilot. NOT acted on; I asked him to confirm in this session, with the consequences:
+  - pilot step 8 at 2 M pairs: 327,841 informative fragments, k0 2,746, 3,307 clusters, 6,304 s total (reads mapping
+    1,232 s, peak child RSS 44.4 GB; clustering 669 s). Full pool 19.06 M pairs -> ~2.8 M informative (est.), about 3.2x
+    cluster_sim FULL (884,407), the deepest level the rule was tested at.
+  - V0 (production nbhd-pre-85, absolute k0_min_best 10) over-splits with depth: eligible clusters per organism 0.8 (1/32)
+    -> 3.4 (1/4) -> 15.9 (FULL); V1 (depth-relative k0) 1.3-2.6 across the same range. All reads under V0 is beyond the
+    validated range; a depth-robust rule means editing cluster.py and a new validation (preregistration + cluster_sim
+    at matched depth + calibration).
+  - The 18: a full-pool sparse cut (~75 GB) gains little over copying the 105 GB raw reads to FM.

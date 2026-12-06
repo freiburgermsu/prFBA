@@ -908,3 +908,10 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   gtdb_r232 = GTDB-Tk r232's skani database on FM (index.db and metadata.tsv md5 equal poplar's); novel_reps copied from
   poplar to /mnt/warm/clearinghouse_db/novel_reps_skani (unit ch-novelreps-copy, ~4 MB/s, ETA ~1:10 PM CST). Search unit
   novel-db-search-gtdb (8 threads, nice 10, MemoryMax 48G) started 11:23 AM CST.
+- ~11:45 AM CST: Andrew (this session): "yes, i want step 8 run on all uncredited reads". Read as: whole uncredited
+  pool, no --max-read-pairs, rule nbhd-pre-85 unchanged (the driver's default cluster argv); NOT the depth-robust V1
+  (that needs a cluster.py edit + new validation; he can ask for it before the first step 8). 2 M option closed; the
+  sparse poplar route is not needed for production (tool and pilot check kept). Before the first production step 8:
+  one full-pool sizing run (is the pilot's 44.4 GB peak at 2 M pairs index-bound or pair-bound? near 100 GB -> back to
+  him, poplar route); not today (lanes + wetland Bakta helpers from ~3:30 PM). Report each run's n_informative
+  against cluster_sim FULL's 884,407. FM GPU < 200 W is still unconfirmed by him in this session.

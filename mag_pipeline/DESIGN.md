@@ -1105,8 +1105,17 @@ shortfall is reported.
   `analysis/decision2/` (criterion declared 2026-12-05, 8:06 PM CST, before any GPU output).
   Andrew accepted the GPU backend's one-directional +3.6% on 2026-12-05, 11:20 PM CST ("yes keep
   the gpu route").
+* **Step-8 depth (decided 2026-12-06 ~11:45 AM CST, Andrew: "yes, i want step 8 run on all uncredited
+  reads").** Cluster gets no `--max-read-pairs`: the whole uncredited pool, rule nbhd-pre-85 unchanged
+  (the driver's default argv). Beyond the validated depth: the pilot's full pool is about 2.8 M
+  informative fragments (est.) against cluster_sim FULL's 884,407, and eligible clusters per organism
+  grow with depth (depth-rank test: 15.9 at FULL). The calibration label stays 'calibrated' (code and
+  constants unchanged), so each run's `n_informative` is reported against 884,407. The depth-robust
+  rule (V1) is not adopted: it would need a cluster.py edit and a new validation. A full-pool
+  sizing run on one sample comes before the first production step 8.
 * **Step 8's read pairs from another host (proposed 2026-12-05, after Andrew asked why those
-  samples cannot run on the machine that has the reads; awaits his go).** Step 8 reads raw reads only in its pool stage, to pull
+  samples cannot run on the machine that has the reads; not needed for production since the
+  2026-12-06 all-reads decision, which leaves no capped draw to pull).** Step 8 reads raw reads only in its pool stage, to pull
   the `--max-read-pairs` pairs it samples by raw pair ordinal (`cluster.build_pool`,
   `extract_pairs`; cluster.py is never edited). REFDB, minimap2 and skani stay on FM, so only the
   sampled pairs leave the reads host (`cluster_reads.py`, `tools/sparse_pairs_remote.py`):

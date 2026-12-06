@@ -852,3 +852,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - Open with Andrew: the other 21 salterns samples' rule (they also sit at iter0); step-8 sparse route go; genomes for
   step-1-abstained MAGs. Pilot "combined" evidence was combined:019 (params {}): REPORT corrected; salterns told
   (deck slides 41-44).
+- 9:40 AM CST: salterns session acknowledged decision 1; its run_lane.sh now refuses PHASE=refine RULE=combined (points to tools/refine_lane.sh); deck slides 38/40/41/43/44/46 relabelled (pilot = combined:019, 031 chosen 12-06 for the 18, 21 pending).
+- ~10:05 AM CST (Andrew, in the salterns session's thread, relayed): combined:031 for all 39 samples. The salterns session
+  appended the 21 R2/R2A/R2_restored (incl. R2A_B_H2O) to queue.refine.combined_031.txt and started lane 2
+  (magp-refine-combined031-lane2, MemoryMax 80G, CPUWeight 50, nice 10; R1_A_D2 at 10:11:29). The 21 get CPU read calls in
+  the lane; a GPU re-import later replaces them cleanly (told the salterns session). Backend for all 39 is put to Andrew
+  by the salterns session; lane behaviour unchanged until he answers.

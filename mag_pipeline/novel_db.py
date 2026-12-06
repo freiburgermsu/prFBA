@@ -61,6 +61,10 @@ PROV_COLS = ("ref", "self_derived", "how", "biosample", "organism", "matched", "
 SALTERNS_MANIFEST = os.path.join(C.DOCS, "salterns", "reassembly_2026", "manifest.tsv")
 SELF_ARCHIVES = ("kbasemag.Salterns.",)
 UA = {"User-Agent": "prFBA-research-client/1.0"}
+# SPIRE v1 genome metadata (genome_id -> derived_from_sample, a BioSample); a local copy from the
+# wetland db_membership work (spire.embl.de download), read only.
+SPIRE_META = os.path.join(C.DOCS, "MicrobiomeNotebooks", "wetland", "db_membership", "cache",
+                          "spire_v1_genome_metadata.tsv.gz")
 
 
 def _p(out, *a):
@@ -347,6 +351,29 @@ def assembly_biosample(acc):
     return r.get("biosampleaccn", ""), r.get("organism", "")
 
 
+_SPIRE = {}
+
+
+def spire_sample(gid, path=None):
+    """BioSample a SPIRE MAG was binned from (SPIRE metadata column derived_from_sample)."""
+    import gzip
+    if not _SPIRE:
+        with gzip.open(path or SPIRE_META, "rt") as fh:
+            cols = fh.readline().rstrip("\n").split("\t")
+            gi, si = cols.index("genome_id"), cols.index("derived_from_sample")
+            for line in fh:
+                f = line.rstrip("\n").split("\t")
+                _SPIRE[f[gi]] = f[si]
+    return _SPIRE.get(gid, "")
+
+
+def mgnify_sample(gid):
+    """(ENA sample accession, PATRIC genome id) of an MGnify genome (MGnify API)."""
+    a = json.loads(_get(f"https://www.ebi.ac.uk/metagenomics/api/v1/genomes/{gid}"))["data"]["attributes"]
+    return a.get("ena-sample-accession") or a.get("ncbi-sample-accession") or "", \
+        a.get("patric-genome-accession") or ""
+
+
 def cited_ids(text, own=""):
     return set(re.findall(r"\b(?:SRR|ERR|DRR)\d+\b|\bSAM[NED][A-Z]?\d+\b", text)) - {own}
 
@@ -364,6 +391,11 @@ def provenance_of(ref, ours, archive=""):
         row["how"] = "assembly"
     elif re.match(r"^SAM[NED][A-Z]?\d+$", ref):
         bs, row["how"] = ref, "biosample"
+    elif ref.startswith("spire_mag_"):
+        bs, row["how"] = spire_sample(ref), "spire metadata"
+    elif re.match(r"^MGYG\d+$", ref):
+        bs, patric = mgnify_sample(ref)
+        row["how"] = "mgnify api" + (f" (patric {patric})" if patric else "")
     if not bs:
         return dict(row, self_derived="unknown", how=row["how"] or "no INSDC record looked up")
     text, src = biosample_record(bs)

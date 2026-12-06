@@ -92,7 +92,16 @@ def test_provenance_archive_and_cited_ids(monkeypatch):
     assert r["self_derived"] == "1" and r["matched"] == "R1_A_D2" and r["biosample"] == "SAMEA117305415"
     monkeypatch.setattr(N, "biosample_record", lambda bs: ("<DESCRIPTION>isolate</DESCRIPTION>", "ena"))
     assert N.provenance_of("GCA_964393495.1", ours)["self_derived"] == "0"
-    assert N.provenance_of("spire_mag_01758601", ours)["self_derived"] == "unknown"
+    # SPIRE: the MAG's derived_from_sample; MGnify: the genome's ENA sample; unknown when neither resolves
+    monkeypatch.setattr(N, "_SPIRE", {"spire_mag_01758601": "SAMN06266236", "spire_mag_2": "SAMEA1"})
+    r = N.provenance_of("spire_mag_01758601", ours)
+    assert r["self_derived"] == "1" and r["matched"] == "R1_A_D2" and r["how"].startswith("spire metadata")
+    assert N.provenance_of("spire_mag_2", ours)["self_derived"] == "0"
+    assert N.provenance_of("spire_mag_3", ours)["self_derived"] == "unknown"
+    monkeypatch.setattr(N, "mgnify_sample", lambda gid: ("SAMEA114823858", ""))
+    r = N.provenance_of("MGYG000492406", ours)
+    assert r["self_derived"] == "0" and r["biosample"] == "SAMEA114823858"
+    assert N.provenance_of("UNKNOWN_ID", ours)["self_derived"] == "unknown"
 
 
 def test_full_ref_ids_and_ingest(tmp_path):

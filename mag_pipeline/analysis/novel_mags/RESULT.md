@@ -34,6 +34,28 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
 * **Tiers of the best hit.** B-self hits are species tier (160 of 162): our own organisms, binned again by others. Independent B hits are mostly genus tier (58 of 75).
 * **The first pass is not the count of record.** The full search over all 59,123 KBDL GenomeArchives (about 5.7 M genomes) can only move MAGs from C or B-self into B or A.
 
+## Second pass: GTDB r232 plus novel_reps (iteration 0, 4:09 PM)
+
+* **novel_reps** is the KBDL clearinghouse's representative set of genomes outside GTDB (SPIRE and MGnify species representatives). Its search finished at 1:10 PM.
+* **Provenance of the 136 novel_reps genomes with a qualifying hit** (128 SPIRE MAGs, 8 MGnify genomes):
+  * SPIRE: the MAG's `derived_from_sample` (SPIRE v1 genome metadata) is a BioSample. **106 of the 128 were binned from our own 39 BioSamples**, so SPIRE re-binned these salterns runs, as Bin Chicken did. The other 22 are independent.
+  * MGnify: the genome's ENA sample (MGnify API). All 8 are independent: MAG BioSamples of a 2021 Danish coastal study, derived from ERS samples that are not ours.
+  * Over both databases, 227 hit genomes: 153 self-derived, 74 independent, 0 unknown.
+
+| reading | MAGs | A | B | B-self | C |
+|---|---|---|---|---|---|
+| Amendment 2 (self-derived set aside) | all 491 | 0 | 138 | 245 | 108 |
+| | KEEP 347 | 0 | 102 | 197 | 48 |
+| | HQ 179 | 0 | 57 | 116 | 6 |
+| as declared (every hit counts) | all 491 | 0 | 383 | (in B) | 108 |
+| | KEEP 347 | 0 | 299 | (in B) | 48 |
+| | HQ 179 | 0 | 173 | (in B) | 6 |
+
+* **What moved from the first pass:** 116 MAGs went from C to B-self (a SPIRE re-binning of our samples), 30 from C to B, and 33 from B-self to B (an independent hit in novel_reps).
+* **Tiers of the best independent hit (B):** species 60, genus 78.
+* **Class C:** 108 MAGs, of which 48 pass the QC gate and 6 are high quality. 84 of the 108 have a hit at ≥ 83% ANI that covers less than 15% of the MAG, so most are fragments of organisms that do have relatives in the references.
+* Copies: `iter0/classes.gtdb_r232+novel_reps.tsv`, `iter0/summary.gtdb_r232+novel_reps.json`.
+
 ## Full search (running)
 
 * **Where:** poplar `/scratch1/afreiburger/clearinghouse_full_2026-12-06`, tmux `ch_full`, nice 19, 16 workers × 2 threads.

@@ -982,3 +982,8 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 4:03 PM CST: full search: 7,830 archives done, 0 failed (restarted 1:20 PM CST, ATB last; ~3,600 archives/h):
   non-ATB done ~10:30 PM CST tonight, ATB by ~late Monday morning. novel_reps first-pass search done 1:10 PM CST
   (2 min 43 s, 5.6 GB).
+- 4:09 PM CST: novel-db second pass (iter0, GTDB r232 + novel_reps): SPIRE provenance via SPIRE v1 metadata
+  derived_from_sample (106 of 128 SPIRE hit genomes binned from our own 39 BioSamples), MGnify via its API (8, all
+  independent, Danish coastal). Amendment 2 reading: all 491 = A 0 / B 138 / B-self 245 / C 108; KEEP 347 = 0/102/197/48;
+  HQ 179 = 0/57/116/6. Declared reading: B 383 / C 108. Not the count of record: the full search (8,222 archives at
+  4:10 PM CST, 0 failed) still runs. Open: Andrew's call on which reading defines DB membership (C, or C + B-self).

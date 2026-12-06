@@ -1,0 +1,12 @@
+{
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run",
+ "checked": "2026-12-05 23:37:31 CST",
+ "after_pool": true,
+ "job": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/step8_reads/job",
+ "sparse": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse",
+ "ok": true,
+ "pool_n_read_pairs": 2000000,
+ "queries_sha256": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee",
+ "n_stub": 0,
+ "problems": []
+}

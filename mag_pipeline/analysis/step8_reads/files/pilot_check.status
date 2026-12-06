@@ -1,0 +1,68 @@
+start 2026-12-05 23:32:59 CST
+[magp 2026-12-05 23:33:03 CST cluster-reads] R2A_B_H2O: 2,000,000 of 19,062,088 pool pairs -> /home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/step8_reads/job
+R2A_B_H2O: 27,080,937 raw pairs, 2,000,000 sampled pairs written -> mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse/sparse_1.fq.gz, mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse/sparse_2.fq.gz
+[magp 2026-12-05 23:35:44 CST cluster-reads] sparse pair OK
+[magp 2026-12-05 23:35:44 CST cluster] targets: 12424 from /home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/clusters/work/targets.tsv
+[magp 2026-12-05 23:35:44 CST cluster] building the pool
+[magp 2026-12-05 23:37:31 CST cluster] pool: 38521 contigs (92666094 bp), 2000000 read pairs
+[magp 2026-12-05 23:37:31 CST cluster] stopped after pool: queries {'contigs': '/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/clusters/work/queries_contigs.fa', 'reads': '/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/clusters/work/queries_reads.fa.gz', 'contigs_sha256': '37c336784c3f4ddb255f8292a7a0a3b50a3d6ebdfca7ada4cf97c9970cc9491a', 'reads_sha256': '7da5de922727ba9a1b3ef68680093f88d757f609d4158936fccf46648b13e24a'}
+{
+ "stopped_after": "pool",
+ "queries": {
+  "contigs": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/clusters/work/queries_contigs.fa",
+  "reads": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/clusters/work/queries_reads.fa.gz",
+  "contigs_sha256": "37c336784c3f4ddb255f8292a7a0a3b50a3d6ebdfca7ada4cf97c9970cc9491a",
+  "reads_sha256": "7da5de922727ba9a1b3ef68680093f88d757f609d4158936fccf46648b13e24a"
+ }
+}
+[magp 2026-12-05 23:37:34 CST cluster-reads] sparse pair OK and step 8's pool matches it
+{
+ "pool_npz_arrays_equal": {
+  "contig_names": true,
+  "contig_len": true,
+  "read_ordinal": true,
+  "read_len": true
+ },
+ "n_read_pairs": [
+  2000000,
+  2000000
+ ],
+ "queries_reads_text_sha256": {
+  "pilot": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee",
+  "sparse": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee",
+  "manifest": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee"
+ },
+ "queries_contigs_sha256": {
+  "pilot": "37c336784c3f4ddb255f8292a7a0a3b50a3d6ebdfca7ada4cf97c9970cc9491a",
+  "sparse": "37c336784c3f4ddb255f8292a7a0a3b50a3d6ebdfca7ada4cf97c9970cc9491a"
+ },
+ "pool_counts_equal": {
+  "n_contigs": true,
+  "contig_bp": true,
+  "n_read_pairs": true
+ },
+ "reads_bp": [
+  595669516,
+  595669516
+ ],
+ "params_differ": {
+  "reads1": [
+   null,
+   "mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse/sparse_1.fq.gz"
+  ],
+  "reads2": [
+   null,
+   "mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse/sparse_2.fq.gz"
+  ]
+ },
+ "sparse_bytes": {
+  "sparse_1.fq.gz": 232558259,
+  "sparse_2.fq.gz": 218514584
+ },
+ "raw_bytes": [
+  2883105606,
+  2694178940
+ ],
+ "PASS": true
+}
+end 2026-12-05 23:37:39 CST

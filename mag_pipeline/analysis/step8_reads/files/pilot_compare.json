@@ -1,0 +1,49 @@
+{
+ "pool_npz_arrays_equal": {
+  "contig_names": true,
+  "contig_len": true,
+  "read_ordinal": true,
+  "read_len": true
+ },
+ "n_read_pairs": [
+  2000000,
+  2000000
+ ],
+ "queries_reads_text_sha256": {
+  "pilot": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee",
+  "sparse": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee",
+  "manifest": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee"
+ },
+ "queries_contigs_sha256": {
+  "pilot": "37c336784c3f4ddb255f8292a7a0a3b50a3d6ebdfca7ada4cf97c9970cc9491a",
+  "sparse": "37c336784c3f4ddb255f8292a7a0a3b50a3d6ebdfca7ada4cf97c9970cc9491a"
+ },
+ "pool_counts_equal": {
+  "n_contigs": true,
+  "contig_bp": true,
+  "n_read_pairs": true
+ },
+ "reads_bp": [
+  595669516,
+  595669516
+ ],
+ "params_differ": {
+  "reads1": [
+   null,
+   "mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse/sparse_1.fq.gz"
+  ],
+  "reads2": [
+   null,
+   "mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse/sparse_2.fq.gz"
+  ]
+ },
+ "sparse_bytes": {
+  "sparse_1.fq.gz": 232558259,
+  "sparse_2.fq.gz": 218514584
+ },
+ "raw_bytes": [
+  2883105606,
+  2694178940
+ ],
+ "PASS": true
+}

@@ -813,3 +813,24 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - on poplar wrap tools/reads_job_remote.py in tmux + nice; check `uptime; free -g` and per-GPU free memory before each
     launch (the pilot run took GPU 1 from 42 to 84 of 96 GB beside 4 wetland workers); one sample at a time per GPU;
   - the remote script has not yet run with --backend gpu: run the first sample alone and read its manifest before the rest.
+
+## 2026-12-05 late evening (Andrew's answers, 11:20 PM CST)
+- Decision 8: confirmed that unflagged cluster genomes passing the filters join the pool (cluster.0027 stays).
+  "Cluster genomes should be a probabilistic genome just the same as MAG-sourced": they are (same synth.build
+  builder, k/n over references; 816 of 2,323 pilot cluster genomes have 2-5 references). cluster_pool.py now gives
+  every manifest entry genome_path (the probabilistic genome), genome_object_path, genomes and n_references; pilot
+  pool rerun 11:23 PM CST (QC reused through members_sha256). 3 of the 12 pooled MAGs abstained in step 1 and have no
+  probabilistic genome.
+- Decision 2: GPU route kept with its +3.6% one-directional shift (accepted).
+- Decision 1: Andrew asked what GUNC is and when to pick each rule; answered in chat. Still open.
+- Step 8 for the 18 R1/SF2 (Andrew: "why can't they be run on whatever machine already has the reads?"): only step 8's
+  pool stage touches raw reads (the 2 M sampled pairs). New route: cluster-reads-job (FM) ->
+  tools/sparse_pairs_remote.py (reads host: position-preserving sparse FASTQ pair, ~0.45 GB) -> cluster-reads-check ->
+  cluster --reads1/--reads2 <sparse> --max-read-pairs 2000000 --stop-after pool -> cluster-reads-check --after-pool
+  -> cluster again (same args). tests/test_cluster_reads.py 7 pass. Pilot check on FM: analysis/step8_reads/.
+  The sparse step on poplar is a 1-core, ~3-minute job per sample; it runs only after Andrew says so or Bakta has
+  finished (CLAUDE.md exception).
+- 11:32:59-11:37:39 PM CST: step-8 sparse-route pilot check on FM PASSED (analysis/step8_reads/RESULT.md): pool.npz
+  and queries_reads/queries_contigs byte-identical to the pilot's; sparse pair 451 MB vs 5.58 GB raw; remote step
+  2 min 41 s, 1 core, 64 MB. Scratch copy runs/step8_reads_pilot (deletable). Pass --reads1/--reads2 as absolute
+  paths in production.

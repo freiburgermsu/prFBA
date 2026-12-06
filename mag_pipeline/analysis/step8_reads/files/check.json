@@ -1,0 +1,9 @@
+{
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run",
+ "checked": "2026-12-05 23:35:44 CST",
+ "after_pool": false,
+ "job": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/step8_reads/job",
+ "sparse": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run/step8_reads/sparse",
+ "ok": true,
+ "problems": []
+}

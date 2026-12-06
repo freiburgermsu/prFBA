@@ -1103,9 +1103,32 @@ shortfall is reported.
 
   The GPU backend is used only after the equivalence gate in
   `analysis/decision2/` (criterion declared 2026-12-05, 8:06 PM CST, before any GPU output).
-  Step 8 still reads raw pairs by file position (`cluster.py` `extract_pairs`). It therefore
-  needs the raw FASTQs on FM (`cluster --reads1/--reads2`), or runs `--no-reads`; that choice
-  is open.
+  Andrew accepted the GPU backend's one-directional +3.6% on 2026-12-05, 11:20 PM CST ("yes keep
+  the gpu route").
+* **Step 8's read pairs from another host (2026-12-05, after Andrew asked why those samples cannot
+  run on the machine that has the reads).** Step 8 reads raw reads only in its pool stage, to pull
+  the `--max-read-pairs` pairs it samples by raw pair ordinal (`cluster.build_pool`,
+  `extract_pairs`; cluster.py is never edited). REFDB, minimap2 and skani stay on FM, so only the
+  sampled pairs leave the reads host (`cluster_reads.py`, `tools/sparse_pairs_remote.py`):
+  1. `cluster-reads-job --run-dir RD --max-read-pairs N` on FM draws the pairs exactly as
+     build_pool does (`read_pool_ordinals`, then the seeded draw with `cluster.SEED`). It writes
+     `step8_reads/job/` (the ordinals, their sha256, the read table's sha256 and the raw pair
+     count).
+  2. On the reads host, `sparse_pairs_remote.py` writes a position-preserving sparse copy of the
+     raw pair: every record kept in place, each sampled pair verbatim, every other record a 1-base
+     stub. It checks every pair's mate names on the raw reads and records `queries_sha256`, the
+     sha256 of what `extract_pairs` writes for the sampled pairs from the raw reads.
+  3. `cluster-reads-check` on FM checks the manifest against the job and the unchanged read table.
+     Then `cluster ... --reads1/--reads2 <sparse> --max-read-pairs N --stop-after pool` runs,
+     followed by `cluster-reads-check --after-pool`. That check requires step 8's own pool to hold
+     exactly the job's ordinals and no stub-length pair, with query text that hashes to
+     `queries_sha256`. Cluster then reruns with the same arguments, reusing the pool stage.
+
+  A draw that differed from cluster's would make `extract_pairs` write stub sequences without
+  an error. The after-pool check is what catches it (tested). Give `--reads1/--reads2` as
+  absolute paths: the resume compares the path strings. The pilot check (2026-12-05, 11:33–11:37
+  PM CST) gave a pool and query text byte-identical to the pilot's own; the sparse pair was 451 MB
+  against 5.58 GB raw (`analysis/step8_reads/RESULT.md`).
 
 ## 8. Step 7: own genomes for long fragments (`fragments.py`, `validation/length_study/`)
 
@@ -1497,8 +1520,16 @@ designs have numbers.
   GUNC pass; HQ ≥ 90 / < 5). Outcomes: POOLED_HQ, POOLED_MQ, FAILED_QC, NOT_ASSESSABLE (reads
   only). Flags on every row: `on_mag_reference:<mag>` (a top-hit reference credits that MAG in
   step 6) and `same_references_as:<mag>` (built from exactly the MAG's reference set). Flagged
-  clusters are pooled when they pass. Writes `<run>/pool/` only; `pool/manifest.json` is the
-  sample's pool: the KEEP MAGs of `final/` plus the pooled cluster genomes.
+  clusters are pooled when they pass, and so are unflagged ones (Andrew confirmed both on
+  2026-12-05, 11:20 PM CST). Writes `<run>/pool/` only; `pool/manifest.json` is the sample's
+  pool: the KEEP MAGs of `final/` plus the pooled cluster genomes.
+* MAG and cluster genomes are the same kind of probabilistic genome (Andrew, 2026-12-05: "cluster
+  genomes should be a probabilistic genome just the same as MAG-sourced probabilistic genomes").
+  Both are built by `synth.build` (the fast builder, BV-BRC annotation). A feature's probability
+  is k/n over the genome's references: one reference for a MAG, 1 to 5 consensus references for
+  a cluster. Every manifest entry carries `genome_path` (the probabilistic genome), the KBase
+  object path in `genome_object_path`, the references in `genomes`, and `n_references`. A MAG
+  whose step 1 abstained has none of them.
 * **`clearinghouse`** (`clearinghouse.py`). Step 8's `no_hit` contigs (skani, step 7's call
   rule: AF_query ≥ 50, tiers 95 / 85 / 80) and read pairs (sylph 1.0.0 `profile -u`) are searched
   against GTDB r232 species representatives and the 78,132 novel representatives (contigs only;

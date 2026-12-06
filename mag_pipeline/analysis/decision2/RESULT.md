@@ -38,10 +38,10 @@ What differs:
 * **Runtime:** GPU 196 s of classify, 3 min 17 s wall, peak RSS 17.9 GB, on one H100. CPU: 585 s on FM with
   8 threads.
 
-**Caveat for Andrew:** the 18 R1/SF2 samples will be the only ones on this backend. Their read credit would
-therefore run about 3–4% higher than the CPU backend would give. That backend effect is confounded with the sample
-group, so cross-group comparisons of read credit should allow for it. Every R1/SF2 read section records
-`classify.backend: gpu`.
+**Caveat, accepted by Andrew (2026-12-05, 11:20 PM CST: "yes keep the gpu route"):** the 18 R1/SF2 samples will
+be the only ones on this backend. Their read credit would therefore run about 3–4% higher than the CPU backend would
+give. That backend effect is confounded with the sample group, so cross-group comparisons of read credit should
+allow for it. Every R1/SF2 read section records `classify.backend: gpu`.
 
 ## 2. The route itself: regression PASSED
 
@@ -97,9 +97,9 @@ The pilot, built by `prod_2026-12-04` and regated by prod_gate's gate code, impo
   RECRUITED Jaccard 0.944, no wrong MAG.
 * `files/regress.sh`, `files/regress_result.json` and `files/regress_cpu_manifest.json`: the route regression.
 
-## Still open
+## Step 8 for these samples (resolved 2026-12-05)
 
-Step 8 reads raw pairs by file position (`cluster.py`, which is never edited), so it needs the raw FASTQs on FM.
-The alternative is `cluster --no-reads` for these 18 samples. Copying the 105 GB ran at about 2.1 MB/s per rsync
-stream on 12-05, and parallel streams added up (2 streams gave about 4.2 MB/s). How far that scales is not
-measured.
+Step 8 reads raw pairs by file position (`cluster.py`, which is never edited). Copying the 105 GB
+to FM, or running `cluster --no-reads`, are no longer needed. Only the 2 M sampled pairs leave poplar,
+as a position-preserving sparse FASTQ pair that cluster.py reads unchanged. The pilot check is
+byte-identical: `analysis/step8_reads/RESULT.md`.

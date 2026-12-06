@@ -44,10 +44,12 @@ def test_members_and_reads():
 
 
 def test_pool_entries_keeps_only_keep_mags_and_passing_clusters():
-    mags = {"S__bin.1": {"keep": True, "hq": True}, "S__bin.2": {"keep": False, "hq": False}}
+    mags = {"S__bin.1": {"keep": True, "hq": True, "genomes": ["g1"]},
+            "S__bin.2": {"keep": False, "hq": False, "genomes": []}}
     rows = [dict(outcome=o, genome_key=f"S__cluster.{i}", cluster=i, tier="species", flags=[], on_mag_reference=[],
                  same_references_as=[], checkm2_completeness=60.0, checkm2_contamination=1.0, checkm2_model="general",
-                 gunc_pass=True, n_contigs=1, contig_bp=1, genome_path="x", evidence_fasta="y")
+                 gunc_pass=True, n_contigs=1, contig_bp=1, genome_path="x", genome_object_path="z",
+                 built_refs=["g2", "g3"], evidence_fasta="y")
             for i, o in enumerate(CP.OUTCOMES)]
     pool = CP.pool_entries(mags, rows)
     assert set(pool) == {"S__bin.1", "S__cluster.0", "S__cluster.1"}
@@ -83,7 +85,8 @@ def fake_run(tmp_path):
          ["mag", "status", "keep_final", "hq_final", "checkm2_completeness_final", "checkm2_contamination_final",
           "gunc_pass_final"])
     C.write_json(str(rd / "final" / "manifest.json"),
-                 {"_meta": {}, "S__bin.1": {"genomes": ["g1"], "genome_path": "/x/bin1.json"}})
+                 {"_meta": {}, "S__bin.1": {"genomes": ["g1"], "genome_path": "/x/bin1.json",
+                                            "genome_object_path": "/x/go/bin1.json"}})
     _tsv(str(rd / "clusters" / "clusters.tsv"),
          [dict(cluster="0", n_members="3", top_gids="g1", tier="species", genome_key="S__cluster.0000", status="built"),
           dict(cluster="1", n_members="2", top_gids="g7;g8", tier="genus", genome_key="S__cluster.0001", status="built"),
@@ -92,9 +95,12 @@ def fake_run(tmp_path):
          ["cluster", "n_members", "top_gids", "tier", "genome_key", "status"])
     C.write_json(str(rd / "clusters" / "synth" / "manifest.json"), {
         "_meta": {},
-        "S__cluster.0000": {"status": "built", "built_refs": ["g1"], "genome_object_path": "/x/c0.json"},
-        "S__cluster.0001": {"status": "built", "built_refs": ["g7"], "genome_object_path": "/x/c1.json"},
-        "S__cluster.0002": {"status": "built", "built_refs": ["g9"], "genome_object_path": "/x/c2.json"}})
+        "S__cluster.0000": {"status": "built", "built_refs": ["g1"], "genome_path": "/x/c0.json",
+                            "genome_object_path": "/x/go/c0.json"},
+        "S__cluster.0001": {"status": "built", "built_refs": ["g7", "g8"], "genome_path": "/x/c1.json",
+                            "genome_object_path": "/x/go/c1.json"},
+        "S__cluster.0002": {"status": "built", "built_refs": ["g9"], "genome_path": "/x/c2.json",
+                            "genome_object_path": "/x/go/c2.json"}})
     t = pa.table({"fragment": ["S__unbinned|n1", "S__unbinned|n2", "S__unbinned|n3", "S__R|5", "S__R|6"],
                   "kind": ["contig", "contig", "contig", "read_pair", "read_pair"],
                   "length": [200, 120, 80, 300, 300],
@@ -145,6 +151,10 @@ def test_run_end_to_end(fake_run, monkeypatch):
     c0 = man["S__cluster.0000"]
     assert c0["source"] == "cluster_genome" and "on_mag_reference:S__bin.1" in c0["flags"]
     assert "same_references_as:S__bin.1" in c0["flags"] and c0["genome_path"] == "/x/c0.json"
+    # MAG and cluster entries describe their probabilistic genome the same way
+    b1 = man["S__bin.1"]
+    for e, gp, go in ((c0, "/x/c0.json", "/x/go/c0.json"), (b1, "/x/bin1.json", "/x/go/bin1.json")):
+        assert (e["genome_path"], e["genome_object_path"], e["genomes"], e["n_references"]) == (gp, go, ["g1"], 1)
     assert s["pool_clusters"] == 1 and s["pool_clusters_on_mag_reference"] == 1
     assert s["outcomes"] == {"POOLED_HQ": 0, "POOLED_MQ": 1, "FAILED_QC": 1, "NOT_ASSESSABLE": 1}
     assert not os.path.exists(fake_run / "final" / "pool")                # nothing written outside pool/

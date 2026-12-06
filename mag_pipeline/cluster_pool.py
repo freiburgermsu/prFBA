@@ -23,6 +23,13 @@ Flags (recorded on every row, pooled or not):
 * same_references_as:<mag>: the cluster genome was built from exactly the MAG's reference set, so
   the two genome objects carry the same functions (a duplicate model of the same species).
 
+A cluster genome is the same kind of probabilistic genome as a MAG's: both are built by synth.build
+(build_synthetic_genomes.build_for_asv, BV-BRC PATRIC annotation, feature probability = k/n over the
+references), in the same format. A MAG's references are its selection (one by default, so every probability
+is 1.0); a cluster's are its consensus references (1 to 5). Pool entries of both kinds carry genome_path (the
+probabilistic genome with its selection provenance), genome_object_path (the KBase genome object), the
+references and their number.
+
 Writes only under <run>/pool/: cluster_bins/ (inputs), qc/ (CheckM2, GUNC), cluster_qc.tsv,
 manifest.json (the pool: KEEP MAGs from final/ plus pooled cluster genomes) and REPORT.md.
 Never writes into final/, clusters/ or the rollout.
@@ -98,7 +105,7 @@ def pool_entries(mags, cluster_rows):
     pool = {}
     for m, e in sorted(mags.items()):
         if e["keep"]:
-            pool[m] = dict(e, source="mag")
+            pool[m] = dict(e, source="mag", n_references=len(e["genomes"]))
     for r in cluster_rows:
         if r["outcome"] in ("POOLED_HQ", "POOLED_MQ"):
             k = r["genome_key"]
@@ -110,7 +117,9 @@ def pool_entries(mags, cluster_rows):
                            checkm2_completeness=r["checkm2_completeness"],
                            checkm2_contamination=r["checkm2_contamination"], checkm2_model=r["checkm2_model"],
                            gunc_pass=r["gunc_pass"], n_contigs=r["n_contigs"], contig_bp=r["contig_bp"],
-                           genome_path=r["genome_path"], evidence_fasta=r["evidence_fasta"])
+                           genomes=r["built_refs"], n_references=len(r["built_refs"]),
+                           genome_path=r["genome_path"], genome_object_path=r["genome_object_path"],
+                           evidence_fasta=r["evidence_fasta"])
     return pool
 
 
@@ -128,6 +137,7 @@ def _final_mags(run_dir):
                       checkm2_contamination=Q._num(r["checkm2_contamination_final"]),
                       gunc_pass=r["gunc_pass_final"] in ("1", "True"), status=r["status"],
                       genomes=e.get("genomes") or [], genome_path=e.get("genome_path"),
+                      genome_object_path=e.get("genome_object_path"),
                       evidence_fasta=os.path.join(fin, "bins", f"{m}.fa"),
                       flags=list(e.get("flags") or []) + ([f"audit_status:{e['audit_status']}"]
                                                          if e.get("audit_status") else []))
@@ -219,7 +229,7 @@ def run(run_dir, *, threads=8, dry_run=False, force=False):
                            n_contigs=len(mem.get(cl, ())), contig_bp=sum(ln for _, ln in mem.get(cl, ())),
                            n_read_pairs=rp.get(cl, 0), on_mag_reference=on_ref, same_references_as=same,
                            built_refs=built, flags=flags_for(on_ref, same, r["tier"]),
-                           genome_path=e.get("genome_object_path") or e.get("genome_path"))
+                           genome_path=e.get("genome_path"), genome_object_path=e.get("genome_object_path"))
         if mem.get(cl):
             members[key] = mem[cl]
     C.log(f"{len(by_key):,} built cluster genomes; {len(members):,} have member contigs "

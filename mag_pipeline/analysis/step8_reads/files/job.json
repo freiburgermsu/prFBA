@@ -1,0 +1,20 @@
+{
+ "sample": "R2A_B_H2O",
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/step8_reads_pilot/run",
+ "created": "2026-12-05 23:33:03 CST",
+ "read_assignments_sha256": "7f9831b955037aa73cb2f2ac6fbd027022e4e1df256af7eeda4e16aa0706f87d",
+ "max_read_pairs": 2000000,
+ "seed": 1729,
+ "n_pool_before_cap": 19062088,
+ "n_sampled": 2000000,
+ "ordinals_file": "ordinals.npy",
+ "ordinals_sha256": "b66fc7aa36841c2ae2071ee0a2df47ca9ea703a6d49cf14361a00c4b4d23cce4",
+ "raw_pairs": 27080937,
+ "reads1": "/home/freiburger/Documents/salterns_rollout_local/rollout/reads/R2A_B_H2O/map_1.fq.gz",
+ "reads2": "/home/freiburger/Documents/salterns_rollout_local/rollout/reads/R2A_B_H2O/map_2.fq.gz",
+ "cluster_py_sha256": "1b2aa99424b2e27fcef98c34899c0776a95a51768cfacc96bd025ec08f6ddc33",
+ "cluster_args": [
+  "--max-read-pairs",
+  "2000000"
+ ]
+}

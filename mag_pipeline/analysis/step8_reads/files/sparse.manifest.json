@@ -1,0 +1,32 @@
+{
+ "sample": "R2A_B_H2O",
+ "ordinals_sha256": "b66fc7aa36841c2ae2071ee0a2df47ca9ea703a6d49cf14361a00c4b4d23cce4",
+ "n_sampled": 2000000,
+ "read_assignments_sha256": "7f9831b955037aa73cb2f2ac6fbd027022e4e1df256af7eeda4e16aa0706f87d",
+ "max_read_pairs": 2000000,
+ "seed": 1729,
+ "raw_pairs": 27080937,
+ "raw_pairs_seen": 27080937,
+ "pairs_written": 2000000,
+ "queries_sha256": "34712a380807acc01e05415fae0144d4ddf7879e013b05869c18e7e57210fcee",
+ "mate_names_checked": "every pair",
+ "stub": "@s\nN\n+\nI\n",
+ "stub_pair_len": 2,
+ "host": "frankensteinsmonster",
+ "created": "2026-12-05 23:35:44 CST",
+ "reads1_stamp": {
+  "path": "/home/freiburger/Documents/salterns_rollout_local/rollout/reads/R2A_B_H2O/map_1.fq.gz",
+  "size": 2883105606,
+  "mtime_ns": 1794600505154720000
+ },
+ "reads2_stamp": {
+  "path": "/home/freiburger/Documents/salterns_rollout_local/rollout/reads/R2A_B_H2O/map_2.fq.gz",
+  "size": 2694178940,
+  "mtime_ns": 1794600505163732000
+ },
+ "sparse": {
+  "sparse_1.fq.gz": 232558259,
+  "sparse_2.fq.gz": 218514584
+ },
+ "seconds": 160.4
+}

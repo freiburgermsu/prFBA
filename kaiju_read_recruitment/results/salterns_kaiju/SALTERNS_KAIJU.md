@@ -110,8 +110,8 @@ How to read this table:
 
 | file | what |
 |---|---|
-| `run_salterns_kaiju.sh`, `status.log` | Kaiju run on poplar (`/scratch1/afreiburger/salterns_kaiju_uniref90`, outputs `out/<S>.kaiju.out.gz`, 4.7 GB) |
-| `run_tables.sh`, `tables_status.log` | per-sample `kaiju2table` and per-taxid counts; each sample is checked against its pair count |
+| `run_salterns_kaiju.sh`, `kaiju_run.status` (copy of poplar's `status.log`) | Kaiju run on poplar (`/scratch1/afreiburger/salterns_kaiju_uniref90`, outputs `out/<S>.kaiju.out.gz`, 4.7 GB) |
+| `run_tables.sh`, `tables.status` (copy of poplar's `tables_status.log`) | per-sample `kaiju2table` and per-taxid counts; each sample is checked against its pair count |
 | `kaiju2table_phylum_family_genus.tar.gz` | the per-sample phylum, family and genus tables (species tables, 73 MB, and taxid counts stay in `work/salterns_kaiju/tables/` on FM and in `tables/` on poplar) |
 | `salterns_kaiju_profile.json` | per sample and pooled, per class: pairs, Kaiju reach, rank reached, domain, catalogue genus/family shares; top genera (all, tier-3 input, nt_unclassified; in and out of the catalogue); the `kaiju2table` cross-check |
 | `per_sample.tsv` | one row per sample: class shares, Kaiju reach of the tier-3 input, domains, catalogue shares |

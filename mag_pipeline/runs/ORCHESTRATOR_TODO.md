@@ -945,3 +945,18 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   purity 0.871, ARI 0.730; the remaining excess is in organisms without a relative (cover90 clusters median 8.5 vs 2).
   ~12:27 PM CST Andrew: "yes, make V3 production for now and explore other non-reference methods of merging clusters on
   their coverage and internal likeness". In progress (see below).
+- 12:33-12:38 PM CST: V3 in production: stage `cluster-merge` (cluster_merge.py; DESIGN 9.0), after `cluster` in
+  pipeline.STAGES; writes <run>/clusters_v3/ (keys <sample>__clusterv3.NNNN), label `uncalibrated` (evidence
+  exploratory); cluster-pool now pools clusters_v3 (--clusters-subdir; driver passes it); clearinghouse unchanged
+  (no-hit fragments are not touched by the merge). On cluster_sim FULL it reproduces depth_rank V3 exactly (2,203 ->
+  1,032, 964 eligible, same partition; tests/test_cluster_merge.py). Commit fca2ff0. Snapshot prod_v3_2026-12-06
+  (use it, not prod_gate_2026-12-04, for any step-8 production). Pilot R2A_B_H2O.v2: 3,307 -> 1,937 clusters,
+  merged genomes building in unit magp-v3-pilot (writes only clusters_v3/). Exploration of non-reference merges
+  (coverage, composition) running in analysis/cluster_merge/ (bar fixed in PLAN.md before scoring).
+- 12:40 PM CST: salterns session: Andrew chose option C for TF (refines on TF only after wetland's TF assemblies;
+  that is ~12-14..16, after the FM lanes finish ~Tue/Wed), so TF stays out of refine; he said I take further
+  updates on step 8 all-reads, V1, the sizing run and the 200 W cap.
+- 12:42 PM CST: novel-db provenance + classify (Amendment 2) on the gtdb_r232 first pass, iter0: all 491 = B 75 /
+  B-self 162 / C 254 (KEEP 347: 54/135/158; HQ 179: 27/88/64); A 0. Declared reading B 237 / C 254. Independent B
+  mostly genus tier (58 of 75). Saved as iter0/classes.gtdb_r232_only.tsv. annotate (C + B-self, 416 MAGs: Prodigal
+  then RAST service) running as unit novel-db-annotate-iter0.

@@ -5,8 +5,9 @@ many of these such MAGs exist"). The rule was declared before any hit: analysis/
 
   python -m mag_pipeline novel-db collect  --stage iter0|final [--root R] [--out O]
   python -m mag_pipeline novel-db search   --stage S --db gtdb_r232[=PATH] [--db novel_reps[=PATH]]
+  python -m mag_pipeline novel-db provenance --stage S         # are the hit genomes our own reads?
   python -m mag_pipeline novel-db classify --stage S
-  python -m mag_pipeline novel-db annotate --stage S          # class C: Prodigal + RAST service
+  python -m mag_pipeline novel-db annotate --stage S          # C and B-self: Prodigal + RAST service
   python -m mag_pipeline novel-db build    --stage S          # genomes, skani DB, species clusters
 
 collect: step 1's abstained MAGs of each sample (iteration 0, or each <S>.<tag> run's final
@@ -14,7 +15,11 @@ iteration once its lane status reads DONE, which the lane writes only after gate
 search: step 1's skani command against the clearinghouse databases, cached by the query FASTA's
 sha256. classify: classes A (a qualifying hit with a BV-BRC PATRIC genome), B (qualifying hits,
 none with one) and C (no qualifying hit: ANI >= 83 with AF_query >= 15 in neither database).
-annotate/build: class C only. Writes only under --out (default runs/novel_mag_db).
+Amendment 2 (RULE.md, 12:32 PM CST): genomes binned from the 39 salterns runs themselves are not
+references; provenance looks each qualifying-hit genome up (provenance.tsv), and classify writes
+both readings: class_declared (every hit counts: A/B/C) and class (self-derived hits set aside:
+A/B/B-self/C). annotate: C and B-self; build: class C (the declared reading) until Andrew decides.
+Writes only under --out (default runs/novel_mag_db).
 """
 import collections
 import concurrent.futures as cf
@@ -47,9 +52,15 @@ SOURCE = "MAG self-annotation (RAST service)"
 
 Q_COLS = ("stage", "sample", "mag", "run_dir", "iteration", "fasta", "sha256", "bp", "n_contigs",
           "keep", "hq", "checkm2_completeness", "checkm2_contamination")
-CLASS_COLS = Q_COLS + ("class", "n_qualifying", "best_db", "best_ref", "best_ani", "best_af_query",
-                       "best_af_ref", "best_tier", "bvbrc_genome_id", "ch_rule_hit",
+CLASS_COLS = Q_COLS + ("class", "class_declared", "n_qualifying", "n_qualifying_independent",
+                       "best_db", "best_ref", "best_ani", "best_af_query",
+                       "best_af_ref", "best_tier", "best_self_derived", "bvbrc_genome_id", "ch_rule_hit",
                        "best_any_db", "best_any_ref", "best_any_ani", "best_any_af_query")
+PROV_COLS = ("ref", "self_derived", "how", "biosample", "organism", "matched", "cited")
+#: the 39 salterns runs and BioSamples (Amendment 2): manifest of the reassembly
+SALTERNS_MANIFEST = os.path.join(C.DOCS, "salterns", "reassembly_2026", "manifest.tsv")
+SELF_ARCHIVES = ("kbasemag.Salterns.",)
+UA = {"User-Agent": "prFBA-research-client/1.0"}
 
 
 def _p(out, *a):
@@ -188,12 +199,21 @@ def tier(ani):
     return "below"
 
 
-def classify_hits(hits, amap):
+def qualifying(hits):
+    return sorted((h for h in hits if h[2] >= ANI_MIN and h[3] >= AF_MIN), key=lambda h: (-h[2], -h[3]))
+
+
+def classify_hits(hits, amap, self_refs=frozenset()):
     """hits: [(db, ref_id, ani, af_query, af_ref)] -> (class, qualifying hits sorted best first,
-    BV-BRC genome id of the best resolvable qualifying hit or '')."""
-    qual = sorted((h for h in hits if h[2] >= ANI_MIN and h[3] >= AF_MIN), key=lambda h: (-h[2], -h[3]))
+    BV-BRC genome id of the best resolvable qualifying hit or ''). Hits to refs in self_refs
+    (self-derived, Amendment 2) are set aside: a MAG whose only qualifying hits are self-derived
+    is 'B-self'. With the default empty set this is the rule as declared (A/B/C)."""
+    allq = qualifying(hits)
+    qual = [h for h in allq if h[1] not in self_refs]
+    if not allq:
+        return "C", allq, ""
     if not qual:
-        return "C", qual, ""
+        return "B-self", allq, ""
     for db, ref, *_ in qual:
         if db == "gtdb_r232":
             gid = (amap.get(ref) or {}).get("bvbrc_genome_id") or ""
@@ -216,16 +236,138 @@ def _hits(out, sha, dbs):
     return hits
 
 
+def salterns_ids(path=SALTERNS_MANIFEST):
+    """{SRR run or SAMN BioSample: sample} of the 39 salterns metagenomes."""
+    out = {}
+    for r in C.read_tsv(path):
+        out[r["srr"]] = r["sample"]
+        out[r["biosample"]] = r["sample"]
+    return out
+
+
+def read_provenance(out=OUT):
+    p = _p(out, "provenance.tsv")
+    return {r["ref"]: r for r in C.read_tsv(p)} if os.path.exists(p) else {}
+
+
+def self_refs(prov):
+    return frozenset(k for k, v in prov.items() if v["self_derived"] == "1")
+
+
+def _get(url, tries=4):
+    import time
+    import urllib.request
+    err = None
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read().decode()
+        except Exception as exc:  # noqa: BLE001
+            err = exc
+            if getattr(exc, "code", None) == 404:
+                break
+            time.sleep(2 + 3 * k)
+    raise err
+
+
+def biosample_record(bs):
+    """Text of a BioSample record: ENA's XML, else NCBI's."""
+    try:
+        return _get(f"https://www.ebi.ac.uk/ena/browser/api/xml/{bs}"), "ena"
+    except Exception:  # noqa: BLE001
+        return _get(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id={bs}"), "ncbi"
+
+
+def assembly_biosample(acc):
+    """(BioSample accession, organism) of an INSDC assembly accession (NCBI assembly esummary)."""
+    import time
+    ids = json.loads(_get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=assembly&term="
+                          f"{acc}&retmode=json"))["esearchresult"]["idlist"]
+    time.sleep(0.4)
+    if not ids:
+        return "", ""
+    d = json.loads(_get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=assembly&id="
+                        f"{ids[0]}&retmode=json"))["result"]
+    r = d[d["uids"][0]]
+    time.sleep(0.4)
+    return r.get("biosampleaccn", ""), r.get("organism", "")
+
+
+def cited_ids(text, own=""):
+    return set(re.findall(r"\b(?:SRR|ERR|DRR)\d+\b|\bSAM[NED][A-Z]?\d+\b", text)) - {own}
+
+
+def provenance_of(ref, ours, archive=""):
+    """One provenance row (PROV_COLS) for a hit genome id: self-derived if its KBDL archive is an
+    earlier salterns binning, or if its BioSample record cites one of the 39 runs or BioSamples.
+    'unknown' when no record can be found (counted as independent, and reported)."""
+    row = dict(ref=ref, self_derived="0", how="", biosample="", organism="", matched="", cited="")
+    if archive.startswith(SELF_ARCHIVES):
+        return dict(row, self_derived="1", how=f"archive {archive}")
+    bs = ""
+    if re.match(r"^GC[AF]_\d{9}\.\d+$", ref):
+        bs, row["organism"] = assembly_biosample(ref)
+        row["how"] = "assembly"
+    elif re.match(r"^SAM[NED][A-Z]?\d+$", ref):
+        bs, row["how"] = ref, "biosample"
+    if not bs:
+        return dict(row, self_derived="unknown", how=row["how"] or "no INSDC record looked up")
+    text, src = biosample_record(bs)
+    ids = cited_ids(text, bs)
+    hit = sorted({ours[t] for t in ids if t in ours} | ({ours[bs]} if bs in ours else set()))
+    return dict(row, biosample=bs, how=f"{row['how']} -> {src} biosample", matched=",".join(hit),
+                cited=",".join(sorted(ids))[:400], self_derived="1" if hit else "0")
+
+
+def provenance(stage, out=OUT, dbs=tuple(DBS)):
+    """Look up every genome with a qualifying hit to a query of this stage (cached in provenance.tsv)."""
+    prov = read_provenance(out)
+    ours = salterns_ids()
+    refs_ = {}
+    for r in C.read_tsv(_p(out, stage, "queries.tsv")):
+        for h in qualifying(_hits(out, r["sha256"], dbs)):
+            refs_.setdefault(h[1], h[0])
+    todo = sorted(set(refs_) - set(prov))
+    C.log(f"{len(refs_)} qualifying-hit genomes; {len(todo)} to look up ({len(prov)} cached)", STAGE)
+    for i, ref in enumerate(todo, 1):
+        try:
+            prov[ref] = provenance_of(ref, ours, archive=_archive_of(out, ref))
+        except Exception as exc:  # noqa: BLE001
+            prov[ref] = dict(ref=ref, self_derived="unknown", how=f"lookup failed: {type(exc).__name__}",
+                             biosample="", organism="", matched="", cited="")
+        if i % 25 == 0 or i == len(todo):
+            C.write_tsv(_p(out, "provenance.tsv"), (prov[k] for k in sorted(prov)), PROV_COLS)
+            C.log(f"provenance: {i}/{len(todo)}", STAGE)
+    c = collections.Counter(prov[k]["self_derived"] for k in refs_)
+    return dict(n=len(refs_), self_derived=c.get("1", 0), independent=c.get("0", 0), unknown=c.get("unknown", 0))
+
+
+def _archive_of(out, ref):
+    """KBDL archive name of a full-search hit genome (refs_archive.tsv, written by ingest-full)."""
+    p = _p(out, "refs_archive.tsv")
+    if not hasattr(_archive_of, "m") or _archive_of.p != p:
+        _archive_of.p = p
+        _archive_of.m = ({r["ref"]: r["archive"] for r in C.read_tsv(p)} if os.path.exists(p) else {})
+    return _archive_of.m.get(ref, "")
+
+
 def classify(stage, out=OUT, dbs=tuple(DBS)):
     from . import refs
     amap = refs.acc_map()
-    rows = []
+    prov = read_provenance(out)
+    selfs = self_refs(prov)
+    rows, missing = [], set()
     for r in C.read_tsv(_p(out, stage, "queries.tsv")):
         hits = _hits(out, r["sha256"], dbs)
-        cls, qual, gid = classify_hits(hits, amap)
-        best = qual[0] if qual else None
+        missing |= {h[1] for h in qualifying(hits) if h[1] not in prov}
+        decl, _, _ = classify_hits(hits, amap)
+        cls, qual, gid = classify_hits(hits, amap, selfs)
+        indep = [h for h in qual if h[1] not in selfs]
+        best = (indep or qual or [None])[0]
         anyb = max(hits, key=lambda h: (h[2], h[3])) if hits else None
-        rows.append(dict(r, **{"class": cls, "n_qualifying": len(qual),
+        rows.append(dict(r, **{"class": cls, "class_declared": decl, "n_qualifying": len(qual),
+                               "n_qualifying_independent": len(indep),
+                               "best_self_derived": best is not None and best[1] in selfs,
                                "best_db": best and best[0], "best_ref": best and best[1],
                                "best_ani": best and best[2], "best_af_query": best and best[3],
                                "best_af_ref": best and best[4], "best_tier": best and tier(best[2]),
@@ -233,28 +375,34 @@ def classify(stage, out=OUT, dbs=tuple(DBS)):
                                "ch_rule_hit": any(h[2] >= CH_ANI and h[3] >= CH_AF for h in hits),
                                "best_any_db": anyb and anyb[0], "best_any_ref": anyb and anyb[1],
                                "best_any_ani": anyb and anyb[2], "best_any_af_query": anyb and anyb[3]}))
+    if missing:
+        raise RuntimeError(f"{len(missing)} qualifying-hit genomes have no provenance row: run "
+                           f"`novel-db provenance --stage {stage}` first (e.g. {sorted(missing)[:3]})")
     C.write_tsv(_p(out, stage, "classes.tsv"), rows, CLASS_COLS)
     summ = summarize(rows)
+    summ["declared"] = summarize(rows, key="class_declared")
+    summ["provenance"] = dict(collections.Counter(prov[h]["self_derived"] for h in
+                                                  {r["best_ref"] for r in rows if r["best_ref"]}))
     summ.update(stage=stage, dbs=list(dbs), created=C.now_ct(),
                 rule=dict(ani_min=ANI_MIN, af_query_min=AF_MIN, tiers=dict(TIERS), ch_rule=[CH_ANI, CH_AF]))
     C.write_json(_p(out, stage, "summary.json"), summ)
     return summ
 
 
-def summarize(rows):
+def summarize(rows, key="class"):
     def cnt(sel):
-        c = collections.Counter(r["class"] for r in rows if sel(r))
-        return {k: c.get(k, 0) for k in "ABC"} | {"total": sum(c.values())}
+        c = collections.Counter(r[key] for r in rows if sel(r))
+        return {k: c.get(k, 0) for k in ("A", "B", "B-self", "C")} | {"total": sum(c.values())}
     flag = lambda r, k: str(r[k]) == "1"      # noqa: E731
     out = {"all": cnt(lambda r: True), "keep": cnt(lambda r: flag(r, "keep")), "hq": cnt(lambda r: flag(r, "hq")),
            "samples": len({r["sample"] for r in rows})}
     per = collections.defaultdict(collections.Counter)
     for r in rows:
-        per[r["sample"]][r["class"]] += 1
+        per[r["sample"]][r[key]] += 1
     out["per_sample"] = {s: dict(c) for s, c in sorted(per.items())}
-    b = [r for r in rows if r["class"] == "B"]
+    b = [r for r in rows if r[key] == "B"]
     out["B_by_db"] = dict(collections.Counter(r["best_db"] for r in b))
-    out["A_B_tier"] = dict(collections.Counter(f"{r['class']}:{r['best_tier']}" for r in rows if r["class"] != "C"))
+    out["A_B_tier"] = dict(collections.Counter(f"{r[key]}:{r['best_tier']}" for r in rows if r[key] != "C"))
     return out
 
 
@@ -286,9 +434,10 @@ def read_rast_cache(path):
 
 
 def annotate(stage, out=OUT, threads=8, chunk=5000, client=None):
-    """Prodigal on each class-C query (annot/<sha>/), then RAST functions for every protein md5 not in
-    rast_functions.tsv (the service sees md5 ids and sequences only)."""
-    rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] == "C"]
+    """Prodigal on each class-C and class-B-self query (annot/<sha>/), then RAST functions for every
+    protein md5 not in rast_functions.tsv (the service sees md5 ids and sequences only). B-self is
+    annotated too (Amendment 2), so either reading can be built."""
+    rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] in ("C", "B-self")]
     shas = sorted({r["sha256"] for r in rows})
     qdir = _p(out, "query_fasta")
     with cf.ThreadPoolExecutor(threads) as ex:
@@ -301,7 +450,7 @@ def annotate(stage, out=OUT, threads=8, chunk=5000, client=None):
             h = md5(seq)
             if h not in cache:
                 need[h] = seq
-    C.log(f"{len(shas)} class-C genomes; {len(need)} protein md5s to annotate ({len(cache)} cached)", STAGE)
+    C.log(f"{len(shas)} class-C/B-self genomes; {len(need)} protein md5s to annotate ({len(cache)} cached)", STAGE)
     if need:
         if client is None:
             from modelseedpy.core.rast_client import RastClient
@@ -437,8 +586,9 @@ def _species_clusters(members, out, threads):
     return of
 
 
-def build(stage, out=OUT, threads=8):
-    rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] == "C"]
+def build(stage, out=OUT, threads=8, include_b_self=False):
+    keep = ("C", "B-self") if include_b_self else ("C",)
+    rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] in keep]
     rast = read_rast_cache(_p(out, "rast_functions.tsv"))
     tax = _gtdbtk_taxonomy()
     by_sha = {}
@@ -473,7 +623,7 @@ def build(stage, out=OUT, threads=8):
     C.run([C.SKANI, "sketch", "-l", _p(out, "db", "fna.txt"), "-o", sk, "-t", str(threads)],
           log_path=_p(out, "db", "skani.log"), stage=STAGE)
     keep_cl = {m["species_cluster"] for m in members if str(m["keep"]) == "1"}
-    s = dict(stage=stage, created=C.now_ct(), genomes=len(members), species_clusters=len(set(of.values())),
+    s = dict(stage=stage, created=C.now_ct(), classes=list(keep), genomes=len(members), species_clusters=len(set(of.values())),
              species_clusters_with_keep=len(keep_cl), keep=sum(str(m["keep"]) == "1" for m in members),
              hq=sum(str(m["hq"]) == "1" for m in members),
              features_median=sorted(m["n_features"] for m in members)[len(members) // 2] if members else 0,
@@ -509,6 +659,9 @@ def add_cli(sub):
     s.add_argument("--db", action="append", help="name[=path] (default: both)")
     s.add_argument("--threads", type=int, default=8)
     s.set_defaults(fn=lambda a: search(a.stage, _dbs(a.db), a.out, a.threads))
+    v = common(sp.add_parser("provenance"))
+    v.add_argument("--db", action="append")
+    v.set_defaults(fn=lambda a: print(json.dumps(provenance(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))
     k = common(sp.add_parser("classify"))
     k.add_argument("--db", action="append")
     k.set_defaults(fn=lambda a: print(json.dumps(classify(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))
@@ -517,7 +670,10 @@ def add_cli(sub):
     n.set_defaults(fn=lambda a: annotate(a.stage, a.out, a.threads))
     b = common(sp.add_parser("build"))
     b.add_argument("--threads", type=int, default=8)
-    b.set_defaults(fn=lambda a: build(a.stage, a.out, a.threads))
+    b.add_argument("--include-b-self", action="store_true",
+                   help="also MAGs whose only references are genomes binned from our own runs (Amendment 2; "
+                        "Andrew's call)")
+    b.set_defaults(fn=lambda a: build(a.stage, a.out, a.threads, a.include_b_self))
 
 
 if __name__ == "__main__":

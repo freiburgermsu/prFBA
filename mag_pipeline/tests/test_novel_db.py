@@ -65,3 +65,31 @@ def test_build_genome(tmp_path):
     assert g["dna_size"] == 420 and g["num_contigs"] == 2 and len(g["cdss"]) == 3
     assert g["source"] == N.SOURCE and g["source_id"] == "S__b"
     assert not any("fig|" in str(a) for f in g["features"] for a in f["aliases"])
+
+
+def test_b_self_and_both_readings():
+    selfs = frozenset({"GCA_000000003.1"})
+    hits = [("gtdb_r232", "GCA_000000003.1", 99.9, 90.0, 90.0)]
+    assert N.classify_hits(hits, AMAP)[0] == "B"                   # declared reading
+    assert N.classify_hits(hits, AMAP, selfs)[0] == "B-self"        # Amendment 2
+    # an independent qualifying hit further down keeps it B (or A), self-derived hits set aside
+    h2 = hits + [("gtdb_r232", "GCA_000000002.1", 88.0, 30.0, 30.0)]
+    assert N.classify_hits(h2, AMAP, selfs)[0] == "B"
+    h3 = hits + [("gtdb_r232", "GCA_000000001.1", 88.0, 30.0, 30.0)]
+    assert N.classify_hits(h3, AMAP, selfs)[:3:2] == ("A", "123.4")
+    assert N.classify_hits([], AMAP, selfs)[0] == "C"
+
+
+def test_provenance_archive_and_cited_ids(monkeypatch):
+    ours = {"SRR5209944": "R1_A_D2", "SAMN06266236": "R1_A_D2"}
+    r = N.provenance_of("Salt_Pond_x.contigs__", ours, archive="kbasemag.Salterns.group_003")
+    assert r["self_derived"] == "1" and r["how"].startswith("archive")
+    text = ("<DESCRIPTION>assembled from the metagenomic runs SRR5209944,SRR5468419</DESCRIPTION>"
+            "<TAG>sample derived from</TAG><VALUE>SAMN06266236,SAMN06266228</VALUE>")
+    monkeypatch.setattr(N, "assembly_biosample", lambda acc: ("SAMEA117305415", "uncultured Clostridia"))
+    monkeypatch.setattr(N, "biosample_record", lambda bs: (text, "ena"))
+    r = N.provenance_of("GCA_964393495.1", ours)
+    assert r["self_derived"] == "1" and r["matched"] == "R1_A_D2" and r["biosample"] == "SAMEA117305415"
+    monkeypatch.setattr(N, "biosample_record", lambda bs: ("<DESCRIPTION>isolate</DESCRIPTION>", "ena"))
+    assert N.provenance_of("GCA_964393495.1", ours)["self_derived"] == "0"
+    assert N.provenance_of("spire_mag_01758601", ours)["self_derived"] == "unknown"

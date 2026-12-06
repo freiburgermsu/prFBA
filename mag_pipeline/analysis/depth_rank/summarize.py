@@ -40,7 +40,7 @@ D = K[K.type == "depth"].copy()
 levels = ["Organism"] + RANKS
 series = [("clusters", "V0", "#257de0", "clusters, production rule (k0 from neighbourhoods with ≥ 10 best hits)"),
           ("besthit_ge10", "besthit", "#f47230", "best hit, taxa with ≥ 10 read pairs"),
-          ("besthit_ge0.1pct", "besthit", "#00b894", "best hit, taxa with ≥ 0.1% of read pairs"),
+          ("besthit_ge0.1pct", "besthit", "#00b894", "best hit, taxa with ≥ 0.1% of the read pairs in eligible clusters"),
           ("clusters", "V1", "#f2a600", "clusters, k0 threshold scaled with depth (V1)")]
 fig, axs = plt.subplots(1, len(levels), figsize=(16, 4.3), sharey=True)
 for ax, lev in zip(axs, levels):

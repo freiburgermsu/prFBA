@@ -631,3 +631,149 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   active (audit step, 9:33).
 - Next: unchanged (gate fix -> apply -> snapshot prod_gate_2026-12-04 -> regate -> part 2 at
   >= 80 GiB -> holdout -> production cluster with --max-read-pairs 2000000).
+
+## 11:05 AM CST (2026-12-04): gate fix GO; pilot regated; step 7 running; depth test done; pushed
+- Gate-fix verification (scratchpad/gatefix/VERIFY/structured_draft.json, about 10:49 AM CST):
+  GO for production commands A-D then E, under four conditions (snapshot + hash check; B-D in
+  order, stop on undocumented output; doc proposals 6-7 in the launcher; part 2 only after the
+  tune3 map started, at MemAvailable >= 80 GiB). All 26 review findings closed.
+- 10:51:59 AM CST: the 7 verified doc proposals applied (pre copies scratchpad/gatefix/APPLY/pre/):
+  DESIGN.md (4) -> fca0c3d6b8cf9910, README.md (1) -> 90cd502095a1af15, runs/prod_v2_steps6to7.sh
+  (2: gate-check replaces the old exit 3 on reverted MAGs) -> 0e11f8aa289b9258; bash -n ok.
+- 10:53 AM CST: snapshot runs/code_snapshots/prod_gate_2026-12-04. recruit.py 39b06dcb263278cd,
+  fragments.py d27dc4b2908469f7, pipeline.py 50dbd3a40e9c252d, cluster.py 1b2aa994,
+  fragsearch.py 82bf79ff (= CALIBRATION.json). Its SHA256SUMS differ from the verified copy only in
+  analysis/ (depth_rank/summarize.py, hitspace/hitspace_prep.py, hitspace/make_figure.py).
+  Against prod_2026-12-04, steps 1-5 code (refine, synth, qc, refdb, refs, runs, common,
+  contig_audit) is byte-identical; recruit, fragments, pipeline, cluster, tests and
+  validation/planted differ.
+- B1-B5 all as documented (legacy, exit 4; 18 changed MAGs cover the pre-gate table; dry run
+  refused; 18 digests, no mismatch; one recruit-qc plan line).
+- C, 10:54:24-10:54:26 AM CST: regate (recruit-qc 1 s, peak 0.07 GB, CheckM2/GUNC reused):
+  "18 changed MAGs; gate accepts 13, reverts 5; contig table: 451 of 735 RECRUITED rows ->
+  GATE_REVERTED". D1 applied, exit 0, reverted Bin.036/049/055 (maxbin2) + bin.017/043
+  (metabat2); D2 pregate 4a2d9462..., table 465e2372...; D3 exactly the documented plan + note.
+- E1: launcher copied into the snapshot top (0e11f8aa..., bash -n ok). tune3's map ran at 2:37 AM
+  CST (validation/cluster_sim/work/tune_fm.log), MemAvailable 155-161 GiB.
+- E2, 10:54:53 AM CST: unit magp-prod-v2-frag (UNTIL=fragments, THREADS 8, MemoryMax 48G) from
+  prod_gate_2026-12-04. E3 log order (a)-(f) as documented; fragments started 10:54:55 AM CST.
+- E4 at 10:56 AM CST: pool.json "applied final/bins+recruit/bins_gated 50179 451 451 284
+  129933158"; pool.tsv GATE_REVERTED 451 = band e1 201 + e2 250 = removed_by_refine 21 +
+  unbinned 430. Same as the replay.
+- REFDB rebuilt by fragments at 10:55 AM CST: 12,424 genomes, 43.02 Gbp (the 41.9 Gbp in earlier
+  notes predates this). The growth is 377 genomes (1.3 GB) fetched into cache/ref_contigs at
+  7:29-7:31 AM CST by the planted chain's prefetch-refs (566 needed, 189 present). E1 minimap2
+  estimate ~29.2 GB.
+- Tests: tests/test_cluster.py::test_run_outputs_schema_resume_and_refusal failed only because the
+  live CALIBRATION.json now passes (label "cluster_sim_pass 2026-12-04 08:02:04 CST (tier not
+  certified)"). Test-only fix: monkeypatch CL.calibration_label to the real function with a
+  missing path. test_cluster.py 83/83 pass; full suite run started 11:00 AM CST.
+- Git: the prFBA session relayed Andrew's ~10:50 AM CST request to commit and push all work in
+  ~/Documents/prFBA. I rewrote mag_pipeline/.gitignore (runs/* except ORCHESTRATOR_TODO.md,
+  COMPARE_prefix_vs_v2.md and prod_v2_steps6to7.sh; *.npz; hitspace site points.csv and
+  genomes.json; logs) and left the git work to that session, which holds the instruction: it
+  pushed 78ecd37 on hardware-aware-alignment-dispatch (127 files, 5.9 MB) at about 11:01 AM CST.
+  The repo is PUBLIC. Later commits: git pull --ff-only first (other sessions push to it).
+- Depth-rank test (user request C) finished 10:31:32 AM CST (unit magp-depth-rank, success):
+  analysis/depth_rank/results/SUMMARY.md and depth.json. Depth, not rank, drives the over-count:
+  eligible clusters per organism fall from 15.94 (full) to 0.81-0.86 (1/32); genus groups 8.67 ->
+  0.73-0.82, family 5.62 -> 0.66-0.74, phylum 1.42 -> 0.73-0.77 per true taxon. Richness control
+  (rich40 vs rich120match) does not explain it.
+- Hit-space page (user requests A, B, C): analysis/hitspace/site/index.html, sections "why"
+  (read identification, best hit vs composite, why clustering cannot gather a new organism's
+  reads) and "depth" written; fact-check workflow wrjhhrrai (wf_923a829c-0f3) running.
+- Salterns session (peer): 10:41-10:42 AM CST replies (snapshot, capacity, cache safety, rule
+  open); 11:01 AM CST reply: use prod_gate_2026-12-04 (steps 1-5 identical to prod_2026-12-04;
+  its recruit-qc gates the table -> 'applied'); --until recruit-qc unchanged, check gate-check
+  after each sample; hold refine until the rule is set (score_sample's point is combined:031,
+  not competitive), or run competitive as a provisional lane; one lane, MemAvailable >= 110 GiB.
+- Planted chain: checkm2 done 10:55:51 AM CST (48 chimeras, 191 genomes; 192/192 chimera x
+  setting removals accepted by qc.gate); panel-evidence started 10:55:51 AM CST; then
+  panel-score, gate, beside. The production refine rule is decided after it (flag for Andrew),
+  then message the salterns session.
+- Next: page corrections + publish; watch fragments (E1 then E2) and the planted chain; then the
+  step-7 holdout; production cluster with --max-read-pairs 2000000 (gate-check --stage cluster
+  first: fragments_pool_step6_sha256 465e2372...).
+- 11:05 AM CST: unit magp-recruit-holdout (step-6 held-out contig test + ABSENT=all leave-MAG-out)
+  launched from prod_gate_2026-12-04 via runs/code_snapshots/prod_gate_2026-12-04/
+  holdout_from_snapshot.sh (run_holdout.sh's --inner loop cd's into the live tree), RUNS .v2 and
+  .v2.combined, THREADS 4, MemoryMax 16G; outputs validation/recruit_holdout/work/
+  prod_gate_2026-12-04/<run>/. Full test suite 11:00 AM CST: 1052 passed, 1 skipped.
+- Report: step-6 section filled (REPORT_2026-12-03.md; pre copy scratchpad/report/pre_step6/).
+  Read credits are not gated by design (reads were classified against the final MAGs, which a
+  revert keeps): 35,737 pairs credited to the 5 reverted MAGs stand.
+- Page fact-check (wf_923a829c-0f3) found a stale string to clean up later: runs/R2A_B_H2O.v2/
+  pipeline.json records fragments' --skip-reads reason as including "the sr read path has no
+  measured floor", the ground DESIGN 8.3 says the read arm removed (pipeline.py plan note; not
+  changed now: pipeline.py is in the running snapshot).
+- 11:16 AM CST: magp-recruit-holdout done (exit 0). `.v2`: 54/110 withheld contigs back, 0 wrong
+  (precision 1.0, recall 0.49; 0.67 for MAGs with a grouped reference); leave-MAG-out 0/1,100.
+  `.v2.combined`: 54/167 back, 0 wrong; leave-MAG-out 2/1,668 (3,051 bp, Bin.072_sub -> bin.045).
+  Outputs validation/recruit_holdout/work/prod_gate_2026-12-04/<run>/{holdout,absent}.json.
+- 11:20 AM CST: REPORT step-6 held-out bullets and the steps 8-9 depth-versus-rank paragraph
+  added (pre copy scratchpad/report/pre_holdout_depth/).
+- 11:34 AM CST: step 7 (magp-prod-v2-frag) done, exit 0, 2,388 s, peak 36 GB: pool 50,179 contigs;
+  E1 7,878/34,368 and E2 3,780/15,811 resolved -> 11,658 own-genome contigs (37.3 Mbp), 735
+  genomes built, 0 failed; 38,521 contigs (92.7 Mbp) to step 8. REPORT step-7 production bullets added.
+- 11:36 AM CST: gate-check --stage cluster OK (fragments_pool_step6_sha256 465e2372...); dry-run
+  plan cluster only; unit magp-prod-v2-cluster launched from prod_gate_2026-12-04 (pipeline run
+  --adopt --until cluster --threads 8 --args 'cluster=--max-read-pairs 2000000'; MemoryMax 48G,
+  nice 10, CPUWeight 50; MemAvailable 143 GiB at launch). Monitor watch_fm6.sh.
+- 1:22 PM CST: steps 8-9 (magp-prod-v2-cluster) done, exit 0, 6,304 s, no warnings. Pool 38,521
+  contigs + a random 2,000,000 of 19,062,088 uncredited pairs (seed 1729). Read pairs: clustered
+  318,289, too many top hits 8,627, no hit 1,673,084. Contigs: 9,552 / 26 / 28,943. 8,027
+  neighbourhoods; k0 2,746; k 5,171; 3,307 clusters -> 2,323 built (species 1,193, genus 1,129,
+  family 1), 984 too small, 0 abstained/failed/partial.
+  - Mapping: contigs 19.5 min (peak 29 GB); reads 20.5 min (peak 44 GB).
+  - Report filled: steps 8-9 production subsection; "Decisions that are yours" (7 open items,
+    defaults, caveats, not done). Pre copy: scratchpad/report/REPORT_2026-12-03.md.pre_final.
+- 1:25 PM CST: read flow (Sankey) for the pilot: analysis/read_flow/ (read_flow.py compute/plot,
+  read_flow.json, read_flow.png, s_readflow.py.txt).
+  - Final numbers equal the provisional npz route's exactly; an independent re-derivation
+    reproduced all nodes and links (wf_81ddc1c1-497 verify:numbers).
+  - Slide 39 of the salterns brief (s_readflow, inserted after s_new_organisms; F_readflow.png),
+    rebuilt once at 1:25:31 PM CST: 43 slides; the other 42 unchanged.
+  - Step 7-9 keys sent to the salterns session for slide 38.
+- 1:29 PM CST: snapshot prod_gate_2026-12-04: mag_read_lca.py symlink replaced by an identical
+  copy (sha256 8b914955...; FROZEN_mag_read_lca.txt).
+- Clearinghouse capture pilot (poplar, /scratch1/afreiburger/clearinghouse_capture/R2A_B_H2O/,
+  read-only on the DBs; tmux ch_skani_pilot and ch_reads_pilot, nice 10, 8 threads each).
+  - Contigs: the 15,811 step-7 E2 queries (>= 2 kb), searched with skani as step 7 searched
+    r226. GTDB r232 reps done 1:26 PM CST (7.9 min, 42 GB RSS). Under step 7's knobs, resolved
+    rises 3,780 -> 4,085 and species 3,508 -> 3,822; no_hit falls 11,790 -> 11,476. The r226
+    counts reproduce step 7's exactly. novel_reps (78,132 SPIRE/MGnify/ATB/BV-BRC reps) running.
+  - Reads: sylph profile (GTDB r232 syl2db, 20 GB) of the 12,683,419 campaign-U pairs and of all
+    27.08 M pairs, running.
+  - Analysis script: scratchpad/clearinghouse/pilot/analyze_contigs.py.
+- 1:28 PM CST: clearinghouse capture pilot done (all jobs exit 0); write-up and files in
+  analysis/clearinghouse_capture/ (README.md).
+  - Contigs (15,811 E2, >= 2 kb, step-7 knobs): species-tier 3,508 (r226) -> 4,129 with all
+    clearinghouse reps (GTDB r232 + 78,132 novel). bp at species tier 29.0% -> 32.8%. 11,134
+    (70%) still have no skani hit. Novel reps add 307 species calls beyond r232 (299 SPIRE).
+  - Reads (sylph 1.0.0, GTDB r232 c200, -u): 9.89% of the 12.68 M U pairs come from a detected
+    species (407 species, 1-2x coverage each); 29.52% of all pairs (537 species).
+  - Verdict: not adequate capture. Options listed in the README: all 39 samples (reads ~8 min
+    per sample on poplar), step-8 REFDB augmentation test, sylph DB of the novel reps.
+- 1:40 PM CST: clearinghouse README revised after review.
+  - Contig set relabelled: "what no pilot MAG takes"; it includes DECOY/LOW_IDENTITY and was not
+    tested against the 1,455-MAG tier.
+  - Added strata_contigs.py: no hit falls with length, 79.6% (2-3 kb) -> 45.2% (>= 20 kb).
+    Species-call gains are concentrated in step-6 LOW_IDENTITY contigs (16.8% -> 31.8%).
+  - Conclusion softened to a one-sample pilot.
+  - REPORT caution bullet updated with the result.
+- 1:46 PM CST: read-flow claims check (wf_81ddc1c1-497 verify:claims) folded in.
+  - Of 63 claims, 48 were supported, 12 misleading and 3 wrong. The 3 wrong were already fixed in
+    the deck version.
+  - The fixes touch notes, alt text and figure labels; slide 39 was rebuilt alone at 1:46:07 PM
+    CST, and the other 42 slides are unchanged.
+  - read_flow.py now records step9.mag_ref: 72 genomes on MAG-crediting references, holding
+    97,974 of 311,411 pairs.
+  - REPORT: added a caution and decision 8.
+- 2:32 PM CST: the prFBA Kaiju session warned that branch species-groups (c73a28f, not merged) changes
+  mag_read_lca.py, and recruit.py keys its DBs on that file's sha256. mag_read_lca.py was still a
+  symlink to the live file in the other six snapshots (panel_early, planted, planted_early2, prod,
+  readarm, tune). Each was replaced by an identical copy (sha256 8b914955...), with a
+  FROZEN_mag_read_lca.txt note; no process was using them.
+  - prod_gate_2026-12-04, which the running magp-all-iter0-lane1 uses, was frozen at 1:29 PM CST.
+  - Commit/push of the mag_pipeline edits: that session says Andrew asked for everything to be
+    committed. Held for Andrew's own go-ahead (public repo).

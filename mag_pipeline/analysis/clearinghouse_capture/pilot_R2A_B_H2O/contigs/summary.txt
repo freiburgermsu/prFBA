@@ -1,0 +1,13 @@
+15,811 E2 queries (>= 2 kb), 83.7 Mbp
+       table       species         genus        family       low_cov        no_hit      resolved   species_bp%
+        r226         3,508           270             2           241        11,790         3,780         29.0
+   gtdb_r232         3,822           262             1           250        11,476         4,085         31.1
+  novel_reps           566           222             3           207        14,813           791          3.6
+  r232+novel         4,129           262             1           285        11,134         4,392         32.8
+   r226+r232         3,880           246             1           244        11,440         4,127         31.4
+   all three         4,185           246             1           278        11,101         4,432         33.1
+gtdb_r232: vs r226, species gained 372, lost 58; from no_hit to any tier: 329
+novel_reps: vs r226, species gained 324, lost 3,266; from no_hit to any tier: 332
+r232+novel: vs r226, species gained 677, lost 56; from no_hit to any tier: 621
+r226+r232: vs r226, species gained 372, lost 0; from no_hit to any tier: 329
+all three: vs r226, species gained 677, lost 0; from no_hit to any tier: 621

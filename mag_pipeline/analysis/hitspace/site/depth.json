@@ -825,7 +825,7 @@
 {
 "method": "besthit_ge0.1pct",
 "variant": "besthit",
-"label": "best hit, taxa with \u2265 0.1% of read pairs",
+"label": "best hit, taxa with \u2265 0.1% of the read pairs in eligible clusters",
 "level": "Genus",
 "pts": [
 {
@@ -899,7 +899,7 @@
 {
 "method": "besthit_ge0.1pct",
 "variant": "besthit",
-"label": "best hit, taxa with \u2265 0.1% of read pairs",
+"label": "best hit, taxa with \u2265 0.1% of the read pairs in eligible clusters",
 "level": "Family",
 "pts": [
 {
@@ -973,7 +973,7 @@
 {
 "method": "besthit_ge0.1pct",
 "variant": "besthit",
-"label": "best hit, taxa with \u2265 0.1% of read pairs",
+"label": "best hit, taxa with \u2265 0.1% of the read pairs in eligible clusters",
 "level": "Order",
 "pts": [
 {
@@ -1047,7 +1047,7 @@
 {
 "method": "besthit_ge0.1pct",
 "variant": "besthit",
-"label": "best hit, taxa with \u2265 0.1% of read pairs",
+"label": "best hit, taxa with \u2265 0.1% of the read pairs in eligible clusters",
 "level": "Class",
 "pts": [
 {
@@ -1121,7 +1121,7 @@
 {
 "method": "besthit_ge0.1pct",
 "variant": "besthit",
-"label": "best hit, taxa with \u2265 0.1% of read pairs",
+"label": "best hit, taxa with \u2265 0.1% of the read pairs in eligible clusters",
 "level": "Phylum",
 "pts": [
 {

@@ -1,0 +1,260 @@
+{
+ "length": {
+  "2-3 kb": {
+   "n": 7213,
+   "bp": 17375806,
+   "r226": {
+    "no_hit": 6007,
+    "species": 1125,
+    "genus": 48,
+    "low_coverage": 33,
+    "no_hit_bp": 14438160
+   },
+   "clearinghouse": {
+    "no_hit": 5744,
+    "species": 1376,
+    "genus": 50,
+    "low_coverage": 43,
+    "no_hit_bp": 13789563
+   }
+  },
+  "3-5 kb": {
+   "n": 4380,
+   "bp": 16621571,
+   "r226": {
+    "no_hit": 3263,
+    "species": 1011,
+    "genus": 65,
+    "low_coverage": 40,
+    "family": 1,
+    "no_hit_bp": 12305338
+   },
+   "clearinghouse": {
+    "no_hit": 3059,
+    "species": 1197,
+    "genus": 75,
+    "low_coverage": 49,
+    "no_hit_bp": 11518872
+   }
+  },
+  "5-10 kb": {
+   "n": 2665,
+   "bp": 18335917,
+   "r226": {
+    "no_hit": 1698,
+    "genus": 97,
+    "species": 793,
+    "low_coverage": 76,
+    "family": 1,
+    "no_hit_bp": 11622126
+   },
+   "clearinghouse": {
+    "no_hit": 1560,
+    "species": 931,
+    "genus": 84,
+    "low_coverage": 89,
+    "family": 1,
+    "no_hit_bp": 10652400
+   }
+  },
+  "10-20 kb": {
+   "n": 1097,
+   "bp": 14835047,
+   "r226": {
+    "no_hit": 607,
+    "species": 383,
+    "low_coverage": 58,
+    "genus": 49,
+    "no_hit_bp": 8149570
+   },
+   "clearinghouse": {
+    "no_hit": 565,
+    "species": 417,
+    "low_coverage": 71,
+    "genus": 44,
+    "no_hit_bp": 7586270
+   }
+  },
+  ">= 20 kb": {
+   "n": 456,
+   "bp": 16514745,
+   "r226": {
+    "no_hit": 215,
+    "low_coverage": 34,
+    "species": 196,
+    "genus": 11,
+    "no_hit_bp": 7804622
+   },
+   "clearinghouse": {
+    "no_hit": 206,
+    "species": 208,
+    "low_coverage": 33,
+    "genus": 9,
+    "no_hit_bp": 7531304
+   }
+  },
+  "all": {
+   "n": 15811,
+   "bp": 83683086,
+   "r226": {
+    "no_hit": 11790,
+    "species": 3508,
+    "genus": 270,
+    "low_coverage": 241,
+    "family": 2,
+    "no_hit_bp": 54319816
+   },
+   "clearinghouse": {
+    "no_hit": 11134,
+    "species": 4129,
+    "genus": 262,
+    "low_coverage": 285,
+    "family": 1,
+    "no_hit_bp": 51078409
+   }
+  }
+ },
+ "step-6 status": {
+  "UNCLASSIFIED": {
+   "n": 10169,
+   "bp": 47412483,
+   "r226": {
+    "no_hit": 8828,
+    "species": 1236,
+    "genus": 52,
+    "low_coverage": 52,
+    "family": 1,
+    "no_hit_bp": 40261124
+   },
+   "clearinghouse": {
+    "no_hit": 8589,
+    "species": 1429,
+    "genus": 65,
+    "low_coverage": 85,
+    "family": 1,
+    "no_hit_bp": 39252469
+   }
+  },
+  "LOW_IDENTITY": {
+   "n": 2862,
+   "bp": 19568124,
+   "r226": {
+    "no_hit": 2069,
+    "species": 482,
+    "genus": 191,
+    "low_coverage": 119,
+    "family": 1,
+    "no_hit_bp": 10718050
+   },
+   "clearinghouse": {
+    "no_hit": 1660,
+    "species": 909,
+    "genus": 162,
+    "low_coverage": 131,
+    "no_hit_bp": 8534760
+   }
+  },
+  "DECOY": {
+   "n": 1960,
+   "bp": 11787615,
+   "r226": {
+    "no_hit": 522,
+    "species": 1395,
+    "genus": 20,
+    "low_coverage": 23,
+    "no_hit_bp": 1585055
+   },
+   "clearinghouse": {
+    "no_hit": 516,
+    "species": 1407,
+    "genus": 18,
+    "low_coverage": 19,
+    "no_hit_bp": 1557709
+   }
+  },
+  "COMP_COV_OUTLIER": {
+   "n": 276,
+   "bp": 1313192,
+   "r226": {
+    "species": 160,
+    "no_hit": 100,
+    "low_coverage": 13,
+    "genus": 3,
+    "no_hit_bp": 299218
+   },
+   "clearinghouse": {
+    "species": 156,
+    "no_hit": 103,
+    "low_coverage": 12,
+    "genus": 5,
+    "no_hit_bp": 309567
+   }
+  },
+  "GATE_REVERTED": {
+   "n": 250,
+   "bp": 1506010,
+   "r226": {
+    "no_hit": 52,
+    "species": 196,
+    "genus": 1,
+    "low_coverage": 1,
+    "no_hit_bp": 145594
+   },
+   "clearinghouse": {
+    "no_hit": 54,
+    "species": 189,
+    "genus": 4,
+    "low_coverage": 3,
+    "no_hit_bp": 158267
+   }
+  },
+  "LOW_COVERAGE": {
+   "n": 244,
+   "bp": 1826471,
+   "r226": {
+    "no_hit": 197,
+    "low_coverage": 32,
+    "species": 13,
+    "genus": 2,
+    "no_hit_bp": 1243008
+   },
+   "clearinghouse": {
+    "no_hit": 191,
+    "low_coverage": 33,
+    "species": 16,
+    "genus": 4,
+    "no_hit_bp": 1198445
+   }
+  },
+  "AMBIGUOUS": {
+   "n": 49,
+   "bp": 265989,
+   "r226": {
+    "species": 26,
+    "no_hit": 21,
+    "low_coverage": 1,
+    "genus": 1,
+    "no_hit_bp": 64565
+   },
+   "clearinghouse": {
+    "species": 23,
+    "low_coverage": 2,
+    "no_hit": 20,
+    "genus": 4,
+    "no_hit_bp": 63990
+   }
+  },
+  "REMOVED_RETURN_BLOCKED": {
+   "n": 1,
+   "bp": 3202,
+   "r226": {
+    "no_hit": 1,
+    "no_hit_bp": 3202
+   },
+   "clearinghouse": {
+    "no_hit": 1,
+    "no_hit_bp": 3202
+   }
+  }
+ }
+}

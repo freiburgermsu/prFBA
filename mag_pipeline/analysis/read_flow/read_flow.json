@@ -1,0 +1,371 @@
+{
+ "stage": "read_flow compute",
+ "created": "2026-12-04 13:44:12 CST",
+ "sample": "R2A_B_H2O",
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2",
+ "totals": {
+  "pairs": 27080937,
+  "binned": 7827056,
+  "unbinned_contig": 5451904,
+  "unassembled": 13801977
+ },
+ "mags": 28,
+ "db_genomes": 113,
+ "refs": 85,
+ "step6": {
+  "raw_status": {
+   "LOW_IDENTITY": 1438571,
+   "UNCLASSIFIED": 17456756,
+   "DECOY": 159086,
+   "RECRUITED": 191793,
+   "AMBIGUOUS": 7675
+  },
+  "by_origin": {
+   "unbinned_contig": {
+    "RECRUITED": 171053,
+    "OTHER_SPECIES": 128891,
+    "GENUS_FAMILY": 1235903,
+    "NO_HIT": 3916057
+   },
+   "unassembled": {
+    "RECRUITED": 20740,
+    "OTHER_SPECIES": 37870,
+    "GENUS_FAMILY": 202668,
+    "NO_HIT": 13540699
+   }
+  },
+  "recruited_by_mag": {
+   "R2A_B_H2O__maxbin2.Bin.015": 111542,
+   "R2A_B_H2O__maxbin2.Bin.025": 29497,
+   "R2A_B_H2O__maxbin2.Bin.049": 16587,
+   "R2A_B_H2O__maxbin2.Bin.055": 12284,
+   "R2A_B_H2O__metabat2.bin.043": 5261,
+   "R2A_B_H2O__maxbin2.Bin.060": 5226,
+   "R2A_B_H2O__maxbin2.Bin.028": 4197,
+   "R2A_B_H2O__metabat2.bin.017": 1556,
+   "R2A_B_H2O__maxbin2.Bin.066_sub": 1467,
+   "R2A_B_H2O__metabat2.bin.028": 821,
+   "R2A_B_H2O__maxbin2.Bin.027": 784,
+   "R2A_B_H2O__maxbin2.Bin.054_sub": 517,
+   "R2A_B_H2O__metabat2.bin.004": 447,
+   "R2A_B_H2O__maxbin2.Bin.017": 439,
+   "R2A_B_H2O__maxbin2.Bin.072_sub": 276,
+   "R2A_B_H2O__maxbin2.Bin.020": 249,
+   "R2A_B_H2O__metabat2.bin.016": 240,
+   "R2A_B_H2O__concoct.bin.090": 82,
+   "R2A_B_H2O__maxbin2.Bin.019": 74,
+   "R2A_B_H2O__maxbin2.Bin.036": 49,
+   "R2A_B_H2O__maxbin2.Bin.030": 39,
+   "R2A_B_H2O__maxbin2.Bin.033": 39,
+   "R2A_B_H2O__metabat2.bin.045": 36,
+   "R2A_B_H2O__metabat2.bin.023_sub": 27,
+   "R2A_B_H2O__maxbin2.Bin.058": 25,
+   "R2A_B_H2O__metabat2.bin.050": 23,
+   "R2A_B_H2O__maxbin2.Bin.005": 9
+  },
+  "t_species": 0.995,
+  "gate_reverted_mags": [
+   "R2A_B_H2O__maxbin2.Bin.036",
+   "R2A_B_H2O__maxbin2.Bin.049",
+   "R2A_B_H2O__maxbin2.Bin.055",
+   "R2A_B_H2O__metabat2.bin.017",
+   "R2A_B_H2O__metabat2.bin.043"
+  ],
+  "recruited_pairs_in_gate_reverted_mags": 35737
+ },
+ "inputs": {
+  "recruit/summary.json": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/summary.json",
+   "size": 34496,
+   "sha256": "81550cf055a48f5f4792598cbd2f3388d86304d7e47e803538825100f77c68e9"
+  },
+  "recruit/read_assignments.parquet": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/read_assignments.parquet",
+   "size": 35016064,
+   "sha256": "7f9831b955037aa73cb2f2ac6fbd027022e4e1df256af7eeda4e16aa0706f87d"
+  },
+  "recruit/reads/unbinned.mask.npy": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/unbinned.mask.npy",
+   "size": 3385246,
+   "sha256": "be1462ffccad7a5d57f132bdff175078248cb75e2fb33c7e50d1ff4f2a3c05b7"
+  },
+  "campaign unassembled mask": {
+   "path": "/home/freiburger/Documents/unassembled_nt_lca/salterns/runs/R2A_B_H2O/R2A_B_H2O.unassembled.mask.npy",
+   "size": 3385246,
+   "sha256": "a47276d50599bb095ab7400b582678978488cb9f193fe5119f83c2331c8026d2"
+  },
+  "fragments/summary.json": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/fragments/summary.json",
+   "size": 16065,
+   "sha256": "cbcd4f03b5c93e76edcf3b84f6442d0a160482a8c6bf57645002199d3a027f21"
+  },
+  "clusters/work/pool.json": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/clusters/work/pool.json",
+   "size": 3038,
+   "sha256": "7a846e6d40cdd5b7c4d4eeb8b9864ff6b809427780770476feda5fa33cac8381"
+  },
+  "clusters/fragment_clusters.parquet": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/clusters/fragment_clusters.parquet",
+   "size": 10816964,
+   "sha256": "8633c3631774f66cd2fcf6de0d8c755eb4fdec2078581d7a7769f6087aeecba0"
+  },
+  "clusters/clusters.tsv": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/clusters/clusters.tsv",
+   "size": 295361,
+   "sha256": "bd4a75836ab78a8162b73a8f7dabf1773225eb100594cf25ca9bfe8f8201dba4"
+  },
+  "clusters/summary.json": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/clusters/summary.json",
+   "size": 120776,
+   "sha256": "b178538b52ccb79d4031e42aabb20166f42ac05c0e317b0e657b1a9559e0ccd5"
+  },
+  "recruit/plan.json": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/plan.json",
+   "size": 14297,
+   "sha256": "cff6a8a7d0f4627525758157e018b5ab3d4d99fb1206c4cc6d8c93ed78d52e17"
+  }
+ },
+ "contigs": {
+  "unbinned": 50463,
+  "unbinned_bp": 130930134,
+  "recruited_pregate": 735,
+  "step7_pool": 50179,
+  "step7_own_genome": 11658,
+  "step7_pooled": 38521,
+  "step7_genomes": 735,
+  "step7_bp_own_genome": 37267064,
+  "l_star": 150,
+  "l_star_e2": 2000,
+  "recruited_postgate": 284,
+  "gate_reverted_rows": 451
+ },
+ "step8": {
+  "pending": false,
+  "pool": 19062088,
+  "subsample": 2000000,
+  "seed": 1729,
+  "sub": {
+   "unbinned_contig": {
+    "RECRUITED": {
+     "clustered": 0,
+     "unclustered": 0,
+     "uninformative": 0,
+     "no_hit": 0
+    },
+    "OTHER_SPECIES": {
+     "clustered": 13423,
+     "unclustered": 0,
+     "uninformative": 19,
+     "no_hit": 0
+    },
+    "GENUS_FAMILY": {
+     "clustered": 128154,
+     "unclustered": 0,
+     "uninformative": 138,
+     "no_hit": 1101
+    },
+    "NO_HIT": {
+     "clustered": 24601,
+     "unclustered": 0,
+     "uninformative": 577,
+     "no_hit": 385582
+    }
+   },
+   "unassembled": {
+    "RECRUITED": {
+     "clustered": 0,
+     "unclustered": 0,
+     "uninformative": 0,
+     "no_hit": 0
+    },
+    "OTHER_SPECIES": {
+     "clustered": 4058,
+     "unclustered": 0,
+     "uninformative": 1,
+     "no_hit": 1
+    },
+    "GENUS_FAMILY": {
+     "clustered": 19798,
+     "unclustered": 0,
+     "uninformative": 195,
+     "no_hit": 1294
+    },
+    "NO_HIT": {
+     "clustered": 128255,
+     "unclustered": 0,
+     "uninformative": 7697,
+     "no_hit": 1285106
+    }
+   }
+  },
+  "sub_cells": {
+   "unbinned_contig": {
+    "RECRUITED": 0,
+    "OTHER_SPECIES": 13442,
+    "GENUS_FAMILY": 129393,
+    "NO_HIT": 410760
+   },
+   "unassembled": {
+    "RECRUITED": 0,
+    "OTHER_SPECIES": 4060,
+    "GENUS_FAMILY": 21287,
+    "NO_HIT": 1421058
+   }
+  },
+  "est": {
+   "unbinned_contig": {
+    "RECRUITED": {
+     "clustered": 0.0,
+     "unclustered": 0.0,
+     "uninformative": 0.0,
+     "no_hit": 0.0
+    },
+    "OTHER_SPECIES": {
+     "clustered": 128708.81513167683,
+     "unclustered": 0.0,
+     "uninformative": 182.1848683231662,
+     "no_hit": 0.0
+    },
+    "GENUS_FAMILY": {
+     "clustered": 1224068.6363404512,
+     "unclustered": 0.0,
+     "uninformative": 1318.1131436785606,
+     "no_hit": 10516.250515870255
+    },
+    "NO_HIT": {
+     "clustered": 234538.21758934658,
+     "unclustered": 0.0,
+     "uninformative": 5500.93701674944,
+     "no_hit": 3676017.845393904
+    }
+   },
+   "unassembled": {
+    "RECRUITED": {
+     "clustered": 0.0,
+     "unclustered": 0.0,
+     "uninformative": 0.0,
+     "no_hit": 0.0
+    },
+    "OTHER_SPECIES": {
+     "clustered": 37851.34482758621,
+     "unclustered": 0.0,
+     "uninformative": 9.327586206896552,
+     "no_hit": 9.327586206896552
+    },
+    "GENUS_FAMILY": {
+     "clustered": 188491.61760699018,
+     "unclustered": 0.0,
+     "uninformative": 1856.5443698031663,
+     "no_hit": 12319.838023206652
+    },
+    "NO_HIT": {
+     "clustered": 1222091.111161543,
+     "unclustered": 0.0,
+     "uninformative": 73341.66529656074,
+     "no_hit": 12245266.223541897
+    }
+   }
+  },
+  "sub_fate": {
+   "clustered": 318289,
+   "unclustered": 0,
+   "uninformative": 8627,
+   "no_hit": 1673084
+  },
+  "refdb_genomes": 12424,
+  "pool_contigs": 38521,
+  "contig_fates": {
+   "clustered:built": 9436,
+   "no_hit": 28943,
+   "uninformative": 26,
+   "clustered:too_small": 116
+  }
+ },
+ "step9": {
+  "n_clusters": 3307,
+  "cluster_status": {
+   "built": 2323,
+   "too_small": 984
+  },
+  "n_eligible": 2323,
+  "n_built": 2323,
+  "n_genome_keys": 2323,
+  "pairs_by_cluster_status": {
+   "built": 311411,
+   "too_small": 6878
+  },
+  "pairs_by_built_tier": {
+   "species": 221779,
+   "genus": 89631,
+   "family": 1
+  },
+  "label": "cluster_sim_pass 2026-12-04 08:02:04 CST (tier not certified)",
+  "rule": "nbhd-pre-85",
+  "k": 5171,
+  "k0": 2746,
+  "n_neighbourhoods": 8027,
+  "silhouette_full": 0.7906166334727955,
+  "summary_status_counts": {
+   "built": 2323,
+   "too_small": 984
+  },
+  "tier_counts": {
+   "species": 1193,
+   "genus": 1129,
+   "family": 1
+  },
+  "warnings": [],
+  "mag_ref": {
+   "n_clusters": 72,
+   "pairs": 97974,
+   "contigs": 2067,
+   "tiers": {
+    "species": 34,
+    "genus": 37,
+    "family": 1
+   },
+   "largest": [
+    {
+     "cluster": 0,
+     "n_members": 39074,
+     "tier": "species",
+     "mags": [
+      "R2A_B_H2O__maxbin2.Bin.015"
+     ]
+    },
+    {
+     "cluster": 1,
+     "n_members": 28966,
+     "tier": "species",
+     "mags": [
+      "R2A_B_H2O__maxbin2.Bin.025"
+     ]
+    },
+    {
+     "cluster": 3,
+     "n_members": 18802,
+     "tier": "species",
+     "mags": [
+      "R2A_B_H2O__maxbin2.Bin.049"
+     ]
+    },
+    {
+     "cluster": 20,
+     "n_members": 2092,
+     "tier": "species",
+     "mags": [
+      "R2A_B_H2O__maxbin2.Bin.055"
+     ]
+    },
+    {
+     "cluster": 24,
+     "n_members": 1796,
+     "tier": "species",
+     "mags": [
+      "R2A_B_H2O__maxbin2.Bin.028"
+     ]
+    }
+   ]
+  }
+ }
+}

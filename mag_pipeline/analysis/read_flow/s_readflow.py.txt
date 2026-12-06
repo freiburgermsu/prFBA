@@ -1,0 +1,106 @@
+# ------------------------------------------- the pilot's read flow (prFBA mag_pipeline; added by the prFBA session, 4 Dec)
+RF_PATH = os.path.expanduser("~/Documents/prFBA/mag_pipeline/analysis/read_flow/read_flow.json")
+
+
+def s_readflow(prs):
+    """Sankey of the pilot's read pairs: binned, recruited (step 6), clustered (step 8) and cluster genomes
+    (step 9). Numbers come from read_flow.json (prFBA/mag_pipeline/analysis/read_flow/read_flow.py compute),
+    the figure from read_flow.py plot (F_readflow.png)."""
+    rf = json.load(open(RF_PATH))
+    T, b6, s8, s9 = rf["totals"], rf["step6"]["by_origin"], rf["step8"], rf["step9"]
+    assert not s8.get("pending"), "read_flow.json predates step 8"
+    N = T["pairs"]
+    st = ("RECRUITED", "OTHER_SPECIES", "GENUS_FAMILY", "NO_HIT")
+    s6 = {k: sum(b6[o][k] for o in b6) for k in st}
+    est = {f: sum(s8["est"][o][k][f] for o in s8["est"] for k in st[1:])
+           for f in ("clustered", "unclustered", "uninformative", "no_hit")}
+    pc = s9["pairs_by_cluster_status"]
+    built_share = pc.get("built", 0) / sum(pc.values())
+    pool, sub = s8["pool"], s8["subsample"]
+    mag = T["binned"] + s6["RECRUITED"]
+    clu = est["clustered"] + est["unclustered"]
+    gen = est["clustered"] * built_share
+    p = lambda v: 100 * v / N                                                   # noqa: E731
+    M_ = lambda v: f"{v / 1e6:.2f} million"                                     # noqa: E731
+    c = rf.get("contigs", {})
+    rs = rf["step6"]["raw_status"]
+    assert sum(rs.values()) == sum(s6.values()), "step-6 raw statuses do not add up to the cross-tab"
+    rev_mags = rf["step6"].get("gate_reverted_mags") or []
+    rev = rf["step6"].get("recruited_pairs_in_gate_reverted_mags", 0)
+    cs = s9["cluster_status"]
+    cf = s8.get("contig_fates", {})
+    cf_clu = sum(v for k, v in cf.items() if k.startswith("clustered"))
+    clu_run = s8["sub_fate"]["clustered"] + s8["sub_fate"]["unclustered"]      # clustered in this (2 M) run
+    built_run = pc.get("built", 0)                                             # pairs in this run's genomes
+    mr = s9.get("mag_ref") or {}
+    mr_big = ", ".join(m["mags"][0].split("__")[-1] for m in (mr.get("largest") or [])[:3] if m.get("mags"))
+    no_genome = [f"{cs.get('too_small', 0):,} were too small"]
+    if cs.get("abstained"):
+        no_genome.append(f"{cs['abstained']:,} were too distant from any reference (below 80 % identity)")
+    if cs.get("build_failed"):
+        no_genome.append(f"{cs['build_failed']:,} failed to build")
+    s = blank(prs)
+    background(s, PAPER)
+    title(s, f"The pilot's reads: {p(mag):.0f} % end in a MAG, ≈ {p(clu):.0f} % in clusters",
+          sub=f"{rf['sample']} (an R2A water), {N / 1e6:.2f} million read pairs · band width ∝ read pairs · ≈: scaled "
+              f"from a random {sub / 1e6:.0f} million of the {pool / 1e6:.2f} million pairs that reached step 8")
+    picture(s, "F_readflow.png", M, BODY_TOP - 0.08, w=W - 2 * M,
+            alt=f"Sankey diagram of {N:,} read pairs: {p(T['binned']):.1f} percent on binned contigs, "
+                f"{p(T['unbinned_contig']):.1f} percent only on unbinned contigs and {p(T['unassembled']):.1f} percent "
+                f"unassembled; step 6 recruits {p(s6['RECRUITED']):.1f} percent to MAGs; step 8 clusters about "
+                f"{p(clu):.1f} percent and about {p(est['no_hit']):.1f} percent have no hit in "
+                f"{s8['refdb_genomes']:,} reference genomes; about {p(gen):.1f} percent would fall in clusters large enough "
+                f"for a genome")
+    footer(s, "prFBA/mag_pipeline/analysis/read_flow/ (read_flow.py → read_flow.json) · runs/R2A_B_H2O.v2: recruit/, "
+              "clusters/ · prFBA session, 4 Dec")
+    notes(s, f"Every QC-passed read pair of the pilot sample {rf['sample']} ({N:,} pairs after adapter and quality "
+             "trimming), followed through the prFBA mag_pipeline. "
+             f"Assembly and binning: {T['binned']:,} pairs ({p(T['binned']):.1f} %) assembled (by the test below) and have a mate "
+             f"aligned to a contig of the "
+             f"{rf['mags']} final MAGs; {T['unbinned_contig']:,} ({p(T['unbinned_contig']):.1f} %) assembled only into "
+             f"unbinned contigs; {T['unassembled']:,} ({p(T['unassembled']):.1f} %) did not assemble (the GPU campaign's "
+             "test: no mate aligned over at least 90 % of its length, at 90 % identity or more, to a contig of at least "
+             "1 kb). "
+             f"Step 6 aligns the {T['unbinned_contig'] + T['unassembled']:,} unbinned pairs to the {rf['db_genomes']} "
+             f"genomes of the MAGs and their references and credits a pair to a MAG only on a species call at "
+             f"{rf['step6']['t_species']} identity: {s6['RECRUITED']:,} pairs ({p(s6['RECRUITED']):.1f} %), "
+             f"{b6['unbinned_contig']['RECRUITED']:,} of them from unbinned contigs"
+             + (f" and {rs['CLUSTER_CREDIT']:,} credited jointly to conspecific MAGs" if rs.get("CLUSTER_CREDIT") else "")
+             + f". Not credited: {rs.get('DECOY', 0):,} pairs called at species level to a reference that credits no "
+             f"MAG, {rs.get('AMBIGUOUS', 0):,} tied between species, {rs.get('LOW_IDENTITY', 0):,} called only to a "
+             f"genus or family, and {s6['NO_HIT']:,} ({p(s6['NO_HIT']):.1f} %) with no reliable hit to the "
+             f"{rf['db_genomes']} genomes. A read pair is counted by its own call. Contigs follow their own path"
+             + (f" (step 6 recruited {c['recruited_pregate']} unbinned contigs and its QC gate kept "
+                f"{c['recruited_postgate']}; step 7 gave {c['step7_own_genome']:,} contigs their own genomes, "
+                f"{c['step7_genomes']} distinct ones, {c['step7_bp_own_genome'] / 1e6:.1f} Mbp; the other "
+                f"{c['step7_pooled']:,} joined step 8)" if c.get("recruited_postgate") is not None else "")
+             + f", and the reads on them are not moved by those calls. The {rev:,} pairs credited to the "
+             f"{len(rev_mags)} MAGs whose contig recruits the gate reverted keep their read credit, because read credit "
+             "never changes a MAG's sequence. "
+             f"Step 8 maps the {pool:,} pairs step 6 did not credit against REFDB ({s8['refdb_genomes']:,} genomes); in "
+             f"this run a uniform random {sub:,} of them (seed {s8['seed']}). A pair's top hits depend only on the pair "
+             "and the references, so the subsample's shares of the three step-8 fates are applied to every pair (marked ≈): "
+             f"about {p(clu):.1f} % of all pairs have an informative set of top hits and would be clustered "
+             f"({clu_run:,} were clustered in this run), {p(est['uninformative']):.1f} % hit too many genomes to place "
+             f"(for nearly all of them a mate reached minimap2's limit of 50 alignments, so their top hits may be "
+             f"incomplete), and about "
+             f"{p(est['no_hit']):.1f} % have no usable alignment in the "
+             f"{s8['refdb_genomes']:,} genomes. "
+             f"Step 8's k-means (rule {s9['rule']}, k = {s9['k']:,} chosen by silhouette) left {s9['n_clusters']:,} "
+             f"non-empty clusters. Step 9 gave a genome to {s9['n_built']:,} of them, each with at least 20 members or "
+             f"5 kb; they hold {100 * built_share:.0f} % of the clustered pairs. Of the other clusters, "
+             + "; ".join(no_genome) + ". "
+             "The split between clusters with and without a genome is the 2 M run's own and depends on pool depth. "
+             + (f"{mr['n_clusters']} of the {s9['n_built']:,} genomes are built on a reference that already credits one "
+                f"of the pilot's MAGs (the three largest clusters: {mr_big}); they hold {mr['pairs']:,} of the "
+                f"{built_run:,} pairs in genomes ({100 * mr['pairs'] / built_run:.0f} %): reads of the MAGs' species or "
+                "close kin that step 6 did not credit, not new organisms. " if mr.get("n_clusters") else "")
+             + "These counts are the subsample's own: a deeper pool makes more and larger clusters, and in the "
+             "simulation 120 organisms gave 1,913 genome-eligible clusters, so clusters are not organisms. "
+             + (f"The clusters also hold {cf_clu:,} of the {s8['pool_contigs']:,} contigs step 7 pooled; "
+                f"{cf.get('no_hit', 0):,} of those contigs have no hit in REFDB. " if cf else "")
+             + f"Together, {p(mag):.1f} % of the pilot's read pairs end in a MAG ({M_(mag)}), about {p(gen):.1f} % "
+             f"would fall in clusters large enough for a genome (an estimate; {built_run:,} pairs are in this run's "
+             f"{s9['n_built']:,} genomes), and about {p(est['no_hit']):.1f} % have no alignment to the "
+             f"{s8['refdb_genomes']:,} references. Some of those lie on contigs that did get a genome, because a read "
+             f"pair is counted by its own call. Cluster rule calibration: {s9.get('label')}.")

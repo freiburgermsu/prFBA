@@ -80,14 +80,14 @@ fig.text(0.012, 0.965, "Where reads land in reference-genome space: why step 8 c
          fontsize=14, fontweight="bold", color=INK)
 fig.text(0.012, 0.935, "cluster_sim FULL design: 120 simulated organisms, 2,000,000 read pairs and 20,000 contigs, "
          "mapped to 9,633 references with each organism's own species removed", fontsize=9.5, color=MUTED)
-note = ("How the map is made. Each dot is one read pair or contig whose top-hit set (genomes scoring at least 0.9 x its best hit) holds 1 to 50 genomes. "
-        "It sits at the score-weighted centre of those genomes, jittered more where many fragments share the same set.\n"
+note = ("How the map is made. Each dot is one clustered read pair or contig. It sits at the score-weighted centre of its top-hit set "
+        "(the genomes scoring at least 0.9 x its best hit), jittered more where many fragments share the same set.\n"
         f"The {M['layout_nodes']:,} hit reference genomes are laid out (UMAP) from how often reads hit them together and from skani ANI >= 85% links, "
         f"the information step 8 clusters on; {M['isolated_nodes']} references with neither are placed only beside their NCBI relatives,\n"
         "so the distance between separate islands means nothing. "
-        f"Not drawn: {M['pairs_nohit']:,} of {M['pairs_total']:,} read pairs with no hit and {M['pairs_uninf']:,} with more than 50 hit genomes. "
+        f"Not drawn: {M['pairs_nohit']:,} of {M['pairs_total']:,} read pairs with no hit and {M['pairs_uninf']:,} uninformative (more than 50 hit genomes, or a mate at minimap2's 50-alignment cap). "
         f"Drawn: all {M['contigs_clustered']:,} clustered contigs and {M['drawn'] - M['contigs_clustered']:,} of {M['pairs_clustered']:,} clustered read pairs\n"
-        f"(a proportional sample with at least {M['floor']} per organism). D: one dot per organism, all of its clustered read pairs. "
+        f"(a proportional sample with at least {M['floor']} per organism, or all of them when it has fewer). D: one dot per organism, all of its clustered read pairs. "
         f"Clustering here: rule nbhd-pre-85, {M['n_clusters']:,} clusters ({M['n_eligible']:,} eligible), purity {M['purity']}, ARI {M['ari']}. "
         "B and C: the median organism of each group (by clusters holding 90%) among those with at least 1,000 clustered read pairs.")
 import textwrap

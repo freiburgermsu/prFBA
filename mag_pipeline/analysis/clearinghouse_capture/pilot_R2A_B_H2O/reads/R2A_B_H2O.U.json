@@ -1,0 +1,9 @@
+{
+ "sample": "R2A_B_H2O",
+ "n_pairs": 27080937,
+ "n_unassembled": 13801977,
+ "n_U": 12683419,
+ "bitorder": "big (np.packbits default)",
+ "definition": "U = unassembled pairs whose final_tier is -1 in R2A_B_H2O.final.parquet: no call at any rank against the own MAGs and the 1,455-MAG dataset tier; raw ordinal = flatnonzero(unassembled mask)[original_ordinal], checked on read ids",
+ "final_parquet_sha256": "39ab0f5e2c8b8485ae9244e3d6bc597cd815a52aa210525178ad66b1c28ffc77"
+}

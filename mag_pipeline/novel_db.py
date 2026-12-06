@@ -152,8 +152,13 @@ def search(stage, dbs, out=OUT, threads=8):
         with C.atomic_open(lst) as fh:
             fh.write("".join(os.path.join(qdir, f"{s}.fa") + "\n" for s in todo))
         raw = os.path.join(work, "skani.tsv")
+        # --no-marker-index: skani loads a lossy marker index for > 100 query files (its help:
+        # "load index if > 100 query files"), which loses hits (MicrobiomeNotebooks wetland
+        # kbdl_skani_sweep.py, measured 2026-11-17). Step 1 searches one sample's MAGs per call
+        # (<= 90 here), i.e. brute force; this keeps every call brute force too.
         C.run([C.SKANI, "search", "-d", path, "--ql", lst, "-o", raw, "-t", str(threads),
-               "-n", str(TOPK), "--min-af", "0"], log_path=os.path.join(work, "skani.log"), stage=STAGE)
+               "-n", str(TOPK), "--min-af", "0", "--no-marker-index"],
+              log_path=os.path.join(work, "skani.log"), stage=STAGE)
         with open(raw) as fh:
             header = fh.readline()
             by = collections.defaultdict(list)
@@ -165,7 +170,7 @@ def search(stage, dbs, out=OUT, threads=8):
                 fh.write(header + "".join(by.get(s, [])))
         C.write_json(os.path.join(cache, f"{stage}.search.json"),
                      dict(db=name, path=path, n_queries=len(todo), n_with_hits=len(by), created=C.now_ct(),
-                          command=f"skani search -d {path} --ql <list> -o <tsv> -t {threads} -n {TOPK} --min-af 0",
+                          command=f"skani search -d {path} --ql <list> -o <tsv> -t {threads} -n {TOPK} --min-af 0 --no-marker-index",
                           skani=C.tool_version(C.SKANI, "--version")))
 
 

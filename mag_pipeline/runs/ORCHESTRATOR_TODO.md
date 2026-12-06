@@ -915,3 +915,33 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   one full-pool sizing run (is the pilot's 44.4 GB peak at 2 M pairs index-bound or pair-bound? near 100 GB -> back to
   him, poplar route); not today (lanes + wetland Bakta helpers from ~3:30 PM). Report each run's n_informative
   against cluster_sim FULL's 884,407. FM GPU < 200 W is still unconfirmed by him in this session.
+- ~11:55 AM CST: Andrew (this session): he has NOT applied the 200 W FM GPU cap, because one of its steps (the driver
+  fix) breaks every desktop session and he won't disrupt running jobs. So no CUDA on FM before the PSU swap; the 21
+  FM-read samples' GPU classify waits for the Monday 12-07 reboot (driver healthy after it) + the cross-GPU check.
+  He asked for the logic of the depth-robust rule (V1); explained from analysis/depth_rank (no rule change made).
+- ~12:00 PM CST: Andrew (this session): "i mean hit against the 5.7M clearinghouse, not just GTDB and the novel
+  database". RULE.md Amendment 1 (12:03 PM CST): searches brute force (--no-marker-index; skani 0.3.2 indexes > 100
+  queries lossily; first gtdb search superseded, rerun: B 237 / C 254 unchanged); the representative DBs are a first
+  pass, the class of record comes from all 59,123 KBDL GenomeArchives (1.49 TB on poplar). skani symmetry check:
+  155/155 pairs identical forward vs turned around (MAGs as the DB, clearinghouse genomes as queries).
+- 12:12-12:31 PM CST: driver tools/clearinghouse_full_remote.py tested on FM (10 archives + one bare FASTA; streamed
+  tarfile 'r|*', <= 2 GiB unpacked per worker, genomes == 0 is a failure, empty-DB guard, keeps every genome that hits).
+  Positive control: kbasemag.Salterns.group_003 (earlier DASTool bins of SF2_C_D2) hits our MAGs at 99.97% ANI.
+  Andrew (~12:25 PM CST): "yes, run the proposed plan on 32 threads since it is a temporary job on poplar" (read as the
+  full clearinghouse search, not the cluster-merge plan). LAUNCHED 12:31 PM CST: poplar
+  /scratch1/afreiburger/clearinghouse_full_2026-12-06, tmux ch_full, nice 19, 16 workers x 2 threads, MAG DB = all
+  1,394 iter0 bins (magdb_iter0_all; manifest with sha256 in runs/novel_mag_db/clearinghouse_full/), archives largest
+  first. Estimate ~160 CPU-h -> ~5-10 h wall at poplar's load (~620). PAUSE/STOP files in out/.
+- 12:32 PM CST: RULE.md Amendment 2 (before any full-search hit was read): the salterns reads are public SRA (2017);
+  47 of the 91 first-pass GTDB accessions with a qualifying hit were binned from our own runs (Bin Chicken co-assemblies,
+  ENA "assembled from the metagenomic runs SRR5209944,..."). First pass by MAG: 75 independent hit, 162 self-derived
+  only, 254 none. Classes A / B / B-self / C, both readings reported; which one decides DB membership is Andrew's call
+  (asked). Ga*_contigs.fna.gz (104 bare FASTA, JGI IMG assemblies) searched as one genome each, > 15 Mbp = metagenome
+  assembly, not counted. Acceptance checks declared (all archives done, ~5.7 M genomes by source, every first-pass
+  gtdb hit reappears, kbasemag.Salterns positive control).
+- ~12:20 PM CST: Andrew asked whether redundant step-8 clusters can be merged instead of raising the seeding threshold
+  (V1 loses rare organisms: 78 vs 95 leading). Answered from analysis/depth_rank: V3 (V0 then merge clusters whose
+  lead reference lies in one ANI-85 neighbourhood) at full depth 8.03 eligible/organism (V0 15.94), 94 leading,
+  purity 0.871, ARI 0.730; the remaining excess is in organisms without a relative (cover90 clusters median 8.5 vs 2).
+  ~12:27 PM CST Andrew: "yes, make V3 production for now and explore other non-reference methods of merging clusters on
+  their coverage and internal likeness". In progress (see below).

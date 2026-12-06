@@ -960,3 +960,15 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   B-self 162 / C 254 (KEEP 347: 54/135/158; HQ 179: 27/88/64); A 0. Declared reading B 237 / C 254. Independent B
   mostly genus tier (58 of 75). Saved as iter0/classes.gtdb_r232_only.tsv. annotate (C + B-self, 416 MAGs: Prodigal
   then RAST service) running as unit novel-db-annotate-iter0.
+- 12:45 PM CST: full search restarted with worker processes (the thread pool held one core: tarfile streaming
+  under the GIL; driver at 97% CPU, skani mostly idle). Measured after the fix: ~0.9 TB unpacked genomes per hour
+  (21,201 genomes, 146.5 GB in 9.8 min, 0 failed). The clearinghouse is ~18-19 TB unpacked, ~13 TB of it
+  AllTheBacteria (xz batches ~140x: 3.5 MB -> 492 MB) -> ~1 day in all, not 5-10 h. 12:58 PM CST: PAUSE, reordered
+  (archives.atb_last.tsv: every non-ATB archive first, ~5 TB, ~6 h; ATB's ~2.4-2.8 M isolates last); restart
+  ~1:11 PM CST.
+- 1:01 PM CST: RAST done for C + B-self (416 MAGs, 916,596 protein md5s; first 65k: 44% named, 20% hypothetical,
+  36% no call). 1:00 PM CST: non-reference merge exploration done (analysis/cluster_merge/results/SUMMARY.md,
+  ae89e75): TNF passes but barely helps (7.80), TNF+coverage 5.65 fails by one organism (92 leading), V3 stays.
+  Pilot R2A_B_H2O.v2 V3: 3,307 -> 1,937 clusters, 1,701 genomes built (was 2,323; too_small 984 -> 236), 17.6 min;
+  cluster-pool --dry-run on clusters_v3: 876 bins with member contigs (was 1,142), 16 on a MAG's reference (was 72).
+  The pilot's pool/ was NOT rebuilt (CheckM2 on ~900 bins; do it only if wanted).

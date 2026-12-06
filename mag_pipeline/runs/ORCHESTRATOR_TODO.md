@@ -881,3 +881,15 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     validated range; a depth-robust rule means editing cluster.py and a new validation (preregistration + cluster_sim
     at matched depth + calibration).
   - The 18: a full-pool sparse cut (~75 GB) gains little over copying the 105 GB raw reads to FM.
+- 10:50 AM CST: first production refine under combined:031 (R1_A_D1) finished: converged after 5 iterations, 4,894 s,
+  peak 11.24 GB; 71 MAGs, 1,714 contigs removed (5.72 Mbp); KEEP 54 -> 57, HQ 26 -> 26; contamination median -0.05
+  (8 better, 0 worse). refine_state params verified. Pipeline continues (checkm1-final, checkm1-fixed, recruit
+  --no-reads, recruit-qc, gate-check). Next for R1_A_D1 once the gate is 'applied': first GPU reads job on poplar,
+  alone (reads_route_2026-12-05; tmux + nice; check per-GPU free memory).
+- 11:05 AM CST: the salterns session, on Andrew's direct OK (~11:00 AM CST), is copying the 18 R1/SF2 raw reads to
+  /mnt/hot/salterns_reads_poplar/<S>/ (unit salterns-copy-reads; md5-checked; writes rollout_poplar/<S>/READS_ON_FM).
+  READS_ON_POPLAR stays, so lanes keep --no-reads and step-6 reads stay on the poplar GPU route. Step 8 can take
+  --reads1/--reads2 from READS_ON_FM. Do not start a second copy.
+- Andrew asked the salterns session about CheckM2/refine on TF; I listed what ties a run to FM (home-dir paths in run.json
+  and stamps, absolute snapshot symlinks, the shared genome cache, mtime/hard-link stamps, the minimap2 path in recruit's
+  DB key, tool/DB versions) and asked for an identity rerun of R1_A_D1.combined_031 on TF before any production there.

@@ -1,0 +1,25 @@
+{
+ "COV": null,
+ "TNF": {
+  "params": {
+   "t": 0.005
+  },
+  "summed_drop": 0.175
+ },
+ "BOTH": {
+  "params": {
+   "c_min": 1.0,
+   "f": 2.0,
+   "t": 0.02
+  },
+  "summed_drop": 1.25
+ },
+ "BOTH0": {
+  "params": {
+   "c_min": 1.0,
+   "f": 1.25,
+   "t": 0.015
+  },
+  "summed_drop": 1.2
+ }
+}

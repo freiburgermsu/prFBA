@@ -1,0 +1,8 @@
+BOTH0 lost leaders: 2 gained: 0
+  2151.16 Mesoplasma role=confusable related=1 pairs=2135 cov=0.77x -> absorbed by [('Mesoplasma', 'confusable', 1.64)] | V3 cluster cov [1.11]
+  3108499.4 Halorientalis role=related related=1 pairs=295 cov=0.02x -> absorbed by [('Natronococcus', 'related', 1.53)] | V3 cluster cov [3.76]
+BOTH lost leaders: 4 gained: 0
+  2151.16 Mesoplasma role=confusable related=1 pairs=2135 cov=0.77x -> absorbed by [('Mesoplasma', 'confusable', 1.64)] | V3 cluster cov [1.11]
+  2739057.3 Halorubrum role=related related=1 pairs=36665 cov=3.29x -> absorbed by [('Halorubrum', 'related', 3.29), ('Halorubrum', 'related', 11.67)] | V3 cluster cov [4.9, 5.05, 3.41, 4.93, 6.67, 4.5, 3.55, 4.06, 1.94, 4.93, 3.66]
+  3108499.4 Halorientalis role=related related=1 pairs=295 cov=0.02x -> absorbed by [('Natronococcus', 'related', 1.53)] | V3 cluster cov [3.76]
+  3126691.3 Halovenus role=base related=0 pairs=3231 cov=0.26x -> absorbed by [('Haloarcula', 'related', 1.43)] | V3 cluster cov [1.63]

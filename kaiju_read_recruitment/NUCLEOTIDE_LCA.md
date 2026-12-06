@@ -398,6 +398,24 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
     per taxid.
   - The earlier same-taxonomy comparisons in §8 are unaffected.
 
+## 11. Salterns: UniRef90 Kaiju on all 1.04 B read pairs (2026-12-04 10:51 AM to 12-05 3:21 PM CST)
+
+Full write-up: `results/salterns_kaiju/SALTERNS_KAIJU.md`.
+- **Run.** The §10 index, run over every pair of the 39 samples. Each pair is joined to the unassembled campaign's final
+  call. The class totals reproduce the campaign's `lean.json` counts in all 39 samples.
+- **The MAGs leave 48.8% of pairs unexplained.** This is the tier-3 input: pairs that are not assembled and reach no
+  MAG species leaf. CAN nanopore left 13–21% of reads.
+- **Kaiju classifies 30.3% of that leftover (14.8% of all pairs).** 34.0% of all pairs are unknown to both methods.
+  At 2×150 bp, Kaiju classifies only 45.8% even of the pairs that the nucleotide tiers place on a MAG leaf.
+- **The leftover is prokaryotic:** 85.8% Bacteria and 10.4% Archaea among Kaiju's calls. Eukaryotes (*Artemia*,
+  *Ostreococcus*, *Skeletonema*) reach 15–30% of the calls only in some water samples.
+- **21.5% of its genus calls name a catalogue genus,** against a 45.7% ceiling. The ceiling is the share for
+  MAG-placed pairs: 68% of the catalogue's 378 genera are GTDB placeholders that name matching cannot recognise.
+  The leading non-catalogue genera are *Desulfosarcina*, *Halorussus*, *Draconibacterium*, *Pontiella*, *Maribellus*
+  and *Halorientalis*.
+- **Conclusion:** the salterns gain lies in the external nucleotide tier and in new assemblies. UniRef90 Kaiju stays a
+  genus- and family-level profiler.
+
 ## Files
 
 | path | what |
@@ -411,6 +429,8 @@ The other session's protein survey runs Kaiju on the five seeded 100k-read subsa
 | `scripts/nt_vs_kaiju.py` | nucleotide LCA vs Kaiju per read: agreement matrix, per-MAG leaf shares, by read status; `--kaiju-taxonomy` for a Kaiju DB on another taxonomy |
 | `results/uniref90_survey/` (tracked copy of the small files) and `work/uniref90_survey/` | §10: UniRef90 Kaiju outputs per sample (`CAN_k_sub100k.kaiju.out`), survey JSONs and logs, the build record, the NCBI taxonomy the index uses, `leftover_profile.json` |
 | `scripts/uniref90_leftover_profile.py` | §10 analysis: rank reached, domain, catalogue-genus share, UniRef90 vs MAG-protein reach |
+| `results/salterns_kaiju/` and `work/salterns_kaiju/` | §11: the run and `kaiju2table` scripts and logs, the profile JSON, per-sample tables (FM `work/` also keeps the 4.7 GB of Kaiju outputs and the joined per-class taxid counts) |
+| `scripts/salterns_kaiju_profile.py` | §11 analysis: `join` Kaiju with the campaign's `final.parquet`, `report` per class |
 | `scripts/uniref90_chain.sh` | export → conform → copy to poplar → build chain (FM unit `kbdl-uniref90-chain`; poplar calls only through an existing ControlMaster) |
 | `scripts/bench_gpu_rescore.py` | the GPU rescoring benchmark of §9 (`--kernel thread|warp`, `--band-min`) |
 | `work/nt_lca/cmp/`, `work/nt_lca/bench/` | §8 comparison JSONs; §9 timing logs and GPU benchmark JSONs |

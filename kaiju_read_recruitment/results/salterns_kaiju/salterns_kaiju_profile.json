@@ -1,0 +1,5876 @@
+{
+ "catalogue_genera": 378,
+ "catalogue_families": 261,
+ "samples": {
+  "R1_A_D1": {
+   "kaiju_pairs": 28827981,
+   "unassembled_pairs": 10193450,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 18634531,
+    "pct_of_all_pairs": 64.64,
+    "kaiju_classified": 9761856,
+    "pct_kaiju_classified": 52.4,
+    "rank_reached": {
+     "species": 6563293,
+     "genus": 2114745,
+     "family": 431344,
+     "above_family": 652474,
+     "unclassified": 8872675
+    },
+    "domain": {
+     "Bacteria": 9373278,
+     "Archaea": 329416,
+     "Eukaryota": 40280,
+     "other": 15279,
+     "Viruses": 3603
+    },
+    "genus_calls": 8666632,
+    "pct_genus_calls_in_catalogue": 62.1,
+    "family_calls": 9003022,
+    "pct_family_calls_in_catalogue": 51.8
+   },
+   "nt_leaf": {
+    "pairs": 1805693,
+    "pct_of_all_pairs": 6.26,
+    "kaiju_classified": 818163,
+    "pct_kaiju_classified": 45.3,
+    "rank_reached": {
+     "species": 571724,
+     "genus": 155020,
+     "family": 40766,
+     "above_family": 50653,
+     "unclassified": 987530
+    },
+    "domain": {
+     "Bacteria": 724903,
+     "Archaea": 88771,
+     "Eukaryota": 3255,
+     "other": 1125,
+     "Viruses": 109
+    },
+    "genus_calls": 725392,
+    "pct_genus_calls_in_catalogue": 50.2,
+    "family_calls": 761619,
+    "pct_family_calls_in_catalogue": 50.3
+   },
+   "nt_above_leaf": {
+    "pairs": 1387970,
+    "pct_of_all_pairs": 4.81,
+    "kaiju_classified": 1030599,
+    "pct_kaiju_classified": 74.3,
+    "rank_reached": {
+     "species": 628450,
+     "genus": 260560,
+     "family": 54820,
+     "above_family": 86769,
+     "unclassified": 357371
+    },
+    "domain": {
+     "Bacteria": 724529,
+     "Archaea": 301378,
+     "Eukaryota": 3119,
+     "other": 1414,
+     "Viruses": 159
+    },
+    "genus_calls": 887938,
+    "pct_genus_calls_in_catalogue": 47.2,
+    "family_calls": 936380,
+    "pct_family_calls_in_catalogue": 51.0
+   },
+   "nt_unclassified": {
+    "pairs": 6999787,
+    "pct_of_all_pairs": 24.28,
+    "kaiju_classified": 2197795,
+    "pct_kaiju_classified": 31.4,
+    "rank_reached": {
+     "species": 1608373,
+     "genus": 372295,
+     "family": 87051,
+     "above_family": 130076,
+     "unclassified": 4801992
+    },
+    "domain": {
+     "Bacteria": 1767439,
+     "Archaea": 406599,
+     "Eukaryota": 15332,
+     "Viruses": 5272,
+     "other": 3153
+    },
+    "genus_calls": 1971956,
+    "pct_genus_calls_in_catalogue": 34.3,
+    "family_calls": 2042766,
+    "pct_family_calls_in_catalogue": 45.6
+   },
+   "tier3_input": {
+    "pairs": 8387757,
+    "pct_of_all_pairs": 29.1,
+    "kaiju_classified": 3228394,
+    "pct_kaiju_classified": 38.5,
+    "rank_reached": {
+     "species": 2236823,
+     "genus": 632855,
+     "family": 141871,
+     "above_family": 216845,
+     "unclassified": 5159363
+    },
+    "domain": {
+     "Bacteria": 2491968,
+     "Archaea": 707977,
+     "Eukaryota": 18451,
+     "Viruses": 5431,
+     "other": 4567
+    },
+    "genus_calls": 2859894,
+    "pct_genus_calls_in_catalogue": 38.3,
+    "family_calls": 2979146,
+    "pct_family_calls_in_catalogue": 47.3
+   }
+  },
+  "R1_A_D2": {
+   "kaiju_pairs": 28624304,
+   "unassembled_pairs": 9994648,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 18629656,
+    "pct_of_all_pairs": 65.08,
+    "kaiju_classified": 9377178,
+    "pct_kaiju_classified": 50.3,
+    "rank_reached": {
+     "species": 6219637,
+     "genus": 2127364,
+     "family": 410731,
+     "above_family": 619446,
+     "unclassified": 9252478
+    },
+    "domain": {
+     "Bacteria": 9212079,
+     "Archaea": 104690,
+     "Eukaryota": 40844,
+     "other": 15086,
+     "Viruses": 4479
+    },
+    "genus_calls": 8335228,
+    "pct_genus_calls_in_catalogue": 60.4,
+    "family_calls": 8620072,
+    "pct_family_calls_in_catalogue": 49.2
+   },
+   "nt_leaf": {
+    "pairs": 1884159,
+    "pct_of_all_pairs": 6.58,
+    "kaiju_classified": 821731,
+    "pct_kaiju_classified": 43.6,
+    "rank_reached": {
+     "species": 578648,
+     "genus": 153347,
+     "family": 40570,
+     "above_family": 49166,
+     "unclassified": 1062428
+    },
+    "domain": {
+     "Bacteria": 752188,
+     "Archaea": 64580,
+     "Eukaryota": 3620,
+     "other": 1177,
+     "Viruses": 166
+    },
+    "genus_calls": 730701,
+    "pct_genus_calls_in_catalogue": 48.4,
+    "family_calls": 764537,
+    "pct_family_calls_in_catalogue": 48.8
+   },
+   "nt_above_leaf": {
+    "pairs": 1250427,
+    "pct_of_all_pairs": 4.37,
+    "kaiju_classified": 872964,
+    "pct_kaiju_classified": 69.8,
+    "rank_reached": {
+     "species": 534891,
+     "genus": 211454,
+     "family": 48888,
+     "above_family": 77731,
+     "unclassified": 377463
+    },
+    "domain": {
+     "Bacteria": 719540,
+     "Archaea": 148218,
+     "Eukaryota": 3575,
+     "other": 1420,
+     "Viruses": 211
+    },
+    "genus_calls": 745101,
+    "pct_genus_calls_in_catalogue": 48.9,
+    "family_calls": 788116,
+    "pct_family_calls_in_catalogue": 44.6
+   },
+   "nt_unclassified": {
+    "pairs": 6860062,
+    "pct_of_all_pairs": 23.97,
+    "kaiju_classified": 2029127,
+    "pct_kaiju_classified": 29.6,
+    "rank_reached": {
+     "species": 1473586,
+     "genus": 349514,
+     "family": 83730,
+     "above_family": 122297,
+     "unclassified": 4830935
+    },
+    "domain": {
+     "Bacteria": 1793994,
+     "Archaea": 207392,
+     "Eukaryota": 18004,
+     "Viruses": 6491,
+     "other": 3246
+    },
+    "genus_calls": 1813037,
+    "pct_genus_calls_in_catalogue": 33.1,
+    "family_calls": 1881127,
+    "pct_family_calls_in_catalogue": 41.5
+   },
+   "tier3_input": {
+    "pairs": 8110489,
+    "pct_of_all_pairs": 28.33,
+    "kaiju_classified": 2902091,
+    "pct_kaiju_classified": 35.8,
+    "rank_reached": {
+     "species": 2008477,
+     "genus": 560968,
+     "family": 132618,
+     "above_family": 200028,
+     "unclassified": 5208398
+    },
+    "domain": {
+     "Bacteria": 2513534,
+     "Archaea": 355610,
+     "Eukaryota": 21579,
+     "Viruses": 6702,
+     "other": 4666
+    },
+    "genus_calls": 2558138,
+    "pct_genus_calls_in_catalogue": 37.7,
+    "family_calls": 2669243,
+    "pct_family_calls_in_catalogue": 42.4
+   }
+  },
+  "R1_A_H2O": {
+   "kaiju_pairs": 26436433,
+   "unassembled_pairs": 8828461,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 17607972,
+    "pct_of_all_pairs": 66.6,
+    "kaiju_classified": 4770377,
+    "pct_kaiju_classified": 27.1,
+    "rank_reached": {
+     "species": 2833055,
+     "genus": 1098494,
+     "family": 356229,
+     "above_family": 482599,
+     "unclassified": 12837595
+    },
+    "domain": {
+     "Archaea": 2001840,
+     "Bacteria": 1963252,
+     "Eukaryota": 771304,
+     "Viruses": 22577,
+     "other": 11404
+    },
+    "genus_calls": 3908093,
+    "pct_genus_calls_in_catalogue": 36.3,
+    "family_calls": 4259274,
+    "pct_family_calls_in_catalogue": 56.9
+   },
+   "nt_leaf": {
+    "pairs": 914453,
+    "pct_of_all_pairs": 3.46,
+    "kaiju_classified": 423042,
+    "pct_kaiju_classified": 46.3,
+    "rank_reached": {
+     "species": 279765,
+     "genus": 93412,
+     "family": 23139,
+     "above_family": 26726,
+     "unclassified": 491411
+    },
+    "domain": {
+     "Bacteria": 350746,
+     "Archaea": 69130,
+     "Eukaryota": 2632,
+     "other": 470,
+     "Viruses": 64
+    },
+    "genus_calls": 372682,
+    "pct_genus_calls_in_catalogue": 59.8,
+    "family_calls": 394068,
+    "pct_family_calls_in_catalogue": 54.4
+   },
+   "nt_above_leaf": {
+    "pairs": 382816,
+    "pct_of_all_pairs": 1.45,
+    "kaiju_classified": 214030,
+    "pct_kaiju_classified": 55.9,
+    "rank_reached": {
+     "species": 128753,
+     "genus": 50795,
+     "family": 15025,
+     "above_family": 19457,
+     "unclassified": 168786
+    },
+    "domain": {
+     "Bacteria": 167135,
+     "Archaea": 44126,
+     "Eukaryota": 2278,
+     "other": 377,
+     "Viruses": 114
+    },
+    "genus_calls": 179222,
+    "pct_genus_calls_in_catalogue": 58.6,
+    "family_calls": 193292,
+    "pct_family_calls_in_catalogue": 46.7
+   },
+   "nt_unclassified": {
+    "pairs": 7531192,
+    "pct_of_all_pairs": 28.49,
+    "kaiju_classified": 716868,
+    "pct_kaiju_classified": 9.5,
+    "rank_reached": {
+     "species": 564777,
+     "genus": 92188,
+     "family": 23232,
+     "above_family": 36671,
+     "unclassified": 6814324
+    },
+    "domain": {
+     "Bacteria": 386955,
+     "Eukaryota": 274886,
+     "Archaea": 47628,
+     "Viruses": 6436,
+     "other": 963
+    },
+    "genus_calls": 650189,
+    "pct_genus_calls_in_catalogue": 24.1,
+    "family_calls": 669331,
+    "pct_family_calls_in_catalogue": 26.4
+   },
+   "tier3_input": {
+    "pairs": 7914008,
+    "pct_of_all_pairs": 29.94,
+    "kaiju_classified": 930898,
+    "pct_kaiju_classified": 11.8,
+    "rank_reached": {
+     "species": 693530,
+     "genus": 142983,
+     "family": 38257,
+     "above_family": 56128,
+     "unclassified": 6983110
+    },
+    "domain": {
+     "Bacteria": 554090,
+     "Eukaryota": 277164,
+     "Archaea": 91754,
+     "Viruses": 6550,
+     "other": 1340
+    },
+    "genus_calls": 829411,
+    "pct_genus_calls_in_catalogue": 31.5,
+    "family_calls": 862623,
+    "pct_family_calls_in_catalogue": 31.0
+   }
+  },
+  "R1_B_D1": {
+   "kaiju_pairs": 29943000,
+   "unassembled_pairs": 13285842,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 16657158,
+    "pct_of_all_pairs": 55.63,
+    "kaiju_classified": 9583148,
+    "pct_kaiju_classified": 57.5,
+    "rank_reached": {
+     "species": 6199131,
+     "genus": 1996732,
+     "family": 494465,
+     "above_family": 892820,
+     "unclassified": 7074010
+    },
+    "domain": {
+     "Bacteria": 8683930,
+     "Archaea": 850775,
+     "Eukaryota": 32966,
+     "other": 14028,
+     "Viruses": 1449
+    },
+    "genus_calls": 8188521,
+    "pct_genus_calls_in_catalogue": 56.8,
+    "family_calls": 8622799,
+    "pct_family_calls_in_catalogue": 44.8
+   },
+   "nt_leaf": {
+    "pairs": 2528257,
+    "pct_of_all_pairs": 8.44,
+    "kaiju_classified": 1138213,
+    "pct_kaiju_classified": 45.0,
+    "rank_reached": {
+     "species": 791479,
+     "genus": 222843,
+     "family": 59265,
+     "above_family": 64626,
+     "unclassified": 1390044
+    },
+    "domain": {
+     "Bacteria": 994630,
+     "Archaea": 136769,
+     "Eukaryota": 5088,
+     "other": 1599,
+     "Viruses": 127
+    },
+    "genus_calls": 1012412,
+    "pct_genus_calls_in_catalogue": 48.2,
+    "family_calls": 1065601,
+    "pct_family_calls_in_catalogue": 52.1
+   },
+   "nt_above_leaf": {
+    "pairs": 1823035,
+    "pct_of_all_pairs": 6.09,
+    "kaiju_classified": 1412472,
+    "pct_kaiju_classified": 77.5,
+    "rank_reached": {
+     "species": 862812,
+     "genus": 350579,
+     "family": 81460,
+     "above_family": 117621,
+     "unclassified": 410563
+    },
+    "domain": {
+     "Bacteria": 957605,
+     "Archaea": 447945,
+     "Eukaryota": 4760,
+     "other": 2020,
+     "Viruses": 142
+    },
+    "genus_calls": 1211939,
+    "pct_genus_calls_in_catalogue": 42.9,
+    "family_calls": 1285823,
+    "pct_family_calls_in_catalogue": 49.9
+   },
+   "nt_unclassified": {
+    "pairs": 8934550,
+    "pct_of_all_pairs": 29.84,
+    "kaiju_classified": 2943241,
+    "pct_kaiju_classified": 32.9,
+    "rank_reached": {
+     "species": 2190733,
+     "genus": 466680,
+     "family": 119039,
+     "above_family": 166789,
+     "unclassified": 5991309
+    },
+    "domain": {
+     "Bacteria": 2332816,
+     "Archaea": 579802,
+     "Eukaryota": 22088,
+     "Viruses": 4502,
+     "other": 4033
+    },
+    "genus_calls": 2647507,
+    "pct_genus_calls_in_catalogue": 28.1,
+    "family_calls": 2745371,
+    "pct_family_calls_in_catalogue": 43.7
+   },
+   "tier3_input": {
+    "pairs": 10757585,
+    "pct_of_all_pairs": 35.93,
+    "kaiju_classified": 4355713,
+    "pct_kaiju_classified": 40.5,
+    "rank_reached": {
+     "species": 3053545,
+     "genus": 817259,
+     "family": 200499,
+     "above_family": 284410,
+     "unclassified": 6401872
+    },
+    "domain": {
+     "Bacteria": 3290421,
+     "Archaea": 1027747,
+     "Eukaryota": 26848,
+     "other": 6053,
+     "Viruses": 4644
+    },
+    "genus_calls": 3859446,
+    "pct_genus_calls_in_catalogue": 32.7,
+    "family_calls": 4031194,
+    "pct_family_calls_in_catalogue": 45.7
+   }
+  },
+  "R1_B_D2": {
+   "kaiju_pairs": 28924553,
+   "unassembled_pairs": 10519543,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 18405010,
+    "pct_of_all_pairs": 63.63,
+    "kaiju_classified": 9800039,
+    "pct_kaiju_classified": 53.2,
+    "rank_reached": {
+     "species": 6571601,
+     "genus": 2032301,
+     "family": 446442,
+     "above_family": 749695,
+     "unclassified": 8604971
+    },
+    "domain": {
+     "Bacteria": 9688924,
+     "Archaea": 55458,
+     "Eukaryota": 38298,
+     "other": 15514,
+     "Viruses": 1845
+    },
+    "genus_calls": 8593693,
+    "pct_genus_calls_in_catalogue": 57.3,
+    "family_calls": 8964796,
+    "pct_family_calls_in_catalogue": 44.2
+   },
+   "nt_leaf": {
+    "pairs": 2107267,
+    "pct_of_all_pairs": 7.29,
+    "kaiju_classified": 932765,
+    "pct_kaiju_classified": 44.3,
+    "rank_reached": {
+     "species": 650114,
+     "genus": 181643,
+     "family": 45069,
+     "above_family": 55939,
+     "unclassified": 1174502
+    },
+    "domain": {
+     "Bacteria": 837719,
+     "Archaea": 89036,
+     "Eukaryota": 4435,
+     "other": 1434,
+     "Viruses": 141
+    },
+    "genus_calls": 829830,
+    "pct_genus_calls_in_catalogue": 49.4,
+    "family_calls": 869599,
+    "pct_family_calls_in_catalogue": 50.3
+   },
+   "nt_above_leaf": {
+    "pairs": 1325345,
+    "pct_of_all_pairs": 4.58,
+    "kaiju_classified": 976157,
+    "pct_kaiju_classified": 73.7,
+    "rank_reached": {
+     "species": 605107,
+     "genus": 222341,
+     "family": 58908,
+     "above_family": 89801,
+     "unclassified": 349188
+    },
+    "domain": {
+     "Bacteria": 799326,
+     "Archaea": 170894,
+     "Eukaryota": 4214,
+     "other": 1586,
+     "Viruses": 137
+    },
+    "genus_calls": 826068,
+    "pct_genus_calls_in_catalogue": 44.0,
+    "family_calls": 877948,
+    "pct_family_calls_in_catalogue": 43.6
+   },
+   "nt_unclassified": {
+    "pairs": 7086931,
+    "pct_of_all_pairs": 24.5,
+    "kaiju_classified": 2101159,
+    "pct_kaiju_classified": 29.6,
+    "rank_reached": {
+     "species": 1542240,
+     "genus": 336657,
+     "family": 88862,
+     "above_family": 133400,
+     "unclassified": 4985772
+    },
+    "domain": {
+     "Bacteria": 1863176,
+     "Archaea": 212569,
+     "Eukaryota": 16879,
+     "Viruses": 5272,
+     "other": 3263
+    },
+    "genus_calls": 1868364,
+    "pct_genus_calls_in_catalogue": 29.1,
+    "family_calls": 1939800,
+    "pct_family_calls_in_catalogue": 40.6
+   },
+   "tier3_input": {
+    "pairs": 8412276,
+    "pct_of_all_pairs": 29.08,
+    "kaiju_classified": 3077316,
+    "pct_kaiju_classified": 36.6,
+    "rank_reached": {
+     "species": 2147347,
+     "genus": 558998,
+     "family": 147770,
+     "above_family": 223201,
+     "unclassified": 5334960
+    },
+    "domain": {
+     "Bacteria": 2662502,
+     "Archaea": 383463,
+     "Eukaryota": 21093,
+     "Viruses": 5409,
+     "other": 4849
+    },
+    "genus_calls": 2694432,
+    "pct_genus_calls_in_catalogue": 33.7,
+    "family_calls": 2817748,
+    "pct_family_calls_in_catalogue": 41.5
+   }
+  },
+  "R1_B_H2O": {
+   "kaiju_pairs": 31207182,
+   "unassembled_pairs": 6014203,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 25192979,
+    "pct_of_all_pairs": 80.73,
+    "kaiju_classified": 8789716,
+    "pct_kaiju_classified": 34.9,
+    "rank_reached": {
+     "species": 5074624,
+     "genus": 2302161,
+     "family": 721053,
+     "above_family": 691878,
+     "unclassified": 16403263
+    },
+    "domain": {
+     "Archaea": 4742719,
+     "Bacteria": 3752558,
+     "Eukaryota": 150605,
+     "Viruses": 117693,
+     "other": 26141
+    },
+    "genus_calls": 7263498,
+    "pct_genus_calls_in_catalogue": 44.2,
+    "family_calls": 7965802,
+    "pct_family_calls_in_catalogue": 64.1
+   },
+   "nt_leaf": {
+    "pairs": 946569,
+    "pct_of_all_pairs": 3.03,
+    "kaiju_classified": 476523,
+    "pct_kaiju_classified": 50.3,
+    "rank_reached": {
+     "species": 314904,
+     "genus": 107224,
+     "family": 20455,
+     "above_family": 33940,
+     "unclassified": 470046
+    },
+    "domain": {
+     "Bacteria": 426766,
+     "Archaea": 37616,
+     "Eukaryota": 11316,
+     "other": 503,
+     "Viruses": 322
+    },
+    "genus_calls": 420458,
+    "pct_genus_calls_in_catalogue": 62.8,
+    "family_calls": 439086,
+    "pct_family_calls_in_catalogue": 51.9
+   },
+   "nt_above_leaf": {
+    "pairs": 421018,
+    "pct_of_all_pairs": 1.35,
+    "kaiju_classified": 288411,
+    "pct_kaiju_classified": 68.5,
+    "rank_reached": {
+     "species": 171797,
+     "genus": 71549,
+     "family": 17930,
+     "above_family": 27135,
+     "unclassified": 132607
+    },
+    "domain": {
+     "Bacteria": 228157,
+     "Archaea": 57138,
+     "Eukaryota": 2303,
+     "other": 487,
+     "Viruses": 326
+    },
+    "genus_calls": 242666,
+    "pct_genus_calls_in_catalogue": 59.4,
+    "family_calls": 259126,
+    "pct_family_calls_in_catalogue": 48.0
+   },
+   "nt_unclassified": {
+    "pairs": 4646616,
+    "pct_of_all_pairs": 14.89,
+    "kaiju_classified": 824003,
+    "pct_kaiju_classified": 17.7,
+    "rank_reached": {
+     "species": 591220,
+     "genus": 145376,
+     "family": 35383,
+     "above_family": 52024,
+     "unclassified": 3822613
+    },
+    "domain": {
+     "Bacteria": 608870,
+     "Eukaryota": 106341,
+     "Archaea": 93379,
+     "Viruses": 13712,
+     "other": 1701
+    },
+    "genus_calls": 722035,
+    "pct_genus_calls_in_catalogue": 32.1,
+    "family_calls": 749583,
+    "pct_family_calls_in_catalogue": 36.9
+   },
+   "tier3_input": {
+    "pairs": 5067634,
+    "pct_of_all_pairs": 16.24,
+    "kaiju_classified": 1112414,
+    "pct_kaiju_classified": 22.0,
+    "rank_reached": {
+     "species": 763017,
+     "genus": 216925,
+     "family": 53313,
+     "above_family": 79159,
+     "unclassified": 3955220
+    },
+    "domain": {
+     "Bacteria": 837027,
+     "Archaea": 150517,
+     "Eukaryota": 108644,
+     "Viruses": 14038,
+     "other": 2188
+    },
+    "genus_calls": 964701,
+    "pct_genus_calls_in_catalogue": 39.0,
+    "family_calls": 1008709,
+    "pct_family_calls_in_catalogue": 39.8
+   }
+  },
+  "R1_C_D1": {
+   "kaiju_pairs": 22247540,
+   "unassembled_pairs": 10476575,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 11770965,
+    "pct_of_all_pairs": 52.91,
+    "kaiju_classified": 6423876,
+    "pct_kaiju_classified": 54.6,
+    "rank_reached": {
+     "species": 4339119,
+     "genus": 1344506,
+     "family": 260212,
+     "above_family": 480039,
+     "unclassified": 5347089
+    },
+    "domain": {
+     "Bacteria": 6029547,
+     "Archaea": 344192,
+     "Eukaryota": 36975,
+     "other": 10030,
+     "Viruses": 3132
+    },
+    "genus_calls": 5676001,
+    "pct_genus_calls_in_catalogue": 64.9,
+    "family_calls": 5908325,
+    "pct_family_calls_in_catalogue": 51.9
+   },
+   "nt_leaf": {
+    "pairs": 2103539,
+    "pct_of_all_pairs": 9.46,
+    "kaiju_classified": 975368,
+    "pct_kaiju_classified": 46.4,
+    "rank_reached": {
+     "species": 668575,
+     "genus": 197575,
+     "family": 53637,
+     "above_family": 55581,
+     "unclassified": 1128171
+    },
+    "domain": {
+     "Bacteria": 842745,
+     "Archaea": 127115,
+     "Eukaryota": 4046,
+     "other": 1316,
+     "Viruses": 146
+    },
+    "genus_calls": 864320,
+    "pct_genus_calls_in_catalogue": 49.2,
+    "family_calls": 912250,
+    "pct_family_calls_in_catalogue": 54.6
+   },
+   "nt_above_leaf": {
+    "pairs": 1432837,
+    "pct_of_all_pairs": 6.44,
+    "kaiju_classified": 1101549,
+    "pct_kaiju_classified": 76.9,
+    "rank_reached": {
+     "species": 674368,
+     "genus": 282967,
+     "family": 55575,
+     "above_family": 88639,
+     "unclassified": 331288
+    },
+    "domain": {
+     "Bacteria": 670008,
+     "Archaea": 425716,
+     "Eukaryota": 4057,
+     "other": 1564,
+     "Viruses": 204
+    },
+    "genus_calls": 955963,
+    "pct_genus_calls_in_catalogue": 45.5,
+    "family_calls": 1006719,
+    "pct_family_calls_in_catalogue": 54.6
+   },
+   "nt_unclassified": {
+    "pairs": 6940199,
+    "pct_of_all_pairs": 31.2,
+    "kaiju_classified": 2117978,
+    "pct_kaiju_classified": 30.5,
+    "rank_reached": {
+     "species": 1576209,
+     "genus": 339266,
+     "family": 78264,
+     "above_family": 124239,
+     "unclassified": 4822221
+    },
+    "domain": {
+     "Bacteria": 1561303,
+     "Archaea": 509645,
+     "Eukaryota": 37445,
+     "Viruses": 6516,
+     "other": 3069
+    },
+    "genus_calls": 1904531,
+    "pct_genus_calls_in_catalogue": 30.5,
+    "family_calls": 1969072,
+    "pct_family_calls_in_catalogue": 46.3
+   },
+   "tier3_input": {
+    "pairs": 8373036,
+    "pct_of_all_pairs": 37.64,
+    "kaiju_classified": 3219527,
+    "pct_kaiju_classified": 38.5,
+    "rank_reached": {
+     "species": 2250577,
+     "genus": 622233,
+     "family": 133839,
+     "above_family": 212878,
+     "unclassified": 5153509
+    },
+    "domain": {
+     "Bacteria": 2231311,
+     "Archaea": 935361,
+     "Eukaryota": 41502,
+     "Viruses": 6720,
+     "other": 4633
+    },
+    "genus_calls": 2860494,
+    "pct_genus_calls_in_catalogue": 35.5,
+    "family_calls": 2975791,
+    "pct_family_calls_in_catalogue": 49.1
+   }
+  },
+  "R1_C_D2": {
+   "kaiju_pairs": 22591234,
+   "unassembled_pairs": 10791253,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 11799981,
+    "pct_of_all_pairs": 52.23,
+    "kaiju_classified": 6866775,
+    "pct_kaiju_classified": 58.2,
+    "rank_reached": {
+     "species": 4417743,
+     "genus": 1552307,
+     "family": 320043,
+     "above_family": 576682,
+     "unclassified": 4933206
+    },
+    "domain": {
+     "Bacteria": 6094141,
+     "Archaea": 737360,
+     "Eukaryota": 24311,
+     "other": 10286,
+     "Viruses": 677
+    },
+    "genus_calls": 5965276,
+    "pct_genus_calls_in_catalogue": 62.0,
+    "family_calls": 6253981,
+    "pct_family_calls_in_catalogue": 46.6
+   },
+   "nt_leaf": {
+    "pairs": 2207596,
+    "pct_of_all_pairs": 9.77,
+    "kaiju_classified": 1049595,
+    "pct_kaiju_classified": 47.5,
+    "rank_reached": {
+     "species": 723629,
+     "genus": 210262,
+     "family": 54300,
+     "above_family": 61404,
+     "unclassified": 1158001
+    },
+    "domain": {
+     "Bacteria": 922040,
+     "Archaea": 121797,
+     "Eukaryota": 4261,
+     "other": 1384,
+     "Viruses": 113
+    },
+    "genus_calls": 932292,
+    "pct_genus_calls_in_catalogue": 51.9,
+    "family_calls": 980735,
+    "pct_family_calls_in_catalogue": 52.3
+   },
+   "nt_above_leaf": {
+    "pairs": 1569017,
+    "pct_of_all_pairs": 6.95,
+    "kaiju_classified": 1224776,
+    "pct_kaiju_classified": 78.1,
+    "rank_reached": {
+     "species": 739299,
+     "genus": 319551,
+     "family": 66635,
+     "above_family": 99291,
+     "unclassified": 344241
+    },
+    "domain": {
+     "Bacteria": 731607,
+     "Archaea": 487882,
+     "Eukaryota": 3598,
+     "other": 1563,
+     "Viruses": 126
+    },
+    "genus_calls": 1057523,
+    "pct_genus_calls_in_catalogue": 44.5,
+    "family_calls": 1117869,
+    "pct_family_calls_in_catalogue": 54.9
+   },
+   "nt_unclassified": {
+    "pairs": 7014640,
+    "pct_of_all_pairs": 31.05,
+    "kaiju_classified": 2407616,
+    "pct_kaiju_classified": 34.3,
+    "rank_reached": {
+     "species": 1764234,
+     "genus": 404738,
+     "family": 101177,
+     "above_family": 137467,
+     "unclassified": 4607024
+    },
+    "domain": {
+     "Bacteria": 1695283,
+     "Archaea": 670229,
+     "Eukaryota": 35149,
+     "Viruses": 4033,
+     "other": 2922
+    },
+    "genus_calls": 2159071,
+    "pct_genus_calls_in_catalogue": 29.4,
+    "family_calls": 2245216,
+    "pct_family_calls_in_catalogue": 48.4
+   },
+   "tier3_input": {
+    "pairs": 8583657,
+    "pct_of_all_pairs": 38.0,
+    "kaiju_classified": 3632392,
+    "pct_kaiju_classified": 42.3,
+    "rank_reached": {
+     "species": 2503533,
+     "genus": 724289,
+     "family": 167812,
+     "above_family": 236758,
+     "unclassified": 4951265
+    },
+    "domain": {
+     "Bacteria": 2426890,
+     "Archaea": 1158111,
+     "Eukaryota": 38747,
+     "other": 4485,
+     "Viruses": 4159
+    },
+    "genus_calls": 3216594,
+    "pct_genus_calls_in_catalogue": 34.4,
+    "family_calls": 3363085,
+    "pct_family_calls_in_catalogue": 50.6
+   }
+  },
+  "R1_C_H2O": {
+   "kaiju_pairs": 29692712,
+   "unassembled_pairs": 8362406,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 21330306,
+    "pct_of_all_pairs": 71.84,
+    "kaiju_classified": 8568847,
+    "pct_kaiju_classified": 40.2,
+    "rank_reached": {
+     "species": 4923510,
+     "genus": 2253164,
+     "family": 722931,
+     "above_family": 669242,
+     "unclassified": 12761459
+    },
+    "domain": {
+     "Bacteria": 4303544,
+     "Archaea": 4019166,
+     "Eukaryota": 168565,
+     "Viruses": 55251,
+     "other": 22321
+    },
+    "genus_calls": 7120499,
+    "pct_genus_calls_in_catalogue": 42.8,
+    "family_calls": 7826375,
+    "pct_family_calls_in_catalogue": 62.6
+   },
+   "nt_leaf": {
+    "pairs": 1997844,
+    "pct_of_all_pairs": 6.73,
+    "kaiju_classified": 962041,
+    "pct_kaiju_classified": 48.2,
+    "rank_reached": {
+     "species": 658730,
+     "genus": 194974,
+     "family": 48272,
+     "above_family": 60065,
+     "unclassified": 1035803
+    },
+    "domain": {
+     "Bacteria": 893974,
+     "Archaea": 54271,
+     "Eukaryota": 12498,
+     "other": 1149,
+     "Viruses": 149
+    },
+    "genus_calls": 851951,
+    "pct_genus_calls_in_catalogue": 56.8,
+    "family_calls": 894704,
+    "pct_family_calls_in_catalogue": 50.1
+   },
+   "nt_above_leaf": {
+    "pairs": 729989,
+    "pct_of_all_pairs": 2.46,
+    "kaiju_classified": 475666,
+    "pct_kaiju_classified": 65.2,
+    "rank_reached": {
+     "species": 292890,
+     "genus": 110472,
+     "family": 28729,
+     "above_family": 43575,
+     "unclassified": 254323
+    },
+    "domain": {
+     "Bacteria": 394826,
+     "Archaea": 76431,
+     "Eukaryota": 3273,
+     "other": 813,
+     "Viruses": 323
+    },
+    "genus_calls": 402414,
+    "pct_genus_calls_in_catalogue": 54.1,
+    "family_calls": 428360,
+    "pct_family_calls_in_catalogue": 46.5
+   },
+   "nt_unclassified": {
+    "pairs": 5634573,
+    "pct_of_all_pairs": 18.98,
+    "kaiju_classified": 1171445,
+    "pct_kaiju_classified": 20.8,
+    "rank_reached": {
+     "species": 841338,
+     "genus": 180184,
+     "family": 88048,
+     "above_family": 61875,
+     "unclassified": 4463128
+    },
+    "domain": {
+     "Bacteria": 878986,
+     "Eukaryota": 177661,
+     "Archaea": 102909,
+     "Viruses": 9699,
+     "other": 2190
+    },
+    "genus_calls": 1009383,
+    "pct_genus_calls_in_catalogue": 30.7,
+    "family_calls": 1088139,
+    "pct_family_calls_in_catalogue": 36.5
+   },
+   "tier3_input": {
+    "pairs": 6364562,
+    "pct_of_all_pairs": 21.43,
+    "kaiju_classified": 1647111,
+    "pct_kaiju_classified": 25.9,
+    "rank_reached": {
+     "species": 1134228,
+     "genus": 290656,
+     "family": 116777,
+     "above_family": 105450,
+     "unclassified": 4717451
+    },
+    "domain": {
+     "Bacteria": 1273812,
+     "Eukaryota": 180934,
+     "Archaea": 179340,
+     "Viruses": 10022,
+     "other": 3003
+    },
+    "genus_calls": 1411797,
+    "pct_genus_calls_in_catalogue": 37.4,
+    "family_calls": 1516499,
+    "pct_family_calls_in_catalogue": 39.3
+   }
+  },
+  "R2A_A_D1": {
+   "kaiju_pairs": 27305278,
+   "unassembled_pairs": 22338855,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 4966423,
+    "pct_of_all_pairs": 18.19,
+    "kaiju_classified": 2259753,
+    "pct_kaiju_classified": 45.5,
+    "rank_reached": {
+     "species": 1582513,
+     "genus": 362470,
+     "family": 130784,
+     "above_family": 183986,
+     "unclassified": 2706670
+    },
+    "domain": {
+     "Bacteria": 2200613,
+     "Archaea": 30747,
+     "Eukaryota": 20680,
+     "other": 7363,
+     "Viruses": 350
+    },
+    "genus_calls": 1937808,
+    "pct_genus_calls_in_catalogue": 16.4,
+    "family_calls": 2050541,
+    "pct_family_calls_in_catalogue": 42.9
+   },
+   "nt_leaf": {
+    "pairs": 838252,
+    "pct_of_all_pairs": 3.07,
+    "kaiju_classified": 337176,
+    "pct_kaiju_classified": 40.2,
+    "rank_reached": {
+     "species": 229543,
+     "genus": 58681,
+     "family": 21693,
+     "above_family": 27259,
+     "unclassified": 501076
+    },
+    "domain": {
+     "Bacteria": 325164,
+     "Archaea": 7250,
+     "Eukaryota": 3925,
+     "other": 778,
+     "Viruses": 59
+    },
+    "genus_calls": 286691,
+    "pct_genus_calls_in_catalogue": 21.8,
+    "family_calls": 305192,
+    "pct_family_calls_in_catalogue": 42.7
+   },
+   "nt_above_leaf": {
+    "pairs": 1908035,
+    "pct_of_all_pairs": 6.99,
+    "kaiju_classified": 1540920,
+    "pct_kaiju_classified": 80.8,
+    "rank_reached": {
+     "species": 934384,
+     "genus": 280299,
+     "family": 126193,
+     "above_family": 200044,
+     "unclassified": 367115
+    },
+    "domain": {
+     "Bacteria": 1505272,
+     "Archaea": 17551,
+     "Eukaryota": 12158,
+     "other": 5880,
+     "Viruses": 59
+    },
+    "genus_calls": 1209900,
+    "pct_genus_calls_in_catalogue": 22.2,
+    "family_calls": 1318995,
+    "pct_family_calls_in_catalogue": 33.3
+   },
+   "nt_unclassified": {
+    "pairs": 19592568,
+    "pct_of_all_pairs": 71.75,
+    "kaiju_classified": 6181460,
+    "pct_kaiju_classified": 31.6,
+    "rank_reached": {
+     "species": 4524319,
+     "genus": 1018454,
+     "family": 305448,
+     "above_family": 333239,
+     "unclassified": 13411108
+    },
+    "domain": {
+     "Bacteria": 6057910,
+     "Eukaryota": 76641,
+     "Archaea": 35752,
+     "other": 9859,
+     "Viruses": 1298
+    },
+    "genus_calls": 5523495,
+    "pct_genus_calls_in_catalogue": 14.0,
+    "family_calls": 5770583,
+    "pct_family_calls_in_catalogue": 37.2
+   },
+   "tier3_input": {
+    "pairs": 21500603,
+    "pct_of_all_pairs": 78.74,
+    "kaiju_classified": 7722380,
+    "pct_kaiju_classified": 35.9,
+    "rank_reached": {
+     "species": 5458703,
+     "genus": 1298753,
+     "family": 431641,
+     "above_family": 533283,
+     "unclassified": 13778223
+    },
+    "domain": {
+     "Bacteria": 7563182,
+     "Eukaryota": 88799,
+     "Archaea": 53303,
+     "other": 15739,
+     "Viruses": 1357
+    },
+    "genus_calls": 6733395,
+    "pct_genus_calls_in_catalogue": 15.5,
+    "family_calls": 7089578,
+    "pct_family_calls_in_catalogue": 36.5
+   }
+  },
+  "R2A_A_D2": {
+   "kaiju_pairs": 28409539,
+   "unassembled_pairs": 24261245,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 4148294,
+    "pct_of_all_pairs": 14.6,
+    "kaiju_classified": 1675042,
+    "pct_kaiju_classified": 40.4,
+    "rank_reached": {
+     "species": 1112356,
+     "genus": 289558,
+     "family": 104850,
+     "above_family": 168278,
+     "unclassified": 2473252
+    },
+    "domain": {
+     "Bacteria": 1413398,
+     "Archaea": 200880,
+     "Eukaryota": 51078,
+     "other": 8410,
+     "Viruses": 1276
+    },
+    "genus_calls": 1392167,
+    "pct_genus_calls_in_catalogue": 22.1,
+    "family_calls": 1472565,
+    "pct_family_calls_in_catalogue": 45.1
+   },
+   "nt_leaf": {
+    "pairs": 995891,
+    "pct_of_all_pairs": 3.51,
+    "kaiju_classified": 364466,
+    "pct_kaiju_classified": 36.6,
+    "rank_reached": {
+     "species": 252298,
+     "genus": 62862,
+     "family": 19233,
+     "above_family": 30073,
+     "unclassified": 631425
+    },
+    "domain": {
+     "Bacteria": 353503,
+     "Archaea": 5644,
+     "Eukaryota": 4346,
+     "other": 926,
+     "Viruses": 47
+    },
+    "genus_calls": 313712,
+    "pct_genus_calls_in_catalogue": 16.4,
+    "family_calls": 328333,
+    "pct_family_calls_in_catalogue": 35.0
+   },
+   "nt_above_leaf": {
+    "pairs": 1740035,
+    "pct_of_all_pairs": 6.12,
+    "kaiju_classified": 1328905,
+    "pct_kaiju_classified": 76.4,
+    "rank_reached": {
+     "species": 824097,
+     "genus": 250338,
+     "family": 91290,
+     "above_family": 163180,
+     "unclassified": 411130
+    },
+    "domain": {
+     "Bacteria": 1264741,
+     "Archaea": 40449,
+     "Eukaryota": 17044,
+     "other": 6573,
+     "Viruses": 98
+    },
+    "genus_calls": 1069868,
+    "pct_genus_calls_in_catalogue": 16.0,
+    "family_calls": 1135771,
+    "pct_family_calls_in_catalogue": 31.4
+   },
+   "nt_unclassified": {
+    "pairs": 21525319,
+    "pct_of_all_pairs": 75.77,
+    "kaiju_classified": 5371049,
+    "pct_kaiju_classified": 25.0,
+    "rank_reached": {
+     "species": 3844764,
+     "genus": 944218,
+     "family": 249206,
+     "above_family": 332861,
+     "unclassified": 16154270
+    },
+    "domain": {
+     "Bacteria": 5164678,
+     "Eukaryota": 120646,
+     "Archaea": 72382,
+     "other": 11381,
+     "Viruses": 1962
+    },
+    "genus_calls": 4768323,
+    "pct_genus_calls_in_catalogue": 9.9,
+    "family_calls": 4940963,
+    "pct_family_calls_in_catalogue": 30.9
+   },
+   "tier3_input": {
+    "pairs": 23265354,
+    "pct_of_all_pairs": 81.89,
+    "kaiju_classified": 6699954,
+    "pct_kaiju_classified": 28.8,
+    "rank_reached": {
+     "species": 4668861,
+     "genus": 1194556,
+     "family": 340496,
+     "above_family": 496041,
+     "unclassified": 16565400
+    },
+    "domain": {
+     "Bacteria": 6429419,
+     "Eukaryota": 137690,
+     "Archaea": 112831,
+     "other": 17954,
+     "Viruses": 2060
+    },
+    "genus_calls": 5838191,
+    "pct_genus_calls_in_catalogue": 11.0,
+    "family_calls": 6076734,
+    "pct_family_calls_in_catalogue": 31.0
+   }
+  },
+  "R2A_A_H2O": {
+   "kaiju_pairs": 30700969,
+   "unassembled_pairs": 16808003,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 13892966,
+    "pct_of_all_pairs": 45.25,
+    "kaiju_classified": 6822507,
+    "pct_kaiju_classified": 49.1,
+    "rank_reached": {
+     "species": 3660270,
+     "genus": 2073933,
+     "family": 504977,
+     "above_family": 583327,
+     "unclassified": 7070459
+    },
+    "domain": {
+     "Bacteria": 6563561,
+     "Eukaryota": 155496,
+     "Viruses": 73333,
+     "other": 25693,
+     "Archaea": 4424
+    },
+    "genus_calls": 5568278,
+    "pct_genus_calls_in_catalogue": 46.9,
+    "family_calls": 6042517,
+    "pct_family_calls_in_catalogue": 47.4
+   },
+   "nt_leaf": {
+    "pairs": 3032995,
+    "pct_of_all_pairs": 9.88,
+    "kaiju_classified": 1781792,
+    "pct_kaiju_classified": 58.7,
+    "rank_reached": {
+     "species": 870722,
+     "genus": 699276,
+     "family": 98741,
+     "above_family": 113053,
+     "unclassified": 1251203
+    },
+    "domain": {
+     "Bacteria": 1736844,
+     "Archaea": 37336,
+     "Eukaryota": 5093,
+     "other": 2257,
+     "Viruses": 262
+    },
+    "genus_calls": 1562715,
+    "pct_genus_calls_in_catalogue": 52.3,
+    "family_calls": 1655106,
+    "pct_family_calls_in_catalogue": 15.6
+   },
+   "nt_above_leaf": {
+    "pairs": 622962,
+    "pct_of_all_pairs": 2.03,
+    "kaiju_classified": 473440,
+    "pct_kaiju_classified": 76.0,
+    "rank_reached": {
+     "species": 246218,
+     "genus": 105616,
+     "family": 51885,
+     "above_family": 69721,
+     "unclassified": 149522
+    },
+    "domain": {
+     "Bacteria": 446201,
+     "Archaea": 16657,
+     "Eukaryota": 6414,
+     "other": 2778,
+     "Viruses": 1390
+    },
+    "genus_calls": 347254,
+    "pct_genus_calls_in_catalogue": 33.0,
+    "family_calls": 396137,
+    "pct_family_calls_in_catalogue": 43.8
+   },
+   "nt_unclassified": {
+    "pairs": 13152046,
+    "pct_of_all_pairs": 42.84,
+    "kaiju_classified": 3476247,
+    "pct_kaiju_classified": 26.4,
+    "rank_reached": {
+     "species": 2377450,
+     "genus": 673436,
+     "family": 204433,
+     "above_family": 220928,
+     "unclassified": 9675799
+    },
+    "domain": {
+     "Bacteria": 3030500,
+     "Eukaryota": 363561,
+     "Viruses": 39264,
+     "Archaea": 34207,
+     "other": 8715
+    },
+    "genus_calls": 2992162,
+    "pct_genus_calls_in_catalogue": 16.6,
+    "family_calls": 3167009,
+    "pct_family_calls_in_catalogue": 36.2
+   },
+   "tier3_input": {
+    "pairs": 13775008,
+    "pct_of_all_pairs": 44.87,
+    "kaiju_classified": 3949687,
+    "pct_kaiju_classified": 28.7,
+    "rank_reached": {
+     "species": 2623668,
+     "genus": 779052,
+     "family": 256318,
+     "above_family": 290649,
+     "unclassified": 9825321
+    },
+    "domain": {
+     "Bacteria": 3476701,
+     "Eukaryota": 369975,
+     "Archaea": 50864,
+     "Viruses": 40654,
+     "other": 11493
+    },
+    "genus_calls": 3339416,
+    "pct_genus_calls_in_catalogue": 18.3,
+    "family_calls": 3563146,
+    "pct_family_calls_in_catalogue": 37.0
+   }
+  },
+  "R2A_B_D1": {
+   "kaiju_pairs": 21461352,
+   "unassembled_pairs": 19635590,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 1825762,
+    "pct_of_all_pairs": 8.51,
+    "kaiju_classified": 768574,
+    "pct_kaiju_classified": 42.1,
+    "rank_reached": {
+     "species": 533015,
+     "genus": 117768,
+     "family": 43185,
+     "above_family": 74606,
+     "unclassified": 1057188
+    },
+    "domain": {
+     "Bacteria": 735566,
+     "Archaea": 16192,
+     "Eukaryota": 12764,
+     "other": 4031,
+     "Viruses": 21
+    },
+    "genus_calls": 648628,
+    "pct_genus_calls_in_catalogue": 13.3,
+    "family_calls": 683907,
+    "pct_family_calls_in_catalogue": 38.2
+   },
+   "nt_leaf": {
+    "pairs": 1253615,
+    "pct_of_all_pairs": 5.84,
+    "kaiju_classified": 485000,
+    "pct_kaiju_classified": 38.7,
+    "rank_reached": {
+     "species": 336731,
+     "genus": 80314,
+     "family": 27823,
+     "above_family": 40132,
+     "unclassified": 768615
+    },
+    "domain": {
+     "Bacteria": 450536,
+     "Archaea": 28204,
+     "Eukaryota": 4929,
+     "other": 1293,
+     "Viruses": 38
+    },
+    "genus_calls": 415157,
+    "pct_genus_calls_in_catalogue": 20.1,
+    "family_calls": 437151,
+    "pct_family_calls_in_catalogue": 40.6
+   },
+   "nt_above_leaf": {
+    "pairs": 1596676,
+    "pct_of_all_pairs": 7.44,
+    "kaiju_classified": 1194366,
+    "pct_kaiju_classified": 74.8,
+    "rank_reached": {
+     "species": 748464,
+     "genus": 218130,
+     "family": 83370,
+     "above_family": 144402,
+     "unclassified": 402310
+    },
+    "domain": {
+     "Bacteria": 1146497,
+     "Archaea": 27794,
+     "Eukaryota": 14669,
+     "other": 5356,
+     "Viruses": 50
+    },
+    "genus_calls": 962734,
+    "pct_genus_calls_in_catalogue": 16.8,
+    "family_calls": 1027147,
+    "pct_family_calls_in_catalogue": 31.7
+   },
+   "nt_unclassified": {
+    "pairs": 16785299,
+    "pct_of_all_pairs": 78.21,
+    "kaiju_classified": 4289431,
+    "pct_kaiju_classified": 25.6,
+    "rank_reached": {
+     "species": 3111300,
+     "genus": 721734,
+     "family": 199799,
+     "above_family": 256598,
+     "unclassified": 12495868
+    },
+    "domain": {
+     "Bacteria": 4149026,
+     "Eukaryota": 80548,
+     "Archaea": 50323,
+     "other": 8578,
+     "Viruses": 956
+    },
+    "genus_calls": 3819256,
+    "pct_genus_calls_in_catalogue": 11.1,
+    "family_calls": 3961554,
+    "pct_family_calls_in_catalogue": 32.3
+   },
+   "tier3_input": {
+    "pairs": 18381975,
+    "pct_of_all_pairs": 85.65,
+    "kaiju_classified": 5483797,
+    "pct_kaiju_classified": 29.8,
+    "rank_reached": {
+     "species": 3859764,
+     "genus": 939864,
+     "family": 283169,
+     "above_family": 401000,
+     "unclassified": 12898178
+    },
+    "domain": {
+     "Bacteria": 5295523,
+     "Eukaryota": 95217,
+     "Archaea": 78117,
+     "other": 13934,
+     "Viruses": 1006
+    },
+    "genus_calls": 4781990,
+    "pct_genus_calls_in_catalogue": 12.2,
+    "family_calls": 4988701,
+    "pct_family_calls_in_catalogue": 32.2
+   }
+  },
+  "R2A_B_D2": {
+   "kaiju_pairs": 22737670,
+   "unassembled_pairs": 19832749,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 2904921,
+    "pct_of_all_pairs": 12.78,
+    "kaiju_classified": 990470,
+    "pct_kaiju_classified": 34.1,
+    "rank_reached": {
+     "species": 688922,
+     "genus": 161878,
+     "family": 52359,
+     "above_family": 87311,
+     "unclassified": 1914451
+    },
+    "domain": {
+     "Bacteria": 924161,
+     "Archaea": 35712,
+     "Eukaryota": 25491,
+     "other": 4962,
+     "Viruses": 144
+    },
+    "genus_calls": 846784,
+    "pct_genus_calls_in_catalogue": 8.4,
+    "family_calls": 883052,
+    "pct_family_calls_in_catalogue": 35.8
+   },
+   "nt_leaf": {
+    "pairs": 1084307,
+    "pct_of_all_pairs": 4.77,
+    "kaiju_classified": 417113,
+    "pct_kaiju_classified": 38.5,
+    "rank_reached": {
+     "species": 284454,
+     "genus": 72951,
+     "family": 24811,
+     "above_family": 34897,
+     "unclassified": 667194
+    },
+    "domain": {
+     "Bacteria": 390121,
+     "Archaea": 21780,
+     "Eukaryota": 4067,
+     "other": 1087,
+     "Viruses": 58
+    },
+    "genus_calls": 355634,
+    "pct_genus_calls_in_catalogue": 15.5,
+    "family_calls": 374739,
+    "pct_family_calls_in_catalogue": 41.7
+   },
+   "nt_above_leaf": {
+    "pairs": 1471910,
+    "pct_of_all_pairs": 6.47,
+    "kaiju_classified": 1045302,
+    "pct_kaiju_classified": 71.0,
+    "rank_reached": {
+     "species": 662994,
+     "genus": 191213,
+     "family": 68527,
+     "above_family": 122568,
+     "unclassified": 426608
+    },
+    "domain": {
+     "Bacteria": 993266,
+     "Archaea": 33671,
+     "Eukaryota": 13248,
+     "other": 5005,
+     "Viruses": 112
+    },
+    "genus_calls": 849589,
+    "pct_genus_calls_in_catalogue": 13.4,
+    "family_calls": 899237,
+    "pct_family_calls_in_catalogue": 33.0
+   },
+   "nt_unclassified": {
+    "pairs": 17276532,
+    "pct_of_all_pairs": 75.98,
+    "kaiju_classified": 4000639,
+    "pct_kaiju_classified": 23.2,
+    "rank_reached": {
+     "species": 2894901,
+     "genus": 661986,
+     "family": 181691,
+     "above_family": 262061,
+     "unclassified": 13275893
+    },
+    "domain": {
+     "Bacteria": 3838538,
+     "Eukaryota": 93688,
+     "Archaea": 57437,
+     "other": 8778,
+     "Viruses": 2198
+    },
+    "genus_calls": 3537308,
+    "pct_genus_calls_in_catalogue": 9.0,
+    "family_calls": 3658328,
+    "pct_family_calls_in_catalogue": 31.1
+   },
+   "tier3_input": {
+    "pairs": 18748442,
+    "pct_of_all_pairs": 82.46,
+    "kaiju_classified": 5045941,
+    "pct_kaiju_classified": 26.9,
+    "rank_reached": {
+     "species": 3557895,
+     "genus": 853199,
+     "family": 250218,
+     "above_family": 384629,
+     "unclassified": 13702501
+    },
+    "domain": {
+     "Bacteria": 4831804,
+     "Eukaryota": 106936,
+     "Archaea": 91108,
+     "other": 13783,
+     "Viruses": 2310
+    },
+    "genus_calls": 4386897,
+    "pct_genus_calls_in_catalogue": 9.8,
+    "family_calls": 4557565,
+    "pct_family_calls_in_catalogue": 31.5
+   }
+  },
+  "R2A_B_H2O": {
+   "kaiju_pairs": 27080937,
+   "unassembled_pairs": 13801977,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 13278960,
+    "pct_of_all_pairs": 49.03,
+    "kaiju_classified": 6970629,
+    "pct_kaiju_classified": 52.5,
+    "rank_reached": {
+     "species": 3652506,
+     "genus": 2394934,
+     "family": 383619,
+     "above_family": 539570,
+     "unclassified": 6308331
+    },
+    "domain": {
+     "Bacteria": 6669213,
+     "Eukaryota": 152186,
+     "Viruses": 122020,
+     "other": 23641,
+     "Archaea": 3569
+    },
+    "genus_calls": 5788974,
+    "pct_genus_calls_in_catalogue": 54.3,
+    "family_calls": 6148575,
+    "pct_family_calls_in_catalogue": 46.3
+   },
+   "nt_leaf": {
+    "pairs": 411705,
+    "pct_of_all_pairs": 1.52,
+    "kaiju_classified": 196806,
+    "pct_kaiju_classified": 47.8,
+    "rank_reached": {
+     "species": 127569,
+     "genus": 37510,
+     "family": 15028,
+     "above_family": 16699,
+     "unclassified": 214899
+    },
+    "domain": {
+     "Bacteria": 179473,
+     "Archaea": 13942,
+     "Eukaryota": 2639,
+     "other": 529,
+     "Viruses": 223
+    },
+    "genus_calls": 162573,
+    "pct_genus_calls_in_catalogue": 34.2,
+    "family_calls": 175784,
+    "pct_family_calls_in_catalogue": 47.4
+   },
+   "nt_above_leaf": {
+    "pairs": 706853,
+    "pct_of_all_pairs": 2.61,
+    "kaiju_classified": 559278,
+    "pct_kaiju_classified": 79.1,
+    "rank_reached": {
+     "species": 308066,
+     "genus": 111306,
+     "family": 58752,
+     "above_family": 81154,
+     "unclassified": 147575
+    },
+    "domain": {
+     "Bacteria": 537944,
+     "Archaea": 10083,
+     "Eukaryota": 6998,
+     "other": 2908,
+     "Viruses": 1345
+    },
+    "genus_calls": 414588,
+    "pct_genus_calls_in_catalogue": 26.4,
+    "family_calls": 469405,
+    "pct_family_calls_in_catalogue": 39.0
+   },
+   "nt_unclassified": {
+    "pairs": 12683419,
+    "pct_of_all_pairs": 46.84,
+    "kaiju_classified": 3385105,
+    "pct_kaiju_classified": 26.7,
+    "rank_reached": {
+     "species": 2375115,
+     "genus": 612847,
+     "family": 189328,
+     "above_family": 207815,
+     "unclassified": 9298314
+    },
+    "domain": {
+     "Bacteria": 2947177,
+     "Eukaryota": 364950,
+     "Viruses": 43102,
+     "Archaea": 22229,
+     "other": 7647
+    },
+    "genus_calls": 2926089,
+    "pct_genus_calls_in_catalogue": 14.8,
+    "family_calls": 3087777,
+    "pct_family_calls_in_catalogue": 36.3
+   },
+   "tier3_input": {
+    "pairs": 13390272,
+    "pct_of_all_pairs": 49.45,
+    "kaiju_classified": 3944383,
+    "pct_kaiju_classified": 29.5,
+    "rank_reached": {
+     "species": 2683181,
+     "genus": 724153,
+     "family": 248080,
+     "above_family": 288969,
+     "unclassified": 9445889
+    },
+    "domain": {
+     "Bacteria": 3485121,
+     "Eukaryota": 371948,
+     "Viruses": 44447,
+     "Archaea": 32312,
+     "other": 10555
+    },
+    "genus_calls": 3340677,
+    "pct_genus_calls_in_catalogue": 16.3,
+    "family_calls": 3557182,
+    "pct_family_calls_in_catalogue": 36.6
+   }
+  },
+  "R2A_C_D1": {
+   "kaiju_pairs": 22220754,
+   "unassembled_pairs": 17428633,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 4792121,
+    "pct_of_all_pairs": 21.57,
+    "kaiju_classified": 1750492,
+    "pct_kaiju_classified": 36.5,
+    "rank_reached": {
+     "species": 1180349,
+     "genus": 314331,
+     "family": 91286,
+     "above_family": 164526,
+     "unclassified": 3041629
+    },
+    "domain": {
+     "Bacteria": 1642792,
+     "Archaea": 79959,
+     "Eukaryota": 20437,
+     "other": 7100,
+     "Viruses": 204
+    },
+    "genus_calls": 1486773,
+    "pct_genus_calls_in_catalogue": 12.3,
+    "family_calls": 1545869,
+    "pct_family_calls_in_catalogue": 36.2
+   },
+   "nt_leaf": {
+    "pairs": 1273051,
+    "pct_of_all_pairs": 5.73,
+    "kaiju_classified": 469262,
+    "pct_kaiju_classified": 36.9,
+    "rank_reached": {
+     "species": 325026,
+     "genus": 80759,
+     "family": 26451,
+     "above_family": 37026,
+     "unclassified": 803789
+    },
+    "domain": {
+     "Bacteria": 445194,
+     "Archaea": 18272,
+     "Eukaryota": 4478,
+     "other": 1224,
+     "Viruses": 94
+    },
+    "genus_calls": 403933,
+    "pct_genus_calls_in_catalogue": 13.9,
+    "family_calls": 423947,
+    "pct_family_calls_in_catalogue": 41.8
+   },
+   "nt_above_leaf": {
+    "pairs": 1424048,
+    "pct_of_all_pairs": 6.41,
+    "kaiju_classified": 1043749,
+    "pct_kaiju_classified": 73.3,
+    "rank_reached": {
+     "species": 661595,
+     "genus": 196046,
+     "family": 67073,
+     "above_family": 119035,
+     "unclassified": 380299
+    },
+    "domain": {
+     "Bacteria": 1004201,
+     "Archaea": 21145,
+     "Eukaryota": 13417,
+     "other": 4897,
+     "Viruses": 89
+    },
+    "genus_calls": 854214,
+    "pct_genus_calls_in_catalogue": 12.2,
+    "family_calls": 904018,
+    "pct_family_calls_in_catalogue": 31.1
+   },
+   "nt_unclassified": {
+    "pairs": 14731534,
+    "pct_of_all_pairs": 66.3,
+    "kaiju_classified": 3672325,
+    "pct_kaiju_classified": 24.9,
+    "rank_reached": {
+     "species": 2640513,
+     "genus": 637180,
+     "family": 165934,
+     "above_family": 228698,
+     "unclassified": 11059209
+    },
+    "domain": {
+     "Bacteria": 3560836,
+     "Eukaryota": 63238,
+     "Archaea": 38946,
+     "other": 7813,
+     "Viruses": 1492
+    },
+    "genus_calls": 3264621,
+    "pct_genus_calls_in_catalogue": 8.7,
+    "family_calls": 3382512,
+    "pct_family_calls_in_catalogue": 30.7
+   },
+   "tier3_input": {
+    "pairs": 16155582,
+    "pct_of_all_pairs": 72.7,
+    "kaiju_classified": 4716074,
+    "pct_kaiju_classified": 29.2,
+    "rank_reached": {
+     "species": 3302108,
+     "genus": 833226,
+     "family": 233007,
+     "above_family": 347733,
+     "unclassified": 11439508
+    },
+    "domain": {
+     "Bacteria": 4565037,
+     "Eukaryota": 76655,
+     "Archaea": 60091,
+     "other": 12710,
+     "Viruses": 1581
+    },
+    "genus_calls": 4118835,
+    "pct_genus_calls_in_catalogue": 9.4,
+    "family_calls": 4286530,
+    "pct_family_calls_in_catalogue": 30.8
+   }
+  },
+  "R2A_C_D2": {
+   "kaiju_pairs": 26642164,
+   "unassembled_pairs": 16007805,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 10634359,
+    "pct_of_all_pairs": 39.92,
+    "kaiju_classified": 4032305,
+    "pct_kaiju_classified": 37.9,
+    "rank_reached": {
+     "species": 2825968,
+     "genus": 710764,
+     "family": 211792,
+     "above_family": 283781,
+     "unclassified": 6602054
+    },
+    "domain": {
+     "Bacteria": 3943697,
+     "Archaea": 38869,
+     "Eukaryota": 37677,
+     "other": 11327,
+     "Viruses": 735
+    },
+    "genus_calls": 3522138,
+    "pct_genus_calls_in_catalogue": 8.7,
+    "family_calls": 3671231,
+    "pct_family_calls_in_catalogue": 48.4
+   },
+   "nt_leaf": {
+    "pairs": 725407,
+    "pct_of_all_pairs": 2.72,
+    "kaiju_classified": 255226,
+    "pct_kaiju_classified": 35.2,
+    "rank_reached": {
+     "species": 177679,
+     "genus": 44309,
+     "family": 12406,
+     "above_family": 20832,
+     "unclassified": 470181
+    },
+    "domain": {
+     "Bacteria": 240335,
+     "Archaea": 11371,
+     "Eukaryota": 2768,
+     "other": 701,
+     "Viruses": 51
+    },
+    "genus_calls": 220922,
+    "pct_genus_calls_in_catalogue": 12.0,
+    "family_calls": 228513,
+    "pct_family_calls_in_catalogue": 37.3
+   },
+   "nt_above_leaf": {
+    "pairs": 1240761,
+    "pct_of_all_pairs": 4.66,
+    "kaiju_classified": 902643,
+    "pct_kaiju_classified": 72.7,
+    "rank_reached": {
+     "species": 577567,
+     "genus": 165143,
+     "family": 59119,
+     "above_family": 100814,
+     "unclassified": 338118
+    },
+    "domain": {
+     "Bacteria": 877964,
+     "Archaea": 10964,
+     "Eukaryota": 9675,
+     "other": 3957,
+     "Viruses": 83
+    },
+    "genus_calls": 739456,
+    "pct_genus_calls_in_catalogue": 11.2,
+    "family_calls": 784230,
+    "pct_family_calls_in_catalogue": 34.2
+   },
+   "nt_unclassified": {
+    "pairs": 14041637,
+    "pct_of_all_pairs": 52.7,
+    "kaiju_classified": 3582311,
+    "pct_kaiju_classified": 25.5,
+    "rank_reached": {
+     "species": 2611132,
+     "genus": 587357,
+     "family": 163490,
+     "above_family": 220332,
+     "unclassified": 10459326
+    },
+    "domain": {
+     "Bacteria": 3486691,
+     "Eukaryota": 55040,
+     "Archaea": 31523,
+     "other": 7279,
+     "Viruses": 1778
+    },
+    "genus_calls": 3185311,
+    "pct_genus_calls_in_catalogue": 8.3,
+    "family_calls": 3303698,
+    "pct_family_calls_in_catalogue": 33.2
+   },
+   "tier3_input": {
+    "pairs": 15282398,
+    "pct_of_all_pairs": 57.36,
+    "kaiju_classified": 4484954,
+    "pct_kaiju_classified": 29.3,
+    "rank_reached": {
+     "species": 3188699,
+     "genus": 752500,
+     "family": 222609,
+     "above_family": 321146,
+     "unclassified": 10797444
+    },
+    "domain": {
+     "Bacteria": 4364655,
+     "Eukaryota": 64715,
+     "Archaea": 42487,
+     "other": 11236,
+     "Viruses": 1861
+    },
+    "genus_calls": 3924767,
+    "pct_genus_calls_in_catalogue": 8.8,
+    "family_calls": 4087928,
+    "pct_family_calls_in_catalogue": 33.4
+   }
+  },
+  "R2A_C_H2O": {
+   "kaiju_pairs": 31976730,
+   "unassembled_pairs": 23694576,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 8282154,
+    "pct_of_all_pairs": 25.9,
+    "kaiju_classified": 4049491,
+    "pct_kaiju_classified": 48.9,
+    "rank_reached": {
+     "species": 2223806,
+     "genus": 1265100,
+     "family": 231296,
+     "above_family": 329289,
+     "unclassified": 4232663
+    },
+    "domain": {
+     "Bacteria": 3829361,
+     "Viruses": 129432,
+     "Eukaryota": 72395,
+     "other": 16423,
+     "Archaea": 1880
+    },
+    "genus_calls": 3300761,
+    "pct_genus_calls_in_catalogue": 48.8,
+    "family_calls": 3514809,
+    "pct_family_calls_in_catalogue": 45.2
+   },
+   "nt_leaf": {
+    "pairs": 1380799,
+    "pct_of_all_pairs": 4.32,
+    "kaiju_classified": 730779,
+    "pct_kaiju_classified": 52.9,
+    "rank_reached": {
+     "species": 397042,
+     "genus": 240123,
+     "family": 43577,
+     "above_family": 50037,
+     "unclassified": 650020
+    },
+    "domain": {
+     "Bacteria": 714929,
+     "Archaea": 10663,
+     "Eukaryota": 3752,
+     "other": 1155,
+     "Viruses": 280
+    },
+    "genus_calls": 631055,
+    "pct_genus_calls_in_catalogue": 43.8,
+    "family_calls": 670895,
+    "pct_family_calls_in_catalogue": 23.9
+   },
+   "nt_above_leaf": {
+    "pairs": 1344369,
+    "pct_of_all_pairs": 4.2,
+    "kaiju_classified": 1089009,
+    "pct_kaiju_classified": 81.0,
+    "rank_reached": {
+     "species": 619773,
+     "genus": 202157,
+     "family": 110691,
+     "above_family": 156388,
+     "unclassified": 255360
+    },
+    "domain": {
+     "Bacteria": 1059132,
+     "Archaea": 12362,
+     "Eukaryota": 10883,
+     "other": 5105,
+     "Viruses": 1527
+    },
+    "genus_calls": 813767,
+    "pct_genus_calls_in_catalogue": 21.3,
+    "family_calls": 914926,
+    "pct_family_calls_in_catalogue": 38.4
+   },
+   "nt_unclassified": {
+    "pairs": 20969408,
+    "pct_of_all_pairs": 65.58,
+    "kaiju_classified": 6257395,
+    "pct_kaiju_classified": 29.8,
+    "rank_reached": {
+     "species": 4464821,
+     "genus": 1092154,
+     "family": 342740,
+     "above_family": 357680,
+     "unclassified": 14712013
+    },
+    "domain": {
+     "Bacteria": 5861249,
+     "Eukaryota": 303959,
+     "Viruses": 49335,
+     "Archaea": 30895,
+     "other": 11957
+    },
+    "genus_calls": 5475873,
+    "pct_genus_calls_in_catalogue": 14.1,
+    "family_calls": 5758394,
+    "pct_family_calls_in_catalogue": 39.4
+   },
+   "tier3_input": {
+    "pairs": 22313777,
+    "pct_of_all_pairs": 69.78,
+    "kaiju_classified": 7346404,
+    "pct_kaiju_classified": 32.9,
+    "rank_reached": {
+     "species": 5084594,
+     "genus": 1294311,
+     "family": 453431,
+     "above_family": 514068,
+     "unclassified": 14967373
+    },
+    "domain": {
+     "Bacteria": 6920381,
+     "Eukaryota": 314842,
+     "Viruses": 50862,
+     "Archaea": 43257,
+     "other": 17062
+    },
+    "genus_calls": 6289640,
+    "pct_genus_calls_in_catalogue": 15.0,
+    "family_calls": 6673320,
+    "pct_family_calls_in_catalogue": 39.2
+   }
+  },
+  "R2_A_D1": {
+   "kaiju_pairs": 31604028,
+   "unassembled_pairs": 16048318,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 15555710,
+    "pct_of_all_pairs": 49.22,
+    "kaiju_classified": 7016802,
+    "pct_kaiju_classified": 45.1,
+    "rank_reached": {
+     "species": 4604707,
+     "genus": 1275011,
+     "family": 622207,
+     "above_family": 514877,
+     "unclassified": 8538908
+    },
+    "domain": {
+     "Bacteria": 6007221,
+     "Eukaryota": 762224,
+     "Archaea": 225507,
+     "other": 13538,
+     "Viruses": 8312
+    },
+    "genus_calls": 5858460,
+    "pct_genus_calls_in_catalogue": 47.0,
+    "family_calls": 6429001,
+    "pct_family_calls_in_catalogue": 34.9
+   },
+   "nt_leaf": {
+    "pairs": 2481276,
+    "pct_of_all_pairs": 7.85,
+    "kaiju_classified": 1195327,
+    "pct_kaiju_classified": 48.2,
+    "rank_reached": {
+     "species": 812487,
+     "genus": 247464,
+     "family": 64373,
+     "above_family": 71003,
+     "unclassified": 1285949
+    },
+    "domain": {
+     "Bacteria": 1045263,
+     "Archaea": 142398,
+     "Eukaryota": 5837,
+     "other": 1516,
+     "Viruses": 313
+    },
+    "genus_calls": 1057979,
+    "pct_genus_calls_in_catalogue": 52.3,
+    "family_calls": 1116654,
+    "pct_family_calls_in_catalogue": 55.2
+   },
+   "nt_above_leaf": {
+    "pairs": 1567731,
+    "pct_of_all_pairs": 4.96,
+    "kaiju_classified": 1125777,
+    "pct_kaiju_classified": 71.8,
+    "rank_reached": {
+     "species": 689714,
+     "genus": 259560,
+     "family": 68558,
+     "above_family": 107945,
+     "unclassified": 441954
+    },
+    "domain": {
+     "Bacteria": 851292,
+     "Archaea": 266060,
+     "Eukaryota": 5610,
+     "other": 2399,
+     "Viruses": 416
+    },
+    "genus_calls": 946886,
+    "pct_genus_calls_in_catalogue": 40.6,
+    "family_calls": 1008591,
+    "pct_family_calls_in_catalogue": 46.3
+   },
+   "nt_unclassified": {
+    "pairs": 11999311,
+    "pct_of_all_pairs": 37.97,
+    "kaiju_classified": 3038470,
+    "pct_kaiju_classified": 25.3,
+    "rank_reached": {
+     "species": 2217377,
+     "genus": 487649,
+     "family": 140643,
+     "above_family": 192801,
+     "unclassified": 8960841
+    },
+    "domain": {
+     "Bacteria": 2570424,
+     "Archaea": 389939,
+     "Eukaryota": 59839,
+     "Viruses": 11793,
+     "other": 6475
+    },
+    "genus_calls": 2679216,
+    "pct_genus_calls_in_catalogue": 22.6,
+    "family_calls": 2793957,
+    "pct_family_calls_in_catalogue": 40.3
+   },
+   "tier3_input": {
+    "pairs": 13567042,
+    "pct_of_all_pairs": 42.93,
+    "kaiju_classified": 4164247,
+    "pct_kaiju_classified": 30.7,
+    "rank_reached": {
+     "species": 2907091,
+     "genus": 747209,
+     "family": 209201,
+     "above_family": 300746,
+     "unclassified": 9402795
+    },
+    "domain": {
+     "Bacteria": 3421716,
+     "Archaea": 655999,
+     "Eukaryota": 65449,
+     "Viruses": 12209,
+     "other": 8874
+    },
+    "genus_calls": 3626102,
+    "pct_genus_calls_in_catalogue": 27.3,
+    "family_calls": 3802548,
+    "pct_family_calls_in_catalogue": 41.9
+   }
+  },
+  "R2_A_D2": {
+   "kaiju_pairs": 26657375,
+   "unassembled_pairs": 9949566,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 16707809,
+    "pct_of_all_pairs": 62.68,
+    "kaiju_classified": 11610071,
+    "pct_kaiju_classified": 69.5,
+    "rank_reached": {
+     "species": 6541320,
+     "genus": 3654568,
+     "family": 511695,
+     "above_family": 902488,
+     "unclassified": 5097738
+    },
+    "domain": {
+     "Archaea": 10895651,
+     "Bacteria": 620781,
+     "Viruses": 48577,
+     "Eukaryota": 32148,
+     "other": 12914
+    },
+    "genus_calls": 10146913,
+    "pct_genus_calls_in_catalogue": 82.6,
+    "family_calls": 10628107,
+    "pct_family_calls_in_catalogue": 79.9
+   },
+   "nt_leaf": {
+    "pairs": 2188974,
+    "pct_of_all_pairs": 8.21,
+    "kaiju_classified": 1108297,
+    "pct_kaiju_classified": 50.6,
+    "rank_reached": {
+     "species": 768771,
+     "genus": 230621,
+     "family": 45924,
+     "above_family": 62981,
+     "unclassified": 1080677
+    },
+    "domain": {
+     "Bacteria": 694940,
+     "Archaea": 407860,
+     "Eukaryota": 2938,
+     "Viruses": 1351,
+     "other": 1208
+    },
+    "genus_calls": 996633,
+    "pct_genus_calls_in_catalogue": 65.6,
+    "family_calls": 1038365,
+    "pct_family_calls_in_catalogue": 58.9
+   },
+   "nt_above_leaf": {
+    "pairs": 1078654,
+    "pct_of_all_pairs": 4.05,
+    "kaiju_classified": 808406,
+    "pct_kaiju_classified": 74.9,
+    "rank_reached": {
+     "species": 484764,
+     "genus": 219257,
+     "family": 40690,
+     "above_family": 63695,
+     "unclassified": 270248
+    },
+    "domain": {
+     "Archaea": 431656,
+     "Bacteria": 372363,
+     "Eukaryota": 2567,
+     "other": 1214,
+     "Viruses": 606
+    },
+    "genus_calls": 702539,
+    "pct_genus_calls_in_catalogue": 53.4,
+    "family_calls": 738469,
+    "pct_family_calls_in_catalogue": 61.9
+   },
+   "nt_unclassified": {
+    "pairs": 6681938,
+    "pct_of_all_pairs": 25.07,
+    "kaiju_classified": 1883776,
+    "pct_kaiju_classified": 28.2,
+    "rank_reached": {
+     "species": 1368826,
+     "genus": 304695,
+     "family": 92680,
+     "above_family": 117575,
+     "unclassified": 4798162
+    },
+    "domain": {
+     "Bacteria": 997203,
+     "Archaea": 791475,
+     "Eukaryota": 76704,
+     "Viruses": 14935,
+     "other": 3459
+    },
+    "genus_calls": 1652736,
+    "pct_genus_calls_in_catalogue": 34.9,
+    "family_calls": 1727607,
+    "pct_family_calls_in_catalogue": 54.3
+   },
+   "tier3_input": {
+    "pairs": 7760592,
+    "pct_of_all_pairs": 29.11,
+    "kaiju_classified": 2692182,
+    "pct_kaiju_classified": 34.7,
+    "rank_reached": {
+     "species": 1853590,
+     "genus": 523952,
+     "family": 133370,
+     "above_family": 181270,
+     "unclassified": 5068410
+    },
+    "domain": {
+     "Bacteria": 1369566,
+     "Archaea": 1223131,
+     "Eukaryota": 79271,
+     "Viruses": 15541,
+     "other": 4673
+    },
+    "genus_calls": 2355275,
+    "pct_genus_calls_in_catalogue": 40.4,
+    "family_calls": 2466076,
+    "pct_family_calls_in_catalogue": 56.6
+   }
+  },
+  "R2_A_H2O": {
+   "kaiju_pairs": 24264533,
+   "unassembled_pairs": 3425289,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 20839244,
+    "pct_of_all_pairs": 85.88,
+    "kaiju_classified": 14086343,
+    "pct_kaiju_classified": 67.6,
+    "rank_reached": {
+     "species": 8002497,
+     "genus": 4359101,
+     "family": 614072,
+     "above_family": 1110673,
+     "unclassified": 6752901
+    },
+    "domain": {
+     "Archaea": 13763853,
+     "Bacteria": 195062,
+     "Viruses": 71398,
+     "Eukaryota": 41129,
+     "other": 14901
+    },
+    "genus_calls": 12291618,
+    "pct_genus_calls_in_catalogue": 83.8,
+    "family_calls": 12857240,
+    "pct_family_calls_in_catalogue": 81.9
+   },
+   "nt_leaf": {
+    "pairs": 286297,
+    "pct_of_all_pairs": 1.18,
+    "kaiju_classified": 131733,
+    "pct_kaiju_classified": 46.0,
+    "rank_reached": {
+     "species": 87166,
+     "genus": 28817,
+     "family": 4929,
+     "above_family": 10821,
+     "unclassified": 154564
+    },
+    "domain": {
+     "Archaea": 108198,
+     "Bacteria": 22864,
+     "Viruses": 490,
+     "Eukaryota": 91,
+     "other": 90
+    },
+    "genus_calls": 115447,
+    "pct_genus_calls_in_catalogue": 80.0,
+    "family_calls": 120195,
+    "pct_family_calls_in_catalogue": 78.0
+   },
+   "nt_above_leaf": {
+    "pairs": 444937,
+    "pct_of_all_pairs": 1.83,
+    "kaiju_classified": 350612,
+    "pct_kaiju_classified": 78.8,
+    "rank_reached": {
+     "species": 202035,
+     "genus": 117913,
+     "family": 10802,
+     "above_family": 19862,
+     "unclassified": 94325
+    },
+    "domain": {
+     "Archaea": 331864,
+     "Bacteria": 17677,
+     "Viruses": 489,
+     "Eukaryota": 306,
+     "other": 276
+    },
+    "genus_calls": 319413,
+    "pct_genus_calls_in_catalogue": 67.9,
+    "family_calls": 327159,
+    "pct_family_calls_in_catalogue": 87.2
+   },
+   "nt_unclassified": {
+    "pairs": 2694055,
+    "pct_of_all_pairs": 11.1,
+    "kaiju_classified": 784657,
+    "pct_kaiju_classified": 29.1,
+    "rank_reached": {
+     "species": 585382,
+     "genus": 125392,
+     "family": 21913,
+     "above_family": 51970,
+     "unclassified": 1909398
+    },
+    "domain": {
+     "Archaea": 668990,
+     "Bacteria": 81298,
+     "Eukaryota": 22377,
+     "Viruses": 10920,
+     "other": 1072
+    },
+    "genus_calls": 699614,
+    "pct_genus_calls_in_catalogue": 54.5,
+    "family_calls": 711580,
+    "pct_family_calls_in_catalogue": 76.5
+   },
+   "tier3_input": {
+    "pairs": 3138992,
+    "pct_of_all_pairs": 12.94,
+    "kaiju_classified": 1135269,
+    "pct_kaiju_classified": 36.2,
+    "rank_reached": {
+     "species": 787417,
+     "genus": 243305,
+     "family": 32715,
+     "above_family": 71832,
+     "unclassified": 2003723
+    },
+    "domain": {
+     "Archaea": 1000854,
+     "Bacteria": 98975,
+     "Eukaryota": 22683,
+     "Viruses": 11409,
+     "other": 1348
+    },
+    "genus_calls": 1019027,
+    "pct_genus_calls_in_catalogue": 58.7,
+    "family_calls": 1038739,
+    "pct_family_calls_in_catalogue": 79.9
+   }
+  },
+  "R2_B_D1": {
+   "kaiju_pairs": 23658251,
+   "unassembled_pairs": 14644641,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 9013610,
+    "pct_of_all_pairs": 38.1,
+    "kaiju_classified": 4839368,
+    "pct_kaiju_classified": 53.7,
+    "rank_reached": {
+     "species": 3255941,
+     "genus": 1009502,
+     "family": 216565,
+     "above_family": 357360,
+     "unclassified": 4174242
+    },
+    "domain": {
+     "Bacteria": 4567644,
+     "Archaea": 231270,
+     "Eukaryota": 28575,
+     "other": 7795,
+     "Viruses": 4084
+    },
+    "genus_calls": 4257355,
+    "pct_genus_calls_in_catalogue": 62.9,
+    "family_calls": 4453936,
+    "pct_family_calls_in_catalogue": 49.6
+   },
+   "nt_leaf": {
+    "pairs": 2867367,
+    "pct_of_all_pairs": 12.12,
+    "kaiju_classified": 1314282,
+    "pct_kaiju_classified": 45.8,
+    "rank_reached": {
+     "species": 899129,
+     "genus": 267957,
+     "family": 68673,
+     "above_family": 78523,
+     "unclassified": 1553085
+    },
+    "domain": {
+     "Bacteria": 1108166,
+     "Archaea": 198450,
+     "Eukaryota": 5591,
+     "other": 1704,
+     "Viruses": 371
+    },
+    "genus_calls": 1164600,
+    "pct_genus_calls_in_catalogue": 49.1,
+    "family_calls": 1225866,
+    "pct_family_calls_in_catalogue": 51.9
+   },
+   "nt_above_leaf": {
+    "pairs": 1617703,
+    "pct_of_all_pairs": 6.84,
+    "kaiju_classified": 1219534,
+    "pct_kaiju_classified": 75.4,
+    "rank_reached": {
+     "species": 743269,
+     "genus": 300792,
+     "family": 71812,
+     "above_family": 103661,
+     "unclassified": 398169
+    },
+    "domain": {
+     "Bacteria": 819637,
+     "Archaea": 391962,
+     "Eukaryota": 5558,
+     "other": 2068,
+     "Viruses": 309
+    },
+    "genus_calls": 1042157,
+    "pct_genus_calls_in_catalogue": 43.4,
+    "family_calls": 1107738,
+    "pct_family_calls_in_catalogue": 52.1
+   },
+   "nt_unclassified": {
+    "pairs": 10159571,
+    "pct_of_all_pairs": 42.94,
+    "kaiju_classified": 2926959,
+    "pct_kaiju_classified": 28.8,
+    "rank_reached": {
+     "species": 2164654,
+     "genus": 471046,
+     "family": 129455,
+     "above_family": 161804,
+     "unclassified": 7232612
+    },
+    "domain": {
+     "Bacteria": 2370619,
+     "Archaea": 493931,
+     "Eukaryota": 49439,
+     "Viruses": 8325,
+     "other": 4645
+    },
+    "genus_calls": 2618925,
+    "pct_genus_calls_in_catalogue": 27.2,
+    "family_calls": 2726659,
+    "pct_family_calls_in_catalogue": 44.3
+   },
+   "tier3_input": {
+    "pairs": 11777274,
+    "pct_of_all_pairs": 49.78,
+    "kaiju_classified": 4146493,
+    "pct_kaiju_classified": 35.2,
+    "rank_reached": {
+     "species": 2907923,
+     "genus": 771838,
+     "family": 201267,
+     "above_family": 265465,
+     "unclassified": 7630781
+    },
+    "domain": {
+     "Bacteria": 3190256,
+     "Archaea": 885893,
+     "Eukaryota": 54997,
+     "Viruses": 8634,
+     "other": 6713
+    },
+    "genus_calls": 3661082,
+    "pct_genus_calls_in_catalogue": 31.8,
+    "family_calls": 3834397,
+    "pct_family_calls_in_catalogue": 46.6
+   }
+  },
+  "R2_B_D2": {
+   "kaiju_pairs": 38680207,
+   "unassembled_pairs": 17660609,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 21019598,
+    "pct_of_all_pairs": 54.34,
+    "kaiju_classified": 11804543,
+    "pct_kaiju_classified": 56.2,
+    "rank_reached": {
+     "species": 7702944,
+     "genus": 2385928,
+     "family": 719448,
+     "above_family": 996223,
+     "unclassified": 9215055
+    },
+    "domain": {
+     "Bacteria": 10888379,
+     "Archaea": 687732,
+     "Eukaryota": 206578,
+     "other": 17812,
+     "Viruses": 4042
+    },
+    "genus_calls": 10074219,
+    "pct_genus_calls_in_catalogue": 56.3,
+    "family_calls": 10720955,
+    "pct_family_calls_in_catalogue": 39.1
+   },
+   "nt_leaf": {
+    "pairs": 2996029,
+    "pct_of_all_pairs": 7.75,
+    "kaiju_classified": 1431108,
+    "pct_kaiju_classified": 47.8,
+    "rank_reached": {
+     "species": 986603,
+     "genus": 266811,
+     "family": 74568,
+     "above_family": 103126,
+     "unclassified": 1564921
+    },
+    "domain": {
+     "Bacteria": 1256807,
+     "Archaea": 166206,
+     "Eukaryota": 5924,
+     "other": 1975,
+     "Viruses": 196
+    },
+    "genus_calls": 1251411,
+    "pct_genus_calls_in_catalogue": 41.9,
+    "family_calls": 1317001,
+    "pct_family_calls_in_catalogue": 41.8
+   },
+   "nt_above_leaf": {
+    "pairs": 2082949,
+    "pct_of_all_pairs": 5.39,
+    "kaiju_classified": 1574634,
+    "pct_kaiju_classified": 75.6,
+    "rank_reached": {
+     "species": 961405,
+     "genus": 371291,
+     "family": 94566,
+     "above_family": 147372,
+     "unclassified": 508315
+    },
+    "domain": {
+     "Bacteria": 1119484,
+     "Archaea": 445003,
+     "Eukaryota": 7128,
+     "other": 2716,
+     "Viruses": 303
+    },
+    "genus_calls": 1330396,
+    "pct_genus_calls_in_catalogue": 39.3,
+    "family_calls": 1415637,
+    "pct_family_calls_in_catalogue": 47.5
+   },
+   "nt_unclassified": {
+    "pairs": 12581631,
+    "pct_of_all_pairs": 32.53,
+    "kaiju_classified": 3947661,
+    "pct_kaiju_classified": 31.4,
+    "rank_reached": {
+     "species": 2847912,
+     "genus": 658039,
+     "family": 207533,
+     "above_family": 234177,
+     "unclassified": 8633970
+    },
+    "domain": {
+     "Bacteria": 3165253,
+     "Archaea": 639011,
+     "Eukaryota": 128766,
+     "Viruses": 8757,
+     "other": 5874
+    },
+    "genus_calls": 3486334,
+    "pct_genus_calls_in_catalogue": 23.8,
+    "family_calls": 3667158,
+    "pct_family_calls_in_catalogue": 41.7
+   },
+   "tier3_input": {
+    "pairs": 14664580,
+    "pct_of_all_pairs": 37.91,
+    "kaiju_classified": 5522295,
+    "pct_kaiju_classified": 37.7,
+    "rank_reached": {
+     "species": 3809317,
+     "genus": 1029330,
+     "family": 302099,
+     "above_family": 381549,
+     "unclassified": 9142285
+    },
+    "domain": {
+     "Bacteria": 4284737,
+     "Archaea": 1084014,
+     "Eukaryota": 135894,
+     "Viruses": 9060,
+     "other": 8590
+    },
+    "genus_calls": 4816730,
+    "pct_genus_calls_in_catalogue": 28.1,
+    "family_calls": 5082795,
+    "pct_family_calls_in_catalogue": 43.3
+   }
+  },
+  "R2_B_H2O": {
+   "kaiju_pairs": 19312772,
+   "unassembled_pairs": 3070989,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 16241783,
+    "pct_of_all_pairs": 84.1,
+    "kaiju_classified": 10621056,
+    "pct_kaiju_classified": 65.4,
+    "rank_reached": {
+     "species": 6065416,
+     "genus": 3203456,
+     "family": 466950,
+     "above_family": 885234,
+     "unclassified": 5620727
+    },
+    "domain": {
+     "Archaea": 10282779,
+     "Bacteria": 215559,
+     "Viruses": 72666,
+     "Eukaryota": 37619,
+     "other": 12433
+    },
+    "genus_calls": 9197684,
+    "pct_genus_calls_in_catalogue": 83.5,
+    "family_calls": 9616722,
+    "pct_family_calls_in_catalogue": 81.3
+   },
+   "nt_leaf": {
+    "pairs": 186497,
+    "pct_of_all_pairs": 0.97,
+    "kaiju_classified": 92069,
+    "pct_kaiju_classified": 49.4,
+    "rank_reached": {
+     "species": 61050,
+     "genus": 22136,
+     "family": 2804,
+     "above_family": 6079,
+     "unclassified": 94428
+    },
+    "domain": {
+     "Archaea": 60066,
+     "Bacteria": 30506,
+     "Viruses": 1328,
+     "Eukaryota": 94,
+     "other": 75
+    },
+    "genus_calls": 81804,
+    "pct_genus_calls_in_catalogue": 75.9,
+    "family_calls": 84412,
+    "pct_family_calls_in_catalogue": 68.0
+   },
+   "nt_above_leaf": {
+    "pairs": 448524,
+    "pct_of_all_pairs": 2.32,
+    "kaiju_classified": 357150,
+    "pct_kaiju_classified": 79.6,
+    "rank_reached": {
+     "species": 203477,
+     "genus": 122196,
+     "family": 11306,
+     "above_family": 20171,
+     "unclassified": 91374
+    },
+    "domain": {
+     "Archaea": 338848,
+     "Bacteria": 17202,
+     "Viruses": 474,
+     "Eukaryota": 417,
+     "other": 209
+    },
+    "genus_calls": 325157,
+    "pct_genus_calls_in_catalogue": 68.8,
+    "family_calls": 333332,
+    "pct_family_calls_in_catalogue": 87.5
+   },
+   "nt_unclassified": {
+    "pairs": 2435968,
+    "pct_of_all_pairs": 12.61,
+    "kaiju_classified": 727396,
+    "pct_kaiju_classified": 29.9,
+    "rank_reached": {
+     "species": 538488,
+     "genus": 119485,
+     "family": 20353,
+     "above_family": 49070,
+     "unclassified": 1708572
+    },
+    "domain": {
+     "Archaea": 623754,
+     "Bacteria": 75934,
+     "Eukaryota": 19747,
+     "Viruses": 7007,
+     "other": 954
+    },
+    "genus_calls": 650704,
+    "pct_genus_calls_in_catalogue": 54.6,
+    "family_calls": 661130,
+    "pct_family_calls_in_catalogue": 76.4
+   },
+   "tier3_input": {
+    "pairs": 2884492,
+    "pct_of_all_pairs": 14.94,
+    "kaiju_classified": 1084546,
+    "pct_kaiju_classified": 37.6,
+    "rank_reached": {
+     "species": 741965,
+     "genus": 241681,
+     "family": 31659,
+     "above_family": 69241,
+     "unclassified": 1799946
+    },
+    "domain": {
+     "Archaea": 962602,
+     "Bacteria": 93136,
+     "Eukaryota": 20164,
+     "Viruses": 7481,
+     "other": 1163
+    },
+    "genus_calls": 975861,
+    "pct_genus_calls_in_catalogue": 59.3,
+    "family_calls": 994462,
+    "pct_family_calls_in_catalogue": 80.1
+   }
+  },
+  "R2_C_D1": {
+   "kaiju_pairs": 26635674,
+   "unassembled_pairs": 13051325,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 13584349,
+    "pct_of_all_pairs": 51.0,
+    "kaiju_classified": 7416029,
+    "pct_kaiju_classified": 54.6,
+    "rank_reached": {
+     "species": 5079637,
+     "genus": 1472984,
+     "family": 333847,
+     "above_family": 529561,
+     "unclassified": 6168320
+    },
+    "domain": {
+     "Bacteria": 7308473,
+     "Archaea": 48676,
+     "Eukaryota": 44705,
+     "other": 12052,
+     "Viruses": 2123
+    },
+    "genus_calls": 6544791,
+    "pct_genus_calls_in_catalogue": 59.0,
+    "family_calls": 6852368,
+    "pct_family_calls_in_catalogue": 46.6
+   },
+   "nt_leaf": {
+    "pairs": 2075768,
+    "pct_of_all_pairs": 7.79,
+    "kaiju_classified": 980720,
+    "pct_kaiju_classified": 47.2,
+    "rank_reached": {
+     "species": 668073,
+     "genus": 199302,
+     "family": 52639,
+     "above_family": 60706,
+     "unclassified": 1095048
+    },
+    "domain": {
+     "Bacteria": 829283,
+     "Archaea": 146060,
+     "Eukaryota": 3967,
+     "other": 1261,
+     "Viruses": 149
+    },
+    "genus_calls": 865822,
+    "pct_genus_calls_in_catalogue": 49.2,
+    "family_calls": 911884,
+    "pct_family_calls_in_catalogue": 52.0
+   },
+   "nt_above_leaf": {
+    "pairs": 1479174,
+    "pct_of_all_pairs": 5.55,
+    "kaiju_classified": 1125056,
+    "pct_kaiju_classified": 76.1,
+    "rank_reached": {
+     "species": 697924,
+     "genus": 259232,
+     "family": 68912,
+     "above_family": 98988,
+     "unclassified": 354118
+    },
+    "domain": {
+     "Bacteria": 887392,
+     "Archaea": 229739,
+     "Eukaryota": 5720,
+     "other": 2024,
+     "Viruses": 181
+    },
+    "genus_calls": 955442,
+    "pct_genus_calls_in_catalogue": 43.5,
+    "family_calls": 1018254,
+    "pct_family_calls_in_catalogue": 47.6
+   },
+   "nt_unclassified": {
+    "pairs": 9496383,
+    "pct_of_all_pairs": 35.65,
+    "kaiju_classified": 2888980,
+    "pct_kaiju_classified": 30.4,
+    "rank_reached": {
+     "species": 2160350,
+     "genus": 441512,
+     "family": 126505,
+     "above_family": 160613,
+     "unclassified": 6607403
+    },
+    "domain": {
+     "Bacteria": 2591978,
+     "Archaea": 249968,
+     "Eukaryota": 37213,
+     "Viruses": 5470,
+     "other": 4351
+    },
+    "genus_calls": 2590592,
+    "pct_genus_calls_in_catalogue": 27.6,
+    "family_calls": 2695642,
+    "pct_family_calls_in_catalogue": 42.0
+   },
+   "tier3_input": {
+    "pairs": 10975557,
+    "pct_of_all_pairs": 41.21,
+    "kaiju_classified": 4014036,
+    "pct_kaiju_classified": 36.6,
+    "rank_reached": {
+     "species": 2858274,
+     "genus": 700744,
+     "family": 195417,
+     "above_family": 259601,
+     "unclassified": 6961521
+    },
+    "domain": {
+     "Bacteria": 3479370,
+     "Archaea": 479707,
+     "Eukaryota": 42933,
+     "other": 6375,
+     "Viruses": 5651
+    },
+    "genus_calls": 3546034,
+    "pct_genus_calls_in_catalogue": 31.9,
+    "family_calls": 3713896,
+    "pct_family_calls_in_catalogue": 43.5
+   }
+  },
+  "R2_C_D2": {
+   "kaiju_pairs": 17737687,
+   "unassembled_pairs": 10013818,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 7723869,
+    "pct_of_all_pairs": 43.54,
+    "kaiju_classified": 3930693,
+    "pct_kaiju_classified": 50.9,
+    "rank_reached": {
+     "species": 2657421,
+     "genus": 726838,
+     "family": 241591,
+     "above_family": 304843,
+     "unclassified": 3793176
+    },
+    "domain": {
+     "Bacteria": 3787578,
+     "Archaea": 103490,
+     "Eukaryota": 27654,
+     "other": 7334,
+     "Viruses": 4637
+    },
+    "genus_calls": 3375996,
+    "pct_genus_calls_in_catalogue": 53.9,
+    "family_calls": 3592029,
+    "pct_family_calls_in_catalogue": 49.5
+   },
+   "nt_leaf": {
+    "pairs": 2263347,
+    "pct_of_all_pairs": 12.76,
+    "kaiju_classified": 1094498,
+    "pct_kaiju_classified": 48.4,
+    "rank_reached": {
+     "species": 738118,
+     "genus": 229147,
+     "family": 59227,
+     "above_family": 68006,
+     "unclassified": 1168849
+    },
+    "domain": {
+     "Bacteria": 964968,
+     "Archaea": 123898,
+     "Eukaryota": 4074,
+     "other": 1406,
+     "Viruses": 152
+    },
+    "genus_calls": 965389,
+    "pct_genus_calls_in_catalogue": 52.4,
+    "family_calls": 1018534,
+    "pct_family_calls_in_catalogue": 49.2
+   },
+   "nt_above_leaf": {
+    "pairs": 1026859,
+    "pct_of_all_pairs": 5.79,
+    "kaiju_classified": 719681,
+    "pct_kaiju_classified": 70.1,
+    "rank_reached": {
+     "species": 436143,
+     "genus": 167170,
+     "family": 46388,
+     "above_family": 69980,
+     "unclassified": 307178
+    },
+    "domain": {
+     "Bacteria": 567760,
+     "Archaea": 146926,
+     "Eukaryota": 3309,
+     "other": 1505,
+     "Viruses": 181
+    },
+    "genus_calls": 602069,
+    "pct_genus_calls_in_catalogue": 45.0,
+    "family_calls": 643883,
+    "pct_family_calls_in_catalogue": 48.0
+   },
+   "nt_unclassified": {
+    "pairs": 6723612,
+    "pct_of_all_pairs": 37.91,
+    "kaiju_classified": 1945105,
+    "pct_kaiju_classified": 28.9,
+    "rank_reached": {
+     "species": 1397986,
+     "genus": 314280,
+     "family": 119455,
+     "above_family": 113384,
+     "unclassified": 4778507
+    },
+    "domain": {
+     "Bacteria": 1665143,
+     "Archaea": 192700,
+     "Eukaryota": 77495,
+     "Viruses": 6469,
+     "other": 3298
+    },
+    "genus_calls": 1701251,
+    "pct_genus_calls_in_catalogue": 25.3,
+    "family_calls": 1807838,
+    "pct_family_calls_in_catalogue": 42.4
+   },
+   "tier3_input": {
+    "pairs": 7750471,
+    "pct_of_all_pairs": 43.69,
+    "kaiju_classified": 2664786,
+    "pct_kaiju_classified": 34.4,
+    "rank_reached": {
+     "species": 1834129,
+     "genus": 481450,
+     "family": 165843,
+     "above_family": 183364,
+     "unclassified": 5085685
+    },
+    "domain": {
+     "Bacteria": 2232903,
+     "Archaea": 339626,
+     "Eukaryota": 80804,
+     "Viruses": 6650,
+     "other": 4803
+    },
+    "genus_calls": 2303320,
+    "pct_genus_calls_in_catalogue": 30.5,
+    "family_calls": 2451721,
+    "pct_family_calls_in_catalogue": 43.9
+   }
+  },
+  "R2_C_H2O": {
+   "kaiju_pairs": 24493404,
+   "unassembled_pairs": 3178950,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 21314454,
+    "pct_of_all_pairs": 87.02,
+    "kaiju_classified": 14834422,
+    "pct_kaiju_classified": 69.6,
+    "rank_reached": {
+     "species": 8462811,
+     "genus": 4425973,
+     "family": 653035,
+     "above_family": 1292603,
+     "unclassified": 6480032
+    },
+    "domain": {
+     "Archaea": 14571693,
+     "Bacteria": 168650,
+     "Viruses": 51106,
+     "Eukaryota": 28738,
+     "other": 14235
+    },
+    "genus_calls": 12838175,
+    "pct_genus_calls_in_catalogue": 83.8,
+    "family_calls": 13446759,
+    "pct_family_calls_in_catalogue": 79.3
+   },
+   "nt_leaf": {
+    "pairs": 258952,
+    "pct_of_all_pairs": 1.06,
+    "kaiju_classified": 122188,
+    "pct_kaiju_classified": 47.2,
+    "rank_reached": {
+     "species": 74837,
+     "genus": 32442,
+     "family": 4495,
+     "above_family": 10414,
+     "unclassified": 136764
+    },
+    "domain": {
+     "Archaea": 96871,
+     "Bacteria": 24329,
+     "Viruses": 777,
+     "Eukaryota": 115,
+     "other": 96
+    },
+    "genus_calls": 106462,
+    "pct_genus_calls_in_catalogue": 77.7,
+    "family_calls": 110737,
+    "pct_family_calls_in_catalogue": 77.8
+   },
+   "nt_above_leaf": {
+    "pairs": 456328,
+    "pct_of_all_pairs": 1.86,
+    "kaiju_classified": 360616,
+    "pct_kaiju_classified": 79.0,
+    "rank_reached": {
+     "species": 207864,
+     "genus": 120317,
+     "family": 11400,
+     "above_family": 21035,
+     "unclassified": 95712
+    },
+    "domain": {
+     "Archaea": 341922,
+     "Bacteria": 17811,
+     "Viruses": 429,
+     "other": 232,
+     "Eukaryota": 222
+    },
+    "genus_calls": 327711,
+    "pct_genus_calls_in_catalogue": 69.5,
+    "family_calls": 336115,
+    "pct_family_calls_in_catalogue": 86.7
+   },
+   "nt_unclassified": {
+    "pairs": 2463670,
+    "pct_of_all_pairs": 10.06,
+    "kaiju_classified": 772379,
+    "pct_kaiju_classified": 31.4,
+    "rank_reached": {
+     "species": 572415,
+     "genus": 122903,
+     "family": 23049,
+     "above_family": 54012,
+     "unclassified": 1691291
+    },
+    "domain": {
+     "Archaea": 671994,
+     "Bacteria": 77026,
+     "Eukaryota": 14690,
+     "Viruses": 7501,
+     "other": 1168
+    },
+    "genus_calls": 687591,
+    "pct_genus_calls_in_catalogue": 56.1,
+    "family_calls": 701313,
+    "pct_family_calls_in_catalogue": 77.5
+   },
+   "tier3_input": {
+    "pairs": 2919998,
+    "pct_of_all_pairs": 11.92,
+    "kaiju_classified": 1132995,
+    "pct_kaiju_classified": 38.8,
+    "rank_reached": {
+     "species": 780279,
+     "genus": 243220,
+     "family": 34449,
+     "above_family": 75047,
+     "unclassified": 1787003
+    },
+    "domain": {
+     "Archaea": 1013916,
+     "Bacteria": 94837,
+     "Eukaryota": 14912,
+     "Viruses": 7930,
+     "other": 1400
+    },
+    "genus_calls": 1015302,
+    "pct_genus_calls_in_catalogue": 60.4,
+    "family_calls": 1037428,
+    "pct_family_calls_in_catalogue": 80.4
+   }
+  },
+  "R2_restored_C_black": {
+   "kaiju_pairs": 27031258,
+   "unassembled_pairs": 13102356,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 13928902,
+    "pct_of_all_pairs": 51.53,
+    "kaiju_classified": 7441054,
+    "pct_kaiju_classified": 53.4,
+    "rank_reached": {
+     "species": 5089496,
+     "genus": 1603816,
+     "family": 289191,
+     "above_family": 458551,
+     "unclassified": 6487848
+    },
+    "domain": {
+     "Bacteria": 7324432,
+     "Eukaryota": 68686,
+     "Archaea": 35529,
+     "other": 11626,
+     "Viruses": 781
+    },
+    "genus_calls": 6686394,
+    "pct_genus_calls_in_catalogue": 62.4,
+    "family_calls": 6950487,
+    "pct_family_calls_in_catalogue": 50.7
+   },
+   "nt_leaf": {
+    "pairs": 1741833,
+    "pct_of_all_pairs": 6.44,
+    "kaiju_classified": 824851,
+    "pct_kaiju_classified": 47.4,
+    "rank_reached": {
+     "species": 572743,
+     "genus": 150955,
+     "family": 48106,
+     "above_family": 53047,
+     "unclassified": 916982
+    },
+    "domain": {
+     "Bacteria": 751086,
+     "Archaea": 68861,
+     "Eukaryota": 3709,
+     "other": 1097,
+     "Viruses": 98
+    },
+    "genus_calls": 722507,
+    "pct_genus_calls_in_catalogue": 49.6,
+    "family_calls": 765587,
+    "pct_family_calls_in_catalogue": 49.0
+   },
+   "nt_above_leaf": {
+    "pairs": 1366415,
+    "pct_of_all_pairs": 5.05,
+    "kaiju_classified": 1014354,
+    "pct_kaiju_classified": 74.2,
+    "rank_reached": {
+     "species": 640503,
+     "genus": 216263,
+     "family": 64950,
+     "above_family": 92638,
+     "unclassified": 352061
+    },
+    "domain": {
+     "Bacteria": 855685,
+     "Archaea": 151000,
+     "Eukaryota": 5600,
+     "other": 2000,
+     "Viruses": 69
+    },
+    "genus_calls": 854937,
+    "pct_genus_calls_in_catalogue": 43.3,
+    "family_calls": 913039,
+    "pct_family_calls_in_catalogue": 45.5
+   },
+   "nt_unclassified": {
+    "pairs": 9994108,
+    "pct_of_all_pairs": 36.97,
+    "kaiju_classified": 2897323,
+    "pct_kaiju_classified": 29.0,
+    "rank_reached": {
+     "species": 2168560,
+     "genus": 445341,
+     "family": 123597,
+     "above_family": 159825,
+     "unclassified": 7096785
+    },
+    "domain": {
+     "Bacteria": 2672607,
+     "Archaea": 169696,
+     "Eukaryota": 47644,
+     "other": 4343,
+     "Viruses": 3033
+    },
+    "genus_calls": 2602257,
+    "pct_genus_calls_in_catalogue": 27.7,
+    "family_calls": 2704235,
+    "pct_family_calls_in_catalogue": 40.8
+   },
+   "tier3_input": {
+    "pairs": 11360523,
+    "pct_of_all_pairs": 42.03,
+    "kaiju_classified": 3911677,
+    "pct_kaiju_classified": 34.4,
+    "rank_reached": {
+     "species": 2809063,
+     "genus": 661604,
+     "family": 188547,
+     "above_family": 252463,
+     "unclassified": 7448846
+    },
+    "domain": {
+     "Bacteria": 3528292,
+     "Archaea": 320696,
+     "Eukaryota": 53244,
+     "other": 6343,
+     "Viruses": 3102
+    },
+    "genus_calls": 3457194,
+    "pct_genus_calls_in_catalogue": 31.5,
+    "family_calls": 3617274,
+    "pct_family_calls_in_catalogue": 42.0
+   }
+  },
+  "R2_restored_D_shore": {
+   "kaiju_pairs": 21844699,
+   "unassembled_pairs": 10248236,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 11596463,
+    "pct_of_all_pairs": 53.09,
+    "kaiju_classified": 3878548,
+    "pct_kaiju_classified": 33.4,
+    "rank_reached": {
+     "species": 2669991,
+     "genus": 721824,
+     "family": 186249,
+     "above_family": 300484,
+     "unclassified": 7717915
+    },
+    "domain": {
+     "Bacteria": 3556753,
+     "Archaea": 273320,
+     "Eukaryota": 33526,
+     "other": 12474,
+     "Viruses": 2475
+    },
+    "genus_calls": 3365905,
+    "pct_genus_calls_in_catalogue": 21.4,
+    "family_calls": 3507022,
+    "pct_family_calls_in_catalogue": 36.0
+   },
+   "nt_leaf": {
+    "pairs": 638524,
+    "pct_of_all_pairs": 2.92,
+    "kaiju_classified": 280863,
+    "pct_kaiju_classified": 44.0,
+    "rank_reached": {
+     "species": 193450,
+     "genus": 56257,
+     "family": 12775,
+     "above_family": 18381,
+     "unclassified": 357661
+    },
+    "domain": {
+     "Bacteria": 260341,
+     "Archaea": 18271,
+     "Eukaryota": 1702,
+     "other": 469,
+     "Viruses": 80
+    },
+    "genus_calls": 249025,
+    "pct_genus_calls_in_catalogue": 44.0,
+    "family_calls": 260289,
+    "pct_family_calls_in_catalogue": 46.1
+   },
+   "nt_above_leaf": {
+    "pairs": 900535,
+    "pct_of_all_pairs": 4.12,
+    "kaiju_classified": 640051,
+    "pct_kaiju_classified": 71.1,
+    "rank_reached": {
+     "species": 401973,
+     "genus": 138075,
+     "family": 38442,
+     "above_family": 61561,
+     "unclassified": 260484
+    },
+    "domain": {
+     "Bacteria": 532582,
+     "Archaea": 99475,
+     "Eukaryota": 5744,
+     "other": 2095,
+     "Viruses": 155
+    },
+    "genus_calls": 537686,
+    "pct_genus_calls_in_catalogue": 25.0,
+    "family_calls": 570230,
+    "pct_family_calls_in_catalogue": 39.1
+   },
+   "nt_unclassified": {
+    "pairs": 8709177,
+    "pct_of_all_pairs": 39.87,
+    "kaiju_classified": 1961305,
+    "pct_kaiju_classified": 22.5,
+    "rank_reached": {
+     "species": 1420728,
+     "genus": 322139,
+     "family": 91044,
+     "above_family": 127394,
+     "unclassified": 6747872
+    },
+    "domain": {
+     "Bacteria": 1762068,
+     "Archaea": 142726,
+     "Eukaryota": 47147,
+     "other": 4689,
+     "Viruses": 4675
+    },
+    "genus_calls": 1729216,
+    "pct_genus_calls_in_catalogue": 17.3,
+    "family_calls": 1798732,
+    "pct_family_calls_in_catalogue": 33.2
+   },
+   "tier3_input": {
+    "pairs": 9609712,
+    "pct_of_all_pairs": 43.99,
+    "kaiju_classified": 2601356,
+    "pct_kaiju_classified": 27.1,
+    "rank_reached": {
+     "species": 1822701,
+     "genus": 460214,
+     "family": 129486,
+     "above_family": 188955,
+     "unclassified": 7008356
+    },
+    "domain": {
+     "Bacteria": 2294650,
+     "Archaea": 242201,
+     "Eukaryota": 52891,
+     "other": 6784,
+     "Viruses": 4830
+    },
+    "genus_calls": 2266902,
+    "pct_genus_calls_in_catalogue": 19.1,
+    "family_calls": 2368962,
+    "pct_family_calls_in_catalogue": 34.6
+   }
+  },
+  "R2_restored_H2O": {
+   "kaiju_pairs": 26253502,
+   "unassembled_pairs": 2351534,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 23901968,
+    "pct_of_all_pairs": 91.04,
+    "kaiju_classified": 8065243,
+    "pct_kaiju_classified": 33.7,
+    "rank_reached": {
+     "species": 4619643,
+     "genus": 1985619,
+     "family": 587778,
+     "above_family": 872203,
+     "unclassified": 15836725
+    },
+    "domain": {
+     "Bacteria": 7915134,
+     "Viruses": 65935,
+     "Eukaryota": 46079,
+     "other": 31807,
+     "Archaea": 6288
+    },
+    "genus_calls": 6545147,
+    "pct_genus_calls_in_catalogue": 2.2,
+    "family_calls": 7073925,
+    "pct_family_calls_in_catalogue": 9.2
+   },
+   "nt_leaf": {
+    "pairs": 811401,
+    "pct_of_all_pairs": 3.09,
+    "kaiju_classified": 313040,
+    "pct_kaiju_classified": 38.6,
+    "rank_reached": {
+     "species": 183167,
+     "genus": 78328,
+     "family": 23706,
+     "above_family": 27839,
+     "unclassified": 498361
+    },
+    "domain": {
+     "Bacteria": 310296,
+     "Eukaryota": 2089,
+     "Archaea": 281,
+     "other": 271,
+     "Viruses": 103
+    },
+    "genus_calls": 261387,
+    "pct_genus_calls_in_catalogue": 2.2,
+    "family_calls": 282781,
+    "pct_family_calls_in_catalogue": 9.0
+   },
+   "nt_above_leaf": {
+    "pairs": 81490,
+    "pct_of_all_pairs": 0.31,
+    "kaiju_classified": 31590,
+    "pct_kaiju_classified": 38.8,
+    "rank_reached": {
+     "species": 19777,
+     "genus": 6014,
+     "family": 2354,
+     "above_family": 3445,
+     "unclassified": 49900
+    },
+    "domain": {
+     "Bacteria": 30398,
+     "Eukaryota": 488,
+     "Viruses": 349,
+     "Archaea": 209,
+     "other": 146
+    },
+    "genus_calls": 25476,
+    "pct_genus_calls_in_catalogue": 9.7,
+    "family_calls": 27690,
+    "pct_family_calls_in_catalogue": 17.3
+   },
+   "nt_unclassified": {
+    "pairs": 1458643,
+    "pct_of_all_pairs": 5.56,
+    "kaiju_classified": 193365,
+    "pct_kaiju_classified": 13.3,
+    "rank_reached": {
+     "species": 136798,
+     "genus": 25248,
+     "family": 15094,
+     "above_family": 16225,
+     "unclassified": 1265278
+    },
+    "domain": {
+     "Bacteria": 162468,
+     "Eukaryota": 20828,
+     "Viruses": 8295,
+     "Archaea": 893,
+     "other": 881
+    },
+    "genus_calls": 154394,
+    "pct_genus_calls_in_catalogue": 15.9,
+    "family_calls": 167785,
+    "pct_family_calls_in_catalogue": 26.9
+   },
+   "tier3_input": {
+    "pairs": 1540133,
+    "pct_of_all_pairs": 5.87,
+    "kaiju_classified": 224955,
+    "pct_kaiju_classified": 14.6,
+    "rank_reached": {
+     "species": 156575,
+     "genus": 31262,
+     "family": 17448,
+     "above_family": 19670,
+     "unclassified": 1315178
+    },
+    "domain": {
+     "Bacteria": 192866,
+     "Eukaryota": 21316,
+     "Viruses": 8644,
+     "Archaea": 1102,
+     "other": 1027
+    },
+    "genus_calls": 179870,
+    "pct_genus_calls_in_catalogue": 15.0,
+    "family_calls": 195475,
+    "pct_family_calls_in_catalogue": 25.5
+   }
+  },
+  "SF2_A_D1": {
+   "kaiju_pairs": 24814328,
+   "unassembled_pairs": 21581444,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 3232884,
+    "pct_of_all_pairs": 13.03,
+    "kaiju_classified": 1304996,
+    "pct_kaiju_classified": 40.4,
+    "rank_reached": {
+     "species": 960585,
+     "genus": 187965,
+     "family": 52703,
+     "above_family": 103743,
+     "unclassified": 1927888
+    },
+    "domain": {
+     "Bacteria": 1277755,
+     "Eukaryota": 17015,
+     "Archaea": 5354,
+     "other": 4218,
+     "Viruses": 654
+    },
+    "genus_calls": 1139279,
+    "pct_genus_calls_in_catalogue": 12.1,
+    "family_calls": 1183757,
+    "pct_family_calls_in_catalogue": 34.9
+   },
+   "nt_leaf": {
+    "pairs": 388931,
+    "pct_of_all_pairs": 1.57,
+    "kaiju_classified": 150352,
+    "pct_kaiju_classified": 38.7,
+    "rank_reached": {
+     "species": 105195,
+     "genus": 26530,
+     "family": 9112,
+     "above_family": 9515,
+     "unclassified": 238579
+    },
+    "domain": {
+     "Bacteria": 146568,
+     "Eukaryota": 2015,
+     "Archaea": 1235,
+     "other": 401,
+     "Viruses": 133
+    },
+    "genus_calls": 130743,
+    "pct_genus_calls_in_catalogue": 23.6,
+    "family_calls": 138453,
+    "pct_family_calls_in_catalogue": 52.0
+   },
+   "nt_above_leaf": {
+    "pairs": 1142915,
+    "pct_of_all_pairs": 4.61,
+    "kaiju_classified": 846958,
+    "pct_kaiju_classified": 74.1,
+    "rank_reached": {
+     "species": 535232,
+     "genus": 149602,
+     "family": 64487,
+     "above_family": 97637,
+     "unclassified": 295957
+    },
+    "domain": {
+     "Bacteria": 824137,
+     "Eukaryota": 10440,
+     "Archaea": 8104,
+     "other": 3874,
+     "Viruses": 403
+    },
+    "genus_calls": 677054,
+    "pct_genus_calls_in_catalogue": 17.9,
+    "family_calls": 730773,
+    "pct_family_calls_in_catalogue": 41.1
+   },
+   "nt_unclassified": {
+    "pairs": 20049598,
+    "pct_of_all_pairs": 80.8,
+    "kaiju_classified": 4688521,
+    "pct_kaiju_classified": 23.4,
+    "rank_reached": {
+     "species": 3481000,
+     "genus": 712993,
+     "family": 212773,
+     "above_family": 281755,
+     "unclassified": 15361077
+    },
+    "domain": {
+     "Bacteria": 4516859,
+     "Eukaryota": 99168,
+     "Archaea": 51732,
+     "other": 10593,
+     "Viruses": 10169
+    },
+    "genus_calls": 4143141,
+    "pct_genus_calls_in_catalogue": 12.0,
+    "family_calls": 4291873,
+    "pct_family_calls_in_catalogue": 38.0
+   },
+   "tier3_input": {
+    "pairs": 21192513,
+    "pct_of_all_pairs": 85.4,
+    "kaiju_classified": 5535479,
+    "pct_kaiju_classified": 26.1,
+    "rank_reached": {
+     "species": 4016232,
+     "genus": 862595,
+     "family": 277260,
+     "above_family": 379392,
+     "unclassified": 15657034
+    },
+    "domain": {
+     "Bacteria": 5340996,
+     "Eukaryota": 109608,
+     "Archaea": 59836,
+     "other": 14467,
+     "Viruses": 10572
+    },
+    "genus_calls": 4820195,
+    "pct_genus_calls_in_catalogue": 12.8,
+    "family_calls": 5022646,
+    "pct_family_calls_in_catalogue": 38.5
+   }
+  },
+  "SF2_A_D2": {
+   "kaiju_pairs": 29235041,
+   "unassembled_pairs": 23612490,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 5622551,
+    "pct_of_all_pairs": 19.23,
+    "kaiju_classified": 2254593,
+    "pct_kaiju_classified": 40.1,
+    "rank_reached": {
+     "species": 1631931,
+     "genus": 361451,
+     "family": 96646,
+     "above_family": 164565,
+     "unclassified": 3367958
+    },
+    "domain": {
+     "Bacteria": 2208077,
+     "Eukaryota": 25167,
+     "Archaea": 14194,
+     "other": 6877,
+     "Viruses": 278
+    },
+    "genus_calls": 1979094,
+    "pct_genus_calls_in_catalogue": 14.3,
+    "family_calls": 2059895,
+    "pct_family_calls_in_catalogue": 35.8
+   },
+   "nt_leaf": {
+    "pairs": 716300,
+    "pct_of_all_pairs": 2.45,
+    "kaiju_classified": 255992,
+    "pct_kaiju_classified": 35.7,
+    "rank_reached": {
+     "species": 176992,
+     "genus": 46810,
+     "family": 13996,
+     "above_family": 18194,
+     "unclassified": 460308
+    },
+    "domain": {
+     "Bacteria": 239929,
+     "Archaea": 12175,
+     "Eukaryota": 3098,
+     "other": 687,
+     "Viruses": 103
+    },
+    "genus_calls": 222421,
+    "pct_genus_calls_in_catalogue": 20.7,
+    "family_calls": 233835,
+    "pct_family_calls_in_catalogue": 45.1
+   },
+   "nt_above_leaf": {
+    "pairs": 1401258,
+    "pct_of_all_pairs": 4.79,
+    "kaiju_classified": 1032761,
+    "pct_kaiju_classified": 73.7,
+    "rank_reached": {
+     "species": 655902,
+     "genus": 187571,
+     "family": 75556,
+     "above_family": 113732,
+     "unclassified": 368497
+    },
+    "domain": {
+     "Bacteria": 976382,
+     "Archaea": 40518,
+     "Eukaryota": 11149,
+     "other": 4515,
+     "Viruses": 197
+    },
+    "genus_calls": 835911,
+    "pct_genus_calls_in_catalogue": 19.0,
+    "family_calls": 899749,
+    "pct_family_calls_in_catalogue": 42.0
+   },
+   "nt_unclassified": {
+    "pairs": 21494932,
+    "pct_of_all_pairs": 73.52,
+    "kaiju_classified": 5254583,
+    "pct_kaiju_classified": 24.4,
+    "rank_reached": {
+     "species": 3897187,
+     "genus": 813617,
+     "family": 234213,
+     "above_family": 309566,
+     "unclassified": 16240349
+    },
+    "domain": {
+     "Bacteria": 5021483,
+     "Archaea": 115904,
+     "Eukaryota": 99017,
+     "other": 11366,
+     "Viruses": 6813
+    },
+    "genus_calls": 4664418,
+    "pct_genus_calls_in_catalogue": 12.4,
+    "family_calls": 4834286,
+    "pct_family_calls_in_catalogue": 38.1
+   },
+   "tier3_input": {
+    "pairs": 22896190,
+    "pct_of_all_pairs": 78.32,
+    "kaiju_classified": 6287344,
+    "pct_kaiju_classified": 27.5,
+    "rank_reached": {
+     "species": 4553089,
+     "genus": 1001188,
+     "family": 309769,
+     "above_family": 423298,
+     "unclassified": 16608846
+    },
+    "domain": {
+     "Bacteria": 5997865,
+     "Archaea": 156422,
+     "Eukaryota": 110166,
+     "other": 15881,
+     "Viruses": 7010
+    },
+    "genus_calls": 5500329,
+    "pct_genus_calls_in_catalogue": 13.4,
+    "family_calls": 5734035,
+    "pct_family_calls_in_catalogue": 38.7
+   }
+  },
+  "SF2_A_H2O": {
+   "kaiju_pairs": 32132130,
+   "unassembled_pairs": 23093662,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 9038468,
+    "pct_of_all_pairs": 28.13,
+    "kaiju_classified": 4255589,
+    "pct_kaiju_classified": 47.1,
+    "rank_reached": {
+     "species": 2453603,
+     "genus": 1331431,
+     "family": 151374,
+     "above_family": 319181,
+     "unclassified": 4782879
+    },
+    "domain": {
+     "Bacteria": 3700798,
+     "Viruses": 345827,
+     "Eukaryota": 181984,
+     "other": 19982,
+     "Archaea": 6998
+    },
+    "genus_calls": 3301510,
+    "pct_genus_calls_in_catalogue": 61.2,
+    "family_calls": 3421468,
+    "pct_family_calls_in_catalogue": 68.8
+   },
+   "nt_leaf": {
+    "pairs": 446560,
+    "pct_of_all_pairs": 1.39,
+    "kaiju_classified": 191804,
+    "pct_kaiju_classified": 43.0,
+    "rank_reached": {
+     "species": 129832,
+     "genus": 35534,
+     "family": 13497,
+     "above_family": 12941,
+     "unclassified": 254756
+    },
+    "domain": {
+     "Bacteria": 183256,
+     "Archaea": 5374,
+     "Eukaryota": 2433,
+     "other": 600,
+     "Viruses": 141
+    },
+    "genus_calls": 163450,
+    "pct_genus_calls_in_catalogue": 25.1,
+    "family_calls": 176085,
+    "pct_family_calls_in_catalogue": 49.6
+   },
+   "nt_above_leaf": {
+    "pairs": 1140229,
+    "pct_of_all_pairs": 3.55,
+    "kaiju_classified": 859529,
+    "pct_kaiju_classified": 75.4,
+    "rank_reached": {
+     "species": 513307,
+     "genus": 156347,
+     "family": 77052,
+     "above_family": 112823,
+     "unclassified": 280700
+    },
+    "domain": {
+     "Bacteria": 821982,
+     "Archaea": 19955,
+     "Eukaryota": 11128,
+     "other": 4718,
+     "Viruses": 1746
+    },
+    "genus_calls": 659555,
+    "pct_genus_calls_in_catalogue": 20.6,
+    "family_calls": 727566,
+    "pct_family_calls_in_catalogue": 42.7
+   },
+   "nt_unclassified": {
+    "pairs": 21506873,
+    "pct_of_all_pairs": 66.93,
+    "kaiju_classified": 5283419,
+    "pct_kaiju_classified": 24.6,
+    "rank_reached": {
+     "species": 3846901,
+     "genus": 834755,
+     "family": 279202,
+     "above_family": 322561,
+     "unclassified": 16223454
+    },
+    "domain": {
+     "Bacteria": 4763730,
+     "Eukaryota": 387871,
+     "Viruses": 71070,
+     "Archaea": 47775,
+     "other": 12973
+    },
+    "genus_calls": 4567887,
+    "pct_genus_calls_in_catalogue": 14.3,
+    "family_calls": 4790608,
+    "pct_family_calls_in_catalogue": 38.4
+   },
+   "tier3_input": {
+    "pairs": 22647102,
+    "pct_of_all_pairs": 70.48,
+    "kaiju_classified": 6142948,
+    "pct_kaiju_classified": 27.1,
+    "rank_reached": {
+     "species": 4360208,
+     "genus": 991102,
+     "family": 356254,
+     "above_family": 435384,
+     "unclassified": 16504154
+    },
+    "domain": {
+     "Bacteria": 5585712,
+     "Eukaryota": 398999,
+     "Viruses": 72816,
+     "Archaea": 67730,
+     "other": 17691
+    },
+    "genus_calls": 5227442,
+    "pct_genus_calls_in_catalogue": 15.1,
+    "family_calls": 5518174,
+    "pct_family_calls_in_catalogue": 39.0
+   }
+  },
+  "SF2_B_D1": {
+   "kaiju_pairs": 27499041,
+   "unassembled_pairs": 22727297,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 4771744,
+    "pct_of_all_pairs": 17.35,
+    "kaiju_classified": 2062805,
+    "pct_kaiju_classified": 43.2,
+    "rank_reached": {
+     "species": 1483176,
+     "genus": 310714,
+     "family": 117884,
+     "above_family": 151031,
+     "unclassified": 2708939
+    },
+    "domain": {
+     "Bacteria": 1983071,
+     "Archaea": 55511,
+     "Eukaryota": 18173,
+     "other": 5705,
+     "Viruses": 345
+    },
+    "genus_calls": 1782332,
+    "pct_genus_calls_in_catalogue": 11.6,
+    "family_calls": 1889124,
+    "pct_family_calls_in_catalogue": 39.9
+   },
+   "nt_leaf": {
+    "pairs": 799909,
+    "pct_of_all_pairs": 2.91,
+    "kaiju_classified": 300407,
+    "pct_kaiju_classified": 37.6,
+    "rank_reached": {
+     "species": 209681,
+     "genus": 55009,
+     "family": 16466,
+     "above_family": 19251,
+     "unclassified": 499502
+    },
+    "domain": {
+     "Bacteria": 273358,
+     "Archaea": 23286,
+     "Eukaryota": 2979,
+     "other": 711,
+     "Viruses": 73
+    },
+    "genus_calls": 263374,
+    "pct_genus_calls_in_catalogue": 30.7,
+    "family_calls": 277448,
+    "pct_family_calls_in_catalogue": 50.4
+   },
+   "nt_above_leaf": {
+    "pairs": 1460413,
+    "pct_of_all_pairs": 5.31,
+    "kaiju_classified": 1084912,
+    "pct_kaiju_classified": 74.3,
+    "rank_reached": {
+     "species": 677184,
+     "genus": 208932,
+     "family": 76525,
+     "above_family": 122271,
+     "unclassified": 375501
+    },
+    "domain": {
+     "Bacteria": 925559,
+     "Archaea": 145347,
+     "Eukaryota": 9675,
+     "other": 4152,
+     "Viruses": 179
+    },
+    "genus_calls": 878601,
+    "pct_genus_calls_in_catalogue": 21.1,
+    "family_calls": 945020,
+    "pct_family_calls_in_catalogue": 44.1
+   },
+   "nt_unclassified": {
+    "pairs": 20466975,
+    "pct_of_all_pairs": 74.43,
+    "kaiju_classified": 4983698,
+    "pct_kaiju_classified": 24.3,
+    "rank_reached": {
+     "species": 3711957,
+     "genus": 752232,
+     "family": 223475,
+     "above_family": 296034,
+     "unclassified": 15483277
+    },
+    "domain": {
+     "Bacteria": 4691106,
+     "Archaea": 198456,
+     "Eukaryota": 77385,
+     "other": 10374,
+     "Viruses": 6377
+    },
+    "genus_calls": 4418796,
+    "pct_genus_calls_in_catalogue": 12.9,
+    "family_calls": 4582620,
+    "pct_family_calls_in_catalogue": 38.6
+   },
+   "tier3_input": {
+    "pairs": 21927388,
+    "pct_of_all_pairs": 79.74,
+    "kaiju_classified": 6068610,
+    "pct_kaiju_classified": 27.7,
+    "rank_reached": {
+     "species": 4389141,
+     "genus": 961164,
+     "family": 300000,
+     "above_family": 418305,
+     "unclassified": 15858778
+    },
+    "domain": {
+     "Bacteria": 5616665,
+     "Archaea": 343803,
+     "Eukaryota": 87060,
+     "other": 14526,
+     "Viruses": 6556
+    },
+    "genus_calls": 5297397,
+    "pct_genus_calls_in_catalogue": 14.3,
+    "family_calls": 5527640,
+    "pct_family_calls_in_catalogue": 39.5
+   }
+  },
+  "SF2_B_D2": {
+   "kaiju_pairs": 27010154,
+   "unassembled_pairs": 22654166,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 4355988,
+    "pct_of_all_pairs": 16.13,
+    "kaiju_classified": 1840849,
+    "pct_kaiju_classified": 42.3,
+    "rank_reached": {
+     "species": 1304972,
+     "genus": 300142,
+     "family": 99858,
+     "above_family": 135877,
+     "unclassified": 2515139
+    },
+    "domain": {
+     "Bacteria": 1602834,
+     "Archaea": 217125,
+     "Eukaryota": 15432,
+     "other": 5104,
+     "Viruses": 354
+    },
+    "genus_calls": 1597327,
+    "pct_genus_calls_in_catalogue": 15.0,
+    "family_calls": 1687719,
+    "pct_family_calls_in_catalogue": 42.7
+   },
+   "nt_leaf": {
+    "pairs": 985084,
+    "pct_of_all_pairs": 3.65,
+    "kaiju_classified": 367975,
+    "pct_kaiju_classified": 37.4,
+    "rank_reached": {
+     "species": 255014,
+     "genus": 68539,
+     "family": 20096,
+     "above_family": 24326,
+     "unclassified": 617109
+    },
+    "domain": {
+     "Bacteria": 341135,
+     "Archaea": 22182,
+     "Eukaryota": 3719,
+     "other": 872,
+     "Viruses": 67
+    },
+    "genus_calls": 321965,
+    "pct_genus_calls_in_catalogue": 30.0,
+    "family_calls": 339242,
+    "pct_family_calls_in_catalogue": 48.5
+   },
+   "nt_above_leaf": {
+    "pairs": 1674657,
+    "pct_of_all_pairs": 6.2,
+    "kaiju_classified": 1255809,
+    "pct_kaiju_classified": 75.0,
+    "rank_reached": {
+     "species": 774042,
+     "genus": 266240,
+     "family": 84807,
+     "above_family": 130720,
+     "unclassified": 418848
+    },
+    "domain": {
+     "Bacteria": 908740,
+     "Archaea": 333385,
+     "Eukaryota": 9476,
+     "other": 4025,
+     "Viruses": 183
+    },
+    "genus_calls": 1033560,
+    "pct_genus_calls_in_catalogue": 24.8,
+    "family_calls": 1109339,
+    "pct_family_calls_in_catalogue": 50.5
+   },
+   "nt_unclassified": {
+    "pairs": 19994425,
+    "pct_of_all_pairs": 74.03,
+    "kaiju_classified": 4942629,
+    "pct_kaiju_classified": 24.7,
+    "rank_reached": {
+     "species": 3665960,
+     "genus": 758930,
+     "family": 224354,
+     "above_family": 293385,
+     "unclassified": 15051796
+    },
+    "domain": {
+     "Bacteria": 4444118,
+     "Archaea": 404824,
+     "Eukaryota": 77916,
+     "other": 9900,
+     "Viruses": 5871
+    },
+    "genus_calls": 4384636,
+    "pct_genus_calls_in_catalogue": 14.7,
+    "family_calls": 4554811,
+    "pct_family_calls_in_catalogue": 41.2
+   },
+   "tier3_input": {
+    "pairs": 21669082,
+    "pct_of_all_pairs": 80.23,
+    "kaiju_classified": 6198438,
+    "pct_kaiju_classified": 28.6,
+    "rank_reached": {
+     "species": 4440002,
+     "genus": 1025170,
+     "family": 309161,
+     "above_family": 424105,
+     "unclassified": 15470644
+    },
+    "domain": {
+     "Bacteria": 5352858,
+     "Archaea": 738209,
+     "Eukaryota": 87392,
+     "other": 13925,
+     "Viruses": 6054
+    },
+    "genus_calls": 5418196,
+    "pct_genus_calls_in_catalogue": 16.6,
+    "family_calls": 5664150,
+    "pct_family_calls_in_catalogue": 43.1
+   }
+  },
+  "SF2_B_H2O": {
+   "kaiju_pairs": 26249885,
+   "unassembled_pairs": 13396384,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 12853501,
+    "pct_of_all_pairs": 48.97,
+    "kaiju_classified": 6202534,
+    "pct_kaiju_classified": 48.3,
+    "rank_reached": {
+     "species": 3526487,
+     "genus": 1958367,
+     "family": 238539,
+     "above_family": 479141,
+     "unclassified": 6650967
+    },
+    "domain": {
+     "Bacteria": 5389835,
+     "Viruses": 563998,
+     "Eukaryota": 206764,
+     "other": 26761,
+     "Archaea": 15176
+    },
+    "genus_calls": 4655110,
+    "pct_genus_calls_in_catalogue": 63.0,
+    "family_calls": 4848585,
+    "pct_family_calls_in_catalogue": 70.0
+   },
+   "nt_leaf": {
+    "pairs": 254114,
+    "pct_of_all_pairs": 0.97,
+    "kaiju_classified": 117311,
+    "pct_kaiju_classified": 46.2,
+    "rank_reached": {
+     "species": 76460,
+     "genus": 25124,
+     "family": 7392,
+     "above_family": 8335,
+     "unclassified": 136803
+    },
+    "domain": {
+     "Bacteria": 114999,
+     "Eukaryota": 1125,
+     "Archaea": 810,
+     "other": 283,
+     "Viruses": 94
+    },
+    "genus_calls": 100454,
+    "pct_genus_calls_in_catalogue": 29.8,
+    "family_calls": 107408,
+    "pct_family_calls_in_catalogue": 51.2
+   },
+   "nt_above_leaf": {
+    "pairs": 478348,
+    "pct_of_all_pairs": 1.82,
+    "kaiju_classified": 344581,
+    "pct_kaiju_classified": 72.0,
+    "rank_reached": {
+     "species": 192031,
+     "genus": 69204,
+     "family": 36303,
+     "above_family": 47043,
+     "unclassified": 133767
+    },
+    "domain": {
+     "Bacteria": 323577,
+     "Archaea": 9856,
+     "Eukaryota": 6727,
+     "other": 2489,
+     "Viruses": 1932
+    },
+    "genus_calls": 254411,
+    "pct_genus_calls_in_catalogue": 27.7,
+    "family_calls": 288203,
+    "pct_family_calls_in_catalogue": 48.2
+   },
+   "nt_unclassified": {
+    "pairs": 12663922,
+    "pct_of_all_pairs": 48.24,
+    "kaiju_classified": 2825330,
+    "pct_kaiju_classified": 22.3,
+    "rank_reached": {
+     "species": 2038994,
+     "genus": 454225,
+     "family": 158032,
+     "above_family": 174079,
+     "unclassified": 9838592
+    },
+    "domain": {
+     "Bacteria": 2224282,
+     "Eukaryota": 486660,
+     "Viruses": 78837,
+     "Archaea": 26994,
+     "other": 8557
+    },
+    "genus_calls": 2393514,
+    "pct_genus_calls_in_catalogue": 15.7,
+    "family_calls": 2526273,
+    "pct_family_calls_in_catalogue": 36.2
+   },
+   "tier3_input": {
+    "pairs": 13142270,
+    "pct_of_all_pairs": 50.07,
+    "kaiju_classified": 3169911,
+    "pct_kaiju_classified": 24.1,
+    "rank_reached": {
+     "species": 2231025,
+     "genus": 523429,
+     "family": 194335,
+     "above_family": 221122,
+     "unclassified": 9972359
+    },
+    "domain": {
+     "Bacteria": 2547859,
+     "Eukaryota": 493387,
+     "Viruses": 80769,
+     "Archaea": 36850,
+     "other": 11046
+    },
+    "genus_calls": 2647925,
+    "pct_genus_calls_in_catalogue": 16.8,
+    "family_calls": 2814476,
+    "pct_family_calls_in_catalogue": 37.5
+   }
+  },
+  "SF2_C_D1": {
+   "kaiju_pairs": 25855043,
+   "unassembled_pairs": 22833418,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 3021625,
+    "pct_of_all_pairs": 11.69,
+    "kaiju_classified": 1235037,
+    "pct_kaiju_classified": 40.9,
+    "rank_reached": {
+     "species": 912055,
+     "genus": 195423,
+     "family": 42780,
+     "above_family": 84779,
+     "unclassified": 1786588
+    },
+    "domain": {
+     "Bacteria": 1208692,
+     "Eukaryota": 16206,
+     "Archaea": 6054,
+     "other": 3898,
+     "Viruses": 187
+    },
+    "genus_calls": 1100665,
+    "pct_genus_calls_in_catalogue": 8.7,
+    "family_calls": 1136118,
+    "pct_family_calls_in_catalogue": 28.0
+   },
+   "nt_leaf": {
+    "pairs": 730554,
+    "pct_of_all_pairs": 2.83,
+    "kaiju_classified": 262387,
+    "pct_kaiju_classified": 35.9,
+    "rank_reached": {
+     "species": 184091,
+     "genus": 46200,
+     "family": 15239,
+     "above_family": 16857,
+     "unclassified": 468167
+    },
+    "domain": {
+     "Bacteria": 251976,
+     "Archaea": 6853,
+     "Eukaryota": 2781,
+     "other": 691,
+     "Viruses": 86
+    },
+    "genus_calls": 228889,
+    "pct_genus_calls_in_catalogue": 25.3,
+    "family_calls": 241959,
+    "pct_family_calls_in_catalogue": 50.1
+   },
+   "nt_above_leaf": {
+    "pairs": 1244098,
+    "pct_of_all_pairs": 4.81,
+    "kaiju_classified": 919220,
+    "pct_kaiju_classified": 73.9,
+    "rank_reached": {
+     "species": 572107,
+     "genus": 168056,
+     "family": 72460,
+     "above_family": 106597,
+     "unclassified": 324878
+    },
+    "domain": {
+     "Bacteria": 869109,
+     "Archaea": 35184,
+     "Eukaryota": 10628,
+     "other": 4082,
+     "Viruses": 217
+    },
+    "genus_calls": 732985,
+    "pct_genus_calls_in_catalogue": 19.7,
+    "family_calls": 795517,
+    "pct_family_calls_in_catalogue": 42.3
+   },
+   "nt_unclassified": {
+    "pairs": 20858766,
+    "pct_of_all_pairs": 80.68,
+    "kaiju_classified": 5013034,
+    "pct_kaiju_classified": 24.0,
+    "rank_reached": {
+     "species": 3721327,
+     "genus": 768140,
+     "family": 227100,
+     "above_family": 296467,
+     "unclassified": 15845732
+    },
+    "domain": {
+     "Bacteria": 4800666,
+     "Eukaryota": 103801,
+     "Archaea": 91981,
+     "other": 10581,
+     "Viruses": 6005
+    },
+    "genus_calls": 4443206,
+    "pct_genus_calls_in_catalogue": 12.1,
+    "family_calls": 4610039,
+    "pct_family_calls_in_catalogue": 37.8
+   },
+   "tier3_input": {
+    "pairs": 22102864,
+    "pct_of_all_pairs": 85.49,
+    "kaiju_classified": 5932254,
+    "pct_kaiju_classified": 26.8,
+    "rank_reached": {
+     "species": 4293434,
+     "genus": 936196,
+     "family": 299560,
+     "above_family": 403064,
+     "unclassified": 16170610
+    },
+    "domain": {
+     "Bacteria": 5669775,
+     "Archaea": 127165,
+     "Eukaryota": 114429,
+     "other": 14663,
+     "Viruses": 6222
+    },
+    "genus_calls": 5176191,
+    "pct_genus_calls_in_catalogue": 13.2,
+    "family_calls": 5405556,
+    "pct_family_calls_in_catalogue": 38.5
+   }
+  },
+  "SF2_C_D2": {
+   "kaiju_pairs": 22047171,
+   "unassembled_pairs": 15902429,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 6144742,
+    "pct_of_all_pairs": 27.87,
+    "kaiju_classified": 2358477,
+    "pct_kaiju_classified": 38.4,
+    "rank_reached": {
+     "species": 1621561,
+     "genus": 447691,
+     "family": 117721,
+     "above_family": 171504,
+     "unclassified": 3786265
+    },
+    "domain": {
+     "Bacteria": 2046332,
+     "Archaea": 285716,
+     "Eukaryota": 19898,
+     "other": 6264,
+     "Viruses": 267
+    },
+    "genus_calls": 2062156,
+    "pct_genus_calls_in_catalogue": 19.9,
+    "family_calls": 2163180,
+    "pct_family_calls_in_catalogue": 40.4
+   },
+   "nt_leaf": {
+    "pairs": 712217,
+    "pct_of_all_pairs": 3.23,
+    "kaiju_classified": 265925,
+    "pct_kaiju_classified": 37.3,
+    "rank_reached": {
+     "species": 184853,
+     "genus": 49217,
+     "family": 13991,
+     "above_family": 17864,
+     "unclassified": 446292
+    },
+    "domain": {
+     "Bacteria": 234632,
+     "Archaea": 28382,
+     "Eukaryota": 2290,
+     "other": 594,
+     "Viruses": 27
+    },
+    "genus_calls": 232945,
+    "pct_genus_calls_in_catalogue": 31.5,
+    "family_calls": 245064,
+    "pct_family_calls_in_catalogue": 53.3
+   },
+   "nt_above_leaf": {
+    "pairs": 1186991,
+    "pct_of_all_pairs": 5.38,
+    "kaiju_classified": 884763,
+    "pct_kaiju_classified": 74.5,
+    "rank_reached": {
+     "species": 546393,
+     "genus": 192974,
+     "family": 60514,
+     "above_family": 84882,
+     "unclassified": 302228
+    },
+    "domain": {
+     "Bacteria": 614827,
+     "Archaea": 260275,
+     "Eukaryota": 6779,
+     "other": 2821,
+     "Viruses": 61
+    },
+    "genus_calls": 735920,
+    "pct_genus_calls_in_catalogue": 22.9,
+    "family_calls": 790600,
+    "pct_family_calls_in_catalogue": 50.5
+   },
+   "nt_unclassified": {
+    "pairs": 14003221,
+    "pct_of_all_pairs": 63.51,
+    "kaiju_classified": 3552833,
+    "pct_kaiju_classified": 25.4,
+    "rank_reached": {
+     "species": 2629280,
+     "genus": 563437,
+     "family": 156857,
+     "above_family": 203259,
+     "unclassified": 10450388
+    },
+    "domain": {
+     "Bacteria": 3147468,
+     "Archaea": 349608,
+     "Eukaryota": 47188,
+     "other": 6905,
+     "Viruses": 1664
+    },
+    "genus_calls": 3172007,
+    "pct_genus_calls_in_catalogue": 15.3,
+    "family_calls": 3296267,
+    "pct_family_calls_in_catalogue": 41.3
+   },
+   "tier3_input": {
+    "pairs": 15190212,
+    "pct_of_all_pairs": 68.9,
+    "kaiju_classified": 4437596,
+    "pct_kaiju_classified": 29.2,
+    "rank_reached": {
+     "species": 3175673,
+     "genus": 756411,
+     "family": 217371,
+     "above_family": 288141,
+     "unclassified": 10752616
+    },
+    "domain": {
+     "Bacteria": 3762295,
+     "Archaea": 609883,
+     "Eukaryota": 53967,
+     "other": 9726,
+     "Viruses": 1725
+    },
+    "genus_calls": 3907927,
+    "pct_genus_calls_in_catalogue": 16.7,
+    "family_calls": 4086867,
+    "pct_family_calls_in_catalogue": 43.0
+   }
+  },
+  "SF2_C_H2O": {
+   "kaiju_pairs": 32029929,
+   "unassembled_pairs": 14819135,
+   "join_warning": null,
+   "assembled": {
+    "pairs": 17210794,
+    "pct_of_all_pairs": 53.73,
+    "kaiju_classified": 7247737,
+    "pct_kaiju_classified": 42.1,
+    "rank_reached": {
+     "species": 4171611,
+     "genus": 2268844,
+     "family": 266327,
+     "above_family": 540955,
+     "unclassified": 9963057
+    },
+    "domain": {
+     "Bacteria": 6135745,
+     "Viruses": 762054,
+     "Eukaryota": 289557,
+     "other": 38612,
+     "Archaea": 21769
+    },
+    "genus_calls": 5391324,
+    "pct_genus_calls_in_catalogue": 64.0,
+    "family_calls": 5593477,
+    "pct_family_calls_in_catalogue": 71.0
+   },
+   "nt_leaf": {
+    "pairs": 327634,
+    "pct_of_all_pairs": 1.02,
+    "kaiju_classified": 196298,
+    "pct_kaiju_classified": 59.9,
+    "rank_reached": {
+     "species": 106891,
+     "genus": 74311,
+     "family": 7008,
+     "above_family": 8088,
+     "unclassified": 131336
+    },
+    "domain": {
+     "Bacteria": 190901,
+     "Archaea": 3818,
+     "Eukaryota": 1111,
+     "other": 257,
+     "Viruses": 211
+    },
+    "genus_calls": 180065,
+    "pct_genus_calls_in_catalogue": 65.3,
+    "family_calls": 186702,
+    "pct_family_calls_in_catalogue": 73.7
+   },
+   "nt_above_leaf": {
+    "pairs": 475284,
+    "pct_of_all_pairs": 1.48,
+    "kaiju_classified": 340163,
+    "pct_kaiju_classified": 71.6,
+    "rank_reached": {
+     "species": 184611,
+     "genus": 75932,
+     "family": 34561,
+     "above_family": 45059,
+     "unclassified": 135121
+    },
+    "domain": {
+     "Bacteria": 317405,
+     "Archaea": 11148,
+     "Eukaryota": 7099,
+     "other": 2369,
+     "Viruses": 2142
+    },
+    "genus_calls": 253518,
+    "pct_genus_calls_in_catalogue": 32.7,
+    "family_calls": 285686,
+    "pct_family_calls_in_catalogue": 51.5
+   },
+   "nt_unclassified": {
+    "pairs": 14016217,
+    "pct_of_all_pairs": 43.76,
+    "kaiju_classified": 2892531,
+    "pct_kaiju_classified": 20.6,
+    "rank_reached": {
+     "species": 2091333,
+     "genus": 467515,
+     "family": 157225,
+     "above_family": 176458,
+     "unclassified": 11123686
+    },
+    "domain": {
+     "Bacteria": 2217254,
+     "Eukaryota": 545865,
+     "Viruses": 93782,
+     "Archaea": 26179,
+     "other": 9451
+    },
+    "genus_calls": 2445666,
+    "pct_genus_calls_in_catalogue": 16.6,
+    "family_calls": 2576589,
+    "pct_family_calls_in_catalogue": 36.2
+   },
+   "tier3_input": {
+    "pairs": 14491501,
+    "pct_of_all_pairs": 45.24,
+    "kaiju_classified": 3232694,
+    "pct_kaiju_classified": 22.3,
+    "rank_reached": {
+     "species": 2275944,
+     "genus": 543447,
+     "family": 191786,
+     "above_family": 221517,
+     "unclassified": 11258807
+    },
+    "domain": {
+     "Bacteria": 2534659,
+     "Eukaryota": 552964,
+     "Viruses": 95924,
+     "Archaea": 37327,
+     "other": 11820
+    },
+    "genus_calls": 2699184,
+    "pct_genus_calls_in_catalogue": 18.2,
+    "family_calls": 2862275,
+    "pct_family_calls_in_catalogue": 37.7
+   }
+  }
+ },
+ "classes": [
+  "assembled",
+  "nt_leaf",
+  "nt_above_leaf",
+  "nt_unclassified"
+ ],
+ "pooled": {
+  "assembled": {
+   "pairs": 482434574,
+   "pct_of_all_pairs": 46.3,
+   "kaiju_classified": 237567864,
+   "pct_kaiju_classified": 49.2,
+   "rank_reached": {
+    "species": 147419223,
+    "genus": 58699158,
+    "family": 12544058,
+    "above_family": 18905425,
+    "unclassified": 244866710
+   },
+   "domain": {
+    "Bacteria": 165132420,
+    "Archaea": 65351533,
+    "Eukaryota": 4000209,
+    "Viruses": 2548321,
+    "other": 535381
+   },
+   "genus_calls": 202401206,
+   "pct_genus_calls_in_catalogue": 55.5,
+   "family_calls": 213549386,
+   "pct_family_calls_in_catalogue": 54.8
+  },
+  "nt_leaf": {
+   "pairs": 51648967,
+   "pct_of_all_pairs": 4.96,
+   "kaiju_classified": 23632488,
+   "pct_kaiju_classified": 45.8,
+   "rank_reached": {
+    "species": 15713235,
+    "genus": 5130596,
+    "family": 1254252,
+    "above_family": 1534405,
+    "unclassified": 28016479
+   },
+   "domain": {
+    "Bacteria": 20857413,
+    "Archaea": 2585082,
+    "Eukaryota": 144830,
+    "other": 36371,
+    "Viruses": 8792
+   },
+   "genus_calls": 20775202,
+   "pct_genus_calls_in_catalogue": 45.7,
+   "family_calls": 21880360,
+   "pct_family_calls_in_catalogue": 46.4
+  },
+  "nt_above_leaf": {
+   "pairs": 45133595,
+   "pct_of_all_pairs": 4.33,
+   "kaiju_classified": 33670393,
+   "pct_kaiju_classified": 74.6,
+   "rank_reached": {
+    "species": 20561182,
+    "genus": 7373454,
+    "family": 2257315,
+    "above_family": 3478442,
+    "unclassified": 11463202
+   },
+   "domain": {
+    "Bacteria": 26898952,
+    "Archaea": 6388840,
+    "Eukaryota": 261453,
+    "other": 103632,
+    "Viruses": 17516
+   },
+   "genus_calls": 27801588,
+   "pct_genus_calls_in_catalogue": 33.3,
+   "family_calls": 29756089,
+   "pct_family_calls_in_catalogue": 45.6
+  },
+  "nt_unclassified": {
+   "pairs": 462859308,
+   "pct_of_all_pairs": 44.42,
+   "kaiju_classified": 120129148,
+   "pct_kaiju_classified": 26.0,
+   "rank_reached": {
+    "species": 87660440,
+    "genus": 19599837,
+    "family": 5691407,
+    "above_family": 7177464,
+    "unclassified": 342730160
+   },
+   "domain": {
+    "Bacteria": 105004414,
+    "Archaea": 9552376,
+    "Eukaryota": 4752816,
+    "Viruses": 581086,
+    "other": 238456
+   },
+   "genus_calls": 106124612,
+   "pct_genus_calls_in_catalogue": 18.4,
+   "family_calls": 110588225,
+   "pct_family_calls_in_catalogue": 39.1
+  },
+  "tier3_input": {
+   "pairs": 507992903,
+   "pct_of_all_pairs": 48.75,
+   "kaiju_classified": 153799541,
+   "pct_kaiju_classified": 30.3,
+   "rank_reached": {
+    "species": 108221622,
+    "genus": 26973291,
+    "family": 7948722,
+    "above_family": 10655906,
+    "unclassified": 354193362
+   },
+   "domain": {
+    "Bacteria": 131903366,
+    "Archaea": 15941216,
+    "Eukaryota": 5014269,
+    "Viruses": 598602,
+    "other": 342088
+   },
+   "genus_calls": 133926200,
+   "pct_genus_calls_in_catalogue": 21.5,
+   "family_calls": 140344314,
+   "pct_family_calls_in_catalogue": 40.5
+  },
+  "all": {
+   "pairs": 1042076444,
+   "pct_of_all_pairs": 100.0,
+   "kaiju_classified": 414999893,
+   "pct_kaiju_classified": 39.8,
+   "rank_reached": {
+    "species": 271354080,
+    "genus": 90803045,
+    "family": 21747032,
+    "above_family": 31095736,
+    "unclassified": 627076551
+   },
+   "domain": {
+    "Bacteria": 317893199,
+    "Archaea": 83877831,
+    "Eukaryota": 9159308,
+    "Viruses": 3155715,
+    "other": 913840
+   },
+   "genus_calls": 357102608,
+   "pct_genus_calls_in_catalogue": 42.2,
+   "family_calls": 375774060,
+   "pct_family_calls_in_catalogue": 49.0
+  }
+ },
+ "top_genera_all": [
+  {
+   "genus": "Halorubrum",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 16494314
+  },
+  {
+   "genus": "Roseovarius",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 13046371
+  },
+  {
+   "genus": "Candidatus Pelagibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 12422867
+  },
+  {
+   "genus": "Rhodohalobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 8877012
+  },
+  {
+   "genus": "Halonotius",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 7281460
+  },
+  {
+   "genus": "Haloarcula",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 6150368
+  },
+  {
+   "genus": "Natronomonas",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 6003523
+  },
+  {
+   "genus": "Wenzhouxiangella",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 5917204
+  },
+  {
+   "genus": "Marinobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 5554495
+  },
+  {
+   "genus": "Lentisalinibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 4738538
+  },
+  {
+   "genus": "Marinobacterium",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 3801858
+  },
+  {
+   "genus": "Halanaerobium",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 3566740
+  },
+  {
+   "genus": "Spiribacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 3489788
+  },
+  {
+   "genus": "Halohasta",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 2965037
+  },
+  {
+   "genus": "Fodinibius",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 2734393
+  },
+  {
+   "genus": "Halobellus",
+   "domain": "Archaea",
+   "in_catalogue": false,
+   "pairs": 2420348
+  },
+  {
+   "genus": "Haloplanus",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 2335182
+  },
+  {
+   "genus": "Desulfosarcina",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 2122364
+  },
+  {
+   "genus": "Gracilimonas",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 1968011
+  },
+  {
+   "genus": "Marivita",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 1738293
+  },
+  {
+   "genus": "Haloquadratum",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 1679644
+  },
+  {
+   "genus": "Chromatocurvus",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 1573363
+  },
+  {
+   "genus": "Desulfuromonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 1567248
+  },
+  {
+   "genus": "Halosegnis",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 1540772
+  },
+  {
+   "genus": "Psychroflexus",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 1453194
+  }
+ ],
+ "top_genera_not_in_catalogue_all": [
+  {
+   "genus": "Halobellus",
+   "domain": "Archaea",
+   "pairs": 2420348
+  },
+  {
+   "genus": "Desulfosarcina",
+   "domain": "Bacteria",
+   "pairs": 2122364
+  },
+  {
+   "genus": "Desulfuromonas",
+   "domain": "Bacteria",
+   "pairs": 1567248
+  },
+  {
+   "genus": "Halorussus",
+   "domain": "Archaea",
+   "pairs": 1246694
+  },
+  {
+   "genus": "Desulfonema",
+   "domain": "Bacteria",
+   "pairs": 1148028
+  },
+  {
+   "genus": "Thioalkalivibrio",
+   "domain": "Bacteria",
+   "pairs": 1140814
+  },
+  {
+   "genus": "Flavobacterium",
+   "domain": "Bacteria",
+   "pairs": 1117804
+  },
+  {
+   "genus": "Artemia",
+   "domain": "Eukaryota",
+   "pairs": 1086234
+  },
+  {
+   "genus": "Halorientalis",
+   "domain": "Archaea",
+   "pairs": 1086043
+  },
+  {
+   "genus": "Maribellus",
+   "domain": "Bacteria",
+   "pairs": 1013161
+  },
+  {
+   "genus": "Draconibacterium",
+   "domain": "Bacteria",
+   "pairs": 990516
+  },
+  {
+   "genus": "Streptomyces",
+   "domain": "Bacteria",
+   "pairs": 953514
+  },
+  {
+   "genus": "Roseicyclus",
+   "domain": "Bacteria",
+   "pairs": 895153
+  },
+  {
+   "genus": "Halobacterium",
+   "domain": "Archaea",
+   "pairs": 875203
+  },
+  {
+   "genus": "Haloferax",
+   "domain": "Archaea",
+   "pairs": 861954
+  },
+  {
+   "genus": "Sulfitobacter",
+   "domain": "Bacteria",
+   "pairs": 860541
+  },
+  {
+   "genus": "Clostridium",
+   "domain": "Bacteria",
+   "pairs": 770861
+  },
+  {
+   "genus": "Pontiella",
+   "domain": "Bacteria",
+   "pairs": 761353
+  },
+  {
+   "genus": "Elongatibacter",
+   "domain": "Bacteria",
+   "pairs": 732704
+  },
+  {
+   "genus": "Nocardioides",
+   "domain": "Bacteria",
+   "pairs": 722065
+  },
+  {
+   "genus": "Desulfosalsimonas",
+   "domain": "Bacteria",
+   "pairs": 716173
+  },
+  {
+   "genus": "Microchloropsis",
+   "domain": "Eukaryota",
+   "pairs": 706726
+  },
+  {
+   "genus": "Paracoccus",
+   "domain": "Bacteria",
+   "pairs": 696402
+  },
+  {
+   "genus": "Halovenus",
+   "domain": "Archaea",
+   "pairs": 687298
+  },
+  {
+   "genus": "Novipirellula",
+   "domain": "Bacteria",
+   "pairs": 674815
+  }
+ ],
+ "top_genera_tier3_input": [
+  {
+   "genus": "Roseovarius",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 2044523
+  },
+  {
+   "genus": "Haloarcula",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 1807456
+  },
+  {
+   "genus": "Halanaerobium",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 1308418
+  },
+  {
+   "genus": "Desulfosarcina",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 1303200
+  },
+  {
+   "genus": "Marinobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 1231401
+  },
+  {
+   "genus": "Halorubrum",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 1022269
+  },
+  {
+   "genus": "Fodinibius",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 984541
+  },
+  {
+   "genus": "Candidatus Pelagibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 763141
+  },
+  {
+   "genus": "Halorussus",
+   "domain": "Archaea",
+   "in_catalogue": false,
+   "pairs": 759544
+  },
+  {
+   "genus": "Ilumatobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 711503
+  },
+  {
+   "genus": "Draconibacterium",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 696549
+  },
+  {
+   "genus": "Rhodohalobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 686055
+  },
+  {
+   "genus": "Wenzhouxiangella",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 663126
+  },
+  {
+   "genus": "Pontiella",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 655899
+  },
+  {
+   "genus": "Maribellus",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 653993
+  },
+  {
+   "genus": "Halorientalis",
+   "domain": "Archaea",
+   "in_catalogue": false,
+   "pairs": 630119
+  },
+  {
+   "genus": "Salinibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 625369
+  },
+  {
+   "genus": "Woeseia",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 621855
+  },
+  {
+   "genus": "Desulfuromonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 618448
+  },
+  {
+   "genus": "Desulfonema",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 563626
+  },
+  {
+   "genus": "Halobellus",
+   "domain": "Archaea",
+   "in_catalogue": false,
+   "pairs": 535484
+  },
+  {
+   "genus": "Stieleria",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 512173
+  },
+  {
+   "genus": "Novipirellula",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 494318
+  },
+  {
+   "genus": "Ostreococcus",
+   "domain": "Eukaryota",
+   "in_catalogue": false,
+   "pairs": 489018
+  },
+  {
+   "genus": "Anaerobaca",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 474353
+  }
+ ],
+ "top_genera_not_in_catalogue_tier3_input": [
+  {
+   "genus": "Desulfosarcina",
+   "domain": "Bacteria",
+   "pairs": 1303200
+  },
+  {
+   "genus": "Halorussus",
+   "domain": "Archaea",
+   "pairs": 759544
+  },
+  {
+   "genus": "Draconibacterium",
+   "domain": "Bacteria",
+   "pairs": 696549
+  },
+  {
+   "genus": "Pontiella",
+   "domain": "Bacteria",
+   "pairs": 655899
+  },
+  {
+   "genus": "Maribellus",
+   "domain": "Bacteria",
+   "pairs": 653993
+  },
+  {
+   "genus": "Halorientalis",
+   "domain": "Archaea",
+   "pairs": 630119
+  },
+  {
+   "genus": "Desulfuromonas",
+   "domain": "Bacteria",
+   "pairs": 618448
+  },
+  {
+   "genus": "Desulfonema",
+   "domain": "Bacteria",
+   "pairs": 563626
+  },
+  {
+   "genus": "Halobellus",
+   "domain": "Archaea",
+   "pairs": 535484
+  },
+  {
+   "genus": "Novipirellula",
+   "domain": "Bacteria",
+   "pairs": 494318
+  },
+  {
+   "genus": "Ostreococcus",
+   "domain": "Eukaryota",
+   "pairs": 489018
+  },
+  {
+   "genus": "Flavobacterium",
+   "domain": "Bacteria",
+   "pairs": 472808
+  },
+  {
+   "genus": "Sulfitobacter",
+   "domain": "Bacteria",
+   "pairs": 443879
+  },
+  {
+   "genus": "Elongatibacter",
+   "domain": "Bacteria",
+   "pairs": 430180
+  },
+  {
+   "genus": "Paenibacillus",
+   "domain": "Bacteria",
+   "pairs": 418410
+  },
+  {
+   "genus": "Vibrio",
+   "domain": "Bacteria",
+   "pairs": 409415
+  },
+  {
+   "genus": "Artemia",
+   "domain": "Eukaryota",
+   "pairs": 404396
+  },
+  {
+   "genus": "Halobacterium",
+   "domain": "Archaea",
+   "pairs": 392728
+  },
+  {
+   "genus": "Desulfosalsimonas",
+   "domain": "Bacteria",
+   "pairs": 366325
+  },
+  {
+   "genus": "Marinilabilia",
+   "domain": "Bacteria",
+   "pairs": 364935
+  },
+  {
+   "genus": "Skeletonema",
+   "domain": "Eukaryota",
+   "pairs": 364789
+  },
+  {
+   "genus": "Winogradskyella",
+   "domain": "Bacteria",
+   "pairs": 361672
+  },
+  {
+   "genus": "Haloferula",
+   "domain": "Bacteria",
+   "pairs": 351446
+  },
+  {
+   "genus": "Streptomyces",
+   "domain": "Bacteria",
+   "pairs": 347421
+  },
+  {
+   "genus": "Clostridium",
+   "domain": "Bacteria",
+   "pairs": 345890
+  }
+ ],
+ "top_genera_nt_unclassified": [
+  {
+   "genus": "Desulfosarcina",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 1104354
+  },
+  {
+   "genus": "Haloarcula",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 997852
+  },
+  {
+   "genus": "Marinobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 931944
+  },
+  {
+   "genus": "Roseovarius",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 927459
+  },
+  {
+   "genus": "Fodinibius",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 811393
+  },
+  {
+   "genus": "Halanaerobium",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 733974
+  },
+  {
+   "genus": "Halorubrum",
+   "domain": "Archaea",
+   "in_catalogue": true,
+   "pairs": 634819
+  },
+  {
+   "genus": "Candidatus Pelagibacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 634819
+  },
+  {
+   "genus": "Draconibacterium",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 621302
+  },
+  {
+   "genus": "Pontiella",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 604164
+  },
+  {
+   "genus": "Maribellus",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 558801
+  },
+  {
+   "genus": "Halorussus",
+   "domain": "Archaea",
+   "in_catalogue": false,
+   "pairs": 499923
+  },
+  {
+   "genus": "Ostreococcus",
+   "domain": "Eukaryota",
+   "in_catalogue": false,
+   "pairs": 487609
+  },
+  {
+   "genus": "Rhodohalobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 486131
+  },
+  {
+   "genus": "Desulfonema",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 459700
+  },
+  {
+   "genus": "Stieleria",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 447552
+  },
+  {
+   "genus": "Novipirellula",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 442665
+  },
+  {
+   "genus": "Woeseia",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 442624
+  },
+  {
+   "genus": "Flavobacterium",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 431756
+  },
+  {
+   "genus": "Ilumatobacter",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 429374
+  },
+  {
+   "genus": "Anaerobaca",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 418974
+  },
+  {
+   "genus": "Halorientalis",
+   "domain": "Archaea",
+   "in_catalogue": false,
+   "pairs": 407900
+  },
+  {
+   "genus": "Coraliomargarita",
+   "domain": "Bacteria",
+   "in_catalogue": true,
+   "pairs": 407103
+  },
+  {
+   "genus": "Artemia",
+   "domain": "Eukaryota",
+   "in_catalogue": false,
+   "pairs": 403632
+  },
+  {
+   "genus": "Desulfuromonas",
+   "domain": "Bacteria",
+   "in_catalogue": false,
+   "pairs": 399073
+  }
+ ],
+ "top_genera_not_in_catalogue_nt_unclassified": [
+  {
+   "genus": "Desulfosarcina",
+   "domain": "Bacteria",
+   "pairs": 1104354
+  },
+  {
+   "genus": "Draconibacterium",
+   "domain": "Bacteria",
+   "pairs": 621302
+  },
+  {
+   "genus": "Pontiella",
+   "domain": "Bacteria",
+   "pairs": 604164
+  },
+  {
+   "genus": "Maribellus",
+   "domain": "Bacteria",
+   "pairs": 558801
+  },
+  {
+   "genus": "Halorussus",
+   "domain": "Archaea",
+   "pairs": 499923
+  },
+  {
+   "genus": "Ostreococcus",
+   "domain": "Eukaryota",
+   "pairs": 487609
+  },
+  {
+   "genus": "Desulfonema",
+   "domain": "Bacteria",
+   "pairs": 459700
+  },
+  {
+   "genus": "Novipirellula",
+   "domain": "Bacteria",
+   "pairs": 442665
+  },
+  {
+   "genus": "Flavobacterium",
+   "domain": "Bacteria",
+   "pairs": 431756
+  },
+  {
+   "genus": "Halorientalis",
+   "domain": "Archaea",
+   "pairs": 407900
+  },
+  {
+   "genus": "Artemia",
+   "domain": "Eukaryota",
+   "pairs": 403632
+  },
+  {
+   "genus": "Desulfuromonas",
+   "domain": "Bacteria",
+   "pairs": 399073
+  },
+  {
+   "genus": "Vibrio",
+   "domain": "Bacteria",
+   "pairs": 386107
+  },
+  {
+   "genus": "Paenibacillus",
+   "domain": "Bacteria",
+   "pairs": 384706
+  },
+  {
+   "genus": "Skeletonema",
+   "domain": "Eukaryota",
+   "pairs": 364186
+  },
+  {
+   "genus": "Marinilabilia",
+   "domain": "Bacteria",
+   "pairs": 340440
+  },
+  {
+   "genus": "Winogradskyella",
+   "domain": "Bacteria",
+   "pairs": 331750
+  },
+  {
+   "genus": "Sulfurovum",
+   "domain": "Bacteria",
+   "pairs": 330876
+  },
+  {
+   "genus": "Sulfitobacter",
+   "domain": "Bacteria",
+   "pairs": 324558
+  },
+  {
+   "genus": "Haloferula",
+   "domain": "Bacteria",
+   "pairs": 321044
+  },
+  {
+   "genus": "Halobellus",
+   "domain": "Archaea",
+   "pairs": 317962
+  },
+  {
+   "genus": "Elongatibacter",
+   "domain": "Bacteria",
+   "pairs": 304145
+  },
+  {
+   "genus": "Streptomyces",
+   "domain": "Bacteria",
+   "pairs": 299589
+  },
+  {
+   "genus": "Clostridium",
+   "domain": "Bacteria",
+   "pairs": 299535
+  },
+  {
+   "genus": "Salinimicrobium",
+   "domain": "Bacteria",
+   "pairs": 297200
+  }
+ ],
+ "kaiju2table_crosscheck": {
+  "samples_checked": 39,
+  "genus_rows_compared": 260160,
+  "mismatched_rows": 0,
+  "examples": []
+ }
+}

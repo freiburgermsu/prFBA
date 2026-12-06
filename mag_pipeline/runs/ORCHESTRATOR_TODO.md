@@ -804,3 +804,12 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - Open: step 8 for R1/SF2 (copy 105 GB of raw reads to FM, or --no-reads) is Andrew's; clearinghouse contigs still
   wait behind poplar's Bakta run (tmux ch_step8_skani).
 
+- 8:36-8:47 PM CST: salterns session released the 18 R1/SF2 into iter0 (lane on prod_gate_2026-12-04, --no-reads for
+  READS_ON_POPLAR). Review follow-ups done: cluster-pool/clearinghouse stale-reuse guards (digests); import after an
+  applied gate keeps it 'applied'; cluster.0027 evidence redone with minimap2 (skani null had no power); batch snapshot
+  reads_route_2026-12-05 (frozen mag_read_lca.py); pushed 8fe3852.
+- Batch notes for the 18 (when the salterns session lists samples with an applied gate):
+  - run recruit-reads-job / recruit-import-reads from snapshot reads_route_2026-12-05;
+  - on poplar wrap tools/reads_job_remote.py in tmux + nice; check `uptime; free -g` and per-GPU free memory before each
+    launch (the pilot run took GPU 1 from 42 to 84 of 96 GB beside 4 wetland workers); one sample at a time per GPU;
+  - the remote script has not yet run with --backend gpu: run the first sample alone and read its manifest before the rest.

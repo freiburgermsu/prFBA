@@ -91,3 +91,25 @@ def test_export_refuses_length_mismatch(fake_run):
                                                                                ("c2", "AT")])
     with pytest.raises(ValueError):
         CH.export(str(fake_run))
+
+
+def test_reexport_keeps_hits_only_for_the_same_queries(fake_run):
+    """Hit tables and the reads profile belong to the queries they were made from: an export with the same
+    queries keeps them, one with other queries (the clusters changed) deletes them."""
+    CH.export(str(fake_run))
+    od = fake_run / "clearinghouse" / "contigs"
+    rd = fake_run / "clearinghouse" / "reads"
+    (od / "hits_gtdb_r232.tsv.gz").write_bytes(b"x")
+    (rd / "profile_gtdb_r232.tsv").write_text("x")
+    CH.export(str(fake_run))
+    assert (od / "hits_gtdb_r232.tsv.gz").exists() and (rd / "profile_gtdb_r232.tsv").exists()
+    t = pq.read_table(str(fake_run / "clusters" / "fragment_clusters.parquet")).to_pydict()
+    t["status"] = ["no_hit", "no_hit", "no_hit", "clustered", "no_hit"]       # contig b now has no hit
+    pq.write_table(pa.table(t), str(fake_run / "clusters" / "fragment_clusters.parquet"))
+    CH.export(str(fake_run))
+    assert not (od / "hits_gtdb_r232.tsv.gz").exists()
+    assert (rd / "profile_gtdb_r232.tsv").exists()                              # the no-hit pairs did not change
+    t["status"] = ["no_hit", "no_hit", "no_hit", "no_hit", "no_hit"]            # read pair 7 too
+    pq.write_table(pa.table(t), str(fake_run / "clusters" / "fragment_clusters.parquet"))
+    CH.export(str(fake_run))
+    assert not (rd / "profile_gtdb_r232.tsv").exists()

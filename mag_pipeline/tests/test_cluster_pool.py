@@ -148,6 +148,17 @@ def test_run_end_to_end(fake_run, monkeypatch):
     assert s["pool_clusters"] == 1 and s["pool_clusters_on_mag_reference"] == 1
     assert s["outcomes"] == {"POOLED_HQ": 0, "POOLED_MQ": 1, "FAILED_QC": 1, "NOT_ASSESSABLE": 1}
     assert not os.path.exists(fake_run / "final" / "pool")                # nothing written outside pool/
+    # the same clusters: QC reused; other clusters (a member moved): QC rerun, old bins gone
+    calls.clear()
+    CP.run(str(fake_run), threads=1)
+    assert "checkm2" not in calls
+    t = pq.read_table(str(fake_run / "clusters" / "fragment_clusters.parquet")).to_pydict()
+    t["cluster"] = [0.0, 1.0, 1.0, 0.0, 2.0]                             # n2 moves to cluster 1
+    pq.write_table(pa.table(t), str(fake_run / "clusters" / "fragment_clusters.parquet"))
+    CP.run(str(fake_run), threads=1)
+    assert calls["checkm2"] == ["S__cluster.0000", "S__cluster.0001"]
+    b0 = [n for n, _, _ in C.read_fasta(str(fake_run / "pool" / "cluster_bins" / "S__cluster.0000.fa"))]
+    assert b0 == ["S__unbinned|n1"]
 
 
 def test_write_bins_refuses_length_mismatch(tmp_path):

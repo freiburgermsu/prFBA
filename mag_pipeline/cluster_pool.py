@@ -28,8 +28,10 @@ manifest.json (the pool: KEEP MAGs from final/ plus pooled cluster genomes) and 
 Never writes into final/, clusters/ or the rollout.
 """
 import collections
+import hashlib
 import json
 import os
+import shutil
 
 from . import common as C
 from . import qc as Q
@@ -152,6 +154,13 @@ def _contig_sources(run_dir):
     return [p for p in srcs if os.path.isfile(p)], run.get("sample")
 
 
+def members_digest(members):
+    """sha256 of the cluster bins' make-up ({genome_key: [(fragment, length)]}): the QC outputs are reused
+    only for the same bins."""
+    canon = sorted((k, sorted((str(f), int(n)) for f, n in v)) for k, v in members.items())
+    return hashlib.sha256(json.dumps(canon).encode()).hexdigest()
+
+
 def write_bins(members, sources, sample, out_dir):
     """One FASTA per cluster (<out_dir>/<genome_key>.fa); members {genome_key: [(fragment, length)]}.
     Sequences by fragment name from fragments/pool.fa, else by the bare contig name (the part after
@@ -220,12 +229,20 @@ def run(run_dir, *, threads=8, dry_run=False, force=False):
     bins = os.path.join(out, "cluster_bins")
     qd = os.path.join(out, "qc")
     done = os.path.join(qd, "DONE.json")
-    if force or not os.path.isfile(done):
+    digest = members_digest(members)
+    stale = os.path.isfile(done) and C.read_json(done).get("members_sha256") != digest
+    if force or stale or not os.path.isfile(done):
+        if stale:
+            C.log(f"{done}: made for other cluster bins (the clusters changed): QC rerun", STAGE)
+        for d in (bins, qd):                     # stale bins or QC of another cluster set must not survive
+            if os.path.isdir(d):
+                shutil.rmtree(d)
         sources, sample = _contig_sources(run_dir)
         write_bins(members, sources, sample, bins)
         Q.run_checkm2(bins, os.path.join(qd, "checkm2"), threads=threads)
         Q.run_gunc(bins, os.path.join(qd, "gunc"), threads=threads)
-        C.write_json(done, dict(created=C.now_ct(), n_bins=len(members), threads=threads))
+        C.write_json(done, dict(created=C.now_ct(), n_bins=len(members), threads=threads,
+                                members_sha256=digest))
     rows = {r["mag"]: r for r in Q.qc_rows("clusters", bins, qd, mags=sorted(members))}
     for key, v in by_key.items():
         q = rows.get(key)

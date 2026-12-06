@@ -32,6 +32,9 @@ What differs:
   The backends align differently. minimap2 chains alignments, gpusw seeds and extends, and they measure coverage
   as query span and as alignment columns respectively.
 * **Status agreement over all pairs:** 0.9773.
+* **No CLUSTER_CREDIT on the pilot:** neither backend gives a read pair CLUSTER_CREDIT here, so G3 equals the
+  RECRUITED Jaccard. The tie-to-cluster path, which credits a species shared by several MAGs, is not exercised on
+  the GPU backend.
 * **Runtime:** GPU 196 s of classify, 3 min 17 s wall, peak RSS 17.9 GB, on one H100. CPU: 585 s on FM with
   8 threads.
 
@@ -59,10 +62,28 @@ pilot's own). Results (`files/regress_result.json`):
 * the imported `read_assignments.parquet` equals the pilot's, row for row (19,253,881 rows, all five columns);
 * `by_status`, `recruited_by_mag` and the pool mask's sha256 are equal.
 
+A second import into the same scratch copy, after the pilot's applied step-6 gate (`recruit/qc/`) was copied in,
+leaves the gate state `applied`. The read table stays valid (`_reads_valid` and `_reads_done_ok` true), so a
+contig rerun with the same DB keeps it (`files/regress_result.json`, `after_applied_gate`). That is the order the
+18 samples follow: contig stage and gate in the lane, then the import.
+
 `tests/test_reads_job.py` (12 tests) covers the rest:
 * the remote extraction is byte-identical to `recruit.extract_pairs`;
 * the remote script refuses a mismatched mask, code or DB;
 * the import refuses a mismatched DB key, mask, pair count, knob, code hash or backend.
+
+## Code for the 18-sample batch
+
+Code snapshot `runs/code_snapshots/reads_route_2026-12-05` (8:44 PM CST). It holds commit a1b28b4 plus the
+stale-reuse fixes of the next commit, and its mag_read_lca.py is a frozen copy (sha256 8b9149555fd9…). The batch
+runs `recruit-reads-job` and `recruit-import-reads` from it, so a later edit of the live tree cannot change the
+key the imports check. The lane's own steps keep running from `prod_gate_2026-12-04`. The import accepts runs made by that snapshot,
+because the code behind the DB key is the same in both:
+* recruit.py differs from prod_gate's only by added functions and subcommands;
+* refs.py, common.py, contig_audit.py and mag_read_lca.py (sha256 8b9149555fd9…) are identical;
+* runs.py differs only in LATER_STAGE_DIRS.
+
+The pilot, built by `prod_2026-12-04` and regated by prod_gate's gate code, imports cleanly.
 
 ## Files
 

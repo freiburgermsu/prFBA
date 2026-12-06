@@ -33,6 +33,7 @@ Writes only under <run>/clearinghouse/.
 """
 import collections
 import gzip
+import hashlib
 import os
 import shutil
 
@@ -143,19 +144,24 @@ def export(run_dir):
             recs.append((fr, s))
     if len(recs) != len(con):
         raise ValueError(f"{len(con) - len(recs)} no-hit contigs missing from queries_contigs.fa")
+    old_ex = C.read_json(_out(run_dir, "export.json")) if os.path.isfile(_out(run_dir, "export.json")) else {}
+    c_sha = hashlib.sha256("".join(f">{n}\n{q}\n" for n, q in sorted(recs)).encode()).hexdigest()
     C.write_fasta(os.path.join(od, "queries.fa"), sorted(recs))
     # reads: queries_reads.fa.gz holds r<j>/1, r<j>/2 for pool.npz read_ordinal[j]
     rdir = _out(run_dir, "reads")
     os.makedirs(rdir, exist_ok=True)
     sample = C.read_json(os.path.join(run_dir, "run.json"))["sample"]
     n_pairs = 0
+    rh = hashlib.sha256()
     with C.atomic_open(os.path.join(rdir, "nohit_1.fa.gz")) as f1, \
             C.atomic_open(os.path.join(rdir, "nohit_2.fa.gz")) as f2:
         for n, _, s in (C.read_fasta(reads_fa) if os.path.exists(reads_fa) else ()):
             j, mate = n[1:].split("/")
             o = int(ords[int(j)])
             if o in rd:
-                (f1 if mate == "1" else f2).write(f">{sample}__reads|{o}/{mate}\n{s}\n")
+                rec = f">{sample}__reads|{o}/{mate}\n{s}\n"
+                (f1 if mate == "1" else f2).write(rec)
+                rh.update(rec.encode())
                 n_pairs += mate == "1"
     if n_pairs != len(rd):
         raise ValueError(f"exported {n_pairs:,} no-hit pairs, the fragment table has {len(rd):,}")
@@ -163,7 +169,19 @@ def export(run_dir):
     with C.atomic_open(script) as fh:
         fh.write(skani_script(sample))
     os.chmod(script, 0o755)
+    # results made from other queries must not be summarized with these
+    if old_ex.get("contigs_sha256") != c_sha:
+        for f in os.listdir(od):
+            if f.startswith("hits_") or f.startswith("skani_"):
+                os.remove(os.path.join(od, f))
+        if os.path.isfile(_out(run_dir, "contig_calls.tsv")):
+            os.remove(_out(run_dir, "contig_calls.tsv"))
+    if old_ex.get("reads_sha256") != rh.hexdigest():
+        for f in ("profile_gtdb_r232.tsv", "profile_gtdb_r232.json"):
+            if os.path.isfile(os.path.join(rdir, f)):
+                os.remove(os.path.join(rdir, f))
     info = dict(stage="clearinghouse export", created=C.now_ct(), sample=sample,
+                contigs_sha256=c_sha, reads_sha256=rh.hexdigest(),
                 contigs=dict(n=len(recs), bp=sum(len(s) for _, s in recs),
                              by_length=dict(collections.Counter(stratum(len(s)) for _, s in recs))),
                 read_pairs=dict(n=n_pairs, of_subsample=int(len(ords)),

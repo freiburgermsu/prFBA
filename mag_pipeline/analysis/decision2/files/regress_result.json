@@ -6,5 +6,11 @@
  "tables_equal": true,
  "by_status_equal": true,
  "recruited_by_mag_equal": true,
- "mask_equal": true
+ "mask_equal": true,
+ "after_applied_gate": {
+  "gate_state_after_import": "applied",
+  "gate_ok": true,
+  "reads_valid": true,
+  "reads_done_ok": true
+ }
 }

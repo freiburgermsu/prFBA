@@ -1564,6 +1564,12 @@ designs have numbers.
 
 ## 12. Open decisions (defaults in force until the user says otherwise)
 
+* Refine rule (decision 1), decided for the 18 GPU-route salterns samples (R1/SF2) on 2026-12-06,
+  about 9:20 AM CST: combined:031 (`--rule combined --param delta_matches=0.2 --param
+  noown_median_slack=0.05`; `tools/refine_lane.sh`). `contig_audit.DEFAULT_RULE` and
+  `DEFAULT_PARAMS` are unchanged. The other 21 salterns samples and the pilot have no rule
+  decided yet.
+
 * Step-7 floor metric: paired conditional gene-capture F1 vs V4 `exclude_0.987` (d100 union),
   non-inferiority margin 0.02 (section 8.1).
 * Selection breadth: n = 1 reference per MAG (p = 1.0); a wider selection is available with

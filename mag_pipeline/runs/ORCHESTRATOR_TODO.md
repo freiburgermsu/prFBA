@@ -835,3 +835,20 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   2 min 41 s, 1 core, 64 MB. Scratch copy runs/step8_reads_pilot (deletable). Pass --reads1/--reads2 as absolute
   paths in production. PROPOSED, not decided: needs Andrew's go (CPU job on poplar under the Bakta exception); not yet
   run on poplar; manual sequence (after-pool check not in the driver).
+
+## 2026-12-06
+- ~9:20 AM CST, Andrew: "select the combined approach for decision 1 and implement it for all of the gpu runs".
+  combined:031 = --rule combined --param delta_matches=0.2 --param noown_median_slack=0.05 (score_planted GRID;
+  snapshot contig_audit.py sha256 c6899b32 = the benchmark's). run_lane.sh cannot pass params, so
+  tools/refine_lane.sh (467353b) does its refine phase with them.
+- 9:29 AM CST: unit magp-refine-combined031-lane1 (one lane, 8 threads, MemAvailable >= 110 GiB) on
+  queue.refine.combined_031.txt = the 18 R1/SF2 (all iter0 DONE). R1_A_D1 first; refine_state params checked.
+  Status: status/<S>.refine.combined_031; logs/<S>.refine.combined_031.log; lane log logs/lane1.refine.combined_031.log.
+- PAUSE fires Mon 12-07 6:00 AM CST (FM PSU swap). After the reboot: rm PAUSE; any sample whose status is still
+  RUNNING was already popped from the queue, so put it back at the head of queue.refine.combined_031.txt (refine
+  resumes from refine_state.json), then relaunch the unit.
+- After each sample's gate is 'applied': the decision-2 GPU read route (snapshot reads_route_2026-12-05; first GPU
+  sample alone). I drive it from the status files (told the salterns session).
+- Open with Andrew: the other 21 salterns samples' rule (they also sit at iter0); step-8 sparse route go; genomes for
+  step-1-abstained MAGs. Pilot "combined" evidence was combined:019 (params {}): REPORT corrected; salterns told
+  (deck slides 41-44).

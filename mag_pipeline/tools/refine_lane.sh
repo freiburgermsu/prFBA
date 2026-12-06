@@ -74,7 +74,11 @@ do_refine() {
   step "$st" "$lg" pipeline $PY -m mag_pipeline pipeline run --run-dir "$run" --rule "$RULE" \
       --args "refine=${REFINE_ARGS% }" --threads "$THREADS" --until recruit-qc "${reads[@]}" || return 1
   step "$st" "$lg" gate-check $PY -m mag_pipeline pipeline gate-check --run-dir "$run" || return 1
-  grep -Eq '"state": *"applied"' <(tail -40 "$lg") || { echo "FAILED gate-state $(date '+%F %T %Z')" > "$st"; return 1; }
+  # the state line of the LAST gate-check in the log (a fixed 'tail -40' missed it when gate-check lists many
+  # MAGs: R1_A_D2, R1_A_D1, R1_B_D1 on 2026-12-06 were false FAILED gate-state; found by the salterns session)
+  local gl; gl=$(grep -n ' gate-check: ' "$lg" | tail -1 | cut -d: -f1)
+  [ -n "$gl" ] && tail -n +"$gl" "$lg" | awk '/"state": *"/ && !f {f = 1; print}' | grep -Eq '"state": *"applied"' \
+    || { echo "FAILED gate-state $(date '+%F %T %Z')" > "$st"; return 1; }
 }
 
 main() {   # one function, "main; exit" at the end: bash has parsed the whole loop before it runs

@@ -972,3 +972,13 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   Pilot R2A_B_H2O.v2 V3: 3,307 -> 1,937 clusters, 1,701 genomes built (was 2,323; too_small 984 -> 236), 17.6 min;
   cluster-pool --dry-run on clusters_v3: 876 bins with member contigs (was 1,142), 16 on a MAG's reference (was 72).
   The pilot's pool/ was NOT rebuilt (CheckM2 on ~900 bins; do it only if wanted).
+- 4:05 PM CST: refine_lane.sh false "FAILED gate-state" (found by the salterns session): the check read only the
+  log's last 40 lines, and gate-check lists every MAG after its state line (R1_A_D2 12:49, R1_A_D1 1:29, R1_B_D1
+  4:02 PM CST; all three gate-checks printed state 'applied', gate.json 27-29 accepted / 7-9 reverted). Fixed in
+  tools/refine_lane.sh (state line of the last gate-check; awk, no SIGPIPE under pipefail), installed by rename:
+  the running lanes keep the old check until Monday's restart. Statuses corrected by tools/fix_gate_state_status.sh
+  ("DONE (corrected ...)"), which a transient timer magp-gate-status-fix runs every 15 min until the reboot. Run it
+  before any requeue of FAILED samples on Monday.
+- 4:03 PM CST: full search: 7,830 archives done, 0 failed (restarted 1:20 PM CST, ATB last; ~3,600 archives/h):
+  non-ATB done ~10:30 PM CST tonight, ATB by ~late Monday morning. novel_reps first-pass search done 1:10 PM CST
+  (2 min 43 s, 5.6 GB).

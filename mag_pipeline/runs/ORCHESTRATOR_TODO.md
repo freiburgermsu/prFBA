@@ -987,3 +987,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   independent, Danish coastal). Amendment 2 reading: all 491 = A 0 / B 138 / B-self 245 / C 108; KEEP 347 = 0/102/197/48;
   HQ 179 = 0/57/116/6. Declared reading: B 383 / C 108. Not the count of record: the full search (8,222 archives at
   4:10 PM CST, 0 failed) still runs. Open: Andrew's call on which reading defines DB membership (C, or C + B-self).
+- 4:40 PM CST: salterns session: the 18 R1/SF2 raw reads are on FM, md5-verified (finished 4:34 PM CST):
+  /mnt/hot/salterns_reads_poplar/<S>/map_{1,2}.fq.gz, 99 GiB; marker rollout_poplar/<S>/READS_ON_FM (READS_ON_POPLAR
+  kept, so refine lanes still pass --no-reads; read sub-step stays on the decision-2 poplar GPU route). No symlink
+  under rollout_poplar/reads/ (run.json reads1/2 point there; _stamp_fast keys path+mtime). Step 8 for these 18:
+  pass --reads1/--reads2 from READS_ON_FM explicitly (cluster.py CLI has the overrides; pipeline.stage_argv does
+  not pass them yet). The poplar sparse-FASTQ route for step 8 is no longer needed.

@@ -1,0 +1,308 @@
+# ------------------------------------------- decision 1: the refine rule (prFBA mag_pipeline; added by the prFBA session, 5 Dec)
+D1_PATH = os.path.expanduser("~/Documents/prFBA/mag_pipeline/analysis/decision1/decision1.json")
+D1_FIG = "F_decision1_planted.png"   # copied from prFBA/mag_pipeline/analysis/decision1/ (decision1.py plot)
+
+
+def _d1():
+    d = json.load(open(D1_PATH))
+    assert d["criterion"]["chosen"] == "combined:031", d["criterion"]["chosen"]
+    assert d["pilot"]["competitive"]["rule"] == "competitive" and d["pilot"]["combined"]["rule"] == "combined"
+    assert not d["pilot"]["combined"]["params"], "the pilot's combined run was expected at default parameters (019)"
+    return d
+
+
+def _recolor(s, x, colors, *, y_min, bold=True):
+    """Recolour the table cells (below y_min inches, i.e. not the header) whose text box starts at x inches (+ the
+    0.15 in pad): {text: RGBColor}, or one colour."""
+    for sh in s.shapes:
+        if (not sh.has_text_frame or abs(sh.left / 914400 - (x + 0.15)) > 0.01
+                or sh.top / 914400 < y_min):
+            continue
+        for para_ in sh.text_frame.paragraphs:
+            for run in para_.runs:
+                c = colors.get(run.text) if isinstance(colors, dict) else colors
+                if c is not None:
+                    run.font.color.rgb = c
+                    run.font.bold = bold
+
+
+def _rule_card(s, x, y, w, h, color, name, stance, lines):
+    card = rect(s, x, y, w, h, WHITE, line=RGBColor(0xCF, 0xE0, 0xE1))
+    bar = rect(s, x, y, w, 0.12, color, shape=MSO_SHAPE.RECTANGLE)
+    tf = card.text_frame
+    tf.margin_left = tf.margin_right = Inches(0.28)
+    tf.margin_top = Inches(0.3)
+    para(tf, name, size=22, bold=True, color=color, font=HEAD, first=True, space_after=4)
+    para(tf, stance, size=17, bold=True, color=INK, space_after=12)
+    for head, text in lines:
+        p = para(tf, head + "  ", size=13.5, bold=True, color=MUTED, space_after=10, line=1.0)
+        r = p.add_run()
+        r.text = text
+        r.font.size, r.font.name, r.font.color.rgb = Pt(15), BODY, INK
+    return bar
+
+
+def s_decision1_rules(prs):
+    """Decision 1, slide 1: the two rules and the logic behind each."""
+    d = _d1()
+    c = d["criterion"]
+    s = blank(prs)
+    background(s, PAPER)
+    title(s, "Decision 1: which rule prunes contigs from the MAGs?",
+          sub="mag_pipeline steps 2–5 · the rule decides when a binned contig is called a contaminant and removed")
+    cw = (W - 2 * M - 0.35) / 2
+    y, h = BODY_TOP + 0.1, 3.75
+    _rule_card(s, M, y, cw, h, TEAL, "competitive  ·  in production",
+               "No better explanation, no removal",
+               (("Removes", "a contig only when another organism's reference aligns to ≥ 30 % of it and beats the "
+                            "MAG's own reference"),
+                ("Catches", "contaminants whose species, or a close relative, is in the references"),
+                ("Misses", "contaminants with no relative in the references: nothing competes for them")))
+    _rule_card(s, M + cw + 0.35, y, cw, h, AMBER, "combined  ·  the criterion's pick",
+               "Novel contaminants leave traces too",
+               (("Removes", "what competitive removes, plus contigs that do not align to the MAG's reference and "
+                            "either belong to another clade by GUNC or sit ≥ 3 SD off the MAG in composition and depth"),
+                ("Catches", "contaminants with no reference, by taxonomy or composition"),
+                ("Risks", "noisier signals; GUNC both drives the taxonomy removals and judges the result")))
+    band(s, BODY_TOP + 4.07, "Chosen in advance",
+         f"the rule with the highest bp-recall at bp-precision ≥ {c['pooled_min_bp_precision']:.2f} pooled and "
+         f"≥ {c['class_min_bp_precision']:.2f} in every relation class → {c['chosen']}. "
+         "The default stays competitive:003 until you decide.", h=0.8)
+    footer(s, "prFBA/mag_pipeline/DESIGN.md 4.4 · validation/planted/ · analysis/decision1/ · prFBA session, 5 Dec")
+    notes(s, "Steps 2-5 of the mag_pipeline audit every binned contig against the MAG's own reference genome and "
+             "against competitor references: other MAGs' references and the genomes in the MAG's skani hit list. "
+             "The rule decides which flagged contigs are removed. Competitive, in production: REMOVE_COMPETITOR when "
+             "a competitor aligns over at least 30 % of the contig and, if the contig also aligns to its own reference "
+             "(at least 10 % of it), the competitor's identity is at least 0.03 higher and its matched bases at least "
+             "10 % of the contig more; a contig with no own alignment is removed if the competitor is outside the "
+             "anchor's family or its identity is within 0.02 of the MAG's median own identity; abstained MAGs need "
+             "identity at least 0.95 over half the contig. Combined is competitive plus two channels that need no "
+             "reference for the contaminant. REMOVE_TAXONOMY: the MAG fails GUNC, the MAG's own clade holds at most a "
+             "third of its genes, the contig's own plurality clade differs and holds at least half of its genes, and "
+             "the contig does not align to the MAG's reference (under 10 %). REMOVE_COMP_COV: tetranucleotide z at "
+             "least 3 and coverage z or coverage-profile z at least 3, contig at least 2.5 kb, no own alignment. Both "
+             "rules share the overrides: a same-species competitor keeps the contig (KEEP_AMBIGUOUS); a contig "
+             "aligned over half its length at near-best identity to its own reference is kept (KEEP_OWN); removals "
+             "are capped at 25 % of a MAG per round; and if flagged contigs reach half of a MAG nothing is removed "
+             "and the MAG is frozen as IDENTITY_CONFLICT (its reference probably describes the contaminant). The "
+             "logic of competitive is that a removal needs positive evidence that the contig belongs to someone else, "
+             "so its errors are misses. The logic of combined is that a contaminant from an unsequenced organism has "
+             "no reference to compete, but still differs from the MAG in gene taxonomy, tetranucleotide composition "
+             "and read depth, so these signals recover what competitive cannot see, at the price of signals that "
+             "also fire on genuine but atypical sequence (genomic islands, phage, plasmids). The planted benchmark's "
+             f"criterion was fixed before the full run: among the competitive and combined grid points, the highest "
+             f"pooled bp-recall with pooled bp-precision at least {c['pooled_min_bp_precision']:.2f} and at least "
+             f"{c['class_min_bp_precision']:.2f} in every relation class with {c['class_min_planted_contigs']} or more "
+             f"planted contigs. {c['n_qualifying']} grid points qualify; it picks {c['chosen']}. Production still "
+             "runs competitive:003, the default, until Andrew decides (REPORT_2026-12-03, decision 1).")
+
+
+def s_decision1_planted(prs):
+    """Decision 1, slide 2: the planted benchmark, rule effect vs tuning effect, arms kept apart."""
+    d = _d1()
+    r, p = d["real"], d["panel"]
+    c3, c6, b19, b31 = (r[g] for g in ("competitive:003", "competitive:006", "combined:019", "combined:031"))
+    P = lambda g, k: p[g][k]                                                          # noqa: E731
+    ea = "exclude.donor_absent"
+    # equal-parameter pairs: the rule changes recall; false removals on clean genomes follow the parameters
+    for k in ("all", ea, "exclude.donor_present", "include.donor_absent", "include.donor_present"):
+        assert P("competitive:003", k)["dose0_fp"] == P("combined:019", k)["dose0_fp"], k
+        assert P("competitive:006", k)["dose0_fp"] == P("combined:031", k)["dose0_fp"], k
+    d0_def, d0_tun = P("competitive:003", "all")["dose0_fp"], P("combined:031", "all")["dose0_fp"]
+    d0_units = P("combined:031", "all")["dose0_units"]
+    rec_bp = d["real_recipient_bp"]
+    s = blank(prs)
+    background(s, PAPER)
+    title(s, f"Planted contaminants: combined finds {b31['bp_recall'] / c3['bp_recall']:.1f}× as much",
+          sub=f"at bp-precision {b31['bp_precision']:.3f} against {c3['bp_precision']:.3f} on real chimeras · three "
+              "tests, kept apart · open: default parameters, filled: tuned")
+    picture(s, D1_FIG, M, BODY_TOP - 0.1, w=W - 2 * M,
+            alt=(f"Three scatter panels of bp-precision against bp-recall. Real chimeras: competitive "
+                 f"{c3['bp_precision']:.3f} precision, {c3['bp_recall']:.3f} recall (tuned {c6['bp_precision']:.3f}, "
+                 f"{c6['bp_recall']:.3f}); combined {b19['bp_precision']:.3f}, {b19['bp_recall']:.3f} (tuned "
+                 f"{b31['bp_precision']:.3f}, {b31['bp_recall']:.3f}). Clean panel, all regimes: competitive "
+                 f"{P('competitive:003', 'all')['bp_precision']:.3f}, {P('competitive:003', 'all')['bp_recall']:.3f}; "
+                 f"combined tuned {P('combined:031', 'all')['bp_precision']:.3f}, "
+                 f"{P('combined:031', 'all')['bp_recall']:.3f}. Clean panel with neither species in the references: "
+                 f"competitive {P('competitive:003', ea)['bp_precision']:.3f}, {P('competitive:003', ea)['bp_recall']:.3f}; "
+                 f"combined tuned {P('combined:031', ea)['bp_precision']:.3f}, {P('combined:031', ea)['bp_recall']:.3f}."))
+    band(s, BODY_TOP + 4.45,
+         "Rule vs tuning",
+         f"changing the rule moves recall ({c3['bp_recall']:.2f} → {b19['bp_recall']:.2f} on real chimeras; "
+         f"{P('competitive:003', ea)['bp_recall']:.2f} → {P('combined:019', ea)['bp_recall']:.2f} with no reference). "
+         f"False removals from clean genomes follow the parameters, not the rule: {d0_def} contigs at default "
+         f"parameters, {d0_tun} tuned, under either rule.", h=0.78)
+    footer(s, "prFBA/mag_pipeline/validation/planted/work/panel/run/beside/ (pooled.tsv, criterion.json) · "
+              "analysis/decision1/decision1.py · prFBA session, 5 Dec")
+    notes(s, "The planted-contaminant benchmark, three ways. Points are grid points of the rules: competitive:003 and "
+             "combined:019 are the defaults; combined:031 is the criterion's pick; competitive:006 carries "
+             "combined:031's competitive-branch parameters (matched-bases margin 0.2 instead of 0.1, no-own-alignment "
+             "slack 0.05 instead of 0.02), so the grey arrows change only the rule. "
+             f"Real chimeras (left): whole contigs of another high-quality bin of the same sample added at 5-30 % to "
+             f"real high-quality MAGs, {len(d['criterion']['samples'])} samples, {c3['n_chimeras']:,} dosed MAGs (dose > 0), "
+             "scored by bp with the recipient's own dose-0 removals excluded. Competitive:003 removes "
+             f"{c3['bp_recall']:.3f} of the planted bp at precision {c3['bp_precision']:.3f}; combined:019 "
+             f"{b19['bp_recall']:.3f} at {b19['bp_precision']:.3f}; combined:031 {b31['bp_recall']:.3f} at "
+             f"{b31['bp_precision']:.3f}. In bp: combined:031 removes {b31['tp_bp'] / 1e6:.0f} Mbp of contaminant against "
+             f"{c3['tp_bp'] / 1e6:.0f} Mbp, and {b31['fp_bp'] / 1e6:.1f} Mbp of genuine sequence against "
+             f"{c3['fp_bp'] / 1e6:.1f} Mbp, out of {rec_bp / 1e9:.1f} Gbp of recipient sequence "
+             f"({100 * b31['fp_bp'] / rec_bp:.2f} % against {100 * c3['fp_bp'] / rec_bp:.2f} %). No competitive grid point "
+             f"exceeds bp-recall {d['best_competitive_recall']:.3f} ({d['n_competitive_points']} points), so tuning "
+             "cannot close the recall gap. "
+             "Clean panel (middle and right): contaminants planted into GTDB species-representative genomes, so every "
+             "source contig is known to be genuine; four regimes cross whether the source's own species and the "
+             f"donor's species are in the references ({d['panel_n_units']:,} units). The right panel is the regime with "
+             "neither in the references, the situation of a novel organism with a novel contaminant: competitive:003 "
+             f"{P('competitive:003', ea)['bp_recall']:.3f} recall at {P('competitive:003', ea)['bp_precision']:.3f} "
+             f"precision, competitive:006 {P('competitive:006', ea)['bp_recall']:.3f} at "
+             f"{P('competitive:006', ea)['bp_precision']:.3f}, combined:019 {P('combined:019', ea)['bp_recall']:.3f} at "
+             f"{P('combined:019', ea)['bp_precision']:.3f}, combined:031 {P('combined:031', ea)['bp_recall']:.3f} at "
+             f"{P('combined:031', ea)['bp_precision']:.3f}. With the donor's species absent but the source's present, "
+             f"competitive recovers {P('competitive:003', 'include.donor_absent')['bp_recall']:.3f} and combined "
+             f"{P('combined:031', 'include.donor_absent')['bp_recall']:.3f}, both at precision 1.0. The panel has no "
+             "read depths, so the composition-and-coverage channel cannot fire there: combined's panel gain is the "
+             "taxonomy channel alone. On the panel's uncontaminated (dose-0) genomes, audited once per class and "
+             f"regime ({d0_units} audits), false removals are {d0_def} contigs "
+             f"({P('competitive:003', 'all')['dose0_fp_bp'] / 1e6:.2f} Mbp) for both rules at default parameters and "
+             f"{d0_tun} ({P('combined:031', 'all')['dose0_fp_bp'] / 1e6:.2f} Mbp) for both when tuned: the reduction is the "
+             "tuning, and the added channels removed nothing from clean genomes. "
+             f"A third arm, the QC gate, is rule-independent: given a perfect removal it accepted {d['gate']['accepted']} "
+             f"of {d['gate']['n']}; the 13 refusals were completeness drops where the planted contigs carried marker genes.")
+
+
+def s_decision1_pilot(prs):
+    """Decision 1, slide 3: the pilot sample under each rule (one sample, CheckM/GUNC as the judge)."""
+    d = _d1()
+    a, b = d["pilot"]["competitive"], d["pilot"]["combined"]
+    ca, cb = a["checkm1_fixed"], b["checkm1_fixed"]
+    g = d["keep_gained_only_under_combined"]
+    gn = [x["mag"].split(".", 1)[1] for x in g]
+    assert all("GUNC fail -> pass" in x["why"] for x in g), g
+    b55a, b55b = a["mags"]["maxbin2.Bin.055"], b["mags"]["maxbin2.Bin.055"]
+    assert b55b["status"] == "IDENTITY_CONFLICT" and b55b["bp_removed"] == 0, b55b
+    b5 = b["mags"]["maxbin2.Bin.005"]
+    assert "Bin.005" in gn and b5["keep_f"] == 1 and b5["c2_comp_f"] < 50, b5
+    s = blank(prs)
+    background(s, PAPER)
+    title(s, "The pilot sample: competitive cleaned more",
+          sub="R2A_B_H2O run end to end under each rule (combined at its default parameters, 019) · one sample, judged "
+              "by CheckM and GUNC, not by truth")
+    rows = (("MAGs passing (KEEP) · HQ", f"{a['keep']} · HQ {a['hq']}", f"{b['keep']} · HQ {b['hq']}",
+             f"combined's {len(g)} extra passes ({', '.join(gn)}) all came from GUNC turning fail → pass, the tool its "
+             "taxonomy channel acts on"),
+            ("CheckM1, fixed markers: contamination change (median)",
+             f"{ca['median_d_contamination']:+.2f} · {ca['better']} better, {ca['worse']} worse of {ca['n']}",
+             f"{cb['median_d_contamination']:+.2f} · {cb['better']} better, {cb['worse']} worse of {cb['n']}",
+             "the check outside the loop: same markers before and after"),
+            ("Bin.055 (contamination 12.8 %)",
+             f"{b55a['bp_removed'] / 1e6:.2f} Mbp removed → {b55a['c2_cont_f']:.1f} %",
+             "untouched",
+             "combined flagged ≥ half of it, so the majority guard froze it"),
+            ("Step 6: held-out contigs recruited back",
+             f"{a['holdout']['back']} of {a['holdout']['n']}, {a['holdout']['wrong']} wrong",
+             f"{b['holdout']['back']} of {b['holdout']['n']}, {b['holdout']['wrong']} wrong", "equal"),
+            ("Step 6: leave-MAG-out control, sent to another MAG",
+             f"{a['absent']['false']} of {a['absent']['n']:,}", f"{b['absent']['false']} of {b['absent']['n']:,}",
+             "2 contigs, 3 kb: small"))
+    table_rows(s, ("MEASURE", "COMPETITIVE", "COMBINED", "READING"), rows, y=BODY_TOP - 0.05,
+               widths=(3.35, 2.45, 2.45, 3.88), row_h=0.78, size=12.5, head_size=12)
+    _recolor(s, M + 3.35, INK, y_min=BODY_TOP + 0.3, bold=False)                 # competitive column in ink
+    _recolor(s, M + 3.35 + 2.45 + 2.45, MUTED, y_min=BODY_TOP + 0.3, bold=False)  # the reading column secondary
+    band(s, BODY_TOP + 4.45, "Caveat",
+         "one sample. The combined run used default parameters, not 031, and the planted benchmark is the only test "
+         "with known truth.", h=0.7)
+    footer(s, "prFBA/mag_pipeline/runs/R2A_B_H2O.v2 and .v2.combined · runs/COMPARE_prefix_vs_v2.md · "
+              "validation/recruit_holdout/work/prod_gate_2026-12-04/ · prFBA session, 5 Dec")
+    notes(s, "The pilot sample R2A_B_H2O was refined (steps 2-5) under both rules with the same code and inputs: "
+             f"{a['run']} (competitive:003) and {b['run']} (combined at its default parameters, combined:019; "
+             "combined:031 was never run on a real sample). "
+             f"MAGs passing the medium-quality filter (CheckM2 completeness at least 50, contamination under 10, GUNC "
+             f"pass): {a['keep']} under competitive and {b['keep']} under combined; high quality {a['hq']} and {b['hq']}. "
+             f"The {len(g)} MAGs that pass only under combined ({', '.join(gn)}) all passed because GUNC turned from "
+             "fail to pass after combined removed contigs, and combined's taxonomy channel removes exactly the contigs "
+             "GUNC assigns to a minority clade, so the flip is partly by construction. "
+             f"Bin.005 also passed only because CheckM2 switched from its specific to its general model "
+             f"(specific-model completeness {b5['c2_comp_0']:.1f} → {b5['c2_comp_f']:.1f} %, general model 51.4 %; "
+             "iteration QC tables of the .v2.combined run). "
+             "Read the other way, these MAGs did lose the contigs GUNC called foreign, which is what combined is for. "
+             "The independent check is CheckM1 with one fixed marker set on both versions of each changed MAG, "
+             f"outside the QC gate: contamination fell by a median {abs(ca['median_d_contamination']):.2f} points under "
+             f"competitive ({ca['better']} MAGs better by 2 points or more, {ca['worse']} worse, of {ca['n']}) and "
+             f"{abs(cb['median_d_contamination']):.2f} under combined ({cb['better']} better, {cb['worse']} worse, of "
+             f"{cb['n']}). Bin.055 (CheckM2 contamination {b55a['c2_cont_0']:.1f} %): competitive removed "
+             f"{b55a['bp_removed'] / 1e6:.2f} Mbp and brought it to {b55a['c2_cont_f']:.1f} % (completeness "
+             f"{b55a['c2_comp_0']:.1f} → {b55a['c2_comp_f']:.1f} %, still below the filter); combined flagged at least "
+             "half of its sequence, so the majority guard removed nothing and froze it as IDENTITY_CONFLICT. "
+             f"Step 6, held-out test: 10 % of each passing MAG's contigs were withheld and recruited again: "
+             f"{a['holdout']['back']} of {a['holdout']['n']} came back under competitive ({a['holdout']['n_eligible']} "
+             f"MAGs) and {b['holdout']['back']} of {b['holdout']['n']} under combined ({b['holdout']['n_eligible']} MAGs), "
+             "none to a wrong MAG. Leave-MAG-out control (each MAG and its references removed in turn, its contigs "
+             f"recruited): {a['absent']['false']} of {a['absent']['n']:,} contigs went to another MAG under competitive, "
+             f"{b['absent']['false']} of {b['absent']['n']:,} (3,051 bp, maxbin2.Bin.072_sub to metabat2.bin.045) under "
+             "combined. All of this is one sample, judged by CheckM and GUNC rather than known truth.")
+
+
+def s_decision1_scorecard(prs):
+    """Decision 1, slide 4: which result supports which side, and the options."""
+    d = _d1()
+    r, p = d["real"], d["panel"]
+    c3, b31 = r["competitive:003"], r["combined:031"]
+    ea = "exclude.donor_absent"
+    pa, pb = d["pilot"]["competitive"], d["pilot"]["combined"]
+    s = blank(prs)
+    background(s, PAPER)
+    title(s, "Which results support which side",
+          sub="numbers are competitive vs combined: competitive:003 (in production) vs combined:031 (the criterion's "
+              "pick); the pilot ran combined:019")
+    C, B, N = "competitive", "combined", "neither"
+    rows = (("Real chimeras: recall", B, f"{c3['bp_recall']:.2f} vs {b31['bp_recall']:.2f}; no competitive "
+                                         f"setting exceeds {d['best_competitive_recall']:.2f}"),
+            ("Real chimeras: precision", C, f"{c3['bp_precision']:.3f} vs {b31['bp_precision']:.3f}: genuine sequence "
+                                            f"lost {100 * c3['fp_bp'] / d['real_recipient_bp']:.2f} % vs "
+                                            f"{100 * b31['fp_bp'] / d['real_recipient_bp']:.2f} %"),
+            ("Clean panel, neither species referenced", B,
+             f"recall {p['competitive:003'][ea]['bp_recall']:.2f} vs {p['combined:031'][ea]['bp_recall']:.2f}; precision "
+             f"{p['competitive:003'][ea]['bp_precision']:.2f} vs {p['combined:031'][ea]['bp_precision']:.2f}"),
+            ("Clean genomes, false removals", N, "equal under both rules at equal parameters; tuning lowers them"),
+            ("QC gate arm", N, f"rule-independent: {d['gate']['accepted']} of {d['gate']['n']} perfect removals accepted"),
+            ("Pilot: CheckM1 fixed markers", C, f"{pa['checkm1_fixed']['median_d_contamination']:+.2f} vs "
+                                                f"{pb['checkm1_fixed']['median_d_contamination']:+.2f}: median change in "
+                                                "contamination"),
+            ("Pilot: MAGs passing", "disputed", f"{pa['keep']} vs {pb['keep']}, but each extra pass is a GUNC flip"),
+            ("Pilot: Bin.055, leave-MAG-out", C, f"cleaned vs frozen; {pa['absent']['false']} vs "
+                                                 f"{pb['absent']['false']} misrecruited contigs"),
+            ("Read-depth channel", "untested", "no depths in the panel; only real chimeras and the pilot use it"))
+    table_rows(s, ("EVIDENCE", "SUPPORTS", "WHY"), rows, y=BODY_TOP - 0.1,
+               widths=(3.6, 1.7, 6.83), row_h=0.44, size=12, head_size=11.5)
+    _recolor(s, M + 3.6, {C: TEAL, B: AMBER_TXT, N: MUTED, "disputed": INK, "untested": INK}, y_min=BODY_TOP + 0.2)
+    band(s, BODY_TOP + 4.3, "Options",
+         "keep competitive:003 · competitive:006 (the tuning alone: fewer false removals, no recall gain, not run on "
+         "a sample) · combined:031 (the criterion). Only the pilot has been refined (the other samples have run at most "
+         "the rule-free iteration 0), so a switch costs them nothing; the pilot would rerun steps 2–9.", h=0.85)
+    footer(s, "prFBA/mag_pipeline/analysis/decision1/decision1.json · REPORT_2026-12-03.md, decision 1 · prFBA session, 5 Dec")
+    notes(s, "A scorecard of the evidence. For combined: on real chimeras it removes "
+             f"{b31['bp_recall']:.3f} of the planted sequence against {c3['bp_recall']:.3f}, and no competitive grid point "
+             f"reaches more than {d['best_competitive_recall']:.3f}, so the gap is the rule, not its parameters; on the "
+             "clean panel with neither the source's nor the donor's species in the references (a novel organism with a "
+             f"novel contaminant) it recovers {p['combined:031'][ea]['bp_recall']:.3f} against "
+             f"{p['competitive:003'][ea]['bp_recall']:.3f}, at higher precision ({p['combined:031'][ea]['bp_precision']:.3f} "
+             f"against {p['competitive:003'][ea]['bp_precision']:.3f}). For competitive: on real chimeras it is more "
+             f"precise ({c3['bp_precision']:.3f} against {b31['bp_precision']:.3f}), losing "
+             f"{c3['fp_bp'] / 1e6:.1f} Mbp of genuine sequence against {b31['fp_bp'] / 1e6:.1f} Mbp; on the pilot "
+             "sample the fixed-marker CheckM1 check, the one measure outside the QC loop, improved more under "
+             f"competitive ({pa['checkm1_fixed']['median_d_contamination']:+.2f} against "
+             f"{pb['checkm1_fixed']['median_d_contamination']:+.2f} median contamination), Bin.055 was cleaned rather than "
+             f"frozen, and its leave-MAG-out control sent {pa['absent']['false']} contigs to another MAG against "
+             f"{pb['absent']['false']}. Neither: false removals from uncontaminated genomes are identical for the two "
+             "rules at equal parameters, so the lower count for combined:031 is its tuning, and the same tuning is "
+             "available to competitive as competitive:006 (real chimeras "
+             f"{r['competitive:006']['bp_precision']:.3f} precision, {r['competitive:006']['bp_recall']:.3f} recall); the "
+             "QC gate arm does not depend on the rule. Disputed: combined passes more pilot MAGs, but each extra pass "
+             "came from GUNC turning to pass after combined removed what GUNC itself called foreign, so it is partly by "
+             "construction. Untested: the composition-and-coverage channel cannot fire on the panel (no read depths), so "
+             "only the real chimeras, whose truth excludes the recipient's own dose-0 removals, and the pilot exercise "
+             "it. Options: keep competitive:003 (the default, in force now); competitive:006 (the tuning without the "
+             "added channels; scored on the benchmark only); combined:031 (the pre-declared criterion's pick). No sample "
+             "but the pilot has started its refine phase (the 21 with reads on the workstation have run only the "
+             "rule-independent iteration 0, the 18 R1/SF2 not even that), so either switch costs them nothing; for the pilot, "
+             "steps 2-9 would be rerun under the new rule. The choice is Andrew's.")

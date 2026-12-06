@@ -777,3 +777,18 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - prod_gate_2026-12-04, which the running magp-all-iter0-lane1 uses, was frozen at 1:29 PM CST.
   - Commit/push of the mag_pipeline edits: that session says Andrew asked for everything to be
     committed. Held for Andrew's own go-ahead (public repo).
+
+## 2026-12-05 evening: Andrew's answers on decisions 1, 2 and 8, and the clearinghouse
+- Decision 1 (refine rule): slides 41-44 of the salterns brief (rules and logic, planted evidence,
+  pilot evidence, scorecard); numbers and figure in analysis/decision1/. Still open; default competitive:003.
+- Decision 8: stage cluster-pool built (6 tests) and run on the pilot (unit done 7:46 PM CST): 0 of the 72
+  flagged clusters pass (55 FAILED_QC, 17 read-only); pool = 12 KEEP MAGs + cluster.0027 (genus, 54.9/8.8).
+- Clearinghouse: stage clearinghouse built (5 tests). Pilot reads done (6.87% of step 8's 1,673,084 no-hit
+  pairs from 108 GTDB r232 species). Contigs: poplar tmux ch_step8_skani waits for the wetland Bakta run
+  (CLAUDE.md exception: no other CPU jobs on poplar meanwhile), then copy hits_*.tsv.gz back and run
+  `clearinghouse summarize`.
+- Decision 2 (poplar GPUs): GPU-equivalence gate on the pilot. Unbinned pairs extracted to
+  /mnt/warm/magp_gpu_gate (19,253,881 pairs); CPU self-check of compare_gpu_cpu.py reproduces summary.json
+  (agreement 1.0000). The GPU classify runs on poplar from run_gpu.sh in /scratch1/afreiburger/magp_gpu_gate.
+  The route for the 18 R1/SF2 samples is designed after it passes.
+

@@ -8,7 +8,7 @@ import importlib
 import sys
 
 STAGE_MODULES = ("synth", "contig_audit", "qc", "refine", "recruit", "fragments", "cluster",
-                 "pipeline")
+                 "cluster_pool", "clearinghouse", "pipeline")
 
 
 def main(argv=None):

@@ -1458,6 +1458,23 @@ designs have numbers.
   only at AF <= 3%; the recomputation corrects both. Under A7 in the cluster_sim README, C4 is
   a reported diagnostic, not a gate.
 
+### 9.1 After step 9: the pool and the clearinghouse (decision 8 and a request, 2026-12-05)
+
+* **`cluster-pool`** (`cluster_pool.py`; Andrew's decision 8). Every built cluster genome is QC'd
+  like a MAG on its member contigs (one bin per cluster; `qc.run_checkm2`, `qc.run_gunc`,
+  `qc.qc_rows`, so the thresholds are the MAGs': KEEP = completeness ≥ 50, contamination < 10,
+  GUNC pass; HQ ≥ 90 / < 5). Outcomes: POOLED_HQ, POOLED_MQ, FAILED_QC, NOT_ASSESSABLE (reads
+  only). Flags on every row: `on_mag_reference:<mag>` (a top-hit reference credits that MAG in
+  step 6) and `same_references_as:<mag>` (built from exactly the MAG's reference set). Flagged
+  clusters are pooled when they pass. Writes `<run>/pool/` only; `pool/manifest.json` is the
+  sample's pool: the KEEP MAGs of `final/` plus the pooled cluster genomes.
+* **`clearinghouse`** (`clearinghouse.py`). Step 8's `no_hit` contigs (skani, step 7's call
+  rule: AF_query ≥ 50, tiers 95 / 85 / 80) and read pairs (sylph 1.0.0 `profile -u`) are searched
+  against GTDB r232 species representatives and the 78,132 novel representatives (contigs only;
+  there is no sylph database of them). Calls are recorded in `<run>/clearinghouse/`; REFDB, the
+  clusters and the genomes are unchanged. The skani databases are on poplar, so `export` writes the
+  queries and a script for that host, and `summarize` reads the hit tables copied back.
+
 ## 10. Compute placement
 
 * Steps 1–5 and 6–9 on FM (GTDB skani DB, QC envs and data are local). CPU only: every

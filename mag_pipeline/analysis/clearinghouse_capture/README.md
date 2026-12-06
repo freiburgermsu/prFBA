@@ -129,6 +129,14 @@ it means for step 8's "no hit" share, are options 1 and 2 below.
    measures the change in the "no hit" share (58.9% of all read pairs).
 3. **sylph database of the novel representatives**, for the reads.
 
+## In the pipeline (2026-12-05)
+
+Andrew asked that the clearinghouse be referenced for the reads and contigs that hit nothing else. That
+is now the pipeline stage `clearinghouse` (`mag_pipeline/clearinghouse.py`). It searches step 8's
+`no_hit` contigs and read pairs (not the step-7 set above) with the same databases and call rule, and
+writes `<run>/clearinghouse/`. On the pilot, reads: 6.87% of the 1,673,084 no-hit pairs in step 8's
+2 M subsample come from 108 GTDB r232 species. Contigs: queued on poplar behind the wetland Bakta run.
+
 ## Files
 
 * `analyze_contigs.py`: per-query outcomes, unions and transitions against r226. Run it as

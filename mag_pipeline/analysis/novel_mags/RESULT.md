@@ -53,7 +53,14 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
 
 * **What moved from the first pass:** 116 MAGs went from C to B-self (a SPIRE re-binning of our samples), 30 from C to B, and 33 from B-self to B (an independent hit in novel_reps).
 * **Tiers of the best independent hit (B):** species 60, genus 78.
-* **Class C:** 108 MAGs, of which 48 pass the QC gate and 6 are high quality. 84 of the 108 have a hit at ≥ 83% ANI that covers less than 15% of the MAG, so most are fragments of organisms that do have relatives in the references.
+* **Class C:** 108 MAGs, of which 48 pass the QC gate and 6 are high quality (median size 2.4 Mbp).
+  * 19 have no hit at all.
+  * 84 have a hit at ≥ 83% ANI (median 97.8%) that covers under 15% of the MAG: the median is 1.2% of the MAG, the 90th percentile 6.7%. Most of each of these MAGs aligns to no reference; a small part, such as a few contigs, is near-identical to one.
+* **Disclosure: neighbouring salt ponds among the independent hits** (`analysis/novel_mags/indep_check.py`, output `runs/novel_mag_db/evidence/indep/`).
+  * Of the 74 genomes counted as independent, 10 are SPIRE MAGs binned from JGI samples of other South San Francisco Bay salt ponds: Alviso pond A23 and Eden Landing pond 1C (BioProjects PRJNA337743, PRJNA336780, PRJNA366476 and PRJNA366548; not our 39 BioSamples, runs or BioProjects).
+  * 33 of the 138 class-B MAGs (14 HQ) have only such hits as their independent hits, and 12 more have some.
+  * None of the 74 cites our BioProjects, IMG or GOLD ids. 64 are from elsewhere or carry no location (39 have no geo_loc_name).
+  * The declared rule counts these hits as independent, and that reading stands. Reading them as self-derived would move up to 33 MAGs from B to B-self and none into C.
 * Copies: `iter0/classes.gtdb_r232+novel_reps.tsv`, `iter0/summary.gtdb_r232+novel_reps.json`.
 
 ## Full search (running)
@@ -62,3 +69,7 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
 * **Database:** all 1,394 iteration-0 MAGs, so the final-bin count can reuse the kept hit genomes.
 * **Started** 12:31 PM. **Restarted** 12:45 PM with worker processes instead of threads: Python's tar streaming under one GIL had held the run to one core.
 * **Acceptance checks:** RULE.md amendment 2, item 4.
+* **Progress at 4:13 PM:** 8,410 archives and 852,502 genomes done, 0 failed; 16 workers at 99% use.
+  * A cost fit over the 8,193 archives done since the 1:20 PM restart: 6.8 s per archive + 19.8 s per unpacked GB + 0.06 s per genome, per worker.
+  * Non-ATB rest (22,661 archives): about 4.4 h, so about 8:40 PM.
+  * ATB (28,051 archives, 162 GB packed, no archive done yet): about 11 h if it unpacks to 13 TB (2.8 M genomes, which matches the 5.7 M total), 14 h at 18 TB. That is about 7:30 to 10:30 AM Monday 2026-12-07. The first ATB hour will show the real rate.

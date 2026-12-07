@@ -1054,3 +1054,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   genomes are hit by differently named bins of ours). Still waiting on Andrew: membership (C vs C + B-self) and a slot
   for GTDB-Tk on the members (last run peaked ~131 GB in pplacer; FM after the lanes). Lanes: 24 DONE, 2 running
   (R2A_C_D1, R2A_C_D2), 13 queued at 4:48 PM CST (~1.4-2 h each on 2 lanes -> ~6-7 AM CST 12-08).
+- 5:30 PM CST 12-07: poplar GPU batch DONE (17 R1/SF2, 3:02-5:05 PM CST, no failures; units ended; no magp_reads tmux).
+  audit_reads.py (now reports PENDING for unfinished lanes): 18/18 R1/SF2 OK; 6 R2A OK; R2A_C_D1 in the FM route
+  (lane DONE 5:26 PM CST); 14 PENDING. FM CPU->GPU on 6 samples: RECRUITED -0.1% to +4.8% (G4 band), LOW_IDENTITY
+  +255k-550k pairs each (uncredited; same effect as the pilot's 414,588). documents-b0 told poplar GPUs are released by us
+  (wetland handoff workers still hold them). Poplar scratch /scratch1/afreiburger/magp_reads_gpu (38 GB) kept (Andrew:
+  keep files). Next: FM batch follows the lanes (~13 samples left, through ~7-9 AM CST 12-08); check-in 8:20 AM CST.

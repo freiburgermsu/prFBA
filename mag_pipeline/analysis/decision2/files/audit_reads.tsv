@@ -1,0 +1,40 @@
+sample	backend	classified_pairs	job_unbinned_pairs	gate_rc	gate_state	db_key_same	verdict
+R1_A_D1	gpu	14135024	14135024	0	applied	True	OK
+R1_A_D2	gpu	14239266	14239266	0	applied	True	OK
+R1_B_D1	gpu	16987643	16987643	0	applied	True	OK
+R1_B_D2	gpu	13895052	13895052	0	applied	True	OK
+R1_C_D1	gpu	13335116	13335116	0	applied	True	OK
+R1_C_D2	gpu	13383970	13383970	0	applied	True	OK
+R2_A_D1							PENDING (lane QUEUED)
+R2_A_D2							PENDING (lane QUEUED)
+R2_B_D1							PENDING (lane QUEUED)
+R2_B_D2							PENDING (lane QUEUED)
+R2_C_D1							PENDING (lane QUEUED)
+R2_C_D2							PENDING (lane QUEUED)
+R2_restored_C_black							PENDING (lane QUEUED)
+R2_restored_D_shore							PENDING (lane QUEUED)
+SF2_A_D1	gpu	23168726	23168726	0	applied	True	OK
+SF2_A_D2	gpu	25617256	25617256	0	applied	True	OK
+SF2_B_D1	gpu	24740386	24740386	0	applied	True	OK
+SF2_B_D2	gpu	24253541	24253541	0	applied	True	OK
+SF2_C_D1	gpu	23932820	23932820	0	applied	True	OK
+SF2_C_D2	gpu	17530393	17530393	0	applied	True	OK
+R2A_A_D1	gpu	24529816	24529816	0	applied	True	OK
+R2A_A_D2	gpu	26524586	26524586	0	applied	True	OK
+R2A_B_D1	gpu	20696490	20696490	0	applied	True	OK
+R2A_B_D2	gpu	21273335	21273335	0	applied	True	OK
+R2A_C_D1	None	18994768	18994768	0	applied	True	BAD
+R2A_C_D2							PENDING (lane RUNNING)
+R1_A_H2O	gpu	19320449	19320449	0	applied	True	OK
+R1_B_H2O	gpu	16311607	16311607	0	applied	True	OK
+R1_C_H2O	gpu	14635788	14635788	0	applied	True	OK
+R2_A_H2O							PENDING (lane QUEUED)
+R2_B_H2O							PENDING (lane QUEUED)
+R2_C_H2O							PENDING (lane QUEUED)
+R2_restored_H2O							PENDING (lane QUEUED)
+SF2_A_H2O	gpu	28481772	28481772	0	applied	True	OK
+SF2_B_H2O	gpu	21122736	21122736	0	applied	True	OK
+SF2_C_H2O	gpu	25135333	25135333	0	applied	True	OK
+R2A_A_H2O	gpu	22970864	22970864	0	applied	True	OK
+R2A_B_H2O	gpu	19264151	19264151	0	applied	True	OK
+R2A_C_H2O							PENDING (lane RUNNING)

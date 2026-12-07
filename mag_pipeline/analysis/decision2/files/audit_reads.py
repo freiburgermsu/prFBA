@@ -9,6 +9,11 @@ man = [l.split("\t")[0] for l in open("/home/freiburger/Documents/salterns/reass
 rows, bad = [], 0
 for s in man:
     run = f"{ROOT}/{s}.combined_031"
+    st = f"{ROOT}/status/{s}.refine.combined_031"
+    lane = open(st).read().split()[0] if os.path.exists(st) else "QUEUED"
+    if lane != "DONE" or not os.path.exists(f"{run}/recruit/summary.json"):
+        rows.append([s, "", "", "", "", "", "", f"PENDING (lane {lane})"])
+        continue
     r = (json.load(open(f"{run}/recruit/summary.json")).get("reads") or {})
     jp = f"{run}/recruit/reads/job/job.json"
     job = json.load(open(jp)) if os.path.exists(jp) else {}
@@ -26,4 +31,7 @@ out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audit_reads.tsv"
 with open(out, "w") as fh:
     fh.write("sample\tbackend\tclassified_pairs\tjob_unbinned_pairs\tgate_rc\tgate_state\tdb_key_same\tverdict\n")
     fh.writelines("\t".join(r) + "\n" for r in rows)
-print(f"{len(rows) - bad} OK, {bad} not (yet) OK -> {out}")
+pend = sum(r[-1].startswith("PENDING") for r in rows)
+print(f"{len(rows) - bad - pend} OK, {bad} BAD, {pend} PENDING -> {out}")
+for r in rows:
+    print("\t".join(r))

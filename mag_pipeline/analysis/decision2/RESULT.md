@@ -131,3 +131,22 @@ Andrew asked on 12-06 to run every sample's read sub-step on a GPU ("run everyth
   * `magp-fmgpu-batch` runs the 21 FM-read samples on FM, one at a time, each after its refine lane writes DONE (`files/fm_batch.sh`). Work is in `/mnt/hot/magp_reads_gpu_fm`.
 * **Consequence, pending the audit:** once both batches finish and `/mnt/hot/magp_reads_gpu_poplar/audit_reads.py` passes for all 39 runs (backend gpu, classified pairs = the job's, gate applied, DB key unchanged), every sample carries GPU read calls. The decision-2 caveat, about 3–4% more read credit than the CPU backend, then applies to every sample and is no longer confounded with the R1/SF2 group. Until then the 39 are a CPU/GPU mix. The FM route keeps each sample's CPU read summary (`work/<S>/summary.cpu_before_gpu.json`), so the shift can be reported per sample.
 * **Hardening (3:15 PM):** `fm_route.sh` now exits non-zero unless the gate is applied, the backend gpu, the pairs equal the job's and the DB hash unchanged. `fm_batch.sh` skips a sample whose lane FAILED instead of waiting on it. The batch was restarted after R2A_A_D1 as `magp-fmgpu-batch2`. R2A_A_D1 itself ran with the first version and is covered by the audit.
+* **Poplar batch finished (5:05 PM):**
+  * All 17 queued R1/SF2 samples ran, imported and passed the gate, with no FAILED lines and no retries. Each took 10–15 minutes per H100, and the batch ran from 3:02 to 5:05 PM.
+  * Audit at 5:30 PM (`files/audit_reads.tsv`): all 18 R1/SF2 rows OK, meaning backend gpu, classified pairs equal to the job's, gate rc 0 and applied, DB key unchanged.
+  * The audit also has 6 R2A rows OK, 1 in progress (R2A_C_D1, whose lane finished at 5:26 PM and which still carries the lane's CPU calls until its GPU import), and 14 PENDING whose lanes are still running or queued.
+  * The audit now reports such samples as PENDING (lane status) instead of stopping on them.
+* **CPU→GPU per FM sample, the first 6** (`files/fm_cpu_vs_gpu_by_status.tsv`, CPU from `summary.cpu_before_gpu.json`):
+
+| Sample | RECRUITED CPU → GPU | LOW_IDENTITY CPU → GPU |
+|---|---|---|
+| R2A_A_D1 | 11,027 → 11,117 (+0.8%) | 286,484 → 835,855 |
+| R2A_A_D2 | 12,137 → 12,121 (−0.1%) | 107,507 → 552,358 |
+| R2A_A_H2O | 844,112 → 884,425 (+4.8%) | 3,488,520 → 3,922,649 |
+| R2A_B_D1 | 22,115 → 22,335 (+1.0%) | 116,268 → 370,972 |
+| R2A_B_D2 | 27,988 → 28,218 (+0.8%) | 90,056 → 435,572 |
+| R2A_B_H2O | 177,956 → 184,570 (+3.7%) | 1,333,478 → 1,741,793 |
+
+  * **Credit:** the RECRUITED shift stays within decision 2's G4 band (±5%) and has the same one-sided direction as the pilot. No CLUSTER_CREDIT on either backend.
+  * **LOW_IDENTITY:** the GPU backend moves 255k–550k pairs per sample from UNCLASSIFIED to LOW_IDENTITY. The pilot moved 414,588 of R2A_B_H2O's. So "classified" pairs rise 1.6–4.3× in the sediment samples, where few reads classify at all.
+  * LOW_IDENTITY is never credited and stays in step 8's pool, so read credit and the step-8 pool move only with RECRUITED. Compare backends on RECRUITED, not on `classify.classified`.

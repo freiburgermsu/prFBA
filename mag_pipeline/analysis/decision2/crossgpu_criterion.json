@@ -1,0 +1,18 @@
+{
+ "declared": "2026-12-07 2:46 PM CST, before any FM GPU classify output existed (written before the unit magp-crossgpu-fm started)",
+ "question": "Does mag_read_lca's GPU backend on FM's RTX 5070 Ti (16 GB) give the same calls as the same backend on poplar's H100 (decision 2 gate run, 2026-12-05 8:15 PM CST), so the 21 FM-read salterns samples can take their step-6 read sub-step on FM's GPU (Andrew 12-06: 'run everything on gpu'; FM after the PSU swap and this check)?",
+ "authorization": "PSU replaced and FM GPU released: Andrew via the job-status session (documents-b0), 2026-12-07 ~2:30 and 2:45 PM CST, relayed, not typed in this session; corroborated by the reboot, the card's 300 W limit and a full-card wetland run (SRR14626312, 926 s, calls identical to the H100's at summary level: a different entry point, wetland_handoff_worker, not this check).",
+ "data": "the pilot R2A_B_H2O.v2's 19,253,881 step-6 unbinned pairs: the same unbinned_all_{1,2}.fq.gz the H100 classified (copied from poplar magp_gpu_gate/R2A_B_H2O; extract.json mask_sha256 0f5aa8da...)",
+ "code": "mag_read_lca.py sha256 8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072 (snapshot reads_route_2026-12-05), gpusw sources byte-identical to the H100 run's (files/gpu_gpusw_sha256.txt)",
+ "command": "run_gpu.sh's: classify --db <copy of the pilot's recruit/db without *.mmi, outside the pilot run; the GPU index is built fresh on FM> --backend gpu --preset sr --threads 2 --gz --cov-min 0.8 --min-block 50 --t-species 0.995, OMP_NUM_THREADS=2, nice 10, one job on the card",
+ "expectation": "identity: same code, same inputs; the card can only change memory-driven paths (index residency via _keep_index_on_gpu, batching).",
+ "gates": {
+  "X1_same_pairs": "both call tables cover all 19,253,881 pair ordinals, none on one side only",
+  "X2_identical_calls": "every pair ordinal's call row (all columns of reads_all.reads.tsv.gz) identical between FM and H100",
+  "X3_statuses": "step-6 statuses (compare_gpu_cpu.statuses with the pilot's leaves) identical; and compare_gpu_cpu.py on the FM output still passes decision-2 gates G1-G4 against CPU"
+ },
+ "on_pass": "all of X1-X3: the 21 FM-read samples take the GPU route on FM (reads_job_remote.py --backend gpu, one job on the card), the first one alone on a scratch copy of a DONE run before the rest (import over the CPU read section accepted, gate stays applied, db_key unchanged after the GPU index lands in db/).",
+ "on_difference": "any non-zero difference in X2 or X3 is a card effect confounded with the 18/21 split: no FM GPU use for the 21. First rerun once with poplar's prebuilt gpu_index_k19w10 copied in, to separate index build from card; then report to Andrew whatever the size (pass with caveat is his call, like decision 2's +3.6%).",
+ "on_oom": "no knob is changed (index residency adapts on its own; no other memory-only knob reaches reads_job_remote.py/recruit-import-reads unchanged). An out-of-memory failure means the 21 go to poplar's H100s (extracted pairs copied) and is reported.",
+ "reported_not_gated": "runtime, peak card memory (nvidia-smi every 2 s), peak RSS. The pilot (19.25 M pairs) is not the largest of the 21 (R2A_A_D1: 24.5 M), so a peak near 16 GB is reported as a risk for the larger samples."
+}

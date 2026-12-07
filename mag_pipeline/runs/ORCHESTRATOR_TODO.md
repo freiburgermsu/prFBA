@@ -1021,3 +1021,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (2) once the FM GPU is free (asked documents-b0 to hold it for us after wetland's 4 runs), run the cross-GPU check
   (pilot 19,253,881 pairs on the 5070 Ti vs the H100 calls, analysis/decision2), then the 21 samples' GPU classify +
   recruit-import-reads. Waiting on Andrew: novel-DB membership (C 79 vs C + B-self 339), poplar scratch deletion.
+- 2:45-2:48 PM CST 12-07: Andrew (relayed by documents-b0, 2:45 PM CST): "yes, coordinate gpu usage to the other jobs now,
+  such as salterns". unasm-wetland-fm stopped 2:43 PM CST (its 4 runs were poplar duplicates; FM leftovers
+  wetland/out/runs/SRR14626312, out/runs/SRR11593519 partial, handoff/ 25 GB: not to be imported). Launched:
+  (1) FM: unit magp-crossgpu-fm, the cross-GPU check, criterion analysis/decision2/crossgpu_criterion.json (declared
+  2:46 PM CST before the unit started; identity expected; any difference -> no FM GPU for the 21, report to Andrew),
+  run dir /mnt/hot/magp_gpu_crosscheck/R2A_B_H2O (db copy, index built fresh); (2) poplar H100 GPU 1: tmux
+  magp_reads_R1_A_H2O, the first of the 18 R1/SF2 read jobs alone (recruit-reads-job from snapshot reads_route_2026-12-05:
+  19,320,449 of 26,436,433 pairs, DB bdcdcadd4bfa), /scratch1/afreiburger/magp_reads_gpu, run_one.sh <S> <gpu>.

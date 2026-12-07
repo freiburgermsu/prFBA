@@ -1007,3 +1007,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (KEEP 0/111/200/36; HQ 0/64/111/4); declared B 412 / C 79. Open: Andrew's C vs C+B-self call, then `build`;
   final-bin count after the combined_031 lanes (needs out/keep on FM). Remove poplar scratch copy only after keep
   is verified on FM (file count 60,154, 56.3 GB).
+- 2:35 AM CST 12-07: kept-genome copy VERIFIED: unit ch-full-copy logged 'keep done 02:02:06' (Result=success);
+  /mnt/warm/clearinghouse_full_2026-12-06/out/keep = 60,154 files, 56,277,731,802 bytes, identical to poplar's
+  out/keep (count, byte sum, and md5 of the sorted path+size list e38678a9...). The poplar scratch copy
+  (/scratch1/afreiburger/clearinghouse_full_2026-12-06) is kept until Andrew says it can go.

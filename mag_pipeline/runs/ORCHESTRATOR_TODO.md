@@ -1035,3 +1035,12 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   magp-poplar-reads-gpu0/1 (17 R1/SF2, queue /mnt/hot/magp_reads_gpu_poplar/queue.txt, log batch.log) and
   magp-fmgpu-batch (21 R2*, each after its lane DONE; /mnt/hot/magp_reads_gpu_fm/batch.log; STOP files in both dirs).
   Scratch copy /mnt/hot/magp_reads_gpu_fm/scratch (2.6 GB) can be deleted.
+- 3:05-3:15 PM CST 12-07: batches hardened (commit 5d744c0). fm_route.sh now exits 3 unless backend gpu, classified
+  pairs = job unbinned pairs and DB hash unchanged, and keeps each sample's CPU summary as
+  /mnt/hot/magp_reads_gpu_fm/work/<S>/summary.cpu_before_gpu.json (saved by hand for the 4 R2A samples already DONE).
+  fm_batch.sh skips a sample whose lane FAILED. R2A_A_D1 (real run, started 3:07 PM CST) runs with the first version;
+  STOP is set, and magp-fmgpu-restart starts magp-fmgpu-batch2 (new scripts) when it ends. The poplar batch logs but
+  does not enforce the gate state: /mnt/hot/magp_reads_gpu_poplar/audit_reads.py checks all 39 at the end (backend gpu,
+  pairs, gate applied, DB key) -> audit_reads.tsv. RESULT.md section 3 corrected (R2A_A_D1 is not the largest R2 sample:
+  R2_B_D2 41.2 M pairs; "all 39 on GPU" pending the audit). Salterns session (salterns-1b) told the 39 are a CPU/GPU
+  mix until both batches finish. Check-ins booked: 5:30 PM CST 12-07 (poplar batch), 8:20 AM CST 12-08 (FM batch + audit).

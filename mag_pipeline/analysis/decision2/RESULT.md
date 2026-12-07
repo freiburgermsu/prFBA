@@ -103,3 +103,30 @@ Step 8 reads raw pairs by file position (`cluster.py`, which is never edited). T
 replaces copying the 105 GB to FM, and replaces `cluster --no-reads`: only the 2 M sampled pairs leave poplar,
 as a position-preserving sparse FASTQ pair that cluster.py reads unchanged. The pilot check is
 byte-identical: `analysis/step8_reads/RESULT.md`.
+
+## 3. Cross-GPU check, FM RTX 5070 Ti against the H100: PASSED (2026-12-07, CST)
+
+Andrew asked on 12-06 to run every sample's read sub-step on a GPU ("run everything on gpu"). The 21 samples whose raw reads are on FM were to run on FM's card after the PSU swap and this check. The PSU confirmation and the release of FM's GPU reached this session through the job-status session (documents-b0, 2:30 and 2:45 PM).
+
+* **Criterion:** `crossgpu_criterion.json`, declared at 2:46 PM before the unit `magp-crossgpu-fm` started. Identity was expected. Any difference would have kept the 21 off FM's GPU and gone to Andrew.
+* **Data and code:** the pilot's 19,253,881 unbinned pairs, the same FASTQs the H100 classified. mag_read_lca.py sha256 8b9149555fd9…, and gpusw sources byte-identical to the H100 run's. The GPU index was built fresh on FM, in a copy of the pilot's DB.
+
+| Gate | Result |
+|---|---|
+| X1 same pairs | 19,253,881 on both sides, none on one side only: PASS |
+| X2 identical calls | `reads_all.reads.tsv.gz` byte-identical (sha256 18dfdd60…): PASS |
+| X3 identical statuses | 0 of 19,253,881 differ; FM output against CPU reproduces decision 2's G1–G4 exactly (agreement 0.9773, Jaccard 0.9397, +3.6%): PASS |
+
+* **Runtime:** 3 min 30 s wall (H100: 3 min 17 s). Peak 9.2 GB on the 16 GB card (`files/crossgpu_fm_nvsmi.csv`). Peak RSS 7.4 GB.
+* **Route test on FM** (scratch copy of R2A_A_D1.combined_031, the largest of the 21 at 24,529,816 pairs; `files/fm_route.sh`):
+  * Path: recruit-reads-job, then `reads_job_remote.py --backend gpu` on a DB copy (so the run's `recruit/db` gets no GPU index files), then recruit-import-reads.
+  * The import over the existing CPU read section was accepted.
+  * The gate stays `applied`, and the DB key is unchanged (37d5e7c2…). The read section now records backend gpu.
+  * 7 min 41 s wall. RECRUITED 11,117 on GPU against 11,027 on CPU (+0.8%).
+* **First poplar GPU run of the route** (R1_A_H2O, H100 GPU 1, `files/poplar_run_one.sh`):
+  * 19,320,449 pairs in 12 min 48 s wall. The manifest keys match the job.
+  * Imported at 3:02 PM: the gate stays applied, the DB key is unchanged (bdcdcadd…), RECRUITED 29,587.
+* **Batches (3:02 and 3:07 PM):**
+  * `magp-poplar-reads-gpu0` and `magp-poplar-reads-gpu1` run the other 17 R1/SF2 samples on poplar, one per H100 (`files/poplar_batch.sh`). Work is in `/mnt/hot/magp_reads_gpu_poplar`.
+  * `magp-fmgpu-batch` runs the 21 FM-read samples on FM, one at a time, each after its refine lane writes DONE (`files/fm_batch.sh`). Work is in `/mnt/hot/magp_reads_gpu_fm`.
+* **Consequence:** all 39 samples will carry GPU read calls. The decision-2 caveat, about 3–4% more read credit than the CPU backend, then applies to every sample. It is no longer confounded with the R1/SF2 group.

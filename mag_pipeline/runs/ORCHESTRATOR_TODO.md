@@ -1029,3 +1029,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   run dir /mnt/hot/magp_gpu_crosscheck/R2A_B_H2O (db copy, index built fresh); (2) poplar H100 GPU 1: tmux
   magp_reads_R1_A_H2O, the first of the 18 R1/SF2 read jobs alone (recruit-reads-job from snapshot reads_route_2026-12-05:
   19,320,449 of 26,436,433 pairs, DB bdcdcadd4bfa), /scratch1/afreiburger/magp_reads_gpu, run_one.sh <S> <gpu>.
+- 2:46-3:07 PM CST 12-07: cross-GPU check PASSED (calls byte-identical FM 5070 Ti vs H100; analysis/decision2/RESULT.md
+  section 3, crossgpu_result.json). FM route tested on a scratch copy of R2A_A_D1 (import over CPU reads accepted, gate
+  applied, db key unchanged). First poplar GPU route run R1_A_H2O imported 3:02 PM CST. Batches running:
+  magp-poplar-reads-gpu0/1 (17 R1/SF2, queue /mnt/hot/magp_reads_gpu_poplar/queue.txt, log batch.log) and
+  magp-fmgpu-batch (21 R2*, each after its lane DONE; /mnt/hot/magp_reads_gpu_fm/batch.log; STOP files in both dirs).
+  Scratch copy /mnt/hot/magp_reads_gpu_fm/scratch (2.6 GB) can be deleted.

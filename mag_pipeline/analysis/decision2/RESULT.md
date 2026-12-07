@@ -118,7 +118,7 @@ Andrew asked on 12-06 to run every sample's read sub-step on a GPU ("run everyth
 | X3 identical statuses | 0 of 19,253,881 differ; FM output against CPU reproduces decision 2's G1–G4 exactly (agreement 0.9773, Jaccard 0.9397, +3.6%): PASS |
 
 * **Runtime:** 3 min 30 s wall (H100: 3 min 17 s). Peak 9.2 GB on the 16 GB card (`files/crossgpu_fm_nvsmi.csv`). Peak RSS 7.4 GB.
-* **Route test on FM** (scratch copy of R2A_A_D1.combined_031, the largest of the 21 at 24,529,816 pairs; `files/fm_route.sh`):
+* **Route test on FM** (scratch copy of R2A_A_D1.combined_031, 24,529,816 unbinned pairs of 27.3 M; not the largest of the 21: R2_B_D2 has 41.2 M read pairs; `files/fm_route.sh`):
   * Path: recruit-reads-job, then `reads_job_remote.py --backend gpu` on a DB copy (so the run's `recruit/db` gets no GPU index files), then recruit-import-reads.
   * The import over the existing CPU read section was accepted.
   * The gate stays `applied`, and the DB key is unchanged (37d5e7c2…). The read section now records backend gpu.
@@ -129,4 +129,5 @@ Andrew asked on 12-06 to run every sample's read sub-step on a GPU ("run everyth
 * **Batches (3:02 and 3:07 PM):**
   * `magp-poplar-reads-gpu0` and `magp-poplar-reads-gpu1` run the other 17 R1/SF2 samples on poplar, one per H100 (`files/poplar_batch.sh`). Work is in `/mnt/hot/magp_reads_gpu_poplar`.
   * `magp-fmgpu-batch` runs the 21 FM-read samples on FM, one at a time, each after its refine lane writes DONE (`files/fm_batch.sh`). Work is in `/mnt/hot/magp_reads_gpu_fm`.
-* **Consequence:** all 39 samples will carry GPU read calls. The decision-2 caveat, about 3–4% more read credit than the CPU backend, then applies to every sample. It is no longer confounded with the R1/SF2 group.
+* **Consequence, pending the audit:** once both batches finish and `/mnt/hot/magp_reads_gpu_poplar/audit_reads.py` passes for all 39 runs (backend gpu, classified pairs = the job's, gate applied, DB key unchanged), every sample carries GPU read calls. The decision-2 caveat, about 3–4% more read credit than the CPU backend, then applies to every sample and is no longer confounded with the R1/SF2 group. Until then the 39 are a CPU/GPU mix. The FM route keeps each sample's CPU read summary (`work/<S>/summary.cpu_before_gpu.json`), so the shift can be reported per sample.
+* **Hardening (3:15 PM):** `fm_route.sh` now exits non-zero unless the gate is applied, the backend gpu, the pairs equal the job's and the DB hash unchanged. `fm_batch.sh` skips a sample whose lane FAILED instead of waiting on it. The batch was restarted after R2A_A_D1 as `magp-fmgpu-batch2`. R2A_A_D1 itself ran with the first version and is covered by the audit.

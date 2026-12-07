@@ -1011,3 +1011,13 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   /mnt/warm/clearinghouse_full_2026-12-06/out/keep = 60,154 files, 56,277,731,802 bytes, identical to poplar's
   out/keep (count, byte sum, and md5 of the sorted path+size list e38678a9...). The poplar scratch copy
   (/scratch1/afreiburger/clearinghouse_full_2026-12-06) is kept until Andrew says it can go.
+- 2:35 PM CST 12-07: FM back with the new PSU (up since ~2:11 PM CST). The job-status session (documents-b0) relayed Andrew
+  ("fully launch the gpu jobs here locally and resume all of the cpu jobs"): it relaunched magp-refine-combined031-lane1/2
+  (now with the fixed gate check), removed PAUSE (R2A_B_D2, R2A_B_H2O started 2:23 PM CST; 22 DONE, 0 FAILED, 15 queued),
+  recreated the magp-gate-status-fix timer, and started unasm-wetland-fm (--gpu-share 1 --lean; 4 handoff runs left that
+  wetland-forward-poplar had already forwarded to poplar on 12-03, so they may be duplicates). The poplar ControlMaster
+  is down until Andrew logs in again. The 21 R2 samples still get CPU read calls in the lanes, by design. Next: (1) once
+  the ControlMaster is up, compare poplar out/runs for SRR14626312, SRR11593519, SRR13557793, SRR5829543 before any import;
+  (2) once the FM GPU is free (asked documents-b0 to hold it for us after wetland's 4 runs), run the cross-GPU check
+  (pilot 19,253,881 pairs on the 5070 Ti vs the H100 calls, analysis/decision2), then the 21 samples' GPU classify +
+  recruit-import-reads. Waiting on Andrew: novel-DB membership (C 79 vs C + B-self 339), poplar scratch deletion.

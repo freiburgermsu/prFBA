@@ -281,6 +281,55 @@ def ingest_full(full_out, manifest, out=OUT, name="clearinghouse_all"):
     return rec
 
 
+BARE_MAX_BP = 15_000_000   # RULE.md amendment 2, item 2: a bare FASTA above this is a metagenome assembly
+
+
+def _fasta_bp(path):
+    """Sequence length of a FASTA file, gzip or not, also gzip of gzip (a kept bare .fna.gz)."""
+    import gzip
+    import io
+    with open(path, "rb") as fh:
+        data = fh.read()
+    while data[:2] == b"\x1f\x8b":
+        data = gzip.decompress(data)
+    return sum(len(line.strip()) for line in io.BytesIO(data) if not line.startswith(b">"))
+
+
+def screen_bare_fasta(full_out, out=OUT, max_bp=BARE_MAX_BP, bp_tsv=None):
+    """Every bare-FASTA object of the full search that gave rows: its genome id, archive and exact
+    length from the kept copy (out/keep/<object id>/), or from bp_tsv (object_id, file, bp: the same
+    count made where the kept copy lives); above max_bp it is a metagenome assembly and its hits do
+    not count (RULE amendment 2, item 2). Writes refs_excluded.tsv; returns counts."""
+    import glob
+    rows, given = [], ({r["object_id"]: int(r["bp"]) for r in C.read_tsv(bp_tsv)} if bp_tsv else {})
+    for f in sorted(glob.glob(os.path.join(full_out, "done", "*.json"))):
+        d = json.load(open(f))
+        if d.get("kind") != "bare_fasta" or not d.get("hit_rows"):
+            continue
+        if d["object_id"] in given:
+            bp = given[d["object_id"]]
+        else:
+            kept = sorted(glob.glob(os.path.join(full_out, "keep", d["object_id"], "*")))
+            if len(kept) != 1:
+                raise RuntimeError(f"{d['name']}: {len(kept)} kept files for a bare FASTA with rows")
+            bp = _fasta_bp(kept[0])
+        hp = os.path.join(full_out, "hits", f"{d['object_id']}.tsv")
+        qf = {r["Query_file"] for r in C.read_tsv(hp)}
+        if len(qf) != 1:
+            raise RuntimeError(f"{d['name']}: {len(qf)} query files in its hit rows")
+        rows.append(dict(ref=full_ref_id(qf.pop()), archive=d["name"], kind="bare_fasta", bp=bp,
+                         excluded=int(bp > max_bp), reason=(f"metagenome assembly (> {max_bp / 1e6:g} Mbp)"
+                                                            if bp > max_bp else "")))
+    C.write_tsv(_p(out, "refs_excluded.tsv"), rows, ("ref", "archive", "kind", "bp", "excluded", "reason"))
+    return dict(bare_fasta_with_rows=len(rows), excluded=sum(r["excluded"] for r in rows),
+                max_bp=max(([r["bp"] for r in rows]) or [0]))
+
+
+def excluded_refs(out=OUT):
+    p = _p(out, "refs_excluded.tsv")
+    return frozenset(r["ref"] for r in C.read_tsv(p) if r["excluded"] == "1") if os.path.exists(p) else frozenset()
+
+
 def _hits(out, sha, dbs):
     hits = []
     for name in dbs:
@@ -396,6 +445,14 @@ def provenance_of(ref, ours, archive=""):
     elif re.match(r"^MGYG\d+$", ref):
         bs, patric = mgnify_sample(ref)
         row["how"] = "mgnify api" + (f" (patric {patric})" if patric else "")
+    if not bs and "/" in ref:
+        # a catalogue member without an INSDC id (wetland, GROW, other KBDL MAG sets): its name may give the
+        # source run (e.g. 'bin.002.fasta__SRR14626311'), catalogue metadata under RULE amendment 2 (c)
+        runs = sorted(set(re.findall(r"\b[SED]RR\d+\b|(?<=_)[SED]RR\d+", ref)))
+        if runs:
+            hit = sorted({ours[t] for t in runs if t in ours})
+            return dict(row, how="member name gives the source run", matched=",".join(hit),
+                        cited=",".join(runs), self_derived="1" if hit else "0")
     if not bs:
         return dict(row, self_derived="unknown", how=row["how"] or "no INSDC record looked up")
     text, src = biosample_record(bs)
@@ -405,14 +462,18 @@ def provenance_of(ref, ours, archive=""):
                 cited=",".join(sorted(ids))[:400], self_derived="1" if hit else "0")
 
 
-def provenance(stage, out=OUT, dbs=tuple(DBS)):
-    """Look up every genome with a qualifying hit to a query of this stage (cached in provenance.tsv)."""
+def provenance(stage, out=OUT, dbs=tuple(DBS), redo_unknown=False):
+    """Look up every genome with a qualifying hit to a query of this stage (cached in provenance.tsv);
+    redo_unknown looks up again the cached rows that are still 'unknown'."""
     prov = read_provenance(out)
+    if redo_unknown:
+        prov = {k: v for k, v in prov.items() if v["self_derived"] != "unknown"}
     ours = salterns_ids()
-    refs_ = {}
+    refs_, excl = {}, excluded_refs(out)
     for r in C.read_tsv(_p(out, stage, "queries.tsv")):
         for h in qualifying(_hits(out, r["sha256"], dbs)):
-            refs_.setdefault(h[1], h[0])
+            if h[1] not in excl:
+                refs_.setdefault(h[1], h[0])
     todo = sorted(set(refs_) - set(prov))
     C.log(f"{len(refs_)} qualifying-hit genomes; {len(todo)} to look up ({len(prov)} cached)", STAGE)
     for i, ref in enumerate(todo, 1):
@@ -442,15 +503,17 @@ def classify(stage, out=OUT, dbs=tuple(DBS)):
     amap = refs.acc_map()
     prov = read_provenance(out)
     selfs = self_refs(prov)
-    rows, missing = [], set()
+    rows, missing, excl, n_excl = [], set(), excluded_refs(out), 0
     for r in C.read_tsv(_p(out, stage, "queries.tsv")):
-        hits = _hits(out, r["sha256"], dbs)
+        allhits = _hits(out, r["sha256"], dbs)
+        hits = [h for h in allhits if h[1] not in excl]      # RULE amendment 2, item 2: reported, not counted
+        n_excl += any(h[1] in excl for h in qualifying(allhits))
         missing |= {h[1] for h in qualifying(hits) if h[1] not in prov}
         decl, _, _ = classify_hits(hits, amap)
         cls, qual, gid = classify_hits(hits, amap, selfs)
         indep = [h for h in qual if h[1] not in selfs]
         best = (indep or qual or [None])[0]
-        anyb = max(hits, key=lambda h: (h[2], h[3])) if hits else None
+        anyb = max(allhits, key=lambda h: (h[2], h[3])) if allhits else None
         rows.append(dict(r, **{"class": cls, "class_declared": decl, "n_qualifying": len(qual),
                                "n_qualifying_independent": len(indep),
                                "best_self_derived": best is not None and best[1] in selfs,
@@ -467,6 +530,7 @@ def classify(stage, out=OUT, dbs=tuple(DBS)):
     C.write_tsv(_p(out, stage, "classes.tsv"), rows, CLASS_COLS)
     summ = summarize(rows)
     summ["declared"] = summarize(rows, key="class_declared")
+    summ["excluded_refs"] = dict(n=len(excl), mags_with_qualifying_hit_to_one=n_excl)
     summ["provenance"] = dict(collections.Counter(prov[h]["self_derived"] for h in
                                                   {r["best_ref"] for r in rows if r["best_ref"]}))
     summ.update(stage=stage, dbs=list(dbs), created=C.now_ct(),
@@ -745,6 +809,11 @@ def add_cli(sub):
     s.add_argument("--db", action="append", help="name[=path] (default: both)")
     s.add_argument("--threads", type=int, default=8)
     s.set_defaults(fn=lambda a: search(a.stage, _dbs(a.db), a.out, a.threads))
+    x = sp.add_parser("screen-bare", help="bare-FASTA objects with rows: length; > 15 Mbp -> refs_excluded.tsv")
+    x.add_argument("--full-out", required=True)
+    x.add_argument("--out", default=OUT)
+    x.add_argument("--bp-tsv", help="object_id, file, bp counted where the kept copy lives")
+    x.set_defaults(fn=lambda a: print(json.dumps(screen_bare_fasta(a.full_out, a.out, bp_tsv=a.bp_tsv), indent=1)))
     g = sp.add_parser("ingest-full", help="the poplar full search's rows -> search_cache/clearinghouse_all")
     g.add_argument("--full-out", required=True, help="a copy of the driver's --out (hits/ is read)")
     g.add_argument("--manifest", required=True, help="magdb manifest (ref_file, sha256)")
@@ -752,7 +821,9 @@ def add_cli(sub):
     g.set_defaults(fn=lambda a: print(json.dumps(ingest_full(a.full_out, a.manifest, a.out), indent=1)))
     v = common(sp.add_parser("provenance"))
     v.add_argument("--db", action="append")
-    v.set_defaults(fn=lambda a: print(json.dumps(provenance(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))
+    v.add_argument("--redo-unknown", action="store_true")
+    v.set_defaults(fn=lambda a: print(json.dumps(provenance(a.stage, a.out, tuple(_dbs(a.db)), a.redo_unknown),
+                                                 indent=1)))
     k = common(sp.add_parser("classify"))
     k.add_argument("--db", action="append")
     k.set_defaults(fn=lambda a: print(json.dumps(classify(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))

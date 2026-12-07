@@ -102,6 +102,11 @@ def test_provenance_archive_and_cited_ids(monkeypatch):
     r = N.provenance_of("MGYG000492406", ours)
     assert r["self_derived"] == "0" and r["biosample"] == "SAMEA114823858"
     assert N.provenance_of("UNKNOWN_ID", ours)["self_derived"] == "unknown"
+    # a catalogue member whose name gives its source run (RULE amendment 2 (c))
+    r = N.provenance_of("wetland_mags_A0037/bin.002.fasta__SRR5209944", ours)
+    assert r["self_derived"] == "1" and r["matched"] == "R1_A_D2"
+    assert N.provenance_of("wetland_mags_A0031/bin.002.fasta__SRR11828899", ours)["self_derived"] == "0"
+    assert N.provenance_of("growmag_00008/muddycreek_bin_83_mag_assembly", ours)["self_derived"] == "unknown"
 
 
 def test_full_ref_ids_and_ingest(tmp_path):
@@ -131,3 +136,24 @@ def test_full_ref_ids_and_ingest(tmp_path):
                             ("clearinghouse_all", "wetland_mags_A2/bin.1", 99.0, 60.0, 50.0)]
     assert N._hits(str(out), "b" * 64, ["clearinghouse_all"]) == []
     assert N._archive_of(str(out), "wetland_mags_A2/bin.1") == "wetland_mags_A2"
+
+
+def test_screen_bare_fasta_and_exclusion(tmp_path, monkeypatch):
+    import gzip
+    import json as _j
+    full, out = tmp_path / "full", tmp_path / "out"
+    for d in ("done", "hits", "keep/o1", "keep/o2"):
+        (full / d).mkdir(parents=True)
+    (out).mkdir()
+    # o1: a 20 Mbp bare FASTA (kept as gzip of gzip), o2: a 3 Mbp one
+    for oid, n in (("o1", 20_000_000), ("o2", 3_000_000)):
+        name = f"Ga{oid}_contigs.fna.gz"
+        raw = gzip.compress(b">c1\n" + b"A" * (n // 2) + b"\n>c2\n" + b"C" * (n - n // 2) + b"\n")
+        (full / "keep" / oid / (name + ".gz")).write_bytes(gzip.compress(raw))
+        (full / "done" / f"{oid}.json").write_text(_j.dumps(dict(object_id=oid, name=name, kind="bare_fasta",
+                                                                  hit_rows=1)))
+        (full / "hits" / f"{oid}.tsv").write_text("Ref_file\tQuery_file\tANI\tAlign_fraction_ref\t"
+                                                    f"Align_fraction_query\n/m.fa\t{name}/{name}\t99\t50\t1\n")
+    r = N.screen_bare_fasta(str(full), str(out))
+    assert r == dict(bare_fasta_with_rows=2, excluded=1, max_bp=20_000_000)
+    assert N.excluded_refs(str(out)) == frozenset({"Gao1_contigs.fna.gz/Gao1_contigs"})

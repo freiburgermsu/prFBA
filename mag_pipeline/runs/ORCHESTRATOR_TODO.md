@@ -999,3 +999,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (du timed out). /scratch1 90% (7.3 TB free); /mnt/hot 2.0 TB free. Next (11:45 PM CST check): confirm finish,
   copy out/{hits,done,failed,events.log} + keep to FM (runs/novel_mag_db/clearinghouse_full/out), ingest-full,
   provenance, classify --db gtdb_r232 --db novel_reps --db clearinghouse_all, acceptance checks (RULE.md A2 item 4).
+- 12:40 AM CST 12-07: full clearinghouse search DONE (11:16 PM CST 12-06): 59,123/59,123 archives, 0 failed,
+  5,824,533 genomes. Copied hits/done/events to FM /mnt/warm/clearinghouse_full_2026-12-06 (keep 56 GB still copying
+  in unit ch-full-copy, ~9 MB/s, ETA ~2:15 AM CST). ingest-full, screen-bare (44 of 65 bare FASTA > 15 Mbp excluded;
+  no class change), provenance (wetland member names give source runs: 3 are ours -> 18 self-derived), classify.
+  Acceptance checks 1-4 PASS (full_checks.py). iter0 count of record: A 0 / B 152 / B-self 260 / C 79
+  (KEEP 0/111/200/36; HQ 0/64/111/4); declared B 412 / C 79. Open: Andrew's C vs C+B-self call, then `build`;
+  final-bin count after the combined_031 lanes (needs out/keep on FM). Remove poplar scratch copy only after keep
+  is verified on FM (file count 60,154, 56.3 GB).

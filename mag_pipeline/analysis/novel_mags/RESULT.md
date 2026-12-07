@@ -1,4 +1,4 @@
-# Abstained MAGs against the clearinghouse: results (in progress)
+# Abstained MAGs against the clearinghouse: results (iteration 0 complete; final bins pending)
 
 The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (12:03 PM) and 2 (12:32 PM). Outputs are in `runs/novel_mag_db/`. Times are CST.
 
@@ -79,3 +79,37 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
   * ATB so far: 18,809 archives, 1.87 M genomes, 9.1 TB unpacked.
   * Remaining: 9,244 ATB archives (18.1 GB packed, about 0.9 M genomes), about 1.2 h at this rate. **The search should finish around 11:30 PM on 2026-12-06**, well before Monday's FM power-supply window, so the copy back has the poplar ControlMaster.
   * Total at the end: about 5.8 M genomes.
+
+## Full search: the iteration-0 count (2026-12-07, 12:35 AM)
+
+* **Run:** finished 11:16 PM on 2026-12-06. Every one of the 59,123 archives is done, with 0 failed and 0 refused files. 5,824,533 genomes; 364,371 rows; 334,311 MAG–genome pairs; 55,127 genomes with any row.
+* **Copy on FM:** `/mnt/warm/clearinghouse_full_2026-12-06/` (hits, done and events at 12:22 AM; the 56 GB of kept genomes are still copying). Rows ingested with `novel-db ingest-full` into `search_cache/clearinghouse_all`.
+* **Acceptance checks** (RULE.md amendment 2, item 4; `analysis/novel_mags/full_checks.py`, output `runs/novel_mag_db/evidence/full_checks/`). All four pass:
+  1. All 59,123 archives are in `done/`.
+  2. 5,824,533 genomes, matching the expected ~5.7 M: ATB 2.79 M, SPIRE 1.12 M, GTDB 0.93 M, MGnify 0.50 M, BV-BRC 0.29 M, SPIRE novel 0.14 M, others 0.05 M (`genomes_by_source.tsv`).
+  3. All 280 qualifying forward gtdb_r232 hits reappear with the same accession, ANI within 0.5 points and MAG AF within 2. There are 0 misses.
+  4. All four `kbasemag.Salterns` archives give hits.
+* **Bare FASTA rule** (amendment 2, item 2): 65 of the 104 bare FASTA objects gave rows. Their lengths were counted from the kept copies on poplar (`bare_bp.tsv`). 44 are over 15 Mbp (16 to 767 Mbp), so they are metagenome assemblies and are excluded (`refs_excluded.tsv`). No abstained MAG had a qualifying hit to one, so this changes no class.
+* **Provenance** of the 587 genomes with a qualifying hit: 426 self-derived, 157 independent, 4 unknown (counted as independent: 2 MGnify genomes the API does not serve, and 2 GROW MAGs).
+  * The KBDL wetland MAG sets give their source run in the member name (e.g. `bin.002.fasta__SRR14626311`), which is catalogue metadata under rule (c).
+  * Three of those runs are ours: SRR14626311 (R1_C_D1), SRR14626312 (R2_A_D2) and SRR14626313 (R1_C_H2O). This makes 18 wetland genomes self-derived; 22 are from other runs.
+
+| reading | MAGs | A | B | B-self | C |
+|---|---|---|---|---|---|
+| Amendment 2 (self-derived set aside) | all 491 | 0 | 152 | 260 | **79** |
+| | KEEP 347 | 0 | 111 | 200 | **36** |
+| | HQ 179 | 0 | 64 | 111 | **4** |
+| as declared (every hit counts) | all 491 | 0 | 412 | (in B) | 79 |
+| | KEEP 347 | 0 | 311 | (in B) | 36 |
+| | HQ 179 | 0 | 175 | (in B) | 4 |
+
+* **What moved from the second pass:** 24 MAGs went from C to B-self, 5 from C to B, and 9 from B-self to B. None moved toward C, as expected.
+* **No abstained MAG reaches a BV-BRC genome** (A = 0). No MAG has a qualifying hit to any BV-BRC genome id, even among the 292,310 BV-BRC genomes searched.
+* **Best independent hit (B):** species tier 87, genus 63, family 2. By source: full search 55, novel_reps 49, GTDB r232 48.
+* **Class C**, 79 MAGs: 36 pass the QC gate, 4 are high quality, median size 2.4 Mbp.
+  * 10 have no row at all.
+  * 69 have a hit at ≥ 83% ANI that covers under 15% of the MAG (median 1.0% of the MAG, 90th percentile 7.3%).
+  * The 4 HQ: R2A_A_H2O maxbin2.Bin.038, R2A_C_D2 concoct.bin.040_sub, R2A_C_D2 metabat2.bin.052_sub, SF2_B_D2 concoct.bin.056.
+* **Neighbouring ponds** (indep_check.py, rerun): 21 of the 157 independent genomes are from other South San Francisco Bay salt ponds. 36 of the 152 B MAGs (17 HQ) have only such independent hits, and 26 more have some. The declared rule counts them as independent.
+* **Not yet the final count.** These are iteration-0 bins. The final count searches each final abstained bin (`collect --stage final`, once every `<S>.combined_031` lane is DONE) against `out/keep` plus the two representative databases.
+* Copies: `iter0/classes.full_2026-12-07.tsv` and `iter0/summary.full_2026-12-07.json`.

@@ -157,3 +157,17 @@ def test_screen_bare_fasta_and_exclusion(tmp_path, monkeypatch):
     r = N.screen_bare_fasta(str(full), str(out))
     assert r == dict(bare_fasta_with_rows=2, excluded=1, max_bp=20_000_000)
     assert N.excluded_refs(str(out)) == frozenset({"Gao1_contigs.fna.gz/Gao1_contigs"})
+
+
+def test_gtdbtk_taxonomy_is_keyed_by_genome_id_of_a_member_run(tmp_path):
+    # no GTDB-Tk run of the members -> no taxonomy (never a name join to another binning run)
+    assert N._gtdbtk_taxonomy(str(tmp_path)) == {}
+    d = tmp_path / N.GTDBTK_SUBDIR
+    d.mkdir()
+    (d / "gtdbtk.bac120.summary.tsv").write_text("user_genome\tclassification\n"
+                                                 "nmag_0123456789abcdef\td__Bacteria;p__X\n")
+    (d / "gtdbtk.ar53.summary.tsv").write_text("user_genome\tclassification\n"
+                                               "nmag_fedcba9876543210\td__Archaea;p__Y\n")
+    tax = N._gtdbtk_taxonomy(str(tmp_path))
+    assert tax == {"nmag_0123456789abcdef": "d__Bacteria;p__X", "nmag_fedcba9876543210": "d__Archaea;p__Y"}
+    assert N.genome_id("0123456789abcdef" + "0" * 48) in tax

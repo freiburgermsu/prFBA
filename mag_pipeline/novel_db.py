@@ -45,8 +45,11 @@ CH_ANI, CH_AF = 80.0, 50.0                         # clearinghouse.py's contig r
 TIERS = (("species", 95.0), ("genus", 85.0), ("family", 83.0))
 TOPK = 100
 PRODIGAL = os.environ.get("MAGP_PRODIGAL", os.path.join(C.ROLLOUT_LOCAL, "envs", "checkm2", "bin", "prodigal"))
-GTDBTK = [os.path.join(C.DOCS, "salterns", "reassembly_2026", "gtdbtk", f"gtdbtk.{d}.summary.tsv")
-          for d in ("bac120", "ar53")]
+#: GTDB-Tk summaries of the database members themselves (user_genome = genome_id), run on
+#: db/fna/*.fna. Never the reassembly_2026 summaries: that is a different binning run, and the same
+#: bin name is a different bin there (R2A_B_D1 maxbin2.Bin.022: 3.83 vs 3.49 Mbp; the genome its
+#: GTDB-Tk row names is hit by our maxbin2.Bin.027 instead; checked 2026-12-07).
+GTDBTK_SUBDIR = "gtdbtk"
 NUMERIC_GID = re.compile(r"^\d+\.\d+$")
 SOURCE = "MAG self-annotation (RAST service)"
 
@@ -654,16 +657,14 @@ def _gff_genes(gff):
     return genes
 
 
-def _gtdbtk_taxonomy():
+def _gtdbtk_taxonomy(out=OUT):
+    """genome_id -> GTDB-Tk classification, from a GTDB-Tk run on the members' own FASTAs
+    (<out>/gtdbtk/gtdbtk.{bac120,ar53}.summary.tsv); empty when that run has not been made."""
     tax = {}
-    for p in GTDBTK:
-        if not os.path.exists(p):
-            continue
-        for r in C.read_tsv(p):
-            g = r["user_genome"]
-            if ".fasta__" in g:
-                b, s = g.split(".fasta__", 1)
-                tax[C.mag_id(s, b)] = r["classification"]
+    for d in ("bac120", "ar53"):
+        p = _p(out, GTDBTK_SUBDIR, f"gtdbtk.{d}.summary.tsv")
+        if os.path.exists(p):
+            tax.update({r["user_genome"]: r["classification"] for r in C.read_tsv(p)})
     return tax
 
 
@@ -740,7 +741,7 @@ def build(stage, out=OUT, threads=8, include_b_self=False):
     keep = ("C", "B-self") if include_b_self else ("C",)
     rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] in keep]
     rast = read_rast_cache(_p(out, "rast_functions.tsv"))
-    tax = _gtdbtk_taxonomy()
+    tax = _gtdbtk_taxonomy(out)
     by_sha = {}
     for r in rows:
         by_sha.setdefault(r["sha256"], r)
@@ -749,8 +750,8 @@ def build(stage, out=OUT, threads=8, include_b_self=False):
         gid = genome_id(sha)
         gp = _p(out, "db", "genomes", f"{gid}.json")
         fna = _p(out, "db", "fna", f"{gid}.fna")
-        g, info = build_genome(r, out, rast, tax.get(r["mag"], ""))
-        if info["n_features"] and not os.path.exists(gp):
+        g, info = build_genome(r, out, rast, tax.get(gid, ""))
+        if info["n_features"]:                  # rewritten each build: taxonomy may arrive later
             C.write_json(gp, g, indent=None)
         if not os.path.exists(fna):
             os.makedirs(os.path.dirname(fna), exist_ok=True)
@@ -758,7 +759,7 @@ def build(stage, out=OUT, threads=8, include_b_self=False):
         members.append(dict(info, sha256=sha, mag=r["mag"], sample=r["sample"], keep=r["keep"], hq=r["hq"],
                             checkm2_completeness=r["checkm2_completeness"],
                             checkm2_contamination=r["checkm2_contamination"], bp=r["bp"],
-                            gtdbtk_r232=tax.get(r["mag"], ""), genome_path=gp, fna=fna))
+                            gtdbtk_r232=tax.get(gid, ""), genome_path=gp, fna=fna))
     of = _species_clusters(members, out, threads) if len(members) > 1 else {m["genome_id"]: m["genome_id"] for m in members}
     for m in members:
         m["species_cluster"] = of[m["genome_id"]]

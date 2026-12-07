@@ -1044,3 +1044,13 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   pairs, gate applied, DB key) -> audit_reads.tsv. RESULT.md section 3 corrected (R2A_A_D1 is not the largest R2 sample:
   R2_B_D2 41.2 M pairs; "all 39 on GPU" pending the audit). Salterns session (salterns-1b) told the 39 are a CPU/GPU
   mix until both batches finish. Check-ins booked: 5:30 PM CST 12-07 (poplar batch), 8:20 AM CST 12-08 (FM batch + audit).
+- 4:45-5:00 PM CST 12-07: Andrew: KEEP the poplar clearinghouse scratch (/scratch1/afreiburger/clearinghouse_full_2026-12-06;
+  he may reference future samples against it, depending on how this method performs vs the alternative) and KEEP the FM
+  leftovers while space allows (/ 389 GB free, /mnt/hot 2.0 TB, /mnt/warm 676 GB); he will clean up later. He asked what
+  the novel DB is and what it needs: preview in analysis/novel_mags/RESULT.md (C 79 -> 73 species clusters; C + B-self
+  339 -> 214). Found and fixed a build hazard: taxonomy was joined by bin name to salterns/reassembly_2026/gtdbtk, a
+  different binning run (same names, different bins); build now reads only runs/novel_mag_db/gtdbtk/ (a GTDB-Tk run on
+  the members, keyed by genome_id) and rewrites genome JSONs each build. The 79 stands (the three GTDB-Tk species
+  genomes are hit by differently named bins of ours). Still waiting on Andrew: membership (C vs C + B-self) and a slot
+  for GTDB-Tk on the members (last run peaked ~131 GB in pplacer; FM after the lanes). Lanes: 24 DONE, 2 running
+  (R2A_C_D1, R2A_C_D2), 13 queued at 4:48 PM CST (~1.4-2 h each on 2 lanes -> ~6-7 AM CST 12-08).

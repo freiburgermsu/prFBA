@@ -113,3 +113,28 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
 * **Neighbouring ponds** (indep_check.py, rerun): 21 of the 157 independent genomes are from other South San Francisco Bay salt ponds. 36 of the 152 B MAGs (17 HQ) have only such independent hits, and 26 more have some. The declared rule counts them as independent.
 * **Not yet the final count.** These are iteration-0 bins. The final count searches each final abstained bin (`collect --stage final`, once every `<S>.combined_031` lane is DONE) against `out/keep` plus the two representative databases.
 * Copies: `iter0/classes.full_2026-12-07.tsv` and `iter0/summary.full_2026-12-07.json`.
+
+## The self-annotated database: preview at iteration 0 (2026-12-07, 4:55 PM CST; nothing built)
+
+`build` has not run: membership waits on Andrew (C only, or C + B-self). These numbers come from the iteration-0 classes and a scratch skani triangle. They preview the database; they are not its record.
+
+| | C only | C + B-self |
+|---|---|---|
+| Genomes (MAGs) | 79, from 27 samples | 339, from 38 samples |
+| Pass the QC gate (keep) / HQ | 36 / 4 | 236 / 115 |
+| CheckM2 completeness, median | 65.4% | 84.0% (B-self alone 90.0%) |
+| Size, median / total | 2.40 Mbp / 189 Mbp | 2.86 Mbp (B-self) / 910 Mbp |
+| Genes (Prodigal), total | 222,936 | 956,768 |
+| Genes with a named RAST function, median per MAG | 40% (7–70%) | 42% (B-self, 13–72%) |
+| Species clusters (ANI ≥ 95, AF ≥ 50 both ways) | 73 | 214 |
+| Clusters with a keep / HQ member | 35 / 4 | 141 / 53 |
+| Clusters seen in ≥ 2 samples | 5 | 52 |
+
+* **No C MAG clusters with a B-self MAG:** 214 = 73 + 141.
+* **Already done:** Prodigal and RAST for all 339 (916,596 distinct proteins, 12-06 1:01 PM CST). Build itself is minutes: genome JSONs, a skani sketch database, species clusters, a manifest.
+* **Not covered by either reading:** the 152 class-B MAGs. They have an independent clearinghouse reference, but none with a BV-BRC PATRIC genome (class A is 0), so step 1 builds nothing for them, and they are not self-annotated under this request.
+* **Taxonomy hazard, fixed in code before any build:**
+  * `build` used to take GTDB-Tk names from `salterns/reassembly_2026/gtdbtk` by bin name. That is a different binning run of the same samples, and the same name is a different bin.
+  * Example: R2A_B_D1 maxbin2.Bin.022 is 3.83 Mbp / 1,701 contigs there, and 3.49 Mbp / 2,028 contigs here. Its GTDB-Tk genome, GCA_035312365.1 at 99.81%, is hit by our maxbin2.Bin.027 (99.73% ANI, AF 79.6) and not by our Bin.022.
+  * The same holds for the other two class-C names that had species-level taxonomy (our R2A_B_D2 concoct.bin.054 and R2_C_H2O concoct.bin.041 carry those hits). So the 79 stands.
+  * `build` now reads taxonomy only from a GTDB-Tk run on the members' own FASTAs (`runs/novel_mag_db/gtdbtk/`, keyed by genome_id). Until that run exists, genomes carry no taxonomy and domain "Unknown".

@@ -993,3 +993,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   under rollout_poplar/reads/ (run.json reads1/2 point there; _stamp_fast keys path+mtime). Step 8 for these 18:
   pass --reads1/--reads2 from READS_ON_FM explicitly (cluster.py CLI has the overrides; pipeline.stage_argv does
   not pass them yet). The poplar sparse-FASTQ route for step 8 is no longer needed.
+- 10:26 PM CST: full search: non-ATB all done 7:32 PM CST; ATB at 7,525 archives/h (748k genomes, 3.37 TB unpacked
+  per h); 49,879/59,123 archives, 4.91 M genomes, 0 failed, 359,369 hit rows, 58,148 kept genomes at 10:16 PM CST.
+  ETA ~11:30 PM CST tonight (well before Monday's PSU window). out/hits 312 MB; out/keep = 5,099 archive dirs
+  (du timed out). /scratch1 90% (7.3 TB free); /mnt/hot 2.0 TB free. Next (11:45 PM CST check): confirm finish,
+  copy out/{hits,done,failed,events.log} + keep to FM (runs/novel_mag_db/clearinghouse_full/out), ingest-full,
+  provenance, classify --db gtdb_r232 --db novel_reps --db clearinghouse_all, acceptance checks (RULE.md A2 item 4).

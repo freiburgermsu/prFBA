@@ -73,3 +73,9 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
   * A cost fit over the 8,193 archives done since the 1:20 PM restart: 6.8 s per archive + 19.8 s per unpacked GB + 0.06 s per genome, per worker.
   * Non-ATB rest (22,661 archives): about 4.4 h, so about 8:40 PM.
   * ATB (28,051 archives, 162 GB packed, no archive done yet): about 11 h if it unpacks to 13 TB (2.8 M genomes, which matches the 5.7 M total), 14 h at 18 TB. That is about 7:30 to 10:30 AM Monday 2026-12-07. The first ATB hour will show the real rate.
+* **Progress at 10:16 PM:** 49,879 of 59,123 archives and 4,911,623 genomes done, 0 failed; 359,369 hit rows; 58,148 hit genomes kept.
+  * The non-ATB archives all finished at 7:32 PM, earlier than the 8:40 PM estimate.
+  * ATB in the last hour: 7,525 archives, 747,883 genomes and 3.37 TB unpacked (7.6 worker-seconds per archive). That is about 2.6 times faster per archive than the cost fit predicted.
+  * ATB so far: 18,809 archives, 1.87 M genomes, 9.1 TB unpacked.
+  * Remaining: 9,244 ATB archives (18.1 GB packed, about 0.9 M genomes), about 1.2 h at this rate. **The search should finish around 11:30 PM on 2026-12-06**, well before Monday's FM power-supply window, so the copy back has the poplar ControlMaster.
+  * Total at the end: about 5.8 M genomes.

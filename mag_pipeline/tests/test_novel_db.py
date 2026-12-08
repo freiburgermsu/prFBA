@@ -171,3 +171,21 @@ def test_gtdbtk_taxonomy_is_keyed_by_genome_id_of_a_member_run(tmp_path):
     tax = N._gtdbtk_taxonomy(str(tmp_path))
     assert tax == {"nmag_0123456789abcdef": "d__Bacteria;p__X", "nmag_fedcba9876543210": "d__Archaea;p__Y"}
     assert N.genome_id("0123456789abcdef" + "0" * 48) in tax
+
+
+def test_keep_rows_ids_match_ingest_full(tmp_path):
+    raw = tmp_path / "skani.tsv"
+    sha = "a" * 64
+    raw.write_text(
+        "Ref_file\tQuery_file\tANI\tAlign_fraction_ref\tAlign_fraction_query\tRef_name\tQuery_name\n"
+        f"/k/out/keep/oid1/GCA_000000001.1.fna.gz\t/q/{sha}.fa\t97.0\t60.0\t40.0\tr\tq\n"
+        f"/k/out/keep/oid1/GCA_000000001.1.fna.gz\t/q/{sha}.fa\t96.0\t61.0\t41.0\tr\tq\n"
+        f"/k/out/keep/oid2/bin.1.fa.gz\t/q/{sha}.fa\t90.0\t20.0\t16.0\tr\tq\n")
+    by = N.keep_rows(str(raw), {"oid1": "gtdb.r232.group_1", "oid2": "kbasemag.Salterns.group_003"})
+    rows = by[sha]
+    assert [r["Ref_file"] for r in rows] == ["GCA_000000001.1", "kbasemag.Salterns.group_003/bin.1"]
+    # same ids as ingest_full gives the full search's Query_file; best ANI kept; MAG = query: no AF swap
+    assert rows[0]["Ref_file"] == N.full_ref_id("gtdb.r232.group_1/GCA_000000001.1.fna")
+    assert rows[0]["ANI"] == "97.0" and rows[0]["Align_fraction_query"] == "40.0"
+    assert rows[1]["source_file"] == "kbasemag.Salterns.group_003/bin.1.fa"
+    assert "clearinghouse_keep" in N.CH_CACHES

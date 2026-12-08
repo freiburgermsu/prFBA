@@ -1,4 +1,4 @@
-# Abstained MAGs against the clearinghouse: results (iteration 0 complete; final bins pending)
+# Abstained MAGs against the clearinghouse: results (final bins: the count of record, 2026-12-08)
 
 The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (12:03 PM) and 2 (12:32 PM). Outputs are in `runs/novel_mag_db/`. Times are CST.
 
@@ -138,3 +138,57 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
   * Example: R2A_B_D1 maxbin2.Bin.022 is 3.83 Mbp / 1,701 contigs there, and 3.49 Mbp / 2,028 contigs here. Its GTDB-Tk genome, GCA_035312365.1 at 99.81%, is hit by our maxbin2.Bin.027 (99.73% ANI, AF 79.6) and not by our Bin.022.
   * The same holds for the other two class-C names that had species-level taxonomy (our R2A_B_D2 concoct.bin.054 and R2_C_H2O concoct.bin.041 carry those hits). So the 79 stands.
   * `build` now reads taxonomy only from a GTDB-Tk run on the members' own FASTAs (`runs/novel_mag_db/gtdbtk/`, keyed by genome_id). Until that run exists, genomes carry no taxonomy and domain "Unknown".
+
+## The count of record: final bins (2026-12-08, 8:50 AM CST)
+
+All 39 `<S>.combined_031` runs were DONE with their gate applied (lanes ended 7:54 and 8:00 AM CST). The final abstained bins were searched as RULE.md Amendment 2 item 3 declares: against the kept genomes of the full search plus the two representative databases.
+
+* **Queries.** `collect --stage final` gave 485 abstained MAGs of 1,394 final MAGs, from 39 samples.
+  * 83 are byte-identical to iteration-0 abstained bins.
+  * The other 402 are each a strict subset of their own iteration-0 bin: refinement only removed contigs.
+  * So no final bin holds a contig that the full search did not see inside an iteration-0 bin. The residual risk declared in item 3 (contigs gained during refinement) did not occur.
+* **Search.**
+  * `novel-db search` against gtdb_r232 and novel_reps, for the 402 new bins (4 min 54 s).
+  * `novel-db search-keep` for all 485 (6 min 17 s, 474 with hits, 10,232 genome ids), brute force with no top-n cap.
+  * The keep database is a skani sketch of the 60,154 kept genomes (`/mnt/warm/clearinghouse_full_2026-12-06/keep_skani`, 2 min 46 s). Each hit id is `full_ref_id('<archive>/<member>')`, the full search's own ids.
+* **Checks, declared and run before any final class was read** (`final_keep_checks.py` → `runs/novel_mag_db/evidence/final_keep_checks.json`): all pass.
+  * K0: every hit id is in `refs_archive.tsv`; `search-keep` raises otherwise.
+  * K1: all 48 bare-FASTA ids hit have their `refs_excluded.tsv` row.
+  * K2, the control: for the 83 identical bins, all 398 qualifying full-search hits reappear, ANI within 0.5 and the MAG's AF within 2. None missing, none outside tolerance.
+  * K3, the positive control: 195 `kbasemag.Salterns` ids are hit.
+  * A missing cache file makes `classify` raise; it is never read as "no hit".
+* **Provenance.** 585 qualifying-hit genomes, of which 3 were new lookups.
+  * 422 are self-derived, 159 independent, and 4 unknown (counted as independent, as declared).
+  * The 4 unknown: two MGnify genomes (MGYG000506111, MGYG000506140; API lookup failed with HTTPError) and two GROW MAGs with no INSDC record.
+
+| Final bins | A | B | B-self | C | Total |
+|---|---|---|---|---|---|
+| All | 0 | 150 | 258 | **77** | 485 |
+| KEEP | 0 | 117 | 218 | **43** | 378 |
+| HQ | 0 | 64 | 117 | **3** | 184 |
+
+* **Declared reading** (every hit counts): B 408 / C 77. KEEP: B 335 / C 43. HQ: B 181 / C 3.
+* **77 MAGs have no reference anywhere in the 5.8 M-genome clearinghouse**, of 485 abstained and 1,394 final MAGs; 43 pass the QC gate and 3 are HQ.
+* **Class C at iteration 0 → final: 79 → 77.**
+  * SF2_C_H2O maxbin2.Bin.088 is no longer abstained: step 1 found it a reference after refinement.
+  * SF2_B_H2O maxbin2.Bin.009 (104 kbp after refinement, 112.6 kbp before) became B. A SPIRE genome at 83.98% ANI now covers 15.22% of it, just over the 15% floor.
+  * Every other MAG kept its class.
+* **HQ class C:**
+  * R2A_A_H2O maxbin2.Bin.038 (93.6% complete / 4.5% contaminated);
+  * R2A_C_D2 metabat2.bin.052_sub (96.1 / 4.9);
+  * SF2_B_D2 concoct.bin.056 (99.9 / 4.9).
+  * R2A_C_D2 concoct.bin.040_sub is still C but no longer HQ.
+* **Class C detail:** 11 have no skani row at all. For the rest, the best row covers a median 0.9% of the MAG.
+* **Annotation:** all 335 final C and B-self MAGs are annotated. Prodigal was rerun on the changed bins; every protein was already in the RAST cache, so no new proteins were sent.
+
+**The database, final bins (preview; `build` waits on Andrew's membership answer and a GTDB-Tk run on the members):**
+
+| | C only | C + B-self |
+|---|---|---|
+| Genomes | 77 (27 samples) | 335 (37 samples) |
+| KEEP / HQ | 43 / 3 | 261 / 120 |
+| CheckM2 completeness, median | 66.0% | 83.8% |
+| Total size | 184 Mbp | 888 Mbp |
+| Species clusters (ANI ≥ 95, AF ≥ 50 both ways) | 72 | 210 |
+| Clusters with a KEEP / HQ member | 41 / 3 | 155 / 55 |
+| Clusters seen in ≥ 2 samples | 4 | 51 |

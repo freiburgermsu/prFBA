@@ -284,6 +284,77 @@ def ingest_full(full_out, manifest, out=OUT, name="clearinghouse_all"):
     return rec
 
 
+#: caches whose Ref_file is already a full_ref_id (ingest_full; search_keep)
+CH_CACHES = ("clearinghouse_all", "clearinghouse_keep")
+KEEP_CACHE = "clearinghouse_keep"
+KEEP_COLS = ("Ref_file", "Query_file", "ANI", "Align_fraction_ref", "Align_fraction_query", "Ref_name",
+             "Query_name", "source_file")
+
+
+def keep_rows(raw_tsv, archive_names):
+    """skani search rows (Ref_file = <keep>/<object id>/<member>[.gz], Query_file = <sha>.fa) -> {sha: [row]}
+    with Ref_file = full_ref_id('<archive name>/<member>') (ingest_full's ids) and one row per (sha, id),
+    the highest ANI. The MAG is the query here, so Align_fraction_query is already the MAG's."""
+    best = {}
+    for r in C.read_tsv(raw_tsv):
+        oid = os.path.basename(os.path.dirname(r["Ref_file"]))
+        member = os.path.basename(r["Ref_file"])
+        member = member[:-3] if member.endswith(".gz") else member
+        src = f"{archive_names[oid]}/{member}"
+        gid, sha = full_ref_id(src), os.path.basename(r["Query_file"])[:-3]
+        row = {"Ref_file": gid, "Query_file": sha, "ANI": r["ANI"], "Align_fraction_ref": r["Align_fraction_ref"],
+               "Align_fraction_query": r["Align_fraction_query"], "Ref_name": r["Ref_name"],
+               "Query_name": r["Query_name"], "source_file": src}
+        k = (sha, gid)
+        if k not in best or float(row["ANI"]) > float(best[k]["ANI"]):
+            best[k] = row
+    by = collections.defaultdict(list)
+    for (sha, _), row in best.items():
+        by[sha].append(row)
+    return {k: sorted(v, key=lambda r: -float(r["ANI"])) for k, v in by.items()}
+
+
+def search_keep(stage, keep_db, archives, out=OUT, threads=8):
+    """RULE.md amendment 2, item 3: every query of the stage (an identical iteration-0 bin is the control)
+    against a skani database of the full search's kept genomes (out/keep/<object id>/<member>.gz: each
+    clearinghouse genome that gave any row against the 1,394 iteration-0 MAGs). No top-n cap (-n above the
+    database size), so an independent hit cannot fall behind self-derived ones; brute force
+    (--no-marker-index). Writes search_cache/clearinghouse_keep/<sha>.tsv for every query (empty = no hit)
+    and checks that every hit id is in refs_archive.tsv (ingest_full's ids)."""
+    if not os.path.exists(os.path.join(keep_db, "sketches.db")):
+        raise RuntimeError(f"no skani database at {keep_db}")
+    names = {r["object_id"]: r["name"] for r in C.read_tsv(archives)}
+    shas = sorted({r["sha256"] for r in C.read_tsv(_p(out, stage, "queries.tsv"))})
+    qdir = _p(out, "query_fasta")
+    miss = [s for s in shas if not os.path.exists(os.path.join(qdir, f"{s}.fa"))]
+    if miss:
+        raise RuntimeError(f"{len(miss)} queries have no query_fasta copy: run `novel-db search` for the stage first")
+    work = _p(out, "work", f"{stage}.{KEEP_CACHE}")
+    os.makedirs(work, exist_ok=True)
+    lst = os.path.join(work, "queries.txt")
+    with C.atomic_open(lst) as fh:
+        fh.write("".join(os.path.join(qdir, f"{s}.fa") + "\n" for s in shas))
+    raw = os.path.join(work, "skani.tsv")
+    cmd = [C.SKANI, "search", "-d", keep_db, "--ql", lst, "-o", raw, "-t", str(threads), "-n", "10000000",
+           "--min-af", "0", "--no-marker-index"]
+    C.run(cmd, log_path=os.path.join(work, "skani.log"), stage=STAGE)
+    by = keep_rows(raw, names)
+    known = {r["ref"] for r in C.read_tsv(_p(out, "refs_archive.tsv"))}
+    unknown = sorted({r["Ref_file"] for v in by.values() for r in v} - known)
+    if unknown:
+        raise RuntimeError(f"{len(unknown)} kept-genome ids are not in refs_archive.tsv (e.g. {unknown[:3]})")
+    cache = _p(out, "search_cache", KEEP_CACHE)
+    os.makedirs(cache, exist_ok=True)
+    for s in shas:
+        C.write_tsv(os.path.join(cache, f"{s}.tsv"), by.get(s, []), KEEP_COLS)
+    rec = dict(stage=stage, db=keep_db, archives=archives, n_queries=len(shas), n_with_hits=len(by),
+               ids=len({r["Ref_file"] for v in by.values() for r in v}), created=C.now_ct(),
+               command=" ".join(cmd[1:]).replace(lst, "<list>").replace(raw, "<tsv>"),
+               skani=C.tool_version(C.SKANI, "--version"))
+    C.write_json(os.path.join(cache, f"{stage}.search.json"), rec)
+    return rec
+
+
 BARE_MAX_BP = 15_000_000   # RULE.md amendment 2, item 2: a bare FASTA above this is a metagenome assembly
 
 
@@ -340,7 +411,7 @@ def _hits(out, sha, dbs):
         if not os.path.exists(p):
             raise RuntimeError(f"{sha}: not searched against {name}")
         for r in C.read_tsv(p):
-            rid = r["Ref_file"] if name == "clearinghouse_all" else _ref_id(r["Ref_file"])   # ingest_full's ids
+            rid = r["Ref_file"] if name in CH_CACHES else _ref_id(r["Ref_file"])   # full_ref_id ids already
             hits.append((name, rid, float(r["ANI"]), float(r["Align_fraction_query"]),
                          float(r["Align_fraction_ref"])))
     return hits
@@ -820,6 +891,12 @@ def add_cli(sub):
     g.add_argument("--manifest", required=True, help="magdb manifest (ref_file, sha256)")
     g.add_argument("--out", default=OUT)
     g.set_defaults(fn=lambda a: print(json.dumps(ingest_full(a.full_out, a.manifest, a.out), indent=1)))
+    w = common(sp.add_parser("search-keep", help="amendment 2 item 3: the stage's queries vs the kept genomes"))
+    w.add_argument("--keep-db", required=True, help="skani database of out/keep (skani sketch)")
+    w.add_argument("--archives", required=True, help="the full search's archives.tsv (object_id, name)")
+    w.add_argument("--threads", type=int, default=8)
+    w.set_defaults(fn=lambda a: print(json.dumps(search_keep(a.stage, a.keep_db, a.archives, a.out, a.threads),
+                                                 indent=1)))
     v = common(sp.add_parser("provenance"))
     v.add_argument("--db", action="append")
     v.add_argument("--redo-unknown", action="store_true")

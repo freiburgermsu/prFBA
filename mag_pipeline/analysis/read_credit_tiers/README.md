@@ -325,3 +325,58 @@ held, and the tiers are not implemented, until he picks.
 **Run**
 * Two CPU prep lanes (labels, extract, three builds) and one GPU lane (classify, per-MAG counts, support).
 * Driver run_ext.sh; work /mnt/hot/read_credit_tiers; results under results/ext/.
+
+## 10. Extension results (option C, DONE 3:02 PM CST 2026-12-08)
+
+**Coverage.** All 31 runs with test MAGs completed; no prep, plan-check or GPU failure; none left out. Pooled with §7:
+37 runs, 405 test MAGs, 5,496,637 held-out own pairs and 32,464,710 leave-out pairs (results/ext/ext_result.json;
+by_mag/, support/).
+
+**Frozen §9 rule (worst case over strata, cut 85): t_P = 0.98, t_L = 0.96.**
+* Congener stratum: 17 MAGs, 1.59 M pairs. Distant stratum: 388 MAGs, 30.9 M pairs.
+* Bootstrap of t_P: 0.98 in 995 of 1,000 (0.97 in 5). Bootstrap of t_L: 0.96 in 951 of 1,000.
+* Replication on the 31 new runs alone (8 congener MAGs): 0.98 / 0.96.
+* Leaving out each congener MAG in turn: 0.98 all 17 times.
+* Cut 80 (28 congener MAGs): 0.98 / 0.96.
+* The frozen pooled rule of §7 on the same data gives 0.95 / 0.94; the distant stratum dominates its pairs.
+* At 0.98 the congener false pairs are spread over all 17 MAGs: the top one holds 17.8% and the top five 57.2%.
+* **Guard fired:** only 17 congener MAGs, below the frozen minimum of 20, so the stratum counts as unsupported under
+  §9. It is reported, not overridden. Every check above points the same way.
+
+| t | c | f congener | f distant | Q congener | Q distant | min Q | held-out wrong-MAG |
+|---|---|---|---|---|---|---|---|
+| 0.94 | 0.8084 | 0.0733 | 0.0058 | 0.442 | 0.780 | 0.442 | 36,638 |
+| 0.95 | 0.8041 | 0.0511 | 0.0049 | 0.549 | 0.780 | 0.549 | 31,548 |
+| 0.96 | 0.7962 | 0.0336 | 0.0041 | 0.628 | 0.775 | 0.628 | 27,060 |
+| 0.97 | 0.7769 | 0.0188 | 0.0034 | 0.683 | 0.760 | 0.683 | 22,248 |
+| 0.98 | 0.7463 | 0.0102 | 0.0029 | 0.695 | 0.732 | **0.695** | 18,338 |
+| 0.985 | 0.7174 | 0.0074 | 0.0026 | 0.681 | 0.704 | 0.681 | 16,559 |
+| 0.99 | 0.6507 | 0.0044 | 0.0022 | 0.629 | 0.640 | 0.629 | 13,944 |
+| 0.995 (today, exact match) | 0.5081 | 0.0026 | 0.0016 | 0.495 | 0.500 | 0.495 | 10,577 |
+
+**Against today's exact-match rule**, 0.98 credits:
+* 47% more own pairs (c 0.746 vs 0.508);
+* 1.8 times the false credit per foreign pair in the distant stratum (f 0.0029 vs 0.0016), and 3.9 times in
+  the congener stratum (0.0102 vs 0.0026).
+
+Held-out wrong-MAG credit at 0.98 is 18,338 of 4,102,336 credited own pairs (0.45%).
+
+**Where the false credit goes** (results/ext/posthoc_trace.tsv; the 31 new runs; 110,198 false pairs at ≥ 0.96):
+* 64.9% goes through a grouped reference. In the first six runs it was 45.9%.
+* 17.9% sits mostly on one contig of the left-out MAG.
+* The largest cases are reference-mediated and largely exact. One example: SF2_A_D2 concoct.bin.000 → maxbin2.Bin.053_sub
+  has 5,810 pairs, 3,817 of them exact. Another: R2_restored_C_black metabat2.bin.063_sub and maxbin2.Bin.042 credit
+  each other.
+* About 55% of the distant stratum's false credit at 0.98 remains at exact match (f 0.0016 of 0.0029), so no
+  threshold removes it.
+* Candidate fixes: an exclusion of grouped references that also match another MAG of the run, or a decoy check on
+  shared contigs.
+
+**Production** (results/ext/production_tiers.tsv; 39 runs; 726.3 M unbinned pairs):
+* P (≥ 0.98): 9,127,691 pairs.
+* L (0.96 to < 0.98): 2,180,724 pairs.
+* RECRUITED today: 3,988,896.
+* Purity is unmeasured (§8: the arm rates do not transfer to production).
+
+**Not done until Andrew says so:** implementing the tiers (recruit/read_credit_tiers.parquet; P and L pairs leave
+step 8's pool), telling the taxfold session to fold only pairs in neither tier, and releasing step 8.

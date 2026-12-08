@@ -1,0 +1,15 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+SF2_B_H2O	leaveA	SF2_B_H2O__maxbin2.Bin.073_sub	0.0		0.0					none	none
+SF2_B_H2O	leaveA	SF2_B_H2O__maxbin2.Bin.090_sub	95.25	1898111.168	0.0					none	>=95
+SF2_B_H2O	leaveA	SF2_B_H2O__maxbin2.Bin.095	0.0		0.0					none	none
+SF2_B_H2O	leaveA	SF2_B_H2O__maxbin2.Bin.096_sub	92.77	1913989.1478	0.0					none	90-95
+SF2_B_H2O	leaveA	SF2_B_H2O__metabat2.bin.009	85.37	2030880.40	84.76	SF2_B_H2O__maxbin2.Bin.098	SF2_B_H2O__maxbin2.Bin.098	24.12	38.38	80-85	85-90
+SF2_B_H2O	leaveA	SF2_B_H2O__metabat2.bin.032	91.81	1898104.4190	0.0					none	90-95
+SF2_B_H2O	leaveA	SF2_B_H2O__metabat2.bin.045	95.8	670884.5	0.0					none	>=95
+SF2_B_H2O	leaveB	SF2_B_H2O__maxbin2.Bin.053	89.17	1388755.3	0.0					none	85-90
+SF2_B_H2O	leaveB	SF2_B_H2O__maxbin2.Bin.065	93.18	1913989.5051	0.0					none	90-95
+SF2_B_H2O	leaveB	SF2_B_H2O__maxbin2.Bin.076	94.97	1587531.3	0.0					none	90-95
+SF2_B_H2O	leaveB	SF2_B_H2O__maxbin2.Bin.105	93.51	2026719.6	0.0					none	90-95
+SF2_B_H2O	leaveB	SF2_B_H2O__maxbin2.Bin.109	0.0		0.0					none	none
+SF2_B_H2O	leaveB	SF2_B_H2O__metabat2.bin.010	85.59	2024888.9	0.0					none	85-90
+SF2_B_H2O	leaveB	SF2_B_H2O__metabat2.bin.019	95.47	1913989.2751	0.0					none	>=95

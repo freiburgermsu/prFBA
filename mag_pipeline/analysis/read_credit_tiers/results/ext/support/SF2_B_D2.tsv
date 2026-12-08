@@ -1,0 +1,8 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+SF2_B_D2	leaveA	SF2_B_D2__maxbin2.Bin.003_sub	0.0		0.0					none	none
+SF2_B_D2	leaveA	SF2_B_D2__maxbin2.Bin.005	0.0		0.0					none	none
+SF2_B_D2	leaveA	SF2_B_D2__maxbin2.Bin.007	91.48	407034.30	0.0					none	90-95
+SF2_B_D2	leaveA	SF2_B_D2__maxbin2.Bin.027	90.4	2044940.363	0.0					none	90-95
+SF2_B_D2	leaveB	SF2_B_D2__maxbin2.Bin.001_sub	94.98	3039107.3	0.0					none	90-95
+SF2_B_D2	leaveB	SF2_B_D2__maxbin2.Bin.004_sub	95.18	2927997.17	0.0					none	>=95
+SF2_B_D2	leaveB	SF2_B_D2__metabat2.bin.010_sub	0.0		0.0					none	none

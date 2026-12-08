@@ -1,0 +1,3 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R1_A_H2O	leaveA	R1_A_H2O__metabat2.bin.001	0.0		0.0					none	none
+R1_A_H2O	leaveB	R1_A_H2O__maxbin2.Bin.028	0.0		0.0					none	none

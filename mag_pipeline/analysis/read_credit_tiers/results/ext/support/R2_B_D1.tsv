@@ -1,0 +1,15 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R2_B_D1	leaveA	R2_B_D1__concoct.bin.023_sub	0.0		0.0					none	none
+R2_B_D1	leaveA	R2_B_D1__concoct.bin.089	0.0		0.0					none	none
+R2_B_D1	leaveA	R2_B_D1__maxbin2.Bin.016_sub	0.0		0.0					none	none
+R2_B_D1	leaveA	R2_B_D1__maxbin2.Bin.031	0.0		0.0					none	none
+R2_B_D1	leaveA	R2_B_D1__metabat2.bin.017	0.0		0.0					none	none
+R2_B_D1	leaveA	R2_B_D1__metabat2.bin.029	92.07	2992241.3	0.0					none	90-95
+R2_B_D1	leaveA	R2_B_D1__metabat2.bin.066	0.0		0.0					none	none
+R2_B_D1	leaveB	R2_B_D1__concoct.bin.042	0.0		0.0					none	none
+R2_B_D1	leaveB	R2_B_D1__concoct.bin.056	0.0		0.0					none	none
+R2_B_D1	leaveB	R2_B_D1__maxbin2.Bin.004_sub	0.0		0.0					none	none
+R2_B_D1	leaveB	R2_B_D1__maxbin2.Bin.082_sub	89.12	1914408.3	0.0					none	85-90
+R2_B_D1	leaveB	R2_B_D1__metabat2.bin.042	92.11	2003365.22	0.0					none	90-95
+R2_B_D1	leaveB	R2_B_D1__metabat2.bin.052	0.0		0.0					none	none
+R2_B_D1	leaveB	R2_B_D1__metabat2.bin.055	84.2	2094029.29	0.0					none	80-85

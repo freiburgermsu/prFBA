@@ -1,0 +1,18 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R2_restored_C_black	leaveA	R2_restored_C_black__concoct.bin.017	91.38	2294.23	0.0					none	90-95
+R2_restored_C_black	leaveA	R2_restored_C_black__concoct.bin.028	0.0		0.0					none	none
+R2_restored_C_black	leaveA	R2_restored_C_black__concoct.bin.031_sub	0.0		0.0					none	none
+R2_restored_C_black	leaveA	R2_restored_C_black__concoct.bin.056	0.0		0.0					none	none
+R2_restored_C_black	leaveA	R2_restored_C_black__concoct.bin.058_sub	89.8	293344.12	0.0					none	85-90
+R2_restored_C_black	leaveA	R2_restored_C_black__concoct.bin.063	91.83	1904441.1390	0.0					none	90-95
+R2_restored_C_black	leaveA	R2_restored_C_black__maxbin2.Bin.035	0.0		0.0					none	none
+R2_restored_C_black	leaveA	R2_restored_C_black__maxbin2.Bin.041	0.0		0.0					none	none
+R2_restored_C_black	leaveA	R2_restored_C_black__maxbin2.Bin.042	90.82	2049434.4	86.94	2049434.21	R2_restored_C_black__metabat2.bin.063_sub	28.84	32.81	85-90	90-95
+R2_restored_C_black	leaveB	R2_restored_C_black__concoct.bin.095	0.0		0.0					none	none
+R2_restored_C_black	leaveB	R2_restored_C_black__maxbin2.Bin.017	0.0		0.0					none	none
+R2_restored_C_black	leaveB	R2_restored_C_black__maxbin2.Bin.023_sub	89.47	2716691.3	0.0					none	85-90
+R2_restored_C_black	leaveB	R2_restored_C_black__maxbin2.Bin.039	0.0		0.0					none	none
+R2_restored_C_black	leaveB	R2_restored_C_black__maxbin2.Bin.045	0.0		0.0					none	none
+R2_restored_C_black	leaveB	R2_restored_C_black__maxbin2.Bin.097	0.0		0.0					none	none
+R2_restored_C_black	leaveB	R2_restored_C_black__metabat2.bin.006	92.04	2992241.3	0.0					none	90-95
+R2_restored_C_black	leaveB	R2_restored_C_black__metabat2.bin.063_sub	88.71	2049434.24	86.38	2049434.22	R2_restored_C_black__maxbin2.Bin.042	23.37	26.68	85-90	85-90

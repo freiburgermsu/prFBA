@@ -1,0 +1,12 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R2A_A_H2O	leaveA	R2A_A_H2O__maxbin2.Bin.037	96.48	2780116.95	0.0					none	>=95
+R2A_A_H2O	leaveA	R2A_A_H2O__maxbin2.Bin.044_sub	94.18	2792625.3	0.0					none	90-95
+R2A_A_H2O	leaveA	R2A_A_H2O__maxbin2.Bin.082_sub	91.97	165436.435	0.0					none	90-95
+R2A_A_H2O	leaveA	R2A_A_H2O__metabat2.bin.005	88.17	2304492.11	0.0					none	85-90
+R2A_A_H2O	leaveA	R2A_A_H2O__metabat2.bin.009_sub	81.32	R2A_A_H2O__metabat2.bin.022_sub	81.32	R2A_A_H2O__metabat2.bin.022_sub	R2A_A_H2O__metabat2.bin.022_sub	7.18	16.81	80-85	80-85
+R2A_A_H2O	leaveA	R2A_A_H2O__metabat2.bin.030	91.37	2780116.86	80.48	R2A_A_H2O__maxbin2.Bin.076	R2A_A_H2O__maxbin2.Bin.076	1.80	15.01	80-85	90-95
+R2A_A_H2O	leaveB	R2A_A_H2O__concoct.bin.030	94.98	1587531.3	0.0					none	90-95
+R2A_A_H2O	leaveB	R2A_A_H2O__maxbin2.Bin.033	93.82	2026719.23	0.0					none	90-95
+R2A_A_H2O	leaveB	R2A_A_H2O__metabat2.bin.014	85.13	2030880.42	0.0					none	85-90
+R2A_A_H2O	leaveB	R2A_A_H2O__metabat2.bin.022_sub	82.2	1883427.1417	82.2	1883427.1417	R2A_A_H2O__metabat2.bin.009_sub	16.26	9.31	80-85	80-85
+R2A_A_H2O	leaveB	R2A_A_H2O__metabat2.bin.028	86.59	2321116.17	0.0					none	85-90

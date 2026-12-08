@@ -1,0 +1,4 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R2_A_H2O	leaveA	R2_A_H2O__concoct.bin.062	93.47	1227466.3	83.88	R2_A_H2O__concoct.bin.044	R2_A_H2O__concoct.bin.044	13.75	15.07	80-85	90-95
+R2_A_H2O	leaveA	R2_A_H2O__concoct.bin.072	91.6	2216012.3	0.0					none	90-95
+R2_A_H2O	leaveB	R2_A_H2O__concoct.bin.085	84.88	1238424.3	0.0					none	80-85

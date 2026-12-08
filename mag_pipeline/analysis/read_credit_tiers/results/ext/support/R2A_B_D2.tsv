@@ -1,0 +1,5 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R2A_B_D2	leaveA	R2A_B_D2__concoct.bin.035	0.0		0.0					none	none
+R2A_B_D2	leaveA	R2A_B_D2__maxbin2.Bin.045	0.0		0.0					none	none
+R2A_B_D2	leaveB	R2A_B_D2__concoct.bin.048	0.0		0.0					none	none
+R2A_B_D2	leaveB	R2A_B_D2__metabat2.bin.015	0.0		0.0					none	none

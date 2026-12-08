@@ -1167,3 +1167,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   review_manifest.tsv written. NOTE_TO_CHRIS_DRAFT.md filled; its AF claim was WRONG and is corrected: GTDB-Tk calls
   the same species as KBDL's rule for 127 of 128 (5 of the 6 AF_q < 50 agree; the one disagreement has AF_q 15.7).
   Note ready for Andrew to send; nothing built or registered in KBDL.
+- 3:02 PM CST 12-08: OPTION C DONE (README §10): 31/31 runs, none left out; 37 runs / 405 MAGs pooled. Frozen §9 rule:
+  t_P 0.98, t_L 0.96 (bootstrap 995/1,000 and 951/1,000; replication on the 31 new runs alone 0.98/0.96; leave-one-
+  congener-out 17/17 at 0.98; cut 80 with 28 congeners 0.98/0.96). Guard FIRED: 17 congener MAGs < 20 (reported, not
+  overridden). §7 pooled rule on the same data: 0.95/0.94. 65% of false pairs at >= 0.96 go through grouped references
+  (largely exact; no threshold removes them). Production at 0.98/0.96: P 9.13 M, L 2.18 M (purity unmeasured).
+  Reported to Andrew; implementing the tiers, telling taxfold, and releasing step 8 wait for his go.

@@ -1,0 +1,9 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R2_restored_D_shore	leaveA	R2_restored_D_shore__metabat2.bin.015	0.0		0.0					none	none
+R2_restored_D_shore	leaveA	R2_restored_D_shore__metabat2.bin.038	94.57	2052149.362	0.0					none	90-95
+R2_restored_D_shore	leaveA	R2_restored_D_shore__metabat2.bin.045_sub	0.0		0.0					none	none
+R2_restored_D_shore	leaveA	R2_restored_D_shore__metabat2.bin.053_sub	0.0		0.0					none	none
+R2_restored_D_shore	leaveB	R2_restored_D_shore__maxbin2.Bin.024	0.0		0.0					none	none
+R2_restored_D_shore	leaveB	R2_restored_D_shore__metabat2.bin.005	87.35	1913989.4561	0.0					none	85-90
+R2_restored_D_shore	leaveB	R2_restored_D_shore__metabat2.bin.006_sub	0.0		0.0					none	none
+R2_restored_D_shore	leaveB	R2_restored_D_shore__metabat2.bin.022	0.0		0.0					none	none

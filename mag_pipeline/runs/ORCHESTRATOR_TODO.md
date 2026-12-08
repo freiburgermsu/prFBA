@@ -1077,3 +1077,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   I said no collision, and flagged: no refdb.manifest_info()/fragments.estimate(); the pilot's pool predates clusters_v3;
   the pilot's reads are CPU while production is GPU (more LOW_IDENTITY); tiers uncertified; GTDB-Tk namespace and the
   reassembly_2026 name hazard for abstained MAGs.
+- 12:16 AM CST 12-08: handover check. lane1 finished R2_A_H2O 10:47 PM CST and exited ("queue empty; lane done");
+  lane1g started 10:47 PM CST ("queue ...gpureads.txt; CPU_READS=0") and runs R2_B_D2 with --no-reads (refine done
+  5,200 s, in checkm1-final; recruit not reached yet). lane2 still on R2_B_D1 (CPU reads, as asked; started 10:35 PM
+  CST); lane2g waiting on it. Old queue empty; 7 left in the gpureads queue. FM GPU batch: 12 of 21 done (R2_A_H2O
+  10:59 PM CST), waiting for R2_B_D1's lane DONE. At the 8:20 AM CST check: confirm lane2g took over, and that
+  R2_B_D2's recruit/summary.json has no CPU read section before its GPU import.

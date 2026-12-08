@@ -75,4 +75,7 @@ Illumina leave-one-MAG-out on CAN_2 (`kaiju_read_recruitment/UNASSEMBLED_READS.m
 ## Couplings
 
 * **Step 8's pool.** Andrew's "all uncredited reads" (12-06) depends on this answer. Step 8 production on the salterns runs waits until he decides; nothing running now is affected.
-* **taxfold** (Kaiju session, branch `taxfold`). It must fold only what step 6 left uncredited under the rule chosen here.
+* **taxfold** (Kaiju session, branch `taxfold`; its RULE.md now says: B, C or its species fold, only one; if B runs, B's pairs leave step 8's pool before taxfold). It must fold only what step 6 left uncredited under the rule chosen here.
+  * Its pilot on R2A_B_H2O (as of 12-08 ~7:55 AM CST; that session's RESULT.md, not yet committed) moves 3.49% of the sample's pairs: its 10 targets go from 18.1% to 21.6% of the sample.
+  * 93.7% of the species-folded pairs are step 6's LOW_IDENTITY calls to the same MAG, the pairs (B) would credit.
+  * The genus and family folds are clade mass: 90–97% of those pairs had no MAG named in step 6. They inflate bin.043 3.6-fold and Bin.036 1.8-fold.

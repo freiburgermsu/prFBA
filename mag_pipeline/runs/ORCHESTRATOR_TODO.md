@@ -1072,3 +1072,8 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   the new script with CPU_READS=0 on the new queue (same status/log files; fm_batch.sh unchanged). These 8 will have
   no CPU baseline (summary.cpu_before_gpu.json without reads); the CPU->GPU table uses the 13 that have one.
   FM GPU batch: 9 done + R2_A_D1 in progress (started 10:37 PM CST).
+- ~11:00 PM CST 12-07: the prFBA Kaiju session is building taxfold (Andrew ~11 PM CST: fold abundances of reads/clusters
+  that fail to form MAGs into MAGs of the same taxonomy). New files only, branch taxfold, read-only on R2A_B_H2O.v2.
+  I said no collision, and flagged: no refdb.manifest_info()/fragments.estimate(); the pilot's pool predates clusters_v3;
+  the pilot's reads are CPU while production is GPU (more LOW_IDENTITY); tiers uncertified; GTDB-Tk namespace and the
+  reassembly_2026 name hazard for abstained MAGs.

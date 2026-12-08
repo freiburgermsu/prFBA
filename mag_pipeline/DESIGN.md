@@ -1630,3 +1630,8 @@ on their coverage and internal likeness".
   t_P = argmax c(t) − 5·f(t); t_L = argmax over t < t_P of net capture [c(t) − c(t_P)] − [f(t) − f(t_P)]; a pair is
   credited only to the leaf of its best hit among all hits (a tie across leaves credits nobody), as step 6 does now.
   Design and truth arms: analysis/read_credit_tiers/README.md.
+* Read-credit tier calibration, extension (option C), approved 2026-12-08 ~1:35 PM CST (Andrew: "yes, proceed with
+  option c and report back with those results"). The first six runs gave t_P 0.96 / t_L 0.94 under the frozen pooled
+  rule, but false credit from congeners pointed higher. The 31 other runs were added under a rule frozen before their
+  output (README §9): worst case over congener / distant strata. It gave 0.98 / 0.96, but the congener-count guard
+  fired (17 < 20). Result in README §10; the thresholds to implement are Andrew's choice.

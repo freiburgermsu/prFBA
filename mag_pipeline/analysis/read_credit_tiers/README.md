@@ -339,7 +339,6 @@ by_mag/, support/).
 * Leaving out each congener MAG in turn: 0.98 all 17 times.
 * Cut 80 (28 congener MAGs): 0.98 / 0.96.
 * The frozen pooled rule of §7 on the same data gives 0.95 / 0.94; the distant stratum dominates its pairs.
-* At 0.98 the congener false pairs are spread over all 17 MAGs: the top one holds 17.8% and the top five 57.2%.
 * **Guard fired:** only 17 congener MAGs, below the frozen minimum of 20, so the stratum counts as unsupported under
   §9. It is reported, not overridden. Every check above points the same way.
 
@@ -361,16 +360,38 @@ by_mag/, support/).
 
 Held-out wrong-MAG credit at 0.98 is 18,338 of 4,102,336 credited own pairs (0.45%).
 
-**Where the false credit goes** (results/ext/posthoc_trace.tsv; the 31 new runs; 110,198 false pairs at ≥ 0.96):
-* 64.9% goes through a grouped reference. In the first six runs it was 45.9%.
-* 17.9% sits mostly on one contig of the left-out MAG.
-* The largest cases are reference-mediated and largely exact. One example: SF2_A_D2 concoct.bin.000 → maxbin2.Bin.053_sub
-  has 5,810 pairs, 3,817 of them exact. Another: R2_restored_C_black metabat2.bin.063_sub and maxbin2.Bin.042 credit
-  each other.
-* About 55% of the distant stratum's false credit at 0.98 remains at exact match (f 0.0016 of 0.0029), so no
-  threshold removes it.
-* Candidate fixes: an exclusion of grouped references that also match another MAG of the run, or a decoy check on
-  shared contigs.
+**Where the false credit goes** (posthoc trace of all 37 runs: results/posthoc_trace.tsv and
+results/ext/posthoc_trace.tsv; 181,486 false pairs at ≥ 0.96):
+* 29.8% are exact matches (54,125). No threshold removes these. The other 70% sit below exact match: today's 0.995
+  removes all of them, and 0.98 removes part.
+* 57.4% go through a grouped reference (104,238).
+* Credited only through a grouped reference: 43,296 pairs, 61.3% exact.
+* Credited only through another MAG's own contigs: 69,978 pairs, 2.0% exact.
+* Through both routes: 68,212 pairs, 26,189 exact.
+* By batch: the first six runs had 21.5% exact and 45.9% through references; the 31 new runs 35.2% and 64.9%.
+* Exact, reference-mediated credit points to mis-binned contigs, or to sequence shared with the reference isolate.
+  Candidate fixes, if Andrew wants them, are a rule outside the threshold: exclude grouped references that also match
+  another MAG of the run, or add a decoy check on shared contigs.
+
+**The 17 congeners are mostly partial relatives.**
+* skani ANI to the closest creditable genome is 85.7–90.9, but over only 2–33% of the left-out MAG (AF_query); 6 of
+  the 17 are under 15%.
+* Only R2_B_D2 metabat2.bin.055 is a genome-wide relative (AF_query 73%). It has 2,511 false pairs at 0.98, 17% of them
+  exact.
+* The largest case, R2_restored_C_black metabat2.bin.063_sub (2,897 at 0.98), is 71% exact, which looks like shared
+  sequence rather than relatedness.
+* At 0.96 the top five congener MAGs hold 47% of the congener false pairs. In the first six runs it was 79% of 9 MAGs,
+  at the same threshold.
+
+**The price of the worst-case rule.**
+* The distant stratum is 388 of 405 MAGs and 95% of the leave-out pairs. Its Q is 0.732 at 0.98, against 0.780 at
+  its own optimum, 0.94–0.95.
+* The §7 pooled rule on all 37 runs gives 0.95 / 0.94, down from 0.96 / 0.94 on the first six.
+
+**The guard cannot be cleared by more of these arms.** All 39 runs are now used, two of them without test MAGs.
+Reaching 20 congeners at cut 85 would take a new design, such as cross-sample arms (reads of one run's MAG against
+another run's DB where a congener is a target), with its own freeze. The replication rests on 8 congeners; cut 80's
+28 is a sensitivity check, not the guard.
 
 **Production** (results/ext/production_tiers.tsv; 39 runs; 726.3 M unbinned pairs):
 * P (≥ 0.98): 9,127,691 pairs.

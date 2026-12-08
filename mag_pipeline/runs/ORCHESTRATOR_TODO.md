@@ -1170,6 +1170,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 3:02 PM CST 12-08: OPTION C DONE (README §10): 31/31 runs, none left out; 37 runs / 405 MAGs pooled. Frozen §9 rule:
   t_P 0.98, t_L 0.96 (bootstrap 995/1,000 and 951/1,000; replication on the 31 new runs alone 0.98/0.96; leave-one-
   congener-out 17/17 at 0.98; cut 80 with 28 congeners 0.98/0.96). Guard FIRED: 17 congener MAGs < 20 (reported, not
-  overridden). §7 pooled rule on the same data: 0.95/0.94. 65% of false pairs at >= 0.96 go through grouped references
-  (largely exact; no threshold removes them). Production at 0.98/0.96: P 9.13 M, L 2.18 M (purity unmeasured).
+  overridden; all 39 runs used, so only a new design such as cross-sample arms could reach 20). §7 pooled rule on the
+  same data: 0.95/0.94; worst case costs the distant stratum (95% of pairs) Q 0.732 vs 0.780. False pairs at >= 0.96
+  (all 37 runs, 181,486): 29.8% exact (no threshold removes them), 57.4% via grouped references (61% exact when
+  reference-only, 2% when own-contig-only). Congeners mostly partial relatives (AF_q 2-33%; one genome-wide).
+  Production at 0.98/0.96: P 9.13 M, L 2.18 M (purity unmeasured). (Corrected 3:10 PM CST after advisor review.)
   Reported to Andrew; implementing the tiers, telling taxfold, and releasing step 8 wait for his go.

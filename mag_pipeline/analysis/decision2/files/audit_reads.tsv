@@ -5,14 +5,14 @@ R1_B_D1	gpu	16987643	16987643	0	applied	True	OK
 R1_B_D2	gpu	13895052	13895052	0	applied	True	OK
 R1_C_D1	gpu	13335116	13335116	0	applied	True	OK
 R1_C_D2	gpu	13383970	13383970	0	applied	True	OK
-R2_A_D1							PENDING (lane QUEUED)
-R2_A_D2							PENDING (lane QUEUED)
-R2_B_D1							PENDING (lane QUEUED)
-R2_B_D2							PENDING (lane QUEUED)
-R2_C_D1							PENDING (lane QUEUED)
-R2_C_D2							PENDING (lane QUEUED)
-R2_restored_C_black							PENDING (lane QUEUED)
-R2_restored_D_shore							PENDING (lane QUEUED)
+R2_A_D1	gpu	21415479	21415479	0	applied	True	OK
+R2_A_D2	gpu	15816490	15816490	0	applied	True	OK
+R2_B_D1	gpu	17383689	17383689	0	applied	True	OK
+R2_B_D2	gpu	23845431	23845431	0	applied	True	OK
+R2_C_D1	gpu	16274948	16274948	0	applied	True	OK
+R2_C_D2	gpu	12203034	12203034	0	applied	True	OK
+R2_restored_C_black	gpu	16811016	16811016	0	applied	True	OK
+R2_restored_D_shore	gpu	14095767	14095767	0	applied	True	OK
 SF2_A_D1	gpu	23168726	23168726	0	applied	True	OK
 SF2_A_D2	gpu	25617256	25617256	0	applied	True	OK
 SF2_B_D1	gpu	24740386	24740386	0	applied	True	OK
@@ -23,18 +23,18 @@ R2A_A_D1	gpu	24529816	24529816	0	applied	True	OK
 R2A_A_D2	gpu	26524586	26524586	0	applied	True	OK
 R2A_B_D1	gpu	20696490	20696490	0	applied	True	OK
 R2A_B_D2	gpu	21273335	21273335	0	applied	True	OK
-R2A_C_D1	None	18994768	18994768	0	applied	True	BAD
-R2A_C_D2							PENDING (lane RUNNING)
+R2A_C_D1	gpu	18994768	18994768	0	applied	True	OK
+R2A_C_D2	gpu	19761980	19761980	0	applied	True	OK
 R1_A_H2O	gpu	19320449	19320449	0	applied	True	OK
 R1_B_H2O	gpu	16311607	16311607	0	applied	True	OK
 R1_C_H2O	gpu	14635788	14635788	0	applied	True	OK
-R2_A_H2O							PENDING (lane QUEUED)
-R2_B_H2O							PENDING (lane QUEUED)
-R2_C_H2O							PENDING (lane QUEUED)
-R2_restored_H2O							PENDING (lane QUEUED)
+R2_A_H2O	gpu	10299432	10299432	0	applied	True	OK
+R2_B_H2O	gpu	8833123	8833123	0	applied	True	OK
+R2_C_H2O	gpu	9144633	9144633	0	applied	True	OK
+R2_restored_H2O	gpu	8138232	8138232	0	applied	True	OK
 SF2_A_H2O	gpu	28481772	28481772	0	applied	True	OK
 SF2_B_H2O	gpu	21122736	21122736	0	applied	True	OK
 SF2_C_H2O	gpu	25135333	25135333	0	applied	True	OK
 R2A_A_H2O	gpu	22970864	22970864	0	applied	True	OK
 R2A_B_H2O	gpu	19264151	19264151	0	applied	True	OK
-R2A_C_H2O							PENDING (lane RUNNING)
+R2A_C_H2O	gpu	27766241	27766241	0	applied	True	OK

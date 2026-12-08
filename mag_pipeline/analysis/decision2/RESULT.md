@@ -150,3 +150,13 @@ Andrew asked on 12-06 to run every sample's read sub-step on a GPU ("run everyth
   * **Credit:** the RECRUITED shift stays within decision 2's G4 band (±5%) and has the same one-sided direction as the pilot. No CLUSTER_CREDIT on either backend.
   * **LOW_IDENTITY:** the GPU backend moves 255k–550k pairs per sample from UNCLASSIFIED to LOW_IDENTITY. The pilot moved 414,588 of R2A_B_H2O's. So "classified" pairs rise 1.6–4.3× in the sediment samples, where few reads classify at all.
   * LOW_IDENTITY is never credited and stays in step 8's pool, so read credit and the step-8 pool move only with RECRUITED. Compare backends on RECRUITED, not on `classify.classified`.
+* **All 39 samples on GPU read calls (2026-12-08, 8:20 AM CST): the audit PASSED, 39 of 39 OK** (`files/audit_reads.tsv`). Each run reads backend gpu, its classified pairs equal its job's unbinned pairs, its gate check exits 0 with state applied, and its DB key is unchanged.
+  * **FM batch:** all 21 FM-read samples, from 3:07 PM CST 12-07 to 8:05 AM CST 12-08, one at a time after each lane's DONE. Each took 4–10 minutes of route wall time. No FAILED or SKIPPED sample.
+  * **Poplar batch:** the 18 R1/SF2 samples, done 5:05 PM CST 12-07.
+  * **No CPU baseline for 8 samples.** From 10:44 PM CST 12-07 the lanes skipped the in-refine CPU read step for the samples still queued: R2_B_D2, R2_B_H2O, R2_C_D1, R2_C_D2, R2_C_H2O and the three R2_restored. Andrew had said "yes, run everything on the gpu", relayed by the salterns session. These runs went refine `--no-reads` → GPU route, as the R1/SF2 runs did.
+  * **CPU→GPU on the 13 FM samples with a CPU baseline** (`files/fm21_cpu_vs_gpu.tsv`):
+    * RECRUITED changes by **−0.27% to +4.78%**. The H2O samples move most: R2A_A_H2O +4.78%, R2A_C_H2O +4.48%, R2A_B_H2O +3.72%.
+    * The largest change for a MAG with ≥ 1,000 CPU pairs is 7.5%, in R2A_A_H2O.
+    * Both stay inside decision 2's G4 band (±5% total, ±10% per MAG).
+    * LOW_IDENTITY rises in every sample, by 0.36 M–1.29 M pairs, and it is never credited.
+  * **Consequence:** read credit now comes from one backend in all 39 samples, so the decision-2 shift is no longer confounded with the R1/SF2 group. The GPU backend still credits a few percent more than the CPU backend would.

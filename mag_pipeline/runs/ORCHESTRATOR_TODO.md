@@ -1091,3 +1091,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   MAG's own contigs 0.78 M; other 0. Recommended (B): separate reference-level credit in [0.985, 0.995) from stored
   calls (no reclassify, no cluster.py edit), pairs leave step 8's pool; choose one of (B)/(C)/taxfold species fold.
   HOLD step 8 production on the salterns runs until Andrew answers (it redefines "all uncredited reads").
+- 8:20 AM CST 12-08: ALL 39 salterns combined_031 runs DONE (lanes ended 7:54 / 8:00 AM CST, queue empty) and on GPU
+  read calls: FM batch ended 8:05 AM CST (21/21, no FAILED/SKIPPED); audit_reads.py 39/39 OK
+  (analysis/decision2/files/audit_reads.tsv). CPU->GPU on the 13 FM samples with a baseline: RECRUITED -0.27% to +4.78%,
+  per-MAG max 7.5% (G4 band); 8 skipped-CPU samples have no baseline. FM GPU released to documents-b0. Next, waiting on
+  Andrew: (1) probabilistic-genome credit option A/B/C (analysis/probabilistic_genome_hits/README.md) -> then step 8;
+  (2) novel-DB membership C vs C + B-self, and a GTDB-Tk slot on FM (lanes are done, so FM's RAM is free now). The
+  final-bin novel count (collect --stage final, search vs out/keep + reps, provenance, classify, annotate) can run now
+  that all lanes are DONE: it is within the approved novel-db task.

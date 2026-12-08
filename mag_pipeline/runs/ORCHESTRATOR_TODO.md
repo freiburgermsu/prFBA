@@ -1143,3 +1143,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   left-out MAG next to the frozen any-genome guard; thin target support = t_P unsupported, tell Andrew) and
   production_tiers_report.py (P/L pairs per run from the stored calls). GTDB-Tk on the 335: class tree 2/8 at
   11:33 AM CST, ~35 min per tree (pplacer mmap 75 GB under MemoryHigh 80G; not raised: other heavy FM jobs running).
+- 12:29 PM CST 12-08: read-credit arms DONE (README §8). Frozen rule: t_P 0.96, t_L 0.94 (bootstrap 0.96 in 910/1,000;
+  guards none). Post hoc via support_target.py: only 9 of 125 left-out MAGs have a CREDITABLE (target-leaf) genome at
+  ANI >= 85 (frozen guard counted decoys: 69); f@0.96 is 3.55% for those vs 0.42% for the 111 distant ones; per
+  stratum t_P 0.98 (congener) vs 0.94 (distant). Max-min over strata (mix-free): t_P 0.98 (840/1,000), t_L 0.96.
+  Production: 0.96/0.94 -> P 11.31 M, L 1.90 M; 0.98/0.96 -> P 9.13 M, L 2.18 M (RECRUITED today 3.99 M; 726.3 M
+  unbinned pairs). ASKED Andrew to choose; step 8 stays held; taxfold (Kaiju session) must fold only non-tier pairs.

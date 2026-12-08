@@ -1,0 +1,126 @@
+sample	arm	mag	best_any_ani	best_any_genome	best_target_ani	best_target_genome	best_target_mag	best_target_af_query	best_target_af_ref	target_band	any_band
+R1_A_D2	leaveA	R1_A_D2__concoct.bin.028_sub	0.0		0.0					none	none
+R1_A_D2	leaveA	R1_A_D2__concoct.bin.112	0.0		0.0					none	none
+R1_A_D2	leaveA	R1_A_D2__concoct.bin.113_sub	84.65	2052139.626	0.0					none	80-85
+R1_A_D2	leaveA	R1_A_D2__maxbin2.Bin.020_sub	88.39	R1_A_D2__maxbin2.Bin.033_sub	88.39	R1_A_D2__maxbin2.Bin.033_sub	R1_A_D2__maxbin2.Bin.033_sub	15.06	20.08	85-90	85-90
+R1_A_D2	leaveA	R1_A_D2__maxbin2.Bin.027_sub	92.23	2003365.22	0.0					none	90-95
+R1_A_D2	leaveA	R1_A_D2__maxbin2.Bin.089	89.99	886377.3	0.0					none	85-90
+R1_A_D2	leaveA	R1_A_D2__maxbin2.Bin.123_sub	87.51	1898207.5069	85.65	R1_A_D2__maxbin2.Bin.028	R1_A_D2__maxbin2.Bin.028	32.28	33.91	85-90	85-90
+R1_A_D2	leaveA	R1_A_D2__metabat2.bin.002	89.38	435906.5	0.0					none	85-90
+R1_A_D2	leaveA	R1_A_D2__metabat2.bin.011	0.0		0.0					none	none
+R1_A_D2	leaveA	R1_A_D2__metabat2.bin.020	0.0		0.0					none	none
+R1_A_D2	leaveA	R1_A_D2__metabat2.bin.064	0.0		0.0					none	none
+R1_A_D2	leaveA	R1_A_D2__metabat2.bin.086	92.55	2094029.12	0.0					none	90-95
+R1_A_D2	leaveA	R1_A_D2__metabat2.bin.093	88.8	2716691.3	0.0					none	85-90
+R1_A_D2	leaveB	R1_A_D2__concoct.bin.040_sub	89.94	293344.12	0.0					none	85-90
+R1_A_D2	leaveB	R1_A_D2__concoct.bin.049	91.94	2992241.3	0.0					none	90-95
+R1_A_D2	leaveB	R1_A_D2__concoct.bin.064_sub	0.0		0.0					none	none
+R1_A_D2	leaveB	R1_A_D2__maxbin2.Bin.042	86.52	1914408.3	0.0					none	85-90
+R1_A_D2	leaveB	R1_A_D2__maxbin2.Bin.070	0.0		0.0					none	none
+R1_A_D2	leaveB	R1_A_D2__metabat2.bin.009	0.0		0.0					none	none
+R1_A_D2	leaveB	R1_A_D2__metabat2.bin.017	84.96	2044940.76	0.0					none	80-85
+R1_A_D2	leaveB	R1_A_D2__metabat2.bin.019	0.0		0.0					none	none
+R1_A_D2	leaveB	R1_A_D2__metabat2.bin.063	0.0		0.0					none	none
+R1_A_D2	leaveB	R1_A_D2__metabat2.bin.071	90.89	2994065.3	0.0					none	90-95
+R1_A_D2	leaveB	R1_A_D2__metabat2.bin.091_sub	87.22	R1_A_D2__maxbin2.Bin.011_sub	87.22	R1_A_D2__maxbin2.Bin.011_sub	R1_A_D2__maxbin2.Bin.011_sub	14.46	27.66	85-90	85-90
+R1_A_D2	leaveB	R1_A_D2__metabat2.bin.098	91.22	2292.3	0.0					none	90-95
+R1_B_D1	leaveA	R1_B_D1__concoct.bin.094	87.75	886377.3	0.0					none	85-90
+R1_B_D1	leaveA	R1_B_D1__maxbin2.Bin.013_sub	0.0		0.0					none	none
+R1_B_D1	leaveA	R1_B_D1__maxbin2.Bin.018_sub	87.35	R1_B_D1__concoct.bin.058_sub	87.35	R1_B_D1__concoct.bin.058_sub	R1_B_D1__concoct.bin.058_sub	21.49	22.82	85-90	85-90
+R1_B_D1	leaveA	R1_B_D1__maxbin2.Bin.022_sub	87.76	R1_B_D1__maxbin2.Bin.029	87.76	R1_B_D1__maxbin2.Bin.029	R1_B_D1__maxbin2.Bin.029	20.05	19.13	85-90	85-90
+R1_B_D1	leaveA	R1_B_D1__maxbin2.Bin.026	92.16	2003365.22	0.0					none	90-95
+R1_B_D1	leaveA	R1_B_D1__maxbin2.Bin.037	86.29	1914408.3	0.0					none	85-90
+R1_B_D1	leaveA	R1_B_D1__maxbin2.Bin.056_sub	0.0		0.0					none	none
+R1_B_D1	leaveA	R1_B_D1__maxbin2.Bin.125	0.0		0.0					none	none
+R1_B_D1	leaveA	R1_B_D1__metabat2.bin.005_sub	0.0		0.0					none	none
+R1_B_D1	leaveA	R1_B_D1__metabat2.bin.053	0.0		0.0					none	none
+R1_B_D1	leaveA	R1_B_D1__metabat2.bin.065	92.83	2094029.12	0.0					none	90-95
+R1_B_D1	leaveA	R1_B_D1__metabat2.bin.069	0.0		0.0					none	none
+R1_B_D1	leaveA	R1_B_D1__metabat2.bin.105	0.0		0.0					none	none
+R1_B_D1	leaveB	R1_B_D1__concoct.bin.000_sub	85.37	2052139.626	0.0					none	85-90
+R1_B_D1	leaveB	R1_B_D1__concoct.bin.043	0.0		0.0					none	none
+R1_B_D1	leaveB	R1_B_D1__concoct.bin.073	0.0		0.0					none	none
+R1_B_D1	leaveB	R1_B_D1__concoct.bin.093_sub	0.0		0.0					none	none
+R1_B_D1	leaveB	R1_B_D1__concoct.bin.102_sub	0.0		0.0					none	none
+R1_B_D1	leaveB	R1_B_D1__concoct.bin.111	88.73	2716691.3	0.0					none	85-90
+R1_B_D1	leaveB	R1_B_D1__maxbin2.Bin.046	0.0		0.0					none	none
+R1_B_D1	leaveB	R1_B_D1__maxbin2.Bin.073	94.49	392421.6	0.0					none	90-95
+R1_B_D1	leaveB	R1_B_D1__metabat2.bin.038	91.39	2294.23	0.0					none	90-95
+R1_B_D1	leaveB	R1_B_D1__metabat2.bin.040	90.08	293344.12	0.0					none	90-95
+R1_B_D1	leaveB	R1_B_D1__metabat2.bin.044	0.0		0.0					none	none
+R1_B_D1	leaveB	R1_B_D1__metabat2.bin.106	91.92	2992241.3	89.19	R1_B_D1__maxbin2.Bin.066_sub	R1_B_D1__maxbin2.Bin.066_sub	29.74	25.81	85-90	90-95
+R2_B_D2	leaveA	R2_B_D2__concoct.bin.051_sub	89.58	1155722.4	0.0					none	85-90
+R2_B_D2	leaveA	R2_B_D2__concoct.bin.095	91.86	1904441.1390	0.0					none	90-95
+R2_B_D2	leaveA	R2_B_D2__maxbin2.Bin.024_sub	0.0		0.0					none	none
+R2_B_D2	leaveA	R2_B_D2__maxbin2.Bin.034	93.12	1653334.5	0.0					none	90-95
+R2_B_D2	leaveA	R2_B_D2__maxbin2.Bin.095_sub	0.0		0.0					none	none
+R2_B_D2	leaveA	R2_B_D2__maxbin2.Bin.103	0.0		0.0					none	none
+R2_B_D2	leaveA	R2_B_D2__metabat2.bin.004_sub	90.15	293344.12	0.0					none	90-95
+R2_B_D2	leaveA	R2_B_D2__metabat2.bin.018	85.03	2044940.76	0.0					none	85-90
+R2_B_D2	leaveA	R2_B_D2__metabat2.bin.055	91.81	2992241.3	90.9	R2_B_D2__maxbin2.Bin.022	R2_B_D2__maxbin2.Bin.022	73.11	76.23	90-95	90-95
+R2_B_D2	leaveA	R2_B_D2__metabat2.bin.056	84.33	2094029.29	0.0					none	80-85
+R2_B_D2	leaveA	R2_B_D2__metabat2.bin.063	0.0		0.0					none	none
+R2_B_D2	leaveA	R2_B_D2__metabat2.bin.102	92.55	2094029.12	0.0					none	90-95
+R2_B_D2	leaveA	R2_B_D2__metabat2.bin.128	82.64	2771352.3	0.0					none	80-85
+R2_B_D2	leaveB	R2_B_D2__concoct.bin.017	94.7	1307839.5	0.0					none	90-95
+R2_B_D2	leaveB	R2_B_D2__maxbin2.Bin.029_sub	89.31	2044940.478	0.0					none	85-90
+R2_B_D2	leaveB	R2_B_D2__maxbin2.Bin.042_sub	0.0		0.0					none	none
+R2_B_D2	leaveB	R2_B_D2__maxbin2.Bin.046_sub	0.0		0.0					none	none
+R2_B_D2	leaveB	R2_B_D2__maxbin2.Bin.065	89.05	2716691.3	0.0					none	85-90
+R2_B_D2	leaveB	R2_B_D2__maxbin2.Bin.114	86.33	475082.4	0.0					none	85-90
+R2_B_D2	leaveB	R2_B_D2__maxbin2.Bin.143	91.67	2292.3	0.0					none	90-95
+R2_B_D2	leaveB	R2_B_D2__maxbin2.Bin.163	0.0		0.0					none	none
+R2_B_D2	leaveB	R2_B_D2__metabat2.bin.006_sub	0.0		0.0					none	none
+R2_B_D2	leaveB	R2_B_D2__metabat2.bin.044	0.0		0.0					none	none
+R2_B_D2	leaveB	R2_B_D2__metabat2.bin.061	92.06	2003365.22	0.0					none	90-95
+R2_B_D2	leaveB	R2_B_D2__metabat2.bin.079_sub	87.63	R2_B_D2__maxbin2.Bin.044	87.63	R2_B_D2__maxbin2.Bin.044	R2_B_D2__maxbin2.Bin.044	9.88	21.93	85-90	85-90
+R2_A_D1	leaveA	R2_A_D1__concoct.bin.087	90.34	2725313.33	0.0					none	90-95
+R2_A_D1	leaveA	R2_A_D1__maxbin2.Bin.104_sub	0.0		0.0					none	none
+R2_A_D1	leaveA	R2_A_D1__maxbin2.Bin.126	0.0		0.0					none	none
+R2_A_D1	leaveA	R2_A_D1__maxbin2.Bin.157_sub	0.0		0.0					none	none
+R2_A_D1	leaveA	R2_A_D1__metabat2.bin.016	0.0		0.0					none	none
+R2_A_D1	leaveA	R2_A_D1__metabat2.bin.017_sub	85.11	2044940.76	0.0					none	85-90
+R2_A_D1	leaveA	R2_A_D1__metabat2.bin.018	0.0		0.0					none	none
+R2_A_D1	leaveA	R2_A_D1__metabat2.bin.032	90.03	293344.12	0.0					none	90-95
+R2_A_D1	leaveA	R2_A_D1__metabat2.bin.041_sub	0.0		0.0					none	none
+R2_A_D1	leaveA	R2_A_D1__metabat2.bin.113	84.1	2094029.29	84.1	2094029.29	R2_A_D1__maxbin2.Bin.018_sub	13.87	18.63	80-85	80-85
+R2_A_D1	leaveA	R2_A_D1__metabat2.bin.121	89.33	2716691.3	0.0					none	85-90
+R2_A_D1	leaveB	R2_A_D1__concoct.bin.027_sub	86.49	2026760.543	0.0					none	85-90
+R2_A_D1	leaveB	R2_A_D1__concoct.bin.043	0.0		0.0					none	none
+R2_A_D1	leaveB	R2_A_D1__concoct.bin.120	93.22	1653334.5	0.0					none	90-95
+R2_A_D1	leaveB	R2_A_D1__maxbin2.Bin.007	86.95	2448046.16	83.38	R2_A_D1__metabat2.bin.056_sub	R2_A_D1__metabat2.bin.056_sub	14.80	15.54	80-85	85-90
+R2_A_D1	leaveB	R2_A_D1__maxbin2.Bin.018_sub	83.98	2094029.26	83.98	2094029.26	R2_A_D1__metabat2.bin.113	8.88	16.90	80-85	80-85
+R2_A_D1	leaveB	R2_A_D1__maxbin2.Bin.083_sub	95.31	1307839.5	0.0					none	>=95
+R2_A_D1	leaveB	R2_A_D1__maxbin2.Bin.114	0.0		0.0					none	none
+R2_A_D1	leaveB	R2_A_D1__metabat2.bin.009	92.52	2094029.12	0.0					none	90-95
+R2_A_D1	leaveB	R2_A_D1__metabat2.bin.100	86.01	2044940.478	0.0					none	85-90
+R2_A_D1	leaveB	R2_A_D1__metabat2.bin.125	0.0		0.0					none	none
+SF2_C_H2O	leaveA	SF2_C_H2O__concoct.bin.006	93.51	2026719.6	0.0					none	90-95
+SF2_C_H2O	leaveA	SF2_C_H2O__maxbin2.Bin.093	91.26	1891229.669	0.0					none	90-95
+SF2_C_H2O	leaveA	SF2_C_H2O__maxbin2.Bin.100	95.47	1913989.2751	0.0					none	>=95
+SF2_C_H2O	leaveA	SF2_C_H2O__metabat2.bin.025	0.0		0.0					none	none
+SF2_C_H2O	leaveA	SF2_C_H2O__metabat2.bin.030	0.0		0.0					none	none
+SF2_C_H2O	leaveA	SF2_C_H2O__metabat2.bin.044	92.47	1913989.1478	0.0					none	90-95
+SF2_C_H2O	leaveA	SF2_C_H2O__metabat2.bin.046	0.0		0.0					none	none
+SF2_C_H2O	leaveA	SF2_C_H2O__metabat2.bin.049_sub	91.88	165436.435	0.0					none	90-95
+SF2_C_H2O	leaveB	SF2_C_H2O__maxbin2.Bin.054	0.0		0.0					none	none
+SF2_C_H2O	leaveB	SF2_C_H2O__maxbin2.Bin.061	94.38	1587531.3	0.0					none	90-95
+SF2_C_H2O	leaveB	SF2_C_H2O__maxbin2.Bin.096	0.0		0.0					none	none
+SF2_C_H2O	leaveB	SF2_C_H2O__maxbin2.Bin.097	96.58	1898111.168	0.0					none	>=95
+SF2_C_H2O	leaveB	SF2_C_H2O__metabat2.bin.005	85.08	2024888.9	0.0					none	85-90
+SF2_C_H2O	leaveB	SF2_C_H2O__metabat2.bin.028_sub	81.79	SF2_C_H2O__maxbin2.Bin.074_sub	81.79	SF2_C_H2O__maxbin2.Bin.074_sub	SF2_C_H2O__maxbin2.Bin.074_sub	8.71	19.55	80-85	80-85
+SF2_C_H2O	leaveB	SF2_C_H2O__metabat2.bin.035	93.14	1913989.5051	0.0					none	90-95
+SF2_A_H2O	leaveA	SF2_A_H2O__concoct.bin.088_sub	0.0		0.0					none	none
+SF2_A_H2O	leaveA	SF2_A_H2O__maxbin2.Bin.007_sub	0.0		0.0					none	none
+SF2_A_H2O	leaveA	SF2_A_H2O__maxbin2.Bin.085_sub	91.3	2780116.86	0.0					none	90-95
+SF2_A_H2O	leaveA	SF2_A_H2O__maxbin2.Bin.102_sub	87.58	SF2_A_H2O__metabat2.bin.049_sub	87.58	SF2_A_H2O__metabat2.bin.049_sub	SF2_A_H2O__metabat2.bin.049_sub	2.19	22.91	85-90	85-90
+SF2_A_H2O	leaveA	SF2_A_H2O__maxbin2.Bin.107	93.42	2026719.23	0.0					none	90-95
+SF2_A_H2O	leaveA	SF2_A_H2O__metabat2.bin.038_sub	93.51	1904441.391	0.0					none	90-95
+SF2_A_H2O	leaveA	SF2_A_H2O__metabat2.bin.052	94.26	1587531.3	0.0					none	90-95
+SF2_A_H2O	leaveB	SF2_A_H2O__maxbin2.Bin.006_sub	95.99	2927997.17	0.0					none	>=95
+SF2_A_H2O	leaveB	SF2_A_H2O__maxbin2.Bin.089_sub	93.07	1913989.5051	0.0					none	90-95
+SF2_A_H2O	leaveB	SF2_A_H2O__maxbin2.Bin.092	96.04	1898111.168	0.0					none	>=95
+SF2_A_H2O	leaveB	SF2_A_H2O__metabat2.bin.006_sub	82.82	1883427.1417	82.4	SF2_A_H2O__concoct.bin.066_sub	SF2_A_H2O__concoct.bin.066_sub	15.24	15.61	80-85	80-85
+SF2_A_H2O	leaveB	SF2_A_H2O__metabat2.bin.011_sub	96.42	2780116.95	0.0					none	>=95
+SF2_A_H2O	leaveB	SF2_A_H2O__metabat2.bin.022	94.84	3039107.3	0.0					none	90-95
+SF2_A_H2O	leaveB	SF2_A_H2O__metabat2.bin.033	93.49	1891238.1372	0.0					none	90-95

@@ -197,3 +197,59 @@ what section 4 left open. No arm has been run.
 * Wrong-MAG credit inside the held-out arm.
 * Each left-out MAG's closest DB genome, by ANI band: ≥ 95, 90–95, 85–90, 80–85, none.
 * L-tier pairs per sample in production at the chosen t_L, from the stored calls.
+
+## 8. Results (2026-12-08, arms DONE 12:29 PM CST)
+
+Null arm PASSED 11:40 AM CST: 200,000 R2_B_D2 pairs, 0 differences from the stored production calls. All plan checks
+passed. 125 test MAGs; 1,540,870 held-out own pairs; 9,573,126 leave-out pairs (results/arms_result.json,
+by_mag.tsv).
+
+**Frozen rule (§7):** **t_P = 0.96, t_L = 0.94**, no guard fired.
+* Pooled and per-MAG mean agree.
+* Bootstrap of t_P: 0.96 in 910 of 1,000; 998 of 1,000 on 0.95–0.97.
+* Bootstrap of t_L: 0.94 in 772 of 1,000.
+
+| t | c | f | Q = c − 5f | N (vs 0.96) | held-out wrong-MAG |
+|---|---|---|---|---|---|
+| 0.90 | 0.8202 | 0.0267 | 0.687 | −0.002 | 17,548 |
+| 0.94 | 0.8143 | 0.0129 | 0.750 | +0.006 | 10,006 |
+| 0.95 | 0.8105 | 0.0099 | 0.761 | +0.005 | 8,319 |
+| 0.96 | 0.8032 | 0.0074 | 0.766 | | 6,965 |
+| 0.97 | 0.7851 | 0.0052 | 0.759 | | 5,619 |
+| 0.98 | 0.7563 | 0.0037 | 0.738 | | 4,673 |
+| 0.99 | 0.6632 | 0.0024 | 0.651 | | 3,291 |
+| 0.995 | 0.5196 | 0.0016 | 0.512 | | 2,298 |
+
+**Target-leaf support** (support_target.py, committed before any leave-arm calls; the stratification below is post
+hoc):
+* The frozen guard counts any DB genome: 69 of 125 left-out MAGs have one at ANI ≥ 85, so the guard passed.
+* Only genomes on a target leaf can receive credit. Just 9 left-out MAGs have one at ANI ≥ 85 (5 more at 80–85).
+* The other 111 have none within skani's range (about 80).
+
+False credit by stratum:
+
+| left-out MAGs | n | f@0.94 | f@0.96 | f@0.98 | f@0.995 | Q-optimal t_P / t_L |
+|---|---|---|---|---|---|---|
+| creditable genome ≥ 85 | 9 | 0.0782 | 0.0355 | 0.0091 | 0.0010 | 0.98 / 0.96 |
+| creditable genome ≥ 80 | 14 | | | | | 0.98 / 0.96 |
+| none (< 80) | 111 | 0.0055 | 0.0042 | 0.0030 | 0.0016 | 0.94 / 0.90 |
+
+How to read this:
+* **The pooled optimum follows the arms' mix.** 87% of leave-out pairs come from distant MAGs, so the pooled 0.96
+  reflects which MAGs were in M. The share of production's pool that comes from congeners of target MAGs is unknown.
+* **A mix-free choice.** Maximise the lower of the two strata's Q (c is shared).
+  * That gives **t_P = 0.98**: 840 of 1,000 bootstraps, the rest 0.97 (MAGs resampled within strata).
+  * Q there is 0.741 distant and 0.711 congener. At 0.96 it is 0.782 and 0.626.
+* **t_L = 0.96 under t_P = 0.98.** Net capture is positive in both strata (+0.046 distant, +0.021 congener). At 0.94
+  it is negative for congeners.
+* **A floor no threshold removes.** The distant stratum's f stays at 0.16% even at 0.995. That is near-identical
+  shared sequence (mobile elements, or bin contamination in the labels).
+
+Production (production_tiers_report.py; 39 runs, 726.3 M unbinned pairs; RECRUITED today at 0.995 = 3,988,896):
+
+| t_P / t_L | P pairs | L pairs |
+|---|---|---|
+| 0.96 / 0.94 (frozen) | 11,308,415 | 1,902,881 |
+| 0.98 / 0.96 (max-min) | 9,127,691 | 2,180,724 |
+
+The choice between the frozen and the max-min thresholds is Andrew's. Step 8 stays held until he picks.

@@ -1115,3 +1115,17 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   --pplacer_cpus 4; MemoryHigh 80G, MemoryMax 100G, swap 0). FM then: 3 wetland-kbsteal MEGAHIT units (each capped at
   100 GB, peaks 5-50 GB) + wetland-kofam-fm, 200 GB available, so pplacer runs disk-backed instead of at ~131 GB RAM.
   Next: build --stage final --include-b-self after GTDB-Tk; KBDL upload for Chris; read-credit tier calibration design.
+- 10:35-10:45 AM CST 12-08: KBDL staging for Chris (tools/kbdl_novel_upload.py; plan/upload/review; outputs gitignored
+  under runs/novel_mag_db/kbdl/). Upload ONLY: 15 private GenomeArchives (C keep 2 / C low 2 / B-self keep 9 / B-self
+  low 2; members nmag_<sha16>.fna, byte-exact query FASTAs), verified like the wetland driver; per-member GET
+  /objects/<KBDL content hash> = 404 (positive control: wetland canary hash 200). KBDL content-hash rule reproduced
+  exactly on two wetland canary MAGs. NO KBDLBuildGenome, NO clearinghouse register: a build fixes caller + taxonomy
+  for good; KBDL names by top skani hit at ANI > 95 with no AF gate (skani default min-af 15): under R232 it would name
+  128 of 335 at species (6 with AF_q < 50) and register 207 as 'unk' (all 77 C). Note draft for Andrew to send:
+  runs/novel_mag_db/kbdl/NOTE_TO_CHRIS_DRAFT.md (build params, Bakta vs our Prodigal+RAST as GenBank members, keep-only,
+  a SKANIDB of species reps, visibility). Unit novel-db-kbdl-upload (token via StandardInput=file, never copied);
+  tunnel = `ssh -O forward -L 18791:localhost:8791 poplar` on the existing ControlMaster (a new -M master needs auth).
+- 10:43 AM CST 12-08: read-credit tiers E0 (analysis/read_credit_tiers/e0_emulation.py, unit read-tiers-e0): the P tier
+  at 0.995 emulated from reads_all.reads.tsv.gz (best_identity >= t, best + tied genomes on one leaf, a plan.json
+  target's leaf) reproduces RECRUITED pair for pair (R2A_B_H2O 184,570/184,570, 0 extra; first 9 R1 runs exact).
+  Calibration arms wait for Andrew's OK on the objectives (README §3).

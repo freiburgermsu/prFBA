@@ -1156,3 +1156,14 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   identity between 0.9934 and 1.0). Arm rates do NOT transfer to production (two-point fit needs 1.03 billion foreign
   pairs > 726 M pool), so production purity of any P tier is unmeasured. Asked Andrew: frozen 0.96/0.94, post hoc
   0.98/0.96, or more arms first. Nothing implemented; step 8 held; taxfold not messaged.
+- ~1:35 PM CST 12-08: Andrew chose OPTION C ("yes, proceed with option c and report back with those results"). §9 rule
+  frozen ~1:40 PM CST before any extension output (6624cac): worst case over congener/distant strata (closest
+  creditable genome ANI >= 85), all runs pooled; dry run on the original 6 reproduces 0.98/0.96 with the congener
+  guard firing (9 < 20). Units read-credit-ext-prep0/1 + read-credit-ext-gpu from 1:42 PM CST (31 runs, 280 MAGs;
+  log /mnt/hot/read_credit_tiers/ext.log). Tiers still NOT implemented; step 8 held; taxfold not messaged.
+- 2:12 PM CST 12-08: GTDB-Tk on the 335 DONE (exit 0; all 335 classified, 304 bac / 31 ar): species 128 (all B-self,
+  ANI screen), genus 144, family 41, order 18, class 4; 22 warnings. `novel-db build --stage final --include-b-self`
+  2:16 PM CST: 335 genomes, 210 species clusters (155 with keep), 261 keep, 120 HQ, gtdbtk_matched 335.
+  review_manifest.tsv written. NOTE_TO_CHRIS_DRAFT.md filled; its AF claim was WRONG and is corrected: GTDB-Tk calls
+  the same species as KBDL's rule for 127 of 128 (5 of the 6 AF_q < 50 agree; the one disagreement has AF_q 15.7).
+  Note ready for Andrew to send; nothing built or registered in KBDL.

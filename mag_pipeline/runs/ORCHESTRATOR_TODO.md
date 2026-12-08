@@ -1083,7 +1083,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   CST); lane2g waiting on it. Old queue empty; 7 left in the gpureads queue. FM GPU batch: 12 of 21 done (R2_A_H2O
   10:59 PM CST), waiting for R2_B_D1's lane DONE. At the 8:20 AM CST check: confirm lane2g took over, and that
   R2_B_D2's recruit/summary.json has no CPU read section before its GPU import.
-- 7:30 AM CST 12-08: Andrew (~12:10 AM CST, relayed by the Kaiju session): "ensure that the reads/contigs are hit against
+- 7:50 AM CST 12-08: Andrew (~12:10 AM CST, relayed by the Kaiju session): "ensure that the reads/contigs are hit against
   the probabilistic genomes of MAGs instead of just the MAG contigs themselves in steps 6-9". Not implemented; options
   put to Andrew in analysis/probabilistic_genome_hits/README.md. Step 6 already searches each MAG's own reference
   (its probabilistic genome's DNA); contigs credit through it at 0.95; reads only at t_species 0.995. 37 salterns runs:

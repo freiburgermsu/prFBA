@@ -1,6 +1,6 @@
 # Hitting reads and contigs against the MAGs' probabilistic genomes (steps 6–9): what is true now, and the options
 
-Written 2026-12-08, ~7:30 AM CST.
+Written 2026-12-08, ~7:50 AM CST.
 Nothing is implemented yet: the choice below is Andrew's.
 
 **The request.** Andrew, 2026-12-08 ~12:10 AM CST, relayed by the prFBA Kaiju session: "also, ensure that the reads/contigs are hit against the probabilistic genomes of MAGs instead of just the MAG contigs themselves in steps 6-9".

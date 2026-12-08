@@ -283,3 +283,45 @@ exact matches). Purity unmeasured:
 
 The choice is Andrew's: the frozen 0.96 / 0.94, the post-hoc worst case 0.98 / 0.96, or more arms first. Step 8 stays
 held, and the tiers are not implemented, until he picks.
+
+## 9. Extension, option C (Andrew 2026-12-08 ~1:35 PM CST: "yes, proceed with option c"). Frozen before any extension output (~1:40 PM CST)
+
+**Data**
+* The other 33 salterns combined_031 runs, through the same arms as §7:
+  * M = eligible ∩ grouped;
+  * sets, labels, held-out contigs, cap, plan checks, GPU classify and credit rule unchanged.
+* 31 runs have test MAGs (280 MAGs). R2A_B_D1 and R2_restored_H2O have none.
+* A sample whose labels, extract, build or plan check fails is left out and reported, never silently dropped.
+
+**Strata**
+* Fixed by DB composition, not by any call.
+* A left-out MAG is a *congener* when its closest creditable genome in its leave-arm DB is at ANI ≥ 85. A creditable
+  genome is one on a target leaf (support_target.py's definition: skani dist, defaults).
+* Otherwise it is *distant*.
+
+**Decision rule.** The worst-case rule, applied to all 37 runs with test MAGs pooled (the 6 of §7 + the 31):
+* c(t) is pooled own credit over all test MAGs.
+* f_s(t) is pooled false credit within stratum s.
+* Q_s(t) = c(t) − 5 f_s(t).
+* t_P = argmax_t min_s Q_s(t), ties to the higher t.
+* t_L = argmax over t < t_P of min_s N_s(t), where N_s(t) = [c(t) − c(t_P)] − [f_s(t) − f_s(t_P)]. Ties go to the
+  higher t. If the max is ≤ 0 there is no L tier.
+
+**Reported with it**
+* Bootstrap: 1,000 replicates, seed 0, MAGs resampled within strata (c from all MAGs resampled). Mass on t_P and its
+  neighbours.
+* Replication on the 31 new runs alone. Say so if its t_P differs from the primary by more than one grid step.
+* The range of t_P when each congener MAG is left out in turn.
+* Cut 80 as a sensitivity check.
+* The frozen pooled rule of §7 on the same data.
+* The relatives / shared-sequence trace of the new runs.
+* Production P/L pairs at the chosen thresholds, with purity unmeasured (§8).
+
+**Guards** (reported, not overridden)
+* fewer than 20 congener MAGs means the congener stratum is unsupported;
+* t_P at a grid edge;
+* bootstrap mass < 0.5.
+
+**Run**
+* Two CPU prep lanes (labels, extract, three builds) and one GPU lane (classify, per-MAG counts, support).
+* Driver run_ext.sh; work /mnt/hot/read_credit_tiers; results under results/ext/.

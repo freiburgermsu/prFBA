@@ -100,12 +100,25 @@ def test_mags(S):
     return F, sorted(m for m in el if (pm.get(m) or {}).get("target") and pm[m].get("ref_class") == "grouped")
 
 
-def cmd_sets(_a):
-    out = {}
-    for S in SAMPLES:
+def all_runs():
+    """Every salterns combined_031 run with read assignments (the §9 extension takes the 33 beyond SAMPLES)."""
+    import glob
+    return sorted(os.path.basename(p).split(".")[0] for p in glob.glob(f"{ROOT}/*.combined_031")
+                  if os.path.exists(f"{p}/recruit/read_assignments.parquet"))
+
+
+def cmd_sets(a):
+    """Sets of the given samples (default SAMPLES), merged into sets.json (other samples' entries kept)."""
+    p = os.path.join(WORK, "sets.json")
+    out = C.read_json(p) if os.path.exists(p) else {}
+    for S in (getattr(a, "samples", None) or SAMPLES):
         F, M = test_mags(S)
         d = os.path.join(WORK, S)
         os.makedirs(d, exist_ok=True)
+        if len(M) < 2:
+            out[S] = dict(M=M, A=M, B=[], relatives_ge90=[], edges=[], note="fewer than 2 test MAGs: no arms")
+            log(f"{S}: M {len(M)}; no arms")
+            continue
         lst = os.path.join(d, "test_mags.txt")
         with open(lst, "w") as fh:
             fh.write("".join(os.path.join(F["bins"], f"{m}.fa") + "\n" for m in M))
@@ -570,14 +583,16 @@ def cmd_score(_a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sp = ap.add_subparsers(dest="cmd", required=True)
-    sp.add_parser("sets").set_defaults(fn=cmd_sets)
+    p = sp.add_parser("sets")
+    p.add_argument("samples", nargs="*", choices=all_runs() + [[]], default=None)
+    p.set_defaults(fn=cmd_sets)
     for nm, fn in (("labels", cmd_labels), ("extract", cmd_extract)):
         p = sp.add_parser(nm)
-        p.add_argument("sample", choices=SAMPLES)
+        p.add_argument("sample", choices=all_runs())
         p.set_defaults(fn=fn)
     for nm, fn in (("build", cmd_build), ("classify", cmd_classify)):
         p = sp.add_parser(nm)
-        p.add_argument("sample", choices=SAMPLES)
+        p.add_argument("sample", choices=all_runs())
         p.add_argument("arm", choices=("heldout", "leaveA", "leaveB", "null"))
         p.set_defaults(fn=fn)
     sp.add_parser("null-check").set_defaults(fn=cmd_null_check)

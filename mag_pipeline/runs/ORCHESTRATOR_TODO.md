@@ -1099,7 +1099,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (2) novel-DB membership C vs C + B-self, and a GTDB-Tk slot on FM (lanes are done, so FM's RAM is free now). The
   final-bin novel count (collect --stage final, search vs out/keep + reps, provenance, classify, annotate) can run now
   that all lanes are DONE: it is within the approved novel-db task.
-- 8:20-8:55 AM CST 12-08: FINAL novel-MAG count of record done (analysis/novel_mags/RESULT.md "The count of record").
+- 8:20-8:49 AM CST 12-08: FINAL novel-MAG count of record done (analysis/novel_mags/RESULT.md "The count of record").
   collect --stage final: 485 abstained of 1,394 final MAGs (83 byte-identical to iter0, 402 strict subsets of their
   iter0 bin, so no unseen contigs). New: novel-db search-keep (skani DB of the 60,154 kept genomes,
   /mnt/warm/clearinghouse_full_2026-12-06/keep_skani; ids = full_ref_id; cache clearinghouse_keep). Checks K0-K3 PASS

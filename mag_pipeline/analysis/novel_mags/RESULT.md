@@ -139,7 +139,7 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
   * The same holds for the other two class-C names that had species-level taxonomy (our R2A_B_D2 concoct.bin.054 and R2_C_H2O concoct.bin.041 carry those hits). So the 79 stands.
   * `build` now reads taxonomy only from a GTDB-Tk run on the members' own FASTAs (`runs/novel_mag_db/gtdbtk/`, keyed by genome_id). Until that run exists, genomes carry no taxonomy and domain "Unknown".
 
-## The count of record: final bins (2026-12-08, 8:50 AM CST)
+## The count of record: final bins (2026-12-08, 8:49 AM CST)
 
 All 39 `<S>.combined_031` runs were DONE with their gate applied (lanes ended 7:54 and 8:00 AM CST). The final abstained bins were searched as RULE.md Amendment 2 item 3 declares: against the kept genomes of the full search plus the two representative databases.
 

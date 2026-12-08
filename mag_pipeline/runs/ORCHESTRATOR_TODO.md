@@ -1106,3 +1106,12 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (control: 398/398 qualifying full-search hits reproduced). Final: A 0 / B 150 / B-self 258 / C 77 (KEEP C 43, HQ C 3;
   declared B 408 / C 77). C 79 -> 77 (one now built, one to B at AF 15.22). Annotation complete (no new proteins).
   build still waits on Andrew (C 77 vs C + B-self 335) and GTDB-Tk on the members (FM, ~131 GB pplacer; FM is free now).
+- ~10:20 AM CST 12-08: Andrew (this session): "proceed with the C+B-self pipeline ... separate accounting for reads that
+  match precisely but also reads that match at a lower threshold for the sake of abundance accounting ... calibrated by
+  maximizing the MAG quality and by maximizing capture of reads, respectively ... go through building the novel
+  organisms, running GTDB-tk if needed on FM, and then add the novel organisms via KBDL for Chris to review."
+  Recorded in DESIGN §12. 10:26 AM CST: unit novel-db-gtdbtk (tools/novel_db_gtdbtk.sh; 335 members, genome_id
+  nmag_<sha[:16]>; out runs/novel_mag_db/gtdbtk; --scratch_dir /mnt/hot/novel_db_gtdbtk_scratch, --cpus 16
+  --pplacer_cpus 4; MemoryHigh 80G, MemoryMax 100G, swap 0). FM then: 3 wetland-kbsteal MEGAHIT units (each capped at
+  100 GB, peaks 5-50 GB) + wetland-kofam-fm, 200 GB available, so pplacer runs disk-backed instead of at ~131 GB RAM.
+  Next: build --stage final --include-b-self after GTDB-Tk; KBDL upload for Chris; read-credit tier calibration design.

@@ -1613,3 +1613,14 @@ on their coverage and internal likeness".
 * Selection breadth: n = 1 reference per MAG (p = 1.0); a wider selection is available with
   `--knob` but is off.
 * Read recruitment changes abundance credit only; reads are not assembled into MAGs.
+* Novel-organism database membership, decided 2026-12-08 (Andrew, about 10:20 AM CST): C + B-self
+  ("by far best captures the experimental system"), i.e. `novel-db build --stage final
+  --include-b-self`: 335 final-stage MAGs (77 C + 258 B-self; RULE.md Amendment 2). Taxonomy from
+  GTDB-Tk 2.8.0 / R232 run on the members themselves (`tools/novel_db_gtdbtk.sh`; never joined by bin
+  name). The novel organisms go to KBDL for Chris Henry to review.
+* Read credit to a MAG's probabilistic genome, decided 2026-12-08 (same message): two separately
+  accounted tiers. A "precise" tier whose identity threshold is calibrated by maximizing MAG quality,
+  and a "lower" tier whose threshold is calibrated by maximizing read capture, for abundance
+  accounting. The calibration objectives are formalized and declared before any run
+  (analysis/read_credit_tiers/); step 8 production on the salterns runs stays held until the tiers
+  are implemented, because they redefine "uncredited reads".

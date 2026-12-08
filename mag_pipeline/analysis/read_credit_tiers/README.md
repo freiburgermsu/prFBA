@@ -117,3 +117,83 @@ species.
   is LOW_IDENTITY to the same MAG. So the species fold must not also credit those pairs, and taxfold folds only pairs
   in neither tier.
 * **Step 8** on the salterns runs stays held until the tiers are calibrated and E0 passes.
+
+## 7. Frozen before any arm output (2026-12-08, ~11:35 AM CST)
+
+Andrew confirmed the objectives of section 3 at about 11:15 AM CST: "yes, I agree with your approaches for using the
+standard MAG quality score as the basis for determining the precise threshold and the more correct than not threshold
+for the lower bound, given that the reads go to the best fitting MAG among all of the hits". The details below fix
+what section 4 left open. No arm has been run.
+
+**Samples**
+* Per site group, the two runs with the most MAGs that are both `holdout.eligible_mags` (keep_final = 1, not
+  IDENTITY_CONFLICT) and grouped targets (plan.json `ref_class` = grouped). Ties go to the sample name in sort order.
+* Selected: R1_A_D2 (25), R1_B_D1 (25), R2_B_D2 (25), R2_A_D1 (21), SF2_C_H2O (15), SF2_A_H2O (14).
+* Raw reads:
+  * R1 and SF2: /mnt/hot/salterns_reads_poplar/<S>/map_{1,2}.fq.gz;
+  * R2: run.json reads1/reads2.
+* Campaign mapping files: present for all six.
+
+**Test MAGs (both arms):** M = eligible ∩ grouped, as above.
+
+**Truth labels**, from `<campaign>/<S>.assembly.mappings.parquet`:
+* **Best candidate per mate:** the highest score, then the most columns. The tie set is every row equal on both.
+* **Mate label:** the MAG of its best candidate's contig (final bins, `F["bins"]`).
+  * The label requires identity = matches / columns ≥ 0.95 and columns ≥ 100.
+  * The mate is ambiguous if the tie set spans more than one MAG or touches a contig outside every MAG.
+* **Pair label = MAG m** when at least one mate has rows, and every mate with rows passes the gate and carries label m.
+* **Held-out own pairs of m:** pairs labelled m with at least one mate's best candidate on a held-out contig of m.
+  * Held-out contigs: `holdout.select_holdout`, frac 0.10, seed 0, min_len 1,000.
+  * Only these contigs leave m's FASTA in the arm's DB.
+* **Leave-out pairs of x:** pairs labelled x.
+* **Cap:** at most 100,000 pairs per MAG per arm. The kept pairs have the lowest splitmix64(read ordinal), so the cap is
+  deterministic.
+
+**Leave-out sets**
+* skani triangle on the sample's M (default min-af 15). Relatives are pairs at ANI ≥ 90.
+* MAGs are taken in order of crc32("read_credit_tiers:<mag>").
+* Each MAG goes to the set holding fewer of its relatives; a tie goes to the smaller set, and a further tie to A.
+* Per sample, there is one DB without set A's MAGs and their grouped references, and one without set B's.
+
+**DBs**
+* Built by recruit._prepare in work dirs under /mnt/hot/read_credit_tiers/<S>/<arm>, never in a run dir.
+* The held-out arm uses bins_dir = reduced bins (held-out contigs removed). The leave-out arms use exclude_mags.
+* `refs.ensure_ref_contigs` is replaced by a read-only lookup that raises on a missing reference, so nothing is written
+  to cache/ref_contigs.
+* **Plan checks:**
+  * held-out: every MAG in M keeps its grouped reference;
+  * leave-out: none of the set's grouped references is in genomes.tsv, as a group or as a decoy.
+
+**Classification**
+* Production arguments (job.json classify_args) with `--backend gpu`, code snapshot reads_route_2026-12-05.
+* One GPU job at a time, on FM's RTX 5070 Ti.
+
+**Null arm** (R2_B_D2 only, before the others)
+* The DB is rebuilt through the same path with nothing removed, and its build key must equal the run's recruit/db key.
+* The first 200,000 production unbinned pairs are classified on it.
+* Their calls must match the stored reads_all.reads.tsv.gz pair for pair on status, best_genome, best_identity and
+  tier. Otherwise the arms stop.
+
+**Scoring**
+* The credit rule is the E0 rule (`e0_emulation.py`, the same function, imported): best_identity ≥ t, best and tied
+  genomes on one leaf, and that leaf a target MAG's. So a pair goes only to the best-fitting MAG among all hits.
+* **c(t):** the share of held-out own pairs credited to their own MAG.
+* **f(t):** the share of leave-out pairs credited to any target MAG.
+* Q and N are computed on pairs pooled over the six samples. The per-MAG mean is reported beside them.
+* Bootstrap: 1,000 resamples of MAGs, seed 0.
+
+**Argmax, ties and edges**
+* Grid G = {0.80, 0.85, 0.90, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.985, 0.99, 0.995, 0.998}.
+* t_P = argmax_G Q. Ties go to the higher t.
+* t_L = argmax of N over t ∈ G, t < t_P. Ties go to the higher t.
+  * If max N ≤ 0, or no t < t_P exists, there is no L tier (t_L = t_P).
+
+**Guards: report to Andrew before any production use if any of these hold**
+* t_P is the grid floor (0.80) or the grid top (0.998);
+* fewer than 10 left-out MAGs (pooled) have a DB genome at skani ANI ≥ 85, so f rests on too few relatives;
+* the bootstrap puts less than half its mass on t_P's grid point and its neighbours.
+
+**Also reported**
+* Wrong-MAG credit inside the held-out arm.
+* Each left-out MAG's closest DB genome, by ANI band: ≥ 95, 90–95, 85–90, 80–85, none.
+* L-tier pairs per sample in production at the chosen t_L, from the stored calls.

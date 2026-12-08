@@ -1060,3 +1060,15 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   +255k-550k pairs each (uncredited; same effect as the pilot's 414,588). documents-b0 told poplar GPUs are released by us
   (wetland handoff workers still hold them). Poplar scratch /scratch1/afreiburger/magp_reads_gpu (38 GB) kept (Andrew:
   keep files). Next: FM batch follows the lanes (~13 samples left, through ~7-9 AM CST 12-08); check-in 8:20 AM CST.
+- 10:45 PM CST 12-07: Andrew (in the salterns session, relayed 10:45 PM CST): "yes, run everything on the gpu"; the
+  salterns session asked to skip the lanes' in-refine CPU read classification for the samples not yet started, if clean
+  (~20 min of CPU per sample, overwritten by the FM GPU route anyway). It is clean: recruit runs contigs first and
+  --reads only adds the read section; recruit-qc and the gate read only the contig table; the 18 R1/SF2 took exactly
+  this path (--no-reads refine, GPU route, gate applied). Done 10:44 PM CST: tools/refine_lane.sh takes CPU_READS=0
+  (always --no-reads) and Q=<queue>; the 8 queued samples (R2_B_D2 R2_B_H2O R2_C_D1 R2_C_D2 R2_C_H2O
+  R2_restored_C_black R2_restored_D_shore R2_restored_H2O) moved under the lanes' flock to
+  runs/salterns_all/queue.refine.combined_031.gpureads.txt; the old queue is empty, so lane1/lane2 finish R2_A_H2O and
+  R2_B_D1 unchanged (CPU reads, as asked) and exit; units magp-refine-combined031-lane1g/lane2g wait for them, then run
+  the new script with CPU_READS=0 on the new queue (same status/log files; fm_batch.sh unchanged). These 8 will have
+  no CPU baseline (summary.cpu_before_gpu.json without reads); the CPU->GPU table uses the 13 that have one.
+  FM GPU batch: 9 done + R2_A_D1 in progress (started 10:37 PM CST).

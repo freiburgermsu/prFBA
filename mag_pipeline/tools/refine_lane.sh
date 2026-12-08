@@ -12,7 +12,12 @@
 #   clone-run $ROOT/<S> -> $ROOT/<S>.$TAG_RULE (hard-links iteration 0), then
 #   pipeline run --rule $RULE --args 'refine=--param K=V ...' --until recruit-qc [--no-reads], then
 #   pipeline gate-check (must be state 'applied').
-# Queue: $ROOT/queue.refine.$TAG_RULE.txt (flock). Status: $ROOT/status/<S>.refine.$TAG_RULE; log
+# Queue: $ROOT/queue.refine.$TAG_RULE.txt (flock; Q overrides it).
+# CPU_READS=0 (Andrew 2026-12-07 10:45 PM CST via the salterns session: "yes, run everything on the gpu"): refine
+# with --no-reads, as the 18 R1/SF2 samples did; their step-6 reads come from the FM GPU route
+# (/mnt/hot/magp_reads_gpu_fm/fm_batch.sh, after this lane's DONE). recruit's contig stage, recruit-qc and the gate
+# do not read the read section, so only the lane's in-refine CPU read classification is skipped.
+# Status: $ROOT/status/<S>.refine.$TAG_RULE; log
 # $ROOT/logs/<S>.refine.$TAG_RULE.log. Touch $ROOT/PAUSE to stop taking new samples (a running one finishes).
 set -uo pipefail
 ROOT=${ROOT:-$HOME/Documents/prFBA/mag_pipeline/runs/salterns_all}
@@ -28,7 +33,8 @@ LANE=${LANE:-1}
 PY=$HOME/Documents/py_venv/bin/python
 export MAGP_GTDB_SKANI_DB=$HOME/Documents/prFBA/skani_db/skani_gtdb_r226-v0.3 GIT_OPTIONAL_LOCKS=0
 TAG=refine.$TAG_RULE
-Q=$ROOT/queue.$TAG.txt
+Q=${Q:-$ROOT/queue.$TAG.txt}
+CPU_READS=${CPU_READS:-1}
 REFINE_ARGS=""
 for kv in $PARAMS; do REFINE_ARGS+="--param $kv "; done
 mkdir -p "$ROOT/status" "$ROOT/logs"
@@ -69,7 +75,7 @@ do_refine() {
   fi
   # as the lane: reads on FM only for the 21 R2/R2A/R2_restored samples; the 18 R1/SF2 keep theirs on poplar
   # (STAGE/<S>/READS_ON_POPLAR) and get the contig stage here, the read sub-step through the decision-2 route
-  [ -e "$HOME/Documents/unassembled_nt_lca/salterns/runs/$s/$s.unassembled.mask.npy" ] \
+  [ "$CPU_READS" = 1 ] && [ -e "$HOME/Documents/unassembled_nt_lca/salterns/runs/$s/$s.unassembled.mask.npy" ] \
     && [ ! -e "$STAGE/$s/READS_ON_POPLAR" ] || reads=(--no-reads)
   step "$st" "$lg" pipeline $PY -m mag_pipeline pipeline run --run-dir "$run" --rule "$RULE" \
       --args "refine=${REFINE_ARGS% }" --threads "$THREADS" --until recruit-qc "${reads[@]}" || return 1
@@ -83,7 +89,7 @@ do_refine() {
 
 main() {   # one function, "main; exit" at the end: bash has parsed the whole loop before it runs
 cd "$SNAP" || exit 1
-log "rule $RULE, refine args: ${REFINE_ARGS% }"
+log "rule $RULE, refine args: ${REFINE_ARGS% }; queue $Q; CPU_READS=$CPU_READS"
 while :; do
   [ -e "$ROOT/PAUSE" ] && { log "paused"; sleep 300; continue; }
   [ -s "$Q" ] || { log "queue empty; lane done"; break; }

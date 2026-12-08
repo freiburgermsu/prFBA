@@ -1133,3 +1133,13 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - ~11:15 AM CST 12-08: Andrew CONFIRMED the tier objectives (README §3: Q = c − 5f for t_P; net capture, "more correct
   than not", for t_L; reads go to the best-fitting MAG among all hits). Next: build the held-out and leave-MAG-out arms
   (6 samples, FM, GPU classify) per README §4.
+- ~11:35 AM CST 12-08: README §7 frozen before any arm output (f5e1a53). Arms code fd6c824 (credit_rule.py = the E0
+  rule shared by arms and production; arms.py; run_arms.sh), unit read-credit-arms on FM from 11:34 AM CST, work
+  /mnt/hot/read_credit_tiers, log arms.log. Sets: M = 25/25/25/21/15/14; no two test MAGs in any sample reach skani's
+  reporting floor (positive control: concoct.bin.051_sub vs its grouped ref 98.3), so A/B follow crc32 order alone.
+  R2_B_D2 labels: 3.18 M pairs labelled to M; held-out 305,940 own pairs, leave-out 2.0 M after the 100k cap.
+  NULL ARM PASSED 11:40 AM CST: 200,000 pairs, 0 differences (status, best_genome, best_identity, tier) vs the stored
+  production calls. Added before any leave-arm calls (advisor): support_target.py (closest TARGET-leaf genome per
+  left-out MAG next to the frozen any-genome guard; thin target support = t_P unsupported, tell Andrew) and
+  production_tiers_report.py (P/L pairs per run from the stored calls). GTDB-Tk on the 335: class tree 2/8 at
+  11:33 AM CST, ~35 min per tree (pplacer mmap 75 GB under MemoryHigh 80G; not raised: other heavy FM jobs running).

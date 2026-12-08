@@ -1130,3 +1130,6 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   target's leaf) reproduces RECRUITED pair for pair (R2A_B_H2O 184,570/184,570, 0 extra; first 9 R1 runs exact).
   All 39 runs: 3,988,896/3,988,896 RECRUITED pairs reproduced, 0 extra, 0 mag mismatch (E0 PASSED 10:48 AM CST;
   e0_emulation.tsv). Calibration arms wait for Andrew's OK on the objectives (README §3).
+- ~11:15 AM CST 12-08: Andrew CONFIRMED the tier objectives (README §3: Q = c − 5f for t_P; net capture, "more correct
+  than not", for t_L; reads go to the best-fitting MAG among all hits). Next: build the held-out and leave-MAG-out arms
+  (6 samples, FM, GPU classify) per README §4.

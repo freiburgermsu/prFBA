@@ -1624,3 +1624,9 @@ on their coverage and internal likeness".
   accounting. The calibration objectives are formalized and declared before any run
   (analysis/read_credit_tiers/); step 8 production on the salterns runs stays held until the tiers
   are implemented, because they redefine "uncredited reads".
+* Read-credit tier objectives, confirmed 2026-12-08 ~11:15 AM CST (Andrew: "yes, I agree with your approaches for
+  using the standard MAG quality score as the basis for determining the precise threshold and the more correct than
+  not threshold for the lower bound, given that the reads go to the best fitting MAG among all of the hits"):
+  t_P = argmax c(t) − 5·f(t); t_L = argmax over t < t_P of net capture [c(t) − c(t_P)] − [f(t) − f(t_P)]; a pair is
+  credited only to the leaf of its best hit among all hits (a tie across leaves credits nobody), as step 6 does now.
+  Design and truth arms: analysis/read_credit_tiers/README.md.

@@ -33,6 +33,11 @@ That is option (B) of the memo, with two tiers instead of one fixed floor:
 * **E0, a check before anything is credited.** At t_P = 0.995 the emulation from stored calls must reproduce
   RECRUITED pair for pair on every run, or every difference must be explained (for example `exp_identity` /
   Phred-gate effects). The tiers are not used until E0 passes.
+* **E0 result (2026-12-08, 10:43–10:48 AM CST): PASSED on all 39 runs** (`e0_emulation.py`, `e0_emulation.tsv`).
+  * All 3,988,896 RECRUITED pairs are reproduced, with the same MAG. There are 0 extra and 0 missing.
+  * Rule: best_identity ≥ 0.995; best genome and every tied genome on one leaf; that leaf a plan.json target's.
+  * 11 pairs with a truncated tie list (`,...`) are skipped as not unique, and none of them is RECRUITED.
+  * So the P and L tiers can be computed from the stored calls at any t ≥ 0.80.
 * **Floor.** The classifier keeps blocks only at identity ≥ 0.80, so t_L cannot go below 0.80 without
   reclassifying.
 

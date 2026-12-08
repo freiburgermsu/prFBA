@@ -1128,4 +1128,5 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 10:43 AM CST 12-08: read-credit tiers E0 (analysis/read_credit_tiers/e0_emulation.py, unit read-tiers-e0): the P tier
   at 0.995 emulated from reads_all.reads.tsv.gz (best_identity >= t, best + tied genomes on one leaf, a plan.json
   target's leaf) reproduces RECRUITED pair for pair (R2A_B_H2O 184,570/184,570, 0 extra; first 9 R1 runs exact).
-  Calibration arms wait for Andrew's OK on the objectives (README §3).
+  All 39 runs: 3,988,896/3,988,896 RECRUITED pairs reproduced, 0 extra, 0 mag mismatch (E0 PASSED 10:48 AM CST;
+  e0_emulation.tsv). Calibration arms wait for Andrew's OK on the objectives (README §3).

@@ -37,17 +37,22 @@ LOW_IDENTITY pairs that step 6 called to a MAG, split by the raw call's best gen
 
 ## What lowering the read cut costs (existing evidence)
 
-Illumina leave-one-MAG-out on CAN_2 (`kaiju_read_recruitment/UNASSEMBLED_READS.md` §4). A removed MAG's reads are classified, and the share credited to another MAG's leaf is the false credit:
+Illumina leave-one-MAG-out on CAN_2 (`kaiju_read_recruitment/UNASSEMBLED_READS.md` §4). The 136,351 reads of the removed MAGs (150 bp; `classify --preset sr --min-block 50 --cov-min 0.8`) are classified, and the share credited to another MAG's leaf is the false credit:
 
 | t_species | false credit, pooled | own reads at the right leaf |
 |---|---|---|
 | 0.95 | 19.4% (6.3% without one near-conspecific MAG) | 84.3% |
 | 0.985 | 8.9% | 68.5% |
-| 0.995 (in force) | 3.2% | 49.3% |
+| 0.995 (in force) | 3.2% (set A 4.8%, set B 0.2%) | 49.3% |
+
+* **Only the false-credit column tests anything.** The recall column is circular: its truth labels are the MAG-only nucleotide calls.
+* **The Phred-aware gate** (t_deficit 0.005) gives 3.6% false credit at 52.1% recall.
+* **Concentration.** One *Competibacter* trio at 97.5% ANI (CAN_2_bin.85) holds 44,387 of the reads.
+* **Grouped catalogue.** A rerun with that trio merged into one species group (branch species-groups) exists for nanopore only. There, the 5% rule picks 0.96. Illumina has not been rerun on the grouped DB.
 
 * **0.995 is costly.** It keeps false credit under 5% at the cost of about half of a MAG's own reads.
 * **A lower floor costs precision.** It recovers own reads but also credits relatives the MAG does not contain: a strain or congener in the community, absent from the DB, that lands on the MAG's reference.
-* **The evidence is not from this habitat.** It is a wetland sample, not salterns.
+* **The evidence is not from this habitat.** CAN_2 is one of EmilyKin's CAN samples (sludge lineages such as *Competibacter*), not salterns.
 
 ## Options
 

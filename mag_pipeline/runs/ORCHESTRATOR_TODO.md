@@ -1149,3 +1149,10 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   stratum t_P 0.98 (congener) vs 0.94 (distant). Max-min over strata (mix-free): t_P 0.98 (840/1,000), t_L 0.96.
   Production: 0.96/0.94 -> P 11.31 M, L 1.90 M; 0.98/0.96 -> P 9.13 M, L 2.18 M (RECRUITED today 3.99 M; 726.3 M
   unbinned pairs). ASKED Andrew to choose; step 8 stays held; taxfold (Kaiju session) must fold only non-tier pairs.
+- ~1:05 PM CST 12-08: post hoc (posthoc.py; advisor's checks) corrects the 12:29 entry. Max-min = the congener optimum
+  (not mix-free); congener evidence concentrated (top MAG 34%, top 5 79% of false pairs at 0.96, cut 85). False credit
+  is half relatives (genome-wide, at 0.96-0.99, removable by t) and half shared sequence through grouped references
+  (subset of contigs, often exact: mis-binning or mobile elements; no t removes it). Today's 0.995 = EXACT MATCH (no
+  identity between 0.9934 and 1.0). Arm rates do NOT transfer to production (two-point fit needs 1.03 billion foreign
+  pairs > 726 M pool), so production purity of any P tier is unmeasured. Asked Andrew: frozen 0.96/0.94, post hoc
+  0.98/0.96, or more arms first. Nothing implemented; step 8 held; taxfold not messaged.

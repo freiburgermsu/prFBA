@@ -226,30 +226,60 @@ hoc):
 * Only genomes on a target leaf can receive credit. Just 9 left-out MAGs have one at ANI ≥ 85 (5 more at 80–85).
 * The other 111 have none within skani's range (about 80).
 
-False credit by stratum:
+False credit by stratum (posthoc.py strata, results/posthoc_strata.json):
 
-| left-out MAGs | n | f@0.94 | f@0.96 | f@0.98 | f@0.995 | Q-optimal t_P / t_L |
+| left-out MAGs (closest creditable genome) | n | f@0.94 | f@0.96 | f@0.98 | f@0.995 | Q-optimal t_P / t_L |
 |---|---|---|---|---|---|---|
-| creditable genome ≥ 85 | 9 | 0.0782 | 0.0355 | 0.0091 | 0.0010 | 0.98 / 0.96 |
-| creditable genome ≥ 80 | 14 | | | | | 0.98 / 0.96 |
-| none (< 80) | 111 | 0.0055 | 0.0042 | 0.0030 | 0.0016 | 0.94 / 0.90 |
+| ≥ 85 ANI ("congener") | 9 | 0.0782 | 0.0355 | 0.0091 | 0.0010 | 0.98 / 0.96 |
+| < 85 | 116 | | | | | 0.95 / 0.92 |
+| ≥ 80 ANI | 14 | | | | | 0.98 / 0.96 |
+| < 80 (none in skani range) | 111 | 0.0055 | 0.0042 | 0.0030 | 0.0016 | 0.94 / 0.90 |
 
 How to read this:
 * **The pooled optimum follows the arms' mix.** 87% of leave-out pairs come from distant MAGs, so the pooled 0.96
   reflects which MAGs were in M. The share of production's pool that comes from congeners of target MAGs is unknown.
-* **A mix-free choice.** Maximise the lower of the two strata's Q (c is shared).
-  * That gives **t_P = 0.98**: 840 of 1,000 bootstraps, the rest 0.97 (MAGs resampled within strata).
-  * Q there is 0.741 distant and 0.711 congener. At 0.96 it is 0.782 and 0.626.
-* **t_L = 0.96 under t_P = 0.98.** Net capture is positive in both strata (+0.046 distant, +0.021 congener). At 0.94
-  it is negative for congeners.
-* **A floor no threshold removes.** The distant stratum's f stays at 0.16% even at 0.995. That is near-identical
-  shared sequence (mobile elements, or bin contamination in the labels).
+* **A worst-case choice, not a mix-free one.** Maximise the lower of the two strata's Q (c shared).
+  * t_P = 0.98 and t_L = 0.96 at either cut.
+  * That is the congener optimum: the congener stratum is the lower of the two at every t from 0.80 to 0.99.
+  * Bootstrap, MAGs resampled within strata (seed 0): 0.98 in 957 of 1,000 at cut 85, 840 of 1,000 at cut 80.
+  * Q at 0.98 is 0.741 distant and 0.711 congener (cut 85); at 0.96 it is 0.782 and 0.626.
+* **The congener evidence is thin and concentrated.** At cut 85 one MAG holds 34% of the congener false pairs at
+  0.96, and five MAGs hold 79% (cut 80: 26% and 62%).
 
-Production (production_tiers_report.py; 39 runs, 726.3 M unbinned pairs; RECRUITED today at 0.995 = 3,988,896):
+Where the false credit goes (posthoc.py trace, results/posthoc_trace.tsv; 71,288 false pairs at ≥ 0.96). There are two
+kinds, roughly half each:
+* **Relatives.**
+  * What it is: the left-out MAG's reads spread over most of its contigs, credited through another MAG's own
+    contigs at 0.96–0.99 and almost never at exact match.
+  * Example: R2_B_D2 metabat2.bin.055 → maxbin2.Bin.022, 9,075 pairs on 164 of 172 contigs, 48 exact. Also
+    R1_A_D2 Bin.020_sub, R1_B_D1 bin.106, Bin.022_sub, Bin.018_sub and R2_A_D1 Bin.007.
+  * A higher t removes this kind.
+* **Shared sequence.**
+  * What it is: pairs from a subset of the left-out MAG's contigs, credited through another MAG's grouped reference,
+    often at exact match. 45.9% of the false pairs go through grouped references.
+  * Example: R2_B_D2 bin.004_sub → Bin.065, 90% on one 73-kb contig, 791 exact. Also R2_A_D1 bin.009 (2,148 of
+    2,916 exact), SF2_A_H2O bin.011_sub and Bin.085_sub (both into Bin.054's reference), and R1_A_D2 bin.093.
+  * Likely cause: mis-binned contigs, which is label noise, or mobile elements shared with the reference isolate. No
+    threshold removes it, and it is most of the 0.16% exact-match floor.
+
+**Today's 0.995 is an exact-match threshold** (posthoc.py quant). No held-out pair has best_identity between 0.9934 and
+1.0; all 816,466 above 0.9934 are 1.0000, because identities are per-mate block ratios. So c, f and Q are identical
+at 0.995 and 0.998.
+
+**The arm rates do not transfer to production** (posthoc.py transfer, results/posthoc_transfer.json).
+* Production's credited pairs at each grid t were fitted as own·c(t) + foreign·f(t).
+* The two-point solve (0.995, 0.96) needs 1.03 billion foreign pairs, more than the 726.3 M pool.
+* The best fit (NNLS, relative error) misses by −17% to +23%, systematically.
+* So the purity of a P tier in production is not measured by the arms. The arms rank the thresholds; they do not say
+  what share of production's P credit is correct.
+
+Production (production_tiers_report.py; 39 runs, 726.3 M unbinned pairs; RECRUITED today at 0.995 = 3,988,896, all
+exact matches). Purity unmeasured:
 
 | t_P / t_L | P pairs | L pairs |
 |---|---|---|
 | 0.96 / 0.94 (frozen) | 11,308,415 | 1,902,881 |
-| 0.98 / 0.96 (max-min) | 9,127,691 | 2,180,724 |
+| 0.98 / 0.96 (post hoc worst case) | 9,127,691 | 2,180,724 |
 
-The choice between the frozen and the max-min thresholds is Andrew's. Step 8 stays held until he picks.
+The choice is Andrew's: the frozen 0.96 / 0.94, the post-hoc worst case 0.98 / 0.96, or more arms first. Step 8 stays
+held, and the tiers are not implemented, until he picks.

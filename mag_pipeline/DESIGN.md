@@ -989,13 +989,17 @@ shortfall is reported.
 * **Unbinned reads**: pairs with no mate on a binned contig = the campaign's unassembled pairs
   (`<S>.unassembled.mask.npy`) plus pairs whose `assembly.mappings.parquet` rows fall only on
   contigs outside the final MAGs. Classified with `--backend cpu --preset sr`, Illumina tiers
-  (t_species 0.995); species-leaf calls credit the MAG. Reads are a membership table; they do
-  not change MAG FASTAs.
+  (t_species 0.995). Credit (two tiers, adopted 2026-12-08 ~7:35 PM CST, §12 and
+  analysis/read_credit_tiers/README.md §11): a pair whose best and tied genomes all sit on one
+  target MAG's leaf is RECRUITED to that MAG at best_identity >= t_L 0.96, with credit_tier P at
+  >= t_P 0.98 and L below (recruit.DEFAULT_PARAMS read_credit). Before 2026-12-08 only
+  species-leaf calls (identity >= 0.995, in practice exact matches) credited the MAG; those are
+  all P. Reads are a membership table; they do not change MAG FASTAs.
 * Outputs: `recruit/contig_assignments.tsv`
   (`contig length mag identity aln_frac runner_up_identity tnf_z cov_z status reason`),
   `recruit/call_evidence.tsv` (`contig length best_genome n_blocks aln_frac span_frac ins_bp
   identity identity_columns matches runner_up_genome runner_up_identity runner_up_aln_frac`),
-  `recruit/read_assignments.parquet` (`read_ordinal mag identity tier status`; a head
+  `recruit/read_assignments.parquet` (`read_ordinal mag identity tier status credit_tier`; a head
   subsample, `--reads-max-pairs N`, goes to `read_assignments.head<N>.parquet` instead),
   `recruit/bins/<mag>.fa` (final MAG + recruited contigs), `recruit/qc/qc.tsv`
   (CheckM2 + GUNC after recruitment), `recruit/summary.json`.

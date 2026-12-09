@@ -454,5 +454,14 @@ Pilot first: R2_B_H2O. Then the other 38 in three units, each set to stop at its
 * **Gate and DB:** the gate was applied before and after each import, and the DB hash did not change.
 * **Step-8 snapshot prod_v3_2026-12-06** accepts all 39 runs: pipeline.whole_pool_reads_db returns the DB key, and
   gate_check('cluster') is ok / applied. Its cluster.py is byte-identical to the frozen one.
-* **No-reference MAGs:** 891 of the 1,390 credited MAG entries have no grouped reference (ref_class own_decoy or
-  no_reference). Their P + L credit, 479,631 pairs, comes from their own contigs only.
+* **No-reference MAGs:** 891 of the 1,390 credited MAG entries have no grouped reference. By ref_class: own_decoy 385
+  (325,191 pairs), no_reference 485 (151,717) and cluster 21 (2,723). Their P + L credit, 479,631 pairs (4.2%), comes
+  from their own contigs only, since a shared (cluster) reference sits on a separate leaf. The arms calibrated only
+  grouped-reference MAGs.
+* **Concentration:** one MAG, R2A_A_H2O__maxbin2.Bin.018 (grouped), holds 3,066,087 of the 11,308,415 credited pairs
+  (27%): P 2,578,088, L 487,999. Its run, R2A_A_H2O, holds 2,620,205 of the 7,319,519 promoted pairs (36%).
+* **Resume safety:** the prod_v3 driver's dry run on R2_B_H2O plans recruit as 'skip (done)'; pipeline.json marks
+  recruit done on all 39. A recruit rerun (--redo or --only recruit) from a snapshot before 7ed69fc would rewrite
+  the tables without tiers and return the promoted pairs to the pool. Run any such rerun from read_tiers_2026-12-08
+  or later. Before step 8, the parquet metadata key read_credit (or reimport.py verify <S>) shows the tiers are in
+  place.

@@ -1180,7 +1180,8 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   recruit.py (README §11, DESIGN §12): cluster.py stays frozen, so a P or L pair is written RECRUITED with a new
   read_assignments column credit_tier (P / L); summary.json 'reads' gains credit_tiers (per-MAG P / L + ref_class,
   transitions). DEFAULT_PARAMS read_credit {t_P 0.98, t_L 0.96}; tests pass (test_core_io
-  test_later_stage_names_are_the_drivers fails before and after: clusters_v3 not in LATER_STAGE_DIRS, unrelated).
+  test_later_stage_names_are_the_drivers fails: clusters_v3 not in LATER_STAGE_DIRS; pipeline.py and runs.py are
+  not touched by this change).
   Taxfold session told to hold until the rewrite is verified. Next: code snapshot, pilot re-import of one run with
   backups and the README §11 checks, then the other 38. Step 8 hold ends with the tiers; launching it is Andrew's call.
 - 8:47 PM CST 12-08: READ TIERS LIVE on all 39 salterns combined_031 runs (README §11 re-import result). Pilot

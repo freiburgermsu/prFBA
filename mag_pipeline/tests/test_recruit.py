@@ -379,6 +379,63 @@ def test_read_assignments_parquet(tmp_path):
     assert by_mag == {A: 1} and by_status["RECRUITED"] == 1
 
 
+def test_read_credit_tiers(tmp_path):
+    """Two-tier read credit (analysis/read_credit_tiers/README.md §2 and §11): a pair whose best and tied
+    genomes sit on one target-MAG leaf is RECRUITED at best_identity >= t_L, P at >= t_P (the parsed
+    call value: 0.98 and 0.96 sit on the grid), L below; every other status is unchanged."""
+    import pyarrow.parquet as pq
+    p = tmp_path / "r.reads.tsv.gz"
+    rows = [
+        ("C", "7", 10, "0.9990", ["101.1"], "species", "leaf", "101.1", "species"),     # P (species leaf)
+        ("C", "12", 99, "0.9900", ["101.1"], "genus", "tier_cap", "101.1", "genus"),    # P (promoted)
+        ("C", "21", 99, "0.9700", [A, "101.1"], "genus", "tier_cap", A, "genus"),       # L: own contig + ref
+        ("C", "22", 99, "0.9500", ["101.1"], "genus", "tier_cap", "101.1", "genus"),    # below t_L
+        ("C", "23", 99, "0.9800", ["101.1"], "genus", "tier_cap", "101.1", "genus"),    # P on the grid
+        ("C", "24", 99, "0.9600", ["101.1"], "genus", "tier_cap", "101.1", "genus"),    # L on the grid
+        ("C", "13", 98, "0.9990", ["101.1", "505.1"], "species", "lca", "101.1", "genus"),
+        ("C", "25", 99, "0.9900", ["101.1", "..."], "genus", "tier_cap", "101.1", "genus"),  # truncated
+        ("C", "26", 99, "0.9900", ["101.1", "505.1"], "genus", "tier_cap", "101.1", "genus"),  # two leaves
+        ("C", "27", 99, "0.9900", [F], "genus", "tier_cap", F, "genus"),                # non-target MAG
+        ("C", "28", 99, "0.9900", ["505.1"], "genus", "tier_cap", "505.1", "genus"),    # decoy
+        ("C", "29", 99, "0.9900", ["404.1"], "genus", "tier_cap", "404.1", "genus"),    # cluster leaf
+        ("C", "9", 40, "1.0000", ["404.1"], "species", "leaf", "404.1", "species"),
+        ("U", "15", 0, "", [], "", "no_hit", "", ""),
+    ]
+    _write_calls(p, rows)
+    out = tmp_path / "read_assignments.parquet"
+    tiers = {}
+    by_status, by_mag = RC.write_read_assignments(str(p), str(out), GL, LEAVES, chunk=3,
+                                                  read_credit={"t_P": 0.98, "t_L": 0.96}, tiers=tiers)
+    d = pq.read_table(out).to_pydict()
+    got = {o: (s, m, c) for o, s, m, c in zip(d["read_ordinal"], d["status"], d["mag"], d["credit_tier"])}
+    assert got[7] == ("RECRUITED", A, "P") and got[12] == ("RECRUITED", A, "P")
+    assert got[21] == ("RECRUITED", A, "L") and got[23] == ("RECRUITED", A, "P")
+    assert got[24] == ("RECRUITED", A, "L")
+    assert got[22] == ("LOW_IDENTITY", A, None)
+    for o, st in ((13, "AMBIGUOUS"), (25, "LOW_IDENTITY"), (26, "LOW_IDENTITY"), (27, "LOW_IDENTITY"),
+                  (28, "LOW_IDENTITY"), (29, "LOW_IDENTITY"), (9, "CLUSTER_CREDIT"), (15, "UNCLASSIFIED")):
+        assert got[o][0] == st and got[o][2] is None, o
+    assert d["tier"][d["read_ordinal"].index(12)] == "genus"            # mag_read_lca's tier is kept
+    assert by_mag == {A: 5} and by_status["RECRUITED"] == 5
+    assert dict(tiers["P"]) == {A: 3} and dict(tiers["L"]) == {A: 2}
+    assert dict(tiers["transitions"]) == {("LOW_IDENTITY", "RECRUITED"): 4}
+    cs = RC.credit_summary(tiers, {"per_mag": {A: {"ref_class": "grouped"}}}, {"t_P": 0.98, "t_L": 0.96})
+    assert cs["pairs"] == {"P": 3, "L": 2} and cs["by_mag"][A] == {"P": 3, "L": 2, "ref_class": "grouped"}
+    assert cs["no_reference_mags"] == {} and cs["transitions"] == {"LOW_IDENTITY->RECRUITED": 4}
+    # read_credit None: the species-leaf rule alone, no credit_tier
+    out0 = tmp_path / "read_assignments0.parquet"
+    by_status0, by_mag0 = RC.write_read_assignments(str(p), str(out0), GL, LEAVES, read_credit=None)
+    d0 = pq.read_table(out0).to_pydict()
+    assert by_mag0 == {A: 1} and set(d0["credit_tier"]) == {None}
+    assert [s for s in d0["status"] if s == "RECRUITED"] == ["RECRUITED"]
+    # thresholds: 0.80 <= t_L <= t_P <= t_species
+    assert RC.check_params({"read_credit": None}) == {"read_credit": None}
+    for bad in ({"t_P": 0.95, "t_L": 0.96}, {"t_P": 0.98}, {"t_P": 0.999, "t_L": 0.96},
+                {"t_P": 0.98, "t_L": 0.70}):
+        with pytest.raises(ValueError, match="read_credit"):
+            RC.check_params({"read_credit": bad})
+
+
 def _campaign(tmp_path, n=10):
     import pyarrow as pa
     import pyarrow.parquet as pq

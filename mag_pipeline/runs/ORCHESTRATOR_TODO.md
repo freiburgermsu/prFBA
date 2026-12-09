@@ -1176,3 +1176,10 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   reference-only, 2% when own-contig-only). Congeners mostly partial relatives (AF_q 2-33%; one genome-wide).
   Production at 0.98/0.96: P 9.13 M, L 2.18 M (purity unmeasured). (Corrected 3:10 PM CST after advisor review.)
   Reported to Andrew; implementing the tiers, telling taxfold, and releasing step 8 wait for his go.
+- ~7:35 PM CST 12-08: Andrew ADOPTED t_P 0.98 / t_L 0.96 ("yes adopt the .98/.96 threshold ratio"). Implemented in
+  recruit.py (README §11, DESIGN §12): cluster.py stays frozen, so a P or L pair is written RECRUITED with a new
+  read_assignments column credit_tier (P / L); summary.json 'reads' gains credit_tiers (per-MAG P / L + ref_class,
+  transitions). DEFAULT_PARAMS read_credit {t_P 0.98, t_L 0.96}; tests pass (test_core_io
+  test_later_stage_names_are_the_drivers fails before and after: clusters_v3 not in LATER_STAGE_DIRS, unrelated).
+  Taxfold session told to hold until the rewrite is verified. Next: code snapshot, pilot re-import of one run with
+  backups and the README §11 checks, then the other 38. Step 8 hold ends with the tiers; launching it is Andrew's call.

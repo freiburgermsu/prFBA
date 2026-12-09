@@ -97,7 +97,8 @@ campaign_dir) and <run>/iter<k>/{hits_mapped.json, audit/panel.tsv}.
 6. Outputs (recruit/): contig_assignments.tsv (CONTIG_COLUMNS), call_evidence.tsv
    (CALL_EVIDENCE_COLUMNS: the winning genome's evidence of every called contig), bins/<mag>.fa
    (targets: final MAG + recruited contigs), membership.tsv (+ recruited flag),
-   read_assignments.parquet (READ_COLUMNS), plan.json, summary.json; recruit_qc() stages
+   read_assignments.parquet (READ_COLUMNS; credit_tier P / L of the RECRUITED pairs, DEFAULT_PARAMS
+   read_credit), plan.json, summary.json; recruit_qc() stages
    recruit/bins and runs CheckM2/GUNC into recruit/qc/ (qc.tsv with qc.QC_COLUMNS,
    before_after.tsv). A contig run whose DB differs from the one the read outputs were made with
    deletes those read outputs (their statuses belong to the old DB).
@@ -153,7 +154,10 @@ import mag_skani_hits as MSH            # noqa: E402  (prFBA root is on sys.path
 LCA_SCRIPT = os.path.join(C.PRFBA, "mag_read_lca.py")
 CONTIG_COLUMNS = ("contig", "length", "mag", "identity", "aln_frac", "runner_up_identity",
                   "tnf_z", "cov_z", "status", "reason")
-READ_COLUMNS = ("read_ordinal", "mag", "identity", "tier", "status")
+READ_COLUMNS = ("read_ordinal", "mag", "identity", "tier", "status", "credit_tier")
+#: Two-tier read credit (Andrew 2026-12-08: "separate accounting for reads that match precisely but also reads that
+#: match at a lower threshold"; thresholds adopted ~7:35 PM CST, analysis/read_credit_tiers/README.md §10-11).
+CREDIT_TIERS = ("P", "L")
 CALL_EVIDENCE_COLUMNS = ("contig", "length", "best_genome", "n_blocks", "aln_frac", "span_frac",
                          "ins_bp", "identity", "identity_columns", "matches",
                          "runner_up_genome", "runner_up_identity", "runner_up_aln_frac")
@@ -178,7 +182,8 @@ OVERLAP_FRAC = 0.5      # a recruit aligned over >= this fraction to the MAG's o
                         # duplicates MAG sequence (diagnostic in summary.json; not a status)
 WINNERS = ("own_contigs", "grouped_reference")      # what a RECRUITED contig aligned best to
 STATUSES = {
-    "RECRUITED": "added to the MAG's FASTA (contigs) / credited to the MAG (reads)",
+    "RECRUITED": "added to the MAG's FASTA (contigs) / credited to the MAG (reads: best and tied genomes on "
+                 "one target-MAG leaf at best_identity >= read_credit t_L; credit_tier P at >= t_P, else L)",
     "CLUSTER_CREDIT": "species-level call on a reference shared by >= 2 conspecific MAGs; credited "
                       "to the cluster only, never added to a FASTA",
     "AMBIGUOUS": "tie across leaves (LCA above species) or runner-up leaf within the margin",
@@ -200,6 +205,9 @@ DEFAULT_PARAMS = {
     "contig_preset": "asm20", "contig_knobs": {},  # mag_read_lca DEFAULT_READ_KNOBS otherwise
     "read_preset": "sr", "read_knobs": {"min_block": 50, "cov_min": 0.8, "t_species": 0.995},
     "mm_args": "-N 50 -p 0.5",
+    # read credit tiers: a pair whose best and tied genomes sit on one target-MAG leaf is RECRUITED at
+    # best_identity >= t_L (credit_tier P at >= t_P, else L); None = the species-leaf rule alone
+    "read_credit": {"t_P": 0.98, "t_L": 0.96},
 }
 LENGTH_BANDS = ((1000, 2500), (2500, 5000), (5000, 10000), (10000, 50000), (50000, None))
 EPS = 1e-9
@@ -243,6 +251,13 @@ def check_params(params):
     if "exclusive_rule" in p and p["exclusive_rule"] not in EXCLUSIVE_RULES:
         raise ValueError(f"exclusive_rule must be one of {EXCLUSIVE_RULES}, "
                          f"not {p['exclusive_rule']!r}")
+    if p.get("read_credit") is not None:
+        rc = p["read_credit"]
+        if not (isinstance(rc, dict) and set(rc) == {"t_P", "t_L"}):
+            raise ValueError(f"read_credit must be None or {{'t_P': x, 't_L': y}}, not {rc!r}")
+        ts = {**DEFAULT_PARAMS["read_knobs"], **(p.get("read_knobs") or {})}.get("t_species", 0.995)
+        if not 0.80 <= float(rc["t_L"]) <= float(rc["t_P"]) <= float(ts):
+            raise ValueError(f"read_credit needs 0.80 <= t_L <= t_P <= t_species ({ts}), not {rc}")
     for k in ("contig_knobs", "read_knobs"):
         if k in p:
             if not isinstance(p[k], dict):
@@ -1465,11 +1480,37 @@ def read_status(call, genome_leaf, leaves):
     return None, "AMBIGUOUS"
 
 
+def credit_call(call, mag, status, genome_leaf, leaves, read_credit):
+    """(mag, status, credit_tier) of one call under the two-tier read credit. A classified call whose
+    tie list is complete and whose best and tied genomes all sit on one leaf of a target MAG, at
+    best_identity (the parsed call value, not the float32 column) >= t_L, is RECRUITED to that MAG:
+    credit_tier P at >= t_P, else L. A species-leaf RECRUITED row keeps its MAG and gets P (or L
+    below t_P). Every other status is unchanged (credit_tier None). read_credit None: the species-leaf
+    rule alone, credit_tier None everywhere."""
+    if not read_credit:
+        return mag, status, None
+    ident = call["best_identity"]
+    if status == "RECRUITED":
+        return mag, status, ("P" if ident is not None and ident >= read_credit["t_P"] else "L")
+    if status == "CLUSTER_CREDIT" or call["status"] != "C" or ident is None \
+            or ident < read_credit["t_L"] or call["tied_truncated"]:
+        return mag, status, None
+    lv = {genome_leaf.get(g) for g in call["tied"] + [call["best_genome"]]}
+    if len(lv) != 1:
+        return mag, status, None
+    info = leaves.get(lv.pop()) or {}
+    if info.get("kind") != "mag":
+        return mag, status, None
+    return info["mag"], "RECRUITED", ("P" if ident >= read_credit["t_P"] else "L")
+
+
 def write_read_assignments(reads_tsv, out_parquet, genome_leaf, leaves, chunk=1_000_000,
-                           metadata=None):
+                           metadata=None, read_credit=None, tiers=None):
     """reads.tsv.gz (read id = raw pair ordinal) -> parquet (READ_COLUMNS). metadata (a JSON-able
     dict, e.g. the subsample size and the pool size) goes to the schema metadata under
-    PARQUET_META_KEY. Returns counters."""
+    PARQUET_META_KEY. read_credit: the two-tier rule (credit_call). Returns (by_status, by_mag) of
+    the final statuses (by_mag: RECRUITED pairs, P and L together); tiers, when a dict, receives
+    P / L Counters by MAG and the status transitions {(species-leaf status, final status): n}."""
     import pyarrow as pa
     import pyarrow.parquet as pq
     C.check_writable(out_parquet)
@@ -1480,7 +1521,7 @@ def write_read_assignments(reads_tsv, out_parquet, genome_leaf, leaves, chunk=1_
 
     schema = pa.schema([("read_ordinal", pa.int64()), ("mag", pa.string()),
                         ("identity", pa.float32()), ("tier", pa.string()),
-                        ("status", pa.string())])
+                        ("status", pa.string()), ("credit_tier", pa.string())])
     if metadata is not None:
         schema = schema.with_metadata({PARQUET_META_KEY: json.dumps(metadata, sort_keys=True,
                                                                      default=str).encode()})
@@ -1498,16 +1539,22 @@ def write_read_assignments(reads_tsv, out_parquet, genome_leaf, leaves, chunk=1_
             buf[c].clear()
 
     try:
+        tP, tL, trans = collections.Counter(), collections.Counter(), collections.Counter()
         for call in iter_calls(reads_tsv):
-            mag, st = read_status(call, genome_leaf, leaves)
+            mag0, st0 = read_status(call, genome_leaf, leaves)
+            mag, st, ct = credit_call(call, mag0, st0, genome_leaf, leaves, read_credit)
             buf["read_ordinal"].append(int(call["id"]))
             buf["mag"].append(mag)
             buf["identity"].append(call["best_identity"])
             buf["tier"].append(call["tier"] or None)
             buf["status"].append(st)
+            buf["credit_tier"].append(ct)
             by_status[st] += 1
+            if st != st0:
+                trans[(st0, st)] += 1
             if st == "RECRUITED":
                 by_mag[mag] += 1
+                (tP if ct == "P" else tL)[mag] += 1
             if len(buf["read_ordinal"]) >= chunk:
                 flush()
         flush()
@@ -1519,7 +1566,27 @@ def write_read_assignments(reads_tsv, out_parquet, genome_leaf, leaves, chunk=1_
         if os.path.exists(tmp):
             os.remove(tmp)
         raise
+    if isinstance(tiers, dict):
+        tiers.update(P=tP, L=tL, transitions=trans)
     return by_status, by_mag
+
+
+def credit_summary(tiers, plan, read_credit):
+    """summary.json 'reads' -> 'credit_tiers': thresholds, P / L pairs, per-MAG P / L with the MAG's
+    ref_class (MAGs without a grouped reference listed apart: README §1 of read_credit_tiers) and the
+    status transitions the tiers made."""
+    if not read_credit:
+        return {"rule": "species-leaf only (read_credit None)"}
+    pm = plan.get("per_mag") or {}
+    mags = sorted(set(tiers["P"]) | set(tiers["L"]))
+    by_mag = {m: {"P": int(tiers["P"][m]), "L": int(tiers["L"][m]),
+                  "ref_class": (pm.get(m) or {}).get("ref_class")} for m in mags}
+    return {"t_P": read_credit["t_P"], "t_L": read_credit["t_L"],
+            "rule": "best and tied genomes on one target-MAG leaf, parsed best_identity >= t_L; P at >= t_P",
+            "pairs": {"P": int(sum(tiers["P"].values())), "L": int(sum(tiers["L"].values()))},
+            "by_mag": by_mag,
+            "no_reference_mags": {m: v for m, v in by_mag.items() if v["ref_class"] != "grouped"},
+            "transitions": {f"{a}->{b}": int(n) for (a, b), n in sorted(tiers["transitions"].items())}}
 
 
 def _fastq_reusable(r1, r2, kpath, fq_key):
@@ -1571,7 +1638,8 @@ def recruit_reads(run_dir, *, bins_dir=None, out_dir=None, threads=4, params=Non
                 ("mappings", "assembly.mappings.parquet"),
                 ("meta", "assembly.mappings.meta.json"))},
             "binned": _key_hash(sorted(final_orig)), "preset": p["read_preset"],
-            "knobs": p["read_knobs"], "mm_args": p["mm_args"], "max_pairs": max_pairs}
+            "knobs": p["read_knobs"], "mm_args": p["mm_args"], "max_pairs": max_pairs,
+            "read_credit": p["read_credit"]}
     if os.path.exists(done) and os.path.exists(out_pq):
         dj = C.read_json(done)
         if dj.get("hash") == _key_hash(rkey) and dj.get("parquet") == _stamp_fast(out_pq):
@@ -1610,9 +1678,11 @@ def recruit_reads(run_dir, *, bins_dir=None, out_dir=None, threads=4, params=Non
     classify_s = round(time.time() - t1, 1)
     meta = {"subsample_pairs": max_pairs, "pairs_written": n_written,
             "unbinned_pairs": mstats["unbinned_pairs"], "pool_mask_sha256": mask_sha,
-            "db_key": _db_key(ctx["db"]), "sample": S}
+            "db_key": _db_key(ctx["db"]), "sample": S, "read_credit": p["read_credit"]}
+    tiers = {}
     by_status, by_mag = write_read_assignments(prefix + ".reads.tsv.gz", out_pq,
-                                               ctx["genome_leaf"], ctx["leaves"], metadata=meta)
+                                               ctx["genome_leaf"], ctx["leaves"], metadata=meta,
+                                               read_credit=p["read_credit"], tiers=tiers)
     if not keep_fastq:
         for f in (r1, r2, fkey_path):
             if os.path.exists(f):
@@ -1627,6 +1697,7 @@ def recruit_reads(run_dir, *, bins_dir=None, out_dir=None, threads=4, params=Non
         "classified_pairs": int(sum(by_status.values())),
         "pairs_written": n_written, "fastq_reused": fastq_reused, "by_status": dict(by_status),
         "recruited_by_mag": dict(by_mag.most_common()),
+        "credit_tiers": credit_summary(tiers, ctx["plan"], p["read_credit"]),
         "knobs": p["read_knobs"], "preset": p["read_preset"],
         "classify": {k: rsum.get(k) for k in ("reads", "classified", "by_reason", "by_tier",
                                               "leaf_reads", "wall_seconds")},
@@ -1767,9 +1838,11 @@ def import_reads(run_dir, calls_prefix, *, bins_dir=None, out_dir=None, threads=
     C.check_writable(out_pq)
     meta = {"subsample_pairs": None, "pairs_written": manifest["pairs_written"],
             "unbinned_pairs": J["mstats"]["unbinned_pairs"], "pool_mask_sha256": J["mask_sha"],
-            "db_key": db_key, "sample": S, "backend": cls["backend"], "imported": True}
+            "db_key": db_key, "sample": S, "backend": cls["backend"], "imported": True,
+            "read_credit": p["read_credit"]}
+    tiers = {}
     by_status, by_mag = write_read_assignments(reads_tsv, out_pq, ctx["genome_leaf"], ctx["leaves"],
-                                               metadata=meta)
+                                               metadata=meta, read_credit=p["read_credit"], tiers=tiers)
     n = int(sum(by_status.values()))
     if n != want["unbinned_pairs"]:
         os.remove(out_pq)
@@ -1782,13 +1855,14 @@ def import_reads(run_dir, calls_prefix, *, bins_dir=None, out_dir=None, threads=
                 ("meta", "assembly.mappings.meta.json"))},
             "binned": _key_hash(sorted(J["final_orig"])), "preset": p["read_preset"],
             "knobs": p["read_knobs"], "mm_args": p["mm_args"], "max_pairs": None,
-            "imported_backend": cls["backend"]}
+            "imported_backend": cls["backend"], "read_credit": p["read_credit"]}
     summ = C.read_json(J["sp"])
     summ[sec] = {
         "created": C.now_ct(), "subsample": None, "parquet": os.path.basename(out_pq),
         "bins_dir": J["bins_dir"], "pool": J["mstats"], "pool_mask_sha256": J["mask_sha"],
         "classified_pairs": n, "pairs_written": manifest["pairs_written"], "fastq_reused": False,
         "by_status": dict(by_status), "recruited_by_mag": dict(by_mag.most_common()),
+        "credit_tiers": credit_summary(tiers, ctx["plan"], p["read_credit"]),
         "knobs": p["read_knobs"], "preset": p["read_preset"],
         "classify": {**{k: cls.get(k) for k in ("reads", "classified", "by_reason", "by_tier",
                                                  "leaf_reads", "wall_seconds")},

@@ -401,3 +401,38 @@ another run's DB where a congener is a target), with its own freeze. The replica
 
 **Not done until Andrew says so:** implementing the tiers (recruit/read_credit_tiers.parquet; P and L pairs leave
 step 8's pool), telling the taxfold session to fold only pairs in neither tier, and releasing step 8.
+
+## 11. Adopted 2026-12-08 ~7:35 PM CST: t_P = 0.98, t_L = 0.96 (Andrew: "yes adopt the .98/.96 threshold ratio")
+
+**Correction to §2.** "A new table, nothing else changes" cannot work, because cluster.py (frozen, hashed) defines step
+8's pool as the pairs of recruit/read_assignments.parquet whose status is not RECRUITED or CLUSTER_CREDIT. So step 6
+writes the tiers into that table.
+
+**Production rule** (recruit.write_read_assignments, parameter read_credit = {t_P, t_L}):
+* A pair becomes RECRUITED, credited to MAG m, when:
+  * its call is classified;
+  * the tie list is not truncated;
+  * the best and every tied genome sit on one leaf, and that leaf is target MAG m's;
+  * the parsed best_identity is ≥ t_L.
+* credit_tier is P at ≥ t_P, otherwise L.
+* Every RECRUITED row of the species-leaf rule is P (E0: all at identity 1.0).
+* CLUSTER_CREDIT and every other status are unchanged.
+* The mag_read_lca rank column (tier) stays as it is.
+
+**Accounting.** summary.json 'reads' gains credit_tiers: the thresholds, P and L pair counts, per-MAG P and L with the
+MAG's ref_class (no-reference MAGs listed apart), and every status transition.
+
+**Existing runs.** Re-imported from their stored GPU calls (recruit-import-reads, from a new code snapshot), one pilot
+run first. Acceptance checks, all required:
+* credited rows equal credit_rule.call_table at 0.98 / 0.96 (ordinal, MAG, tier);
+* per-run counts equal results/ext/production_tiers.tsv;
+* row count unchanged;
+* every old RECRUITED row is now P with the same MAG;
+* CLUSTER_CREDIT untouched;
+* the only transition is LOW_IDENTITY → RECRUITED;
+* gate applied before and after, and the DB hash unchanged;
+* cluster.read_pool_ordinals returns the old pool minus the promoted pairs.
+
+**Consequences**
+* E0 no longer reproduces RECRUITED at 0.995 on the new tables.
+* RECRUITED means credited at P or L.

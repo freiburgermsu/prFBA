@@ -1635,3 +1635,9 @@ on their coverage and internal likeness".
   rule, but false credit from congeners pointed higher. The 31 other runs were added under a rule frozen before their
   output (README §9): worst case over congener / distant strata. It gave 0.98 / 0.96, but the congener-count guard
   fired (17 < 20). Result in README §10; the thresholds to implement are Andrew's choice.
+* Read-credit thresholds ADOPTED 2026-12-08 ~7:35 PM CST (Andrew: "yes adopt the .98/.96 threshold ratio"): t_P = 0.98,
+  t_L = 0.96 (README §10, the worst-case rule, with the congener-count guard on record). Implementation (README §11):
+  cluster.py stays frozen and defines step 8's pool by status. So step 6 marks a P or L pair RECRUITED, and a new
+  read_assignments column credit_tier (P / L) keeps the two apart for abundance accounting. RECRUITED now means "credited
+  at P or L", no longer "species-leaf call at 0.995". Step 8's hold ends when the tiers are in place; launching it is
+  Andrew's call.

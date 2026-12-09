@@ -1,0 +1,220 @@
+{
+ "backup": "/mnt/hot/read_credit_tiers/reimport_backup/R2A_B_H2O",
+ "calls": "/mnt/hot/magp_reads_gpu_fm/work/R2A_B_H2O/out/reads_all",
+ "checks": {
+  "cluster_credit_unchanged": {
+   "detail": 0,
+   "ok": true
+  },
+  "columns": {
+   "detail": [
+    "read_ordinal",
+    "mag",
+    "identity",
+    "tier",
+    "status",
+    "credit_tier"
+   ],
+   "ok": true
+  },
+  "counts_equal_production_tiers_tsv": {
+   "detail": {
+    "expected": {
+     "classified_C": "2082487",
+     "l_mags": "26",
+     "l_only_mags": "0",
+     "l_tier": "181522",
+     "p_mags": "26",
+     "p_tier": "552682",
+     "recruited_0995": "184570",
+     "sample": "R2A_B_H2O",
+     "skip_multi_leaf": "38366",
+     "skip_non_target": "1034896",
+     "skip_tied_truncated": "0",
+     "t_L": "0.96",
+     "t_P": "0.98",
+     "unbinned_pairs": "19264151"
+    },
+    "table": {
+     "L": 181522,
+     "P": 552682,
+     "l_mags": 26,
+     "p_mags": 26,
+     "recruited_0995": 184570
+    }
+   },
+   "ok": true
+  },
+  "credit_tier_only_on_recruited": {
+   "ok": true
+  },
+  "done_file_db_key": {
+   "ok": true
+  },
+  "equals_credit_rule_call_table": {
+   "detail": {
+    "first_diff": [],
+    "n_diff": 0,
+    "n_rule": 734204,
+    "n_table": 734204
+   },
+   "ok": true
+  },
+  "identity_unchanged": {
+   "ok": true
+  },
+  "mag_read_lca_sha256": {
+   "detail": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072",
+   "ok": true
+  },
+  "old_recruited_are_P_same_mag": {
+   "detail": 184570,
+   "ok": true
+  },
+  "only_low_identity_to_recruited": {
+   "detail": {
+    "LOW_IDENTITY->RECRUITED": 549634
+   },
+   "ok": true
+  },
+  "parquet_metadata_read_credit": {
+   "detail": {
+    "t_L": 0.96,
+    "t_P": 0.98
+   },
+   "ok": true
+  },
+  "plan_json_unchanged": {
+   "ok": true
+  },
+  "pool_is_old_minus_promoted": {
+   "detail": {
+    "new_pool": 18529947,
+    "old_pool": 19079581,
+    "promoted": 549634
+   },
+   "ok": true
+  },
+  "promoted_mag_is_old_best_leaf_mag": {
+   "detail": 549634,
+   "ok": true
+  },
+  "row_count": {
+   "detail": [
+    19264151,
+    19264151
+   ],
+   "ok": true
+  },
+  "row_order": {
+   "ok": true
+  },
+  "summary_by_status_matches_table": {
+   "detail": {
+    "AMBIGUOUS": 6566,
+    "DECOY": 149558,
+    "LOW_IDENTITY": 1192159,
+    "RECRUITED": 734204,
+    "UNCLASSIFIED": 17181664
+   },
+   "ok": true
+  },
+  "summary_credit_tiers": {
+   "detail": {
+    "L": 181522,
+    "P": 552682
+   },
+   "ok": true
+  },
+  "summary_other_sections_unchanged": {
+   "detail": [],
+   "ok": true
+  },
+  "tier_unchanged": {
+   "ok": true
+  },
+  "unchanged_rows_same_mag": {
+   "ok": true
+  }
+ },
+ "counts": {
+  "L": 181522,
+  "P": 552682,
+  "l_mags": 26,
+  "p_mags": 26,
+  "recruited_0995": 184570
+ },
+ "db_hash": "52ad22f6b7c9bdf18e13abc2db7ad34f2c01c84f6760237af9904a1cb1ea62ec",
+ "failed": [],
+ "float32_identity_ranges": {
+  "L_max": 0.9799000024795532,
+  "L_min": 0.9599999785423279,
+  "P_min": 0.9800000190734863
+ },
+ "gate_after": "applied",
+ "gate_before": "applied",
+ "import_seconds": 83.4,
+ "no_reference_mags": {
+  "R2A_B_H2O__concoct.bin.090": {
+   "L": 97,
+   "P": 225,
+   "ref_class": "no_reference"
+  },
+  "R2A_B_H2O__maxbin2.Bin.005": {
+   "L": 2,
+   "P": 8,
+   "ref_class": "no_reference"
+  },
+  "R2A_B_H2O__maxbin2.Bin.019": {
+   "L": 217,
+   "P": 249,
+   "ref_class": "own_decoy"
+  },
+  "R2A_B_H2O__maxbin2.Bin.030": {
+   "L": 55,
+   "P": 50,
+   "ref_class": "own_decoy"
+  },
+  "R2A_B_H2O__maxbin2.Bin.033": {
+   "L": 49,
+   "P": 79,
+   "ref_class": "no_reference"
+  },
+  "R2A_B_H2O__maxbin2.Bin.036": {
+   "L": 80,
+   "P": 110,
+   "ref_class": "own_decoy"
+  },
+  "R2A_B_H2O__maxbin2.Bin.058": {
+   "L": 32,
+   "P": 53,
+   "ref_class": "own_decoy"
+  },
+  "R2A_B_H2O__metabat2.bin.023_sub": {
+   "L": 17,
+   "P": 47,
+   "ref_class": "own_decoy"
+  },
+  "R2A_B_H2O__metabat2.bin.045": {
+   "L": 29,
+   "P": 54,
+   "ref_class": "no_reference"
+  },
+  "R2A_B_H2O__metabat2.bin.050": {
+   "L": 9,
+   "P": 34,
+   "ref_class": "no_reference"
+  }
+ },
+ "ok": true,
+ "pool": {
+  "credited": 734204,
+  "new": 18529947,
+  "old": 19079581
+ },
+ "sample": "R2A_B_H2O",
+ "transitions": {
+  "LOW_IDENTITY->RECRUITED": 549634
+ },
+ "written": "2026-12-08 20:06:23 CST"
+}

@@ -1183,3 +1183,10 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   test_later_stage_names_are_the_drivers fails before and after: clusters_v3 not in LATER_STAGE_DIRS, unrelated).
   Taxfold session told to hold until the rewrite is verified. Next: code snapshot, pilot re-import of one run with
   backups and the README §11 checks, then the other 38. Step 8 hold ends with the tiers; launching it is Andrew's call.
+- 8:47 PM CST 12-08: READ TIERS LIVE on all 39 salterns combined_031 runs (README §11 re-import result). Pilot
+  R2_B_H2O 7:56 PM CST; the other 38 in units read-tiers-reimport-1/2/3, 7:58-8:47 PM CST. Every run passes all 21
+  checks (results/reimport/<S>.json). RECRUITED 3,988,896 -> 11,308,415 (P 9,127,691 / L 2,180,724). Step-8 pool
+  722,214,507 -> 714,894,988 pairs. Only transition: LOW_IDENTITY -> RECRUITED (7,319,519). Gate applied and DB
+  unchanged on every run. Snapshot prod_v3_2026-12-06 accepts all 39. Backups (1.3 GB) in
+  /mnt/hot/read_credit_tiers/reimport_backup. Step 8 no longer held on the tiers; LAUNCH IS ANDREW'S CALL (sizing
+  run / V1 first). Taxfold session told it may read the rewritten tables.

@@ -1,0 +1,216 @@
+{
+ "backup": "/mnt/hot/read_credit_tiers/reimport_backup/SF2_B_D1",
+ "calls": "/mnt/hot/magp_reads_gpu_poplar/work/SF2_B_D1/reads_all",
+ "checks": {
+  "cluster_credit_unchanged": {
+   "detail": 6365,
+   "ok": true
+  },
+  "columns": {
+   "detail": [
+    "read_ordinal",
+    "mag",
+    "identity",
+    "tier",
+    "status",
+    "credit_tier"
+   ],
+   "ok": true
+  },
+  "counts_equal_production_tiers_tsv": {
+   "detail": {
+    "expected": {
+     "classified_C": "1153926",
+     "l_mags": "16",
+     "l_only_mags": "0",
+     "l_tier": "13713",
+     "p_mags": "16",
+     "p_tier": "41351",
+     "recruited_0995": "20653",
+     "sample": "SF2_B_D1",
+     "skip_multi_leaf": "22567",
+     "skip_non_target": "753427",
+     "skip_tied_truncated": "0",
+     "t_L": "0.96",
+     "t_P": "0.98",
+     "unbinned_pairs": "24740386"
+    },
+    "table": {
+     "L": 13713,
+     "P": 41351,
+     "l_mags": 16,
+     "p_mags": 16,
+     "recruited_0995": 20653
+    }
+   },
+   "ok": true
+  },
+  "credit_tier_only_on_recruited": {
+   "ok": true
+  },
+  "done_file_db_key": {
+   "ok": true
+  },
+  "equals_credit_rule_call_table": {
+   "detail": {
+    "first_diff": [],
+    "n_diff": 0,
+    "n_rule": 55064,
+    "n_table": 55064
+   },
+   "ok": true
+  },
+  "identity_unchanged": {
+   "ok": true
+  },
+  "mag_read_lca_sha256": {
+   "detail": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072",
+   "ok": true
+  },
+  "old_recruited_are_P_same_mag": {
+   "detail": 20653,
+   "ok": true
+  },
+  "only_low_identity_to_recruited": {
+   "detail": {
+    "LOW_IDENTITY->RECRUITED": 34411
+   },
+   "ok": true
+  },
+  "parquet_metadata_read_credit": {
+   "detail": {
+    "t_L": 0.96,
+    "t_P": 0.98
+   },
+   "ok": true
+  },
+  "plan_json_unchanged": {
+   "ok": true
+  },
+  "pool_is_old_minus_promoted": {
+   "detail": {
+    "new_pool": 24678957,
+    "old_pool": 24713368,
+    "promoted": 34411
+   },
+   "ok": true
+  },
+  "promoted_mag_is_old_best_leaf_mag": {
+   "detail": 34411,
+   "ok": true
+  },
+  "row_count": {
+   "detail": [
+    24740386,
+    24740386
+   ],
+   "ok": true
+  },
+  "row_order": {
+   "ok": true
+  },
+  "summary_by_status_matches_table": {
+   "detail": {
+    "AMBIGUOUS": 401,
+    "CLUSTER_CREDIT": 6365,
+    "DECOY": 91800,
+    "LOW_IDENTITY": 1000296,
+    "RECRUITED": 55064,
+    "UNCLASSIFIED": 23586460
+   },
+   "ok": true
+  },
+  "summary_credit_tiers": {
+   "detail": {
+    "L": 13713,
+    "P": 41351
+   },
+   "ok": true
+  },
+  "summary_other_sections_unchanged": {
+   "detail": [],
+   "ok": true
+  },
+  "tier_unchanged": {
+   "ok": true
+  },
+  "unchanged_rows_same_mag": {
+   "ok": true
+  }
+ },
+ "counts": {
+  "L": 13713,
+  "P": 41351,
+  "l_mags": 16,
+  "p_mags": 16,
+  "recruited_0995": 20653
+ },
+ "db_hash": "856b9d3ee9dac1ad2a43eb0f416ccaaa433f4502d530857d1059d46873784464",
+ "failed": [],
+ "float32_identity_ranges": {
+  "L_max": 0.9799000024795532,
+  "L_min": 0.9599999785423279,
+  "P_min": 0.9800000190734863
+ },
+ "gate_after": "applied",
+ "gate_before": "applied",
+ "import_seconds": 101.5,
+ "no_reference_mags": {
+  "SF2_B_D1__concoct.bin.000_sub": {
+   "L": 735,
+   "P": 730,
+   "ref_class": "no_reference"
+  },
+  "SF2_B_D1__concoct.bin.035_sub": {
+   "L": 220,
+   "P": 204,
+   "ref_class": "cluster"
+  },
+  "SF2_B_D1__maxbin2.Bin.001_sub": {
+   "L": 25,
+   "P": 71,
+   "ref_class": "cluster"
+  },
+  "SF2_B_D1__maxbin2.Bin.020_sub": {
+   "L": 22,
+   "P": 35,
+   "ref_class": "no_reference"
+  },
+  "SF2_B_D1__maxbin2.Bin.039": {
+   "L": 35,
+   "P": 36,
+   "ref_class": "own_decoy"
+  },
+  "SF2_B_D1__maxbin2.Bin.052": {
+   "L": 29,
+   "P": 40,
+   "ref_class": "no_reference"
+  },
+  "SF2_B_D1__maxbin2.Bin.057": {
+   "L": 85,
+   "P": 135,
+   "ref_class": "no_reference"
+  },
+  "SF2_B_D1__metabat2.bin.017": {
+   "L": 33,
+   "P": 115,
+   "ref_class": "no_reference"
+  },
+  "SF2_B_D1__metabat2.bin.020_sub": {
+   "L": 122,
+   "P": 92,
+   "ref_class": "no_reference"
+  }
+ },
+ "ok": true,
+ "pool": {
+  "credited": 61429,
+  "new": 24678957,
+  "old": 24713368
+ },
+ "sample": "SF2_B_D1",
+ "transitions": {
+  "LOW_IDENTITY->RECRUITED": 34411
+ },
+ "written": "2026-12-08 20:25:23 CST"
+}

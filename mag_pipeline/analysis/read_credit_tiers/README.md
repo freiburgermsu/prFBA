@@ -436,3 +436,23 @@ run first. Acceptance checks, all required:
 **Consequences**
 * E0 no longer reproduces RECRUITED at 0.995 on the new tables.
 * RECRUITED means credited at P or L.
+
+**Re-import result (2026-12-08, 7:56–8:47 PM CST).** reimport.py (code snapshot read_tiers_2026-12-08 = 7ed69fc;
+refs read-only; originals backed up in /mnt/hot/read_credit_tiers/reimport_backup/<S>) re-imported all 39 runs.
+Pilot first: R2_B_H2O. Then the other 38 in three units, each set to stop at its first failure.
+
+| | before | after |
+|---|---|---|
+| RECRUITED pairs | 3,988,896 (all now P, same MAG) | 11,308,415: P 9,127,691, L 2,180,724 |
+| step-8 read pool (not RECRUITED / CLUSTER_CREDIT) | 722,214,507 | 714,894,988 (−7,319,519) |
+
+* **All 21 checks pass on every run** (results/reimport/<S>.json). The P and L counts equal
+  results/ext/production_tiers.tsv on every run.
+* **One transition only:** 7,319,519 pairs went LOW_IDENTITY → RECRUITED, each to the MAG its old row already named.
+* **Unchanged:** the 66,980 CLUSTER_CREDIT rows, the identity and tier columns, plan.json and every summary.json
+  section other than 'reads'.
+* **Gate and DB:** the gate was applied before and after each import, and the DB hash did not change.
+* **Step-8 snapshot prod_v3_2026-12-06** accepts all 39 runs: pipeline.whole_pool_reads_db returns the DB key, and
+  gate_check('cluster') is ok / applied. Its cluster.py is byte-identical to the frozen one.
+* **No-reference MAGs:** 891 of the 1,390 credited MAG entries have no grouped reference (ref_class own_decoy or
+  no_reference). Their P + L credit, 479,631 pairs, comes from their own contigs only.

@@ -1,0 +1,250 @@
+{
+ "backup": "/mnt/hot/read_credit_tiers/reimport_backup/R2A_A_H2O",
+ "calls": "/mnt/hot/magp_reads_gpu_fm/work/R2A_A_H2O/out/reads_all",
+ "checks": {
+  "cluster_credit_unchanged": {
+   "detail": 0,
+   "ok": true
+  },
+  "columns": {
+   "detail": [
+    "read_ordinal",
+    "mag",
+    "identity",
+    "tier",
+    "status",
+    "credit_tier"
+   ],
+   "ok": true
+  },
+  "counts_equal_production_tiers_tsv": {
+   "detail": {
+    "expected": {
+     "classified_C": "4986554",
+     "l_mags": "34",
+     "l_only_mags": "0",
+     "l_tier": "598568",
+     "p_mags": "34",
+     "p_tier": "2906062",
+     "recruited_0995": "884425",
+     "sample": "R2A_A_H2O",
+     "skip_multi_leaf": "41376",
+     "skip_non_target": "993024",
+     "skip_tied_truncated": "0",
+     "t_L": "0.96",
+     "t_P": "0.98",
+     "unbinned_pairs": "22970864"
+    },
+    "table": {
+     "L": 598568,
+     "P": 2906062,
+     "l_mags": 34,
+     "p_mags": 34,
+     "recruited_0995": 884425
+    }
+   },
+   "ok": true
+  },
+  "credit_tier_only_on_recruited": {
+   "ok": true
+  },
+  "done_file_db_key": {
+   "ok": true
+  },
+  "equals_credit_rule_call_table": {
+   "detail": {
+    "first_diff": [],
+    "n_diff": 0,
+    "n_rule": 3504630,
+    "n_table": 3504630
+   },
+   "ok": true
+  },
+  "identity_unchanged": {
+   "ok": true
+  },
+  "mag_read_lca_sha256": {
+   "detail": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072",
+   "ok": true
+  },
+  "old_recruited_are_P_same_mag": {
+   "detail": 884425,
+   "ok": true
+  },
+  "only_low_identity_to_recruited": {
+   "detail": {
+    "LOW_IDENTITY->RECRUITED": 2620205
+   },
+   "ok": true
+  },
+  "parquet_metadata_read_credit": {
+   "detail": {
+    "t_L": 0.96,
+    "t_P": 0.98
+   },
+   "ok": true
+  },
+  "plan_json_unchanged": {
+   "ok": true
+  },
+  "pool_is_old_minus_promoted": {
+   "detail": {
+    "new_pool": 19466234,
+    "old_pool": 22086439,
+    "promoted": 2620205
+   },
+   "ok": true
+  },
+  "promoted_mag_is_old_best_leaf_mag": {
+   "detail": 2620205,
+   "ok": true
+  },
+  "row_count": {
+   "detail": [
+    22970864,
+    22970864
+   ],
+   "ok": true
+  },
+  "row_order": {
+   "ok": true
+  },
+  "summary_by_status_matches_table": {
+   "detail": {
+    "AMBIGUOUS": 6895,
+    "DECOY": 172585,
+    "LOW_IDENTITY": 1302444,
+    "RECRUITED": 3504630,
+    "UNCLASSIFIED": 17984310
+   },
+   "ok": true
+  },
+  "summary_credit_tiers": {
+   "detail": {
+    "L": 598568,
+    "P": 2906062
+   },
+   "ok": true
+  },
+  "summary_other_sections_unchanged": {
+   "detail": [],
+   "ok": true
+  },
+  "tier_unchanged": {
+   "ok": true
+  },
+  "unchanged_rows_same_mag": {
+   "ok": true
+  }
+ },
+ "counts": {
+  "L": 598568,
+  "P": 2906062,
+  "l_mags": 34,
+  "p_mags": 34,
+  "recruited_0995": 884425
+ },
+ "db_hash": "5d111d4cefc97b581b8fd2439b5bbfbfd8581c170b6587fd4a99d49967e44f62",
+ "failed": [],
+ "float32_identity_ranges": {
+  "L_max": 0.9799000024795532,
+  "L_min": 0.9599999785423279,
+  "P_min": 0.9800000190734863
+ },
+ "gate_after": "applied",
+ "gate_before": "applied",
+ "import_seconds": 108.9,
+ "no_reference_mags": {
+  "R2A_A_H2O__concoct.bin.095_sub": {
+   "L": 12,
+   "P": 23,
+   "ref_class": "own_decoy"
+  },
+  "R2A_A_H2O__maxbin2.Bin.002_sub": {
+   "L": 20,
+   "P": 45,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__maxbin2.Bin.005": {
+   "L": 1197,
+   "P": 5002,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__maxbin2.Bin.007": {
+   "L": 77,
+   "P": 124,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__maxbin2.Bin.022": {
+   "L": 6,
+   "P": 4,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__maxbin2.Bin.035": {
+   "L": 97,
+   "P": 276,
+   "ref_class": "own_decoy"
+  },
+  "R2A_A_H2O__maxbin2.Bin.038": {
+   "L": 91,
+   "P": 170,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__maxbin2.Bin.073": {
+   "L": 28,
+   "P": 25,
+   "ref_class": "own_decoy"
+  },
+  "R2A_A_H2O__maxbin2.Bin.076": {
+   "L": 6,
+   "P": 5,
+   "ref_class": "own_decoy"
+  },
+  "R2A_A_H2O__maxbin2.Bin.077": {
+   "L": 6,
+   "P": 15,
+   "ref_class": "own_decoy"
+  },
+  "R2A_A_H2O__maxbin2.Bin.084_sub": {
+   "L": 96,
+   "P": 328,
+   "ref_class": "own_decoy"
+  },
+  "R2A_A_H2O__metabat2.bin.012_sub": {
+   "L": 40,
+   "P": 93,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__metabat2.bin.044_sub": {
+   "L": 22,
+   "P": 109,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__metabat2.bin.050": {
+   "L": 14,
+   "P": 84,
+   "ref_class": "no_reference"
+  },
+  "R2A_A_H2O__metabat2.bin.055": {
+   "L": 48,
+   "P": 69,
+   "ref_class": "own_decoy"
+  },
+  "R2A_A_H2O__metabat2.bin.059_sub": {
+   "L": 36,
+   "P": 59,
+   "ref_class": "no_reference"
+  }
+ },
+ "ok": true,
+ "pool": {
+  "credited": 3504630,
+  "new": 19466234,
+  "old": 22086439
+ },
+ "sample": "R2A_A_H2O",
+ "transitions": {
+  "LOW_IDENTITY->RECRUITED": 2620205
+ },
+ "written": "2026-12-08 20:40:57 CST"
+}

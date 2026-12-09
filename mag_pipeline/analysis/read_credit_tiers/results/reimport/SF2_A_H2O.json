@@ -1,0 +1,211 @@
+{
+ "backup": "/mnt/hot/read_credit_tiers/reimport_backup/SF2_A_H2O",
+ "calls": "/mnt/hot/magp_reads_gpu_poplar/work/SF2_A_H2O/reads_all",
+ "checks": {
+  "cluster_credit_unchanged": {
+   "detail": 4096,
+   "ok": true
+  },
+  "columns": {
+   "detail": [
+    "read_ordinal",
+    "mag",
+    "identity",
+    "tier",
+    "status",
+    "credit_tier"
+   ],
+   "ok": true
+  },
+  "counts_equal_production_tiers_tsv": {
+   "detail": {
+    "expected": {
+     "classified_C": "1896318",
+     "l_mags": "30",
+     "l_only_mags": "1",
+     "l_tier": "118961",
+     "p_mags": "29",
+     "p_tier": "291271",
+     "recruited_0995": "94003",
+     "sample": "SF2_A_H2O",
+     "skip_multi_leaf": "43597",
+     "skip_non_target": "1170398",
+     "skip_tied_truncated": "0",
+     "t_L": "0.96",
+     "t_P": "0.98",
+     "unbinned_pairs": "28481772"
+    },
+    "table": {
+     "L": 118961,
+     "P": 291271,
+     "l_mags": 30,
+     "p_mags": 29,
+     "recruited_0995": 94003
+    }
+   },
+   "ok": true
+  },
+  "credit_tier_only_on_recruited": {
+   "ok": true
+  },
+  "done_file_db_key": {
+   "ok": true
+  },
+  "equals_credit_rule_call_table": {
+   "detail": {
+    "first_diff": [],
+    "n_diff": 0,
+    "n_rule": 410232,
+    "n_table": 410232
+   },
+   "ok": true
+  },
+  "identity_unchanged": {
+   "ok": true
+  },
+  "mag_read_lca_sha256": {
+   "detail": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072",
+   "ok": true
+  },
+  "old_recruited_are_P_same_mag": {
+   "detail": 94003,
+   "ok": true
+  },
+  "only_low_identity_to_recruited": {
+   "detail": {
+    "LOW_IDENTITY->RECRUITED": 316229
+   },
+   "ok": true
+  },
+  "parquet_metadata_read_credit": {
+   "detail": {
+    "t_L": 0.96,
+    "t_P": 0.98
+   },
+   "ok": true
+  },
+  "plan_json_unchanged": {
+   "ok": true
+  },
+  "pool_is_old_minus_promoted": {
+   "detail": {
+    "new_pool": 28067444,
+    "old_pool": 28383673,
+    "promoted": 316229
+   },
+   "ok": true
+  },
+  "promoted_mag_is_old_best_leaf_mag": {
+   "detail": 316229,
+   "ok": true
+  },
+  "row_count": {
+   "detail": [
+    28481772,
+    28481772
+   ],
+   "ok": true
+  },
+  "row_order": {
+   "ok": true
+  },
+  "summary_by_status_matches_table": {
+   "detail": {
+    "AMBIGUOUS": 5594,
+    "CLUSTER_CREDIT": 4096,
+    "DECOY": 221750,
+    "LOW_IDENTITY": 1254646,
+    "RECRUITED": 410232,
+    "UNCLASSIFIED": 26585454
+   },
+   "ok": true
+  },
+  "summary_credit_tiers": {
+   "detail": {
+    "L": 118961,
+    "P": 291271
+   },
+   "ok": true
+  },
+  "summary_other_sections_unchanged": {
+   "detail": [],
+   "ok": true
+  },
+  "tier_unchanged": {
+   "ok": true
+  },
+  "unchanged_rows_same_mag": {
+   "ok": true
+  }
+ },
+ "counts": {
+  "L": 118961,
+  "P": 291271,
+  "l_mags": 30,
+  "p_mags": 29,
+  "recruited_0995": 94003
+ },
+ "db_hash": "872ac7b60f892ea03049fc73d3c49b5ded1c88af3d935b5dba5081477be3860a",
+ "failed": [],
+ "float32_identity_ranges": {
+  "L_max": 0.9799000024795532,
+  "L_min": 0.9599999785423279,
+  "P_min": 0.9800000190734863
+ },
+ "gate_after": "applied",
+ "gate_before": "applied",
+ "import_seconds": 115.6,
+ "no_reference_mags": {
+  "SF2_A_H2O__concoct.bin.030": {
+   "L": 54,
+   "P": 81,
+   "ref_class": "own_decoy"
+  },
+  "SF2_A_H2O__concoct.bin.066_sub": {
+   "L": 13,
+   "P": 15,
+   "ref_class": "cluster"
+  },
+  "SF2_A_H2O__maxbin2.Bin.022_sub": {
+   "L": 130,
+   "P": 204,
+   "ref_class": "no_reference"
+  },
+  "SF2_A_H2O__maxbin2.Bin.032": {
+   "L": 1,
+   "P": 9,
+   "ref_class": "no_reference"
+  },
+  "SF2_A_H2O__maxbin2.Bin.087": {
+   "L": 4,
+   "P": 10,
+   "ref_class": "cluster"
+  },
+  "SF2_A_H2O__maxbin2.Bin.110": {
+   "L": 21,
+   "P": 28,
+   "ref_class": "no_reference"
+  },
+  "SF2_A_H2O__metabat2.bin.025": {
+   "L": 6,
+   "P": 18,
+   "ref_class": "cluster"
+  },
+  "SF2_A_H2O__metabat2.bin.049_sub": {
+   "L": 1,
+   "P": 0,
+   "ref_class": "cluster"
+  }
+ },
+ "ok": true,
+ "pool": {
+  "credited": 414328,
+  "new": 28067444,
+  "old": 28383673
+ },
+ "sample": "SF2_A_H2O",
+ "transitions": {
+  "LOW_IDENTITY->RECRUITED": 316229
+ },
+ "written": "2026-12-08 20:20:46 CST"
+}

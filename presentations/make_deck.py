@@ -3003,12 +3003,15 @@ def s18c_gem_design(prs, D):
         "sink). Gates: no biomass or ATP from water and protons, growth on glucose, no ATP on "
         "the empty medium; a gated truth model makes the organism unscoreable. "
         f"Biolog is scored on {m['n_biolog_scored_media']} media: the six that offer no "
-        "compound beyond the glucose gapfill medium are dropped, since every model built grows "
-        f"on five of them ({m['nontest_growth']['n_positive_on_all']:,} of "
-        f"{m['nontest_growth']['n_models']:,}); the as-planned score over all 329 is reported "
-        "beside it in the paper. "
+        "compound beyond the glucose gapfill medium are dropped, "
+        + ("since every model built grows on five of them "
+           if m['nontest_growth']['n_positive_on_all'] == m['nontest_growth']['n_models'] else
+           "since nearly every model built grows on five of them ")
+        + f"({m['nontest_growth']['n_positive_on_all']:,} of "
+        f"{m['nontest_growth']['n_models']:,} grow on all five); the as-planned score over all "
+        "329 is reported beside it in the paper. "
         f"{m['n_models_built']:,} model builds ({m['n_distinct_models']:,} distinct), one CPU "
-        "core each, on Gurobi. Gapfilling and ATP correction (92% of a model's time) have no "
+        "core each, on Gurobi. Gapfilling and ATP correction (about 90% of a model's time) have no "
         "GPU path; MSCommunity's batched GPU LP solver was tried on the 329 Biolog growth LPs "
         "and did not converge on these models (growth called wrongly on 83 to 322 of 329, "
         "slower than Gurobi), so every LP runs on Gurobi."))
@@ -3029,13 +3032,20 @@ def gem_figures(D):
     gr = meta["gate_rate_all_organisms"]
     scoreable = meta["org_status"].get("ok", 0)
     meth = ("s16_fl_excl", "s16_v4_excl", "mag_c100_excl")
-    beats = all(pr(m, a, nul)["median_diff"] >= 0 and pr(m, a, nul)["mean_diff"] > 0
-                and pr(m, a, nul)["q_bh"] < 0.05
-                for m in ("biolog_jaccard", "flux_glc_internal") for a in meth
+    primary = ("biolog_jaccard", "flux_glc_internal", "flux_glc_exchange")
+
+    def ahead(r):
+        # the paper's call (gem_flux_validation/scripts/paper_text.py): q < 0.05 over at least
+        # 5 organisms, direction from the median difference, the mean breaking a zero median
+        if r.get("q_bh") is None or r.get("n", 0) < 5 or r["q_bh"] >= 0.05:
+            return False
+        d = r.get("median_diff") or 0.0
+        return d > 0 or (d == 0 and (r.get("mean_diff") or 0.0) > 0)
+    beats = all(ahead(pr(m, a, nul)) for m in primary for a in meth
                 for nul in ("null_family", "null_template"))
-    fl_fam = {m: pr(m, "s16_fl_excl", "null_family") for m in ("biolog_jaccard",
-                                                                 "flux_glc_internal")}
-    fl_beats_fam = all(r["mean_diff"] > 0 and r["q_bh"] < 0.05 for r in fl_fam.values())
+    fl_beats_fam = all(ahead(pr(m, "s16_fl_excl", "null_family")) for m in primary)
+    incl = {a: min(med(a, m) for m in ("biolog_jaccard", "flux_glc_internal"))
+            for a in ("s16_fl_incl", "s16_v4_incl")}
     loops = sum(g["gated"].get(k, 0) for g in gr.values() for k in ("sanity_gate", "gs_atp_empty"))
     allg = sum(sum(g["gated"].values()) for g in gr.values())
     return {"G": G, "A": A, "meta": meta, "med": med, "pr": pr, "gr": gr, "beats": beats,
@@ -3043,7 +3053,7 @@ def gem_figures(D):
             "scoreable": scoreable,
             "rho": G["f1_spearman_pooled_excl_and_nulls"]["flux_glc_internal"],
             "rho_b": G["f1_spearman_pooled_excl_and_nulls"]["biolog_jaccard"],
-            "n_inf": meta["truth_biolog_informative"]}
+            "n_inf": meta["truth_biolog_informative"], "incl": incl}
 
 
 def s18d_gem_result(prs, D):
@@ -3072,18 +3082,20 @@ def s18d_gem_result(prs, D):
          "truth / full-length 16S models passing the gates", h=1.2)
     stat(s, x2, BODY_TOP + 3.05, w2, f"{f['n_inf']} of {f['scoreable']}",
          "truth models that grow on any scored Biolog medium", h=1.2)
-    rho_ok = f["rho"]["rho"] is not None and f["rho"]["rho"] >= 0.5
+    rho_ok = all(r["rho"] is not None and r["rho"] >= 0.5 for r in (f["rho"], f["rho_b"]))
     takeaway(s, ("Gene capture carries through to growth and flux" if beats and rho_ok else
                  "Each arm's model, scored against the truth genome's"),
              M, BODY_TOP + 4.8, W - 2 * M, h=0.45)
     footer(s, "gem_flux_validation/data/main/summary.json · Biolog over truth-informative "
-              "organisms · self-included arms ≈ 1")
+              "organisms" + (" · self-included arms ≈ 1" if min(f["incl"].values()) >= 0.95
+                             else ""))
     G, meta = f["G"], f["meta"]
 
     def q(m, a, b):
         r = pr(m, a, b)
-        return (f"median difference {sg(r['median_diff'])} over {r['n']} organisms, "
-                f"q = {r['q_bh']:.2g}")
+        qv = r["q_bh"]
+        qs = ("q < 0.001" if qv < 1e-3 else f"q = {qv:.3f}" if qv < 0.1 else f"q = {qv:.2f}")
+        return f"median difference {sg(r['median_diff'])} over {r['n']} organisms, {qs}"
 
     def ci(arm, m):
         d = A[arm]["metrics"][m]
@@ -3116,18 +3128,23 @@ def s18d_gem_result(prs, D):
         f"(Spearman {f['rho']['rho']:.2f}, {f['rho']['n']} cells of {f['rho']['n_organisms']} "
         f"organisms; with Biolog Jaccard {f['rho_b']['rho']:.2f}); cells of one organism are not "
         "independent, so this is descriptive. "
-        f"Only {f['n_inf']} of {f['scoreable']} truth models grow on any scored Biolog medium "
-        f"(median {tp['biolog_npos']['median']:g} positive media): a glucose-gapfilled "
-        "ModelSEED model rarely grows on other single carbon, nitrogen, phosphorus or sulfur "
-        "sources, which is why Biolog agreement is scored only on the informative organisms. "
+        f"{f['n_inf']} of {f['scoreable']} truth models grow on any scored Biolog medium "
+        f"(median {tp['biolog_npos']['median']:g} of {meta['n_biolog_scored_media']} media"
+        + ("; a glucose-gapfilled ModelSEED model grows on few other single carbon, nitrogen, "
+           "phosphorus or sulfur sources"
+           if tp['biolog_npos']['median'] <= 0.1 * meta['n_biolog_scored_media'] else "")
+        + "), so Biolog agreement is scored only on the informative organisms. "
         "Gates (no biomass or ATP from nothing, growth on glucose, no ATP on the empty "
         f"medium) pass for {gr['truth']['pass']} of {gr['truth']['built']} truth models and "
         f"{gr['s16_fl_excl']['pass']} of {gr['s16_fl_excl']['built']} full-length 16S models; "
-        "the failures are ATP loops the glucose gapfill introduces, which the pinned "
-        "gapfiller's own empty-medium test should have rejected "
-        f"({100 * f['loop_share']:.0f}% of all gate failures are such loops). "
-        "The self-included arms reproduce the truth model (median 1 on both readouts), as "
-        "they should. "
+        + ("every failure is an ATP loop " if f["loop_share"] == 1.0 else
+           f"{100 * f['loop_share']:.0f}% of all gate failures are ATP loops ")
+        + "of the kind the glucose gapfill introduces, which the pinned gapfiller's own "
+        "empty-medium test should have rejected. "
+        + "; ".join(f"{lab} with the source present: median {rd(med(a, 'biolog_jaccard'), 2)} on "
+                    f"Biolog and {rd(med(a, 'flux_glc_internal'), 2)} on flux"
+                    for a, lab in (("s16_fl_incl", "Full-length 16S"), ("s16_v4_incl", "V4")))
+        + " (the near-ceiling arms). "
         "The prFBA weighting itself (shipped weights against equal weights, full-length 16S, "
         f"two or more genomes) changes glucose flux agreement by {sg(pw['median'])} at the median "
         f"over {pw['n']} organisms. "

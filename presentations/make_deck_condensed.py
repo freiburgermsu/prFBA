@@ -238,7 +238,9 @@ def c_arms(prs, D, F):
         "selections one step further, to the metabolic model: for "
         f"{D['gemplan']['n']} panel organisms a ModelSEED GEM built from each arm's genome set "
         "is compared, on Biolog growth and glucose fluxes, with the GEM built by the same "
-        "procedure from the organism's own genome (the GEM result slide)."))
+        "procedure from the organism's own genome ("
+        + ("the GEM result slide" if VARIANT == "condensed" and D["gem"] is not None else
+           "the GEM slides of the full update deck") + ")."))
     return s
 
 
@@ -575,9 +577,9 @@ def c_new(prs, D, F):
         gmed = gf["med"]
         gfl = {m: (gmed("s16_fl_excl", m), gmed("null_family", m))
                for m in ("biolog_jaccard", "flux_glc_internal")}
+        gn = {m: gf["A"]["s16_fl_excl"]["metrics"][m]["n"]
+              for m in ("biolog_jaccard", "flux_glc_internal")}
     for ok, claim in (
-            (gf is None or gf["fl_beats_fam"],
-             "full-length 16S models agree with truth better than the same-family baseline"),
             (ab[m5][0] < ab[m7][0] and ab[m5][1] == ab[m7][1], "abstention falls at 0.995"),
             (all(x > 0 for x in dpop), "population gene capture rises in every region"),
             (t7["gated"] == 0 and t7["growing"] == t7["gapfilled"],
@@ -606,7 +608,7 @@ def c_new(prs, D, F):
         ["PICRUSt2 on MAGs: only via a 16S",
          f"{rd(100 * mag['has_ssu'], 0)}% of real MAGs carry one"],
     ] + ([["GEMs: predicted vs true genome",
-           f"16S vs same family: growth {rd(gfl['biolog_jaccard'][0], 2)} vs "
+           f"Full-length 16S vs same family: growth {rd(gfl['biolog_jaccard'][0], 2)} vs "
            f"{rd(gfl['biolog_jaccard'][1], 2)} · flux {rd(gfl['flux_glc_internal'][0], 2)} vs "
            f"{rd(gfl['flux_glc_internal'][1], 2)}"]] if gf else [])
     table(s, M, BODY_TOP + 0.15, W - 2 * M, rows, col_w=[4.9, W - 2 * M - 4.9], size=18,
@@ -617,7 +619,8 @@ def c_new(prs, D, F):
     hd = f["hd"]
     notes(s, (
         "What has been finished since the deck of 2026-11-01, one row per result; the full "
-        "update deck covers each, the first, second, third, fifth and sixth on slides of their own "
+        "update deck covers each, the first, second, third, fifth"
+        + (" and sixth" if gf else "") + " on slides of their own "
         "and the KBase upload in its notes and closing slide. First, self-exclusion re-run at 0.995 beside the "
         "headline 0.987 (0.987 is the full-length species boundary; for a short amplicon the "
         "identity that best matches species is nearer 100%, Edgar 2018): "
@@ -663,11 +666,13 @@ def c_new(prs, D, F):
         f"{rd(over[0], 1)}–{rd(over[1], 1)}-fold against real MAGs of 95–100% completeness "
         "(region_validation/picrust2_comparison/README.md, 'PICRUSt2 and MAGs'; "
         "data/mag_gtdb_ssu_summary.json and mag_retention_summary.json)."
-        + ((" Sixth, the metabolic models themselves: for "
+        + ((" Sixth, the metabolic models themselves: of "
             f"{gf['scoreable']} panel organisms with a usable truth model, a ModelSEED GEM built "
             "from the full-length 16S selection (source excluded) agrees with the GEM of the true "
-            f"genome at a median Biolog growth-set Jaccard of {rd(gfl['biolog_jaccard'][0], 2)} and "
-            f"glucose flux Ruzicka of {rd(gfl['flux_glc_internal'][0], 2)}, against "
+            f"genome at a median Biolog growth-set Jaccard of {rd(gfl['biolog_jaccard'][0], 2)} "
+            f"({gn['biolog_jaccard']} organisms whose truth model grows on a scored Biolog "
+            f"medium) and glucose flux Ruzicka of {rd(gfl['flux_glc_internal'][0], 2)} "
+            f"({gn['flux_glc_internal']} organisms), against "
             f"{rd(gfl['biolog_jaccard'][1], 2)} and {rd(gfl['flux_glc_internal'][1], 2)} for a "
             "genome of another genus in the same family; one reconstruction procedure for both, "
             "so only gene content differs (gem_flux_validation/DESIGN.md and summary.json).")
@@ -763,15 +768,17 @@ def c_close(prs, D, F):
         "0.02. Fourth, the phenotype arm's gapfill validity gate "
         f"{'passes' if c12 == 'pass' else 'fails'} after the disclosed template amendments, "
         "so the leave-genus-out run is valid; no EC number depended on it. "
-        + ((lambda g: ("Beyond these four, the predicted genomes also give metabolic models "
-                       "closer to the true genome's than a same-family genome does"
+        + ((lambda g: ("Beyond these four, full-length 16S selections also give metabolic "
+                       "models closer to the true genome's than a same-family genome does"
                        if g["fl_beats_fam"] else
-                       "Beyond these four, metabolic models built from the predicted genomes "
-                       "were compared with the true genome's")
+                       "Beyond these four, metabolic models built from full-length 16S "
+                       "selections were compared with the true genome's")
             + f" (median glucose flux Ruzicka "
             f"{rd(g['med']('s16_fl_excl', 'flux_glc_internal'), 2)} for full-length "
             f"16S against {rd(g['med']('null_family', 'flux_glc_internal'), 2)} for "
-            f"the same-family genome; {g['scoreable']} organisms; the GEM slides of the full "
+            f"the same-family genome; "
+            f"{g['A']['s16_fl_excl']['metrics']['flux_glc_internal']['n']} organisms; the GEM "
+            "slides of the full "
             "deck).")(MD.gem_figures(D)) if D["gem"] is not None else "")
         + (" In this version the second and third rows replace the abstention and gate rows: "
            "across the three 10,000-organism panels, self-exclusion coverage changes with how "

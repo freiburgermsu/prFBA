@@ -1,13 +1,19 @@
 #!/usr/bin/env python
 """Manuscript text of the GEM flux validation, generated from the scored run so that no number
-is transcribed by hand: <run>/paper_results.tex (the Results paragraph, one sentence per line),
-<run>/paper_table.tex (the table environment, body from tables.py) and
-<run>/paper_figure.tex (the F17 figure environment). Every wording that depends on a result
-(direction, significance) is chosen here from the numbers, and asserted where the text makes
-a claim. Reads summary.json, numbers.json, table_gemflux.tex and identity_control.json.
+is transcribed by hand:
+  <run>/paper_construction.tex  the Construction paragraph (paper_draft_construction.tex with
+                                its data placeholders filled)
+  <run>/paper_results.tex       the Results paragraph, one sentence per line
+  <run>/paper_table.tex         the table environment (body from tables.py)
+  <run>/paper_figure.tex        the F17 figure environment
+Every wording that depends on a result (direction, significance, order, equality) is chosen
+here from the numbers by one predicate per claim, so no sentence can be false for data the
+scorer accepts. Reads summary.json, table_gemflux.tex and identity_control.json, and refuses to
+write without an identity control in which every model is identical.
 """
 import argparse
 import json
+import math
 import os
 
 ARM_TXT = {"s16_fl_excl": "full-length 16S", "s16_v4_excl": "V4",
@@ -16,9 +22,11 @@ ARM_TXT = {"s16_fl_excl": "full-length 16S", "s16_v4_excl": "V4",
            "s16_v4_incl": "V4 with the source present",
            "null_family": "the same-family baseline", "null_template": "the other-phylum baseline"}
 METHOD = ("s16_fl_excl", "s16_v4_excl", "mag_c100_excl")
+NULLS = ("null_family", "null_template")
+PRIMARY3 = ("biolog_jaccard", "flux_glc_internal", "flux_glc_exchange")
 METRIC_TXT = {"biolog_jaccard": "growth sets", "flux_glc_internal": "internal fluxes",
               "flux_glc_exchange": "exchange fluxes"}
-NULLS = ("null_family", "null_template")
+ALPHA = 0.05
 
 
 def f2(x):
@@ -40,15 +48,55 @@ def sgn(x, d=3):
     return "$" + s + "$"
 
 
+def floor2(x):
+    return "%.2f" % (math.floor(x * 100) / 100)
+
+
 def ci(d, k="median_ci", fmt=f2):
     c = d.get(k)
-    return "[%s, %s]" % (fmt(c[0]), fmt(c[1])) if c else "[no interval]"
+    return "$[%s, %s]$" % (fmt(c[0]), fmt(c[1])) if c else "(no interval)"
 
 
 def qtxt(q):
+    """q in math mode, never in scientific notation."""
     if q < 1e-3:
         return "$q < 0.001$"
-    return "$q = %.2g$" % q if q < 0.01 else "$q = %.3f$" % q if q < 0.1 else "$q = %.2f$" % q
+    if q < 0.01:
+        return "$q = %.3f$" % q
+    return "$q = %.2f$" % q if q >= 0.1 else "$q = %.3f$" % q
+
+
+def direction(r):
+    """+1 / -1 / 0: sign of the paired median difference, the mean's sign breaking a zero."""
+    for k in ("median_diff", "mean_diff"):
+        v = r.get(k) or 0.0
+        if v > 0:
+            return 1
+        if v < 0:
+            return -1
+    return 0
+
+
+def diff_txt(r):
+    """'median difference +x', or with the mean when the median difference is zero."""
+    if abs(r.get("median_diff") or 0.0) < 5e-4:
+        return f"median difference 0, mean {sgn(r.get('mean_diff') or 0.0)}"
+    return f"median difference {sgn(r['median_diff'])}"
+
+
+def call(r):
+    """'ahead' / 'behind' / 'nd' (not distinguishable) for a paired test record."""
+    if r.get("q_bh") is None or r.get("n", 0) < 5 or r["q_bh"] >= ALPHA:
+        return "nd"
+    d = direction(r)
+    return "ahead" if d > 0 else "behind" if d < 0 else "nd"
+
+
+def series(items):
+    items = list(items)
+    if len(items) <= 1:
+        return "".join(items)
+    return ", ".join(items[:-1]) + " and " + items[-1]
 
 
 def main():
@@ -67,7 +115,7 @@ def main():
             raise SystemExit("paper_text: identity control %d/%d identical; investigate before "
                              "writing" % (idc["n_identical"], idc["n"]))
     meta, A, P = S["meta"], S["arms"], S["paired"]
-    med = lambda arm, m: A[arm]["metrics"][m]  # noqa: E731
+    md = lambda arm, m: A[arm]["metrics"][m]  # noqa: E731
     st = meta["org_status"]
     n_ok = st.get("ok", 0)
     n_org = meta["n_organisms"]
@@ -79,6 +127,7 @@ def main():
     tp = S["truth_profile"]
     n_inf = meta["truth_biolog_informative"]
     L = []
+
     # --- what was built and what is scoreable
     L.append(f"The run built {num(meta['n_models_built'])} models ({num(meta['n_distinct_models'])} "
              f"distinct function sets) for the {n_org} organisms"
@@ -87,174 +136,245 @@ def main():
            "gs_atp_empty": "make ATP on the empty medium",
            "no_growth_on_gapfill_medium": "do not grow on glucose",
            "gapfill_error": "fail to gapfill"}
-    gtxt = "; ".join(f"{v} {why.get(k, k)}" for k, v in sorted(gated.items(), key=lambda x: -x[1]))
-    L.append(f"{n_ok} truth models pass the gates ({n_ok - n_arch_ok} bacteria and {n_arch_ok} "
-             f"archaea), so {n_ok} organisms are scoreable; of the {sum(gated.values())} gated "
-             f"truth models, {gtxt}.")
+    s = (f"{n_ok} truth models pass the gates ({n_ok - n_arch_ok} bacteria and {n_arch_ok} "
+         f"archaea), so {n_ok} organisms are scoreable")
+    if len(gated) == 1:
+        (k, v), = gated.items()
+        s += f"; all {v} gated truth models {why.get(k, k)}"
+    elif gated:
+        s += (f"; of the {sum(gated.values())} gated truth models, "
+              + "; ".join(f"{v} {why.get(k, k)}" for k, v in
+                          sorted(gated.items(), key=lambda x: -x[1])))
+    L.append(s + ".")
     arm_pass = {a: 100 * gr[a]["pass_rate"] for a in gr if gr[a]["built"]}
     lo = min(arm_pass[a] for a in METHOD + NULLS)
     hi = max(arm_pass[a] for a in METHOD + NULLS)
-    loops = sum(gr[a]["gated"].get(k, 0) for a in gr for k in ("sanity_gate", "gs_atp_empty"))
+    loopk = ("sanity_gate", "gs_atp_empty")
+    loops = sum(gr[a]["gated"].get(k, 0) for a in gr for k in loopk)
     allg = sum(sum(gr[a]["gated"].values()) for a in gr)
-    loop_share = loops / allg if allg else 1.0
-    L.append(f"Counted over every organism, {arm_pass['truth']:.0f}\\% of truth models pass "
-             f"and {lo:.0f}--{hi:.0f}\\% of the models of the self-excluded and baseline arms; "
-             + (f"{100 * loop_share:.0f}\\% of all gate failures are ATP loops of the kind the "
-                "pilot found (biomass or ATP from nothing), which arise in truth and arm models "
-                "alike." if loop_share >= 0.9 else
-                f"ATP loops account for {100 * loop_share:.0f}\\% of all gate failures."))
+    truth_loops = sum(gr["truth"]["gated"].get(k, 0) for k in loopk)
+    arm_loops = loops - truth_loops
+    s = (f"Counted over every organism, {arm_pass['truth']:.0f}\\% of truth models pass the gates "
+         f"and {lo:.0f}--{hi:.0f}\\% of the models of the self-excluded and baseline arms")
+    if allg:
+        share = ("all" if loops == allg else f"{loops} of the {allg}")
+        s += (f"; {share} gate failures are ATP loops of the kind the pilot found (biomass or "
+              "ATP from nothing)")
+        if truth_loops and arm_loops:
+            s += ", in truth and arm models alike"
+    L.append(s + ".")
+
     # --- the truth models' Biolog profile
     bp = tp["biolog_npos"]
     L.append(f"The truth models grow on a median of {bp['median']:g} of the "
              f"{meta['n_biolog_scored_media']} scored Biolog media (interquartile range "
              f"{bp['q1']:g}--{bp['q3']:g}), and {n_ok - n_inf} of the {n_ok} grow on none, "
-             f"so the Biolog readout scores {n_inf} organisms: a ModelSEED model gapfilled on "
-             "glucose seldom grows on another single carbon, nitrogen, phosphorus or sulfur "
-             "source.")
-    # --- primary metrics
+             f"so the Biolog readout scores {n_inf} organisms.")
+
+    # --- primary metrics, per arm
     def arm_line(m, label):
-        parts = [f"{ARM_TXT[a]} {f2(med(a, m)['median'])} {ci(med(a, m))}" for a in METHOD]
-        nul = [f"{f2(med(a, m)['median'])} {ci(med(a, m))} for {ARM_TXT[a]}" for a in NULLS]
-        return (f"{label} the median agreement is " + ", ".join(parts[:-1]) + f" and {parts[-1]}"
-                f", against " + " and ".join(nul) + ".")
+        parts = [f"{ARM_TXT[a]} {f2(md(a, m)['median'])} {ci(md(a, m))}" for a in METHOD]
+        nul = [f"{f2(md(a, m)['median'])} {ci(md(a, m))} for {ARM_TXT[a]}" for a in NULLS]
+        return f"{label} the median agreement is " + series(parts) + ", against " + \
+            " and ".join(nul) + "."
     L.append(arm_line("biolog_jaccard", "On the Biolog growth sets (Jaccard),"))
-    b0 = {a: med(a, "biolog_jaccard_329") for a in METHOD + NULLS}
-    rise = {a: b0[a]["median"] - med(a, "biolog_jaccard")["median"] for a in METHOD + NULLS}
-    raise_txt = ("raise every arm, the baselines most" if min(rise.values()) > 0 and
-                 min(rise[a] for a in NULLS) > max(rise[a] for a in METHOD) else
-                 "raise every arm" if min(rise.values()) > 0 else "shift the arms")
-    L.append("Scored as planned, over all 329 Biolog media, the five media every model grows on "
-             f"{raise_txt} (full-length 16S "
-             f"{f2(b0['s16_fl_excl']['median'])}, the same-family baseline "
-             f"{f2(b0['null_family']['median'])}, the other-phylum baseline "
-             f"{f2(b0['null_template']['median'])}, over {b0['s16_fl_excl']['n']} organisms)"
-             + (", without changing the order of the arms." if
-                min(b0[a]["median"] for a in METHOD) > b0["null_family"]["median"]
-                > b0["null_template"]["median"] else "."))
-    L.append(arm_line("flux_glc_internal", "On the glucose fluxes (signed Ruzicka over internal reactions),"))
-    # paired tests
-    fam = P["biolog_jaccard|s16_fl_excl-null_family"]["family_size"]
-    beat = {(m, a, n): P[f"{m}|{a}-{n}"] for m in ("biolog_jaccard", "flux_glc_internal",
-                                                    "flux_glc_exchange")
-            for a in METHOD for n in NULLS}
-    allsig = all(r["median_diff"] >= 0 and r["mean_diff"] > 0 and r["q_bh"] < 0.05
-                 for r in beat.values())
-    qmax = max(r["q_bh"] for r in beat.values())
-    if allsig:
-        L.append("Each of the three arms agrees with the truth model better than either baseline "
-                 "on all three primary readouts (paired Wilcoxon, Benjamini--Hochberg over the "
-                 f"{fam} declared tests; largest $q = {qmax:.2g}$).")
+    b0 = {a: md(a, "biolog_jaccard_329") for a in METHOD + NULLS}
+    rise = {a: b0[a]["median"] - md(a, "biolog_jaccard")["median"] for a in METHOD + NULLS}
+    if min(rise.values()) > 0:
+        raise_txt = ("raise every arm, the baselines most"
+                     if min(rise[a] for a in NULLS) > max(rise[a] for a in METHOD)
+                     else "raise every arm")
     else:
-        bad = [f"{ARM_TXT[a]} against {ARM_TXT[n]} on {METRIC_TXT[m]} ({qtxt(r['q_bh'])})"
-               for (m, a, n), r in beat.items()
-               if not (r["mean_diff"] > 0 and r["q_bh"] < 0.05)]
-        L.append("Against the baselines (paired Wilcoxon, Benjamini--Hochberg over the "
-                 f"{fam} declared tests) the arms are ahead except for " + "; ".join(bad) + ".")
-    for m, lab in (("biolog_jaccard", "Biolog Jaccard"), ("flux_glc_internal", "flux Ruzicka")):
+        raise_txt = "change every arm's score"
+    order323 = (min(md(a, "biolog_jaccard")["median"] for a in METHOD)
+                > md("null_family", "biolog_jaccard")["median"]
+                > md("null_template", "biolog_jaccard")["median"])
+    order329 = (min(b0[a]["median"] for a in METHOD) > b0["null_family"]["median"]
+                > b0["null_template"]["median"])
+    ng0 = meta["nontest_growth"]
+    subj = ("the five base media every model grows on" if ng0["n_positive_on_all"] == ng0["n_models"]
+            else "the five base media")
+    ns = [b0[a]["n"] for a in METHOD + NULLS]
+    L.append(f"Scored as planned, over all 329 Biolog media, {subj} {raise_txt} ("
+             + ", ".join(f"{ARM_TXT[a]} {f2(b0[a]['median'])}" for a in METHOD + NULLS)
+             + f"; {min(ns)}--{max(ns)} organisms per arm"
+             + ("), and the arms keep their order." if order323 and order329 else ")."))
+    L.append(arm_line("flux_glc_internal",
+                      "On the glucose fluxes (signed Ruzicka over internal reactions),"))
+    L.append(arm_line("flux_glc_exchange", "On the glucose exchange fluxes,"))
+
+    # --- declared paired tests: arms against the baselines
+    fam = P["biolog_jaccard|s16_fl_excl-null_family"]["family_size"]
+    vs_null = {(m, a, n): P[f"{m}|{a}-{n}"] for m in PRIMARY3 for a in METHOD for n in NULLS}
+    calls = {k: call(r) for k, r in vs_null.items()}
+    head = ("(paired Wilcoxon, Benjamini--Hochberg over the "
+            f"{fam} declared tests")
+    if all(c == "ahead" for c in calls.values()):
+        qmax = max(r["q_bh"] for r in vs_null.values())
+        L.append("Each of the three arms agrees with the truth model better than either baseline "
+                 f"on all three primary readouts {head}; every {qtxt(qmax).replace('=', '\\le')}).")
+    else:
+        notahead = [f"{ARM_TXT[a]} against {ARM_TXT[n]} on {METRIC_TXT[m]} "
+                    f"({'behind, ' if c == 'behind' else 'not distinguishable, '}"
+                    f"{qtxt(vs_null[(m, a, n)]['q_bh'])})"
+                    for (m, a, n), c in calls.items() if c != "ahead"]
+        n_ahead = sum(1 for c in calls.values() if c == "ahead")
+        L.append(f"Against the baselines {head}), {n_ahead} of the {len(calls)} comparisons of "
+                 "the three arms find the arm ahead; the others are " + "; ".join(notahead) + ".")
+    verb = {"ahead": "leads", "behind": "trails", "nd": "is not distinguishable from"}
+    parts = []
+    for m, lab in (("biolog_jaccard", "growth-set Jaccard"),
+                   ("flux_glc_internal", "internal-flux Ruzicka")):
         r = P[f"{m}|s16_fl_excl-null_family"]
-        L.append(f"Paired within organism, full-length 16S leads the same-family baseline by a "
-                 f"median {f3(r['median_diff'])} in {lab} over {r['n']} organisms "
-                 f"({qtxt(r['q_bh'])}).")
-    cmp_txt = []
-    for m, lab in (("biolog_jaccard", "growth sets"), ("flux_glc_internal", "fluxes")):
+        parts.append(f"{verb[call(r)]} it in {lab} ({diff_txt(r)} over {r['n']} organisms, "
+                     f"{qtxt(r['q_bh'])})")
+    L.append("Paired within organism against the same-family baseline, full-length 16S "
+             + " and ".join(parts) + ".")
+
+    # --- declared paired tests: arm against arm (all three primary readouts)
+    a2a = []
+    for m in PRIMARY3:
         for a, b in (("s16_fl_excl", "s16_v4_excl"), ("mag_c100_excl", "s16_fl_excl"),
                      ("mag_c100_excl", "s16_v4_excl")):
-            r = P[f"{m}|{a}-{b}"]
-            cmp_txt.append((m, a, b, r))
-    sig = [(m, a, b, r) for m, a, b, r in cmp_txt if r["q_bh"] < 0.05]
+            a2a.append((m, a, b, P[f"{m}|{a}-{b}"]))
+    sig = [(m, a, b, r) for m, a, b, r in a2a if call(r) != "nd"]
     if sig:
         L.append("Between the arms, " + "; ".join(
-            f"{ARM_TXT[a]} {'leads' if r['median_diff'] > 0 or r['mean_diff'] > 0 else 'trails'} "
-            f"{ARM_TXT[b]} on {'growth sets' if m == 'biolog_jaccard' else 'fluxes'} "
-            f"(median difference {sgn(r['median_diff'])}, {qtxt(r['q_bh'])})"
-            for m, a, b, r in sig) + "; the other arm-to-arm differences are not distinguishable "
-            "from zero.")
+            f"{ARM_TXT[a]} {'leads' if call(r) == 'ahead' else 'trails'} {ARM_TXT[b]} on "
+            f"{METRIC_TXT[m]} ({diff_txt(r)}, {qtxt(r['q_bh'])})"
+            for m, a, b, r in sig)
+            + (f"; the other {len(a2a) - len(sig)} arm-to-arm differences are not "
+               "distinguishable from zero." if len(sig) < len(a2a) else "."))
     else:
-        L.append("No arm-to-arm difference among full-length 16S, V4 and the complete MAG is "
-                 f"distinguishable from zero (every $q \\ge {min(r['q_bh'] for *_, r in cmp_txt):.2f}$).")
-    # self-included arms
-    inc = [med(a, m)["median"] for a in ("s16_fl_incl", "s16_v4_incl")
-           for m in ("biolog_jaccard", "flux_glc_internal")]
-    same = {a: A[a]["n_same_model_as_truth"] / A[a]["n_ok"] for a in ("s16_fl_incl", "s16_v4_incl")}
-    L.append(f"With the source present, both 16S arms reproduce the truth model at the median "
-             f"(median agreement {f2(min(inc))}--{f2(max(inc))}): the model is the truth model "
-             f"itself for {100 * same['s16_fl_incl']:.0f}\\% of full-length and "
-             f"{100 * same['s16_v4_incl']:.0f}\\% of V4 organisms, whose selection is the "
-             "source genome alone or shares its function set.")
-    # secondary
-    order = all(med("s16_fl_excl", m)["median"] > med("null_family", m)["median"]
-                > med("null_template", m)["median"]
-                for m in ("flux_glc_exchange", "atp_gs_jaccard", "fva_required_jaccard",
-                          "rxn_jaccard_final"))
-    L.append(("The secondary readouts order the arms the same way" if order else
-              "The secondary readouts do not all order the arms the same way")
-             + " (\\Cref{tab:gemflux}): "
-             f"exchange-flux Ruzicka {f2(med('s16_fl_excl', 'flux_glc_exchange')['median'])} for "
-             f"full-length 16S against {f2(med('null_family', 'flux_glc_exchange')['median'])} and "
-             f"{f2(med('null_template', 'flux_glc_exchange')['median'])} for the baselines, "
-             f"genome-scale ATP Jaccard {f2(med('s16_fl_excl', 'atp_gs_jaccard')['median'])} against "
-             f"{f2(med('null_family', 'atp_gs_jaccard')['median'])} and "
-             f"{f2(med('null_template', 'atp_gs_jaccard')['median'])}, Jaccard of the reactions "
-             "that must carry flux on glucose (the face-robust check of the flux metric) "
-             f"{f2(med('s16_fl_excl', 'fva_required_jaccard')['median'])} against "
-             f"{f2(med('null_family', 'fva_required_jaccard')['median'])} and "
-             f"{f2(med('null_template', 'fva_required_jaccard')['median'])}, and final reaction-set "
-             f"Jaccard {f2(med('s16_fl_excl', 'rxn_jaccard_final')['median'])} against "
-             f"{f2(med('null_family', 'rxn_jaccard_final')['median'])} and "
-             f"{f2(med('null_template', 'rxn_jaccard_final')['median'])}.")
-    # gene capture vs model agreement
+        qmin = min(r["q_bh"] for *_, r in a2a)
+        L.append("No difference among full-length 16S, V4 and the complete MAG on the three "
+                 f"primary readouts is distinguishable from zero (every $q \\ge {floor2(qmin)}$).")
+
+    # --- self-included arms
+    same = meta["plan_same_model_as_truth"]
+    inc = {a: {m: md(a, m)["median"] for m in ("biolog_jaccard", "flux_glc_internal")}
+           for a in ("s16_fl_incl", "s16_v4_incl")}
+    inc_txt = []
+    for a, lab in (("s16_fl_incl", "full-length 16S"), ("s16_v4_incl", "V4")):
+        v = inc[a]
+        if min(v.values()) >= 1.0 - 1e-12:
+            inc_txt.append(f"{lab} reproduces the truth model at the median (median agreement "
+                           "1 on growth sets and fluxes)")
+        else:
+            inc_txt.append(f"{lab} reaches median agreements of {f2(v['biolog_jaccard'])} on "
+                           f"growth sets and {f2(v['flux_glc_internal'])} on fluxes")
+    L.append("With the source present, " + "; ".join(inc_txt) + f"; the model is the truth "
+             f"model itself for {same['s16_fl_incl']} of {n_org} organisms with full-length 16S "
+             f"and {same['s16_v4_incl']} with V4, whose selection is the source alone or "
+             "shares its function set.")
+
+    # --- secondary readouts (exchange fluxes are primary and are reported above)
+    sec = ("atp_gs_jaccard", "fva_required_jaccard", "rxn_jaccard_final")
+    order_all = all(min(md(a, m)["median"] for a in METHOD) > md("null_family", m)["median"]
+                    > md("null_template", m)["median"] for m in sec)
+    order_fl = all(md("s16_fl_excl", m)["median"] > md("null_family", m)["median"]
+                   > md("null_template", m)["median"] for m in sec)
+    lead = ("The secondary readouts put every arm above the same-family baseline and that above "
+            "the other-phylum baseline" if order_all else
+            "On the secondary readouts full-length 16S is above the same-family baseline and that "
+            "above the other-phylum baseline" if order_fl else
+            "The secondary readouts do not all order full-length 16S and the baselines the same "
+            "way")
+    L.append(lead + " (\\Cref{tab:gemflux}; full-length 16S against the two baselines): "
+             f"genome-scale ATP Jaccard {f2(md('s16_fl_excl', 'atp_gs_jaccard')['median'])} against "
+             f"{f2(md('null_family', 'atp_gs_jaccard')['median'])} and "
+             f"{f2(md('null_template', 'atp_gs_jaccard')['median'])}; Jaccard of the reactions "
+             "that must carry flux on glucose, the face-robust check of the flux metric, "
+             f"{f2(md('s16_fl_excl', 'fva_required_jaccard')['median'])} against "
+             f"{f2(md('null_family', 'fva_required_jaccard')['median'])} and "
+             f"{f2(md('null_template', 'fva_required_jaccard')['median'])}; final reaction-set "
+             f"Jaccard {f2(md('s16_fl_excl', 'rxn_jaccard_final')['median'])} against "
+             f"{f2(md('null_family', 'rxn_jaccard_final')['median'])} and "
+             f"{f2(md('null_template', 'rxn_jaccard_final')['median'])}.")
+
+    # --- gene capture vs model agreement
     pr = S["f1_spearman_pooled_excl_and_nulls"]
-    L.append("Model agreement tracks gene capture: over the cells of the three arms and the two "
-             "baselines, the PGFam F1 of an arm's references correlates with its model's flux "
-             f"agreement (Spearman {f2(pr['flux_glc_internal']['rho'])}, "
-             f"{num(pr['flux_glc_internal']['n'])} cells) and growth-set agreement "
-             f"({f2(pr['biolog_jaccard']['rho'])}, {num(pr['biolog_jaccard']['n'])} cells); cells "
-             "of one organism are not independent, so the correlations are descriptive.")
-    # prFBA weighting
+    rf, rb = pr["flux_glc_internal"]["rho"], pr["biolog_jaccard"]["rho"]
+    strength = ("tracks" if rf is not None and rb is not None and min(rf, rb) >= 0.5 else
+                "is weakly related to" if rf is not None and rb is not None and min(rf, rb) > 0
+                else "is not monotonically related to")
+    L.append(f"Model agreement {strength} gene capture: over the cells of the three arms and the "
+             "two baselines, the Spearman correlation of the PGFam F1 of an arm's references with "
+             f"its model's flux agreement is {f2(rf)} ({num(pr['flux_glc_internal']['n'])} cells) "
+             f"and with its growth-set agreement {f2(rb)} ({num(pr['biolog_jaccard']['n'])} "
+             "cells); cells of one organism are not independent, so these are descriptive.")
+
+    # --- prFBA weighting (exploratory)
     pw = S["prfba_weighting"]
-    w = pw["s16_fl_excl"]["internal"]
-    wv = pw["s16_v4_excl"]["internal"]
+    w, wv = pw["s16_fl_excl"]["internal"], pw["s16_v4_excl"]["internal"]
     if w.get("n") and wv.get("n"):
-        small = max(abs(w["median"]), abs(wv["median"])) < 0.02
-        L.append(("The prFBA weighting itself moves little" if small else
-                  "The prFBA weighting itself changes the agreement")
-                 + ": on glucose, the released objective with each arm's weights, minus the same "
-                 "objective with every gene-backed reaction at probability 1, both scored against "
-                 "the truth model's solution with every gene-backed reaction at 1, has a median of "
-                 f"{sgn(w['median'])} for full-length 16S ({w['n']} organism"
-                 f"{'s' if w['n'] != 1 else ''} with two or more genomes selected) and "
-                 f"{sgn(wv['median'])} for V4 ({wv['n']}); this comparison is exploratory and "
-                 "outside the declared family.")
-    # archaea and bacteria-only
-    ab, aa = S["arms_bacteria"], S["arms_archaea"]
+        def small(d):
+            c = d.get("median_ci")
+            return d["n"] >= 10 and c is not None and -0.02 <= c[0] and c[1] <= 0.02
+        def spans0(d):
+            c = d.get("median_ci")
+            return c is None or c[0] <= 0 <= c[1]
+        lead = ("The prFBA weighting itself moves the agreement little" if small(w) and small(wv)
+                else "No effect of the prFBA weighting itself is resolved"
+                if spans0(w) and spans0(wv) else "The prFBA weighting itself shifts the agreement")
+        L.append(lead + ": on glucose, the released objective with each arm's weights, minus the "
+                 "same objective with every gene-backed reaction at probability 1, both scored "
+                 "against the truth model's solution with every gene-backed reaction at 1, has a "
+                 f"median of {sgn(w['median'])} {ci(w, fmt=f3)} for full-length 16S ({w['n']} "
+                 f"organism{'s' if w['n'] != 1 else ''} with two or more genomes selected) and "
+                 f"{sgn(wv['median'])} {ci(wv, fmt=f3)} for V4 ({wv['n']}); this comparison is "
+                 "exploratory and outside the declared family.")
+
+    # --- bacteria only, and the archaea
     PB = S["paired_bacteria"]
-    bsig = all(PB[f"{m}|{a}-{n}"]["q_bh"] < 0.05 and PB[f"{m}|{a}-{n}"]["mean_diff"] > 0
-               for m in ("biolog_jaccard", "flux_glc_internal", "flux_glc_exchange")
-               for a in METHOD for n in NULLS)
+    same_calls = sum(1 for k in vs_null if call(PB[f"{k[0]}|{k[1]}-{k[2]}"]) == calls[k])
+    same_a2a = sum(1 for m, a, b, r in a2a if call(PB[f"{m}|{a}-{b}"]) == call(r))
+    ab, aa = S["arms_bacteria"], S["arms_archaea"]
+    tot = len(vs_null) + len(a2a)
+    nsame = same_calls + same_a2a
+    s = (f"Without the archaea, {'all ' + str(tot) if nsame == tot else str(nsame) + ' of the ' + str(tot)}"
+         " tests above reach the same call (full-length 16S "
+         f"{f2(ab['s16_fl_excl']['flux_glc_internal']['median'])} against "
+         f"{f2(ab['null_family']['flux_glc_internal']['median'])} for the same-family baseline "
+         "on internal fluxes)")
     na = aa["s16_fl_excl"]["flux_glc_internal"].get("n", 0)
-    L.append(f"Without the archaea the conclusions are unchanged "
-             if bsig == allsig else "Without the archaea the conclusions change ")
-    L[-1] += (f"(full-length 16S {f2(ab['s16_fl_excl']['flux_glc_internal']['median'])} against "
-              f"{f2(ab['null_family']['flux_glc_internal']['median'])} on fluxes), and the "
-              f"{n_arch_ok} scoreable archaea, too few to test, give "
-              + (f"{f2(aa['s16_fl_excl']['flux_glc_internal']['median'])} for full-length 16S"
-                 if na else "no full-length 16S flux cell") + ".")
-    # identity control
+    if n_arch_ok:
+        s += (f"; the {n_arch_ok} scoreable archaea are too few to test, and give "
+              + (f"a median of {f2(aa['s16_fl_excl']['flux_glc_internal']['median'])} for "
+                 f"full-length 16S over {na} of them" if na else
+                 "no full-length 16S flux cell"))
+    L.append(s + ".")
+
+    # --- identity control
     if idc:
         L.append(f"Rebuilt from scratch, {idc['n_identical']} of {idc['n']} models of the identity "
                  "control reproduce the main run's record exactly (reaction sets, gapfill "
                  "solution and sinks, ATP and Biolog vectors, growth on glucose).")
+
+    # --- construction paragraph: data placeholders
     ng = meta["nontest_growth"]
     fa = S["family_agreement"]
-    con = open(os.path.join(os.path.dirname(__file__), "..", "paper_draft_construction.tex")).read()
-    for k, v in (("NONTESTPOS", num(ng["n_positive_on_all"])), ("NONTESTN", num(ng["n_models"])),
+    pa = meta["plan_abstentions"]
+    if ng["n_positive_on_all"] == ng["n_models"]:
+        nontest = (f"and every model built grows on the first five ({num(ng['n_positive_on_all'])} "
+                   f"of {num(ng['n_models'])})")
+    else:
+        nontest = (f"and {num(ng['n_positive_on_all'])} of the {num(ng['n_models'])} models built "
+                   "grow on all of the first five")
+    con = open(os.path.join(os.path.dirname(__file__), "..",
+                            "paper_draft_construction.tex")).read()
+    for k, v in (("NONTESTSENT", nontest),
                  ("FAMSAME", "all" if fa["n_same_call_at_0.05"] == fa["n_tests_compared"]
-                  else str(fa["n_same_call_at_0.05"]))):
+                  else str(fa["n_same_call_at_0.05"])),
+                 ("NFPLACE", str(pa["null_family"]["placeholder_family"])),
+                 ("NFNOGENUS", str(pa["null_family"]["no_reference"])),
+                 ("C50ABST", str(pa["mag_c50_excl"]["no_reference"]))):
         assert con.count(k) == 1, k
         con = con.replace(k, v)
     open(os.path.join(args.run, "paper_construction.tex"), "w").write(con)
     open(os.path.join(args.run, "paper_results.tex"), "w").write(
         "\\paragraph{Results.} " + "\n".join(L) + "\n")
+
     # --- table
     body = open(os.path.join(args.run, "table_gemflux.tex")).read()
     tab = (
@@ -264,7 +384,8 @@ def main():
         "Medians over organisms, with 95\\% bootstrap intervals for the two primary metrics; "
         "Biolog Jaccard is over the organisms whose truth model grows on a scored Biolog "
         f"medium ({n_inf}).\n"
-        "$n$ counts scored organisms; gated arm models and abstentions are excluded and counted.\n"
+        "$n$ counts the organisms an arm is scored on; its gated models and abstentions are "
+        "counted and excluded.\n"
         "Exchange: Ruzicka similarity of the glucose exchange fluxes; ATP: Jaccard of the "
         "genome-scale ATP-positive media sets; FVA: Jaccard of the reactions whose 95\\% "
         "flux range on glucose excludes zero; Rxn: Jaccard of the final reaction sets; "
@@ -274,18 +395,19 @@ def main():
         "Arm & $n$ & Gated & Abst. & Biolog Jaccard & Flux Ruzicka & Exchange & ATP & FVA & "
         "Rxn & F1 \\\\\n\\midrule\n" + body + "\\bottomrule\n\\end{tabular}\n\\end{table}\n")
     open(os.path.join(args.run, "paper_table.tex"), "w").write(tab)
+    beats = all(c == "ahead" for c in calls.values())
     fig = (
         "\\begin{figure}[h!]\n\\centering\n"
         "\\includegraphics[width=\\linewidth]{images/prfba/F17_gem_flux.pdf}\n"
         "\\caption{" + ("Metabolic models built from the probabilistic genomes agree with the "
-                         "true genome's model more than baseline genomes do.\n" if allsig else
+                         "true genome's model more than baseline genomes do.\n" if beats else
                          "Agreement of each arm's metabolic model with the true genome's model.\n")
-        + 
-        f"(A) Jaccard of the growth-positive sets over {meta['n_biolog_scored_media']} Biolog "
+        + f"(A) Jaccard of the growth-positive sets over {meta['n_biolog_scored_media']} Biolog "
         "media, (B) signed Ruzicka similarity of the glucose pFBA fluxes; each point is one "
         "organism, with the median (open marker) and interquartile range (bar).\n"
         "(C) Growth-set agreement against the PGFam F1 of the arm's references, one point per "
-        "organism and arm.}\n\\label{fig:gemflux}\n\\end{figure}\n")
+        "organism for full-length 16S, V4 and the complete MAG under self-exclusion and the "
+        "two baselines.}\n\\label{fig:gemflux}\n\\end{figure}\n")
     open(os.path.join(args.run, "paper_figure.tex"), "w").write(fig)
     print("\n".join(L))
 

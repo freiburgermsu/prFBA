@@ -2,11 +2,11 @@
 """Identity control (DESIGN.md): rebuild the TRUTH model of 20 organisms from scratch, in a
 fresh process each (and, as a check on state carried between builds in one worker, the
 model the main-run worker built LAST for that organism), and require the main run's record to
-be reproduced exactly: draft and final reaction sets, gapfill solution, auto-sinks with their
-directions, reversals, core and genome-scale ATP vectors, the growth value on each of the 329
-Biolog media and growth on glucose (to 1e-9; values are stored at 6 decimals). The record keeps
-the gapfilled reactions' ids, not their directions, so directions are checked through the
-growth and ATP values. A failure means degenerate optima or nondeterminism are inside every
+be reproduced exactly: draft and final reaction sets, gapfill solution, auto-sinks (by id),
+reversals, core and genome-scale ATP vectors, the growth value on each of the 329 Biolog media
+and growth on glucose (to 1e-9; values are stored at 6 decimals). The record keeps the
+gapfilled reactions' and sinks' ids, not their directions, so directions are checked only
+through the growth and ATP values. A failure means degenerate optima or nondeterminism are inside every
 comparison. Only organisms whose main-run row is status ok are drawn.
 
 Output: <run>/identity_control.json

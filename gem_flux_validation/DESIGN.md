@@ -36,8 +36,9 @@ distributions.
 - **Pins:** ModelSEEDpy c2e31a0 (clone via PYTHONPATH, checked at start), ModelSEEDTemplates
   21a8084 (`-c12run`) and ModelSEEDDatabase e8446e3e. Gurobi 13.0.1 runs with one thread per
   worker.
-- **Compute:** Gurobi on CPU. Gapfilling (66% of a model's time in the pilot) and ATP
-  correction (26%) have no GPU path. MSCommunity's batched GPU LP solver (PDHG on cupy) was
+- **Compute:** Gurobi on CPU. Gapfilling (about two thirds of a model's time: 69% in the
+  glucose pilot, 66% in the main run's first 537 models) and ATP correction (25% and 26%)
+  have no GPU path. MSCommunity's batched GPU LP solver (PDHG on cupy) was
   tried on the 329 Biolog growth LPs of two saved models on 2026-12-09: it did not converge
   at tolerances 1e-4 to 1e-8, called growth wrongly on 83 to 322 of the 329 media, and took
   2.9 to 110 s against Gurobi's 1.4 to 1.8 s. MSCommunity's CPU backend on the same LPs
@@ -64,7 +65,7 @@ from the re-run with Amendment 1; the first run is kept in `data/pilot_prefix_v0
   NaMN adenylyltransferase and NAD-pyrophosphatase run backwards, rxn02155/rxn02154, beside
   acetate kinase and phosphotransacetylase; or PQQ methanol dehydrogenase rxn00847 with
   rxn00430 and rxn00749). ModelSEEDpy's own `MSGapfill.integrate_gapfill_solution` gives the
-  same reaction set and the same loop in all 5 (`scripts/diag/diag_gf3.py`,
+  same reaction sets and directions in all 5 (`scripts/diag/diag_gf3.py`,
   `data/diag/diag_gf3.jsonl`), and each
   integrated model fails the gapfiller's own `empty` ATP test condition: the pinned MSGapfill
   returns solutions that violate its test conditions. **Not repaired:** the gate stays as
@@ -228,8 +229,9 @@ the number of tests whose call at q < 0.05 is the same in both families
   truth's. The arm metrics stay conditional on a scoreable truth.
 - **Item 7** is also reported pooled over all scored cells (`f1_spearman_pooled`), and over the
   cells of the self-excluded 16S arms, MAG c100 and the two nulls
-  (`f1_spearman_pooled_excl_and_nulls`, the cells F17C plots: the self-included arms are mostly
-  the truth's own model and MAG c50 is the c100 model for 181 of 196 organisms), beside the
+  (`f1_spearman_pooled_excl_and_nulls`, the cells F17C plots: the self-included arms are the
+  truth's own model for 196 of 200 organisms with full-length 16S and 60 of 200 with V4
+  (`meta.plan_same_model_as_truth`), and MAG c50 is the c100 model for 181 of 196 organisms), beside the
   per-arm values. Cells of one organism are not independent, so both are descriptive.
 - Item 3 also reports the signed mean log2 growth ratio beside the mean absolute one.
 - **Genome-scale ATP values are not yields**, so item 4's Spearman is reported for the core
@@ -246,9 +248,39 @@ the number of tests whose call at q < 0.05 is the same in both families
   `unclassified_<rank>:<name>`, so the plan's `null_family` guard against a source without a
   family never fired, and 4 sources drew a "family" null that shares only a class or phylum
   (3066226.3, 1697795.5, 1378168.13, 2060325.13; median PGFam F1 0.25, as for the other-phylum
-  null, against 0.53 for real family nulls). These cells are scored as abstained
+  null, against 0.52 for the 179 real family nulls). These cells are scored as abstained
   (`abstain_reason: placeholder_family`), as DESIGN's rule for a null without a candidate
   says. Nulls whose genus label is a placeholder within a real family are kept.
 - **PGFam F1 is unscoreable** when no selected reference carries a PGFam (upstream's
-  `pred_empty`); it was recorded as 0 in 6 cells whose GEMs were built from 1,289 to 1,399
+  `pred_empty`); it was recorded as 0 in 6 cells whose GEMs were built from 54 to 1,399
   function strings.
+
+### Amendment 3 (2026-12-09 ~11:20 PM to 2026-12-10 ~12:20 AM CST): second code review
+
+Scoring and reporting only; no model is rebuilt and the primary metrics are unchanged. Made
+after a second adversarial review (of `score.py`, `tables.py`, the generated paper text and the
+decks), while the main run was in progress; the revised scorer was again tested on a copy of the
+52 rows then finished, printing per-arm medians, so these choices were not blind to partial
+results either.
+- **Biolog companion metrics cover the Jaccard's organisms.** Hamming distance, sensitivity,
+  precision, MCC, and the gained and lost counts are now scored only where the truth model grows
+  on at least one scored Biolog medium, as the Jaccard is. Before, Hamming and the gained and
+  lost counts were scored for every organism, and precision wherever the prediction grew on a
+  medium, uninformative truths included, so their summaries covered other organisms than the
+  Jaccard's; and MCC was left undefined when the prediction grew on nothing, which dropped
+  exactly the worst predictions. MCC is now 0 where it is undefined (the prediction grows on no scored medium or on all of them);
+  precision is left undefined when the prediction grows on none, and those cells are counted
+  per arm (`n_biolog_pred_empty`).
+- **Abstentions by reason over the plan** (`meta.plan_abstentions`): of the 200 organisms,
+  null_family abstains for 8 whose family holds no other genus in the panel and for 13 whose
+  NCBI family is a placeholder (4 of these drew a placeholder-family null, scored as abstained
+  under Amendment 2; 9 had no candidate); mag_c50_excl abstains for 4. Each arm's abstentions
+  among the scoreable organisms keep their reason (`arms.<arm>.abstain_reasons`).
+- **Identity of arm models** recorded over the plan: `meta.plan_same_model_as_truth` (the
+  self-included arms whose function set equals the truth's: 196 full-length, 60 V4) and
+  `meta.plan_c50_same_model_as_c100` (181).
+- **Generated text and slides are guarded.** `scripts/paper_text.py` and the GEM slides choose
+  every result-dependent word (direction, significance, order, equality, "all") from the numbers
+  with one predicate per claim; a paired call is "ahead" only at BH q < 0.05 over at least 5
+  organisms, with the direction from the median difference and the mean breaking a zero median.
+

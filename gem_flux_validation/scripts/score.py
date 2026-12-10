@@ -150,12 +150,19 @@ def score_cell(truth, pred, t_arm, p_arm):
     c["biolog_jaccard_329"] = (len(t0 & p0) / len(t0 | p0)) if t0 else None
     tp, fp, fn = len(tpos & ppos), len(ppos - tpos), len(tpos - ppos)
     tn = len(set(tb) - tpos - ppos)
-    c["biolog_hamming"] = fp + fn
-    c["biolog_sensitivity"] = (tp / len(tpos)) if tpos else None
-    c["biolog_precision"] = (tp / len(ppos)) if ppos else None
-    c["biolog_mcc"] = mcc(tp, fp, fn, tn) if tpos else None
-    c["biolog_gained"] = fp
-    c["biolog_lost"] = fn
+    # Amendment 3: every Biolog readout covers the Jaccard's organisms (truth informative);
+    # MCC is 0 when undefined (the prediction grows on no scored medium or on all of them, or
+    # the truth on all); precision is undefined when the prediction grows on none, and those
+    # cells are counted (biolog_pred_empty)
+    inf = bool(tpos)
+    c["biolog_hamming"] = (fp + fn) if inf else None
+    c["biolog_sensitivity"] = (tp / len(tpos)) if inf else None
+    c["biolog_precision"] = (tp / len(ppos)) if (inf and ppos) else None
+    m_ = mcc(tp, fp, fn, tn) if inf else None
+    c["biolog_mcc"] = (m_ if m_ is not None else 0.0) if inf else None
+    c["biolog_gained"] = fp if inf else None
+    c["biolog_lost"] = fn if inf else None
+    c["biolog_pred_empty"] = inf and not ppos
     either = sorted(tpos | ppos)
     c["biolog_rate_spearman"] = spearman([tb[k] for k in either], [pb[k] for k in either])
     for pre in ("Carbon", "Nitrogen", "Phosphate", "Sulfate"):
@@ -241,6 +248,12 @@ def arm_reps(o, arm):
     if arm == "null_family" and placeholder(o["lineage"].get("family")):
         return []
     return o["arms"][arm]["reps"]
+
+
+def abstain_reason(o, arm):
+    if arm == "null_family" and placeholder(o["lineage"].get("family")):
+        return "placeholder_family"
+    return "no_reference"
 
 
 def pgfam_fields(a):
@@ -356,8 +369,7 @@ def main():
                     "same_model_as_truth": a.get("fn_digest") == tdig}
             if not arm_reps(o, arm):
                 cells.append({**base, "status": "abstained",
-                              "abstain_reason": ("placeholder_family" if a["reps"]
-                                                 else "no_reference")})
+                              "abstain_reason": abstain_reason(o, arm)})
                 continue
             pred = r["models"].get(a["fn_digest"])
             ar = r["arms"].get(arm) or {}
@@ -383,6 +395,7 @@ def main():
                                              "tier", "weights", "status", "same_model_as_truth",
                                              "biolog_informative", "atp_core_gated",
                                              "atp_gs_gated", "abstain_reason",
+                                             "biolog_pred_empty",
                                              "pgfam_pred_empty")]
     by_t = {}
     for gid, st in org_status.items():
@@ -415,6 +428,21 @@ def main():
                      "gate_rate_all_organisms": {
                          a: {**g, "pass_rate": (g["pass"] / g["built"]) if g["built"] else None}
                          for a, g in gate_all.items()},
+                     "plan_abstentions": {
+                         arm: {r: sum(1 for o in plan["organisms"].values()
+                                      if not arm_reps(o, arm) and abstain_reason(o, arm) == r)
+                               for r in ("no_reference", "placeholder_family")}
+                         for arm in ALL_ARMS},
+                     "plan_same_model_as_truth": {
+                         arm: sum(1 for o in plan["organisms"].values()
+                                  if o["arms"][arm].get("fn_digest") ==
+                                  o["arms"]["truth"]["fn_digest"])
+                         for arm in ("s16_fl_incl", "s16_v4_incl")},
+                     "plan_c50_same_model_as_c100": sum(
+                         1 for o in plan["organisms"].values()
+                         if o["arms"]["mag_c50_excl"]["reps"] and
+                         o["arms"]["mag_c50_excl"]["fn_digest"] ==
+                         o["arms"]["mag_c100_excl"]["fn_digest"]),
                      "biolog_nontest_media": sorted(NONTEST),
                      "nontest_growth": nontest_growth,
                      "n_biolog_scored_media": None,
@@ -441,6 +469,7 @@ def main():
                                                  for r in sorted({c["abstain_reason"] for c in cs
                                                                   if c.get("abstain_reason")})},
                              "n_pgfam_pred_empty": sum(1 for c in cs if c.get("pgfam_pred_empty")),
+                             "n_biolog_pred_empty": sum(1 for c in cs if c.get("biolog_pred_empty")),
                              "n_gated": sum(1 for c in cs if c["status"].startswith("gated")),
                              "n_same_model_as_truth": sum(1 for c in ok if c["same_model_as_truth"]),
                              "metrics": {m: describe([c.get(m) for c in ok]) for m in metrics}}
@@ -462,8 +491,9 @@ def main():
                 "n": len(xs), "rho": spearman([a for a, _ in xs], [b for _, b in xs])}
     # pooled across cells (organism x arm, truth excluded): DESIGN item 7. "all" pools every
     # arm; "excl_and_nulls" pools the arms plotted in F17C: the self-excluded 16S arms, MAG
-    # c100 and the two nulls, leaving out the self-included arms (mostly the truth's own model)
-    # and MAG c50 (the c100 model for 181 of 196 organisms)
+    # c100 and the two nulls, leaving out the self-included arms (the truth's own model for
+    # 196 of 200 organisms full-length, 60 of 200 V4; near the ceiling either way) and MAG c50
+    # (the c100 model for 181 of 196 organisms)
     okall = [c for c in cells if c["status"] == "ok"]
     pools = {"all": okall,
              "excl_and_nulls": [c for c in okall if c["arm"] in

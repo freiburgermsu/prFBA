@@ -409,7 +409,7 @@ def test_post_hoc_exclusion_equals_physical_exclusion_with_minimap2(tmp_path):
     F.map_fragments(qfa, [paths[g] for g in sorted(paths)], perm, preset=RA.PRESET, threads=1,
                     split_index=None, extra=RA.READ_STUDY_MM_EXTRA)
     F.map_fragments(qfa, [paths[g] for g in sorted(paths) if g != "1.1"], phys,
-                    preset=RA.PRESET, threads=1, split_index=None, extra=CL.READ_MM_EXTRA)
+                    preset=RA.PRESET, threads=1, split_index=None, extra=RA.STUDY_PRODUCTION_READ_MM_EXTRA)
     a_ = {p: m for p, m, _ in RA.iter_pair_blocks(perm, pairs)}
     b_ = {p: m for p, m, _ in RA.iter_pair_blocks(phys, pairs)}
     n_rel = 0
@@ -462,7 +462,7 @@ def test_post_hoc_exclusion_departs_from_physical_where_excluded_copies_cross_sr
         F.map_fragments(qfa, [paths[g] for g in sorted(paths)], perm, preset=RA.PRESET,
                         threads=1, split_index=None, extra=RA.READ_STUDY_MM_EXTRA)
         F.map_fragments(qfa, [paths["2.1"], paths["4.1"]], phys, preset=RA.PRESET, threads=1,
-                        split_index=None, extra=CL.READ_MM_EXTRA)
+                        split_index=None, extra=RA.STUDY_PRODUCTION_READ_MM_EXTRA)
         a = {p: m for p, m, _ in RA.iter_pair_blocks(perm, pairs)}["1.1__p0"]
         b = {p: m for p, m, _ in RA.iter_pair_blocks(phys, pairs)}["1.1__p0"]
         hs, info = RA.pair_hits(a, 300, {"1.1", "3.1"})

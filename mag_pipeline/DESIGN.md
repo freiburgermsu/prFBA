@@ -1282,7 +1282,8 @@ study's 920 common-set genomes, V4 cells, exclusion table and targets (the whole
   `-I 4G --split-prefix`.
 * **Exclusion and selection.** Per exclusion variant and mate, the source's excluded genomes are
   dropped; production's selection is then re-applied with `emulate_mm_filter`: -p 0.5 and -N 50
-  from `cluster.READ_MM_EXTRA`, mask level 0.5, and min_diff = 2k = 42 for sr's k 21.
+  from `read_arm.STUDY_PRODUCTION_READ_MM_EXTRA` (the study's frozen production flags; step 8
+  itself runs -N 1000 since 2026-12-10), mask level 0.5, and min_diff = 2k = 42 for sr's k 21.
 * **Merging.** Each mate is aggregated per genome and the mates are merged as `cluster.merge_mates`
   merges them (score summed, identity = summed matches / summed aligned columns): one 300 bp
   fragment whose aligned length is the mates' sum, capped at 300, selected with `FRAGMENT_KNOBS`
@@ -1336,8 +1337,8 @@ designs have numbers.
   are pooled (`cluster.pool_contigs` pools every other status; tested). Before cluster the
   driver checks recruit-qc's gate and, when `fragments/pool.json` exists, that it was built from
   the current contig table.
-* **Top hits**: minimap2 against REFDB (`-N 50 -p 0.5`, sr preset for reads, map-ont for
-  contigs); a fragment's top-hit set = genomes with alignment score ≥ 0.9 × its best (pairs:
+* **Top hits**: minimap2 against REFDB (`-N 1000 -p 0.5` since 2026-12-10, `-N 50` before; sr
+  preset for reads, map-ont for contigs); a fragment's top-hit set = genomes with alignment score ≥ 0.9 × its best (pairs:
   per-genome sum over both mates). Fragments with no hit are `no_hit`; with > 50 genomes in the
   set, `uninformative` (conserved regions); both are recorded and not clustered.
 * **Vectors**: W[f, g] = score(f, g) / best(f) over the top-hit set, column weight
@@ -1417,6 +1418,20 @@ designs have numbers.
   * *-N 50 residual.* The bound rule is a detector: in probes, 7 of 70 (rng 7) and 10 of 168
     (two other seeds) kept capped pairs miss about one genome of about 17 against -N 1000.
     Raising -N for reads would remove this at a mapping cost.
+  * *-N 1000 (2026-12-10).* The user asked on 2026-12-09, about 9:40 PM CST, for -N 1000 on the
+    full data, and approved editing the frozen `cluster.py` for it on 2026-12-10, about
+    12:15 AM CST, for step 8 only (`cluster.STEP8_N_CAP`; `CONTIG_MM_EXTRA` and `READ_MM_EXTRA`
+    derive from `fragsearch.PRODUCTION_MM_EXTRA` with -N replaced). The cap rule is unchanged
+    with cap 1000: a query is capped at >= 1000 secondary rows. Importing a PAF checks its log's
+    flags, so a -N 50 PAF is refused. Step 7, the length study (`read_arm.
+    STUDY_PRODUCTION_READ_MM_EXTRA`) and the cluster_sim studies keep -N 50. The last -N 50
+    `cluster.py` is in `runs/code_snapshots/prod_v3_2026-12-06`. Since the file no longer
+    matches `CALIBRATION.json`, `calibration_label()` gives `uncalibrated` until step 8 is
+    re-calibrated. On the pilot run R2A_B_H2O.v2 (2 M pairs) the -N 1000 read mapping peaked at
+    47 GB RSS and took 4,241 CPU-s; top hits took 170 s (63 s at cap 50), and cap 50 on the same
+    PAF reproduces the -N 50 pilot's `tophits.npz` exactly. In the 2026-12-10 release step 8
+    stops after top hits (`--stop-after tophits`): k-means is retired (2026-12-09) and the
+    genomes are built by the greedy cover in the taxfold work.
   * *Tier labels* are miscalibrated beyond the species tier (pilot: genus tier 16 of 23 right;
     pilot2: 22 of 58 clusters at species tier, all wrong by construction). Deriving tiers from
     the genome-level ANI of the consensus references would be a DESIGN 9 change.

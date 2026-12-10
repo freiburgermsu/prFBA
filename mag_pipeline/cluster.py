@@ -27,11 +27,12 @@ Pool (step 8 input). From the run directory:
   Output fragment ids: contigs keep their step-6 (else step-7) names; read pairs are
   '<sample>__reads|<ordinal>'.
 
-Top hits. minimap2 against REFDB with the frozen flags (fragsearch.PRODUCTION_MM_EXTRA, -c -N 50
--p 0.5) and a split index (-I 4G --split-prefix; DESIGN 11):
+Top hits. minimap2 against REFDB with step 8's flags (CONTIG_MM_EXTRA / READ_MM_EXTRA: -c -N 1000 -p 0.5,
+i.e. fragsearch.PRODUCTION_MM_EXTRA with -N raised from 50 to 1000 on 2026-12-10, step 8 only) and a split
+index (-I 4G --split-prefix; DESIGN 11):
   * contigs: -x map-ont;
   * reads: -x sr plus --secondary=yes and --frag=no. minimap2 2.28's sr preset sets
-    --secondary=no, so with the frozen flags alone a read keeps only its primary alignment and its
+    --secondary=no, so with the -c -N -p flags alone a read keeps only its primary alignment and its
     top-hit set is one genome (probe 2026-12-03: 4 genomes at 1-5% divergence -> 1 PAF row per
     mate without the flag, 3-4 with it; mag_read_lca's CPU backend passes it too). With adjacent
     '/1' '/2' names the sr preset's --frag=yes pairs the mates (SAM flags 65/129), so mates are
@@ -41,7 +42,8 @@ Top hits. minimap2 against REFDB with the frozen flags (fragsearch.PRODUCTION_MM
     CST; before that it was PAF col10 / col11, gaps included).
 A PAF mapped elsewhere (refdb.poplar_script, for read-scale queries; --reads-paf/--contigs-paf
 after --stop-after pool) is imported instead of mapping when its minimap2.log (beside it) shows
-this kind's preset, the frozen flags and a split index (--split-prefix), and its last run mapped
+this kind's preset, step 8's flags (-N 1000 since 2026-12-10: a -N 50 PAF is refused) and a split
+index (--split-prefix), and its last run mapped
 exactly the pool's query count (contigs, or 2 x pairs; logged once per index part plus once in
 the merge); it must also be bound to this run's targets (bind_import_targets: targets.json from
 refdb.poplar_script with the same targets digest and gid order, or a targets.tsv listing the
@@ -219,8 +221,22 @@ SKANI_TRIANGLE_SAFETY = 2.0
 
 CONTIG_PRESET = "map-ont"
 READ_PRESET = "sr"
-CONTIG_MM_EXTRA = tuple(F.PRODUCTION_MM_EXTRA)
-READ_MM_EXTRA = (*F.PRODUCTION_MM_EXTRA, "--secondary=yes", "--frag=no")
+#: Step 8's minimap2 cap: -N 1000 (Andrew 2026-12-09 ~9:40 PM CST, "raising N to 1000 is worthwhile so do it
+#: for the full data/samples"; edit of this frozen file approved 2026-12-10 ~12:15 AM CST, step 8 only). Step 7
+#: and the frozen studies keep fragsearch.PRODUCTION_MM_EXTRA (-N 50); the last frozen cluster.py (-N 50, sha256
+#: 1b2aa994...) is in runs/code_snapshots/prod_v3_2026-12-06. This file no longer matches CALIBRATION.json, so
+#: calibration_label() gives 'uncalibrated' until cluster_sim is rerun.
+STEP8_N_CAP = "1000"
+
+
+def _with_n_cap(extra, n):
+    ex = list(extra)
+    ex[ex.index("-N") + 1] = str(n)
+    return tuple(ex)
+
+
+CONTIG_MM_EXTRA = _with_n_cap(F.PRODUCTION_MM_EXTRA, STEP8_N_CAP)
+READ_MM_EXTRA = (*CONTIG_MM_EXTRA, "--secondary=yes", "--frag=no")
 
 KIND_CONTIG, KIND_PAIR = 0, 1
 KIND_NAMES = ("contig", "read_pair")
@@ -825,7 +841,7 @@ def load_pool(work):
 
 # ================================================================================= mapping
 def map_queries(query_fa, targets, out_paf, *, kind, threads=4, split_index="4G", tmp_dir=None):
-    """minimap2 of one query FASTA against the targets with the frozen flags of its kind."""
+    """minimap2 of one query FASTA against the targets with step 8's flags of its kind."""
     if kind == "contig":
         preset, extra = CONTIG_PRESET, CONTIG_MM_EXTRA
     elif kind == "read_pair":

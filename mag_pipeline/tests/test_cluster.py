@@ -146,8 +146,9 @@ def test_tophits_capped_and_order_checks(tmp_path):
     rows += [paf_row("r0/1", 150, 0, 150, f"{i + 2}.1|a", 150, 150, 300, tp="S")
              for i in range(50)]
     write_paf(rp, rows)
-    th = CL.tophits_from_pafs(0, 1, None, rp)
+    th = CL.tophits_from_pafs(0, 1, None, rp, cap_read=50)
     assert th["capped"][0] and th["status"][0] == CL.TH_UNINFORMATIVE and th["n_top"][0] == 51
+    assert not CL.tophits_from_pafs(0, 1, None, rp)["capped"][0]      # step 8's default cap is 1000
     bad = str(tmp_path / "bad.paf.gz")
     write_paf(bad, [paf_row("r1/1", 150, 0, 150, "1.1|a", 150, 150, 300),
                     paf_row("r0/1", 150, 0, 150, "1.1|a", 150, 150, 300)])
@@ -195,12 +196,12 @@ def test_paf_import_record_flags(tmp_path):
             "[M::main::3.0*1.0] loaded/built the index for 4 target sequence(s)\n"
             "[M::worker_pipeline::4.0*1.0] mapped 6 sequences\n"
             "[M::worker_pipeline::5.0*1.0] mapped 6 sequences\n")
-    good = (run_ + "[M::main] Version: 2.28-r1209\n[M::main] CMD: minimap2 -x sr -c -N 50 "
+    good = (run_ + "[M::main] Version: 2.28-r1209\n[M::main] CMD: minimap2 -x sr -c -N 1000 "
             "-p 0.5 --secondary=yes --frag=no -t 32 -I 4G --split-prefix tmp/part - query.gz\n"
             "[M::main] Real time: 5.1 sec; CPU: 9.0 sec; Peak RSS: 1.0 GB\n")
     (d / "minimap2.log").write_text(good)
     rec = CL.paf_import_record(paf, "read_pair")
-    assert rec["n_cap"] == 50 and rec["split_index"] == "4G" and rec["preset"] == "sr"
+    assert rec["n_cap"] == 1000 and rec["split_index"] == "4G" and rec["preset"] == "sr"
     assert rec["n_index_parts"] == 2 and rec["n_sequences_mapped"] == 18
     assert rec["job_query_sha256"] == "unverified" and rec["targets_binding"] is None
     # 6 queries over 2 parts + the merge: 18 logged; another count is another query file
@@ -210,7 +211,8 @@ def test_paf_import_record_flags(tmp_path):
     # map_fragments appends runs to one log: only the last finished run counts
     (d / "minimap2.log").write_text(good.replace("mapped 6", "mapped 4") + good)
     assert CL.paf_import_record(paf, "read_pair", n_queries=6)["n_sequences_mapped"] == 18
-    for bad in (good.replace(" --secondary=yes", ""), good.replace("-N 50", "-N 5"),
+    for bad in (good.replace(" --secondary=yes", ""), good.replace("-N 1000", "-N 5"),
+                good.replace("-N 1000", "-N 50"),      # step 8's cap before 2026-12-10: refused
                 good.replace("-x sr", "-x map-ont"), good.replace(" --split-prefix tmp/part", "")):
         (d / "minimap2.log").write_text(bad)
         with pytest.raises(ValueError):
@@ -589,7 +591,7 @@ def test_paf_import_route_equals_local_mapping(toy_run, tmp_path):
     assert open(os.path.join(rd2, "clusters", "clusters.tsv")).read() == ref_tsv
     assert pq.read_table(os.path.join(rd2, "clusters", "fragment_clusters.parquet")).equals(ref)
     imp = s2["mapping"]["reads"]["imported"]
-    assert imp["n_cap"] == 50 and imp["targets_binding"]["how"] == "listing"
+    assert imp["n_cap"] == 1000 and imp["targets_binding"]["how"] == "listing"
     assert imp["n_sequences_mapped"] == 2 * 352 * (imp["n_index_parts"] + 1)
     assert C.read_tsv(os.path.join(rd2, "clusters", "work", "targets.tsv"))[0]["gid"] == "101.1"
     # resuming without the imports refuses (the map stage pins them) until --redo map
@@ -760,6 +762,9 @@ def test_cap_rule_hand_written(tmp_path):
     assert counts["contig"]["cap_uninformative"] == 1 and counts["contig"]["capped_kept"] == 1
 
 
+N50_READ_EXTRA = (*F.PRODUCTION_MM_EXTRA, "--secondary=yes", "--frag=no")
+
+
 def _probe(tmp_path, name, genomes, recs):
     d = tmp_path / name
     d.mkdir()
@@ -771,7 +776,8 @@ def _probe(tmp_path, name, genomes, recs):
     q = str(d / "q.fa")
     C.write_fasta(q, recs)
     paf = str(d / "N50.paf.gz")
-    CL.map_queries(q, targets, paf, kind="read_pair", threads=2, split_index="1M")
+    # the cap rule's stress case: -N 50 (step 8's cap before 2026-12-10; the rule takes any cap)
+    F.map_fragments(q, targets, paf, preset="sr", threads=2, split_index="1M", extra=N50_READ_EXTRA)
     return targets, q, paf
 
 
@@ -785,7 +791,7 @@ def _pairs_from(base, n, rng, err=0.0):
 
 
 def test_cap_rule_real_minimap2_probes(tmp_path):
-    """Real minimap2 with the frozen read flags (-N 50). A: 120 strains 2% from the reads'
+    """Real minimap2 with the read flags at -N 50 (step 8's cap before 2026-12-10). A: 120 strains 2% from the reads'
     source; B: a 7-copy element shared by 120 genomes (each mate's 51 rows can name only 8
     genomes, so a distinct-genome count misses it); both must leave every pair uninformative.
     C: 120 strains at 0.5-12% divergence, so the cap is reached while the 0.9 x best band is
@@ -797,9 +803,9 @@ def test_cap_rule_real_minimap2_probes(tmp_path):
     gA = {f"{1000 + i}.1": _random_genome(rng, 1000) + _mutate(base, 0.02, rng)
           + _random_genome(rng, 1000) for i in range(120)}
     _, _, pafA = _probe(tmp_path, "A", gA, _pairs_from(base, 40, rng))
-    thA = CL.tophits_from_pafs(0, 40, None, pafA)
+    thA = CL.tophits_from_pafs(0, 40, None, pafA, cap_read=50)
     assert thA["capped"].all() and (thA["status"] == CL.TH_UNINFORMATIVE).all()
-    offA = CL.tophits_from_pafs(0, 40, None, pafA, cap_rule=None)
+    offA = CL.tophits_from_pafs(0, 40, None, pafA, cap_read=50, cap_rule=None)
     assert (offA["status"] == CL.TH_OK).sum() >= 30          # what the old rule clustered
     elem = _random_genome(rng, 1500)
     gB = {}
@@ -810,14 +816,14 @@ def test_cap_rule_real_minimap2_probes(tmp_path):
             parts += [e, _random_genome(rng, 2000)]
         gB[f"{3000 + i}.1"] = "".join(parts)
     _, _, pafB = _probe(tmp_path, "B", gB, _pairs_from(elem, 40, rng))
-    thB = CL.tophits_from_pafs(0, 40, None, pafB)
+    thB = CL.tophits_from_pafs(0, 40, None, pafB, cap_read=50)
     assert thB["capped"].all() and (thB["status"] == CL.TH_UNINFORMATIVE).all()
     base = _random_genome(rng, 4000)
     divs = rng.permutation(np.linspace(0.005, 0.12, 120))
     gC = {f"{5000 + i}.1": _random_genome(rng, 1000) + _mutate(base, float(dv), rng)
           + _random_genome(rng, 1000) for i, dv in enumerate(divs)}
     targets, q, pafC = _probe(tmp_path, "C", gC, _pairs_from(base, 120, rng, err=0.005))
-    thC = CL.tophits_from_pafs(0, 120, None, pafC)
+    thC = CL.tophits_from_pafs(0, 120, None, pafC, cap_read=50)
     n_cap = int(thC["capped"].sum())
     assert n_cap >= 30 and int(thC["cap_trunc"].sum()) <= 0.1 * n_cap
     big = str(tmp_path / "C" / "N1000.paf.gz")

@@ -771,11 +771,13 @@ def subset(seeds, *, rank="Family", max_bp=400_000_000):
 
 
 # -------------------------------------------------------------------------------- map
-#: extra minimap2 flags per preset (map_query and poplar_script): the frozen -c -N 50 -p 0.5,
-#: plus, for sr (read pairs), --secondary=yes (2.28's sr preset sets --secondary=no, so a read
-#: would keep only its primary hit) and --frag=no (mates mapped independently), as
-#: cluster.READ_MM_EXTRA. Other presets (map-ont for contigs) take PRODUCTION_MM_EXTRA alone.
-PRESET_EXTRA = {"sr": (*F.PRODUCTION_MM_EXTRA, "--secondary=yes", "--frag=no")}
+#: extra minimap2 flags per preset (map_query and poplar_script). sr (read pairs, used only for step 8) takes
+#: step 8's read flags, cluster.READ_MM_EXTRA: -c -N 1000 -p 0.5 (-N raised from 50 on 2026-12-10,
+#: cluster.STEP8_N_CAP) plus --secondary=yes (2.28's sr preset sets --secondary=no, so a read would keep only its
+#: primary hit) and --frag=no (mates mapped independently); tests/test_refdb.py checks the two stay equal. Other
+#: presets (map-ont: step 7's E1) take PRODUCTION_MM_EXTRA (-N 50) alone; a step-8 contig job passes extra=
+#: cluster.CONTIG_MM_EXTRA.
+PRESET_EXTRA = {"sr": ("-c", "-N", "1000", "-p", "0.5", "--secondary=yes", "--frag=no")}
 POPLAR_EXTRA = PRESET_EXTRA                 # the earlier name (tests and callers)
 
 

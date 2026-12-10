@@ -128,9 +128,12 @@ E1_LS = (150, 300)
 #: so no insert is clipped below 150); a pair of another length is counted, not dropped
 PAIR_L = 2 * SIM.READ_LEN
 PRESET = CL.READ_PRESET                                  # 'sr'
+#: the production read flags this study ran with: step 8's -c -N 50 -p 0.5 --secondary=yes --frag=no. Step 8 moved to
+#: -N 1000 on 2026-12-10 (cluster.STEP8_N_CAP); the study keeps the flags it used, so its results stay reproducible.
+STUDY_PRODUCTION_READ_MM_EXTRA = (*F.PRODUCTION_MM_EXTRA, "--secondary=yes", "--frag=no")
 #: what production adds to the frozen flags for reads (--secondary=yes --frag=no)
-READ_ADDED = tuple(CL.READ_MM_EXTRA[len(F.PRODUCTION_MM_EXTRA):])
-assert tuple(CL.READ_MM_EXTRA[:len(F.PRODUCTION_MM_EXTRA)]) == tuple(F.PRODUCTION_MM_EXTRA)
+READ_ADDED = tuple(STUDY_PRODUCTION_READ_MM_EXTRA[len(F.PRODUCTION_MM_EXTRA):])
+assert tuple(CL.READ_MM_EXTRA[len(CL.CONTIG_MM_EXTRA):]) == READ_ADDED
 #: the permissive mapping: study flags (-c -N 1000 -p 0.01) + the read flags
 READ_STUDY_MM_EXTRA = (*F.STUDY_MM_EXTRA, *READ_ADDED)
 SR_K = 21                                                # minimap2 2.28 -x sr: k 21, w 11
@@ -145,8 +148,8 @@ def _flag(extra, name, typ):
 
 #: production's minimap2 selection for reads, re-applied after exclusion (emulate_mm_filter):
 #: -p / -N from cluster.READ_MM_EXTRA; min_diff = mm_select_sub's 2k for the sr preset
-READ_FILTER = dict(F.PRODUCTION_FILTER, pri_ratio=_flag(CL.READ_MM_EXTRA, "-p", float),
-                   best_n=_flag(CL.READ_MM_EXTRA, "-N", int), min_diff=2 * SR_K)
+READ_FILTER = dict(F.PRODUCTION_FILTER, pri_ratio=_flag(STUDY_PRODUCTION_READ_MM_EXTRA, "-p", float),
+                   best_n=_flag(STUDY_PRODUCTION_READ_MM_EXTRA, "-N", int), min_diff=2 * SR_K)
 VARIANT_NAMES = ("excl_v4", "primary", "excl_genus", "excl_af15")
 VARIANTS = collections.OrderedDict((v, ST.VARIANTS[v]) for v in VARIANT_NAMES)
 DECIDING = R.DECIDING["variant"]
@@ -319,7 +322,7 @@ def cmd_prepare(a):
                        insert_mean=SIM.INSERT_MEAN, insert_sd=SIM.INSERT_SD,
                        insert_min=SIM.INSERT_MIN, sub_rate=SIM.SUB_RATE),
         preset=PRESET, mm_extra=list(READ_STUDY_MM_EXTRA),
-        production_mm_extra=list(CL.READ_MM_EXTRA), read_filter=READ_FILTER,
+        production_mm_extra=list(STUDY_PRODUCTION_READ_MM_EXTRA), read_filter=READ_FILTER,
         variants=VARIANTS, deciding=DECIDING, fragment_knobs=F.FRAGMENT_KNOBS,
         n_targets=len(targets), target_bytes=tb,
         targets_all_panel=bool(scfg.get("targets_all_panel")) and not a.pilot,
@@ -767,7 +770,7 @@ def cmd_check_exclusion(a):
     srcs = sorted(by_src)[:a.max_sources] if a.max_sources else sorted(by_src)
     rules = [r for r in a.rules.split(",") if r]
     res = dict(created=C.now_ct(), rules=rules, sources=len(srcs), per_pair=[],
-               production_mm_extra=list(CL.READ_MM_EXTRA), read_filter=READ_FILTER)
+               production_mm_extra=list(STUDY_PRODUCTION_READ_MM_EXTRA), read_filter=READ_FILTER)
     for rule in rules:
         for s in srcs:
             d = wpath(work, "check_exclusion", rule, s)
@@ -779,7 +782,7 @@ def cmd_check_exclusion(a):
             tg = [pth for g, pth in sorted(tpaths.items()) if g not in ex]
             if not (a.reuse and os.path.exists(ppaf)):
                 F.map_fragments(qfa, tg, ppaf, preset=PRESET, threads=a.threads,
-                                split_index=a.split_index or None, extra=CL.READ_MM_EXTRA)
+                                split_index=a.split_index or None, extra=STUDY_PRODUCTION_READ_MM_EXTRA)
             sub = collections.OrderedDict((p, pairs[p]) for p in by_src[s])
             phys = {p: m for p, m, _ in iter_pair_blocks(ppaf, sub)}
             for p in by_src[s]:

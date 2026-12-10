@@ -1191,3 +1191,14 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   unchanged on every run. Snapshot prod_v3_2026-12-06 accepts all 39. Backups (1.3 GB) in
   /mnt/hot/read_credit_tiers/reimport_backup. Step 8 no longer held on the tiers; LAUNCH IS ANDREW'S CALL (sizing
   run / V1 first). Taxfold session told it may read the rewritten tables.
+- ~12:15 AM CST 12-10: Andrew answered (AskUserQuestion): "Yes, sizing run first (Recommended)" (one sample's full
+  uncredited pool first, then the other 38 on FM in lanes sized from the measured peak) and "Edit cluster.py
+  (Recommended)" (step-8-only -N 1000; step 7 and the frozen studies keep -N 50; step 8 stops at top hits so k-means
+  never runs; output labelled uncalibrated until step 8 is re-calibrated). LIFTED for this only: the cluster.py
+  freeze. NOT approved: greedy cover inside cluster.py, any fragsearch.py edit.
+  ~12:30-12:45 AM CST: "i think the 1000 cap should go to step 7 alignments as well, but perform a pilot test there
+  to be certain" (pilot: analysis/step7_ncap, criterion pre-declared in its README before output); "gene DNA should
+  be a part of all MAG genomes" (gene_seqs.py from the taxfold branch; separate verified pass, after the launch).
+- 12:55 AM CST 12-10: step-8 -N 1000 committed (cluster.STEP8_N_CAP; refdb PRESET_EXTRA sr; read_arm pins its own
+  -N 50 flags; DESIGN §9 note). Suite 1097 passed, 1 skipped, 1 deselected. calibration_label() 'uncalibrated'.
+  Step-7 -N 1000 pilot map running (unit step7-ncap-pilot-map, R2A_B_H2O.v2, output /mnt/hot/step7_ncap_pilot).

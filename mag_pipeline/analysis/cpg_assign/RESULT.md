@@ -1025,6 +1025,7 @@ regression check: RULE amendment 7.
 - **Left unassigned:** 2,195 free fragments with hits, 2,185 read pairs and 10 contigs (the same set as decision 3's).
   They are 0.57% (even) / 0.65% (odd) of the test read pairs' Ω, and under 0.05% of the test contigs'.
 - **Genome count barely moves:** −1 (even) / +8 (odd). Subset merges: 147 / 161, against 152 / 176 before.
-- **The share over informative fragments is unchanged** (±0.06 pt). Ambiguity drops by about 1 point; 93% of the
+- **The read-pair share over informative fragments is unchanged** (±0.06 pt). The odd half's contig share fell by
+  0.33 pt, from 97.42% to 97.09%; the even half's did not move. Ambiguity drops by about 1 point; 93% of the
   ignored pairs had more than one genome within 0.9 × their best (decision 3).
 - C2 passes (0 of 3,306) on both halves.

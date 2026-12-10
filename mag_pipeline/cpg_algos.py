@@ -194,6 +194,9 @@ class Ctx:
                 unin = np.asarray(np.load(tp, allow_pickle=True)["status"]) == K.TH_UNINFORMATIVE
                 assert len(unin) == self.nfrag, (len(unin), self.nfrag)
             else:                                   # the run's own step 8
+                if (getattr(a, "censor_n", None) or CENSOR_N) != CENSOR_N:
+                    raise SystemExit("--uninformative ignore with re-run hits (--censor-n != 50) needs --tophits: "
+                                     "the run's own step-8 status is from -N 50")
                 unin = self.dest.astype(str) == "unclustered:" + K.FRAGMENT_STATUS[K.TH_UNINFORMATIVE]
             self.ignored = self.in_scope & ~self.pinned & unin
             log(f"amendment 7: {int(self.ignored.sum()):,} free uninformative fragments left unassigned "

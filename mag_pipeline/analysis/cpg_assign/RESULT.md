@@ -505,8 +505,11 @@ contigs on the build half.
     beyond the 5-reference limit.
   - 18%: their own genome dropped it during E/M.
   - 8%: the genome that held it dissolved.
-- **They are not poor reads.**
-  - The median identity to their best reference is 100%. 79% are at species tier and 20% at genus tier.
+- **They are short partial hits** (checked after the first write-up of this section).
+  - Over the stretch they align, the median identity to their best reference is 100%. 79% are at species tier and 20%
+    at genus tier.
+  - But a median orphan pair aligns only 11.7% of its 300 bp, about 35 bases. 97.6% align less than half their length.
+  - Read pairs already in step-8 genomes align a median of 35.5%.
   - 38% have a best reference with no GTDB lineage.
 - **They are scattered.** Their best hits spread over about 5,000 references, most with only a few orphans each.
 
@@ -527,16 +530,27 @@ contigs on the build half.
   - 39 were held by a genome that dissolved.
 - The largest by member mass are Pseudomonadaceae, Oleiphilaceae, Stappiaceae, Burkholderiaceae and Weeksellaceae.
 
-**In short:** the seeds are minor taxa and strains. Step 8 lumped them into bigger clusters and left them out of those
-clusters' reference sets, or the floor dissolved their cluster. Seeding gives such a reference its own small genome once
-enough reads point at it.
+**In short:** the seeds are references that a handful of reads (about 9 or more per build half) share a short exact
+stretch with.
+- Step 8 had lumped those reads into bigger clusters and left the reference out of their sets, or the floor had
+  dissolved their cluster.
+- Given how little of each read aligns, they are more likely organisms absent from REFDB, hitting short conserved
+  stretches, than strains of the seed reference.
+- **The seeds are not much weaker than the existing genomes.** Members of a typical `_c` genome align about 23% of
+  their bases to it:
+  - for today's step-8 genomes, the median is 23.2%, and 852 of 2,234 are below 20%;
+  - for V5's seeds, the median is 20.8%, and 97 of 220 are below 20%;
+  - in G1, 551 of 1,877 genomes are below 20%, holding 13% of the member mass.
+- A minimum aligned fraction for a member (or a winner) would be a new rule. It is not applied here.
 
 **What stays orphan.**
-- 85% of the orphans stay orphans. Their best references are 4,783 references:
+- On the build half, 82% of the orphan pairs stay orphans (2,123 of 11,987 were given a seed). On the test half it is
+  85%. Their best references are 4,783 references:
   - 2,319 with a single orphan;
   - 2,124 with 2–4;
   - 327 with 5–9;
-  - all below the size rule.
+  - 13 with 10 or more. 11 of these 13 were picked as seeds; 10 of those then dissolved (7 lost their reference to
+    another genome under exclusivity, 2 fell below the floor).
 - V5a (from V1a) is similar: 11,163 orphan pairs, 80% of them below-floor abstentions, and 159 surviving seeds.
 
 **Under the greedy start (decision 4), the V1-or-V5 question mostly disappears.**
@@ -569,9 +583,11 @@ Even build:
 - **Under the genus rule, few genomes fold.** It is 4–16 per variant, carrying at most 1,041 sampled free pairs (under
   1% of the about 150k free read pairs with hits), against 27–75 genomes under taxfold's own rule. Most taxfold-rule folds were at family rank, and those now stay separate.
 - **Caveat 1: about a third of the genomes cannot be judged.** Their top reference has no GTDB lineage (516–829
-  genomes).
-- **Caveat 2: the MAGs' genus comes from their step-1 references,** cut to the MAG's step-1 tier, as in taxfold. A MAG
-  whose step-1 reference is family-tier has no genus and cannot receive a genus fold.
+  genomes). This comes from the reference set, not a key mismatch: `lineages.tsv` has 7,008 rows, and only 6,978 of
+  the 12,336 REFDB genomes hit here (57%) have a lineage.
+- **The MAG side does not limit the folds.** The MAGs' genus comes from their step-1 references, cut to the MAG's
+  step-1 tier, as in taxfold. All 23 MAG targets (10 pool, 13 non-pool; 20 species-tier, 3 genus-tier) still carry a
+  genus after the cut. The few folds reflect the genomes' own lineages and tiers.
 - **Caveat 3: the top/tier proxy** folds 16 of the initial genomes that taxfold did not fold.
 - **The pinned reads were folded by taxfold's rule, which allows family rank.** Of the 122,049 folded sampled pairs
   (both halves):
@@ -613,8 +629,8 @@ down to 50 genomes or fewer.
 - 21% sit at the `-N 50` cap in this table too.
 - The best hits are mostly Rhodobacteraceae and Burkholderiaceae (about 1,080), then Amoebophilaceae and
   Enterobacteriaceae.
-- They are reads from sequence that many reference genomes share: conserved genes, or dense clades of near-identical
-  genomes in REFDB.
+- They are likely reads from sequence that many reference genomes share: conserved genes, or dense clades of
+  near-identical genomes in REFDB. This is an inference; the genes were not checked.
 
 **Why they should not get a single genome.**
 - Their hit lists are truncated, so the best genome may be one minimap2 never reported.

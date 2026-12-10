@@ -1,0 +1,112 @@
+{
+ "orphan_rp_aligned_fraction_quantiles": {
+  "0.1": 0.0892,
+  "0.25": 0.0967,
+  "0.5": 0.1167,
+  "0.75": 0.1667
+ },
+ "orphan_rp_lt_half": 0.9759739718027863,
+ "orphan_rp_seeded_build": [
+  2123,
+  11987
+ ],
+ "genome_coverage": [
+  {
+   "variant": "V0",
+   "genomes": 2234,
+   "genome_cov_median": 0.23240518597163437,
+   "genomes_cov_lt_0_2": 852,
+   "member_mass_in_them": 0.1925545571245186,
+   "member_rp_aligned_median": 0.4066666666666667,
+   "seeds": 0,
+   "seeds_cov_lt_0_2": 0,
+   "seed_cov_median": null
+  },
+  {
+   "variant": "V1c",
+   "genomes": 1752,
+   "genome_cov_median": 0.22985956648185807,
+   "genomes_cov_lt_0_2": 612,
+   "member_mass_in_them": 0.13273078287662082,
+   "member_rp_aligned_median": 0.35517241379310344,
+   "seeds": 0,
+   "seeds_cov_lt_0_2": 0,
+   "seed_cov_median": null
+  },
+  {
+   "variant": "V1a",
+   "genomes": 1779,
+   "genome_cov_median": 0.23865988994292672,
+   "genomes_cov_lt_0_2": 552,
+   "member_mass_in_them": 0.1306300569581334,
+   "member_rp_aligned_median": 0.3441295546558704,
+   "seeds": 0,
+   "seeds_cov_lt_0_2": 0,
+   "seed_cov_median": null
+  },
+  {
+   "variant": "V4",
+   "genomes": 1877,
+   "genome_cov_median": 0.24734159330728672,
+   "genomes_cov_lt_0_2": 551,
+   "member_mass_in_them": 0.12988248975566516,
+   "member_rp_aligned_median": 0.3466666666666667,
+   "seeds": 1877,
+   "seeds_cov_lt_0_2": 551,
+   "seed_cov_median": 0.24734159330728672
+  },
+  {
+   "variant": "V5",
+   "genomes": 1967,
+   "genome_cov_median": 0.2280747546460639,
+   "genomes_cov_lt_0_2": 709,
+   "member_mass_in_them": 0.14134308040675886,
+   "member_rp_aligned_median": 0.3466666666666667,
+   "seeds": 220,
+   "seeds_cov_lt_0_2": 97,
+   "seed_cov_median": 0.20795028333858462
+  },
+  {
+   "variant": "V5a",
+   "genomes": 1932,
+   "genome_cov_median": 0.2365560714681983,
+   "genomes_cov_lt_0_2": 643,
+   "member_mass_in_them": 0.14030374884695165,
+   "member_rp_aligned_median": 0.34,
+   "seeds": 159,
+   "seeds_cov_lt_0_2": 90,
+   "seed_cov_median": 0.18705255140898705
+  }
+ ],
+ "refs_ge10_remaining": {
+  "n": 13,
+  "picked": 11,
+  "dissolved": {
+   "1;no_candidate": 7,
+   "2;no_candidate": 1,
+   "1;below_floor": 2,
+   ";": 2
+  }
+ },
+ "pool_targets_with_genus_after_cap": [
+  10,
+  10,
+  {
+   "species": 8,
+   "genus": 2
+  }
+ ],
+ "nonpool_targets_with_genus_after_cap": [
+  13,
+  13,
+  {
+   "species": 12,
+   "genus": 1
+  }
+ ],
+ "refdb_lineage": {
+  "hit_vocab": 12336,
+  "with_lineage": 6978,
+  "lineage_rows": 7008
+ }
+}

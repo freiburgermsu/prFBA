@@ -408,6 +408,23 @@ def main():
              ("growth_biolog_abslog2_mean", "absolute log2 growth ratio on the Biolog media"))
     COUNTS = {"biolog_hamming", "biolog_gained", "biolog_lost", "atp_core_hamming",
               "atp_gs_hamming"}
+    # every metric the scorer reports is either scanned here or set aside for a stated reason,
+    # so a new scorer metric cannot drop out of "all but these" silently
+    ASIDE = {"biolog_jaccard", "flux_glc_internal", "flux_glc_exchange",       # primary, above
+             "atp_gs_jaccard", "fva_required_jaccard", "rxn_jaccard_final",     # the table's three
+             "biolog_jaccard_329",                                              # as planned, above
+             "pgfam_f1", "pgfam_recall", "pgfam_precision",                     # gene capture
+             "truth_biolog_npos", "pred_biolog_npos", "atp_core_truth_npos",    # counts, no
+             "atp_core_pred_npos", "atp_gs_truth_npos", "atp_gs_pred_npos",     # better direction
+             "n_media_both_grow", "n_biolog_both_grow", "gapfill_new", "gapfill_new_truth",
+             "growth_glc_log2", "growth_complete_log2", "growth_biolog_log2_mean",  # signed
+             "prfba_twotier_vs_truth", "prfba_twotier_vs_truth_ex",            # no baseline value
+             "prfba_weighting_effect", "prfba_weighting_effect_ex",
+             "prfba_shipped_vs_twotier_self"}
+    unclassified = (set(A["s16_fl_excl"]["metrics"]) - ASIDE - {m for m, _ in HIGHER + LOWER})
+    if unclassified:
+        raise SystemExit("paper_text: classify these scorer metrics for the secondary-readout "
+                         f"sentence: {sorted(unclassified)}")
     fmt = lambda m, x: ("%g" % x) if m in COUNTS else f2(x)  # noqa: E731
     worse, tie = {}, {}
     n_other = 0
@@ -447,11 +464,11 @@ def main():
     if tie_all:
         parts.append("every arm ties it on " + series(
             f"{labs[m]} ({fmt(m, md('null_family', m)['median'])})" for m in tie_all))
-    exc_txt = (f"; of the scorer's {n_other} other readouts with a better direction, the "
-               "same-family baseline is beaten by every arm on all but these: "
+    scope = (f"the scorer's {n_other} other model readouts with a better direction (the "
+             "references' gene capture, and the as-planned Biolog score above, aside)")
+    exc_txt = (f"; of {scope}, the same-family baseline is beaten by every arm on all but these: "
                + "; ".join(parts) if parts else
-               f"; every arm also beats the same-family baseline on the scorer's {n_other} "
-               "other readouts with a better direction")
+               f"; every arm also beats the same-family baseline on {scope}")
     L.append(lead + " (\\Cref{tab:gemflux}; full-length 16S against the two baselines): "
              f"genome-scale ATP Jaccard {f2(md('s16_fl_excl', 'atp_gs_jaccard')['median'])} against "
              f"{f2(md('null_family', 'atp_gs_jaccard')['median'])} and "

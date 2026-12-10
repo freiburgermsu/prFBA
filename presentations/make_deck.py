@@ -1354,8 +1354,8 @@ def s01_title(prs, D):
         para(ctf, t, size=16, bold=True, color=WHITE, align=PP_ALIGN.CENTER, first=True,
              space_after=0)
     tf2 = textbox(s, M, 5.9, W - 2 * M, 0.4)
-    para(tf2, "Andrew Freiburger  ·  Tyo & Henry labs  ·  Project update, October–November 2026",
-         size=13, color=MINT, first=True, space_after=0)
+    para(tf2, "Andrew Freiburger  ·  Tyo & Henry labs  ·  Project update, October–"
+         + deck_period_end(D) + " 2026", size=13, color=MINT, first=True, space_after=0)
     g = D["kg"]
     gate = ((" Its gapfill phenotype gate (C12), which failed in the pre-registered run, passes "
              f"under {D['amend_text']} (corrected templates, post hoc and disclosed), so that "
@@ -2992,7 +2992,8 @@ def s18c_gem_design(prs, D):
         f"({nb} bacteria stratified by template and V4 selection size, plus every archaeon), so "
         "every number is conditional on all three answering. The 16S selections were recomputed "
         f"and match the stored ones in {P['checks']['s16_vs_prfba_selection']['match']} of "
-        f"{P['checks']['s16_vs_prfba_selection']['n']} lists, the MAG picks in "
+        f"{P['checks']['s16_vs_prfba_selection']['n']} lists, the MAG picks' anchor genome and "
+        "selection size in "
         f"{P['checks']['mag_vs_stored_cells']['match']} of {P['checks']['mag_vs_stored_cells']['n']}. "
         "Procedure: one feature per BV-BRC function string, the released draft rule, the "
         "template of the source's true lineage for every arm, MSATPCorrection on the 54 ATP "
@@ -3003,7 +3004,8 @@ def s18c_gem_design(prs, D):
         "gapfilling leaves the Biolog panel dead (0 of 329 media grow), and integrating the "
         "gapfiller's auto-sink demand reactions, without which 4 of 5 gram-positive pilot truth "
         "models could not grow on glucose (the biotin-synthesis byproduct cpd02701 needs a "
-        "sink). Gates: no biomass or ATP from water and protons, growth on glucose, no ATP on "
+        "sink). Gates: gapfill succeeds, no biomass or ATP from water and protons, growth on "
+        "glucose, no ATP on "
         "the empty medium; a gated truth model makes the organism unscoreable. "
         f"Biolog is scored on {m['n_biolog_scored_media']} media: the six that offer no "
         "compound beyond the glucose gapfill medium are dropped, "
@@ -3044,6 +3046,11 @@ def pct0(x):
 def rho2(x):
     """A correlation for the GEM slides; undefined (constant input) prints as n/a."""
     return "n/a" if x is None else rd(x, 2)
+
+
+def deck_period_end(D):
+    """The last month the update decks cover: December once the GEM comparison is scored."""
+    return "December" if D.get("gem") is not None else "November"
 
 
 def gem_q(r):
@@ -3248,7 +3255,8 @@ def s18d_gem_result(prs, D):
         + (("Against the baselines on growth sets, internal and exchange fluxes, "
             + " and ".join(nshort[a] for a in f["ahead_all"])
             + (" is" if len(f["ahead_all"]) == 1 else " are") + " ahead in every test; "
-            "the tests that are not: " if f["ahead_all"] else
+            + ("the one that is not: " if len(f["misses"]) == 1 else "the tests that are not: ")
+            if f["ahead_all"] else
             "Against the baselines on growth sets, internal and exchange fluxes, the tests that "
             "do not find the arm ahead: ")
            + "; ".join(f"{nshort[a]} against the {nntxt[n]} baseline on {nmtxt[m]} "

@@ -287,10 +287,11 @@ results either.
   organisms, with the direction from the median difference and the mean breaking a zero median.
 
 
-### Post-run additions (2026-12-10, ~9:40 to ~10:40 AM CST): after the scored results
+### Post-run additions (2026-12-10, ~9:40 to ~10:45 AM CST): after the scored results
 
 Made after an independent verification of the generated text, decks and manuscript
-(five checkers, two refuters per finding), with every result known. None changes a metric,
+(five checkers, two refuters per finding), with every result known, and checked by a second
+verification of the changed text (four checkers, two refuters per finding). None changes a metric,
 a test or a call in the declared family; each adds a report or makes one reproducible.
 - **The as-planned Biolog score in the paired family** (`paired_329`): the 45 declared tests
   with `biolog_jaccard_329` in place of `biolog_jaccard`, BH over the same 45. Amendment 2's
@@ -308,4 +309,6 @@ a test or a call in the declared family; each adds a report or makes one reprodu
   for each of the 166 distinct gated models (181 builds, 251 cells), switching off the
   reactions the glucose gapfill added (`gapfill.new_rxn` and `sinks`; reversals left open, which
   can only add flux) removes the ATP from water and protons in all 166, the 31 truth models
-  included. The pilot's trace (5 genomes) is thereby confirmed on the main run.
+  included. This confirms on the main run the pilot's finding that the ATP-corrected drafts
+  are loop-free and that each loop needs a gapfilled reaction; which reactions carry each
+  loop (1 to 3 in the pilot) and the upstream-integration check were traced on the pilot only.

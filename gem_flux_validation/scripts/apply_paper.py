@@ -111,7 +111,7 @@ edits = [
      "10{,}000-organism panel for calibration and ranking but not for flux (the "
      "\\nameref{sec:validation} section).",
      "its released form, used for selections of two or more genomes, was checked on the "
-     "10{,}000-organism panel for calibration and ranking (the \\nameref{sec:validation} "
+     "10{,}000-organism panel for calibration and ranking (the \\nameref{sec:recon} "
      "section), and for flux only in the exploratory model-against-model readout of the "
      "genome-scale model comparison (the \\nameref{sec:gemflux} section)."),
     # limitations: GEM comparison sentence after the reconstruction-limitations line

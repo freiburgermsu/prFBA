@@ -140,10 +140,10 @@ def c_title(prs, D, F):
              space_after=0)
     tf2 = textbox(s, M, 5.9, W - 2 * M, 0.4)
     para(tf2, "Andrew Freiburger  ·  Tyo & Henry labs  ·  Condensed update, October–"
-         + ("December" if D["gem"] is not None else "November") + " 2026", size=13,
-         color=MINT, first=True, space_after=0)
+         + MD.deck_period_end(D) + " 2026", size=13, color=MINT, first=True, space_after=0)
     notes(s, (
-        "A condensed version of the October–November update deck: the method, each slide built "
+        f"A condensed version of the October–{MD.deck_period_end(D)} update deck: the method, "
+        "each slide built "
         "on one figure, then the validation results. Every benchmark number is at the "
         f"standard record depth of {D['aln_ms']['params']['k2']} hits under the shipped "
         "exact-tie union selection rule, and every value is read from the pipeline's result "

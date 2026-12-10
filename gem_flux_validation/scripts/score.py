@@ -101,14 +101,15 @@ def spearman(x, y):
     return None if r != r else float(r)
 
 
-def biolog_calls(rec, pre=None):
-    """Scored Biolog calls {medium: growth}, the Amendment-2 non-test media dropped."""
+def biolog_calls(rec, pre=None, keep_nontest=False):
+    """Scored Biolog calls {medium: growth}, the Amendment-2 non-test media dropped (kept with
+    keep_nontest, for the as-frozen 329-media sensitivity)."""
     out = {}
     for p, vec in rec["biolog"].items():
         if pre is not None and p != pre:
             continue
         for k, v in vec.items():
-            if k not in NONTEST:
+            if keep_nontest or k not in NONTEST:
                 out[k] = float(v)
     return out
 
@@ -143,6 +144,10 @@ def score_cell(truth, pred, t_arm, p_arm):
     c["pred_biolog_npos"] = len(ppos)
     c["biolog_informative"] = len(tpos) > 0
     c["biolog_jaccard"] = (len(tpos & ppos) / len(tpos | ppos)) if tpos else None
+    # as frozen (before Amendment 2): all 329 media, informative on all 329; a sensitivity
+    tb0, pb0 = biolog_calls(truth, keep_nontest=True), biolog_calls(pred, keep_nontest=True)
+    t0, p0 = positives(tb0, GROWTH), positives(pb0, GROWTH)
+    c["biolog_jaccard_329"] = (len(t0 & p0) / len(t0 | p0)) if t0 else None
     tp, fp, fn = len(tpos & ppos), len(ppos - tpos), len(tpos - ppos)
     tn = len(set(tb) - tpos - ppos)
     c["biolog_hamming"] = fp + fn
@@ -385,6 +390,16 @@ def main():
         by_t.setdefault(t, {}).setdefault(st, 0)
         by_t[t][st] += 1
     n_built = sum(len(r.get("models") or {}) for r in rows.values())
+    base5 = sorted(m for m in NONTEST if m != "Phosphate-D-Mannose-1-Phosphate")
+    allm = [rec for r in rows.values() for rec in (r.get("models") or {}).values()]
+    nontest_growth = {
+        "media": base5, "n_models": len(allm),
+        "n_positive_on_all": sum(1 for rec in allm
+                                 if all(biolog_calls(rec, keep_nontest=True).get(m, 0) > GROWTH
+                                        for m in base5)),
+        "n_positive_on_mannose1p": sum(
+            1 for rec in allm if biolog_calls(rec, keep_nontest=True).get(
+                "Phosphate-D-Mannose-1-Phosphate", 0) > GROWTH)}
     distinct = {(r["template"], d) for r in rows.values() for d in (r.get("models") or {})}
     tmodels = {gid: r["models"][plan["organisms"][gid]["arms"]["truth"]["fn_digest"]]
                for gid, r in rows.items() if r["status"] == "ok"}
@@ -401,6 +416,7 @@ def main():
                          a: {**g, "pass_rate": (g["pass"] / g["built"]) if g["built"] else None}
                          for a, g in gate_all.items()},
                      "biolog_nontest_media": sorted(NONTEST),
+                     "nontest_growth": nontest_growth,
                      "n_biolog_scored_media": None,
                      "boot": BOOT, "seed": SEED},
             "arms": {}, "arms_bacteria": {}, "arms_archaea": {}, "paired": {},
@@ -477,6 +493,18 @@ def main():
             r["q_bh"] = q
             r["family_size"] = len(fam)
             summ[key][f"{f[0]}|{f[1]}-{f[2]}"] = r
+    # the 27-test family the scorer declared before Amendment 2 (three method arms against
+    # the nulls, plus the three arm-to-arm tests), with its own BH, so a reader can check that
+    # widening the family changed no conclusion
+    fam27 = [f for f in fam if f[1] in ("s16_fl_excl", "s16_v4_excl", "mag_c100_excl")]
+    ps27 = [summ["paired"][f"{f[0]}|{f[1]}-{f[2]}"].get("wilcoxon_p", 1.0) for f in fam27]
+    summ["paired_family27"] = {f"{f[0]}|{f[1]}-{f[2]}": {"q_bh": q, "family_size": len(fam27)}
+                               for f, q in zip(fam27, bh(ps27))}
+    summ["family_agreement"] = {
+        "n_tests_compared": len(fam27),
+        "n_same_call_at_0.05": sum(
+            1 for k, v in summ["paired_family27"].items()
+            if (v["q_bh"] < 0.05) == (summ["paired"][k]["q_bh"] < 0.05))}
     # exploratory (not in the BH family): prFBA weighting at n >= 2
     summ["prfba_weighting"] = {}
     for arm in ("s16_fl_excl", "s16_v4_excl", "s16_fl_incl", "s16_v4_incl"):

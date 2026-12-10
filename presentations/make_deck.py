@@ -242,7 +242,9 @@ def load():
         # the post-hoc weighted-objective test (WEIGHTED_OBJECTIVE_TEST.md / _RESULTS.md)
         "wobj": j(os.path.join(SR, "data", "weighted_objective", "summary.json")),
         # truth-genome vs probabilistic-genome metabolic models (gem_flux_validation/DESIGN.md)
-        "gem": j(os.path.join(GEM, "summary.json")),
+        # None until score.py has written the run's summary; main() then skips the GEM slides
+        "gem": (j(os.path.join(GEM, "summary.json"))
+                if os.path.exists(os.path.join(GEM, "summary.json")) else None),
         "gemplan": j(os.path.join(GEM, "plan.json"))["meta"],
         "mcn": j(os.path.join(AMP_RV, "data", "mcnemar_regions.json")),
         "c2": j(os.path.join(SR, "data_c2", "summary_incself.json")),
@@ -3001,8 +3003,10 @@ def s18c_gem_design(prs, D):
         "sink). Gates: no biomass or ATP from water and protons, growth on glucose, no ATP on "
         "the empty medium; a gated truth model makes the organism unscoreable. "
         f"Biolog is scored on {m['n_biolog_scored_media']} media: the six that offer no "
-        "compound beyond the glucose gapfill medium are dropped, since every model grows on "
-        "them by construction. "
+        "compound beyond the glucose gapfill medium are dropped, since every model built grows "
+        f"on five of them ({m['nontest_growth']['n_positive_on_all']:,} of "
+        f"{m['nontest_growth']['n_models']:,}); the as-planned score over all 329 is reported "
+        "beside it in the paper. "
         f"{m['n_models_built']:,} model builds ({m['n_distinct_models']:,} distinct), one CPU "
         "core each, on Gurobi. Gapfilling and ATP correction (92% of a model's time) have no "
         "GPU path; MSCommunity's batched GPU LP solver was tried on the 329 Biolog growth LPs "
@@ -3024,7 +3028,18 @@ def gem_figures(D):
     pr = lambda m, a, b: G["paired"][f"{m}|{a}-{b}"]  # noqa: E731
     gr = meta["gate_rate_all_organisms"]
     scoreable = meta["org_status"].get("ok", 0)
-    return {"G": G, "A": A, "meta": meta, "med": med, "pr": pr, "gr": gr,
+    meth = ("s16_fl_excl", "s16_v4_excl", "mag_c100_excl")
+    beats = all(pr(m, a, nul)["median_diff"] >= 0 and pr(m, a, nul)["mean_diff"] > 0
+                and pr(m, a, nul)["q_bh"] < 0.05
+                for m in ("biolog_jaccard", "flux_glc_internal") for a in meth
+                for nul in ("null_family", "null_template"))
+    fl_fam = {m: pr(m, "s16_fl_excl", "null_family") for m in ("biolog_jaccard",
+                                                                 "flux_glc_internal")}
+    fl_beats_fam = all(r["mean_diff"] > 0 and r["q_bh"] < 0.05 for r in fl_fam.values())
+    loops = sum(g["gated"].get(k, 0) for g in gr.values() for k in ("sanity_gate", "gs_atp_empty"))
+    allg = sum(sum(g["gated"].values()) for g in gr.values())
+    return {"G": G, "A": A, "meta": meta, "med": med, "pr": pr, "gr": gr, "beats": beats,
+            "fl_beats_fam": fl_beats_fam, "loop_share": loops / allg if allg else 1.0,
             "scoreable": scoreable,
             "rho": G["f1_spearman_pooled_excl_and_nulls"]["flux_glc_internal"],
             "rho_b": G["f1_spearman_pooled_excl_and_nulls"]["biolog_jaccard"],
@@ -3037,10 +3052,7 @@ def s18d_gem_result(prs, D):
     s = blank(prs)
     f = gem_figures(D)
     A, med, pr, gr = f["A"], f["med"], f["pr"], f["gr"]
-    meth = ("s16_fl_excl", "s16_v4_excl", "mag_c100_excl")
-    beats = all(pr(m, a, nul)["median_diff"] > 0 and pr(m, a, nul)["q_bh"] < 0.05
-                for m in ("biolog_jaccard", "flux_glc_internal") for a in meth
-                for nul in ("null_family", "null_template"))
+    beats = f["beats"]
     title(s, "Predicted models sit closer to truth than baselines" if beats else
           "Predicted models against truth and baselines",
           sub=f"{f['scoreable']} organisms with a usable truth model · self-excluded arms · "
@@ -3057,10 +3069,12 @@ def s18d_gem_result(prs, D):
          "gene-capture F1 vs flux agreement, excluded arms and baselines", h=1.2)
     stat(s, x2, BODY_TOP + 1.55, w2,
          f"{100 * gr['truth']['pass_rate']:.0f}% / {100 * gr['s16_fl_excl']['pass_rate']:.0f}%",
-         "truth / full-length 16S models free of ATP loops", h=1.2)
+         "truth / full-length 16S models passing the gates", h=1.2)
     stat(s, x2, BODY_TOP + 3.05, w2, f"{f['n_inf']} of {f['scoreable']}",
          "truth models that grow on any scored Biolog medium", h=1.2)
-    takeaway(s, "Gene capture carries through to growth and flux",
+    rho_ok = f["rho"]["rho"] is not None and f["rho"]["rho"] >= 0.5
+    takeaway(s, ("Gene capture carries through to growth and flux" if beats and rho_ok else
+                 "Each arm's model, scored against the truth genome's"),
              M, BODY_TOP + 4.8, W - 2 * M, h=0.45)
     footer(s, "gem_flux_validation/data/main/summary.json · Biolog over truth-informative "
               "organisms · self-included arms ≈ 1")
@@ -3110,7 +3124,8 @@ def s18d_gem_result(prs, D):
         f"medium) pass for {gr['truth']['pass']} of {gr['truth']['built']} truth models and "
         f"{gr['s16_fl_excl']['pass']} of {gr['s16_fl_excl']['built']} full-length 16S models; "
         "the failures are ATP loops the glucose gapfill introduces, which the pinned "
-        "gapfiller's own empty-medium test should have rejected. "
+        "gapfiller's own empty-medium test should have rejected "
+        f"({100 * f['loop_share']:.0f}% of all gate failures are such loops). "
         "The self-included arms reproduce the truth model (median 1 on both readouts), as "
         "they should. "
         "The prFBA weighting itself (shipped weights against equal weights, full-length 16S, "
@@ -5435,6 +5450,9 @@ def main():
                              (cm.get("binding") or {}).get("phenotype_summary", ""))
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+    gem_slides = (s18c_gem_design, s18d_gem_result)
+    if D["gem"] is None:
+        print("[make_deck] gem_flux_validation summary.json absent: GEM slides skipped")
     for fn in (s01_title, s02_problem, s03_pipeline, s04_alignment, s05_selection,
                s06_synthetic, s06b_weighting, s06c_calibration, s06d_wobj, s06e_msprob,
                s06f_estimators, s06g_objective, s07_validation, s08_regions,
@@ -5447,6 +5465,8 @@ def main():
                s18d_gem_result, s18b_accession_map,
                s21_random_panel, s20_panel_space, s22_three_panel, s19_two_panel, s23_reversal,
                s24_audit, s15_next):
+        if fn in gem_slides and D["gem"] is None:
+            continue
         CURRENT_SLIDE = fn.__name__
         _STATS.clear()
         fn(prs, D)

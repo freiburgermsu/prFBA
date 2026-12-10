@@ -3,8 +3,9 @@
 Status: design frozen 2026-12-09 ~9:30 PM CST, after the truth-only pilot (below) and
 before any probabilistic-genome model was built. Changes after this point are listed under
 "Amendments" with their reason. Amendment 1 (10:05 PM CST) was made before any
-probabilistic-genome model was built or scored. Amendment 2 (10:45 PM CST) changes scoring
-only and was made before the main-run summary was computed.
+probabilistic-genome model was built or scored. Amendment 2 (10:45 to about 11:10 PM CST)
+changes scoring only and was made while the main run was in progress, with partial per-arm
+medians on 19 to 29 organisms seen (see the amendment).
 
 ## Question
 
@@ -191,17 +192,26 @@ one truth model, which was deleted.
   as `gapfill_block` sets them.
 - The rule is applied identically to the truth model and every arm.
 
-### Amendment 2 (2026-12-09 ~10:45 PM CST): scoring fixes from the code review
+### Amendment 2 (2026-12-09, ~10:45 to ~11:10 PM CST): scoring fixes from the code review
 
 Scoring only; no model is rebuilt. Made after an adversarial code review of `score.py`
-(two verifiers per finding) and before the main-run summary was computed. The review's
-verifiers and a test of the revised scorer ran on copies of the first 15 to 19 finished rows.
+(two verifiers per finding), while the main run was in progress. The edits were made over
+about 25 minutes, and during them the revised scorer was tested on copies of the 19 to 29
+rows then finished, printing per-arm medians; the review's verifiers also quoted per-cell
+values from the first 15 to 21 rows. So these choices were not blind to partial results.
+Two safeguards follow from that: the as-frozen Biolog metric (all 329 media) is reported as a
+labelled sensitivity (`biolog_jaccard_329`), and the paired tests are also computed over the
+27-test family the scorer declared before the amendment (`paired_family27`, its own BH), with
+the number of tests whose call at q < 0.05 is the same in both families
+(`family_agreement`).
 - **Six Biolog media are not scored.** A Biolog medium whose available compounds (maxFlux >
   0) are a subset of the gapfill medium's tests no substrate: Carbon-a-D-Glucose,
   Nitrogen-Ammonia, Phosphate-Phosphate and Sulfate-Sulfate (glucose/NH3/Pi/SO4 base media),
   Carbon-D-Glucose-Palsson (glucose capped at 1.8), and Phosphate-D-Mannose-1-Phosphate (its
-  named substrate is missing from its definition). Every model in the first 15 rows grew on
-  the first five, so they were five built-in shared positives in every cell, nulls included:
+  named substrate is missing from its definition). Growth on the first five is not strictly
+  forced (they lack the gapfill medium's Ni and molybdate, and their bounds differ), but every
+  model in the first 15 rows grew on all five (the full-run count is
+  `meta.nontest_growth`), so they were shared positives in every cell, nulls included:
   a null_family cell scored Biolog Jaccard 1.0 from them alone, and the informative filter
   could never fail. The rule is computed from the pinned media file (`score.nontest_biolog`)
   and applies to every Biolog readout, including the informative filter and the per-medium

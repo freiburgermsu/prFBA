@@ -1,0 +1,9 @@
+# Bulk run outputs stay on FM (~/Documents/prFBA/gem_flux_validation/data/<run>/):
+# per-organism rows (~1.6 MB each), saved models and per-arm weights. The plan, the scored
+# summaries (summary.json, cells.csv, numbers.json, table_gemflux.tex) and the identity
+# control are committed.
+data/*/rows/
+data/*/models/
+data/*/weights/
+logs/
+__pycache__/

@@ -7,9 +7,9 @@ slides and two result slides are new figures drawn from the pipeline's own files
 presentations/condensed/make_condensed_figures.py (run that first).
 
     python presentations/condensed/make_condensed_figures.py
-    python presentations/make_deck_condensed.py      # -> presentations/prFBA_condensed_2026-11.pptx
-    python presentations/make_deck_condensed.py --brief   # -> presentations/prFBA_brief_2026-11.pptx
-    python presentations/make_deck_condensed.py --panels  # -> presentations/prFBA_brief_panels_2026-11.pptx
+    python presentations/make_deck_condensed.py      # -> presentations/prFBA_condensed_2026-12.pptx
+    python presentations/make_deck_condensed.py --brief   # -> presentations/prFBA_brief_2026-12.pptx
+    python presentations/make_deck_condensed.py --panels  # -> presentations/prFBA_brief_panels_2026-12.pptx
 
 --brief halves it again (10 slides): the workflow, the validation design and PICRUSt2's runs,
 then where the calls land, why they fail, the controlled comparison, the phenotypes, a table
@@ -48,8 +48,9 @@ VARIANT = "condensed"                       # condensed | brief | panels; set by
 # Slides new since the condensed decks of 2026-11-01 carry the full deck's amber NEW chip
 # (make_deck.title() reads MD.NEW_SLIDES, and enforces its 55-character title rule on them).
 # The brief variants' one new slide is titled "New since Nov 1", so it needs no chip.
-NEW_BY_VARIANT = {"condensed": {"s19b_picrust2_mags", "s09b_tau995", "c_estobj"},
-                  "brief": set(), "panels": set()}
+NEW_BY_VARIANT = {"condensed": {"s18d_gem_result"}, "brief": set(), "panels": set()}
+NEW_BY_VARIANT_2026_11 = {"condensed": {"s19b_picrust2_mags", "s09b_tau995", "c_estobj"},
+                          "brief": set(), "panels": set()}
 
 # What is open, as on the full deck's s15_next: the integration item is
 # make_deck.integration_status(D) (the placeholder the integration pass replaces there, drawn
@@ -233,7 +234,11 @@ def c_arms(prs, D, F):
         "skani whole-genome ANI. Three panels: the same pipeline on three 10,000-organism "
         "panels sampled on different principles (chart: share of each panel's picks per "
         "density decile of the 16S embedding), to ask whether coverage is a property of the "
-        "method or of the panel."))
+        "method or of the panel. A sixth assessment (2026-12-09) takes the 16S and MAG arms' "
+        "selections one step further, to the metabolic model: for "
+        f"{D['gemplan']['n']} panel organisms a ModelSEED GEM built from each arm's genome set "
+        "is compared, on Biolog growth and glucose fluxes, with the GEM built by the same "
+        "procedure from the organism's own genome (the GEM result slide)."))
     return s
 
 
@@ -565,7 +570,13 @@ def c_new(prs, D, F):
     ret1 = next(r for r in D["ret"]["clean"] if r["completeness"] == 1.0)
     hi = D["ssu"]["by_kind_completeness"]["MAG"]["95-100"]
     over = (ret1["usable"] / hi["has_ssu"], ret1["full"] / hi["has_ssu_ge1200"])
+    gf = MD.gem_figures(D)
+    gmed = gf["med"]
+    gfl = {m: (gmed("s16_fl_excl", m), gmed("null_family", m))
+           for m in ("biolog_jaccard", "flux_glc_internal")}
     for ok, claim in (
+            (all(a > b for a, b in gfl.values()),
+             "full-length 16S models agree with truth better than the same-family baseline"),
             (ab[m5][0] < ab[m7][0] and ab[m5][1] == ab[m7][1], "abstention falls at 0.995"),
             (all(x > 0 for x in dpop), "population gene capture rises in every region"),
             (t7["gated"] == 0 and t7["growing"] == t7["gapfilled"],
@@ -577,7 +588,7 @@ def c_new(prs, D, F):
             raise SystemExit("c_new: no longer true: " + claim)
     s = blank(prs)
     title(s, "New since Nov 1",
-          sub="Five results since the last update; details in the full deck")
+          sub="Six results since the last update; details in the full deck")
     rows = [
         ["Result", "Headline number"],
         ["Self-exclusion at 0.995 beside 0.987",
@@ -593,16 +604,20 @@ def c_new(prs, D, F):
          f"{kb['codif']['n']:,} + {kb['emilykin']['n']:,} genomes · {kb['failed']} failed"],
         ["PICRUSt2 on MAGs: only via a 16S",
          f"{rd(100 * mag['has_ssu'], 0)}% of real MAGs carry one"],
+        ["GEMs: predicted vs true genome",
+         f"16S vs same family: growth {rd(gfl['biolog_jaccard'][0], 2)} vs "
+         f"{rd(gfl['biolog_jaccard'][1], 2)} · flux {rd(gfl['flux_glc_internal'][0], 2)} vs "
+         f"{rd(gfl['flux_glc_internal'][1], 2)}"],
     ]
-    table(s, M, BODY_TOP + 0.15, W - 2 * M, rows, col_w=[4.9, W - 2 * M - 4.9], size=19,
-          row_h=0.74, emph_col=1)
-    footer(s, "Full update deck: presentations/prFBA_updates_2026-11.pptx · depth-100 records, "
+    table(s, M, BODY_TOP + 0.15, W - 2 * M, rows, col_w=[4.9, W - 2 * M - 4.9], size=18,
+          row_h=0.66, emph_col=1)
+    footer(s, "Full update deck: presentations/prFBA_updates_2026-12.pptx · depth-100 records, "
               "exact-tie union")
     kc, ke = kb["codif"], kb["emilykin"]
     hd = f["hd"]
     notes(s, (
         "What has been finished since the deck of 2026-11-01, one row per result; the full "
-        "update deck covers each, the first, second, third and fifth on slides of their own "
+        "update deck covers each, the first, second, third, fifth and sixth on slides of their own "
         "and the KBase upload in its notes and closing slide. First, self-exclusion re-run at 0.995 beside the "
         "headline 0.987 (0.987 is the full-length species boundary; for a short amplicon the "
         "identity that best matches species is nearer 100%, Edgar 2018): "
@@ -647,7 +662,15 @@ def c_new(prs, D, F):
         "could answer for about one in four; complete synthetic MAGs overstate its coverage "
         f"{rd(over[0], 1)}–{rd(over[1], 1)}-fold against real MAGs of 95–100% completeness "
         "(region_validation/picrust2_comparison/README.md, 'PICRUSt2 and MAGs'; "
-        "data/mag_gtdb_ssu_summary.json and mag_retention_summary.json)."))
+        "data/mag_gtdb_ssu_summary.json and mag_retention_summary.json). Sixth, the "
+        "metabolic models themselves: for "
+        f"{gf['scoreable']} panel organisms with a usable truth model, a ModelSEED GEM built "
+        "from the full-length 16S selection (source excluded) agrees with the GEM of the true "
+        f"genome at a median Biolog growth-set Jaccard of {rd(gfl['biolog_jaccard'][0], 2)} and "
+        f"glucose flux Ruzicka of {rd(gfl['flux_glc_internal'][0], 2)}, against "
+        f"{rd(gfl['biolog_jaccard'][1], 2)} and {rd(gfl['flux_glc_internal'][1], 2)} for a "
+        "genome of another genus in the same family; one reconstruction procedure for both, "
+        "so only gene content differs (gem_flux_validation/DESIGN.md and summary.json)."))
     return s
 
 
@@ -721,7 +744,7 @@ def c_close(prs, D, F):
         para(btf, it, size=14, color=WHITE, align=PP_ALIGN.CENTER, first=True, space_after=0,
              italic=pending, line=0.95)
     footer(s, "github.com/freiburgermsu/prFBA  ·  full update deck: "
-              "presentations/prFBA_updates_2026-11.pptx", dark=True)
+              "presentations/prFBA_updates_2026-12.pptx", dark=True)
     kc, ke = MD.KBASE_D100["codif"], MD.KBASE_D100["emilykin"]
     n_real = D["accmap"]["coverage"]["mag_selections"]["real_mags_gtdb_r226"]["n_mags"]
     notes(s, (
@@ -738,7 +761,12 @@ def c_close(prs, D, F):
         f"(95% CI {sg(cg['ci95'][0])} to {sg(cg['ci95'][1])}), beyond the pre-registered "
         "0.02. Fourth, the phenotype arm's gapfill validity gate "
         f"{'passes' if c12 == 'pass' else 'fails'} after the disclosed template amendments, "
-        "so the leave-genus-out run is valid; no EC number depended on it."
+        "so the leave-genus-out run is valid; no EC number depended on it. "
+        + (lambda g: f"Beyond these four, the predicted genomes also give metabolic models "
+           f"closer to the true genome's than a same-family genome does (median glucose flux "
+           f"Ruzicka {rd(g['med']('s16_fl_excl', 'flux_glc_internal'), 2)} for full-length "
+           f"16S against {rd(g['med']('null_family', 'flux_glc_internal'), 2)}; "
+           f"{g['scoreable']} organisms; the GEM slides of the full deck).")(MD.gem_figures(D))
         + (" In this version the second and third rows replace the abstention and gate rows: "
            "across the three 10,000-organism panels, self-exclusion coverage changes with how "
            "the panel was sampled while the quality of the answers given does not; and where "
@@ -781,7 +809,7 @@ def main():
     global VARIANT
     VARIANT = "panels" if args.panels else "brief" if args.brief else "condensed"
     if args.out is None:
-        args.out = os.path.join(MD.REPO, "presentations", "prFBA_%s_2026-11.pptx" % {
+        args.out = os.path.join(MD.REPO, "presentations", "prFBA_%s_2026-12.pptx" % {
             "panels": "brief_panels", "brief": "brief", "condensed": "condensed"}[VARIANT])
     MD.configure_depth(100, "union", None)
     D = MD.load()
@@ -798,7 +826,7 @@ def main():
             lambda p, D, F: section(p, "Results", "What survives when the source is removed"),
             c_heatmap, c_space, MD.s09b_tau995, MD.s11_results, MD.s16_kfold_result,
             MD.s17_phenotype, MD.s06c_calibration, MD.s06d_wobj, c_estobj, MD.s17_crossover,
-            MD.s19b_picrust2_mags, MD.s22_three_panel, c_close]
+            MD.s18d_gem_result, MD.s19b_picrust2_mags, MD.s22_three_panel, c_close]
     if VARIANT == "brief":
         plan = [c_title, c_workflow, c_arms, c_picrust2, c_sankey, c_space,
                 MD.s16_kfold_result, MD.s17_phenotype, c_new, c_close]

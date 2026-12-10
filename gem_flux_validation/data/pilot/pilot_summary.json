@@ -1,0 +1,376 @@
+{
+ "archaea|complete": {
+  "n": 4,
+  "n_ok": 4,
+  "n_gate_pass": 4,
+  "n_grow_gf_medium": 4,
+  "n_usable": 4,
+  "failed": {},
+  "errors": {},
+  "biolog_positive_range_usable": {
+   "Carbon": [
+    0,
+    0
+   ],
+   "Nitrogen": [
+    0,
+    0
+   ],
+   "Phosphate": [
+    0,
+    0
+   ],
+   "Sulfate": [
+    0,
+    0
+   ]
+  },
+  "core_atp_positive_range": [
+   0,
+   9
+  ],
+  "gs_atp_post_positive_range_usable": [
+   5,
+   9
+  ],
+  "sinks": {},
+  "n_gapfill_range": [
+   88,
+   142
+  ],
+  "t_total_median": 96.10499999999999,
+  "t_gapfill_range": [
+   42.29,
+   80.73
+  ],
+  "t_atp_correct_range": [
+   21.47,
+   37.81
+  ]
+ },
+ "archaea|glucose": {
+  "n": 4,
+  "n_ok": 4,
+  "n_gate_pass": 1,
+  "n_grow_gf_medium": 4,
+  "n_usable": 1,
+  "failed": {
+   "260469.7": {
+    "gate": {
+     "empty_biomass": 0.0,
+     "empty_atp": 100.0,
+     "pass": false
+    },
+    "growth": {
+     "gf_medium": 0.8348169011385331,
+     "complete": 10.9921518016135,
+     "glucose": 0.8348169011385319
+    },
+    "gs_atp_empty": 355.555556,
+    "n_functions": 1219,
+    "n_gapfill": 114
+   },
+   "2026714.1053": {
+    "gate": {
+     "empty_biomass": 0.0,
+     "empty_atp": 100.0,
+     "pass": false
+    },
+    "growth": {
+     "gf_medium": 0.8320403064864452,
+     "complete": 4.989947848359205,
+     "glucose": 0.8320403064864447
+    },
+    "gs_atp_empty": 100.0,
+    "n_functions": 330,
+    "n_gapfill": 233
+   },
+   "2099680.69": {
+    "gate": {
+     "empty_biomass": 0.0,
+     "empty_atp": 1000.0,
+     "pass": false
+    },
+    "growth": {
+     "gf_medium": 0.8473695006342946,
+     "complete": 11.627780651801244,
+     "glucose": 0.8473695006343333
+    },
+    "gs_atp_empty": 1000.0,
+    "n_functions": 730,
+    "n_gapfill": 153
+   }
+  },
+  "errors": {},
+  "biolog_positive_range_usable": {
+   "Carbon": [
+    2,
+    2
+   ],
+   "Nitrogen": [
+    2,
+    2
+   ],
+   "Phosphate": [
+    1,
+    1
+   ],
+   "Sulfate": [
+    1,
+    1
+   ]
+  },
+  "core_atp_positive_range": [
+   0,
+   9
+  ],
+  "gs_atp_post_positive_range_usable": [
+   6,
+   6
+  ],
+  "sinks": {},
+  "n_gapfill_range": [
+   114,
+   233
+  ],
+  "t_total_median": 96.305,
+  "t_gapfill_range": [
+   41.19,
+   78.02
+  ],
+  "t_atp_correct_range": [
+   21.24,
+   41.4
+  ]
+ },
+ "gramneg|complete": {
+  "n": 6,
+  "n_ok": 6,
+  "n_gate_pass": 6,
+  "n_grow_gf_medium": 6,
+  "n_usable": 6,
+  "failed": {},
+  "errors": {},
+  "biolog_positive_range_usable": {
+   "Carbon": [
+    0,
+    0
+   ],
+   "Nitrogen": [
+    0,
+    0
+   ],
+   "Phosphate": [
+    0,
+    0
+   ],
+   "Sulfate": [
+    0,
+    0
+   ]
+  },
+  "core_atp_positive_range": [
+   0,
+   18
+  ],
+  "gs_atp_post_positive_range_usable": [
+   10,
+   22
+  ],
+  "sinks": {},
+  "n_gapfill_range": [
+   41,
+   204
+  ],
+  "t_total_median": 142.305,
+  "t_gapfill_range": [
+   66.08,
+   114.2
+  ],
+  "t_atp_correct_range": [
+   9.37,
+   39.06
+  ]
+ },
+ "gramneg|glucose": {
+  "n": 6,
+  "n_ok": 6,
+  "n_gate_pass": 5,
+  "n_grow_gf_medium": 6,
+  "n_usable": 5,
+  "failed": {
+   "189385.11": {
+    "gate": {
+     "empty_biomass": 0.0,
+     "empty_atp": 100.0,
+     "pass": false
+    },
+    "growth": {
+     "gf_medium": 0.5433981682526324,
+     "complete": 4.711454875196774,
+     "glucose": 0.5433981682526312
+    },
+    "gs_atp_empty": 100.0,
+    "n_functions": 91,
+    "n_gapfill": 317
+   }
+  },
+  "errors": {},
+  "biolog_positive_range_usable": {
+   "Carbon": [
+    8,
+    14
+   ],
+   "Nitrogen": [
+    1,
+    7
+   ],
+   "Phosphate": [
+    1,
+    2
+   ],
+   "Sulfate": [
+    1,
+    2
+   ]
+  },
+  "core_atp_positive_range": [
+   0,
+   18
+  ],
+  "gs_atp_post_positive_range_usable": [
+   15,
+   26
+  ],
+  "sinks": {},
+  "n_gapfill_range": [
+   67,
+   317
+  ],
+  "t_total_median": 135.95999999999998,
+  "t_gapfill_range": [
+   63.05,
+   116.99
+  ],
+  "t_atp_correct_range": [
+   9.84,
+   38.83
+  ]
+ },
+ "grampos|complete": {
+  "n": 5,
+  "n_ok": 5,
+  "n_gate_pass": 5,
+  "n_grow_gf_medium": 5,
+  "n_usable": 5,
+  "failed": {},
+  "errors": {},
+  "biolog_positive_range_usable": {
+   "Carbon": [
+    0,
+    0
+   ],
+   "Nitrogen": [
+    0,
+    0
+   ],
+   "Phosphate": [
+    0,
+    0
+   ],
+   "Sulfate": [
+    0,
+    0
+   ]
+  },
+  "core_atp_positive_range": [
+   0,
+   13
+  ],
+  "gs_atp_post_positive_range_usable": [
+   9,
+   14
+  ],
+  "sinks": {},
+  "n_gapfill_range": [
+   82,
+   123
+  ],
+  "t_total_median": 125.49,
+  "t_gapfill_range": [
+   79.11,
+   101.45
+  ],
+  "t_atp_correct_range": [
+   20.54,
+   33.6
+  ]
+ },
+ "grampos|glucose": {
+  "n": 5,
+  "n_ok": 5,
+  "n_gate_pass": 4,
+  "n_grow_gf_medium": 5,
+  "n_usable": 4,
+  "failed": {
+   "2025039.3": {
+    "gate": {
+     "empty_biomass": 0.0,
+     "empty_atp": 1000.0,
+     "pass": false
+    },
+    "growth": {
+     "gf_medium": 0.7553561680600567,
+     "complete": 29.193033716335343,
+     "glucose": 0.7553561680600434
+    },
+    "gs_atp_empty": 1000.0,
+    "n_functions": 1148,
+    "n_gapfill": 140
+   }
+  },
+  "errors": {},
+  "biolog_positive_range_usable": {
+   "Carbon": [
+    2,
+    6
+   ],
+   "Nitrogen": [
+    1,
+    7
+   ],
+   "Phosphate": [
+    1,
+    2
+   ],
+   "Sulfate": [
+    1,
+    1
+   ]
+  },
+  "core_atp_positive_range": [
+   0,
+   13
+  ],
+  "gs_atp_post_positive_range_usable": [
+   13,
+   18
+  ],
+  "sinks": {
+   "DM_cpd02701_c0": 4
+  },
+  "n_gapfill_range": [
+   140,
+   238
+  ],
+  "t_total_median": 117.59,
+  "t_gapfill_range": [
+   72.05,
+   103.09
+  ],
+  "t_atp_correct_range": [
+   22.71,
+   31.23
+  ]
+ }
+}

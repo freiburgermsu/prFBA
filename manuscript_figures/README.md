@@ -14,6 +14,7 @@ the outputs to `prFBA_paper/images/prfba/` under these names:
 | `mag/plot_results_d100.py` | `F_mag_completeness.pdf` | `F14_mag_completeness.pdf` (fig:magcomp) |
 | `mag/plot_crossover_d100.py` | `F_mag_crossover.pdf` | `F15_mag_crossover.pdf` (fig:magcross) |
 | `p2/render_comparison_d100.py` | `F13_prfba_vs_picrust2.pdf` | `F13_prfba_vs_picrust2.pdf` (fig:picrust2) |
+| `gem/render_gemflux.py` | `F17_gem_flux.pdf` | `F17_gem_flux.pdf` (fig:gemflux) |
 
 Run each from its own directory, for example
 `cd rv && ~/Documents/py_venv/bin/python render_accuracy.py`.
@@ -28,3 +29,8 @@ The `mag/` scripts are copies of `mag_validation/plot_results.py` and
 `plot_crossover.py` with the union inputs and the union rule text.
 
 The change list behind the text is `region_validation_d100/UNION_THROUGHOUT_CHANGES.md`.
+
+`gem/render_gemflux.py` reads the GEM flux validation's scored run
+(`gem_flux_validation/data/main/summary.json` and `cells.csv`, written by
+`gem_flux_validation/scripts/score.py`), which does not depend on the selection rule beyond the
+exact-tie union its plan recomputes; `--run` points it at another scored run.

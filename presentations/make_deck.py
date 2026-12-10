@@ -12,7 +12,7 @@ Every number on a slide is read from the JSON/CSV the pipeline produced --
 The one exception is the block of constants below: a handful of MAG-arm figures
 that the pipeline reports only in prose. Each names the file it came from.
 
-    python presentations/make_deck.py --out presentations/prFBA_updates_2026-11.pptx
+    python presentations/make_deck.py --out presentations/prFBA_updates_2026-12.pptx
 
 Record depth: the default is the depth-100 standard (``--depth 100 --rule union``). The
 amplicon-arm summaries (taxacc/gene-capture, PICRUSt2 comparison, three-panel comparison,
@@ -44,6 +44,7 @@ CMP = os.path.join(RV, "picrust2_comparison", "data")
 MAG = os.path.join(REPO, "mag_validation")
 TP = os.path.join(REPO, "two_panel")
 SR = os.path.join(RV, "shared_reference")
+GEM = os.environ.get("GEMFLUX_RUN") or os.path.join(REPO, "gem_flux_validation", "data", "main")
 
 # --- record-depth switch (see module docstring; --depth 20 keeps every value below) ----
 # Only the amplicon-arm inputs that depend on the record depth move; the MAG arm, the
@@ -240,6 +241,9 @@ def load():
         "calib_ok": j(os.path.join(SR, "data", "calibration", "assertions.json"))["all_required_zero"],
         # the post-hoc weighted-objective test (WEIGHTED_OBJECTIVE_TEST.md / _RESULTS.md)
         "wobj": j(os.path.join(SR, "data", "weighted_objective", "summary.json")),
+        # truth-genome vs probabilistic-genome metabolic models (gem_flux_validation/DESIGN.md)
+        "gem": j(os.path.join(GEM, "summary.json")),
+        "gemplan": j(os.path.join(GEM, "plan.json"))["meta"],
         "mcn": j(os.path.join(AMP_RV, "data", "mcnemar_regions.json")),
         "c2": j(os.path.join(SR, "data_c2", "summary_incself.json")),
         "ctl": j(os.path.join(SR, "data", "controls.json")),
@@ -1009,11 +1013,12 @@ def background(slide, color):
     slide.background.fill.fore_color.rgb = color
 
 
-# Slides whose content is new in this revision (2026-11-11, since the deck of 2026-11-01)
-# carry the amber NEW chip; the policy lives here, not in each slide function (main() sets
-# CURRENT_SLIDE). The previous revision's set is kept for the record.
-NEW_SLIDES = {"s06e_msprob", "s06f_estimators", "s06g_objective", "s09b_tau995", "s09c_bracket",
-              "s17e_draft_loops", "s19b_picrust2_mags"}
+# Slides whose content is new in this revision (2026-12-09, the GEM flux validation) carry
+# the amber NEW chip; the policy lives here, not in each slide function (main() sets
+# CURRENT_SLIDE). The previous revisions' sets are kept for the record.
+NEW_SLIDES = {"s18c_gem_design", "s18d_gem_result"}
+NEW_SLIDES_2026_11_11 = {"s06e_msprob", "s06f_estimators", "s06g_objective", "s09b_tau995",
+                         "s09c_bracket", "s17e_draft_loops", "s19b_picrust2_mags"}
 NEW_SLIDES_2026_10_27 = {"s06c_calibration", "s06d_wobj", "s14_depth", "s14b_rule",
                          "s17b_c12_cause", "s17c_c12_fix", "s17d_template_audit",
                          "s18b_accession_map", "s24_audit"}
@@ -2938,6 +2943,180 @@ def s18_abstain(prs, D):
         f"were both capped at 100 hits and emptied by exclusion, and re-searching {MAG_DEPTH_PROBE[0]} capped "
         f"queries and {MAG_DEPTH_PROBE[1]} controls at depth 2,000 changed {MAG_DEPTH_PROBE[2]} "
         "selections, every one from abstention to an answer."))
+    return s
+
+
+def s18c_gem_design(prs, D):
+    """Truth-genome vs probabilistic-genome metabolic models: the design
+    (gem_flux_validation/DESIGN.md, Amendment 1)."""
+    s = blank(prs)
+    G, P = D["gem"], D["gemplan"]
+    m = G["meta"]
+    nb = sum(v["drawn"] for k, v in P["strata"].items() if not k.startswith("archaea"))
+    title(s, "Do probabilistic genomes give the same metabolism?",
+          sub="One reconstruction for truth and prediction: only gene content varies")
+    flow(s, M, BODY_TOP + 0.2, W - 2 * M, 1.75, [
+        ("Genome set", "true source · 16S picks · MAG picks · 2 baselines"),
+        ("Merge", "one feature per BV-BRC function"),
+        ("Draft", "ModelSEED, template of the true lineage"),
+        ("ATP correction", "54 ATP media"),
+        ("Gapfill", "glucose minimal"),
+        ("Read out", f"{m['n_biolog_scored_media']} Biolog · ATP · pFBA · FVA · prFBA")],
+        size=15, gap=0.3)
+    cw, gap = (W - 2 * M - 2 * 0.3) / 3, 0.3
+    y = BODY_TOP + 2.45
+    stat(s, M, y, cw, f"{P['n']}", f"panel organisms ({nb} bacteria, {P['n'] - nb} archaea), "
+         "all three markers answering", h=1.7)
+    stat(s, M + cw + gap, y, cw, f"{m['n_distinct_models']:,}",
+         "models, one per distinct function set", h=1.7)
+    stat(s, M + 2 * (cw + gap), y, cw, "8",
+         "arms per organism, each scored against its truth model", h=1.7)
+    footer(s, "gem_flux_validation/DESIGN.md · ModelSEEDpy c2e31a0 · templates 21a8084 · "
+              "Gurobi on CPU")
+    pins = P["pins"]
+    notes(s, (
+        "The 16S and MAG validations score the selected reference genomes against the source at "
+        "the gene level; this asks whether the object prFBA actually simulates, the metabolic "
+        "model, behaves like the truth. For each organism a GEM is built from the true source "
+        "genome and from eight other genome sets by one procedure, so that only gene content "
+        "varies: full-length 16S and V4 under self-exclusion at 0.987 (the primary 16S arms) and "
+        "under self-inclusion (near-ceiling), the 100% and 50% complete synthetic MAGs under "
+        "the ANI-95 exclusion, and two baselines, another genus of the same family and another "
+        f"phylum on the same template. The sample is {P['n']} of the {P['pool']:,} panel "
+        "organisms for which both 16S arms and the complete MAG answer under self-exclusion "
+        f"({nb} bacteria stratified by template and V4 selection size, plus every archaeon), so "
+        "every number is conditional on all three answering. The 16S selections were recomputed "
+        f"and match the stored ones in {P['checks']['s16_vs_prfba_selection']['match']} of "
+        f"{P['checks']['s16_vs_prfba_selection']['n']} lists, the MAG picks in "
+        f"{P['checks']['mag_vs_stored_cells']['match']} of {P['checks']['mag_vs_stored_cells']['n']}. "
+        "Procedure: one feature per BV-BRC function string, the released draft rule, the "
+        "template of the source's true lineage for every arm, MSATPCorrection on the 54 ATP "
+        "media, MSGapfill with its reversals, ModelSEEDpy "
+        f"{pins['modelseedpy_commit']}, templates {pins['templates_commit']}. Two departures from "
+        "the phenotype readout, both fixed after a truth-only pilot of 15 genomes and before any "
+        "probabilistic model was built: gapfilling on glucose minimal, because complete-medium "
+        "gapfilling leaves the Biolog panel dead (0 of 329 media grow), and integrating the "
+        "gapfiller's auto-sink demand reactions, without which 4 of 5 gram-positive pilot truth "
+        "models could not grow on glucose (the biotin-synthesis byproduct cpd02701 needs a "
+        "sink). Gates: no biomass or ATP from water and protons, growth on glucose, no ATP on "
+        "the empty medium; a gated truth model makes the organism unscoreable. "
+        f"Biolog is scored on {m['n_biolog_scored_media']} media: the six that offer no "
+        "compound beyond the glucose gapfill medium are dropped, since every model grows on "
+        "them by construction. "
+        f"{m['n_models_built']:,} model builds ({m['n_distinct_models']:,} distinct), one CPU "
+        "core each, on Gurobi. Gapfilling and ATP correction (92% of a model's time) have no "
+        "GPU path; MSCommunity's batched GPU LP solver was tried on the 329 Biolog growth LPs "
+        "and did not converge on these models (growth called wrongly on 83 to 322 of 329, "
+        "slower than Gurobi), so every LP runs on Gurobi."))
+    return s
+
+
+GEM_ARMS = [("s16_fl_excl", "Full-length\n16S"), ("s16_v4_excl", "V4\n16S"),
+            ("mag_c100_excl", "MAG\n100%"), ("null_family", "Same family,\nother genus"),
+            ("null_template", "Same template,\nother phylum")]
+
+
+def gem_figures(D):
+    """Every number of the GEM flux result slide (gem_flux_validation/data/main/summary.json)."""
+    G = D["gem"]
+    A, meta = G["arms"], G["meta"]
+    med = lambda arm, m: A[arm]["metrics"][m]["median"]  # noqa: E731
+    pr = lambda m, a, b: G["paired"][f"{m}|{a}-{b}"]  # noqa: E731
+    gr = meta["gate_rate_all_organisms"]
+    scoreable = meta["org_status"].get("ok", 0)
+    return {"G": G, "A": A, "meta": meta, "med": med, "pr": pr, "gr": gr,
+            "scoreable": scoreable,
+            "rho": G["f1_spearman_pooled_excl_and_nulls"]["flux_glc_internal"],
+            "rho_b": G["f1_spearman_pooled_excl_and_nulls"]["biolog_jaccard"],
+            "n_inf": meta["truth_biolog_informative"]}
+
+
+def s18d_gem_result(prs, D):
+    """Truth-genome vs probabilistic-genome metabolic models: the result
+    (gem_flux_validation/data/main/summary.json, scored under Amendment 2)."""
+    s = blank(prs)
+    f = gem_figures(D)
+    A, med, pr, gr = f["A"], f["med"], f["pr"], f["gr"]
+    meth = ("s16_fl_excl", "s16_v4_excl", "mag_c100_excl")
+    beats = all(pr(m, a, nul)["median_diff"] > 0 and pr(m, a, nul)["q_bh"] < 0.05
+                for m in ("biolog_jaccard", "flux_glc_internal") for a in meth
+                for nul in ("null_family", "null_template"))
+    title(s, "Predicted models sit closer to truth than baselines" if beats else
+          "Predicted models against truth and baselines",
+          sub=f"{f['scoreable']} organisms with a usable truth model · self-excluded arms · "
+              "medians over organisms")
+    ch = vbar(s, M, BODY_TOP + 0.05, 7.6, 4.45, [lab for _, lab in GEM_ARMS],
+              [("Biolog growth calls (Jaccard)", [med(a, "biolog_jaccard") for a, _ in GEM_ARMS]),
+               ("Glucose pFBA fluxes (Ruzicka)", [med(a, "flux_glc_internal")
+                                                  for a, _ in GEM_ARMS])],
+              fmt="0.00", vmin=0, vmax=1.12, gap=70, colors=[TEAL, AMBER], cat_size=11)
+    chart_title(ch, "Agreement with the truth genome's model (1 = identical)")
+    x2 = 8.45
+    w2 = W - M - x2
+    stat(s, x2, BODY_TOP + 0.05, w2, f"ρ = {f['rho']['rho']:.2f}",
+         "gene-capture F1 vs flux agreement, excluded arms and baselines", h=1.2)
+    stat(s, x2, BODY_TOP + 1.55, w2,
+         f"{100 * gr['truth']['pass_rate']:.0f}% / {100 * gr['s16_fl_excl']['pass_rate']:.0f}%",
+         "truth / full-length 16S models free of ATP loops", h=1.2)
+    stat(s, x2, BODY_TOP + 3.05, w2, f"{f['n_inf']} of {f['scoreable']}",
+         "truth models that grow on any scored Biolog medium", h=1.2)
+    takeaway(s, "Gene capture carries through to growth and flux",
+             M, BODY_TOP + 4.8, W - 2 * M, h=0.45)
+    footer(s, "gem_flux_validation/data/main/summary.json · Biolog over truth-informative "
+              "organisms · self-included arms ≈ 1")
+    G, meta = f["G"], f["meta"]
+
+    def q(m, a, b):
+        r = pr(m, a, b)
+        return (f"median difference {sg(r['median_diff'])} over {r['n']} organisms, "
+                f"q = {r['q_bh']:.2g}")
+
+    def ci(arm, m):
+        d = A[arm]["metrics"][m]
+        c = d.get("median_ci") or [None, None]
+        return f"{rd(d['median'])} [{rd(c[0])}, {rd(c[1])}], n = {d['n']}"
+
+    pw = G["prfba_weighting"]["s16_fl_excl"]["internal"]
+    tp = G["truth_profile"]
+    notes(s, (
+        "Each organism's truth model is compared with the model built, by the same procedure, "
+        "from each arm's genome set; bars are medians over organisms. "
+        "Biolog Jaccard (growth-positive media sets, over organisms whose truth model grows on "
+        f"at least one of the {meta['n_biolog_scored_media']} scored Biolog media): "
+        + "; ".join(f"{lab.replace(chr(10), ' ')} {ci(a, 'biolog_jaccard')}"
+                    for a, lab in GEM_ARMS) + ". "
+        "Glucose flux Ruzicka (signed, internal reactions): "
+        + "; ".join(f"{lab.replace(chr(10), ' ')} {ci(a, 'flux_glc_internal')}"
+                    for a, lab in GEM_ARMS) + ". "
+        f"Against the same-family baseline, full-length 16S: Biolog "
+        f"{q('biolog_jaccard', 's16_fl_excl', 'null_family')}, flux "
+        f"{q('flux_glc_internal', 's16_fl_excl', 'null_family')}; MAG 100%: Biolog "
+        f"{q('biolog_jaccard', 'mag_c100_excl', 'null_family')}, flux "
+        f"{q('flux_glc_internal', 'mag_c100_excl', 'null_family')}. "
+        f"Full-length 16S against V4: Biolog {q('biolog_jaccard', 's16_fl_excl', 's16_v4_excl')}, "
+        f"flux {q('flux_glc_internal', 's16_fl_excl', 's16_v4_excl')} "
+        f"(Benjamini-Hochberg over {G['paired']['biolog_jaccard|s16_fl_excl-null_family']['family_size']} "
+        "declared tests). "
+        "Over the cells of the self-excluded 16S arms, the complete MAG and the two baselines, "
+        "the PGFam F1 of an arm's references correlates with its model's flux agreement "
+        f"(Spearman {f['rho']['rho']:.2f}, {f['rho']['n']} cells of {f['rho']['n_organisms']} "
+        f"organisms; with Biolog Jaccard {f['rho_b']['rho']:.2f}); cells of one organism are not "
+        "independent, so this is descriptive. "
+        f"Only {f['n_inf']} of {f['scoreable']} truth models grow on any scored Biolog medium "
+        f"(median {tp['biolog_npos']['median']:g} positive media): a glucose-gapfilled "
+        "ModelSEED model rarely grows on other single carbon, nitrogen, phosphorus or sulfur "
+        "sources, which is why Biolog agreement is scored only on the informative organisms. "
+        "Gates (no biomass or ATP from nothing, growth on glucose, no ATP on the empty "
+        f"medium) pass for {gr['truth']['pass']} of {gr['truth']['built']} truth models and "
+        f"{gr['s16_fl_excl']['pass']} of {gr['s16_fl_excl']['built']} full-length 16S models; "
+        "the failures are ATP loops the glucose gapfill introduces, which the pinned "
+        "gapfiller's own empty-medium test should have rejected. "
+        "The self-included arms reproduce the truth model (median 1 on both readouts), as "
+        "they should. "
+        "The prFBA weighting itself (shipped weights against equal weights, full-length 16S, "
+        f"two or more genomes) changes glucose flux agreement by {sg(pw['median'])} at the median "
+        f"over {pw['n']} organisms. "
+        "Design and amendments: gem_flux_validation/DESIGN.md."))
     return s
 
 
@@ -5233,7 +5412,7 @@ def main():
     global CURRENT_SLIDE
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=None,
-                    help="default presentations/prFBA_updates_2026-11.pptx "
+                    help="default presentations/prFBA_updates_2026-12.pptx "
                          "(prFBA_updates_2026-10_d20.pptx at --depth 20; the 2026-10 "
                          "files are the decks as of 2026-11-01)")
     ap.add_argument("--depth", type=int, default=100, choices=[20, 100],
@@ -5248,7 +5427,7 @@ def main():
     args = ap.parse_args()
     configure_depth(args.depth, args.rule, args.constants)
     if args.out is None:
-        args.out = os.path.join(REPO, "presentations", "prFBA_updates_2026-11.pptx"
+        args.out = os.path.join(REPO, "presentations", "prFBA_updates_2026-12.pptx"
                                 if args.depth == 100 else "prFBA_updates_2026-10_d%d.pptx" % args.depth)
     D = load()
     cm = D["ctl"]["C12"].get("measured") or {}
@@ -5264,7 +5443,8 @@ def main():
                s13b_dialect, s15_kfold_design, s16_kfold_result, s17_phenotype, s17b_c12_cause,
                s17c_c12_fix, s17d_template_audit, s17e_draft_loops, s14_depth, s14b_rule,
                s19_mag_why, s19b_picrust2_mags,
-               s20_mag_build, s16_mag_arm, s17_crossover, s18_abstain, s18b_accession_map,
+               s20_mag_build, s16_mag_arm, s17_crossover, s18_abstain, s18c_gem_design,
+               s18d_gem_result, s18b_accession_map,
                s21_random_panel, s20_panel_space, s22_three_panel, s19_two_panel, s23_reversal,
                s24_audit, s15_next):
         CURRENT_SLIDE = fn.__name__

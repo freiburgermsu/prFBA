@@ -1,0 +1,244 @@
+# GEM flux validation: truth-genome GEM vs probabilistic-genome GEM on media panels
+
+Status: design frozen 2026-12-09 ~9:30 PM CST, after the truth-only pilot (below) and
+before any probabilistic-genome model was built. Changes after this point are listed under
+"Amendments" with their reason. Amendment 1 (10:05 PM CST) was made before any
+probabilistic-genome model was built or scored. Amendment 2 (10:45 PM CST) changes scoring
+only and was made before the main-run summary was computed.
+
+## Question
+
+The 16S region validation and the synthetic-MAG validation on the 10,000-organism panel score
+the selected reference genomes against the source organism at the gene level (PGFam gene
+capture). Neither scores the object prFBA actually simulates: the metabolic model. Here, for a
+sample of panel organisms, the **true source genome** and the **probabilistic genome** prFBA
+builds for that organism from its 16S amplicon or its synthetic MAG are reconstructed into GEMs
+by one procedure, and the two models are compared on media panels: growth, ATP yield and flux
+distributions.
+
+## What is held fixed (only gene content varies)
+
+- **Genome to model input:** one feature per distinct BV-BRC PATRIC function string of the
+  genome set, which is the production merge's key, with the string as its RAST term, unsplit
+  (production default). Truth is the same merge over the source genome alone.
+- **Draft:** production's rule, `MSBuilder(...).build_base_model(id, "0",
+  allow_all_non_grp_reactions=True, annotate_with_rast=False)` plus ATPM.
+- **Template:** set from the source organism's true lineage (`phenotype_arm.template_for`)
+  and identical for every arm of one organism.
+- **ATP correction and gapfill:** the A-C13 phenotype pass's inlined `build_and_gapfill`
+  (`phenotype_fold.gapfill_block`), with MSATPCorrection on the 54 ModelSEED ATP media against
+  Core-V6, then MSGapfill, then the gapfiller's reversals applied.
+- **Gapfill medium: KBase `Carbon-D-Glucose`** (glucose 5, O2 10, NH3, Pi, SO4, metals). It
+  is not one of the scored Biolog media (Minimal = 0 in `media_list_with_meta.txt`). Six
+  Biolog media offer no compound beyond it and are not scored (Amendment 2), so no scored
+  medium is the gapfill medium in disguise.
+- **Pins:** ModelSEEDpy c2e31a0 (clone via PYTHONPATH, checked at start), ModelSEEDTemplates
+  21a8084 (`-c12run`) and ModelSEEDDatabase e8446e3e. Gurobi 13.0.1 runs with one thread per
+  worker.
+- **Compute:** Gurobi on CPU. Gapfilling (66% of a model's time in the pilot) and ATP
+  correction (26%) have no GPU path. MSCommunity's batched GPU LP solver (PDHG on cupy) was
+  tried on the 329 Biolog growth LPs of two saved models on 2026-12-09: it did not converge
+  at tolerances 1e-4 to 1e-8, called growth wrongly on 83 to 322 of the 329 media, and took
+  2.9 to 110 s against Gurobi's 1.4 to 1.8 s. MSCommunity's CPU backend on the same LPs
+  agreed with Gurobi on 329 of 329 (largest difference 6e-14), so the LPs were built
+  correctly. Andrew's decision: everything runs on Gurobi on CPU.
+
+## Pilot (truth models only, 15 genomes: 6 gram-negative, 5 gram-positive, 4 archaea)
+
+Readouts were chosen from truth-model variation alone (`data/pilot/`, `scripts/pilot.py`,
+summary `scripts/pilot_summary.py` -> `data/pilot/pilot_summary.json`). The numbers below are
+from the re-run with Amendment 1; the first run is kept in `data/pilot_prefix_v0/`.
+- **Gapfilled on complete medium:** all 15 truth models pass the gate and grow, and grow on 0
+  of the 329 Biolog media, which reproduces the 2026-10-13 dead-panel result (SPEC D11) on
+  genome-built models with current pins. Complete-medium gapfilling only adds what a rich
+  medium lacks, so biosynthesis is never completed.
+- **Gapfilled on glucose minimal:** every truth model grows on glucose. Those that pass the
+  gates grow on 8–14 Carbon, 1–7 Nitrogen, 1–2 Phosphate and 1–2 Sulfate media
+  (gram-negative, 5 of 6), on 2–6 Carbon, 1–7 Nitrogen, 1–2 Phosphate and 1 Sulfate
+  (gram-positive, 4 of 5), and on 2, 2, 1 and 1 (archaea, 1 of 4).
+- **ATP loops (gate failures on glucose):** 5 of 15 truth models make ATP from water and
+  protons (sanity gate ATPM 100–1000): 1 of 6 gram-negative, 1 of 5 gram-positive, 3 of 4
+  archaea. The drafts after ATP correction are clean (genome-scale ATP on `empty` = 0 in all
+  15); each loop runs through 1–3 reactions the glucose gapfill added (for example
+  NaMN adenylyltransferase and NAD-pyrophosphatase run backwards, rxn02155/rxn02154, beside
+  acetate kinase and phosphotransacetylase; or PQQ methanol dehydrogenase rxn00847 with
+  rxn00430 and rxn00749). ModelSEEDpy's own `MSGapfill.integrate_gapfill_solution` gives the
+  same reaction set and the same loop in all 5 (`scripts/diag/diag_gf3.py`,
+  `data/diag/diag_gf3.jsonl`), and each
+  integrated model fails the gapfiller's own `empty` ATP test condition: the pinned MSGapfill
+  returns solutions that violate its test conditions. **Not repaired:** the gate stays as
+  specified, a gated model is counted (Denominators), and the gate pass rate per arm is
+  reported as a result. A loop-pruning step would be a non-production step that could act
+  differently on truth and arms. The pre-fix claim that minimal-medium gapfilling fails the
+  gate (phenotype_arm docstrings, 2026-10-13) holds for a minority of bacteria (2 of 11 here)
+  and most archaea, not in general.
+- **ATP media:** the core ATP vector is positive on 0–18 of the 53 substantive media
+  (`empty` excluded), and the genome-scale vector after glucose gapfill on 6–26 for the
+  models that pass the gates.
+- **Time:** 76–168 s per model (median 96–136 s by template), of which the gapfill takes
+  41–117 s and ATP correction 9–41 s.
+
+## Sample and arms (`scripts/plan.py`, `data/main/plan.json`)
+
+- **Pool:** 1,654 panel organisms for which, under self-exclusion, both 16S arms answer and
+  the 100%-complete, 0%-contaminated synthetic MAG resolves (FullLength16S and V4 at
+  exclude_0.987; MAG exclude, panel sketch). The pool is conditioned on all three answering.
+  Every number from it is quoted with that condition.
+- **Sample:** 195 bacteria, proportionally stratified by template x V4 selection size
+  (1 | 2 | >=3), ranked by sha256("gemflux-v1|"+genome_id), plus all 5 pool archaea.
+- **Arms:**
+
+| arm | genomes merged | role |
+|---|---|---|
+| truth | the source genome | reference |
+| s16_fl_excl | FullLength16S, self-excluded at 0.987 | primary 16S |
+| s16_v4_excl | V4, self-excluded at 0.987 | primary 16S |
+| s16_fl_incl | FullLength16S, self-included | near-ceiling |
+| s16_v4_incl | V4, self-included | near-ceiling |
+| mag_c100_excl | MAG 100% complete, 0% contamination, ANI-95 exclusion | primary MAG |
+| mag_c50_excl | MAG 50% complete, 0% contamination | completeness |
+| null_family | one other panel genome of the family, another genus | taxonomy floor |
+| null_template | one other panel genome on the template, another phylum | floor |
+
+- **Selection checks:** 16S references are recomputed from the 100-hit records with the
+  shipped exact-tie union selector (P3 on, as the builders run it). They equal
+  `prfba_selection.json` in 800 of 800 lists. MAG picks are recomputed from the stored panel
+  skani hits and equal the stored anchor and n_selected in 400 of 400.
+- **Weights** (read by the prFBA objective only; the model depends only on the function set):
+  k/n. For 16S arms with two or more genomes this is replaced by the shipped E3 estimate,
+  computed leak-free as in the 10k-panel gate: the source and its species are kept out of the
+  clade prior under exclusion. MAG arms keep k/n, as the MAG pipeline ships.
+
+## Readouts (one model per distinct function set; `scripts/run_models.py`)
+
+- **Gates:** `sanity_gate` (no biomass and no ATP on water and protons), growth on the
+  gapfill medium, no gapfill error, and genome-scale ATP on `empty` == 0.
+- **Biolog panel:** bio1 on 329 media (167 C, 85 N, 47 P, 30 S), growth call at > 1e-5.
+- **ATP-correction media:** the core ATP vector of the draft, and the genome-scale ATP yield
+  after gapfill, on the 53 substantive media (positive at > 1e-6).
+- **Fluxes:** pFBA on glucose, on complete medium, and on every Biolog medium where the truth
+  model or the arm's model grows. FVA (95% of optimum) on glucose for every rxn reaction.
+- **prFBA:** the tuned objective (exchange weight 1, linear cost, gapfilled p = 0, bio1 floor
+  95%, carbon uptake <= 100) on glucose, with the arm's shipped weights and with two-tier
+  weights (every gene-backed p = 1).
+- **Structure:** draft and final reaction sets, and gapfill burden.
+
+## Metrics (one cell = organism x arm, scored against that organism's truth model)
+
+1. **PRIMARY, growth phenotype:** Jaccard of the growth-positive Biolog media sets, over
+   organisms whose truth model grows on at least one scored Biolog medium (informative).
+   Hamming, sensitivity, precision and MCC over the 323 scored calls are reported beside it
+   (329 Biolog media less the 6 of Amendment 2).
+2. **PRIMARY, flux:** Ruzicka similarity of the pFBA flux vectors on glucose,
+   S = sum_r [same sign] min(|a_r|,|b_r|) / sum_r max(|a_r|,|b_r|), over the union of rxn
+   reactions (absent = 0), plus the same on exchange fluxes.
+3. Per-medium flux agreement: the mean internal and exchange Ruzicka, and the log2 growth
+   ratio, over media where both models grow.
+4. ATP-correction media: Jaccard and Hamming of the positive sets, and Spearman of the yields,
+   for the core and genome-scale vectors. A truth vector with no positive medium is
+   unscoreable for that vector (D18 analogue).
+5. Face-robust check of item 2: Jaccard of the FVA-required reaction sets (the 95% range
+   excludes 0) on glucose.
+6. prFBA weighting effect, at n >= 2 only:
+   Ruzicka(arm prFBA with shipped weights, truth prFBA two-tier) minus
+   Ruzicka(arm prFBA two-tier, truth prFBA two-tier).
+7. Context: reaction-set Jaccard (draft, final), gapfill burden, and PGFam F1 of the exact
+   references. Spearman of PGFam F1 against items 1 and 2 across cells.
+
+## Denominators and statistics
+
+- A truth model that fails a gate makes its organism unscoreable, counted. A gated arm model
+  is excluded from that arm's metrics and counted. An arm with no references (MAG c50
+  abstention, a null without a candidate) is counted as abstained and not scored. All
+  headline numbers are conditional on answering, and the pool's conditioning is stated.
+- Arm summaries are medians and means with 95% bootstrap intervals over organisms (2,000
+  resamples, seed 1729).
+- Paired comparisons (each method arm against null_family and null_template; FL vs V4 vs MAG)
+  use the Wilcoxon signed-rank test on organisms scoreable in both arms, with BH-FDR across
+  the declared family of tests. The family is the six method arms against each null plus
+  FL excl vs V4 excl, MAG c100 vs FL excl and MAG c100 vs V4 excl, on the Biolog Jaccard,
+  internal and exchange Ruzicka: 45 tests.
+- The headline is over all scoreable organisms; archaea (5) are also reported separately, and
+  a sensitivity analysis excludes them.
+- **Identity control:** the truth model is rebuilt from scratch for 20 organisms and must
+  reproduce the reaction set, gapfill solution, Biolog vector and glucose growth exactly.
+
+## Amendments
+
+### Amendment 1 (2026-12-09 ~10:05 PM CST): integrate the gapfiller's auto-sinks
+
+Made before any probabilistic-genome model was built or scored; the main-run smoke had built
+one truth model, which was deleted.
+- **Change:** besides its template reactions, the gapfill solution's auto-sink demand
+  reactions are integrated with the solution's direction (`DM_` of `MSGapfill.auto_sink`:
+  cpd01042 p-cresol, cpd02701 S-adenosyl-4-methylthio-2-oxobutanoate, cpd03091
+  5'-deoxyadenosine, cpd11416 biomass, cpd15302 glycogen(n-1)). A solution reaction that is
+  neither a template reaction, an auto-sink nor an exchange now aborts the build instead of
+  being dropped silently, and every exchange of the solution must exist after integration.
+  The gapfill record lists the sinks (`gapfill.sinks`), and the identity control compares
+  them.
+- **Why:** `phenotype_fold.gapfill_block`, whose integration this design copies, keeps only
+  solution reactions whose id is a template reaction. MSGapfill adds a demand reaction to its
+  gapfill model for each auto-sink compound the draft lacks. A glucose solution that completes
+  biotin synthesis needs `DM_cpd02701_c0` for the byproduct of BioA's S-adenosylmethionine
+  amino donor. Dropping it left biomass infeasible: in the first pilot, 4 of 5 gram-positive
+  truth models gapfilled on glucose did not grow on glucose (one not even on complete medium).
+  With the sink integrated, all 4 grow (0.21–0.76). Complete-medium gapfilling supplies
+  biotin and never needs a sink (0 of 15 pilot solutions), which is why the production
+  phenotype pass, which gapfills on complete medium, never met it.
+- **Check:** ModelSEEDpy's own integration gives the same reaction set as the amended rule on
+  the 6 genomes checked. Only the gapfilled reactions' bounds differ: ±100 there, ±1000 here,
+  as `gapfill_block` sets them.
+- The rule is applied identically to the truth model and every arm.
+
+### Amendment 2 (2026-12-09 ~10:45 PM CST): scoring fixes from the code review
+
+Scoring only; no model is rebuilt. Made after an adversarial code review of `score.py`
+(two verifiers per finding) and before the main-run summary was computed. The review's
+verifiers and a test of the revised scorer ran on copies of the first 15 to 19 finished rows.
+- **Six Biolog media are not scored.** A Biolog medium whose available compounds (maxFlux >
+  0) are a subset of the gapfill medium's tests no substrate: Carbon-a-D-Glucose,
+  Nitrogen-Ammonia, Phosphate-Phosphate and Sulfate-Sulfate (glucose/NH3/Pi/SO4 base media),
+  Carbon-D-Glucose-Palsson (glucose capped at 1.8), and Phosphate-D-Mannose-1-Phosphate (its
+  named substrate is missing from its definition). Every model in the first 15 rows grew on
+  the first five, so they were five built-in shared positives in every cell, nulls included:
+  a null_family cell scored Biolog Jaccard 1.0 from them alone, and the informative filter
+  could never fail. The rule is computed from the pinned media file (`score.nontest_biolog`)
+  and applies to every Biolog readout, including the informative filter and the per-medium
+  flux means. 323 media are scored.
+- **ATP Hamming** is now unscoreable when the truth vector has no positive medium, as item 4
+  says; it was computed regardless.
+- **Paired family:** all six method arms are tested against each null, as written above; the
+  code had tested three (27 tests).
+- **Archaea are reported separately** (`arms_archaea`), and the bacteria-only sensitivity
+  covers the internal and exchange Ruzicka and the Biolog Jaccard and repeats the paired
+  family with its own BH (`paired_bacteria`).
+- **Gate pass rate per arm** is also reported over every organism with a row, truth-gated
+  ones included (`meta.gate_rate_all_organisms`), so arm rates are comparable with the
+  truth's. The arm metrics stay conditional on a scoreable truth.
+- **Item 7** is also reported pooled over all scored cells (`f1_spearman_pooled`), and over the
+  cells of the self-excluded 16S arms, MAG c100 and the two nulls
+  (`f1_spearman_pooled_excl_and_nulls`, the cells F17C plots: the self-included arms are mostly
+  the truth's own model and MAG c50 is the c100 model for 181 of 196 organisms), beside the
+  per-arm values. Cells of one organism are not independent, so both are descriptive.
+- Item 3 also reports the signed mean log2 growth ratio beside the mean absolute one.
+- **Genome-scale ATP values are not yields**, so item 4's Spearman is reported for the core
+  vector only. The core vector (MSATPCorrection) takes up each substrate at 1, as
+  `atp_medias.tsv` gives it. The genome-scale vector (`phenotype_arm.atp_yield_vector` on
+  `load_atp_media_panel`) opens every medium compound at 1000 and caps every other exchange's
+  excretion at 100, and ATPM at 1000. Its optima are set by those caps: re-solving the truth
+  model of 1094.9 reproduced the stored Glc.O2 1000, Glc 287.5, Pyr.O2 237.5 and Ac.O2 212.5
+  (50 acetate x 4.25 under the CO2 cap), against yields of 21.25, 4.75, 7.125 and 4.25 at an
+  uptake of 1, and in the first 21 rows 1,051 of 2,928 positive entries were exactly 1000.
+  The positive sets (Jaccard, Hamming) and the empty-medium gate do not depend on the values
+  and are kept.
+- **Placeholder families:** `select_10k.py` fills a missing NCBI rank with
+  `unclassified_<rank>:<name>`, so the plan's `null_family` guard against a source without a
+  family never fired, and 4 sources drew a "family" null that shares only a class or phylum
+  (3066226.3, 1697795.5, 1378168.13, 2060325.13; median PGFam F1 0.25, as for the other-phylum
+  null, against 0.53 for real family nulls). These cells are scored as abstained
+  (`abstain_reason: placeholder_family`), as DESIGN's rule for a null without a candidate
+  says. Nulls whose genus label is a placeholder within a real family are kept.
+- **PGFam F1 is unscoreable** when no selected reference carries a PGFam (upstream's
+  `pred_empty`); it was recorded as 0 in 6 cells whose GEMs were built from 1,289 to 1,399
+  function strings.

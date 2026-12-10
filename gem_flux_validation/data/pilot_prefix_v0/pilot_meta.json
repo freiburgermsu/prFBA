@@ -1,0 +1,39 @@
+{
+ "picks": {
+  "gramneg": [
+   "2974299.4",
+   "151985.12",
+   "2052990.11",
+   "1312364.4",
+   "48.31",
+   "189385.11"
+  ],
+  "grampos": [
+   "2590867.3",
+   "2823317.3",
+   "2891568.3",
+   "2997931.3",
+   "2025039.3"
+  ],
+  "archaea": [
+   "260469.7",
+   "2026714.1053",
+   "2478476.12",
+   "2099680.69"
+  ]
+ },
+ "pins": {
+  "modelseedpy": "/home/freiburger/Documents/ModelSEEDpy-c2e31a0",
+  "modelseedpy_commit": "c2e31a0",
+  "templates": "/home/freiburger/Documents/ModelSEEDTemplates-c12run/templates/v7.0/",
+  "templates_commit": "21a8084",
+  "msd": "/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e",
+  "msd_commit": "e8446e3e"
+ },
+ "heads": {
+  "modelseedpy": "c2e31a0",
+  "templates": "21a8084",
+  "msd": "e8446e3e",
+  "prfba": "e3414a1"
+ }
+}

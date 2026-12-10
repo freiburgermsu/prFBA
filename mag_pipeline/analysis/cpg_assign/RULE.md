@@ -347,3 +347,120 @@ had been seen).
   - their identity.
 
 Compute: one CPU thread on FM. No GPU, for amendment 1's reasons.
+
+## Amendment 3: what-if, taxfold's family-rank folds unpinned
+
+Declared Wed 2026-12-09, about 8:20 PM CST, before computing.
+
+Andrew asked whether applying the genus-level folding threshold to all samples would add on the order of 10⁴ clustered
+genomes.
+
+**The measurement, in this sample.**
+- G1 (greedy + exclusive E/M + F-genus) is rerun on both halves with one change. Fragments that taxfold folded at
+  family rank (590 clusters, 52,654 sampled pairs) are free instead of pinned.
+- Species- and genus-rank folds and the pooled genome stay pinned.
+
+**Reported against G1:**
+- live `_c` genomes after E/M and after F-genus;
+- where the unpinned fragments end up: a MAG by sequence, an existing genome, a new genome, or unassigned;
+- the genomes that hold mostly unpinned fragments.
+
+**Extrapolating to the 39 samples.** Step 8 samples 2 M pairs per sample, and this sample's pool (19.1 M pairs) is close
+to the mean (714.9 M / 39 = 18.3 M). So the per-sample increase times 39 is reported as a rough sum of per-sample
+genomes, with two caveats:
+- the same organism recurs across samples, so this sum is not a count of distinct genomes;
+- one sample is not a sample of samples.
+
+## Amendment 4: genus-only folding everywhere, shared references under greedy, the -N cap re-mapped
+
+Declared Wed 2026-12-09, about 8:40 PM CST, before computing.
+
+**Andrew's decisions (about 8:30–8:40 PM CST):**
+- "shared references should be fine for all applications, including greedy".
+- "given the relatively modest increase in the number of probabilistic genomes, only fold at the genus-level in all
+  places".
+
+**1. Genus-only folding in taxfold.**
+- `taxfold.fold` folds a cluster only at species or genus rank (`FOLD_RANKS`), for pool and non-pool MAG targets alike.
+  A cluster whose only match is at family rank stays unfolded, with the new reason `above_genus`, and becomes a `_c`
+  cluster. `cluster_pgenome` treats `above_genus` as unfolded.
+- `--fold-ranks species,genus,family` reproduces the earlier outputs.
+- The pilot is rerun into new directories (`*_genusfold`); the earlier directories are kept.
+- Expected: 590 family-rank clusters (52,654 sampled pairs) become unfolded; species- and genus-rank folds are unchanged.
+  Any other change is a defect and is reported.
+
+**2. G1s: greedy cover with shared references.**
+- The V4/G1 path with one change: the E/M uses shared references (V2's hard rule: a reference may sit in several
+  genomes, the centrality tie-break decides ties, and identical reference sets merge). It is not soft (V3).
+- Run on both halves, on the genus-only inputs, beside G1 on the same inputs.
+- Reported against G1:
+  - live `_c` genomes after E/M and after F-genus; test read-pair similarity / Ω;
+  - the ambiguous share (runner-up at ≥ 0.9 × best);
+  - near-duplicate genomes: live genomes whose reference set is a subset of another's, or overlaps it by ≥ 50% of the
+    smaller set. Genome counts are compared only with this alongside.
+
+**3. The `-N 50` cap, re-mapped.**
+- Population: the 18,643 sampled read pairs whose mates reached step 8's `-N 50` cap (8,551 set aside by the cap rule,
+  10,016 kept).
+- They are re-mapped against the same 12,424 REFDB genomes (`clusters/work/targets.tsv`, every path present) with step
+  8's read flags and one change: `-N 1000` instead of `-N 50`. minimap2 2.28, CPU, FM, `nice`, 8 threads, a
+  `systemd-run --user` unit, output under `analysis/cpg_assign/amend4_remap/`.
+- Scored with step 8's own `cluster.tophits_from_pafs` (ratio 0.9, at most 50 genomes, cap rule on, cap 1000).
+- Comparability check, first: each pair's best genome score must equal the step-8 run's. Pairs where it differs are
+  counted, and if they exceed 1% the rest is provisional.
+- Reported:
+  - of the 8,551: how many become informative (≤ 50 genomes), how many have more than 50, and how many still reach the
+    new cap;
+  - of the 10,016 kept: how many gain a genome in their top-hit set;
+  - minimap2's `mid_occ` (1,000) can still drop seeds in dense clades, so this is a better list, not a complete one.
+- Why not a GPU: gpusw.seedmap scores are not on minimap2's AS scale, which the 0.9 × best rule uses, and FM's card
+  already has 10.8 GB in use.
+
+## Amendment 5: the pilot's full step-8 pool mapped at `-N 1000`
+
+Declared Wed 2026-12-09, about 9:55 PM CST, before computing.
+
+**Andrew (about 9:40 PM CST):** "yes, it looks like raising N to 1000 is worthwhile so do it for the full data/samplse".
+
+**Scope.**
+- Here: the pilot's whole step-8 pool, not only the capped pairs. That is 2,000,000 sampled read pairs (4,000,000 mates)
+  and 38,521 contigs.
+- Step 8 has not run on the other 38 samples or on the pilot's full uncredited pool. Launching it is reserved to
+  Andrew, and its mapping code (`cluster.py`) belongs to the step-8 session. The setting is relayed there as a
+  decision; nothing is launched for those samples here.
+
+**Mapping.**
+- One full pass per query kind against the 12,424 step-8 targets (`clusters/work/targets.tsv`), with step 8's flags
+  and `-N 1000` instead of `-N 50`:
+  - reads: `-x sr -c -N 1000 -p 0.5 --secondary=yes --frag=no`;
+  - contigs: `-x map-ont -c -N 1000 -p 0.5`.
+- Each pass uses a split index (`-I 4G`), minimap2 2.28, 8 threads, nice, and a `systemd-run --user` unit on FM. The
+  passes run one after the other, with `free -g` checked first.
+- The MAG-target mapping (28 MAGs + 22 selected references) is redone at `-N 1000` for reads. 709 read queries reached
+  50 secondaries there. No contig query did, so contigs are not redone.
+- Outputs go under `/mnt/hot/prfba_taxfold_runs/_cpg_assign_n1000/` (PAFs, `hits.npz`). Nothing is written under
+  `runs/R2A_B_H2O.v2`.
+
+**Checks, declared now.**
+- K1, controls: queries with fewer than 50 secondary rows at `-N 50` must keep the same best AS and the same genome set
+  at `-N 1000`. Bound: ≥ 99.5% of such queries, reported separately for reads and contigs.
+- K2, reproducibility: capped read mates must have the same best AS and genome set as in `amend4_remap`. Bound:
+  ≥ 99.5%.
+- If K1 or K2 fails, everything below is provisional.
+
+**Reported.**
+- Whole-pool top-hit status counts (`cluster.tophits_from_pafs`, cap 1000) beside step 8's `tophits.json`.
+- Wall time, CPU time and peak memory per pass against step 8's logs, as the per-sample cost for production.
+- G1s on the genus-only inputs with the `-N 1000` hits, against 2,122 / 2,087. `cpg_algos.CENSOR_N` follows the cap
+  (1000). Also where the formerly uninformative pairs go.
+
+Compute: CPU only. minimap2 has no GPU path in our stack, and gpusw.seedmap's scores are not on minimap2's AS scale.
+
+**Addendum (about 10:00 PM CST).** Andrew asked to "elaborate and quantify the situations in decisions 1) and 3)".
+Added:
+- variant **G1m**: G1s plus subset merging. After each M-step, a live genome whose reference set is a proper subset of
+  another's merges into the smallest such genome (`cpg_algos.merge_subsets`).
+- a descriptive script, `amend5_decisions.py`, run on the `-N 1000` states.
+
+G1m's prototype on the `-N 50` genus-only inputs (even half) ran 9:57–10:00 PM CST, before this note was written. It
+was a code check; its numbers appear only as the `-N 50` row in RESULT.

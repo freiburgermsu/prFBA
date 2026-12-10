@@ -33,7 +33,7 @@ from . import taxfold as T
 STAGE = "cluster_pgenome"
 SUPPORT_REL = 0.5            # step 9's window (cluster.SUPPORT_REL), applied to the new score
 MAX_REFS = 5                 # cluster.MAX_CONSENSUS
-UNFOLDED = ("no_gtdb_lineage", "no_match", "nonpool_only", "tier_below")
+UNFOLDED = ("no_gtdb_lineage", "no_match", "nonpool_only", "tier_below", "above_genus")
 ID_TOL = 1e-5
 MIN_SCORE = 0.01             # amendment 1: abstain when no genome matches 1% of the cluster's bases
 LOW_SCORE = 0.1              # amendment 1: flag (not gate) when S(top) < 0.1

@@ -654,3 +654,356 @@ down to 50 genomes or fewer.
 2. The uninformative pairs: leave them unassigned, or split them over their near-best genomes?
 3. Exclusive or shared references under the greedy start. G1 is exclusive, and a shared greedy variant has not been
    run.
+
+Items 1 and 3 were settled by Andrew at about 8:30–8:40 PM CST (amendment 4): genus-only folding everywhere, and shared
+references (G1s).
+
+## Amendment 3: taxfold's family-rank folds unpinned (what-if, 12-09, 8:20–8:24 PM CST)
+
+The rule is RULE.md "Amendment 3", declared about 8:20 PM CST. The units were `cpg-amend3-{even,odd}`, on one CPU
+thread, with outputs in `amend1_V4_{even,odd}_unpinfam/`.
+
+**The unpinned fragments.** Taxfold folded 590 step-8 clusters at family rank: 551 onto pool MAGs and 39 onto non-pool
+MAGs.
+- 393 of them (48% of their sampled pairs) fold onto one MAG: maxbin2.Bin.036, HIMB11, Rhodobacteraceae.
+- Freed here: 54,271 fragments (52,654 sampled pairs and 1,617 contigs). Species- and genus-rank folds stay pinned.
+
+| | live `_c` genomes after E/M | after F-genus | family-only matches, kept separate |
+|---|---:|---:|---:|
+| G1 | 1,877 (odd half: 1,842) | 1,867 (1,838) | 65 (63) |
+| G1, family-rank folds unpinned | 2,070 (2,053) | 2,057 (2,046) | 282 (286) |
+| increase | +193 (+211) | **+190 (+208)** | +217 (+223) |
+
+- **About 200 more genomes in this sample, +11%,** not 590. The greedy collapses many family-fold clusters onto shared
+  references.
+- **Where the freed fragments go:**
+  - 98% to `_c` genomes: 797 genomes take some, and 274 hold mostly freed fragments;
+  - 1.3% back to a MAG on sequence;
+  - 0.5% unassigned.
+- **Most of the new genomes match a MAG's family but not its genus,** so F-genus keeps them separate (+217
+  family-only genomes).
+
+**Across the 39 samples.** Step 8 samples up to 2 M unassigned pairs in every sample, and this sample's pool (19.1 M)
+is near the 18.3 M mean. About 200 per sample × 39 ≈ 8,000 more per-sample genomes, against about 73,000 per-sample `_c` genomes under G1
+already (≈ 1,870 × 39).
+- **That sum is not a count of distinct genomes.** The same organisms recur across samples. The family folds also
+  concentrate on a few MAG families (here, 393 of 590 clusters and 48% of the pairs onto one HIMB11 MAG), so the distinct additions are likely far
+  fewer.
+- **It rests on one sample.** Step 8 and taxfold have run only on this pilot. The family-fold share depends on which
+  MAGs each sample has.
+
+## Amendment 4: genus-only folding everywhere, shared references under greedy, the `-N` cap (12-09, 8:40–9:15 PM CST)
+
+The rule is RULE.md "Amendment 4". Andrew's decisions, about 8:30–8:40 PM CST:
+- shared references for all applications, greedy included;
+- fold at genus level only, in all places.
+
+All compute ran on CPU on FM:
+- cpg_algos: one thread per half;
+- taxfold and cluster_pgenome: one thread each;
+- minimap2: 8 threads, under nice.
+
+### 1. Genus-only folding (taxfold, code)
+
+- **The code change.**
+  - `taxfold.fold` now folds only at species or genus rank (`FOLD_RANKS`).
+  - A cluster whose only match is at family rank stays unfolded, with reason `above_genus`. The match it would have had
+    is recorded in `above_genus_match`.
+  - `cluster_pgenome` treats `above_genus` clusters as unfolded, so they get `_c` genomes.
+  - `--fold-ranks species,genus,family` reproduces the old outputs.
+  - The F-genus step in `cpg_algos` was already genus-only.
+- **Tests:** the new test passes, and so do the 35 existing tests of these modules.
+- **The pilot was rerun into `taxfold/pilot_R2A_B_H2O_v2_genusfold` and `cluster_pgenome/pilot_R2A_B_H2O_v2_genusfold`
+  (no genome-object build).** Against the previous output:
+  - 2,716 clusters are unchanged.
+  - 586 clusters (51,046 sampled pairs) that had folded at family rank are now `above_genus`: 547 had folded onto
+    pool MAGs and 39 onto non-pool MAGs.
+  - 4 clusters (1,608 sampled pairs) that had folded at family rank onto a pool MAG now fold at species (1) or genus (3)
+    onto a non-pool MAG. Pool targets were tried first at every rank before. Now genus and finer come first, whatever
+    the target. RULE expected only the first change, so this is reported, not hidden.
+- **Folded sampled pairs:**
+  - species 36,837 → 37,613;
+  - genus 32,558 → 33,390;
+  - family 52,654 → 0.
+
+  That is 2.35% → 0.98% of the sample.
+- **`_c` clusters:** 2,603 → 3,189 unfolded clusters, and 2,234 → 2,649 `_c` genomes before the greedy rebuild.
+- **Checks.**
+  - C2 re-applies `taxfold.fold` to the taxfold output and passes on the genus-only inputs (0 of 3,306 mismatches).
+  - `cpg_algos`' fold check, which runs taxfold's rule on the rebuilt `_c` genomes, now agrees with F-genus in all four
+    runs (11, 5, 10 and 6 genomes fold).
+  - The G1 path is unchanged by the G1s code: V4 rerun on the amendment 3 inputs gives identical assignments and
+    genomes. Only C2 and the fold check differ there, as expected, since they now apply the genus-only rule to
+    family-fold inputs.
+
+### 2. Greedy with shared references (G1s), on the genus-only inputs
+
+| | live `_c` genomes | after F-genus | test rp similarity / Ω | ambiguous (runner-up ≥ 0.9 × best) |
+|---|---:|---:|---:|---:|
+| G1 (exclusive), even | 2,071 | 2,060 | 95.29% | 23.8% |
+| G1s (shared), even | 2,132 | 2,122 | 95.57% | 29.1% |
+| G1 (exclusive), odd | 2,050 | 2,045 | 95.20% | 23.3% |
+| G1s (shared), odd | 2,093 | 2,087 | 95.42% | 28.8% |
+
+- **G1 on the genus-only inputs agrees with the amendment 3 what-if:** 2,060 / 2,045 against 2,057 / 2,046. The small
+  difference is the 4 clusters that now fold onto non-pool MAGs.
+- **Shared references add 43–62 genomes and 0.2–0.3 points of test similarity.**
+- **The added genomes are mostly tie-break duplicates.**
+  - Near-duplicates: 109 (even) and 108 (odd) live genomes have a reference set that is a subset of another genome's.
+    228 / 222 overlap another genome by at least half the smaller set. Under G1 there are none (exclusive references).
+  - About 100 of them are single-reference genomes whose one reference is also a non-central member of a larger
+    genome.
+  - They hold 9–10% of the assigned mass; their median mass is 44–58 against 37 for all genomes.
+  - Why they can exist at all: a genome's similarity is the maximum over its references. A larger genome that contains
+    the same reference always scores at least as high. So a subset genome can hold a fragment only on an exact tie,
+    kept by V2's centrality tie-break or by the E-step's sticky ties.
+  - These ties probably account for much of the 5-point rise in ambiguity. That was inferred, not counted.
+- **Counting only genomes that are not a subset of another,** G1s has 2,023 (even) / 1,985 (odd), against G1's
+  2,071 / 2,050.
+- **G1s is the build from now on** (Andrew's decision).
+- **The open choice is subset genomes:** keep them, or merge each into its superset, as identical sets already are.
+  A merge rule has not been run, so its count is not known. The non-subset counts above are only a guide.
+- **The amendment 3 question under the adopted build.** G1s on the old family-fold inputs gives 1,907 (even) / 1,881
+  (odd) genomes after F-genus, with 102–105 subset genomes. Genus-only folding raises that to 2,122 / 2,087.
+  - **That is +215 / +206 per sample.** Under exclusive G1 it was +193 / +207.
+  - × 39 ≈ 8,000–8,400 summed per-sample genomes, with amendment 3's caveats: it is not distinct genomes, and it rests
+    on one sample.
+
+### 3. The `-N 50` cap, re-mapped at `-N 1000`
+
+**What the cap is.**
+- `-N 50` limits minimap2 to 50 secondary alignments per read, so about 50 genomes per mate. It is not a minimum match
+  length.
+- Step 8's read alignments go down to 25 matched bases: the median PAF row has 70, the 1st percentile 26.
+- Lowering `-N` would set aside more pairs; raising it is what can recover them.
+
+**The run.**
+- 18,643 sampled pairs (37,286 mates) that reached the cap in step 8 were re-mapped with step 8's read flags and
+  `-N 1000`, against the same 12,424 REFDB genomes.
+- 11 index parts, 24.9 min, 37.9 GB peak, 8 threads, 1 h 9 min of CPU, 9:10 PM CST.
+- 11.2 M PAF rows, about 300 per mate.
+- Outputs: `amend4_remap/` (`score.json`, `diag.json`).
+- It was scored with step 8's `tophits_from_pafs`: ratio 0.9, at most 50 genomes, the cap rule at 1000.
+
+**The declared comparability check failed.**
+- 3,250 of 18,643 pairs (17%) have a different best pair score, far over the 1% bound. By the rule, the counts below
+  are provisional.
+- The diagnosis (`amend4_remap_diag.py`, `diag.json`) shows the differences are the cap's own effect, not a mapping
+  mismatch.
+  - **The control.** 4,060 mates of these pairs did not reach the `-N 50` cap. At `-N 1000`, all 4,060 keep their best
+    AS, and 4,056 keep the same genome set; 4 gain a genome.
+  - All the changes are in the 22,830 mates that reached the cap:
+    - the best AS rises for 1,510 and falls for 29;
+    - the genome set grows for 22,272.
+  - **Per pair:** 3,220 of the 3,250 rise and 30 fall.
+    - For 947 pairs, the new best genome was missing from the `-N 50` list altogether.
+    - For 919, the best genome gained a mate.
+    - For 1,354, the best genome has the same mates but a higher score.
+  - minimap2 picks which chains to align by chain score, before base-level alignment. A larger `-N` aligns more
+    chains, and some score higher once aligned. `cluster.py`'s cap-rule note already says this.
+  - So `-N 1000` gives better alignments, not just a longer copy of the same list.
+- The check was specified too strictly for what it tested. It is reported as failed, with this diagnosis.
+
+**Results (provisional, as above).**
+- **The 8,551 pairs step 8 set aside under the cap rule:**
+  - 6,508 (76%) become informative, with a top set of at most 50 genomes: median 9, interquartile range 3–22, 90th
+    percentile 34. They split two ways:
+    - 4,623 have complete lists: no mate reaches the new cap.
+    - 1,885 still have a mate at the new cap. The cap rule's proxy keeps them, and at `-N 50` that same proxy missed
+      changes in 25% of the pairs it kept.
+  - 1,040 have more than 50 genomes in their top set (median 82), so they stay uninformative by the 50-genome rule.
+  - 1,003 are still truncated at `-N 1000`.
+- **The 10,016 capped pairs step 8 kept:**
+  - 7,523 have the same top set;
+  - 2,299 gain a genome, and 603 of those also lose one;
+  - 123 only lose one;
+  - 71 become uninformative.
+
+  So 25% of the kept pairs had a top set that the cap changed. The 2026-12-03 probe estimated 6% (10 of 168).
+- **Scale:** 6,508 pairs are 0.33% of the 2 M sample, about 62,000 pairs in this sample's pool (× 9.531). The 4,623
+  with complete lists are about 44,000.
+- **`mid_occ` (1,000)** can still drop seeds in dense clades. So this is a better list, not a complete one.
+
+**Cost.**
+- Re-mapping only the capped pairs costs one more pass over the 11-part index: about 25 min and 38 GB on FM per sample.
+  The index build dominates; the 18,643 pairs themselves take little time.
+- Step 8's mapping is owner code (`cluster.py`). A second pass at `-N 1000` for capped queries would be a step-8
+  change, for the owner session and Andrew.
+- cpg_assign could also swap these re-mapped rows into its hit matrix for the capped pairs. That has not been done.
+
+### Still open for Andrew (after amendment 4)
+
+1. Subset genomes under G1s (about 108 per half): keep them, or merge each into the genome whose reference set contains
+   it, as identical sets already merge.
+2. The `-N 1000` second pass for capped pairs: in step 8 (owner code), in cpg_assign's hit matrix, or both.
+3. The pairs that stay uninformative after the re-map (2,043 of 8,551 here): leave them unassigned, or split them.
+
+## Amendment 5: the pilot's whole step-8 pool at `-N 1000` (12-09, 9:55–11:05 PM CST)
+
+The rule is RULE.md "Amendment 5". Andrew, about 9:40 PM CST: "raising N to 1000 is worthwhile so do it for the full
+data/samples".
+- Done here: the pilot's whole step-8 pool, 2,000,000 sampled read pairs and 38,521 contigs.
+- Not done: the other 38 samples. Step 8 has not run on them, nor on the pilot's full uncredited pool. That launch is
+  reserved to Andrew and goes through the step-8 session. The `-N 1000` setting was relayed there.
+- Compute: CPU on FM. minimap2 used 8 threads, except the MAG targets (4); the rest used 1 thread. No GPU path gives
+  minimap2's AS scale.
+
+### Mapping cost, against step 8's `-N 50` runs (same targets, same index parts)
+
+| pass | wall | CPU | peak memory | PAF rows | PAF size |
+|---|---:|---:|---:|---:|---:|
+| reads, `-N 50` (step 8, 12-04) | 20.5 min | 3,309 s | 44.4 GB | 2.35 M | 75 MB |
+| reads, `-N 1000` | 26.8 min | 4,241 s | 46.9 GB | 12.3 M | 242 MB |
+| contigs, `-N 50` (step 8) | 19.5 min | 2,925 s | 29.2 GB | — | 2.8 MB |
+| contigs, `-N 1000` | 20.8 min | 3,041 s | 33.7 GB | 0.11 M | 4.3 MB |
+
+- **Reads:** +28% CPU, +2.5 GB peak, 3.2 times the PAF.
+- **Contigs:** +4% CPU.
+- The wall times are not like for like: FM's load average was about 70 tonight.
+- **The cost is a single pass.** A second pass over only the capped queries would rebuild the whole index again.
+- The index build is the same either way; only the capped reads, about 1% of mates, cost more.
+- **Rough linear estimate for a full uncredited pool (18.3 M pairs, 9.2 times the pilot sample):** about +2.4 CPU-hours
+  and about 2.2 GB of read PAF per sample. This is an extrapolation, not measured.
+- **The MAG-target mapping at `-N 1000`:** 17 s, 0.8 GB.
+
+### Checks
+
+- **K1, controls: passed.**
+  - 496,164 of 496,180 read mates (99.997%) that were under the cap at `-N 50` keep the same best AS and genome set.
+  - So do 9,233 of 9,236 contigs (99.97%).
+- **K2, reproducibility: passed.** All 22,830 capped read mates match `amend4_remap` exactly.
+- **C0, cpg_assign's calibration, failed narrowly:** 98.93% of 97,999 (fragment, reference) pairs agree exactly
+  between the two sources, against a 99% bound. At `-N 50` it was 99.06%.
+  - The disagreements have the same form at both settings: 969 of 1,053 are pairs where the small MAG-target database
+    scores higher, by a median of 136 bases, about one mate.
+  - That fits `-p 0.5` acting relative to each database's own best chain, which RULE already describes. So the gap is
+    the known one, slightly wider.
+  - By RULE amendment 1, the cpg_assign results below are provisional.
+
+### Step 8's top hits over the whole pool
+
+| | `-N 50` | `-N 1000` |
+|---|---:|---:|
+| read pairs, informative | 318,289 | 324,730 |
+| read pairs, uninformative | 8,627 | 2,186 |
+| of which: still truncated at the cap | 8,551 | 1,016 |
+| read pairs at the cap | 18,643 | 5,550 |
+| mean top-hit set, informative pairs | 1.46 | 1.73 |
+| contigs, informative / uninformative | 9,552 / 26 | 9,568 / 10 |
+| contigs at the cap | 403 | 3 |
+
+- 6,512 pairs move from uninformative to informative, and 71 move the other way.
+- The best genome is unchanged for 317,130 of the 318,218 pairs that are informative under both settings (99.7%).
+
+### G1 / G1s / G1m on the genus-only inputs with the `-N 1000` hits
+
+| variant | half | live | after F-genus | test rp / Ω | test contig / Ω | ambiguous | subset genomes |
+|---|---|---:|---:|---:|---:|---:|---:|
+| G1 (exclusive) | even | 2,007 | 1,997 | 95.03% | 96.40% | 24.1% | 0 |
+| G1s (shared) | even | 2,121 | 2,110 | 95.63% | 97.51% | 29.7% | 113 |
+| G1m (shared, subsets merged) | even | 1,966 | 1,962 | 95.36% | 97.28% | 23.4% | 0 |
+| G1 (exclusive) | odd | 1,974 | 1,969 | 94.99% | 96.83% | 23.7% | 0 |
+| G1s (shared) | odd | 2,071 | 2,065 | 95.43% | 97.61% | 29.7% | 120 |
+| G1m (shared, subsets merged) | odd | 1,895 | 1,894 | 95.03% | 97.42% | 22.9% | 0 |
+
+- **Ω is the per-fragment best similarity,** and it rises at `-N 1000` for the formerly capped fragments. So shares are
+  compared within this table, not with the `-N 50` tables.
+- **Genome counts fall slightly with the fuller lists:**
+  - G1s: 2,122 / 2,087 → 2,110 / 2,065 after F-genus;
+  - G1: 2,060 / 2,045 → 1,997 / 1,969.
+- Censored fragments (≥ the cap in step 8's hits) drop from 5,289 to 17.
+
+### Decision 1, elaborated: subset genomes under shared references
+
+**The situation.** Under shared references, two genomes may hold the same reference. A genome's similarity to a read
+is the best match over its references.
+- So take genome A, holding only reference r, and genome B, holding r plus others. Every read scores at least as high on
+  B as on A.
+- A keeps a read only when A and B tie exactly on r. The tie then goes to A because r is A's central reference, and
+  only a minor member of B.
+- A is a sliver of B that exists only through the tie-break.
+
+**Measured in G1s at `-N 1000` (even / odd):**
+- **113 / 120 subset genomes** (106 / 111 with a single reference), inside 89 / 96 larger genomes.
+- **What they hold:** 19,457 / 18,769 fragments, 9.3% / 9.0% of the `_c` genomes' assigned mass. A subset genome holds
+  a median assigned mass of 56 / 47, against 37 / 38 for all live genomes (96% of it read pairs). So these are not
+  tiny.
+- **Every one of those fragments is an exact tie with the larger genome:** 19,457 of 19,457 and 18,769 of 18,769.
+- **The subset's reference is never the larger genome's central reference** (113 of 113, 120 of 120).
+- **Taxonomy, for the pairs where both references have a GTDB lineage:**
+
+  | | even | odd |
+  |---|---:|---:|
+  | same species | 1 | 0 |
+  | same genus | 11 | 12 |
+  | same family | 11 | 9 |
+  | different families | 14 | 25 |
+  | no lineage | 76 | 74 |
+
+  Where both have a lineage, about a third of the subset/larger-genome pairs (14 of 37, 25 of 46) cross families. The
+  larger genome's reference set then spans families.
+- **Member identity on the subset's reference:** median 96%, interquartile range 92–99%.
+
+**What merging does (G1m: a subset genome merges into its smallest containing genome after each M-step).**
+- Genomes after F-genus: 2,110 → 1,962 (even), 2,065 → 1,894 (odd).
+  - That is −148 / −171, more than the 113 / 120 subsets, because merges continue through the iterations: 152 / 176 in
+    all.
+- Test read-pair similarity: −0.27 / −0.40 points. G1m is still above G1.
+- Ambiguity: 29.7% → 23.4% / 22.9%, about G1's level.
+- Genomes overlapping another by at least half: 260 / 267 → 52 / 29.
+- **Why similarity falls despite exact ties (inferred, not measured):** after a merge, the M-step re-chooses the larger
+  genome's references (at most 5, within 0.5 × its top). The merged reference can drop out, and its reads then score
+  lower.
+
+### Decision 3, elaborated: the pairs that stay uninformative at `-N 1000`
+
+**The situation.**
+- 2,185 sampled read pairs and 10 contigs (in scope, free, with hits) still cannot be pinned to 50 genomes or fewer:
+  - 1,180 have more than 50 REFDB genomes within 0.9 × their best;
+  - 1,015 are still truncated at 1,000 alignments.
+- That is 0.11% of the 2 M sample, about 21,000 pairs in this sample's pool (× 9.531).
+- They are 0.6% of the test read pairs' Ω. At `-N 50` the share was 3.0%.
+
+**What they look like** (matched bases, as cpg_assign scores them):
+- **Near-best REFDB genomes (≥ 0.9 × best):** median 24, interquartile range 4–69, 90th percentile 170. These counts use
+  matched bases, so they can be under step 8's 50-genome count, which uses alignment score.
+- **The near-best genomes span:**
+  - a median of 8 genera (interquartile range 2–29) and 6 families (1–20);
+  - at most 24% fall in a single genus, and at most 26% in a single family.
+  - Those two shares include pairs none of whose near-best genomes has a GTDB lineage. That is at least 10%, since
+    the 10th percentile of genera is 0.
+- **Best identity:** median 98.5%, so these are not low-quality reads.
+- **Best-hit families:**
+  - 1,216 of the best hits have no GTDB lineage;
+  - then Rhodobacteraceae 70, Enterobacteriaceae 56, Burkholderiaceae 46, Oleiphilaceae 31, Mycobacteriaceae 28,
+    Balneatricaceae 28.
+- They are probably sequence shared across many genomes (conserved genes, mobile elements). This is an inference; the
+  genes were not checked.
+
+**What G1s does with them now.**
+- It assigns all of them, 98–99% to `_c` genomes and the rest to MAGs. The chosen genome scores the pair's full Ω in the
+  median case.
+- But a median of 22–24 G1s genomes lie within 0.9 × the best (interquartile range 7–46), and only 7% have a single one.
+- Exact ties: median 2, 90th percentile 10–13.
+- So which genome a pair lands on is close to arbitrary.
+
+**The options, quantified (both halves alike):**
+- **Leave them unassigned:**
+  - the pilot loses 0.6% of test read-pair Ω;
+  - about 21,000 pairs in this sample's pool stay without a genome;
+  - no genome count changes.
+- **Split each pair equally over the G1s genomes within 0.9 × its best:**
+  - 1,915–1,955 genomes would each receive a little, a median of 0.2 pairs (90th percentile 1.7–1.9);
+  - only 4–6 genomes would get more than half their mass this way;
+  - it adds no genomes and changes no genome's identity. It spreads 0.6% of the mass thinly.
+- **A third option, not run:** credit them to the lowest taxon their near-best genomes share, not to a genome. At most
+  26% would get a family; the rest would get an order or higher, or no taxon at all where the lineage is missing.
+
+### Still open for Andrew (after amendment 5)
+
+1. Subset genomes: keep them (G1s), or merge them (G1m: about 150–170 fewer genomes per half, −0.3 to −0.4 points of
+   test similarity, ambiguity back to about 23%).
+2. Uninformative pairs: leave them unassigned (0.6% of test Ω), split them over their near-best genomes, or credit
+   them to a taxon.
+3. Step 8 on all 39 samples with `-N 1000`: the setting is decided; the launch is Andrew's call through the step-8
+   session.

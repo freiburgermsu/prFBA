@@ -1,0 +1,418 @@
+{
+ "even": {
+  "decision1": {
+   "live": 2121,
+   "subset_genomes": 113,
+   "subset_set_sizes": {
+    "1": 106,
+    "2": 6,
+    "3": 1
+   },
+   "superset_set_sizes": {
+    "2": 30,
+    "3": 14,
+    "4": 11,
+    "5": 34
+   },
+   "distinct_supersets": 89,
+   "fragments_on_subsets": 19457,
+   "mass_on_subsets": 16673.1,
+   "read_pair_mass_on_subsets": 15974.6,
+   "share_of_cgenome_mass": 0.0928,
+   "mass_per_subset_quantiles": [
+    26.141,
+    33.415,
+    55.667,
+    123.367,
+    219.885
+   ],
+   "mass_per_live_genome_quantiles": [
+    17.509,
+    25.015,
+    37.0,
+    63.907,
+    126.014
+   ],
+   "exact_tie_with_superset": {
+    "tied": 19457,
+    "of": 19457
+   },
+   "subset_ref_vs_superset_central_ref": {
+    "no GTDB lineage": 76,
+    "different family": 14,
+    "same species": 1,
+    "same genus": 11,
+    "same family": 11
+   },
+   "subset_ref_position": {
+    "subset ref is a non-central member": 113
+   },
+   "member_identity_on_subset_ref_quantiles": [
+    0.89,
+    0.923,
+    0.96,
+    0.991,
+    1.0
+   ],
+   "merge_what_if": {
+    "G1s": {
+     "live": 2121,
+     "after_f_genus": 2110,
+     "test_rp": 0.9562961154413222,
+     "test_contig": 0.9751068109890392,
+     "ambiguous": 0.29736842105263156,
+     "near_duplicates": {
+      "live": 2121,
+      "subset_of_another": 113,
+      "overlap_ge_half": 260,
+      "references_in_several_genomes": 177,
+      "references_held": 2575
+     },
+     "subset_merged": 0
+    },
+    "G1m": {
+     "live": 1966,
+     "after_f_genus": 1962,
+     "test_rp": 0.9536084585606861,
+     "test_contig": 0.9728169770034267,
+     "ambiguous": 0.23435161744022504,
+     "near_duplicates": {
+      "live": 1966,
+      "subset_of_another": 0,
+      "overlap_ge_half": 52,
+      "references_in_several_genomes": 48,
+      "references_held": 2466
+     },
+     "subset_merged": 152
+    }
+   }
+  },
+  "decision3": {
+   "uninformative_in_scope_free_with_hits": {
+    "read_pair": 2185,
+    "contig": 10
+   },
+   "uninformative_all": {
+    "read_pair": 2186,
+    "contig": 10
+   },
+   "reason": {
+    "over_50_genomes": 1180,
+    "still_truncated_at_cap": 1015
+   },
+   "near_best_refdb_genomes_quantiles": [
+    1.0,
+    4.0,
+    24.0,
+    69.0,
+    169.6
+   ],
+   "near_best_genera_quantiles": [
+    0.0,
+    2.0,
+    8.0,
+    29.0,
+    47.0
+   ],
+   "near_best_families_quantiles": [
+    0.0,
+    1.0,
+    6.0,
+    20.0,
+    31.0
+   ],
+   "share_single_genus": 0.243,
+   "share_single_family": 0.258,
+   "best_identity_quantiles": [
+    0.946,
+    0.968,
+    0.985,
+    1.0,
+    1.0
+   ],
+   "best_hit_families_top": [
+    [
+     "no lineage",
+     1216
+    ],
+    [
+     "Rhodobacteraceae",
+     70
+    ],
+    [
+     "Enterobacteriaceae",
+     56
+    ],
+    [
+     "Burkholderiaceae",
+     46
+    ],
+    [
+     "Oleiphilaceae",
+     31
+    ],
+    [
+     "Mycobacteriaceae",
+     28
+    ],
+    [
+     "Balneatricaceae",
+     28
+    ],
+    [
+     "Sulfurimonadaceae",
+     22
+    ]
+   ],
+   "g1s_targets_within_0p9_quantiles": [
+    2.0,
+    7.0,
+    24.0,
+    46.0,
+    64.0
+   ],
+   "g1s_exact_tie_targets_quantiles": [
+    1.0,
+    1.0,
+    2.0,
+    6.0,
+    13.0
+   ],
+   "share_one_target_within_0p9": 0.077,
+   "g1s_best_target_similarity_over_omega_quantiles": [
+    0.954,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "g1s_now_assigned_share": 1.0,
+   "g1s_now_by_class": {
+    "seed": 2157.0,
+    "mag_pool": 11.9,
+    "mag_failed_qc": 25.0,
+    "pooled": 1.0
+   },
+   "split_scenario": {
+    "genomes_receiving_mass": 1955,
+    "mass_per_receiving_genome_quantiles": [
+     0.027,
+     0.071,
+     0.204,
+     0.587,
+     1.68
+    ],
+    "genomes_where_split_mass_is_over_half": 6
+   },
+   "test_read_pair_omega_share_of_uninformative": 0.0057
+  }
+ },
+ "odd": {
+  "decision1": {
+   "live": 2071,
+   "subset_genomes": 120,
+   "subset_set_sizes": {
+    "1": 111,
+    "2": 6,
+    "3": 1,
+    "4": 2
+   },
+   "superset_set_sizes": {
+    "2": 33,
+    "3": 13,
+    "4": 8,
+    "5": 42
+   },
+   "distinct_supersets": 96,
+   "fragments_on_subsets": 18769,
+   "mass_on_subsets": 16062.6,
+   "read_pair_mass_on_subsets": 15469.0,
+   "share_of_cgenome_mass": 0.0897,
+   "mass_per_subset_quantiles": [
+    20.416,
+    30.164,
+    46.72,
+    101.234,
+    207.684
+   ],
+   "mass_per_live_genome_quantiles": [
+    18.333,
+    25.184,
+    37.546,
+    64.383,
+    128.523
+   ],
+   "exact_tie_with_superset": {
+    "tied": 18769,
+    "of": 18769
+   },
+   "subset_ref_vs_superset_central_ref": {
+    "no GTDB lineage": 74,
+    "different family": 25,
+    "same genus": 12,
+    "same family": 9
+   },
+   "subset_ref_position": {
+    "subset ref is a non-central member": 120
+   },
+   "member_identity_on_subset_ref_quantiles": [
+    0.894,
+    0.927,
+    0.965,
+    0.995,
+    1.0
+   ],
+   "merge_what_if": {
+    "G1s": {
+     "live": 2071,
+     "after_f_genus": 2065,
+     "test_rp": 0.9543012551584513,
+     "test_contig": 0.9761126438443277,
+     "ambiguous": 0.2972434332803368,
+     "near_duplicates": {
+      "live": 2071,
+      "subset_of_another": 120,
+      "overlap_ge_half": 267,
+      "references_in_several_genomes": 195,
+      "references_held": 2502
+     },
+     "subset_merged": 0
+    },
+    "G1m": {
+     "live": 1895,
+     "after_f_genus": 1894,
+     "test_rp": 0.9502953799397896,
+     "test_contig": 0.9741970206048616,
+     "ambiguous": 0.22947914903222166,
+     "near_duplicates": {
+      "live": 1895,
+      "subset_of_another": 0,
+      "overlap_ge_half": 29,
+      "references_in_several_genomes": 33,
+      "references_held": 2364
+     },
+     "subset_merged": 176
+    }
+   }
+  },
+  "decision3": {
+   "uninformative_in_scope_free_with_hits": {
+    "read_pair": 2185,
+    "contig": 10
+   },
+   "uninformative_all": {
+    "read_pair": 2186,
+    "contig": 10
+   },
+   "reason": {
+    "over_50_genomes": 1180,
+    "still_truncated_at_cap": 1015
+   },
+   "near_best_refdb_genomes_quantiles": [
+    1.0,
+    4.0,
+    24.0,
+    69.0,
+    169.6
+   ],
+   "near_best_genera_quantiles": [
+    0.0,
+    2.0,
+    8.0,
+    29.0,
+    47.0
+   ],
+   "near_best_families_quantiles": [
+    0.0,
+    1.0,
+    6.0,
+    20.0,
+    31.0
+   ],
+   "share_single_genus": 0.243,
+   "share_single_family": 0.258,
+   "best_identity_quantiles": [
+    0.946,
+    0.968,
+    0.985,
+    1.0,
+    1.0
+   ],
+   "best_hit_families_top": [
+    [
+     "no lineage",
+     1216
+    ],
+    [
+     "Rhodobacteraceae",
+     70
+    ],
+    [
+     "Enterobacteriaceae",
+     56
+    ],
+    [
+     "Burkholderiaceae",
+     46
+    ],
+    [
+     "Oleiphilaceae",
+     31
+    ],
+    [
+     "Mycobacteriaceae",
+     28
+    ],
+    [
+     "Balneatricaceae",
+     28
+    ],
+    [
+     "Sulfurimonadaceae",
+     22
+    ]
+   ],
+   "g1s_targets_within_0p9_quantiles": [
+    2.0,
+    7.0,
+    22.0,
+    42.0,
+    63.0
+   ],
+   "g1s_exact_tie_targets_quantiles": [
+    1.0,
+    1.0,
+    2.0,
+    4.0,
+    10.0
+   ],
+   "share_one_target_within_0p9": 0.065,
+   "g1s_best_target_similarity_over_omega_quantiles": [
+    0.956,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "g1s_now_assigned_share": 1.0,
+   "g1s_now_by_class": {
+    "seed": 2156.2,
+    "mag_pool": 11.8,
+    "mag_failed_qc": 26.0,
+    "pooled": 1.0
+   },
+   "split_scenario": {
+    "genomes_receiving_mass": 1915,
+    "mass_per_receiving_genome_quantiles": [
+     0.029,
+     0.07,
+     0.197,
+     0.584,
+     1.869
+    ],
+    "genomes_where_split_mass_is_over_half": 4
+   },
+   "test_read_pair_omega_share_of_uninformative": 0.0065
+  }
+ }
+}

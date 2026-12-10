@@ -30,7 +30,8 @@ SOFT_STOP, SOFT_MAX, STARVED = 1e-4, 50, 0.5
 HARD_MAX = 30
 CENSOR_N = 50
 PINNED_DEST = ("fold_pass", "fold_fail", "pooled")
-VARIANTS = ("V0", "V1c", "V1a", "V2c", "V2a", "V3", "V4", "V5", "V5a", "G2")   # V5a post hoc; G2 amendment 2
+VARIANTS = ("V0", "V1c", "V1a", "V2c", "V2a", "V3", "V4", "V5", "V5a", "G2", "G1s", "G1m")   # V5a post hoc; G2
+# amendment 2; G1s amendment 4 (greedy + shared E/M); G1m amendment 5 (G1s + subset genomes merge into a superset)
 SEED_SOURCE = {"V5": "V1c", "V5a": "V1a", "G2": "V4"}     # orphan reseed on the converged state of ...
 GENUS_RANKS = ("species", "genus")                       # amendment 2: fold at genus or finer only
 K_CHECKPOINTS = (250, 500, 1000, 1500, 2234)
@@ -73,6 +74,24 @@ def merge_identical(mem, alive, rows):
             merged[r] = seen[key]
         else:
             seen[key] = r
+    return merged
+
+
+def merge_subsets(mem, alive, rows):
+    """Live genomes whose reference set is a proper subset of another live genome's merge into the smallest such
+    superset (ties: the first in key order). Run after merge_identical. -> {row: superset row}."""
+    live = [r for r in rows if alive[r] and mem[r]]
+    sets = {r: frozenset(mem[r]) for r in live}
+    by_ref = collections.defaultdict(list)
+    for r in live:
+        for g in sets[r]:
+            by_ref[g].append(r)
+    merged = {}
+    for r in live:
+        cand = set.intersection(*(set(by_ref[g]) for g in sets[r])) - {r}
+        cand = [o for o in cand if len(sets[o]) > len(sets[r])]
+        if cand:
+            merged[r] = min(cand, key=lambda o: (len(sets[o]), list(rows).index(o)))
     return merged
 
 
@@ -150,6 +169,18 @@ class Ctx:
         self.build = (self.parity == (0 if half == "even" else 1)) & self.in_scope
         self.test = (self.parity == (1 if half == "even" else 0)) & self.in_scope
         self.pinned = self.in_scope & np.isin(self.dest.astype(str), PINNED_DEST)
+        self.unpinned = np.zeros(self.nfrag, bool)
+        unpin = set(getattr(a, "unpin_ranks", None) or [])
+        if unpin:                                   # amendment 3: free taxfold's folds at these ranks
+            rank_of = {int(r["cluster"]): r.get("fold_rank") or "" for r in
+                       C.read_tsv(os.path.join(a.taxfold_dir, "clusters.tsv"))}
+            cl = X["fc"].cluster.to_numpy()
+            folded = self.pinned & np.isin(self.dest.astype(str), ("fold_pass", "fold_fail"))
+            for i in np.flatnonzero(folded):
+                if rank_of.get(int(cl[i]), "") in unpin:
+                    self.unpinned[i] = True
+            self.pinned &= ~self.unpinned
+            log(f"amendment 3: unpinned {int(self.unpinned.sum()):,} fragments folded at {sorted(unpin)}")
         self.free = self.in_scope & ~self.pinned
         self.is_contig = self.kind == "contig"
         rows = sp.diags(self.free.astype(np.float32))
@@ -162,7 +193,7 @@ class Ctx:
         hz = A.load_hits(a.work)
         k8 = hz["s"] == 0
         n8 = np.bincount(hz["f"][k8], minlength=self.nfrag)
-        self.censored = n8 >= CENSOR_N
+        self.censored = n8 >= (getattr(a, "censor_n", None) or CENSOR_N)
         self.n_with_step8 = int((n8 > 0).sum())
         self.fixed_rows = list(range(self.c0row))
         log(f"ctx {half}: free {int(self.free.sum()):,} (with hits {int((self.free & (self.omega > 0)).sum()):,}), "
@@ -250,6 +281,11 @@ def apply_m_step(ctx, st, af, at, aw, use, shared, it, starved=None):
             st.alive[r] = False
             st.mem[r], st.cent[r] = [], []
             st.why[int(r)] = (it, f"merged:{st.names[into]}")
+        if getattr(st, "merge_sub", False):                       # G1m (amendment 5)
+            for r, into in merge_subsets(st.mem, st.alive, st.c_rows).items():
+                st.alive[r] = False
+                st.mem[r], st.cent[r] = [], []
+                st.why[int(r)] = (it, f"subset_merged:{st.names[into]}")
 
 
 def objective_row(ctx, st, assign, v_sims, it, note, mv=None, extra=None):
@@ -390,6 +426,27 @@ def cover_curve(ctx, picks, cover0_test, test_mask, ks):
 
 
 # ============================================================================ evaluation
+def near_duplicates(st, overlap=0.5):
+    """Live `_c` genomes whose reference set is a proper-or-equal subset of another live genome's (subset), or shares
+    >= overlap of the smaller set with another (overlap; includes subset). Counts genomes, not pairs."""
+    live = [int(r) for r in st.c_rows if st.alive[r] and st.mem[r]]
+    sets = {r: set(st.mem[r]) for r in live}
+    by_ref = collections.defaultdict(list)
+    for r in live:
+        for g in sets[r]:
+            by_ref[g].append(r)
+    sub, ovl, shared_refs = set(), set(), sum(1 for g, rs in by_ref.items() if len(rs) > 1)
+    for r in live:
+        cnt = collections.Counter(o for g in sets[r] for o in by_ref[g] if o != r)
+        for o, k in cnt.items():
+            if k == len(sets[r]):
+                sub.add(r)
+            if k >= overlap * min(len(sets[r]), len(sets[o])):
+                ovl.add(r)
+    return dict(live=len(live), subset_of_another=len(sub), overlap_ge_half=len(ovl),
+                references_in_several_genomes=shared_refs, references_held=len(by_ref))
+
+
 def metrics(ctx, st, res, soft=False):
     f, t, w = st.cur
     sims = res["sims"]
@@ -699,7 +756,7 @@ def run_variants(a):
     empty = (np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0))
     for v in variants:
         t0 = time.time()
-        out_dir = os.path.join(a.out_root, f"amend1_{v}_{a.half}")
+        out_dir = os.path.join(a.out_root, f"amend1_{v}_{a.half}{a.tag}")
         st = State(ctx, ctx.init_members)
         soft = False
         extra = {}
@@ -722,7 +779,9 @@ def run_variants(a):
         elif v == "V3":
             soft = True
             res = soft_em(ctx, st, v)
-        elif v == "V4":
+        elif v in ("V4", "G1s", "G1m"):                            # G1s: shared references (amendment 4)
+            shared = v in ("G1s", "G1m")                             # G1m: + subset merge (amendment 5)
+            st.merge_sub = v == "G1m"
             for row in st.c_rows:                                   # from scratch: no step-8 genomes
                 st.alive[row] = False
                 st.mem[row], st.cent[row] = [], []
@@ -735,9 +794,9 @@ def run_variants(a):
             curve = cover_curve(ctx, picks, np.where(tmask, cov_fixed, 0.0), tmask, (0,) + K_CHECKPOINTS
                                 + tuple(a.k_extra) + k_v1)
             st.add_seeds([p["gid"] for p in picks], ctx.vocab)
-            s0 = st.sims(ctx, False)
+            s0 = st.sims(ctx, shared)
             cur = A.e_step(s0[0], s0[1], s0[3], empty, st.nt)
-            res = hard_em(ctx, st, cur, False, v)
+            res = hard_em(ctx, st, cur, shared, v)
             os.makedirs(out_dir, exist_ok=True)
             ctx.pd.DataFrame([dict(rank=i + 1, gid=ctx.vocab[p["gid"]], **{k: p[k] for k in p if k != "gid"})
                               for i, p in enumerate(picks)]).to_csv(os.path.join(out_dir, "cover.tsv"),
@@ -787,6 +846,22 @@ def run_variants(a):
         met["fold_check"] = fsum
         met["fold_genus"] = gsum
         met["dissolved"] = dict(collections.Counter(str(w_).split(":")[0] for _, w_ in st.why.values()))
+        met["near_duplicates"] = near_duplicates(st)
+        if ctx.unpinned.any():
+            f_, t_, w_ = st.cur
+            u = ctx.unpinned[f_]
+            dest_cls = collections.Counter()
+            for c_, ww in zip(st.classes[t_[u]], w_[u]):
+                dest_cls[str(c_)] += float(ww)
+            n_u = {k: int((ctx.unpinned & (ctx.kind == k)).sum()) for k in ("read_pair", "contig")}
+            tot = np.bincount(t_, weights=w_, minlength=st.nt)
+            umass = np.bincount(t_[u], weights=w_[u], minlength=st.nt)
+            live = [r for r in st.c_rows if st.alive[r] and tot[r] > 0]
+            mostly = [r for r in live if umass[r] > 0.5 * tot[r]]
+            met["unpinned"] = dict(fragments=n_u, assigned_by_class=dict(dest_cls),
+                                   unassigned=float(ctx.unpinned.sum() - w_[u].sum()),
+                                   genomes_mostly_unpinned=len(mostly),
+                                   genomes_with_any_unpinned=int(sum(1 for r in live if umass[r] > 0)))
         met["seconds"] = round(time.time() - t0, 1)
         met.update(base)
         os.makedirs(out_dir, exist_ok=True)
@@ -856,6 +931,10 @@ def main(argv=None):
     r.add_argument("--variants", default=",".join(VARIANTS))
     r.add_argument("--k-extra", type=int, nargs="*", default=[])
     r.add_argument("--mag-refs", choices=("groups", "selected"), default="groups")
+    r.add_argument("--unpin-ranks", nargs="*", default=[], help="amendment 3: free taxfold folds at these ranks")
+    r.add_argument("--tag", default="", help="suffix for the output directories")
+    r.add_argument("--censor-n", type=int, default=CENSOR_N,
+                   help="step-8 -N of the hits in --work (amendment 5: 1000); fragments with that many are censored")
     c = sub.add_parser("compare")
     c.add_argument("--out-root", required=True)
     a = ap.parse_args(argv)

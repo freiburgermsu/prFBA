@@ -96,3 +96,13 @@ def test_adjusted_rand():
     assert abs(G.adjusted_rand(a, np.array(list("xyzxyz")))) < 0.5
     for p in itertools.permutations("abc"):
         assert G.adjusted_rand(a, np.array([p["abc".index(c)] for c in a])) == 1.0
+
+
+def test_merge_subsets_amendment5():
+    from mag_pipeline import cpg_algos as G
+    mem = [[1], [1, 2], [1, 2, 3], [4], [5, 6], [6], []]
+    alive = [True, True, True, True, True, True, False]
+    m = G.merge_subsets(mem, alive, [0, 1, 2, 3, 4, 5, 6])
+    assert m == {0: 1, 1: 2, 5: 4}          # smallest superset; 3 and the dead row stay
+    alive[2] = False
+    assert G.merge_subsets(mem, alive, [0, 1, 2, 3, 4, 5, 6]) == {0: 1, 5: 4}

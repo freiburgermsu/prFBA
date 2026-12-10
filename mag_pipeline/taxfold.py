@@ -34,7 +34,8 @@ FOLD_OUTCOMES = ("too_small", "FAILED_QC", "NOT_ASSESSABLE")
 POOLED = ("POOLED_HQ", "POOLED_MQ")
 CREDITED = frozenset({"RECRUITED", "CLUSTER_CREDIT"})       # == cluster.CREDITED (tested)
 EMPTY = frozenset({"", "nan", "na", "none", "null"})
-REASONS = ("no_gtdb_lineage", "tier_below", "nonpool_only", "no_match")
+FOLD_RANKS = ("species", "genus")     # Andrew 2026-12-09: fold at genus or finer only, everywhere
+REASONS = ("no_gtdb_lineage", "tier_below", "above_genus", "nonpool_only", "no_match")
 
 TARGET_COLUMNS = ("target", "kind", "references", "gtdb_family", "gtdb_genus", "gtdb_species",
                   "own_pairs", "own_binned", "own_credited", "credited_tier_L", "fold_species",
@@ -43,7 +44,7 @@ TARGET_COLUMNS = ("target", "kind", "references", "gtdb_family", "gtdb_genus", "
                   "fold_over_own", "folded_low_identity_same_mag")
 CLUSTER_COLUMNS = ("cluster", "outcome", "tier", "top", "gtdb_family", "gtdb_genus",
                    "gtdb_species", "n_sampled", "pairs", "fold_rank", "fold_targets", "fold_kind",
-                   "reason", "nonpool_match")
+                   "reason", "nonpool_match", "above_genus_match")
 CLADE_COLUMNS = ("reason", "gtdb_family", "gtdb_genus", "n_clusters", "n_sampled", "pairs")
 
 
@@ -247,13 +248,18 @@ def read_ordinal_of(fragment):
 
 
 # ============================================================================ fold
-def fold(clusters, lin, targets, nonpool, own, scale, tiers=None, nonpool_fold=False):
+def fold(clusters, lin, targets, nonpool, own, scale, tiers=None, nonpool_fold=False,
+         fold_ranks=FOLD_RANKS):
     """clusters: load_clusters records; lin: gtdb_lineages(); targets / nonpool: {name:
     [references]}; own: {target or non-pool MAG: own pairs}; tiers: {name: step-1 tier}
     (cap_lineage; amendment 2026-12-08). nonpool_fold (amendment 6): a cluster that matches no
     pool target but matches a non-pool MAG (one that failed the pool QC) folds onto that MAG,
     fold_kind 'nonpool', instead of staying unfolded as 'nonpool_only'. Pool targets always
-    come first. Returns (per-cluster records, fold[target or MAG][rank])."""
+    come first. fold_ranks (2026-12-09, Andrew: "only fold at the genus-level in all places"):
+    the ranks a fold may use, FOLD_RANKS by default; a cluster that would match only at a
+    coarser rank its tier allows (family) stays unfolded, reason 'above_genus', with that match
+    in above_genus_match ('<kind>:<rank>:<targets>'). RANKS reproduces the earlier rule.
+    Returns (per-cluster records, fold[target or MAG][rank])."""
     tiers = tiers or {}
     t_lins = {t: [cap_lineage(lin.get(g), tiers.get(t)) for g in refs] for t, refs in targets.items()}
     n_lins = {t: [cap_lineage(lin.get(g), tiers.get(t)) for g in refs] for t, refs in nonpool.items()}
@@ -263,25 +269,26 @@ def fold(clusters, lin, targets, nonpool, own, scale, tiers=None, nonpool_fold=F
         if c["outcome"] not in FOLD_OUTCOMES:
             continue
         top_lin = lin.get(c["top"]) if c["top"] else None
-        ranks = allowed_ranks(c["tier"])
+        ranks_all = allowed_ranks(c["tier"])
+        ranks = tuple(r for r in ranks_all if r in fold_ranks)
         pairs = c["n_sampled"] * scale
         rec = dict(cluster=c["cluster"], outcome=c["outcome"], tier=c["tier"], top=c["top"],
                    gtdb_family=(top_lin or {}).get("family"), gtdb_genus=(top_lin or {}).get("genus"),
                    gtdb_species=(top_lin or {}).get("species"), n_sampled=c["n_sampled"],
                    pairs=pairs, fold_rank=None, fold_targets=[], fold_kind=None, reason=None,
-                   nonpool_match=None)
+                   nonpool_match=None, above_genus_match=None)
         if top_lin is None:
             rec["reason"] = "no_gtdb_lineage"
-        elif not ranks:
+        elif not ranks_all:
             rec["reason"] = "tier_below"
         else:
-            rank, hit = match(top_lin, t_lins, ranks)
+            rank, hit = match(top_lin, t_lins, ranks) if ranks else (None, [])
             if rank:
                 rec["fold_rank"], rec["fold_targets"], rec["fold_kind"] = rank, hit, "pool"
                 for t, x in split(pairs, hit, own).items():
                     folded[t][rank] += x
             else:
-                nrank, nhit = match(top_lin, n_lins, ranks)
+                nrank, nhit = match(top_lin, n_lins, ranks) if ranks else (None, [])
                 if nrank:
                     rec["nonpool_match"] = f"{nrank}:{';'.join(nhit)}"
                 if nrank and nonpool_fold:
@@ -290,12 +297,19 @@ def fold(clusters, lin, targets, nonpool, own, scale, tiers=None, nonpool_fold=F
                         folded[t][nrank] += x
                 else:
                     rec["reason"] = "nonpool_only" if nrank else "no_match"
+                    coarse = [r for r in ranks_all if r not in ranks]
+                    for kind, lins in (("pool", t_lins), ("nonpool", n_lins)):
+                        crank, chit = match(top_lin, lins, coarse) if coarse else (None, [])
+                        if crank and not nrank:
+                            rec["reason"] = "above_genus"
+                            rec["above_genus_match"] = f"{kind}:{crank}:{';'.join(chit)}"
+                            break
         recs.append(rec)
     return recs, folded
 
 
 def run(run_dir, clusters_subdir, out_dir, campaign_dir=None, lineages=None,
-        exclude_credited_from=None, nonpool_fold=True):
+        exclude_credited_from=None, nonpool_fold=True, fold_ranks=FOLD_RANKS):
     run_dir = os.path.abspath(run_dir)
     os.makedirs(out_dir, exist_ok=True)
     rj = C.read_json(os.path.join(run_dir, "run.json"))
@@ -369,7 +383,7 @@ def run(run_dir, clusters_subdir, out_dir, campaign_dir=None, lineages=None,
         if m in by_key:
             tiers[m] = qc[str(by_key[m]["cluster"])].get("tier")
     recs, folded = fold(clusters, lin, targets, nonpool, own, scale, tiers,
-                        nonpool_fold=nonpool_fold)
+                        nonpool_fold=nonpool_fold, fold_ranks=tuple(fold_ranks))
 
     # LOW_IDENTITY diagnostic: folded sampled pairs that step 6 called LOW_IDENTITY to the target
     rp_ord = rp.assign(read_ordinal=rp.fragment.map(read_ordinal_of))
@@ -464,6 +478,7 @@ def run(run_dir, clusters_subdir, out_dir, campaign_dir=None, lineages=None,
         "folded_sampled_by_rank": by_rank,
         "folded_sampled_by_kind_and_rank": by_kind_rank,
         "nonpool_fold": nonpool_fold,
+        "fold_ranks": list(fold_ranks),
         "unfolded_sampled_by_reason": by_reason,
         "targets": {"n": len(targets), "names": sorted(targets),
                     "pool_members_without_step1_reference": abstained,
@@ -507,12 +522,16 @@ def main(argv=None):
     ap.add_argument("--lineages", help="default: CACHE_ROOT/refdb/lineages.tsv (read only)")
     ap.add_argument("--exclude-credited-from",
                     help="another read_assignments.parquet whose credited pairs are not folded")
+    ap.add_argument("--fold-ranks", default=",".join(FOLD_RANKS),
+                    help="ranks a fold may use (default species,genus, Andrew 2026-12-09); "
+                    "species,genus,family reproduces the earlier outputs")
     ap.add_argument("--no-nonpool-fold", action="store_true",
                     help="leave clusters that match only a non-pool MAG unfolded ('nonpool_only'), "
                     "as before amendment 6")
     a = ap.parse_args(argv)
     run(a.run_dir, a.clusters_subdir, a.out_dir, a.campaign_dir, a.lineages,
-        a.exclude_credited_from, nonpool_fold=not a.no_nonpool_fold)
+        a.exclude_credited_from, nonpool_fold=not a.no_nonpool_fold,
+        fold_ranks=tuple(x for x in a.fold_ranks.split(",") if x))
 
 
 if __name__ == "__main__":

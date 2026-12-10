@@ -1,0 +1,64 @@
+{
+ "n_capped": 18643,
+ "n_pairs": 2000000,
+ "best_score_equal": 15393,
+ "best_score_differs": 3250,
+ "cap": 1000,
+ "cap_uninformative": {
+  "n": 8551,
+  "new_status": {
+   "clustered": 6508,
+   "uninformative": 2043
+  },
+  "still_capped_at_1000": 3575,
+  "cap_truncated_at_1000": 1003,
+  "informative_complete_list": 4623,
+  "informative_still_capped_kept_by_rule": 1885,
+  "informative_n_top_quantiles": [
+   1.0,
+   3.0,
+   9.0,
+   22.0,
+   34.0
+  ],
+  "over_50_n_top_quantiles": [
+   54.0,
+   62.0,
+   81.5,
+   128.0,
+   205.0
+  ]
+ },
+ "capped_kept": {
+  "n": 10016,
+  "new_status": {
+   "clustered": 9945,
+   "uninformative": 71
+  },
+  "still_capped_at_1000": 1972,
+  "cap_truncated_at_1000": 12,
+  "informative_complete_list": 8033,
+  "informative_still_capped_kept_by_rule": 1912,
+  "informative_n_top_quantiles": [
+   1.0,
+   1.0,
+   3.0,
+   7.0,
+   15.0
+  ],
+  "over_50_n_top_quantiles": [
+   54.8,
+   63.0,
+   68.0,
+   85.0,
+   106.80000000000001
+  ],
+  "top_set_change": {
+   "now_uninformative": 71,
+   "same_set": 7523,
+   "gains_genome": 2299,
+   "gains_and_loses": 603,
+   "loses_genome_only": 123
+  }
+ }
+}

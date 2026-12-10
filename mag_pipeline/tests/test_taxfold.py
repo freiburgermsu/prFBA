@@ -91,7 +91,7 @@ def test_fold_records_and_reasons():
     targets = {"A": ["m1"], "B": ["m2"]}
     nonpool = {"N": ["n1"]}
     own = {"A": 30.0, "B": 10.0}
-    recs, folded = T.fold(clusters, L, targets, nonpool, own, scale=2.0)
+    recs, folded = T.fold(clusters, L, targets, nonpool, own, scale=2.0, fold_ranks=T.RANKS)   # pre-12-09
     by = {r["cluster"]: r for r in recs}
     assert 5 not in by
     assert (by[0]["fold_rank"], by[0]["fold_targets"]) == ("species", ["A"])
@@ -218,3 +218,30 @@ def test_nonpool_fold_amendment6():
     assert (by[1]["fold_kind"], by[1]["fold_rank"], by[1]["fold_targets"]) == ("nonpool", "species", ["N"])
     assert by[1]["reason"] is None and by[1]["nonpool_match"] == "species:N"
     assert folded["N"]["species"] == pytest.approx(6.0)
+
+
+def test_genus_only_default_2026_12_09():
+    """Andrew 2026-12-09: fold at genus or finer only; a family-only match stays unfolded ('above_genus')."""
+    L = {"r1": lin("F", "G", "G sp1"), "r4": lin("F", "H", "H sp9"), "r5": lin("F", "K", "K sp"),
+         "m1": lin("F", "G", "G sp1"), "n1": lin("F", "K", "K sp")}
+    clusters = [
+        dict(cluster=0, outcome="FAILED_QC", tier="species", top="r1", n_sampled=2),   # species fold kept
+        dict(cluster=1, outcome="FAILED_QC", tier="species", top="r4", n_sampled=3),   # family only -> separate
+        dict(cluster=2, outcome="FAILED_QC", tier="family", top="r1", n_sampled=1),    # family tier -> separate
+        dict(cluster=3, outcome="FAILED_QC", tier="genus", top="r5", n_sampled=4),     # genus on a non-pool MAG
+    ]
+    targets, nonpool, own = {"A": ["m1"]}, {"N": ["n1"]}, {"A": 1.0, "N": 1.0}
+    assert T.FOLD_RANKS == ("species", "genus")
+    recs, folded = T.fold(clusters, L, targets, nonpool, own, 1.0, nonpool_fold=True)
+    by = {r["cluster"]: r for r in recs}
+    assert (by[0]["fold_rank"], by[0]["fold_targets"]) == ("species", ["A"])
+    assert by[1]["fold_rank"] is None and by[1]["reason"] == "above_genus"
+    assert by[1]["above_genus_match"] == "pool:family:A"
+    assert by[2]["fold_rank"] is None and by[2]["reason"] == "above_genus"
+    # before 12-09 the pool target's family match won; now the non-pool MAG's genus match folds it
+    assert (by[3]["fold_kind"], by[3]["fold_rank"], by[3]["fold_targets"]) == ("nonpool", "genus", ["N"])
+    assert all(v["family"] == 0 for v in folded.values())
+    old, _ = T.fold(clusters, L, targets, nonpool, own, 1.0, nonpool_fold=True, fold_ranks=T.RANKS)
+    ob = {r["cluster"]: r for r in old}
+    assert [ob[i]["fold_rank"] for i in range(4)] == ["species", "family", "family", "family"]
+    assert "above_genus" in T.REASONS

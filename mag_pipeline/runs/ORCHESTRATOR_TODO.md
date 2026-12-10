@@ -1234,3 +1234,9 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   cap-uninformative); contigs 13,023 / 39,913 / 11; 12,838 genomes hit; mean top-hit set 1.60. Outputs:
   runs/salterns_all/SF2_A_H2O.combined_031/clusters/work/{tophits.npz,reads.paf.gz,contigs.paf.gz,pool.npz,
   targets.tsv}. Step-7 fragment genomes use 891 sources, 527 in neither gene-seq store. OTHER 38: Andrew's go.
+- 4:50 AM CST 12-10: SLIP (mine): a read-only target-drift check called refdb.manifest(), which rebuilt
+  cache/refdb/{manifest.tsv,manifest.stamp.json,filestats.tsv} (my never-write list). Content check: the same
+  12,844 genomes as step 7 and step 8 of the sizing run mapped against; no file in cache/ref_contigs changed after
+  01:20 AM; the stamp sha differs from step 7's (03d7978b -> 067352c2), but the genome set does not. Lesson:
+  refdb.manifest()/RD.manifest() is NOT read-only (rebuilds when its stamp is stale); read targets.tsv instead.
+  /mnt/hot/mag_genomes_dna: superseded pilot/check-bug outputs moved to _superseded/; runs39.txt is the list.

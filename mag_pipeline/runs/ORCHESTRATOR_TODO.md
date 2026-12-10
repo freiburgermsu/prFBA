@@ -1240,3 +1240,10 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   01:20 AM; the stamp sha differs from step 7's (03d7978b -> 067352c2), but the genome set does not. Lesson:
   refdb.manifest()/RD.manifest() is NOT read-only (rebuilds when its stamp is stale); read targets.tsv instead.
   /mnt/hot/mag_genomes_dna: superseded pilot/check-bug outputs moved to _superseded/; runs39.txt is the list.
+- ~7 AM CST 12-10 (relayed by the taxfold session, FYI; their numbers, branch taxfold, uncommitted, awaiting
+  Andrew): the G1m build after step 8 on SF2_A_H2O's sizing-run top hits takes 44.7 min wall, single-threaded,
+  13.2 GB peak at full depth (10/2500 eligibility; 10,015 live genomes). For lane sizing, add it per run after
+  step 8 (scaled by pool). Their check C0 (step-8 map vs MAG-target map agreement on step-1 refs) is 97.28% at
+  SF2_A_H2O against a 99% bound (pilot 98.93%): 6,838 of 6,929 unequal pairs score higher on the MAG-target map
+  (median +137 bp, about one mate). Possible mate loss in the 10^4-genome -N 1000 -p 0.5 map, NOT proven. For
+  Andrew, together with the fan-out decision (details in taxfold mag_pipeline/analysis/cpg_assign/RESULT.md).

@@ -1,0 +1,162 @@
+{
+ "by_status": {
+  "contig|clustered": {
+   "n": 9552,
+   "hit": 5031,
+   "unique_best": 2401,
+   "capped": 0
+  },
+  "contig|no_hit": {
+   "n": 28943,
+   "hit": 14,
+   "unique_best": 4,
+   "capped": 0
+  },
+  "contig|uninformative": {
+   "n": 26,
+   "hit": 11,
+   "unique_best": 6,
+   "capped": 0
+  },
+  "read_pair|clustered": {
+   "n": 318289,
+   "hit": 142471,
+   "unique_best": 60843,
+   "capped": 1903
+  },
+  "read_pair|no_hit": {
+   "n": 1673084,
+   "hit": 571,
+   "unique_best": 84,
+   "capped": 0
+  },
+  "read_pair|uninformative": {
+   "n": 8627,
+   "hit": 6178,
+   "unique_best": 1736,
+   "capped": 2888
+  }
+ },
+ "clustered_by_dest": {
+  "contig|abstain_floor": {
+   "n": 562,
+   "hit": 124,
+   "unique_best": 71,
+   "capped": 0
+  },
+  "contig|abstain_tier": {
+   "n": 227,
+   "hit": 116,
+   "unique_best": 67,
+   "capped": 0
+  },
+  "contig|cgenome": {
+   "n": 2952,
+   "hit": 1886,
+   "unique_best": 679,
+   "capped": 0
+  },
+  "contig|fold_fail": {
+   "n": 1642,
+   "hit": 1000,
+   "unique_best": 306,
+   "capped": 0
+  },
+  "contig|fold_pass": {
+   "n": 3799,
+   "hit": 1748,
+   "unique_best": 1193,
+   "capped": 0
+  },
+  "contig|pooled": {
+   "n": 370,
+   "hit": 157,
+   "unique_best": 85,
+   "capped": 0
+  },
+  "read_pair|abstain_floor": {
+   "n": 27165,
+   "hit": 4648,
+   "unique_best": 2344,
+   "capped": 158
+  },
+  "read_pair|abstain_tier": {
+   "n": 836,
+   "hit": 347,
+   "unique_best": 219,
+   "capped": 5
+  },
+  "read_pair|cgenome": {
+   "n": 110003,
+   "hit": 66761,
+   "unique_best": 28504,
+   "capped": 1585
+  },
+  "read_pair|fold_fail": {
+   "n": 55231,
+   "hit": 31510,
+   "unique_best": 8243,
+   "capped": 16
+  },
+  "read_pair|fold_pass": {
+   "n": 66818,
+   "hit": 20849,
+   "unique_best": 14614,
+   "capped": 82
+  },
+  "read_pair|pooled": {
+   "n": 1158,
+   "hit": 124,
+   "unique_best": 40,
+   "capped": 20
+  }
+ },
+ "credited_clustered": {
+  "read_pair": {
+   "n": 57078,
+   "hit": 18232,
+   "unique_best": 6879,
+   "capped": 37
+  }
+ },
+ "cgenome_members": {
+  "contig": {
+   "n": 2952,
+   "hit": 1886,
+   "own_in_top": 1437,
+   "own_unique_best": 472,
+   "best_is_other": 655,
+   "other_and_own_not_in_top": 449
+  },
+  "read_pair": {
+   "n": 110003,
+   "hit": 66761,
+   "own_in_top": 56033,
+   "own_unique_best": 23380,
+   "best_is_other": 15266,
+   "other_and_own_not_in_top": 10728
+  }
+ },
+ "stage": "cpg_hits hits",
+ "created": "2026-12-09 10:00:57 CST",
+ "scale": 9.531044,
+ "n_fragments": 2038521,
+ "n_hit": 154276,
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2",
+ "work": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/runs/_cpg_hits",
+ "taxfold_dir": "mag_pipeline/analysis/taxfold/pilot_R2A_B_H2O_v2_nonpoolfold",
+ "cpg_dir": "mag_pipeline/analysis/cluster_pgenome/pilot_R2A_B_H2O_v2_nonpoolfold_dna",
+ "exclude_credited_from": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2A_B_H2O.combined_031/recruit/read_assignments.parquet",
+ "contig_n": 1000,
+ "targets": {
+  "n_genomes": 2234,
+  "n_genes": 4884825,
+  "gene_bp": 5007794755,
+  "n_unique": 3508342,
+  "unique_bp": 3638671872,
+  "stage": "cpg_hits targets",
+  "obj_dir": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/runs/_cluster_pgenome/pilot_R2A_B_H2O_v2_nonpoolfold_dna/genome_objects",
+  "created": "2026-12-09 09:49:31 CST",
+  "seconds": 223.6
+ }
+}

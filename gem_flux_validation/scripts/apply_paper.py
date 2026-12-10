@@ -91,6 +91,15 @@ edits = [
      "model comparison, through models built from the unweighted merge of its selection (the "
      "\\nameref{sec:gemflux} section): no validation arm scores a MAG's probability weights "
      "against truth,"),
+    # limitations: the objective's scope claim names the GEM comparison too
+    ("with the first test's decision rules adopted after a smoke run and the second's "
+     "configuration chosen on 121 of the 201 holdout groups, and with no measured flux, growth or "
+     "exchange to compare against;",
+     "with the first test's decision rules adopted after a smoke run and the second's "
+     "configuration chosen on 121 of the 201 holdout groups, and with no measured flux, growth or "
+     "exchange to compare against, and otherwise only as an exploratory readout of the "
+     "genome-scale model comparison, which compares models with models (the "
+     "\\nameref{sec:gemflux} section);"),
     # limitations: GEM comparison sentence after the reconstruction-limitations line
     ("The implementation at ModelSEEDpy c2e31a0 adds a practical limit:",
      rd("paper_limitations.tex") + "\n"

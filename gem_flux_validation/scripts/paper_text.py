@@ -32,11 +32,11 @@ ALPHA = 0.05
 
 
 def f2(x):
-    return "%.2f" % x
+    return "n/a" if x is None else "%.2f" % x
 
 
 def f3(x):
-    return "%.3f" % x
+    return "n/a" if x is None else "%.3f" % x
 
 
 def num(n):
@@ -136,7 +136,7 @@ def main():
              + (f", {n_err} of which did not finish" if n_err else "") + ".")
     why = {"sanity_gate": "make biomass or ATP from water and protons",
            "gs_atp_empty": "make ATP on the empty medium",
-           "no_growth_on_gapfill_medium": "do not grow on glucose",
+           "no_growth_on_gapfill_medium": "fail to grow on glucose",
            "gapfill_error": "fail to gapfill"}
     s = (f"{n_ok} truth models pass the gates ({n_ok - n_arch_ok} bacteria and {n_arch_ok} "
          f"archaea), so {n_ok} organisms are scoreable")
@@ -156,8 +156,9 @@ def main():
     allg = sum(sum(gr[a]["gated"].values()) for a in gr)
     truth_loops = sum(gr["truth"]["gated"].get(k, 0) for k in loopk)
     arm_loops = loops - truth_loops
+    rng = f"{lo:.0f}\\%" if f"{lo:.0f}" == f"{hi:.0f}" else f"{lo:.0f}--{hi:.0f}\\%"
     s = (f"Counted over every organism, {arm_pass['truth']:.0f}\\% of truth models pass the gates "
-         f"and {lo:.0f}--{hi:.0f}\\% of the models of the self-excluded and baseline arms")
+         f"and {rng} of the models of each self-excluded and baseline arm")
     if allg:
         share = ("all" if loops == allg else f"{loops} of the {allg}")
         s += (f"; {share} gate failures are ATP loops of the kind the pilot found (biomass or "
@@ -174,12 +175,14 @@ def main():
              f"so the Biolog readout scores {n_inf} organisms.")
 
     # --- primary metrics, per arm
-    def arm_line(m, label):
-        parts = [f"{ARM_TXT[a]} {f2(md(a, m)['median'])} {ci(md(a, m))}" for a in METHOD]
-        nul = [f"{f2(md(a, m)['median'])} {ci(md(a, m))} for {ARM_TXT[a]}" for a in NULLS]
+    def arm_line(m, label, show_n=False):
+        nn = (lambda a: f" ($n = {md(a, m)['n']}$)") if show_n else (lambda a: "")  # noqa: E731
+        parts = [f"{ARM_TXT[a]} {f2(md(a, m)['median'])} {ci(md(a, m))}{nn(a)}" for a in METHOD]
+        nul = [f"{f2(md(a, m)['median'])} {ci(md(a, m))}{nn(a)} for {ARM_TXT[a]}" for a in NULLS]
         return f"{label} the median agreement is " + series(parts) + ", against " + \
             " and ".join(nul) + "."
-    L.append(arm_line("biolog_jaccard", "On the Biolog growth sets (Jaccard),"))
+    L.append(arm_line("biolog_jaccard", "On the Biolog growth sets (Jaccard, over the organisms "
+                      "whose truth model grows on a scored medium),", show_n=True))
     b0 = {a: md(a, "biolog_jaccard_329") for a in METHOD + NULLS}
     rise = {a: b0[a]["median"] - md(a, "biolog_jaccard")["median"] for a in METHOD + NULLS}
     if min(rise.values()) > 0:
@@ -215,11 +218,28 @@ def main():
         qmax = max(r["q_bh"] for r in vs_null.values())
         L.append("Each of the three arms agrees with the truth model better than either baseline "
                  f"on all three primary readouts {head}; every {qtxt(qmax).replace('=', '\\le')}).")
+    elif all(c == "nd" for c in calls.values()):
+        qmin = min(r["q_bh"] for r in vs_null.values())
+        L.append(f"Against the baselines {head}), none of the {len(calls)} comparisons of the three "
+                 f"arms is distinguishable from zero (every $q \\ge {floor2(qmin)}$).")
     else:
-        notahead = [f"{ARM_TXT[a]} against {ARM_TXT[n]} on {METRIC_TXT[m]} "
-                    f"({'behind, ' if c == 'behind' else 'not distinguishable, '}"
-                    f"{qtxt(vs_null[(m, a, n)]['q_bh'])})"
-                    for (m, a, n), c in calls.items() if c != "ahead"]
+        # group the comparisons that are not 'ahead' by arm, baseline and call
+        grp = {}
+        for (m, a, n), c in calls.items():
+            if c != "ahead":
+                grp.setdefault((a, n, c), []).append(m)
+        notahead = []
+        for (a, n, c), ms in grp.items():
+            qs = [vs_null[(m, a, n)]["q_bh"] for m in ms]
+            if len(qs) == 1:
+                qd = qtxt(qs[0])
+            elif c == "nd":
+                qd = f"every $q \\ge {floor2(min(qs))}$"
+            else:
+                qd = "every " + qtxt(max(qs)).replace("=", "\\le")
+            notahead.append(f"{ARM_TXT[a]} against {ARM_TXT[n]} on "
+                            + series(METRIC_TXT[m] for m in ms)
+                            + f" ({'behind' if c == 'behind' else 'not distinguishable'}, {qd})")
         n_ahead = sum(1 for c in calls.values() if c == "ahead")
         L.append(f"Against the baselines {head}), {n_ahead} of the {len(calls)} comparisons of "
                  "the three arms find the arm ahead; the others are " + "; ".join(notahead) + ".")
@@ -265,6 +285,10 @@ def main():
         else:
             inc_txt.append(f"{lab} reaches median agreements of {f2(v['biolog_jaccard'])} on "
                            f"growth sets and {f2(v['flux_glc_internal'])} on fluxes")
+    both1 = all(min(v.values()) >= 1.0 - 1e-12 for v in inc.values())
+    if both1:
+        inc_txt = ["full-length 16S and V4 both reproduce the truth model at the median (median "
+                   "agreement 1 on growth sets and fluxes)"]
     L.append("With the source present, " + "; ".join(inc_txt) + f"; the model is the truth "
              f"model itself for {same['s16_fl_incl']} of {n_org} organisms with full-length 16S "
              f"and {same['s16_v4_incl']} with V4, whose selection is the source alone or "
@@ -297,10 +321,12 @@ def main():
     # --- gene capture vs model agreement
     pr = S["f1_spearman_pooled_excl_and_nulls"]
     rf, rb = pr["flux_glc_internal"]["rho"], pr["biolog_jaccard"]["rho"]
-    strength = ("tracks" if rf is not None and rb is not None and min(rf, rb) >= 0.5 else
-                "is weakly related to" if rf is not None and rb is not None and min(rf, rb) > 0
-                else "is not monotonically related to")
-    L.append(f"Model agreement {strength} gene capture: over the cells of the three arms and the "
+    defined = rf is not None and rb is not None
+    lead = ("Model agreement tracks gene capture" if defined and min(rf, rb) >= 0.5 else
+            "Model agreement rises with gene capture" if defined and min(rf, rb) > 0 else
+            "Model agreement and gene capture are not consistently related" if defined else
+            "Model agreement against gene capture")
+    L.append(f"{lead}: over the cells of the three arms and the "
              "two baselines, the Spearman correlation of the PGFam F1 of an arm's references with "
              f"its model's flux agreement is {f2(rf)} ({num(pr['flux_glc_internal']['n'])} cells) "
              f"and with its growth-set agreement {f2(rb)} ({num(pr['biolog_jaccard']['n'])} "
@@ -361,10 +387,12 @@ def main():
                "only " + series(ARM_TXT[a] for a in ahead_all) + " agree"
                + ("s" if len(ahead_all) == 1 else "") + " with that model better than both baselines "
                "on every primary readout" if ahead_all else
-               "no arm agrees with it better than both baselines on every primary readout")
-    absl = (f"Genome-scale metabolic models built by one procedure for {n_ok} panel organisms "
-            "agree with the model of the organism's own genome at a median Biolog growth-set "
-            "Jaccard of "
+               "no arm agrees with that model better than both baselines on every primary readout")
+    ns = [md(a, m)["n"] for a in METHOD + ("null_family",)
+          for m in ("biolog_jaccard", "flux_glc_internal")]
+    absl = (f"Genome-scale metabolic models built by one procedure from the probabilistic genomes "
+            f"of {n_org} panel organisms agree with the model of the organism's own genome at a "
+            "median Biolog growth-set Jaccard of "
             + ", ".join(f2(md(a, "biolog_jaccard")["median"]) for a in METHOD[:2])
             + f" and {f2(md(METHOD[2], 'biolog_jaccard')['median'])} for full-length 16S, V4 "
             "and the complete synthetic MAG under self-exclusion, against "
@@ -372,7 +400,8 @@ def main():
             "in the same family (glucose-flux Ruzicka "
             + ", ".join(f2(md(a, "flux_glc_internal")["median"]) for a in METHOD[:2])
             + f" and {f2(md(METHOD[2], 'flux_glc_internal')['median'])} against "
-            f"{f2(md('null_family', 'flux_glc_internal')['median'])}), and {verdict}.")
+            f"{f2(md('null_family', 'flux_glc_internal')['median'])}; medians over the "
+            f"{min(ns)}--{max(ns)} organisms each readout scores), and {verdict}.")
     open(os.path.join(args.run, "paper_abstract.tex"), "w").write(absl + "\n")
     tg = sum(gated.values())
     gate_txt = (f"its gate removes {tg} of the {n_org - n_err} truth models built"
@@ -397,10 +426,11 @@ def main():
     pa = meta["plan_abstentions"]
     if ng["n_positive_on_all"] == ng["n_models"]:
         nontest = (f"and every model built grows on the first five ({num(ng['n_positive_on_all'])} "
-                   f"of {num(ng['n_models'])})")
+                   f"of {num(ng['n_models'])}), so they would add the same positives to every arm")
     else:
         nontest = (f"and {num(ng['n_positive_on_all'])} of the {num(ng['n_models'])} models built "
-                   "grow on all of the first five")
+                   "grow on all of the first five, so they would add nearly the same positives "
+                   "to every arm")
     con = open(os.path.join(os.path.dirname(__file__), "..",
                             "paper_draft_construction.tex")).read()
     for k, v in (("NONTESTSENT", nontest),

@@ -69,6 +69,10 @@ def main():
     rows = [json.load(open(p)) for p in glob.glob(os.path.join(a.run, "rows", "*.json"))]
     tt = [r["t_total"] for r in rows if r.get("t_total")]
     rss = [r["maxrss_mb"] for r in rows if r.get("maxrss_mb")]
+    logd = os.path.join(a.run, "..", "..", "logs", "main.log")
+    logged = set(re.findall(r"^\d\d:\d\d:\d\d \d+/\d+ (\S+) ", open(logd).read(), re.M)) \
+        if os.path.exists(logd) else set()
+    n_main = sum(1 for r in rows if r["genome_id"] in logged)
     tg = ta = tm = 0.0
     for r in rows:
         for m in (r.get("models") or {}).values():
@@ -89,11 +93,15 @@ def main():
          "- Pins: " + ", ".join(f"{k[:-len('_commit')]} {v}" for k, v in P["meta"]["pins"].items()
                                 if k.endswith("_commit")) + "; prFBA "
          f"{P['meta']['prfba_head']} at planning.",
-         f"- Compute: Gurobi on CPU, one thread per worker, 12 workers on FM (systemd unit "
-         f"`gemflux-main`); {sum(tt) / 3600:.1f} worker-hours, median {st.median(tt) / 60:.1f} "
-         f"min per organism, peak RSS per worker {max(rss) / 1024:.1f} GB. Gapfilling took "
-         f"{100 * tg / tm:.0f}% and ATP correction {100 * ta / tm:.0f}% of model time. No GPU "
-         "path (DESIGN, Compute).",
+         ("- Compute: Gurobi on CPU, one thread per worker, 12 workers on FM (systemd unit "
+          f"`gemflux-main`); {sum(tt) / 3600:.1f} worker-hours, median {st.median(tt) / 60:.1f} "
+          f"min per organism, peak RSS per worker {max(rss) / 1024:.1f} GB. Gapfilling took "
+          f"{100 * tg / tm:.0f}% and ATP correction {100 * ta / tm:.0f}% of model time. No GPU "
+          "path (DESIGN, Compute)." if tt and tm else "- Compute: no row timings found."),
+         f"- Rows: {n_main} written by the main unit (`logs/main.log`) and {len(rows) - n_main} "
+         "by the 3-organism smoke run of 2026-12-09 ~10:07 to 10:21 PM CST (`logs/smoke.log`), "
+         "into the same folder with the same code (last edit to `gf_core.py` and "
+         "`run_models.py` 9:57 PM CST); the main unit skipped rows already written.",
          "- Status: " + ", ".join(f"{k} {v}" for k, v in sorted(meta["org_status"].items()))
          + "; by template: " + "; ".join(
              f"{t} " + ", ".join(f"{k} {v}" for k, v in sorted(d.items()))

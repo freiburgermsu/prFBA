@@ -3023,6 +3023,11 @@ GEM_ARMS = [("s16_fl_excl", "Full-length\n16S"), ("s16_v4_excl", "V4\n16S"),
             ("null_template", "Same template,\nother phylum")]
 
 
+def rho2(x):
+    """A correlation for the GEM slides; undefined (constant input) prints as n/a."""
+    return "n/a" if x is None else rd(x, 2)
+
+
 def gem_figures(D):
     """Every number of the GEM flux result slide (gem_flux_validation/data/main/summary.json)."""
     G = D["gem"]
@@ -3050,6 +3055,7 @@ def gem_figures(D):
     allg = sum(sum(g["gated"].values()) for g in gr.values())
     return {"G": G, "A": A, "meta": meta, "med": med, "pr": pr, "gr": gr, "beats": beats,
             "fl_beats_fam": fl_beats_fam, "loop_share": loops / allg if allg else 1.0,
+            "loops": loops, "allg": allg,
             "scoreable": scoreable,
             "rho": G["f1_spearman_pooled_excl_and_nulls"]["flux_glc_internal"],
             "rho_b": G["f1_spearman_pooled_excl_and_nulls"]["biolog_jaccard"],
@@ -3075,7 +3081,7 @@ def s18d_gem_result(prs, D):
     chart_title(ch, "Agreement with the truth genome's model (1 = identical)")
     x2 = 8.45
     w2 = W - M - x2
-    stat(s, x2, BODY_TOP + 0.05, w2, f"ρ = {f['rho']['rho']:.2f}",
+    stat(s, x2, BODY_TOP + 0.05, w2, f"ρ = {rho2(f['rho']['rho'])}",
          "gene-capture F1 vs flux agreement, excluded arms and baselines", h=1.2)
     stat(s, x2, BODY_TOP + 1.55, w2,
          f"{100 * gr['truth']['pass_rate']:.0f}% / {100 * gr['s16_fl_excl']['pass_rate']:.0f}%",
@@ -3125,8 +3131,8 @@ def s18d_gem_result(prs, D):
         "declared tests). "
         "Over the cells of the self-excluded 16S arms, the complete MAG and the two baselines, "
         "the PGFam F1 of an arm's references correlates with its model's flux agreement "
-        f"(Spearman {f['rho']['rho']:.2f}, {f['rho']['n']} cells of {f['rho']['n_organisms']} "
-        f"organisms; with Biolog Jaccard {f['rho_b']['rho']:.2f}); cells of one organism are not "
+        f"(Spearman {rho2(f['rho']['rho'])}, {f['rho']['n']} cells of {f['rho']['n_organisms']} "
+        f"organisms; with Biolog Jaccard {rho2(f['rho_b']['rho'])}); cells of one organism are not "
         "independent, so this is descriptive. "
         f"{f['n_inf']} of {f['scoreable']} truth models grow on any scored Biolog medium "
         f"(median {tp['biolog_npos']['median']:g} of {meta['n_biolog_scored_media']} media"
@@ -3137,10 +3143,11 @@ def s18d_gem_result(prs, D):
         "Gates (no biomass or ATP from nothing, growth on glucose, no ATP on the empty "
         f"medium) pass for {gr['truth']['pass']} of {gr['truth']['built']} truth models and "
         f"{gr['s16_fl_excl']['pass']} of {gr['s16_fl_excl']['built']} full-length 16S models; "
-        + ("every failure is an ATP loop " if f["loop_share"] == 1.0 else
-           f"{100 * f['loop_share']:.0f}% of all gate failures are ATP loops ")
-        + "of the kind the glucose gapfill introduces, which the pinned gapfiller's own "
-        "empty-medium test should have rejected. "
+        + ("no model fails them. " if not f["allg"] else
+           ("every failure is an ATP loop " if f["loops"] == f["allg"] else
+            f"{f['loops']} of the {f['allg']} gate failures are ATP loops ")
+           + "of the kind the glucose gapfill introduces, which the pinned gapfiller's own "
+           "empty-medium test should have rejected. ")
         + "; ".join(f"{lab} with the source present: median {rd(med(a, 'biolog_jaccard'), 2)} on "
                     f"Biolog and {rd(med(a, 'flux_glc_internal'), 2)} on flux"
                     for a, lab in (("s16_fl_incl", "Full-length 16S"), ("s16_v4_incl", "V4")))

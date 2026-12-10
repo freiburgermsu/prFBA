@@ -1,0 +1,166 @@
+{
+ "n": 40,
+ "n_identical": 40,
+ "organisms": {
+  "3036252.14|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "3342864.3|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "2763033.3|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "2763033.3|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "3342864.3|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "3036252.14|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "753702.4|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "753702.4|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "113287.10|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2953688.6|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "2953688.6|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "113287.10|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "394092.4|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "3136281.3|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "1280637.5|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "394092.4|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "1280637.5|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "3136281.3|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2775598.3|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2021.10|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2775598.3|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "3025679.6|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2021.10|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "3025679.6|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "1943581.23|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "1122129.6|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2881436.3|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "1122129.6|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "1943581.23|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "179109.28|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "2881436.3|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "179109.28|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "760192.29|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "1896206.3|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "1896206.3|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "760192.29|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "2058474.219|truth": {
+   "identical": true,
+   "diffs": []
+  },
+  "2058474.219|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2969628.3|null_template": {
+   "identical": true,
+   "diffs": []
+  },
+  "2969628.3|truth": {
+   "identical": true,
+   "diffs": []
+  }
+ }
+}

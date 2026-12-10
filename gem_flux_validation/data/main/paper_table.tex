@@ -1,0 +1,29 @@
+\begin{table}[h!]
+\centering
+\caption{Agreement of each arm's model with the truth genome's model, over the 169 scoreable organisms.
+Medians over organisms, with 95\% bootstrap intervals for the two primary metrics; Biolog Jaccard is over the organisms whose truth model grows on a scored Biolog medium (153).
+$n$ counts the organisms an arm is scored on; its gated models and abstentions are counted and excluded.
+Exchange: Ruzicka similarity of the glucose exchange fluxes; ATP: Jaccard of the genome-scale ATP-positive media sets; FVA: Jaccard of the reactions whose 95\% flux range on glucose excludes zero; Rxn: Jaccard of the final reaction sets; F1: PGFam F1 of the arm's references against the source genome.}
+\label{tab:gemflux}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrccccccc}
+\toprule
+Arm & $n$ & Gated & Abst. & Biolog Jaccard & Flux Ruzicka & Exchange & ATP & FVA & Rxn & F1 \\
+\midrule
+\multicolumn{11}{l}{\textit{Source excluded (16S: every hit at identity $\geq 0.987$; MAGs: every genome within 95 ANI)}} \\
+\quad Full-length 16S & 155 & 14 & 0 & 0.58 {\scriptsize[0.45, 0.67]} & 0.70 {\scriptsize[0.64, 0.76]} & 0.93 & 0.82 & 0.87 & 0.88 & 0.76 \\
+\quad V4 & 159 & 10 & 0 & 0.37 {\scriptsize[0.28, 0.44]} & 0.58 {\scriptsize[0.55, 0.63]} & 0.89 & 0.71 & 0.81 & 0.80 & 0.60 \\
+\quad MAG 100\% & 162 & 7 & 0 & 0.69 {\scriptsize[0.64, 0.75]} & 0.79 {\scriptsize[0.76, 0.85]} & 0.97 & 0.91 & 0.90 & 0.91 & 0.85 \\
+\quad MAG 50\% & 158 & 7 & 4 & 0.69 {\scriptsize[0.64, 0.75]} & 0.79 {\scriptsize[0.76, 0.86]} & 0.97 & 0.91 & 0.90 & 0.91 & 0.85 \\
+\addlinespace
+\multicolumn{11}{l}{\textit{Source included}} \\
+\quad Full-length 16S & 169 & 0 & 0 & 1.00 {\scriptsize[1.00, 1.00]} & 1.00 {\scriptsize[1.00, 1.00]} & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+\quad V4 & 168 & 1 & 0 & 0.83 {\scriptsize[0.72, 0.89]} & 0.92 {\scriptsize[0.83, 0.95]} & 1.00 & 1.00 & 0.93 & 0.94 & 0.91 \\
+\addlinespace
+\multicolumn{11}{l}{\textit{Baselines}} \\
+\quad Same family & 133 & 21 & 15 & 0.29 {\scriptsize[0.24, 0.38]} & 0.53 {\scriptsize[0.48, 0.58]} & 0.82 & 0.70 & 0.78 & 0.76 & 0.55 \\
+\quad Other phylum & 141 & 28 & 0 & 0.09 {\scriptsize[0.05, 0.11]} & 0.28 {\scriptsize[0.24, 0.31]} & 0.52 & 0.56 & 0.63 & 0.53 & 0.27 \\
+\bottomrule
+\end{tabular}
+\end{table}

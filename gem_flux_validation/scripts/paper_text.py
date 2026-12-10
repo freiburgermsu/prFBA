@@ -398,9 +398,12 @@ def main():
 
     # --- identity control
     if idc:
+        n_idorg = len({k.split("|")[0] for k in idc.get("organisms", {})})
+        what = (f" (the truth model of each of {n_idorg} organisms drawn by a salted hash, and "
+                "the model the main-run worker built last for that organism)" if n_idorg else "")
         L.append(f"Rebuilt from scratch, {idc['n_identical']} of {idc['n']} models of the identity "
-                 "control reproduce the main run's record exactly (reaction sets, gapfill "
-                 "solution and sinks, ATP and Biolog vectors, growth on glucose).")
+                 f"control{what} reproduce the main run's record exactly: reaction sets, gapfill "
+                 "solution and sinks, ATP and Biolog vectors, and growth on glucose.")
 
     # --- abstract sentence and limitations sentence
     ahead_all = [a for a in METHOD

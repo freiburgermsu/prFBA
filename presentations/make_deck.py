@@ -246,6 +246,9 @@ def load():
         "gem": (j(os.path.join(GEM, "summary.json"))
                 if os.path.exists(os.path.join(GEM, "summary.json")) else None),
         "gemplan": j(os.path.join(GEM, "plan.json"))["meta"],
+        # where the gated models' ATP loops come from (scripts/diag/loop_origin.py)
+        "gemloops": (j(os.path.join(GEM, "loop_origin.json"))
+                     if os.path.exists(os.path.join(GEM, "loop_origin.json")) else None),
         "mcn": j(os.path.join(AMP_RV, "data", "mcnemar_regions.json")),
         "c2": j(os.path.join(SR, "data_c2", "summary_incself.json")),
         "ctl": j(os.path.join(SR, "data", "controls.json")),
@@ -3008,8 +3011,17 @@ def s18c_gem_design(prs, D):
            if m['nontest_growth']['n_positive_on_all'] == m['nontest_growth']['n_models'] else
            "since nearly every model built grows on five of them ")
         + f"({m['nontest_growth']['n_positive_on_all']:,} of "
-        f"{m['nontest_growth']['n_models']:,} grow on all five); the as-planned score over all "
-        "329 is reported beside it in the paper. "
+        f"{m['nontest_growth']['n_models']:,} grow on all five). This media rule, the 45-test "
+        "family and the abstention of the same-family baseline where the NCBI family is "
+        "unassigned are Amendment 2, a scoring change made during the main run after a code "
+        "review, with partial medians over 19 to 29 organisms seen (DESIGN.md); the as-planned "
+        "score over all 329 media is reported beside it (median full-length 16S "
+        f"{rd(G['arms']['s16_fl_excl']['metrics']['biolog_jaccard_329']['median'], 2)}, V4 "
+        f"{rd(G['arms']['s16_v4_excl']['metrics']['biolog_jaccard_329']['median'], 2)}, same "
+        f"family {rd(G['arms']['null_family']['metrics']['biolog_jaccard_329']['median'], 2)}, "
+        "other phylum "
+        f"{rd(G['arms']['null_template']['metrics']['biolog_jaccard_329']['median'], 2)})"
+        + gem_329_changes(G) + ". "
         f"{m['n_models_built']:,} model builds ({m['n_distinct_models']:,} distinct), one CPU "
         "core each, on Gurobi. Gapfilling and ATP correction (about 90% of a model's time) have no "
         "GPU path; MSCommunity's batched GPU LP solver was tried on the 329 Biolog growth LPs "
@@ -3023,9 +3035,57 @@ GEM_ARMS = [("s16_fl_excl", "Full-length\n16S"), ("s16_v4_excl", "V4\n16S"),
             ("null_template", "Same template,\nother phylum")]
 
 
+def pct0(x):
+    """A percentage to whole points, halves rounded up (as gem_flux_validation/scripts/paper_text.py)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(x)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
 def rho2(x):
     """A correlation for the GEM slides; undefined (constant input) prints as n/a."""
     return "n/a" if x is None else rd(x, 2)
+
+
+def gem_q(r):
+    """One paired GEM test for the notes: median difference, organisms, BH q."""
+    qv = r["q_bh"]
+    qs = ("q < 0.001" if qv < 1e-3 else f"q = {qv:.3f}" if qv < 0.1 else f"q = {qv:.2f}")
+    md_ = (f"median difference {sg(r['median_diff'])}" if r["median_diff"] != 0 else
+           f"median difference 0, mean {sg(r['mean_diff'])}")
+    return f"{md_} over {r['n']} organisms, {qs}"
+
+
+def gem_329_changes(G):
+    """The growth-set calls the as-planned 329-media score changes (score.py paired_329)."""
+    P3 = G.get("paired_329") or {}
+    short = {"s16_fl_excl": "full-length 16S", "s16_v4_excl": "V4", "mag_c100_excl": "MAG 100%",
+             "mag_c50_excl": "MAG 50%", "s16_fl_incl": "full-length 16S self-included",
+             "s16_v4_incl": "V4 self-included", "null_family": "the same-family baseline",
+             "null_template": "the other-phylum baseline"}
+    out = []
+    for k, r in P3.items():
+        if not k.startswith("biolog_jaccard_329|"):
+            continue
+        r0 = G["paired"][k.replace("biolog_jaccard_329", "biolog_jaccard")]
+        if gem_call(r) != gem_call(r0):
+            a, b = k.split("|")[1].split("-", 1)
+            out.append(f"{short[a]} against {short[b]} is no longer "
+                       + {"ahead": "ahead", "behind": "behind", "nd": "indistinguishable"}[gem_call(r0)]
+                       + f" ({gem_q(r)})")
+    if not P3:
+        return ""
+    return ("; on it every growth-set call stands" if not out else
+            "; on it " + "; ".join(out))
+
+
+def gem_call(r):
+    """The paper's call: q < 0.05 over at least 5 organisms, direction from the median
+    difference, the mean breaking a zero median (gem_flux_validation/scripts/paper_text.py)."""
+    if r.get("q_bh") is None or r.get("n", 0) < 5 or r["q_bh"] >= 0.05:
+        return "nd"
+    d = r.get("median_diff") or 0.0
+    s = d if d != 0 else (r.get("mean_diff") or 0.0)
+    return "ahead" if s > 0 else "behind" if s < 0 else "nd"
 
 
 def gem_figures(D):
@@ -3093,7 +3153,7 @@ def s18d_gem_result(prs, D):
     stat(s, x2, BODY_TOP + 0.05, w2, f"ρ = {rho2(f['rho']['rho'])}",
          "gene-capture F1 vs flux agreement, excluded arms and baselines", h=1.2)
     stat(s, x2, BODY_TOP + 1.55, w2,
-         f"{100 * gr['truth']['pass_rate']:.0f}% / {100 * gr['s16_fl_excl']['pass_rate']:.0f}%",
+         f"{pct0(100 * gr['truth']['pass_rate'])}% / {pct0(100 * gr['s16_fl_excl']['pass_rate'])}%",
          "truth / full-length 16S models passing the gates", h=1.2)
     stat(s, x2, BODY_TOP + 3.05, w2, f"{f['n_inf']} of {f['scoreable']}",
          "truth models that grow on any scored Biolog medium", h=1.2)
@@ -3101,6 +3161,11 @@ def s18d_gem_result(prs, D):
     mtxt = {"biolog_jaccard": "growth", "flux_glc_internal": "internal flux",
             "flux_glc_exchange": "exchange flux"}
     ntxt = {"null_family": "same family", "null_template": "other phylum"}
+    nshort = {"s16_fl_excl": "full-length 16S", "s16_v4_excl": "V4",
+              "mag_c100_excl": "the complete MAG"}  # mid-sentence names for the notes
+    nntxt = {"null_family": "same-family", "null_template": "other-phylum"}
+    nmtxt = {"biolog_jaccard": "growth sets", "flux_glc_internal": "internal fluxes",
+             "flux_glc_exchange": "exchange fluxes"}
     def behind(r):
         return (r.get("q_bh") is not None and r["q_bh"] < 0.05 and r.get("n", 0) >= 5
                 and ((r.get("median_diff") or 0) < 0
@@ -3118,10 +3183,7 @@ def s18d_gem_result(prs, D):
     G, meta = f["G"], f["meta"]
 
     def q(m, a, b):
-        r = pr(m, a, b)
-        qv = r["q_bh"]
-        qs = ("q < 0.001" if qv < 1e-3 else f"q = {qv:.3f}" if qv < 0.1 else f"q = {qv:.2f}")
-        return f"median difference {sg(r['median_diff'])} over {r['n']} organisms, {qs}"
+        return gem_q(pr(m, a, b))
 
     def ci(arm, m):
         d = A[arm]["metrics"][m]
@@ -3160,14 +3222,20 @@ def s18d_gem_result(prs, D):
            "phosphorus or sulfur sources"
            if tp['biolog_npos']['median'] <= 0.1 * meta['n_biolog_scored_media'] else "")
         + "), so Biolog agreement is scored only on the informative organisms. "
-        "Gates (no biomass or ATP from nothing, growth on glucose, no ATP on the empty "
-        f"medium) pass for {gr['truth']['pass']} of {gr['truth']['built']} truth models and "
+        "Gates (gapfill succeeds, no biomass or ATP from nothing, growth on glucose, no ATP on "
+        f"the empty medium) pass for {gr['truth']['pass']} of {gr['truth']['built']} truth models and "
         f"{gr['s16_fl_excl']['pass']} of {gr['s16_fl_excl']['built']} full-length 16S models; "
         + ("no model fails them. " if not f["allg"] else
-           ("every failure is an ATP loop " if f["loops"] == f["allg"] else
-            f"{f['loops']} of the {f['allg']} gate failures are ATP loops ")
-           + "of the kind the glucose gapfill introduces, which the pinned gapfiller's own "
-           "empty-medium test should have rejected. ")
+           ("every failure is an ATP loop" if f["loops"] == f["allg"] else
+            f"{f['loops']} of the {f['allg']} gate failures are ATP loops")
+           + ((f", and switching off the reactions the glucose gapfill added removes the loop from "
+               + (f"every one of the {D['gemloops']['n_models']} distinct gated models"
+                  if D["gemloops"]["n_loop_needs_added"] == D["gemloops"]["n_models"] else
+                  f"{D['gemloops']['n_loop_needs_added']} of the "
+                  f"{D['gemloops']['n_models']} distinct gated models")
+               + ", so the pinned gapfiller returns solutions that fail its own empty-medium "
+               "test. ") if D.get("gemloops") else
+              " of the kind the pilot traced to reactions the glucose gapfill added. "))
         + "; ".join(f"{lab} with the source present: median {rd(med(a, 'biolog_jaccard'), 2)} on "
                     f"Biolog and {rd(med(a, 'flux_glc_internal'), 2)} on flux"
                     for a, lab in (("s16_fl_incl", "Full-length 16S"), ("s16_v4_incl", "V4")))
@@ -3175,7 +3243,16 @@ def s18d_gem_result(prs, D):
         "The prFBA weighting itself (shipped weights against equal weights, full-length 16S, "
         f"two or more genomes) changes glucose flux agreement by {sg(pw['median'])} at the median "
         f"over {pw['n']} organisms. "
-        "Design and amendments: gem_flux_validation/DESIGN.md."))
+        + (("Against the baselines on growth sets, internal and exchange fluxes, "
+            + " and ".join(nshort[a] for a in f["ahead_all"]) + " are ahead in every test; "
+            "the tests that are not: " if f["ahead_all"] else
+            "Against the baselines on growth sets, internal and exchange fluxes, the tests that "
+            "do not find the arm ahead: ")
+           + "; ".join(f"{nshort[a]} against the {nntxt[n]} baseline on {nmtxt[m]} "
+                       f"({q(m, a, n)})" for a, n, m in f["misses"]) + ". " if f["misses"] else
+           "Every arm is ahead of both baselines in every test of growth sets, internal and "
+           "exchange fluxes. ")
+        + "Design and amendments: gem_flux_validation/DESIGN.md."))
     return s
 
 

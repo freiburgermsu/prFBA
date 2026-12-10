@@ -80,11 +80,17 @@ edits = [
     ("\\subsection{Panel composition: three sampling schemes}\\label{sec:twopanel}",
      section + "\\subsection{Panel composition: three sampling schemes}\\label{sec:twopanel}"),
     # discussion
+    # (this line held three sentences; the edit puts each on its own line)
     ("and \\Cref{eq:objective} only in two post-hoc in-silico tests on selections of the "
-     "controlled benchmark (the \\nameref{sec:prfba} section).",
+     "controlled benchmark (the \\nameref{sec:prfba} section). In the first, the weighting",
      "and \\Cref{eq:objective} only in two post-hoc in-silico tests on selections of the "
      "controlled benchmark (the \\nameref{sec:prfba} section) and as an exploratory readout of "
-     "the genome-scale model comparison (the \\nameref{sec:gemflux} section)."),
+     "the genome-scale model comparison (the \\nameref{sec:gemflux} section).\nIn the first, "
+     "the weighting"),
+    ("so the internal weights only choose among solutions of equal exchange flux. A second "
+     "post-hoc test shows",
+     "so the internal weights only choose among solutions of equal exchange flux.\nA second "
+     "post-hoc test shows"),
     ("In this work the MAG front end has been evaluated only as a selector: no validation arm "
      "scores a MAG's probability-weighted merge against truth,",
      "In this work the MAG front end has been evaluated as a selector and, in the genome-scale "
@@ -100,6 +106,14 @@ edits = [
      "exchange to compare against, and otherwise only as an exploratory readout of the "
      "genome-scale model comparison, which compares models with models (the "
      "\\nameref{sec:gemflux} section);"),
+    # limitations: the released estimate was also used, exploratorily, for flux
+    ("its released form, used for selections of two or more genomes, was checked on the "
+     "10{,}000-organism panel for calibration and ranking but not for flux (the "
+     "\\nameref{sec:validation} section).",
+     "its released form, used for selections of two or more genomes, was checked on the "
+     "10{,}000-organism panel for calibration and ranking (the \\nameref{sec:validation} "
+     "section), and for flux only in the exploratory model-against-model readout of the "
+     "genome-scale model comparison (the \\nameref{sec:gemflux} section)."),
     # limitations: GEM comparison sentence after the reconstruction-limitations line
     ("The implementation at ModelSEEDpy c2e31a0 adds a practical limit:",
      rd("paper_limitations.tex") + "\n"

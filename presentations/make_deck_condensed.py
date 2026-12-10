@@ -139,8 +139,9 @@ def c_title(prs, D, F):
         para(ctf, t, size=16, bold=True, color=WHITE, align=PP_ALIGN.CENTER, first=True,
              space_after=0)
     tf2 = textbox(s, M, 5.9, W - 2 * M, 0.4)
-    para(tf2, "Andrew Freiburger  ·  Tyo & Henry labs  ·  Condensed update, October–November "
-         "2026", size=13, color=MINT, first=True, space_after=0)
+    para(tf2, "Andrew Freiburger  ·  Tyo & Henry labs  ·  Condensed update, October–"
+         + ("December" if D["gem"] is not None else "November") + " 2026", size=13,
+         color=MINT, first=True, space_after=0)
     notes(s, (
         "A condensed version of the October–November update deck: the method, each slide built "
         "on one figure, then the validation results. Every benchmark number is at the "
@@ -149,12 +150,19 @@ def c_title(prs, D, F):
         "files by the same loader the full deck uses. The full deck carries the alignment "
         "engineering, the C12 diagnosis, the depth and rule decisions, the MAG build details "
         "and the audit trail. "
-        + ("The slides marked NEW were added on 2026-11-11 and 2026-11-12 and carry the "
-           "results since the deck of 2026-11-01: self-exclusion at 0.995, the better "
-           "p(function) and tuned objective, and PICRUSt2 on MAGs."
+        + (("The slide marked NEW, the genome-scale model comparison, was added on "
+            "2026-12-10: metabolic models built from the 16S and MAG selections, compared with "
+            "the model of the true genome. The results added on 2026-11-11 and 2026-11-12 "
+            "(self-exclusion at 0.995, the better p(function) and tuned objective, PICRUSt2 on "
+            "MAGs) are no longer marked."
+            if D["gem"] is not None else
+            "No slide is marked NEW: the genome-scale model comparison of 2026-12 has no "
+            "scored run yet. The results added on 2026-11-11 and 2026-11-12 (self-exclusion "
+            "at 0.995, the better p(function) and tuned objective, PICRUSt2 on MAGs) are no "
+            "longer marked.")
            if VARIANT == "condensed" else
-           "The 'New since Nov 1' slide, added on 2026-11-12, lists the results since the "
-           "deck of 2026-11-01.")
+           "The 'New since Nov 1' slide, added on 2026-11-12 and extended on 2026-12-10, lists "
+           "the results since the deck of 2026-11-01.")
         + " Every number is re-scored (2026-11-16) on the BV-BRC gene-family cache as repaired "
         "on 2026-11-13, which made more truth genomes scoreable and turned most gene-less "
         "selections into answers; manuscript_numbers/number_diff.md lists what moved, and the "
@@ -236,7 +244,10 @@ def c_arms(prs, D, F):
         "density decile of the 16S embedding), to ask whether coverage is a property of the "
         "method or of the panel. A sixth assessment (2026-12-09) takes the 16S and MAG arms' "
         "selections one step further, to the metabolic model: for "
-        f"{D['gemplan']['n']} panel organisms a ModelSEED GEM built from each arm's genome set "
+        f"{D['gemplan']['n']} panel organisms"
+        + (f" ({MD.gem_figures(D)['scoreable']} of them scoreable, their truth model passing "
+           "the gates)" if D["gem"] is not None else "")
+        + " a ModelSEED GEM built from each arm's genome set "
         "is compared, on Biolog growth and glucose fluxes, with the GEM built by the same "
         "procedure from the organism's own genome ("
         + ("the GEM result slide" if VARIANT == "condensed" and D["gem"] is not None else
@@ -774,12 +785,15 @@ def c_close(prs, D, F):
                        "Beyond these four, metabolic models built from full-length 16S "
                        "selections were compared with the true genome's")
             + f" (median glucose flux Ruzicka "
-            f"{rd(g['med']('s16_fl_excl', 'flux_glc_internal'), 2)} for full-length "
-            f"16S against {rd(g['med']('null_family', 'flux_glc_internal'), 2)} for "
-            f"the same-family genome; "
-            f"{g['A']['s16_fl_excl']['metrics']['flux_glc_internal']['n']} organisms; the GEM "
-            "slides of the full "
-            "deck).")(MD.gem_figures(D)) if D["gem"] is not None else "")
+            f"{rd(g['med']('s16_fl_excl', 'flux_glc_internal'), 2)} for full-length 16S "
+            f"over {g['A']['s16_fl_excl']['metrics']['flux_glc_internal']['n']} organisms "
+            f"against {rd(g['med']('null_family', 'flux_glc_internal'), 2)} for the "
+            f"same-family genome over "
+            f"{g['A']['null_family']['metrics']['flux_glc_internal']['n']}; paired, "
+            + MD.gem_q(g['pr']('flux_glc_internal', 's16_fl_excl', 'null_family')) + "; "
+            + ("the GEM result slide" if VARIANT == "condensed" else
+               "the GEM slides of the full deck") + ").")(MD.gem_figures(D))
+           if D["gem"] is not None else "")
         + (" In this version the second and third rows replace the abstention and gate rows: "
            "across the three 10,000-organism panels, self-exclusion coverage changes with how "
            "the panel was sampled while the quality of the answers given does not; and where "

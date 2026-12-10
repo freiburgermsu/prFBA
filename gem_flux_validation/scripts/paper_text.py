@@ -50,6 +50,12 @@ def sgn(x, d=3):
     return "$" + s + "$"
 
 
+def pct0(x):
+    """A percentage to whole points, halves rounded up (Python's format rounds 90.5 to 90)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(x)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
 def floor2(x):
     return "%.2f" % (math.floor(x * 100) / 100)
 
@@ -117,6 +123,8 @@ def main():
             raise SystemExit("paper_text: identity control %d/%d identical; investigate before "
                              "writing" % (idc["n_identical"], idc["n"]))
     meta, A, P = S["meta"], S["arms"], S["paired"]
+    lo_p = os.path.join(args.run, "loop_origin.json")      # scripts/diag/loop_origin.py
+    LO = json.load(open(lo_p)) if os.path.exists(lo_p) else None
     plan_orgs = json.load(open(os.path.join(args.run, "plan.json")))["organisms"]
     md = lambda arm, m: A[arm]["metrics"][m]  # noqa: E731
     st = meta["org_status"]
@@ -157,8 +165,8 @@ def main():
     allg = sum(sum(gr[a]["gated"].values()) for a in gr)
     truth_loops = sum(gr["truth"]["gated"].get(k, 0) for k in loopk)
     arm_loops = loops - truth_loops
-    rng = f"{lo:.0f}\\%" if f"{lo:.0f}" == f"{hi:.0f}" else f"{lo:.0f}--{hi:.0f}\\%"
-    s = (f"Counted over every organism, {arm_pass['truth']:.0f}\\% of truth models pass the gates "
+    rng = f"{pct0(lo)}\\%" if pct0(lo) == pct0(hi) else f"{pct0(lo)}--{pct0(hi)}\\%"
+    s = (f"Counted over every organism, {pct0(arm_pass['truth'])}\\% of truth models pass the gates "
          f"and {rng} of the models of each self-excluded and baseline arm")
     if allg:
         share = ("all" if loops == allg else f"{loops} of the {allg}")
@@ -166,6 +174,11 @@ def main():
               "ATP from nothing)")
         if truth_loops and arm_loops:
             s += ", in truth and arm models alike"
+        if LO and LO["n_models"]:
+            k, n = LO["n_loop_needs_added"], LO["n_models"]
+            s += ("; switching off the reactions the glucose gapfill added removes the loop "
+                  + (f"from every one of the {n} distinct gated models" if k == n else
+                     f"from {k} of the {n} distinct gated models"))
     L.append(s + ".")
 
     # --- the truth models' Biolog profile
@@ -201,10 +214,38 @@ def main():
     subj = ("the five base media every model grows on" if ng0["n_positive_on_all"] == ng0["n_models"]
             else "the five base media")
     ns = [b0[a]["n"] for a in METHOD + NULLS]
+    below = [a for a in METHOD if b0[a]["median"] <= b0["null_family"]["median"]]
     L.append(f"Scored as planned, over all 329 Biolog media, {subj} {raise_txt} ("
              + ", ".join(f"{ARM_TXT[a]} {f2(b0[a]['median'])}" for a in METHOD + NULLS)
              + f"; {min(ns)}--{max(ns)} organisms per arm"
-             + ("), and the arms keep their order." if order323 and order329 else ")."))
+             + ("), and the arms keep their order." if order323 and order329 else
+                "); on this score " + series(ARM_TXT[a] for a in below)
+                + (" falls" if len(below) == 1 else " fall")
+                + (" below" if all(b0[a]["median"] < b0["null_family"]["median"] for a in below)
+                   else " to or below") + " the same-family baseline." if below else ")."))
+    P329 = S.get("paired_329")
+    if P329:
+        chg = []
+        for k, r in P329.items():
+            k0 = k.replace("biolog_jaccard_329", "biolog_jaccard")
+            old, new = call(P[k0]), call(r)
+            if old != new:
+                m0, pair = k0.split("|")
+                a, b = pair.split("-", 1)
+                what = ("is no longer ahead" if old == "ahead" else
+                        "is no longer behind" if old == "behind" else
+                        f"becomes {'ahead' if new == 'ahead' else 'behind'}")
+                chg.append(f"{ARM_TXT[a]} against {ARM_TXT[b]} on {METRIC_TXT[m0]} {what} "
+                           f"({diff_txt(r)} over {r['n']} organisms, {qtxt(r['q_bh'])})")
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+        nch = words.get(len(chg), str(len(chg)))
+        L.append(f"Substituting this score for the scored one in the {len(P329)} declared tests, a "
+                 "sensitivity added after the results were known, "
+                 + ("changes no call." if not chg else
+                    f"changes {nch} call{'s' if len(chg) != 1 else ''}: " + "; ".join(chg)
+                    + "; every other call stands." if len(chg) <= 4 else
+                    f"changes {len(chg)} of the {len(P329)} calls (each is listed in the run's "
+                    "summary)."))
     L.append(arm_line("flux_glc_internal",
                       "On the glucose fluxes (signed Ruzicka over internal reactions),"))
     L.append(arm_line("flux_glc_exchange", "On the glucose exchange fluxes,"))
@@ -242,8 +283,11 @@ def main():
                             + series(METRIC_TXT[m] for m in ms)
                             + f" ({'behind' if c == 'behind' else 'not distinguishable'}, {qd})")
         n_ahead = sum(1 for c in calls.values() if c == "ahead")
+        n_not = len(calls) - n_ahead
         L.append(f"Against the baselines {head}), {n_ahead} of the {len(calls)} comparisons of "
-                 "the three arms find the arm ahead; the others are " + "; ".join(notahead) + ".")
+                 "the three arms find the arm ahead; "
+                 + ("the other is " if n_not == 1 else "the others are ")
+                 + "; ".join(notahead) + ".")
     verb = {"ahead": "leads", "behind": "trails", "nd": "is not distinguishable from"}
     parts = []
     for m, lab in (("biolog_jaccard", "growth-set Jaccard"),
@@ -323,12 +367,31 @@ def main():
                     > md("null_template", m)["median"] for m in sec)
     order_fl = all(md("s16_fl_excl", m)["median"] > md("null_family", m)["median"]
                    > md("null_template", m)["median"] for m in sec)
-    lead = ("The secondary readouts put every arm above the same-family baseline and that above "
-            "the other-phylum baseline" if order_all else
-            "On the secondary readouts full-length 16S is above the same-family baseline and that "
-            "above the other-phylum baseline" if order_fl else
-            "The secondary readouts do not all order full-length 16S and the baselines the same "
-            "way")
+    lead = ("The three secondary readouts of the table put every arm above the same-family "
+            "baseline and that above the other-phylum baseline" if order_all else
+            "On the three secondary readouts of the table full-length 16S is above the "
+            "same-family baseline and that above the other-phylum baseline" if order_fl else
+            "The three secondary readouts of the table do not all order full-length 16S and the "
+            "baselines the same way")
+    # every other readout the scorer reports where higher is closer to the truth
+    other = (("flux_complete_internal", "complete-medium internal fluxes"),
+             ("flux_biolog_internal_mean", "internal fluxes averaged over the Biolog media"),
+             ("atp_core_jaccard", "core ATP"), ("biolog_mcc", "Biolog MCC"),
+             ("biolog_sensitivity", "Biolog sensitivity"), ("biolog_precision", "Biolog precision"),
+             ("rxn_jaccard_draft", "draft reactions"), ("rxn_jaccard_gene", "gene-backed reactions"))
+    exc = [(a, m, lab) for m, lab in other for a in METHOD
+           if md(a, m).get("n") and md("null_family", m).get("n")
+           and md(a, m)["median"] <= md("null_family", m)["median"]]
+    by_arm = {}
+    for a, m, lab in exc:
+        by_arm.setdefault(a, []).append((m, lab))
+    exc_txt = ("; of the other readouts the scorer reports, " + "; ".join(
+        f"{ARM_TXT[a]} is "
+        + ("below" if all(md(a, m)["median"] < md("null_family", m)["median"] for m, _ in ml)
+           else "at or below")
+        + " the same-family baseline on "
+        + series(f"{lab} ({f2(md(a, m)['median'])} against {f2(md('null_family', m)['median'])})"
+                 for m, lab in ml) for a, ml in by_arm.items()) if exc else "")
     L.append(lead + " (\\Cref{tab:gemflux}; full-length 16S against the two baselines): "
              f"genome-scale ATP Jaccard {f2(md('s16_fl_excl', 'atp_gs_jaccard')['median'])} against "
              f"{f2(md('null_family', 'atp_gs_jaccard')['median'])} and "
@@ -339,7 +402,7 @@ def main():
              f"{f2(md('null_template', 'fva_required_jaccard')['median'])}; final reaction-set "
              f"Jaccard {f2(md('s16_fl_excl', 'rxn_jaccard_final')['median'])} against "
              f"{f2(md('null_family', 'rxn_jaccard_final')['median'])} and "
-             f"{f2(md('null_template', 'rxn_jaccard_final')['median'])}.")
+             f"{f2(md('null_template', 'rxn_jaccard_final')['median'])}{exc_txt}.")
 
     # --- gene capture vs model agreement
     pr = S["f1_spearman_pooled_excl_and_nulls"]
@@ -365,26 +428,32 @@ def main():
         def spans0(d):
             c = d.get("median_ci")
             return c is None or c[0] <= 0 <= c[1]
-        lead = ("The prFBA weighting itself moves the agreement little" if small(w) and small(wv)
-                else "No effect of the prFBA weighting itself is resolved"
-                if spans0(w) and spans0(wv) else "The prFBA weighting itself shifts the agreement")
+        lead = ("Under self-exclusion, the prFBA weighting itself moves the agreement little"
+                if small(w) and small(wv) else
+                "Under self-exclusion, no effect of the prFBA weighting itself is resolved"
+                if spans0(w) and spans0(wv) else
+                "Under self-exclusion, the prFBA weighting itself shifts the agreement")
         L.append(lead + ": on glucose, the released objective with each arm's weights, minus the "
                  "same objective with every gene-backed reaction at probability 1, both scored "
                  "against the truth model's solution with every gene-backed reaction at 1, has a "
                  f"median of {sgn(w['median'])} {ci(w, fmt=f3)} for full-length 16S ({w['n']} "
                  f"organism{'s' if w['n'] != 1 else ''} with two or more genomes selected) and "
-                 f"{sgn(wv['median'])} {ci(wv, fmt=f3)} for V4 ({wv['n']}); this comparison is "
-                 "exploratory and outside the declared family.")
+                 f"{sgn(wv['median'])} {ci(wv, fmt=f3)} for V4 ({wv['n']})"
+                 + "".join(f"; with the source present it {'lowers' if d['median'] < 0 else 'raises'}"
+                           f" {ARM_TXT[a.replace('_incl', '_excl')]}'s agreement "
+                           f"({sgn(d['median'])} {ci(d, fmt=f3)}, {d['n']} organisms)"
+                           for a in ("s16_fl_incl", "s16_v4_incl")
+                           for d in [pw[a]["internal"]]
+                           if d.get("n", 0) >= 10 and not spans0(d))
+                 + "; this comparison is exploratory and outside the declared family.")
 
     # --- bacteria only, and the archaea
     PB = S["paired_bacteria"]
-    same_calls = sum(1 for k in vs_null if call(PB[f"{k[0]}|{k[1]}-{k[2]}"]) == calls[k])
-    same_a2a = sum(1 for m, a, b, r in a2a if call(PB[f"{m}|{a}-{b}"]) == call(r))
     ab, aa = S["arms_bacteria"], S["arms_archaea"]
-    tot = len(vs_null) + len(a2a)
-    nsame = same_calls + same_a2a
+    tot = len(P)
+    nsame = sum(1 for k in P if call(PB[k]) == call(P[k]))
     s = (f"Without the archaea, {'all ' + str(tot) if nsame == tot else str(nsame) + ' of the ' + str(tot)}"
-         " tests above reach the same call (full-length 16S "
+         f" declared test{'s' if tot != 1 else ''} reach{'es' if nsame == 1 else ''} the same call (full-length 16S "
          f"{f2(ab['s16_fl_excl']['flux_glc_internal']['median'])} against "
          f"{f2(ab['null_family']['flux_glc_internal']['median'])} for the same-family baseline "
          "on internal fluxes)")
@@ -410,9 +479,9 @@ def main():
                  if all(calls[(m, a, n)] == "ahead" for m in PRIMARY3 for n in NULLS)]
     verdict = ("each agrees with that model better than both baselines on every primary "
                "readout" if len(ahead_all) == len(METHOD) else
-               "only " + series(ARM_TXT[a] for a in ahead_all) + " agree"
-               + ("s" if len(ahead_all) == 1 else "") + " with that model better than both baselines "
-               "on every primary readout" if ahead_all else
+               "of these three, only " + series(ARM_TXT[a] for a in ahead_all) + " agree"
+               + ("s" if len(ahead_all) == 1 else "") + " with that model significantly better "
+               "than both baselines on every primary readout" if ahead_all else
                "no arm agrees with that model better than both baselines on every primary readout")
     ns = [md(a, m)["n"] for a in METHOD + ("null_family",)
           for m in ("biolog_jaccard", "flux_glc_internal")]
@@ -430,9 +499,14 @@ def main():
             f"{min(ns)}--{max(ns)} organisms each readout scores), and {verdict}.")
     open(os.path.join(args.run, "paper_abstract.tex"), "w").write(absl + "\n")
     tg = sum(gated.values())
+    lo_ok = bool(LO) and LO["n_truth_loop_needs_added"] == truth_loops
     gate_txt = (f"its gate removes {tg} of the {n_org - n_err} truth models built"
-                + (", all for ATP loops the pinned gapfiller adds" if truth_loops == tg and tg
-                   else f", {truth_loops} of them for ATP loops the pinned gapfiller adds"
+                + ((", all for ATP loops that need reactions the pinned gapfiller adds"
+                    if lo_ok else ", all for ATP loops of the kind the pilot traced to "
+                    "gapfilled reactions") if truth_loops == tg and tg
+                   else (f", {truth_loops} of them for ATP loops that need reactions the pinned "
+                         "gapfiller adds" if lo_ok else f", {truth_loops} of them for ATP loops "
+                         "of the kind the pilot traced to gapfilled reactions")
                    if truth_loops else ""))
     lim = ("The genome-scale model comparison measures models against models, not against "
            "measured phenotypes, under one reconstruction procedure: every model is gapfilled "

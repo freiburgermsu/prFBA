@@ -12,7 +12,7 @@ import statistics as st
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from paper_text import call  # noqa: E402  (the paper's own call: one predicate everywhere)
+from paper_text import call, pct0  # noqa: E402  (the paper's own call: one predicate everywhere)
 
 ARMS = [("s16_fl_excl", "Full-length 16S, self-excluded"), ("s16_v4_excl", "V4, self-excluded"),
         ("mag_c100_excl", "MAG 100%, ANI-95 excluded"), ("mag_c50_excl", "MAG 50%, ANI-95 excluded"),
@@ -62,6 +62,8 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "RESULTS.md"))
     a = ap.parse_args()
     S = json.load(open(os.path.join(a.run, "summary.json")))
+    lo_p = os.path.join(a.run, "loop_origin.json")   # scripts/diag/loop_origin.py
+    LO = json.load(open(lo_p)) if os.path.exists(lo_p) else None
     P = json.load(open(os.path.join(a.run, "plan.json")))
     idp = os.path.join(a.run, "identity_control.json")
     idc = json.load(open(idp)) if os.path.exists(idp) else None
@@ -96,12 +98,13 @@ def main():
          ("- Compute: Gurobi on CPU, one thread per worker, 12 workers on FM (systemd unit "
           f"`gemflux-main`); {sum(tt) / 3600:.1f} worker-hours, median {st.median(tt) / 60:.1f} "
           f"min per organism, peak RSS per worker {max(rss) / 1024:.1f} GB. Gapfilling took "
-          f"{100 * tg / tm:.0f}% and ATP correction {100 * ta / tm:.0f}% of model time. No GPU "
+          f"{pct0(100 * tg / tm)}% and ATP correction {pct0(100 * ta / tm)}% of model time. No GPU "
           "path (DESIGN, Compute)." if tt and tm else "- Compute: no row timings found."),
          f"- Rows: {n_main} written by the main unit (`logs/main.log`) and {len(rows) - n_main} "
          "by the 3-organism smoke run of 2026-12-09 ~10:07 to 10:21 PM CST (`logs/smoke.log`), "
-         "into the same folder with the same code (last edit to `gf_core.py` and "
-         "`run_models.py` 9:57 PM CST); the main unit skipped rows already written.",
+         "into the same folder with the same code (last functional edits: `gf_core.py` 9:57 PM "
+         "CST, `run_models.py` 9:38 PM CST; a docstring-only edit to `gf_core.py` at 10:47 PM "
+         "CST fell during the main run); the main unit skipped rows already written.",
          "- Status: " + ", ".join(f"{k} {v}" for k, v in sorted(meta["org_status"].items()))
          + "; by template: " + "; ".join(
              f"{t} " + ", ".join(f"{k} {v}" for k, v in sorted(d.items()))
@@ -149,17 +152,22 @@ def main():
           "difference (the mean breaking a zero median); nd = not distinguishable. The 27-test "
           f"family declared before Amendment 2 gives the same call for {fa['n_same_call_at_0.05']} "
           f"of {fa['n_tests_compared']} tests; the bacteria-only column repeats the family with "
-          "its own BH.", "",
+          "its own BH; the 329-media column gives the call with the as-planned Biolog score "
+          "(all 329 media) in place of the scored one, BH over the same 45 tests "
+          "(`paired_329`).", "",
           "| Readout | Arm | vs | n | Median diff | Mean diff | q (45) | q (27) | Call | "
-          "Bacteria only |", "|---|---|---|---:|---:|---:|---:|---:|---|---|"]
+          "Bacteria only | 329 media |", "|---|---|---|---:|---:|---:|---:|---:|---|---|---|"]
     for key, r in S["paired"].items():
         m, pair = key.split("|")
         x, y = pair.split("-", 1)
         r27 = S["paired_family27"].get(key, {})
         rb = S["paired_bacteria"].get(key, {})
+        r3 = S.get("paired_329", {}).get(key.replace("biolog_jaccard|", "biolog_jaccard_329|"), {})
+        r3t = ((f"{call(r3)} (q {q(r3['q_bh'])}, median diff {f(r3['median_diff'])})"
+                if m == "biolog_jaccard" else call(r3)) if r3 else "–")
         L.append(f"| {m} | {x} | {y} | {r['n']} | {f(r['median_diff'])} | {f(r['mean_diff'])} | "
                  f"{q(r['q_bh'])} | {q(r27.get('q_bh'))} | {call(r)} | "
-                 f"{call(rb) if rb else '–'} |")
+                 f"{call(rb) if rb else '–'} | {r3t} |")
     pr = S["f1_spearman_pooled_excl_and_nulls"]
     pa = S["f1_spearman_pooled"]
     L += ["", "## Gene capture against model agreement (descriptive)", "",
@@ -200,7 +208,12 @@ def main():
           "- Model against model under one procedure; no measured phenotype is compared.",
           "- Glucose-minimal gapfilling leaves most Biolog media negative for most truth models; "
           "Biolog agreement is scored only on the informative organisms.",
-          "- The gate removes models with ATP loops that the pinned gapfiller adds (DESIGN, Pilot).",
+          ("- The gate removes models with ATP loops; switching off the reactions the glucose "
+           f"gapfill added removes the loop from {LO['n_loop_needs_added']} of the "
+           f"{LO['n_models']} distinct gated models (`loop_origin.json`, "
+           "`scripts/diag/loop_origin.py`; the pilot traced the same, DESIGN, Pilot)."
+           if LO else "- The gate removes models with ATP loops of the kind the pilot traced to "
+           "gapfilled reactions (DESIGN, Pilot)."),
           "- The sample is conditional on full-length 16S, V4 and the complete MAG all answering "
           "under self-exclusion.",
           "- Amendments 2 and 3 were made with partial results seen; the as-planned 329-media "

@@ -71,13 +71,15 @@ NONTEST = nontest_biolog()
 
 # ----------------------------------------------------------------------------- metrics
 def ruzicka(a, b):
-    """Signed Ruzicka similarity of two flux dicts over the union of keys (absent = 0)."""
-    num = den = 0.0
-    for k in set(a) | set(b):
-        x, y = a.get(k, 0.0), b.get(k, 0.0)
-        den += max(abs(x), abs(y))
-        if x * y > 0:
-            num += min(abs(x), abs(y))
+    """Signed Ruzicka similarity of two flux dicts over the union of keys (absent = 0).
+    Sums are math.fsum (exactly rounded), so the value does not depend on the iteration order
+    of the key set, which changes with Python's per-process hash seed: a plain running sum gave
+    last-digit differences between runs, enough to turn an exact tie (a zero paired difference,
+    which Wilcoxon drops) into a nonzero one."""
+    keys = sorted(set(a) | set(b))
+    xy = [(a.get(k, 0.0), b.get(k, 0.0)) for k in keys]
+    den = math.fsum(max(abs(x), abs(y)) for x, y in xy)
+    num = math.fsum(min(abs(x), abs(y)) for x, y in xy if x * y > 0)
     return (num / den) if den > 0 else None
 
 
@@ -535,6 +537,17 @@ def main():
         "n_same_call_at_0.05": sum(
             1 for k, v in summ["paired_family27"].items()
             if (v["q_bh"] < 0.05) == (summ["paired"][k]["q_bh"] < 0.05))}
+    # sensitivity, the Amendment 2 safeguard: the declared family with the as-planned Biolog
+    # metric (Jaccard over all 329 media) in place of the scored one, BH over the same 45 tests,
+    # so a reader sees which calls rest on the six media Amendment 2 drops
+    alt = [("biolog_jaccard_329",) + f[1:] if f[0] == "biolog_jaccard" else f for f in fam]
+    res = [paired(cells, *f) if f[0] == "biolog_jaccard_329"
+           else summ["paired"][f"{f[0]}|{f[1]}-{f[2]}"] for f in alt]
+    summ["paired_329"] = {
+        f"{f[0]}|{f[1]}-{f[2]}": {**{k: r.get(k) for k in ("n", "median_diff", "mean_diff",
+                                                           "wilcoxon_p")},
+                                  "q_bh": q, "family_size": len(alt)}
+        for f, r, q in zip(alt, res, bh([r.get("wilcoxon_p", 1.0) for r in res]))}
     # exploratory (not in the BH family): prFBA weighting at n >= 2
     summ["prfba_weighting"] = {}
     for arm in ("s16_fl_excl", "s16_v4_excl", "s16_fl_incl", "s16_v4_incl"):

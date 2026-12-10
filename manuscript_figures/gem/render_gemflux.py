@@ -29,7 +29,7 @@ INK, MUTED, GRID, NULLC = "#1a1a1a", "#555555", "#d8d8d8", "#8a8a8a"
 ARMS = [("s16_fl_incl", "FL\nincl.", BLUE, "o"), ("s16_v4_incl", "V4\nincl.", ORANGE, "s"),
         ("s16_fl_excl", "FL\nexcl.", BLUE, "o"), ("s16_v4_excl", "V4\nexcl.", ORANGE, "s"),
         ("mag_c100_excl", "MAG\n100%", GREEN, "D"), ("mag_c50_excl", "MAG\n50%", GREEN, "D"),
-        ("null_family", "same\nfamily", NULLC, "v"), ("null_template", "same\ntemplate", NULLC, "^")]
+        ("null_family", "same\nfamily", NULLC, "v"), ("null_template", "other\nphylum", NULLC, "^")]
 
 
 def fnum(x):

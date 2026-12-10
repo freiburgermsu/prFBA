@@ -7,7 +7,8 @@ probabilistic-genome model was built or scored. Amendment 2 (10:45 to about 11:1
 changes scoring only and was made while the main run was in progress, with partial per-arm
 medians on 19 to 29 organisms seen (see the amendment). Amendment 3 (about 11:20 PM CST to
 12:20 AM CST on 12-10) also changes scoring and reporting only, with medians on 52 organisms
-seen.
+seen. Post-run additions (2026-12-10 morning) add reports and reproducibility only; see
+the end of "Amendments".
 
 ## Question
 
@@ -285,3 +286,26 @@ results either.
   with one predicate per claim; a paired call is "ahead" only at BH q < 0.05 over at least 5
   organisms, with the direction from the median difference and the mean breaking a zero median.
 
+
+### Post-run additions (2026-12-10, ~9:40 to ~10:40 AM CST): after the scored results
+
+Made after an independent verification of the generated text, decks and manuscript
+(five checkers, two refuters per finding), with every result known. None changes a metric,
+a test or a call in the declared family; each adds a report or makes one reproducible.
+- **The as-planned Biolog score in the paired family** (`paired_329`): the 45 declared tests
+  with `biolog_jaccard_329` in place of `biolog_jaccard`, BH over the same 45. Amendment 2's
+  safeguard reported the 329-media medians but no test on them, and the medians reverse V4 and
+  the same-family baseline (0.56 against 0.57). On this family one call changes: V4 against the
+  same-family baseline on growth sets is no longer ahead (median difference 0, q = 0.74). The
+  paper and RESULTS.md report it.
+- **Reproducible flux similarity.** `ruzicka()` summed over a set, whose iteration order changes
+  with Python's per-process hash seed, so a rerun of `score.py` differed in the last digit and
+  could turn an exact tie (a zero paired difference, which Wilcoxon drops) into a nonzero one.
+  It now uses `math.fsum` over sorted keys; two runs under different `PYTHONHASHSEED` give
+  byte-identical `cells.csv` and `summary.json`, and no reported value (at 3 decimals), zero or
+  call differs from the run the text was first written from.
+- **Where the ATP loops come from** (`scripts/diag/loop_origin.py`, `data/main/loop_origin.json`):
+  for each of the 166 distinct gated models (181 builds, 251 cells), switching off the
+  reactions the glucose gapfill added (`gapfill.new_rxn` and `sinks`; reversals left open, which
+  can only add flux) removes the ATP from water and protons in all 166, the 31 truth models
+  included. The pilot's trace (5 genomes) is thereby confirmed on the main run.

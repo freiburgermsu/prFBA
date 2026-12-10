@@ -464,3 +464,45 @@ Added:
 
 G1m's prototype on the `-N 50` genus-only inputs (even half) ran 9:57–10:00 PM CST, before this note was written. It
 was a code check; its numbers appear only as the `-N 50` row in RESULT.
+
+## Amendment 6: subset genomes merge (decision record)
+
+Recorded Wed 2026-12-09, about 11:47 PM CST.
+
+- **Andrew (about 11:45 PM CST):** "decision 1) yes, if one reference set is a subset of another reference set, merge
+  them".
+- **The `_c` build is G1m** (`cpg_algos.BUILD`):
+  1. greedy cover from scratch;
+  2. hard E/M with shared references. Identical reference sets merge, and after each M-step a genome whose set is a
+     proper subset of another live genome's merges into the smallest such genome;
+  3. then F-genus.
+- **Scope of the rule.** It applies between rebuilt (`_c` and seed) genomes.
+  - MAG targets and the pooled genome are fixed.
+  - In both `-N 1000` G1m states, no rebuilt genome shares any reference with a MAG or the pooled genome, so none is a
+    subset of one. The rule therefore has no case there at present.
+- No new computation: G1m on the `-N 1000` hits is amendment 5's run.
+
+## Amendment 7: uninformative fragments stay unassigned (decision record)
+
+Recorded Thu 2026-12-10, about 12:05 AM CST.
+
+- **Andrew (2026-12-09, shortly before midnight CST), decision 3:** "if the residual reads still don't have a good
+  taxonomic or reference match after all of the previous processing steps and aforementioned adjustments, and these
+  residual reads constitute such a minor fraction of the total reads, i think it's fine ignoring them."
+- **Rule.** A free fragment, meaning one in scope and not pinned by a fold or the pool, that step 8 calls
+  uninformative is left unassigned. It is not used to build `_c` genomes, and no genome is credited with it.
+  - Step 8 calls a fragment uninformative when more than 50 genomes are within 0.9 × its best, or when its alignment
+    set is truncated at the cap.
+  - Code: `cpg_algos` `--uninformative ignore`, the new default.
+  - The status comes from `--tophits` (the `-N 1000` re-run here) or else from the run's own step 8.
+  - Runs before this amendment assigned them; to reproduce one, use `--uninformative assign`.
+- **Folded and pooled fragments stay pinned** (amendment 1) even when step 8 calls them uninformative.
+- **Run.** G1m on the genus-only inputs with the `-N 1000` hits, both halves (`amend1_G1m_<half>_genus_n1000_ignore`),
+  12:00–12:04 AM CST.
+- **Regression check.** `--uninformative assign` on the even half reproduces the amendment 5 G1m run: `genomes.tsv` is
+  byte-identical, and only the two new metric keys differ.
+- **Reporting.** Build and test shares stay over free fragments, which now exclude the ignored ones.
+  `metrics.json` `ignored_uninformative` gives the ignored fragments' share of Ω among free plus ignored, so the loss
+  can be stated both ways.
+- Compute: CPU only. This is a sparse E/M of about 2 to 4 minutes per half; it has no GPU path worth building at that
+  size.

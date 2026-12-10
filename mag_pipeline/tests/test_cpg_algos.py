@@ -106,3 +106,31 @@ def test_merge_subsets_amendment5():
     assert m == {0: 1, 1: 2, 5: 4}          # smallest superset; 3 and the dead row stay
     alive[2] = False
     assert G.merge_subsets(mem, alive, [0, 1, 2, 3, 4, 5, 6]) == {0: 1, 5: 4}
+
+
+def test_build_is_g1m():
+    from mag_pipeline import cpg_algos as G
+    assert G.BUILD == "G1m" and G.BUILD in G.VARIANTS
+
+
+def test_uninformative_ignored_by_default_amendment7():
+    import types
+    ap_args = ["run"] + sum([[k, "x"] for k in ("--run-dir", "--work", "--taxfold-dir", "--cpg-dir", "--cpg-hits-dir",
+                                                 "--exclude-credited-from", "--out-root")], []) + ["--half", "even"]
+    seen = {}
+    G_run = G.run_variants
+    try:
+        G.run_variants = lambda args: seen.setdefault("a", args)
+        G.main(ap_args)
+    finally:
+        G.run_variants = G_run
+    assert seen["a"].uninformative == "ignore" and seen["a"].tophits is None
+    # ignored_summary: Omega share of the ignored fragments among free + ignored, per part and kind
+    ctx = types.SimpleNamespace(
+        build=np.array([1, 1, 1, 0, 0, 0], bool), test=np.array([0, 0, 0, 1, 1, 1], bool),
+        kind=np.array(["read_pair"] * 6, object), omega=np.array([100., 300., 0., 50., 150., 10.]),
+        ignored=np.array([1, 0, 1, 0, 1, 0], bool), free=np.array([0, 1, 0, 1, 0, 1], bool))
+    s = G.ignored_summary(ctx)
+    assert s["build_read_pair"] == dict(n=1, omega_share=0.25)            # fragment 2 has no hits
+    assert s["test_read_pair"]["n"] == 1 and abs(s["test_read_pair"]["omega_share"] - 150 / 210) < 1e-12
+    assert s["test_contig"] == dict(n=0, omega_share=0.0)

@@ -3,6 +3,11 @@ pooled reads pinned to their targets), shared references (V2 hard with a central
 greedy cover from scratch (V4) and orphan seeding (V5), against the current assignment (V0) and the first run's hard
 exclusive E/M (V1), on free fragments.
 
+The `_c` build (Andrew, 2026-12-09): BUILD = G1m. That is greedy cover from scratch, then hard E/M with shared
+references, where identical reference sets merge and a genome whose reference set is a proper subset of another's
+merges into it (about 11:45 PM CST: "if one reference set is a subset of another reference set, merge them"). Then
+F-genus. k-means is retired (about 7:30 PM CST).
+
 Read-only on the run dir and the taxfold, cluster_pgenome and cpg_hits outputs; writes only --out-root.
 Never calls refdb.manifest_info() or fragments.estimate().
 
@@ -32,6 +37,7 @@ CENSOR_N = 50
 PINNED_DEST = ("fold_pass", "fold_fail", "pooled")
 VARIANTS = ("V0", "V1c", "V1a", "V2c", "V2a", "V3", "V4", "V5", "V5a", "G2", "G1s", "G1m")   # V5a post hoc; G2
 # amendment 2; G1s amendment 4 (greedy + shared E/M); G1m amendment 5 (G1s + subset genomes merge into a superset)
+BUILD = "G1m"                                              # Andrew 2026-12-09 (see the module docstring)
 SEED_SOURCE = {"V5": "V1c", "V5a": "V1a", "G2": "V4"}     # orphan reseed on the converged state of ...
 GENUS_RANKS = ("species", "genus")                       # amendment 2: fold at genus or finer only
 K_CHECKPOINTS = (250, 500, 1000, 1500, 2234)
@@ -181,15 +187,26 @@ class Ctx:
                     self.unpinned[i] = True
             self.pinned &= ~self.unpinned
             log(f"amendment 3: unpinned {int(self.unpinned.sum()):,} fragments folded at {sorted(unpin)}")
-        self.free = self.in_scope & ~self.pinned
+        self.ignored = np.zeros(self.nfrag, bool)
+        if (getattr(a, "uninformative", None) or "assign") == "ignore":   # amendment 7 (decision 3)
+            tp = getattr(a, "tophits", None)
+            if tp:                                  # step 8's top-hit status from a re-run (e.g. -N 1000)
+                unin = np.asarray(np.load(tp, allow_pickle=True)["status"]) == K.TH_UNINFORMATIVE
+                assert len(unin) == self.nfrag, (len(unin), self.nfrag)
+            else:                                   # the run's own step 8
+                unin = self.dest.astype(str) == "unclustered:" + K.FRAGMENT_STATUS[K.TH_UNINFORMATIVE]
+            self.ignored = self.in_scope & ~self.pinned & unin
+            log(f"amendment 7: {int(self.ignored.sum()):,} free uninformative fragments left unassigned "
+                f"({int((self.ignored & (self.omega > 0)).sum()):,} with hits)")
+        self.free = self.in_scope & ~self.pinned & ~self.ignored
         self.is_contig = self.kind == "contig"
         rows = sp.diags(self.free.astype(np.float32))
         self.Hf = (rows @ self.Hm).tocsr()
         self.Hf.eliminate_zeros()
         f, t, w = self.init
-        fr = self.free[f]
+        fr, ig = self.free[f], self.ignored[f]
         self.init_free = (f[fr], t[fr], w[fr])
-        self.init_pinned = (f[~fr], t[~fr], w[~fr])
+        self.init_pinned = (f[~fr & ~ig], t[~fr & ~ig], w[~fr & ~ig])
         hz = A.load_hits(a.work)
         k8 = hz["s"] == 0
         n8 = np.bincount(hz["f"][k8], minlength=self.nfrag)
@@ -741,6 +758,18 @@ def save(ctx, st, res, out_dir, extra):
     C.write_json(os.path.join(out_dir, "metrics.json"), extra)
 
 
+def ignored_summary(ctx):
+    """Amendment 7: the uninformative fragments left unassigned, and their share of Omega among free + ignored
+    fragments with hits (the build and test shares elsewhere are over the free fragments only)."""
+    out = {}
+    for part, pm in (("build", ctx.build), ("test", ctx.test)):
+        for k in ("read_pair", "contig"):
+            mk = pm & (ctx.kind == k) & (ctx.omega > 0)
+            ig, fr = float(ctx.omega[mk & ctx.ignored].sum()), float(ctx.omega[mk & ctx.free].sum())
+            out[f"{part}_{k}"] = dict(n=int((mk & ctx.ignored).sum()), omega_share=ig / max(ig + fr, 1.0))
+    return out
+
+
 def run_variants(a):
     t_all = time.time()
     ctx = Ctx(a, a.half)
@@ -751,7 +780,8 @@ def run_variants(a):
     base = dict(half=a.half, C2=c2, free=int(ctx.free.sum()), pinned=int(ctx.pinned.sum()),
                 pinned_by_dest={d: int((ctx.pinned & (ctx.dest == d)).sum()) for d in PINNED_DEST},
                 censored=int(ctx.censored.sum()), with_step8_hits=ctx.n_with_step8,
-                min_n=MIN_N, min_bp=MIN_BP, amb=AMB)
+                min_n=MIN_N, min_bp=MIN_BP, amb=AMB, uninformative=getattr(a, "uninformative", "assign"),
+                ignored_uninformative=ignored_summary(ctx))
     states = {}
     empty = (np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0))
     for v in variants:
@@ -933,6 +963,11 @@ def main(argv=None):
     r.add_argument("--mag-refs", choices=("groups", "selected"), default="groups")
     r.add_argument("--unpin-ranks", nargs="*", default=[], help="amendment 3: free taxfold folds at these ranks")
     r.add_argument("--tag", default="", help="suffix for the output directories")
+    r.add_argument("--uninformative", choices=("ignore", "assign"), default="ignore",
+                   help="amendment 7 (Andrew, decision 3): free fragments step 8 calls uninformative stay "
+                        "unassigned (ignore); runs before amendment 7 assigned them (assign)")
+    r.add_argument("--tophits", help="step 8's top-hit status for --work's hits (tophits_n1000.npz); default: the "
+                                     "run's own step-8 status")
     r.add_argument("--censor-n", type=int, default=CENSOR_N,
                    help="step-8 -N of the hits in --work (amendment 5: 1000); fragments with that many are censored")
     c = sub.add_parser("compare")

@@ -1001,9 +1001,30 @@ is the best match over its references.
 
 ### Still open for Andrew (after amendment 5)
 
-1. Subset genomes: keep them (G1s), or merge them (G1m: about 150–170 fewer genomes per half, −0.3 to −0.4 points of
-   test similarity, ambiguity back to about 23%).
-2. Uninformative pairs: leave them unassigned (0.6% of test Ω), split them over their near-best genomes, or credit
-   them to a taxon.
-3. Step 8 on all 39 samples with `-N 1000`: the setting is decided; the launch is Andrew's call through the step-8
-   session.
+1. ~~Subset genomes: keep them (G1s), or merge them (G1m).~~ **Settled about 11:45 PM CST: merge (amendment 6).**
+   - The `_c` build is G1m: 1,962 (even) / 1,894 (odd) genomes after F-genus at `-N 1000`, with test read-pair
+     similarity 95.36% / 95.03% and 23.4% / 22.9% ambiguous.
+   - No rebuilt genome shares a reference with a MAG or the pooled genome, so the rule only acts between rebuilt
+     genomes.
+2. ~~Uninformative pairs: leave them unassigned (0.6% of test Ω), split them over their near-best genomes, or credit
+   them to a taxon.~~ **Settled shortly before midnight CST: leave them unassigned (amendment 7, below).**
+3. ~~Step 8 on all 39 samples with `-N 1000`.~~ **Go given about 12:00 AM CST on 2026-12-10.** The launch goes
+   through the step-8 session.
+
+## Amendment 7: uninformative fragments left unassigned (Thu 2026-12-10, about 12:05 AM CST)
+
+Decision 3 (Andrew): free fragments that step 8 still calls uninformative at `-N 1000` are ignored. They are not used
+to build genomes, and no genome is credited with them. G1m was re-run on both halves with them left out. Rule and
+regression check: RULE amendment 7.
+
+| G1m, `-N 1000`, genus-only (even / odd) | genomes after F-genus | test read pairs: share of Ω | the same, counting the ignored as lost | test contigs: share of Ω | ambiguous test read pairs |
+|---|---:|---:|---:|---:|---:|
+| uninformative assigned (amendment 5) | 1,962 / 1,894 | 95.36% / 95.03% | — | 97.28% / 97.42% | 23.4% / 22.9% |
+| **uninformative left unassigned (the build)** | **1,961 / 1,902** | 95.37% / 94.97% | 94.82% / 94.35% | 97.28% / 97.09% | 22.5% / 21.9% |
+
+- **Left unassigned:** 2,195 free fragments with hits, 2,185 read pairs and 10 contigs (the same set as decision 3's).
+  They are 0.57% (even) / 0.65% (odd) of the test read pairs' Ω, and under 0.05% of the test contigs'.
+- **Genome count barely moves:** −1 (even) / +8 (odd). Subset merges: 147 / 161, against 152 / 176 before.
+- **The share over informative fragments is unchanged** (±0.06 pt). Ambiguity drops by about 1 point; 93% of the
+  ignored pairs had more than one genome within 0.9 × their best (decision 3).
+- C2 passes (0 of 3,306) on both halves.

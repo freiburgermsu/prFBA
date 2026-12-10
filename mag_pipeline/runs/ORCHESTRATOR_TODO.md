@@ -1226,3 +1226,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 2:14 AM CST 12-10: sizing run step 7 DONE for SF2_A_H2O (after one 10-min memory wait): 81,954 fragments, 29,007
   resolved (E1 24,353 / E2 4,654), 947 genomes all built; E1 ~20 min, E2+build ~20.5 min, peak 36.1 GB;
   fragments/ 3.8 GB. Step 8 (read map -N 1000) started 2:14 AM with 94 GB available.
+- SIZING DONE SF2_A_H2O 4:47 AM CST 12-10 (largest pool: 28,067,444 pairs + 52,947 contigs; snapshot
+  s78_n1000_2026-12-10). Step 8 to top hits, 2:14-4:47 AM (2 h 32 min, 36,092 CPU-s): pool 22 min; contig map
+  19.7 min / 31.2 GB; read map 79 min / 28,664 CPU-s / 42.7 GB peak / PAF 2.83 GB; top hits 31 min. Split temp
+  on /mnt/hot peaked at 60.9 GB (removed after merge); clusters/work 6.4 GB; fragments/ 3.8 GB (synth 3.5 GB).
+  Top hits: read pairs 4,064,083 informative / 23,987,657 no_hit / 15,704 uninformative (59,047 capped, 7,950
+  cap-uninformative); contigs 13,023 / 39,913 / 11; 12,838 genomes hit; mean top-hit set 1.60. Outputs:
+  runs/salterns_all/SF2_A_H2O.combined_031/clusters/work/{tophits.npz,reads.paf.gz,contigs.paf.gz,pool.npz,
+  targets.tsv}. Step-7 fragment genomes use 891 sources, 527 in neither gene-seq store. OTHER 38: Andrew's go.

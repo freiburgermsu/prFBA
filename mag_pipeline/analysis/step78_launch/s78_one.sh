@@ -20,9 +20,22 @@ mkdir -p "$TMP" "$R/logs"
 cd "$SNAP"
 stamp() { TZ=America/Chicago date '+%Y-%m-%d %H:%M:%S %Z'; }
 
+# Step 7's own memory guards (E1 ~29 GB, E2 skani ~38 GB, each + the 40 GB FM keeps free) refuse rather than
+# wait. On such a refusal (and only then) wait 10 min and rerun the driver: fragments resumes from its stage
+# markers (a finished E1 is not redone). Up to WAIT_H hours in all; any other failure stops the script.
+NEED_GB=${NEED_GB:-87}; WAIT_H=${WAIT_H:-12}
+t0=$(date +%s)
 echo "[$(stamp)] step 7 (driver, until fragments)"
-/usr/bin/time -v "$PY" -m mag_pipeline pipeline run --run-dir "$R" --rule combined --threads 8 \
-    --until fragments --no-reads
+until /usr/bin/time -v "$PY" -m mag_pipeline pipeline run --run-dir "$R" --rule combined --threads 8 \
+    --until fragments --no-reads; do
+  if tail -40 "$R/logs/fragments.log" | grep -q "GB available; needs"; then
+    [ $(( $(date +%s) - t0 )) -ge $(( WAIT_H * 3600 )) ] && { echo "[$(stamp)] step 7: gave up waiting for memory" >&2; exit 4; }
+    echo "[$(stamp)] step 7 refused by its memory guard ($(tail -40 "$R/logs/fragments.log" | grep -o "[A-Z0-9]* [a-z]*: only [0-9]* GB available; needs ~[0-9.]* GB" | tail -1)); retry in 10 min"
+    sleep 600
+  else
+    echo "[$(stamp)] step 7 failed (not a memory refusal)" >&2; exit 3
+  fi
+done
 [ -f "$R/fragments/summary.json" ] && [ -f "$R/fragments/routing.tsv" ] || { echo "step 7 left no summary/routing" >&2; exit 3; }
 
 read -r R1 R2 < <("$PY" - "$S" "$R" <<'PYEOF'
@@ -48,7 +61,6 @@ PYEOF
 # cluster.py's guard models the read map at ~39 GB (index part 29.2 + batch 10); the -N 1000 pilot (2 M pairs,
 # -K 500M batches, so not larger for a bigger pool) peaked at 46.9 GB. Wait for that measured peak + the 40 GB FM keeps
 # free (NEED_GB overrides), up to WAIT_H hours, before starting step 8.
-NEED_GB=${NEED_GB:-87}; WAIT_H=${WAIT_H:-12}
 t0=$(date +%s)
 while :; do
   avail=$(awk '/MemAvailable/ {printf "%d", $2/1048576}' /proc/meminfo)

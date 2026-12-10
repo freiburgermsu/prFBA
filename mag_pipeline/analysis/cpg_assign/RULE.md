@@ -1,0 +1,349 @@
+# Consistent assignment of pool fragments to genomes in sequence space: rule (declared before computing)
+
+R2A_B_H2O.v2, step-8 pilot sample. Declared Wed 2026-12-09, about 10:57 AM CST (the mapping unit started at 10:58), before any number below was computed.
+
+## Why
+
+Andrew, 12-09:
+- About 10:10 AM CST: step 8 "should assign reads to clusters such that all the aggregate similarity of all of the
+  reads in assigned clusters is maximized".
+- Mid-morning: "explore options 1-2 above, and ways for making the cluster read assignment/probabilistic genome mapping
+  more consistent".
+
+The two options come from `analysis/cpg_hits/RESULT.md`, "What this means":
+1. Add the MAGs (their contigs and step-1 references) as competitors.
+2. Give each `_c` genome its references' whole sequences instead of one gene per function.
+
+Today, assignment happens in two spaces that disagree:
+- step 8 clusters fragments by top-hit profiles;
+- the `_c` genomes and best hits live in sequence space (matched bases).
+
+As cpg_hits measured, only 50.9% of `_c` member pairs have their own genome in the top set, and 21.3% have it as the
+unique best.
+
+This rule tests an assignment that works in sequence space throughout:
+- assign each fragment to the genome it matches best;
+- rebuild each `_c` genome from its members with cluster_pgenome's own M-step;
+- repeat.
+
+## Data
+
+**Fragments.**
+- In scope: step 8's sampled pool of 2,000,000 read pairs and 38,521 contigs.
+- Read pairs that production step 6 credits are dropped (the table at
+  `runs/salterns_all/R2A_B_H2O.combined_031/recruit/read_assignments.parquet`, RECRUITED or CLUSTER_CREDIT, as in
+  cpg_hits).
+- A fragment enters the computation only if it has at least one alignment to a target-eligible sequence.
+- Read pairs and contigs are always reported separately.
+
+**Similarity.** sim(f, g) is the number of matched bases of fragment f on sequence set g.
+- Computed per mate with `cluster.genome_hits` (step 8's `aggregate_blocks`), then summed over mates with
+  `cluster.merge_mates`.
+- It is the same alignment arithmetic step 8 and cluster_pgenome use.
+
+**Hits.** Two sources.
+1. Step 8's own PAFs (`clusters/work/reads.paf.gz`, `contigs.paf.gz`): whole REFDB genomes, 12,424.
+2. A new mapping of step 8's own query files (`queries_reads.fa.gz`, `queries_contigs.fa`) against:
+   - the 28 final MAGs' contigs (`final/bins/*.fa`, 52 Mb; headers are already `MAG|contig`);
+   - the 22 step-1 selected references (`recruit/db/inputs/refs/<gid>.fna`).
+
+   It uses step 8's exact flags:
+   - reads: `-x sr -c -N 50 -p 0.5 --secondary=yes --frag=no`;
+   - contigs: `-x map-ont -c -N 50 -p 0.5`.
+
+   It runs minimap2 2.28 on FM, under `nice 19`, with 4 threads, as a systemd-run unit.
+
+   It runs on CPU, not on a GPU (Andrew's GPU-first rule, 12-09):
+   - every other similarity here comes from minimap2, and gpusw.seedmap's scores are not on minimap2's scale;
+   - the job is about 2–4 CPU-minutes.
+
+**Calibration check C0.** It is computed before anything else is interpreted.
+- Population: the (fragment, gid) pairs of the 22 step-1 references that appear in both sources.
+- Test: matched bases must agree exactly in at least 99% of them.
+- Rows present in only one source are counted and reported. `-N 50 -p 0.5` censors relative to each database's best
+  chain, so a missing row means "not reported", not zero.
+- If C0 fails, everything below is reported as provisional.
+
+## Targets
+
+- **MAG targets: the 28 final MAGs.**
+  - A MAG target is its contigs plus the step-6 group references that step 6 credits to it (`recruit/plan.json`
+    "groups": 17 references for 17 MAGs).
+  - sim(f, MAG) is the maximum of sim over its contigs and over each of its group references.
+  - The 5 selected references that step 6 treats as decoys are not MAG-owned.
+  - MAG targets are fixed. Each is labelled pool (12, from `pool/manifest.json`) or failed-QC (16).
+- **The pooled cluster genome:** `R2A_B_H2O__cluster.0027`, with built reference 1899355.102. It is fixed.
+- **`_c` genomes:** the 2,234 genomes of `analysis/cluster_pgenome/pilot_R2A_B_H2O_v2_nonpoolfold_dna`.
+  - Option 2 (whole references): sim(f, `_c`) is the maximum over its selected references of sim(f, reference), on
+    the whole genome as step 8 mapped it.
+  - Gene-set (cpg_hits): the per-fragment best hit on gene DNA from `analysis/cpg_hits/pilot_R2A_B_H2O_v2/`. Only the
+    best `_c` genome and its matched bases are compared.
+  - The all-CDS form of option 2 is not built. It lies between these two, so whole references bound it from above
+    and the gene set from below.
+- **Ceiling Ω:** each fragment's maximum matched bases over every REFDB genome and every MAG, with no grouping. Every
+  scheme's total similarity is reported as a share of Ω.
+
+## Static comparison (the 2×2)
+
+| | without MAG competitors | with MAG + pooled targets |
+|---|---|---|
+| gene-set `_c` | A0 (= cpg_hits, retabulated) | B0 |
+| whole-reference `_c` (option 2) | A1 | B1 (options 1 + 2) |
+
+**The current assignment** is taken from taxfold and cluster_pgenome:
+- cgenome members → their own `_c` genome;
+- fold_pass and fold_fail → their fold targets, split uniformly;
+- pooled → cluster.0027;
+- abstained, uninformative and no-hit fragments are unassigned.
+
+**Per variant, by destination:**
+- hit rate;
+- consistent: the current target is in the argmax set (exact maximum of matched bases);
+- unique: the current target is the only argmax;
+- the class of the winning target: MAG pool, MAG failed-QC, `_c`, pooled, or none;
+- total similarity under argmax, as a share of Ω.
+
+In the A variants only `_c` genomes are targets. Folded fragments then report only where their best `_c` genome sits.
+
+## Iterative assignment (E/M)
+
+**Split.**
+- Train: read pairs with an even ordinal and contigs with an even index.
+- Test: the odd ones.
+- The M-step sees train members only. The E-step assigns both halves.
+
+**Iteration 0** is the current assignment above.
+
+**M-step:** rebuild the `_c` genomes from their train members, with weights.
+1. Score. For each genome j and each reference r hit by its members (any REFDB genome):
+   S_j(r) = Σ_f w_f · sim(f, r) / Σ_f w_f · bp_f.
+   This is cluster_pgenome's length-weighted score.
+2. Exclusion (new). A reference owned by a MAG target or by the pooled genome is not a candidate.
+3. Exclusivity (new). Each candidate reference goes only to the genome with the highest S_j(r); a tie goes to the
+   lowest genome key. This removes the exact ties that 978 shared references create; one reference appears in 26
+   genomes.
+4. Select. Among the references it owns, a genome keeps those with S ≥ 0.5 × its top S, at most 5, as in
+   cluster_pgenome.
+5. Dissolve. A genome is dissolved when its top S is below 0.01 or it owns no reference. This is the accepted floor.
+6. MAG and pooled targets are never rebuilt.
+
+**E-step:** each fragment goes to argmax over targets of sim(f, target).
+- Ties are sticky: if the current target is among the tied, the fragment stays. Otherwise its weight is split
+  uniformly over the tied targets.
+- sim = 0 for every target means unassigned.
+
+**Stop.** After an E-step, stop when the train mass that changed target is below 0.1% of train mass, or after 30
+iterations.
+
+**Fixed k.** No new genomes are created. Unassigned fragments with hits only to references outside every target are
+reported as orphan mass: the part a new clustering would have to seed.
+
+**Reported, reads and contigs separately:**
+- **Trajectory:** moves, and the objective on train and on test, at each iteration; whether it is monotone.
+- **The genomes at the end:** survived, dissolved, and merged by exclusivity; the Jaccard similarity of their
+  reference sets with the initial sets.
+- **Mass and agreement:** mass by target class, at the start and at the end; agreement, meaning the final target
+  equals the initial one, by destination.
+- **Held-out objective (the main comparison):** total similarity on the test half as a share of Ω, for three states:
+  1. the current assignment;
+  2. static B1 (argmax with the initial targets);
+  3. the converged state.
+
+**The verdict is descriptive.** There is no pass/fail gate apart from C0. A converged state is consistent by
+construction: every train fragment sits in an argmax target. The question is how much similarity and agreement that
+consistency costs or buys, measured on fragments that did not build the genomes.
+
+## Compute
+
+- The two minimap2 runs (CPU, see "Hits" above).
+- Python PAF parsing, on one thread.
+- Sparse E/M arithmetic, on one CPU thread: seconds per iteration, less than the cost of moving it to a GPU.
+
+## Not touched
+
+cluster.py, fragsearch.py, pipeline.py, recruit, read_flow*, taxfold.py, cluster_pgenome.py, cpg_hits.py, the shared
+caches, and the run directories. All outputs go to `analysis/cpg_assign/` and `runs/_cpg_assign/`. `runs/_cpg_assign/`
+is a symlink to `/mnt/hot`, because FM's `/` is 96% full.
+
+## Amendment 1: Andrew's decisions, shared references, greedy cover, soft EM and orphan seeding
+
+Declared Wed 2026-12-09, about 5:50 PM CST, before any number in this section was computed. It was written **after**
+the first results (RESULT.md) had been seen, including the test half, so it is not blind. The verdict stays
+descriptive.
+
+### Andrew's decisions (12-09, afternoon)
+
+1. "go to the MAG's taxon": the taxonomic fold stands. Folded reads (fold_pass, fold_fail) and the pooled genome's
+   reads stay on their targets.
+2. "whole reference genomes should definitely be used, but why can these reference genomes not be used in multiple
+   matched pools?": whole references are adopted. Exclusivity is a device under test, not a conclusion.
+3. "attempt to seed new probabilistic genomes from the unmatched pairs".
+4. Later: "explore a greedy-coverage algorithm and the other algorithms for better assignment of reads/contigs to
+   probabilistic genome clusters".
+
+### Common to every variant
+
+- **Pinning (decision 1).** In-scope fragments with destination fold_pass, fold_fail or pooled keep their iteration-0
+  targets. They never move and never enter a `_c` M-step. They are reported separately, as a constant.
+- **Free fragments.** All other in-scope fragments. Every metric below is over free fragments, with read pairs and
+  contigs apart.
+- **Unchanged.**
+  - MAG and pooled targets are fixed and compete for free fragments.
+  - Whole-reference similarity.
+  - MAG- and pooled-owned references are never `_c` candidates.
+  - The M-step score S, the 0.5 × top window, at most 5 references, and the 0.01 floor.
+- **Build halves.** Each variant is built twice:
+  - on the even half, tested on the odd half (the main numbers, as in the first run);
+  - on the odd half, tested on the even half (the reproducibility check).
+- **Stop for hard variants.** An exact fixed point (no train mass moves), or 30 iterations; a repeated state is
+  reported as a cycle.
+
+### Variants
+
+- **V0, current.** The iteration-0 assignment.
+- **V1, hard and exclusive.** The first run's E/M, now with pinning. It runs from two starts:
+  - the current assignment (sticky ties);
+  - an empty one (the first E-step is the static argmax).
+- **V2, hard and shared.**
+  - A reference may be held by several `_c` genomes.
+  - Each reference r a genome j holds gets a centrality c_j(r) = S_j(r) / S_j(top), from the M-step that selected it.
+    For the initial genomes, it comes from their initial members.
+  - E-step order: matched bases first. Among exact ties, the higher centrality of the realizing reference wins, before
+    stickiness. Remaining exact ties are sticky, then split uniformly.
+  - After each M-step, genomes with identical reference sets merge into the lowest genome key.
+  - Same two starts as V1.
+  - In plain terms, this is exclusivity at assignment time with sharing in genome content. A read on a shared reference
+    goes to the genome where that reference is most central.
+- **V3, soft and shared (PathoScope/GRAMMy-style, with no temperature knob).**
+  - Each free fragment's window is its targets with sim ≥ 0.9 × its best (step 8's ambiguity rule). Its weight is split
+    over the window in proportion to the abundances π.
+  - The abundances start uniform over live targets. After each E-step, π_j = (train responsibility of j) / (train free
+    fragments with hits).
+  - The `_c` genomes are rebuilt from train responsibilities with V2's M-step: shared, merge identical, floor.
+  - A genome whose train responsibility falls below 0.5 fragment dissolves ("starved").
+  - Stop when the moved train mass is below 1e-4 of free train fragments with hits, or after 50 iterations.
+  - Reported both as expected similarity and as MAP (highest-weight target) similarity.
+- **V4, greedy cover from scratch, then V1's E/M.** This replaces step 8's k-means start.
+  - It is the greedy algorithm for Andrew's stated objective (maximize Σ_f max over the chosen genomes of sim(f, ·)), a
+    monotone submodular facility-location function. Lazy greedy is exact.
+  - Fragments: free train fragments with hits. Cover starts at each fragment's sim to the fixed MAG and pooled targets.
+  - Candidates: single references that are not MAG- or pooled-owned.
+  - Gain(r) = Σ_f max(0, m(f, r) − cover_f), in matched bases, read pairs and contigs together (the same units as S).
+    The share of each pick's gain that comes from contigs is reported.
+  - **Size rule.** A candidate's new winners are the fragments with cover_f < 0.9 × m(f, r).
+    - It opens only if it has at least 10 new winners or 2,500 bp of them: step 8's eligibility, MIN_MEMBERS 20 or
+      MIN_BP 5,000, halved for the build half.
+    - Its winners only shrink as cover grows, so a candidate that fails is dropped for good.
+    - Picking stops when no candidate is left.
+  - Each pick becomes a one-reference seed genome. V1's hard, exclusive E/M then runs to a fixed point from an empty
+    start. The M-step grows each seed to at most 5 references, and the 0.01 floor applies.
+  - Also reported: the cover curve (gain per pick), and the test-half facility objective at k = 250, 500, 1,000, 1,500,
+    V1's final genome count, 2,234 and the end. This compares greedy and E/M at matched k.
+- **V5, decision 3: V1 plus orphan seeding.**
+  - After V1 (current start) converges, the orphans are free train fragments with hits that have no assigned target.
+  - Greedy cover runs on them alone: cover starts at 0, with the same gain and size rule.
+  - The seeds join as new genomes, and V1's E/M runs again to a fixed point. Every free fragment can move.
+  - Reported:
+    - the seeds that survive the floor;
+    - orphans given a genome, on the test half;
+    - the test similarity gained.
+
+### Metrics, per variant, on the test half and free fragments
+
+- **Coverage.** Assigned share, and similarity / Ω. Adding references or genomes can only raise similarity, so
+  similarity alone does not rank the variants.
+- **Identifiability.**
+  - Ambiguous: the runner-up target is at ≥ 0.9 × best.
+  - Tie-decided: the target was set by a tie-break, stickiness, π or a split, not by a unique maximum of matched bases.
+- **Parsimony.** Live `_c` genomes, new genomes, references held, and the cover curve.
+- **Reproducibility.** The even-built and odd-built models assign every free fragment, and the two assignments are
+  compared:
+  - the adjusted Rand index of their major targets;
+  - the reference-overlap agreement: the mass on pairs of assigned targets that share a reference (or are the same
+    MAG or pooled target).
+- **Start dependence (V1, V2).** The adjusted Rand index and agreement between the current and the empty start.
+- **Orphans.** Free fragments with hits that end unassigned (read pairs also × 9.531).
+- **Censoring.** 5,289 of the 336,567 fragments with step-8 hits (1.6%) have at least 50 distinct genomes. Their
+  hit lists may be cut at `-N 50`, so gains in redundant clades (such as Pelagibacter) can be censored. They are
+  reported as a share of each variant's assigned mass.
+- **Taxon-fold check, after E/M (decision 1 applied to the new genomes).**
+  - Every final `_c` genome is passed through taxfold's own `fold()` as if it were a step-8 cluster:
+    - `top` = its highest-S reference;
+    - `tier` = `cluster.tier_of` of its members' mean identity on that reference;
+    - the targets, non-pool MAGs, tiers and own pairs are rebuilt from the taxfold pilot's `targets.tsv` and
+      selection;
+    - nonpool_fold is on, as in that pilot.
+  - Reported:
+    - the genomes that would fold, and the free mass they carry;
+    - the test similarity before and after sending that mass to the fold targets.
+  - The check runs once, after convergence. It does not feed back into E/M.
+  - **C2.** The same `fold()` call on the taxfold pilot's own `clusters.tsv` rows must reproduce every fold_rank and
+    fold_targets. Otherwise the check is not reported.
+
+### Hygiene
+
+- The default `run` path is kept bit-identical: after the refactor, a rerun reproduces `pilot_R2A_B_H2O_v2`'s
+  assignment, its trajectory and C1 (2,233 of 2,234).
+- Outputs go to `analysis/cpg_assign/amend1_<variant>_<half>/`, plus one `amend1_compare.tsv`.
+- **Compute.** One CPU thread, sparse arithmetic, minutes. No GPU:
+  - the hit table has 1.45 M rows;
+  - lazy greedy and the sort-based E-step are sequential;
+  - moving them to a card would cost more than it saves. On 12-09 at 5:43 PM CST, FM's load was 68 on 64 threads, so one
+    more thread for a few minutes is about 1.5%.
+- **No pass/fail gate apart from C0, C1 and C2.** The result is a table of the variants on these axes, with the
+  dominated variants named. Adopting one is Andrew's decision.
+
+## Amendment 2: fold at genus or finer; greedy cover replaces k-means
+
+Declared Wed 2026-12-09, about 7:45 PM CST, before any number in this section was computed (amendment 1's results
+had been seen).
+
+### Andrew's decisions (12-09, about 7:30 PM CST)
+
+1. "if the rebuilt genomes match to the genus-level then yes fold them into MAGs of that same genus. if the aligned
+   taxon is at a higher taxonomical level like order, then maybe keep it separate as a new probabilistic genome."
+2. "greedy should replace k-mers for now regardless if the selection from 1 supplants it; k-mers should not be used
+   from now on". This is read as step 8's k-means clustering: greedy cover replaces it as the way `_c` genomes start.
+
+### Fold rule for rebuilt genomes (F-genus)
+
+- **Matching.** As taxfold's `fold()`, with the same pieces:
+  - each genome's top reference and its tier (amendment 1's proxy);
+  - MAG lineages from their step-1 references, cut to the MAG's step-1 tier (`cap_lineage`);
+  - pool targets first, then non-pool MAGs.
+- **One change: allowed ranks.** Only species and genus count: the tier's allowed ranks intersected with
+  {species, genus}.
+- **Separate.** A genome that matches a MAG only at family rank stays a separate `_c` genome. These are reported as
+  "family-only, kept separate".
+- **Mass.** A folding genome's free mass goes to its fold targets, split as taxfold splits (own pairs).
+- **Where it applies.**
+  - Every saved amendment-1 state, and the greedy runs below.
+  - It runs once, after E/M.
+  - The pinned reads (taxfold's own folds, some at family rank) are not changed. Only their counts by fold rank are
+    reported.
+
+### Greedy start (decision 2)
+
+- **G1 = V4,** unchanged: greedy cover from scratch, then hard, exclusive E/M.
+- **G2 = G1 plus one orphan reseed.**
+  - G2 is V5's procedure applied to G1's converged state: greedy on the remaining orphans, the same size rule, one
+    E-step, then E/M to a fixed point.
+  - It answers "greedy, with or without seeding" while Andrew weighs V1 against V5.
+- Both are built on each half and reported with amendment 1's metrics, the taxfold-rule check and F-genus.
+
+### Descriptive only (no rule)
+
+- **The orphans and seeds of V5 and V5a:**
+  - the orphans' step-8 destinations;
+  - why their references were held by no genome: never held, held by a genome that dissolved, or lost to
+    exclusivity;
+  - the seeds' taxonomy, size and identity tier;
+  - whether each seed is a congener of a live genome;
+  - why the remaining orphans stay orphans.
+- **The uninformative read pairs:**
+  - step 8's definition;
+  - their number;
+  - how many genomes, genera and families lie within 0.9 × their best;
+  - their identity.
+
+Compute: one CPU thread on FM. No GPU, for amendment 1's reasons.

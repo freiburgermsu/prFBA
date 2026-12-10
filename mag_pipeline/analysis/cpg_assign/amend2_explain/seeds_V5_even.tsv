@@ -1,0 +1,247 @@
+seed	alive	final_refs	n_refs	top_changed	members	identity	tier	genus	family	species	relation	ref_status
+281031.18	True	281031.18	1	False	43.0	0.8856362034591888	genus	TMED26	Thalassobaculaceae		same family as a step-8 genome	never held by a step-8 genome
+3107150.7	True	3107150.7	1	False	9.0	0.9186773651014002	genus				no GTDB lineage	never held by a step-8 genome
+1948890.256	True	1948890.256	1	False	160.0	0.9294123657975234	genus				no GTDB lineage	dropped by its surviving genome
+2771475.28	True	2771475.28	1	False	155.0	0.9237647948910124	genus				no GTDB lineage	dropped by its surviving genome
+1912877.3	True	1912877.3	1	False	54.333333333333336	0.9305685039782953	genus	Aliarcobacter	Arcobacteraceae	Aliarcobacter caeni	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2772299.3	True	2772299.3	1	False	12.0	0.9340054525466915	genus	Pristimantibacillus	Paenibacillaceae	Pristimantibacillus arenilitoris	same family as a step-8 genome	never held by a step-8 genome
+77097.70	True	77097.70	1	False	63.0	0.9278596235410838	genus				no GTDB lineage	dropped by its surviving genome
+2766981.4	True	2766981.4	1	False	96.0	0.9341108667092431	genus				no GTDB lineage	held by a genome that dissolved (below_floor)
+45495.4	True	45495.4	1	False	33.0	0.9466625777057944	genus	Methylophaga	Methylophagaceae	Methylophaga marina	congener of a step-8 genome (same genus)	held by a genome that dissolved (no_candidate)
+1765.172	True	1765.172	1	False	48.0	0.9718856715648254	species	Mycobacterium	Mycobacteriaceae	Mycobacterium tuberculosis	congener of a step-8 genome (same genus)	held by a genome that dissolved (below_floor)
+2026760.852	True	2026760.852	1	False	15.0	0.8943324074952853	genus				no GTDB lineage	never held by a step-8 genome
+1849015.3	True	1849015.3	1	False	51.5	0.9384327890742649	genus	Aliarcobacter	Arcobacteraceae	Aliarcobacter acticola	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2684115.3	True	2684115.3	1	False	35.0	0.9301982572334079	genus				no GTDB lineage	never held by a step-8 genome
+2937523.3	True	2937523.3	1	False	52.0	0.9645846283005459	species	Marinifilum	Marinifilaceae	Marinifilum sp030851345	same family as a step-8 genome	dropped by its surviving genome
+3388668.4	False		0	False	0.0		below				dissolved	held by a genome that dissolved (below_floor)
+1772216.11	False		0	False	0.0		below	UBA9145	Pseudohongiellaceae	UBA9145 sp951812965	dissolved	dropped by its surviving genome
+2023153.5	False		0	False	0.0		below				dissolved	dropped by its surviving genome
+1655433.46	False		0	False	0.0		below				dissolved	dropped by its surviving genome
+3376683.3	True	3376683.3	1	False	82.0	0.9268425749417353	genus				no GTDB lineage	dropped by its surviving genome
+464461.3	True	464461.3	1	False	2.0	0.7848770620128211	below				no GTDB lineage	never held by a step-8 genome
+517723.4	True	517723.4	1	False	54.75	0.9438615635040156	genus	Colwellia	Alteromonadaceae	Colwellia asteriadis	same family as a step-8 genome	dropped by its surviving genome
+50741.63	True	50741.63	1	False	55.5	0.9335427643770947	genus	Marinobacter	Oleiphilaceae	Marinobacter sp017643965	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2740405.3	True	2740405.3	1	False	50.0	0.927262371462655	genus	Sulfurimonas	Sulfurimonadaceae	Sulfurimonas marisnigri	congener of a step-8 genome (same genus)	held by a genome that dissolved (below_floor)
+490185.4	True	490185.4	1	False	40.0	0.9295015687020755	genus	Gemmobacter	Rhodobacteraceae	Gemmobacter aquaticus	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+1494078.12	True	1494078.12	1	False	34.5	0.9301504440297945	genus				no GTDB lineage	held by a genome that dissolved (below_floor)
+1123000.4	True	1123000.4	1	False	17.0	0.9381466039513606	genus	Propionigenium	Fusobacteriaceae	Propionigenium maris	same family as a step-8 genome	never held by a step-8 genome
+256324.4	True	256324.4	1	False	59.0	0.9538821952149155	species	Marinobacter	Oleiphilaceae	Marinobacter bryozoorum	congener of a step-8 genome (same genus)	held by a genome that dissolved (no_candidate)
+1566351.3	True	1566351.3	1	False	32.0	0.9422358052380819	genus	SZUA-540	SZUA-540	SZUA-540 sp009731355	family new to the `_c` genomes	held by a genome that dissolved (no_members)
+1953248.3	True	1953248.3	1	False	10.0	0.9371731391041742	genus				no GTDB lineage	never held by a step-8 genome
+867345.4	True	867345.4	1	False	49.0	0.9409151426190626	genus	Ectothiorhodospira	Ectothiorhodospiraceae	Ectothiorhodospira magna	same family as a step-8 genome	dropped by its surviving genome
+2501515.5	True	2501515.5	1	False	42.0	0.9440277761462991	genus				no GTDB lineage	held by a genome that dissolved (below_floor)
+3131972.4	True	3131972.4	1	False	31.0	0.945025029610376	genus	SW132	Balneolaceae	SW132 sp038150125	same family as a step-8 genome	never held by a step-8 genome
+1948138.3	True	1948138.3	1	False	70.0	0.9503493142292669	species				no GTDB lineage	dropped by its surviving genome
+141451.5	False		0	False	0.0		below	Oleiphilus	Oleiphilaceae	Oleiphilus messinensis	dissolved	held by a genome that dissolved (no_candidate)
+1970413.3	True	1970413.3	1	False	31.0	0.9253525290024547	genus	Polaromonas	Burkholderiaceae_B	Polaromonas sp002278925	same family as a step-8 genome	dropped by its surviving genome
+157276.100	True	157276.100	1	False	12.0	0.8603060825715353	genus	HIMB11	Rhodobacteraceae	HIMB11 sp913060475	same family as a step-8 genome	dropped by its surviving genome
+663364.12	True	663364.12	1	False	63.66666666666667	0.9266446833371137	genus				no GTDB lineage	dropped by its surviving genome
+358560.3	True	358560.3	1	False	18.0	0.9366858900789387	genus				no GTDB lineage	never held by a step-8 genome
+2651163.91	True	2651163.91	1	False	18.0	0.9660417062859687	species	JAKAGZ01	Ignavibacteriaceae	JAKAGZ01 sp035266865	family new to the `_c` genomes	never held by a step-8 genome
+2906515.3	True	2906515.3	1	False	37.0	0.9339524779201748	genus				no GTDB lineage	held by a genome that dissolved (below_floor)
+1123294.3	True	1123294.3	1	False	51.0	0.9409338574324355	genus	Stappia	Stappiaceae	Stappia stellulata	congener of a step-8 genome (same genus)	held by a genome that dissolved (below_floor)
+655186.20	False		0	False	0.0		below	Thioglobus_A	Pseudothioglobaceae	Thioglobus_A sp900180385	dissolved	dropped by its surviving genome
+182270.18	True	182270.18	1	False	51.0	0.9407157766557032	genus				no GTDB lineage	held by a genome that dissolved (no_candidate)
+3110307.3	True	3110307.3;2824556.5	2	False	50.55555555555556	0.9576217013646093	species				no GTDB lineage	never held by a step-8 genome
+2282478.7	True	1974210.6;2282478.7	2	True	22.0	0.9209324405651117	genus	Solirubrobacter	Solirubrobacteraceae	Solirubrobacter deserti	congener of a step-8 genome (same genus)	never held by a step-8 genome
+3015983.3	True	3015983.3	1	False	42.7	0.9437740527714433	genus	Hahella	Oleiphilaceae	Hahella sp030719035	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+81569.26	True	81569.26	1	False	69.0	0.930581042394801	genus				no GTDB lineage	dropped by its surviving genome
+1737488.4	False		0	False	0.0		below	Motilimonas	Psychromonadaceae	Motilimonas eburnea	dissolved	dropped by its surviving genome
+3100458.7	True	3100458.7	1	False	34.30555555555556	0.9409783947292704	genus				no GTDB lineage	dropped by its surviving genome
+1705394.30	True	1705394.30	1	False	16.0	0.9544783324557496	species				no GTDB lineage	never held by a step-8 genome
+88274.4	True	88274.4	1	False	39.0	0.93295245083603	genus	NaphS2	Desulfatiglandaceae	NaphS2 sp000179315	congener of a step-8 genome (same genus)	dropped by its surviving genome
+1915771.3	True	1915771.3	1	False	8.0	0.852714513515368	genus				no GTDB lineage	never held by a step-8 genome
+371196.12	True	371196.12	1	False	64.83333333333334	0.9547837220244224	species	Mastigocoleus	Nostocaceae	Mastigocoleus testarum	same family as a step-8 genome	held by a genome that dissolved (no_candidate)
+2293248.3	True	2293248.3;3151119.3	2	False	12.0	0.9354548231125906	genus				no GTDB lineage	never held by a step-8 genome
+3050455.3	True	3050455.3	1	False	59.0	0.9387701305554909	genus	Marinobacter	Oleiphilaceae	Marinobacter azerbaijanicus	congener of a step-8 genome (same genus)	dropped by its surviving genome
+1336806.4	True	1336806.4	1	False	34.0	0.938785193820762	genus	Reinekea	Natronospirillaceae	Reinekea forsetii	family new to the `_c` genomes	dropped by its surviving genome
+2607284.3	True	2607284.3;2891571.7	2	False	23.0	0.9398542466432322	genus	Ginsengibacter	Chitinophagaceae	Ginsengibacter hankyongi	congener of a step-8 genome (same genus)	never held by a step-8 genome
+1842532.3	True	1842532.3	1	False	22.0	0.9488933019596172	genus	Syntrophotalea_A	Syntrophotaleaceae	Syntrophotalea_A acetylenivorans	same family as a step-8 genome	never held by a step-8 genome
+2924032.3	True	2924032.3;2762235.3;3095368.3;189381.23;2819290.4	5	False	30.0	0.922472854833341	genus	Bacillus_AO	Bacillaceae_F	Bacillus_AO sp022812285	same family as a step-8 genome	never held by a step-8 genome
+2771428.3	True	2771428.3	1	False	15.0	0.9235785442875554	genus	Chryseobacterium	Weeksellaceae	Chryseobacterium caseinilyticum	congener of a step-8 genome (same genus)	never held by a step-8 genome
+575416.10	True	575416.10	1	False	12.0	0.9022426451059621	genus				no GTDB lineage	dropped by its surviving genome
+3062625.5	True	2724900.3;123841.14;35818.52	3	True	8.0	0.9103549556305461	genus				no GTDB lineage	dropped by its surviving genome
+2992112.3	True	2992112.3	1	False	40.33333333333333	0.9479328453945823	genus	Saccharicrinis	Marinilabiliaceae	Saccharicrinis sediminus	congener of a step-8 genome (same genus)	dropped by its surviving genome
+295108.7	True	295108.7	1	False	18.333333333333332	0.9390077769165853	genus				no GTDB lineage	never held by a step-8 genome
+1390370.3	True	1390370.3;1734450.3	2	False	65.14285714285714	0.9388953355609878	genus	Pseudomonas_E	Pseudomonadaceae	Pseudomonas_E chengduensis_A	congener of a step-8 genome (same genus)	dropped by its surviving genome
+1151.39	True	1151.39	1	False	25.0	0.9361894855937617	genus				no GTDB lineage	dropped by its surviving genome
+3028392.7	True	3028392.7	1	False	40.0	0.9445909434496251	genus				no GTDB lineage	held by a genome that dissolved (no_candidate)
+2913515.8	True	2913515.8	1	False	22.0	0.9501556013189331	species				no GTDB lineage	never held by a step-8 genome
+2941328.3	True	2941328.3	1	False	4.0	0.9111298346974803	genus	Lactobacillus	Lactobacillaceae	Lactobacillus agrestimuris	same family as a step-8 genome	never held by a step-8 genome
+1768907.6	True	1768907.6	1	False	48.833333333333336	0.9352235666871624	genus				no GTDB lineage	dropped by its surviving genome
+2912572.3	True	2912573.3;2912572.3	2	True	35.0	0.9553151905410896	species	Ancylomarina	Marinifilaceae	Ancylomarina sp016342745	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+107636.3	True	107636.3	1	False	24.0	0.9444194082992751	genus	Methylosinus	Beijerinckiaceae	Methylosinus sp000745215	same family as a step-8 genome	never held by a step-8 genome
+877500.3	True	877500.3	1	False	42.333333333333336	0.9354875580421875	genus				no GTDB lineage	dropped by its surviving genome
+2708302.3	False		0	False	0.0		below	IIICB1	SIO1D9	IIICB1 sp010672865	dissolved	held by a genome that dissolved (no_candidate)
+1891229.817	True	1891229.817	1	False	30.95	0.9529279472622972	species				no GTDB lineage	held by a genome that dissolved (no_candidate)
+2494375.3	True	2494375.3	1	False	25.0	0.9615248482091491	species	Aequorivita	Flavobacteriaceae	Aequorivita sp004022485	congener of a step-8 genome (same genus)	never held by a step-8 genome
+3035454.3	True	3035454.3	1	False	36.0	0.9386067165265519	genus				no GTDB lineage	dropped by its surviving genome
+2692903.3	True	2692903.3	1	False	32.0	0.9450240996696777	genus	Nostoc	Nostocaceae	Nostoc calcicola	same family as a step-8 genome	dropped by its surviving genome
+573.27592	True	573.27592	1	False	10.5	0.9434216551520623	genus	Klebsiella	Enterobacteriaceae	Klebsiella variicola	congener of a step-8 genome (same genus)	held by a genome that dissolved (no_members)
+51367.16	True	51367.16	1	False	28.333333333333332	0.9524802618563584	species				no GTDB lineage	dropped by its surviving genome
+281252.8	True	281252.8	1	False	65.0	0.9625051103092225	species	Roseibium	Stappiaceae	Roseibium marinum	congener of a step-8 genome (same genus)	dropped by its surviving genome
+3126499.3	True	3126499.3;272774.13	2	False	62.0	0.9363103615910685	genus				no GTDB lineage	dropped by its surviving genome
+2448054.634	True	2448054.634	1	False	36.0	0.9285945981648075	genus	JBFYZD01	UBA6960	JBFYZD01 sp041309685	same family as a step-8 genome	never held by a step-8 genome
+572480.3	False		0	False	0.0		below	Arcobacter	Arcobacteraceae	Arcobacter nitrofigilis	dissolved	held by a genome that dissolved (below_floor)
+2996017.3	True	2996017.3	1	False	23.0	0.9661017630264215	species	Marinicella	Marinicellaceae	Marinicella gelatinilytica	congener of a step-8 genome (same genus)	never held by a step-8 genome
+2498453.5	True	2303987.3;2213010.3;2024894.1271;2570193.3;2885261.4	5	True	131.0	0.9472792388783049	genus				no GTDB lineage	dropped by its surviving genome
+2829596.8	True	2829596.8	1	False	13.0	0.9268738871177727	genus				no GTDB lineage	never held by a step-8 genome
+2028210.3	True	2028210.3	1	False	32.05555555555556	0.9569426156969029	species				no GTDB lineage	dropped by its surviving genome
+1869183.3	True	1869183.3	1	False	13.0	0.9488787523591372	genus	Ferruginibacter	Chitinophagaceae	Ferruginibacter sp016710595	same family as a step-8 genome	never held by a step-8 genome
+2979197.9	True	2979197.9	1	False	27.0	0.9370116174283858	genus	JAIPGF01	Izemoplasmataceae	JAIPGF01 sp036172455	same family as a step-8 genome	never held by a step-8 genome
+762376.5	True	762376.5	1	False	35.0	0.9515756130798788	species	Achromobacter	Burkholderiaceae	Achromobacter xylosoxidans_B	same family as a step-8 genome	dropped by its surviving genome
+2478489.3	True	2478489.3	1	False	62.0	0.9316188271825504	genus	JAKSBE01	JAKSBE01	JAKSBE01 sp022361275	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2933922.3	True	2775599.3;2933922.3	2	True	16.0	0.9224890837591688	genus				no GTDB lineage	never held by a step-8 genome
+1965326.6	True	1965326.6	1	False	52.0	0.9362114595283006	genus				no GTDB lineage	dropped by its surviving genome
+182262.5	True	182262.5	1	False	26.0	0.9678197389370984	species	Agarivorans	Celerinatantimonadaceae	Agarivorans albus	family new to the `_c` genomes	held by a genome that dissolved (no_candidate)
+2500159.8	True	2500159.8	1	False	79.0	0.9375131166597954	genus				no GTDB lineage	dropped by its surviving genome
+412437.15	True	412437.15	1	False	22.0	0.9354649850090304	genus				no GTDB lineage	never held by a step-8 genome
+2929486.4	True	2929486.4	1	False	38.0	0.9462227933749539	genus	Draconibacterium	Prolixibacteraceae	Draconibacterium sp023111095	congener of a step-8 genome (same genus)	dropped by its surviving genome
+1434701.3	True	1434701.3	1	False	37.1	0.9501079461879546	species	Chishuiella	Weeksellaceae	Chishuiella changwenlii	same family as a step-8 genome	dropped by its surviving genome
+990371.3	True	990371.3	1	False	15.0	0.9356489754587148	genus	Daejeonella	Sphingobacteriaceae	Daejeonella rubra	congener of a step-8 genome (same genus)	never held by a step-8 genome
+1950788.3	True	1950788.3	1	False	21.142857142857142	0.9361700807493856	genus	Porticoccus	Porticoccaceae	Porticoccus sp002341315	congener of a step-8 genome (same genus)	dropped by its surviving genome
+548.415	True	548.415;548.34;548.222;548.697;548.197	5	False	33.5	0.9553011736841094	species	Klebsiella	Enterobacteriaceae	Klebsiella aerogenes	congener of a step-8 genome (same genus)	no build orphan had it as best
+1628158.3	True	1628158.3	1	False	32.0	0.932079778125368	genus	Mariniphaga	Prolixibacteraceae	Mariniphaga sediminis	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2026735.190	True	2026735.190	1	False	18.0	0.9471707864018217	genus	CAIRTM01	CAIRTM01		family new to the `_c` genomes	dropped by its surviving genome
+3064374.5	True	3104292.3	1	True	4.0	0.9836956521739131	species				no GTDB lineage	dropped by its surviving genome
+1121338.3	True	879970.3;1121338.3;859143.5	3	True	27.0	0.9545991045991047	species	Clostridium_AC	Clostridiaceae	Clostridium_AC tepidiprofundi	same family as a step-8 genome	never held by a step-8 genome
+1259973.8	True	1259973.8	1	False	10.0	0.9411468440279773	genus				no GTDB lineage	never held by a step-8 genome
+2026745.45	True	2026745.45	1	False	38.0	0.9538533544487188	species				no GTDB lineage	dropped by its surviving genome
+656.142	True	656.142	1	False	26.0	0.944228977951721	genus				no GTDB lineage	held by a genome that dissolved (below_floor)
+3060584.6	True	3060584.6	1	False	16.0	0.96543598289102	species	M55B175	Desulfosalsimonadaceae	M55B175 sp035312245	family new to the `_c` genomes	never held by a step-8 genome
+47960.3	True	47960.3	1	False	31.5	0.9348325628707702	genus				no GTDB lineage	dropped by its surviving genome
+1618023.12	True	1618023.12	1	False	13.0	0.9402840568907457	genus				no GTDB lineage	never held by a step-8 genome
+755170.8	True	755170.8	1	False	14.0	0.9538965852294378	species				no GTDB lineage	never held by a step-8 genome
+285091.9	True	285091.9	1	False	43.0	0.9389829469115778	genus				no GTDB lineage	dropped by its surviving genome
+311182.4	False		0	False	0.0		below	Denitratisoma	Rhodocyclaceae	Denitratisoma oestradiolicum	dissolved	held by a genome that dissolved (no_candidate)
+1840085.4	True	1840085.4	1	False	30.0	0.94697850130616	genus				no GTDB lineage	never held by a step-8 genome
+1282876.3	True	1282876.3	1	False	15.0	0.9404942807231582	genus	Mf105b01	Parvibaculaceae	Mf105b01 sp000509225	same family as a step-8 genome	never held by a step-8 genome
+2014617.3	True	2014617.3	1	False	22.0	0.9645151863884777	species	Halobacteriovorax	Bacteriovoracaceae	Halobacteriovorax sp002753895	congener of a step-8 genome (same genus)	dropped by its surviving genome
+196587.4	True	196587.4	1	False	39.5	0.9356498767142146	genus	Albidovulum	Rhodobacteraceae	Albidovulum inexpectatum	same family as a step-8 genome	never held by a step-8 genome
+1961372.3	True	1961372.3;2735565.3;1805323.3;1619063.4	4	False	21.0	0.9661382719450865	species	UBA2144	Peribacteraceae	UBA2144 sp002328295	family new to the `_c` genomes	never held by a step-8 genome
+1153.77	True	1153.77;2602720.3	2	False	30.555555555555557	0.9695116850503938	species				no GTDB lineage	never held by a step-8 genome
+560819.5	True	560819.5	1	False	92.0	0.9435185436623573	genus	Tistlia	DSM-21159	Tistlia consotensis	congener of a step-8 genome (same genus)	held by a genome that dissolved (no_candidate)
+1355374.31	True	1355374.31	1	False	27.0	0.9320424587212277	genus				no GTDB lineage	held by a genome that dissolved (no_candidate)
+3061275.3	False		0	False	0.0		below				dissolved	never held by a step-8 genome
+1737446.3	True	1737446.3	1	False	14.0	0.9435167242721324	genus	Chitinibacter	Chitinibacteraceae	Chitinibacter fontanus	congener of a step-8 genome (same genus)	never held by a step-8 genome
+2006848.54	True	2006848.54	1	False	25.0	0.9414785316948912	genus	CAJCBL01	Opitutaceae	CAJCBL01 sp016711225	same family as a step-8 genome	never held by a step-8 genome
+688867.3	True	688867.3	1	False	23.5	0.9729516590667211	species	Ohtaekwangia	Cyclobacteriaceae	Ohtaekwangia koreensis	same family as a step-8 genome	never held by a step-8 genome
+754436.4	True	754436.4	1	False	31.0	0.9468499087485641	genus	Photobacterium	Vibrionaceae	Photobacterium aphoticum	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+2094031.3	True	2094031.3	1	False	35.5	0.96952957408216	species				no GTDB lineage	dropped by its surviving genome
+1852776.6	True	1852776.6	1	False	18.0	0.9565235231082065	species	Perlucidibaca	Moraxellaceae	Perlucidibaca aquatica	same family as a step-8 genome	never held by a step-8 genome
+265981.3	True	265981.3	1	False	19.0	0.9606713942326985	species	Alkalimonas	Alteromonadaceae	Alkalimonas delamerensis	same family as a step-8 genome	dropped by its surviving genome
+3107047.5	True	3107047.5	1	False	21.25	0.945727128157476	genus				no GTDB lineage	never held by a step-8 genome
+1437882.3	True	1437882.3	1	False	51.0	0.9381696356292354	genus	Pseudomonas	Pseudomonadaceae	Pseudomonas nitroreducens	same family as a step-8 genome	dropped by its surviving genome
+1862145.6	True	1862145.6	1	False	31.0	0.9495423172833642	genus	Nisaea	Thalassobaculaceae	Nisaea acidiphila	congener of a step-8 genome (same genus)	held by a genome that dissolved (no_candidate)
+454151.9	True	454151.9	1	False	23.5	0.9543536119442598	species				no GTDB lineage	dropped by its surviving genome
+2056847.3	True	2056847.3	1	False	36.5	0.9495510091108061	genus	Pseudomonas_E	Pseudomonadaceae	Pseudomonas_E sp003060885	congener of a step-8 genome (same genus)	never held by a step-8 genome
+1907659.3	True	1907659.3;28227.8;118967.4;216874.4;1179777.15	5	False	26.0	0.941535004944593	genus	Blautia	Lachnospiraceae	Blautia sp900120295	same family as a step-8 genome	never held by a step-8 genome
+2608716.3	True	2608716.3	1	False	18.0	0.9616088971518797	species	Mariprofundus	Mariprofundaceae	Mariprofundus sp013387455	congener of a step-8 genome (same genus)	never held by a step-8 genome
+1500264.3	False		0	False	0.0		below	Rhizobacter	Burkholderiaceae	Rhizobacter sp900142965	dissolved	held by a genome that dissolved (no_candidate)
+475254.4	True	475254.4;2282421.3;670293.3;2991831.4	4	False	215.5	0.9844902740874965	species				no GTDB lineage	dropped by its surviving genome
+3073143.3	True	3073143.3	1	False	4.0	0.9308411495911496	genus	Oscillibacter	Oscillospiraceae	Oscillibacter sp039719005	congener of a step-8 genome (same genus)	never held by a step-8 genome
+2044941.53	True	2044941.53	1	False	28.0	0.9558911007334217	species	M2408	Crocinitomicaceae	M2408 sp016183815	same family as a step-8 genome	never held by a step-8 genome
+3073100.3	False		0	False	0.0		below	Cetobacterium_A	Fusobacteriaceae	Cetobacterium_A colombiensis	dissolved	held by a genome that dissolved (below_floor)
+1120962.3	True	1120962.3	1	False	39.14285714285714	0.9707782636938829	species	Alcaligenes	Burkholderiaceae	Alcaligenes phenolicus	same family as a step-8 genome	dropped by its surviving genome
+2665157.3	True	2665157.3	1	False	19.0	0.9715010626227455	species	Fusobacterium_B	Fusobacteriaceae	Fusobacterium_B sp010367435	congener of a step-8 genome (same genus)	never held by a step-8 genome
+1961470.3	True	1961470.3	1	False	20.0	0.9686001555058844	species				no GTDB lineage	never held by a step-8 genome
+29542.6	True	29542.6	1	False	18.5	0.9565462635237363	species	Syntrophotalea	Syntrophotaleaceae	Syntrophotalea acetylenica	same family as a step-8 genome	never held by a step-8 genome
+2528176.3	False		0	False	0.0		below	Chloroploca	Chloroflexaceae	Chloroploca mongolica	dissolved	dropped by its surviving genome
+2910166.45	True	2910166.45	1	False	17.0	0.9596222859612373	species	DATFJM01	GW2011-AR1	DATFJM01 sp035269225	family new to the `_c` genomes	never held by a step-8 genome
+1689272.8	True	1689272.8	1	False	17.0	0.9615709403372934	species				no GTDB lineage	never held by a step-8 genome
+1703390.4	True	1703390.4	1	False	33.5	0.954578752727251	species	SG8-39	SG8-39	SG8-39 sp001303445	same family as a step-8 genome	dropped by its surviving genome
+1708783.3	False		0	False	0.0		below	Halopseudomonas	Pseudomonadaceae	Halopseudomonas oceani	dissolved	held by a genome that dissolved (no_candidate)
+370622.14	True	370622.14	1	False	36.0	0.9634616722219227	species				no GTDB lineage	held by a genome that dissolved (below_floor)
+342113.3	True	342113.3	1	False	19.142857142857142	0.9362763216909934	genus	Burkholderia	Burkholderiaceae	Burkholderia oklahomensis	congener of a step-8 genome (same genus)	never held by a step-8 genome
+2590020.3	True	2590020.3	1	False	23.0	0.9511833559287947	species	Sulfurimonas	Sulfurimonadaceae	Sulfurimonas sediminis	congener of a step-8 genome (same genus)	held by a genome that dissolved (below_floor)
+2528023.3	True	2528023.3	1	False	24.0	0.9726548663037988	species	Urbifossiella	Gemmataceae	Urbifossiella limnaea	same family as a step-8 genome	dropped by its surviving genome
+373994.3	True	373994.3	1	False	26.0	0.9673486603968316	species	Rivularia	Nostocaceae	Rivularia sp000316665	congener of a step-8 genome (same genus)	never held by a step-8 genome
+2885762.3	True	2885762.3	1	False	31.0	0.9417369130117431	genus				no GTDB lineage	held by a genome that dissolved (below_floor)
+526216.3	True	526216.3	1	False	39.0	0.9473483361546732	genus	Oceanibaculum	Oceanibaculaceae	Oceanibaculum indicum	family new to the `_c` genomes	never held by a step-8 genome
+426703.17	True	426703.17	1	False	23.0	0.9265191342237379	genus				no GTDB lineage	never held by a step-8 genome
+69974.4	True	69974.4	1	False	33.0	0.9501257178988537	species	Mesorhizobium	Rhizobiaceae	Mesorhizobium plurifarium	congener of a step-8 genome (same genus)	held by a genome that dissolved (no_candidate)
+1619897.5	True	1619897.5	1	False	14.0	0.9526961706961213	species	ELB16-189	Cyclobacteriaceae	ELB16-189 sp001567185	same family as a step-8 genome	never held by a step-8 genome
+330915.6	False		0	False	0.0		below				dissolved	dropped by its surviving genome
+3129231.3	True	3129231.3	1	False	17.0	0.9348246025658915	genus	Actinomycetospora	Pseudonocardiaceae	Actinomycetospora aeridis	same family as a step-8 genome	dropped by its surviving genome
+989403.4	True	989403.4	1	False	16.0	0.957900417500539	species	Pseudovibrio	Stappiaceae	Pseudovibrio axinellae	same family as a step-8 genome	held by a genome that dissolved (no_candidate)
+412056.345	False		0	False	0.0		below				dissolved	held by a genome that dissolved (no_candidate)
+97084.5	True	97084.5	1	False	20.0	0.9621329597313594	species				no GTDB lineage	never held by a step-8 genome
+657654.3	True	657654.3	1	False	44.5	0.9578415991178092	species	Rhodanobacter	Rhodanobacteraceae	Rhodanobacter caeni	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+2527972.3	True	2527972.3	1	False	24.0	0.9597153498576492	species	Aeoliella	Lacipirellulaceae	Aeoliella mucimassa	same family as a step-8 genome	never held by a step-8 genome
+2502187.3	True	2502187.3	1	False	29.625	0.9492456028269781	genus	Hydrogenophaga	Burkholderiaceae	Hydrogenophaga sp005503365	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2653166.3	True	2653166.3	1	False	38.0	0.9563996620032984	species	Pseudomonas_E	Pseudomonadaceae	Pseudomonas_E sp902506535	congener of a step-8 genome (same genus)	dropped by its surviving genome
+760192.29	True	760192.29	1	False	16.0	0.9554087794374033	species				no GTDB lineage	never held by a step-8 genome
+1509431.9	True	1509431.9	1	False	50.2	0.9758751792563607	species				no GTDB lineage	held by a genome that dissolved (no_candidate)
+2016057.3	True	2016057.3	1	False	8.0	0.959648569023569	species	Thermocoleostomius	Elainellaceae	Thermocoleostomius sinensis	same family as a step-8 genome	never held by a step-8 genome
+1262449.5	True	1262449.5	1	False	5.0	0.9545945945945945	species	Clostridium_I	Clostridiaceae	Clostridium_I pasteurianum	same family as a step-8 genome	never held by a step-8 genome
+1751046.3	True	1751046.3	1	False	21.0	0.9606186257734484	species	Fluviibacter	Rhodocyclaceae	Fluviibacter phosphoraccumulans	same family as a step-8 genome	never held by a step-8 genome
+312019.4	True	312019.4	1	False	16.0	0.9720467156851018	species	G958295825	Entotheonellaceae	G958295825 sp958295825	family new to the `_c` genomes	never held by a step-8 genome
+3149045.3	True	3149045.3	1	False	16.0	0.9517978799022981	species	Thiothrix	Thiotrichaceae	Thiothrix namsaraevi	congener of a step-8 genome (same genus)	dropped by its surviving genome
+908966.3	True	908966.3	1	False	21.0	0.9648808915663506	species				no GTDB lineage	held by a genome that dissolved (below_floor)
+565.8	False		0	False	0.0		below	Atlantibacter	Enterobacteriaceae	Atlantibacter hermannii	dissolved	held by a genome that dissolved (no_candidate)
+1114880.35	True	1114880.35	1	False	27.0	0.9539771604280255	species				no GTDB lineage	held by a genome that dissolved (below_floor)
+2046886.5	True	2046886.5	1	False	12.0	0.984958453665704	species				no GTDB lineage	never held by a step-8 genome
+159087.6	True	159087.6	1	False	16.0	0.9588453831390694	species	Azonexus	Rhodocyclaceae	Azonexus sp018262245	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2600299.3	True	2600299.3	1	False	41.0	0.9455459923803544	genus	Roseibium	Stappiaceae	Roseibium aestuarii	congener of a step-8 genome (same genus)	dropped by its surviving genome
+1617415.5	True	1889774.25;1617415.5	2	True	15.0	0.913469268251877	genus	Villigracilis	Villigracilaceae	Villigracilis sp001567105	same family as a step-8 genome	never held by a step-8 genome
+1913989.4561	True	1913989.4561	1	False	35.0	0.9582647868406163	species	DASQZJ01	UBA5335	DASQZJ01 sp035638775	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2896527.8	True	2896527.8	1	False	17.0	0.9826747238179694	species				no GTDB lineage	dropped by its surviving genome
+1985742.15	True	1985742.15	1	False	15.0	0.9387344004495493	genus	Cephaloticoccus	Opitutaceae	Cephaloticoccus sp021734075	same family as a step-8 genome	never held by a step-8 genome
+2968969.20	True	2968969.20	1	False	26.642857142857142	0.9481105110303847	genus				no GTDB lineage	dropped by its surviving genome
+74829.91	True	74829.91	1	False	34.0	0.9500320048866873	species				no GTDB lineage	dropped by its surviving genome
+3111523.3	True	3111523.3	1	False	16.0	0.9545192447953224	species	Rosettibacter	Melioribacteraceae	Rosettibacter primus	same family as a step-8 genome	never held by a step-8 genome
+1946908.3	True	1946908.3	1	False	17.0	0.9793763461228799	species	UBA1672	Micavibrionaceae	UBA1672 sp002320665	family new to the `_c` genomes	never held by a step-8 genome
+546367.24	True	546367.24	1	False	23.0	0.9601282623773683	species	Hafnia	Enterobacteriaceae	Hafnia paralvei	same family as a step-8 genome	never held by a step-8 genome
+3076528.3	True	3076528.3	1	False	21.0	0.9901019339587471	species	Zeuxoniibacter	Persebacteraceae	Zeuxoniibacter abyssi	family new to the `_c` genomes	never held by a step-8 genome
+1909734.3	True	1909734.3	1	False	45.5	0.9388991311918529	genus	Oceanibaculum	Oceanibaculaceae	Oceanibaculum nanhaiense	family new to the `_c` genomes	never held by a step-8 genome
+216778.36	True	216778.36	1	False	31.0	0.9545506998332864	species	Pseudomonas_E	Pseudomonadaceae	Pseudomonas_E vlassakiae	congener of a step-8 genome (same genus)	dropped by its surviving genome
+134375.41	True	134375.41	1	False	45.5	0.9493338665826218	genus	Bordetella_A	Burkholderiaceae_C		congener of a step-8 genome (same genus)	held by a genome that dissolved (below_floor)
+2038411.11	True	2038411.11	1	False	25.0	0.9641745524598114	species	Imperialibacter	Cyclobacteriaceae	Imperialibacter sp040222385	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2777972.3	True	2777972.3;1973480.3	2	False	35.5	0.9543740924355637	species				no GTDB lineage	dropped by its surviving genome
+40218.3	True	40218.3	1	False	16.0	0.9882189416228319	species	Desulforhabdus	Syntrophobacteraceae	Desulforhabdus amnigena	family new to the `_c` genomes	never held by a step-8 genome
+2107706.3	True	2107706.3	1	False	28.0	0.9752927790870479	species	Microcoleus	Microcoleaceae	Microcoleus sp003003725	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+237258.26	True	237258.26	1	False	29.0	0.9452056774376596	genus	Cloacibacterium	Weeksellaceae	Cloacibacterium normanense	same family as a step-8 genome	dropped by its surviving genome
+2789015.4	True	2789015.4	1	False	20.0	0.9775541182383749	species	Vampirococcus	Absconditicoccaceae	Vampirococcus lugosii	same family as a step-8 genome	never held by a step-8 genome
+2024824.75	True	2024824.75	1	False	20.0	0.9695556310058009	species				no GTDB lineage	dropped by its surviving genome
+3230971.3	False		0	False	0.0		below				dissolved	held by a genome that dissolved (below_floor)
+2028576.3	True	2028576.3	1	False	10.0	0.9006721324195162	genus				no GTDB lineage	never held by a step-8 genome
+463794.5	True	46679.5	1	True	32.0	0.9644384048113727	species	Pseudomonas_E	Pseudomonadaceae	Pseudomonas_E sp002874965	congener of a step-8 genome (same genus)	never held by a step-8 genome
+2952224.4	True	2952224.4	1	False	23.0	0.978017007426809	species				no GTDB lineage	never held by a step-8 genome
+2448779.9	True	2448779.9	1	False	12.0	0.973485144057623	species	Sediminibacterium	Chitinophagaceae	Sediminibacterium sp013297995	same family as a step-8 genome	never held by a step-8 genome
+2914710.3	False		0	False	0.0		below	Sphaerotilus	Burkholderiaceae	Sphaerotilus microaerophilus	dissolved	held by a genome that dissolved (no_candidate)
+1766203.5	True	1766203.5	1	False	13.0	0.9554251508295626	species	Abyssisolibacter	MCWD3	Abyssisolibacter fermentans	family new to the `_c` genomes	never held by a step-8 genome
+3023183.3	True	3023183.3	1	False	30.0	0.9558850952429396	species				no GTDB lineage	dropped by its surviving genome
+1450648.3	True	1450648.3	1	False	9.0	0.9560088058429028	species	Clostridium_AE	Clostridiaceae	Clostridium_AE oryzae	same family as a step-8 genome	never held by a step-8 genome
+713588.4	True	713588.4	1	False	18.0	0.9623256664923728	species	Kaistella	Weeksellaceae	Kaistella chaponensis	same family as a step-8 genome	dropped by its surviving genome
+2497877.3	True	2497877.3	1	False	31.5	0.9574214493761305	species	Peristeroidobacter	Steroidobacteraceae	Peristeroidobacter soli	congener of a step-8 genome (same genus)	dropped by its surviving genome
+1005994.3	True	1005994.3	1	False	15.0	0.9581653582332553	species	Trabulsiella	Enterobacteriaceae	Trabulsiella guamensis	same family as a step-8 genome	dropped by its surviving genome
+2823802.12	True	2823802.12	1	False	48.1	0.9719359981110919	species	G949788275	Weeksellaceae	G949788275 sp949788275	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+3042312.5	False		0	False	0.0		below				dissolved	held by a genome that dissolved (below_floor)
+2293560.21	True	2293560.21	1	False	19.0	0.9618331685599742	species				no GTDB lineage	never held by a step-8 genome
+948465.3	True	948465.3	1	False	4.0	0.9353608630952381	genus	MGBC122484	Gastranaerophilaceae	MGBC122484 sp910577395	family new to the `_c` genomes	never held by a step-8 genome
+113355.7	True	113355.7	1	False	13.0	0.943172516157226	genus	Geminocystis	Cyanobacteriaceae	Geminocystis herdmanii	same family as a step-8 genome	never held by a step-8 genome
+1842136.3	True	1842136.3	1	False	21.5	0.9439532775181236	genus				no GTDB lineage	held by a genome that dissolved (below_floor)
+1834181.3	True	1834181.3	1	False	3.0	0.9317889317889317	genus	Enterococcus	Enterococcaceae	Enterococcus mansonii	congener of a step-8 genome (same genus)	never held by a step-8 genome
+2231116.13	True	2231116.13	1	False	17.0	0.9753695824695328	species	JAENYC01	Haloplasmataceae	JAENYC01 sp018394295	family new to the `_c` genomes	dropped by its surviving genome
+2943848.3	True	2943848.3	1	False	17.0	0.9762723378994909	species	Duganella	Burkholderiaceae	Duganella sp041874725	same family as a step-8 genome	held by a genome that dissolved (below_floor)
+269237.35	True	269237.35	1	False	10.0	0.8893184849022303	genus				no GTDB lineage	never held by a step-8 genome
+2569859.3	False		0	False	0.0		below	Streptomyces	Streptomycetaceae	Streptomyces albicerus	dissolved	never held by a step-8 genome
+683339.4	True	683339.4	1	False	71.33333333333334	0.9793663911050998	species				no GTDB lineage	dropped by its surviving genome
+2970805.9	True	2970805.9	1	False	15.0	0.9773320158102767	species	Limnoglobus	Gemmataceae	Limnoglobus sp041742055	same family as a step-8 genome	never held by a step-8 genome
+1439330.3	True	1439330.3	1	False	14.0	0.9239888441269143	genus	Enterobacter	Enterobacteriaceae	Enterobacter roggenkampii	congener of a step-8 genome (same genus)	never held by a step-8 genome
+339861.3	True	339861.3	1	False	32.0	0.9695773684708151	species	Clostridium_AM	Clostridiaceae	Clostridium_AM aciditolerans	congener of a step-8 genome (same genus)	dropped by its surviving genome
+673548.5	True	1519356.10;2518621.11	2	True	16.5	0.9873233123576294	species	Comamonas	Burkholderiaceae	Comamonas terrae	congener of a step-8 genome (same genus)	dropped by its surviving genome
+2044521.3	False		0	False	0.0		below	Natrarchaeobaculum	Natrialbaceae	Natrarchaeobaculum sulfurireducens	dissolved	never held by a step-8 genome
+39483.142	True	1408283.5;1491.1045;39483.142	3	True	10.0	0.9452912463390823	genus				no GTDB lineage	never held by a step-8 genome
+1123404.4	True	1123404.4;43131.5;1472417.60;2683910.4	4	False	23.0	0.9647974474391451	species	Tissierella	Tissierellaceae	Tissierella praeacuta	congener of a step-8 genome (same genus)	never held by a step-8 genome
+863449.3	True	863449.3	1	False	12.0	0.9597379928762134	species	Cytobacillus	DSM-18226	Cytobacillus purgationiresistens	congener of a step-8 genome (same genus)	never held by a step-8 genome
+3402275.3	True	1364933.4;1419722.4;1230456.3;2583992.3;3402275.3	5	True	39.0	0.9495906036994061	genus				no GTDB lineage	never held by a step-8 genome
+2364795.3	True	2364795.3	1	False	4.0	0.9488136241867585	genus	Tractidigestivibacter	Atopobiaceae	Tractidigestivibacter sp900605015	family new to the `_c` genomes	never held by a step-8 genome
+43678.13	True	43678.13	1	False	11.0	0.9711182613541284	species				no GTDB lineage	never held by a step-8 genome
+1683.119	True	1683.119;1182568.3	2	False	4.0	0.91005291005291	genus				no GTDB lineage	never held by a step-8 genome
+1957.3	False		0	False	0.0		below	Streptomyces	Streptomycetaceae	Streptomyces sclerotialus_B	dissolved	never held by a step-8 genome
+3120109.13	True	3120109.13	1	False	4.0	0.935064935064935	genus				no GTDB lineage	never held by a step-8 genome
+1302715.7	True	1302715.7	1	False	4.0	0.9953703703703703	species	UBA6601	UBA9615		family new to the `_c` genomes	never held by a step-8 genome
+1997.6	True	1997.6	1	False	17.0	0.9618340951602121	species				no GTDB lineage	held by a genome that dissolved (no_candidate)
+1948317.3	False		0	False	0.0		below	UBA2766	UBA2766	UBA2766 sp002352645	dissolved	never held by a step-8 genome
+1582259.3	False		0	False	0.0		below	Gudongella	Tissierellaceae	Gudongella oleilytica	dissolved	never held by a step-8 genome

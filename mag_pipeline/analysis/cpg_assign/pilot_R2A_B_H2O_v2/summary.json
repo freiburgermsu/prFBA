@@ -1,0 +1,272 @@
+{
+ "stage": "cpg_assign",
+ "created": "2026-12-09 11:15:27 CST",
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2",
+ "work": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/runs/_cpg_assign",
+ "taxfold_dir": "mag_pipeline/analysis/taxfold/pilot_R2A_B_H2O_v2_nonpoolfold",
+ "cpg_dir": "mag_pipeline/analysis/cluster_pgenome/pilot_R2A_B_H2O_v2_nonpoolfold_dna",
+ "cpg_hits_dir": "mag_pipeline/analysis/cpg_hits/pilot_R2A_B_H2O_v2",
+ "exclude_credited_from": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2A_B_H2O.combined_031/recruit/read_assignments.parquet",
+ "mag_refs": "groups",
+ "max_iter": 30,
+ "stop_share": 0.001,
+ "train_with_hits": {
+  "read_pair": 137323,
+  "contig": 5457
+ },
+ "n_fragments": 2038521,
+ "in_scope": {
+  "read_pair": 1942766,
+  "contig": 38521
+ },
+ "with_hits": {
+  "read_pair": 273932,
+  "contig": 10820
+ },
+ "targets": {
+  "mags": 28,
+  "pool_mags": 12,
+  "cgenomes": 2234,
+  "excluded_gids": 46
+ },
+ "C0": {
+  "pairs_both": 95685,
+  "equal": 94784,
+  "share_equal": 0.9905836860531954,
+  "only_step8": 317,
+  "only_new": 7128,
+  "median_abs_diff": 0.0,
+  "passed": true
+ },
+ "C1": {
+  "genomes": 2234,
+  "identical_sets": 2233,
+  "share": 0.9995523724261415,
+  "reasons": {
+   "kept": 2234
+  }
+ },
+ "converged": true,
+ "iterations": 5,
+ "dissolved": {
+  "below_floor": 130,
+  "no_candidate": 288,
+  "no_members": 60
+ },
+ "live_cgenomes_final": 1756,
+ "mass_initial": {
+  "read_pair": {
+   "cgenome": 110003.0,
+   "mag_failed_qc": 55231.0,
+   "mag_pool": 65930.0,
+   "pooled": 2046.0,
+   "unassigned": 1709556.0
+  },
+  "contig": {
+   "cgenome": 2952.0,
+   "mag_failed_qc": 1642.0,
+   "mag_pool": 3633.0,
+   "pooled": 536.0,
+   "unassigned": 29758.0
+  }
+ },
+ "mass_static_B1": {
+  "read_pair": {
+   "cgenome": 201775.54482177354,
+   "mag_failed_qc": 16265.106392216745,
+   "mag_pool": 12052.794384855297,
+   "pooled": 1179.5544011544011,
+   "unassigned": 1711493.0
+  },
+  "contig": {
+   "cgenome": 5763.8733918128655,
+   "mag_failed_qc": 1791.259941520468,
+   "mag_pool": 2108.366666666667,
+   "pooled": 348.5,
+   "unassigned": 28509.0
+  }
+ },
+ "mass_final": {
+  "read_pair": {
+   "cgenome": 198113.99560213176,
+   "mag_failed_qc": 16795.85785048285,
+   "mag_pool": 12050.688214052028,
+   "pooled": 1185.4583333333333,
+   "unassigned": 1714620.0
+  },
+  "contig": {
+   "cgenome": 5724.6,
+   "mag_failed_qc": 1819.2,
+   "mag_pool": 2080.7,
+   "pooled": 349.5,
+   "unassigned": 28547.0
+  }
+ },
+ "orphan": {
+  "read_pair": 45786,
+  "contig": 846
+ },
+ "agreement": {
+  "abstain_floor|read_pair|train": {
+   "n": 13735,
+   "same_target": 0,
+   "unassigned": 8332
+  },
+  "abstain_floor|read_pair|test": {
+   "n": 13430,
+   "same_target": 0,
+   "unassigned": 8196
+  },
+  "abstain_floor|contig|train": {
+   "n": 280,
+   "same_target": 0,
+   "unassigned": 124
+  },
+  "abstain_floor|contig|test": {
+   "n": 282,
+   "same_target": 0,
+   "unassigned": 123
+  },
+  "abstain_tier|read_pair|train": {
+   "n": 426,
+   "same_target": 0,
+   "unassigned": 147
+  },
+  "abstain_tier|read_pair|test": {
+   "n": 410,
+   "same_target": 0,
+   "unassigned": 130
+  },
+  "abstain_tier|contig|train": {
+   "n": 116,
+   "same_target": 0,
+   "unassigned": 11
+  },
+  "abstain_tier|contig|test": {
+   "n": 111,
+   "same_target": 0,
+   "unassigned": 17
+  },
+  "cgenome|read_pair|train": {
+   "n": 55064,
+   "same_target": 24374,
+   "unassigned": 4526
+  },
+  "cgenome|read_pair|test": {
+   "n": 54939,
+   "same_target": 23855,
+   "unassigned": 4807
+  },
+  "cgenome|contig|train": {
+   "n": 1500,
+   "same_target": 448,
+   "unassigned": 121
+  },
+  "cgenome|contig|test": {
+   "n": 1452,
+   "same_target": 399,
+   "unassigned": 100
+  },
+  "fold_fail|read_pair|train": {
+   "n": 27689,
+   "same_target": 6367,
+   "unassigned": 2184
+  },
+  "fold_fail|read_pair|test": {
+   "n": 27542,
+   "same_target": 6376,
+   "unassigned": 2244
+  },
+  "fold_fail|contig|train": {
+   "n": 812,
+   "same_target": 231,
+   "unassigned": 39
+  },
+  "fold_fail|contig|test": {
+   "n": 830,
+   "same_target": 238,
+   "unassigned": 27
+  },
+  "fold_pass|read_pair|train": {
+   "n": 33403,
+   "same_target": 4885,
+   "unassigned": 7586
+  },
+  "fold_pass|read_pair|test": {
+   "n": 33415,
+   "same_target": 4804,
+   "unassigned": 7615
+  },
+  "fold_pass|contig|train": {
+   "n": 1915,
+   "same_target": 734,
+   "unassigned": 140
+  },
+  "fold_pass|contig|test": {
+   "n": 1884,
+   "same_target": 726,
+   "unassigned": 123
+  },
+  "pooled|read_pair|train": {
+   "n": 596,
+   "same_target": 583,
+   "unassigned": 0
+  },
+  "pooled|read_pair|test": {
+   "n": 562,
+   "same_target": 549,
+   "unassigned": 0
+  },
+  "pooled|contig|train": {
+   "n": 185,
+   "same_target": 147,
+   "unassigned": 0
+  },
+  "pooled|contig|test": {
+   "n": 185,
+   "same_target": 157,
+   "unassigned": 0
+  },
+  "unclustered:no_hit|read_pair|train": {
+   "n": 835268,
+   "same_target": 0,
+   "unassigned": 833190
+  },
+  "unclustered:no_hit|read_pair|test": {
+   "n": 837686,
+   "same_target": 0,
+   "unassigned": 835652
+  },
+  "unclustered:no_hit|contig|train": {
+   "n": 14441,
+   "same_target": 0,
+   "unassigned": 13815
+  },
+  "unclustered:no_hit|contig|test": {
+   "n": 14502,
+   "same_target": 0,
+   "unassigned": 13907
+  },
+  "unclustered:uninformative|read_pair|train": {
+   "n": 4327,
+   "same_target": 0,
+   "unassigned": 2
+  },
+  "unclustered:uninformative|read_pair|test": {
+   "n": 4274,
+   "same_target": 0,
+   "unassigned": 9
+  },
+  "unclustered:uninformative|contig|train": {
+   "n": 12,
+   "same_target": 0,
+   "unassigned": 0
+  },
+  "unclustered:uninformative|contig|test": {
+   "n": 14,
+   "same_target": 0,
+   "unassigned": 0
+  }
+ },
+ "seconds": 87.8
+}

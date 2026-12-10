@@ -1,0 +1,2264 @@
+genome	cls	alive	refs	centrality	dissolved
+R2A_B_H2O__cpg.0001	cgenome	False			28;starved
+R2A_B_H2O__cpg.0002	cgenome	False			10;starved
+R2A_B_H2O__cpg.0003	cgenome	False			26;starved
+R2A_B_H2O__cpg.0004	cgenome	False			14;starved
+R2A_B_H2O__cpg.0005	cgenome	True	2026785.122	1.0000	;
+R2A_B_H2O__cpg.0006	cgenome	False			16;starved
+R2A_B_H2O__cpg.0007	cgenome	True	3059210.4	1.0000	;
+R2A_B_H2O__cpg.0008	cgenome	True	77133.3460	1.0000	;
+R2A_B_H2O__cpg.0009	cgenome	False			12;starved
+R2A_B_H2O__cpg.0010	cgenome	True	2666344.29	1.0000	;
+R2A_B_H2O__cpg.0011	cgenome	True	2501515.5;490185.4;2183910.3	1.0000;0.8338;0.7710	;
+R2A_B_H2O__cpg.0012	cgenome	True	2026785.17	1.0000	;
+R2A_B_H2O__cpg.0013	cgenome	True	3109346.5	1.0000	;
+R2A_B_H2O__cpg.0014	cgenome	True	2806302.3;2806299.3	1.0000;0.9884	;
+R2A_B_H2O__cpg.0015	cgenome	True	198252.62	1.0000	;
+R2A_B_H2O__cpg.0016	cgenome	False			16;starved
+R2A_B_H2O__cpg.0017	cgenome	True	2044508.3;2044512.3;2044509.3	1.0000;0.8487;0.8320	;
+R2A_B_H2O__cpg.0018	cgenome	False			10;starved
+R2A_B_H2O__cpg.0019	cgenome	True	1033846.15	1.0000	;
+R2A_B_H2O__cpg.0020	cgenome	True	1655594.4	1.0000	;
+R2A_B_H2O__cpg.0021	cgenome	False			40;starved
+R2A_B_H2O__cpg.0022	cgenome	True	2052185.37	1.0000	;
+R2A_B_H2O__cpg.0023	cgenome	False			14;starved
+R2A_B_H2O__cpg.0024	cgenome	False			10;starved
+R2A_B_H2O__cpg.0025	cgenome	True	3062594.3	1.0000	;
+R2A_B_H2O__cpg.0026	cgenome	False			11;starved
+R2A_B_H2O__cpg.0027	cgenome	False			20;starved
+R2A_B_H2O__cpg.0028	cgenome	True	2049433.203	1.0000	;
+R2A_B_H2O__cpg.0029	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0030	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0031	cgenome	True	1859131.3;1859131.6;1859130.3	1.0000;0.9620;0.8065	;
+R2A_B_H2O__cpg.0032	cgenome	True	2026719.53	1.0000	;
+R2A_B_H2O__cpg.0033	cgenome	True	2066530.33;1009423.5;555950.5	1.0000;0.9584;0.6764	;
+R2A_B_H2O__cpg.0034	cgenome	True	873191.9;1912877.3;1315211.6;1315211.5;1849015.3	1.0000;0.9304;0.7874;0.7825;0.6267	;
+R2A_B_H2O__cpg.0035	cgenome	True	2706887.4;2697469.3;1168034.5	1.0000;0.6674;0.5103	;
+R2A_B_H2O__cpg.0036	cgenome	False			19;starved
+R2A_B_H2O__cpg.0037	cgenome	True	1872443.4	1.0000	;
+R2A_B_H2O__cpg.0038	cgenome	True	2024843.235;3477454.3;3477453.3;3477456.3;3477457.3	1.0000;0.9885;0.9522;0.8974;0.8479	;
+R2A_B_H2O__cpg.0039	cgenome	True	2053516.107	1.0000	;
+R2A_B_H2O__cpg.0040	cgenome	True	3402277.3	1.0000	;
+R2A_B_H2O__cpg.0041	cgenome	True	2202732.111;2169593.94	1.0000;0.6405	;
+R2A_B_H2O__cpg.0042	cgenome	True	1249473.3;1434204.3;28450.1853;1435989.3;28450.89	1.0000;0.9703;0.8763;0.8599;0.8493	;
+R2A_B_H2O__cpg.0043	cgenome	True	1641875.7	1.0000	;
+R2A_B_H2O__cpg.0044	cgenome	True	1898104.2676	1.0000	;
+R2A_B_H2O__cpg.0045	cgenome	True	176102.5;247523.3	1.0000;0.6979	;
+R2A_B_H2O__cpg.0046	cgenome	True	2174842.3;3041265.4;3041258.3	1.0000;0.6544;0.6166	;
+R2A_B_H2O__cpg.0047	cgenome	False			10;starved
+R2A_B_H2O__cpg.0048	cgenome	False			14;starved
+R2A_B_H2O__cpg.0049	cgenome	True	3024416.22	1.0000	;
+R2A_B_H2O__cpg.0050	cgenome	False			9;starved
+R2A_B_H2O__cpg.0051	cgenome	True	2006849.243	1.0000	;
+R2A_B_H2O__cpg.0052	cgenome	True	2099678.108	1.0000	;
+R2A_B_H2O__cpg.0053	cgenome	True	2306054.61	1.0000	;
+R2A_B_H2O__cpg.0054	cgenome	True	413816.8;634157.3	1.0000;0.9900	;
+R2A_B_H2O__cpg.0055	cgenome	True	1913988.3007	1.0000	;
+R2A_B_H2O__cpg.0056	cgenome	True	1898111.170	1.0000	;
+R2A_B_H2O__cpg.0057	cgenome	True	2024849.74	1.0000	;
+R2A_B_H2O__cpg.0058	cgenome	False			7;starved
+R2A_B_H2O__cpg.0059	cgenome	True	2026775.225	1.0000	;
+R2A_B_H2O__cpg.0060	cgenome	False			1;merged:R2A_B_H2O__cpg.0024
+R2A_B_H2O__cpg.0061	cgenome	True	1765.172	1.0000	;
+R2A_B_H2O__cpg.0062	cgenome	True	2546201.6	1.0000	;
+R2A_B_H2O__cpg.0063	cgenome	True	2762760.3	1.0000	;
+R2A_B_H2O__cpg.0064	cgenome	True	2511997.3;3252678.3;2216978.3;268735.3	1.0000;0.9204;0.7957;0.6737	;
+R2A_B_H2O__cpg.0065	cgenome	True	1971234.4	1.0000	;
+R2A_B_H2O__cpg.0066	cgenome	True	50741.122	1.0000	;
+R2A_B_H2O__cpg.0067	cgenome	True	2026775.33;744985.3;1913988.2978	1.0000;0.7253;0.5344	;
+R2A_B_H2O__cpg.0068	cgenome	True	2590022.3	1.0000	;
+R2A_B_H2O__cpg.0069	cgenome	True	2201156.191	1.0000	;
+R2A_B_H2O__cpg.0070	cgenome	True	147248.4	1.0000	;
+R2A_B_H2O__cpg.0071	cgenome	True	2478489.14	1.0000	;
+R2A_B_H2O__cpg.0072	cgenome	True	2202734.836	1.0000	;
+R2A_B_H2O__cpg.0073	cgenome	True	1913989.3875	1.0000	;
+R2A_B_H2O__cpg.0074	cgenome	True	2248762.3	1.0000	;
+R2A_B_H2O__cpg.0075	cgenome	True	1948890.256	1.0000	;
+R2A_B_H2O__cpg.0076	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0077	cgenome	False			6;starved
+R2A_B_H2O__cpg.0078	cgenome	True	69974.4;1449348.3;1209958.6;763057.9;1871066.321	1.0000;0.9465;0.8459;0.8293;0.7631	;
+R2A_B_H2O__cpg.0079	cgenome	False			7;starved
+R2A_B_H2O__cpg.0080	cgenome	True	2998507.3	1.0000	;
+R2A_B_H2O__cpg.0081	cgenome	True	3024413.41	1.0000	;
+R2A_B_H2O__cpg.0082	cgenome	True	2026806.103;2992241.3;2992239.3	1.0000;0.9746;0.8164	;
+R2A_B_H2O__cpg.0083	cgenome	False			12;starved
+R2A_B_H2O__cpg.0084	cgenome	True	1856682.3	1.0000	;
+R2A_B_H2O__cpg.0085	cgenome	False			7;starved
+R2A_B_H2O__cpg.0086	cgenome	True	2725313.35	1.0000	;
+R2A_B_H2O__cpg.0087	cgenome	False			18;starved
+R2A_B_H2O__cpg.0088	cgenome	True	2026776.29;3230979.3	1.0000;0.5382	;
+R2A_B_H2O__cpg.0089	cgenome	False			12;starved
+R2A_B_H2O__cpg.0090	cgenome	False			13;starved
+R2A_B_H2O__cpg.0091	cgenome	True	3020899.4;3020900.3	1.0000;0.6382	;
+R2A_B_H2O__cpg.0092	cgenome	False			9;starved
+R2A_B_H2O__cpg.0093	cgenome	True	560819.5;1913988.2390	1.0000;0.7516	;
+R2A_B_H2O__cpg.0094	cgenome	False			9;starved
+R2A_B_H2O__cpg.0095	cgenome	False			11;starved
+R2A_B_H2O__cpg.0096	cgenome	True	1655433.46	1.0000	;
+R2A_B_H2O__cpg.0097	cgenome	False			13;starved
+R2A_B_H2O__cpg.0098	cgenome	True	268739.6	1.0000	;
+R2A_B_H2O__cpg.0099	cgenome	True	2961944.3	1.0000	;
+R2A_B_H2O__cpg.0100	cgenome	True	2995303.3;2995304.3;2996787.3;889268.8;2995305.3	1.0000;0.9708;0.8632;0.8582;0.7002	;
+R2A_B_H2O__cpg.0101	cgenome	False			16;starved
+R2A_B_H2O__cpg.0102	cgenome	True	2862749.6	1.0000	;
+R2A_B_H2O__cpg.0103	cgenome	False			5;starved
+R2A_B_H2O__cpg.0104	cgenome	True	2093808.26	1.0000	;
+R2A_B_H2O__cpg.0105	cgenome	True	3065857.5	1.0000	;
+R2A_B_H2O__cpg.0106	cgenome	False			12;starved
+R2A_B_H2O__cpg.0107	cgenome	True	3059076.8	1.0000	;
+R2A_B_H2O__cpg.0108	cgenome	True	571177.3	1.0000	;
+R2A_B_H2O__cpg.0109	cgenome	False			9;starved
+R2A_B_H2O__cpg.0110	cgenome	True	3344876.3	1.0000	;
+R2A_B_H2O__cpg.0111	cgenome	True	2049434.21;2049434.4;2049434.24;2049434.22;2049434.5	1.0000;0.8082;0.8030;0.5304;0.5115	;
+R2A_B_H2O__cpg.0112	cgenome	True	1616788.3	1.0000	;
+R2A_B_H2O__cpg.0113	cgenome	False			13;starved
+R2A_B_H2O__cpg.0114	cgenome	True	1061.52;1061.16	1.0000;0.9239	;
+R2A_B_H2O__cpg.0115	cgenome	False			10;starved
+R2A_B_H2O__cpg.0116	cgenome	True	2007306.10	1.0000	;
+R2A_B_H2O__cpg.0117	cgenome	True	2026735.1832;88274.4	1.0000;0.6674	;
+R2A_B_H2O__cpg.0118	cgenome	False			7;starved
+R2A_B_H2O__cpg.0119	cgenome	False			12;starved
+R2A_B_H2O__cpg.0120	cgenome	False			11;starved
+R2A_B_H2O__cpg.0121	cgenome	True	2026722.25	1.0000	;
+R2A_B_H2O__cpg.0122	cgenome	True	2576384.3	1.0000	;
+R2A_B_H2O__cpg.0123	cgenome	True	2030824.38	1.0000	;
+R2A_B_H2O__cpg.0124	cgenome	True	2992112.3;1618115.10	1.0000;0.7686	;
+R2A_B_H2O__cpg.0125	cgenome	False			9;starved
+R2A_B_H2O__cpg.0126	cgenome	True	2024843.208	1.0000	;
+R2A_B_H2O__cpg.0127	cgenome	True	3396282.3	1.0000	;
+R2A_B_H2O__cpg.0128	cgenome	True	1892904.3;1298865.5	1.0000;0.8574	;
+R2A_B_H2O__cpg.0129	cgenome	False			6;starved
+R2A_B_H2O__cpg.0130	cgenome	False			6;starved
+R2A_B_H2O__cpg.0131	cgenome	True	477690.3	1.0000	;
+R2A_B_H2O__cpg.0132	cgenome	False			8;starved
+R2A_B_H2O__cpg.0133	cgenome	False			5;starved
+R2A_B_H2O__cpg.0134	cgenome	False			5;merged:R2A_B_H2O__cpg.0045
+R2A_B_H2O__cpg.0135	cgenome	False			7;starved
+R2A_B_H2O__cpg.0136	cgenome	True	2766981.4	1.0000	;
+R2A_B_H2O__cpg.0137	cgenome	False			7;starved
+R2A_B_H2O__cpg.0138	cgenome	True	1048331.3	1.0000	;
+R2A_B_H2O__cpg.0139	cgenome	False			12;starved
+R2A_B_H2O__cpg.0140	cgenome	True	3022444.3;3022440.4	1.0000;0.6581	;
+R2A_B_H2O__cpg.0141	cgenome	False			25;starved
+R2A_B_H2O__cpg.0142	cgenome	False			7;starved
+R2A_B_H2O__cpg.0143	cgenome	True	2954799.8	1.0000	;
+R2A_B_H2O__cpg.0144	cgenome	False			7;starved
+R2A_B_H2O__cpg.0145	cgenome	False			6;starved
+R2A_B_H2O__cpg.0146	cgenome	False			8;starved
+R2A_B_H2O__cpg.0147	cgenome	True	2996788.3;2996789.3;2996787.3;54.28;2995303.3	1.0000;0.9722;0.9548;0.9418;0.8729	;
+R2A_B_H2O__cpg.0148	cgenome	False			4;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0149	cgenome	True	1173585.20	1.0000	;
+R2A_B_H2O__cpg.0150	cgenome	False			1;merged:R2A_B_H2O__cpg.0128
+R2A_B_H2O__cpg.0151	cgenome	False			9;starved
+R2A_B_H2O__cpg.0152	cgenome	False			9;starved
+R2A_B_H2O__cpg.0153	cgenome	False			15;starved
+R2A_B_H2O__cpg.0154	cgenome	False			8;starved
+R2A_B_H2O__cpg.0155	cgenome	True	198252.62;1388755.3	1.0000;0.5081	;
+R2A_B_H2O__cpg.0156	cgenome	True	3058419.3;2093367.10	1.0000;0.8040	;
+R2A_B_H2O__cpg.0157	cgenome	True	2950539.4;2487746.3;3252673.3;3033387.6;2950534.4	1.0000;0.8852;0.6956;0.6956;0.6079	;
+R2A_B_H2O__cpg.0158	cgenome	True	2706888.3	1.0000	;
+R2A_B_H2O__cpg.0159	cgenome	True	2870838.7	1.0000	;
+R2A_B_H2O__cpg.0160	cgenome	True	1123294.3	1.0000	;
+R2A_B_H2O__cpg.0161	cgenome	True	1898104.80	1.0000	;
+R2A_B_H2O__cpg.0162	cgenome	True	1962667.4	1.0000	;
+R2A_B_H2O__cpg.0163	cgenome	True	2666348.59;2995306.3	1.0000;0.8062	;
+R2A_B_H2O__cpg.0164	cgenome	False			14;starved
+R2A_B_H2O__cpg.0165	cgenome	True	3032592.8	1.0000	;
+R2A_B_H2O__cpg.0166	cgenome	True	1215116.3;2792622.3;2579923.3;301.20;1390370.3	1.0000;0.9857;0.9693;0.8127;0.7829	;
+R2A_B_H2O__cpg.0167	cgenome	False			6;starved
+R2A_B_H2O__cpg.0168	cgenome	True	2906515.3;165434.35;572480.3;2044511.3	1.0000;0.8629;0.7371;0.6984	;
+R2A_B_H2O__cpg.0169	cgenome	False			18;starved
+R2A_B_H2O__cpg.0170	cgenome	False			9;starved
+R2A_B_H2O__cpg.0171	cgenome	True	3023143.3;2044940.237;2700027.3	1.0000;0.8260;0.5705	;
+R2A_B_H2O__cpg.0172	cgenome	True	2666344.94	1.0000	;
+R2A_B_H2O__cpg.0173	cgenome	False			10;starved
+R2A_B_H2O__cpg.0174	cgenome	True	2268189.20;1898104.81	1.0000;0.5194	;
+R2A_B_H2O__cpg.0175	cgenome	True	1978231.244	1.0000	;
+R2A_B_H2O__cpg.0176	cgenome	False			48;starved
+R2A_B_H2O__cpg.0177	cgenome	True	67307.7;67265.7;3075627.3;68217.8;2916414.5	1.0000;0.9815;0.9364;0.9133;0.6914	;
+R2A_B_H2O__cpg.0178	cgenome	True	1896145.4	1.0000	;
+R2A_B_H2O__cpg.0179	cgenome	False			8;starved
+R2A_B_H2O__cpg.0180	cgenome	False			5;starved
+R2A_B_H2O__cpg.0181	cgenome	True	2740405.3	1.0000	;
+R2A_B_H2O__cpg.0182	cgenome	True	2910168.41	1.0000	;
+R2A_B_H2O__cpg.0183	cgenome	True	2015316.3;1510531.3;3068632.6;53254.5;1909294.626	1.0000;0.7407;0.6999;0.6064;0.5385	;
+R2A_B_H2O__cpg.0184	cgenome	False			5;starved
+R2A_B_H2O__cpg.0185	cgenome	True	2807742.4;2567971.3	1.0000;0.6291	;
+R2A_B_H2O__cpg.0186	cgenome	True	2684113.3	1.0000	;
+R2A_B_H2O__cpg.0187	cgenome	True	1168035.3	1.0000	;
+R2A_B_H2O__cpg.0188	cgenome	True	314319.6;1408473.3;1541063.10;2652391.3	1.0000;0.9761;0.7674;0.6514	;
+R2A_B_H2O__cpg.0189	cgenome	True	2099678.85	1.0000	;
+R2A_B_H2O__cpg.0190	cgenome	True	658264.19	1.0000	;
+R2A_B_H2O__cpg.0191	cgenome	True	1009415.6	1.0000	;
+R2A_B_H2O__cpg.0192	cgenome	False			8;starved
+R2A_B_H2O__cpg.0193	cgenome	True	3349631.3	1.0000	;
+R2A_B_H2O__cpg.0194	cgenome	True	1823759.3	1.0000	;
+R2A_B_H2O__cpg.0195	cgenome	True	3069302.3	1.0000	;
+R2A_B_H2O__cpg.0196	cgenome	False			5;starved
+R2A_B_H2O__cpg.0197	cgenome	False			10;starved
+R2A_B_H2O__cpg.0198	cgenome	True	1123364.3	1.0000	;
+R2A_B_H2O__cpg.0199	cgenome	True	1266052.3	1.0000	;
+R2A_B_H2O__cpg.0200	cgenome	True	2268189.20;198822.17;1424334.3	1.0000;0.6008;0.5811	;
+R2A_B_H2O__cpg.0201	cgenome	True	1796497.3	1.0000	;
+R2A_B_H2O__cpg.0202	cgenome	True	2518612.182	1.0000	;
+R2A_B_H2O__cpg.0203	cgenome	True	3243767.3	1.0000	;
+R2A_B_H2O__cpg.0204	cgenome	True	1263732.13	1.0000	;
+R2A_B_H2O__cpg.0205	cgenome	True	1926625.3	1.0000	;
+R2A_B_H2O__cpg.0206	cgenome	False			5;starved
+R2A_B_H2O__cpg.0207	cgenome	True	2478489.10	1.0000	;
+R2A_B_H2O__cpg.0208	cgenome	True	2824561.4	1.0000	;
+R2A_B_H2O__cpg.0209	cgenome	True	2864203.3	1.0000	;
+R2A_B_H2O__cpg.0210	cgenome	False			6;starved
+R2A_B_H2O__cpg.0211	cgenome	False			5;starved
+R2A_B_H2O__cpg.0212	cgenome	True	156588.463	1.0000	;
+R2A_B_H2O__cpg.0213	cgenome	True	1836209.3	1.0000	;
+R2A_B_H2O__cpg.0214	cgenome	True	2030927.3367	1.0000	;
+R2A_B_H2O__cpg.0215	cgenome	True	2099678.149	1.0000	;
+R2A_B_H2O__cpg.0216	cgenome	True	2943848.3;2885762.3;3243052.3;3243027.3;2885763.3	1.0000;0.9090;0.8043;0.7910;0.5462	;
+R2A_B_H2O__cpg.0217	cgenome	True	3065857.27	1.0000	;
+R2A_B_H2O__cpg.0218	cgenome	True	450378.4	1.0000	;
+R2A_B_H2O__cpg.0219	cgenome	True	453582.5	1.0000	;
+R2A_B_H2O__cpg.0220	cgenome	True	1229908.8;2508726.3;1582439.9;1502291.6;3569260.3	1.0000;0.9986;0.9429;0.8717;0.8067	;
+R2A_B_H2O__cpg.0221	cgenome	True	1803913.3;2497877.3;2695856.3;1842136.3	1.0000;0.8439;0.7565;0.7480	;
+R2A_B_H2O__cpg.0222	cgenome	True	1965326.6	1.0000	;
+R2A_B_H2O__cpg.0223	cgenome	True	2025948.7	1.0000	;
+R2A_B_H2O__cpg.0224	cgenome	False			23;starved
+R2A_B_H2O__cpg.0225	cgenome	False			5;starved
+R2A_B_H2O__cpg.0226	cgenome	True	570161.5;2937523.3	1.0000;0.6343	;
+R2A_B_H2O__cpg.0227	cgenome	True	3363976.3;3154365.3;3154260.3	1.0000;0.9167;0.7282	;
+R2A_B_H2O__cpg.0228	cgenome	True	1697557.3	1.0000	;
+R2A_B_H2O__cpg.0229	cgenome	True	2760807.51	1.0000	;
+R2A_B_H2O__cpg.0230	cgenome	True	3064548.4	1.0000	;
+R2A_B_H2O__cpg.0231	cgenome	True	3119007.5	1.0000	;
+R2A_B_H2O__cpg.0232	cgenome	True	656.142;1114880.35	1.0000;0.6631	;
+R2A_B_H2O__cpg.0233	cgenome	True	2975960.3;1123320.3;516124.4;159449.5	1.0000;0.7845;0.6983;0.6952	;
+R2A_B_H2O__cpg.0234	cgenome	True	2876116.3;1368474.4;1629550.38	1.0000;0.8548;0.5722	;
+R2A_B_H2O__cpg.0235	cgenome	True	2663843.3	1.0000	;
+R2A_B_H2O__cpg.0236	cgenome	True	2058158.3	1.0000	;
+R2A_B_H2O__cpg.0237	cgenome	True	2910168.44	1.0000	;
+R2A_B_H2O__cpg.0238	cgenome	True	3034334.13	1.0000	;
+R2A_B_H2O__cpg.0239	cgenome	True	1616788.3;1768907.6	1.0000;0.6048	;
+R2A_B_H2O__cpg.0240	cgenome	False			1;merged:R2A_B_H2O__cpg.0056
+R2A_B_H2O__cpg.0241	cgenome	True	1908198.20;51367.16	1.0000;0.5707	;
+R2A_B_H2O__cpg.0242	cgenome	False			5;starved
+R2A_B_H2O__cpg.0243	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0244	cgenome	False			9;starved
+R2A_B_H2O__cpg.0245	cgenome	False			6;starved
+R2A_B_H2O__cpg.0246	cgenome	True	1915382.8;3064531.3;1795310.3	1.0000;0.9645;0.6407	;
+R2A_B_H2O__cpg.0247	cgenome	True	3069604.23	1.0000	;
+R2A_B_H2O__cpg.0248	cgenome	False			4;merged:R2A_B_H2O__cpg.0044
+R2A_B_H2O__cpg.0249	cgenome	True	2099678.65	1.0000	;
+R2A_B_H2O__cpg.0250	cgenome	True	438856.3;2840183.3	1.0000;0.8816	;
+R2A_B_H2O__cpg.0251	cgenome	False			1;merged:R2A_B_H2O__cpg.0128
+R2A_B_H2O__cpg.0252	cgenome	False			5;starved
+R2A_B_H2O__cpg.0253	cgenome	False			3;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0254	cgenome	True	2491704.3	1.0000	;
+R2A_B_H2O__cpg.0255	cgenome	True	2607769.3;683339.4	1.0000;0.6097	;
+R2A_B_H2O__cpg.0256	cgenome	False			8;starved
+R2A_B_H2O__cpg.0257	cgenome	True	363953.4;1211115.3	1.0000;0.8172	;
+R2A_B_H2O__cpg.0258	cgenome	True	1641972.3;446682.3	1.0000;0.8872	;
+R2A_B_H2O__cpg.0259	cgenome	True	1898104.4017;2030927.3603	1.0000;0.7183	;
+R2A_B_H2O__cpg.0260	cgenome	True	1913988.2519	1.0000	;
+R2A_B_H2O__cpg.0261	cgenome	False			7;starved
+R2A_B_H2O__cpg.0262	cgenome	False			5;starved
+R2A_B_H2O__cpg.0263	cgenome	False			6;starved
+R2A_B_H2O__cpg.0264	cgenome	True	2011099.13	1.0000	;
+R2A_B_H2O__cpg.0265	cgenome	False			8;starved
+R2A_B_H2O__cpg.0266	cgenome	True	1629721.4	1.0000	;
+R2A_B_H2O__cpg.0267	cgenome	False			4;starved
+R2A_B_H2O__cpg.0268	cgenome	True	2818634.3;3055399.3;3055434.3;2107706.3	1.0000;0.7002;0.6171;0.5921	;
+R2A_B_H2O__cpg.0269	cgenome	False			5;starved
+R2A_B_H2O__cpg.0270	cgenome	True	2862496.6	1.0000	;
+R2A_B_H2O__cpg.0271	cgenome	True	1231185.4;1756988.3	1.0000;0.8998	;
+R2A_B_H2O__cpg.0272	cgenome	False			13;starved
+R2A_B_H2O__cpg.0273	cgenome	True	1629404.8;3014766.3;2569850.20	1.0000;0.8215;0.6128	;
+R2A_B_H2O__cpg.0274	cgenome	True	1908308.3	1.0000	;
+R2A_B_H2O__cpg.0275	cgenome	True	2026887.8;2358456.67	1.0000;0.8552	;
+R2A_B_H2O__cpg.0276	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0277	cgenome	False			5;starved
+R2A_B_H2O__cpg.0278	cgenome	True	2292.3;2294.25	1.0000;0.8930	;
+R2A_B_H2O__cpg.0279	cgenome	True	2608982.3	1.0000	;
+R2A_B_H2O__cpg.0280	cgenome	True	262208.12;285560.5	1.0000;0.8907	;
+R2A_B_H2O__cpg.0281	cgenome	True	2802975.3	1.0000	;
+R2A_B_H2O__cpg.0282	cgenome	True	3034333.4	1.0000	;
+R2A_B_H2O__cpg.0283	cgenome	False			6;starved
+R2A_B_H2O__cpg.0284	cgenome	True	417995.10;210623.3	1.0000;0.9784	;
+R2A_B_H2O__cpg.0285	cgenome	False			5;starved
+R2A_B_H2O__cpg.0286	cgenome	True	1914525.4;1120705.3;180400.4;2502220.3;117207.12	1.0000;0.9184;0.8871;0.8630;0.8591	;
+R2A_B_H2O__cpg.0287	cgenome	True	90729.3;1121416.5	1.0000;0.7122	;
+R2A_B_H2O__cpg.0288	cgenome	True	1499683.3;2763507.3;1401244.3;1293039.3;2848611.10	1.0000;0.8403;0.8320;0.7720;0.7449	;
+R2A_B_H2O__cpg.0289	cgenome	False			10;starved
+R2A_B_H2O__cpg.0290	cgenome	False			26;starved
+R2A_B_H2O__cpg.0291	cgenome	True	813.301	1.0000	;
+R2A_B_H2O__cpg.0292	cgenome	True	498749.19;2799335.3;2052168.72;2044940.237;2490855.15	1.0000;0.9560;0.7782;0.7728;0.7297	;
+R2A_B_H2O__cpg.0293	cgenome	False			2;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0294	cgenome	True	2559234.3;2823333.3	1.0000;0.9713	;
+R2A_B_H2O__cpg.0295	cgenome	True	274854.207	1.0000	;
+R2A_B_H2O__cpg.0296	cgenome	False			4;starved
+R2A_B_H2O__cpg.0297	cgenome	True	3034171.37	1.0000	;
+R2A_B_H2O__cpg.0298	cgenome	True	3242692.3	1.0000	;
+R2A_B_H2O__cpg.0299	cgenome	True	1891238.1550	1.0000	;
+R2A_B_H2O__cpg.0300	cgenome	True	2024858.4	1.0000	;
+R2A_B_H2O__cpg.0301	cgenome	True	2024888.45	1.0000	;
+R2A_B_H2O__cpg.0302	cgenome	True	2558931.4	1.0000	;
+R2A_B_H2O__cpg.0303	cgenome	True	28077.9;28077.17;3104325.3	1.0000;0.9307;0.7611	;
+R2A_B_H2O__cpg.0304	cgenome	True	463040.4;288768.5	1.0000;0.5138	;
+R2A_B_H2O__cpg.0305	cgenome	True	2920386.6	1.0000	;
+R2A_B_H2O__cpg.0306	cgenome	True	35754.7;685454.3;2975959.3;3363975.3	1.0000;0.9828;0.6994;0.6695	;
+R2A_B_H2O__cpg.0307	cgenome	True	538381.39	1.0000	;
+R2A_B_H2O__cpg.0308	cgenome	True	198618.8;1144329.3;77298.13	1.0000;0.8213;0.5755	;
+R2A_B_H2O__cpg.0309	cgenome	True	170540.3;857252.13;1708783.3;1952771.3	1.0000;0.9029;0.7725;0.6639	;
+R2A_B_H2O__cpg.0310	cgenome	True	1917219.82	1.0000	;
+R2A_B_H2O__cpg.0311	cgenome	False			13;starved
+R2A_B_H2O__cpg.0312	cgenome	True	2594798.85	1.0000	;
+R2A_B_H2O__cpg.0313	cgenome	False			5;starved
+R2A_B_H2O__cpg.0314	cgenome	True	981384.16	1.0000	;
+R2A_B_H2O__cpg.0315	cgenome	True	1122177.3	1.0000	;
+R2A_B_H2O__cpg.0316	cgenome	False			1;merged:R2A_B_H2O__cpg.0272
+R2A_B_H2O__cpg.0317	cgenome	True	1740263.6	1.0000	;
+R2A_B_H2O__cpg.0318	cgenome	True	2052146.52;71452.97;1798806.4	1.0000;0.8532;0.7000	;
+R2A_B_H2O__cpg.0319	cgenome	True	1913988.2775	1.0000	;
+R2A_B_H2O__cpg.0320	cgenome	False			5;starved
+R2A_B_H2O__cpg.0321	cgenome	False			10;starved
+R2A_B_H2O__cpg.0322	cgenome	False			11;starved
+R2A_B_H2O__cpg.0323	cgenome	True	2699758.25	1.0000	;
+R2A_B_H2O__cpg.0324	cgenome	True	2816963.3	1.0000	;
+R2A_B_H2O__cpg.0325	cgenome	True	2910147.371	1.0000	;
+R2A_B_H2O__cpg.0326	cgenome	False			5;starved
+R2A_B_H2O__cpg.0327	cgenome	False			10;starved
+R2A_B_H2O__cpg.0328	cgenome	False			1;merged:R2A_B_H2O__cpg.0024
+R2A_B_H2O__cpg.0329	cgenome	False			12;starved
+R2A_B_H2O__cpg.0330	cgenome	True	2013664.3;1970392.3;1280954.3	1.0000;0.9887;0.9643	;
+R2A_B_H2O__cpg.0331	cgenome	True	935861.3	1.0000	;
+R2A_B_H2O__cpg.0332	cgenome	True	1364933.4;1230456.3;1419722.4;3050073.3;2508724.3	1.0000;0.9680;0.8945;0.8473;0.7786	;
+R2A_B_H2O__cpg.0333	cgenome	True	1526572.5;1566827.5	1.0000;0.7141	;
+R2A_B_H2O__cpg.0334	cgenome	False			3;merged:R2A_B_H2O__cpg.0272
+R2A_B_H2O__cpg.0335	cgenome	True	1623398.3;1798224.4;702383.7;561176.4;419479.6	1.0000;0.9026;0.8134;0.7699;0.7472	;
+R2A_B_H2O__cpg.0336	cgenome	True	1913989.4560;1913989.4561	1.0000;0.6355	;
+R2A_B_H2O__cpg.0337	cgenome	True	1948736.3	1.0000	;
+R2A_B_H2O__cpg.0338	cgenome	True	2201898.3	1.0000	;
+R2A_B_H2O__cpg.0339	cgenome	True	2268458.3	1.0000	;
+R2A_B_H2O__cpg.0340	cgenome	False			8;starved
+R2A_B_H2O__cpg.0341	cgenome	False			4;starved
+R2A_B_H2O__cpg.0342	cgenome	True	2774603.68	1.0000	;
+R2A_B_H2O__cpg.0343	cgenome	False			7;starved
+R2A_B_H2O__cpg.0344	cgenome	False			4;starved
+R2A_B_H2O__cpg.0345	cgenome	False			10;starved
+R2A_B_H2O__cpg.0346	cgenome	True	429001.3;1174684.3;1120705.3;117207.12;2502220.3	1.0000;0.9707;0.9086;0.8669;0.8534	;
+R2A_B_H2O__cpg.0347	cgenome	True	1192854.8	1.0000	;
+R2A_B_H2O__cpg.0348	cgenome	True	2040281.3	1.0000	;
+R2A_B_H2O__cpg.0349	cgenome	False			7;starved
+R2A_B_H2O__cpg.0350	cgenome	True	3082388.3;2316728.3	1.0000;0.7190	;
+R2A_B_H2O__cpg.0351	cgenome	True	2826995.6;2925411.4;2826994.5	1.0000;0.5534;0.5323	;
+R2A_B_H2O__cpg.0352	cgenome	True	2873702.10;2843196.3	1.0000;0.9595	;
+R2A_B_H2O__cpg.0353	cgenome	False			6;starved
+R2A_B_H2O__cpg.0354	cgenome	True	3374109.4	1.0000	;
+R2A_B_H2O__cpg.0355	cgenome	True	655186.20	1.0000	;
+R2A_B_H2O__cpg.0356	cgenome	True	886464.6	1.0000	;
+R2A_B_H2O__cpg.0357	cgenome	False			9;merged:R2A_B_H2O__cpg.0127
+R2A_B_H2O__cpg.0358	cgenome	True	1397530.3	1.0000	;
+R2A_B_H2O__cpg.0359	cgenome	True	182270.18	1.0000	;
+R2A_B_H2O__cpg.0360	cgenome	True	1952726.3	1.0000	;
+R2A_B_H2O__cpg.0361	cgenome	True	2026735.1204	1.0000	;
+R2A_B_H2O__cpg.0362	cgenome	True	2030824.24	1.0000	;
+R2A_B_H2O__cpg.0363	cgenome	True	2038656.4;3030834.4	1.0000;0.9625	;
+R2A_B_H2O__cpg.0364	cgenome	False			3;merged:R2A_B_H2O__cpg.0235
+R2A_B_H2O__cpg.0365	cgenome	True	2952158.11;3152362.3	1.0000;0.6732	;
+R2A_B_H2O__cpg.0366	cgenome	True	371196.12	1.0000	;
+R2A_B_H2O__cpg.0367	cgenome	True	1871086.11;1978230.245;1035191.3;1121125.3;1848620.3	1.0000;0.9351;0.8920;0.8680;0.7703	;
+R2A_B_H2O__cpg.0368	cgenome	False			6;starved
+R2A_B_H2O__cpg.0369	cgenome	True	182262.5;1563703.3	1.0000;0.9741	;
+R2A_B_H2O__cpg.0370	cgenome	False			5;merged:R2A_B_H2O__cpg.0162
+R2A_B_H2O__cpg.0371	cgenome	False			9;starved
+R2A_B_H2O__cpg.0372	cgenome	False			7;starved
+R2A_B_H2O__cpg.0373	cgenome	True	2678685.3	1.0000	;
+R2A_B_H2O__cpg.0374	cgenome	True	2697468.84	1.0000	;
+R2A_B_H2O__cpg.0375	cgenome	False			8;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0376	cgenome	True	3036947.5	1.0000	;
+R2A_B_H2O__cpg.0377	cgenome	True	3058040.3;67307.7;68217.8	1.0000;0.9441;0.8623	;
+R2A_B_H2O__cpg.0378	cgenome	False			5;starved
+R2A_B_H2O__cpg.0379	cgenome	True	64988.10	1.0000	;
+R2A_B_H2O__cpg.0380	cgenome	True	2321116.27;2052146.52;71452.97;1850254.3	1.0000;0.8474;0.6998;0.6072	;
+R2A_B_H2O__cpg.0381	cgenome	True	1123020.3;330.55	1.0000;0.9502	;
+R2A_B_H2O__cpg.0382	cgenome	True	1483399.3;29283.8;2249761.3;337243.49;2739057.3	1.0000;0.9252;0.9161;0.8084;0.7406	;
+R2A_B_H2O__cpg.0383	cgenome	True	1235458.3;868597.3;40324.478;2116542.3;40324.373	1.0000;0.9858;0.8196;0.7773;0.7764	;
+R2A_B_H2O__cpg.0384	cgenome	False			6;starved
+R2A_B_H2O__cpg.0385	cgenome	True	1437882.3	1.0000	;
+R2A_B_H2O__cpg.0386	cgenome	True	2065818.13;146919.27;309807.25	1.0000;0.8196;0.8129	;
+R2A_B_H2O__cpg.0387	cgenome	True	1483600.3;3028294.3	1.0000;0.7891	;
+R2A_B_H2O__cpg.0388	cgenome	True	1917421.12	1.0000	;
+R2A_B_H2O__cpg.0389	cgenome	True	2126741.3;2448161.3	1.0000;0.9885	;
+R2A_B_H2O__cpg.0390	cgenome	False			4;starved
+R2A_B_H2O__cpg.0391	cgenome	False			19;starved
+R2A_B_H2O__cpg.0392	cgenome	False			13;starved
+R2A_B_H2O__cpg.0393	cgenome	True	3395369.3	1.0000	;
+R2A_B_H2O__cpg.0394	cgenome	True	930166.5;1114970.3	1.0000;0.5794	;
+R2A_B_H2O__cpg.0395	cgenome	True	1111041.3	1.0000	;
+R2A_B_H2O__cpg.0396	cgenome	False			4;starved
+R2A_B_H2O__cpg.0397	cgenome	False			10;starved
+R2A_B_H2O__cpg.0398	cgenome	False			11;starved
+R2A_B_H2O__cpg.0399	cgenome	True	1697488.8	1.0000	;
+R2A_B_H2O__cpg.0400	cgenome	False			7;starved
+R2A_B_H2O__cpg.0401	cgenome	True	3366770.3;558021.3;680127.26;2891571.7	1.0000;0.7375;0.7216;0.7088	;
+R2A_B_H2O__cpg.0402	cgenome	True	1974210.3	1.0000	;
+R2A_B_H2O__cpg.0403	cgenome	False			1;merged:R2A_B_H2O__cpg.0032
+R2A_B_H2O__cpg.0404	cgenome	True	2026806.106	1.0000	;
+R2A_B_H2O__cpg.0405	cgenome	True	2184161.3	1.0000	;
+R2A_B_H2O__cpg.0406	cgenome	False			6;starved
+R2A_B_H2O__cpg.0407	cgenome	True	2306054.54	1.0000	;
+R2A_B_H2O__cpg.0408	cgenome	True	81569.26;2500159.8	1.0000;0.8628	;
+R2A_B_H2O__cpg.0409	cgenome	True	2590020.3;2878390.4;3400152.3;2925413.3;2509341.3	1.0000;0.8845;0.6893;0.6639;0.6338	;
+R2A_B_H2O__cpg.0410	cgenome	False			5;starved
+R2A_B_H2O__cpg.0411	cgenome	False			4;starved
+R2A_B_H2O__cpg.0412	cgenome	False			4;starved
+R2A_B_H2O__cpg.0413	cgenome	True	754483.6	1.0000	;
+R2A_B_H2O__cpg.0414	cgenome	False			5;starved
+R2A_B_H2O__cpg.0415	cgenome	True	413497.9;1070842.3;881260.12;28141.181	1.0000;0.7869;0.7428;0.5367	;
+R2A_B_H2O__cpg.0416	cgenome	True	141451.5	1.0000	;
+R2A_B_H2O__cpg.0417	cgenome	False			4;starved
+R2A_B_H2O__cpg.0418	cgenome	True	1919251.3	1.0000	;
+R2A_B_H2O__cpg.0419	cgenome	True	1937406.5	1.0000	;
+R2A_B_H2O__cpg.0420	cgenome	True	2053303.40;2478477.5	1.0000;0.7030	;
+R2A_B_H2O__cpg.0421	cgenome	True	2055779.3;2055791.3	1.0000;0.9371	;
+R2A_B_H2O__cpg.0422	cgenome	True	2093808.69	1.0000	;
+R2A_B_H2O__cpg.0423	cgenome	True	2184347.3	1.0000	;
+R2A_B_H2O__cpg.0424	cgenome	False			7;starved
+R2A_B_H2O__cpg.0425	cgenome	False			13;starved
+R2A_B_H2O__cpg.0426	cgenome	True	2927945.17	1.0000	;
+R2A_B_H2O__cpg.0427	cgenome	False			6;starved
+R2A_B_H2O__cpg.0428	cgenome	False			5;starved
+R2A_B_H2O__cpg.0429	cgenome	False			5;starved
+R2A_B_H2O__cpg.0430	cgenome	True	100234.229	1.0000	;
+R2A_B_H2O__cpg.0431	cgenome	True	1821274.3;1392877.3;706570.3;1245526.3	1.0000;0.9977;0.8489;0.8084	;
+R2A_B_H2O__cpg.0432	cgenome	False			43;starved
+R2A_B_H2O__cpg.0433	cgenome	True	2497747.3;3019067.3;3034609.7;1977087.4814;134375.41	1.0000;0.9301;0.8843;0.8745;0.8418	;
+R2A_B_H2O__cpg.0434	cgenome	False			10;starved
+R2A_B_H2O__cpg.0435	cgenome	False			5;starved
+R2A_B_H2O__cpg.0436	cgenome	True	1239396.3;3153927.4;1955066.4	1.0000;0.7710;0.5519	;
+R2A_B_H2O__cpg.0437	cgenome	True	1737488.4	1.0000	;
+R2A_B_H2O__cpg.0438	cgenome	True	1765956.3	1.0000	;
+R2A_B_H2O__cpg.0439	cgenome	True	1962908.17	1.0000	;
+R2A_B_H2O__cpg.0440	cgenome	True	1967498.88	1.0000	;
+R2A_B_H2O__cpg.0441	cgenome	False			7;starved
+R2A_B_H2O__cpg.0442	cgenome	True	2049428.164	1.0000	;
+R2A_B_H2O__cpg.0443	cgenome	True	698418.4;258052.26;2065.12	1.0000;0.8031;0.5784	;
+R2A_B_H2O__cpg.0444	cgenome	True	213224.12	1.0000	;
+R2A_B_H2O__cpg.0445	cgenome	True	2212850.3	1.0000	;
+R2A_B_H2O__cpg.0446	cgenome	True	2448472.4	1.0000	;
+R2A_B_H2O__cpg.0447	cgenome	True	3004232.7;3004233.3	1.0000;0.7207	;
+R2A_B_H2O__cpg.0448	cgenome	False			5;starved
+R2A_B_H2O__cpg.0449	cgenome	True	3095381.3	1.0000	;
+R2A_B_H2O__cpg.0450	cgenome	True	1069448.9	1.0000	;
+R2A_B_H2O__cpg.0451	cgenome	True	1076550.3	1.0000	;
+R2A_B_H2O__cpg.0452	cgenome	False			4;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0453	cgenome	False			5;starved
+R2A_B_H2O__cpg.0454	cgenome	False			3;merged:R2A_B_H2O__cpg.0035
+R2A_B_H2O__cpg.0455	cgenome	True	1168289.11;989.7	1.0000;0.8283	;
+R2A_B_H2O__cpg.0456	cgenome	True	1227546.9	1.0000	;
+R2A_B_H2O__cpg.0457	cgenome	True	868597.3;2072414.3;40324.478;40324.373;40324.236	1.0000;0.9534;0.9256;0.8992;0.8779	;
+R2A_B_H2O__cpg.0458	cgenome	True	1307839.5;1970192.3	1.0000;0.6281	;
+R2A_B_H2O__cpg.0459	cgenome	False			10;starved
+R2A_B_H2O__cpg.0460	cgenome	True	2587139.3;1500264.3	1.0000;0.8130	;
+R2A_B_H2O__cpg.0461	cgenome	True	2996794.9;712362.3	1.0000;0.6049	;
+R2A_B_H2O__cpg.0462	cgenome	False			8;starved
+R2A_B_H2O__cpg.0463	cgenome	True	1798577.3	1.0000	;
+R2A_B_H2O__cpg.0464	cgenome	True	1852903.3	1.0000	;
+R2A_B_H2O__cpg.0465	cgenome	False			5;starved
+R2A_B_H2O__cpg.0466	cgenome	True	2025807.3	1.0000	;
+R2A_B_H2O__cpg.0467	cgenome	False			4;starved
+R2A_B_H2O__cpg.0468	cgenome	False			9;starved
+R2A_B_H2O__cpg.0469	cgenome	False			6;starved
+R2A_B_H2O__cpg.0470	cgenome	False			8;starved
+R2A_B_H2O__cpg.0471	cgenome	False			11;starved
+R2A_B_H2O__cpg.0472	cgenome	True	2805490.3	1.0000	;
+R2A_B_H2O__cpg.0473	cgenome	True	2862509.7	1.0000	;
+R2A_B_H2O__cpg.0474	cgenome	True	293402.30	1.0000	;
+R2A_B_H2O__cpg.0475	cgenome	True	3102792.3	1.0000	;
+R2A_B_H2O__cpg.0476	cgenome	True	525918.3;751.5;254839.3;380674.10;1973495.9	1.0000;0.8776;0.7269;0.6348;0.6312	;
+R2A_B_H2O__cpg.0477	cgenome	True	653930.18	1.0000	;
+R2A_B_H2O__cpg.0478	cgenome	False			7;starved
+R2A_B_H2O__cpg.0479	cgenome	True	117209.4;3126690.6	1.0000;0.9422	;
+R2A_B_H2O__cpg.0480	cgenome	True	1494078.12	1.0000	;
+R2A_B_H2O__cpg.0481	cgenome	True	1977087.4909;2771476.5;1503470.3;1503470.4;1917697.28	1.0000;0.9628;0.9427;0.9409;0.8605	;
+R2A_B_H2O__cpg.0482	cgenome	True	153267.10	1.0000	;
+R2A_B_H2O__cpg.0483	cgenome	False			1;merged:R2A_B_H2O__cpg.0023
+R2A_B_H2O__cpg.0484	cgenome	True	1779382.10	1.0000	;
+R2A_B_H2O__cpg.0485	cgenome	True	1951498.3;1951489.3;1849360.4	1.0000;0.9999;0.8635	;
+R2A_B_H2O__cpg.0486	cgenome	True	2995310.3;83451.3;1920190.3;48.31	1.0000;0.8780;0.8635;0.7530	;
+R2A_B_H2O__cpg.0487	cgenome	True	1972068.3	1.0000	;
+R2A_B_H2O__cpg.0488	cgenome	True	2188.7	1.0000	;
+R2A_B_H2O__cpg.0489	cgenome	False			8;starved
+R2A_B_H2O__cpg.0490	cgenome	True	2827235.3	1.0000	;
+R2A_B_H2O__cpg.0491	cgenome	True	2832346.3	1.0000	;
+R2A_B_H2O__cpg.0492	cgenome	True	2925406.5;2925410.5;2922725.3;2925405.5	1.0000;0.8319;0.7974;0.7797	;
+R2A_B_H2O__cpg.0493	cgenome	True	56.48;2995308.3	1.0000;0.6802	;
+R2A_B_H2O__cpg.0494	cgenome	True	2995309.3;378806.26;394097.7	1.0000;0.8757;0.6863	;
+R2A_B_H2O__cpg.0495	cgenome	False			14;starved
+R2A_B_H2O__cpg.0496	cgenome	False			9;starved
+R2A_B_H2O__cpg.0497	cgenome	True	392717.5	1.0000	;
+R2A_B_H2O__cpg.0498	cgenome	False			5;starved
+R2A_B_H2O__cpg.0499	cgenome	True	547188.16	1.0000	;
+R2A_B_H2O__cpg.0500	cgenome	True	84531.8	1.0000	;
+R2A_B_H2O__cpg.0501	cgenome	True	91560.10	1.0000	;
+R2A_B_H2O__cpg.0502	cgenome	True	394.7;1128331.3	1.0000;0.7018	;
+R2A_B_H2O__cpg.0503	cgenome	False			3;merged:R2A_B_H2O__cpg.0311
+R2A_B_H2O__cpg.0504	cgenome	True	121719.18;466044.4	1.0000;0.9181	;
+R2A_B_H2O__cpg.0505	cgenome	True	767517.3;1498500.3	1.0000;0.8683	;
+R2A_B_H2O__cpg.0506	cgenome	False			6;starved
+R2A_B_H2O__cpg.0507	cgenome	False			7;starved
+R2A_B_H2O__cpg.0508	cgenome	True	1574409.3	1.0000	;
+R2A_B_H2O__cpg.0509	cgenome	True	1582356.5	1.0000	;
+R2A_B_H2O__cpg.0510	cgenome	True	1717717.3	1.0000	;
+R2A_B_H2O__cpg.0511	cgenome	True	2862545.3;2950533.3;29282.11;2509225.3;1765056.4	1.0000;0.8410;0.7898;0.6542;0.5357	;
+R2A_B_H2O__cpg.0512	cgenome	True	1898204.120;3142755.3	1.0000;0.5620	;
+R2A_B_H2O__cpg.0513	cgenome	False			8;starved
+R2A_B_H2O__cpg.0514	cgenome	False			4;starved
+R2A_B_H2O__cpg.0515	cgenome	True	198107.6	1.0000	;
+R2A_B_H2O__cpg.0516	cgenome	True	2024843.204;2026795.700;2026795.679	1.0000;0.6945;0.6740	;
+R2A_B_H2O__cpg.0517	cgenome	True	2029185.37	1.0000	;
+R2A_B_H2O__cpg.0518	cgenome	True	2493630.16	1.0000	;
+R2A_B_H2O__cpg.0519	cgenome	True	2548426.9	1.0000	;
+R2A_B_H2O__cpg.0520	cgenome	False			5;starved
+R2A_B_H2O__cpg.0521	cgenome	True	413497.13;1115515.3;413497.9	1.0000;0.8900;0.5605	;
+R2A_B_H2O__cpg.0522	cgenome	True	2849650.10;2849650.6	1.0000;0.9990	;
+R2A_B_H2O__cpg.0523	cgenome	False			5;starved
+R2A_B_H2O__cpg.0524	cgenome	True	3121690.3	1.0000	;
+R2A_B_H2O__cpg.0525	cgenome	False			6;starved
+R2A_B_H2O__cpg.0526	cgenome	True	1028746.11	1.0000	;
+R2A_B_H2O__cpg.0527	cgenome	True	1086.7	1.0000	;
+R2A_B_H2O__cpg.0528	cgenome	True	3060595.3;1121393.3;439235.4	1.0000;0.8725;0.7081	;
+R2A_B_H2O__cpg.0529	cgenome	True	1121409.3	1.0000	;
+R2A_B_H2O__cpg.0530	cgenome	True	1121920.7;2922723.3;1667035.6;2763677.3;2966451.6	1.0000;0.9202;0.7032;0.6087;0.5765	;
+R2A_B_H2O__cpg.0531	cgenome	True	1201293.6	1.0000	;
+R2A_B_H2O__cpg.0532	cgenome	True	1263866.6;2014065.22	1.0000;0.7293	;
+R2A_B_H2O__cpg.0533	cgenome	True	1385975.3	1.0000	;
+R2A_B_H2O__cpg.0534	cgenome	True	225992.4;76259.18	1.0000;0.5612	;
+R2A_B_H2O__cpg.0535	cgenome	True	1797342.3	1.0000	;
+R2A_B_H2O__cpg.0536	cgenome	True	1909294.911	1.0000	;
+R2A_B_H2O__cpg.0537	cgenome	True	2213010.3;1977087.4909;2303987.3;1917697.28;2885261.4	1.0000;0.7744;0.7346;0.6746;0.5421	;
+R2A_B_H2O__cpg.0538	cgenome	True	1975544.3	1.0000	;
+R2A_B_H2O__cpg.0539	cgenome	True	1977087.2336	1.0000	;
+R2A_B_H2O__cpg.0540	cgenome	True	1978352.3;2608985.3;2013705.3;2072421.25	1.0000;0.9237;0.8196;0.7850	;
+R2A_B_H2O__cpg.0541	cgenome	False			1;merged:R2A_B_H2O__cpg.0293
+R2A_B_H2O__cpg.0542	cgenome	True	2099678.89	1.0000	;
+R2A_B_H2O__cpg.0543	cgenome	True	2233851.3	1.0000	;
+R2A_B_H2O__cpg.0544	cgenome	True	2478489.23	1.0000	;
+R2A_B_H2O__cpg.0545	cgenome	True	2499140.26	1.0000	;
+R2A_B_H2O__cpg.0546	cgenome	False			5;starved
+R2A_B_H2O__cpg.0547	cgenome	True	2528176.3	1.0000	;
+R2A_B_H2O__cpg.0548	cgenome	True	2594959.3	1.0000	;
+R2A_B_H2O__cpg.0549	cgenome	True	285545.3	1.0000	;
+R2A_B_H2O__cpg.0550	cgenome	True	2893883.7	1.0000	;
+R2A_B_H2O__cpg.0551	cgenome	False			5;starved
+R2A_B_H2O__cpg.0552	cgenome	True	2979184.16	1.0000	;
+R2A_B_H2O__cpg.0553	cgenome	False			5;starved
+R2A_B_H2O__cpg.0554	cgenome	True	33949.61	1.0000	;
+R2A_B_H2O__cpg.0555	cgenome	False			5;starved
+R2A_B_H2O__cpg.0556	cgenome	False			8;starved
+R2A_B_H2O__cpg.0557	cgenome	False			5;starved
+R2A_B_H2O__cpg.0558	cgenome	False			6;starved
+R2A_B_H2O__cpg.0559	cgenome	True	1101446.45	1.0000	;
+R2A_B_H2O__cpg.0560	cgenome	True	1121285.4;294671.4	1.0000;0.7334	;
+R2A_B_H2O__cpg.0561	cgenome	True	38815.3;38815.4;2030808.326;160808.115;1605376.4	1.0000;1.0000;0.7612;0.6792;0.6229	;
+R2A_B_H2O__cpg.0562	cgenome	False			4;merged:R2A_B_H2O__cpg.0239
+R2A_B_H2O__cpg.0563	cgenome	True	1454205.3;568701.4;2607819.3	1.0000;0.9894;0.6805	;
+R2A_B_H2O__cpg.0564	cgenome	True	1484056.5	1.0000	;
+R2A_B_H2O__cpg.0565	cgenome	True	1628158.3	1.0000	;
+R2A_B_H2O__cpg.0566	cgenome	True	1879010.10982	1.0000	;
+R2A_B_H2O__cpg.0567	cgenome	True	2026735.698	1.0000	;
+R2A_B_H2O__cpg.0568	cgenome	False			7;starved
+R2A_B_H2O__cpg.0569	cgenome	False			4;starved
+R2A_B_H2O__cpg.0570	cgenome	False			6;starved
+R2A_B_H2O__cpg.0571	cgenome	True	2614252.26	1.0000	;
+R2A_B_H2O__cpg.0572	cgenome	False			1;merged:R2A_B_H2O__cpg.0146
+R2A_B_H2O__cpg.0573	cgenome	False			5;starved
+R2A_B_H2O__cpg.0574	cgenome	False			14;starved
+R2A_B_H2O__cpg.0575	cgenome	True	2786951.4	1.0000	;
+R2A_B_H2O__cpg.0576	cgenome	False			4;starved
+R2A_B_H2O__cpg.0577	cgenome	True	2810351.3	1.0000	;
+R2A_B_H2O__cpg.0578	cgenome	True	282669.13;292733.6	1.0000;0.7096	;
+R2A_B_H2O__cpg.0579	cgenome	False			8;starved
+R2A_B_H2O__cpg.0580	cgenome	True	2908649.6	1.0000	;
+R2A_B_H2O__cpg.0581	cgenome	True	2992573.3;3038776.3	1.0000;0.9814	;
+R2A_B_H2O__cpg.0582	cgenome	True	3040677.4	1.0000	;
+R2A_B_H2O__cpg.0583	cgenome	True	3102643.8	1.0000	;
+R2A_B_H2O__cpg.0584	cgenome	True	45657.4	1.0000	;
+R2A_B_H2O__cpg.0585	cgenome	False			1;merged:R2A_B_H2O__cpg.0293
+R2A_B_H2O__cpg.0586	cgenome	True	892.95	1.0000	;
+R2A_B_H2O__cpg.0587	cgenome	False			16;starved
+R2A_B_H2O__cpg.0588	cgenome	False			10;starved
+R2A_B_H2O__cpg.0589	cgenome	True	1121918.7	1.0000	;
+R2A_B_H2O__cpg.0590	cgenome	True	1127984.3;231049.32;3031996.8;1513297.3;2220073.3	1.0000;0.9968;0.9403;0.8853;0.7905	;
+R2A_B_H2O__cpg.0591	cgenome	True	713585.9;1255043.27	1.0000;0.7612	;
+R2A_B_H2O__cpg.0592	cgenome	True	128403.13;3232313.4	1.0000;0.9332	;
+R2A_B_H2O__cpg.0593	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0594	cgenome	True	1583098.10	1.0000	;
+R2A_B_H2O__cpg.0595	cgenome	True	2052804.3;1608957.4	1.0000;0.9853	;
+R2A_B_H2O__cpg.0596	cgenome	False			1;merged:R2A_B_H2O__cpg.0112
+R2A_B_H2O__cpg.0597	cgenome	True	3394356.3;1733.9373;651561.23	1.0000;0.9605;0.7926	;
+R2A_B_H2O__cpg.0598	cgenome	True	1849719.5	1.0000	;
+R2A_B_H2O__cpg.0599	cgenome	False			19;starved
+R2A_B_H2O__cpg.0600	cgenome	True	2653189.3;1982589.4;1986952.3;2486237.3	1.0000;0.7351;0.6825;0.5390	;
+R2A_B_H2O__cpg.0601	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0602	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0603	cgenome	False			7;starved
+R2A_B_H2O__cpg.0604	cgenome	True	213324.58;70125.466	1.0000;0.8542	;
+R2A_B_H2O__cpg.0605	cgenome	True	2666105.5;215803.9	1.0000;0.7104	;
+R2A_B_H2O__cpg.0606	cgenome	True	255984.3;2182384.4	1.0000;0.7947	;
+R2A_B_H2O__cpg.0607	cgenome	True	2182432.10	1.0000	;
+R2A_B_H2O__cpg.0608	cgenome	True	68217.8;258049.3;58351.4	1.0000;0.9909;0.6044	;
+R2A_B_H2O__cpg.0609	cgenome	True	2590786.3	1.0000	;
+R2A_B_H2O__cpg.0610	cgenome	False			9;starved
+R2A_B_H2O__cpg.0611	cgenome	True	2894185.3;28068.52;2894193.8	1.0000;0.9080;0.8929	;
+R2A_B_H2O__cpg.0612	cgenome	False			7;starved
+R2A_B_H2O__cpg.0613	cgenome	True	2866714.3	1.0000	;
+R2A_B_H2O__cpg.0614	cgenome	True	2912573.3;2912572.3	1.0000;0.8163	;
+R2A_B_H2O__cpg.0615	cgenome	True	2929498.4	1.0000	;
+R2A_B_H2O__cpg.0616	cgenome	True	2950536.4;2950537.3	1.0000;0.8123	;
+R2A_B_H2O__cpg.0617	cgenome	False			4;starved
+R2A_B_H2O__cpg.0618	cgenome	True	3133435.3	1.0000	;
+R2A_B_H2O__cpg.0619	cgenome	True	3156467.4	1.0000	;
+R2A_B_H2O__cpg.0620	cgenome	False			10;starved
+R2A_B_H2O__cpg.0621	cgenome	False			4;starved
+R2A_B_H2O__cpg.0622	cgenome	False			4;starved
+R2A_B_H2O__cpg.0623	cgenome	True	517723.4	1.0000	;
+R2A_B_H2O__cpg.0624	cgenome	False			5;starved
+R2A_B_H2O__cpg.0625	cgenome	True	869891.4;869891.3	1.0000;0.9992	;
+R2A_B_H2O__cpg.0626	cgenome	True	877500.3	1.0000	;
+R2A_B_H2O__cpg.0627	cgenome	True	888830.3	1.0000	;
+R2A_B_H2O__cpg.0628	cgenome	True	100235.5	1.0000	;
+R2A_B_H2O__cpg.0629	cgenome	True	1122208.3	1.0000	;
+R2A_B_H2O__cpg.0630	cgenome	False			1;merged:R2A_B_H2O__cpg.0127
+R2A_B_H2O__cpg.0631	cgenome	True	2726741.3;702115.8;1144329.3	1.0000;0.7602;0.6623	;
+R2A_B_H2O__cpg.0632	cgenome	False			1;merged:R2A_B_H2O__cpg.0329
+R2A_B_H2O__cpg.0633	cgenome	True	2038411.11;1324217.16	1.0000;0.8030	;
+R2A_B_H2O__cpg.0634	cgenome	True	1509.72;1560217.3;445336.4;1509.100;1509.32	1.0000;0.8531;0.8051;0.8014;0.7905	;
+R2A_B_H2O__cpg.0635	cgenome	True	334543.8;1586232.3	1.0000;0.7131	;
+R2A_B_H2O__cpg.0636	cgenome	True	1891241.38;1797493.3	1.0000;0.6943	;
+R2A_B_H2O__cpg.0637	cgenome	True	2497747.3;3019067.3;3034609.7;1977087.4814;517724.3	1.0000;0.9301;0.8936;0.8881;0.8744	;
+R2A_B_H2O__cpg.0638	cgenome	True	2448046.18;475254.4;1986952.3;2282421.3;680127.26	1.0000;0.7963;0.7940;0.6872;0.6402	;
+R2A_B_H2O__cpg.0639	cgenome	True	2023153.5	1.0000	;
+R2A_B_H2O__cpg.0640	cgenome	True	2026734.1424	1.0000	;
+R2A_B_H2O__cpg.0641	cgenome	True	434086.4;3231000.3	1.0000;0.5195	;
+R2A_B_H2O__cpg.0642	cgenome	True	2094031.3	1.0000	;
+R2A_B_H2O__cpg.0643	cgenome	True	2545255.25;927083.13;889272.3	1.0000;0.7020;0.6395	;
+R2A_B_H2O__cpg.0644	cgenome	True	256324.4	1.0000	;
+R2A_B_H2O__cpg.0645	cgenome	True	2771352.3;2913515.3	1.0000;0.6278	;
+R2A_B_H2O__cpg.0646	cgenome	True	2911366.5	1.0000	;
+R2A_B_H2O__cpg.0647	cgenome	True	3028392.7	1.0000	;
+R2A_B_H2O__cpg.0648	cgenome	True	3156889.4	1.0000	;
+R2A_B_H2O__cpg.0649	cgenome	False			10;starved
+R2A_B_H2O__cpg.0650	cgenome	True	3391177.4	1.0000	;
+R2A_B_H2O__cpg.0651	cgenome	True	412034.12	1.0000	;
+R2A_B_H2O__cpg.0652	cgenome	True	419474.7;419474.9	1.0000;0.8027	;
+R2A_B_H2O__cpg.0653	cgenome	True	985250.16	1.0000	;
+R2A_B_H2O__cpg.0654	cgenome	True	1120983.3	1.0000	;
+R2A_B_H2O__cpg.0655	cgenome	True	1733.9373;2835041.3;1733.9200;1733.9831;1137606.5	1.0000;0.9682;0.7676;0.7163;0.6681	;
+R2A_B_H2O__cpg.0656	cgenome	True	1197127.4;1797343.3;78126.3;3055805.3	1.0000;0.6442;0.5965;0.5387	;
+R2A_B_H2O__cpg.0657	cgenome	False			3;merged:R2A_B_H2O__cpg.0452
+R2A_B_H2O__cpg.0658	cgenome	False			8;starved
+R2A_B_H2O__cpg.0659	cgenome	True	1909295.329;1909295.240;1909295.596;1909295.601	1.0000;0.7838;0.6825;0.6073	;
+R2A_B_H2O__cpg.0660	cgenome	False			8;starved
+R2A_B_H2O__cpg.0661	cgenome	False			5;starved
+R2A_B_H2O__cpg.0662	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0663	cgenome	True	2026777.112	1.0000	;
+R2A_B_H2O__cpg.0664	cgenome	True	2058172.5	1.0000	;
+R2A_B_H2O__cpg.0665	cgenome	False			5;starved
+R2A_B_H2O__cpg.0666	cgenome	True	2283483.3;2590021.3	1.0000;0.8047	;
+R2A_B_H2O__cpg.0667	cgenome	False			11;starved
+R2A_B_H2O__cpg.0668	cgenome	False			7;starved
+R2A_B_H2O__cpg.0669	cgenome	True	2527998.3	1.0000	;
+R2A_B_H2O__cpg.0670	cgenome	True	2530354.5;3153602.3	1.0000;0.7433	;
+R2A_B_H2O__cpg.0671	cgenome	False			4;starved
+R2A_B_H2O__cpg.0672	cgenome	True	2559237.3	1.0000	;
+R2A_B_H2O__cpg.0673	cgenome	True	2813577.3;2906761.8;2874600.3;2562797.3;2996786.3	1.0000;0.6477;0.6443;0.5925;0.5603	;
+R2A_B_H2O__cpg.0674	cgenome	True	261965.3	1.0000	;
+R2A_B_H2O__cpg.0675	cgenome	False			10;starved
+R2A_B_H2O__cpg.0676	cgenome	True	280293.3;3156257.3	1.0000;0.7286	;
+R2A_B_H2O__cpg.0677	cgenome	False			3;starved
+R2A_B_H2O__cpg.0678	cgenome	True	2905690.3	1.0000	;
+R2A_B_H2O__cpg.0679	cgenome	False			7;starved
+R2A_B_H2O__cpg.0680	cgenome	True	77133.3664;2994973.14	1.0000;0.9976	;
+R2A_B_H2O__cpg.0681	cgenome	True	3394235.3;3136559.3;2810310.3;2810309.3;1259555.5	1.0000;0.9579;0.8539;0.6938;0.6785	;
+R2A_B_H2O__cpg.0682	cgenome	True	388950.3;323450.3	1.0000;0.9838	;
+R2A_B_H2O__cpg.0683	cgenome	True	3004190.3;3342861.3	1.0000;0.8302	;
+R2A_B_H2O__cpg.0684	cgenome	True	400775.3	1.0000	;
+R2A_B_H2O__cpg.0685	cgenome	True	657654.3	1.0000	;
+R2A_B_H2O__cpg.0686	cgenome	True	732238.4	1.0000	;
+R2A_B_H2O__cpg.0687	cgenome	True	754436.4	1.0000	;
+R2A_B_H2O__cpg.0688	cgenome	True	83564.3	1.0000	;
+R2A_B_H2O__cpg.0689	cgenome	True	266126.3;1121032.3;146940.3	1.0000;0.5275;0.5161	;
+R2A_B_H2O__cpg.0690	cgenome	True	314345.13	1.0000	;
+R2A_B_H2O__cpg.0691	cgenome	True	1294021.26	1.0000	;
+R2A_B_H2O__cpg.0692	cgenome	True	3103134.3;2583808.3;394095.4	1.0000;0.9319;0.7816	;
+R2A_B_H2O__cpg.0693	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.0694	cgenome	True	1499686.5	1.0000	;
+R2A_B_H2O__cpg.0695	cgenome	True	1509431.9	1.0000	;
+R2A_B_H2O__cpg.0696	cgenome	True	153622.9	1.0000	;
+R2A_B_H2O__cpg.0697	cgenome	True	1660251.5	1.0000	;
+R2A_B_H2O__cpg.0698	cgenome	False			31;starved
+R2A_B_H2O__cpg.0699	cgenome	True	1855912.4	1.0000	;
+R2A_B_H2O__cpg.0700	cgenome	False			8;starved
+R2A_B_H2O__cpg.0701	cgenome	True	1949082.3	1.0000	;
+R2A_B_H2O__cpg.0702	cgenome	False			8;starved
+R2A_B_H2O__cpg.0703	cgenome	True	2026745.45	1.0000	;
+R2A_B_H2O__cpg.0704	cgenome	True	2044940.245	1.0000	;
+R2A_B_H2O__cpg.0705	cgenome	True	2078689.3	1.0000	;
+R2A_B_H2O__cpg.0706	cgenome	True	216778.36	1.0000	;
+R2A_B_H2O__cpg.0707	cgenome	True	2099376.6	1.0000	;
+R2A_B_H2O__cpg.0708	cgenome	False			1;merged:R2A_B_H2O__cpg.0006
+R2A_B_H2O__cpg.0709	cgenome	True	2172652.4	1.0000	;
+R2A_B_H2O__cpg.0710	cgenome	True	223182.17;43928.3;3031998.9;3031998.5;3032001.5	1.0000;0.8450;0.6181;0.6114;0.5741	;
+R2A_B_H2O__cpg.0711	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0712	cgenome	True	2478476.12	1.0000	;
+R2A_B_H2O__cpg.0713	cgenome	True	2529383.3	1.0000	;
+R2A_B_H2O__cpg.0714	cgenome	True	2720165.3	1.0000	;
+R2A_B_H2O__cpg.0715	cgenome	True	77097.70	1.0000	;
+R2A_B_H2O__cpg.0716	cgenome	False			6;starved
+R2A_B_H2O__cpg.0717	cgenome	True	2800421.3	1.0000	;
+R2A_B_H2O__cpg.0718	cgenome	False			4;starved
+R2A_B_H2O__cpg.0719	cgenome	True	768065.8;293091.5	1.0000;0.7284	;
+R2A_B_H2O__cpg.0720	cgenome	True	2961959.3	1.0000	;
+R2A_B_H2O__cpg.0721	cgenome	True	3018442.3	1.0000	;
+R2A_B_H2O__cpg.0722	cgenome	True	3114303.3	1.0000	;
+R2A_B_H2O__cpg.0723	cgenome	True	418699.6;62928.8	1.0000;0.8890	;
+R2A_B_H2O__cpg.0724	cgenome	True	3400345.3	1.0000	;
+R2A_B_H2O__cpg.0725	cgenome	True	69929.75;375353.5	1.0000;0.9124	;
+R2A_B_H2O__cpg.0726	cgenome	True	406548.7	1.0000	;
+R2A_B_H2O__cpg.0727	cgenome	True	412054.142	1.0000	;
+R2A_B_H2O__cpg.0728	cgenome	True	449662.3;449663.3	1.0000;0.9889	;
+R2A_B_H2O__cpg.0729	cgenome	True	454146.3	1.0000	;
+R2A_B_H2O__cpg.0730	cgenome	True	47254.24	1.0000	;
+R2A_B_H2O__cpg.0731	cgenome	True	661.46	1.0000	;
+R2A_B_H2O__cpg.0732	cgenome	False			2;merged:R2A_B_H2O__cpg.0420
+R2A_B_H2O__cpg.0733	cgenome	True	99655.3;1076.65	1.0000;0.8493	;
+R2A_B_H2O__cpg.0734	cgenome	True	1132444.3;2052174.24	1.0000;0.9561	;
+R2A_B_H2O__cpg.0735	cgenome	False			21;starved
+R2A_B_H2O__cpg.0736	cgenome	True	1623398.3;1524084.3;702383.7;561176.4;419479.6	1.0000;0.9183;0.8264;0.7762;0.7582	;
+R2A_B_H2O__cpg.0737	cgenome	True	1541440.3	1.0000	;
+R2A_B_H2O__cpg.0738	cgenome	True	1701104.8	1.0000	;
+R2A_B_H2O__cpg.0739	cgenome	True	1803372.6	1.0000	;
+R2A_B_H2O__cpg.0740	cgenome	True	1872568.19	1.0000	;
+R2A_B_H2O__cpg.0741	cgenome	False			3;merged:R2A_B_H2O__cpg.0434
+R2A_B_H2O__cpg.0742	cgenome	True	1930276.3	1.0000	;
+R2A_B_H2O__cpg.0743	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0744	cgenome	True	2024843.117;718286.13	1.0000;0.5651	;
+R2A_B_H2O__cpg.0745	cgenome	True	2026761.29	1.0000	;
+R2A_B_H2O__cpg.0746	cgenome	True	2044939.4456	1.0000	;
+R2A_B_H2O__cpg.0747	cgenome	True	221106.8	1.0000	;
+R2A_B_H2O__cpg.0748	cgenome	True	2528001.3	1.0000	;
+R2A_B_H2O__cpg.0749	cgenome	True	2683706.8	1.0000	;
+R2A_B_H2O__cpg.0750	cgenome	True	2715678.3	1.0000	;
+R2A_B_H2O__cpg.0751	cgenome	True	2723666.3	1.0000	;
+R2A_B_H2O__cpg.0752	cgenome	False			9;starved
+R2A_B_H2O__cpg.0753	cgenome	True	28095.45	1.0000	;
+R2A_B_H2O__cpg.0754	cgenome	True	2823802.12	1.0000	;
+R2A_B_H2O__cpg.0755	cgenome	False			1;merged:R2A_B_H2O__cpg.0113
+R2A_B_H2O__cpg.0756	cgenome	True	2864201.3	1.0000	;
+R2A_B_H2O__cpg.0757	cgenome	True	2954381.3;327160.29	1.0000;0.9007	;
+R2A_B_H2O__cpg.0758	cgenome	False			5;merged:R2A_B_H2O__cpg.0650
+R2A_B_H2O__cpg.0759	cgenome	True	3252687.3;2026725.63;66865.12;2490855.15	1.0000;0.7298;0.5787;0.5599	;
+R2A_B_H2O__cpg.0760	cgenome	True	429726.3	1.0000	;
+R2A_B_H2O__cpg.0761	cgenome	True	256037.4;1076443.3;2200759.3;2881355.7	1.0000;0.8096;0.7212;0.5486	;
+R2A_B_H2O__cpg.0762	cgenome	True	1122607.5	1.0000	;
+R2A_B_H2O__cpg.0763	cgenome	True	1821274.3;1135990.3;1392877.3;1245526.3;1390370.3	1.0000;0.8987;0.8377;0.6817;0.5782	;
+R2A_B_H2O__cpg.0764	cgenome	True	1961794.3;1196024.5;3391614.4;3391575.4	1.0000;0.7281;0.5316;0.5136	;
+R2A_B_H2O__cpg.0765	cgenome	True	3073100.3	1.0000	;
+R2A_B_H2O__cpg.0766	cgenome	True	699431.7;1380430.3;2715752.3;1480675.8;1220023.5	1.0000;0.9501;0.7223;0.6325;0.5215	;
+R2A_B_H2O__cpg.0767	cgenome	True	1572758.3;1234381.3	1.0000;0.9986	;
+R2A_B_H2O__cpg.0768	cgenome	True	1293054.3	1.0000	;
+R2A_B_H2O__cpg.0769	cgenome	True	1320552.3	1.0000	;
+R2A_B_H2O__cpg.0770	cgenome	True	2026199.14;1641859.3	1.0000;0.6643	;
+R2A_B_H2O__cpg.0771	cgenome	True	1335043.4;1447062.4	1.0000;0.6794	;
+R2A_B_H2O__cpg.0772	cgenome	True	1434072.3	1.0000	;
+R2A_B_H2O__cpg.0773	cgenome	True	1434108.4;1434099.4	1.0000;0.9012	;
+R2A_B_H2O__cpg.0774	cgenome	True	1484053.3	1.0000	;
+R2A_B_H2O__cpg.0775	cgenome	True	1670800.3	1.0000	;
+R2A_B_H2O__cpg.0776	cgenome	True	2676098.3;2676096.3	1.0000;0.9889	;
+R2A_B_H2O__cpg.0777	cgenome	True	1913989.4449	1.0000	;
+R2A_B_H2O__cpg.0778	cgenome	True	1940289.4;3133424.3	1.0000;0.6481	;
+R2A_B_H2O__cpg.0779	cgenome	True	2026725.63;3023143.3;2490855.15;66865.12;3026967.6	1.0000;0.9194;0.7810;0.6805;0.6422	;
+R2A_B_H2O__cpg.0780	cgenome	True	2364082.114	1.0000	;
+R2A_B_H2O__cpg.0781	cgenome	True	1971901.6	1.0000	;
+R2A_B_H2O__cpg.0782	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0783	cgenome	True	2026792.232	1.0000	;
+R2A_B_H2O__cpg.0784	cgenome	True	2448046.18;1986952.3;475254.4;2282421.3;2855610.4	1.0000;0.8132;0.8128;0.7007;0.6545	;
+R2A_B_H2O__cpg.0785	cgenome	True	1592897.23;1697789.4;100884.52;2293068.3;2584943.3	1.0000;0.9360;0.9078;0.8860;0.8440	;
+R2A_B_H2O__cpg.0786	cgenome	False			16;starved
+R2A_B_H2O__cpg.0787	cgenome	True	2600299.3;2480588.3	1.0000;0.9768	;
+R2A_B_H2O__cpg.0788	cgenome	False			5;starved
+R2A_B_H2O__cpg.0789	cgenome	False			6;merged:R2A_B_H2O__cpg.0481
+R2A_B_H2O__cpg.0790	cgenome	True	2779678.3	1.0000	;
+R2A_B_H2O__cpg.0791	cgenome	True	2807618.3	1.0000	;
+R2A_B_H2O__cpg.0792	cgenome	True	2821489.3	1.0000	;
+R2A_B_H2O__cpg.0793	cgenome	True	2944753.4	1.0000	;
+R2A_B_H2O__cpg.0794	cgenome	True	3024410.26	1.0000	;
+R2A_B_H2O__cpg.0795	cgenome	False			5;starved
+R2A_B_H2O__cpg.0796	cgenome	True	3344659.3	1.0000	;
+R2A_B_H2O__cpg.0797	cgenome	True	83449.8;43.35	1.0000;0.7246	;
+R2A_B_H2O__cpg.0798	cgenome	True	468528.3	1.0000	;
+R2A_B_H2O__cpg.0799	cgenome	True	649198.3	1.0000	;
+R2A_B_H2O__cpg.0800	cgenome	True	69279.3	1.0000	;
+R2A_B_H2O__cpg.0801	cgenome	True	1099794.3	1.0000	;
+R2A_B_H2O__cpg.0802	cgenome	True	2881336.5;1121931.6;1931228.13	1.0000;0.7363;0.5825	;
+R2A_B_H2O__cpg.0803	cgenome	False			1;merged:R2A_B_H2O__cpg.0085
+R2A_B_H2O__cpg.0804	cgenome	False			5;starved
+R2A_B_H2O__cpg.0805	cgenome	True	2604685.3;1538355.3;2700027.3	1.0000;0.9168;0.8631	;
+R2A_B_H2O__cpg.0806	cgenome	True	3477455.3;1679446.4;2109909.3;1580092.5;718286.13	1.0000;0.9934;0.9418;0.9184;0.7277	;
+R2A_B_H2O__cpg.0807	cgenome	True	1590643.4	1.0000	;
+R2A_B_H2O__cpg.0808	cgenome	True	1603606.3	1.0000	;
+R2A_B_H2O__cpg.0809	cgenome	False			4;starved
+R2A_B_H2O__cpg.0810	cgenome	True	1704023.4	1.0000	;
+R2A_B_H2O__cpg.0811	cgenome	False			6;merged:R2A_B_H2O__cpg.0719
+R2A_B_H2O__cpg.0812	cgenome	True	2664178.3	1.0000	;
+R2A_B_H2O__cpg.0813	cgenome	True	1978227.9	1.0000	;
+R2A_B_H2O__cpg.0814	cgenome	True	869962.6;2656760.4;1897039.3	1.0000;0.8348;0.5877	;
+R2A_B_H2O__cpg.0815	cgenome	True	1926479.3;306572.9;2086574.3	1.0000;0.8325;0.6982	;
+R2A_B_H2O__cpg.0816	cgenome	False			11;starved
+R2A_B_H2O__cpg.0817	cgenome	True	2004800.13;2802971.3;1121902.6	1.0000;0.9482;0.5761	;
+R2A_B_H2O__cpg.0818	cgenome	True	29544.7;2013704.3	1.0000;0.8518	;
+R2A_B_H2O__cpg.0819	cgenome	True	2026801.483	1.0000	;
+R2A_B_H2O__cpg.0820	cgenome	True	2050966.12	1.0000	;
+R2A_B_H2O__cpg.0821	cgenome	True	2053516.99	1.0000	;
+R2A_B_H2O__cpg.0822	cgenome	True	2053594.86	1.0000	;
+R2A_B_H2O__cpg.0823	cgenome	True	2093808.98	1.0000	;
+R2A_B_H2O__cpg.0824	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0825	cgenome	False			16;starved
+R2A_B_H2O__cpg.0826	cgenome	True	2687298.6	1.0000	;
+R2A_B_H2O__cpg.0827	cgenome	True	2506407.3;2498453.5	1.0000;0.9703	;
+R2A_B_H2O__cpg.0828	cgenome	False			4;starved
+R2A_B_H2O__cpg.0829	cgenome	True	2569539.3	1.0000	;
+R2A_B_H2O__cpg.0830	cgenome	False			1;merged:R2A_B_H2O__cpg.0127
+R2A_B_H2O__cpg.0831	cgenome	False			4;starved
+R2A_B_H2O__cpg.0832	cgenome	True	2775542.3;2823744.6;2856995.4	1.0000;0.8216;0.7593	;
+R2A_B_H2O__cpg.0833	cgenome	True	2846851.3	1.0000	;
+R2A_B_H2O__cpg.0834	cgenome	True	655607.3;3036126.4;2925782.4	1.0000;0.8787;0.6714	;
+R2A_B_H2O__cpg.0835	cgenome	True	2931382.4	1.0000	;
+R2A_B_H2O__cpg.0836	cgenome	True	2954494.4	1.0000	;
+R2A_B_H2O__cpg.0837	cgenome	True	3031323.4	1.0000	;
+R2A_B_H2O__cpg.0838	cgenome	False			3;starved
+R2A_B_H2O__cpg.0839	cgenome	True	3133363.3	1.0000	;
+R2A_B_H2O__cpg.0840	cgenome	False			4;starved
+R2A_B_H2O__cpg.0841	cgenome	True	418708.3	1.0000	;
+R2A_B_H2O__cpg.0842	cgenome	True	453220.4	1.0000	;
+R2A_B_H2O__cpg.0843	cgenome	False			5;starved
+R2A_B_H2O__cpg.0844	cgenome	True	573.1663;573.18086;573.20142;1438797.3;573.1457	1.0000;0.7509;0.6829;0.6150;0.5854	;
+R2A_B_H2O__cpg.0845	cgenome	True	573060.9	1.0000	;
+R2A_B_H2O__cpg.0846	cgenome	True	883100.3;742013.3	1.0000;0.9079	;
+R2A_B_H2O__cpg.0847	cgenome	True	1843082.3;343013.3;247482.3;80881.4	1.0000;0.6593;0.6369;0.6209	;
+R2A_B_H2O__cpg.0848	cgenome	True	861534.3	1.0000	;
+R2A_B_H2O__cpg.0849	cgenome	True	89065.19	1.0000	;
+R2A_B_H2O__cpg.0850	cgenome	True	1002526.10	1.0000	;
+R2A_B_H2O__cpg.0851	cgenome	True	83655.102;208224.7	1.0000;0.8327	;
+R2A_B_H2O__cpg.0852	cgenome	True	3042321.3;3107686.3;2809031.3;1122195.4;2913493.49	1.0000;0.9791;0.7792;0.6377;0.5424	;
+R2A_B_H2O__cpg.0853	cgenome	True	1123504.3;1321611.3;2801330.3;54067.7	1.0000;0.9006;0.7941;0.6248	;
+R2A_B_H2O__cpg.0854	cgenome	True	1219058.3	1.0000	;
+R2A_B_H2O__cpg.0855	cgenome	True	1210045.3	1.0000	;
+R2A_B_H2O__cpg.0856	cgenome	True	81033.3;281272.6;1280947.3;1332059.3;2053559.50	1.0000;0.9770;0.9716;0.6918;0.5828	;
+R2A_B_H2O__cpg.0857	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0858	cgenome	True	926690.3;1547898.3;660522.3;1126245.3	1.0000;0.9878;0.8887;0.8132	;
+R2A_B_H2O__cpg.0859	cgenome	True	1859460.3;1581411.3	1.0000;0.9824	;
+R2A_B_H2O__cpg.0860	cgenome	False			3;merged:R2A_B_H2O__cpg.0749
+R2A_B_H2O__cpg.0861	cgenome	True	1653334.5	1.0000	;
+R2A_B_H2O__cpg.0862	cgenome	True	1662421.3	1.0000	;
+R2A_B_H2O__cpg.0863	cgenome	False			5;starved
+R2A_B_H2O__cpg.0864	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.0865	cgenome	True	1913989.4420	1.0000	;
+R2A_B_H2O__cpg.0866	cgenome	True	1945595.17;49547.3;55758.3;269797.17;2821138.3	1.0000;0.7998;0.6721;0.6625;0.6460	;
+R2A_B_H2O__cpg.0867	cgenome	True	201.35	1.0000	;
+R2A_B_H2O__cpg.0868	cgenome	False			2;merged:R2A_B_H2O__cpg.0719
+R2A_B_H2O__cpg.0869	cgenome	True	2771361.3;2109646.10;452825.6	1.0000;0.7748;0.6301	;
+R2A_B_H2O__cpg.0870	cgenome	True	2212462.8	1.0000	;
+R2A_B_H2O__cpg.0871	cgenome	True	249409.3;249410.3;1349793.3;1899350.3	1.0000;0.9939;0.9532;0.8746	;
+R2A_B_H2O__cpg.0872	cgenome	True	2510640.7	1.0000	;
+R2A_B_H2O__cpg.0873	cgenome	False			3;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0874	cgenome	True	2583808.3;394095.4;2906761.8;2874600.3	1.0000;0.8640;0.6202;0.5658	;
+R2A_B_H2O__cpg.0875	cgenome	False			1;below_floor
+R2A_B_H2O__cpg.0876	cgenome	False			4;starved
+R2A_B_H2O__cpg.0877	cgenome	True	2775866.3	1.0000	;
+R2A_B_H2O__cpg.0878	cgenome	True	716817.4;2838334.24	1.0000;0.7247	;
+R2A_B_H2O__cpg.0879	cgenome	True	2839016.4	1.0000	;
+R2A_B_H2O__cpg.0880	cgenome	True	2859768.5	1.0000	;
+R2A_B_H2O__cpg.0881	cgenome	True	394092.4;394096.7	1.0000;0.6725	;
+R2A_B_H2O__cpg.0882	cgenome	True	2910977.5	1.0000	;
+R2A_B_H2O__cpg.0883	cgenome	True	296218.3	1.0000	;
+R2A_B_H2O__cpg.0884	cgenome	True	3036248.7	1.0000	;
+R2A_B_H2O__cpg.0885	cgenome	True	3047466.5	1.0000	;
+R2A_B_H2O__cpg.0886	cgenome	True	3055495.5	1.0000	;
+R2A_B_H2O__cpg.0887	cgenome	True	3064551.4	1.0000	;
+R2A_B_H2O__cpg.0888	cgenome	False			6;starved
+R2A_B_H2O__cpg.0889	cgenome	True	365341.5	1.0000	;
+R2A_B_H2O__cpg.0890	cgenome	True	421628.6	1.0000	;
+R2A_B_H2O__cpg.0891	cgenome	True	467976.6;886358.6	1.0000;0.8605	;
+R2A_B_H2O__cpg.0892	cgenome	True	575426.610	1.0000	;
+R2A_B_H2O__cpg.0893	cgenome	True	580.15;546.601;1686378.3;546.117;546.494	1.0000;0.8919;0.8557;0.8550;0.8449	;
+R2A_B_H2O__cpg.0894	cgenome	True	714537.3	1.0000	;
+R2A_B_H2O__cpg.0895	cgenome	False			4;starved
+R2A_B_H2O__cpg.0896	cgenome	False			2;merged:R2A_B_H2O__cpg.0526
+R2A_B_H2O__cpg.0897	cgenome	False			5;merged:R2A_B_H2O__cpg.0035
+R2A_B_H2O__cpg.0898	cgenome	False			1;merged:R2A_B_H2O__cpg.0288
+R2A_B_H2O__cpg.0899	cgenome	True	352960.43;2321133.8;197482.10;2044507.3;2478538.3	1.0000;0.9433;0.8995;0.8572;0.7835	;
+R2A_B_H2O__cpg.0900	cgenome	False			5;starved
+R2A_B_H2O__cpg.0901	cgenome	True	1907408.3;1909294.821;1909294.626;53254.5	1.0000;0.7721;0.6696;0.6005	;
+R2A_B_H2O__cpg.0902	cgenome	False			1;merged:R2A_B_H2O__cpg.0331
+R2A_B_H2O__cpg.0903	cgenome	True	1379270.33	1.0000	;
+R2A_B_H2O__cpg.0904	cgenome	True	1470176.3	1.0000	;
+R2A_B_H2O__cpg.0905	cgenome	True	1517758.3	1.0000	;
+R2A_B_H2O__cpg.0906	cgenome	False			5;starved
+R2A_B_H2O__cpg.0907	cgenome	True	673548.5;2653166.3;219572.3	1.0000;0.9777;0.6509	;
+R2A_B_H2O__cpg.0908	cgenome	True	1862145.6	1.0000	;
+R2A_B_H2O__cpg.0909	cgenome	True	1872627.14	1.0000	;
+R2A_B_H2O__cpg.0910	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0911	cgenome	True	767515.4	1.0000	;
+R2A_B_H2O__cpg.0912	cgenome	True	1916146.3	1.0000	;
+R2A_B_H2O__cpg.0913	cgenome	True	46469.25;1993870.4	1.0000;0.6943	;
+R2A_B_H2O__cpg.0914	cgenome	True	2028210.3	1.0000	;
+R2A_B_H2O__cpg.0915	cgenome	True	2080303.83	1.0000	;
+R2A_B_H2O__cpg.0916	cgenome	True	94.4;217070.3	1.0000;0.9158	;
+R2A_B_H2O__cpg.0917	cgenome	True	2699438.3;2699439.3;2483811.3;1737.12;2699437.5	1.0000;0.8887;0.8785;0.5892;0.5769	;
+R2A_B_H2O__cpg.0918	cgenome	False			4;starved
+R2A_B_H2O__cpg.0919	cgenome	False			17;starved
+R2A_B_H2O__cpg.0920	cgenome	True	2597823.3;3028300.3;2499824.10	1.0000;0.9299;0.6413	;
+R2A_B_H2O__cpg.0921	cgenome	False			9;starved
+R2A_B_H2O__cpg.0922	cgenome	True	2807431.7;2528023.3	1.0000;0.8762	;
+R2A_B_H2O__cpg.0923	cgenome	True	2569479.3	1.0000	;
+R2A_B_H2O__cpg.0924	cgenome	False			1;merged:R2A_B_H2O__cpg.0920
+R2A_B_H2O__cpg.0925	cgenome	False			5;starved
+R2A_B_H2O__cpg.0926	cgenome	True	2692903.3	1.0000	;
+R2A_B_H2O__cpg.0927	cgenome	True	498749.19;2799335.3;2044940.237;2490855.15;330915.6	1.0000;0.9212;0.7217;0.7128;0.5896	;
+R2A_B_H2O__cpg.0928	cgenome	True	2725268.3	1.0000	;
+R2A_B_H2O__cpg.0929	cgenome	True	2766473.3	1.0000	;
+R2A_B_H2O__cpg.0930	cgenome	True	2795387.3	1.0000	;
+R2A_B_H2O__cpg.0931	cgenome	True	28320.3	1.0000	;
+R2A_B_H2O__cpg.0932	cgenome	True	2909592.6	1.0000	;
+R2A_B_H2O__cpg.0933	cgenome	True	2949332.4	1.0000	;
+R2A_B_H2O__cpg.0934	cgenome	True	52017.16;52561.3;52560.3;2952228.3;904990.172	1.0000;0.7818;0.7725;0.6960;0.6515	;
+R2A_B_H2O__cpg.0935	cgenome	True	3036616.6	1.0000	;
+R2A_B_H2O__cpg.0936	cgenome	True	3042312.5;546.601;1686378.3;546.117;546.494	1.0000;0.8226;0.7872;0.7865;0.7766	;
+R2A_B_H2O__cpg.0937	cgenome	True	3110268.3	1.0000	;
+R2A_B_H2O__cpg.0938	cgenome	True	3112107.4	1.0000	;
+R2A_B_H2O__cpg.0939	cgenome	True	45495.4	1.0000	;
+R2A_B_H2O__cpg.0940	cgenome	True	487184.3	1.0000	;
+R2A_B_H2O__cpg.0941	cgenome	True	52.12	1.0000	;
+R2A_B_H2O__cpg.0942	cgenome	True	653954.3	1.0000	;
+R2A_B_H2O__cpg.0943	cgenome	True	2502187.3	1.0000	;
+R2A_B_H2O__cpg.0944	cgenome	True	1114970.3;564421.6;96901.3;2293833.3;1736566.3	1.0000;0.9472;0.8469;0.8039;0.6957	;
+R2A_B_H2O__cpg.0945	cgenome	True	1748965.3	1.0000	;
+R2A_B_H2O__cpg.0946	cgenome	True	520465.6;1160216.3;520456.3;520455.7;235.561	1.0000;0.9940;0.9850;0.9755;0.9162	;
+R2A_B_H2O__cpg.0947	cgenome	True	1380390.4;2997333.6	1.0000;0.5741	;
+R2A_B_H2O__cpg.0948	cgenome	True	1458425.4;1843082.3	1.0000;0.9358	;
+R2A_B_H2O__cpg.0949	cgenome	True	2053589.824;1977087.4909;1917697.28;2303987.3;305355.41	1.0000;0.9293;0.7652;0.7569;0.5936	;
+R2A_B_H2O__cpg.0950	cgenome	True	1409788.11	1.0000	;
+R2A_B_H2O__cpg.0951	cgenome	True	1429082.10;1429082.3	1.0000;0.9980	;
+R2A_B_H2O__cpg.0952	cgenome	True	1973478.3;2692894.3;2820270.5	1.0000;0.6761;0.6507	;
+R2A_B_H2O__cpg.0953	cgenome	True	38502.14;1550231.5	1.0000;0.8231	;
+R2A_B_H2O__cpg.0954	cgenome	True	1628157.3	1.0000	;
+R2A_B_H2O__cpg.0955	cgenome	True	1895621.3;1895602.3;1895606.3;1895597.3	1.0000;0.9459;0.7548;0.6301	;
+R2A_B_H2O__cpg.0956	cgenome	True	290052.6;1638781.3;35517.33;536231.75;2606633.9	1.0000;0.9900;0.9580;0.9427;0.8264	;
+R2A_B_H2O__cpg.0957	cgenome	True	2699438.3;2483811.3;2699439.3;1737.12;3439061.3	1.0000;0.9015;0.8878;0.5966;0.5799	;
+R2A_B_H2O__cpg.0958	cgenome	False			4;starved
+R2A_B_H2O__cpg.0959	cgenome	True	1891238.2367	1.0000	;
+R2A_B_H2O__cpg.0960	cgenome	True	1962978.7	1.0000	;
+R2A_B_H2O__cpg.0961	cgenome	False			22;starved
+R2A_B_H2O__cpg.0962	cgenome	False			1;merged:R2A_B_H2O__cpg.0129
+R2A_B_H2O__cpg.0963	cgenome	True	1982043.5	1.0000	;
+R2A_B_H2O__cpg.0964	cgenome	False			1;merged:R2A_B_H2O__cpg.0088
+R2A_B_H2O__cpg.0965	cgenome	False			1;merged:R2A_B_H2O__cpg.0868
+R2A_B_H2O__cpg.0966	cgenome	True	2016068.5	1.0000	;
+R2A_B_H2O__cpg.0967	cgenome	False			11;starved
+R2A_B_H2O__cpg.0968	cgenome	True	2135618.3	1.0000	;
+R2A_B_H2O__cpg.0969	cgenome	True	49547.3;55758.3;269797.17;2821138.3;2209.237	1.0000;0.8795;0.8445;0.8023;0.6532	;
+R2A_B_H2O__cpg.0970	cgenome	True	223181.3	1.0000	;
+R2A_B_H2O__cpg.0971	cgenome	True	1869227.7058	1.0000	;
+R2A_B_H2O__cpg.0972	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.0973	cgenome	False			4;starved
+R2A_B_H2O__cpg.0974	cgenome	False			6;starved
+R2A_B_H2O__cpg.0975	cgenome	True	2527991.3	1.0000	;
+R2A_B_H2O__cpg.0976	cgenome	False			6;starved
+R2A_B_H2O__cpg.0977	cgenome	True	2582913.3;2872312.3	1.0000;0.5886	;
+R2A_B_H2O__cpg.0978	cgenome	True	2653855.3	1.0000	;
+R2A_B_H2O__cpg.0979	cgenome	False			5;starved
+R2A_B_H2O__cpg.0980	cgenome	True	2684409.8	1.0000	;
+R2A_B_H2O__cpg.0981	cgenome	True	2745851.4	1.0000	;
+R2A_B_H2O__cpg.0982	cgenome	True	2772301.3	1.0000	;
+R2A_B_H2O__cpg.0983	cgenome	False			3;merged:R2A_B_H2O__cpg.0792
+R2A_B_H2O__cpg.0984	cgenome	True	2795313.3	1.0000	;
+R2A_B_H2O__cpg.0985	cgenome	True	3036711.3	1.0000	;
+R2A_B_H2O__cpg.0986	cgenome	True	3158563.4	1.0000	;
+R2A_B_H2O__cpg.0987	cgenome	False			21;starved
+R2A_B_H2O__cpg.0988	cgenome	True	388746.6	1.0000	;
+R2A_B_H2O__cpg.0989	cgenome	False			4;starved
+R2A_B_H2O__cpg.0990	cgenome	True	478744.3	1.0000	;
+R2A_B_H2O__cpg.0991	cgenome	False			6;starved
+R2A_B_H2O__cpg.0992	cgenome	True	748247.4	1.0000	;
+R2A_B_H2O__cpg.0993	cgenome	True	3159562.3;850.175;2838601.3;858.4;2940528.3	1.0000;0.5828;0.5807;0.5742;0.5104	;
+R2A_B_H2O__cpg.0994	cgenome	True	1756149.24;1117645.940	1.0000;0.9115	;
+R2A_B_H2O__cpg.0995	cgenome	True	2382159.4;1855399.3;1123008.3;1642647.4	1.0000;0.9634;0.8901;0.7666	;
+R2A_B_H2O__cpg.0996	cgenome	False			1;merged:R2A_B_H2O__cpg.0432
+R2A_B_H2O__cpg.0997	cgenome	True	1300915.3	1.0000	;
+R2A_B_H2O__cpg.0998	cgenome	False			10;starved
+R2A_B_H2O__cpg.0999	cgenome	True	1485585.3	1.0000	;
+R2A_B_H2O__cpg.1000	cgenome	True	1524254.4	1.0000	;
+R2A_B_H2O__cpg.1001	cgenome	False			5;merged:R2A_B_H2O__cpg.0113
+R2A_B_H2O__cpg.1002	cgenome	True	2562948.3	1.0000	;
+R2A_B_H2O__cpg.1003	cgenome	True	1802707.3	1.0000	;
+R2A_B_H2O__cpg.1004	cgenome	True	1881058.3;1892849.3;2282885.3;53254.5;1909294.626	1.0000;0.9843;0.7836;0.6153;0.5921	;
+R2A_B_H2O__cpg.1005	cgenome	True	1891229.817	1.0000	;
+R2A_B_H2O__cpg.1006	cgenome	True	1914471.3	1.0000	;
+R2A_B_H2O__cpg.1007	cgenome	True	1914756.14	1.0000	;
+R2A_B_H2O__cpg.1008	cgenome	False			5;starved
+R2A_B_H2O__cpg.1009	cgenome	True	1974120.3	1.0000	;
+R2A_B_H2O__cpg.1010	cgenome	False			4;starved
+R2A_B_H2O__cpg.1011	cgenome	False			2;merged:R2A_B_H2O__cpg.0015
+R2A_B_H2O__cpg.1012	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1013	cgenome	True	2498453.5;477641.16;2024894.1271;2732864.4	1.0000;0.9896;0.7714;0.7620	;
+R2A_B_H2O__cpg.1014	cgenome	True	2026779.858	1.0000	;
+R2A_B_H2O__cpg.1015	cgenome	True	13276.5;323284.40	1.0000;0.5862	;
+R2A_B_H2O__cpg.1016	cgenome	True	2184014.3	1.0000	;
+R2A_B_H2O__cpg.1017	cgenome	True	2268758.7;553151.4	1.0000;0.8272	;
+R2A_B_H2O__cpg.1018	cgenome	True	2487750.3	1.0000	;
+R2A_B_H2O__cpg.1019	cgenome	True	2528009.3	1.0000	;
+R2A_B_H2O__cpg.1020	cgenome	True	2595005.4	1.0000	;
+R2A_B_H2O__cpg.1021	cgenome	True	2597822.3	1.0000	;
+R2A_B_H2O__cpg.1022	cgenome	True	2650747.3	1.0000	;
+R2A_B_H2O__cpg.1023	cgenome	False			9;starved
+R2A_B_H2O__cpg.1024	cgenome	True	2774595.12	1.0000	;
+R2A_B_H2O__cpg.1025	cgenome	True	2849662.8	1.0000	;
+R2A_B_H2O__cpg.1026	cgenome	False			11;merged:R2A_B_H2O__cpg.0776
+R2A_B_H2O__cpg.1027	cgenome	False			9;starved
+R2A_B_H2O__cpg.1028	cgenome	True	291845.13	1.0000	;
+R2A_B_H2O__cpg.1029	cgenome	True	2952938.313	1.0000	;
+R2A_B_H2O__cpg.1030	cgenome	True	3015983.3	1.0000	;
+R2A_B_H2O__cpg.1031	cgenome	True	3081216.3	1.0000	;
+R2A_B_H2O__cpg.1032	cgenome	False			6;starved
+R2A_B_H2O__cpg.1033	cgenome	True	3076545.38	1.0000	;
+R2A_B_H2O__cpg.1034	cgenome	False			6;starved
+R2A_B_H2O__cpg.1035	cgenome	True	3121696.7	1.0000	;
+R2A_B_H2O__cpg.1036	cgenome	True	335406.11	1.0000	;
+R2A_B_H2O__cpg.1037	cgenome	False			12;starved
+R2A_B_H2O__cpg.1038	cgenome	True	367762.13	1.0000	;
+R2A_B_H2O__cpg.1039	cgenome	True	408067.3	1.0000	;
+R2A_B_H2O__cpg.1040	cgenome	True	41672.4	1.0000	;
+R2A_B_H2O__cpg.1041	cgenome	False			2;merged:R2A_B_H2O__cpg.0866
+R2A_B_H2O__cpg.1042	cgenome	True	659006.3	1.0000	;
+R2A_B_H2O__cpg.1043	cgenome	True	67576.10	1.0000	;
+R2A_B_H2O__cpg.1044	cgenome	True	1121404.3	1.0000	;
+R2A_B_H2O__cpg.1045	cgenome	True	2608985.3;2072421.25;1168039.3	1.0000;0.9083;0.6575	;
+R2A_B_H2O__cpg.1046	cgenome	True	3153654.3;1199.13;3153639.3	1.0000;0.5765;0.5240	;
+R2A_B_H2O__cpg.1047	cgenome	True	762376.5;134375.25;1216976.3	1.0000;0.8880;0.7593	;
+R2A_B_H2O__cpg.1048	cgenome	True	50259.17;1219031.4;1457173.3	1.0000;0.9418;0.6446	;
+R2A_B_H2O__cpg.1049	cgenome	True	453573.4;3069704.3;1220554.3;1679523.3;2976006.3	1.0000;0.8628;0.8350;0.8297;0.6336	;
+R2A_B_H2O__cpg.1050	cgenome	True	1312364.4;74314.3;172043.3;1229204.3	1.0000;0.8830;0.8131;0.6345	;
+R2A_B_H2O__cpg.1051	cgenome	False			4;starved
+R2A_B_H2O__cpg.1052	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.1053	cgenome	True	1400387.3	1.0000	;
+R2A_B_H2O__cpg.1054	cgenome	True	1418234.4	1.0000	;
+R2A_B_H2O__cpg.1055	cgenome	True	1470434.6	1.0000	;
+R2A_B_H2O__cpg.1056	cgenome	False			1;merged:R2A_B_H2O__cpg.0334
+R2A_B_H2O__cpg.1057	cgenome	True	1655627.4	1.0000	;
+R2A_B_H2O__cpg.1058	cgenome	True	1667024.16;668.239	1.0000;0.6595	;
+R2A_B_H2O__cpg.1059	cgenome	True	1674903.4	1.0000	;
+R2A_B_H2O__cpg.1060	cgenome	True	1712262.3	1.0000	;
+R2A_B_H2O__cpg.1061	cgenome	True	1838286.3	1.0000	;
+R2A_B_H2O__cpg.1062	cgenome	False			3;merged:R2A_B_H2O__cpg.0084
+R2A_B_H2O__cpg.1063	cgenome	True	1867952.3	1.0000	;
+R2A_B_H2O__cpg.1064	cgenome	False			9;starved
+R2A_B_H2O__cpg.1065	cgenome	True	1921086.3	1.0000	;
+R2A_B_H2O__cpg.1066	cgenome	True	1924941.29	1.0000	;
+R2A_B_H2O__cpg.1067	cgenome	False			5;starved
+R2A_B_H2O__cpg.1068	cgenome	True	1945520.4	1.0000	;
+R2A_B_H2O__cpg.1069	cgenome	True	2010828.3	1.0000	;
+R2A_B_H2O__cpg.1070	cgenome	True	1977087.4909;310767.7;2024894.1271;2303987.3;305355.41	1.0000;0.9692;0.8964;0.8636;0.6867	;
+R2A_B_H2O__cpg.1071	cgenome	True	2056316.44	1.0000	;
+R2A_B_H2O__cpg.1072	cgenome	True	218294.3	1.0000	;
+R2A_B_H2O__cpg.1073	cgenome	True	56779.3;2183914.3;43595.13;54121.12;1884872.3	1.0000;0.9998;0.7802;0.7729;0.7574	;
+R2A_B_H2O__cpg.1074	cgenome	False			5;starved
+R2A_B_H2O__cpg.1075	cgenome	True	2283627.7	1.0000	;
+R2A_B_H2O__cpg.1076	cgenome	False			8;starved
+R2A_B_H2O__cpg.1077	cgenome	True	2528024.3	1.0000	;
+R2A_B_H2O__cpg.1078	cgenome	True	2741071.3	1.0000	;
+R2A_B_H2O__cpg.1079	cgenome	True	2815339.3	1.0000	;
+R2A_B_H2O__cpg.1080	cgenome	True	291995.4	1.0000	;
+R2A_B_H2O__cpg.1081	cgenome	True	3023714.6	1.0000	;
+R2A_B_H2O__cpg.1082	cgenome	True	3040511.3;3033806.5	1.0000;0.8844	;
+R2A_B_H2O__cpg.1083	cgenome	True	3036250.4	1.0000	;
+R2A_B_H2O__cpg.1084	cgenome	True	3064552.3	1.0000	;
+R2A_B_H2O__cpg.1085	cgenome	False			8;starved
+R2A_B_H2O__cpg.1086	cgenome	False			6;starved
+R2A_B_H2O__cpg.1087	cgenome	True	3398834.3	1.0000	;
+R2A_B_H2O__cpg.1088	cgenome	True	351343.6	1.0000	;
+R2A_B_H2O__cpg.1089	cgenome	True	387638.3	1.0000	;
+R2A_B_H2O__cpg.1090	cgenome	True	433924.4	1.0000	;
+R2A_B_H2O__cpg.1091	cgenome	True	447679.3	1.0000	;
+R2A_B_H2O__cpg.1092	cgenome	True	486267.3	1.0000	;
+R2A_B_H2O__cpg.1093	cgenome	True	65786.20	1.0000	;
+R2A_B_H2O__cpg.1094	cgenome	True	680125.3	1.0000	;
+R2A_B_H2O__cpg.1095	cgenome	True	681847.3	1.0000	;
+R2A_B_H2O__cpg.1096	cgenome	True	682526.5	1.0000	;
+R2A_B_H2O__cpg.1097	cgenome	True	78245.7	1.0000	;
+R2A_B_H2O__cpg.1098	cgenome	True	71656.4;905005.3;1496.2247;1484.34;95150.4	1.0000;0.9205;0.8075;0.7170;0.6167	;
+R2A_B_H2O__cpg.1099	cgenome	True	989403.4	1.0000	;
+R2A_B_H2O__cpg.1100	cgenome	False			1;merged:R2A_B_H2O__cpg.0430
+R2A_B_H2O__cpg.1101	cgenome	True	1005994.3;379893.7	1.0000;0.6702	;
+R2A_B_H2O__cpg.1102	cgenome	False			1;merged:R2A_B_H2O__cpg.0007
+R2A_B_H2O__cpg.1103	cgenome	True	1033730.3	1.0000	;
+R2A_B_H2O__cpg.1104	cgenome	True	1035308.3;2594474.5	1.0000;0.6615	;
+R2A_B_H2O__cpg.1105	cgenome	False			3;merged:R2A_B_H2O__cpg.0016
+R2A_B_H2O__cpg.1106	cgenome	True	1702242.3;1517.120;1094508.22;47490.3	1.0000;0.7837;0.6586;0.6524	;
+R2A_B_H2O__cpg.1107	cgenome	True	1705717.3;1097667.3;3095358.3	1.0000;0.7115;0.6724	;
+R2A_B_H2O__cpg.1108	cgenome	True	274537.5;2976335.5;115852.5;1674889.4	1.0000;0.9329;0.8015;0.5070	;
+R2A_B_H2O__cpg.1109	cgenome	True	1184151.4	1.0000	;
+R2A_B_H2O__cpg.1110	cgenome	True	1392839.3	1.0000	;
+R2A_B_H2O__cpg.1111	cgenome	False			1;merged:R2A_B_H2O__cpg.0432
+R2A_B_H2O__cpg.1112	cgenome	True	369401.5;2984209.3	1.0000;0.7253	;
+R2A_B_H2O__cpg.1113	cgenome	False			8;starved
+R2A_B_H2O__cpg.1114	cgenome	True	571254.3;1437448.3	1.0000;0.9789	;
+R2A_B_H2O__cpg.1115	cgenome	True	1487949.4	1.0000	;
+R2A_B_H2O__cpg.1116	cgenome	True	153266.5;797419.16;1947773.3;2879117.10;1947776.3	1.0000;0.9900;0.7374;0.6948;0.6133	;
+R2A_B_H2O__cpg.1117	cgenome	True	153809.1344	1.0000	;
+R2A_B_H2O__cpg.1118	cgenome	True	1667037.4	1.0000	;
+R2A_B_H2O__cpg.1119	cgenome	False			18;starved
+R2A_B_H2O__cpg.1120	cgenome	True	1801971.3	1.0000	;
+R2A_B_H2O__cpg.1121	cgenome	False			2;merged:R2A_B_H2O__cpg.0971
+R2A_B_H2O__cpg.1122	cgenome	True	255984.3;361183.4	1.0000;0.7608	;
+R2A_B_H2O__cpg.1123	cgenome	False			4;merged:R2A_B_H2O__cpg.0779
+R2A_B_H2O__cpg.1124	cgenome	True	1951154.3	1.0000	;
+R2A_B_H2O__cpg.1125	cgenome	True	1952734.3	1.0000	;
+R2A_B_H2O__cpg.1126	cgenome	False			10;starved
+R2A_B_H2O__cpg.1127	cgenome	True	2006849.6;2448046.16;2448046.18	1.0000;0.6532;0.6391	;
+R2A_B_H2O__cpg.1128	cgenome	True	2028555.4	1.0000	;
+R2A_B_H2O__cpg.1129	cgenome	True	2067569.3	1.0000	;
+R2A_B_H2O__cpg.1130	cgenome	True	2094029.27	1.0000	;
+R2A_B_H2O__cpg.1131	cgenome	True	2219059.3	1.0000	;
+R2A_B_H2O__cpg.1132	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.1133	cgenome	True	238.220	1.0000	;
+R2A_B_H2O__cpg.1134	cgenome	True	244592.3	1.0000	;
+R2A_B_H2O__cpg.1135	cgenome	True	2478486.23	1.0000	;
+R2A_B_H2O__cpg.1136	cgenome	True	2492390.3	1.0000	;
+R2A_B_H2O__cpg.1137	cgenome	True	2502192.3	1.0000	;
+R2A_B_H2O__cpg.1138	cgenome	False			1;merged:R2A_B_H2O__cpg.0921
+R2A_B_H2O__cpg.1139	cgenome	True	259537.3	1.0000	;
+R2A_B_H2O__cpg.1140	cgenome	True	2610884.4	1.0000	;
+R2A_B_H2O__cpg.1141	cgenome	True	50741.107;2692195.3;1336806.4	1.0000;0.6507;0.6167	;
+R2A_B_H2O__cpg.1142	cgenome	True	2810562.5	1.0000	;
+R2A_B_H2O__cpg.1143	cgenome	True	2824118.3	1.0000	;
+R2A_B_H2O__cpg.1144	cgenome	True	2849779.3	1.0000	;
+R2A_B_H2O__cpg.1145	cgenome	True	3088144.3;2878255.3;3023201.3;1807358.3;588587.6	1.0000;0.8633;0.8595;0.8440;0.7176	;
+R2A_B_H2O__cpg.1146	cgenome	True	291169.3	1.0000	;
+R2A_B_H2O__cpg.1147	cgenome	True	2961621.3;2961621.8	1.0000;1.0000	;
+R2A_B_H2O__cpg.1148	cgenome	True	3014561.3	1.0000	;
+R2A_B_H2O__cpg.1149	cgenome	False			5;starved
+R2A_B_H2O__cpg.1150	cgenome	True	3051121.3	1.0000	;
+R2A_B_H2O__cpg.1151	cgenome	True	311182.4	1.0000	;
+R2A_B_H2O__cpg.1152	cgenome	True	3131933.4;3131934.4	1.0000;0.7286	;
+R2A_B_H2O__cpg.1153	cgenome	True	3230971.3	1.0000	;
+R2A_B_H2O__cpg.1154	cgenome	True	40269.27;3394361.3;3394362.3;713051.4	1.0000;0.7921;0.7021;0.6561	;
+R2A_B_H2O__cpg.1155	cgenome	True	482957.39;2015348.4;392333.6	1.0000;0.9131;0.7242	;
+R2A_B_H2O__cpg.1156	cgenome	True	398773.6	1.0000	;
+R2A_B_H2O__cpg.1157	cgenome	True	47479.3;47480.3	1.0000;0.6127	;
+R2A_B_H2O__cpg.1158	cgenome	True	2268189.20;2984207.3	1.0000;0.5384	;
+R2A_B_H2O__cpg.1159	cgenome	False			4;starved
+R2A_B_H2O__cpg.1160	cgenome	True	2961520.4;2961520.5;3376683.3	1.0000;1.0000;0.7615	;
+R2A_B_H2O__cpg.1161	cgenome	False			4;starved
+R2A_B_H2O__cpg.1162	cgenome	True	114404.4	1.0000	;
+R2A_B_H2O__cpg.1163	cgenome	False			23;merged:R2A_B_H2O__cpg.0432
+R2A_B_H2O__cpg.1164	cgenome	False			19;starved
+R2A_B_H2O__cpg.1165	cgenome	True	182210.3;80816.15	1.0000;0.6131	;
+R2A_B_H2O__cpg.1166	cgenome	True	1970413.3	1.0000	;
+R2A_B_H2O__cpg.1167	cgenome	False			1;merged:R2A_B_H2O__cpg.0044
+R2A_B_H2O__cpg.1168	cgenome	False			7;starved
+R2A_B_H2O__cpg.1169	cgenome	True	2053516.73;1749045.3;3384766.3	1.0000;0.9055;0.8745	;
+R2A_B_H2O__cpg.1170	cgenome	True	1813019.54	1.0000	;
+R2A_B_H2O__cpg.1171	cgenome	True	1898103.34	1.0000	;
+R2A_B_H2O__cpg.1172	cgenome	False			1;merged:R2A_B_H2O__cpg.0161
+R2A_B_H2O__cpg.1173	cgenome	True	1909294.928	1.0000	;
+R2A_B_H2O__cpg.1174	cgenome	True	912552.3;3064573.3;1940611.3;469383.5	1.0000;0.9759;0.7026;0.5281	;
+R2A_B_H2O__cpg.1175	cgenome	False			1;merged:R2A_B_H2O__cpg.0600
+R2A_B_H2O__cpg.1176	cgenome	False			13;starved
+R2A_B_H2O__cpg.1177	cgenome	False			1;merged:R2A_B_H2O__cpg.0057
+R2A_B_H2O__cpg.1178	cgenome	True	2026780.89;3004130.3	1.0000;0.6613	;
+R2A_B_H2O__cpg.1179	cgenome	True	2026798.74;2026798.71;2026798.72;1913990.5;332249.4	1.0000;0.9031;0.8384;0.7668;0.7599	;
+R2A_B_H2O__cpg.1180	cgenome	True	2026886.28;2292082.3;2026886.16	1.0000;0.9011;0.7337	;
+R2A_B_H2O__cpg.1181	cgenome	False			4;starved
+R2A_B_H2O__cpg.1182	cgenome	True	2053492.154	1.0000	;
+R2A_B_H2O__cpg.1183	cgenome	True	2053591.164	1.0000	;
+R2A_B_H2O__cpg.1184	cgenome	True	2161866.3	1.0000	;
+R2A_B_H2O__cpg.1185	cgenome	False			7;merged:R2A_B_H2O__cpg.0916
+R2A_B_H2O__cpg.1186	cgenome	True	218672.5;2716691.3;545261.3	1.0000;0.8394;0.6026	;
+R2A_B_H2O__cpg.1187	cgenome	True	2448478.3	1.0000	;
+R2A_B_H2O__cpg.1188	cgenome	True	2528003.3	1.0000	;
+R2A_B_H2O__cpg.1189	cgenome	True	2592335.3	1.0000	;
+R2A_B_H2O__cpg.1190	cgenome	True	2665222.3	1.0000	;
+R2A_B_H2O__cpg.1191	cgenome	True	3004094.3;2682230.9	1.0000;0.6718	;
+R2A_B_H2O__cpg.1192	cgenome	True	2689616.214	1.0000	;
+R2A_B_H2O__cpg.1193	cgenome	True	2781026.3;2929486.4	1.0000;0.8763	;
+R2A_B_H2O__cpg.1194	cgenome	True	2791986.4	1.0000	;
+R2A_B_H2O__cpg.1195	cgenome	True	28101.7	1.0000	;
+R2A_B_H2O__cpg.1196	cgenome	True	2909667.6	1.0000	;
+R2A_B_H2O__cpg.1197	cgenome	False			4;starved
+R2A_B_H2O__cpg.1198	cgenome	True	2914710.3	1.0000	;
+R2A_B_H2O__cpg.1199	cgenome	True	3235171.3;3055865.3;1459.3;3051614.3	1.0000;0.7342;0.7048;0.5660	;
+R2A_B_H2O__cpg.1200	cgenome	True	2994442.3	1.0000	;
+R2A_B_H2O__cpg.1201	cgenome	True	3023183.3	1.0000	;
+R2A_B_H2O__cpg.1202	cgenome	True	3064829.4	1.0000	;
+R2A_B_H2O__cpg.1203	cgenome	True	3116575.4	1.0000	;
+R2A_B_H2O__cpg.1204	cgenome	True	3126499.3	1.0000	;
+R2A_B_H2O__cpg.1205	cgenome	True	3391143.3	1.0000	;
+R2A_B_H2O__cpg.1206	cgenome	True	346377.3	1.0000	;
+R2A_B_H2O__cpg.1207	cgenome	True	381.35;381.19	1.0000;0.8934	;
+R2A_B_H2O__cpg.1208	cgenome	True	47960.3	1.0000	;
+R2A_B_H2O__cpg.1209	cgenome	True	483324.5	1.0000	;
+R2A_B_H2O__cpg.1210	cgenome	True	935261.3	1.0000	;
+R2A_B_H2O__cpg.1211	cgenome	False			1;merged:R2A_B_H2O__cpg.0101
+R2A_B_H2O__cpg.1212	cgenome	True	1054594.3	1.0000	;
+R2A_B_H2O__cpg.1213	cgenome	True	1071719.8	1.0000	;
+R2A_B_H2O__cpg.1214	cgenome	True	1074.14	1.0000	;
+R2A_B_H2O__cpg.1215	cgenome	False			4;starved
+R2A_B_H2O__cpg.1216	cgenome	False			6;merged:R2A_B_H2O__cpg.1160
+R2A_B_H2O__cpg.1217	cgenome	True	2053307.233;240139.12;260710.23	1.0000;0.6930;0.5989	;
+R2A_B_H2O__cpg.1218	cgenome	True	1121349.4	1.0000	;
+R2A_B_H2O__cpg.1219	cgenome	True	1144671.3	1.0000	;
+R2A_B_H2O__cpg.1220	cgenome	False			28;starved
+R2A_B_H2O__cpg.1221	cgenome	True	1265502.3	1.0000	;
+R2A_B_H2O__cpg.1222	cgenome	True	2726954.3;1267.15	1.0000;0.9517	;
+R2A_B_H2O__cpg.1223	cgenome	False			26;merged:R2A_B_H2O__cpg.0015
+R2A_B_H2O__cpg.1224	cgenome	True	1302730.3	1.0000	;
+R2A_B_H2O__cpg.1225	cgenome	False			2;merged:R2A_B_H2O__cpg.0769
+R2A_B_H2O__cpg.1226	cgenome	True	1477105.8	1.0000	;
+R2A_B_H2O__cpg.1227	cgenome	False			1;merged:R2A_B_H2O__cpg.0080
+R2A_B_H2O__cpg.1228	cgenome	True	1510276.3	1.0000	;
+R2A_B_H2O__cpg.1229	cgenome	True	164514.12;1473580.8	1.0000;0.8389	;
+R2A_B_H2O__cpg.1230	cgenome	True	2212474.149;1777139.3;1898205.3493;2800110.3	1.0000;0.9372;0.8674;0.5340	;
+R2A_B_H2O__cpg.1231	cgenome	True	1797365.3	1.0000	;
+R2A_B_H2O__cpg.1232	cgenome	True	2570351.12;1849169.5;256323.5;2856822.3;3030833.3	1.0000;0.8509;0.7483;0.6251;0.5665	;
+R2A_B_H2O__cpg.1233	cgenome	False			4;starved
+R2A_B_H2O__cpg.1234	cgenome	False			1;merged:R2A_B_H2O__cpg.0002
+R2A_B_H2O__cpg.1235	cgenome	True	1962179.3	1.0000	;
+R2A_B_H2O__cpg.1236	cgenome	False			4;starved
+R2A_B_H2O__cpg.1237	cgenome	False			6;starved
+R2A_B_H2O__cpg.1238	cgenome	True	1986877.3	1.0000	;
+R2A_B_H2O__cpg.1239	cgenome	True	2024824.75;3056486.4;985016.3;3376061.3;2592345.3	1.0000;0.8102;0.7675;0.7350;0.6938	;
+R2A_B_H2O__cpg.1240	cgenome	True	625924.42;2024850.3	1.0000;0.7750	;
+R2A_B_H2O__cpg.1241	cgenome	True	2026735.883	1.0000	;
+R2A_B_H2O__cpg.1242	cgenome	True	2026789.9	1.0000	;
+R2A_B_H2O__cpg.1243	cgenome	True	2613895.18;661488.3	1.0000;0.8767	;
+R2A_B_H2O__cpg.1244	cgenome	True	2058087.3	1.0000	;
+R2A_B_H2O__cpg.1245	cgenome	False			1;merged:R2A_B_H2O__cpg.0002
+R2A_B_H2O__cpg.1246	cgenome	True	2018067.3;1872107.49;2070761.14	1.0000;0.8712;0.8163	;
+R2A_B_H2O__cpg.1247	cgenome	True	2211108.3	1.0000	;
+R2A_B_H2O__cpg.1248	cgenome	True	244204.45;244204.37;244204.21;244204.33;2953971.3	1.0000;0.9995;0.9993;0.9972;0.9565	;
+R2A_B_H2O__cpg.1249	cgenome	True	2508868.3	1.0000	;
+R2A_B_H2O__cpg.1250	cgenome	True	2755585.3;2527963.3	1.0000;0.7537	;
+R2A_B_H2O__cpg.1251	cgenome	True	2588942.3	1.0000	;
+R2A_B_H2O__cpg.1252	cgenome	True	2502235.3	1.0000	;
+R2A_B_H2O__cpg.1253	cgenome	True	2744479.3;2338552.3	1.0000;0.6391	;
+R2A_B_H2O__cpg.1254	cgenome	True	485913.10	1.0000	;
+R2A_B_H2O__cpg.1255	cgenome	False			1;merged:R2A_B_H2O__cpg.0016
+R2A_B_H2O__cpg.1256	cgenome	True	2854028.3	1.0000	;
+R2A_B_H2O__cpg.1257	cgenome	True	29447.30	1.0000	;
+R2A_B_H2O__cpg.1258	cgenome	True	2957203.8	1.0000	;
+R2A_B_H2O__cpg.1259	cgenome	True	3024425.42;3024413.4	1.0000;0.9967	;
+R2A_B_H2O__cpg.1260	cgenome	True	3031239.3	1.0000	;
+R2A_B_H2O__cpg.1261	cgenome	True	34085.1550	1.0000	;
+R2A_B_H2O__cpg.1262	cgenome	True	440168.4	1.0000	;
+R2A_B_H2O__cpg.1263	cgenome	True	472181.4	1.0000	;
+R2A_B_H2O__cpg.1264	cgenome	True	475937.3	1.0000	;
+R2A_B_H2O__cpg.1265	cgenome	True	522487.3	1.0000	;
+R2A_B_H2O__cpg.1266	cgenome	True	565.8	1.0000	;
+R2A_B_H2O__cpg.1267	cgenome	True	670292.8	1.0000	;
+R2A_B_H2O__cpg.1268	cgenome	True	86102.49	1.0000	;
+R2A_B_H2O__cpg.1269	cgenome	True	888845.10	1.0000	;
+R2A_B_H2O__cpg.1270	cgenome	True	908966.3	1.0000	;
+R2A_B_H2O__cpg.1271	cgenome	True	1128328.3;1333998.3;1223566.3;1038867.3	1.0000;0.6945;0.6465;0.5995	;
+R2A_B_H2O__cpg.1272	cgenome	True	1069996.17	1.0000	;
+R2A_B_H2O__cpg.1273	cgenome	True	1733.9373;2835041.3;1872578.48;1733.9200;1733.9831	1.0000;0.9682;0.8783;0.7676;0.7163	;
+R2A_B_H2O__cpg.1274	cgenome	True	388467.6;1151.39	1.0000;0.8068	;
+R2A_B_H2O__cpg.1275	cgenome	True	3036254.16;1196024.5	1.0000;0.5801	;
+R2A_B_H2O__cpg.1276	cgenome	False			2;merged:R2A_B_H2O__cpg.0894
+R2A_B_H2O__cpg.1277	cgenome	False			7;starved
+R2A_B_H2O__cpg.1278	cgenome	True	1217656.3	1.0000	;
+R2A_B_H2O__cpg.1279	cgenome	False			3;merged:R2A_B_H2O__cpg.0038
+R2A_B_H2O__cpg.1280	cgenome	False			4;starved
+R2A_B_H2O__cpg.1281	cgenome	False			1;merged:R2A_B_H2O__cpg.0681
+R2A_B_H2O__cpg.1282	cgenome	True	2572682.3;3062783.3;55779.5;676965.13;1266720.3	1.0000;0.9951;0.9428;0.8925;0.7983	;
+R2A_B_H2O__cpg.1283	cgenome	False			3;merged:R2A_B_H2O__cpg.0442
+R2A_B_H2O__cpg.1284	cgenome	True	1349752.3;249409.3;249410.3;47421.14;1899350.3	1.0000;0.9079;0.9024;0.8186;0.7945	;
+R2A_B_H2O__cpg.1285	cgenome	False			9;starved
+R2A_B_H2O__cpg.1286	cgenome	True	1380385.4	1.0000	;
+R2A_B_H2O__cpg.1287	cgenome	True	1036677.3;176230.8;176309.12	1.0000;0.7826;0.7734	;
+R2A_B_H2O__cpg.1288	cgenome	True	2583453.3;641118.3	1.0000;0.6824	;
+R2A_B_H2O__cpg.1289	cgenome	False			7;starved
+R2A_B_H2O__cpg.1290	cgenome	True	498749.19;2799335.3;2052168.72;2044940.237;206096.4	1.0000;0.9576;0.7779;0.7775;0.6207	;
+R2A_B_H2O__cpg.1291	cgenome	True	1577780.4	1.0000	;
+R2A_B_H2O__cpg.1292	cgenome	True	741834.3;2490950.3;159268.146;2490947.3;741830.3	1.0000;0.9640;0.8391;0.8274;0.7427	;
+R2A_B_H2O__cpg.1293	cgenome	True	255247.4;1610490.9	1.0000;0.8700	;
+R2A_B_H2O__cpg.1294	cgenome	True	1655605.4	1.0000	;
+R2A_B_H2O__cpg.1295	cgenome	False			8;starved
+R2A_B_H2O__cpg.1296	cgenome	True	2881336.5;1697558.3;3073267.4	1.0000;0.8668;0.6958	;
+R2A_B_H2O__cpg.1297	cgenome	True	1720344.3;292733.6	1.0000;0.5283	;
+R2A_B_H2O__cpg.1298	cgenome	False			1;merged:R2A_B_H2O__cpg.0025
+R2A_B_H2O__cpg.1299	cgenome	True	1889775.113	1.0000	;
+R2A_B_H2O__cpg.1300	cgenome	True	1914235.23	1.0000	;
+R2A_B_H2O__cpg.1301	cgenome	True	1930532.3	1.0000	;
+R2A_B_H2O__cpg.1302	cgenome	True	2006849.230	1.0000	;
+R2A_B_H2O__cpg.1303	cgenome	True	2021391.1450;2066530.33	1.0000;0.6648	;
+R2A_B_H2O__cpg.1304	cgenome	True	1671876.3;2024843.46	1.0000;0.8011	;
+R2A_B_H2O__cpg.1305	cgenome	True	1948152.3	1.0000	;
+R2A_B_H2O__cpg.1306	cgenome	True	2026772.196	1.0000	;
+R2A_B_H2O__cpg.1307	cgenome	True	2049433.344	1.0000	;
+R2A_B_H2O__cpg.1308	cgenome	True	2066021.6	1.0000	;
+R2A_B_H2O__cpg.1309	cgenome	True	2099678.82	1.0000	;
+R2A_B_H2O__cpg.1310	cgenome	False			16;merged:R2A_B_H2O__cpg.0605
+R2A_B_H2O__cpg.1311	cgenome	True	2202734.90	1.0000	;
+R2A_B_H2O__cpg.1312	cgenome	True	225991.24	1.0000	;
+R2A_B_H2O__cpg.1313	cgenome	True	2864871.3	1.0000	;
+R2A_B_H2O__cpg.1314	cgenome	False			3;merged:R2A_B_H2O__cpg.0780
+R2A_B_H2O__cpg.1315	cgenome	True	240016.10	1.0000	;
+R2A_B_H2O__cpg.1316	cgenome	True	1698799.3;2497747.3;3019067.3;3034609.7	1.0000;0.5990;0.5630;0.5325	;
+R2A_B_H2O__cpg.1317	cgenome	True	2569541.5	1.0000	;
+R2A_B_H2O__cpg.1318	cgenome	True	2570351.12;3035454.3;2856822.3;3030833.3	1.0000;0.9820;0.6143;0.5722	;
+R2A_B_H2O__cpg.1319	cgenome	False			6;starved
+R2A_B_H2O__cpg.1320	cgenome	True	90732.5	1.0000	;
+R2A_B_H2O__cpg.1321	cgenome	False			10;starved
+R2A_B_H2O__cpg.1322	cgenome	True	2793012.11	1.0000	;
+R2A_B_H2O__cpg.1323	cgenome	False			2;merged:R2A_B_H2O__cpg.0185
+R2A_B_H2O__cpg.1324	cgenome	True	3100458.7	1.0000	;
+R2A_B_H2O__cpg.1325	cgenome	True	2875962.4	1.0000	;
+R2A_B_H2O__cpg.1326	cgenome	True	2898660.7	1.0000	;
+R2A_B_H2O__cpg.1327	cgenome	True	2954380.4	1.0000	;
+R2A_B_H2O__cpg.1328	cgenome	False			13;starved
+R2A_B_H2O__cpg.1329	cgenome	False			1;merged:R2A_B_H2O__cpg.0919
+R2A_B_H2O__cpg.1330	cgenome	True	3036359.3	1.0000	;
+R2A_B_H2O__cpg.1331	cgenome	True	3069555.41	1.0000	;
+R2A_B_H2O__cpg.1332	cgenome	True	3131938.4	1.0000	;
+R2A_B_H2O__cpg.1333	cgenome	False			4;starved
+R2A_B_H2O__cpg.1334	cgenome	True	349750.5	1.0000	;
+R2A_B_H2O__cpg.1335	cgenome	False			4;starved
+R2A_B_H2O__cpg.1336	cgenome	False			3;starved
+R2A_B_H2O__cpg.1337	cgenome	False			5;starved
+R2A_B_H2O__cpg.1338	cgenome	True	439228.9	1.0000	;
+R2A_B_H2O__cpg.1339	cgenome	True	46172.3	1.0000	;
+R2A_B_H2O__cpg.1340	cgenome	True	487318.4	1.0000	;
+R2A_B_H2O__cpg.1341	cgenome	False			5;merged:R2A_B_H2O__cpg.0127
+R2A_B_H2O__cpg.1342	cgenome	True	556327.4	1.0000	;
+R2A_B_H2O__cpg.1343	cgenome	True	713588.4	1.0000	;
+R2A_B_H2O__cpg.1344	cgenome	False			4;starved
+R2A_B_H2O__cpg.1345	cgenome	False			12;starved
+R2A_B_H2O__cpg.1346	cgenome	True	1235591.4	1.0000	;
+R2A_B_H2O__cpg.1347	cgenome	True	1298857.3	1.0000	;
+R2A_B_H2O__cpg.1348	cgenome	False			5;starved
+R2A_B_H2O__cpg.1349	cgenome	True	135719.3	1.0000	;
+R2A_B_H2O__cpg.1350	cgenome	False			30;starved
+R2A_B_H2O__cpg.1351	cgenome	True	1439888.6	1.0000	;
+R2A_B_H2O__cpg.1352	cgenome	False			2;merged:R2A_B_H2O__cpg.0397
+R2A_B_H2O__cpg.1353	cgenome	True	1792834.4	1.0000	;
+R2A_B_H2O__cpg.1354	cgenome	False			9;starved
+R2A_B_H2O__cpg.1355	cgenome	False			3;starved
+R2A_B_H2O__cpg.1356	cgenome	True	1895868.3	1.0000	;
+R2A_B_H2O__cpg.1357	cgenome	False			1;merged:R2A_B_H2O__cpg.0056
+R2A_B_H2O__cpg.1358	cgenome	True	2528002.3;1938618.3	1.0000;0.7326	;
+R2A_B_H2O__cpg.1359	cgenome	False			12;starved
+R2A_B_H2O__cpg.1360	cgenome	True	2022749.198;2795316.3	1.0000;0.9983	;
+R2A_B_H2O__cpg.1361	cgenome	True	2040625.4	1.0000	;
+R2A_B_H2O__cpg.1362	cgenome	True	2053541.206	1.0000	;
+R2A_B_H2O__cpg.1363	cgenome	True	256326.4;425004.4	1.0000;0.6962	;
+R2A_B_H2O__cpg.1364	cgenome	True	2234000.3	1.0000	;
+R2A_B_H2O__cpg.1365	cgenome	False			7;starved
+R2A_B_H2O__cpg.1366	cgenome	False			1;merged:R2A_B_H2O__cpg.0920
+R2A_B_H2O__cpg.1367	cgenome	True	2590016.5	1.0000	;
+R2A_B_H2O__cpg.1368	cgenome	True	2682092.3	1.0000	;
+R2A_B_H2O__cpg.1369	cgenome	True	3031130.6;2682494.3;2930093.3	1.0000;0.6982;0.6829	;
+R2A_B_H2O__cpg.1370	cgenome	True	2691532.32	1.0000	;
+R2A_B_H2O__cpg.1371	cgenome	True	2705321.3	1.0000	;
+R2A_B_H2O__cpg.1372	cgenome	True	2740163.4	1.0000	;
+R2A_B_H2O__cpg.1373	cgenome	True	2774144.3	1.0000	;
+R2A_B_H2O__cpg.1374	cgenome	True	2780094.3	1.0000	;
+R2A_B_H2O__cpg.1375	cgenome	True	2837462.12	1.0000	;
+R2A_B_H2O__cpg.1376	cgenome	True	2909285.7	1.0000	;
+R2A_B_H2O__cpg.1377	cgenome	True	2918170.4	1.0000	;
+R2A_B_H2O__cpg.1378	cgenome	True	3157996.3;2975960.3	1.0000;0.8632	;
+R2A_B_H2O__cpg.1379	cgenome	True	3058370.4	1.0000	;
+R2A_B_H2O__cpg.1380	cgenome	True	3230488.3;470.27850	1.0000;0.6783	;
+R2A_B_H2O__cpg.1381	cgenome	False			4;starved
+R2A_B_H2O__cpg.1382	cgenome	True	415222.3	1.0000	;
+R2A_B_H2O__cpg.1383	cgenome	True	543615.3	1.0000	;
+R2A_B_H2O__cpg.1384	cgenome	True	549386.3;670291.3;670291.4	1.0000;0.8827;0.8799	;
+R2A_B_H2O__cpg.1385	cgenome	False			8;starved
+R2A_B_H2O__cpg.1386	cgenome	True	592316.4	1.0000	;
+R2A_B_H2O__cpg.1387	cgenome	True	714531.3	1.0000	;
+R2A_B_H2O__cpg.1388	cgenome	True	897.4	1.0000	;
+R2A_B_H2O__cpg.1389	cgenome	False			1;merged:R2A_B_H2O__cpg.1320
+R2A_B_H2O__cpg.1390	cgenome	True	92172.9	1.0000	;
+R2A_B_H2O__cpg.1391	cgenome	True	1054498.14	1.0000	;
+R2A_B_H2O__cpg.1392	cgenome	True	120965.125	1.0000	;
+R2A_B_H2O__cpg.1393	cgenome	True	2496754.3;2493675.3;1449348.3;1209958.6;1871066.321	1.0000;0.9571;0.7404;0.5781;0.5594	;
+R2A_B_H2O__cpg.1394	cgenome	True	3065157.3	1.0000	;
+R2A_B_H2O__cpg.1395	cgenome	False			5;starved
+R2A_B_H2O__cpg.1396	cgenome	True	1349774.9;2587124.3	1.0000;0.9728	;
+R2A_B_H2O__cpg.1397	cgenome	True	1381123.3	1.0000	;
+R2A_B_H2O__cpg.1398	cgenome	True	83338.3;1561.77;1414720.3;1892404.3	1.0000;0.9925;0.8861;0.8186	;
+R2A_B_H2O__cpg.1399	cgenome	False			1;merged:R2A_B_H2O__cpg.0036
+R2A_B_H2O__cpg.1400	cgenome	False			2;merged:R2A_B_H2O__cpg.1350
+R2A_B_H2O__cpg.1401	cgenome	False			1;merged:R2A_B_H2O__cpg.0288
+R2A_B_H2O__cpg.1402	cgenome	True	1563681.3	1.0000	;
+R2A_B_H2O__cpg.1403	cgenome	True	1679446.4;3477455.3;2109909.3;1580092.5;3477457.3	1.0000;0.9996;0.9267;0.8694;0.5891	;
+R2A_B_H2O__cpg.1404	cgenome	True	1997.6;161358.7	1.0000;0.5859	;
+R2A_B_H2O__cpg.1405	cgenome	True	1652137.8	1.0000	;
+R2A_B_H2O__cpg.1406	cgenome	True	1660163.3	1.0000	;
+R2A_B_H2O__cpg.1407	cgenome	True	1772216.11;437900.13	1.0000;0.5570	;
+R2A_B_H2O__cpg.1408	cgenome	True	179109.28	1.0000	;
+R2A_B_H2O__cpg.1409	cgenome	False			5;starved
+R2A_B_H2O__cpg.1410	cgenome	True	50259.17;2894185.3;28068.52	1.0000;0.8533;0.8408	;
+R2A_B_H2O__cpg.1411	cgenome	False			19;merged:R2A_B_H2O__cpg.0715
+R2A_B_H2O__cpg.1412	cgenome	True	1852809.3	1.0000	;
+R2A_B_H2O__cpg.1413	cgenome	True	1864825.4;1864822.3	1.0000;0.7967	;
+R2A_B_H2O__cpg.1414	cgenome	True	1921087.3	1.0000	;
+R2A_B_H2O__cpg.1415	cgenome	True	1947876.3	1.0000	;
+R2A_B_H2O__cpg.1416	cgenome	True	2724193.3;2714953.4;2712863.4;2713569.3	1.0000;0.8081;0.7075;0.5999	;
+R2A_B_H2O__cpg.1417	cgenome	True	1964352.3	1.0000	;
+R2A_B_H2O__cpg.1418	cgenome	False			16;merged:R2A_B_H2O__cpg.0698
+R2A_B_H2O__cpg.1419	cgenome	True	1977087.2029	1.0000	;
+R2A_B_H2O__cpg.1420	cgenome	True	2053589.824;1977087.4909;261512.149	1.0000;0.6647;0.5963	;
+R2A_B_H2O__cpg.1421	cgenome	False			1;merged:R2A_B_H2O__cpg.1010
+R2A_B_H2O__cpg.1422	cgenome	True	497724.9;2911618.4;1979368.3;2911605.3	1.0000;0.8287;0.7873;0.6015	;
+R2A_B_H2O__cpg.1423	cgenome	False			2;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.1424	cgenome	True	564117.3;349064.7	1.0000;0.7786	;
+R2A_B_H2O__cpg.1425	cgenome	True	2030927.5701	1.0000	;
+R2A_B_H2O__cpg.1426	cgenome	True	2045305.26;587656.9	1.0000;0.6368	;
+R2A_B_H2O__cpg.1427	cgenome	False			8;starved
+R2A_B_H2O__cpg.1428	cgenome	True	2053594.50	1.0000	;
+R2A_B_H2O__cpg.1429	cgenome	True	2082949.3	1.0000	;
+R2A_B_H2O__cpg.1430	cgenome	True	2185280.3	1.0000	;
+R2A_B_H2O__cpg.1431	cgenome	False			3;starved
+R2A_B_H2O__cpg.1432	cgenome	False			12;starved
+R2A_B_H2O__cpg.1433	cgenome	True	2555643.3	1.0000	;
+R2A_B_H2O__cpg.1434	cgenome	True	2593646.3	1.0000	;
+R2A_B_H2O__cpg.1435	cgenome	True	2699891.3	1.0000	;
+R2A_B_H2O__cpg.1436	cgenome	True	2775028.17	1.0000	;
+R2A_B_H2O__cpg.1437	cgenome	False			6;starved
+R2A_B_H2O__cpg.1438	cgenome	True	281362.25	1.0000	;
+R2A_B_H2O__cpg.1439	cgenome	True	2818388.4	1.0000	;
+R2A_B_H2O__cpg.1440	cgenome	True	2832350.16	1.0000	;
+R2A_B_H2O__cpg.1441	cgenome	False			6;starved
+R2A_B_H2O__cpg.1442	cgenome	True	2918171.4	1.0000	;
+R2A_B_H2O__cpg.1443	cgenome	True	29549.19	1.0000	;
+R2A_B_H2O__cpg.1444	cgenome	True	3024400.8;2997908.3	1.0000;0.8445	;
+R2A_B_H2O__cpg.1445	cgenome	True	3036254.16;3075598.3;3076080.3	1.0000;0.5772;0.5708	;
+R2A_B_H2O__cpg.1446	cgenome	True	3064374.5	1.0000	;
+R2A_B_H2O__cpg.1447	cgenome	True	3131926.3	1.0000	;
+R2A_B_H2O__cpg.1448	cgenome	True	442734.4	1.0000	;
+R2A_B_H2O__cpg.1449	cgenome	True	449208.3	1.0000	;
+R2A_B_H2O__cpg.1450	cgenome	True	465721.9	1.0000	;
+R2A_B_H2O__cpg.1451	cgenome	True	700598.3	1.0000	;
+R2A_B_H2O__cpg.1452	cgenome	True	2835306.3;84096.34;1292359.3;89053.17;1095773.3	1.0000;0.7697;0.6113;0.6100;0.5548	;
+R2A_B_H2O__cpg.1453	cgenome	True	2026743.78;1249552.6	1.0000;0.5433	;
+R2A_B_H2O__cpg.1454	cgenome	True	1301084.5	1.0000	;
+R2A_B_H2O__cpg.1455	cgenome	True	1387174.4	1.0000	;
+R2A_B_H2O__cpg.1456	cgenome	True	1419723.5	1.0000	;
+R2A_B_H2O__cpg.1457	cgenome	True	1449175.3	1.0000	;
+R2A_B_H2O__cpg.1458	cgenome	True	29522.33	1.0000	;
+R2A_B_H2O__cpg.1459	cgenome	False			7;merged:R2A_B_H2O__cpg.0894
+R2A_B_H2O__cpg.1460	cgenome	True	1660079.3;1660078.3;2735728.6	1.0000;0.7893;0.5803	;
+R2A_B_H2O__cpg.1461	cgenome	False			2;merged:R2A_B_H2O__cpg.1316
+R2A_B_H2O__cpg.1462	cgenome	True	3384766.3;1749045.3;1834464.3	1.0000;0.9937;0.9117	;
+R2A_B_H2O__cpg.1463	cgenome	True	2793154.200;1797174.3	1.0000;0.6468	;
+R2A_B_H2O__cpg.1464	cgenome	False			5;merged:R2A_B_H2O__cpg.0274
+R2A_B_H2O__cpg.1465	cgenome	True	3100419.3;1973479.3;2974287.3	1.0000;0.8038;0.7268	;
+R2A_B_H2O__cpg.1466	cgenome	True	1965621.5	1.0000	;
+R2A_B_H2O__cpg.1467	cgenome	True	3100419.3;1085406.3	1.0000;0.9080	;
+R2A_B_H2O__cpg.1468	cgenome	True	1891238.2179	1.0000	;
+R2A_B_H2O__cpg.1469	cgenome	False			3;starved
+R2A_B_H2O__cpg.1470	cgenome	True	2026714.829;2841534.3;2607806.3;3392114.3	1.0000;0.7529;0.6034;0.5797	;
+R2A_B_H2O__cpg.1471	cgenome	True	2026803.661;2026764.511;2910166.92	1.0000;0.9537;0.6211	;
+R2A_B_H2O__cpg.1472	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1473	cgenome	True	991948.6;2079529.3	1.0000;0.6747	;
+R2A_B_H2O__cpg.1474	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.1475	cgenome	True	3035703.5;3038953.3;2202731.8;2488809.3;3035705.4	1.0000;0.8662;0.8653;0.7702;0.6809	;
+R2A_B_H2O__cpg.1476	cgenome	True	2949995.6;2949995.7;926690.3;2249761.3	1.0000;1.0000;0.9947;0.5867	;
+R2A_B_H2O__cpg.1477	cgenome	True	2268192.8	1.0000	;
+R2A_B_H2O__cpg.1478	cgenome	False			7;starved
+R2A_B_H2O__cpg.1479	cgenome	True	237611.3	1.0000	;
+R2A_B_H2O__cpg.1480	cgenome	True	2480820.13;2478489.6	1.0000;0.6026	;
+R2A_B_H2O__cpg.1481	cgenome	True	2482724.3	1.0000	;
+R2A_B_H2O__cpg.1482	cgenome	True	2487332.3	1.0000	;
+R2A_B_H2O__cpg.1483	cgenome	False			13;starved
+R2A_B_H2O__cpg.1484	cgenome	True	2497989.77	1.0000	;
+R2A_B_H2O__cpg.1485	cgenome	True	2575670.5	1.0000	;
+R2A_B_H2O__cpg.1486	cgenome	False			2;merged:R2A_B_H2O__cpg.1140
+R2A_B_H2O__cpg.1487	cgenome	True	390235.5;2653166.3	1.0000;0.7473	;
+R2A_B_H2O__cpg.1488	cgenome	True	2715253.317	1.0000	;
+R2A_B_H2O__cpg.1489	cgenome	False			5;starved
+R2A_B_H2O__cpg.1490	cgenome	True	278095.88	1.0000	;
+R2A_B_H2O__cpg.1491	cgenome	True	2795217.3	1.0000	;
+R2A_B_H2O__cpg.1492	cgenome	True	2846776.3	1.0000	;
+R2A_B_H2O__cpg.1493	cgenome	True	2911537.4	1.0000	;
+R2A_B_H2O__cpg.1494	cgenome	True	297.38;85993.3	1.0000;0.9651	;
+R2A_B_H2O__cpg.1495	cgenome	False			4;merged:R2A_B_H2O__cpg.0683
+R2A_B_H2O__cpg.1496	cgenome	True	3023208.3	1.0000	;
+R2A_B_H2O__cpg.1497	cgenome	True	3058365.3;3068764.6;28195.3	1.0000;0.7619;0.6169	;
+R2A_B_H2O__cpg.1498	cgenome	True	3154731.3;929712.6	1.0000;0.5064	;
+R2A_B_H2O__cpg.1499	cgenome	True	323098.6	1.0000	;
+R2A_B_H2O__cpg.1500	cgenome	True	412056.345	1.0000	;
+R2A_B_H2O__cpg.1501	cgenome	True	489703.3	1.0000	;
+R2A_B_H2O__cpg.1502	cgenome	True	496057.3	1.0000	;
+R2A_B_H2O__cpg.1503	cgenome	True	557451.3	1.0000	;
+R2A_B_H2O__cpg.1504	cgenome	True	714549.28	1.0000	;
+R2A_B_H2O__cpg.1505	cgenome	True	752553.3;1951148.3	1.0000;0.8973	;
+R2A_B_H2O__cpg.1506	cgenome	True	980445.7	1.0000	;
+R2A_B_H2O__cpg.1507	cgenome	True	1951023.5;1028214.3;1622232.4;365489.3	1.0000;0.9036;0.8741;0.6940	;
+R2A_B_H2O__cpg.1508	cgenome	True	515499.3	1.0000	;
+R2A_B_H2O__cpg.1509	cgenome	True	1198300.3;1126237.3;2014871.3;1448860.3	1.0000;0.9344;0.7491;0.5194	;
+R2A_B_H2O__cpg.1510	cgenome	True	2026806.103;1132028.5;1929136.6	1.0000;0.6904;0.6584	;
+R2A_B_H2O__cpg.1511	cgenome	False			1;merged:R2A_B_H2O__cpg.1274
+R2A_B_H2O__cpg.1512	cgenome	True	1206336.4;1443434.7;1391729.18;2911538.4	1.0000;0.9886;0.9596;0.6902	;
+R2A_B_H2O__cpg.1513	cgenome	True	1748220.3	1.0000	;
+R2A_B_H2O__cpg.1514	cgenome	False			15;starved
+R2A_B_H2O__cpg.1515	cgenome	True	1507808.8;546.456;1449050.3	1.0000;0.7267;0.6430	;
+R2A_B_H2O__cpg.1516	cgenome	True	1541065.5	1.0000	;
+R2A_B_H2O__cpg.1517	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1518	cgenome	True	208224.7;511.293;331978.8;1667039.3	1.0000;0.9361;0.7563;0.7504	;
+R2A_B_H2O__cpg.1519	cgenome	True	1798915.53	1.0000	;
+R2A_B_H2O__cpg.1520	cgenome	True	180197.3	1.0000	;
+R2A_B_H2O__cpg.1521	cgenome	True	1852623.4	1.0000	;
+R2A_B_H2O__cpg.1522	cgenome	True	1885341.4	1.0000	;
+R2A_B_H2O__cpg.1523	cgenome	False			1;merged:R2A_B_H2O__cpg.0085
+R2A_B_H2O__cpg.1524	cgenome	True	1898111.130	1.0000	;
+R2A_B_H2O__cpg.1525	cgenome	True	3081749.3;2508720.3;1913982.21	1.0000;0.5623;0.5368	;
+R2A_B_H2O__cpg.1526	cgenome	False			1;merged:R2A_B_H2O__cpg.0235
+R2A_B_H2O__cpg.1527	cgenome	False			1;merged:R2A_B_H2O__cpg.0638
+R2A_B_H2O__cpg.1528	cgenome	False			1;merged:R2A_B_H2O__cpg.0235
+R2A_B_H2O__cpg.1529	cgenome	True	2026763.193;2607819.3	1.0000;0.7740	;
+R2A_B_H2O__cpg.1530	cgenome	True	2026766.14	1.0000	;
+R2A_B_H2O__cpg.1531	cgenome	True	260469.7;3242106.3;2052162.81	1.0000;0.5490;0.5467	;
+R2A_B_H2O__cpg.1532	cgenome	False			1;merged:R2A_B_H2O__cpg.1483
+R2A_B_H2O__cpg.1533	cgenome	True	797419.16;1872390.44;3053356.3;2735899.3;2026304.3	1.0000;0.7930;0.7362;0.6742;0.6586	;
+R2A_B_H2O__cpg.1534	cgenome	False			1;merged:R2A_B_H2O__cpg.0400
+R2A_B_H2O__cpg.1535	cgenome	True	2802581.6	1.0000	;
+R2A_B_H2O__cpg.1536	cgenome	True	2903142.8	1.0000	;
+R2A_B_H2O__cpg.1537	cgenome	False			3;merged:R2A_B_H2O__cpg.0641
+R2A_B_H2O__cpg.1538	cgenome	True	332657.3	1.0000	;
+R2A_B_H2O__cpg.1539	cgenome	True	3391832.4	1.0000	;
+R2A_B_H2O__cpg.1540	cgenome	False			3;merged:R2A_B_H2O__cpg.0138
+R2A_B_H2O__cpg.1541	cgenome	True	521.134;360910.4;521.35	1.0000;0.9953;0.9929	;
+R2A_B_H2O__cpg.1542	cgenome	True	424488.3	1.0000	;
+R2A_B_H2O__cpg.1543	cgenome	True	471514.8	1.0000	;
+R2A_B_H2O__cpg.1544	cgenome	False			1;merged:R2A_B_H2O__cpg.0400
+R2A_B_H2O__cpg.1545	cgenome	True	637679.3	1.0000	;
+R2A_B_H2O__cpg.1546	cgenome	True	655355.9	1.0000	;
+R2A_B_H2O__cpg.1547	cgenome	True	76588.10	1.0000	;
+R2A_B_H2O__cpg.1548	cgenome	True	102226.3	1.0000	;
+R2A_B_H2O__cpg.1549	cgenome	True	103810.3	1.0000	;
+R2A_B_H2O__cpg.1550	cgenome	True	913109.8;913109.7;352960.43;1054034.9;1054034.7	1.0000;1.0000;0.6693;0.6610;0.6401	;
+R2A_B_H2O__cpg.1551	cgenome	True	1104781.4	1.0000	;
+R2A_B_H2O__cpg.1552	cgenome	True	2010183.3;1123281.6;165813.31	1.0000;0.6858;0.5321	;
+R2A_B_H2O__cpg.1553	cgenome	False			5;starved
+R2A_B_H2O__cpg.1554	cgenome	False			6;merged:R2A_B_H2O__cpg.1158
+R2A_B_H2O__cpg.1555	cgenome	True	2813578.3;1297742.4;3383246.3;2709663.3	1.0000;0.7894;0.6709;0.6306	;
+R2A_B_H2O__cpg.1556	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.1557	cgenome	True	3072909.39;1427364.60	1.0000;0.5604	;
+R2A_B_H2O__cpg.1558	cgenome	True	2293438.3;2283384.10;2970471.5	1.0000;0.9995;0.9291	;
+R2A_B_H2O__cpg.1559	cgenome	True	1617282.4	1.0000	;
+R2A_B_H2O__cpg.1560	cgenome	False			6;starved
+R2A_B_H2O__cpg.1561	cgenome	True	168471.10	1.0000	;
+R2A_B_H2O__cpg.1562	cgenome	False			1;merged:R2A_B_H2O__cpg.1409
+R2A_B_H2O__cpg.1563	cgenome	False			1;merged:R2A_B_H2O__cpg.0397
+R2A_B_H2O__cpg.1564	cgenome	False			6;starved
+R2A_B_H2O__cpg.1565	cgenome	False			1;merged:R2A_B_H2O__cpg.0017
+R2A_B_H2O__cpg.1566	cgenome	False			6;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1567	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1568	cgenome	False			1;merged:R2A_B_H2O__cpg.0236
+R2A_B_H2O__cpg.1569	cgenome	True	2116.23;2115.11	1.0000;0.8960	;
+R2A_B_H2O__cpg.1570	cgenome	True	2302941.3;2941340.3	1.0000;0.5697	;
+R2A_B_H2O__cpg.1571	cgenome	True	2496635.3	1.0000	;
+R2A_B_H2O__cpg.1572	cgenome	True	2528248.28	1.0000	;
+R2A_B_H2O__cpg.1573	cgenome	True	2614250.213	1.0000	;
+R2A_B_H2O__cpg.1574	cgenome	False			9;starved
+R2A_B_H2O__cpg.1575	cgenome	True	2814259.4	1.0000	;
+R2A_B_H2O__cpg.1576	cgenome	False			1;merged:R2A_B_H2O__cpg.0023
+R2A_B_H2O__cpg.1577	cgenome	True	2896527.8	1.0000	;
+R2A_B_H2O__cpg.1578	cgenome	True	2954813.4	1.0000	;
+R2A_B_H2O__cpg.1579	cgenome	True	3031329.6;402777.5	1.0000;0.9035	;
+R2A_B_H2O__cpg.1580	cgenome	True	3121275.3	1.0000	;
+R2A_B_H2O__cpg.1581	cgenome	True	3131936.3	1.0000	;
+R2A_B_H2O__cpg.1582	cgenome	True	363260.3	1.0000	;
+R2A_B_H2O__cpg.1583	cgenome	True	429727.5	1.0000	;
+R2A_B_H2O__cpg.1584	cgenome	True	502333.3	1.0000	;
+R2A_B_H2O__cpg.1585	cgenome	False			31;starved
+R2A_B_H2O__cpg.1586	cgenome	True	1348472.3;1231391.4	1.0000;0.7954	;
+R2A_B_H2O__cpg.1587	cgenome	False			7;merged:R2A_B_H2O__cpg.1305
+R2A_B_H2O__cpg.1588	cgenome	True	1268622.3	1.0000	;
+R2A_B_H2O__cpg.1589	cgenome	True	133270.3	1.0000	;
+R2A_B_H2O__cpg.1590	cgenome	True	1485545.4	1.0000	;
+R2A_B_H2O__cpg.1591	cgenome	True	985055.11;1775174.3	1.0000;0.9716	;
+R2A_B_H2O__cpg.1592	cgenome	False			3;merged:R2A_B_H2O__cpg.1160
+R2A_B_H2O__cpg.1593	cgenome	True	1836801.34	1.0000	;
+R2A_B_H2O__cpg.1594	cgenome	False			4;merged:R2A_B_H2O__cpg.1358
+R2A_B_H2O__cpg.1595	cgenome	True	1950788.3	1.0000	;
+R2A_B_H2O__cpg.1596	cgenome	False			1;merged:R2A_B_H2O__cpg.0057
+R2A_B_H2O__cpg.1597	cgenome	False			1;merged:R2A_B_H2O__cpg.1011
+R2A_B_H2O__cpg.1598	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.1599	cgenome	False			1;merged:R2A_B_H2O__cpg.1176
+R2A_B_H2O__cpg.1600	cgenome	False			1;merged:R2A_B_H2O__cpg.0009
+R2A_B_H2O__cpg.1601	cgenome	True	2040280.3	1.0000	;
+R2A_B_H2O__cpg.1602	cgenome	False			1;merged:R2A_B_H2O__cpg.0420
+R2A_B_H2O__cpg.1603	cgenome	True	2053591.9	1.0000	;
+R2A_B_H2O__cpg.1604	cgenome	False			9;merged:R2A_B_H2O__cpg.0046
+R2A_B_H2O__cpg.1605	cgenome	True	221169.27	1.0000	;
+R2A_B_H2O__cpg.1606	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.1607	cgenome	True	1257025.17;293085.4;2484968.5;2484931.5;2484962.7	1.0000;0.8092;0.7742;0.7411;0.6766	;
+R2A_B_H2O__cpg.1608	cgenome	False			4;starved
+R2A_B_H2O__cpg.1609	cgenome	True	2812560.3	1.0000	;
+R2A_B_H2O__cpg.1610	cgenome	False			1;merged:R2A_B_H2O__cpg.0023
+R2A_B_H2O__cpg.1611	cgenome	True	3388668.4;2865674.6	1.0000;0.7982	;
+R2A_B_H2O__cpg.1612	cgenome	True	2911539.4;2911538.4	1.0000;0.7194	;
+R2A_B_H2O__cpg.1613	cgenome	True	2952881.10	1.0000	;
+R2A_B_H2O__cpg.1614	cgenome	True	2971264.3	1.0000	;
+R2A_B_H2O__cpg.1615	cgenome	False			4;starved
+R2A_B_H2O__cpg.1616	cgenome	True	354246.3;3070815.4	1.0000;0.8967	;
+R2A_B_H2O__cpg.1617	cgenome	True	3133439.3	1.0000	;
+R2A_B_H2O__cpg.1618	cgenome	True	3157330.3	1.0000	;
+R2A_B_H2O__cpg.1619	cgenome	False			3;starved
+R2A_B_H2O__cpg.1620	cgenome	True	3384444.3	1.0000	;
+R2A_B_H2O__cpg.1621	cgenome	True	3390204.3	1.0000	;
+R2A_B_H2O__cpg.1622	cgenome	False			2;merged:R2A_B_H2O__cpg.0681
+R2A_B_H2O__cpg.1623	cgenome	True	340467.7	1.0000	;
+R2A_B_H2O__cpg.1624	cgenome	True	342950.5	1.0000	;
+R2A_B_H2O__cpg.1625	cgenome	False			6;starved
+R2A_B_H2O__cpg.1626	cgenome	True	1036672.3	1.0000	;
+R2A_B_H2O__cpg.1627	cgenome	True	3477454.3;3477456.3;3477453.3;1089683.5;3477457.3	1.0000;0.9309;0.8902;0.8779;0.8231	;
+R2A_B_H2O__cpg.1628	cgenome	True	1919266.3;76859.116;1115758.5	1.0000;0.6346;0.5727	;
+R2A_B_H2O__cpg.1629	cgenome	False			9;starved
+R2A_B_H2O__cpg.1630	cgenome	True	1423959.4	1.0000	;
+R2A_B_H2O__cpg.1631	cgenome	False			1;merged:R2A_B_H2O__cpg.0397
+R2A_B_H2O__cpg.1632	cgenome	False			35;merged:R2A_B_H2O__cpg.0956
+R2A_B_H2O__cpg.1633	cgenome	True	28450.86;1249473.3;28450.1853;1435989.3;13373.25	1.0000;0.8571;0.8461;0.8439;0.7750	;
+R2A_B_H2O__cpg.1634	cgenome	False			9;merged:R2A_B_H2O__cpg.0155
+R2A_B_H2O__cpg.1635	cgenome	False			1;merged:R2A_B_H2O__cpg.0397
+R2A_B_H2O__cpg.1636	cgenome	True	2828860.3;2771376.3	1.0000;0.7484	;
+R2A_B_H2O__cpg.1637	cgenome	False			1;merged:R2A_B_H2O__cpg.0127
+R2A_B_H2O__cpg.1638	cgenome	True	1742358.5;3235171.3	1.0000;0.9683	;
+R2A_B_H2O__cpg.1639	cgenome	False			1;merged:R2A_B_H2O__cpg.1121
+R2A_B_H2O__cpg.1640	cgenome	True	34007.4	1.0000	;
+R2A_B_H2O__cpg.1641	cgenome	False			16;starved
+R2A_B_H2O__cpg.1642	cgenome	True	197.17160;2703885.11	1.0000;0.7574	;
+R2A_B_H2O__cpg.1643	cgenome	False			1;merged:R2A_B_H2O__cpg.0065
+R2A_B_H2O__cpg.1644	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1645	cgenome	False			2;merged:R2A_B_H2O__cpg.0082
+R2A_B_H2O__cpg.1646	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.1647	cgenome	True	2231116.13	1.0000	;
+R2A_B_H2O__cpg.1648	cgenome	True	3039679.3;3032002.6	1.0000;0.5159	;
+R2A_B_H2O__cpg.1649	cgenome	False			7;merged:R2A_B_H2O__cpg.0048
+R2A_B_H2O__cpg.1650	cgenome	False			9;merged:R2A_B_H2O__cpg.0046
+R2A_B_H2O__cpg.1651	cgenome	True	2282154.27;2969142.15	1.0000;0.5019	;
+R2A_B_H2O__cpg.1652	cgenome	False			3;merged:R2A_B_H2O__cpg.0587
+R2A_B_H2O__cpg.1653	cgenome	True	232526.3	1.0000	;
+R2A_B_H2O__cpg.1654	cgenome	True	2482790.115	1.0000	;
+R2A_B_H2O__cpg.1655	cgenome	True	2497613.36	1.0000	;
+R2A_B_H2O__cpg.1656	cgenome	False			10;starved
+R2A_B_H2O__cpg.1657	cgenome	False			3;starved
+R2A_B_H2O__cpg.1658	cgenome	False			23;starved
+R2A_B_H2O__cpg.1659	cgenome	True	2719615.3	1.0000	;
+R2A_B_H2O__cpg.1660	cgenome	False			1;merged:R2A_B_H2O__cpg.0351
+R2A_B_H2O__cpg.1661	cgenome	True	2908202.4	1.0000	;
+R2A_B_H2O__cpg.1662	cgenome	True	2932267.3	1.0000	;
+R2A_B_H2O__cpg.1663	cgenome	True	2931975.3;2979990.5	1.0000;0.7268	;
+R2A_B_H2O__cpg.1664	cgenome	True	3028314.6	1.0000	;
+R2A_B_H2O__cpg.1665	cgenome	False			2;merged:R2A_B_H2O__cpg.1446
+R2A_B_H2O__cpg.1666	cgenome	False			1;merged:R2A_B_H2O__cpg.0013
+R2A_B_H2O__cpg.1667	cgenome	True	67267.5;657275.3	1.0000;0.9942	;
+R2A_B_H2O__cpg.1668	cgenome	True	887062.3	1.0000	;
+R2A_B_H2O__cpg.1669	cgenome	True	908842.5	1.0000	;
+R2A_B_H2O__cpg.1670	cgenome	False			8;merged:R2A_B_H2O__cpg.0274
+R2A_B_H2O__cpg.1671	cgenome	True	2937523.3;1117708.6;2686357.9;1940525.8;2969628.3	1.0000;0.7027;0.6778;0.6027;0.5257	;
+R2A_B_H2O__cpg.1672	cgenome	True	1207076.3	1.0000	;
+R2A_B_H2O__cpg.1673	cgenome	False			1;merged:R2A_B_H2O__cpg.0128
+R2A_B_H2O__cpg.1674	cgenome	False			1;merged:R2A_B_H2O__cpg.1461
+R2A_B_H2O__cpg.1675	cgenome	True	2485838.3;2707018.3;2989715.3;2583990.3	1.0000;0.9404;0.6655;0.5912	;
+R2A_B_H2O__cpg.1676	cgenome	True	1645732.70	1.0000	;
+R2A_B_H2O__cpg.1677	cgenome	True	3242693.3;1670830.3	1.0000;0.9248	;
+R2A_B_H2O__cpg.1678	cgenome	False			1;merged:R2A_B_H2O__cpg.1561
+R2A_B_H2O__cpg.1679	cgenome	False			8;merged:R2A_B_H2O__cpg.0169
+R2A_B_H2O__cpg.1680	cgenome	True	1872138.14	1.0000	;
+R2A_B_H2O__cpg.1681	cgenome	True	1872455.3;1929246.3	1.0000;0.5823	;
+R2A_B_H2O__cpg.1682	cgenome	True	1874115.4	1.0000	;
+R2A_B_H2O__cpg.1683	cgenome	True	1892865.3	1.0000	;
+R2A_B_H2O__cpg.1684	cgenome	True	1895704.3	1.0000	;
+R2A_B_H2O__cpg.1685	cgenome	True	1913989.2329;1913989.5442	1.0000;0.7387	;
+R2A_B_H2O__cpg.1686	cgenome	False			1;merged:R2A_B_H2O__cpg.0223
+R2A_B_H2O__cpg.1687	cgenome	True	1970582.3	1.0000	;
+R2A_B_H2O__cpg.1688	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1689	cgenome	True	2066480.3	1.0000	;
+R2A_B_H2O__cpg.1690	cgenome	False			4;starved
+R2A_B_H2O__cpg.1691	cgenome	False			3;merged:R2A_B_H2O__cpg.0957
+R2A_B_H2O__cpg.1692	cgenome	True	2499682.4	1.0000	;
+R2A_B_H2O__cpg.1693	cgenome	False			18;starved
+R2A_B_H2O__cpg.1694	cgenome	False			1;merged:R2A_B_H2O__cpg.1154
+R2A_B_H2O__cpg.1695	cgenome	False			1;merged:R2A_B_H2O__cpg.0008
+R2A_B_H2O__cpg.1696	cgenome	False			1;merged:R2A_B_H2O__cpg.0919
+R2A_B_H2O__cpg.1697	cgenome	False			2;merged:R2A_B_H2O__cpg.1444
+R2A_B_H2O__cpg.1698	cgenome	True	3023270.3	1.0000	;
+R2A_B_H2O__cpg.1699	cgenome	True	1287055.27;2608385.3;99656.3;726.121;197575.9	1.0000;0.9941;0.8896;0.7386;0.6288	;
+R2A_B_H2O__cpg.1700	cgenome	True	42234.83	1.0000	;
+R2A_B_H2O__cpg.1701	cgenome	True	45610.4	1.0000	;
+R2A_B_H2O__cpg.1702	cgenome	False			5;starved
+R2A_B_H2O__cpg.1703	cgenome	True	882378.3	1.0000	;
+R2A_B_H2O__cpg.1704	cgenome	False			5;starved
+R2A_B_H2O__cpg.1705	cgenome	False			6;merged:R2A_B_H2O__cpg.0072
+R2A_B_H2O__cpg.1706	cgenome	True	3074433.3;1185412.3	1.0000;0.8165	;
+R2A_B_H2O__cpg.1707	cgenome	False			1;merged:R2A_B_H2O__cpg.0128
+R2A_B_H2O__cpg.1708	cgenome	False			6;merged:R2A_B_H2O__cpg.1015
+R2A_B_H2O__cpg.1709	cgenome	True	1495045.7	1.0000	;
+R2A_B_H2O__cpg.1710	cgenome	True	3381660.3;1520.642	1.0000;0.6224	;
+R2A_B_H2O__cpg.1711	cgenome	False			1;merged:R2A_B_H2O__cpg.0334
+R2A_B_H2O__cpg.1712	cgenome	False			1;merged:R2A_B_H2O__cpg.0015
+R2A_B_H2O__cpg.1713	cgenome	True	3044600.3;1674905.5;2890866.89;1936003.3	1.0000;0.9432;0.8656;0.6412	;
+R2A_B_H2O__cpg.1714	cgenome	True	2483811.3;1733.9373;3439063.3;3439061.3;1737.12	1.0000;0.9853;0.9594;0.6601;0.6576	;
+R2A_B_H2O__cpg.1715	cgenome	False			4;merged:R2A_B_H2O__cpg.1521
+R2A_B_H2O__cpg.1716	cgenome	True	1854571.5;329524.11	1.0000;0.7155	;
+R2A_B_H2O__cpg.1717	cgenome	True	1860101.6	1.0000	;
+R2A_B_H2O__cpg.1718	cgenome	True	1885344.6;1196024.5;3076080.3;3075598.3;3391614.4	1.0000;0.9395;0.8123;0.7935;0.6196	;
+R2A_B_H2O__cpg.1719	cgenome	False			1;merged:R2A_B_H2O__cpg.0010
+R2A_B_H2O__cpg.1720	cgenome	True	2304626.3;413713.3;1434701.3;343874.7;1927715.8	1.0000;0.8731;0.6427;0.6199;0.6007	;
+R2A_B_H2O__cpg.1721	cgenome	True	1969726.190;575416.10	1.0000;0.5374	;
+R2A_B_H2O__cpg.1722	cgenome	True	1978525.96	1.0000	;
+R2A_B_H2O__cpg.1723	cgenome	True	2053517.45	1.0000	;
+R2A_B_H2O__cpg.1724	cgenome	True	2079485.3	1.0000	;
+R2A_B_H2O__cpg.1725	cgenome	False			1;merged:R2A_B_H2O__cpg.0006
+R2A_B_H2O__cpg.1726	cgenome	True	2501591.19	1.0000	;
+R2A_B_H2O__cpg.1727	cgenome	True	2580566.3	1.0000	;
+R2A_B_H2O__cpg.1728	cgenome	True	2599305.4	1.0000	;
+R2A_B_H2O__cpg.1729	cgenome	True	699431.7;1380430.3;2715752.3;1853690.3;1220023.5	1.0000;0.9446;0.8216;0.6536;0.5932	;
+R2A_B_H2O__cpg.1730	cgenome	False			1;merged:R2A_B_H2O__cpg.0724
+R2A_B_H2O__cpg.1731	cgenome	True	2925408.3	1.0000	;
+R2A_B_H2O__cpg.1732	cgenome	True	2984206.3	1.0000	;
+R2A_B_H2O__cpg.1733	cgenome	True	2986998.4	1.0000	;
+R2A_B_H2O__cpg.1734	cgenome	True	3004105.7;338645.5;1652957.11	1.0000;0.9360;0.8052	;
+R2A_B_H2O__cpg.1735	cgenome	True	3231367.3	1.0000	;
+R2A_B_H2O__cpg.1736	cgenome	False			9;starved
+R2A_B_H2O__cpg.1737	cgenome	True	486270.3	1.0000	;
+R2A_B_H2O__cpg.1738	cgenome	True	927664.3	1.0000	;
+R2A_B_H2O__cpg.1739	cgenome	False			1;merged:R2A_B_H2O__cpg.1085
+R2A_B_H2O__cpg.1740	cgenome	True	3110307.3;2064643.3;2824556.5	1.0000;0.8337;0.8128	;
+R2A_B_H2O__cpg.1741	cgenome	False			1;merged:R2A_B_H2O__cpg.1537
+R2A_B_H2O__cpg.1742	cgenome	True	1961794.3;1885344.6;1196024.5	1.0000;0.8192;0.8051	;
+R2A_B_H2O__cpg.1743	cgenome	True	1267021.9;3048590.3	1.0000;0.7744	;
+R2A_B_H2O__cpg.1744	cgenome	True	1653480.4	1.0000	;
+R2A_B_H2O__cpg.1745	cgenome	False			10;starved
+R2A_B_H2O__cpg.1746	cgenome	False			1;merged:R2A_B_H2O__cpg.0438
+R2A_B_H2O__cpg.1747	cgenome	False			3;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1748	cgenome	False			3;merged:R2A_B_H2O__cpg.0784
+R2A_B_H2O__cpg.1749	cgenome	False			5;starved
+R2A_B_H2O__cpg.1750	cgenome	False			1;merged:R2A_B_H2O__cpg.0141
+R2A_B_H2O__cpg.1751	cgenome	False			3;merged:R2A_B_H2O__cpg.1166
+R2A_B_H2O__cpg.1752	cgenome	False			1;merged:R2A_B_H2O__cpg.0293
+R2A_B_H2O__cpg.1753	cgenome	False			1;merged:R2A_B_H2O__cpg.0290
+R2A_B_H2O__cpg.1754	cgenome	True	2026799.1659	1.0000	;
+R2A_B_H2O__cpg.1755	cgenome	False			6;starved
+R2A_B_H2O__cpg.1756	cgenome	True	2030809.21	1.0000	;
+R2A_B_H2O__cpg.1757	cgenome	False			4;starved
+R2A_B_H2O__cpg.1758	cgenome	True	651663.8	1.0000	;
+R2A_B_H2O__cpg.1759	cgenome	True	2856995.4;2823744.6;2823700.4	1.0000;0.9097;0.8940	;
+R2A_B_H2O__cpg.1760	cgenome	True	2875540.7	1.0000	;
+R2A_B_H2O__cpg.1761	cgenome	False			4;starved
+R2A_B_H2O__cpg.1762	cgenome	True	2972634.3	1.0000	;
+R2A_B_H2O__cpg.1763	cgenome	True	3023146.3	1.0000	;
+R2A_B_H2O__cpg.1764	cgenome	False			5;starved
+R2A_B_H2O__cpg.1765	cgenome	True	380248.8	1.0000	;
+R2A_B_H2O__cpg.1766	cgenome	True	386891.27;386891.85	1.0000;0.7652	;
+R2A_B_H2O__cpg.1767	cgenome	True	421072.12	1.0000	;
+R2A_B_H2O__cpg.1768	cgenome	True	1138170.6;3152360.3	1.0000;0.6338	;
+R2A_B_H2O__cpg.1769	cgenome	True	646529.3	1.0000	;
+R2A_B_H2O__cpg.1770	cgenome	True	647384.3	1.0000	;
+R2A_B_H2O__cpg.1771	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.1772	cgenome	True	1121326.3	1.0000	;
+R2A_B_H2O__cpg.1773	cgenome	False			4;merged:R2A_B_H2O__cpg.0199
+R2A_B_H2O__cpg.1774	cgenome	True	1284222.4	1.0000	;
+R2A_B_H2O__cpg.1775	cgenome	False			1;merged:R2A_B_H2O__cpg.0099
+R2A_B_H2O__cpg.1776	cgenome	False			2;merged:R2A_B_H2O__cpg.1520
+R2A_B_H2O__cpg.1777	cgenome	False			1;merged:R2A_B_H2O__cpg.1537
+R2A_B_H2O__cpg.1778	cgenome	False			1;merged:R2A_B_H2O__cpg.0397
+R2A_B_H2O__cpg.1779	cgenome	False			6;starved
+R2A_B_H2O__cpg.1780	cgenome	True	1536632.3;246130.40;1633223.3;1089454.3	1.0000;0.9445;0.7348;0.6513	;
+R2A_B_H2O__cpg.1781	cgenome	True	2026770.468;2053589.824	1.0000;0.8846	;
+R2A_B_H2O__cpg.1782	cgenome	True	2570351.12;2740289.4;1768907.6	1.0000;0.7865;0.7448	;
+R2A_B_H2O__cpg.1783	cgenome	False			1;merged:R2A_B_H2O__cpg.0203
+R2A_B_H2O__cpg.1784	cgenome	True	2013833.3;183.6	1.0000;0.6296	;
+R2A_B_H2O__cpg.1785	cgenome	False			1;merged:R2A_B_H2O__cpg.0056
+R2A_B_H2O__cpg.1786	cgenome	True	2004710.3;237258.26	1.0000;0.9207	;
+R2A_B_H2O__cpg.1787	cgenome	True	2182384.4;2013670.3	1.0000;0.7849	;
+R2A_B_H2O__cpg.1788	cgenome	False			17;merged:R2A_B_H2O__cpg.0038
+R2A_B_H2O__cpg.1789	cgenome	False			1;merged:R2A_B_H2O__cpg.0301
+R2A_B_H2O__cpg.1790	cgenome	False			3;merged:R2A_B_H2O__cpg.0049
+R2A_B_H2O__cpg.1791	cgenome	True	2741544.3;2804531.3	1.0000;0.9301	;
+R2A_B_H2O__cpg.1792	cgenome	False			4;merged:R2A_B_H2O__cpg.1122
+R2A_B_H2O__cpg.1793	cgenome	False			1;merged:R2A_B_H2O__cpg.0814
+R2A_B_H2O__cpg.1794	cgenome	True	2485130.3;1503055.34;766154.3;2051956.241;2664436.4	1.0000;0.9247;0.8324;0.7812;0.6785	;
+R2A_B_H2O__cpg.1795	cgenome	False			16;starved
+R2A_B_H2O__cpg.1796	cgenome	True	2840372.3;2840371.3	1.0000;0.9956	;
+R2A_B_H2O__cpg.1797	cgenome	True	2949658.3;1520815.4	1.0000;0.8889	;
+R2A_B_H2O__cpg.1798	cgenome	True	305700.3	1.0000	;
+R2A_B_H2O__cpg.1799	cgenome	True	3063329.5	1.0000	;
+R2A_B_H2O__cpg.1800	cgenome	True	3088179.11	1.0000	;
+R2A_B_H2O__cpg.1801	cgenome	True	477680.5	1.0000	;
+R2A_B_H2O__cpg.1802	cgenome	True	502577.3;3231910.3	1.0000;0.8787	;
+R2A_B_H2O__cpg.1803	cgenome	True	735517.3	1.0000	;
+R2A_B_H2O__cpg.1804	cgenome	True	663.580;1074311.13	1.0000;0.7796	;
+R2A_B_H2O__cpg.1805	cgenome	False			1;merged:R2A_B_H2O__cpg.0063
+R2A_B_H2O__cpg.1806	cgenome	True	1915596.3;3477454.3;1089683.5	1.0000;0.6809;0.6190	;
+R2A_B_H2O__cpg.1807	cgenome	False			34;starved
+R2A_B_H2O__cpg.1808	cgenome	True	1235283.3;2726742.3;2763513.3	1.0000;0.7006;0.5255	;
+R2A_B_H2O__cpg.1809	cgenome	True	2528016.3;2527963.3	1.0000;0.5012	;
+R2A_B_H2O__cpg.1810	cgenome	False			1;merged:R2A_B_H2O__cpg.0108
+R2A_B_H2O__cpg.1811	cgenome	True	135569.25;2983822.3	1.0000;0.9062	;
+R2A_B_H2O__cpg.1812	cgenome	False			2;merged:R2A_B_H2O__cpg.0107
+R2A_B_H2O__cpg.1813	cgenome	True	1601948.3	1.0000	;
+R2A_B_H2O__cpg.1814	cgenome	True	1630136.4	1.0000	;
+R2A_B_H2O__cpg.1815	cgenome	True	3064277.4;3004500.3	1.0000;0.9589	;
+R2A_B_H2O__cpg.1816	cgenome	True	1675036.30;1852378.3	1.0000;0.5268	;
+R2A_B_H2O__cpg.1817	cgenome	False			2;merged:R2A_B_H2O__cpg.0432
+R2A_B_H2O__cpg.1818	cgenome	False			12;merged:R2A_B_H2O__cpg.1158
+R2A_B_H2O__cpg.1819	cgenome	False			1;merged:R2A_B_H2O__cpg.1533
+R2A_B_H2O__cpg.1820	cgenome	False			2;merged:R2A_B_H2O__cpg.0873
+R2A_B_H2O__cpg.1821	cgenome	True	2961520.4;2961520.5;2044512.3;2044509.3	1.0000;1.0000;0.6406;0.6117	;
+R2A_B_H2O__cpg.1822	cgenome	False			1;merged:R2A_B_H2O__cpg.0152
+R2A_B_H2O__cpg.1823	cgenome	False			1;merged:R2A_B_H2O__cpg.1650
+R2A_B_H2O__cpg.1824	cgenome	False			1;merged:R2A_B_H2O__cpg.0012
+R2A_B_H2O__cpg.1825	cgenome	True	2032651.3	1.0000	;
+R2A_B_H2O__cpg.1826	cgenome	True	2767773.3;2294035.3	1.0000;0.8134	;
+R2A_B_H2O__cpg.1827	cgenome	True	2382161.3;2682810.3	1.0000;0.5896	;
+R2A_B_H2O__cpg.1828	cgenome	False			2;merged:R2A_B_H2O__cpg.0919
+R2A_B_H2O__cpg.1829	cgenome	True	2697043.3;2907189.4	1.0000;0.6250	;
+R2A_B_H2O__cpg.1830	cgenome	True	2781959.3	1.0000	;
+R2A_B_H2O__cpg.1831	cgenome	True	2788943.3	1.0000	;
+R2A_B_H2O__cpg.1832	cgenome	True	298653.7	1.0000	;
+R2A_B_H2O__cpg.1833	cgenome	False			1;merged:R2A_B_H2O__cpg.0140
+R2A_B_H2O__cpg.1834	cgenome	True	3035704.5;3035703.5	1.0000;0.5520	;
+R2A_B_H2O__cpg.1835	cgenome	True	3074076.4	1.0000	;
+R2A_B_H2O__cpg.1836	cgenome	True	1323948.3	1.0000	;
+R2A_B_H2O__cpg.1837	cgenome	True	406431.4	1.0000	;
+R2A_B_H2O__cpg.1838	cgenome	True	453575.5	1.0000	;
+R2A_B_H2O__cpg.1839	cgenome	True	721133.3	1.0000	;
+R2A_B_H2O__cpg.1840	cgenome	True	908355.3	1.0000	;
+R2A_B_H2O__cpg.1841	cgenome	True	1121390.3	1.0000	;
+R2A_B_H2O__cpg.1842	cgenome	False			1;merged:R2A_B_H2O__cpg.0070
+R2A_B_H2O__cpg.1843	cgenome	True	2053303.40;2478477.5;1160784.6	1.0000;0.7030;0.5215	;
+R2A_B_H2O__cpg.1844	cgenome	False			1;merged:R2A_B_H2O__cpg.0065
+R2A_B_H2O__cpg.1845	cgenome	False			2;merged:R2A_B_H2O__cpg.0107
+R2A_B_H2O__cpg.1846	cgenome	False			1;merged:R2A_B_H2O__cpg.0432
+R2A_B_H2O__cpg.1847	cgenome	True	1347392.11;1347392.3	1.0000;1.0000	;
+R2A_B_H2O__cpg.1848	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1849	cgenome	False			17;starved
+R2A_B_H2O__cpg.1850	cgenome	False			4;merged:R2A_B_H2O__cpg.1114
+R2A_B_H2O__cpg.1851	cgenome	True	1503470.3;1503470.4;1977087.4909;1917697.28;2664180.5	1.0000;0.9981;0.9904;0.8267;0.8160	;
+R2A_B_H2O__cpg.1852	cgenome	False			4;merged:R2A_B_H2O__cpg.0200
+R2A_B_H2O__cpg.1853	cgenome	False			5;starved
+R2A_B_H2O__cpg.1854	cgenome	False			1;merged:R2A_B_H2O__cpg.0025
+R2A_B_H2O__cpg.1855	cgenome	False			1;merged:R2A_B_H2O__cpg.0068
+R2A_B_H2O__cpg.1856	cgenome	False			1;merged:R2A_B_H2O__cpg.0010
+R2A_B_H2O__cpg.1857	cgenome	True	1926278.3	1.0000	;
+R2A_B_H2O__cpg.1858	cgenome	False			2;merged:R2A_B_H2O__cpg.0056
+R2A_B_H2O__cpg.1859	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.1860	cgenome	True	2022806.4	1.0000	;
+R2A_B_H2O__cpg.1861	cgenome	False			1;merged:R2A_B_H2O__cpg.0919
+R2A_B_H2O__cpg.1862	cgenome	True	2026887.1136	1.0000	;
+R2A_B_H2O__cpg.1863	cgenome	False			1;merged:R2A_B_H2O__cpg.0028
+R2A_B_H2O__cpg.1864	cgenome	False			29;starved
+R2A_B_H2O__cpg.1865	cgenome	False			1;merged:R2A_B_H2O__cpg.0732
+R2A_B_H2O__cpg.1866	cgenome	False			5;starved
+R2A_B_H2O__cpg.1867	cgenome	False			3;below_floor
+R2A_B_H2O__cpg.1868	cgenome	True	2748011.3;2211106.3	1.0000;0.8128	;
+R2A_B_H2O__cpg.1869	cgenome	False			13;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.1870	cgenome	True	2672570.3;2508707.3;2795315.3;317658.3	1.0000;0.7801;0.6785;0.6468	;
+R2A_B_H2O__cpg.1871	cgenome	True	2528008.3;2528018.3	1.0000;0.7284	;
+R2A_B_H2O__cpg.1872	cgenome	True	2562705.162	1.0000	;
+R2A_B_H2O__cpg.1873	cgenome	False			1;merged:R2A_B_H2O__cpg.0068
+R2A_B_H2O__cpg.1874	cgenome	True	354246.3;260552.20	1.0000;0.7559	;
+R2A_B_H2O__cpg.1875	cgenome	True	3391145.3;929558.9;2672570.3	1.0000;0.9449;0.7446	;
+R2A_B_H2O__cpg.1876	cgenome	False			1;merged:R2A_B_H2O__cpg.1615
+R2A_B_H2O__cpg.1877	cgenome	True	3132212.3	1.0000	;
+R2A_B_H2O__cpg.1878	cgenome	False			1;merged:R2A_B_H2O__cpg.0758
+R2A_B_H2O__cpg.1879	cgenome	True	349106.9	1.0000	;
+R2A_B_H2O__cpg.1880	cgenome	True	360117.3	1.0000	;
+R2A_B_H2O__cpg.1881	cgenome	True	459347.3	1.0000	;
+R2A_B_H2O__cpg.1882	cgenome	True	76517.51	1.0000	;
+R2A_B_H2O__cpg.1883	cgenome	True	1206753.3;2937523.3;1117708.6;2969628.3	1.0000;0.7949;0.5383;0.5336	;
+R2A_B_H2O__cpg.1884	cgenome	False			19;starved
+R2A_B_H2O__cpg.1885	cgenome	False			2;merged:R2A_B_H2O__cpg.1843
+R2A_B_H2O__cpg.1886	cgenome	False			3;merged:R2A_B_H2O__cpg.0026
+R2A_B_H2O__cpg.1887	cgenome	True	1217692.3	1.0000	;
+R2A_B_H2O__cpg.1888	cgenome	True	2053577.8;1236046.12	1.0000;0.5568	;
+R2A_B_H2O__cpg.1889	cgenome	True	2653168.3	1.0000	;
+R2A_B_H2O__cpg.1890	cgenome	False			5;merged:R2A_B_H2O__cpg.1840
+R2A_B_H2O__cpg.1891	cgenome	False			1;merged:R2A_B_H2O__cpg.1011
+R2A_B_H2O__cpg.1892	cgenome	True	2026743.78;1977087.7365	1.0000;0.8518	;
+R2A_B_H2O__cpg.1893	cgenome	False			4;starved
+R2A_B_H2O__cpg.1894	cgenome	False			3;merged:R2A_B_H2O__cpg.1223
+R2A_B_H2O__cpg.1895	cgenome	True	1720344.3;272774.13	1.0000;0.5922	;
+R2A_B_H2O__cpg.1896	cgenome	True	1852813.3	1.0000	;
+R2A_B_H2O__cpg.1897	cgenome	True	1945873.3;1896213.3;2135645.3;1896211.3;1896223.3	1.0000;0.9355;0.8392;0.7392;0.6137	;
+R2A_B_H2O__cpg.1898	cgenome	True	2940651.3;2583452.3;2926319.3	1.0000;0.9180;0.5105	;
+R2A_B_H2O__cpg.1899	cgenome	True	2030816.333	1.0000	;
+R2A_B_H2O__cpg.1900	cgenome	False			1;merged:R2A_B_H2O__cpg.0442
+R2A_B_H2O__cpg.1901	cgenome	False			1;merged:R2A_B_H2O__cpg.0015
+R2A_B_H2O__cpg.1902	cgenome	False			2;starved
+R2A_B_H2O__cpg.1903	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1904	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.1905	cgenome	True	3048888.23;244328.201;3083246.137	1.0000;0.9431;0.7744	;
+R2A_B_H2O__cpg.1906	cgenome	False			1;merged:R2A_B_H2O__cpg.0137
+R2A_B_H2O__cpg.1907	cgenome	False			1;merged:R2A_B_H2O__cpg.0098
+R2A_B_H2O__cpg.1908	cgenome	True	33970.1760;2742203.15;29379.39;586733.26;3058421.4	1.0000;0.9295;0.8577;0.8335;0.6311	;
+R2A_B_H2O__cpg.1909	cgenome	True	2773457.3;415221.4	1.0000;0.5043	;
+R2A_B_H2O__cpg.1910	cgenome	True	418010.3;2876572.6	1.0000;0.5758	;
+R2A_B_H2O__cpg.1911	cgenome	True	3234185.3;339861.3;2717303.8	1.0000;0.6133;0.5051	;
+R2A_B_H2O__cpg.1912	cgenome	False			2;starved
+R2A_B_H2O__cpg.1913	cgenome	True	3377210.3	1.0000	;
+R2A_B_H2O__cpg.1914	cgenome	False			5;starved
+R2A_B_H2O__cpg.1915	cgenome	True	62319.6	1.0000	;
+R2A_B_H2O__cpg.1916	cgenome	False			11;starved
+R2A_B_H2O__cpg.1917	cgenome	False			3;merged:R2A_B_H2O__cpg.0013
+R2A_B_H2O__cpg.1918	cgenome	True	1881058.3;1036780.5;1339244.3;53254.5;1909294.626	1.0000;0.9940;0.8482;0.5776;0.5608	;
+R2A_B_H2O__cpg.1919	cgenome	True	28171.66;663.580	1.0000;0.7215	;
+R2A_B_H2O__cpg.1920	cgenome	False			15;starved
+R2A_B_H2O__cpg.1921	cgenome	True	1834165.3;1295527.3;1138921.3;1353.206;1138882.3	1.0000;0.7710;0.6863;0.6355;0.5321	;
+R2A_B_H2O__cpg.1922	cgenome	False			1;merged:R2A_B_H2O__cpg.0156
+R2A_B_H2O__cpg.1923	cgenome	False			2;merged:R2A_B_H2O__cpg.0481
+R2A_B_H2O__cpg.1924	cgenome	True	1296565.6	1.0000	;
+R2A_B_H2O__cpg.1925	cgenome	False			1;merged:R2A_B_H2O__cpg.0061
+R2A_B_H2O__cpg.1926	cgenome	False			1;merged:R2A_B_H2O__cpg.0004
+R2A_B_H2O__cpg.1927	cgenome	True	74348.5	1.0000	;
+R2A_B_H2O__cpg.1928	cgenome	False			1;merged:R2A_B_H2O__cpg.0348
+R2A_B_H2O__cpg.1929	cgenome	False			3;merged:R2A_B_H2O__cpg.0697
+R2A_B_H2O__cpg.1930	cgenome	True	203192.30;3020714.3;1688491.23;2906524.15;3242415.3	1.0000;0.7956;0.7444;0.7069;0.5711	;
+R2A_B_H2O__cpg.1931	cgenome	False			7;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.1932	cgenome	False			5;starved
+R2A_B_H2O__cpg.1933	cgenome	False			1;merged:R2A_B_H2O__cpg.1649
+R2A_B_H2O__cpg.1934	cgenome	True	2315156.3;1950263.3	1.0000;0.7364	;
+R2A_B_H2O__cpg.1935	cgenome	False			4;merged:R2A_B_H2O__cpg.0121
+R2A_B_H2O__cpg.1936	cgenome	True	2012633.3	1.0000	;
+R2A_B_H2O__cpg.1937	cgenome	True	521689.3;2026725.63	1.0000;0.5422	;
+R2A_B_H2O__cpg.1938	cgenome	True	2099678.54;2026735.1231	1.0000;0.7687	;
+R2A_B_H2O__cpg.1939	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1940	cgenome	False			1;merged:R2A_B_H2O__cpg.0006
+R2A_B_H2O__cpg.1941	cgenome	False			1;merged:R2A_B_H2O__cpg.0104
+R2A_B_H2O__cpg.1942	cgenome	False			12;merged:R2A_B_H2O__cpg.0127
+R2A_B_H2O__cpg.1943	cgenome	False			1;merged:R2A_B_H2O__cpg.0048
+R2A_B_H2O__cpg.1944	cgenome	False			7;starved
+R2A_B_H2O__cpg.1945	cgenome	False			5;starved
+R2A_B_H2O__cpg.1946	cgenome	False			1;merged:R2A_B_H2O__cpg.0682
+R2A_B_H2O__cpg.1947	cgenome	False			1;merged:R2A_B_H2O__cpg.0185
+R2A_B_H2O__cpg.1948	cgenome	True	2715505.62	1.0000	;
+R2A_B_H2O__cpg.1949	cgenome	False			9;starved
+R2A_B_H2O__cpg.1950	cgenome	True	2740404.3;3391145.3	1.0000;0.8068	;
+R2A_B_H2O__cpg.1951	cgenome	False			1;merged:R2A_B_H2O__cpg.1919
+R2A_B_H2O__cpg.1952	cgenome	True	2813034.89;3342865.3	1.0000;0.7583	;
+R2A_B_H2O__cpg.1953	cgenome	True	491148.7;2995304.3;2995303.3	1.0000;0.6204;0.5709	;
+R2A_B_H2O__cpg.1954	cgenome	False			1;merged:R2A_B_H2O__cpg.0046
+R2A_B_H2O__cpg.1955	cgenome	True	310298.509	1.0000	;
+R2A_B_H2O__cpg.1956	cgenome	True	323097.6	1.0000	;
+R2A_B_H2O__cpg.1957	cgenome	True	348149.5	1.0000	;
+R2A_B_H2O__cpg.1958	cgenome	True	519424.4;3085652.4	1.0000;0.9786	;
+R2A_B_H2O__cpg.1959	cgenome	True	49547.3;55758.3;269797.17;2821138.3;2099.120	1.0000;0.8416;0.8293;0.8083;0.7319	;
+R2A_B_H2O__cpg.1960	cgenome	True	1961848.3	1.0000	;
+R2A_B_H2O__cpg.1961	cgenome	False			4;starved
+R2A_B_H2O__cpg.1962	cgenome	True	1402.141;279010.13;1402.301;1402.115;1126218.3	1.0000;0.9830;0.9710;0.9004;0.8883	;
+R2A_B_H2O__cpg.1963	cgenome	True	1157.7;3234866.4;129961.4;2064643.3;376219.6	1.0000;0.7801;0.7765;0.6880;0.6375	;
+R2A_B_H2O__cpg.1964	cgenome	True	2953684.5;1199.13;984206.3;3153639.3	1.0000;0.6361;0.6189;0.5689	;
+R2A_B_H2O__cpg.1965	cgenome	False			1;merged:R2A_B_H2O__cpg.0099
+R2A_B_H2O__cpg.1966	cgenome	True	1331297.3;1313.27603	1.0000;0.6200	;
+R2A_B_H2O__cpg.1967	cgenome	False			14;starved
+R2A_B_H2O__cpg.1968	cgenome	True	1380386.5	1.0000	;
+R2A_B_H2O__cpg.1969	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.1970	cgenome	True	166793.3;1404360.4	1.0000;0.6455	;
+R2A_B_H2O__cpg.1971	cgenome	False			7;merged:R2A_B_H2O__cpg.0042
+R2A_B_H2O__cpg.1972	cgenome	True	163.16	1.0000	;
+R2A_B_H2O__cpg.1973	cgenome	True	2478489.3;2478489.12;1667039.3;2448052.94	1.0000;0.7692;0.6629;0.5180	;
+R2A_B_H2O__cpg.1974	cgenome	True	2807512.3	1.0000	;
+R2A_B_H2O__cpg.1975	cgenome	False			7;merged:R2A_B_H2O__cpg.1418
+R2A_B_H2O__cpg.1976	cgenome	False			6;starved
+R2A_B_H2O__cpg.1977	cgenome	True	28212.5;215803.9	1.0000;0.7451	;
+R2A_B_H2O__cpg.1978	cgenome	False			10;starved
+R2A_B_H2O__cpg.1979	cgenome	True	1849169.5;2856822.3;50741.63;1977087.4814;3030833.3	1.0000;0.6909;0.6813;0.6470;0.6053	;
+R2A_B_H2O__cpg.1980	cgenome	True	1974776.3;1948670.3	1.0000;0.7347	;
+R2A_B_H2O__cpg.1981	cgenome	True	1950263.3;3242468.3;2013811.3	1.0000;0.9582;0.7082	;
+R2A_B_H2O__cpg.1982	cgenome	False			6;starved
+R2A_B_H2O__cpg.1983	cgenome	False			1;merged:R2A_B_H2O__cpg.1485
+R2A_B_H2O__cpg.1984	cgenome	False			1;merged:R2A_B_H2O__cpg.0423
+R2A_B_H2O__cpg.1985	cgenome	False			1;merged:R2A_B_H2O__cpg.0009
+R2A_B_H2O__cpg.1986	cgenome	True	2782547.3;2026757.11	1.0000;0.8769	;
+R2A_B_H2O__cpg.1987	cgenome	False			1;merged:R2A_B_H2O__cpg.0362
+R2A_B_H2O__cpg.1988	cgenome	False			8;merged:R2A_B_H2O__cpg.0566
+R2A_B_H2O__cpg.1989	cgenome	True	2883105.11;2079529.3;491949.3;679259.5	1.0000;0.8606;0.6845;0.5609	;
+R2A_B_H2O__cpg.1990	cgenome	False			1;merged:R2A_B_H2O__cpg.0048
+R2A_B_H2O__cpg.1991	cgenome	True	1898209.104	1.0000	;
+R2A_B_H2O__cpg.1992	cgenome	False			6;starved
+R2A_B_H2O__cpg.1993	cgenome	True	3040348.8;2716263.3	1.0000;0.7001	;
+R2A_B_H2O__cpg.1994	cgenome	True	36811.10;2937801.4	1.0000;0.6856	;
+R2A_B_H2O__cpg.1995	cgenome	True	525898.7	1.0000	;
+R2A_B_H2O__cpg.1996	cgenome	False			1;merged:R2A_B_H2O__cpg.0657
+R2A_B_H2O__cpg.1997	cgenome	False			1;merged:R2A_B_H2O__cpg.0395
+R2A_B_H2O__cpg.1998	cgenome	True	28171.66;354246.3	1.0000;0.6108	;
+R2A_B_H2O__cpg.1999	cgenome	True	1703390.4;1872118.153;920.184;1232575.7	1.0000;0.5739;0.5509;0.5477	;
+R2A_B_H2O__cpg.2000	cgenome	False			1;merged:R2A_B_H2O__cpg.0070
+R2A_B_H2O__cpg.2001	cgenome	True	189676.4;76853.26;2921463.3	1.0000;0.8045;0.7745	;
+R2A_B_H2O__cpg.2002	cgenome	False			5;merged:R2A_B_H2O__cpg.1287
+R2A_B_H2O__cpg.2003	cgenome	True	2735436.3;3076018.3;29552.8;3044389.3	1.0000;0.8774;0.7721;0.6166	;
+R2A_B_H2O__cpg.2004	cgenome	False			1;merged:R2A_B_H2O__cpg.0200
+R2A_B_H2O__cpg.2005	cgenome	False			3;merged:R2A_B_H2O__cpg.0822
+R2A_B_H2O__cpg.2006	cgenome	False			18;merged:R2A_B_H2O__cpg.0017
+R2A_B_H2O__cpg.2007	cgenome	False			2;merged:R2A_B_H2O__cpg.1545
+R2A_B_H2O__cpg.2008	cgenome	True	1581411.3;2907189.4	1.0000;0.9252	;
+R2A_B_H2O__cpg.2009	cgenome	True	1378168.13;3142770.3;3142771.3;2883214.9	1.0000;0.8443;0.7481;0.7417	;
+R2A_B_H2O__cpg.2010	cgenome	False			4;merged:R2A_B_H2O__cpg.0638
+R2A_B_H2O__cpg.2011	cgenome	True	205332.6;1803913.3;2695856.3	1.0000;0.9766;0.6429	;
+R2A_B_H2O__cpg.2012	cgenome	False			5;merged:R2A_B_H2O__cpg.1208
+R2A_B_H2O__cpg.2013	cgenome	False			2;merged:R2A_B_H2O__cpg.0050
+R2A_B_H2O__cpg.2014	cgenome	False			1;merged:R2A_B_H2O__cpg.0007
+R2A_B_H2O__cpg.2015	cgenome	True	2653858.3;1913988.2842	1.0000;0.8349	;
+R2A_B_H2O__cpg.2016	cgenome	False			1;merged:R2A_B_H2O__cpg.0039
+R2A_B_H2O__cpg.2017	cgenome	False			3;merged:R2A_B_H2O__cpg.1418
+R2A_B_H2O__cpg.2018	cgenome	True	2003555.3;3047544.12	1.0000;0.6115	;
+R2A_B_H2O__cpg.2019	cgenome	False			4;merged:R2A_B_H2O__cpg.0784
+R2A_B_H2O__cpg.2020	cgenome	True	2052143.19;2283092.426	1.0000;0.5170	;
+R2A_B_H2O__cpg.2021	cgenome	False			1;merged:R2A_B_H2O__cpg.0371
+R2A_B_H2O__cpg.2022	cgenome	False			1;merged:R2A_B_H2O__cpg.0928
+R2A_B_H2O__cpg.2023	cgenome	True	338584.4	1.0000	;
+R2A_B_H2O__cpg.2024	cgenome	False			15;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.2025	cgenome	False			1;starved
+R2A_B_H2O__cpg.2026	cgenome	True	330.55;543739.28;2478479.58	1.0000;0.8046;0.7407	;
+R2A_B_H2O__cpg.2027	cgenome	True	2478480.91	1.0000	;
+R2A_B_H2O__cpg.2028	cgenome	False			5;merged:R2A_B_H2O__cpg.0064
+R2A_B_H2O__cpg.2029	cgenome	False			1;merged:R2A_B_H2O__cpg.0040
+R2A_B_H2O__cpg.2030	cgenome	False			1;merged:R2A_B_H2O__cpg.0016
+R2A_B_H2O__cpg.2031	cgenome	False			1;merged:R2A_B_H2O__cpg.0091
+R2A_B_H2O__cpg.2032	cgenome	True	3034175.87	1.0000	;
+R2A_B_H2O__cpg.2033	cgenome	False			1;merged:R2A_B_H2O__cpg.0046
+R2A_B_H2O__cpg.2034	cgenome	True	376150.3;3042689.3	1.0000;0.6106	;
+R2A_B_H2O__cpg.2035	cgenome	True	3252679.3;3068310.4;3068310.6;3033391.6;3252659.3	1.0000;0.9989;0.9989;0.9478;0.9277	;
+R2A_B_H2O__cpg.2036	cgenome	True	1379702.4;2164.140;3242727.3	1.0000;1.0000;0.9538	;
+R2A_B_H2O__cpg.2037	cgenome	True	349920.50	1.0000	;
+R2A_B_H2O__cpg.2038	cgenome	True	398843.7	1.0000	;
+R2A_B_H2O__cpg.2039	cgenome	True	211114.3;659352.3	1.0000;0.6449	;
+R2A_B_H2O__cpg.2040	cgenome	True	444923.8;1079.14;1079.13;1079.15;217069.3	1.0000;0.9828;0.9813;0.9777;0.9508	;
+R2A_B_H2O__cpg.2041	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.2042	cgenome	False			5;merged:R2A_B_H2O__cpg.0075
+R2A_B_H2O__cpg.2043	cgenome	True	3133436.3;2502221.3;1174684.3	1.0000;0.7416;0.6775	;
+R2A_B_H2O__cpg.2044	cgenome	False			3;merged:R2A_B_H2O__cpg.0605
+R2A_B_H2O__cpg.2045	cgenome	False			1;merged:R2A_B_H2O__cpg.0199
+R2A_B_H2O__cpg.2046	cgenome	True	663.580;247523.3	1.0000;0.7777	;
+R2A_B_H2O__cpg.2047	cgenome	True	795665.3;439611.3;1223521.5;596154.3	1.0000;0.9798;0.9159;0.7231	;
+R2A_B_H2O__cpg.2048	cgenome	True	135083.89	1.0000	;
+R2A_B_H2O__cpg.2049	cgenome	True	2162058.3	1.0000	;
+R2A_B_H2O__cpg.2050	cgenome	False			1;merged:R2A_B_H2O__cpg.0088
+R2A_B_H2O__cpg.2051	cgenome	True	2153354.16;980518.3;1400146.3;158836.156;1329824.3	1.0000;0.7975;0.7929;0.7675;0.7024	;
+R2A_B_H2O__cpg.2052	cgenome	True	1434232.4	1.0000	;
+R2A_B_H2O__cpg.2053	cgenome	False			1;starved
+R2A_B_H2O__cpg.2054	cgenome	False			3;merged:R2A_B_H2O__cpg.1228
+R2A_B_H2O__cpg.2055	cgenome	True	151985.12;285.85	1.0000;0.7776	;
+R2A_B_H2O__cpg.2056	cgenome	True	1541959.3;1950263.3	1.0000;0.7155	;
+R2A_B_H2O__cpg.2057	cgenome	False			2;merged:R2A_B_H2O__cpg.0153
+R2A_B_H2O__cpg.2058	cgenome	False			5;merged:R2A_B_H2O__cpg.0169
+R2A_B_H2O__cpg.2059	cgenome	True	1720247.3;3058050.124	1.0000;0.6278	;
+R2A_B_H2O__cpg.2060	cgenome	False			1;merged:R2A_B_H2O__cpg.0125
+R2A_B_H2O__cpg.2061	cgenome	True	301302.2579;1879010.6637	1.0000;0.5082	;
+R2A_B_H2O__cpg.2062	cgenome	False			1;merged:R2A_B_H2O__cpg.0053
+R2A_B_H2O__cpg.2063	cgenome	False			1;merged:R2A_B_H2O__cpg.1871
+R2A_B_H2O__cpg.2064	cgenome	True	742159.3;292.149;1977087.719	1.0000;0.9047;0.6971	;
+R2A_B_H2O__cpg.2065	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.2066	cgenome	False			1;merged:R2A_B_H2O__cpg.0440
+R2A_B_H2O__cpg.2067	cgenome	False			15;starved
+R2A_B_H2O__cpg.2068	cgenome	False			1;merged:R2A_B_H2O__cpg.1938
+R2A_B_H2O__cpg.2069	cgenome	False			14;starved
+R2A_B_H2O__cpg.2070	cgenome	True	2218524.3	1.0000	;
+R2A_B_H2O__cpg.2071	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.2072	cgenome	True	2751370.3	1.0000	;
+R2A_B_H2O__cpg.2073	cgenome	False			1;merged:R2A_B_H2O__cpg.0010
+R2A_B_H2O__cpg.2074	cgenome	True	2749967.3	1.0000	;
+R2A_B_H2O__cpg.2075	cgenome	True	2913515.3;1869227.374	1.0000;0.7613	;
+R2A_B_H2O__cpg.2076	cgenome	True	2837202.3	1.0000	;
+R2A_B_H2O__cpg.2077	cgenome	False			3;merged:R2A_B_H2O__cpg.0037
+R2A_B_H2O__cpg.2078	cgenome	False			4;merged:R2A_B_H2O__cpg.1258
+R2A_B_H2O__cpg.2079	cgenome	True	3110269.4;3037652.3;3110270.3;3034024.8;2953748.3	1.0000;0.9966;0.9960;0.8027;0.7109	;
+R2A_B_H2O__cpg.2080	cgenome	True	2053489.39;2815586.3	1.0000;0.6780	;
+R2A_B_H2O__cpg.2081	cgenome	False			1;merged:R2A_B_H2O__cpg.0628
+R2A_B_H2O__cpg.2082	cgenome	False			1;merged:R2A_B_H2O__cpg.0139
+R2A_B_H2O__cpg.2083	cgenome	False			1;merged:R2A_B_H2O__cpg.0083
+R2A_B_H2O__cpg.2084	cgenome	False			6;merged:R2A_B_H2O__cpg.0016
+R2A_B_H2O__cpg.2085	cgenome	True	1619232.5;1082.3;3232135.3	1.0000;0.9400;0.7078	;
+R2A_B_H2O__cpg.2086	cgenome	True	1127690.3	1.0000	;
+R2A_B_H2O__cpg.2087	cgenome	True	1720344.3;2865674.6	1.0000;0.8129	;
+R2A_B_H2O__cpg.2088	cgenome	False			1;merged:R2A_B_H2O__cpg.0214
+R2A_B_H2O__cpg.2089	cgenome	False			1;merged:R2A_B_H2O__cpg.0347
+R2A_B_H2O__cpg.2090	cgenome	False			1;merged:R2A_B_H2O__cpg.0956
+R2A_B_H2O__cpg.2091	cgenome	False			9;merged:R2A_B_H2O__cpg.0075
+R2A_B_H2O__cpg.2092	cgenome	True	28450.86;13373.90;28450.1853;1435989.3;13373.25	1.0000;0.8636;0.8523;0.7842;0.7815	;
+R2A_B_H2O__cpg.2093	cgenome	True	137733.3;3132260.3	1.0000;0.9720	;
+R2A_B_H2O__cpg.2094	cgenome	True	1932010.35;1618710.4	1.0000;0.9571	;
+R2A_B_H2O__cpg.2095	cgenome	True	1671628.5;3037262.4	1.0000;0.9644	;
+R2A_B_H2O__cpg.2096	cgenome	False			6;merged:R2A_B_H2O__cpg.0112
+R2A_B_H2O__cpg.2097	cgenome	True	3023143.3;1733.9373;2700027.3	1.0000;0.6956;0.5480	;
+R2A_B_H2O__cpg.2098	cgenome	False			22;starved
+R2A_B_H2O__cpg.2099	cgenome	True	422285.13	1.0000	;
+R2A_B_H2O__cpg.2100	cgenome	False			1;merged:R2A_B_H2O__cpg.0049
+R2A_B_H2O__cpg.2101	cgenome	False			5;merged:R2A_B_H2O__cpg.0015
+R2A_B_H2O__cpg.2102	cgenome	False			1;merged:R2A_B_H2O__cpg.0072
+R2A_B_H2O__cpg.2103	cgenome	False			1;merged:R2A_B_H2O__cpg.0295
+R2A_B_H2O__cpg.2104	cgenome	False			3;merged:R2A_B_H2O__cpg.0161
+R2A_B_H2O__cpg.2105	cgenome	True	1315211.6;1315211.5;1054034.9;1054034.7;2962596.5	1.0000;0.9962;0.8936;0.8557;0.6531	;
+R2A_B_H2O__cpg.2106	cgenome	False			1;merged:R2A_B_H2O__cpg.0107
+R2A_B_H2O__cpg.2107	cgenome	True	2497619.643;2497619.485	1.0000;0.6488	;
+R2A_B_H2O__cpg.2108	cgenome	True	2653677.4;1973480.3;2480854.3;2777972.3;1973481.3	1.0000;0.9605;0.8373;0.8135;0.7391	;
+R2A_B_H2O__cpg.2109	cgenome	True	1977087.2345;2798803.3	1.0000;0.7429	;
+R2A_B_H2O__cpg.2110	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.2111	cgenome	False			1;merged:R2A_B_H2O__cpg.0069
+R2A_B_H2O__cpg.2112	cgenome	True	2026776.29;1986844.3	1.0000;0.8025	;
+R2A_B_H2O__cpg.2113	cgenome	False			4;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.2114	cgenome	False			1;merged:R2A_B_H2O__cpg.2113
+R2A_B_H2O__cpg.2115	cgenome	False			1;merged:R2A_B_H2O__cpg.0116
+R2A_B_H2O__cpg.2116	cgenome	False			2;merged:R2A_B_H2O__cpg.0300
+R2A_B_H2O__cpg.2117	cgenome	False			1;merged:R2A_B_H2O__cpg.0053
+R2A_B_H2O__cpg.2118	cgenome	False			1;merged:R2A_B_H2O__cpg.0142
+R2A_B_H2O__cpg.2119	cgenome	False			1;merged:R2A_B_H2O__cpg.0650
+R2A_B_H2O__cpg.2120	cgenome	True	2795687.3;867345.4	1.0000;0.6688	;
+R2A_B_H2O__cpg.2121	cgenome	False			3;merged:R2A_B_H2O__cpg.0099
+R2A_B_H2O__cpg.2122	cgenome	False			1;starved
+R2A_B_H2O__cpg.2123	cgenome	True	2984333.3	1.0000	;
+R2A_B_H2O__cpg.2124	cgenome	True	2358456.67;2570191.3	1.0000;0.6325	;
+R2A_B_H2O__cpg.2125	cgenome	True	2775598.3;2881438.5;2775597.3;2881436.3;2881433.5	1.0000;0.9978;0.9829;0.9786;0.6716	;
+R2A_B_H2O__cpg.2126	cgenome	False			1;merged:R2A_B_H2O__cpg.0047
+R2A_B_H2O__cpg.2127	cgenome	True	2567896.13;3042689.3	1.0000;0.7606	;
+R2A_B_H2O__cpg.2128	cgenome	False			1;merged:R2A_B_H2O__cpg.0186
+R2A_B_H2O__cpg.2129	cgenome	True	2748684.3;3259516.3;3259517.3;3259518.3	1.0000;0.9895;0.9895;0.9895	;
+R2A_B_H2O__cpg.2130	cgenome	True	3107264.6	1.0000	;
+R2A_B_H2O__cpg.2131	cgenome	False			1;starved
+R2A_B_H2O__cpg.2132	cgenome	True	477641.3;889268.8;54.28	1.0000;0.6685;0.5861	;
+R2A_B_H2O__cpg.2133	cgenome	True	32002.32;32002.30;1295130.3;1001822.3;2985511.4	1.0000;0.9205;0.7477;0.6869;0.6490	;
+R2A_B_H2O__cpg.2134	cgenome	False			2;merged:R2A_B_H2O__cpg.0430
+R2A_B_H2O__cpg.2135	cgenome	False			1;merged:R2A_B_H2O__cpg.0191
+R2A_B_H2O__cpg.2136	cgenome	False			10;starved
+R2A_B_H2O__cpg.2137	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__cpg.2138	cgenome	True	2044512.3;2044509.3;663364.12;3062625.5	1.0000;0.9436;0.8005;0.5848	;
+R2A_B_H2O__cpg.2139	cgenome	False			1;merged:R2A_B_H2O__cpg.0712
+R2A_B_H2O__cpg.2140	cgenome	False			22;merged:R2A_B_H2O__cpg.1632
+R2A_B_H2O__cpg.2141	cgenome	True	1548457.3;1075417.5	1.0000;0.9305	;
+R2A_B_H2O__cpg.2142	cgenome	False			1;merged:R2A_B_H2O__cpg.0023
+R2A_B_H2O__cpg.2143	cgenome	True	665118.3;1211115.3	1.0000;0.8085	;
+R2A_B_H2O__cpg.2144	cgenome	True	3074080.3	1.0000	;
+R2A_B_H2O__cpg.2145	cgenome	True	1733.9373;1120962.3;2212474.149	1.0000;0.8992;0.8149	;
+R2A_B_H2O__cpg.2146	cgenome	True	2527974.6;1971638.3	1.0000;0.9223	;
+R2A_B_H2O__cpg.2147	cgenome	False			1;merged:R2A_B_H2O__cpg.0474
+R2A_B_H2O__cpg.2148	cgenome	True	1250539.38;1250539.3;2943193.5;1128331.3	1.0000;0.9893;0.9493;0.6469	;
+R2A_B_H2O__cpg.2149	cgenome	False			1;merged:R2A_B_H2O__cpg.0005
+R2A_B_H2O__cpg.2150	cgenome	False			1;merged:R2A_B_H2O__cpg.0123
+R2A_B_H2O__cpg.2151	cgenome	False			1;merged:R2A_B_H2O__cpg.0026
+R2A_B_H2O__cpg.2152	cgenome	True	1208665.3;518.65;518.61;518.12;1331236.3	1.0000;0.9255;0.9182;0.8571;0.8454	;
+R2A_B_H2O__cpg.2153	cgenome	False			1;merged:R2A_B_H2O__cpg.2047
+R2A_B_H2O__cpg.2154	cgenome	True	1229156.4;3079855.3	1.0000;0.5410	;
+R2A_B_H2O__cpg.2155	cgenome	True	1349752.3;1230953.3;47421.14;1842537.3;1899350.3	1.0000;0.7875;0.7432;0.5733;0.5103	;
+R2A_B_H2O__cpg.2156	cgenome	True	1234555.4;2561934.3	1.0000;0.5325	;
+R2A_B_H2O__cpg.2157	cgenome	True	1245935.3;3391614.4;3391575.4;1948150.3;2508720.3	1.0000;0.9569;0.8319;0.5324;0.5308	;
+R2A_B_H2O__cpg.2158	cgenome	False			1;merged:R2A_B_H2O__cpg.0144
+R2A_B_H2O__cpg.2159	cgenome	True	1216.7;3040918.3	1.0000;0.7104	;
+R2A_B_H2O__cpg.2160	cgenome	False			1;starved
+R2A_B_H2O__cpg.2161	cgenome	False			26;merged:R2A_B_H2O__cpg.0112
+R2A_B_H2O__cpg.2162	cgenome	True	579108.5;53359.5;47989.4;53361.3	1.0000;0.9005;0.6475;0.5582	;
+R2A_B_H2O__cpg.2163	cgenome	True	3073653.3;2707173.3;1382458.21;1287690.3;3073654.4	1.0000;0.9431;0.7831;0.7460;0.7043	;
+R2A_B_H2O__cpg.2164	cgenome	False			1;merged:R2A_B_H2O__cpg.0128
+R2A_B_H2O__cpg.2165	cgenome	True	1507808.8;285091.9	1.0000;0.5887	;
+R2A_B_H2O__cpg.2166	cgenome	False			35;starved
+R2A_B_H2O__cpg.2167	cgenome	True	3259520.3;3259521.3	1.0000;0.7251	;
+R2A_B_H2O__cpg.2168	cgenome	True	260552.20;1415630.3;76761.40	1.0000;0.7831;0.6891	;
+R2A_B_H2O__cpg.2169	cgenome	False			5;merged:R2A_B_H2O__cpg.0091
+R2A_B_H2O__cpg.2170	cgenome	True	946333.46;1891241.45;1888912.3;1748967.54	1.0000;0.6845;0.6195;0.5488	;
+R2A_B_H2O__cpg.2171	cgenome	False			2;merged:R2A_B_H2O__cpg.0115
+R2A_B_H2O__cpg.2172	cgenome	True	1505.134;1505.23	1.0000;0.8604	;
+R2A_B_H2O__cpg.2173	cgenome	False			1;merged:R2A_B_H2O__cpg.0006
+R2A_B_H2O__cpg.2174	cgenome	True	2907145.6;2851012.4;2978479.3	1.0000;0.9946;0.7711	;
+R2A_B_H2O__cpg.2175	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.2176	cgenome	True	2108365.3;142588.4;142588.3;59620.1789;2044938.20	1.0000;0.8194;0.8161;0.7105;0.6998	;
+R2A_B_H2O__cpg.2177	cgenome	True	991789.25;2358141.53;3070814.3;649756.3424;36847.4	1.0000;0.7981;0.6556;0.5464;0.5315	;
+R2A_B_H2O__cpg.2178	cgenome	True	2992241.3;2992239.3;659018.3	1.0000;0.7785;0.5918	;
+R2A_B_H2O__cpg.2179	cgenome	False			1;merged:R2A_B_H2O__cpg.0014
+R2A_B_H2O__cpg.2180	cgenome	False			10;starved
+R2A_B_H2O__cpg.2181	cgenome	False			2;merged:R2A_B_H2O__cpg.0200
+R2A_B_H2O__cpg.2182	cgenome	True	540251.3;1674810.4	1.0000;0.9684	;
+R2A_B_H2O__cpg.2183	cgenome	False			5;starved
+R2A_B_H2O__cpg.2184	cgenome	False			3;merged:R2A_B_H2O__cpg.0224
+R2A_B_H2O__cpg.2185	cgenome	False			1;merged:R2A_B_H2O__cpg.0087
+R2A_B_H2O__cpg.2186	cgenome	True	2735565.3;1961372.3;1805323.3;1619063.4	1.0000;0.9339;0.6314;0.6269	;
+R2A_B_H2O__cpg.2187	cgenome	False			33;starved
+R2A_B_H2O__cpg.2188	cgenome	True	1913988.2390;2478489.6;2478489.12	1.0000;0.8483;0.6104	;
+R2A_B_H2O__cpg.2189	cgenome	False			2;merged:R2A_B_H2O__cpg.0847
+R2A_B_H2O__cpg.2190	cgenome	True	1855875.3;2592070.3;2185103.8;2911368.5	1.0000;0.8412;0.7443;0.5871	;
+R2A_B_H2O__cpg.2191	cgenome	False			1;merged:R2A_B_H2O__cpg.0131
+R2A_B_H2O__cpg.2192	cgenome	True	281252.8;3133430.3;2493671.3;1871066.329;370622.14	1.0000;0.8425;0.8175;0.7289;0.5796	;
+R2A_B_H2O__cpg.2193	cgenome	False			7;merged:R2A_B_H2O__cpg.0749
+R2A_B_H2O__cpg.2194	cgenome	False			4;merged:R2A_B_H2O__cpg.0090
+R2A_B_H2O__cpg.2195	cgenome	False			1;merged:R2A_B_H2O__cpg.0013
+R2A_B_H2O__cpg.2196	cgenome	False			1;merged:R2A_B_H2O__cpg.0055
+R2A_B_H2O__cpg.2197	cgenome	True	2161676.9;991905.3	1.0000;0.5214	;
+R2A_B_H2O__cpg.2198	cgenome	False			1;merged:R2A_B_H2O__cpg.0218
+R2A_B_H2O__cpg.2199	cgenome	False			14;merged:R2A_B_H2O__cpg.0082
+R2A_B_H2O__cpg.2200	cgenome	True	1948138.3;363840.6;2558175.3	1.0000;0.9161;0.6892	;
+R2A_B_H2O__cpg.2201	cgenome	True	1953163.3;3152362.3	1.0000;0.6722	;
+R2A_B_H2O__cpg.2202	cgenome	True	745714.4;1977087.4814	1.0000;0.7229	;
+R2A_B_H2O__cpg.2203	cgenome	True	1977087.4909;2771476.5;1917697.28;310767.7;305355.41	1.0000;0.9846;0.8850;0.8702;0.6733	;
+R2A_B_H2O__cpg.2204	cgenome	False			1;merged:R2A_B_H2O__cpg.0062
+R2A_B_H2O__cpg.2205	cgenome	False			1;merged:R2A_B_H2O__cpg.0086
+R2A_B_H2O__cpg.2206	cgenome	False			1;merged:R2A_B_H2O__cpg.0142
+R2A_B_H2O__cpg.2207	cgenome	False			1;merged:R2A_B_H2O__cpg.0021
+R2A_B_H2O__cpg.2208	cgenome	False			1;merged:R2A_B_H2O__cpg.0008
+R2A_B_H2O__cpg.2209	cgenome	False			1;merged:R2A_B_H2O__cpg.0069
+R2A_B_H2O__cpg.2210	cgenome	True	2894185.3;28077.9	1.0000;0.8637	;
+R2A_B_H2O__cpg.2211	cgenome	False			1;merged:R2A_B_H2O__cpg.0006
+R2A_B_H2O__cpg.2212	cgenome	False			1;merged:R2A_B_H2O__cpg.0089
+R2A_B_H2O__cpg.2213	cgenome	True	217070.3;43.35	1.0000;0.6403	;
+R2A_B_H2O__cpg.2214	cgenome	False			5;starved
+R2A_B_H2O__cpg.2215	cgenome	True	2855480.4	1.0000	;
+R2A_B_H2O__cpg.2216	cgenome	True	2864457.5;929558.9	1.0000;0.9445	;
+R2A_B_H2O__cpg.2217	cgenome	True	2341021.3	1.0000	;
+R2A_B_H2O__cpg.2218	cgenome	True	2447898.131;34086.14	1.0000;0.8234	;
+R2A_B_H2O__cpg.2219	cgenome	False			10;starved
+R2A_B_H2O__cpg.2220	cgenome	True	2605434.3;3064531.3	1.0000;0.7476	;
+R2A_B_H2O__cpg.2221	cgenome	True	2662262.5;2726741.3	1.0000;0.6453	;
+R2A_B_H2O__cpg.2222	cgenome	True	2706887.4;3133146.3	1.0000;0.5614	;
+R2A_B_H2O__cpg.2223	cgenome	False			1;merged:R2A_B_H2O__cpg.0158
+R2A_B_H2O__cpg.2224	cgenome	False			10;merged:R2A_B_H2O__cpg.0351
+R2A_B_H2O__cpg.2225	cgenome	True	2321116.27;1850254.3;2320140.3;1054033.6;663365.7	1.0000;0.7064;0.5603;0.5185;0.5090	;
+R2A_B_H2O__cpg.2226	cgenome	True	627131.3	1.0000	;
+R2A_B_H2O__cpg.2227	cgenome	False			4;merged:R2A_B_H2O__cpg.0932
+R2A_B_H2O__cpg.2228	cgenome	True	2650661.3;3034232.5;3033385.6;3036773.5;2980997.5	1.0000;0.9106;0.8189;0.7519;0.6463	;
+R2A_B_H2O__cpg.2229	cgenome	True	3154889.4;53359.5	1.0000;0.7643	;
+R2A_B_H2O__cpg.2230	cgenome	True	797419.16;1287690.3;2511163.4;2879117.10;3053356.3	1.0000;0.9842;0.9355;0.8937;0.7128	;
+R2A_B_H2O__cpg.2231	cgenome	True	2953688.6;338963.6	1.0000;0.6284	;
+R2A_B_H2O__cpg.2232	cgenome	False			2;merged:R2A_B_H2O__cpg.1899
+R2A_B_H2O__cpg.2233	cgenome	False			1;merged:R2A_B_H2O__cpg.0121
+R2A_B_H2O__cpg.2234	cgenome	False			1;merged:R2A_B_H2O__cpg.0003
+R2A_B_H2O__concoct.bin.031_sub	mag_failed_qc	True	R2A_B_H2O__concoct.bin.031_sub		
+R2A_B_H2O__concoct.bin.090	mag_pool	True	R2A_B_H2O__concoct.bin.090		
+R2A_B_H2O__maxbin2.Bin.005	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.005		
+R2A_B_H2O__maxbin2.Bin.015	mag_pool	True	R2A_B_H2O__maxbin2.Bin.015;1899355.40		
+R2A_B_H2O__maxbin2.Bin.017	mag_pool	True	R2A_B_H2O__maxbin2.Bin.017;1883427.1417		
+R2A_B_H2O__maxbin2.Bin.019	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.019		
+R2A_B_H2O__maxbin2.Bin.020	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.020;2304492.38		
+R2A_B_H2O__maxbin2.Bin.025	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.025;2026775.30		
+R2A_B_H2O__maxbin2.Bin.027	mag_pool	True	R2A_B_H2O__maxbin2.Bin.027;197508.14		
+R2A_B_H2O__maxbin2.Bin.028	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.028;2497619.64		
+R2A_B_H2O__maxbin2.Bin.030	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.030		
+R2A_B_H2O__maxbin2.Bin.033	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.033		
+R2A_B_H2O__maxbin2.Bin.036	mag_pool	True	R2A_B_H2O__maxbin2.Bin.036		
+R2A_B_H2O__maxbin2.Bin.049	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.049;2780116.103		
+R2A_B_H2O__maxbin2.Bin.054_sub	mag_pool	True	R2A_B_H2O__maxbin2.Bin.054_sub;2975063.3		
+R2A_B_H2O__maxbin2.Bin.055	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.055;91750.1600		
+R2A_B_H2O__maxbin2.Bin.058	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.058		
+R2A_B_H2O__maxbin2.Bin.060	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.060;666509.3		
+R2A_B_H2O__maxbin2.Bin.066_sub	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.066_sub;1871037.622		
+R2A_B_H2O__maxbin2.Bin.072_sub	mag_failed_qc	True	R2A_B_H2O__maxbin2.Bin.072_sub;2562116.4		
+R2A_B_H2O__metabat2.bin.004	mag_pool	True	R2A_B_H2O__metabat2.bin.004;2026719.12		
+R2A_B_H2O__metabat2.bin.016	mag_pool	True	R2A_B_H2O__metabat2.bin.016;2030880.40		
+R2A_B_H2O__metabat2.bin.017	mag_failed_qc	True	R2A_B_H2O__metabat2.bin.017;165436.436		
+R2A_B_H2O__metabat2.bin.023_sub	mag_failed_qc	True	R2A_B_H2O__metabat2.bin.023_sub		
+R2A_B_H2O__metabat2.bin.028	mag_pool	True	R2A_B_H2O__metabat2.bin.028;2077313.3		
+R2A_B_H2O__metabat2.bin.043	mag_pool	True	R2A_B_H2O__metabat2.bin.043;1871037.254		
+R2A_B_H2O__metabat2.bin.045	mag_pool	True	R2A_B_H2O__metabat2.bin.045		
+R2A_B_H2O__metabat2.bin.050	mag_pool	True	R2A_B_H2O__metabat2.bin.050		
+R2A_B_H2O__cluster.0027	pooled	True	1899355.102		

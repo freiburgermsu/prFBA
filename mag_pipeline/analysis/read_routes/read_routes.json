@@ -1,0 +1,367 @@
+{
+ "stage": "read_routes compute",
+ "created": "2026-12-09 00:20:49 CST",
+ "sample": "R2A_B_H2O",
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2",
+ "preview": "v2 MAGs, steps 1-5 and 8-9; production step-6 credit tiers (combined_031)",
+ "totals": {
+  "pairs": 27080937,
+  "binned": 7827056,
+  "unbinned_contig": 5451904,
+  "unassembled": 13801977
+ },
+ "mags": 28,
+ "db_genomes": 113,
+ "refs": 85,
+ "step6": {
+  "by_origin": {
+   "unbinned_contig": {
+    "credP": 506401,
+    "credL": 163549,
+    "hit": 865997,
+    "nohit": 3915957
+   },
+   "unassembled": {
+    "credP": 54891,
+    "credL": 13803,
+    "hit": 192851,
+    "nohit": 13540432
+   }
+  },
+  "totals": {
+   "credP": 561292,
+   "credL": 177352,
+   "hit": 1058848,
+   "nohit": 17456389
+  },
+  "crosstab": {
+   "credP_from": {
+    "v2_and_prod": 175559,
+    "v2_only": 16234,
+    "prod_P_only": 369499
+   },
+   "v2_recruited_prod_L": 445,
+   "prod_credit_on_v2_binned": {
+    "P": 7624,
+    "L": 3725
+   },
+   "prod_credit_by_v2_status": {
+    "LOW_IDENTITY|P": 369203,
+    "LOW_IDENTITY|L": 176980,
+    "UNCLASSIFIED|P": 76,
+    "UNCLASSIFIED|L": 291,
+    "DECOY|P": 131,
+    "DECOY|L": 80,
+    "RECRUITED|P": 175559,
+    "RECRUITED|L": 445,
+    "AMBIGUOUS|P": 89,
+    "AMBIGUOUS|L": 1
+   },
+   "prod_rows_outside_v2_pool": 86090,
+   "prod_status": {
+    "RECRUITED": 734204,
+    "UNCLASSIFIED": 17181664,
+    "DECOY": 149558,
+    "LOW_IDENTITY": 1192159,
+    "AMBIGUOUS": 6566
+   },
+   "prod_tiers": {
+    "P": 552682,
+    "L": 181522
+   }
+  }
+ },
+ "mag_split": {
+  "binned": {
+   "pass": 5773791.350000003,
+   "fail": 2053264.6499999997
+  },
+  "credP": {
+   "pass": 335911,
+   "fail": 225381
+  },
+  "credL": {
+   "fail": 93433,
+   "pass": 83919
+  },
+  "n_mags": {
+   "v2_pass": 12,
+   "v2_fail": 16,
+   "prod_pass": 14,
+   "prod_fail": 14
+  },
+  "rule": "binned: the MAG of the highest-scoring final-MAG mapping row (ties split, taxfold.binned_pairs); credited: production's MAG when production credits the pair (P or L), else v2's; QC-passed = final/refine_summary.tsv keep_final"
+ },
+ "step8": {
+  "pool": 19062088,
+  "subsample": 2000000,
+  "scale": 9.531044,
+  "sub": {
+   "credP": {
+    "clustered": 38618,
+    "unclustered": 0,
+    "uninformative": 8,
+    "no_hit": 68
+   },
+   "credL": {
+    "clustered": 18460,
+    "unclustered": 0,
+    "uninformative": 18,
+    "no_hit": 62
+   },
+   "hit": {
+    "clustered": 108380,
+    "unclustered": 0,
+    "uninformative": 327,
+    "no_hit": 2280
+   },
+   "nohit": {
+    "clustered": 152831,
+    "unclustered": 0,
+    "uninformative": 8274,
+    "no_hit": 1670674
+   }
+  },
+  "est": {
+   "unbinned_contig": {
+    "hit": {
+     "clustered": 851236.601728,
+     "unclustered": 0.0,
+     "uninformative": 1324.815116,
+     "no_hit_sampled_x_scale": 10493.679444,
+     "no_hit": 13435.58315600002,
+     "cell_total": 865997
+    },
+    "nohit": {
+     "clustered": 234358.840916,
+     "unclustered": 0.0,
+     "uninformative": 5499.412388,
+     "no_hit_sampled_x_scale": 3674979.94552,
+     "no_hit": 3676098.746696,
+     "cell_total": 3915957
+    }
+   },
+   "unassembled": {
+    "hit": {
+     "clustered": 181737.94699199998,
+     "unclustered": 0.0,
+     "uninformative": 1791.836272,
+     "no_hit_sampled_x_scale": 11237.100876,
+     "no_hit": 9321.216736000017,
+     "cell_total": 192851
+    },
+    "nohit": {
+     "clustered": 1222280.144648,
+     "unclustered": 0.0,
+     "uninformative": 73360.445668,
+     "no_hit_sampled_x_scale": 12248287.458136,
+     "no_hit": 12244791.409683999,
+     "cell_total": 13540432
+    }
+   }
+  },
+  "col3": {
+   "clustered": 2489613.534284,
+   "unclustered": 0.0,
+   "uninformative": 81976.509444,
+   "no_hit": 15943646.956271999
+  },
+  "now_credited_sampled": 57234,
+  "now_credited_clustered_sampled": 57078,
+  "refdb_genomes": 12424
+ },
+ "step9": {
+  "flow_sampled": {
+   "FAILED_QC|cgenome": 65918,
+   "FAILED_QC|fold_fail": 54592,
+   "FAILED_QC|fold_pass": 57358,
+   "FAILED_QC|unassigned": 27966,
+   "NOT_ASSESSABLE|cgenome": 38099,
+   "NOT_ASSESSABLE|fold_fail": 466,
+   "NOT_ASSESSABLE|fold_pass": 8790,
+   "POOLED_MQ|pooled": 1158,
+   "too_small|cgenome": 5986,
+   "too_small|fold_fail": 173,
+   "too_small|fold_pass": 670,
+   "too_small|unassigned": 35
+  },
+  "outcomes_pairs": {
+   "POOLED_HQ": 0.0,
+   "POOLED_MQ": 11036.948951999999,
+   "FAILED_QC": 1961812.9106959999,
+   "NOT_ASSESSABLE": 451342.58862,
+   "too_small": 65421.086015999994
+  },
+  "abstained_sampled": {
+   "score_below_floor": 27165,
+   "tier_below": 836
+  },
+  "n_clusters_by_outcome": {
+   "FAILED_QC": 1141,
+   "POOLED_MQ": 1,
+   "NOT_ASSESSABLE": 1181,
+   "too_small": 984
+  }
+ },
+ "destination": {
+  "mag": 8565700,
+  "fold_pass": 636845.297992,
+  "pooled": 11036.948951999999,
+  "fold_fail": 526409.091164,
+  "cgenome": 1048443.4331319999,
+  "unassigned": 266878.76304399996
+ },
+ "fold_onto_pooled_cluster_genomes": 52.9,
+ "contigs": {
+  "step7": {
+   "assembly_contigs": 57886,
+   "binned": 7707,
+   "pool": 50179,
+   "own_genome": 11658,
+   "to_step8": 38521,
+   "genomes_built": 735,
+   "recruited_postgate": 284,
+   "gate_reverted": 451
+  },
+  "step8_fates": {
+   "no_hit": 28943,
+   "clustered": 9552,
+   "uninformative": 26
+  },
+  "clustered_by_outcome_dest": {
+   "FAILED_QC|cgenome": 2885,
+   "FAILED_QC|fold_fail": 1638,
+   "FAILED_QC|fold_pass": 3769,
+   "FAILED_QC|unassigned": 774,
+   "POOLED_MQ|pooled": 370,
+   "too_small|cgenome": 67,
+   "too_small|fold_fail": 4,
+   "too_small|fold_pass": 30,
+   "too_small|unassigned": 15
+  },
+  "recruit": {
+   "RECRUITED": {
+    "n": 735,
+    "bp": 2803366
+   },
+   "AMBIGUOUS": {
+    "n": 88,
+    "bp": 322251
+   },
+   "LOW_IDENTITY": {
+    "n": 5270,
+    "bp": 23022217
+   },
+   "LOW_COVERAGE": {
+    "n": 337,
+    "bp": 1970237
+   },
+   "DECOY": {
+    "n": 4911,
+    "bp": 15853039
+   },
+   "REMOVED_RETURN_BLOCKED": {
+    "n": 4,
+    "bp": 7721
+   },
+   "COMP_COV_OUTLIER": {
+    "n": 545,
+    "bp": 1712315
+   },
+   "UNCLASSIFIED": {
+    "n": 38573,
+    "bp": 85238988
+   }
+  }
+ },
+ "checks": {
+  "col1": true,
+  "col2": true,
+  "col3": true,
+  "col4_vs_clustered": true,
+  "col5": true,
+  "clustered_sampled_eq_taxfold": true,
+  "now_credited_clustered_eq_taxfold": true,
+  "mag_split": true,
+  "leaf_fold_pass": true,
+  "leaf_fold_fail": true,
+  "leaf_unassigned": true,
+  "outcomes_eq_taxfold": true
+ },
+ "leaf_vs_pilot": {
+  "fold_pass": [
+   636845.3,
+   636845.3
+  ],
+  "fold_fail": [
+   526409.1,
+   526409.1
+  ],
+  "unassigned": [
+   266878.8,
+   266879.0
+  ]
+ },
+ "inputs": {
+  "recruit/summary.json": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/summary.json",
+   "sha256": "81550cf055a48f5f4792598cbd2f3388d86304d7e47e803538825100f77c68e9",
+   "size": 34496,
+   "mtime_ns": 1796373464571269061
+  },
+  "v2 read_assignments": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/read_assignments.parquet",
+   "sha256": "7f9831b955037aa73cb2f2ac6fbd027022e4e1df256af7eeda4e16aa0706f87d",
+   "size": 35016064,
+   "mtime_ns": 1796373463283197279
+  },
+  "production read_assignments": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2A_B_H2O.combined_031/recruit/read_assignments.parquet",
+   "sha256": "3002e7de729af3ba0634daec2b4fad3a8355169e942f00590aa095bed91140de",
+   "size": 37654551,
+   "mtime_ns": 1796781837160355082
+  },
+  "unbinned mask": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/recruit/reads/unbinned.mask.npy",
+   "sha256": "be1462ffccad7a5d57f132bdff175078248cb75e2fb33c7e50d1ff4f2a3c05b7",
+   "size": 3385246,
+   "mtime_ns": 1796372686537511544
+  },
+  "unassembled mask": {
+   "path": "/home/freiburger/Documents/unassembled_nt_lca/salterns/runs/R2A_B_H2O/R2A_B_H2O.unassembled.mask.npy",
+   "sha256": "a47276d50599bb095ab7400b582678978488cb9f193fe5119f83c2331c8026d2",
+   "size": 3385246,
+   "mtime_ns": 1796278212943796598
+  },
+  "fragment_clusters": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/clusters/fragment_clusters.parquet",
+   "sha256": "8633c3631774f66cd2fcf6de0d8c755eb4fdec2078581d7a7769f6087aeecba0",
+   "size": 10816964,
+   "mtime_ns": 1796412134728249719
+  },
+  "clusters.tsv": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/clusters/clusters.tsv",
+   "sha256": "bd4a75836ab78a8162b73a8f7dabf1773225eb100594cf25ca9bfe8f8201dba4",
+   "size": 295361,
+   "mtime_ns": 1796412131282073938
+  },
+  "cluster_qc.tsv": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/pool/cluster_qc.tsv",
+   "sha256": "8afbd283d3fbc97351c3318c4cfb2ecf971eebc09dfafc41155744a7571b55bb",
+   "size": 294131,
+   "mtime_ns": 1796534584669871587
+  },
+  "taxfold clusters.tsv": {
+   "path": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/analysis/taxfold/pilot_R2A_B_H2O_v2_nonpoolfold/clusters.tsv",
+   "sha256": "4b7548046607d5ced183d82d21a752eca0fc75928dcbc37f67e4858fd3a95934",
+   "size": 338755,
+   "mtime_ns": 1796789292777865126
+  },
+  "cluster_pgenome cluster_scores.tsv": {
+   "path": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/analysis/cluster_pgenome/pilot_R2A_B_H2O_v2_nonpoolfold/cluster_scores.tsv",
+   "sha256": "875c90c5f64dc401ade2918738489a6ff97add1e421cee88ceb43b6350163879",
+   "size": 1136657,
+   "mtime_ns": 1796789412834997118
+  }
+ }
+}

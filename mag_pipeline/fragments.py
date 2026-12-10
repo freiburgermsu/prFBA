@@ -74,8 +74,9 @@ Routing (bands by fragment length L):
          per contig: fragsearch.search_skani); hit accessions -> BV-BRC ids through the r226 map
          with refs.translate_record (the step-1 translation); lineage = the accession's GTDB r226
          names (refs.gtdb_lineage), one namespace per record as in step 1.
-  e1     min_len_e1 <= L < min_len_e2: minimap2 -x map-ont -c -N 50 -p 0.5 against REFDB
-         (refdb.map, -I 4G --split-prefix); lineage = refdb.lineage (NCBI, as the length study).
+  e1     min_len_e1 <= L < min_len_e2: minimap2 -x map-ont -c -N 1000 -p 0.5 (E1_MM_EXTRA; -N 50 before
+         2026-12-10) against REFDB (refdb.map, -I 4G --split-prefix); lineage = refdb.lineage (NCBI, as the
+         length study).
   below  shorter, or every engine that could take it is off: left for step 8.
 Each searched fragment: fragsearch.to_record + select_fragment with FRAGMENT_KNOBS (--knob
 overrides are recorded). Unresolved fragments (n_selected 0) go to step 8 (route 'pool'); there
@@ -184,6 +185,14 @@ STUDY_DECIDING_RULE = {"variant": "excl_v4", "view": "common"}
 #: excl_v4 has n = 8 paired genomes (not estimable), so 1000 is not a floor the deciding rule backs.
 STUDY_PRIMARY = "primary"
 E1_PRESET = "map-ont"
+#: E1's minimap2 flags: fragsearch.PRODUCTION_MM_EXTRA with -N 1000 (since 2026-12-10). Andrew, ~12:30 AM CST: "i
+#: think the 1000 cap should go to step 7 alignments as well, but perform a pilot test there to be certain". The
+#: pilot (analysis/step7_ncap, criterion declared before its output) passed at 1:02 AM CST: on R2A_B_H2O.v2's
+#: 34,368 E1 fragments every uncapped fragment kept its outcome, and 2 of the 368 that reached the -N 50 cap changed
+#: (one gained resolution, one changed its reference set). The run took 1,245 s and peaked at 28.9 GB, against
+#: 1,203 s and 33.3 GB at -N 50. fragsearch.py and the length study keep -N 50 (the floor L* was measured there).
+E1_MM_EXTRA = tuple("1000" if i and F.PRODUCTION_MM_EXTRA[i - 1] == "-N" else x
+                    for i, x in enumerate(F.PRODUCTION_MM_EXTRA))
 KEY_TAG = "frag"
 KEY_MAX = 160
 #: Identity band of the best_hit_unmapped flag (DESIGN.md 3.2): refs.TIE_BAND itself (0.005),
@@ -1445,7 +1454,7 @@ def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads
     # ---- E1: minimap2 vs REFDB
     e1_frags = {f: L for f, L in lengths.items() if band[f] == "e1"}
     e1_key = _key({"pool": pool_key, "refdb_gids": _key(gids_sub) if gids_sub else None,
-                   "preset": E1_PRESET, "extra": list(F.PRODUCTION_MM_EXTRA),
+                   "preset": E1_PRESET, "extra": list(E1_MM_EXTRA),
                    "split_index": split_index})
     if not _check_marker(P["e1_json"], e1_key, "e1"):
         _mkdir(P["e1_dir"])
@@ -1457,7 +1466,8 @@ def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads
                 if mem_guard else None
             pre = _targets_digest(gids_sub)
             s = RD.map(P["q_e1"], P["e1_paf"], preset=E1_PRESET, threads=threads,
-                       split_index=split_index, gids=gids_sub, targets_listing=P["e1_targets"])
+                       split_index=split_index, gids=gids_sub, targets_listing=P["e1_targets"],
+                       extra=E1_MM_EXTRA)
             # the digest of the exact list minimap2 mapped, taken before mapping (refdb.map):
             # genomes joining REFDB while E1 runs make the summary warn
             s["targets_digest"] = (s.get("refdb") or {}).get("targets_digest") or pre
@@ -1652,7 +1662,7 @@ def write_manifest(run_dir, groups, sel, entries, digests, conflicts, floors, kn
         "key_rule": f"'<sample>__{KEY_TAG}.' + '_'.join(sorted reference ids); "
                     f"'<sample>__{KEY_TAG}.n<k>_<sha1[:16]>' when longer than {KEY_MAX}",
         "engines": {
-            "e1": {"tool": "minimap2", "preset": E1_PRESET, "extra": list(F.PRODUCTION_MM_EXTRA),
+            "e1": {"tool": "minimap2", "preset": E1_PRESET, "extra": list(E1_MM_EXTRA),
                    "db": "REFDB (refdb.py)",
                    # the REFDB E1 mapped against (recorded before mapping), and REFDB now
                    "refdb": e1rec.get("refdb"), "targets_digest": e1rec.get("targets_digest"),
@@ -1774,7 +1784,8 @@ def _summary(run_dir, pool, floors, kn, overrides, reads, sel, groups, entries, 
 #: Gbp); 0.200 Gbp x 11,685 contigs (34.3 Mbp) in 21.4 s (-> ~1.6 s per Mbp of query per Gbp of
 #: target for mapping, 45% of the contigs with a hit); E2 339 s load/index + 0.09 s for 100
 #: contigs. Extrapolating the mapping rate to all of REFDB is optimistic (more hits per contig
-#: against 41.5 Gbp, up to -N 50 alignments each): estimate() reports it as a lower bound x 1-3.
+#: against 41.5 Gbp, up to -N 50 alignments each): estimate() reports it as a lower bound x 1-3. At -N 1000 (since
+#: 2026-12-10) the step-7 pilot's E1 took 1,245 s against 1,203 s at -N 50, so these rates still hold.
 #: Genomes: 69 of 200 searched contigs resolved (34.5%) into 35 keys (0.51 per resolved
 #: contig); 35 builds incl. 23 BV-BRC fetches took 27 s (~0.8 s per key) and 106 MB (~3 MB per
 #: genome). Only ~10% of REFDB genomes have a cached genome dict, so most keys fetch one.

@@ -1,0 +1,172 @@
+{
+ "n_e1_fragments": 34368,
+ "n_capped_at_50": 368,
+ "knobs": {
+  "cov_min": 0.5,
+  "t_species": 0.95,
+  "t_genus": 0.85,
+  "t_family": 0.8,
+  "family_floor": 0.8,
+  "select_all": true,
+  "select_all_window": 0.0,
+  "select_all_species_dedup": true,
+  "tie_on": "score"
+ },
+ "strata": {
+  "capped": {
+   "unresolved_both": 190,
+   "same": 176,
+   "gained_resolution": 1,
+   "other_set": 1
+  },
+  "uncapped": {
+   "unresolved_both": 26299,
+   "same": 7701
+  }
+ },
+ "criterion": {
+  "control_same_fraction": 1.0,
+  "control_ok": true,
+  "changed": 2,
+  "changed_with_missing_lineage": 0,
+  "missing_ok": true,
+  "lost_minus_gained": -1,
+  "resolution_ok": true
+ },
+ "examples": {
+  "capped:gained_resolution": [
+   {
+    "fragment": "R2A_B_H2O__unbinned|NODE_23427_length_1835_cov_1.206674",
+    "length": 1835,
+    "secondary_rows_n50": 50,
+    "n50": [
+     "below",
+     []
+    ],
+    "n1000": [
+     "family",
+     [
+      "2053589.824"
+     ]
+    ]
+   }
+  ],
+  "capped:other_set": [
+   {
+    "fragment": "R2A_B_H2O__unbinned|NODE_34610_length_1404_cov_2.111198",
+    "length": 1404,
+    "secondary_rows_n50": 50,
+    "n50": [
+     "genus",
+     [
+      "1336235.4"
+     ]
+    ],
+    "n1000": [
+     "genus",
+     [
+      "2561934.3",
+      "402881.8"
+     ]
+    ]
+   }
+  ]
+ },
+ "paf": {
+  "n50": {
+   "queries_with_rows": 5441,
+   "hit_genomes": 6170,
+   "missing_lineage_genomes": 0,
+   "queries_ge_50_secondary": 368
+  },
+  "n1000": {
+   "queries_with_rows": 5441,
+   "hit_genomes": 8089,
+   "missing_lineage_genomes": 0,
+   "queries_ge_50_secondary": 370
+  }
+ },
+ "resolved": {
+  "n50": 7878,
+  "n1000": 7879
+ },
+ "tiers": {
+  "n50": {
+   "genus": 2131,
+   "species": 3706,
+   "family": 2041
+  },
+  "n1000": {
+   "genus": 2131,
+   "species": 3706,
+   "family": 2042
+  }
+ },
+ "genome_keys": {
+  "n50": 485,
+  "n1000": 485
+ },
+ "codes": {
+  "n50": {
+   "no_hit": 22234,
+   "resolved": 7878,
+   "low_identity": 2353,
+   "low_coverage": 1903
+  },
+  "n1000": {
+   "no_hit": 22234,
+   "resolved": 7879,
+   "low_identity": 2353,
+   "low_coverage": 1902
+  }
+ },
+ "map_n1000": {
+  "cmd": [
+   "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+   "-x",
+   "map-ont",
+   "-c",
+   "-N",
+   "1000",
+   "-p",
+   "0.5",
+   "-t",
+   "8",
+   "-I",
+   "4G",
+   "--split-prefix",
+   "/mnt/hot/step7_ncap_pilot/tmp/part",
+   "-",
+   "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2/fragments/queries_e1.fa"
+  ],
+  "preset": "map-ont",
+  "extra": [
+   "-c",
+   "-N",
+   "1000",
+   "-p",
+   "0.5"
+  ],
+  "threads": 8,
+  "split_index": "4G",
+  "n_target_files": 12424,
+  "target_bytes": 43493599261,
+  "target_records": 1419057,
+  "target_records_renamed": 415682,
+  "paf_lines": 93825,
+  "seconds": 1247.1,
+  "peak_child_rss_gb": 28.87,
+  "minimap2": "2.28-r1209",
+  "out": "/mnt/hot/step7_ncap_pilot/hits_n1000.paf.gz",
+  "finished": "2026-12-10 01:00:45 CST",
+  "wall_s": 1247.2,
+  "children_cpu_s": 2640.5,
+  "children_maxrss_gb": 28.87
+ },
+ "map_n50": {
+  "seconds": 1205.2,
+  "peak_child_rss_gb": 33.28,
+  "paf_lines": 58482
+ },
+ "written": "2026-12-10 01:01:03 CST"
+}

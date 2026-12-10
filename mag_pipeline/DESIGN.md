@@ -1208,7 +1208,9 @@ After step 6, a leftover contig with length ≥ L\*(engine) that resolves (n_sel
 own synthetic genome; fragments selecting the same reference set share one genome
 (`fragments/synth/`, keyed by the sorted reference ids). Long contigs use skani vs GTDB r226
 (E2); shorter ones minimap2 against the local BV-BRC reference collection (REFDB: panel +
-sludge + the pipeline's reference cache). Outputs: `fragments/routing.tsv`
+sludge + the pipeline's reference cache; `-x map-ont -c -N 1000 -p 0.5`, `fragments.E1_MM_EXTRA`, since
+2026-12-10, -N 50 before: the pilot in `analysis/step7_ncap` passed its pre-declared criterion, with 2 of
+34,368 E1 fragments changed on R2A_B_H2O.v2 and no cost increase). Outputs: `fragments/routing.tsv`
 (`fragment length engine resolved tier n_selected genome_key route reason`),
 `fragments/synth/`, `fragments/summary.json`.
 

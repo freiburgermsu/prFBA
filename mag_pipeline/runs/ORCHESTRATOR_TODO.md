@@ -1202,3 +1202,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 12:55 AM CST 12-10: step-8 -N 1000 committed (cluster.STEP8_N_CAP; refdb PRESET_EXTRA sr; read_arm pins its own
   -N 50 flags; DESIGN §9 note). Suite 1097 passed, 1 skipped, 1 deselected. calibration_label() 'uncalibrated'.
   Step-7 -N 1000 pilot map running (unit step7-ncap-pilot-map, R2A_B_H2O.v2, output /mnt/hot/step7_ncap_pilot).
+- 1:02 AM CST 12-10: step-7 -N 1000 pilot PASSED its pre-declared criterion (analysis/step7_ncap/README.md Result):
+  R2A_B_H2O.v2's 34,368 E1 fragments, control 100% unchanged, 2 of 368 capped changed (1 gained resolution, 1 other
+  set), no missing lineages; cost equal (1,245 s / 28.9 GB vs 1,203 s / 33.3 GB). ADOPTED: fragments.E1_MM_EXTRA
+  -N 1000 (in the E1 stage key). fragsearch.py, refdb's map-ont default and the length study keep -N 50.
+  Length-study re-score at best_n 1000 is possible from the stored permissive hits: offered to Andrew, not run.
+- 1:03 AM CST 12-10: gene-DNA fetch DONE: the 39 runs' 909 built MAG genomes have 250 source genomes; 114 hardlinked
+  from the taxfold store, 136 fetched (0 errors) into /mnt/hot/mag_gene_seqs (gene_seqs.py from branch taxfold).
+  Rebuild pass with DNA (new output dir, blanked-sequence equality check) comes after the step-7/8 launch.

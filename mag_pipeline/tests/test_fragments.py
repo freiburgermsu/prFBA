@@ -780,6 +780,8 @@ def fakes(monkeypatch, tmp_path):
         # scan taken before mapping
         calls["map"] += 1
         assert preset == "map-ont" and split_index == "4G"
+        # E1 maps at -N 1000 since 2026-12-10 (fragments.E1_MM_EXTRA), not refdb's map-ont default (-N 50)
+        assert tuple(kw.get("extra") or ()) == Fr.E1_MM_EXTRA == ("-c", "-N", "1000", "-p", "0.5")
         rows = RD.target_rows(gids)
         digest = RD.targets_digest(rows)
         if targets_listing:

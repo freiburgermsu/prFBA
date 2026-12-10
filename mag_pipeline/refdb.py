@@ -775,8 +775,8 @@ def subset(seeds, *, rank="Family", max_bp=400_000_000):
 #: step 8's read flags, cluster.READ_MM_EXTRA: -c -N 1000 -p 0.5 (-N raised from 50 on 2026-12-10,
 #: cluster.STEP8_N_CAP) plus --secondary=yes (2.28's sr preset sets --secondary=no, so a read would keep only its
 #: primary hit) and --frag=no (mates mapped independently); tests/test_refdb.py checks the two stay equal. Other
-#: presets (map-ont: step 7's E1) take PRODUCTION_MM_EXTRA (-N 50) alone; a step-8 contig job passes extra=
-#: cluster.CONTIG_MM_EXTRA.
+#: presets (map-ont) take PRODUCTION_MM_EXTRA (-N 50) alone by default; step 7's E1 passes extra=
+#: fragments.E1_MM_EXTRA and a step-8 contig job extra=cluster.CONTIG_MM_EXTRA (both -N 1000 since 2026-12-10).
 PRESET_EXTRA = {"sr": ("-c", "-N", "1000", "-p", "0.5", "--secondary=yes", "--frag=no")}
 POPLAR_EXTRA = PRESET_EXTRA                 # the earlier name (tests and callers)
 

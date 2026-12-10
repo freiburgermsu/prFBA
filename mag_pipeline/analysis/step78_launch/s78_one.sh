@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Step 7 (fragment genomes) and step 8 up to top hits for one salterns combined_031 run, from a code snapshot.
+# Andrew, 2026-12-10 ~12:15 AM CST: sizing run on one sample first, then the other 38 in lanes sized from it;
+# step 8 at -N 1000 stops after top hits (k-means retired; the greedy cover builds the genomes).
+#
+# Usage:  s78_one.sh <sample> <snapshot tag> [step-8 threads]     (run as a systemd-run --user unit)
+# Step 7 goes through the driver and never past 'fragments' (its cluster stage would run k-means).
+# Step 8 runs cluster.py directly with --stop-after tophits, the reads given explicitly (FM's copy of the
+# poplar-route reads when the job's paths are not on FM, byte-size equal to what step 6 classified), and its
+# --split-prefix temp on /mnt/hot. Each command runs under /usr/bin/time -v (peak RSS, CPU) into the run's logs/.
+set -euo pipefail
+S=${1:?sample}; TAG=${2:?snapshot tag}; T8=${3:-16}
+PKG=/home/freiburger/Documents/prFBA/mag_pipeline
+R=$PKG/runs/salterns_all/$S.combined_031
+SNAP=$PKG/runs/code_snapshots/$TAG/prFBA
+PY=/home/freiburger/Documents/py_venv/bin/python
+TMP=/mnt/hot/magp_s78/$S
+[ -d "$R" ] && [ -d "$SNAP/mag_pipeline" ] || { echo "missing $R or $SNAP" >&2; exit 2; }
+mkdir -p "$TMP" "$R/logs"
+cd "$SNAP"
+stamp() { TZ=America/Chicago date '+%Y-%m-%d %H:%M:%S %Z'; }
+
+echo "[$(stamp)] step 7 (driver, until fragments)"
+/usr/bin/time -v "$PY" -m mag_pipeline pipeline run --run-dir "$R" --rule combined --threads 8 \
+    --until fragments --no-reads
+[ -f "$R/fragments/summary.json" ] && [ -f "$R/fragments/routing.tsv" ] || { echo "step 7 left no summary/routing" >&2; exit 3; }
+
+read -r R1 R2 < <("$PY" - "$S" "$R" <<'PYEOF'
+import json, os, sys
+S, R = sys.argv[1], sys.argv[2]
+job = json.load(open(f"{R}/recruit/reads/job/job.json"))
+mp = [m for m in (f"/mnt/hot/magp_reads_gpu_fm/work/{S}/out/reads_all.manifest.json",
+                  f"/mnt/hot/magp_reads_gpu_poplar/work/{S}/reads_all.manifest.json") if os.path.exists(m)]
+if not mp:
+    sys.exit(f"{S}: no classify manifest to check the reads against")
+man = json.load(open(mp[0]))
+out = []
+for i in (1, 2):
+    p = job[f"reads{i}"]
+    if not os.path.exists(p):
+        p = f"/mnt/hot/salterns_reads_poplar/{S}/map_{i}.fq.gz"
+    if os.path.getsize(p) != man[f"reads{i}_stamp"]["size"]:
+        sys.exit(f"{p}: {os.path.getsize(p)} bytes; step 6 classified {man[f'reads{i}_stamp']['size']}")
+    out.append(p)
+print(*out)
+PYEOF
+)
+# cluster.py's guard models the read map at ~39 GB (index part 29.2 + batch 10); the -N 1000 pilot (2 M pairs,
+# -K 500M batches, so not larger for a bigger pool) peaked at 46.9 GB. Wait for that measured peak + the 40 GB FM keeps
+# free (NEED_GB overrides), up to WAIT_H hours, before starting step 8.
+NEED_GB=${NEED_GB:-87}; WAIT_H=${WAIT_H:-12}
+t0=$(date +%s)
+while :; do
+  avail=$(awk '/MemAvailable/ {printf "%d", $2/1048576}' /proc/meminfo)
+  [ "$avail" -ge "$NEED_GB" ] && break
+  [ $(( $(date +%s) - t0 )) -ge $(( WAIT_H * 3600 )) ] && { echo "[$(stamp)] gave up waiting: ${avail} GB < ${NEED_GB} GB" >&2; exit 4; }
+  echo "[$(stamp)] waiting for memory: ${avail} GB available, need ${NEED_GB} GB"; sleep 300
+done
+echo "[$(stamp)] step 8 to top hits: reads $R1 $R2, $T8 threads, temp $TMP/mm2split (${avail} GB available)"
+/usr/bin/time -v "$PY" -m mag_pipeline cluster --run-dir "$R" --threads "$T8" --split-index 4G \
+    --tmp-dir "$TMP/mm2split" --reads1 "$R1" --reads2 "$R2" --stop-after tophits \
+    >> "$R/logs/cluster_tophits.log" 2>&1
+echo "[$(stamp)] done: $(du -sh "$R/fragments" | cut -f1) fragments/, $(du -sh "$R/clusters/work" | cut -f1) clusters/work"

@@ -1240,7 +1240,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   01:20 AM; the stamp sha differs from step 7's (03d7978b -> 067352c2), but the genome set does not. Lesson:
   refdb.manifest()/RD.manifest() is NOT read-only (rebuilds when its stamp is stale); read targets.tsv instead.
   /mnt/hot/mag_genomes_dna: superseded pilot/check-bug outputs moved to _superseded/; runs39.txt is the list.
-- ~7 AM CST 12-10 (relayed by the taxfold session, FYI; their numbers, branch taxfold, uncommitted, awaiting
+- 12:41 PM CST 12-10 (relayed by the taxfold session, FYI; their numbers, branch taxfold, uncommitted, awaiting
   Andrew): the G1m build after step 8 on SF2_A_H2O's sizing-run top hits takes 44.7 min wall, single-threaded,
   13.2 GB peak at full depth (10/2500 eligibility; 10,015 live genomes). For lane sizing, add it per run after
   step 8 (scaled by pool). Their check C0 (step-8 map vs MAG-target map agreement on step-1 refs) is 97.28% at

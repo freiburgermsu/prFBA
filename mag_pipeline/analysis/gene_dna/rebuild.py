@@ -153,8 +153,9 @@ def check_sequences(obj, sources, seqs):
                 continue
             n += 1
             pid = G.patric_id(f)
-            src = pid.split("|", 1)[1].rsplit(".peg.", 1)[0] if pid and "|" in pid else None
-            want = (seqs.get(src) or {}).get(pid) if src in sources else None
+            # the source is whichever selected source's store entry holds this PATRIC id (ids are not all
+            # fig|<gid>.peg.<n>: e.g. fig|117209.4.pegsc.1)
+            want = next((seqs[g][pid] for g in sorted(sources) if pid in (seqs.get(g) or {})), None)
             if want is None:
                 probs.append(f"{f.get('id')}: PATRIC id {pid} not in a source's store entry")
             elif [dna, prot] != [want[0], want[1]]:
@@ -185,7 +186,7 @@ def cmd_run(samples):
         plan, need = {}, set()
         sel_cache = {}
         for m, e in sorted(built.items()):
-            it = os.path.dirname(os.path.dirname(e["genome_object_path"]))       # iter<k>
+            it = os.path.dirname(os.path.dirname(os.path.dirname(e["genome_object_path"])))   # iter<k>
             if it not in sel_cache:
                 sel_cache[it] = C.read_json(os.path.join(it, "selection.json"))
             rec = sel_cache[it][m]
@@ -223,7 +224,8 @@ def cmd_run(samples):
                 od_ = orig_digests.get(it)
                 od_map = od_ if isinstance(od_, dict) else None          # {gid: digest}
                 chk["digests"] = ("not recorded" if not od_map else
-                                  all(str(od_map.get(g)) == str(dig.get(g)) for g in dig if g in od_map))
+                                  bool(dig) and all(g in od_map and str(od_map[g]) == str(dig[g]) for g in dig))
+                chk["digests_compared"] = len(dig)
                 chk["in_store"] = all(n["in_store"] for n in src_counts.values()) and bool(src_counts)
                 files = {"genome": (os.path.join(od, e.get("genome_file") or f"{m}.json"), orig["genome_path"]),
                          "genome_object": (os.path.join(od, "genome_objects", f"{m}.json"),

@@ -1210,3 +1210,19 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 1:03 AM CST 12-10: gene-DNA fetch DONE: the 39 runs' 909 built MAG genomes have 250 source genomes; 114 hardlinked
   from the taxfold store, 136 fetched (0 errors) into /mnt/hot/mag_gene_seqs (gene_seqs.py from branch taxfold).
   Rebuild pass with DNA (new output dir, blanked-sequence equality check) comes after the step-7/8 launch.
+- 1:21-1:46 AM CST 12-10: SIZING RUN SF2_A_H2O (unit magp-s78-SF2_A_H2O, snapshot s78_n1000_2026-12-10, launcher
+  analysis/step78_launch/s78_one.sh; sampler unit magp-s78-sampler-SF2_A_H2O -> /mnt/hot/magp_s78/<S>.sampler.tsv).
+  Attempt 1: pool 81,954 leftover contigs (E1 61,225 / E2 20,729); E1 -N 1000 done in ~20 min, peak 32.6 GB;
+  then E2 skani REFUSED by fragments' guard (needs ~38 GB + 40 free; 73 GB available). FM MemAvailable during E1
+  42-67 GB, ~73 GB idle-of-us: co-tenants gpusw pinned wetland index 65 GB (/dev/shm), gemflux-main 19 GB,
+  unasm-wetland-fm/fm2 28 GB, wetland-kbsteal megahit x2 29 GB, kofam 5 GB. Relaunched 1:44 AM with a
+  wait-and-resume loop on memory refusals only (bbd808f); E1 is not redone. Step 8's read map needs ~87 GB
+  available (measured 46.9 GB peak + 40). FINDING FOR ANDREW: under the current co-tenancy FM fits neither E2 nor
+  the step-8 read map, so lanes = 0-1 until wetland/gemflux memory frees; options in the report.
+- 2:40 AM CST 12-10: GENE DNA DONE for all 909 built MAG genomes of the 39 runs (analysis/gene_dna README Result):
+  909/909 accepted under the pre-declared checks (one check-code fix, documented as a deviation), every feature
+  with DNA, cache untouched, 1.52 -> 4.83 GB, in /mnt/hot/mag_genomes_dna/<S>/. final/manifest.json still points
+  at the sequence-less objects: the cut-over is Andrew's call; step-7 fragment genomes have no DNA yet.
+- 2:14 AM CST 12-10: sizing run step 7 DONE for SF2_A_H2O (after one 10-min memory wait): 81,954 fragments, 29,007
+  resolved (E1 24,353 / E2 4,654), 947 genomes all built; E1 ~20 min, E2+build ~20.5 min, peak 36.1 GB;
+  fragments/ 3.8 GB. Step 8 (read map -N 1000) started 2:14 AM with 94 GB available.

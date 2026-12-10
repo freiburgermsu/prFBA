@@ -1,0 +1,13 @@
+{
+ "runs": 39,
+ "tally": {
+  "accepted": 909
+ },
+ "genome_cache_unchanged": true,
+ "features": 1179840,
+ "with_dna": 1179840,
+ "with_protein": 1178003,
+ "min_dna_share": 1.0,
+ "gb_after": 4.83,
+ "gb_before": 1.52
+}

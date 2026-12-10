@@ -6,6 +6,8 @@ is transcribed by hand:
   <run>/paper_results.tex       the Results paragraph, one sentence per line
   <run>/paper_table.tex         the table environment (body from tables.py)
   <run>/paper_figure.tex        the F17 figure environment
+  <run>/paper_abstract.tex      the abstract sentence
+  <run>/paper_limitations.tex   the limitations sentence
 Every wording that depends on a result (direction, significance, order, equality) is chosen
 here from the numbers by one predicate per claim, so no sentence can be false for data the
 scorer accepts. Reads summary.json, table_gemflux.tex and identity_control.json, and refuses to
@@ -350,6 +352,44 @@ def main():
         L.append(f"Rebuilt from scratch, {idc['n_identical']} of {idc['n']} models of the identity "
                  "control reproduce the main run's record exactly (reaction sets, gapfill "
                  "solution and sinks, ATP and Biolog vectors, growth on glucose).")
+
+    # --- abstract sentence and limitations sentence
+    ahead_all = [a for a in METHOD
+                 if all(calls[(m, a, n)] == "ahead" for m in PRIMARY3 for n in NULLS)]
+    verdict = ("each agrees with that model better than both baselines on every primary "
+               "readout" if len(ahead_all) == len(METHOD) else
+               "only " + series(ARM_TXT[a] for a in ahead_all) + " agree"
+               + ("s" if len(ahead_all) == 1 else "") + " with that model better than both baselines "
+               "on every primary readout" if ahead_all else
+               "no arm agrees with it better than both baselines on every primary readout")
+    absl = (f"Genome-scale metabolic models built by one procedure for {n_ok} panel organisms "
+            "agree with the model of the organism's own genome at a median Biolog growth-set "
+            "Jaccard of "
+            + ", ".join(f2(md(a, "biolog_jaccard")["median"]) for a in METHOD[:2])
+            + f" and {f2(md(METHOD[2], 'biolog_jaccard')['median'])} for full-length 16S, V4 "
+            "and the complete synthetic MAG under self-exclusion, against "
+            f"{f2(md('null_family', 'biolog_jaccard')['median'])} for a genome of another genus "
+            "in the same family (glucose-flux Ruzicka "
+            + ", ".join(f2(md(a, "flux_glc_internal")["median"]) for a in METHOD[:2])
+            + f" and {f2(md(METHOD[2], 'flux_glc_internal')['median'])} against "
+            f"{f2(md('null_family', 'flux_glc_internal')['median'])}), and {verdict}.")
+    open(os.path.join(args.run, "paper_abstract.tex"), "w").write(absl + "\n")
+    tg = sum(gated.values())
+    gate_txt = (f"its gate removes {tg} of the {n_org - n_err} truth models built"
+                + (", all for ATP loops the pinned gapfiller adds" if truth_loops == tg and tg
+                   else f", {truth_loops} of them for ATP loops the pinned gapfiller adds"
+                   if truth_loops else ""))
+    lim = ("The genome-scale model comparison measures models against models, not against "
+           "measured phenotypes, under one reconstruction procedure: every model is gapfilled "
+           f"on glucose minimal medium, which leaves {n_ok - n_inf} of the {n_ok} scoreable truth "
+           "models growing on no scored Biolog medium and the median one on "
+           f"{bp['median']:g} of {meta['n_biolog_scored_media']}"
+           + (", so each growth-set Jaccard rests on few media"
+              if bp["median"] <= 0.1 * meta["n_biolog_scored_media"] else "")
+           + f"; {gate_txt}; and its sample is "
+           "conditional on full-length 16S, V4 and the complete MAG all answering under "
+           "self-exclusion, so it does not reach the organisms on which the selector abstains.")
+    open(os.path.join(args.run, "paper_limitations.tex"), "w").write(lim + "\n")
 
     # --- construction paragraph: data placeholders
     ng = meta["nontest_growth"]

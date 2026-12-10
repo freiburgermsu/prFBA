@@ -22,13 +22,26 @@ def f3(x):
     return "--" if x is None else "%.3f" % x
 
 
+def f2(x):
+    return "--" if x is None else "%.2f" % x
+
+
+# the manuscript table: short labels under group rows, two decimals, intervals in small type
+TEX_GROUPS = [("Source excluded (16S: every hit at identity $\\geq 0.987$; MAGs: every genome within 95 ANI)",
+               [("s16_fl_excl", "Full-length 16S"), ("s16_v4_excl", "V4"),
+                ("mag_c100_excl", "MAG 100\\%"), ("mag_c50_excl", "MAG 50\\%")]),
+              ("Source included", [("s16_fl_incl", "Full-length 16S"), ("s16_v4_incl", "V4")]),
+              ("Baselines", [("null_family", "Same family"), ("null_template", "Other phylum")])]
+TEX_NCOL = 11
+
+
 def med_ci(d):
     if not d or not d.get("n"):
         return "--"
     ci = d.get("median_ci")
     if ci:
-        return "%s [%s, %s]" % (f3(d["median"]), f3(ci[0]), f3(ci[1]))
-    return f3(d["median"])
+        return "%s {\\scriptsize[%s, %s]}" % (f2(d["median"]), f2(ci[0]), f2(ci[1]))
+    return f2(d["median"])
 
 
 def main():
@@ -48,14 +61,22 @@ def main():
             "n_pgfam_pred_empty": a.get("n_pgfam_pred_empty"),
             **{c: {k: m.get(c, {}).get(k) for k in ("n", "median", "median_ci", "mean",
                                                      "mean_ci", "q1", "q3")} for c in COLS}}
-        cells = [label, "%d" % a["n_ok"], "%d" % a["n_gated"], "%d" % a["n_abstained"],
-                 med_ci(m.get("biolog_jaccard")), med_ci(m.get("flux_glc_internal")),
-                 f3((m.get("flux_glc_exchange") or {}).get("median")),
-                 f3((m.get("atp_gs_jaccard") or {}).get("median")),
-                 f3((m.get("fva_required_jaccard") or {}).get("median")),
-                 f3((m.get("rxn_jaccard_final") or {}).get("median")),
-                 f3((m.get("pgfam_f1") or {}).get("median"))]
-        rows.append(" & ".join(cells) + " \\\\")
+    for gi, (glabel, members) in enumerate(TEX_GROUPS):
+        if gi:
+            rows.append("\\addlinespace")
+        rows.append("\\multicolumn{%d}{l}{\\textit{%s}} \\\\" % (TEX_NCOL, glabel))
+        for arm, label in members:
+            a = S["arms"][arm]
+            m = a["metrics"]
+            cells = ["\\quad " + label, "%d" % a["n_ok"], "%d" % a["n_gated"],
+                     "%d" % a["n_abstained"],
+                     med_ci(m.get("biolog_jaccard")), med_ci(m.get("flux_glc_internal")),
+                     f2((m.get("flux_glc_exchange") or {}).get("median")),
+                     f2((m.get("atp_gs_jaccard") or {}).get("median")),
+                     f2((m.get("fva_required_jaccard") or {}).get("median")),
+                     f2((m.get("rxn_jaccard_final") or {}).get("median")),
+                     f2((m.get("pgfam_f1") or {}).get("median"))]
+            rows.append(" & ".join(cells) + " \\\\")
     nums["paired"] = S["paired"]
     nums["prfba_weighting"] = S["prfba_weighting"]
     nums["by_n"] = S["by_n"]

@@ -5,7 +5,9 @@ before any probabilistic-genome model was built. Changes after this point are li
 "Amendments" with their reason. Amendment 1 (10:05 PM CST) was made before any
 probabilistic-genome model was built or scored. Amendment 2 (10:45 to about 11:10 PM CST)
 changes scoring only and was made while the main run was in progress, with partial per-arm
-medians on 19 to 29 organisms seen (see the amendment).
+medians on 19 to 29 organisms seen (see the amendment). Amendment 3 (about 11:20 PM CST to
+12:20 AM CST on 12-10) also changes scoring and reporting only, with medians on 52 organisms
+seen.
 
 ## Question
 

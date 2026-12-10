@@ -98,6 +98,7 @@ def main():
     style(ax, "B  Internal fluxes on glucose (pFBA)",
           "signed Ruzicka similarity (vs truth model)")
     ax = axes[2]
+    rho = summ["f1_spearman"]
     for arm, lab, col, mk in ARMS:
         if arm.endswith("_incl") or arm == "mag_c50_excl":
             continue
@@ -106,22 +107,24 @@ def main():
         pts = [(a, b) for a, b in pts if a is not None and b is not None]
         if not pts:
             continue
+        r = (rho.get(arm) or {}).get("biolog_jaccard") or {}
+        rtxt = ("  $\\rho$=%.2f" % r["rho"]) if r.get("rho") is not None else ""
         ax.scatter([a for a, _ in pts], [b for _, b in pts], s=11, marker=mk, color=col,
-                   alpha=0.45, lw=0, label=lab.replace("\n", " "), zorder=2)
-    rho = summ["f1_spearman"]
+                   alpha=0.45, lw=0, label=lab.replace("\n", " ") + rtxt + " (n=%d)" % len(pts),
+                   zorder=2)
     style(ax, "C  Gene capture vs growth phenotype", "Biolog Jaccard (vs truth model)")
     ax.set_xlabel("PGFam F1 of the selected references", fontsize=8.5)
     ax.set_xlim(-0.03, 1.03)
-    ax.legend(frameon=False, fontsize=7.0, loc="upper left", handletextpad=0.2,
-              borderaxespad=0.1)
     pr = summ["f1_spearman_pooled_excl_and_nulls"]["biolog_jaccard"]
-    lines = ["all plotted: $\\rho$=%.2f (n=%d)" % (pr["rho"], pr["n"])]
-    for arm, short in (("s16_fl_excl", "FL"), ("s16_v4_excl", "V4"), ("mag_c100_excl", "MAG")):
-        r = (rho.get(arm) or {}).get("biolog_jaccard") or {}
-        if r.get("rho") is not None:
-            lines.append("%s: $\\rho$=%.2f (n=%d)" % (short, r["rho"], r["n"]))
-    ax.text(0.99, 0.02, "Spearman\n" + "\n".join(lines), transform=ax.transAxes, ha="right",
-            va="bottom", fontsize=7.0, color=MUTED)
+    # headroom above 1.0 holds the legend, so it never covers a point
+    ax.set_ylim(-0.03, 1.42)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    leg = ax.legend(frameon=False, fontsize=6.4, loc="upper left", ncol=2, handletextpad=0.2,
+                    columnspacing=0.8, borderaxespad=0.15,
+                    title="Spearman, all plotted: $\\rho$=%.2f (n=%d)"
+                    % (pr["rho"], pr["n"]) if pr.get("rho") is not None else None,
+                    title_fontsize=6.8, alignment="left")
+    leg.get_title().set_color(MUTED)
     meta = summ["meta"]
     fig.suptitle("Metabolic models from each organism's true genome and from the probabilistic "
                  "genome prFBA builds for it (%d scoreable organisms)"

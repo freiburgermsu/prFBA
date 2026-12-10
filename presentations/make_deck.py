@@ -3048,6 +3048,11 @@ def gem_figures(D):
         return d > 0 or (d == 0 and (r.get("mean_diff") or 0.0) > 0)
     beats = all(ahead(pr(m, a, nul)) for m in primary for a in meth
                 for nul in ("null_family", "null_template"))
+    # arms ahead of both baselines on every primary readout, and the comparisons that are not
+    ahead_all = [a for a in meth if all(ahead(pr(m, a, nul)) for m in primary
+                                        for nul in ("null_family", "null_template"))]
+    misses = [(a, nul, m) for a in meth for nul in ("null_family", "null_template")
+              for m in primary if not ahead(pr(m, a, nul))]
     fl_beats_fam = all(ahead(pr(m, "s16_fl_excl", "null_family")) for m in primary)
     incl = {a: min(med(a, m) for m in ("biolog_jaccard", "flux_glc_internal"))
             for a in ("s16_fl_incl", "s16_v4_incl")}
@@ -3059,7 +3064,8 @@ def gem_figures(D):
             "scoreable": scoreable,
             "rho": G["f1_spearman_pooled_excl_and_nulls"]["flux_glc_internal"],
             "rho_b": G["f1_spearman_pooled_excl_and_nulls"]["biolog_jaccard"],
-            "n_inf": meta["truth_biolog_informative"], "incl": incl}
+            "n_inf": meta["truth_biolog_informative"], "incl": incl,
+            "ahead_all": ahead_all, "misses": misses}
 
 
 def s18d_gem_result(prs, D):
@@ -3069,7 +3075,10 @@ def s18d_gem_result(prs, D):
     f = gem_figures(D)
     A, med, pr, gr = f["A"], f["med"], f["pr"], f["gr"]
     beats = f["beats"]
+    short = {"s16_fl_excl": "Full-length 16S", "s16_v4_excl": "V4", "mag_c100_excl": "MAG"}
+    aa = f["ahead_all"]
     title(s, "Predicted models sit closer to truth than baselines" if beats else
+          (" and ".join(short[a] for a in aa) + " models beat both baselines") if aa else
           "Predicted models against truth and baselines",
           sub=f"{f['scoreable']} organisms with a usable truth model · self-excluded arms · "
               "medians over organisms")
@@ -3089,7 +3098,18 @@ def s18d_gem_result(prs, D):
     stat(s, x2, BODY_TOP + 3.05, w2, f"{f['n_inf']} of {f['scoreable']}",
          "truth models that grow on any scored Biolog medium", h=1.2)
     rho_ok = all(r["rho"] is not None and r["rho"] >= 0.5 for r in (f["rho"], f["rho_b"]))
+    mtxt = {"biolog_jaccard": "growth", "flux_glc_internal": "internal flux",
+            "flux_glc_exchange": "exchange flux"}
+    ntxt = {"null_family": "same family", "null_template": "other phylum"}
+    def behind(r):
+        return (r.get("q_bh") is not None and r["q_bh"] < 0.05 and r.get("n", 0) >= 5
+                and ((r.get("median_diff") or 0) < 0
+                     or ((r.get("median_diff") or 0) == 0 and (r.get("mean_diff") or 0) < 0)))
+    miss = ("; ".join(f"{short[a]} {'<' if behind(pr(m, a, n)) else '≈'} {ntxt[n]} on {mtxt[m]}"
+                      for a, n, m in f["misses"])
+            if 0 < len(f["misses"]) <= 2 else "")
     takeaway(s, ("Gene capture carries through to growth and flux" if beats and rho_ok else
+                 (("Gene capture carries through · " if rho_ok else "") + miss) if miss else
                  "Each arm's model, scored against the truth genome's"),
              M, BODY_TOP + 4.8, W - 2 * M, h=0.45)
     footer(s, "gem_flux_validation/data/main/summary.json · Biolog over truth-informative "

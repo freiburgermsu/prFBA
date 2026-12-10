@@ -117,6 +117,7 @@ def main():
             raise SystemExit("paper_text: identity control %d/%d identical; investigate before "
                              "writing" % (idc["n_identical"], idc["n"]))
     meta, A, P = S["meta"], S["arms"], S["paired"]
+    plan_orgs = json.load(open(os.path.join(args.run, "plan.json")))["organisms"]
     md = lambda arm, m: A[arm]["metrics"][m]  # noqa: E731
     st = meta["org_status"]
     n_ok = st.get("ok", 0)
@@ -271,6 +272,28 @@ def main():
         qmin = min(r["q_bh"] for *_, r in a2a)
         L.append("No difference among full-length 16S, V4 and the complete MAG on the three "
                  f"primary readouts is distinguishable from zero (every $q \\ge {floor2(qmin)}$).")
+
+    # --- the rest of the declared family: self-included arms and MAG c50 against the baselines
+    rest = {k: r for k, r in P.items()
+            if k.split("|")[1].split("-", 1)[0] in ("s16_fl_incl", "s16_v4_incl", "mag_c50_excl")}
+    rc = [call(r) for r in rest.values()]
+    if rest and all(c == "ahead" for c in rc):
+        L.append(f"The other {len(rest)} declared tests, the self-included arms and the "
+                 "50\\%-complete MAG against the baselines, all find the arm ahead (every "
+                 + qtxt(max(r["q_bh"] for r in rest.values())).replace("=", "\\le") + ").")
+    elif rest:
+        L.append(f"Of the other {len(rest)} declared tests, the self-included arms and the "
+                 f"50\\%-complete MAG against the baselines, {rc.count('ahead')} find the arm "
+                 f"ahead, {rc.count('behind')} behind and {rc.count('nd')} neither.")
+    n50 = sum(1 for o in plan_orgs.values() if o["arms"]["mag_c50_excl"]["reps"])
+    c50 = {m: md("mag_c50_excl", m)["median"] for m in ("biolog_jaccard", "flux_glc_internal")}
+    c100 = {m: md("mag_c100_excl", m)["median"] for m in ("biolog_jaccard", "flux_glc_internal")}
+    close = all(abs(c50[m] - c100[m]) <= 0.02 for m in c50)
+    L.append(("The 50\\%-complete MAG scores as the complete one" if close else
+              "The 50\\%-complete MAG scores") + f" (growth sets {f2(c50['biolog_jaccard'])} "
+             f"against {f2(c100['biolog_jaccard'])}, fluxes {f2(c50['flux_glc_internal'])} against "
+             f"{f2(c100['flux_glc_internal'])}): its selection gives the complete MAG's model for "
+             f"{meta['plan_c50_same_model_as_c100']} of the {n50} organisms for which it answers.")
 
     # --- self-included arms
     same = meta["plan_same_model_as_truth"]

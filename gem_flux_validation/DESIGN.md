@@ -39,8 +39,7 @@ distributions.
   21a8084 (`-c12run`) and ModelSEEDDatabase e8446e3e. Gurobi 13.0.1 runs with one thread per
   worker.
 - **Compute:** Gurobi on CPU. Gapfilling (about two thirds of a model's time: 69% in the
-  glucose pilot, 66% in the main run's first 537 models) and ATP correction (25% and 26%)
-  have no GPU path. MSCommunity's batched GPU LP solver (PDHG on cupy) was
+  glucose pilot, 66% in the main run) and ATP correction (25% in both) have no GPU path. MSCommunity's batched GPU LP solver (PDHG on cupy) was
   tried on the 329 Biolog growth LPs of two saved models on 2026-12-09: it did not converge
   at tolerances 1e-4 to 1e-8, called growth wrongly on 83 to 322 of the 329 media, and took
   2.9 to 110 s against Gurobi's 1.4 to 1.8 s. MSCommunity's CPU backend on the same LPs

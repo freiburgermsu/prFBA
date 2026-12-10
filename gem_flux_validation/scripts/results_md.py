@@ -107,8 +107,9 @@ def main():
              f"{t} " + ", ".join(f"{k} {v}" for k, v in sorted(d.items()))
              for t, d in sorted(meta["org_status_by_template"].items())) + ".",
          f"- Biolog: {meta['n_biolog_scored_media']} media scored; {meta['truth_biolog_informative']} "
-         f"scoreable truth models grow on at least one (median "
-         f"{S['truth_profile']['biolog_npos']['median']:g} positive media). Non-test media: "
+         f"scoreable truth models grow on at least one (median over all "
+         f"{meta['org_status'].get('ok', 0)} scoreable: {S['truth_profile']['biolog_npos']['median']:g} "
+         "positive media). Non-test media: "
          f"{meta['nontest_growth']['n_positive_on_all']:,} of {meta['nontest_growth']['n_models']:,} "
          "models grow on all five base media, "
          f"{meta['nontest_growth']['n_positive_on_mannose1p']} on Phosphate-D-Mannose-1-Phosphate.",

@@ -56,6 +56,19 @@ def pct0(x):
     return str(Decimal(repr(x)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
+def f3x(x):
+    """Three decimals, or as many as it takes to show a nonzero value's sign (an interval bound
+    of -0.00003 would print as -0.000 and hide that the interval excludes zero)."""
+    if x is None:
+        return "n/a"
+    if x != 0 and abs(x) < 0.0005:
+        d = 4
+        while round(abs(x), d) == 0:
+            d += 1
+        return "%.*f" % (d, x)
+    return "%.3f" % x
+
+
 def floor2(x):
     return "%.2f" % (math.floor(x * 100) / 100)
 
@@ -157,7 +170,7 @@ def main():
               + "; ".join(f"{v} {why.get(k, k)}" for k, v in
                           sorted(gated.items(), key=lambda x: -x[1])))
     L.append(s + ".")
-    arm_pass = {a: 100 * gr[a]["pass_rate"] for a in gr if gr[a]["built"]}
+    arm_pass = {a: 100 * gr[a]["pass"] / gr[a]["built"] for a in gr if gr[a]["built"]}
     lo = min(arm_pass[a] for a in METHOD + NULLS)
     hi = max(arm_pass[a] for a in METHOD + NULLS)
     loopk = ("sanity_gate", "gs_atp_empty")
@@ -373,25 +386,72 @@ def main():
             "same-family baseline and that above the other-phylum baseline" if order_fl else
             "The three secondary readouts of the table do not all order full-length 16S and the "
             "baselines the same way")
-    # every other readout the scorer reports where higher is closer to the truth
-    other = (("flux_complete_internal", "complete-medium internal fluxes"),
-             ("flux_biolog_internal_mean", "internal fluxes averaged over the Biolog media"),
-             ("atp_core_jaccard", "core ATP"), ("biolog_mcc", "Biolog MCC"),
-             ("biolog_sensitivity", "Biolog sensitivity"), ("biolog_precision", "Biolog precision"),
-             ("rxn_jaccard_draft", "draft reactions"), ("rxn_jaccard_gene", "gene-backed reactions"))
-    exc = [(a, m, lab) for m, lab in other for a in METHOD
-           if md(a, m).get("n") and md("null_family", m).get("n")
-           and md(a, m)["median"] <= md("null_family", m)["median"]]
-    by_arm = {}
-    for a, m, lab in exc:
-        by_arm.setdefault(a, []).append((m, lab))
-    exc_txt = ("; of the other readouts the scorer reports, " + "; ".join(
-        f"{ARM_TXT[a]} is "
-        + ("below" if all(md(a, m)["median"] < md("null_family", m)["median"] for m, _ in ml)
-           else "at or below")
-        + " the same-family baseline on "
-        + series(f"{lab} ({f2(md(a, m)['median'])} against {f2(md('null_family', m)['median'])})"
-                 for m, lab in ml) for a, ml in by_arm.items()) if exc else "")
+    # every other readout the scorer reports that has a better direction (higher, or lower for
+    # distances and error counts): name each one on which an arm does not beat the same-family
+    # baseline, and each tie
+    HIGHER = (("biolog_sensitivity", "Biolog sensitivity"), ("biolog_precision", "Biolog precision"),
+              ("biolog_mcc", "Biolog MCC"), ("biolog_rate_spearman", "Biolog growth-rate Spearman"),
+              ("biolog_carbon_jaccard", "carbon-source growth sets"),
+              ("biolog_nitrogen_jaccard", "nitrogen-source growth sets"),
+              ("biolog_phosphate_jaccard", "phosphorus-source growth sets"),
+              ("biolog_sulfate_jaccard", "sulfur-source growth sets"),
+              ("atp_core_jaccard", "core ATP Jaccard"), ("atp_core_spearman", "core ATP Spearman"),
+              ("flux_complete_internal", "complete-medium internal fluxes"),
+              ("flux_biolog_internal_mean", "internal fluxes on the Biolog media"),
+              ("flux_biolog_exchange_mean", "exchange fluxes on the Biolog media"),
+              ("rxn_jaccard_draft", "draft reactions"), ("rxn_jaccard_gene", "gene-backed reactions"),
+              ("prfba_shipped_vs_truth", "prFBA internal fluxes"),
+              ("prfba_shipped_vs_truth_ex", "prFBA exchange fluxes"))
+    LOWER = (("biolog_hamming", "Biolog Hamming distance"), ("biolog_gained", "Biolog media gained"),
+             ("biolog_lost", "Biolog media lost"), ("atp_core_hamming", "core ATP Hamming distance"),
+             ("atp_gs_hamming", "genome-scale ATP Hamming distance"),
+             ("growth_biolog_abslog2_mean", "absolute log2 growth ratio on the Biolog media"))
+    COUNTS = {"biolog_hamming", "biolog_gained", "biolog_lost", "atp_core_hamming",
+              "atp_gs_hamming"}
+    fmt = lambda m, x: ("%g" % x) if m in COUNTS else f2(x)  # noqa: E731
+    worse, tie = {}, {}
+    n_other = 0
+    for m, lab in HIGHER + LOWER:
+        if not md("null_family", m).get("n"):
+            continue
+        n_other += 1
+        hi = (m, lab) in HIGHER
+        nf = md("null_family", m)["median"]
+        for a in METHOD:
+            if not md(a, m).get("n"):
+                continue
+            v = md(a, m)["median"]
+            if v == nf:
+                tie.setdefault(m, []).append(a)
+            elif (v < nf) if hi else (v > nf):
+                worse.setdefault(a, []).append((m, lab))
+    labs = dict(HIGHER + LOWER)
+    tie_all = [m for m, aa in tie.items() if len(aa) == len(METHOD)]
+    tie_arm = {}
+    for m, aa in tie.items():
+        if m not in tie_all:
+            for a in aa:
+                tie_arm.setdefault(a, []).append(m)
+    item = lambda a, m: (f"{labs[m]} ({fmt(m, md(a, m)['median'])} against "  # noqa: E731
+                         f"{fmt(m, md('null_family', m)['median'])})")
+    parts = []
+    for a in METHOD:
+        w, ti = worse.get(a, []), tie_arm.get(a, [])
+        if not w and not ti:
+            continue
+        s_ = ARM_TXT[a] + (" trails it on " + series(item(a, m) for m, _ in w) if w else "")
+        if ti:
+            s_ += ((" and ties it on " if w else " ties it on ")
+                   + series(f"{labs[m]} ({fmt(m, md(a, m)['median'])})" for m in ti))
+        parts.append(s_)
+    if tie_all:
+        parts.append("every arm ties it on " + series(
+            f"{labs[m]} ({fmt(m, md('null_family', m)['median'])})" for m in tie_all))
+    exc_txt = (f"; of the scorer's {n_other} other readouts with a better direction, the "
+               "same-family baseline is beaten by every arm on all but these: "
+               + "; ".join(parts) if parts else
+               f"; every arm also beats the same-family baseline on the scorer's {n_other} "
+               "other readouts with a better direction")
     L.append(lead + " (\\Cref{tab:gemflux}; full-length 16S against the two baselines): "
              f"genome-scale ATP Jaccard {f2(md('s16_fl_excl', 'atp_gs_jaccard')['median'])} against "
              f"{f2(md('null_family', 'atp_gs_jaccard')['median'])} and "
@@ -428,20 +488,22 @@ def main():
         def spans0(d):
             c = d.get("median_ci")
             return c is None or c[0] <= 0 <= c[1]
-        lead = ("Under self-exclusion, the prFBA weighting itself moves the agreement little"
-                if small(w) and small(wv) else
-                "Under self-exclusion, no effect of the prFBA weighting itself is resolved"
-                if spans0(w) and spans0(wv) else
-                "Under self-exclusion, the prFBA weighting itself shifts the agreement")
+        lead = ("Under self-exclusion, the prFBA weighting itself moves internal-flux agreement "
+                "little" if small(w) and small(wv) else
+                "Under self-exclusion, no effect of the prFBA weighting itself on internal-flux "
+                "agreement is resolved" if spans0(w) and spans0(wv) else
+                "Under self-exclusion, the prFBA weighting itself shifts internal-flux agreement")
         L.append(lead + ": on glucose, the released objective with each arm's weights, minus the "
                  "same objective with every gene-backed reaction at probability 1, both scored "
                  "against the truth model's solution with every gene-backed reaction at 1, has a "
                  f"median of {sgn(w['median'])} {ci(w, fmt=f3)} for full-length 16S ({w['n']} "
                  f"organism{'s' if w['n'] != 1 else ''} with two or more genomes selected) and "
                  f"{sgn(wv['median'])} {ci(wv, fmt=f3)} for V4 ({wv['n']})"
-                 + "".join(f"; with the source present it {'lowers' if d['median'] < 0 else 'raises'}"
-                           f" {ARM_TXT[a.replace('_incl', '_excl')]}'s agreement "
-                           f"({sgn(d['median'])} {ci(d, fmt=f3)}, {d['n']} organisms)"
+                 + "".join(f"; with the source present it "
+                           f"{'lowers' if d['median'] < 0 else 'raises'} "
+                           f"{ARM_TXT[a.replace('_incl', '_excl')]}'s agreement slightly "
+                           f"(median {sgn(d['median'])} {ci(d, fmt=f3x)}, mean "
+                           f"{sgn(d['mean'])} {ci(d, 'mean_ci', fmt=f3x)}, {d['n']} organisms)"
                            for a in ("s16_fl_incl", "s16_v4_incl")
                            for d in [pw[a]["internal"]]
                            if d.get("n", 0) >= 10 and not spans0(d))

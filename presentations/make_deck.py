@@ -3074,8 +3074,9 @@ def gem_329_changes(G):
                        + f" ({gem_q(r)})")
     if not P3:
         return ""
-    return ("; on it every growth-set call stands" if not out else
-            "; on it " + "; ".join(out))
+    return ("; on that score every growth-set call stands" if not out else
+            "; on that score " + "; ".join(out) if len(out) <= 4 else
+            f"; on that score {len(out)} growth-set calls change (summary.json paired_329)")
 
 
 def gem_call(r):
@@ -3153,7 +3154,8 @@ def s18d_gem_result(prs, D):
     stat(s, x2, BODY_TOP + 0.05, w2, f"ρ = {rho2(f['rho']['rho'])}",
          "gene-capture F1 vs flux agreement, excluded arms and baselines", h=1.2)
     stat(s, x2, BODY_TOP + 1.55, w2,
-         f"{pct0(100 * gr['truth']['pass_rate'])}% / {pct0(100 * gr['s16_fl_excl']['pass_rate'])}%",
+         f"{pct0(100 * gr['truth']['pass'] / gr['truth']['built'])}% / "
+         f"{pct0(100 * gr['s16_fl_excl']['pass'] / gr['s16_fl_excl']['built'])}%",
          "truth / full-length 16S models passing the gates", h=1.2)
     stat(s, x2, BODY_TOP + 3.05, w2, f"{f['n_inf']} of {f['scoreable']}",
          "truth models that grow on any scored Biolog medium", h=1.2)
@@ -3244,7 +3246,8 @@ def s18d_gem_result(prs, D):
         f"two or more genomes) changes glucose flux agreement by {sg(pw['median'])} at the median "
         f"over {pw['n']} organisms. "
         + (("Against the baselines on growth sets, internal and exchange fluxes, "
-            + " and ".join(nshort[a] for a in f["ahead_all"]) + " are ahead in every test; "
+            + " and ".join(nshort[a] for a in f["ahead_all"])
+            + (" is" if len(f["ahead_all"]) == 1 else " are") + " ahead in every test; "
             "the tests that are not: " if f["ahead_all"] else
             "Against the baselines on growth sets, internal and exchange fluxes, the tests that "
             "do not find the arm ahead: ")
@@ -3252,6 +3255,9 @@ def s18d_gem_result(prs, D):
                        f"({q(m, a, n)})" for a, n, m in f["misses"]) + ". " if f["misses"] else
            "Every arm is ahead of both baselines in every test of growth sets, internal and "
            "exchange fluxes. ")
+        + ("Growth sets scored as planned, over all 329 Biolog media (a sensitivity added after "
+           "the results were known)" + gem_329_changes(f["G"]) + ". "
+           if f["G"].get("paired_329") else "")
         + "Design and amendments: gem_flux_validation/DESIGN.md."))
     return s
 

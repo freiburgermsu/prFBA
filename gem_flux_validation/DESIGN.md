@@ -8,7 +8,8 @@ changes scoring only and was made while the main run was in progress, with parti
 medians on 19 to 29 organisms seen (see the amendment). Amendment 3 (about 11:20 PM CST to
 12:20 AM CST on 12-10) also changes scoring and reporting only, with medians on 52 organisms
 seen. Post-run additions (2026-12-10 morning) add reports and reproducibility only; see
-the end of "Amendments".
+the end of "Amendments". Amendment 4 (2026-12-11) extends the MAG arm down to 0.02%
+completeness on the same organisms, after the main results were known.
 
 ## Question
 
@@ -312,3 +313,69 @@ a test or a call in the declared family; each adds a report or makes one reprodu
   included. This confirms on the main run the pilot's finding that the ATP-corrected drafts
   are loop-free and that each loop needs a gapfilled reaction; which reactions carry each
   loop (1 to 3 in the pilot) and the upstream-integration check were traced on the pilot only.
+
+### Amendment 4 (2026-12-11, written ~3:05 PM CST, before any of its models was built): the MAG arm down to 0.02% completeness
+
+Asked by Andrew on 12-11 ("build and test this same panel against MAGs down to and below the 1%
+completion level until the simulated function matches that of the V4"; "yes, run the direct test"),
+after the main results. **Not blind:** the main run's results were known, and so was a post-hoc
+floor analysis (`scripts/diag/mag_lowc_picks.py`, `data/main/mag_lowc_{picks,bounds}.json`, 12-10).
+That analysis recomputed the MAG picks at 90% to 1% and scored every changed pick that had not been
+built at 0. Under that floor the MAG arm stayed ahead of V4 at every completeness to 1% on Biolog,
+to 10% on internal flux and to 30% on exchange flux. Those rows are floors, not estimates; this
+amendment replaces them with built models.
+- **Method unchanged since the run, so the main test is not rerun.**
+  - Commits after the run's `e3414a1` touch `gem_flux_validation/`, the decks and figures, and
+    `mag_pipeline/`.
+  - The `mag_pipeline/` changes are read-mapping flags for metagenome reads (`-N`, `-p`), gene DNA
+    in built genomes (functions, aliases and k/n unchanged: `analysis/gene_dna`), and memory floors.
+  - The selection, synthesis, E3 and objective code last changed on 11-15.
+  - The pins are unchanged: ModelSEEDpy c2e31a0, templates 21a8084, ModelSEEDDatabase e8446e3e.
+  - The extension uses the same code and pins.
+- **Drafts:** none are new. Every tier's panel skani hits already exist (`plan_lowc.py`'s docstring
+  lists them):
+  - the main grid: 90, 70, 50 and 30%;
+  - the low-completeness sweep (`synth_mags.py`, whole fragments): 25, 20, 15, 10, 7, 5, 3, 2 and 1%;
+  - the sub-1% sweep (`lowc_sub1/synth_trunc.py`, the overshooting fragment cut, so a draft's size
+    tracks its target): 2, 1, 0.5, 0.3, 0.2, 0.1, 0.05, 0.03 and 0.02%. Its 2% and 1% bridge the
+    two generators.
+- **Sample:** the same 200 organisms. Only organisms with a scoreable truth (169) are built and scored.
+- **Exclusion regimes** (`lowc_sub1/REPORT.md`):
+  - **`fixed` (primary).** The main run's rule (`gemrun`), plus the references the source's own 100%
+    draft finds at ANI ≥ 95. A few-kb draft can read a same-species reference below 95 and keep it.
+    `fixed` equals `gemrun` at 100% (checked 200/200), so its 100% arm is the main run's.
+  - **`gemrun`** is reported for continuity.
+  - **`v4matched`** (sensitivity) also removes the panel genomes the V4 cell removed. It has its own
+    100% arm, and only 80 of 200 organisms resolve under it at 100%.
+- **Picks:** `plan_lowc.py` (`data/lowc/plan.json`), the main run's selection code.
+  - Checks, all 200/200: gemrun 100% and 50% picks equal the main plan's, and fixed equals gemrun
+    at 100%.
+  - 282 distinct function sets were not built in the main run. 227 belong to organisms with a
+    scoreable truth.
+- **Build:** `run_lowc.py` (unit `gemflux-lowc`, FM, Gurobi on CPU, 10 workers).
+  - It uses `run_models.build_model` and the main run's readouts.
+  - pFBA runs on every medium where the model or the truth model grows. The truth's growth set comes
+    from the main run's record; the truth is not rebuilt.
+  - prFBA objective readouts are not computed.
+  - **Identity control:** 10 organisms' main-run MAG 100% models are rebuilt in this runner and must
+    reproduce the main record (`identity_control.compare`). Their pFBA flux differences are reported.
+- **Scoring:** `score_lowc.py` applies `score.score_cell` and `score.model_gates` unchanged, against
+  the main run's truth record. A cell whose function set was built in the main run takes the main
+  run's model record.
+- **Comparison:** per regime, tier and primary readout (Biolog Jaccard, internal and exchange
+  Ruzicka), the MAG arm against `s16_v4_excl` on organisms scoreable in both. Each comparison
+  reports n, the median and mean difference, and the 95% bootstrap CI of the mean (2,000 resamples,
+  seed 1729). The test is Wilcoxon signed-rank.
+  - The `fixed` family is every tier below 100% × 3 readouts, BH over 66 tests. `gemrun` has its own
+    66-test family, and `v4matched` its own 69, since it includes its own 100% arm.
+  - **Ahead** follows the main family's rule: q < 0.05 over ≥ 5 organisms, with the direction from
+    the median and the mean breaking a zero median.
+- **"Matches V4"** is declared per readout and for all three together. The tiers are walked from
+  100% down through `synth_mags` to 1%, then `synth_trunc` from 0.5% to 0.02%.
+  - The **first tier at which the MAG arm is not ahead** is reported, with at least 20 pairs.
+  - So is the **highest tier below which it is never ahead again**.
+  - **Parity** means the mean difference's CI includes 0. **Crossover** means V4 is ahead by the
+    same rule.
+  - If the arm is still ahead at the last tier with ≥ 20 pairs, the result is "not reached before
+    the MAG arm stops answering". The tiers below are reported descriptively.
+  - The answer rate is reported per tier: an abstaining MAG gives no model.

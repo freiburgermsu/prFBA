@@ -1355,3 +1355,18 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - fragments/ is 14 GB with gene DNA (SF2 was 3.8 GB without); /mnt/hot 875 GB free; the lane stops under 150.
   - The rest started at 2:19 PM with SF2_A_H2O first (its redo: E1 at -p 0.2 under way). Taxfold told; it waits for
     SF2's tophits.
+- ~2:30 PM CST 12-11 (advisor follow-ups):
+  - pipeline.py --min-free-gb default 40 -> 20 (live tree; the snapshot is untouched, the lane's stages guard
+    themselves).
+  - s78_one.sh (atomic): record-only verify_run.py after every run (<S>.verify.json, "verify: ok|FAILED" in <S>.out);
+    du of the symlinked dirs fixed. SF2's instance predates this: verify SF2 by hand.
+  - TODO after SF2: confirm reads -p 0.2 on SF2's REAL reads.paf.gz. Extract the 200k-sample rows (p_sweep.py prod
+    logic) and compare decisions with the emulated 0.2 arm and the permissive map, plus the rows against the
+    predicted +26% over 137.07 M. Until then the read -p 0.2 effect is "predicted from emulation".
+  - /mnt/hot capacity: R2_C_D2 used 17 GB (14 GB fragments/ with DNA + 3.2 GB clusters/). 38 runs x 17-22 GB is
+    ~650-840 GB against 875 GB free minus the 150 GB stop (~725 GB), so the lane may stop near the end. /mnt/cold has
+    926 GB free and /mnt/warm 654 GB. Andrew to decide (move finished runs' fragments/ to /mnt/cold, or lower the
+    stop).
+  - Asked taxfold whether its G1m build attaches gene DNA and reads the DNA versions of MAG genomes.
+- 2:21 PM CST 12-11: taxfold's R2_C_D2 chain started (cpg-R2_C_D2-<step> units with MemoryMax: map-mags 24G,
+  hits 16G, build 32G, pool 40G; the pool step waits for >= 60 GB, or >= 107 GB while the lane is in step 8).

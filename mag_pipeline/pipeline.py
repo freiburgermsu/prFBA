@@ -101,7 +101,7 @@ later stage (each stage's own resume rules still apply: refine resumes its loop,
 cluster reuse their keyed intermediates); --only runs one stage. The driver stops at the first
 stage that fails and exits with its code. Before a stage without its own memory guard it waits
 (--wait-mem-h, default 6 h) until FM's MemAvailable covers the stage's expected peak plus
---min-free-gb (40, the FM rule); fragments and cluster guard their mapping themselves.
+--min-free-gb (20, the FM rule; 40 before 2026-12-11); fragments and cluster guard their mapping themselves.
 
 Run it detached, e.g.
     systemd-run --user --unit magp-pipeline-<S> -p LimitNOFILE=1048576 -p Nice=10 \\
@@ -735,7 +735,7 @@ def add_cli(sub):
                         "run with reads (a later plan that does not rerun recruit is allowed "
                         "only while recruit's whole-pool table is valid; module docstring): "
                         "add --until fragments (or earlier) or 'cluster=--no-reads'")
-    r.add_argument("--min-free-gb", type=float, default=40.0)
+    r.add_argument("--min-free-gb", type=float, default=20.0)
     r.add_argument("--wait-mem-h", type=float, default=6.0)
     r.add_argument("--adopt", action="store_true",
                    help="count a stage with no record but with its outputs present as done "

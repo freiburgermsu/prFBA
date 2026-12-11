@@ -106,4 +106,12 @@ echo "[$(stamp)] step 8 to top hits: reads $R1 $R2, $T8 threads, temp $TMP/mm2sp
 /usr/bin/time -v "$PY" -m mag_pipeline cluster --run-dir "$R" --threads "$T8" --split-index 4G \
     --tmp-dir "$TMP/mm2split" --reads1 "$R1" --reads2 "$R2" --stop-after tophits \
     >> "$R/logs/cluster_tophits.log" 2>&1
-echo "[$(stamp)] done: $(du -sh "$R/fragments" | cut -f1) fragments/, $(du -sh "$R/clusters/work" | cut -f1) clusters/work"
+echo "[$(stamp)] done: $(du -sh "$R/fragments/" | cut -f1) fragments/, $(du -sh "$R/clusters/work/" | cut -f1) clusters/work"
+# Record-only checks of every lane run (gate_lane.sh also checks its first run, and there a failure stops the lane):
+# placement, gene DNA, flags, top hits, memory -> /mnt/hot/magp_s78/<S>.verify.json; a failure is logged, the lane goes on.
+if "$PY" "$PKG/analysis/step78_launch/verify_run.py" "$S" --snapshot "$TAG" --need-gb "$NEED_GB" \
+    > "/mnt/hot/magp_s78/$S.verify.out" 2>&1; then
+  echo "[$(stamp)] verify: ok"
+else
+  echo "[$(stamp)] verify: FAILED (/mnt/hot/magp_s78/$S.verify.json)"
+fi

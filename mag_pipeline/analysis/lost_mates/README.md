@@ -342,7 +342,11 @@ or keep `-p 0.5`) and step 7's E1 at `-p 0.2` (recommended). `cluster.STEP8_P` n
   - the emulated 0.2 arm;
   - the `-p 0.5` production.
 - **Cost.**
-  - Sample rows, real `-p 0.2` over `-p 0.5`, against the emulated 1.262.
+  - Sample rows, real `-p 0.2` over `-p 0.5` production, against emulated 0.2 over the same production rows.
+    - That ratio is 1.170: 1,126,772 over 963,330 rows. It was corrected at 2:52 PM CST, before any real output, after
+      a smoke test of `real_p02.py` on the old data.
+    - Result 2's 1.262 is over the emulated 0.5 arm, which keeps fewer rows than production.
+    - So the whole-map prediction is about 160 M lines, +17%, not the +26% quoted on 12-11.
   - The whole map's PAF lines, time and peak against the `-p 0.5` map's 137,067,156 lines, 4,724 s and 42.7 GB.
 - **Side checks, reported without a criterion:**
   - E1: the production rows against `contig_sweep/direct02_E.paf.gz`. Same queries and targets, so equal sets are

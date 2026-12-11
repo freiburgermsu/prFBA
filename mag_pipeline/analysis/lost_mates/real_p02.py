@@ -35,7 +35,6 @@ OUT = "/mnt/hot/lost_mates/SF2_A_H2O/real_p02"
 RES = os.path.join(HERE, "results")
 N_CAP = PS.N_CAP
 OLD_READS = dict(paf_lines=137_067_156, seconds=4723.6, peak_child_rss_gb=42.68)   # clusters/work_p05/map.json
-EMULATED_ROWS_REL = 1.262                                       # Result 2, rows_rel_05 at 0.2
 
 
 def _key(b):
@@ -91,7 +90,8 @@ def _targets(path):
 def _map_stats(path, key):
     m = json.load(open(path))
     s = m.get(key) or {}
-    return dict(params=(m.get("params") or {}).get(key), paf_lines=s.get("paf_lines"), seconds=s.get("seconds"),
+    params = (m.get("params") or {}).get({"contigs": "contig"}.get(key, key))       # map.json names it "contig"
+    return dict(params=params, paf_lines=s.get("paf_lines"), seconds=s.get("seconds"),
                 peak_child_rss_gb=s.get("peak_child_rss_gb"), cmd=s.get("cmd"))
 
 
@@ -175,7 +175,9 @@ def cmd_score():
         status={k: dict(v) for k, v in status.items()}, diff={k: dict(v) for k, v in diff.items()},
         informative_perm=int(inf_perm), changed_vs_perm_share_of_informative=share,
         rows=dict(rows), rows_real02_over_p05=rows["real02"] / max(rows["p05"], 1),
-        rows_emulated_over_p05=EMULATED_ROWS_REL,
+        # the prediction: emulated 0.2 over production's -p 0.5 rows (Result 2's 1.262 was over the emulated 0.5
+        # arm, which keeps fewer rows than production: 1.170 on this sample, smoke test 2026-12-11)
+        rows_emulated02_over_p05=rows["emu02"] / max(rows["p05"], 1),
         whole_map=dict(new={k: mnew[k] for k in ("paf_lines", "seconds", "peak_child_rss_gb")}, old=OLD_READS,
                        lines_ratio=(mnew["paf_lines"] or 0) / OLD_READS["paf_lines"]),
         examples=ex)

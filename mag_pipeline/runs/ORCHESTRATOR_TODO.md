@@ -1355,7 +1355,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - fragments/ is 14 GB with gene DNA (SF2 was 3.8 GB without); /mnt/hot 875 GB free; the lane stops under 150.
   - The rest started at 2:19 PM with SF2_A_H2O first (its redo: E1 at -p 0.2 under way). Taxfold told; it waits for
     SF2's tophits.
-- ~2:30 PM CST 12-11 (advisor follow-ups):
+- ~2:22 PM CST 12-11 (advisor follow-ups):
   - pipeline.py --min-free-gb default 40 -> 20 (live tree; the snapshot is untouched, the lane's stages guard
     themselves).
   - s78_one.sh (atomic): record-only verify_run.py after every run (<S>.verify.json, "verify: ok|FAILED" in <S>.out);
@@ -1370,3 +1370,12 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Asked taxfold whether its G1m build attaches gene DNA and reads the DNA versions of MAG genomes.
 - 2:21 PM CST 12-11: taxfold's R2_C_D2 chain started (cpg-R2_C_D2-<step> units with MemoryMax: map-mags 24G,
   hits 16G, build 32G, pool 40G; the pool step waits for >= 60 GB, or >= 107 GB while the lane is in step 8).
+- ~2:25 PM CST 12-11: taxfold answered on gene DNA. The G1m production build writes NO genome objects: genomes.tsv,
+  assignment.parquet and fold tables only; no synth.build or gene_seqs.patch.
+  - Its maps use plain sequence (final/bins/*.fa contigs, recruit/db/inputs/refs/<gid>.fna).
+  - In the shadow pool, MAG entries resolve to the DNA versions via cluster_pool._final_mags, and greedy entries are
+    object_status deferred.
+  - Objects with DNA would come from cluster_pgenome.build_genomes(gene_seqs_store=/mnt/hot/mag_gene_seqs) (pilot:
+    99.92% of features).
+  - OPEN for Andrew: build objects (with DNA) for all greedy genomes, or only for pooled ones (none so far).
+  - Taxfold also gates on "verify: FAILED".

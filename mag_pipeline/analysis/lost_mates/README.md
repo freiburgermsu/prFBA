@@ -302,3 +302,7 @@ lane wait for his answer.
 - E1: `-p 0.2` is recommended (`fragments.E1_MM_EXTRA`).
 - Contigs: no tested pri_ratio meets the bound. The reference `-p 0.01` itself is the candidate, since it costs the
   same time and memory (`cluster.CONTIG_MM_EXTRA`, a frozen-file edit).
+
+**Decision** (Andrew, 2026-12-11, about 10:20 AM CST): step 8's contigs at `-p 0.2` (offered `-p 0.01`, recommended,
+or keep `-p 0.5`) and step 7's E1 at `-p 0.2` (recommended). `cluster.STEP8_P` now covers both of step 8's maps and
+`fragments.E1_P` covers E1. SF2_A_H2O's E1 and step 8 are redone in the lane.

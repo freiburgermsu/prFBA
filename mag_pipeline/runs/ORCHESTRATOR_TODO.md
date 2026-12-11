@@ -1291,3 +1291,6 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     direct -p 0.2 changes 0.67%. No tested p meets 0.1%; -p 0.01 costs the same time and memory (2.85x rows).
   - E1: production 0.61%; -p 0.2 changes 0.070%, which meets the bound.
   - Both NON-BENIGN, so both go to Andrew; the snapshot and lane HOLD until he answers.
+- ~10:20 AM CST 12-11: ANDREW (AskUserQuestion): contigs -p 0.2 (I recommended -p 0.01) and E1 -p 0.2 (recommended).
+  Done: cluster.STEP8_P = 0.2 for contigs and reads (frozen-file edit approved by the answer); fragments.E1_P = 0.2;
+  tests 1101 pass. Next: snapshot, gate_lane.sh (R2_C_D2 -> verify -> lane37), then SF2 (E1 + step 8 redo).

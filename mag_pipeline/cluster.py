@@ -27,9 +27,9 @@ Pool (step 8 input). From the run directory:
   Output fragment ids: contigs keep their step-6 (else step-7) names; read pairs are
   '<sample>__reads|<ordinal>'.
 
-Top hits. minimap2 against REFDB with step 8's flags (CONTIG_MM_EXTRA: -c -N 1000 -p 0.5, i.e.
-fragsearch.PRODUCTION_MM_EXTRA with -N raised from 50 to 1000 on 2026-12-10, step 8 only; READ_MM_EXTRA: the
-same with -p 0.2 since 2026-12-11, STEP8_READ_P) and a split index (-I 4G --split-prefix; DESIGN 11):
+Top hits. minimap2 against REFDB with step 8's flags (CONTIG_MM_EXTRA / READ_MM_EXTRA: -c -N 1000 -p 0.2, i.e.
+fragsearch.PRODUCTION_MM_EXTRA with -N raised from 50 to 1000 on 2026-12-10 and -p lowered from 0.5 to 0.2 on
+2026-12-11, STEP8_N_CAP / STEP8_P, step 8 only) and a split index (-I 4G --split-prefix; DESIGN 11):
   * contigs: -x map-ont;
   * reads: -x sr plus --secondary=yes and --frag=no. minimap2 2.28's sr preset sets
     --secondary=no, so with the -c -N -p flags alone a read keeps only its primary alignment and its
@@ -235,12 +235,15 @@ def _with_n_cap(extra, n):
     return tuple(ex)
 
 
-#: Step 8's read -p: 0.2 (Andrew 2026-12-10 ~11:10 PM CST, "Adopt -p 0.2, test contigs too"; this file's edit
-#: approved with it). analysis/lost_mates: at -p 0.5, minimap2's chain-score ratio drops secondaries whose alignment
-#: score is close to the best, which changes the top-hit set of 0.66% of informative read pairs (SF2_A_H2O, against a
-#: -p 0.01 map); at -p 0.2 the decisions equal -p 0.01 outside the capped stratum, for +26% PAF rows. Reads only:
-#: contigs keep -p 0.5 unless the contig test (lost_mates README, Amendment 2) adopts it.
-STEP8_READ_P = "0.2"
+#: Step 8's -p: 0.2, reads and contigs. analysis/lost_mates: minimap2's -p acts on chain scores, so at -p 0.5 it
+#: drops secondaries whose alignment score is close to the best. On SF2_A_H2O, against a -p 0.01 map:
+#:   reads (Andrew 2026-12-10 ~11:10 PM CST, "Adopt -p 0.2, test contigs too"; this file's edit approved with it):
+#:     -p 0.5 changes the top-hit set of 0.66% of informative pairs; -p 0.2 equals -p 0.01 outside the capped
+#:     stratum, for +26% PAF rows;
+#:   contigs (Amendment 2, Result 3; Andrew 2026-12-11 ~10:20 AM CST chose -p 0.2, approving this edit): -p 0.5
+#:     changes 3.17% of informative contigs (161 get another best genome), -p 0.2 0.67%, for 1.6x rows at the
+#:     same time and memory (the map is index-bound).
+STEP8_P = "0.2"
 
 
 def _with_flag(extra, flag, value):
@@ -249,8 +252,8 @@ def _with_flag(extra, flag, value):
     return tuple(ex)
 
 
-CONTIG_MM_EXTRA = _with_n_cap(F.PRODUCTION_MM_EXTRA, STEP8_N_CAP)
-READ_MM_EXTRA = (*_with_flag(CONTIG_MM_EXTRA, "-p", STEP8_READ_P), "--secondary=yes", "--frag=no")
+CONTIG_MM_EXTRA = _with_flag(_with_n_cap(F.PRODUCTION_MM_EXTRA, STEP8_N_CAP), "-p", STEP8_P)
+READ_MM_EXTRA = (*CONTIG_MM_EXTRA, "--secondary=yes", "--frag=no")
 
 KIND_CONTIG, KIND_PAIR = 0, 1
 KIND_NAMES = ("contig", "read_pair")

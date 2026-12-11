@@ -1222,9 +1222,10 @@ After step 6, a leftover contig with length ≥ L\*(engine) that resolves (n_sel
 own synthetic genome; fragments selecting the same reference set share one genome
 (`fragments/synth/`, keyed by the sorted reference ids). Long contigs use skani vs GTDB r226
 (E2); shorter ones minimap2 against the local BV-BRC reference collection (REFDB: panel +
-sludge + the pipeline's reference cache; `-x map-ont -c -N 1000 -p 0.5`, `fragments.E1_MM_EXTRA`, since
-2026-12-10, -N 50 before: the pilot in `analysis/step7_ncap` passed its pre-declared criterion, with 2 of
-34,368 E1 fragments changed on R2A_B_H2O.v2 and no cost increase). Outputs: `fragments/routing.tsv`
+sludge + the pipeline's reference cache; `-x map-ont -c -N 1000 -p 0.2`, `fragments.E1_MM_EXTRA`. -N 1000
+since 2026-12-10, -N 50 before: the pilot in `analysis/step7_ncap` passed its pre-declared criterion, with 2 of
+34,368 E1 fragments changed on R2A_B_H2O.v2 and no cost increase. -p 0.2 since 2026-12-11, -p 0.5 before:
+`analysis/lost_mates` Result 3, see DESIGN 9). Outputs: `fragments/routing.tsv`
 (`fragment length engine resolved tier n_selected genome_key route reason`),
 `fragments/synth/`, `fragments/summary.json`.
 
@@ -1353,8 +1354,8 @@ designs have numbers.
   are pooled (`cluster.pool_contigs` pools every other status; tested). Before cluster the
   driver checks recruit-qc's gate and, when `fragments/pool.json` exists, that it was built from
   the current contig table.
-* **Top hits**: minimap2 against REFDB (`-N 1000 -p 0.5` since 2026-12-10, `-N 50` before; reads
-  `-p 0.2` since 2026-12-11; sr preset for reads, map-ont for contigs); a fragment's top-hit set = genomes with alignment score ≥ 0.9 × its best (pairs:
+* **Top hits**: minimap2 against REFDB (`-N 1000 -p 0.2` since 2026-12-11; `-N 1000 -p 0.5` from
+  2026-12-10, `-N 50` before; sr preset for reads, map-ont for contigs); a fragment's top-hit set = genomes with alignment score ≥ 0.9 × its best (pairs:
   per-genome sum over both mates). Fragments with no hit are `no_hit`; with > 50 genomes in the
   set, `uninformative` (conserved regions); both are recorded and not clustered.
 * **Vectors**: W[f, g] = score(f, g) / best(f) over the top-hit set, column weight
@@ -1455,9 +1456,15 @@ designs have numbers.
     dropped genomes the 0.9 x best AS rule would have kept. On SF2_A_H2O, against a -p 0.01 map of
     200,000 pairs, production's rows changed the top-hit decision of 0.66% of informative pairs;
     -p 0.2 equals -p 0.01 outside the capped stratum, for +26% PAF rows, and lifts taxfold's C0 on
-    the sample from 98.36% to 99.49%. Contigs and step 7's E1 keep -p 0.5 until the same test on
-    them (lost_mates README, Amendment 2) says otherwise. Importing a read PAF mapped at -p 0.5 is
-    refused. `calibration_label()` stays `uncalibrated`.
+    the sample from 98.36% to 99.49%. Importing a read PAF mapped at -p 0.5 is refused.
+    `calibration_label()` stays `uncalibrated`.
+  * *Contigs and E1 at -p 0.2 (2026-12-11).* The same test on step 8's contigs and step 7's E1
+    (lost_mates README, Amendment 2, Result 3: real maps, since the emulation controls failed on
+    map-ont): against -p 0.01, -p 0.5 changed 3.17% of informative contigs (161 with another best
+    genome, because a contig's per-genome score sums its blocks) and 0.61% of informative E1
+    fragments; -p 0.2 changed 0.67% and 0.070%. Both maps are index-bound, so the cost is PAF rows
+    (1.6x, 2x), not time or memory. Andrew chose -p 0.2 for both on 2026-12-11, about 10:20 AM CST
+    (`cluster.STEP8_P` for contigs and reads, `fragments.E1_P`).
   * *Tier labels* are miscalibrated beyond the species tier (pilot: genus tier 16 of 23 right;
     pilot2: 22 of 58 clusters at species tier, all wrong by construction). Deriving tiers from
     the genome-level ANI of the consensus references would be a DESIGN 9 change.

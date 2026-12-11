@@ -74,8 +74,8 @@ Routing (bands by fragment length L):
          per contig: fragsearch.search_skani); hit accessions -> BV-BRC ids through the r226 map
          with refs.translate_record (the step-1 translation); lineage = the accession's GTDB r226
          names (refs.gtdb_lineage), one namespace per record as in step 1.
-  e1     min_len_e1 <= L < min_len_e2: minimap2 -x map-ont -c -N 1000 -p 0.5 (E1_MM_EXTRA; -N 50 before
-         2026-12-10) against REFDB (refdb.map, -I 4G --split-prefix); lineage = refdb.lineage (NCBI, as the
+  e1     min_len_e1 <= L < min_len_e2: minimap2 -x map-ont -c -N 1000 -p 0.2 (E1_MM_EXTRA; -N 50 before
+         2026-12-10, -p 0.5 before 2026-12-11) against REFDB (refdb.map, -I 4G --split-prefix); lineage = refdb.lineage (NCBI, as the
          length study).
   below  shorter, or every engine that could take it is off: left for step 8.
 Each searched fragment: fragsearch.to_record + select_fragment with FRAGMENT_KNOBS (--knob
@@ -191,7 +191,12 @@ E1_PRESET = "map-ont"
 #: 34,368 E1 fragments every uncapped fragment kept its outcome, and 2 of the 368 that reached the -N 50 cap changed
 #: (one gained resolution, one changed its reference set). The run took 1,245 s and peaked at 28.9 GB, against
 #: 1,203 s and 33.3 GB at -N 50. fragsearch.py and the length study keep -N 50 (the floor L* was measured there).
-E1_MM_EXTRA = tuple("1000" if i and F.PRODUCTION_MM_EXTRA[i - 1] == "-N" else x
+#: -p 0.2 since 2026-12-11 (analysis/lost_mates, Amendment 2, Result 3; Andrew ~10:20 AM CST chose -p 0.2, as the
+#: pre-declared rule recommended): on SF2_A_H2O's 61,225 E1 fragments, against a -p 0.01 map, -p 0.5 changed 0.61%
+#: of informative outcomes and -p 0.2 0.070% (within the 0.1% bound), for 2x PAF rows at the same time and memory.
+E1_P = "0.2"
+E1_MM_EXTRA = tuple("1000" if i and F.PRODUCTION_MM_EXTRA[i - 1] == "-N" else
+                    E1_P if i and F.PRODUCTION_MM_EXTRA[i - 1] == "-p" else x
                     for i, x in enumerate(F.PRODUCTION_MM_EXTRA))
 KEY_TAG = "frag"
 KEY_MAX = 160

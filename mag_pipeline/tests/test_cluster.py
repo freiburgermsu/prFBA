@@ -213,15 +213,15 @@ def test_paf_import_record_flags(tmp_path):
     assert CL.paf_import_record(paf, "read_pair", n_queries=6)["n_sequences_mapped"] == 18
     for bad in (good.replace(" --secondary=yes", ""), good.replace("-N 1000", "-N 5"),
                 good.replace("-N 1000", "-N 50"),      # step 8's cap before 2026-12-10: refused
-                good.replace("-p 0.2", "-p 0.5"),      # step 8's read -p before 2026-12-11: refused
+                good.replace("-p 0.2", "-p 0.5"),      # step 8's -p before 2026-12-11: refused
                 good.replace("-x sr", "-x map-ont"), good.replace(" --split-prefix tmp/part", "")):
         (d / "minimap2.log").write_text(bad)
         with pytest.raises(ValueError):
             CL.paf_import_record(paf, "read_pair")
-    (d / "minimap2.log").write_text(good.replace("-x sr", "-x map-ont"))     # contigs keep -p 0.5
-    with pytest.raises(ValueError, match="-p 0.2"):
-        CL.paf_import_record(paf, "contig")
     (d / "minimap2.log").write_text(good.replace("-x sr", "-x map-ont").replace("-p 0.2", "-p 0.5"))
+    with pytest.raises(ValueError, match=r"-p 0.5 \(want 0.2\)"):   # contigs at -p 0.2 since 2026-12-11 too
+        CL.paf_import_record(paf, "contig")
+    (d / "minimap2.log").write_text(good.replace("-x sr", "-x map-ont"))
     assert CL.paf_import_record(paf, "contig")["preset"] == "map-ont"
     os.remove(d / "minimap2.log")
     with pytest.raises(FileNotFoundError):

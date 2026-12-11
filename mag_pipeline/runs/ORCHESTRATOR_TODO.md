@@ -1370,7 +1370,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Asked taxfold whether its G1m build attaches gene DNA and reads the DNA versions of MAG genomes.
 - 2:21 PM CST 12-11: taxfold's R2_C_D2 chain started (cpg-R2_C_D2-<step> units with MemoryMax: map-mags 24G,
   hits 16G, build 32G, pool 40G; the pool step waits for >= 60 GB, or >= 107 GB while the lane is in step 8).
-- ~2:25 PM CST 12-11: taxfold answered on gene DNA. The G1m production build writes NO genome objects: genomes.tsv,
+- ~2:23 PM CST 12-11: taxfold answered on gene DNA. The G1m production build writes NO genome objects: genomes.tsv,
   assignment.parquet and fold tables only; no synth.build or gene_seqs.patch.
   - Its maps use plain sequence (final/bins/*.fa contigs, recruit/db/inputs/refs/<gid>.fna).
   - In the shadow pool, MAG entries resolve to the DNA versions via cluster_pool._final_mags, and greedy entries are
@@ -1379,3 +1379,14 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     99.92% of features).
   - OPEN for Andrew: build objects (with DNA) for all greedy genomes, or only for pooled ones (none so far).
   - Taxfold also gates on "verify: FAILED".
+- 2:42 PM CST 12-11: SF2_A_H2O's redo failed in step 7 (rc=3) after E1 at -p 0.2 finished (332,616 PAF lines, 1,397 s,
+  peak 28.6 GB). Its 12-10 e2/search.json carried a key over the skani DB path, which lies inside the code snapshot
+  (runs/code_snapshots/s78_n1000_2026-12-10/...); the new snapshot's path gave another key (StaleStage 74cd9a49d0c2013a
+  != 4a8a916c918d30cf), although the database is the same GTDB r226. The lane went on to R1_A_D1.
+  - 2:46 PM CST: stopped magp-s78-gate (R1_A_D1 was 4 min into E1; its .mm2split.1248728 temp, 83 MB, is left),
+    cleared SF2's e2/ with the snapshot's fragments.redo(run, 'e2'), and relaunched the lane as magp-s78-lane
+    (lane.sh, same snapshot and lane37.txt, NEED_GB=67). SF2_A_H2O runs first again: pool and the new E1 kept, E2
+    rerunning (skani, CPU), then the build and step 8. R1_A_D1 and the rest follow.
+  - Only SF2_A_H2O had step-7 output from an older snapshot; the other 37 start fresh, so the lane is not exposed.
+  - OPEN (code, not changed mid-lane): fragments' e2 key names the DB by path, so any new code snapshot makes every
+    finished run's E2 stale. Keying it on the DB's content (a stamp of its files) would fix that.

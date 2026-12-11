@@ -26,7 +26,9 @@ stamp() { TZ=America/Chicago date '+%Y-%m-%d %H:%M:%S %Z'; }
 NEED_GB=${NEED_GB:-67}; WAIT_H=${WAIT_H:-12}
 # A run whose step 7 is already done (pipeline.json) is redone only with the marker /mnt/hot/magp_s78/<S>.redo7
 # (SF2_A_H2O, 2026-12-11: E1 at -p 0.2 and genomes with gene DNA; its e1/ and synth/ were cleared with
-# fragments.redo(run, 'e1') beforehand, so --redo fragments resumes from its keyed intermediates).
+# fragments.redo(run, 'e1') beforehand, so --redo fragments resumes from its keyed intermediates; its 12-10 e2/ was
+# keyed to the older snapshot's skani DB path and stopped the first attempt with StaleStage at 2:42 PM CST, so it
+# was cleared the same way, fragments.redo(run, 'e2'), at 2:46 PM CST).
 REDO7=(); [ -f "/mnt/hot/magp_s78/$S.redo7" ] && REDO7=(--redo fragments)
 t0=$(date +%s)
 echo "[$(stamp)] step 7 (driver, until fragments${REDO7:+, ${REDO7[*]}})"

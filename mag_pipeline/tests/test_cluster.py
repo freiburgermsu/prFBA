@@ -197,7 +197,7 @@ def test_paf_import_record_flags(tmp_path):
             "[M::worker_pipeline::4.0*1.0] mapped 6 sequences\n"
             "[M::worker_pipeline::5.0*1.0] mapped 6 sequences\n")
     good = (run_ + "[M::main] Version: 2.28-r1209\n[M::main] CMD: minimap2 -x sr -c -N 1000 "
-            "-p 0.5 --secondary=yes --frag=no -t 32 -I 4G --split-prefix tmp/part - query.gz\n"
+            "-p 0.2 --secondary=yes --frag=no -t 32 -I 4G --split-prefix tmp/part - query.gz\n"
             "[M::main] Real time: 5.1 sec; CPU: 9.0 sec; Peak RSS: 1.0 GB\n")
     (d / "minimap2.log").write_text(good)
     rec = CL.paf_import_record(paf, "read_pair")
@@ -213,11 +213,15 @@ def test_paf_import_record_flags(tmp_path):
     assert CL.paf_import_record(paf, "read_pair", n_queries=6)["n_sequences_mapped"] == 18
     for bad in (good.replace(" --secondary=yes", ""), good.replace("-N 1000", "-N 5"),
                 good.replace("-N 1000", "-N 50"),      # step 8's cap before 2026-12-10: refused
+                good.replace("-p 0.2", "-p 0.5"),      # step 8's read -p before 2026-12-11: refused
                 good.replace("-x sr", "-x map-ont"), good.replace(" --split-prefix tmp/part", "")):
         (d / "minimap2.log").write_text(bad)
         with pytest.raises(ValueError):
             CL.paf_import_record(paf, "read_pair")
-    (d / "minimap2.log").write_text(good.replace("-x sr", "-x map-ont"))
+    (d / "minimap2.log").write_text(good.replace("-x sr", "-x map-ont"))     # contigs keep -p 0.5
+    with pytest.raises(ValueError, match="-p 0.2"):
+        CL.paf_import_record(paf, "contig")
+    (d / "minimap2.log").write_text(good.replace("-x sr", "-x map-ont").replace("-p 0.2", "-p 0.5"))
     assert CL.paf_import_record(paf, "contig")["preset"] == "map-ont"
     os.remove(d / "minimap2.log")
     with pytest.raises(FileNotFoundError):
@@ -878,14 +882,14 @@ def test_tier_float32_tolerance(n):
 # ------------------------------------------------------------- memory guard (review #8)
 def test_memory_guard_refuses_and_records(toy_run, monkeypatch):
     rd, targets = toy_run["run_dir"], toy_run["targets"]
-    monkeypatch.setattr(CL, "_mem_available_gb", lambda: 30.0)
-    with pytest.raises(RuntimeError, match="40 GB must stay free"):
+    monkeypatch.setattr(CL, "_mem_available_gb", lambda: 15.0)
+    with pytest.raises(RuntimeError, match="20 GB must stay free"):
         CL.run(rd, targets=targets, threads=1, split_index="40k", build=False)
     assert not os.path.exists(os.path.join(rd, "clusters", "work", "map.json"))
     monkeypatch.setattr(CL, "_mem_available_gb", lambda: 60.0)
     s = CL.run(rd, targets=targets, threads=1, split_index="40k", build=False)
     mg = s["mapping"]["reads"]["memory_guard"]
-    assert mg["available_gb"] == 60.0 and mg["keep_free_gb"] == 40 and 0.39 < mg["need_gb"] < 2
+    assert mg["available_gb"] == 60.0 and mg["keep_free_gb"] == 20 and 0.39 < mg["need_gb"] < 2
     # the model: one 4G part of REFDB is 0.4 + 7.2 x 4 GB, a full read batch 10 GB more
     assert CL.map_need_gb("read_pair", 41e9, "4G", 2e9) == pytest.approx(39.2)
     assert CL.map_need_gb("contig", 0.4e9, "200M", 50e6) == pytest.approx(0.4 + 1.44 + 0.2)
@@ -1182,7 +1186,7 @@ def test_launcher_script(toy_run, tmp_path):
                             targets_source="t", reads_paf=str(tmp_path / "hits.paf.gz"))
     text = open(path).read()
     for want in ("systemd-run --user", "--nice=10", "LimitNOFILE=1048576", "MemorySwapMax=0",
-                 f"MemoryMax={est['memory_max_gb']}G", f"-lt {est['memory_max_gb'] + 40}",
+                 f"MemoryMax={est['memory_max_gb']}G", f"-lt {est['memory_max_gb'] + CL.KEEP_FREE_GB}",
                  "--reads-paf", "mag_pipeline cluster"):
         assert want in text
     assert est["mapped_here"] == ["contig"] and os.access(path, os.X_OK)
@@ -1727,7 +1731,7 @@ def test_reference_ani_cache_and_guard(tmp_path, fake_skani, monkeypatch):
     assert rec["n_genomes"] == 3 and rec["n_pairs"] == 1 and rec["threads"] == 2
     assert rec["ani"] == {"tool": "skani triangle", "version": "skani 0.0-fake",
                           "options": ["-E", "--min-af", "0"]}
-    assert rec["memory_guard"]["need_gb"] == 1.0 and rec["memory_guard"]["keep_free_gb"] == 40
+    assert rec["memory_guard"]["need_gb"] == 1.0 and rec["memory_guard"]["keep_free_gb"] == 20
     assert 0 < rec["peak_rss_gb"] < 1 and rec["seconds"] >= 0 and "triangle" in rec["cmd"]
     assert rec["output"]["path"].endswith(".tsv.gz") and os.path.isfile(rec["output"]["path"])
     # the same genomes (any order, repeated, other threads): the cache, no skani run
@@ -1750,8 +1754,8 @@ def test_reference_ani_cache_and_guard(tmp_path, fake_skani, monkeypatch):
     assert e5 == [] and r5["n_pairs"] == 0 and r5["cmd"] is None
     assert len(fake_skani.calls()) == 4
     # the memory guard refuses before skani starts; --no-mem-guard runs it
-    monkeypatch.setattr(CL, "_mem_available_gb", lambda: 30.0)
-    with pytest.raises(RuntimeError, match="skani triangle: only 30 GB"):
+    monkeypatch.setattr(CL, "_mem_available_gb", lambda: 15.0)
+    with pytest.raises(RuntimeError, match="skani triangle: only 15 GB"):
         CL.reference_ani(["b", "c"], path_of, cache_dir=cd)
     assert len(fake_skani.calls()) == 4
     e6, r6 = CL.reference_ani(["b", "c"], path_of, cache_dir=cd, mem_guard=False)

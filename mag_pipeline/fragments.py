@@ -200,7 +200,7 @@ KEY_MAX = 160
 #: module is imported: select_e2 reads this name, so a later change to refs.TIE_BAND (a test's
 #: monkeypatch) does not reach it.
 TIE_BAND = R.TIE_BAND
-KEEP_FREE_GB = 40              # FM keeps this much memory available (CLAUDE.md)
+KEEP_FREE_GB = 20              # FM keeps this much memory available (CLAUDE.md; 40 before 2026-12-11)
 #: skani 0.3.2 search against GTDB r226: peak RSS 36.05 GB measured (2026-12-03 pilot, 100
 #: contigs, 4 threads). With --qi skani loads its marker inverted index (default with --qi or
 #: > 100 query files; 22 s loading markers + 317 s "full indexing" on FM at load ~90), then

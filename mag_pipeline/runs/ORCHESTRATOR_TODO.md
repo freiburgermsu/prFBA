@@ -1255,3 +1255,13 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   taxfold C0 97.28% vs 99% mate-loss question). Questions also asked: did -N 1000 acquire more genomes; can the
   genome DNA hold both reference and MAG contig DNA; design a study aligning the GPU score scale to minimap2 AS.
   40 GB -> 20 GB floor: still unanswered, unchanged.
+- ~11:10 PM CST 12-10: ANDREW'S ANSWERS (AskUserQuestion). (1) "Adopt -p 0.2, test contigs too": step 8 reads
+  go to -p 0.2 (analysis/lost_mates: -p 0.5 changes 0.66% of informative pairs vs production rows; -p 0.2 = -p 0.01
+  outside the capped stratum; C0 on the sample 98.36% -> 99.49%), and the same remap-and-replay test runs on step 8's
+  contigs and step 7's E1 before the fan-out. (2) "One run first": the lane starts with the smallest run; the other
+  37 follow only if its checks pass. (3) "Lower to 20 GB": FM's free-memory floor 40 -> 20 GB (CLAUDE.md,
+  KEEP_FREE_GB in fragments.py / cluster.py / qc.py, launcher step-8 wait 87 -> 67 GB). LIFTED for this only: the
+  cluster.py freeze (read -p and KEEP_FREE_GB). Taxfold [467e87] told; its cpg_prod hard-codes step 8's flags and will
+  follow.
+- 10:26 PM CST 12-10: lost-mates p_sweep done; gene-DNA fetch for SF2_A_H2O's 527 fragment sources done (0 errors);
+  store /mnt/hot/mag_gene_seqs 3,597 genomes (2,820 hardlinked from taxfold's store).

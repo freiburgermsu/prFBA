@@ -70,7 +70,7 @@ API (stable; cluster.py imports this module lazily):
   map(query_fa, out_paf_gz, *, preset, threads, split_index='4G', exclude=None, gids=None,
       tmp_dir=None, log_path=None, extra=None, targets_listing=None) -> summary dict.
       fragsearch.map_fragments over targets() with preset_extra(preset) (PRODUCTION_MM_EXTRA
-      -c -N 50 -p 0.5; for sr also --secondary=yes --frag=no, as cluster.READ_MM_EXTRA) and a
+      -c -N 50 -p 0.5; for sr cluster.READ_MM_EXTRA, -c -N 1000 -p 0.2 --secondary=yes --frag=no) and a
       split index (always --split-prefix, see fragsearch). Targets, bp, digest and stamp come
       from one manifest scan taken before mapping. The summary gains 'refdb' (targets, bp,
       targets_digest of the exact list mapped, manifest stamp digest); targets_listing writes
@@ -772,12 +772,12 @@ def subset(seeds, *, rank="Family", max_bp=400_000_000):
 
 # -------------------------------------------------------------------------------- map
 #: extra minimap2 flags per preset (map_query and poplar_script). sr (read pairs, used only for step 8) takes
-#: step 8's read flags, cluster.READ_MM_EXTRA: -c -N 1000 -p 0.5 (-N raised from 50 on 2026-12-10,
-#: cluster.STEP8_N_CAP) plus --secondary=yes (2.28's sr preset sets --secondary=no, so a read would keep only its
+#: step 8's read flags, cluster.READ_MM_EXTRA: -c -N 1000 -p 0.2 (-N raised from 50 on 2026-12-10,
+#: cluster.STEP8_N_CAP; -p lowered from 0.5 on 2026-12-11, cluster.STEP8_READ_P) plus --secondary=yes (2.28's sr preset sets --secondary=no, so a read would keep only its
 #: primary hit) and --frag=no (mates mapped independently); tests/test_refdb.py checks the two stay equal. Other
 #: presets (map-ont) take PRODUCTION_MM_EXTRA (-N 50) alone by default; step 7's E1 passes extra=
 #: fragments.E1_MM_EXTRA and a step-8 contig job extra=cluster.CONTIG_MM_EXTRA (both -N 1000 since 2026-12-10).
-PRESET_EXTRA = {"sr": ("-c", "-N", "1000", "-p", "0.5", "--secondary=yes", "--frag=no")}
+PRESET_EXTRA = {"sr": ("-c", "-N", "1000", "-p", "0.2", "--secondary=yes", "--frag=no")}
 POPLAR_EXTRA = PRESET_EXTRA                 # the earlier name (tests and callers)
 
 

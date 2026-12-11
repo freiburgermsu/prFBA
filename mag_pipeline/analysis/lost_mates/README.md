@@ -194,3 +194,64 @@ pairs present in both maps:
 
 - `-p 0.2` lifts C0 above taxfold's 99% bound.
 - The remainder is the small map's own `-p 0.5` (relative to the MAG contigs) and the cap.
+
+## Amendment 2 (declared 2026-12-11, about 8:25 AM CST, before its output): contigs and step 7's E1
+
+Andrew, 2026-12-10 about 11:10 PM CST: "Adopt -p 0.2, test contigs too". Step 8's reads go to `-p 0.2`. The same
+remap-and-replay test now runs, before the fan-out, on the two `map-ont` maps that also use `-p 0.5`.
+
+**Queries** (all of them, no sample; SF2_A_H2O, read-only):
+- **C**, step 8's contigs: `clusters/work/queries_contigs.fa` (52,947 pool contigs);
+- **E**, step 7's E1 fragments: `fragments/queries_e1.fa` (the `pool.tsv` rows with sampled 1 and band e1).
+
+**One permissive map per set** against that set's own production targets:
+- C against `clusters/work/targets.tsv` (12,844 files);
+- E against `fragments/e1/targets.tsv`;
+- the call is `fragsearch.map_fragments`, preset `map-ont`, `-c -N 1000 -p 0.01`, `-I 4G`;
+- targets are read from the listings, never from `refdb.manifest()`.
+
+**Arms.** `fragsearch.emulate_mm_filter` per query with `PRODUCTION_FILTER` (min_diff 30 = 2k for map-ont), best_n
+1000, at pri_ratio 0.5, 0.2 and 0.1. The permissive rows stand as arm 0.01.
+
+**Controls** (the emulation is trusted only if they pass; otherwise nothing below is read):
+- C: the 0.5 arm reproduces production's `clusters/work/contigs.paf.gz`, the same genome set and per-genome `AS`
+  (`cluster.genome_hits`), for at least 99% of contigs whose permissive run stayed under 1,000 rows;
+- E: the 0.5 arm reproduces production's `fragments/e1/hits.paf.gz`, the same genome set and per-genome score
+  (`fragsearch.parse_paf`), for at least 99% of such fragments.
+
+**Decisions.**
+- C: step 8's contig rule, as in `cluster.tophits_from_pafs` (`_query_info`, `_TopHitBuilder` with TOPHIT_RATIO,
+  MAX_TOPHITS and the cap rule, cap 1,000).
+- E: `fragments.select_e1` with `settings_knobs()` and `refdb.lineage` (read-only). It runs on each arm by handing its
+  `parse_paf` the arm's `emulate` argument; nothing else in the function changes.
+  - An E1 outcome changes when its resolution, its selected reference set or its tier changes, as in
+    `analysis/step7_ncap/pilot.py`.
+  - Changed outcomes involving a genome without a lineage are counted apart.
+- As in the Check of Amendment 1, the decisions are compared against **production's own rows**, and queries whose
+  permissive run reached 1,000 rows are a separate stratum.
+
+**Reading and criterion, per set:**
+- the share of informative queries (C: clustered in production or at 0.01; E: resolved in either) whose decision differs
+  between production and 0.01, main stratum;
+- **benign** if that share is ≤ 0.1%: that map keeps `-p 0.5`;
+- **otherwise** the largest pri_ratio among 0.5, 0.2 and 0.1 whose decisions differ from 0.01 on ≤ 0.1% of
+  informative queries is adopted for that map, under Andrew's "test contigs too" and on the same terms as the reads
+  (step 8's contigs: `cluster.CONTIG_MM_EXTRA`; E1: `fragments.E1_MM_EXTRA`). The cost is PAF rows per arm relative
+  to 0.5, and each map's time and peak memory.
+- If no arm meets 0.1%, `-p 0.2` is not assumed: the result goes to Andrew.
+
+**Addendum to Amendment 2** (declared 2026-12-11, about 8:25 AM CST, before any output of the maps above).
+- A smoke test of the scoring code used production's own PAFs as the "permissive" input. Re-applying the 0.5
+  emulation to rows minimap2 had already selected at `-p 0.5` dropped 11% of the contig rows and 19% of the E1 rows.
+  - So on map-ont queries `emulate_mm_filter` may not reproduce minimap2's selection, and the declared control may
+    fail. (For the reads the control passed.)
+- So each set is also mapped **directly at `-p 0.2`**: production's flags with only `-p` changed, giving
+  `direct02_C.paf.gz` and `direct02_E.paf.gz`. Same targets, `-I 4G`, threads 12.
+- **The decision uses the real maps**, whatever the control gives:
+  - production (`-p 0.5`) against the permissive map (`-p 0.01`);
+  - the direct `-p 0.2` map against the permissive map;
+  - same deciders, same strata and same 0.1% criterion as above.
+- If production meets 0.1%, the map keeps `-p 0.5`.
+- Otherwise `-p 0.2` is adopted for that map if the direct `-p 0.2` map meets it. If it does not, the result goes to
+  Andrew (0.1 is then read only from the emulation, if its control passed).
+- The emulated arms are reported beside the real ones, as a check of the emulation on map-ont.

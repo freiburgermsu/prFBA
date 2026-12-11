@@ -31,7 +31,7 @@ QC_COLUMNS = (
 GATE = {"max_completeness_drop": 2.0, "max_contamination_rise": 1.0, "q_weight": 5.0}
 CHECKM1_RAM_GB = 75            # measured with --pplacer_threads 4 (the rollout's setting)
 CHECKM1_RAM_GB_1 = 20          # one pplacer thread: pplacer memory scales with its threads
-KEEP_FREE_GB = 40
+KEEP_FREE_GB = 20             # FM's floor (CLAUDE.md; 40 before 2026-12-11)
 
 
 # --------------------------------------------------------------------------- staging

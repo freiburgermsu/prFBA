@@ -241,7 +241,7 @@ def test_poplar_script_content_and_syntax(db, tmp_path):
     assert "ssh -O check poplar" in text and "SESSION=magp_S1_reads" in text
     assert "tmux new-session -d -s $SESSION" in text
     assert "nice -n 10" in text and "/scratch1/afreiburger/magp_refdb" in text
-    assert "-x sr -c -N 1000 -p 0.5 --secondary=yes --frag=no -t 32 -I 4G --split-prefix" in text
+    assert "-x sr -c -N 1000 -p 0.2 --secondary=yes --frag=no -t 32 -I 4G --split-prefix" in text
     assert "rsync -aL" in text and "-ge 5" in text
     # the guards come before anything on poplar is overwritten
     assert text.index("grep -qx '$SESSION'") < text.index("rsync -aL")
@@ -510,13 +510,13 @@ def test_map_query_takes_targets_digest_and_listing_from_one_scan_before_mapping
     assert RD.targets_digest(RD.target_rows()) != s["refdb"]["targets_digest"]
     assert tuple(seen["extra"]) == tuple(F.PRODUCTION_MM_EXTRA)     # map-ont: frozen flags only
     RD.map_query(q, str(tmp_path / "o2.paf.gz"), preset="sr", threads=1)
-    assert tuple(seen["extra"]) == ("-c", "-N", "1000", "-p", "0.5", "--secondary=yes", "--frag=no")
+    assert tuple(seen["extra"]) == ("-c", "-N", "1000", "-p", "0.2", "--secondary=yes", "--frag=no")
 
 
 @pytest.mark.skipif(not HAVE_MM2, reason=f"minimap2 not found at {C.MINIMAP2}")
 def test_map_sr_reads_carry_the_read_flags_that_cluster_import_requires(db, tmp_path):
     """`refdb map --preset sr` maps reads with step 8's read flags (cluster.READ_MM_EXTRA, -N 1000 since
-    2026-12-10), so its PAF passes cluster.paf_import_record for read pairs; map-ont (step 7's E1) keeps the
+    2026-12-10, -p 0.2 since 2026-12-11), so its PAF passes cluster.paf_import_record for read pairs; map-ont (step 7's E1) keeps the
     frozen PRODUCTION_MM_EXTRA."""
     from mag_pipeline import cluster as CL
     assert tuple(RD.PRESET_EXTRA["sr"]) == tuple(CL.READ_MM_EXTRA)

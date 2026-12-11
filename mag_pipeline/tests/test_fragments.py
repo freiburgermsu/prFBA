@@ -1304,15 +1304,15 @@ def test_a_cache_genome_that_does_not_parse_is_moved_aside_and_fetched_again(toy
 def test_the_memory_guard_refuses_each_search_before_it_starts(toy, fakes, monkeypatch):
     rd, P = toy["rd"], Fr.paths(toy["rd"])
     kw = dict(min_len_e1=2000, min_len_e2=5000, builder=fakes["builder"])
-    monkeypatch.setattr(Fr, "_mem_available_gb", lambda: 30.0)
-    with pytest.raises(RuntimeError, match="E1 minimap2: only 30 GB available"):
+    monkeypatch.setattr(Fr, "_mem_available_gb", lambda: 15.0)    # below the 20 GB floor alone
+    with pytest.raises(RuntimeError, match="E1 minimap2: only 15 GB available"):
         Fr.run(rd, **kw)
     assert fakes["calls"]["map"] == 0 and not os.path.exists(P["e1_json"])
-    monkeypatch.setattr(Fr, "_mem_available_gb", lambda: 41.0)   # E1 (~0.4 GB) fits, E2 not
-    with pytest.raises(RuntimeError, match="E2 skani: only 41 GB available"):
+    monkeypatch.setattr(Fr, "_mem_available_gb", lambda: 21.0)   # E1 (~0.4 GB) fits, E2 not
+    with pytest.raises(RuntimeError, match="E2 skani: only 21 GB available"):
         Fr.run(rd, **kw)
     assert (fakes["calls"]["map"], fakes["calls"]["skani"]) == (1, 0)
-    assert C.read_json(P["e1_json"])["mem_available_gb_at_start"] == 41.0
+    assert C.read_json(P["e1_json"])["mem_available_gb_at_start"] == 21.0
     assert not os.path.exists(P["e2_json"])
     monkeypatch.setattr(Fr, "_mem_available_gb", lambda: 80.0)
     s = Fr.run(rd, **kw)

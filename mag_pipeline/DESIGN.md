@@ -1353,8 +1353,8 @@ designs have numbers.
   are pooled (`cluster.pool_contigs` pools every other status; tested). Before cluster the
   driver checks recruit-qc's gate and, when `fragments/pool.json` exists, that it was built from
   the current contig table.
-* **Top hits**: minimap2 against REFDB (`-N 1000 -p 0.5` since 2026-12-10, `-N 50` before; sr
-  preset for reads, map-ont for contigs); a fragment's top-hit set = genomes with alignment score ≥ 0.9 × its best (pairs:
+* **Top hits**: minimap2 against REFDB (`-N 1000 -p 0.5` since 2026-12-10, `-N 50` before; reads
+  `-p 0.2` since 2026-12-11; sr preset for reads, map-ont for contigs); a fragment's top-hit set = genomes with alignment score ≥ 0.9 × its best (pairs:
   per-genome sum over both mates). Fragments with no hit are `no_hit`; with > 50 genomes in the
   set, `uninformative` (conserved regions); both are recorded and not clustered.
 * **Vectors**: W[f, g] = score(f, g) / best(f) over the top-hit set, column weight
@@ -1448,6 +1448,16 @@ designs have numbers.
     PAF reproduces the -N 50 pilot's `tophits.npz` exactly. In the 2026-12-10 release step 8
     stops after top hits (`--stop-after tophits`): k-means is retired (2026-12-09) and the
     genomes are built by the greedy cover in the taxfold work.
+  * *Read -p 0.2 (2026-12-11).* Andrew adopted it on 2026-12-10, about 11:10 PM CST ("Adopt -p 0.2,
+    test contigs too"), with the `cluster.py` edit (`STEP8_READ_P`; `READ_MM_EXTRA` is
+    `CONTIG_MM_EXTRA` with -p replaced). Cause (`analysis/lost_mates`): minimap2's -p acts on chain
+    scores (s1), and lost mates had an s1 ratio median 0.39 but an AS ratio median 0.69, so -p 0.5
+    dropped genomes the 0.9 x best AS rule would have kept. On SF2_A_H2O, against a -p 0.01 map of
+    200,000 pairs, production's rows changed the top-hit decision of 0.66% of informative pairs;
+    -p 0.2 equals -p 0.01 outside the capped stratum, for +26% PAF rows, and lifts taxfold's C0 on
+    the sample from 98.36% to 99.49%. Contigs and step 7's E1 keep -p 0.5 until the same test on
+    them (lost_mates README, Amendment 2) says otherwise. Importing a read PAF mapped at -p 0.5 is
+    refused. `calibration_label()` stays `uncalibrated`.
   * *Tier labels* are miscalibrated beyond the species tier (pilot: genus tier 16 of 23 right;
     pilot2: 22 of 58 clusters at species tier, all wrong by construction). Deriving tiers from
     the genome-level ANI of the consensus references would be a DESIGN 9 change.

@@ -1,0 +1,599 @@
+{
+ "sample_pairs": 200000,
+ "perm_capped_pairs": 521,
+ "control": {
+  "same": 399050,
+  "skipped_perm_capped": 769,
+  "differs": 181,
+  "share_same": 0.9995466283930857,
+  "passed": true
+ },
+ "control_examples": [
+  {
+   "query": "r107849/1",
+   "only_emulated": [],
+   "only_production": [
+    "1054594.3",
+    "106588.36",
+    "1193534.6",
+    "1473598.7",
+    "167968.4"
+   ]
+  },
+  {
+   "query": "r138226/2",
+   "only_emulated": [],
+   "only_production": [
+    "2026735.1285",
+    "2044940.449"
+   ]
+  },
+  {
+   "query": "r202572/1",
+   "only_emulated": [],
+   "only_production": [
+    "198252.62"
+   ]
+  },
+  {
+   "query": "r456947/1",
+   "only_emulated": [],
+   "only_production": [
+    "1035308.3",
+    "1079111.3",
+    "1121395.3",
+    "1121419.3",
+    "1127984.3"
+   ]
+  },
+  {
+   "query": "r456947/2",
+   "only_emulated": [],
+   "only_production": [
+    "179883.331"
+   ]
+  },
+  {
+   "query": "r1148964/1",
+   "only_emulated": [],
+   "only_production": [
+    "2478979.9"
+   ]
+  },
+  {
+   "query": "r1177617/2",
+   "only_emulated": [],
+   "only_production": [
+    "1035191.3",
+    "1036672.3",
+    "1069631.3",
+    "1086.7",
+    "1096779.3"
+   ]
+  },
+  {
+   "query": "r1270096/1",
+   "only_emulated": [],
+   "only_production": [
+    "2026735.1219"
+   ]
+  }
+ ],
+ "status_by_arm": {
+  "0.5": {
+   "no_hit": 170937,
+   "clustered": 28977,
+   "uninformative": 86
+  },
+  "0.2": {
+   "no_hit": 170937,
+   "clustered": 28967,
+   "uninformative": 96
+  },
+  "0.1": {
+   "no_hit": 170937,
+   "clustered": 28967,
+   "uninformative": 96
+  },
+  "0.01": {
+   "no_hit": 170937,
+   "clustered": 28967,
+   "uninformative": 96
+  }
+ },
+ "changed_vs_05": {
+  "0.2": {
+   "main: set differs": 33,
+   "main: changed": 209,
+   "main: changed, informative at 0.5": 209,
+   "main: set grows": 170,
+   "perm_capped: set grows": 87,
+   "perm_capped: changed": 123,
+   "perm_capped: changed, informative at 0.5": 123,
+   "perm_capped: clustered->uninformative": 10,
+   "perm_capped: set differs": 26,
+   "main: set shrinks": 6
+  },
+  "0.1": {
+   "main: set differs": 33,
+   "main: changed": 209,
+   "main: changed, informative at 0.5": 209,
+   "main: set grows": 170,
+   "perm_capped: set grows": 87,
+   "perm_capped: changed": 123,
+   "perm_capped: changed, informative at 0.5": 123,
+   "perm_capped: clustered->uninformative": 10,
+   "perm_capped: set differs": 26,
+   "main: set shrinks": 6
+  },
+  "0.01": {
+   "main: set differs": 33,
+   "main: changed": 209,
+   "main: changed, informative at 0.5": 209,
+   "main: set grows": 170,
+   "perm_capped: set grows": 88,
+   "perm_capped: changed": 124,
+   "perm_capped: changed, informative at 0.5": 124,
+   "perm_capped: clustered->uninformative": 10,
+   "perm_capped: set differs": 26,
+   "main: set shrinks": 6
+  }
+ },
+ "informative_at_05": 28977,
+ "changed_share_of_informative": {
+  "0.2": 0.0072126169030610485,
+  "0.1": 0.0072126169030610485,
+  "0.01": 0.0072126169030610485
+ },
+ "changed_any_share_of_sample": {
+  "0.2": 0.00166,
+  "0.1": 0.00166,
+  "0.01": 0.001665
+ },
+ "differs_from_001": {
+  "0.5": {
+   "main": 209,
+   "main, informative in either": 209,
+   "perm_capped": 124,
+   "perm_capped, informative in either": 124
+  },
+  "0.2": {
+   "perm_capped": 2,
+   "perm_capped, informative in either": 2
+  },
+  "0.1": {
+   "perm_capped": 1,
+   "perm_capped, informative in either": 1
+  }
+ },
+ "differs_from_001_share_of_informative": {
+  "0.5": 0.007215106845720993,
+  "0.2": 0.0,
+  "0.1": 0.0
+ },
+ "rows_by_arm": {
+  "0.01": 1137117,
+  "0.5": 892702,
+  "0.2": 1126772,
+  "0.1": 1137102
+ },
+ "rows_rel_05": {
+  "0.01": 1.2737923741629344,
+  "0.5": 1.0,
+  "0.2": 1.262203960560187,
+  "0.1": 1.2737755712432592
+ },
+ "map": {
+  "cmd": [
+   "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+   "-x",
+   "sr",
+   "-c",
+   "-N",
+   "1000",
+   "-p",
+   "0.01",
+   "--secondary=yes",
+   "--frag=no",
+   "-t",
+   "16",
+   "-I",
+   "4G",
+   "--split-prefix",
+   "/mnt/hot/lost_mates/SF2_A_H2O/p_sweep/mm2split/part",
+   "-",
+   "/mnt/hot/lost_mates/SF2_A_H2O/p_sweep/sample.fa"
+  ],
+  "preset": "sr",
+  "extra": [
+   "-c",
+   "-N",
+   "1000",
+   "-p",
+   "0.01",
+   "--secondary=yes",
+   "--frag=no"
+  ],
+  "threads": 16,
+  "split_index": "4G",
+  "n_target_files": 12844,
+  "target_bytes": 44806793492,
+  "target_records": 1490160,
+  "target_records_renamed": 415609,
+  "paf_lines": 1137117,
+  "seconds": 1167.6,
+  "peak_child_rss_gb": 43.79,
+  "minimap2": "2.28-r1209",
+  "out": "/mnt/hot/lost_mates/SF2_A_H2O/p_sweep/permissive.paf.gz",
+  "finished": "2026-12-10 22:24:43 CST",
+  "wall_s": 1167.7,
+  "self_maxrss_gb": 45.917688
+ },
+ "change_examples": {
+  "set differs": [
+   {
+    "pair": 146969,
+    "at_05": [
+     0,
+     [
+      "2026795.679"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "1898749.6",
+      "2024843.46",
+      "2478979.9",
+      "2508726.3",
+      "3477456.3"
+     ]
+    ]
+   },
+   {
+    "pair": 216898,
+    "at_05": [
+     0,
+     [
+      "2780116.27",
+      "2780116.95"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "2780116.93"
+     ]
+    ]
+   },
+   {
+    "pair": 944737,
+    "at_05": [
+     0,
+     [
+      "1121416.5"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "2026735.190",
+      "2979184.16"
+     ]
+    ]
+   },
+   {
+    "pair": 1270013,
+    "at_05": [
+     0,
+     [
+      "1733.9373",
+      "1737.12",
+      "1898104.80",
+      "2053509.3",
+      "3439061.3",
+      "3439063.3"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "1773.18812",
+      "1970413.3",
+      "2987520.3",
+      "410722.271",
+      "453412.8"
+     ]
+    ]
+   },
+   {
+    "pair": 1462656,
+    "at_05": [
+     0,
+     [
+      "2052185.37",
+      "2927997.17"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "2049433.4",
+      "2052185.37"
+     ]
+    ]
+   }
+  ],
+  "set grows": [
+   {
+    "pair": 156124,
+    "at_05": [
+     0,
+     [
+      "1388755.3",
+      "2780116.27"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "1388755.3",
+      "198252.62",
+      "2780116.27",
+      "2780116.90"
+     ]
+    ]
+   },
+   {
+    "pair": 232276,
+    "at_05": [
+     0,
+     [
+      "1123392.3",
+      "157176.34",
+      "2079485.3",
+      "2497749.17"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "1123392.3",
+      "157176.34",
+      "1813611.25",
+      "2033718.3",
+      "2079485.3",
+      "2497749.17"
+     ]
+    ]
+   },
+   {
+    "pair": 460507,
+    "at_05": [
+     0,
+     [
+      "1590643.4",
+      "1883426.9",
+      "197575.9",
+      "2052154.19",
+      "259537.3",
+      "45361.8"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "1590643.4",
+      "172733.1532",
+      "1883426.9",
+      "197575.9",
+      "2052154.19",
+      "259537.3"
+     ]
+    ]
+   },
+   {
+    "pair": 758167,
+    "at_05": [
+     0,
+     [
+      "153809.730"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "153809.730",
+      "77133.6228"
+     ]
+    ]
+   },
+   {
+    "pair": 782170,
+    "at_05": [
+     0,
+     [
+      "1871037.1145"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "1871037.1145",
+      "1898104.26"
+     ]
+    ]
+   }
+  ],
+  "clustered->uninformative": [
+   {
+    "pair": 495055,
+    "at_05": [
+     0,
+     [
+      "1350314.26",
+      "137778.5",
+      "1387507.189",
+      "1392.1183",
+      "1432657.4",
+      "158755.40"
+     ]
+    ],
+    "at_001": [
+     2,
+     []
+    ]
+   },
+   {
+    "pair": 3743091,
+    "at_05": [
+     0,
+     [
+      "1350314.26",
+      "137778.5",
+      "1387507.189",
+      "1392.1183",
+      "1432657.4",
+      "158755.40"
+     ]
+    ],
+    "at_001": [
+     2,
+     []
+    ]
+   },
+   {
+    "pair": 4910361,
+    "at_05": [
+     0,
+     [
+      "1618637.4",
+      "3024410.26",
+      "543615.3"
+     ]
+    ],
+    "at_001": [
+     2,
+     []
+    ]
+   },
+   {
+    "pair": 5714301,
+    "at_05": [
+     0,
+     [
+      "2821138.3"
+     ]
+    ],
+    "at_001": [
+     2,
+     []
+    ]
+   },
+   {
+    "pair": 7782779,
+    "at_05": [
+     0,
+     [
+      "2099.120",
+      "2268189.20",
+      "3023143.3"
+     ]
+    ],
+    "at_001": [
+     2,
+     []
+    ]
+   }
+  ],
+  "set shrinks": [
+   {
+    "pair": 8170382,
+    "at_05": [
+     0,
+     [
+      "262208.12",
+      "285560.5",
+      "99938.3"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "285560.5",
+      "99938.3"
+     ]
+    ]
+   },
+   {
+    "pair": 9588785,
+    "at_05": [
+     0,
+     [
+      "1388755.3",
+      "2026775.30"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "1388755.3"
+     ]
+    ]
+   },
+   {
+    "pair": 9849320,
+    "at_05": [
+     0,
+     [
+      "2780116.93",
+      "2780116.95"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "2780116.93"
+     ]
+    ]
+   },
+   {
+    "pair": 12521669,
+    "at_05": [
+     0,
+     [
+      "119978.4",
+      "1629404.4",
+      "2954380.4",
+      "637390.18"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "2954380.4",
+      "637390.18"
+     ]
+    ]
+   },
+   {
+    "pair": 17140963,
+    "at_05": [
+     0,
+     [
+      "1117708.6",
+      "2937523.3",
+      "570161.5"
+     ]
+    ],
+    "at_001": [
+     0,
+     [
+      "570161.5"
+     ]
+    ]
+   }
+  ]
+ },
+ "benign": false
+}

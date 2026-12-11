@@ -118,3 +118,52 @@ in `read_arm.READ_FILTER`) at pri_ratio 0.5, 0.2 and 0.1. The permissive rows st
   pairs, with its cost.
   - The cost is PAF rows per arm, relative to 0.5, and the permissive map's time and peak memory.
   - That is a `cluster.py` flag change, so it goes to Andrew and SF2_A_H2O's step 8 reruns under it.
+
+## Result 2, the all-genome measurement (2026-12-10, 10:26 PM CST; `results/p_sweep.json`)
+
+**Run.** 200,000 sampled pairs, one permissive map: 1,168 s wall, 16 threads, peak 43.8 GB.
+
+**Control passed.** The 0.5 arm reproduces production's rows for 399,050 of 399,231 mates (99.95%, against ≥ 99%).
+- 769 mates whose permissive run reached 1,000 rows were set aside, as declared.
+- In all 181 differences, production holds extra genomes. Not investigated further.
+
+**Decisions.**
+
+| arm (pri_ratio) | clustered | uninformative | no hit | alignment rows vs 0.5 |
+|---|---:|---:|---:|---:|
+| 0.5 (production) | 28,977 | 86 | 170,937 | 1.000 |
+| 0.2 | 28,967 | 96 | 170,937 | 1.262 |
+| 0.1 | 28,967 | 96 | 170,937 | 1.274 |
+| 0.01 (as mapped) | 28,967 | 96 | 170,937 | 1.274 |
+
+- **At 0.01, against 0.5:** 209 pairs change decision in the main stratum, 0.72% of the 28,977 informative pairs.
+  - 170 sets grow;
+  - 33 sets differ;
+  - 6 sets shrink.
+- Another 124 change in the 521 pairs whose permissive run was capped. 10 of those turn uninformative.
+
+**Convergence.**
+
+| arm | differs from the 0.01 arm (main stratum) | differs (capped stratum) |
+|---|---:|---:|
+| 0.5 | 209 | 124 |
+| 0.2 | 0 | 2 |
+| 0.1 | 0 | 1 |
+
+**Against the criterion.**
+- **Not benign:** 0.72% exceeds the 0.1% bound.
+- Following the declared rule, the largest pri_ratio within 0.1% of the 0.01 arm is **0.2**: identical decisions in the
+  main stratum.
+- Its cost is 26% more alignment rows. The 0.01 arm costs 27% more.
+
+**Answer to the question.**
+- Step 8's `-p 0.5` acts on minimap2's chain scores. It drops secondary alignments whose alignment score is still within
+  the range that the pair rule (0.9 × best, summed over both mates) can use.
+- In about 0.7% of informative read pairs, over all genomes, the top-hit set is therefore incomplete, usually missing
+  genomes that belong in it.
+- The taxfold C0 gap is this effect seen on 25 references.
+- `-p 0.2` removes it.
+
+**Not decided here.** Adopting `-p 0.2` changes `cluster.py`'s read flags (`READ_MM_EXTRA`), so it goes to Andrew.
+- Step 8's contig map and step 7's E1 also run at `-p 0.5`, with `map-ont` on contigs. This measurement does not cover
+  them.

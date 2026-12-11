@@ -112,6 +112,7 @@ def cmd_score():
     changed = {a: collections.Counter() for a in ARMS + (0.01,)}
     ch_ex = collections.defaultdict(list)
     n_perm_capped = 0
+    vs001 = {a: collections.Counter() for a in ARMS}
     for j in sel.tolist():
         mates = (f"r{j}/1", f"r{j}/2")
         pm = [perm.get(q, []) for q in mates]
@@ -135,6 +136,11 @@ def cmd_score():
                                     only_production=sorted(set(want) - set(got))[:5]))
         d = {a: decide(bls) for a, bls in em.items()}
         base = d[0.5]
+        for a in ARMS:                                   # each arm against the permissive arm directly
+            if d[a] != d[0.01]:
+                vs001[a]["perm_capped" if capped_perm else "main"] += 1
+                if d[0.01][0] == CL.TH_OK or d[a][0] == CL.TH_OK:
+                    vs001[a][("perm_capped" if capped_perm else "main") + ", informative in either"] += 1
         for a in d:
             status[a][CL.FRAGMENT_STATUS[d[a][0]]] += 1
             if a == 0.5:
@@ -163,6 +169,9 @@ def cmd_score():
                                              for a in changed if a != 0.5},
                changed_any_share_of_sample={str(a): (changed[a]["main: changed"] + changed[a]["perm_capped: changed"])
                                             / len(sel) for a in changed if a != 0.5},
+               differs_from_001={str(a): dict(v) for a, v in vs001.items()},
+               differs_from_001_share_of_informative={str(a): vs001[a]["main, informative in either"] / max(
+                   status[0.01]["clustered"], 1) for a in ARMS},
                rows_by_arm={str(a): int(v) for a, v in rows.items()},
                rows_rel_05={str(a): rows[a] / max(rows[0.5], 1) for a in rows},
                map=json.load(open(os.path.join(OUT, "map.json"))) if os.path.isfile(os.path.join(OUT, "map.json"))

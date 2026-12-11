@@ -2,7 +2,7 @@
 # One FM lane over the other 38 salterns combined_031 runs: step 7 (fragment genomes, with gene DNA) and step 8 up to
 # top hits, one run after another, each through s78_one.sh. Andrew, 2026-12-10 ~9:50 PM CST: "after the above is
 # addressed and the potential lost read question is resolved, the other 38 runs can be queued on FM, given a verified
-# pipeline". One lane: step 8's read map needs ~47 GB on top of the 40 GB FM keeps free (sizing run SF2_A_H2O).
+# pipeline". One lane: step 8's read map needs ~47 GB on top of the 20 GB FM keeps free (sizing run SF2_A_H2O; 40 GB before 2026-12-11).
 #
 # Usage:  lane.sh <snapshot tag> <run list> [step-8 threads]      (run as a systemd-run --user unit)
 # Placement: the root disk is too full for the lane's outputs (~0.5 TB with gene DNA), so each run's fragments/ and
@@ -29,6 +29,8 @@ for S in $(grep -v '^\s*$' "$LIST"); do
   if [ "$free_hot" -lt "$MIN_HOT_GB" ]; then
     echo "[$(stamp)] STOP: /mnt/hot has ${free_hot} GB free (< ${MIN_HOT_GB})" | tee -a "$OUTD/lane.status"; exit 5
   fi
+  # the run directory's own bytes on the root disk before the run (verify_run.py: placement); kept from a first attempt
+  [ -f "$OUTD/$S.root_bytes_before" ] || du -s -B1 -P "$R" | cut -f1 > "$OUTD/$S.root_bytes_before"
   for d in fragments clusters; do
     if [ ! -e "$R/$d" ] && [ ! -L "$R/$d" ]; then
       mkdir -p "$HOT/$S/$d" && ln -s "$HOT/$S/$d" "$R/$d"

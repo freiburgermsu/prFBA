@@ -1265,3 +1265,16 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   follow.
 - 10:26 PM CST 12-10: lost-mates p_sweep done; gene-DNA fetch for SF2_A_H2O's 527 fragment sources done (0 errors);
   store /mnt/hot/mag_gene_seqs 3,597 genomes (2,820 hardlinked from taxfold's store).
+- 8:22 AM - 8:50 AM CST 12-11: Andrew's 11:10 PM answers carried out (62e6975, pushed):
+  - step 8 reads at -p 0.2 (cluster.STEP8_READ_P);
+  - floor 20 GB (CLAUDE.md, KEEP_FREE_GB x3, s78_one.sh NEED_GB 67);
+  - contig/E1 test declared as lost_mates Amendment 2 + addendum (direct -p 0.2 maps, because the map-ont emulation
+    smoke test was not idempotent: 11% / 19% fewer rows on production's own rows).
+  - On advice, before any output: a contig/E1 -p change is only RECOMMENDED to Andrew (not adopted), and the snapshot
+    and lane wait for his answer if either set is non-benign. If both are benign, the lane goes.
+  - Units lost-mates-contig-sweep (+2) on FM CPU; ETA about 10:15 AM CST.
+  - Gate written: analysis/step78_launch/gate_lane.sh (lane on R2_C_D2, the smallest by reads, then verify_run.py,
+    then /mnt/hot/magp_s78/lane37.txt with NEED_GB = max(67, peak + 20)).
+  - Taxfold [467e87] told; asked whether it reads SF2's clusters/work (SF2's step 8 rerun at -p 0.2 is after the gate;
+    plan: move fragments/ and clusters/ to /mnt/hot/magp_runs/SF2_A_H2O and symlink, keep the -p 0.5 work as
+    work_p05_2026-12-10).

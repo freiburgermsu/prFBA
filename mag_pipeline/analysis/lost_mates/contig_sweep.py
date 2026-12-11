@@ -102,6 +102,31 @@ def decide_contig(blocks):
     return int(a["status"][0]), frozenset(np.asarray(b.vocab)[a["gidx"]].tolist())
 
 
+def _row_key(b):
+    return (b.target, b.ts, b.te, b.qs, b.qe, b.strand, int(b.AS)) if hasattr(b, "strand") else \
+        (b.target, b.ts, b.te, b.qs, b.qe, int(b.AS))
+
+
+def nesting(prod, d02, perm):
+    """Addendum check (a): for queries under the cap in the permissive map, production's rows within the direct
+    -p 0.2 rows, and those within the permissive rows (target, coordinates, AS)."""
+    c = collections.Counter()
+    ex = []
+    for q in set(prod) | set(d02) | set(perm):
+        pm = perm.get(q, [])
+        if n_sec(pm) >= N_CAP:
+            c["skipped_perm_capped"] += 1
+            continue
+        P, D, M = ({_row_key(b) for b in x.get(q, [])} for x in (prod, d02, perm))
+        c["queries"] += 1
+        c["prod_in_d02"] += P <= D
+        c["d02_in_perm"] += D <= M
+        c["prod_in_perm"] += P <= M
+        if not (P <= D <= M) and len(ex) < 8:
+            ex.append(dict(query=q, prod_not_in_d02=len(P - D), d02_not_in_perm=len(D - M)))
+    return dict(c, examples=ex)
+
+
 def _same_hits(got, want, idx):
     return set(got) == set(want) and all(abs(float(got[g][idx]) - float(want[g][idx])) < 1e-6 for g in got)
 
@@ -157,7 +182,9 @@ def score_contigs():
                         ex[f"{k}: {kind}"].append(dict(query=q, arm=[d[k][0], sorted(d[k][1])[:6]],
                                              at_001=[d[0.01][0], sorted(d[0.01][1])[:6]]))
     n_ctrl = ctrl["same"] + ctrl["differs"]
+    nest = nesting(prod, d02, perm) if d02 is not None else None
     out = dict(queries=len(set(perm) | set(prod) | set(d02 or ())), queries_only_in_production=len(extra_q),
+               nesting=nest, rows_rel_prod={str(k): rows[k] / max(rows["prod"], 1) for k in rows},
                perm_capped=int(n_capped),
                control=dict(ctrl, share_same=ctrl["same"] / max(n_ctrl, 1), passed=bool(ctrl["same"] >= 0.99 * n_ctrl)),
                control_examples=ctrl_ex, status={str(k): dict(v) for k, v in status.items()},
@@ -259,7 +286,12 @@ def score_e1():
     for a in ARMS:
         rows[str(a)] = sum(len(F.emulate_mm_filter(bl, **dict(FILTER, pri_ratio=a))) for bl in perm_runs.values())
     n_ctrl = ctrl["same"] + ctrl["differs"]
-    return dict(fragments=len(frags), perm_capped=len(capped),
+    nest = None
+    if "d02" in res:
+        nest = nesting(runs(SETS["E"]["prod"]), runs(_paf("E", "0.2")), perm_runs)
+    allq = {k: dict(collections.Counter(_ekind(res["prod"][f], res[k][f]) for f in frags)) for k in res if k != "prod"}
+    return dict(fragments=len(frags), perm_capped=len(capped), nesting=nest, prod_vs_arm_all_fragments=allq,
+                rows_rel_prod={k: v / max(rows["prod"], 1) for k, v in rows.items()},
                 control=dict(ctrl, share_same=ctrl["same"] / max(n_ctrl, 1), passed=bool(ctrl["same"] >= 0.99 * n_ctrl)),
                 control_examples=ctrl_ex,
                 resolved={str(k): sum(_resolved(o) for o in r.values()) for k, r in res.items()},

@@ -235,10 +235,11 @@ remap-and-replay test now runs, before the fan-out, on the two `map-ont` maps th
   between production and 0.01, main stratum;
 - **benign** if that share is ≤ 0.1%: that map keeps `-p 0.5`;
 - **otherwise** the largest pri_ratio among 0.5, 0.2 and 0.1 whose decisions differ from 0.01 on ≤ 0.1% of
-  informative queries is adopted for that map, under Andrew's "test contigs too" and on the same terms as the reads
-  (step 8's contigs: `cluster.CONTIG_MM_EXTRA`; E1: `fragments.E1_MM_EXTRA`). The cost is PAF rows per arm relative
-  to 0.5, and each map's time and peak memory.
-- If no arm meets 0.1%, `-p 0.2` is not assumed: the result goes to Andrew.
+  informative queries is **recommended to Andrew** for that map (step 8's contigs: `cluster.CONTIG_MM_EXTRA`; E1:
+  `fragments.E1_MM_EXTRA`), with its cost: PAF rows relative to production, and each map's time and peak memory.
+  "Test contigs too" approved the test, not a flag change, so nothing is edited and the snapshot and the lane wait
+  for his answer (E1 feeds step 7's routing, the pool and step 8's read map, so it cannot be patched afterwards).
+- If no arm meets 0.1%, the result goes to Andrew as well.
 
 **Addendum to Amendment 2** (declared 2026-12-11, about 8:25 AM CST, before any output of the maps above).
 - A smoke test of the scoring code used production's own PAFs as the "permissive" input. Re-applying the 0.5
@@ -252,6 +253,12 @@ remap-and-replay test now runs, before the fan-out, on the two `map-ont` maps th
   - the direct `-p 0.2` map against the permissive map;
   - same deciders, same strata and same 0.1% criterion as above.
 - If production meets 0.1%, the map keeps `-p 0.5`.
-- Otherwise `-p 0.2` is adopted for that map if the direct `-p 0.2` map meets it. If it does not, the result goes to
-  Andrew (0.1 is then read only from the emulation, if its control passed).
+- Otherwise `-p 0.2` is recommended to Andrew for that map if the direct `-p 0.2` map meets it (0.1 is read only from
+  the emulation, if its control passed); either way the lane waits for his answer.
 - The emulated arms are reported beside the real ones, as a check of the emulation on map-ont.
+- **Wording corrected** (about 8:40 AM CST, still before any output, on advice): "adopted" became "recommended to
+  Andrew" above. Two checks were added to the reading: (a) nesting: for queries under the cap, production's rows should
+  be a subset of the direct `-p 0.2` rows, and those of the permissive rows (same target, coordinates and AS); if not,
+  something besides `-p` differs between the maps; (b) the all-query status counts of production against direct 0.2,
+  capped stratum included, are read before any recommendation. The cost is quoted as direct-0.2 rows over production
+  rows.

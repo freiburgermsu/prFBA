@@ -314,7 +314,7 @@ a test or a call in the declared family; each adds a report or makes one reprodu
   are loop-free and that each loop needs a gapfilled reaction; which reactions carry each
   loop (1 to 3 in the pilot) and the upstream-integration check were traced on the pilot only.
 
-### Amendment 4 (2026-12-11, written ~3:05 PM CST, before any of its models was built): the MAG arm down to 0.02% completeness
+### Amendment 4 (2026-12-11, written ~2:40 to ~2:50 PM CST, before any of its models was built): the MAG arm down to 0.02% completeness
 
 Asked by Andrew on 12-11 ("build and test this same panel against MAGs down to and below the 1%
 completion level until the simulated function matches that of the V4"; "yes, run the direct test"),
@@ -379,3 +379,12 @@ amendment replaces them with built models.
   - If the arm is still ahead at the last tier with ≥ 20 pairs, the result is "not reached before
     the MAG arm stops answering". The tiers below are reported descriptively.
   - The answer rate is reported per tier: an abstaining MAG gives no model.
+- **Scorer test (~3:05 PM CST, before the build finished).** `score_lowc.py` was run on the
+  smoke run's output: one organism's new model, plus every cell whose model the main run had
+  built. So per-tier paired results were seen on those cells only, mostly organisms whose picks
+  match their 100% picks, before the full build finished.
+  - Its V4 and MAG 100% cells reproduced the main run's `cells.csv` (1,437 of 1,437 values).
+  - One change followed: the 100% row of `fixed` and `gemrun` now carries the main family's
+    test (q from BH over 45, with n and p asserted equal). It is not in the extension's family,
+    and without that test it read as "not distinguishable".
+  - No rule above was changed.

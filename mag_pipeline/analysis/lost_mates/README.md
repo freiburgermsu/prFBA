@@ -306,3 +306,52 @@ lane wait for his answer.
 **Decision** (Andrew, 2026-12-11, about 10:20 AM CST): step 8's contigs at `-p 0.2` (offered `-p 0.01`, recommended,
 or keep `-p 0.5`) and step 7's E1 at `-p 0.2` (recommended). `cluster.STEP8_P` now covers both of step 8's maps and
 `fragments.E1_P` covers E1. SF2_A_H2O's E1 and step 8 are redone in the lane.
+
+## Amendment 3 (declared 2026-12-11, 2:50 PM CST, before its output): production at `-p 0.2`, checked on the real maps
+
+**Why.**
+- Reads moved to `-p 0.2` on Result 2's emulated 0.2 arm: 0 main-stratum pairs differ from `-p 0.01`.
+- Result 3 showed that the emulation can fail on map-ont. The `sr` control passed (99.95%), but the 0.2 arm itself was
+  never mapped.
+- SF2_A_H2O's redo maps all its reads at `-p 0.2` in production, in step 8 of the lane. That map is the test.
+
+**Inputs.**
+- Read-only:
+  - the new `clusters/work/` (`reads.paf.gz`, `queries_reads.fa.gz`, `targets.tsv`, `map.json`, `contigs.paf.gz`,
+    `queries_contigs.fa`);
+  - the new `fragments/e1/hits.paf.gz`.
+- References:
+  - Result 2's sample, permissive map and `-p 0.5` production rows (`p_sweep/`);
+  - Result 3's direct maps (`contig_sweep/`);
+  - the `-p 0.5` step-8 work, moved to `clusters/work_p05_2026-12-10/`.
+- Script: `real_p02.py` (`extract`, then `score`), writing `results/real_p02.json`.
+
+**Identity checks come first. If one fails, the decision comparison below is not read.**
+- The new `targets.tsv` lists the same 12,844 gids with the same sizes as the `-p 0.5` one.
+- The new read pool has the same pair count. Each of the 400,000 sampled mates has the same sequence as in
+  `p_sweep/sample.fa`.
+- The new map's command carries `-p 0.2` for reads.
+
+**Measures.**
+- **Nesting**, for mates under the cap in the permissive map, rows keyed on (target, coordinates, strand, AS):
+  - real `-p 0.2` rows within the permissive rows;
+  - the `-p 0.5` production rows within the real `-p 0.2` rows.
+- **Decisions.** `p_sweep.decide` compares the real `-p 0.2` map with:
+  - the permissive map, in the main stratum and the permissive-capped stratum separately. The share uses Result 2's
+    denominator, the permissive arm's informative pairs.
+  - the emulated 0.2 arm;
+  - the `-p 0.5` production.
+- **Cost.**
+  - Sample rows, real `-p 0.2` over `-p 0.5`, against the emulated 1.262.
+  - The whole map's PAF lines, time and peak against the `-p 0.5` map's 137,067,156 lines, 4,724 s and 42.7 GB.
+- **Side checks, reported without a criterion:**
+  - E1: the production rows against `contig_sweep/direct02_E.paf.gz`. Same queries and targets, so equal sets are
+    expected.
+  - Contigs: the same against `direct02_C.paf.gz`, only if the new `queries_contigs.fa` equals the old one byte for
+    byte. Step 7's new E1 can change which contigs reach step 8.
+
+**Criterion.**
+- **Confirmed** if the real `-p 0.2` map's decisions differ from the permissive map's on ≤ 0.1% of informative pairs
+  in the main stratum. This is the bound of Results 2 and 3.
+- **Otherwise** the result goes to Andrew with `-p 0.01` as the next candidate, as for contigs. Nothing in the lane
+  is changed by this analysis.

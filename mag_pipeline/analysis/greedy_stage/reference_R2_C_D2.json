@@ -1,0 +1,347 @@
+{
+ "files": {
+  "prod/build/amend1_G1m_all/assignment.parquet": {
+   "mtime_ns": 1797022195604433257,
+   "sha256": "54cfac7cf06fe780aa71b540934383d6eddc4b382c58f69a9f176e863d367524",
+   "size": 17935132
+  },
+  "prod/build/amend1_G1m_all/cover.tsv": {
+   "mtime_ns": 1797022028372009066,
+   "sha256": "fd87e84e06cf719c6414017bac4b42f02ea088666a2f7737c1f8ead339b70611",
+   "size": 269670
+  },
+  "prod/build/amend1_G1m_all/fold_check.tsv": {
+   "mtime_ns": 1797022194581381754,
+   "sha256": "f4f149d28ff6a6b261efc7d16d2cbf2786f9e72c899ea9bedb9c2569fa028296",
+   "size": 594832
+  },
+  "prod/build/amend1_G1m_all/fold_genus.tsv": {
+   "mtime_ns": 1797022194683386890,
+   "sha256": "fd17d4389bc2f3cecec6633ed23522c747082ac2501bddf412eb19445c2d2a87",
+   "size": 769341
+  },
+  "prod/build/amend1_G1m_all/genomes.tsv": {
+   "mtime_ns": 1797022195744440306,
+   "sha256": "4c4cbe2304036e427121c35aa7fab84d1befe745b7ecfec5dc82cf4f5f2ced76",
+   "size": 332611
+  },
+  "prod/build/amend1_G1m_all/metrics.json": {
+   "mtime_ns": 1797022195746531519,
+   "sha256": "9e5bcfb88382982a5002eecaa2ce6b70da48366c7da016d35731bfeb0f91f412",
+   "size": 4970
+  },
+  "prod/build/amend1_G1m_all/trajectory.tsv": {
+   "mtime_ns": 1797022194686963467,
+   "sha256": "3bba723d96262dab8c521632ef539edbdb04b03efa8045ed6eb1f71054ac9c1d",
+   "size": 1310
+  },
+  "prod/chain.log": {
+   "mtime_ns": 1797024720199192060,
+   "sha256": "30a9350cab7739ac2c0cb198fe58f424b40aa58c4e227eb2a98b4aabf9fdd9b1",
+   "size": 838
+  },
+  "prod/hits.npz": {
+   "mtime_ns": 1797021297214938450,
+   "sha256": "fabe3317109f8fa965c1b23abcfe5fa81ac67b9bf3a0c8474552554192e11ebe",
+   "size": 813171137
+  },
+  "prod/mag_targets.fa": {
+   "mtime_ns": 1797020469455624762,
+   "sha256": "9124611a2bc56704c2902b5fe6b71c6123b70ceaff9be74e7f0de29833739e7f",
+   "size": 202512507
+  },
+  "prod/mag_targets.json": {
+   "mtime_ns": 1797020469457401222,
+   "sha256": "d68cc279fce44c2e209c4118ed7d337f67367d67d460ead2a6da8b7052420f89",
+   "size": 1740
+  },
+  "prod/mags_contigs.paf.gz": {
+   "mtime_ns": 1797020484943388416,
+   "sha256": "fe37a43be9d5e7a2f32c484cb8710554d52df639b3d7da83cfe06a2ffe1a4c9a",
+   "size": 2592864
+  },
+  "prod/mags_contigs.paf.gz.log": {
+   "mtime_ns": 1797020484655374215,
+   "sha256": "166dbe5600dccd06cdee164a8ad62826c6d593264abc2bde30d6ddc84451d2ac",
+   "size": 917
+  },
+  "prod/mags_reads.paf.gz": {
+   "mtime_ns": 1797020538573138109,
+   "sha256": "a6b78955635a0f005acf588aa7624a01fa9168c2d9013e5aaf06aa91ebacc46c",
+   "size": 47826513
+  },
+  "prod/mags_reads.paf.gz.log": {
+   "mtime_ns": 1797020538347125776,
+   "sha256": "f5708e20d45c11e605508109fbfb80ade63dc1c42f1dedc03f5bd0c711cfa454",
+   "size": 5113
+  },
+  "prod/run_chain.sh": {
+   "mtime_ns": 1797021329320580255,
+   "sha256": "6af03cbae9ee9a5591f34253e7a0a91234753654b808db7514a7e38427b7266b",
+   "size": 2542
+  },
+  "shadow/clearinghouse/export.json": {
+   "mtime_ns": 1797024675366342720,
+   "sha256": "d054ab4951f580ba03ab2a85c135fd5ce9e8f2a3958336d6653a299a8e2f0c21",
+   "size": 1170
+  },
+  "shadow/clearinghouse/summary.json": {
+   "mtime_ns": 1797025612695689997,
+   "sha256": "058c44d3f7f06ce7122e62936d3620680225c35cfae3096011f0a86810bd821e",
+   "size": 5133
+  },
+  "shadow/clusters/clusters.tsv": {
+   "mtime_ns": 1797022226999013581,
+   "sha256": "587ca344cf76ff6558b32a2f9b34c301fc376cd1a866ad68b692487cf2c196d9",
+   "size": 449140
+  },
+  "shadow/clusters/fragment_clusters.parquet": {
+   "mtime_ns": 1797022226060966367,
+   "sha256": "1329b89920842e1750b8de4ae51e6be49ef3e1a34e4f13a42a37b979e15cc60d",
+   "size": 50554261
+  },
+  "shadow/clusters/greedy_map.tsv": {
+   "mtime_ns": 1797022227145020930,
+   "sha256": "c097c996df4960dd4afc4f04f17f178124adad1ecaab19130054cd1f7cf5ca1a",
+   "size": 512498
+  },
+  "shadow/clusters/summary.json": {
+   "mtime_ns": 1797022228354081785,
+   "sha256": "5b29ecf8612fae69e1023431655c6f5cbbb940ae05fb5815d58884f5aae6dbfc",
+   "size": 7100
+  },
+  "shadow/clusters/synth/manifest.json": {
+   "mtime_ns": 1797022227092018262,
+   "sha256": "9ad743fab6fdab67961c57ff6fa7117c8d5d73d95a5e1a11e6d5ba87a104da71",
+   "size": 2560069
+  },
+  "shadow/pool/cluster_qc.tsv": {
+   "mtime_ns": 1797024046594383815,
+   "sha256": "6ef8c99daeeb994cf428957c20eb43f18c44b9a450e9ebedde9e140f2de00a25",
+   "size": 787581
+  },
+  "shadow/pool/manifest.json": {
+   "mtime_ns": 1797024047217415076,
+   "sha256": "332853fcf904c3ec5fa34f8263b9d23a35221a31ac4d1a3e9a7136144a003a43",
+   "size": 26579
+  },
+  "shadow/pool/qc/DONE.json": {
+   "mtime_ns": 1797024045371322448,
+   "sha256": "521b7a402c429c2cc7f9a88b19f9ad2f9b5edd274492e9045d8d556e3b6e0481",
+   "size": 162
+  }
+ },
+ "frozen": "2026-12-11 05:53 PM CST",
+ "sample": "R2_C_D2",
+ "shadow_recorded_code": {
+  "dirty": true,
+  "external_modules": {
+   "bvbrc_to_kbase_genome": {
+    "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+    "sha256": "066f41f11fbf1b3c76b9f12c8288e7916b557f6ca2cef587293f2e5f1500c12b"
+   }
+  },
+  "files": {
+   "build_synthetic_genomes.py": {
+    "git_status": "",
+    "sha256": "4324ff411d207153d0e339c81e1a0edbde4cb5b3f724c969bca0a9b53891275a"
+   },
+   "mag_pipeline/__init__.py": {
+    "git_status": "",
+    "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38"
+   },
+   "mag_pipeline/__main__.py": {
+    "git_status": "",
+    "sha256": "97101a617a78b3a13135f570a4a2cb1a3682622d2a3cf7dde72eb079d59116c7"
+   },
+   "mag_pipeline/clearinghouse.py": {
+    "git_status": "",
+    "sha256": "e421129cbd6eb3c64420cb0c38cfd34cd66ff22116cccd98cc6f345ecf24a2df"
+   },
+   "mag_pipeline/cluster.py": {
+    "git_status": "",
+    "sha256": "1b2aa99424b2e27fcef98c34899c0776a95a51768cfacc96bd025ec08f6ddc33"
+   },
+   "mag_pipeline/cluster_merge.py": {
+    "git_status": "",
+    "sha256": "37219e9fd0dad53f2dd36d58f92a708faa0016da39d314ec56bf5ebef8bcf4f7"
+   },
+   "mag_pipeline/cluster_pgenome.py": {
+    "git_status": "",
+    "sha256": "90ce3bb0a875852f32adbb30dbf5022ec7a70a54810a0d6fe99836f30a680618"
+   },
+   "mag_pipeline/cluster_pool.py": {
+    "git_status": "",
+    "sha256": "5ecf866a6b6c8311989a744cd6329e5d1719a4f8a8efb3a0f99dc5c1cf297e53"
+   },
+   "mag_pipeline/cluster_reads.py": {
+    "git_status": "",
+    "sha256": "58d7952a87b0e65e3deda4a61065be04c8bb0f6046ce0523502263da315d565b"
+   },
+   "mag_pipeline/common.py": {
+    "git_status": "",
+    "sha256": "647da88f2698b594133a86ac5512a4c7815914db74a4c3e9a22c4a5bfbaa3c4e"
+   },
+   "mag_pipeline/contig_audit.py": {
+    "git_status": "",
+    "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308"
+   },
+   "mag_pipeline/cpg_algos.py": {
+    "git_status": " M",
+    "sha256": "2e518a80776b9d451d94500a3b4a6c85abdc00b163133d19504a7450ee80dfaa"
+   },
+   "mag_pipeline/cpg_assign.py": {
+    "git_status": "",
+    "sha256": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c"
+   },
+   "mag_pipeline/cpg_hits.py": {
+    "git_status": "",
+    "sha256": "338338113c7ed38cdd464c6a88ef10106ef87d0ea21ad2d12f88d1f49924563d"
+   },
+   "mag_pipeline/cpg_pool.py": {
+    "git_status": "??",
+    "sha256": "d902b257f999df04198938b617edc7a8a6ae9b97ba240b976a41e70b91098ce0"
+   },
+   "mag_pipeline/cpg_prod.py": {
+    "git_status": "??",
+    "sha256": "95151411228a49821389aa66a418ae3957d7cdf11993e7594b47de8160192582"
+   },
+   "mag_pipeline/fragments.py": {
+    "git_status": "",
+    "sha256": "d27dc4b2908469f7605268d3b5d3a5f89977ba53d8db769a4aad8ac38c86c9f8"
+   },
+   "mag_pipeline/fragsearch.py": {
+    "git_status": "",
+    "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864"
+   },
+   "mag_pipeline/gene_seqs.py": {
+    "git_status": "",
+    "sha256": "eaef108ca9ff93b1b7dda1defd9cbb085a66561c9fae7354f48a046fa47d4710"
+   },
+   "mag_pipeline/novel_db.py": {
+    "git_status": "",
+    "sha256": "bc17f5efe97d1ecd5fd7cba7cefe2fd8054b5ee7bee0d502401e97d4b8650bae"
+   },
+   "mag_pipeline/pipeline.py": {
+    "git_status": "",
+    "sha256": "97ae9d5495c0eec5676115a10c4e904b98a3bfe68916bb2e261085106749db7e"
+   },
+   "mag_pipeline/qc.py": {
+    "git_status": "",
+    "sha256": "8b9112b78c6269fea7cb027c5114385e7a567c2bbe0dc2aa8b319e99bb74a470"
+   },
+   "mag_pipeline/recruit.py": {
+    "git_status": "",
+    "sha256": "cac24aba16a30242c91e357e40a2933262661ef55dbdd56856412df3c87dbf40"
+   },
+   "mag_pipeline/refdb.py": {
+    "git_status": "",
+    "sha256": "961884677d1836edca5e0ed4c8172c7915c2c633f4de3c62819c97faa85b8caf"
+   },
+   "mag_pipeline/refine.py": {
+    "git_status": "",
+    "sha256": "57f38feb860be5951012a4292a43d575d1892b1228c3fb0eaf062250a1f04b2a"
+   },
+   "mag_pipeline/refs.py": {
+    "git_status": "",
+    "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063"
+   },
+   "mag_pipeline/runs.py": {
+    "git_status": "",
+    "sha256": "b15ec83845ff098f68cf09de0f5fb9331b01b22dd798feb8b018b175d56289d1"
+   },
+   "mag_pipeline/synth.py": {
+    "git_status": "",
+    "sha256": "23da87bf56808a98597b6d418a4f818af3965ecb8d6f2c39eb6d09c391bc2d75"
+   },
+   "mag_pipeline/taxfold.py": {
+    "git_status": "",
+    "sha256": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60"
+   },
+   "mag_read_lca.py": {
+    "git_status": "",
+    "sha256": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072"
+   },
+   "mag_skani_hits.py": {
+    "git_status": "",
+    "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87"
+   },
+   "pfunc_estimator.py": {
+    "git_status": "",
+    "sha256": "87d9bcdc56f330aa5922e1eee5fb52a1ae852e7c81fd7c24f4a1317d64d50868"
+   },
+   "prefetch_gene_families.py": {
+    "git_status": "",
+    "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38"
+   },
+   "select_references.py": {
+    "git_status": "",
+    "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203"
+   }
+  },
+  "git_head": "9ecf5be12c69e77eb407ce52b726ba07380f25f1",
+  "recorded": "2026-12-11 14:50:28 CST"
+ },
+ "taxfold_worktree": {
+  "code": {
+   "cluster.py": {
+    "mtime_ns": 1796706470905073729,
+    "sha256": "1b2aa99424b2e27fcef98c34899c0776a95a51768cfacc96bd025ec08f6ddc33",
+    "size": 156035
+   },
+   "common.py": {
+    "mtime_ns": 1796706470906073777,
+    "sha256": "647da88f2698b594133a86ac5512a4c7815914db74a4c3e9a22c4a5bfbaa3c4e",
+    "size": 16428
+   },
+   "cpg_algos.py": {
+    "mtime_ns": 1797010633285473613,
+    "sha256": "2e518a80776b9d451d94500a3b4a6c85abdc00b163133d19504a7450ee80dfaa",
+    "size": 55732
+   },
+   "cpg_assign.py": {
+    "mtime_ns": 1796860198810917648,
+    "sha256": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c",
+    "size": 31194
+   },
+   "cpg_hits.py": {
+    "mtime_ns": 1796832006072849912,
+    "sha256": "338338113c7ed38cdd464c6a88ef10106ef87d0ea21ad2d12f88d1f49924563d",
+    "size": 19120
+   },
+   "cpg_pool.py": {
+    "mtime_ns": 1797012412412820615,
+    "sha256": "d902b257f999df04198938b617edc7a8a6ae9b97ba240b976a41e70b91098ce0",
+    "size": 16679
+   },
+   "cpg_prod.py": {
+    "mtime_ns": 1797006686600771332,
+    "sha256": "95151411228a49821389aa66a418ae3957d7cdf11993e7594b47de8160192582",
+    "size": 12379
+   },
+   "fragsearch.py": {
+    "mtime_ns": 1796706470907073826,
+    "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+    "size": 45067
+   },
+   "taxfold.py": {
+    "mtime_ns": 1796870787959603702,
+    "sha256": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60",
+    "size": 28680
+   }
+  },
+  "head": "9ecf5be12c69e77eb407ce52b726ba07380f25f1",
+  "status": [
+   " M mag_pipeline/cpg_algos.py",
+   " M mag_pipeline/tests/test_cpg_algos.py",
+   "?? mag_pipeline/analysis/cpg_assign/amend10_ffvsfg.py",
+   "?? mag_pipeline/analysis/cpg_assign/amend10_mref.py",
+   "?? mag_pipeline/analysis/cpg_assign/amend8_compare.py",
+   "?? mag_pipeline/analysis/cpg_assign/amend9_folds.py",
+   "?? mag_pipeline/cpg_pool.py",
+   "?? mag_pipeline/cpg_prod.py",
+   "?? mag_pipeline/tests/test_cpg_pool.py",
+   "?? mag_pipeline/tests/test_cpg_prod.py"
+  ]
+ }
+}

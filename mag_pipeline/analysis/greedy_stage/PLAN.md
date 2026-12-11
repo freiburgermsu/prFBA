@@ -1,0 +1,296 @@
+# The greedy stage: integration plan
+
+Andrew, 2026-12-11 ~5:16 PM CST: "yes, incorporate the greedy stage and afterwards reflect on how this integration
+went". This file is the plan, written before the code. The reflection goes at the end, after the work.
+
+Revision 2 (5:55 PM CST): revised after an adversarial review of revision 1. Four lenses reviewed it (parity, keys,
+operations, rules), and a skeptic re-checked each finding: 35 findings, 25 confirmed, 8 of them major. Review data:
+`review_rev1.json`. What changed is listed in "Changes from revision 1" at the end.
+
+## What is being integrated
+
+The taxfold session built the greedy cover that replaces step 8's k-means; Andrew retired k-means on 12-09. It runs
+as a per-sample chain of `/mnt/hot/prfba_taxfold_runs/_cpg_prod/run_chain.sh`, from the taxfold worktree:
+
+1. `cpg_prod targets`
+2. `cpg_prod map-mags`
+3. `cpg_prod hits`
+4. `cpg_algos run --prod --half all --variants G1m --uninformative ignore --censor-n 1000`
+5. `cpg_pool shadow`, then main's `cluster-pool` and `clearinghouse local` on a shadow run directory.
+
+Andrew's decisions this carries:
+- greedy replaces k-means;
+- step 8 at -N 1000 -p 0.2, stopping at top hits;
+- G1m;
+- genus-only fold, FG;
+- uninformative fragments stay unassigned;
+- 20 / 5,000 bp eligibility;
+- the same pool QC and clearinghouse as k-means genomes;
+- gene DNA in generated genomes. The objects are not built yet; that decision is still open.
+
+## Rule for the port: behaviour-preserving
+
+- The stage must reproduce the chain's outputs exactly on the same inputs.
+- Any change of method is a separate decision, Andrew's or the taxfold owner's, and is not made here.
+- The open questions stay open and are listed at the end.
+- The only differences allowed:
+  - where files go: into the run, through the stage's own directory, placed on /mnt/hot;
+  - records and checks the chain lacked: input keys, code provenance, memory guard, atomic publish, a calibration
+    label ("uncalibrated", as cluster_merge writes);
+  - one gate the chain logged but never enforced, C0. The chain's owner says C0 "must read passed True".
+
+## Design
+
+**Module.** `mag_pipeline/greedy.py`, `STAGE = "greedy"`, registered in `__main__.STAGE_MODULES`.
+
+    python -m mag_pipeline greedy --run-dir R [--threads 8] [--redo targets|map|hits|build|format]
+                                  [--stop-after targets|map|hits|build] [--wait-mem-h 12] [--no-mem-guard]
+
+**Directory.** The stage owns `<run>/greedy/`. Its private work goes in `greedy/stage/`, not `greedy/work/`: every
+reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work directory (clearinghouse, cluster_pgenome).
+
+    greedy/stage/targets.json      record; mag_targets.fa, mag_targets.json (cpg_prod targets)
+    greedy/stage/map.json          record; mags_contigs.paf.gz(+.log), mags_reads.paf.gz(+.log) (cpg_prod map-mags)
+    greedy/stage/hits.json         record, with C0; hits.npz (cpg_prod hits = cpg_assign.build_hits)
+    greedy/build/                  cpg_algos G1m outputs: assignment.parquet, cover.tsv, genomes.tsv, fold_genus.tsv,
+                                   fold_check.tsv, metrics.json, trajectory.tsv; build.json record
+    greedy/clusters.tsv            step 8's cluster format, as cpg_pool shadow writes it into <shadow>/clusters/
+    greedy/fragment_clusters.parquet
+    greedy/synth/manifest.json     object_status "deferred" (objects: open decision); calibration "uncalibrated"
+    greedy/greedy_map.tsv
+    greedy/summary.json            written last: cpg_pool's summary (its `counts` unchanged) plus the format record
+                                   and the calibration label; OUTPUTS["greedy"]
+
+**Placement (greedy/, pool/ and clearinghouse/).**
+- FM's root disk is 96% full. On R2_C_D2, hits.npz is 0.8 GB, the shadow's clearinghouse/ 1.0 GB and pool/ 0.1 GB;
+  SF2 has 2.3 times the fragments.
+- One helper, `runs.place_beside_clusters(run_dir, name)`. When `<run>/clusters` is a symlink and `<run>/<name>`
+  does not exist, it makes `<dirname(realpath(clusters))>/<name>` and links `<run>/<name>` to it. It does nothing
+  when `clusters/` is a real directory or `<run>/<name>` exists. It refuses when the physical target exists but the
+  link does not (an orphan left by `runs._remove`, which unlinks a stage link and keeps its target).
+- Called by `greedy.run`, `cluster_pool.run` and `clearinghouse` export/local, each time they run, so hand-run
+  commands are covered as well as the driver.
+- All temporaries go inside `realpath(<run>/greedy)` (`.tmp-<sub-stage>-<pid>`), never in /tmp or beside the link;
+  `os.replace` across devices fails. Stale `.tmp-*` entries are swept at start. Before each publish the stage asserts
+  the temporary and its destination share `st_dev`.
+
+**Sub-stages and keys.**
+- Each sub-stage writes a record `{stage, key, inputs, params, versions, code, finished, ...}` with
+  `key = sha256(json(inputs + params + versions + source stamps))`. It chains the previous sub-stage's key.
+- A finished sub-stage with the same key is skipped. A different key raises `StaleStage` naming the earliest
+  sub-stage whose key changed and `--redo <sub-stage>`. `--redo X` removes X's outputs and those of every later
+  sub-stage.
+- Keys are content-based, never path-based, so a new code snapshot, a moved run or a symlinked directory does not
+  make finished work look stale. This fixes the path-keyed targets_digest in the new stage only; cluster.py and
+  fragments.py stay untouched.
+  - Files under 64 MB: sha256. Files at or above 64 MB: size and mtime_ns (rsync -a, which hot_room uses, keeps them).
+  - Step 8's own state: the stored fingerprints in `clusters/work/{pool,map,tophits}.json` (path-keyed upstream, so
+    read, not recomputed), plus content stamps of `pool.npz` and `tophits.npz`.
+- **Code is keyed by version, not by whole-file hashes.** Whole-file hashes of the cpg_* modules would make all
+  39 finished runs stale after any docstring or pilot-only edit (half of cpg_assign.py and most of cpg_algos.py's
+  variants never run in production), at 14-40 min and up to 13 GB per rebuild.
+  - `greedy.VERSIONS = {targets, map, hits, build, format}`, integers, bumped when that sub-stage's output would
+    change. Each is in its own sub-stage's key.
+  - Source stamps (`sha256(inspect.getsource(f))`) of the few step-8 functions the stage calls, which sit in files
+    edited often for other reasons: hits keys `cluster._paf_block`, `iter_paf_runs`, `genome_hits`, `merge_mates`
+    and `cluster.fragsearch_sha256()` (fragsearch.py has one commit); build keys `cluster.tier_of`.
+  - The values of every cluster constant the stage uses, not the file: flags and presets at map; `TIERS`,
+    `TIER_TOL`, `TH_*`, `FRAGMENT_STATUS`, `MIN_MEMBERS`, `MIN_BP` at build; `TH_*`, `FRAGMENT_STATUS`,
+    `STATUS_UNCLUSTERED`, `KIND_NAMES`, `C.SEP` at format.
+  - Whole-file sha256 of cpg_prod, cpg_assign, cpg_algos, taxfold, cpg_pool and greedy, plus
+    `C.code_provenance()`, are recorded in each record, not keyed. On resume, a recorded hash that differs under an
+    unchanged version is logged ("code changed since <sub-stage>; kept under version N; --redo <sub-stage> to
+    rebuild") and appended to the record's `code_seen`; it does not raise.
+  - A missed bump is caught by a test: golden digests of the toy run's build and format outputs are stored with the
+    versions they were made under, and the test fails when an output digest changes while its version has not.
+- What each key covers:
+  - **targets:** `final/selection.json`, every file in `final/bins/`, the selected refs' `recruit/db/inputs/refs/<g>.fna`.
+  - **map:** the targets key; step 8's `queries_contigs.fa` / `queries_reads.fa.gz`; presets and flags from cluster;
+    the minimap2 version. Threads are not keyed (the review checked: -t 1 and -t 8 give byte-identical PAFs).
+  - **hits:** the map key; step 8's `contigs.paf.gz` / `reads.paf.gz` stamps; `map.json` and `tophits.json`
+    fingerprints; the source stamps above.
+  - **build:** the hits key; `pool.npz` and `tophits.npz` stamps; `recruit/plan.json`;
+    `recruit/read_assignments.parquet` (credited pairs for the fold split); params (variant G1m, half all,
+    eligibility, uninformative ignore, censor_n 1000, AMB, M-step constants); the cluster constants above.
+    Lineages: not `lineages.tsv` whole (a shared table that grows with REFDB), but a digest of the GTDB species,
+    genus and family of the gids the build can reach (the hits vocabulary and the selected step-1 refs), absent
+    gids as null. The digest is taken again after the build; a change refuses the publish (a concurrent step-7/8
+    `ensure_lineages` can rewrite the table).
+  - **format:** the build key; the sample the stage passes (`run.json` sample), by value; the constants above.
+
+**Checks the chain lacked.** Run in this order, before any key comparison and before `--redo` removes anything:
+1. **Step 8 is complete and consistent** (records against each other and against their files):
+   - `map.json params.pool` = `pool.json fingerprint`; `tophits.json params.map` = `map.json fingerprint`;
+   - `map.json params.contig/reads` = `[CONTIG_PRESET, *CONTIG_MM_EXTRA]` / `[READ_PRESET, *READ_MM_EXTRA]`, and the
+     `[M::main] CMD:` lines of `contigs.paf.gz.log` / `reads.paf.gz.log` carry them (verify_run's check);
+   - file order by the files' own mtimes, floored to seconds: queries and `pool.npz` ≤ `pool.json` ≤ the PAFs ≤
+     `map.json` ≤ `tophits.npz` ≤ `tophits.json`. This catches a failed step-8 redo that left a new
+     `contigs.paf.gz` beside old records;
+   - no `*.paf.gz.tmp.*` or `.mm2split.*` in `clusters/work` (step 8 running);
+   - no `imports` in `map.json` (the chain never handled imported PAFs).
+   A failure raises `Step8Mismatch`, not `StaleStage`, naming both sides and saying "redo step 8"; it never suggests
+   `greedy --redo map`.
+2. **Step 8 still matches step 6** (also a driver gate: greedy joins `GATE_STAGES`): for each file in
+   `pool.json params.inputs` (`fragments/routing.tsv`, `recruit/contig_assignments.tsv`,
+   `recruit/read_assignments.parquet`), the current file under the run has the recorded size and sha256 (path
+   ignored; `os.stat` follows the /mnt/hot links). The driver's gate also requires `recruit.gate_state` "applied"
+   and the existing `fragments/pool.json` step-6 stamp check.
+3. **C0 before the build:** the step-8 and MAG-target alignments must agree on ≥ 99% of shared (fragment, step-1
+   ref) pairs. The C0 block moves out of `cpg_prod.setup_prod` into a pure `c0_check(work)` that `setup_prod`
+   calls, so `metrics.json["c0"]` stays byte-identical. The hits sub-stage calls it and stores the result in
+   `hits.json`; a failure refuses before the build, not after it.
+4. **Memory, wait then refuse.**
+   - `need_gib = max(6 + 0.35 × nfrag / 1e6, 14.7)`, with `nfrag = len(contig_names) + len(read_ordinal)` from
+     `clusters/work/pool.npz` (setup_prod's "fragments"). GiB throughout, as `cluster._mem_available_gb`.
+     Calibration points: 8.39 GiB at 12.15 M (R2_C_D2, -p 0.2, 32.5 M hit rows); 12.68 GiB at 28.12 M (SF2,
+     -p 0.5 hits, 33.0 M hit rows). The floor of 12.7 + 2 covers hit-row growth until SF2's -p 0.2 build is
+     measured; refit then, before the 38-run fan-out.
+   - The guard keeps `KEEP_FREE_GB` (20) plus a reserve free. The reserve comes from `runs.lane_reserve_gb()`:
+     0 unless `MAGP_LANE_STATUS` names a lane.status file whose current run has started step 8 and has no `rc=`
+     line, then `MAGP_LANE_STEP8_GB` (default 50), the taxfold owner's rule for the same work. It is re-read at
+     every poll. The driver's `wait_for_memory` adds the same reserve, so cluster-pool and clearinghouse get it.
+   - It polls every 5 min up to `--wait-mem-h` (default 12, as s78_one.sh), then refuses with its own exit code.
+   - `ru_maxrss`, nfrag, hit rows, the need, the reserve and the lane run go into `build.json`.
+
+**Code moves (after taxfold's commit is merged).**
+- `cpg_pool.shadow` is split into `write_cluster_format(run_dir, build, tophits, out_dir, sample)`, which writes the
+  five cluster-format files into any directory, and `shadow()`, which makes the links and calls it.
+- `cpg_pool`'s copied step-8 constants are imported from cluster; `cpg_prod`'s hard-coded flags are replaced by
+  cluster's (`-c -N 1000 -p 0.2`, plus `--secondary=yes --frag=no` for reads: equal, in the same order).
+- `cpg_prod.c0_check` is split out of `setup_prod`.
+- Behaviour is unchanged. The taxfold worktree keeps its own copy until the switch; the taxfold owner is told of
+  each move, since later taxfold merges touch the same files.
+
+**Downstream stages.**
+- `cluster-pool --clusters-subdir greedy` exists. It gains the placement call.
+- `clearinghouse` gains `--clusters-subdir`, default `clusters`. Only the parquet read follows it
+  (`<subdir>/fragment_clusters.parquet`, line 114) and its input label. `pool.npz` and the query FASTAs stay at
+  `clusters/work` (line 129), step 8's. Its no-hit query set is step 8's no_hit status, the same set either way.
+
+**Driver (`pipeline.py`).**
+- `STAGES`: refine, checkm1-final, checkm1-fixed, recruit, recruit-qc, fragments, cluster, **greedy**, cluster-pool,
+  clearinghouse. cluster-merge (V3) leaves the driver: it needs k-means output (`clustering.npz`), and k-means is
+  retired. Its module and CLI stay.
+- `cluster`: argv gains `--stop-after tophits`; `OUTPUTS["cluster"] = ("clusters/work/tophits.json",)`.
+- `greedy`: argv `greedy --run-dir R --threads T`; `OUTPUTS["greedy"] = ("greedy/summary.json",)`; `EXPECT_GB`
+  None, since it waits for memory itself. `GATE_STAGES` gains greedy.
+- `POOL_CLUSTERS_SUBDIR = "greedy"`. clearinghouse argv gains `--clusters-subdir greedy`.
+- `--adopt` is tightened:
+  - a stage is adopted only if no earlier stage in the same plan is set to run (once one runs, every later stage
+    without a record runs, as `--redo` does);
+  - cluster-pool is adopted only when `pool/manifest.json` `_meta.clusters_subdir` equals `POOL_CLUSTERS_SUBDIR`
+    (a k-means or V3 pool, or one from before the field, is rebuilt, not adopted).
+- `wait_for_memory` adds `runs.lane_reserve_gb()`.
+- `runs.LATER_STAGE_DIRS` gains `greedy`. That also fixes `test_later_stage_names_are_the_drivers`, which has failed
+  since fca2ff0 because `clusters_v3` was missing.
+- Reports, README and DESIGN are updated.
+
+**Compute and launch.**
+- CPU only, on FM. minimap2 must stay on step 8's alignment-score scale (cpg_assign RULE.md:416, :457), and any
+  backend swap would break the byte-identical parity; hit parsing and the G1m build are single-thread sparse work
+  with no GPU path in our stack. The inputs live on FM (/mnt/hot and the run dirs), so data gravity rules out TF.
+- Measured per run on R2_C_D2: map 1:09 at ~6 cores, 2.2 GB; hits 12:39 on one thread, 0.9 GB; build 14:21 on one
+  thread, 8.4 GB; pool QC and clearinghouse 42 min, 8.9 GB.
+- Every real-data run is a `systemd-run --user --wait --collect` unit, as run_chain.sh does: `nice -n 10`,
+  `OMP/OPENBLAS/MKL_NUM_THREADS=1`, `-p LimitNOFILE=1048576`, `/usr/bin/time -v`, `MAGP_CACHE` and
+  `MAGP_LANE_STATUS=/mnt/hot/magp_s78/lane.status`. MemoryMax 32G for greedy (the chain's build cap);
+  `max(24, ceil(16 + 0.5 × n_pool / 1e6))` G for cluster-pool and clearinghouse (run_chain.sh).
+- Unit names `magp-greedy-<S>`, `magp-gpool-<S>`, `magp-gch-<S>` (not `cpg-`, which job_watch labels "Pool
+  assignment"). `[[purpose]]` entries go into `~/Documents/job_watch/purposes.toml` before the first launch.
+
+**Where the code is written, and the lane.**
+- The lane reads files from the live tree `~/Documents/prFBA` outside its snapshot: lane.sh, s78_one.sh,
+  verify_run.py, gene_dna/rebuild.py (which imports the live `mag_pipeline.common`, `gene_seqs`, `synth`),
+  hot_room.sh, prefetch_dna.py, and every top-level prFBA module through the snapshot's links.
+- Taxfold's pool step and its ch-fetch units run `python -m mag_pipeline` from the live tree, which imports every
+  stage module.
+- So the code is written and tested in a separate worktree (`~/Documents/prFBA-greedy`, branch `greedy-stage`,
+  from this branch). The live tree is untouched until landing.
+- Landing is one fast-forward merge in the live tree inside a quiet window: no active `cpg-*` unit (any state),
+  no `run_chain.sh|run_sample.sh|fetch_ch_hits.sh` process, and the taxfold owner has paused its chain cron and
+  agreed. No `git checkout`, `switch`, `stash`, `rebase`, `reset --hard` or `clean` in the live tree while
+  `magp-s78-lane`, `magp-hot-room` or `magp-dna-prefetch` is active. The merge must not touch
+  `analysis/step78_launch/*`, `analysis/gene_dna/rebuild.py`, `common.py`, `gene_seqs.py`, `synth.py` or any
+  top-level prFBA module.
+
+**Verification.**
+1. Unit tests (`tests/test_greedy.py`, run in the worktree):
+   - a toy run through real `cluster.run(stop_after="tophits")` (test_cluster's toy fixture), with a minimal `final/`
+     and `recruit/`; the stage end to end; resume is a no-op;
+   - a changed input raises `StaleStage` naming the right sub-stage; `--redo` works; a patched hits source stamp
+     names `--redo hits`, not build; an unrelated lineages.tsv row leaves the build key unchanged;
+   - a changed recorded code hash under the same version logs and does not raise; the golden-digest test;
+   - `Step8Mismatch` cases: flags, fingerprint chain, file order, a running step 8, imports;
+   - C0 refusal before the build; memory: waits, then refuses after the timeout (patched clock); the lane reserve;
+   - placement of greedy/, pool/ and clearinghouse/ beside a symlinked `clusters/`, including across devices
+     (clusters/ target under /dev/shm; skipped when it shares st_dev with the test dir) and the orphan refusal;
+   - `cluster_pool.run(dry_run=True, clusters_subdir="greedy")` and `clearinghouse export` with
+     `clusters_subdir="greedy"` read the stage's output and step 8's `clusters/work`;
+   - driver: a lane-shaped run (done through fragments, `tophits.json`, no cluster record) plans cluster
+     "skip (adopted)" with `--adopt` and "run" without; an R2A_B_H2O.v2-shaped run (k-means pool, no
+     `clusters_subdir`) plans greedy, cluster-pool and clearinghouse "run"; the stage argv.
+2. **Parity on R2_C_D2.**
+   - Reference identity, before anything runs: the reference files equal `reference_R2_C_D2.json` (frozen
+     5:53 PM CST by `freeze_reference.py`), and the merged cpg_* files equal the hashes the shadow recorded
+     (cpg_algos 2e518a80, cpg_assign ef918276, cpg_hits 33833811, cpg_prod 95151411, cpg_pool d902b257, taxfold
+     347f7bcb), apart from the reviewed code-move hunks. If taxfold commits different content, the reference is
+     regenerated from the committed code first.
+   - Input identity: step 8's records and stamps are those the chain read (all older than the chain's 2:21 PM
+     start).
+   - Run the stage on the real run as a unit.
+   - Compare with the chain (`_cpg_prod/R2_C_D2/` and the shadow):
+     - `mag_targets.*`, `mags_*.paf.gz` content (decompressed) and `hits.npz` arrays equal;
+     - `genomes.tsv`, `fold_genus.tsv`, `fold_check.tsv`, `cover.tsv` and `trajectory.tsv` byte-identical;
+       `assignment.parquet` equal as tables; `metrics.json` equal except `seconds`;
+     - the cluster-format files equal, the manifest after dropping `calibration`; `summary.json` `counts` equal.
+   - Downstream: `clearinghouse export --clusters-subdir greedy` on the real run gives the shadow's
+     `contigs_sha256` (e6f78cb8…) and `reads_sha256` (2c61a88c…); `cluster-pool --clusters-subdir greedy` gives
+     the shadow's `pool/qc/DONE.json` members digest and `cluster_qc.tsv`.
+   - Any difference blocks the switch.
+3. An independent adversarial review of the code and the parity result.
+
+**Switch-over (coordinated, not automatic).**
+- Taxfold's run_chain.sh keeps running for lane runs until parity passes and the taxfold owner agrees.
+- Per finished lane run (`<S>: rc=0`, verify ok), from a new code snapshot, through the driver:
+  1. `pipeline run --run-dir R --adopt --until clearinghouse --threads 12 --dry-run`. Proceed only if it shows
+     refine to fragments "skip (done)", cluster "skip (adopted)", and greedy, cluster-pool and clearinghouse "run"
+     with `--clusters-subdir greedy`.
+  2. The same without `--dry-run`, as a unit. A lane run never gets a bare `pipeline run` without `--adopt` before
+     cluster has a record: its pool params hold explicit read paths, so cluster would rerun and fail.
+- Runs the chain already finished (R2_C_D2, and any others by then, named at the time): after the stage and
+  cluster-pool, run `clearinghouse export`; only if its `contigs_sha256` equals the shadow's, copy the poplar hits
+  (`hits_gtdb_r232.tsv.gz`, `hits_novel_reps.tsv.gz`, `skani_*.log`, `poplar_run.log`) from the shadow, then
+  `clearinghouse summarize`. Never copy them before the export (clearinghouse deletes hits it cannot match). The
+  shadows stay until each real run's summary matches.
+- The poplar contig search stays manual, as now.
+
+## Open, not decided here (Andrew's)
+- Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold, results pending.
+- Objects with gene DNA for all greedy genomes or only pooled ones.
+- QC before or after the fold. A genome can pass QC and also fold; it is reported, not resolved.
+- Whether no-hit fragments the build placed stay clearinghouse queries.
+- The MAG-target gap: `--mag-refs selected`, or exclude every selected step-1 reference from candidacy.
+- Key names (`<S>__greedy.NNNN` here) and a dataset-wide `_c` iterativeID registry.
+- Fold targets include MAGs that fail QC. This is RULE amendment 9; the wording elsewhere says "QC-passing".
+- The greedy cover has no ground-truth calibration; `CALIBRATION.json` is bound to the k-means rule.
+
+## Changes from revision 1
+
+Confirmed by the review and adopted (finding ids from `review_rev1.json`):
+- Code keyed by per-sub-stage versions, source stamps of the step-8 functions and constant values; whole-file
+  hashes recorded, not keyed (keys k0, k1, k5; parity p1).
+- lineages.tsv keyed by the reachable gids' rows (k2).
+- Step-8 checks run first, compare records with files, and raise their own error (k3 narrowed, k4).
+- Placement of pool/ and clearinghouse/ as well as greedy/ (ops o0, rules r2); temporaries on the physical
+  filesystem (o8); `greedy/stage/` not `greedy/work/` (o10).
+- Memory: lane reserve, wait then refuse, the formula defined, C0 before the build, units with MemoryMax (o2, o6,
+  r1).
+- Driver: switch-over through `--adopt`, adoption tightened (o1, o4, r5); greedy gated against step 6 (o5).
+- Worktree and quiet window for landing (o3, r4); reference and code identity frozen (p5, o9); downstream parity
+  (p4); chain-finished runs carried over (o7); calibration label (r7); compute section and job_watch (r8).
+
+Rejected by the skeptics: the summary.json collision (p0: one merged file, written last, as now stated); build
+defaults without argparse (p2); `work`/`summary.json` names in general (p3, replaced by o10's narrower rename);
+flags in the taxfold tree (p6); driver `--redo` propagation (k6); V3 leaving the driver as an unrecorded decision
+(r0: V3 needs k-means, which Andrew retired); C0 as a hard gate (r3: the owner's rule); pooled genomes without
+objects (r6); the public-repo merge hazard (r9).

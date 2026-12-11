@@ -104,10 +104,28 @@ while :; do
   [ $(( $(date +%s) - t0 )) -ge $(( WAIT_H * 3600 )) ] && { echo "[$(stamp)] gave up waiting: ${avail} GB < ${NEED_GB} GB" >&2; exit 4; }
   echo "[$(stamp)] waiting for memory: ${avail} GB available, need ${NEED_GB} GB"; sleep 300
 done
-echo "[$(stamp)] step 8 to top hits: reads $R1 $R2, $T8 threads, temp $TMP/mm2split (${avail} GB available)"
-/usr/bin/time -v "$PY" -m mag_pipeline cluster --run-dir "$R" --threads "$T8" --split-index 4G \
-    --tmp-dir "$TMP/mm2split" --reads1 "$R1" --reads2 "$R2" --stop-after tophits \
-    >> "$R/logs/cluster_tophits.log" 2>&1
+# Step 8's map stage holds both maps: the read map's memory guard runs only after the contig map (~30 min), and
+# memory can fall meanwhile (SF2_A_H2O, 2026-12-11 4:05 PM CST: 57 GB available, guard wants 39.2 + 20). On such a
+# refusal (only then) wait until NEED_GB are available again and rerun; cluster.py resumes its finished stages (pool),
+# the map stage is redone whole. Up to WAIT_H hours in all; any other failure stops the script.
+L8="$R/logs/cluster_tophits.log"; t8=$(date +%s)
+while :; do
+  echo "[$(stamp)] step 8 to top hits: reads $R1 $R2, $T8 threads, temp $TMP/mm2split (${avail} GB available)"
+  off=$(stat -c %s "$L8" 2>/dev/null || echo 0)
+  if /usr/bin/time -v "$PY" -m mag_pipeline cluster --run-dir "$R" --threads "$T8" --split-index 4G \
+      --tmp-dir "$TMP/mm2split" --reads1 "$R1" --reads2 "$R2" --stop-after tophits >> "$L8" 2>&1; then
+    break
+  fi
+  why=$(tail -c +$((off + 1)) "$L8" | grep -o "map [a-z]*: only [0-9]* GB available; needs ~[0-9.]* GB" | tail -1 || true)
+  [ -n "$why" ] || { echo "[$(stamp)] step 8 failed (not a memory refusal)" >&2; exit 1; }
+  echo "[$(stamp)] step 8 refused by its memory guard ($why); wait for ${NEED_GB} GB, then rerun"
+  while :; do
+    avail=$(awk '/MemAvailable/ {printf "%d", $2/1048576}' /proc/meminfo)
+    [ "$avail" -ge "$NEED_GB" ] && break
+    [ $(( $(date +%s) - t8 )) -ge $(( WAIT_H * 3600 )) ] && { echo "[$(stamp)] step 8: gave up waiting for memory" >&2; exit 4; }
+    sleep 300
+  done
+done
 echo "[$(stamp)] done: $(du -sh "$R/fragments/" | cut -f1) fragments/, $(du -sh "$R/clusters/work/" | cut -f1) clusters/work"
 # Record-only checks of every lane run (gate_lane.sh also checks its first run, and there a failure stops the lane):
 # placement, gene DNA, flags, top hits, memory -> /mnt/hot/magp_s78/<S>.verify.json; a failure is logged, the lane goes on.

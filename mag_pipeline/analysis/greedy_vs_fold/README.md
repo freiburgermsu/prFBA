@@ -100,3 +100,43 @@ gates and scoreability are taken as they are there (169 scoreable).
   by identical function sets.
 - They run with `gem_flux_validation`'s own builder and pinned ModelSEEDpy. They go to TF if its environment
   matches; otherwise to FM with few workers beside the lane.
+
+## Amendment 1 (2026-12-11, 4:20 PM CST, before any arm is picked or built)
+
+**1. The greedy arms are matched on ANI, not on names.**
+- Step 0 puts the standing genomes' top-reference identity at:
+  - species tier: 0.950 to 0.998, read-weighted median 0.973;
+  - genus tier: 0.915 to 0.950, median 0.933.
+- So a same-species name would allow near-clones, and a same-genus name would allow ANI in the 80s. Instead:
+  - `g_species`: a panel genome at ANI [95.0, 99.8] to the source;
+  - `g_genus`: ANI [91.5, 95.0).
+- ANI is skani of the source's 100%-complete synthetic MAG (c100_x0) against the panel, from the MAG validation's
+  stored hits (read-only).
+- Of the 200 organisms, 60 have a `g_species` candidate and 79 a `g_genus` one, before the PGFam and scoreability
+  filters.
+
+**2. The rule compares each greedy tier with the fold on its own organisms, since few organisms have both tiers.**
+- D_species = g_species − F, on organisms where `g_species` answers.
+- D_genus = g_genus − F, on organisms where `g_genus` answers.
+- F is the step-0 mix over the f arms that answer for that organism, weights renormalized. The all-five-answer set is
+  a sensitivity.
+- **Build them:** both D intervals are above +0.05 for Biolog Jaccard and for PGFam F1.
+- **Fold:** both are below −0.05.
+- **No practical difference:** both are within ±0.05.
+- **Anything else** is reported as is.
+- S (the tier mix) is reported on organisms with both tiers, without a criterion.
+
+**3. f arms are built only for organisms where a g arm answers,** since only they enter a comparison.
+
+**4. `f_domain` is dropped.** The frozen rule builds every arm on the source's template, so an archaeon folded into a
+bacterial MAG cannot be modelled faithfully. The archaeal 21% is reported descriptively.
+
+**5. Genomes.**
+- The shared `bvbrc_cache/kbase_genome_cache` is read only.
+- A picked genome it lacks is fetched into a private cache, `/mnt/warm/greedy_vs_fold/genome_cache`.
+- Rows and models go to `/mnt/warm/greedy_vs_fold`.
+
+**6. Compute.**
+- FM, few workers at low priority. Each organism starts only while FM has ≥ 80 GB available, so the step-7/8 lane's
+  67 GB start condition keeps priority.
+- TF is saturated (load 34 on 24 threads at 3:32 PM CST), and the inputs (PGFam cache, genome cache) live on FM.

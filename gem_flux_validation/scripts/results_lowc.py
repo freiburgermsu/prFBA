@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 """Write data/lowc/RESULTS_lowc.md from data/lowc/summary.json, cells.csv, rows/, the build log and the
 main run's cells (Amendment 4: the MAG arm's GEM against the V4 arm's GEM down to 0.02% completeness).
-Every number in the page is computed here, from those files; the caveats section included."""
+Every number in the page is computed here from those files, the caveats included, except three typed in:
+the run's clock times, the worker count, and caveat 8's counts (5 of 12, 50 of 93), which come from the
+verification's pFBA comparison of shared function sets."""
 import collections
 import csv
 import glob

@@ -425,9 +425,15 @@ amendment replaces them with built models.
   - **Re-scored after these changes.** `cells.csv` is byte-identical. Every declared field in
     `summary.json` is unchanged (n, differences, p, q, call, parity, crossover, `vs_own_c100`,
     the matches-V4 points); only the verdict wording differs.
-  - **`results_lowc.py` computes every number on its page.** That includes the caveats: the
+  - **`results_lowc.py` computes the numbers on its page.** That includes the caveats: the
     completeness control, composition, the population view, the exclusion asymmetry and the
-    generator switch.
+    generator switch. Three things are typed in: the run's clock times, the worker count, and
+    caveat 8's counts (5 of 12 and 50 of 93), which come from the verification's pFBA check.
+  - **The method audit covered committed code only.** The consensus vote
+    (`region_validation/shared_reference/picrust2_matching_review/`, another session's) is a
+    candidate under evaluation and is not adopted into prFBA. That session runs its own GEM
+    harness on it (`consensus-gem-run`, launched 12-11 2:07 PM CST), so it is not repeated
+    here.
   - **Per-process temp file names in `run_lowc.py` and `run_models.py`.** Two workers building
     the same function set could race on one `.tmp` path. This run's 215 model files and
     identity control are unaffected.

@@ -40,7 +40,7 @@ EX_WEIGHT = 1.0
 
 
 def atomic_json(obj, path):
-    tmp = path + ".tmp"
+    tmp = f"{path}.{os.getpid()}.tmp"
     with open(tmp, "w") as fh:
         json.dump(obj, fh)
     os.replace(tmp, path)
@@ -196,9 +196,9 @@ def run_org(job):
                 rec["identity"] = {"first_arm": arm, "n_functions": a.get("n_functions")}
                 path = os.path.join(out_dir, "models", f"{tk}_{dig}.json.gz")
                 if not os.path.exists(path):
-                    with gzip.open(path + ".tmp", "wt") as fh:
+                    with gzip.open(f"{path}.{os.getpid()}.tmp", "wt") as fh:
                         json.dump(cobra.io.model_to_dict(mdl), fh)
-                    os.replace(path + ".tmp", path)
+                    os.replace(f"{path}.{os.getpid()}.tmp", path)
                 built[dig] = (mdl, feat_probs, rec)
                 res["models"][dig] = rec
             mdl, _fp0, _rec = built[dig]

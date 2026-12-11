@@ -94,9 +94,9 @@ def run_org(job):
                                "n_functions": arm.get("n_functions")}
             path = os.path.join(out_dir, "models", f"{tk}_{dig}.json.gz")
             if not os.path.exists(path):
-                with gzip.open(path + ".tmp", "wt") as fh:
+                with gzip.open(f"{path}.{os.getpid()}.tmp", "wt") as fh:
                     json.dump(cobra.io.model_to_dict(mdl), fh)
-                os.replace(path + ".tmp", path)
+                os.replace(f"{path}.{os.getpid()}.tmp", path)
             res["models"][dig] = rec
     except Exception as exc:  # noqa: BLE001
         res["status"] = "error"

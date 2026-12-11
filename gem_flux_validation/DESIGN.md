@@ -404,3 +404,40 @@ amendment replaces them with built models.
     crossover is V4 ahead. Each is also given per readout as its first tier with ≥ 20 pairs.
   - **`same_model_as_v4`** counts paired organisms whose MAG and V4 arms have the same function set,
     which makes their tie true by construction.
+- **Results and post-verification changes (~4:25 to ~5:10 PM CST, after the full scores).**
+  The full scores were read first. A verification workflow then tried to refute them (findings
+  in `data/lowc/RESULTS_lowc.md`, "Caveats"). No declared call changed; the changes below
+  are wording, added reports, and one fix that does not touch the results.
+  - **Result under `fixed` (primary).** The MAG arm is still significantly ahead of V4 on all
+    three readouts at 0.2%, the last level with ≥ 20 pairs (36 pairs). The walk ends "not
+    reached". Below that level, too few MAGs answer to test a match.
+  - **Verdict wording.** "Matched at X" became "no longer significantly ahead from X". The
+    verdict also states whether the mean difference's CI includes 0 there (parity) or still
+    excludes 0 (lost significance). Under `v4matched` the 100% row is the second case on
+    Biolog and internal flux.
+  - **Added to the scorer (`score_lowc.py`).**
+    - `median_src_bp_scored` (the drafts behind the paired tests), next to the median over all
+      drafts.
+    - `vs_own_c100.changed_models_only`.
+    - `q_bh_testable_only`: BH over the tests with n ≥ 5. It is a sensitivity only; calls stay
+      on the declared family.
+    - The printout no longer shows a placeholder difference for tests with n < 5.
+  - **Re-scored after these changes.** `cells.csv` is byte-identical. Every declared field in
+    `summary.json` is unchanged (n, differences, p, q, call, parity, crossover, `vs_own_c100`,
+    the matches-V4 points); only the verdict wording differs.
+  - **`results_lowc.py` computes every number on its page.** That includes the caveats: the
+    completeness control, composition, the population view, the exclusion asymmetry and the
+    generator switch.
+  - **Per-process temp file names in `run_lowc.py` and `run_models.py`.** Two workers building
+    the same function set could race on one `.tmp` path. This run's 215 model files and
+    identity control are unaffected.
+  - **Key verification finding: exclusion asymmetry.** It bears on the main result too.
+    - For 118 of 169 scoreable organisms, the MAG's 100% pick is a genome that V4's
+      `exclude_0.987` rule removed. The lead comes mostly from those organisms (Biolog median
+      +0.30, against 0 on the other 51).
+    - `v4matched` removes those genomes from the MAG too. Under it, the MAG is not
+      significantly ahead at any level.
+    - A V4 arm under the MAG's species-level rule was sized, not built
+      (`scripts/diag/v4ani95_picks.py`, `data/lowc/v4ani95_picks.json`). 472 of its 724
+      distinct picks lie outside the MAG's 9,997-genome skani panel, so their ANI to the
+      source must be computed before such an arm is fair.

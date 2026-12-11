@@ -1,0 +1,6213 @@
+{
+ "summary": {
+  "n_organisms": 200,
+  "check_exclude_0.987_equals_main": 200,
+  "answers": 200,
+  "same_as_mag": 28,
+  "same_as_v4_main": 18,
+  "new_model_needed": 160,
+  "any_survivor_identity_ge_0.987": 180,
+  "all_reps_in_panel": 49,
+  "tiers": {
+   "species": 180,
+   "genus": 18,
+   "family": 2
+  },
+  "n_reps": {
+   "1": 75,
+   "2": 39,
+   "3": 18,
+   "4": 12,
+   "5": 8,
+   "6": 10,
+   "7": 2,
+   "8": 5,
+   "9": 4,
+   "10": 4,
+   "11": 2,
+   "13": 1,
+   "14": 5,
+   "16": 1,
+   "17": 3,
+   "19": 1,
+   "20": 2,
+   "21": 2,
+   "23": 6
+  },
+  "distinct_reps": 724,
+  "distinct_reps_outside_panel": 472,
+  "main_v4_distinct_reps": 596,
+  "main_v4_distinct_reps_outside_panel": 447,
+  "panel_size": 9997,
+  "rep_ani_to_source_in_panel": {
+   "n": 299,
+   "median": 86.92,
+   "max": 94.89
+  }
+ },
+ "organisms": {
+  "2839658.3": {
+   "reps": [
+    "2781736.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2781736.3": 94.39
+   },
+   "mag_c100": [
+    "2781736.3"
+   ],
+   "v4_main": [
+    "2714958.4"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2781736.3": {
+   "reps": [
+    "2839658.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2839658.3": 94.32
+   },
+   "mag_c100": [
+    "2839658.3"
+   ],
+   "v4_main": [
+    "2714958.4"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "1934309.3": {
+   "reps": [
+    "2692768.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2692768.3": 89.96
+   },
+   "mag_c100": [
+    "2692768.3"
+   ],
+   "v4_main": [
+    "2613920.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "713585.9": {
+   "reps": [
+    "1255043.27"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9863,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1255043.27": 89.99
+   },
+   "mag_c100": [
+    "1255043.27"
+   ],
+   "v4_main": [
+    "1255043.27"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": true
+  },
+  "83462.19": {
+   "reps": [
+    "1521117.6",
+    "184914.4",
+    "2316720.3",
+    "2316721.3",
+    "2316722.3",
+    "2316726.3",
+    "2316728.3",
+    "2316731.3",
+    "2316735.3",
+    "2596829.3",
+    "2813576.3",
+    "2874599.6",
+    "2996782.3",
+    "3082388.3",
+    "3082389.3",
+    "3109369.3",
+    "3383249.3",
+    "35.12",
+    "48.31",
+    "83451.8"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 68,
+   "reps_outside_panel": [
+    "1521117.6",
+    "2316720.3",
+    "2316721.3",
+    "2316726.3",
+    "2316731.3",
+    "2316735.3",
+    "2596829.3",
+    "2813576.3",
+    "2874599.6",
+    "2996782.3",
+    "3082389.3",
+    "3109369.3",
+    "3383249.3",
+    "35.12",
+    "83451.8"
+   ],
+   "rep_ani_to_source": {
+    "184914.4": 94.33,
+    "2316722.3": 92.37,
+    "2316728.3": 92.39,
+    "3082388.3": 92.17,
+    "48.31": 81.2
+   },
+   "mag_c100": [
+    "184914.4"
+   ],
+   "v4_main": [
+    "378806.26"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1974203.6": {
+   "reps": [
+    "195045.271"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 9,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "195045.271": null
+   },
+   "mag_c100": [
+    "1834464.3"
+   ],
+   "v4_main": [
+    "2026760.278"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2494326.3": {
+   "reps": [
+    "2170669.7",
+    "3054210.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2170669.7": 93.84,
+    "3054210.4": 93.97
+   },
+   "mag_c100": [
+    "247490.20"
+   ],
+   "v4_main": [
+    "2094028.83"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2992112.3": {
+   "reps": [
+    "2992111.4",
+    "1618115.9"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 50,
+   "reps_outside_panel": [
+    "1618115.9"
+   ],
+   "rep_ani_to_source": {
+    "2992111.4": 82.77
+   },
+   "mag_c100": [
+    "1618115.10"
+   ],
+   "v4_main": [
+    "1477105.8"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2506407.3": {
+   "reps": [
+    "2498453.5"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9863,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2498453.5": 93.6
+   },
+   "mag_c100": [
+    "2498453.5"
+   ],
+   "v4_main": [
+    "2498453.5"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": true
+  },
+  "3391145.3": {
+   "reps": [
+    "291845.16"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9795,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "291845.16"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "929558.9"
+   ],
+   "v4_main": [
+    "291845.16"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "1660078.3": {
+   "reps": [
+    "1660079.3",
+    "2735729.6",
+    "2976332.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "2735729.6",
+    "2976332.3"
+   ],
+   "rep_ani_to_source": {
+    "1660079.3": 86.5
+   },
+   "mag_c100": [
+    "1660079.3"
+   ],
+   "v4_main": [
+    "449520.30"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3066226.3": {
+   "reps": [
+    "189385.14"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9796,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "189385.14"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "3068988.3"
+   ],
+   "v4_main": [
+    "189385.11"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2961520.4": {
+   "reps": [
+    "3376683.3"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9863,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "3376683.3": 87.0
+   },
+   "mag_c100": [
+    "3376683.3"
+   ],
+   "v4_main": [
+    "3376683.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": true
+  },
+  "3088144.3": {
+   "reps": [
+    "2878255.3",
+    "3090662.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [
+    "3090662.3"
+   ],
+   "rep_ani_to_source": {
+    "2878255.3": 93.11
+   },
+   "mag_c100": [
+    "2878255.3"
+   ],
+   "v4_main": [
+    "1615909.13"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1896206.3": {
+   "reps": [
+    "1964356.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 11,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1964356.3": 89.9
+   },
+   "mag_c100": [
+    "1964357.3"
+   ],
+   "v4_main": [
+    "1896208.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2053624.170": {
+   "reps": [
+    "2026799.1464"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "2026799.1464"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1952925.3"
+   ],
+   "v4_main": [
+    "886478.37"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1742972.4": {
+   "reps": [
+    "1946991.3",
+    "70125.373",
+    "157176.26",
+    "77133.19144"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 51,
+   "reps_outside_panel": [
+    "70125.373",
+    "157176.26",
+    "77133.19144"
+   ],
+   "rep_ani_to_source": {
+    "1946991.3": 85.0
+   },
+   "mag_c100": [
+    "1946991.3"
+   ],
+   "v4_main": [
+    "70125.571"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3024400.8": {
+   "reps": [
+    "2997908.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2997908.3": 90.74
+   },
+   "mag_c100": [
+    "2997908.3"
+   ],
+   "v4_main": [
+    "1735581.4"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "663364.12": {
+   "reps": [
+    "2044508.3",
+    "2044509.3",
+    "2044512.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2044508.3": 85.69,
+    "2044509.3": 87.32,
+    "2044512.3": 87.9
+   },
+   "mag_c100": [
+    "2044512.3"
+   ],
+   "v4_main": [
+    "154336.81"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2927979.5": {
+   "reps": [
+    "1951930.3",
+    "3068893.6"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "3068893.6"
+   ],
+   "rep_ani_to_source": {
+    "1951930.3": 88.89
+   },
+   "mag_c100": [
+    "1951930.3"
+   ],
+   "v4_main": [
+    "2026887.1118"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3153602.3": {
+   "reps": [
+    "128785.26",
+    "1871049.46"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 34,
+   "reps_outside_panel": [
+    "128785.26",
+    "1871049.46"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2530354.5"
+   ],
+   "v4_main": [
+    "752605.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "292733.6": {
+   "reps": [
+    "147825.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 41,
+   "reps_outside_panel": [
+    "147825.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "282669.13"
+   ],
+   "v4_main": [
+    "259303.52"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2821536.3": {
+   "reps": [
+    "458033.13"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "458033.13"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "458033.11"
+   ],
+   "v4_main": [
+    "2821542.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2321118.5": {
+   "reps": [
+    "1054034.9",
+    "873191.9"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 13,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1054034.9": 83.91,
+    "873191.9": 84.25
+   },
+   "mag_c100": [
+    "1054033.6"
+   ],
+   "v4_main": [
+    "1597.2507"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "760192.29": {
+   "reps": [
+    "1898104.5788",
+    "2202734.1064",
+    "2448779.621",
+    "2705026.8",
+    "180061.5"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 12,
+   "reps_outside_panel": [
+    "1898104.5788",
+    "2202734.1064",
+    "2448779.621",
+    "180061.5"
+   ],
+   "rep_ani_to_source": {
+    "2705026.8": 93.98
+   },
+   "mag_c100": [
+    "2705026.8"
+   ],
+   "v4_main": [
+    "2760807.72"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2605789.3": {
+   "reps": [
+    "1943581.23"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9794,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1943581.23": 93.0
+   },
+   "mag_c100": [
+    "3068894.4"
+   ],
+   "v4_main": [
+    "1943581.23"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "2283384.10": {
+   "reps": [
+    "1972457.3",
+    "2970471.7"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 8,
+   "reps_outside_panel": [
+    "2970471.7"
+   ],
+   "rep_ani_to_source": {
+    "1972457.3": 86.39
+   },
+   "mag_c100": [
+    "2970471.5"
+   ],
+   "v4_main": [
+    "544433.10"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "857252.13": {
+   "reps": [
+    "1708783.4",
+    "1891229.14",
+    "1952771.3",
+    "254161.12",
+    "2746701.3",
+    "56811.102"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 16,
+   "reps_outside_panel": [
+    "1708783.4",
+    "1891229.14",
+    "1952771.3",
+    "254161.12",
+    "2746701.3",
+    "56811.102"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "170540.3"
+   ],
+   "v4_main": [
+    "1931241.6"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2933922.3": {
+   "reps": [
+    "2692783.3",
+    "2692789.3",
+    "2692791.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [
+    "2692789.3",
+    "2692791.4"
+   ],
+   "rep_ani_to_source": {
+    "2692783.3": 92.87
+   },
+   "mag_c100": [
+    "2692783.3"
+   ],
+   "v4_main": [
+    "2692870.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2729995.28": {
+   "reps": [
+    "1869227.10379",
+    "1977087.705",
+    "2052166.168",
+    "2800105.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 93,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [
+    "1869227.10379",
+    "1977087.705",
+    "2052166.168"
+   ],
+   "rep_ani_to_source": {
+    "2800105.3": 90.62
+   },
+   "mag_c100": [
+    "2800105.3"
+   ],
+   "v4_main": [
+    "77133.14551"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "184914.4": {
+   "reps": [
+    "1521117.6",
+    "2316720.3",
+    "2316721.3",
+    "2316722.3",
+    "2316726.3",
+    "2316728.3",
+    "2316731.3",
+    "2316735.3",
+    "2596829.3",
+    "2813576.3",
+    "2874599.6",
+    "2996782.3",
+    "3082388.3",
+    "3082389.3",
+    "3109369.3",
+    "3383249.3",
+    "35.12",
+    "48.31",
+    "83451.8",
+    "83462.19"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 69,
+   "reps_outside_panel": [
+    "1521117.6",
+    "2316720.3",
+    "2316721.3",
+    "2316726.3",
+    "2316731.3",
+    "2316735.3",
+    "2596829.3",
+    "2813576.3",
+    "2874599.6",
+    "2996782.3",
+    "3082389.3",
+    "3109369.3",
+    "3383249.3",
+    "35.12",
+    "83451.8"
+   ],
+   "rep_ani_to_source": {
+    "2316722.3": 92.58,
+    "2316728.3": 92.09,
+    "3082388.3": 93.05,
+    "48.31": 80.86,
+    "83462.19": 94.67
+   },
+   "mag_c100": [
+    "83462.19"
+   ],
+   "v4_main": [
+    "378806.26"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3131934.4": {
+   "reps": [
+    "3131933.3",
+    "3131939.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "3131933.3"
+   ],
+   "rep_ani_to_source": {
+    "3131939.3": 88.92
+   },
+   "mag_c100": [
+    "3131933.4"
+   ],
+   "v4_main": [
+    "3131938.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1938898.3": {
+   "reps": [
+    "1896201.3",
+    "1896210.3",
+    "1896215.3",
+    "1896224.3",
+    "1964360.3",
+    "35828.109"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 12,
+   "reps_outside_panel": [
+    "35828.109"
+   ],
+   "rep_ani_to_source": {
+    "1896201.3": 88.7,
+    "1896210.3": 87.71,
+    "1896215.3": 92.5,
+    "1896224.3": 90.88,
+    "1964360.3": 89.99
+   },
+   "mag_c100": [
+    "1964355.3"
+   ],
+   "v4_main": [
+    "2135645.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2591385.3": {
+   "reps": [
+    "1911520.6",
+    "29549.12"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [
+    "1911520.6",
+    "29549.12"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "29549.19"
+   ],
+   "v4_main": [
+    "29549.19"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2953688.6": {
+   "reps": [
+    "2953684.5",
+    "2954806.3",
+    "1211.265"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 6,
+   "reps_outside_panel": [
+    "2954806.3",
+    "1211.265"
+   ],
+   "rep_ani_to_source": {
+    "2953684.5": 90.65
+   },
+   "mag_c100": [
+    "2953684.5"
+   ],
+   "v4_main": [
+    "2886104.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3036252.14": {
+   "reps": [
+    "2528255.6"
+   ],
+   "tier": "species",
+   "best_identity": 0.9897,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2528255.6": 93.5
+   },
+   "mag_c100": [
+    "2528255.6"
+   ],
+   "v4_main": [
+    "2080303.6"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2013807.3": {
+   "reps": [
+    "2725315.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2725315.3": 89.53
+   },
+   "mag_c100": [
+    "2725315.3"
+   ],
+   "v4_main": [
+    "1869227.4212"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2970471.5": {
+   "reps": [
+    "1972457.3",
+    "2283384.10",
+    "2293438.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 93,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1972457.3": 86.67,
+    "2283384.10": 87.19,
+    "2293438.3": 86.95
+   },
+   "mag_c100": [
+    "2283384.10"
+   ],
+   "v4_main": [
+    "544433.10"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "115852.5": {
+   "reps": [
+    "2716876.3"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9864,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2716876.3": null
+   },
+   "mag_c100": [
+    "274537.5"
+   ],
+   "v4_main": [
+    "2716876.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "1964360.3": {
+   "reps": [
+    "1896201.3",
+    "1896210.3",
+    "1896215.3",
+    "1896224.3",
+    "1938898.3",
+    "35828.109"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 12,
+   "reps_outside_panel": [
+    "35828.109"
+   ],
+   "rep_ani_to_source": {
+    "1896201.3": 90.1,
+    "1896210.3": 86.11,
+    "1896215.3": 92.32,
+    "1896224.3": 90.17,
+    "1938898.3": 90.03
+   },
+   "mag_c100": [
+    "1896215.3"
+   ],
+   "v4_main": [
+    "2135645.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1943581.23": {
+   "reps": [
+    "3068894.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9931,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "3068894.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2605789.3"
+   ],
+   "v4_main": [
+    "2605789.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "309035.5": {
+   "reps": [
+    "2841585.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2841585.3": 89.46
+   },
+   "mag_c100": [
+    "2841585.3"
+   ],
+   "v4_main": [
+    "2976343.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "638849.30": {
+   "reps": [
+    "352165.18"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 95,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "352165.18"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "3068894.4"
+   ],
+   "v4_main": [
+    "573.25617"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "314319.6": {
+   "reps": [
+    "1541063.10",
+    "2652390.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [
+    "2652390.3"
+   ],
+   "rep_ani_to_source": {
+    "1541063.10": 85.5
+   },
+   "mag_c100": [
+    "1541063.10"
+   ],
+   "v4_main": [
+    "77133.14174"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2881436.3": {
+   "reps": [
+    "1916144.3",
+    "1978231.1672",
+    "2026724.2056",
+    "2080303.22",
+    "2478486.14",
+    "2590576.4",
+    "2651171.45",
+    "3004232.7",
+    "3004233.3",
+    "3036248.9"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 37,
+   "reps_outside_panel": [
+    "1916144.3",
+    "1978231.1672",
+    "2026724.2056",
+    "2080303.22",
+    "2478486.14",
+    "2590576.4",
+    "2651171.45",
+    "3036248.9"
+   ],
+   "rep_ani_to_source": {
+    "3004232.7": null,
+    "3004233.3": null
+   },
+   "mag_c100": [
+    "2775597.3"
+   ],
+   "v4_main": [
+    "2651171.597"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "43.35": {
+   "reps": [
+    "83449.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 91,
+   "n_survivors_identity_ge_0.987": 8,
+   "reps_outside_panel": [
+    "83449.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "83449.8"
+   ],
+   "v4_main": [
+    "394092.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1323948.3": {
+   "reps": [
+    "314274.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9897,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "314274.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "35801.7"
+   ],
+   "v4_main": [
+    "35801.7"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1586267.6": {
+   "reps": [
+    "2656760.4",
+    "2656772.3",
+    "2656773.3",
+    "2704652.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [
+    "2704652.3"
+   ],
+   "rep_ani_to_source": {
+    "2656760.4": 85.27,
+    "2656772.3": 85.31,
+    "2656773.3": 85.04
+   },
+   "mag_c100": [
+    "2656772.3"
+   ],
+   "v4_main": [
+    "1849603.28"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3015208.5": {
+   "reps": [
+    "2268189.4",
+    "2798304.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [
+    "2268189.4",
+    "2798304.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2798304.7"
+   ],
+   "v4_main": [
+    "2026760.852",
+    "77133.5900"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2996787.3": {
+   "reps": [
+    "2995304.3",
+    "2996788.3",
+    "2996789.3",
+    "889268.8"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 15,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2995304.3": 89.09,
+    "2996788.3": 88.5,
+    "2996789.3": 88.35,
+    "889268.8": 88.59
+   },
+   "mag_c100": [
+    "2995304.3"
+   ],
+   "v4_main": [
+    "2545255.9",
+    "70125.407"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1295609.11": {
+   "reps": [
+    "543096.7",
+    "77133.19030"
+   ],
+   "tier": "genus",
+   "best_identity": 0.976,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "77133.19030"
+   ],
+   "rep_ani_to_source": {
+    "543096.7": 90.74
+   },
+   "mag_c100": [
+    "543096.7"
+   ],
+   "v4_main": [
+    "543096.7",
+    "77133.19030"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "1005740.3": {
+   "reps": [
+    "413497.13"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "413497.13"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1674907.5"
+   ],
+   "v4_main": [
+    "1926877.12",
+    "2268201.48"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2805490.3": {
+   "reps": [
+    "1803913.3",
+    "1965322.15",
+    "1978227.9",
+    "2695855.3",
+    "2695856.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "1965322.15",
+    "2695855.3"
+   ],
+   "rep_ani_to_source": {
+    "1803913.3": 82.17,
+    "1978227.9": 85.32,
+    "2695856.3": 82.64
+   },
+   "mag_c100": [
+    "1978227.9"
+   ],
+   "v4_main": [
+    "2006849.321",
+    "86473.1731"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1850254.3": {
+   "reps": [
+    "352960.43"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 92,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "352960.43": 84.84
+   },
+   "mag_c100": [
+    "3062625.5"
+   ],
+   "v4_main": [
+    "2321133.10",
+    "2478538.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "179109.28": {
+   "reps": [
+    "218294.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 8,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "218294.3": null
+   },
+   "mag_c100": [
+    "1671875.3"
+   ],
+   "v4_main": [
+    "1977087.1116",
+    "2026760.331"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2984207.3": {
+   "reps": [
+    "1509483.4",
+    "1608943.3",
+    "2683257.3",
+    "2984208.3",
+    "2984209.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "1509483.4",
+    "1608943.3",
+    "2683257.3",
+    "2984208.3"
+   ],
+   "rep_ani_to_source": {
+    "2984209.3": 92.1
+   },
+   "mag_c100": [
+    "2984209.3"
+   ],
+   "v4_main": [
+    "2902720.30",
+    "797020.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1094.9": {
+   "reps": [
+    "3039321.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "3039321.4": 85.85
+   },
+   "mag_c100": [
+    "3039321.4"
+   ],
+   "v4_main": [
+    "2067991.36",
+    "77133.16547"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "394092.4": {
+   "reps": [
+    "1872627.24",
+    "1920190.3",
+    "2861190.3",
+    "2995310.3",
+    "3047548.33",
+    "3103134.3",
+    "394096.7",
+    "48.18",
+    "83450.3",
+    "83451.9",
+    "34034.437"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 59,
+   "reps_outside_panel": [
+    "1872627.24",
+    "3047548.33",
+    "48.18",
+    "83451.9",
+    "34034.437"
+   ],
+   "rep_ani_to_source": {
+    "1920190.3": 81.52,
+    "2861190.3": 86.68,
+    "2995310.3": 81.13,
+    "3103134.3": 84.41,
+    "394096.7": 84.79,
+    "83450.3": 81.36
+   },
+   "mag_c100": [
+    "2861190.3"
+   ],
+   "v4_main": [
+    "2052139.1280",
+    "2996783.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2969628.3": {
+   "reps": [
+    "2937523.3",
+    "570161.6"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9829,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "570161.6"
+   ],
+   "rep_ani_to_source": {
+    "2937523.3": 90.65
+   },
+   "mag_c100": [
+    "1117708.6"
+   ],
+   "v4_main": [
+    "2937523.3",
+    "570161.6"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "3118333.3": {
+   "reps": [
+    "1869227.9814",
+    "3118332.3"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9829,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "1869227.9814"
+   ],
+   "rep_ani_to_source": {
+    "3118332.3": 88.83
+   },
+   "mag_c100": [
+    "3118332.3"
+   ],
+   "v4_main": [
+    "1869227.9814",
+    "3118332.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "157691.3": {
+   "reps": [
+    "157687.272"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "157687.272": 90.96
+   },
+   "mag_c100": [
+    "157687.272"
+   ],
+   "v4_main": [
+    "1733.9465",
+    "3239303.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2748865.3": {
+   "reps": [
+    "3394235.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "3394235.3": 88.54
+   },
+   "mag_c100": [
+    "3394235.3"
+   ],
+   "v4_main": [
+    "2231053.3",
+    "3394361.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "3058373.5": {
+   "reps": [
+    "109328.8"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "109328.8": 90.38
+   },
+   "mag_c100": [
+    "157688.7"
+   ],
+   "v4_main": [
+    "157688.7",
+    "2026720.746"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3342855.3": {
+   "reps": [
+    "2715279.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "2715279.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1951198.3"
+   ],
+   "v4_main": [
+    "2030927.5618",
+    "331634.228"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3342864.3": {
+   "reps": [
+    "2026777.4",
+    "2896527.8"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9863,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "2026777.4"
+   ],
+   "rep_ani_to_source": {
+    "2896527.8": 88.7
+   },
+   "mag_c100": [
+    "2896527.8"
+   ],
+   "v4_main": [
+    "2026777.4",
+    "2896527.8"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "2795313.3": {
+   "reps": [
+    "2022749.7",
+    "2795315.3",
+    "291845.13"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "2022749.7"
+   ],
+   "rep_ani_to_source": {
+    "2795315.3": 84.28,
+    "291845.13": 84.89
+   },
+   "mag_c100": [
+    "291845.13"
+   ],
+   "v4_main": [
+    "2022749.80",
+    "2864457.5"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3035454.3": {
+   "reps": [
+    "1318628.9",
+    "1658765.3",
+    "1936156.73",
+    "2026786.129",
+    "2488665.3",
+    "256323.5",
+    "256324.4",
+    "2570351.42",
+    "2692195.3",
+    "2841559.3",
+    "2856822.3",
+    "2861777.3",
+    "2862868.3",
+    "2886046.4",
+    "293091.5",
+    "2975597.5",
+    "3030833.3",
+    "3050456.4",
+    "3081089.3",
+    "375760.4",
+    "453838.4",
+    "50741.64",
+    "77133.13844"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 88,
+   "reps_outside_panel": [
+    "1318628.9",
+    "1658765.3",
+    "1936156.73",
+    "2026786.129",
+    "2488665.3",
+    "256323.5",
+    "2570351.42",
+    "2841559.3",
+    "2861777.3",
+    "2862868.3",
+    "2886046.4",
+    "2975597.5",
+    "3050456.4",
+    "3081089.3",
+    "375760.4",
+    "453838.4",
+    "50741.64",
+    "77133.13844"
+   ],
+   "rep_ani_to_source": {
+    "256324.4": null,
+    "2692195.3": null,
+    "2856822.3": 82.4,
+    "293091.5": null,
+    "3030833.3": 82.76
+   },
+   "mag_c100": [
+    "2570351.12"
+   ],
+   "v4_main": [
+    "1305731.4",
+    "1389223.3",
+    "2587857.3",
+    "28141.190",
+    "2961995.3",
+    "3050452.5",
+    "3141582.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1944635.22": {
+   "reps": [
+    "1686.241",
+    "2584944.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 6,
+   "reps_outside_panel": [
+    "1686.241"
+   ],
+   "rep_ani_to_source": {
+    "2584944.3": 91.14
+   },
+   "mag_c100": [
+    "2584944.3"
+   ],
+   "v4_main": [
+    "1519439.1094",
+    "1637500.3",
+    "165179.2619",
+    "1852370.94",
+    "1955814.473",
+    "197.27551",
+    "1971605.168",
+    "1981025.100",
+    "29523.295",
+    "40545.1755",
+    "47678.1201",
+    "820.7453",
+    "821.8421",
+    "853.8341",
+    "159272.798",
+    "165190.1866"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1578720.20": {
+   "reps": [
+    "2316077.3",
+    "2593541.3",
+    "2849642.3",
+    "35817.23"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 92,
+   "n_survivors_identity_ge_0.987": 15,
+   "reps_outside_panel": [
+    "2316077.3",
+    "2593541.3",
+    "35817.23"
+   ],
+   "rep_ani_to_source": {
+    "2849642.3": 84.98
+   },
+   "mag_c100": [
+    "3040201.3"
+   ],
+   "v4_main": [
+    "214.52",
+    "2849641.3",
+    "56877.27"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "264574.13": {
+   "reps": [
+    "129578.8",
+    "2059724.3",
+    "2977120.3",
+    "3028314.4",
+    "3068186.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 91,
+   "n_survivors_identity_ge_0.987": 24,
+   "reps_outside_panel": [
+    "129578.8",
+    "2059724.3",
+    "2977120.3",
+    "3028314.4"
+   ],
+   "rep_ani_to_source": {
+    "3068186.3": 84.7
+   },
+   "mag_c100": [
+    "3028314.6"
+   ],
+   "v4_main": [
+    "2059725.3",
+    "3390193.4",
+    "641510.7",
+    "870480.3",
+    "2916434.6"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3136281.3": {
+   "reps": [
+    "3394234.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "3394234.3": 93.17
+   },
+   "mag_c100": [
+    "3394234.3"
+   ],
+   "v4_main": [
+    "3044166.7",
+    "3394359.3",
+    "959.114"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "1895621.3": {
+   "reps": [
+    "1895603.3",
+    "1895608.3",
+    "1895609.3",
+    "1895610.3",
+    "1895612.3",
+    "1895614.3",
+    "1895615.3",
+    "1895616.3",
+    "1895617.3",
+    "1895619.3",
+    "1895622.3",
+    "1895623.3",
+    "1895625.3",
+    "1895626.3",
+    "3115346.3",
+    "3115347.3",
+    "75658.26"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 81,
+   "reps_outside_panel": [
+    "1895603.3",
+    "1895608.3",
+    "1895609.3",
+    "1895610.3",
+    "1895612.3",
+    "1895614.3",
+    "1895615.3",
+    "1895616.3",
+    "1895617.3",
+    "1895619.3",
+    "1895622.3",
+    "1895623.3",
+    "1895625.3",
+    "1895626.3",
+    "3115346.3",
+    "3115347.3",
+    "75658.26"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "75658.36"
+   ],
+   "v4_main": [
+    "1244531.6",
+    "1660073.3",
+    "32019.12",
+    "91353.5"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3391614.4": {
+   "reps": [
+    "1885344.3",
+    "3391575.4",
+    "927589.8"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [
+    "1885344.3",
+    "927589.8"
+   ],
+   "rep_ani_to_source": {
+    "3391575.4": 89.95
+   },
+   "mag_c100": [
+    "3391575.4"
+   ],
+   "v4_main": [
+    "1196024.5",
+    "1961794.3",
+    "2026787.3",
+    "2838334.25",
+    "152509.1788"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1196024.5": {
+   "reps": [
+    "1885344.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9897,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "1885344.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1885344.6"
+   ],
+   "v4_main": [
+    "1885344.3",
+    "2838334.25",
+    "3391575.4",
+    "3391614.4",
+    "927589.8"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1278643.3": {
+   "reps": [
+    "192389.10",
+    "2478663.3",
+    "2675057.5",
+    "2800328.3",
+    "2819143.3",
+    "2864040.4",
+    "2898076.13",
+    "2926038.6",
+    "2956784.4",
+    "3085772.3",
+    "3139392.3",
+    "317.1261",
+    "3400631.3",
+    "445961.9"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 29,
+   "reps_outside_panel": [
+    "192389.10",
+    "2478663.3",
+    "2675057.5",
+    "2800328.3",
+    "2819143.3",
+    "2898076.13",
+    "2926038.6",
+    "2956784.4",
+    "3085772.3",
+    "3139392.3",
+    "317.1261",
+    "3400631.3",
+    "445961.9"
+   ],
+   "rep_ani_to_source": {
+    "2864040.4": 83.44
+   },
+   "mag_c100": [
+    "2864040.4"
+   ],
+   "v4_main": [
+    "1945581.9",
+    "2735912.3",
+    "2761532.3",
+    "2761533.3",
+    "2950551.3",
+    "2952618.3",
+    "2995159.3",
+    "3058400.5",
+    "3081252.3",
+    "373672.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2898793.7": {
+   "reps": [
+    "2995589.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "2995589.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2821489.3"
+   ],
+   "v4_main": [
+    "1283288.3",
+    "1440765.4",
+    "1770547.4",
+    "1855292.3",
+    "1867834.4",
+    "1888173.4",
+    "1945854.3",
+    "1945855.3",
+    "242606.6",
+    "2587031.3",
+    "2589080.3",
+    "2719796.3",
+    "2919502.5",
+    "3031330.5",
+    "3040291.3",
+    "3069105.3",
+    "311235.3",
+    "3156436.4",
+    "3162487.3",
+    "3240912.3",
+    "363848.4",
+    "445710.3",
+    "522319.3",
+    "582702.7",
+    "75310.3",
+    "86473.1943"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "56877.33": {
+   "reps": [
+    "135461.45",
+    "212.46",
+    "214.31",
+    "2316078.3",
+    "329937.5",
+    "56878.14"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 90,
+   "n_survivors_identity_ge_0.987": 21,
+   "reps_outside_panel": [
+    "135461.45",
+    "214.31"
+   ],
+   "rep_ani_to_source": {
+    "212.46": null,
+    "2316078.3": 81.77,
+    "329937.5": 82.72,
+    "56878.14": 82.32
+   },
+   "mag_c100": [
+    "2316080.3"
+   ],
+   "v4_main": [
+    "1578720.14",
+    "214.52",
+    "2316077.3",
+    "2593541.3",
+    "2849642.3",
+    "35817.23"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1399876.114": {
+   "reps": [
+    "670.1145"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 90,
+   "n_survivors_identity_ge_0.987": 58,
+   "reps_outside_panel": [
+    "670.1145"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "248039.503"
+   ],
+   "v4_main": [
+    "248039.368",
+    "159272.3637",
+    "538949.1530"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "198822.17": {
+   "reps": [
+    "1458357.11",
+    "1544861.5",
+    "1777139.3",
+    "1777143.5",
+    "2653133.3",
+    "2805429.3",
+    "2814653.3",
+    "2878150.3",
+    "2878151.5",
+    "2878152.4",
+    "2921740.3",
+    "2921743.3",
+    "2921747.3",
+    "2921751.3",
+    "2921773.3",
+    "2921779.3",
+    "3038551.4",
+    "3038554.3",
+    "3038555.3",
+    "3038557.3",
+    "3038564.4",
+    "36773.31",
+    "871203.11"
+   ],
+   "tier": "species",
+   "best_identity": 0.9898,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 29,
+   "reps_outside_panel": [
+    "1458357.11",
+    "1544861.5",
+    "2653133.3",
+    "2805429.3",
+    "2814653.3",
+    "2878150.3",
+    "2878151.5",
+    "2878152.4",
+    "2921740.3",
+    "2921743.3",
+    "2921747.3",
+    "2921751.3",
+    "2921773.3",
+    "2921779.3",
+    "3038551.4",
+    "3038554.3",
+    "3038555.3",
+    "3038557.3",
+    "3038564.4",
+    "36773.31",
+    "871203.11"
+   ],
+   "rep_ani_to_source": {
+    "1777139.3": 88.64,
+    "1777143.5": 87.48
+   },
+   "mag_c100": [
+    "1777139.3"
+   ],
+   "v4_main": [
+    "1090471.4",
+    "1777144.3",
+    "3038557.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1919259.3": {
+   "reps": [
+    "1608213.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 8,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1608213.4": 87.11
+   },
+   "mag_c100": [
+    "1608213.4"
+   ],
+   "v4_main": [
+    "2162079.3",
+    "2162082.3",
+    "2162094.3",
+    "2162101.3",
+    "2162162.3",
+    "2162252.3",
+    "2162253.3",
+    "2162254.3",
+    "2162380.3",
+    "2162423.3",
+    "2162428.3",
+    "2162430.3",
+    "2162504.3",
+    "2162542.3",
+    "3082520.3",
+    "159733.258"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2484901.4": {
+   "reps": [
+    "1917830.53",
+    "3387407.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1917830.53": 88.99,
+    "3387407.4": 84.43
+   },
+   "mag_c100": [
+    "1917830.53"
+   ],
+   "v4_main": [
+    "1193500.7",
+    "1904441.812",
+    "1917863.3",
+    "2484945.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "663365.7": {
+   "reps": [
+    "1912877.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 12,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1912877.3": 87.98
+   },
+   "mag_c100": [
+    "1054033.6"
+   ],
+   "v4_main": [
+    "1315211.6",
+    "1872629.61",
+    "1917865.128",
+    "2321133.10"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2927224.4": {
+   "reps": [
+    "1872421.278",
+    "2126740.112",
+    "239935.4686",
+    "28116.1796",
+    "2949655.6",
+    "2994522.3",
+    "820.5877"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 14,
+   "reps_outside_panel": [
+    "1872421.278",
+    "2126740.112",
+    "239935.4686",
+    "28116.1796",
+    "2949655.6",
+    "2994522.3",
+    "820.5877"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "239935.2750"
+   ],
+   "v4_main": [
+    "1531.238",
+    "1574265.3",
+    "1638783.3",
+    "1702221.315",
+    "1817964.4",
+    "1852370.94",
+    "1872421.303",
+    "1872444.1504",
+    "1972561.318",
+    "239935.100",
+    "2485925.2769",
+    "28117.4599",
+    "40545.1306",
+    "47678.898",
+    "487173.215",
+    "51201.3",
+    "562.28421",
+    "1682.342",
+    "1263098.212",
+    "159274.387",
+    "165190.1772",
+    "167968.487",
+    "179883.1149",
+    "2301481.14585",
+    "529385.11",
+    "538949.2856",
+    "575659.124",
+    "91750.2555"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "408139.6": {
+   "reps": [
+    "1137606.5",
+    "2023184.7",
+    "2023199.3",
+    "2484905.7",
+    "28182.6",
+    "2879643.7"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 89,
+   "reps_outside_panel": [
+    "2023199.3",
+    "2484905.7",
+    "28182.6"
+   ],
+   "rep_ani_to_source": {
+    "1137606.5": 81.39,
+    "2023184.7": 91.5,
+    "2879643.7": 84.26
+   },
+   "mag_c100": [
+    "2023184.7"
+   ],
+   "v4_main": [
+    "2202203.3",
+    "28184.8",
+    "29507.12",
+    "3235175.3",
+    "508589.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2940528.3": {
+   "reps": [
+    "1891233.33",
+    "856.151",
+    "861.88",
+    "159267.34"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 95,
+   "n_survivors_identity_ge_0.987": 47,
+   "reps_outside_panel": [
+    "1891233.33",
+    "856.151",
+    "861.88",
+    "159267.34"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "856.11"
+   ],
+   "v4_main": [
+    "2997997.3",
+    "68766.109",
+    "856.111"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2484948.4": {
+   "reps": [
+    "1218599.20",
+    "1257025.17",
+    "172.14",
+    "2023178.10",
+    "2023182.8",
+    "2023188.3",
+    "2023193.3",
+    "2023194.3",
+    "2484903.9",
+    "2484911.5",
+    "2484912.4",
+    "2484931.5",
+    "2484961.4",
+    "2484962.5",
+    "2484968.5",
+    "2810036.3",
+    "293085.4",
+    "2950024.3",
+    "29508.27",
+    "3235171.3",
+    "3235174.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 34,
+   "reps_outside_panel": [
+    "1218599.20",
+    "2023178.10",
+    "2023188.3",
+    "2023193.3",
+    "2023194.3",
+    "2484903.9",
+    "2484911.5",
+    "2484962.5",
+    "29508.27"
+   ],
+   "rep_ani_to_source": {
+    "1257025.17": 85.04,
+    "172.14": 81.69,
+    "2023182.8": 84.8,
+    "2484912.4": 85.14,
+    "2484931.5": 82.04,
+    "2484961.4": 84.54,
+    "2484968.5": 86.49,
+    "2810036.3": 85.19,
+    "293085.4": 85.16,
+    "2950024.3": 81.9,
+    "3235171.3": 81.86,
+    "3235174.3": 81.55
+   },
+   "mag_c100": [
+    "2484968.5"
+   ],
+   "v4_main": [
+    "1193500.7",
+    "1904441.812",
+    "1917863.3",
+    "2484945.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1705727.3": {
+   "reps": [
+    "1705724.3",
+    "1705725.3",
+    "2517362.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [
+    "1705725.3"
+   ],
+   "rep_ani_to_source": {
+    "1705724.3": 88.44,
+    "2517362.3": 88.59
+   },
+   "mag_c100": [
+    "1660080.3"
+   ],
+   "v4_main": [
+    "199.2313",
+    "2026720.1104",
+    "203.119",
+    "204.182",
+    "2762557.3",
+    "732.426",
+    "77133.12437"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "29508.7": {
+   "reps": [
+    "1218599.20",
+    "1257025.17",
+    "172.14",
+    "2023178.10",
+    "2023182.8",
+    "2023188.3",
+    "2023193.3",
+    "2023194.3",
+    "2484903.9",
+    "2484911.5",
+    "2484912.4",
+    "2484931.5",
+    "2484948.4",
+    "2484961.4",
+    "2484962.5",
+    "2484968.5",
+    "2810036.3",
+    "293085.4",
+    "2950024.3",
+    "3235171.3",
+    "3235174.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 31,
+   "reps_outside_panel": [
+    "1218599.20",
+    "2023178.10",
+    "2023188.3",
+    "2023193.3",
+    "2023194.3",
+    "2484903.9",
+    "2484911.5",
+    "2484962.5"
+   ],
+   "rep_ani_to_source": {
+    "1257025.17": 83.85,
+    "172.14": 81.9,
+    "2023182.8": 84.27,
+    "2484912.4": 90.08,
+    "2484931.5": 81.68,
+    "2484948.4": 85.27,
+    "2484961.4": 85.17,
+    "2484968.5": 85.58,
+    "2810036.3": 84.15,
+    "293085.4": 84.12,
+    "2950024.3": 81.53,
+    "3235171.3": 81.83,
+    "3235174.3": 81.58
+   },
+   "mag_c100": [
+    "2484912.4"
+   ],
+   "v4_main": [
+    "1193500.7",
+    "1904441.812",
+    "1917863.3",
+    "2484945.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2872177.12": {
+   "reps": [
+    "1472416.128",
+    "2030927.366",
+    "1268785.26"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 87,
+   "n_survivors_identity_ge_0.987": 30,
+   "reps_outside_panel": [
+    "2030927.366",
+    "1268785.26"
+   ],
+   "rep_ani_to_source": {
+    "1472416.128": 94.58
+   },
+   "mag_c100": [
+    "1472416.128"
+   ],
+   "v4_main": [
+    "2042309.3",
+    "2093856.4",
+    "2952915.175",
+    "544645.8"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2691918.48": {
+   "reps": [
+    "1813019.33"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 16,
+   "reps_outside_panel": [
+    "1813019.33"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1813019.54"
+   ],
+   "v4_main": [
+    "195.31609",
+    "197.27784",
+    "2040647.3",
+    "2267891.6",
+    "2267892.3",
+    "2505966.3",
+    "2505968.3",
+    "2505971.3",
+    "2505973.3",
+    "260714.12",
+    "2735757.4",
+    "28080.144",
+    "28898.49",
+    "2974565.7",
+    "3233411.3",
+    "3239825.3",
+    "535091.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2922724.3": {
+   "reps": [
+    "1121920.7",
+    "2052165.11",
+    "2282155.52",
+    "2478486.44",
+    "2804778.4",
+    "2922720.5",
+    "2922721.3",
+    "2922722.5",
+    "2922723.3",
+    "2922865.3",
+    "2927975.6",
+    "2927976.4",
+    "2966450.7",
+    "2966451.6",
+    "3068889.3",
+    "171953.527",
+    "904990.110"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 48,
+   "reps_outside_panel": [
+    "2052165.11",
+    "2478486.44",
+    "2922720.5",
+    "2922721.3",
+    "2922722.5",
+    "2922865.3",
+    "3068889.3",
+    "171953.527",
+    "904990.110"
+   ],
+   "rep_ani_to_source": {
+    "1121920.7": 88.38,
+    "2282155.52": null,
+    "2804778.4": null,
+    "2922723.3": 93.95,
+    "2927975.6": 84.39,
+    "2927976.4": 87.58,
+    "2966450.7": 86.66,
+    "2966451.6": 86.07
+   },
+   "mag_c100": [
+    "2922723.3"
+   ],
+   "v4_main": [
+    "2052165.15",
+    "2582906.4",
+    "188475.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2584944.3": {
+   "reps": [
+    "1686.241",
+    "1944635.22"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 95,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "1686.241"
+   ],
+   "rep_ani_to_source": {
+    "1944635.22": 90.88
+   },
+   "mag_c100": [
+    "1944635.22"
+   ],
+   "v4_main": [
+    "1519439.1094",
+    "1637500.3",
+    "165179.2619",
+    "1852370.94",
+    "1955814.473",
+    "197.27551",
+    "1971605.168",
+    "1981025.100",
+    "29523.295",
+    "40545.1755",
+    "47678.1201",
+    "820.7453",
+    "821.8421",
+    "853.8341",
+    "159272.798",
+    "165190.1866"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2775598.3": {
+   "reps": [
+    "1131.207",
+    "2055762.3",
+    "2881433.5",
+    "2881438.5"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "1131.207",
+    "2055762.3"
+   ],
+   "rep_ani_to_source": {
+    "2881433.5": 86.0,
+    "2881438.5": 85.48
+   },
+   "mag_c100": [
+    "2775591.3"
+   ],
+   "v4_main": [
+    "2162079.3",
+    "2162082.3",
+    "2162094.3",
+    "2162101.3",
+    "2162162.3",
+    "2162252.3",
+    "2162253.3",
+    "2162254.3",
+    "2162380.3",
+    "2162423.3",
+    "2162428.3",
+    "2162430.3",
+    "2162504.3",
+    "2162542.3",
+    "3082520.3",
+    "159733.258"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "478807.24": {
+   "reps": [
+    "29518.309",
+    "42109.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 69,
+   "reps_outside_panel": [
+    "29518.309"
+   ],
+   "rep_ani_to_source": {
+    "42109.4": 93.85
+   },
+   "mag_c100": [
+    "42109.4"
+   ],
+   "v4_main": [
+    "2419518.3",
+    "29518.257",
+    "29519.507",
+    "34095.14",
+    "478174.28",
+    "57863.82",
+    "664662.11",
+    "683292.6"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "29520.4": {
+   "reps": [
+    "44449.48"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [
+    "44449.48"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "144.10"
+   ],
+   "v4_main": [
+    "140.37",
+    "142.23",
+    "144.10",
+    "1653839.4",
+    "1882662.3",
+    "2518322.3",
+    "2756107.5",
+    "47466.172"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2093856.4": {
+   "reps": [
+    "2042309.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 95,
+   "n_survivors_identity_ge_0.987": 10,
+   "reps_outside_panel": [
+    "2042309.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2872177.12"
+   ],
+   "v4_main": [
+    "1472416.128",
+    "1472417.60",
+    "2030927.366",
+    "2042309.3",
+    "2787088.3",
+    "2872177.11",
+    "2952915.175",
+    "544645.229",
+    "1268785.26"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2316078.3": {
+   "reps": [
+    "135461.45",
+    "212.46",
+    "214.31",
+    "329937.5",
+    "56877.32",
+    "56878.14"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 39,
+   "reps_outside_panel": [
+    "135461.45",
+    "214.31",
+    "56877.32"
+   ],
+   "rep_ani_to_source": {
+    "212.46": null,
+    "329937.5": 81.37,
+    "56878.14": 81.95
+   },
+   "mag_c100": [
+    "2316076.3"
+   ],
+   "v4_main": [
+    "1578720.12",
+    "2316076.3",
+    "2316080.3",
+    "35817.25",
+    "427351.6"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2315334.3": {
+   "reps": [
+    "1458358.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1458358.3": 85.36
+   },
+   "mag_c100": [
+    "1458358.3"
+   ],
+   "v4_main": [
+    "123841.8",
+    "2949739.4",
+    "2949740.3",
+    "2949741.5",
+    "2962633.3",
+    "3004130.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "3030833.3": {
+   "reps": [
+    "1318628.9",
+    "1658765.3",
+    "1936156.73",
+    "2026786.129",
+    "2488665.3",
+    "256323.5",
+    "256324.4",
+    "2570351.42",
+    "2692195.3",
+    "2841559.3",
+    "2856822.3",
+    "2861777.3",
+    "2862868.3",
+    "2886046.4",
+    "293091.5",
+    "2975597.5",
+    "3035454.3",
+    "3050456.4",
+    "3081089.3",
+    "375760.4",
+    "453838.4",
+    "50741.64",
+    "77133.13844"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 88,
+   "reps_outside_panel": [
+    "1318628.9",
+    "1658765.3",
+    "1936156.73",
+    "2026786.129",
+    "2488665.3",
+    "256323.5",
+    "2570351.42",
+    "2841559.3",
+    "2861777.3",
+    "2862868.3",
+    "2886046.4",
+    "2975597.5",
+    "3050456.4",
+    "3081089.3",
+    "375760.4",
+    "453838.4",
+    "50741.64",
+    "77133.13844"
+   ],
+   "rep_ani_to_source": {
+    "256324.4": null,
+    "2692195.3": 82.4,
+    "2856822.3": 88.93,
+    "293091.5": null,
+    "3035454.3": 82.29
+   },
+   "mag_c100": [
+    "2856822.3"
+   ],
+   "v4_main": [
+    "1305731.4",
+    "1389223.3",
+    "2587857.3",
+    "28141.190",
+    "2961995.3",
+    "3050452.5",
+    "3141582.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2478538.3": {
+   "reps": [
+    "2654172.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9897,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "2654172.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2320140.3"
+   ],
+   "v4_main": [
+    "1850254.3",
+    "2320140.3",
+    "352960.43"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2995310.3": {
+   "reps": [
+    "1872627.24",
+    "1920190.3",
+    "2861190.3",
+    "3047548.33",
+    "3103134.3",
+    "394096.7",
+    "48.18",
+    "83450.3",
+    "83451.9",
+    "34034.610"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 62,
+   "reps_outside_panel": [
+    "1872627.24",
+    "3047548.33",
+    "48.18",
+    "83451.9",
+    "34034.610"
+   ],
+   "rep_ani_to_source": {
+    "1920190.3": 88.84,
+    "2861190.3": 81.37,
+    "3103134.3": 81.28,
+    "394096.7": 81.11,
+    "83450.3": 85.63
+   },
+   "mag_c100": [
+    "48.31"
+   ],
+   "v4_main": [
+    "2052139.1280",
+    "2268199.166",
+    "2995309.3",
+    "2996783.3",
+    "394097.7",
+    "41.8"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1697795.5": {
+   "reps": [
+    "1512.242",
+    "187327.598",
+    "1898203.1930",
+    "2485925.4355",
+    "28117.4448",
+    "28118.1617",
+    "28141.593",
+    "292800.905",
+    "3073581.26",
+    "649724.116",
+    "817.3150",
+    "820.7364",
+    "853.8336",
+    "1193534.247"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 82,
+   "reps_outside_panel": [
+    "1512.242",
+    "1898203.1930",
+    "2485925.4355",
+    "28117.4448",
+    "28118.1617",
+    "28141.593",
+    "292800.905",
+    "3073581.26",
+    "649724.116",
+    "817.3150",
+    "820.7364",
+    "853.8336",
+    "1193534.247"
+   ],
+   "rep_ani_to_source": {
+    "187327.598": null
+   },
+   "mag_c100": [
+    "1965537.3"
+   ],
+   "v4_main": [
+    "2485925.3971"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2975959.3": {
+   "reps": [
+    "1424081.3",
+    "1931.154",
+    "2862460.5",
+    "3154260.3",
+    "3154365.3",
+    "3154576.4",
+    "3154737.3",
+    "3154889.4",
+    "3154942.3",
+    "3155647.3",
+    "3156889.4",
+    "3157211.3",
+    "3363975.3",
+    "3363976.3",
+    "3363977.3",
+    "35754.7",
+    "47989.4",
+    "53359.5",
+    "53360.7",
+    "53361.3",
+    "53362.9",
+    "579108.3",
+    "685454.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 28,
+   "reps_outside_panel": [
+    "1424081.3",
+    "1931.154",
+    "2862460.5",
+    "3154737.3",
+    "3154942.3",
+    "3155647.3",
+    "3157211.3",
+    "3363977.3",
+    "53360.7",
+    "53362.9",
+    "579108.3"
+   ],
+   "rep_ani_to_source": {
+    "3154260.3": 82.7,
+    "3154365.3": 82.16,
+    "3154576.4": 87.55,
+    "3154889.4": 88.38,
+    "3156889.4": 83.44,
+    "3363975.3": 87.83,
+    "3363976.3": 82.92,
+    "35754.7": 88.24,
+    "47989.4": 82.68,
+    "53359.5": 83.12,
+    "53361.3": 82.56,
+    "685454.3": 89.89
+   },
+   "mag_c100": [
+    "685454.3"
+   ],
+   "v4_main": [
+    "3039803.308"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2763033.3": {
+   "reps": [
+    "2030927.256",
+    "626937.62"
+   ],
+   "tier": "species",
+   "best_identity": 0.9897,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "2030927.256"
+   ],
+   "rep_ani_to_source": {
+    "626937.62": 83.5
+   },
+   "mag_c100": [
+    "626937.62"
+   ],
+   "v4_main": [
+    "1851429.46"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "626937.62": {
+   "reps": [
+    "2030927.256"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "2030927.256"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2763033.3"
+   ],
+   "v4_main": [
+    "1851429.46"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3036303.3": {
+   "reps": [
+    "103621.37",
+    "1465756.23",
+    "1477000.3",
+    "1756987.3",
+    "1971214.21",
+    "2948573.3",
+    "3133174.3",
+    "33034.38",
+    "54005.77"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 42,
+   "reps_outside_panel": [
+    "103621.37",
+    "1465756.23",
+    "1971214.21",
+    "2948573.3",
+    "33034.38",
+    "54005.77"
+   ],
+   "rep_ani_to_source": {
+    "1477000.3": 91.86,
+    "1756987.3": 91.65,
+    "3133174.3": 84.03
+   },
+   "mag_c100": [
+    "1477000.3"
+   ],
+   "v4_main": [
+    "1685.1442"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2021.10": {
+   "reps": [
+    "3082383.32",
+    "115547.294"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 13,
+   "reps_outside_panel": [
+    "3082383.32",
+    "115547.294"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "53522.7"
+   ],
+   "v4_main": [
+    "645275.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3064574.3": {
+   "reps": [
+    "3064573.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "3064573.3": 85.46
+   },
+   "mag_c100": [
+    "1940611.3"
+   ],
+   "v4_main": [
+    "152507.1982"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "561176.4": {
+   "reps": [
+    "702383.7"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 10,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "702383.7": 93.29
+   },
+   "mag_c100": [
+    "702383.7"
+   ],
+   "v4_main": [
+    "3039803.1303"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "3003625.4": {
+   "reps": [
+    "295596.4"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9691,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "295596.4": 83.74
+   },
+   "mag_c100": [
+    "295596.4"
+   ],
+   "v4_main": [
+    "295596.4"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": true
+  },
+  "1477000.3": {
+   "reps": [
+    "103621.37",
+    "1465756.23",
+    "1971214.21",
+    "2948573.3",
+    "3036303.3",
+    "3133174.3",
+    "33034.38",
+    "54005.77"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 42,
+   "reps_outside_panel": [
+    "103621.37",
+    "1465756.23",
+    "1971214.21",
+    "2948573.3",
+    "33034.38",
+    "54005.77"
+   ],
+   "rep_ani_to_source": {
+    "3036303.3": 91.88,
+    "3133174.3": 83.46
+   },
+   "mag_c100": [
+    "3036303.3"
+   ],
+   "v4_main": [
+    "1685.1442"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3132260.3": {
+   "reps": [
+    "1445.6",
+    "79884.6"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1445.6": 91.38,
+    "79884.6": 82.7
+   },
+   "mag_c100": [
+    "1445.6"
+   ],
+   "v4_main": [
+    "2024556.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "280293.3": {
+   "reps": [
+    "3156257.3",
+    "3156269.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 8,
+   "reps_outside_panel": [
+    "3156269.3"
+   ],
+   "rep_ani_to_source": {
+    "3156257.3": 93.73
+   },
+   "mag_c100": [
+    "3156257.3"
+   ],
+   "v4_main": [
+    "450799.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1739304.3": {
+   "reps": [
+    "1723384.5",
+    "1852391.3",
+    "1898207.3495",
+    "2831996.128"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 11,
+   "reps_outside_panel": [
+    "1852391.3",
+    "1898207.3495",
+    "2831996.128"
+   ],
+   "rep_ani_to_source": {
+    "1723384.5": 88.95
+   },
+   "mag_c100": [
+    "1723384.5"
+   ],
+   "v4_main": [
+    "77133.7557"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1119529.9": {
+   "reps": [
+    "661089.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9897,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "661089.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "870242.4"
+   ],
+   "v4_main": [
+    "870242.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1871002.48": {
+   "reps": [
+    "1852375.66",
+    "1872103.18",
+    "3141399.3",
+    "905.120",
+    "352152.52"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 90,
+   "n_survivors_identity_ge_0.987": 58,
+   "reps_outside_panel": [
+    "1852375.66",
+    "905.120",
+    "352152.52"
+   ],
+   "rep_ani_to_source": {
+    "1872103.18": 84.81,
+    "3141399.3": 83.15
+   },
+   "mag_c100": [
+    "591001.18"
+   ],
+   "v4_main": [
+    "352152.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2614158.4": {
+   "reps": [
+    "2653499.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 6,
+   "reps_outside_panel": [
+    "2653499.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2282420.7"
+   ],
+   "v4_main": [
+    "1640501.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2904537.3": {
+   "reps": [
+    "1941208.3",
+    "2904538.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "2904538.3"
+   ],
+   "rep_ani_to_source": {
+    "1941208.3": 92.28
+   },
+   "mag_c100": [
+    "1941208.3"
+   ],
+   "v4_main": [
+    "3139324.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1971214.22": {
+   "reps": [
+    "103621.37",
+    "1465756.23",
+    "1477000.3",
+    "1756987.3",
+    "2948573.3",
+    "3133174.3",
+    "33034.38",
+    "54005.77"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 40,
+   "reps_outside_panel": [
+    "103621.37",
+    "1465756.23",
+    "2948573.3",
+    "33034.38",
+    "54005.77"
+   ],
+   "rep_ani_to_source": {
+    "1477000.3": 91.93,
+    "1756987.3": 91.78,
+    "3133174.3": null
+   },
+   "mag_c100": [
+    "1477000.3"
+   ],
+   "v4_main": [
+    "1685.1442"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3230362.3": {
+   "reps": [
+    "269670.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "269670.4": 94.89
+   },
+   "mag_c100": [
+    "269670.4"
+   ],
+   "v4_main": [
+    "1923877.4"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2759694.3": {
+   "reps": [
+    "1352531.3",
+    "2021358.4",
+    "2021363.4",
+    "2026093.4",
+    "2026099.4",
+    "2026100.4",
+    "2052.52",
+    "2702.148",
+    "2792978.23",
+    "2792979.32",
+    "2914925.7",
+    "47770.1664",
+    "562.75787",
+    "153152.327"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 86,
+   "reps_outside_panel": [
+    "1352531.3",
+    "2021358.4",
+    "2021363.4",
+    "2026093.4",
+    "2026099.4",
+    "2052.52",
+    "2702.148",
+    "2792978.23",
+    "2792979.32",
+    "2914925.7",
+    "47770.1664",
+    "562.75787",
+    "153152.327"
+   ],
+   "rep_ani_to_source": {
+    "2026100.4": 86.47
+   },
+   "mag_c100": [
+    "2026100.4"
+   ],
+   "v4_main": [
+    "2702.101"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3154576.4": {
+   "reps": [
+    "1424081.3",
+    "1931.154",
+    "2862460.5",
+    "2975959.3",
+    "3154260.3",
+    "3154365.3",
+    "3154737.3",
+    "3154889.4",
+    "3154942.3",
+    "3155647.3",
+    "3156889.4",
+    "3157211.3",
+    "3363975.3",
+    "3363976.3",
+    "3363977.3",
+    "35754.7",
+    "47989.4",
+    "53359.5",
+    "53360.7",
+    "53361.3",
+    "53362.9",
+    "579108.3",
+    "685454.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 29,
+   "reps_outside_panel": [
+    "1424081.3",
+    "1931.154",
+    "2862460.5",
+    "3154737.3",
+    "3154942.3",
+    "3155647.3",
+    "3157211.3",
+    "3363977.3",
+    "53360.7",
+    "53362.9",
+    "579108.3"
+   ],
+   "rep_ani_to_source": {
+    "2975959.3": 87.83,
+    "3154260.3": 82.82,
+    "3154365.3": 82.89,
+    "3154889.4": 88.73,
+    "3156889.4": 83.2,
+    "3363975.3": 93.97,
+    "3363976.3": 83.01,
+    "35754.7": 87.62,
+    "47989.4": 82.84,
+    "53359.5": 82.99,
+    "53361.3": 82.96,
+    "685454.3": 87.9
+   },
+   "mag_c100": [
+    "3363975.3"
+   ],
+   "v4_main": [
+    "3039803.308"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2891568.3": {
+   "reps": [
+    "2682805.3",
+    "2714929.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9897,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "2682805.3"
+   ],
+   "rep_ani_to_source": {
+    "2714929.3": 91.64
+   },
+   "mag_c100": [
+    "2714929.3"
+   ],
+   "v4_main": [
+    "2714928.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3154889.4": {
+   "reps": [
+    "1424081.3",
+    "1931.154",
+    "2862460.5",
+    "2975959.3",
+    "3154260.3",
+    "3154365.3",
+    "3154576.4",
+    "3154737.3",
+    "3154942.3",
+    "3155647.3",
+    "3156889.4",
+    "3157211.3",
+    "3363975.3",
+    "3363976.3",
+    "3363977.3",
+    "35754.7",
+    "47989.4",
+    "53359.5",
+    "53360.7",
+    "53361.3",
+    "53362.9",
+    "579108.3",
+    "685454.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 29,
+   "reps_outside_panel": [
+    "1424081.3",
+    "1931.154",
+    "2862460.5",
+    "3154737.3",
+    "3154942.3",
+    "3155647.3",
+    "3157211.3",
+    "3363977.3",
+    "53360.7",
+    "53362.9",
+    "579108.3"
+   ],
+   "rep_ani_to_source": {
+    "2975959.3": 88.58,
+    "3154260.3": 82.68,
+    "3154365.3": 82.67,
+    "3154576.4": 89.05,
+    "3156889.4": 83.22,
+    "3363975.3": 88.85,
+    "3363976.3": 82.75,
+    "35754.7": 87.81,
+    "47989.4": 82.73,
+    "53359.5": 83.31,
+    "53361.3": 82.92,
+    "685454.3": 88.65
+   },
+   "mag_c100": [
+    "3154576.4"
+   ],
+   "v4_main": [
+    "3039803.308"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3351349.3": {
+   "reps": [
+    "2094568.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2094568.3": 91.99
+   },
+   "mag_c100": [
+    "2094568.3"
+   ],
+   "v4_main": [
+    "3055349.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "1218495.25": {
+   "reps": [
+    "148814.25",
+    "2799578.3",
+    "2818036.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 93,
+   "n_survivors_identity_ge_0.987": 29,
+   "reps_outside_panel": [
+    "148814.25",
+    "2799578.3",
+    "2818036.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "148814.148"
+   ],
+   "v4_main": [
+    "2008377.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "753702.4": {
+   "reps": [
+    "426703.17",
+    "426704.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 19,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "426703.17": 86.53,
+    "426704.4": 82.86
+   },
+   "mag_c100": [
+    "426703.17"
+   ],
+   "v4_main": [
+    "1913989.2615"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "53522.7": {
+   "reps": [
+    "2021.10",
+    "115547.294"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 10,
+   "reps_outside_panel": [
+    "115547.294"
+   ],
+   "rep_ani_to_source": {
+    "2021.10": 85.02
+   },
+   "mag_c100": [
+    "483545.10"
+   ],
+   "v4_main": [
+    "1605990.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1387557.3": {
+   "reps": [
+    "2806205.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 4,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2806205.3": 88.03
+   },
+   "mag_c100": [
+    "301953.3"
+   ],
+   "v4_main": [
+    "31899.11"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1122129.6": {
+   "reps": [
+    "1461582.4",
+    "157227.7",
+    "2921494.3",
+    "568603.4",
+    "586411.3",
+    "709510.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 16,
+   "reps_outside_panel": [
+    "586411.3"
+   ],
+   "rep_ani_to_source": {
+    "1461582.4": 85.31,
+    "157227.7": 85.81,
+    "2921494.3": 85.51,
+    "568603.4": 85.6,
+    "709510.3": 83.58
+   },
+   "mag_c100": [
+    "709509.5"
+   ],
+   "v4_main": [
+    "2759181.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1181883.5": {
+   "reps": [
+    "131568.6",
+    "1660183.3",
+    "2764187.3",
+    "2925831.5",
+    "3155538.3",
+    "3234027.3",
+    "3349638.3",
+    "37633.5"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 18,
+   "reps_outside_panel": [
+    "131568.6",
+    "1660183.3",
+    "2764187.3",
+    "2925831.5",
+    "3155538.3",
+    "3234027.3",
+    "3349638.3",
+    "37633.5"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "37633.4"
+   ],
+   "v4_main": [
+    "3127484.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2094568.3": {
+   "reps": [
+    "3351349.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "3351349.3": 91.9
+   },
+   "mag_c100": [
+    "3351349.3"
+   ],
+   "v4_main": [
+    "3055349.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "647910.7": {
+   "reps": [
+    "1494963.5",
+    "1497679.4",
+    "1497681.11",
+    "1552123.5",
+    "1639.13830",
+    "2713503.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 22,
+   "reps_outside_panel": [
+    "1497681.11",
+    "1639.13830"
+   ],
+   "rep_ani_to_source": {
+    "1494963.5": 82.09,
+    "1497679.4": 84.23,
+    "1552123.5": 81.46,
+    "2713503.3": 83.61
+   },
+   "mag_c100": [
+    "1497679.4"
+   ],
+   "v4_main": [
+    "1552123.5"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "947009.3": {
+   "reps": [
+    "947010.3"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9795,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "947010.3": 83.67
+   },
+   "mag_c100": [
+    "947010.3"
+   ],
+   "v4_main": [
+    "947010.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": true
+  },
+  "33034.3": {
+   "reps": [
+    "2057797.3",
+    "293428.80"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 95,
+   "n_survivors_identity_ge_0.987": 28,
+   "reps_outside_panel": [
+    "293428.80"
+   ],
+   "rep_ani_to_source": {
+    "2057797.3": 92.71
+   },
+   "mag_c100": [
+    "2057797.3"
+   ],
+   "v4_main": [
+    "1745712.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "103891.3": {
+   "reps": [
+    "1969164.3"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9863,
+   "n_top20_after": 95,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1969164.3": 83.35
+   },
+   "mag_c100": [
+    "2021312.3"
+   ],
+   "v4_main": [
+    "1969164.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "496831.5": {
+   "reps": [
+    "520764.4"
+   ],
+   "tier": "genus",
+   "best_identity": 0.976,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "520764.4": 90.85
+   },
+   "mag_c100": [
+    "520764.4"
+   ],
+   "v4_main": [
+    "520764.4"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": true
+  },
+  "1387555.3": {
+   "reps": [
+    "29324.3"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9692,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "29324.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1387557.3"
+   ],
+   "v4_main": [
+    "29324.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "2151.16": {
+   "reps": [
+    "2149.3",
+    "219745.3",
+    "324078.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2149.3": 89.44,
+    "219745.3": 88.24,
+    "324078.3": 90.35
+   },
+   "mag_c100": [
+    "324078.3"
+   ],
+   "v4_main": [
+    "81459.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "258723.5": {
+   "reps": [
+    "1872447.18",
+    "191770.10",
+    "2820274.3",
+    "398758.3",
+    "426701.4",
+    "426702.5"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 18,
+   "reps_outside_panel": [
+    "398758.3",
+    "426701.4",
+    "426702.5"
+   ],
+   "rep_ani_to_source": {
+    "1872447.18": null,
+    "191770.10": 89.02,
+    "2820274.3": 83.71
+   },
+   "mag_c100": [
+    "191770.10"
+   ],
+   "v4_main": [
+    "1913989.2615"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1930849.3": {
+   "reps": [
+    "1517.20",
+    "1702242.3",
+    "3061989.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 38,
+   "reps_outside_panel": [
+    "1517.20",
+    "3061989.4"
+   ],
+   "rep_ani_to_source": {
+    "1702242.3": 87.14
+   },
+   "mag_c100": [
+    "1094508.22"
+   ],
+   "v4_main": [
+    "28141.517"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "422442.4": {
+   "reps": [
+    "1396.2526",
+    "188691.3",
+    "2587050.3",
+    "2587051.3",
+    "2898152.3",
+    "2926030.3",
+    "3155176.3",
+    "318434.3",
+    "436231.3",
+    "490575.3",
+    "574718.3",
+    "60443.3",
+    "619730.4",
+    "3039803.1595"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 30,
+   "reps_outside_panel": [
+    "1396.2526",
+    "188691.3",
+    "2587050.3",
+    "2587051.3",
+    "2898152.3",
+    "2926030.3",
+    "3155176.3",
+    "318434.3",
+    "436231.3",
+    "490575.3",
+    "574718.3",
+    "60443.3",
+    "3039803.1595"
+   ],
+   "rep_ani_to_source": {
+    "619730.4": 90.3
+   },
+   "mag_c100": [
+    "619730.4"
+   ],
+   "v4_main": [
+    "584657.9"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2838522.6": {
+   "reps": [
+    "1720204.3",
+    "1965616.3",
+    "626935.36",
+    "165190.2120"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 14,
+   "reps_outside_panel": [
+    "1720204.3",
+    "1965616.3",
+    "626935.36",
+    "165190.2120"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1720204.22"
+   ],
+   "v4_main": [
+    "626935.52"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2490954.3": {
+   "reps": [
+    "2049049.23",
+    "2490947.3",
+    "2490949.3",
+    "2490950.3",
+    "2490951.3",
+    "2490955.3",
+    "2490956.3",
+    "741828.3",
+    "741830.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 11,
+   "reps_outside_panel": [
+    "2049049.23"
+   ],
+   "rep_ani_to_source": {
+    "2490947.3": null,
+    "2490949.3": 92.95,
+    "2490950.3": null,
+    "2490951.3": null,
+    "2490955.3": 90.88,
+    "2490956.3": 90.87,
+    "741828.3": 92.95,
+    "741830.3": null
+   },
+   "mag_c100": [
+    "741828.3",
+    "2490949.3"
+   ],
+   "v4_main": [
+    "159268.146"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3082953.3": {
+   "reps": [
+    "1423744.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "1423744.4": 88.14
+   },
+   "mag_c100": [
+    "1423744.4"
+   ],
+   "v4_main": [
+    "2586909.4"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2890314.3": {
+   "reps": [
+    "1648.207",
+    "2485784.3",
+    "2929157.11",
+    "2935859.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 88,
+   "n_survivors_identity_ge_0.987": 28,
+   "reps_outside_panel": [
+    "1648.207",
+    "2929157.11"
+   ],
+   "rep_ani_to_source": {
+    "2485784.3": 89.03,
+    "2935859.4": 94.49
+   },
+   "mag_c100": [
+    "2935859.4"
+   ],
+   "v4_main": [
+    "2714928.3",
+    "2929157.9"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1899430.14": {
+   "reps": [
+    "2051900.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "2051900.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2923364.4"
+   ],
+   "v4_main": [
+    "2008377.3",
+    "2008380.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2041044.12": {
+   "reps": [
+    "1366.189",
+    "142586.1765",
+    "1898207.5516",
+    "1955814.624",
+    "1965294.463",
+    "1971605.547",
+    "218538.1279",
+    "2212467.22",
+    "2292326.3",
+    "28117.5369",
+    "29466.1195",
+    "3048847.12",
+    "39491.2734",
+    "562.182094",
+    "59823.1332",
+    "821.6882",
+    "159272.859"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 64,
+   "reps_outside_panel": [
+    "1366.189",
+    "142586.1765",
+    "1898207.5516",
+    "1955814.624",
+    "1965294.463",
+    "1971605.547",
+    "218538.1279",
+    "2212467.22",
+    "2292326.3",
+    "28117.5369",
+    "29466.1195",
+    "3048847.12",
+    "39491.2734",
+    "562.182094",
+    "59823.1332",
+    "821.6882",
+    "159272.859"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "53442.113"
+   ],
+   "v4_main": [
+    "59823.1744",
+    "278064.8"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2321400.392": {
+   "reps": [
+    "133926.50",
+    "1805478.3",
+    "1852386.4",
+    "1871031.3",
+    "1946064.3",
+    "1965615.8",
+    "1965621.5",
+    "2530046.3",
+    "2973084.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 16,
+   "reps_outside_panel": [
+    "133926.50",
+    "1871031.3",
+    "1946064.3"
+   ],
+   "rep_ani_to_source": {
+    "1805478.3": 88.3,
+    "1852386.4": 86.92,
+    "1965615.8": 90.58,
+    "1965621.5": 85.98,
+    "2530046.3": 86.82,
+    "2973084.3": 86.61
+   },
+   "mag_c100": [
+    "1965615.8"
+   ],
+   "v4_main": [
+    "1978231.1758",
+    "2779519.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2025039.3": {
+   "reps": [
+    "1122154.9",
+    "1348633.3",
+    "1494461.22",
+    "1880.6",
+    "1903720.538",
+    "2053589.809",
+    "44273.195"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 46,
+   "reps_outside_panel": [
+    "1122154.9",
+    "1348633.3",
+    "1880.6",
+    "1903720.538",
+    "2053589.809"
+   ],
+   "rep_ani_to_source": {
+    "1494461.22": 83.91,
+    "44273.195": 84.75
+   },
+   "mag_c100": [
+    "44273.195"
+   ],
+   "v4_main": [
+    "1366.156",
+    "1597.2507"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1280637.5": {
+   "reps": [
+    "103734.3",
+    "1105145.3",
+    "1415542.3",
+    "2781735.3",
+    "2907215.6",
+    "3154435.3",
+    "3154638.3",
+    "3154908.4",
+    "3155465.4",
+    "3157196.4",
+    "3231910.3",
+    "3363916.3",
+    "3363917.3",
+    "33920.8",
+    "571190.5",
+    "913853.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 51,
+   "reps_outside_panel": [
+    "103734.3",
+    "1105145.3",
+    "1415542.3",
+    "2781735.3",
+    "2907215.6",
+    "3154435.3",
+    "3154638.3",
+    "3154908.4",
+    "3155465.4",
+    "3157196.4",
+    "3363916.3",
+    "3363917.3",
+    "33920.8",
+    "571190.5",
+    "913853.3"
+   ],
+   "rep_ani_to_source": {
+    "3231910.3": 89.05
+   },
+   "mag_c100": [
+    "3231910.3"
+   ],
+   "v4_main": [
+    "1365924.4",
+    "3154835.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2895513.40": {
+   "reps": [
+    "749450.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 88,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "749450.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2125.4"
+   ],
+   "v4_main": [
+    "2108.15",
+    "167967.72"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1852386.4": {
+   "reps": [
+    "133926.50",
+    "1805478.3",
+    "1871031.3",
+    "1946064.3",
+    "1965615.8",
+    "1965621.5",
+    "2530046.3",
+    "2973084.3",
+    "2321400.393"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 18,
+   "reps_outside_panel": [
+    "133926.50",
+    "1871031.3",
+    "1946064.3",
+    "2321400.393"
+   ],
+   "rep_ani_to_source": {
+    "1805478.3": 85.29,
+    "1965615.8": 84.86,
+    "1965621.5": 85.94,
+    "2530046.3": 92.73,
+    "2973084.3": 85.49
+   },
+   "mag_c100": [
+    "2530046.3"
+   ],
+   "v4_main": [
+    "1978231.1758",
+    "2779519.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1841863.14": {
+   "reps": [
+    "1972561.15"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "1972561.15"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "471189.147"
+   ],
+   "v4_main": [
+    "1335613.4",
+    "1879010.9206"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2714929.3": {
+   "reps": [
+    "2682805.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 6,
+   "reps_outside_panel": [
+    "2682805.3"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2891568.3"
+   ],
+   "v4_main": [
+    "225084.5",
+    "2714930.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2935859.4": {
+   "reps": [
+    "1648.207",
+    "2485784.3",
+    "2890314.3",
+    "2929157.11"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 89,
+   "n_survivors_identity_ge_0.987": 29,
+   "reps_outside_panel": [
+    "1648.207",
+    "2929157.11"
+   ],
+   "rep_ani_to_source": {
+    "2485784.3": 88.49,
+    "2890314.3": 94.38
+   },
+   "mag_c100": [
+    "2890314.3"
+   ],
+   "v4_main": [
+    "2714928.3",
+    "2929157.9"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "166793.3": {
+   "reps": [
+    "1404360.4",
+    "1162706.229"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 28,
+   "reps_outside_panel": [
+    "1162706.229"
+   ],
+   "rep_ani_to_source": {
+    "1404360.4": 87.82
+   },
+   "mag_c100": [
+    "1404360.4"
+   ],
+   "v4_main": [
+    "1162706.117",
+    "768556.541"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2850322.3": {
+   "reps": [
+    "1898204.75"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [
+    "1898204.75"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2850323.3"
+   ],
+   "v4_main": [
+    "28141.558",
+    "297314.1193"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "210623.3": {
+   "reps": [
+    "489973.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "489973.3": 92.11
+   },
+   "mag_c100": [
+    "489973.3"
+   ],
+   "v4_main": [
+    "159292.4",
+    "69895.3"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "3036126.4": {
+   "reps": [
+    "77133.7544"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 95,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "77133.7544"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2925782.4"
+   ],
+   "v4_main": [
+    "2925782.4",
+    "655607.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "135079.3": {
+   "reps": [
+    "2754044.3",
+    "712528.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 16,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2754044.3": 84.47,
+    "712528.4": 84.87
+   },
+   "mag_c100": [
+    "712528.4"
+   ],
+   "v4_main": [
+    "159272.5610",
+    "159275.23"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "113287.10": {
+   "reps": [
+    "1879010.11497"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "1879010.11497"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "3108534.3"
+   ],
+   "v4_main": [
+    "1528.7",
+    "81409.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2894156.4": {
+   "reps": [
+    "239935.3703",
+    "2726201.3",
+    "2997936.3",
+    "2301481.6725",
+    "2321400.189",
+    "2768039.1739",
+    "331632.201",
+    "348578.914"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 17,
+   "reps_outside_panel": [
+    "239935.3703",
+    "2301481.6725",
+    "2321400.189",
+    "2768039.1739",
+    "331632.201",
+    "348578.914"
+   ],
+   "rep_ani_to_source": {
+    "2726201.3": 94.09,
+    "2997936.3": 93.31
+   },
+   "mag_c100": [
+    "2726201.3"
+   ],
+   "v4_main": [
+    "138595.5",
+    "1852385.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "105841.130": {
+   "reps": [
+    "1532.98",
+    "154046.45",
+    "1898203.1754",
+    "2025494.20",
+    "2998046.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 82,
+   "n_survivors_identity_ge_0.987": 12,
+   "reps_outside_panel": [
+    "1532.98",
+    "154046.45",
+    "1898203.1754",
+    "2998046.3"
+   ],
+   "rep_ani_to_source": {
+    "2025494.20": 91.0
+   },
+   "mag_c100": [
+    "2025494.20"
+   ],
+   "v4_main": [
+    "1229621.4",
+    "3036926.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1606.88": {
+   "reps": [
+    "1423820.4",
+    "147810.5",
+    "3057125.4"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 78,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "147810.5",
+    "3057125.4"
+   ],
+   "rep_ani_to_source": {
+    "1423820.4": 89.87
+   },
+   "mag_c100": [
+    "1423820.4"
+   ],
+   "v4_main": [
+    "1423716.3",
+    "1423731.3",
+    "1423806.3",
+    "2030927.3090",
+    "2163553.3",
+    "28141.526",
+    "3022128.4",
+    "303240.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1221500.35": {
+   "reps": [
+    "1610490.9",
+    "182136.3",
+    "2021314.3",
+    "255247.4",
+    "3055412.3",
+    "3055863.3",
+    "3073816.3",
+    "3346625.3",
+    "3399565.3",
+    "742169.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 36,
+   "reps_outside_panel": [
+    "182136.3",
+    "3055412.3",
+    "3055863.3",
+    "3073816.3",
+    "3346625.3",
+    "742169.4"
+   ],
+   "rep_ani_to_source": {
+    "1610490.9": 81.6,
+    "2021314.3": null,
+    "255247.4": 81.22,
+    "3399565.3": 90.91
+   },
+   "mag_c100": [
+    "742169.12"
+   ],
+   "v4_main": [
+    "1881065.4",
+    "2878389.4",
+    "2938788.7",
+    "2991053.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "157225.5": {
+   "reps": [
+    "2493691.3",
+    "2820269.5"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 91,
+   "reps_outside_panel": [
+    "2820269.5"
+   ],
+   "rep_ani_to_source": {
+    "2493691.3": 86.71
+   },
+   "mag_c100": [
+    "2493691.3"
+   ],
+   "v4_main": [
+    "2875770.4",
+    "3136731.3",
+    "3385497.3",
+    "45670.11"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3399565.3": {
+   "reps": [
+    "1221500.35",
+    "1610490.9",
+    "182136.3",
+    "2021314.3",
+    "255247.4",
+    "2745876.3",
+    "3055412.3",
+    "3055863.3",
+    "3073816.3",
+    "3346625.3",
+    "742169.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 35,
+   "reps_outside_panel": [
+    "182136.3",
+    "3055412.3",
+    "3055863.3",
+    "3073816.3",
+    "3346625.3",
+    "742169.4"
+   ],
+   "rep_ani_to_source": {
+    "1221500.35": 90.94,
+    "1610490.9": 81.71,
+    "2021314.3": null,
+    "255247.4": 82.38,
+    "2745876.3": 90.76
+   },
+   "mag_c100": [
+    "1221500.35"
+   ],
+   "v4_main": [
+    "1881065.4",
+    "2878389.4",
+    "2938788.7",
+    "2991053.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "38402.6": {
+   "reps": [
+    "1648.207",
+    "2485784.3",
+    "2890314.3",
+    "2929157.11",
+    "2935859.4"
+   ],
+   "tier": "family",
+   "best_identity": 0.9381,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "1648.207",
+    "2929157.11"
+   ],
+   "rep_ani_to_source": {
+    "2485784.3": 83.97,
+    "2890314.3": 84.43,
+    "2935859.4": 84.53
+   },
+   "mag_c100": [
+    "2929157.4"
+   ],
+   "v4_main": [
+    "1648.207",
+    "2485784.3",
+    "2890314.3",
+    "2929157.11",
+    "2935859.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "1378168.13": {
+   "reps": [
+    "2304568.3",
+    "2485925.1391",
+    "3142772.3",
+    "3142775.3",
+    "1671927.1189"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 28,
+   "reps_outside_panel": [
+    "2304568.3",
+    "2485925.1391",
+    "1671927.1189"
+   ],
+   "rep_ani_to_source": {
+    "3142772.3": 86.72,
+    "3142775.3": 82.99
+   },
+   "mag_c100": [
+    "3142772.3"
+   ],
+   "v4_main": [
+    "28141.185",
+    "562.52606",
+    "162156.1506",
+    "1926676.133",
+    "707003.3424"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3093863.3": {
+   "reps": [
+    "225844.5"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "225844.5": 88.22
+   },
+   "mag_c100": [
+    "225844.5"
+   ],
+   "v4_main": [
+    "1479.5",
+    "157733.12",
+    "1761764.3",
+    "208199.20",
+    "209389.4",
+    "2589818.4",
+    "263474.3",
+    "2682541.3",
+    "273032.4",
+    "2802175.3",
+    "2876774.10",
+    "2954595.3",
+    "2954710.3",
+    "2978205.3",
+    "2978206.3",
+    "3025679.6",
+    "3062655.4",
+    "3080840.3",
+    "3229856.3",
+    "476102.3",
+    "582442.3",
+    "587633.3",
+    "86663.9",
+    "115547.250",
+    "1321266.3",
+    "197516.45"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "983873.6": {
+   "reps": [
+    "3051823.3",
+    "546160.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "3051823.3",
+    "546160.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "595984.7"
+   ],
+   "v4_main": [
+    "139021.6",
+    "161920.6",
+    "2039808.3",
+    "2052161.95",
+    "2723105.3",
+    "2915130.7",
+    "2995149.3",
+    "322509.59",
+    "37915.62",
+    "912801.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2708052.3": {
+   "reps": [
+    "1235259.4",
+    "1465765.4",
+    "2925834.4"
+   ],
+   "tier": "family",
+   "best_identity": 0.9384,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "1235259.4",
+    "1465765.4",
+    "2925834.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1776391.203"
+   ],
+   "v4_main": [
+    "1235259.4",
+    "1465765.4",
+    "2925834.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "604330.71": {
+   "reps": [
+    "190764.209"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 93,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "190764.209"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2042683.15"
+   ],
+   "v4_main": [
+    "2042683.15",
+    "2485926.53",
+    "190764.124"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1825069.3": {
+   "reps": [
+    "2663848.4",
+    "2664091.5"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "2663848.4",
+    "2664091.5"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1888195.14"
+   ],
+   "v4_main": [
+    "1326.8",
+    "2021971.3",
+    "2782470.3",
+    "2928734.6",
+    "2928735.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1965576.196": {
+   "reps": [
+    "106588.36",
+    "707003.5493"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 23,
+   "reps_outside_panel": [
+    "707003.5493"
+   ],
+   "rep_ani_to_source": {
+    "106588.36": 94.74
+   },
+   "mag_c100": [
+    "106588.36"
+   ],
+   "v4_main": [
+    "1898207.3477",
+    "2914163.6",
+    "2981773.5"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "156202.3": {
+   "reps": [
+    "1122953.3",
+    "1434326.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9931,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "1122953.3"
+   ],
+   "rep_ani_to_source": {
+    "1434326.3": 90.42
+   },
+   "mag_c100": [
+    "156203.3"
+   ],
+   "v4_main": [
+    "1434329.3",
+    "1434330.3",
+    "1473155.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "154046.355": {
+   "reps": [
+    "1639133.448",
+    "170994.9"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 68,
+   "n_survivors_identity_ge_0.987": 30,
+   "reps_outside_panel": [
+    "1639133.448",
+    "170994.9"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1096246.51"
+   ],
+   "v4_main": [
+    "165179.2903",
+    "1879010.6643",
+    "1898203.6662",
+    "218538.1266",
+    "2292887.3",
+    "2292897.3",
+    "2292899.3",
+    "2606635.3",
+    "261299.115",
+    "2815806.21",
+    "2974253.76",
+    "3030912.71",
+    "40545.1305",
+    "159272.759",
+    "297314.7710",
+    "59620.4079"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1617889.4": {
+   "reps": [
+    "1074467.8",
+    "1423765.3",
+    "1423770.3",
+    "1491.2435",
+    "1903258.9",
+    "1993540.3",
+    "2304606.4",
+    "2559914.3",
+    "2584183.3",
+    "2714036.10",
+    "305793.3",
+    "3081444.3",
+    "3082864.3",
+    "3109364.3",
+    "3373892.3",
+    "392416.20",
+    "83526.4",
+    "936140.5",
+    "993692.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 55,
+   "reps_outside_panel": [
+    "1074467.8",
+    "1423765.3",
+    "1423770.3",
+    "1491.2435",
+    "1903258.9",
+    "1993540.3",
+    "2304606.4",
+    "2559914.3",
+    "2714036.10",
+    "305793.3",
+    "3081444.3",
+    "3082864.3",
+    "3109364.3",
+    "3373892.3",
+    "392416.20",
+    "83526.4",
+    "936140.5",
+    "993692.3"
+   ],
+   "rep_ani_to_source": {
+    "2584183.3": 82.61
+   },
+   "mag_c100": [
+    "1612.68"
+   ],
+   "v4_main": [
+    "1423811.3",
+    "2486003.6",
+    "2486004.3",
+    "2486005.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1872398.11": {
+   "reps": [
+    "119206.114",
+    "3046342.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 6,
+   "reps_outside_panel": [
+    "119206.114"
+   ],
+   "rep_ani_to_source": {
+    "3046342.3": 84.68
+   },
+   "mag_c100": [
+    "3046342.3"
+   ],
+   "v4_main": [
+    "128944.3",
+    "1307.1851",
+    "1377.14",
+    "1981982.3",
+    "2487350.3",
+    "3142726.3",
+    "51665.39",
+    "670.9481"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2908146.3": {
+   "reps": [
+    "1913990.8",
+    "1930763.4",
+    "2908145.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 10,
+   "reps_outside_panel": [
+    "1913990.8"
+   ],
+   "rep_ani_to_source": {
+    "1930763.4": 91.78,
+    "2908145.3": 94.84
+   },
+   "mag_c100": [
+    "2908145.3"
+   ],
+   "v4_main": [
+    "2509362.3",
+    "275.29",
+    "2862456.3",
+    "37636.53"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "275.29": {
+   "reps": [
+    "1871086.306"
+   ],
+   "tier": "species",
+   "best_identity": 0.9932,
+   "n_top20_after": 87,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [
+    "1871086.306"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1930763.4"
+   ],
+   "v4_main": [
+    "1913990.8",
+    "1930763.4",
+    "2862456.3",
+    "2908145.3",
+    "2908146.3",
+    "37636.53"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2039241.89": {
+   "reps": [
+    "28141.593"
+   ],
+   "tier": "species",
+   "best_identity": 0.9898,
+   "n_top20_after": 87,
+   "n_survivors_identity_ge_0.987": 1,
+   "reps_outside_panel": [
+    "28141.593"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "1121323.3"
+   ],
+   "v4_main": [
+    "1496.32834",
+    "1898203.6596",
+    "2358141.21"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1871024.7": {
+   "reps": [
+    "2023269.13"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 3,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "2023269.13": 90.99
+   },
+   "mag_c100": [
+    "2023269.13"
+   ],
+   "v4_main": [
+    "1653435.83",
+    "33039.1791",
+    "165186.4148"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "2815798.16": {
+   "reps": [
+    "142586.3577",
+    "1680.3505",
+    "1898203.7009",
+    "2485925.3611",
+    "2606633.10",
+    "2763031.3",
+    "2916966.7",
+    "3141589.3",
+    "40520.2258",
+    "592978.190"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9795,
+   "n_top20_after": 89,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "142586.3577",
+    "1680.3505",
+    "1898203.7009",
+    "2485925.3611",
+    "2606633.10",
+    "2763031.3",
+    "2916966.7",
+    "3141589.3",
+    "40520.2258",
+    "592978.190"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2509240.34"
+   ],
+   "v4_main": [
+    "142586.3577",
+    "1680.3505",
+    "1898203.7009",
+    "2292963.3",
+    "2292964.3",
+    "2485925.3611",
+    "2606633.10",
+    "2763031.3",
+    "2885259.9",
+    "2885260.4",
+    "2916966.7",
+    "2981727.5",
+    "3141589.3",
+    "40520.2258",
+    "592978.190"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3025679.6": {
+   "reps": [
+    "157733.12",
+    "1761764.3",
+    "208199.20",
+    "2589818.4",
+    "2682541.3",
+    "2802175.3",
+    "2876774.10",
+    "3062655.4",
+    "3080840.3",
+    "3229856.3",
+    "582442.3",
+    "115547.250",
+    "1321266.3",
+    "197516.45"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 88,
+   "reps_outside_panel": [
+    "157733.12",
+    "1761764.3",
+    "208199.20",
+    "2589818.4",
+    "2682541.3",
+    "2802175.3",
+    "2876774.10",
+    "3062655.4",
+    "3080840.3",
+    "582442.3",
+    "115547.250",
+    "1321266.3",
+    "197516.45"
+   ],
+   "rep_ani_to_source": {
+    "3229856.3": 83.68
+   },
+   "mag_c100": [
+    "208199.24"
+   ],
+   "v4_main": [
+    "199441.3",
+    "228899.9",
+    "2845821.8",
+    "3093863.3",
+    "3237103.3",
+    "459529.18"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "180332.43": {
+   "reps": [
+    "2997104.3",
+    "904190.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "2997104.3",
+    "904190.4"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "904190.11"
+   ],
+   "v4_main": [
+    "1898203.1860",
+    "297314.4387",
+    "77133.8003"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1996.8": {
+   "reps": [
+    "161358.3",
+    "1997.6",
+    "3030993.5",
+    "46175.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 12,
+   "reps_outside_panel": [
+    "161358.3",
+    "3030993.5"
+   ],
+   "rep_ani_to_source": {
+    "1997.6": 88.09,
+    "46175.3": 87.93
+   },
+   "mag_c100": [
+    "1997.6"
+   ],
+   "v4_main": [
+    "28444.4",
+    "295585.3",
+    "3032195.5",
+    "354426.3",
+    "564415.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1323370.3": {
+   "reps": [
+    "116090.3"
+   ],
+   "tier": "species",
+   "best_identity": 0.9931,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [],
+   "rep_ani_to_source": {
+    "116090.3": 86.35
+   },
+   "mag_c100": [
+    "116090.3"
+   ],
+   "v4_main": [
+    "1766203.5",
+    "1898204.323",
+    "3036126.4",
+    "77133.7544"
+   ],
+   "same_as_mag": true,
+   "same_as_v4_main": false
+  },
+  "3115366.3": {
+   "reps": [
+    "2908204.6"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 98,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [
+    "2908204.6"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "3157996.3"
+   ],
+   "v4_main": [
+    "159449.5",
+    "2690260.3",
+    "2975960.3",
+    "2975961.3",
+    "3156892.4",
+    "3345858.3",
+    "3346771.3",
+    "3363979.3",
+    "516124.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "1457232.4": {
+   "reps": [
+    "1773.20085",
+    "1856865.4",
+    "2824762.3",
+    "2826895.3",
+    "2974897.4",
+    "3113722.3",
+    "3317329.3",
+    "425004.4"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 94,
+   "n_survivors_identity_ge_0.987": 31,
+   "reps_outside_panel": [
+    "1773.20085",
+    "1856865.4",
+    "2826895.3"
+   ],
+   "rep_ani_to_source": {
+    "2824762.3": 89.99,
+    "2974897.4": 84.04,
+    "3113722.3": 83.79,
+    "3317329.3": 87.01,
+    "425004.4": 88.83
+   },
+   "mag_c100": [
+    "2824762.3"
+   ],
+   "v4_main": [
+    "1294267.3",
+    "1387779.3",
+    "1773.21563",
+    "1778.116",
+    "2419778.3",
+    "2598458.3",
+    "2873699.3",
+    "3027471.3",
+    "557555.4",
+    "768479.4",
+    "2728023.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2893170.6": {
+   "reps": [
+    "148814.63",
+    "157463.3",
+    "1658766.3",
+    "2940302.6",
+    "3064281.9",
+    "709323.11"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 13,
+   "reps_outside_panel": [
+    "148814.63",
+    "157463.3",
+    "1658766.3",
+    "3064281.9",
+    "709323.11"
+   ],
+   "rep_ani_to_source": {
+    "2940302.6": 88.98
+   },
+   "mag_c100": [
+    "2940302.6"
+   ],
+   "v4_main": [
+    "1505726.3",
+    "2880963.7",
+    "2983238.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "79881.13": {
+   "reps": [
+    "1886.363",
+    "2921578.3",
+    "2954637.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 93,
+   "n_survivors_identity_ge_0.987": 21,
+   "reps_outside_panel": [
+    "1886.363"
+   ],
+   "rep_ani_to_source": {
+    "2921578.3": 87.97,
+    "2954637.3": 88.29
+   },
+   "mag_c100": [
+    "2954637.3"
+   ],
+   "v4_main": [
+    "2607724.3",
+    "2607725.3",
+    "2607726.3",
+    "2681970.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "341220.44": {
+   "reps": [
+    "1122155.4",
+    "2584659.3"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "1122155.4"
+   ],
+   "rep_ani_to_source": {
+    "2584659.3": 94.63
+   },
+   "mag_c100": [
+    "2584659.3"
+   ],
+   "v4_main": [
+    "131112.84",
+    "1776045.3",
+    "1796634.3"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3378803.3": {
+   "reps": [
+    "1898203.6646",
+    "1898204.87",
+    "2292007.3",
+    "2292205.3",
+    "2292309.3",
+    "2495408.3",
+    "28111.650",
+    "28141.593",
+    "2997059.3",
+    "2998007.3",
+    "2998037.3",
+    "3144351.6",
+    "59620.57"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 96,
+   "n_survivors_identity_ge_0.987": 31,
+   "reps_outside_panel": [
+    "1898203.6646",
+    "1898204.87",
+    "2292007.3",
+    "2292205.3",
+    "2292309.3",
+    "2495408.3",
+    "28111.650",
+    "28141.593",
+    "2997059.3",
+    "2998007.3",
+    "2998037.3",
+    "3144351.6",
+    "59620.57"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "3144351.7"
+   ],
+   "v4_main": [
+    "1506.1196",
+    "1879010.6635",
+    "1898203.6504",
+    "1898204.542",
+    "2292200.3",
+    "2292201.3",
+    "2305243.3",
+    "2305245.3",
+    "2485925.4480",
+    "28141.593",
+    "2883293.5",
+    "2997038.3",
+    "2997041.3",
+    "2997045.3",
+    "2997052.3",
+    "2997053.3",
+    "2997054.3",
+    "2997057.3",
+    "2997058.3",
+    "2997060.3",
+    "2997069.3",
+    "2997103.3",
+    "2998005.3",
+    "2998010.3",
+    "2998016.3",
+    "2998017.3",
+    "2998035.3",
+    "3078042.3",
+    "3133497.3",
+    "3144351.6",
+    "39488.708",
+    "999413.31",
+    "59620.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2058474.219": {
+   "reps": [
+    "2030808.461"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 97,
+   "n_survivors_identity_ge_0.987": 2,
+   "reps_outside_panel": [
+    "2030808.461"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "2527877.3"
+   ],
+   "v4_main": [
+    "2030808.462"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "2478476.12": {
+   "reps": [
+    "3064664.11",
+    "240139.11",
+    "422285.13"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 7,
+   "reps_outside_panel": [
+    "240139.11"
+   ],
+   "rep_ani_to_source": {
+    "3064664.11": null,
+    "422285.13": null
+   },
+   "mag_c100": [
+    "680118.9"
+   ],
+   "v4_main": [
+    "2291.7",
+    "240139.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "3002863.7": {
+   "reps": [
+    "194843.3829"
+   ],
+   "tier": "genus",
+   "best_identity": 0.9863,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 0,
+   "reps_outside_panel": [
+    "194843.3829"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "3002864.4"
+   ],
+   "v4_main": [
+    "194843.3829"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": true
+  },
+  "2060325.13": {
+   "reps": [
+    "2820293.19"
+   ],
+   "tier": "species",
+   "best_identity": 0.9966,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 6,
+   "reps_outside_panel": [
+    "2820293.19"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "379547.9"
+   ],
+   "v4_main": [
+    "2820293.20",
+    "904955.5"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  },
+  "90427.40": {
+   "reps": [
+    "2026735.2530",
+    "2026799.1086",
+    "2212473.244"
+   ],
+   "tier": "species",
+   "best_identity": 1.0,
+   "n_top20_after": 99,
+   "n_survivors_identity_ge_0.987": 5,
+   "reps_outside_panel": [
+    "2026735.2530",
+    "2026799.1086",
+    "2212473.244"
+   ],
+   "rep_ani_to_source": {},
+   "mag_c100": [
+    "528314.3"
+   ],
+   "v4_main": [
+    "2212473.4"
+   ],
+   "same_as_mag": false,
+   "same_as_v4_main": false
+  }
+ }
+}

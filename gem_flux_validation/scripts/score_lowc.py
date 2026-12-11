@@ -162,6 +162,13 @@ def main():
         for x, q in zip(fam, qs):
             tests[x]["q_bh"] = q
             tests[x]["family_size"] = len(fam)
+        # sensitivity only (added after verification, DESIGN Amendment 4 'Post-verification'): BH over
+        # the testable tests alone (n >= 5); the n < 5 placeholders (p = 1) only inflate m.  The call
+        # stays on q_bh, the declared family.
+        tst = [x for x in fam if tests[x].get("n", 0) >= 5]
+        for x, q in zip(tst, S.bh([tests[x]["wilcoxon_p"] for x in tst])):
+            tests[x]["q_bh_testable_only"] = q
+            tests[x]["family_size_testable_only"] = len(tst)
         if rg != "v4matched":
             # the 100% row is the main run's MAG c100 vs V4 test (fixed and gemrun equal the main
             # picks at 100%): it carries the main family's q (BH over 45), checked equal in n and p
@@ -183,8 +190,12 @@ def main():
                 "scored": len(okc), "gated": sum(1 for c in ac if c["status"].startswith("gated")),
                 "not_built": sum(1 for c in ac if c["status"] == "not_built"),
                 "same_model_as_own_c100": sum(1 for c in okc if c.get("same_model_as_own_c100")),
-                "median_src_bp": (statistics.median([c["src_bp"] for c in ac if c.get("src_bp")])
-                                  if any(c.get("src_bp") for c in ac) else None),
+                # draft sizes: over all drafts of the tier, and over the drafts that answered and
+                # were scored (the organisms behind the tier's paired tests; post-verification fix)
+                "median_src_bp_all_drafts": (statistics.median([c["src_bp"] for c in ac if c.get("src_bp")])
+                                             if any(c.get("src_bp") for c in ac) else None),
+                "median_src_bp_scored": (statistics.median([c["src_bp"] for c in okc if c.get("src_bp")])
+                                         if any(c.get("src_bp") for c in okc) else None),
                 "readouts": {k: {**tests[(t, k)], "call": call(tests[(t, k)]),
                                  "mag_median": (statistics.median(v) if (v := [c[k] for c in okc if c.get(k) is not None]) else None)}
                              for k in READOUTS}}
@@ -218,6 +229,13 @@ def main():
                                                        and by[g][arm]["fn_digest"] == by[g][f"mag_{rg}_c100_x0"]["fn_digest"]) / len(dd),
                               frac_lower=sum(1 for x in dd if x < 0) / len(dd),
                               frac_higher=sum(1 for x in dd if x > 0) / len(dd))
+                    # the median is 0 by construction while most organisms keep their 100% model;
+                    # the organisms whose model changed carry the completeness effect (post-verification)
+                    ch = [by[g][arm][k] - by[g][f"mag_{rg}_c100_x0"][k] for g in by
+                          if arm in by[g] and f"mag_{rg}_c100_x0" in by[g]
+                          and by[g][arm]["fn_digest"] != by[g][f"mag_{rg}_c100_x0"]["fn_digest"]]
+                    vo["changed_models_only"] = ({"n": len(ch), "median_diff": statistics.median(ch),
+                                                  "mean_diff": statistics.mean(ch)} if ch else {"n": 0})
                     if any(dd) and len(dd) >= 5:
                         from scipy.stats import wilcoxon
                         vo["wilcoxon_p"] = float(wilcoxon([a for a, _ in own], [b for _, b in own]).pvalue)
@@ -245,11 +263,19 @@ def main():
                                                 and per_tag[t]["readouts"][k]["parity"] for k in ks)), None)
             cross = next((t for t in tags if all(per_tag[t]["readouts"][k].get("n", 0) >= MIN_PAIRS
                                                   and per_tag[t]["readouts"][k]["crossover"] for k in ks)), None)
+            # verdict wording (post-verification): 'not ahead' is a lost significance after BH, not a
+            # match; parity (the mean difference's bootstrap CI includes 0) is reported beside it
+            if first:
+                nopar = [k for k in ks if not per_tag[first]["readouts"][k]["parity"]]
+                verdict = (f"no longer significantly ahead from {first} (q >= {ALPHA} after BH); " +
+                           ("the mean difference's CI includes 0 there on every readout (parity)" if not nopar else
+                            "the mean difference's CI still excludes 0 there on " + ", ".join(nopar) +
+                            " (lost significance, not parity)"))
+            else:
+                verdict = ("not reached: still significantly ahead at " + str(last_powered) +
+                           ", the last tier with >= %d pairs" % MIN_PAIRS)
             return {"first_not_ahead": first, "never_ahead_from": never, "last_tag_with_min_pairs": last_powered,
-                    "first_parity": par, "first_crossover": cross,
-                    "verdict": ("matched at " + first) if first else
-                               ("not reached: still ahead at " + str(last_powered) +
-                                ", the last tier with >= %d pairs" % MIN_PAIRS)}
+                    "first_parity": par, "first_crossover": cross, "verdict": verdict}
         summ["regimes"][rg] = {"tags": per_tag, "matches_v4": {
             **{k: points([k]) for k in READOUTS}, "all_three": points(list(READOUTS))}}
     summ["meta"]["n_scoreable_organisms"] = n_scoreable
@@ -261,9 +287,10 @@ def main():
         for t in tags + BRIDGE:
             x = summ["regimes"][rg]["tags"][t]
             print(f"{t:9s} ans {x['answered']:3d} scored {x['scored']:3d} same {x['same_model_as_own_c100']:3d} | " +
-                  " | ".join(f"{k.split('_', 1)[1][:6]} n{r.get('n', 0):3d} "
-                             f"d{(r.get('median_diff') or 0):+.3f}/{(r.get('mean_diff') or 0):+.3f} "
-                             f"q{(r.get('q_bh') if r.get('q_bh') is not None else float('nan')):.1e} {r['call']}"
+                  " | ".join((f"{k.split('_', 1)[1][:6]} n{r.get('n', 0):3d} "
+                              f"d{r['median_diff']:+.3f}/{r['mean_diff']:+.3f} q{r['q_bh']:.1e} {r['call']}")
+                             if r.get("n", 0) >= 5 else
+                             f"{k.split('_', 1)[1][:6]} n{r.get('n', 0):3d} untestable (n < 5)"
                              for k, r in x["readouts"].items()))
 
 

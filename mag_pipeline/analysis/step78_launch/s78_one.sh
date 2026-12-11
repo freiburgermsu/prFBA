@@ -42,6 +42,36 @@ until /usr/bin/time -v "$PY" -m mag_pipeline pipeline run --run-dir "$R" --rule 
 done
 [ -f "$R/fragments/summary.json" ] && [ -f "$R/fragments/routing.tsv" ] || { echo "step 7 left no summary/routing" >&2; exit 3; }
 
+# Gene DNA: a source whose fetch failed (a BV-BRC timeout: R2_C_D2, 2026-12-11) leaves its genomes without DNA. Fetch
+# those sources again, up to 3 rounds 5 min apart, and resume step 7 after a round that got one: fragments rebuilds
+# exactly the entries whose missing sources are now in the store (_entry_problem). What stays missing is left for
+# verify_run.py to report.
+missing_dna() {
+  "$PY" - "$R" <<'PYEOF'
+import json, sys
+man = json.load(open(f"{sys.argv[1]}/fragments/synth/manifest.json"))
+print(" ".join(sorted({str(g) for m, e in man.items() if m != "_meta" and isinstance(e, dict)
+                       for g in ((e.get("gene_dna") or {}).get("missing_sources") or [])})))
+PYEOF
+}
+for k in 1 2 3; do
+  miss=$(missing_dna)
+  [ -z "$miss" ] && break
+  echo "[$(stamp)] gene DNA missing for source(s) $miss: fetch again (round $k)"
+  # shellcheck disable=SC2086
+  got=$("$PY" -c 'import os, sys
+from mag_pipeline import common as C, gene_seqs as G
+G.ensure(C.GENE_SEQS_STORE, sys.argv[1:])
+print(sum(os.path.exists(G.store_path(C.GENE_SEQS_STORE, g)) for g in sys.argv[1:]))' $miss)
+  if [ "$got" -gt 0 ]; then
+    echo "[$(stamp)] $got now in the store: resume step 7"
+    /usr/bin/time -v "$PY" -m mag_pipeline pipeline run --run-dir "$R" --rule combined --threads 8 \
+        --until fragments --no-reads --redo fragments || { echo "[$(stamp)] step 7 resume failed" >&2; exit 3; }
+  else
+    sleep 300
+  fi
+done
+
 read -r R1 R2 < <("$PY" - "$S" "$R" <<'PYEOF'
 import json, os, sys
 S, R = sys.argv[1], sys.argv[2]

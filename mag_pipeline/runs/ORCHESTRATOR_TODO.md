@@ -1303,3 +1303,37 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     - marker /mnt/hot/magp_s78/SF2_A_H2O.redo7 makes s78_one.sh pass --redo fragments.
   - SF2 was PREPENDED to lane37.txt (now 38 lines: SF2 first, for taxfold) and runs right after the gate passes.
   - Verify SF2 by hand afterwards (verify_run.py SF2_A_H2O --snapshot s78_dna_p02_2026-12-11).
+- ~10:31 AM CST 12-11: taxfold [467e87]: cpg_prod CONTIG_EXTRA = -c -N 1000 -p 0.2 (= CONTIG_MM_EXTRA at 2b0ac52), READ_EXTRA
+  = CONTIG_EXTRA + --secondary=yes --frag=no; its old -p 0.5 SF2 maps are refused. It waits for my message that SF2's
+  tophits.npz is written, then redoes targets, map-mags, hits, the G1m build and C0 through the symlinks.
+- ~12:00 PM CST 12-11 (received): taxfold [467e87], at Andrew's request (~11:10 AM, "apply the same clearinghouse and QC to the
+  greedy-derived probabilistic genomes"):
+  - greedy G1m genomes go through main's cluster-pool and clearinghouse unchanged, via a shadow run dir
+    (taxfold cpg_pool.py; outputs in /mnt/hot/prfba_taxfold_runs/_cpg_pool/<S>/).
+  - Pilot R2A_B_H2O.v2: greedy 2,079 genomes, 0 pooled (k-means pooled 1: cluster.0027 -> greedy.0021 misses KEEP by
+    0.34 pt).
+  - I checked that both stages write only inside the shadow (<run>/pool, <run>/clearinghouse) and asked them to start a
+    run's shadow only after lane.status shows rc=0 for it.
+  - OPEN for Andrew: whether greedy becomes a driver stage, or cluster-pool / clearinghouse read tophits.npz directly.
+    Not changed mid-lane.
+- ~12:05 PM CST 12-11: taxfold [467e87] added a lane guard: its run_sample.sh refuses a run unless its last lane.status
+  line has "<S>: rc=0" (tested on R2_C_D2: refused).
+  - Its shadow's memory at production scale is unmeasured (the 9 GB figure was the 2 M-fragment pilot; SF2 has
+    ~28 M); it will measure on R2_C_D2 first.
+  - I asked for a MemoryMax unit, started only when MemAvailable covers the cap + 20 + 47 GB while the lane is in
+    step 8.
+- ~12:10 PM CST 12-11: taxfold shadow guard done:
+  - MemoryMax=${CAP_GB}G unit;
+  - starts only if MemAvailable >= CAP + 20 (+47 while the lane's current run is in step 8); tested.
+  - I asked it to scale CAP_GB by pool size (R2_C_D2 is the smallest run; SF2 ~28 M pairs).
+- ~12:10 PM CST 12-11: taxfold run_sample.sh now sets its cap from pool size (CAP_BASE_GB + CAP_PER_M_GB x n_pool / 1e6)
+  and refuses a smaller CAP_GB. Fit from measured runs only: pilot 2.0 M pairs -> 9.1 GB, then R2_C_D2, then a
+  mid-size run; SF2 last. Shadow checks every input before it writes. No reply needed.
+- 12:31-12:39 PM CST 12-11: R2_C_D2's step 7 was slow: BV-BRC timed out twice on source 2833524.3, so its genome was
+  built without DNA (the gate would have failed it), and slow fetches (~2 min per genome) left 126 sources pending.
+  - s78_one.sh (atomic replace): after step 7, re-fetch any missing_sources (3 rounds) and resume step 7.
+    fragments rebuilds exactly those entries.
+  - New unit magp-dna-prefetch (analysis/step78_launch/prefetch_dna.py): fetches each lane run's selected sources,
+    6 at a time, as soon as selection.json.gz exists.
+  - Gate stopped at 12:38 and relaunched with the same command. R2_C_D2's step 7 resumed and rebuilt 2833524.3 with
+    its DNA at 12:39.

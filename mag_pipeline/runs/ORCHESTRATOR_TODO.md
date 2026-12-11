@@ -1390,3 +1390,10 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Only SF2_A_H2O had step-7 output from an older snapshot; the other 37 start fresh, so the lane is not exposed.
   - OPEN (code, not changed mid-lane): fragments' e2 key names the DB by path, so any new code snapshot makes every
     finished run's E2 stale. Keying it on the DB's content (a stamp of its files) would fix that.
+- 2:50 PM CST 12-11: lost_mates Amendment 3 declared before output (9730973): SF2_A_H2O's production -p 0.2 read map
+  against Result 2's permissive map (criterion <= 0.1% of informative pairs, main stratum), with identity checks first;
+  real_p02.py extract + score once SF2's step 8 is done. Smoke test on the old data reproduced Result 2 (production
+  -p 0.5 vs permissive 0.66%) and found that production's new E1 at -p 0.2 equals Result 3's direct map on all 30,629
+  fragments.
+  - Correction (2:52 PM CST, b34a471): the row prediction above ("+26% over 137.07 M") was over the emulated 0.5 arm.
+    Over production's -p 0.5 rows it is 1.170, so ~160 M lines (+17%).

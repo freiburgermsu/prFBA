@@ -92,7 +92,7 @@ def main():
             base_cell = {"genome_id": gid, "arm": arm, "regime": a.get("regime", "v4"),
                          "tag": a.get("tag", ""), "template": o["template"], "n": a.get("n"),
                          "completeness_actual": a.get("completeness_actual"),
-                         "src_bp": a.get("src_bp"), **S.pgfam_fields(a)}
+                         "src_bp": a.get("src_bp"), "fn_digest": a.get("fn_digest"), **S.pgfam_fields(a)}
             if not a["reps"]:
                 cells.append({**base_cell, "status": "abstained"})
                 continue
@@ -188,6 +188,40 @@ def main():
                 "readouts": {k: {**tests[(t, k)], "call": call(tests[(t, k)]),
                                  "mag_median": (statistics.median(v) if (v := [c[k] for c in okc if c.get(k) is not None]) else None)}
                              for k in READOUTS}}
+            for k in READOUTS:
+                r = per_tag[t]["readouts"][k]
+                ci = r.get("mean_diff_ci")
+                # declared in Amendment 4: parity = the mean difference's CI includes 0; crossover = V4 ahead
+                r["parity"] = (ci[0] <= 0.0 <= ci[1]) if ci else None
+                r["crossover"] = r["call"] == "behind"
+                # added after the smoke-partial numbers (DESIGN, Amendment 4 'Scorer additions'):
+                # the tier's organisms differ from tier to tier, so (a) the 100% MAG-vs-V4 difference
+                # on THIS tier's paired organisms, and (b) the tier's MAG score against the same
+                # organism's own 100% MAG score (the readout that isolates completeness)
+                by = {}
+                for c in cells:
+                    if c["status"] == "ok" and c.get(k) is not None and c["arm"] in (arm, V4, f"mag_{rg}_c100_x0"):
+                        by.setdefault(c["genome_id"], {})[c["arm"]] = c
+                pair_g = [g for g, v in by.items() if arm in v and V4 in v]
+                d100 = [by[g][f"mag_{rg}_c100_x0"][k] - by[g][V4][k] for g in pair_g if f"mag_{rg}_c100_x0" in by[g]]
+                r["c100_diff_on_tier_pairs"] = ({"n": len(d100), "median_diff": statistics.median(d100),
+                                                 "mean_diff": statistics.mean(d100)} if d100 else {"n": 0})
+                r["same_model_as_v4"] = sum(1 for g in pair_g if by[g][arm]["fn_digest"] == by[g][V4]["fn_digest"])
+                own = [(by[g][arm][k], by[g][f"mag_{rg}_c100_x0"][k]) for g in by
+                       if arm in by[g] and f"mag_{rg}_c100_x0" in by[g]]
+                dd = [a - b for a, b in own]
+                vo = {"n": len(dd)}
+                if dd:
+                    vo.update(median_diff=statistics.median(dd), mean_diff=statistics.mean(dd),
+                              mean_diff_ci=S.boot_ci(dd, statistics.mean),
+                              frac_identical_model=sum(1 for g in by if arm in by[g] and f"mag_{rg}_c100_x0" in by[g]
+                                                       and by[g][arm]["fn_digest"] == by[g][f"mag_{rg}_c100_x0"]["fn_digest"]) / len(dd),
+                              frac_lower=sum(1 for x in dd if x < 0) / len(dd),
+                              frac_higher=sum(1 for x in dd if x > 0) / len(dd))
+                    if any(dd) and len(dd) >= 5:
+                        from scipy.stats import wilcoxon
+                        vo["wilcoxon_p"] = float(wilcoxon([a for a, _ in own], [b for _, b in own]).pvalue)
+                r["vs_own_c100"] = vo
         # matches-V4 points
         def points(ks):
             first = None
@@ -196,14 +230,26 @@ def main():
                 if all(r.get("n", 0) >= MIN_PAIRS for r in rs) and all(r["call"] != "ahead" for r in rs) \
                         and first is None:
                     first = t
+            # among tiers with >= MIN_PAIRS pairs on every readout of ks (a tier with fewer pairs is
+            # 'nd' by lost power, not a match; added after the smoke-partial numbers)
             never = None
             for t in reversed(tags):
+                if not all(per_tag[t]["readouts"][k].get("n", 0) >= MIN_PAIRS for k in ks):
+                    continue
                 if any(per_tag[t]["readouts"][k]["call"] == "ahead" for k in ks):
                     break
                 never = t
             last_powered = max((t for t in tags if all(per_tag[t]["readouts"][k].get("n", 0) >= MIN_PAIRS for k in ks)),
                                key=tags.index, default=None)
-            return {"first_not_ahead": first, "never_ahead_from": never, "last_tag_with_min_pairs": last_powered}
+            par = next((t for t in tags if all(per_tag[t]["readouts"][k].get("n", 0) >= MIN_PAIRS
+                                                and per_tag[t]["readouts"][k]["parity"] for k in ks)), None)
+            cross = next((t for t in tags if all(per_tag[t]["readouts"][k].get("n", 0) >= MIN_PAIRS
+                                                  and per_tag[t]["readouts"][k]["crossover"] for k in ks)), None)
+            return {"first_not_ahead": first, "never_ahead_from": never, "last_tag_with_min_pairs": last_powered,
+                    "first_parity": par, "first_crossover": cross,
+                    "verdict": ("matched at " + first) if first else
+                               ("not reached: still ahead at " + str(last_powered) +
+                                ", the last tier with >= %d pairs" % MIN_PAIRS)}
         summ["regimes"][rg] = {"tags": per_tag, "matches_v4": {
             **{k: points([k]) for k in READOUTS}, "all_three": points(list(READOUTS))}}
     summ["meta"]["n_scoreable_organisms"] = n_scoreable

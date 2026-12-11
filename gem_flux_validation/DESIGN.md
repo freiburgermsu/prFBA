@@ -388,3 +388,19 @@ amendment replaces them with built models.
     test (q from BH over 45, with n and p asserted equal). It is not in the extension's family,
     and without that test it read as "not distinguishable".
   - No rule above was changed.
+- **Scorer additions (~3:20 PM CST, after the smoke-partial numbers, before the full scores).**
+  None changes a declared call; each adds a report or closes a gap in a declared rule.
+  - **Changing population.** The organisms that answer differ from tier to tier, so a tier's lead
+    can grow without any change in quality: at 0.5% the paired lead was larger than at 100%, while
+    56 of 59 cells were their own 100% model. Each tier therefore also reports:
+    - `c100_diff_on_tier_pairs`: the 100% MAG − V4 difference on that tier's paired organisms;
+    - `vs_own_c100`: the tier's MAG score against the same organism's own 100% MAG score (median,
+      mean, bootstrap CI, Wilcoxon, the fraction with an identical model). This is the readout
+      that isolates completeness.
+  - **Pair floor on `never_ahead_from`.** It now counts only tiers with ≥ 20 pairs, like
+    `first_not_ahead`. A tier with fewer pairs is "not distinguishable" through lost power, not a
+    match.
+  - **Parity and crossover are emitted per tier.** Parity is the mean difference's CI including 0;
+    crossover is V4 ahead. Each is also given per readout as its first tier with ≥ 20 pairs.
+  - **`same_model_as_v4`** counts paired organisms whose MAG and V4 arms have the same function set,
+    which makes their tie true by construction.

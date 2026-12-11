@@ -125,7 +125,11 @@ in `read_arm.READ_FILTER`) at pri_ratio 0.5, 0.2 and 0.1. The permissive rows st
 
 **Control passed.** The 0.5 arm reproduces production's rows for 399,050 of 399,231 mates (99.95%, against ≥ 99%).
 - 769 mates whose permissive run reached 1,000 rows were set aside, as declared.
-- In all 181 differences, production holds extra genomes. Not investigated further.
+- Of the 181 differing mates:
+  - 171: production holds genomes the emulation lacks;
+  - 6: the reverse;
+  - 6: the same genomes with other scores.
+  - Counted in `results/p_sweep_check.json`.
 
 **Decisions.**
 
@@ -167,3 +171,26 @@ in `read_arm.READ_FILTER`) at pri_ratio 0.5, 0.2 and 0.1. The permissive rows st
 **Not decided here.** Adopting `-p 0.2` changes `cluster.py`'s read flags (`READ_MM_EXTRA`), so it goes to Andrew.
 - Step 8's contig map and step 7's E1 also run at `-p 0.5`, with `map-ont` on contigs. This measurement does not cover
   them.
+
+## Check (advisor, 2026-12-10, about 10:35 PM CST; `results/p_sweep_check.json`)
+
+**1. Re-based on production's own rows** (prod.paf), instead of the emulated 0.5 arm.
+- At 0.01, 192 pairs change in the main stratum: 0.66% of informative pairs, still over the 0.1% bound.
+  - Another 116 change in the capped stratum.
+- Production against 0.2 gives the same 192 as production against 0.01.
+- Only 31 of the 181 control mismatches lie in changed pairs.
+- The emulated 0.5 arm and production differ in 26 main-stratum pairs (0.09%).
+- So the effect is not an emulation artefact.
+
+**2. Taxfold's C0 on the sample.** Per (pair, step-1 reference) matched bases against the small MAG-target map, over the
+pairs present in both maps:
+
+| big-map rows | pairs in both | equal | C0 |
+|---|---:|---:|---:|
+| production (-p 0.5) | 1,765 | 1,736 | 98.36% |
+| emulated 0.5 | 1,759 | 1,729 | 98.29% |
+| emulated 0.2 | 1,951 | 1,941 | **99.49%** |
+| 0.01 | 1,959 | 1,952 | 99.64% |
+
+- `-p 0.2` lifts C0 above taxfold's 99% bound.
+- The remainder is the small map's own `-p 0.5` (relative to the MAG contigs) and the cap.

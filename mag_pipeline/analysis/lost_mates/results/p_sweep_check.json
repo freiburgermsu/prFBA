@@ -1,0 +1,51 @@
+{
+ "changed": {
+  "prod_vs_0.01": {
+   "main": 192,
+   "main, informative in either": 192,
+   "perm_capped": 116,
+   "perm_capped, informative in either": 116
+  },
+  "prod_vs_0.2": {
+   "main": 192,
+   "perm_capped": 117
+  },
+  "emul05_vs_prod": {
+   "perm_capped": 68,
+   "main": 26
+  }
+ },
+ "control_differing_mates": 181,
+ "control_differing_in_pairs_changed_prod_vs_001": 31,
+ "control_difference_kind": {
+  "production has genomes the emulation lacks": 171,
+  "emulation has genomes production lacks": 6,
+  "same genomes, other scores": 6
+ },
+ "c0_on_sample": {
+  "prod": {
+   "both": 1765,
+   "equal": 1736,
+   "small_higher": 29,
+   "share_equal": 0.9835694050991501
+  },
+  "0.5": {
+   "both": 1759,
+   "equal": 1729,
+   "small_higher": 30,
+   "share_equal": 0.9829448550312677
+  },
+  "0.2": {
+   "both": 1951,
+   "equal": 1941,
+   "small_higher": 8,
+   "share_equal": 0.9948744233726294
+  },
+  "0.01": {
+   "both": 1959,
+   "equal": 1952,
+   "small_higher": 5,
+   "share_equal": 0.9964267483409903
+  }
+ }
+}

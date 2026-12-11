@@ -42,7 +42,7 @@ production flags, and by gpusw's warp kernel on the same window.
   - a 1 bp gap costs 6 against `sr`'s 14.
   - On a read with 8 mismatches the GPU scores 252 where minimap2 gives `AS` 220.
 
-**An `sr`-matched scheme** (2 / −8 / −14 / −2) reproduces `AS` exactly on all 21 short-read probes with gaps of at most
+**An `sr`-matched scheme** (2 / −8 / −14 / −2) reproduces `AS` exactly on all 19 short-read probes with gaps of at most
 10 bp.
 - The only remaining difference is minimap2's second gap piece: 24 + L, which is cheaper from 13 bp up. At 15–40 bp
   the GPU scores 3–28 points lower.

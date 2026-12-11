@@ -183,5 +183,78 @@ def cmd_score():
                      indent=1, default=str))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] != "check":
     {"sample": cmd_sample, "map": cmd_map, "prod": cmd_prod, "score": cmd_score}[sys.argv[1]]()
+
+
+def cmd_check():
+    """Advisor checks (2026-12-10): (1) decisions re-based on production's own rows (prod.paf) instead of the emulated
+    0.5 arm; how many of the control's differing mates sit in changed pairs; (2) taxfold's C0 on the sample: per (pair,
+    step-1 reference) matched bases of each arm against the small MAG-target map (mags_reads.paf.gz)."""
+    TFX = "/mnt/hot/prfba_taxfold_runs/_cpg_prod/SF2_A_H2O"
+    small_paf = os.path.join(OUT, "small.paf")
+    if not os.path.isfile(small_paf):
+        cmd = (f"zcat {os.path.join(TFX, 'mags_reads.paf.gz')} | awk -F'\\t' 'NR==FNR {{q[$1]=1; next}} ($1 in q)' "
+               f"{os.path.join(OUT, 'names.txt')} - > {small_paf}")
+        subprocess.run(["bash", "-c", "set -o pipefail; " + cmd], check=True)
+    refs = set(json.load(open(os.path.join(TFX, "mag_targets.json")))["refs"])
+    sel = np.load(os.path.join(OUT, "sample_pairs.npy"))
+    perm = runs(os.path.join(OUT, "permissive.paf.gz"))
+    prod = runs(os.path.join(OUT, "prod.paf"))
+    small = runs(small_paf)
+    arms = (0.5, 0.2)
+    ch = {a: collections.Counter() for a in ("prod_vs_0.01", "prod_vs_0.2", "emul05_vs_prod")}
+    ctrl_diff_mates, ctrl_diff_in_changed, extra_side = 0, 0, collections.Counter()
+    c0 = {k: collections.Counter() for k in ("prod", "0.5", "0.2", "0.01")}
+    for j in sel.tolist():
+        mates = (f"r{j}/1", f"r{j}/2")
+        pm = [perm.get(q, []) for q in mates]
+        capped_perm = any(n_sec(bl) >= N_CAP for bl in pm)
+        em = {0.01: pm}
+        for a in arms:
+            em[a] = [F.emulate_mm_filter(bl, **dict(FILTER, pri_ratio=a)) if bl else [] for bl in pm]
+        pr = [prod.get(q, []) for q in mates]
+        dp, d01, d02, d05 = decide(pr), decide(em[0.01]), decide(em[0.2]), decide(em[0.5])
+        st = "perm_capped" if capped_perm else "main"
+        if dp != d01:
+            ch["prod_vs_0.01"][st] += 1
+            if dp[0] == CL.TH_OK or d01[0] == CL.TH_OK:
+                ch["prod_vs_0.01"][st + ", informative in either"] += 1
+        if dp != d02:
+            ch["prod_vs_0.2"][st] += 1
+        if dp != d05:
+            ch["emul05_vs_prod"][st] += 1
+        # the control's differing mates (uncapped mates only, as in score)
+        pair_has_diff = False
+        for q, bl05, blp, blperm in zip(mates, em[0.5], pr, pm):
+            if n_sec(blperm) >= N_CAP:
+                continue
+            got, want = CL.genome_hits(bl05), CL.genome_hits(blp)
+            if not (set(got) == set(want) and all(abs(got[g][0] - want[g][0]) < 1e-6 for g in got)):
+                ctrl_diff_mates += 1
+                pair_has_diff = True
+                extra_side["production has genomes the emulation lacks"] += bool(set(want) - set(got))
+                extra_side["emulation has genomes production lacks"] += bool(set(got) - set(want))
+                extra_side["same genomes, other scores"] += set(got) == set(want)
+        if pair_has_diff and dp != d01:
+            ctrl_diff_in_changed += 1
+        # C0 on the sample: matched bases per step-1 reference, merged over mates
+        sm = CL.merge_mates(*[{g: v for g, v in CL.genome_hits(small.get(q, [])).items() if g in refs}
+                              for q in mates])
+        for name, bls in (("prod", pr), ("0.5", em[0.5]), ("0.2", em[0.2]), ("0.01", em[0.01])):
+            big = CL.merge_mates(*[{g: v for g, v in CL.genome_hits(bl).items() if g in refs} for bl in bls])
+            for g in set(big) & set(sm):
+                c0[name]["both"] += 1
+                c0[name]["equal"] += big[g][1] == sm[g][1]
+                c0[name]["small_higher"] += sm[g][1] > big[g][1]
+    infp = None
+    out = dict(changed=dict((k, dict(v)) for k, v in ch.items()),
+               control_differing_mates=ctrl_diff_mates, control_differing_in_pairs_changed_prod_vs_001=ctrl_diff_in_changed,
+               control_difference_kind=dict(extra_side),
+               c0_on_sample={k: dict(v, share_equal=v["equal"] / max(v["both"], 1)) for k, v in c0.items()})
+    json.dump(out, open(os.path.join(RES, "p_sweep_check.json"), "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__" and sys.argv[1] == "check":
+    cmd_check()

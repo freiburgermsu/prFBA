@@ -1294,3 +1294,12 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - ~10:20 AM CST 12-11: ANDREW (AskUserQuestion): contigs -p 0.2 (I recommended -p 0.01) and E1 -p 0.2 (recommended).
   Done: cluster.STEP8_P = 0.2 for contigs and reads (frozen-file edit approved by the answer); fragments.E1_P = 0.2;
   tests 1101 pass. Next: snapshot, gate_lane.sh (R2_C_D2 -> verify -> lane37), then SF2 (E1 + step 8 redo).
+- 10:28 AM CST 12-11: snapshot s78_dna_p02_2026-12-11 (HEAD 2b0ac52; all maps at -p 0.2, floor 20, gene DNA on).
+  - Unit magp-s78-gate running: gate_lane.sh on R2_C_D2, then verify_run.py, then /mnt/hot/magp_s78/lane37.txt.
+  - SF2_A_H2O prepared for its redo at 10:30 AM:
+    - fragments/ and clusters/ copied to /mnt/hot/magp_runs/SF2_A_H2O (sha256-checked) and symlinked;
+    - the -p 0.5 state kept as fragments_p05_2026-12-10 and clusters/work_p05_2026-12-10;
+    - fragments.redo(run, 'e1') cleared e1/ and synth/;
+    - marker /mnt/hot/magp_s78/SF2_A_H2O.redo7 makes s78_one.sh pass --redo fragments.
+  - SF2 was PREPENDED to lane37.txt (now 38 lines: SF2 first, for taxfold) and runs right after the gate passes.
+  - Verify SF2 by hand afterwards (verify_run.py SF2_A_H2O --snapshot s78_dna_p02_2026-12-11).

@@ -24,10 +24,14 @@ stamp() { TZ=America/Chicago date '+%Y-%m-%d %H:%M:%S %Z'; }
 # wait. On such a refusal (and only then) wait 10 min and rerun the driver: fragments resumes from its stage
 # markers (a finished E1 is not redone). Up to WAIT_H hours in all; any other failure stops the script.
 NEED_GB=${NEED_GB:-67}; WAIT_H=${WAIT_H:-12}
+# A run whose step 7 is already done (pipeline.json) is redone only with the marker /mnt/hot/magp_s78/<S>.redo7
+# (SF2_A_H2O, 2026-12-11: E1 at -p 0.2 and genomes with gene DNA; its e1/ and synth/ were cleared with
+# fragments.redo(run, 'e1') beforehand, so --redo fragments resumes from its keyed intermediates).
+REDO7=(); [ -f "/mnt/hot/magp_s78/$S.redo7" ] && REDO7=(--redo fragments)
 t0=$(date +%s)
-echo "[$(stamp)] step 7 (driver, until fragments)"
+echo "[$(stamp)] step 7 (driver, until fragments${REDO7:+, ${REDO7[*]}})"
 until /usr/bin/time -v "$PY" -m mag_pipeline pipeline run --run-dir "$R" --rule combined --threads 8 \
-    --until fragments --no-reads; do
+    --until fragments --no-reads "${REDO7[@]}"; do
   if tail -40 "$R/logs/fragments.log" | grep -q "GB available; needs"; then
     [ $(( $(date +%s) - t0 )) -ge $(( WAIT_H * 3600 )) ] && { echo "[$(stamp)] step 7: gave up waiting for memory" >&2; exit 4; }
     echo "[$(stamp)] step 7 refused by its memory guard ($(tail -40 "$R/logs/fragments.log" | grep -o "[A-Z0-9]* [a-z]*: only [0-9]* GB available; needs ~[0-9.]* GB" | tail -1)); retry in 10 min"

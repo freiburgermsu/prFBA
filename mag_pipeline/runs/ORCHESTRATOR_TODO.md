@@ -1397,3 +1397,15 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   fragments.
   - Correction (2:52 PM CST, b34a471): the row prediction above ("+26% over 137.07 M") was over the emulated 0.5 arm.
     Over production's -p 0.5 rows it is 1.170, so ~160 M lines (+17%).
+- 3:24 PM CST 12-11: Andrew (~3:15 PM): "yes, move files to other drives as is necessary for runs to complete". Unit
+  magp-hot-room (analysis/step78_launch/hot_room.sh; log /mnt/hot/magp_s78/hot_room.log): copies
+  /mnt/hot/read_credit_tiers (315 GB, the finished 12-08 tier study) to /mnt/cold, checks it (rsync dry run on sizes
+  and mtimes, equal entry counts: complete, not a content hash), swaps in a symlink. Then, while magp-s78-lane runs,
+  moves the fragments/ of finished lane runs to /mnt/cold/magp_runs/<S>/ (symlink back) whenever /mnt/hot < 250 GB.
+- 3:40 PM CST 12-11: Andrew asked for the gene capture and phenotype of greedy genomes and their GEMs against folding
+  their abundance into the closest QC-passing MAG. analysis/greedy_vs_fold/README.md declares the test before any
+  model is built. Step 0 on R2_C_D2: 75% of the greedy mass stands after the genus fold; its nearest QC-passing MAG
+  shares only a family for 14.5%, order 9.3%, class 11.8%, phylum 15.7%, no phylum 46.3% (21% of it archaeal, all 22
+  MAGs bacterial).
+  - Step-8 targets_digest (cluster.py) hashes the snapshot's target PATHS, like fragments' E2 key: R2_C_D2 c7f26d...
+    vs SF2's old 4b0b88..., same files. A new snapshot would make every finished run's step-8 maps look stale.

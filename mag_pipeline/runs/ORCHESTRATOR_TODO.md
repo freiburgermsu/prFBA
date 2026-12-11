@@ -1265,7 +1265,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   follow.
 - 10:26 PM CST 12-10: lost-mates p_sweep done; gene-DNA fetch for SF2_A_H2O's 527 fragment sources done (0 errors);
   store /mnt/hot/mag_gene_seqs 3,597 genomes (2,820 hardlinked from taxfold's store).
-- 8:22 AM - 8:50 AM CST 12-11: Andrew's 11:10 PM answers carried out (62e6975, pushed):
+- 8:22 AM - 8:42 AM CST 12-11: Andrew's 11:10 PM answers carried out (62e6975, pushed):
   - step 8 reads at -p 0.2 (cluster.STEP8_READ_P);
   - floor 20 GB (CLAUDE.md, KEEP_FREE_GB x3, s78_one.sh NEED_GB 67);
   - contig/E1 test declared as lost_mates Amendment 2 + addendum (direct -p 0.2 maps, because the map-ont emulation
@@ -1278,3 +1278,16 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Taxfold [467e87] told; asked whether it reads SF2's clusters/work (SF2's step 8 rerun at -p 0.2 is after the gate;
     plan: move fragments/ and clusters/ to /mnt/hot/magp_runs/SF2_A_H2O and symlink, keep the -p 0.5 work as
     work_p05_2026-12-10).
+- ~8:50 AM CST 12-11: taxfold [467e87] replied:
+  - renaming SF2's clusters/work breaks nothing of theirs;
+  - cpg_prod.READ_EXTRA is now -p 0.2 (= cluster.READ_MM_EXTRA) and CONTIG_EXTRA stays -p 0.5;
+  - map-mags refuses a PAF whose log shows other flags;
+  - their SF2 outputs are stale.
+  - They wait on (1) SF2's -p 0.2 step 8 (then they redo map-mags reads, hits, the G1m build and C0) and (2) the
+    Amendment 2 contig outcome. I promised to message on both.
+- 9:48 AM CST 12-11: lost_mates Amendment 2 RESULT (results/contig_sweep.json, README Result 3). The emulation
+  controls failed (93.8% / 97.9%), so the decision rests on the real maps.
+  - Contigs: production -p 0.5 changes 3.17% of informative contigs vs -p 0.01 (161 get another best genome);
+    direct -p 0.2 changes 0.67%. No tested p meets 0.1%; -p 0.01 costs the same time and memory (2.85x rows).
+  - E1: production 0.61%; -p 0.2 changes 0.070%, which meets the bound.
+  - Both NON-BENIGN, so both go to Andrew; the snapshot and lane HOLD until he answers.

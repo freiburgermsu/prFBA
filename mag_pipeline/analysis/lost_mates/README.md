@@ -262,3 +262,43 @@ remap-and-replay test now runs, before the fan-out, on the two `map-ont` maps th
   something besides `-p` differs between the maps; (b) the all-query status counts of production against direct 0.2,
   capped stratum included, are read before any recommendation. The cost is quoted as direct-0.2 rows over production
   rows.
+
+## Result 3, contigs and E1 (2026-12-11, 9:48 AM CST; `results/contig_sweep.json`)
+
+Four maps on FM's CPU (minimap2 map-ont, 12 threads, the same 12,844 targets for both sets). They ran in 19 to 22 min
+each, with peaks of 29.5 to 33.0 GB.
+
+**The emulation controls failed:** 93.8% of contigs and 97.9% of E1 fragments agree, against the 99% bound. So the
+emulated arms are not read. As declared in the addendum, the decision rests on the real maps.
+
+**Nesting holds, up to small exceptions.** Under the cap:
+- every direct-0.2 row is in the permissive map, for both sets;
+- production's rows are in the direct-0.2 rows for 13,059 of 13,075 contigs and 30,504 of 30,511 E1 fragments.
+  Each exception is 1 to 3 rows.
+
+**Decisions against the permissive (`-p 0.01`) map, main stratum:**
+
+| set | informative | production (`-p 0.5`) | direct `-p 0.2` | criterion |
+|---|---:|---:|---:|---|
+| C, step 8 contigs | 12,983 | 412 (3.17%) | 87 (0.67%) | ≤ 0.1%: **neither meets it** |
+| E, step 7 E1 | 24,268 | 147 (0.61%) | 17 (0.070%) | ≤ 0.1%: **`-p 0.2` meets it** |
+
+- **Contigs.** Of production's 412 changed contigs:
+  - 306 gain genomes at 0.01, about 1.2 each;
+  - for 161 the best genome itself differs. A contig's per-genome score sums its blocks, so the secondary blocks
+    `-p 0.5` drops can reorder the genomes.
+  - At `-p 0.2`, 87 change and 30 have another best genome.
+  - Emulated 0.1 would give 0.25%, but it is not trusted.
+- **E1.** Production against 0.01: 113 fragments get another reference set, 29 gain resolution, 3 lose it and 2 change
+  tier. At `-p 0.2`: 12 other sets and 5 gained.
+- **Cost against production.** These maps are index-bound, so wall time and peak memory barely move.
+  - Contigs: production 93,189 rows in 1,183 s (16 threads), peak 31.2 GB; `-p 0.2` 149,475 rows (1.60x) in
+    1,285 s (12 threads), 31.2 GB; `-p 0.01` 265,651 rows (2.85x) in 1,200 s, 33.0 GB.
+  - E1: production 164,188 rows in 1,239 s (8 threads), 32.6 GB; `-p 0.2` 332,616 rows (2.03x) in 1,155 s,
+    29.5 GB; `-p 0.01` 668,049 rows (4.07x) in 1,294 s, 31.3 GB.
+
+**Reading, as declared.** Both sets are non-benign, so both go to Andrew. Nothing is edited, and the snapshot and the
+lane wait for his answer.
+- E1: `-p 0.2` is recommended (`fragments.E1_MM_EXTRA`).
+- Contigs: no tested pri_ratio meets the bound. The reference `-p 0.01` itself is the candidate, since it costs the
+  same time and memory (`cluster.CONTIG_MM_EXTRA`, a frozen-file edit).

@@ -1,0 +1,1691 @@
+{
+ "C": {
+  "queries": 13116,
+  "queries_only_in_production": 0,
+  "nesting": {
+   "queries": 13075,
+   "prod_in_d02": 13059,
+   "d02_in_perm": 13075,
+   "prod_in_perm": 13073,
+   "skipped_perm_capped": 41,
+   "examples": [
+    {
+     "query": "c8543",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "c13987",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "c10175",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "c674",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "c22524",
+     "prod_not_in_d02": 2,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "c1870",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "c4153",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "c10401",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    }
+   ]
+  },
+  "rows_rel_prod": {
+   "0.01": 2.8506690703838435,
+   "0.5": 0.88953631866422,
+   "0.2": 1.5123780703731127,
+   "0.1": 1.901748060393394,
+   "prod": 1.0,
+   "d02": 1.6039983259826804
+  },
+  "perm_capped": 41,
+  "control": {
+   "same": 12263,
+   "differs": 812,
+   "share_same": 0.9378967495219885,
+   "passed": false
+  },
+  "control_examples": [
+   {
+    "query": "c10013",
+    "only_emulated": [
+     "1970535.3"
+    ],
+    "only_production": []
+   },
+   {
+    "query": "c10038",
+    "only_emulated": [],
+    "only_production": [
+     "1505037.5",
+     "1525716.3",
+     "1685379.3",
+     "1884310.3",
+     "3076017.3"
+    ]
+   },
+   {
+    "query": "c1006",
+    "only_emulated": [],
+    "only_production": [
+     "1898104.31"
+    ]
+   },
+   {
+    "query": "c10085",
+    "only_emulated": [],
+    "only_production": [
+     "1121932.6",
+     "1229726.3",
+     "1697558.3",
+     "2541727.3",
+     "2610884.4"
+    ]
+   },
+   {
+    "query": "c10126",
+    "only_emulated": [],
+    "only_production": [
+     "1208665.3",
+     "1216976.3",
+     "1287736.33",
+     "1331218.3",
+     "1331236.3"
+    ]
+   },
+   {
+    "query": "c10141",
+    "only_emulated": [
+     "2006849.200"
+    ],
+    "only_production": []
+   },
+   {
+    "query": "c10143",
+    "only_emulated": [],
+    "only_production": [
+     "2304626.3",
+     "3077735.4"
+    ]
+   },
+   {
+    "query": "c10149",
+    "only_emulated": [],
+    "only_production": [
+     "2023153.5",
+     "2572065.3",
+     "2767591.3",
+     "2793042.39"
+    ]
+   }
+  ],
+  "status": {
+   "prod": {
+    "clustered": 13023,
+    "uninformative": 11,
+    "no_hit": 82
+   },
+   "d02": {
+    "clustered": 13024,
+    "uninformative": 11,
+    "no_hit": 81
+   },
+   "0.5": {
+    "clustered": 13025,
+    "uninformative": 9,
+    "no_hit": 82
+   },
+   "0.2": {
+    "clustered": 13024,
+    "uninformative": 11,
+    "no_hit": 81
+   },
+   "0.1": {
+    "clustered": 13024,
+    "uninformative": 11,
+    "no_hit": 81
+   },
+   "0.01": {
+    "clustered": 13024,
+    "uninformative": 11,
+    "no_hit": 81
+   }
+  },
+  "differs_from_001": {
+   "prod": {
+    "main": 412,
+    "main, informative in either": 412,
+    "main: set differs": 85,
+    "main: set grows": 305,
+    "main: set shrinks": 21,
+    "perm_capped": 12,
+    "perm_capped, informative in either": 12,
+    "perm_capped: set grows": 8,
+    "perm_capped: set differs": 3,
+    "perm_capped: set shrinks": 1,
+    "main: no_hit->clustered": 1
+   },
+   "d02": {
+    "main": 87,
+    "main, informative in either": 87,
+    "main: set differs": 13,
+    "main: set grows": 66,
+    "main: set shrinks": 8,
+    "perm_capped": 4,
+    "perm_capped, informative in either": 4,
+    "perm_capped: set grows": 2,
+    "perm_capped: set shrinks": 2
+   },
+   "0.5": {
+    "main": 558,
+    "main, informative in either": 558,
+    "main: set differs": 146,
+    "main: set grows": 385,
+    "perm_capped": 12,
+    "perm_capped, informative in either": 12,
+    "perm_capped: set grows": 9,
+    "main: set shrinks": 24,
+    "main: clustered->uninformative": 2,
+    "perm_capped: set differs": 3,
+    "main: no_hit->clustered": 1
+   },
+   "0.2": {
+    "main": 93,
+    "main, informative in either": 93,
+    "main: set differs": 14,
+    "main: set grows": 71,
+    "main: set shrinks": 8,
+    "perm_capped": 2,
+    "perm_capped, informative in either": 2,
+    "perm_capped: set grows": 2
+   },
+   "0.1": {
+    "main": 32,
+    "main, informative in either": 32,
+    "main: set shrinks": 6,
+    "main: set grows": 22,
+    "main: set differs": 4,
+    "perm_capped": 1,
+    "perm_capped, informative in either": 1,
+    "perm_capped: set grows": 1
+   }
+  },
+  "rows": {
+   "0.01": 265651,
+   "0.5": 82895,
+   "0.2": 140937,
+   "0.1": 177222,
+   "prod": 93189,
+   "d02": 149475
+  },
+  "rows_rel_05": {
+   "0.01": 3.2046685566077566,
+   "0.5": 1.0,
+   "0.2": 1.7001869835333856,
+   "0.1": 2.1379094034622113,
+   "prod": 1.1241811930755776,
+   "d02": 1.8031847517944388
+  },
+  "informative_main_either": {
+   "prod": 12983,
+   "d02": 12983,
+   "0.5": 12985,
+   "0.2": 12983,
+   "0.1": 12983
+  },
+  "share_changed_main": {
+   "prod": 0.03173380574597551,
+   "d02": 0.006701070630824925,
+   "0.5": 0.04297266076241817,
+   "0.2": 0.007163213432950782,
+   "0.1": 0.0024647616113379033
+  },
+  "examples": {
+   "prod: set differs": [
+    {
+     "query": "c10014",
+     "arm": [
+      0,
+      [
+       "543070.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2053307.118"
+      ]
+     ]
+    },
+    {
+     "query": "c10077",
+     "arm": [
+      0,
+      [
+       "2027861.14"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "698986.11"
+      ]
+     ]
+    },
+    {
+     "query": "c10260",
+     "arm": [
+      0,
+      [
+       "1434072.3",
+       "1437882.3",
+       "2078689.3",
+       "2862496.6",
+       "316.105",
+       "3396281.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1434072.3",
+       "1437882.3",
+       "1950788.3",
+       "2078689.3",
+       "2862496.6",
+       "3396281.3"
+      ]
+     ]
+    },
+    {
+     "query": "c10331",
+     "arm": [
+      0,
+      [
+       "1658618.4"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "543070.3"
+      ]
+     ]
+    },
+    {
+     "query": "c10340",
+     "arm": [
+      0,
+      [
+       "1587531.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2077313.3"
+      ]
+     ]
+    }
+   ],
+   "d02: set differs": [
+    {
+     "query": "c10014",
+     "arm": [
+      0,
+      [
+       "543070.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2053307.118"
+      ]
+     ]
+    },
+    {
+     "query": "c1037",
+     "arm": [
+      0,
+      [
+       "543070.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2053546.23"
+      ]
+     ]
+    },
+    {
+     "query": "c1053",
+     "arm": [
+      0,
+      [
+       "1948316.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1986844.3"
+      ]
+     ]
+    },
+    {
+     "query": "c18379",
+     "arm": [
+      0,
+      [
+       "2026735.1231"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2099678.15",
+       "3039107.3"
+      ]
+     ]
+    },
+    {
+     "query": "c2388",
+     "arm": [
+      0,
+      [
+       "1898104.31",
+       "2021391.213",
+       "213322.69"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1898104.31",
+       "1898111.41",
+       "213322.69"
+      ]
+     ]
+    }
+   ],
+   "prod: set grows": [
+    {
+     "query": "c10086",
+     "arm": [
+      0,
+      [
+       "1871037.318"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "152509.148",
+       "1871037.318"
+      ]
+     ]
+    },
+    {
+     "query": "c10161",
+     "arm": [
+      0,
+      [
+       "1206336.4",
+       "1775881.7",
+       "1786003.4",
+       "1792508.7",
+       "1820333.3",
+       "2033435.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1206336.4",
+       "1775881.7",
+       "1786003.4",
+       "1792508.7",
+       "1820333.3",
+       "1904441.98"
+      ]
+     ]
+    },
+    {
+     "query": "c10191",
+     "arm": [
+      0,
+      [
+       "2024834.58"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2024834.58",
+       "2283635.3"
+      ]
+     ]
+    },
+    {
+     "query": "c10239",
+     "arm": [
+      0,
+      [
+       "1898104.31"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1898104.31",
+       "1898111.168"
+      ]
+     ]
+    },
+    {
+     "query": "c10240",
+     "arm": [
+      0,
+      [
+       "437739.13"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1925666.53",
+       "437739.13"
+      ]
+     ]
+    }
+   ],
+   "d02: set grows": [
+    {
+     "query": "c10086",
+     "arm": [
+      0,
+      [
+       "1871037.318"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "152509.148",
+       "1871037.318"
+      ]
+     ]
+    },
+    {
+     "query": "c10568",
+     "arm": [
+      0,
+      [
+       "1871037.1302",
+       "1871037.622",
+       "1971409.13"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1871037.1145",
+       "1871037.1302",
+       "1871037.622",
+       "1971409.13"
+      ]
+     ]
+    },
+    {
+     "query": "c1071",
+     "arm": [
+      0,
+      [
+       "1985113.166"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1985113.146",
+       "1985113.166"
+      ]
+     ]
+    },
+    {
+     "query": "c1145",
+     "arm": [
+      0,
+      [
+       "1388755.3",
+       "165436.578",
+       "2780116.90",
+       "2780116.95",
+       "335992.9"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1388755.3",
+       "165436.578",
+       "2780116.86",
+       "2780116.90",
+       "2780116.95",
+       "3230979.3"
+      ]
+     ]
+    },
+    {
+     "query": "c1149",
+     "arm": [
+      0,
+      [
+       "2780116.103"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2780116.103",
+       "2780116.27"
+      ]
+     ]
+    }
+   ],
+   "prod: set shrinks": [
+    {
+     "query": "c10779",
+     "arm": [
+      0,
+      [
+       "2053307.118",
+       "2053546.23",
+       "543070.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2053546.23"
+      ]
+     ]
+    },
+    {
+     "query": "c13034",
+     "arm": [
+      0,
+      [
+       "2027861.14",
+       "246132.8"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2027861.14"
+      ]
+     ]
+    },
+    {
+     "query": "c13438",
+     "arm": [
+      0,
+      [
+       "1913989.1440",
+       "1913989.1478"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1913989.1440"
+      ]
+     ]
+    },
+    {
+     "query": "c1370",
+     "arm": [
+      0,
+      [
+       "1872443.4",
+       "1898104.80",
+       "1986877.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1986877.3"
+      ]
+     ]
+    },
+    {
+     "query": "c17791",
+     "arm": [
+      0,
+      [
+       "2780116.103",
+       "2780116.27"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2780116.103"
+      ]
+     ]
+    }
+   ],
+   "d02: set shrinks": [
+    {
+     "query": "c10779",
+     "arm": [
+      0,
+      [
+       "2053307.118",
+       "2053546.23",
+       "543070.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2053546.23"
+      ]
+     ]
+    },
+    {
+     "query": "c132",
+     "arm": [
+      0,
+      [
+       "2021391.213",
+       "2562116.4"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2562116.4"
+      ]
+     ]
+    },
+    {
+     "query": "c2513",
+     "arm": [
+      0,
+      [
+       "1986259.4",
+       "2026776.29"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "2026776.29"
+      ]
+     ]
+    },
+    {
+     "query": "c607",
+     "arm": [
+      0,
+      [
+       "1948316.3",
+       "1986844.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1986844.3"
+      ]
+     ]
+    },
+    {
+     "query": "c6219",
+     "arm": [
+      0,
+      [
+       "1121409.3",
+       "2569541.5",
+       "2651163.3",
+       "2653858.3",
+       "2979184.16",
+       "468528.3"
+      ]
+     ],
+     "at_001": [
+      0,
+      [
+       "1121409.3",
+       "2569541.5",
+       "2651163.3",
+       "2653858.3",
+       "2979184.16",
+       "468528.3"
+      ]
+     ]
+    }
+   ],
+   "prod: no_hit->clustered": [
+    {
+     "query": "c461",
+     "arm": [
+      1,
+      []
+     ],
+     "at_001": [
+      0,
+      [
+       "1904441.257"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "E": {
+  "fragments": 61225,
+  "perm_capped": 118,
+  "nesting": {
+   "queries": 30511,
+   "prod_in_d02": 30504,
+   "d02_in_perm": 30511,
+   "prod_in_perm": 30510,
+   "skipped_perm_capped": 118,
+   "examples": [
+    {
+     "query": "SF2_A_H2O__unbinned|NODE_38962_length_1628_cov_1.704863",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "SF2_A_H2O__unbinned|NODE_48396_length_1437_cov_1.154962",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "SF2_A_H2O__unbinned|NODE_41638_length_1566_cov_1.068798",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "SF2_A_H2O__unbinned|NODE_39975_length_1603_cov_2.125339",
+     "prod_not_in_d02": 2,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "SF2_A_H2O__unbinned|NODE_33780_length_1769_cov_0.985384",
+     "prod_not_in_d02": 3,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "SF2_A_H2O__unbinned|NODE_41387_length_1572_cov_0.536332",
+     "prod_not_in_d02": 1,
+     "d02_not_in_perm": 0
+    },
+    {
+     "query": "SF2_A_H2O__unbinned|NODE_45552_length_1488_cov_8.315209",
+     "prod_not_in_d02": 2,
+     "d02_not_in_perm": 0
+    }
+   ]
+  },
+  "prod_vs_arm_all_fragments": {
+   "0.01": {
+    "unresolved_both": 36841,
+    "same": 24227,
+    "gained_resolution": 31,
+    "other_set": 120,
+    "same_set_other_tier": 3,
+    "lost_resolution": 3
+   },
+   "d02": {
+    "unresolved_both": 36847,
+    "same": 24238,
+    "gained_resolution": 25,
+    "other_set": 110,
+    "same_set_other_tier": 2,
+    "lost_resolution": 3
+   },
+   "0.5": {
+    "unresolved_both": 36863,
+    "same": 24219,
+    "other_set": 109,
+    "lost_resolution": 23,
+    "gained_resolution": 9,
+    "same_set_other_tier": 2
+   },
+   "0.2": {
+    "unresolved_both": 36844,
+    "same": 24228,
+    "gained_resolution": 28,
+    "other_set": 118,
+    "same_set_other_tier": 2,
+    "lost_resolution": 5
+   },
+   "0.1": {
+    "unresolved_both": 36841,
+    "same": 24229,
+    "gained_resolution": 31,
+    "other_set": 118,
+    "same_set_other_tier": 3,
+    "lost_resolution": 3
+   }
+  },
+  "rows_rel_prod": {
+   "prod": 1.0,
+   "0.01": 4.068805272005262,
+   "d02": 2.025824055351183,
+   "0.5": 0.8066850196116647,
+   "0.2": 1.9216995151899043,
+   "0.1": 2.5509720564231246
+  },
+  "control": {
+   "same": 59850,
+   "differs": 1257,
+   "share_same": 0.979429525258972,
+   "passed": false
+  },
+  "control_examples": [
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27514_length_1999_cov_0.440171",
+    "only_emulated": [],
+    "only_production": []
+   },
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27653_length_1992_cov_0.711528",
+    "only_emulated": [],
+    "only_production": [
+     "2099678.15",
+     "3039107.3"
+    ]
+   },
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27679_length_1991_cov_0.508584",
+    "only_emulated": [],
+    "only_production": [
+     "1977087.745",
+     "33056.4"
+    ]
+   },
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27720_length_1989_cov_1.078410",
+    "only_emulated": [],
+    "only_production": [
+     "1028746.11",
+     "1121931.6",
+     "1607951.3",
+     "165436.743",
+     "1871037.604"
+    ]
+   },
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27737_length_1988_cov_0.861902",
+    "only_emulated": [
+     "1904441.439",
+     "1904441.685",
+     "1948890.125",
+     "2872037.10",
+     "505353.4"
+    ],
+    "only_production": [
+     "3028386.3",
+     "641238.3"
+    ]
+   },
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27864_length_1982_cov_1.008625",
+    "only_emulated": [],
+    "only_production": [
+     "2026775.33"
+    ]
+   },
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27882_length_1981_cov_1.321467",
+    "only_emulated": [],
+    "only_production": [
+     "104.10",
+     "1122208.3",
+     "1168039.3",
+     "1898104.2676",
+     "1921580.10"
+    ]
+   },
+   {
+    "fragment": "SF2_A_H2O__unbinned|NODE_27904_length_1980_cov_2.597410",
+    "only_emulated": [],
+    "only_production": [
+     "2510331.3"
+    ]
+   }
+  ],
+  "resolved": {
+   "prod": 24353,
+   "0.01": 24381,
+   "d02": 24375,
+   "0.5": 24339,
+   "0.2": 24376,
+   "0.1": 24381
+  },
+  "differs_from_001": {
+   "prod": {
+    "main: unresolved_both": 36839,
+    "main: same": 24121,
+    "perm_capped: same": 106,
+    "main: gained_resolution": 29,
+    "main, changed": 147,
+    "main: other_set": 113,
+    "perm_capped: other_set": 7,
+    "perm_capped, changed": 10,
+    "perm_capped: unresolved_both": 2,
+    "main: same_set_other_tier": 2,
+    "perm_capped: gained_resolution": 2,
+    "main: lost_resolution": 3,
+    "perm_capped: same_set_other_tier": 1
+   },
+   "d02": {
+    "main: unresolved_both": 36842,
+    "main: same": 24248,
+    "perm_capped: same": 110,
+    "main: other_set": 12,
+    "main, changed": 17,
+    "main: gained_resolution": 5,
+    "perm_capped: unresolved_both": 2,
+    "perm_capped: other_set": 4,
+    "perm_capped, changed": 6,
+    "perm_capped: gained_resolution": 1,
+    "perm_capped: same_set_other_tier": 1
+   },
+   "0.5": {
+    "main: unresolved_both": 36833,
+    "main: same": 24002,
+    "perm_capped: same": 106,
+    "main: other_set": 210,
+    "main, changed": 272,
+    "main: gained_resolution": 50,
+    "perm_capped: other_set": 9,
+    "perm_capped, changed": 10,
+    "main: lost_resolution": 9,
+    "perm_capped: unresolved_both": 2,
+    "main: same_set_other_tier": 3,
+    "perm_capped: gained_resolution": 1
+   },
+   "0.2": {
+    "main: unresolved_both": 36842,
+    "main: same": 24239,
+    "perm_capped: same": 112,
+    "main: other_set": 20,
+    "main, changed": 26,
+    "main: gained_resolution": 5,
+    "perm_capped: unresolved_both": 2,
+    "perm_capped: other_set": 4,
+    "perm_capped, changed": 4,
+    "main: same_set_other_tier": 1
+   },
+   "0.1": {
+    "main: unresolved_both": 36842,
+    "main: same": 24261,
+    "perm_capped: same": 115,
+    "main: other_set": 4,
+    "main, changed": 4,
+    "perm_capped: unresolved_both": 2,
+    "perm_capped: other_set": 1,
+    "perm_capped, changed": 1
+   }
+  },
+  "informative_main_either": {
+   "prod": 24268,
+   "d02": 24265,
+   "0.5": 24274,
+   "0.2": 24265,
+   "0.1": 24265
+  },
+  "share_changed_main": {
+   "prod": 0.006057359485742542,
+   "d02": 0.0007005975685143211,
+   "0.5": 0.011205404960039548,
+   "0.2": 0.001071502163610138,
+   "0.1": 0.00016484648670925202
+  },
+  "rows": {
+   "prod": 164188,
+   "0.01": 668049,
+   "d02": 332616,
+   "0.5": 132448,
+   "0.2": 315520,
+   "0.1": 418839
+  },
+  "rows_rel_05": {
+   "prod": 1.2396412176854312,
+   "0.01": 5.043858721913506,
+   "d02": 2.511294998791979,
+   "0.5": 1.0,
+   "0.2": 2.3822179270355157,
+   "0.1": 3.162290106305871
+  },
+  "examples": {
+   "prod: gained_resolution": [
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_28252_length_1965_cov_1.339499",
+     "length": 1965,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "species",
+      [
+       "2049433.203"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_29482_length_1915_cov_2.631991",
+     "length": 1915,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "family",
+      [
+       "1985113.200"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_31949_length_1827_cov_0.624118",
+     "length": 1827,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "genus",
+      [
+       "3039107.3"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_35061_length_1731_cov_0.918953",
+     "length": 1731,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "genus",
+      [
+       "3024416.22"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_35484_length_1718_cov_3.173476",
+     "length": 1718,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "family",
+      [
+       "1913989.3862"
+      ]
+     ]
+    }
+   ],
+   "prod: other_set": [
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_28765_length_1943_cov_12.209251",
+     "length": 1943,
+     "arm": [
+      "genus",
+      [
+       "2780116.93"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "2026776.29"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_28896_length_1938_cov_3.505798",
+     "length": 1938,
+     "arm": [
+      "genus",
+      [
+       "213322.69"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "2562116.4"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_29296_length_1923_cov_0.605234",
+     "length": 1923,
+     "arm": [
+      "family",
+      [
+       "2828332.3"
+      ]
+     ],
+     "at_001": [
+      "family",
+      [
+       "1469613.3"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_29316_length_1922_cov_0.774373",
+     "length": 1922,
+     "arm": [
+      "family",
+      [
+       "1913989.2755"
+      ]
+     ],
+     "at_001": [
+      "family",
+      [
+       "2024834.58"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_29544_length_1913_cov_0.933371",
+     "length": 1913,
+     "arm": [
+      "genus",
+      [
+       "1871037.322"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "165436.743"
+      ]
+     ]
+    }
+   ],
+   "d02: other_set": [
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_28765_length_1943_cov_12.209251",
+     "length": 1943,
+     "arm": [
+      "genus",
+      [
+       "2780116.93"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "2026776.29"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_31402_length_1844_cov_1.432149",
+     "length": 1844,
+     "arm": [
+      "genus",
+      [
+       "2862496.6"
+      ]
+     ],
+     "at_001": [
+      "species",
+      [
+       "260469.7"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_31476_length_1842_cov_1.066472",
+     "length": 1842,
+     "arm": [
+      "genus",
+      [
+       "1871037.871"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "165436.436"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_31949_length_1827_cov_0.624118",
+     "length": 1827,
+     "arm": [
+      "genus",
+      [
+       "2099678.108"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "3039107.3"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_32390_length_1812_cov_1.239763",
+     "length": 1812,
+     "arm": [
+      "species",
+      [
+       "1913989.2751"
+      ]
+     ],
+     "at_001": [
+      "species",
+      [
+       "1913989.4064"
+      ]
+     ]
+    }
+   ],
+   "d02: gained_resolution": [
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_29482_length_1915_cov_2.631991",
+     "length": 1915,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "family",
+      [
+       "1985113.200"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_35484_length_1718_cov_3.173476",
+     "length": 1718,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "family",
+      [
+       "1913989.3862"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_41040_length_1579_cov_1.055096",
+     "length": 1579,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "species",
+      [
+       "2052185.37"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_51681_length_1383_cov_0.935510",
+     "length": 1383,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "genus",
+      [
+       "246132.8"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_57800_length_1298_cov_0.484202",
+     "length": 1298,
+     "arm": [
+      "below",
+      []
+     ],
+     "at_001": [
+      "genus",
+      [
+       "246132.8"
+      ]
+     ]
+    }
+   ],
+   "prod: same_set_other_tier": [
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_33743_length_1770_cov_0.913573",
+     "length": 1770,
+     "arm": [
+      "species",
+      [
+       "2497619.64"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "2497619.64"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_49444_length_1420_cov_0.541377",
+     "length": 1420,
+     "arm": [
+      "species",
+      [
+       "1913989.871"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "1913989.871"
+      ]
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_59057_length_1282_cov_1.181818",
+     "length": 1282,
+     "arm": [
+      "genus",
+      [
+       "1983305.54"
+      ]
+     ],
+     "at_001": [
+      "family",
+      [
+       "1983305.54"
+      ]
+     ]
+    }
+   ],
+   "prod: lost_resolution": [
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_36432_length_1693_cov_0.703704",
+     "length": 1693,
+     "arm": [
+      "family",
+      [
+       "413713.3"
+      ]
+     ],
+     "at_001": [
+      "below",
+      []
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_44265_length_1513_cov_1.039683",
+     "length": 1513,
+     "arm": [
+      "family",
+      [
+       "2578121.5"
+      ]
+     ],
+     "at_001": [
+      "below",
+      []
+     ]
+    },
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_69099_length_1175_cov_0.479962",
+     "length": 1175,
+     "arm": [
+      "family",
+      [
+       "381308.3"
+      ]
+     ],
+     "at_001": [
+      "below",
+      []
+     ]
+    }
+   ],
+   "d02: same_set_other_tier": [
+    {
+     "fragment": "SF2_A_H2O__unbinned|NODE_49444_length_1420_cov_0.541377",
+     "length": 1420,
+     "arm": [
+      "species",
+      [
+       "1913989.871"
+      ]
+     ],
+     "at_001": [
+      "genus",
+      [
+       "1913989.871"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "maps": {
+  "C": {
+   "cmd": [
+    "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+    "-x",
+    "map-ont",
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.01",
+    "-t",
+    "12",
+    "-I",
+    "4G",
+    "--split-prefix",
+    "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/mm2split_C/part",
+    "-",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/SF2_A_H2O.combined_031/clusters/work/queries_contigs.fa"
+   ],
+   "preset": "map-ont",
+   "extra": [
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.01"
+   ],
+   "threads": 12,
+   "split_index": "4G",
+   "n_target_files": 12844,
+   "target_bytes": 44806793492,
+   "target_records": 1490160,
+   "target_records_renamed": 415609,
+   "paf_lines": 265651,
+   "seconds": 1200.4,
+   "peak_child_rss_gb": 33.04,
+   "minimap2": "2.28-r1209",
+   "out": "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/permissive_C.paf.gz",
+   "finished": "2026-12-11 08:42:26 CST",
+   "waited_s": 0.0,
+   "wall_s": 1200.4,
+   "children_maxrss_gb": 33.035030364990234
+  },
+  "E": {
+   "cmd": [
+    "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+    "-x",
+    "map-ont",
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.01",
+    "-t",
+    "12",
+    "-I",
+    "4G",
+    "--split-prefix",
+    "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/mm2split_E/part",
+    "-",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/SF2_A_H2O.combined_031/fragments/queries_e1.fa"
+   ],
+   "preset": "map-ont",
+   "extra": [
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.01"
+   ],
+   "threads": 12,
+   "split_index": "4G",
+   "n_target_files": 12844,
+   "target_bytes": 44806793492,
+   "target_records": 1490160,
+   "target_records_renamed": 415609,
+   "paf_lines": 668049,
+   "seconds": 1293.7,
+   "peak_child_rss_gb": 31.33,
+   "minimap2": "2.28-r1209",
+   "out": "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/permissive_E.paf.gz",
+   "finished": "2026-12-11 09:04:00 CST",
+   "waited_s": 0.1,
+   "wall_s": 1293.8,
+   "children_maxrss_gb": 31.334888458251953
+  },
+  "C_02": {
+   "cmd": [
+    "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+    "-x",
+    "map-ont",
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.2",
+    "-t",
+    "12",
+    "-I",
+    "4G",
+    "--split-prefix",
+    "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/mm2split_C_02/part",
+    "-",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/SF2_A_H2O.combined_031/clusters/work/queries_contigs.fa"
+   ],
+   "preset": "map-ont",
+   "extra": [
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.2"
+   ],
+   "threads": 12,
+   "split_index": "4G",
+   "n_target_files": 12844,
+   "target_bytes": 44806793492,
+   "target_records": 1490160,
+   "target_records_renamed": 415609,
+   "paf_lines": 149475,
+   "seconds": 1284.5,
+   "peak_child_rss_gb": 31.17,
+   "minimap2": "2.28-r1209",
+   "out": "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/direct02_C.paf.gz",
+   "finished": "2026-12-11 09:26:12 CST",
+   "waited_s": 0.0,
+   "wall_s": 1284.6,
+   "children_maxrss_gb": 31.172454833984375
+  },
+  "E_02": {
+   "cmd": [
+    "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+    "-x",
+    "map-ont",
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.2",
+    "-t",
+    "12",
+    "-I",
+    "4G",
+    "--split-prefix",
+    "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/mm2split_E_02/part",
+    "-",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/SF2_A_H2O.combined_031/fragments/queries_e1.fa"
+   ],
+   "preset": "map-ont",
+   "extra": [
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.2"
+   ],
+   "threads": 12,
+   "split_index": "4G",
+   "n_target_files": 12844,
+   "target_bytes": 44806793492,
+   "target_records": 1490160,
+   "target_records_renamed": 415609,
+   "paf_lines": 332616,
+   "seconds": 1155.2,
+   "peak_child_rss_gb": 29.53,
+   "minimap2": "2.28-r1209",
+   "out": "/mnt/hot/lost_mates/SF2_A_H2O/contig_sweep/direct02_E.paf.gz",
+   "finished": "2026-12-11 09:45:28 CST",
+   "waited_s": 0.1,
+   "wall_s": 1155.2,
+   "children_maxrss_gb": 29.525314331054688
+  }
+ },
+ "seconds": 189.5,
+ "written": "2026-12-11 09:48:38 CST"
+}

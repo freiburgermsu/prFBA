@@ -1904,6 +1904,79 @@ def test_build_uses_only_genomes_ensure_genome_placed_in_the_cache(tmp_path, mon
     assert conflicts == set()
 
 
+def test_build_attaches_gene_dna_from_the_store(tmp_path, monkeypatch):
+    """Gene DNA (2026-12-10): synth.build fetches the sources missing from the store first
+    (gene_seqs.ensure; one retry), builds under gene_seqs.patch, and records gene_dna in the
+    entry. A source never fetched is built without DNA and listed in missing_sources."""
+    import gzip
+    import build_synthetic_genomes as BSG
+    from mag_pipeline import gene_seqs as G
+    st = BuildStubs().install(monkeypatch)
+    store = str(tmp_path / "gene_seqs")
+    os.makedirs(store)
+    with gzip.open(os.path.join(store, "1.1.json.gz"), "wt") as fh:      # already in the store
+        json.dump({"gid": "1.1", "seqs": {"fig|1.1.peg.1": ["ATGAAA", "MK"]}}, fh)
+    fetched = []
+
+    def fetch_one(gid, s):
+        fetched.append(gid)
+        if gid == "3.1":
+            return dict(gid=gid, status="error", error="RuntimeError: BV-BRC unreachable")
+        with gzip.open(G.store_path(s, gid), "wt") as fh:
+            json.dump({"gid": gid, "seqs": {f"fig|{gid}.peg.1": ["ATGCCC", "MP"]}}, fh)
+        return dict(gid=gid, status="fetched")
+    monkeypatch.setattr(G, "fetch_one", fetch_one)
+    G._CACHE.clear()
+
+    def build_genome(gid, cache_dir, builder):
+        return {"id": gid, "features": [{"id": f"f{gid}", "aliases": [["PATRIC_id", f"fig|{gid}.peg.1"]],
+                                         "dna_sequence": "", "protein_translation": ""}]}
+    monkeypatch.setattr(BSG, "build_genome", build_genome)
+
+    def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=None):
+        feats = [f for s in rec["selected"] for f in BSG.build_genome(str(s["genome_id"]), None, "fast")["features"]]
+        os.makedirs("genome_objects", exist_ok=True)
+        with open(os.path.join("genome_objects", f"{asv}.json"), "w") as fh:
+            json.dump({"features": feats}, fh)
+        return st.build_for_asv(asv, rec, genome_cache_dir=genome_cache_dir, builder=builder,
+                                pfunc=pfunc, digests=digests)
+    monkeypatch.setattr(BSG, "build_for_asv", build_for_asv)
+    sel = {"S__M1": _bsel("1.1", "2.1"), "S__M2": _bsel("3.1")}
+    entries, _, _ = SY.build(sel, str(tmp_path / "synth"), sorted(sel), gene_seqs_store=store)
+    assert fetched == ["2.1", "3.1", "3.1"]                   # only the missing ones; 3.1 retried once
+    g1, g2 = entries["S__M1"]["gene_dna"], entries["S__M2"]["gene_dna"]
+    assert g1["store"] == store and g1["missing_sources"] == [] and g1["fetch_errors"] == {}
+    assert g1["coverage"] == {"features": 2, "dna": 2, "protein": 2}
+    assert g1["sources"]["2.1"] == {"features": 1, "dna": 1, "protein": 1, "in_store": True}
+    assert g2["missing_sources"] == ["3.1"] and "unreachable" in g2["fetch_errors"]["3.1"]
+    assert g2["coverage"] == {"features": 1, "dna": 0, "protein": 0}
+    # off: no store, no fetch, no gene_dna field
+    fetched.clear()
+    entries, _, _ = SY.build(sel, str(tmp_path / "synth_off"), sorted(sel), gene_seqs_store=None)
+    assert fetched == [] and "gene_dna" not in entries["S__M1"]
+
+
+def test_resolve_rebuilt_only_accepted_and_same_original(tmp_path):
+    from mag_pipeline import gene_seqs as G
+    G._REBUILT.clear()
+    root = tmp_path / "dna"
+    (root / "S").mkdir(parents=True)
+    gp, op = root / "S" / "S__M1.json", root / "S" / "obj.json"
+    gp.write_text("{}")
+    op.write_text("{}")
+    orig = str(tmp_path / "final" / "obj.json")
+    man = {"S__M1": {"status": "accepted", "original": {"genome_object_path": orig},
+                     "genome_path": str(gp), "genome_object_path": str(op)},
+           "S__M2": {"status": "rejected", "original": {"genome_object_path": orig},
+                     "genome_path": str(gp), "genome_object_path": str(op)}}
+    (root / "S" / "manifest.json").write_text(json.dumps(man))
+    assert G.resolve_rebuilt("S", "S__M1", orig, root=str(root)) == (str(gp), str(op))
+    assert G.resolve_rebuilt("S", "S__M1", str(tmp_path / "other.json"), root=str(root)) is None
+    assert G.resolve_rebuilt("S", "S__M2", orig, root=str(root)) is None
+    assert G.resolve_rebuilt("S", "S__M3", orig, root=str(root)) is None
+    assert G.resolve_rebuilt("T", "S__M1", orig, root=str(root)) is None
+
+
 def test_build_without_fetch_failures_calls_ensure_once(tmp_path, monkeypatch):
     st = BuildStubs().install(monkeypatch)
     entries, _, _ = SY.build({"S__M1": _bsel("1.1")}, str(tmp_path / "synth"), ["S__M1"])

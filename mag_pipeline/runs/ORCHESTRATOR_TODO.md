@@ -1247,3 +1247,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   SF2_A_H2O against a 99% bound (pilot 98.93%): 6,838 of 6,929 unequal pairs score higher on the MAG-target map
   (median +137 bp, about one mate). Possible mate loss in the 10^4-genome -N 1000 -p 0.5 map, NOT proven. For
   Andrew, together with the fan-out decision (details in taxfold mag_pipeline/analysis/cpg_assign/RESULT.md).
+- ~9:50 PM CST 12-10: ANDREW'S ANSWERS. (1) "use the sequence-containing versions from now, and try to leverage
+  the sequences to facilitate mapping" (cut-over to the DNA genomes + a mapping pilot). (2) "yes, add DNA to all
+  generated probabilistic genomes" (step-1 MAG genomes, step-7 fragment genomes, step-8/greedy genomes; fetch the
+  missing sources per need). (3) FAN-OUT APPROVED, CONDITIONAL: "after the above is addressed and the potential lost
+  read question is resolved, the other 38 runs can be queued on FM, given a verified pipeline" (lost read = the
+  taxfold C0 97.28% vs 99% mate-loss question). Questions also asked: did -N 1000 acquire more genomes; can the
+  genome DNA hold both reference and MAG contig DNA; design a study aligning the GPU score scale to minimap2 AS.
+  40 GB -> 20 GB floor: still unanswered, unchanged.

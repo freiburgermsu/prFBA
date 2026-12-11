@@ -267,7 +267,7 @@ def _ensure_cached(gids):
     return bad
 
 
-def build(selection, synth_dir, mags):
+def build(selection, synth_dir, mags, *, gene_seqs_store="default"):
     """Build the synthetic genomes of `mags` (those with a selection) into synth_dir.
     Every source genome is one refs.ensure_genome placed in the genome cache (atomically, or
     as a link to the shared cache): build_for_asv is never handed a reference without its
@@ -275,13 +275,23 @@ def build(selection, synth_dir, mags):
     reference still missing after one retry is recorded as build_for_asv records a reference
     it cannot build (the entry's 'failed' list; with no reference left, its 'failed' entry)
     and in 'fetch_errors'. Returns ({mag: manifest entry}, {gid: source digest}, conflicting
-    gids)."""
+    gids).
+
+    Gene DNA (since 2026-12-10): with a gene_seqs store (default common.GENE_SEQS_STORE; None
+    or "" turns it off) every source missing from the store is fetched first (gene_seqs.ensure),
+    and each genome is built under gene_seqs.patch, so its features carry their source genes'
+    DNA and protein. Functions, aliases and k/n are unchanged (analysis/gene_dna checks). The
+    entry's gene_dna field records the store, per-source counts, sources the store still
+    lacks, and the built object's coverage."""
     import build_synthetic_genomes as BSG
+    from . import gene_seqs as G
+    store = C.GENE_SEQS_STORE if gene_seqs_store == "default" else gene_seqs_store
     for d in ("genome_objects", "taxonomies", "provenance"):
         os.makedirs(os.path.join(synth_dir, d), exist_ok=True)
     C.check_writable(os.path.join(synth_dir, "manifest.json"))
     need = sorted({g for m in mags for g in own_refs(selection[m])})
     failed = _ensure_cached(need)
+    dna_errors = G.ensure(store, [g for g in need if g not in failed]) if store else {}
     entries, digests, conflicts = {}, {}, set()
     with _cwd(synth_dir):
         BSG._patch_taxonomy_viz()
@@ -292,11 +302,12 @@ def build(selection, synth_dir, mags):
                 continue
             gids = own_refs(rec)
             keep = [s for s in rec["selected"] if str(s["genome_id"]) not in failed]
-            dig = {}
+            dig, src_dna = {}, {}
             if keep:        # a copy: the selection record (selection.json) keeps every ref
-                e = BSG.build_for_asv(m, dict(rec, selected=keep),
-                                      genome_cache_dir=C.GENOME_CACHE, builder="fast",
-                                      pfunc=None, digests=dig)
+                with (G.patch(store, src_dna) if store else contextlib.nullcontext()):
+                    e = BSG.build_for_asv(m, dict(rec, selected=keep),
+                                          genome_cache_dir=C.GENOME_CACHE, builder="fast",
+                                          pfunc=None, digests=dig)
             else:           # build_for_asv's entry when no source genome could be built
                 e = {"status": "failed", "tier": rec["tier"], "selected": gids, "failed": [],
                      "reason": "no source genome could be built"}
@@ -305,6 +316,10 @@ def build(selection, synth_dir, mags):
                 e["genome_path"] = os.path.join(synth_dir, e["genome_file"])
                 e["provenance_path"] = os.path.join(synth_dir, e["provenance_file"])
                 e["genome_object_path"] = os.path.join(synth_dir, "genome_objects", f"{m}.json")
+                if store:
+                    e["gene_dna"] = dict(G.entry_summary(store, src_dna, e["genome_object_path"]),
+                                         fetch_errors={g: dna_errors[g][:200] for g in gids
+                                                       if g in dna_errors})
             elif "selected" in e:
                 e["selected"] = gids
             lost = [{"genome_id": g, "error": failed[g][:200]} for g in gids if g in failed]

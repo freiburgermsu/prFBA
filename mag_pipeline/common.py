@@ -68,6 +68,12 @@ CACHE_ROOT = _env("CACHE", os.path.join(PKG, "cache"))
 GENOME_CACHE = os.path.join(CACHE_ROOT, "genomes")        # {gid}.json source genome dicts
 REF_CONTIGS = os.path.join(CACHE_ROOT, "ref_contigs")      # {gid}.fna + {gid}.json stamp
 RUNS_ROOT = _env("RUNS", os.path.join(PKG, "runs"))
+# gene DNA and proteins of the source genomes (gene_seqs.py store, one per machine): every probabilistic
+# genome the pipeline builds carries its genes' DNA (Andrew, 2026-12-10: "yes, add DNA to all generated
+# probabilistic genomes"). An empty MAGP_GENE_SEQS_STORE turns it off (unit tests).
+GENE_SEQS_STORE = _env("GENE_SEQS_STORE", "/mnt/hot/mag_gene_seqs")
+# verified DNA versions of genomes built before that (analysis/gene_dna): <root>/<sample>/manifest.json
+GENE_DNA_REBUILDS = _env("GENE_DNA_REBUILDS", "/mnt/hot/mag_genomes_dna")
 
 # finished, shared state that other analyses read: never written by this pipeline
 FORBIDDEN_WRITE_ROOTS = tuple(os.path.realpath(p) for p in (

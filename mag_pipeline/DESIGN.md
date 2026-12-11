@@ -249,8 +249,22 @@ clusters/                 steps 8–9 (section 9)
    16S-calibrated). This is reported, not hidden: a MAG's "probabilistic" genome is its closest
    reference's PATRIC annotation unless a wider selection is requested.
 7. **Reference DNA**: the selected references' contigs are fetched into the reference store.
-   The synthetic genome holds no sequence (`dna_size` 0), so these contigs are its nucleotide
-   stand-in in steps 2, 6 and 9.
+   They are the genome's nucleotide stand-in in steps 2, 6 and 9 (whole contigs, intergenic
+   regions included).
+   *Gene DNA (since 2026-12-10).* Andrew asked on 2026-12-10, about 9:50 PM CST: "yes, add DNA to
+   all generated probabilistic genomes".
+   - `synth.build`, which builds the step-1 MAG genomes and the step-7 fragment genomes, fetches
+     every source missing from the shared store first (`gene_seqs.ensure`, `common.GENE_SEQS_STORE`,
+     /mnt/hot/mag_gene_seqs).
+   - It then builds under `gene_seqs.patch`, so each feature carries its source gene's DNA and
+     protein.
+   - Functions, aliases and k/n are unchanged, as checked on all 909 built MAG genomes in
+     `analysis/gene_dna`.
+   - The entry's `gene_dna` records per-source counts, sources still missing, and the object's
+     coverage.
+   - Step 7's build key includes it, so earlier fragment genomes are built again with DNA.
+   - Genomes built before this change resolve to their verified DNA versions (`common.GENE_DNA_REBUILDS`)
+     in `cluster_pool`. final/ is never rewritten.
 8. **Carry-forward**: in iteration k > 0 only changed MAGs are searched and built; the others'
    records are copied from k−1 with `carried_from`.
 

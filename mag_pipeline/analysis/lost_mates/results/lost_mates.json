@@ -1,0 +1,443 @@
+{
+ "c0": {
+  "pairs_both": 255080,
+  "equal": 248151,
+  "share_equal": 0.9728359730280697,
+  "small_higher": 6838,
+  "small_higher_read_pairs": 6775,
+  "nc": 52947
+ },
+ "lost_mates_by_class": {
+  "p_ratio": 6437,
+  "capped": 147,
+  "other": 29
+ },
+ "pairs": {
+  "lost_1": 6613,
+  "partial": 162
+ },
+ "decisions": {
+  "unchanged": 5348,
+  "changed": 1265,
+  "changed: R joins set": 1126,
+  "changed: R replaces/other set change": 138,
+  "changed: status uninformative->clustered": 1
+ },
+ "sanity_vs_tophits_npz": {
+  "status_match": 6613
+ },
+ "s1_ratio_small_R_over_big_best_quantiles": [
+  0.24068504594820384,
+  0.32653061224489793,
+  0.38823529411764707,
+  0.4461538461538462,
+  0.4909740259740259
+ ],
+ "AS_ratio_small_R_over_big_best_quantiles": [
+  0.34558823529411764,
+  0.5511811023622047,
+  0.6933333333333334,
+  0.7931034482758621,
+  0.8928571428571429
+ ],
+ "informative_pairs": 4064083,
+ "changed_share_of_affected": 0.19128988356267956,
+ "changed_share_of_informative": 0.0003112633280373457,
+ "benign": true,
+ "examples": {
+  "p_ratio": [
+   {
+    "query": "r6238/1",
+    "ref": "2026775.30",
+    "n_big_rows": 1,
+    "n_sec": 0,
+    "best_s1_big": 91,
+    "r_s1_small": 39,
+    "r_AS_small": 214,
+    "best_AS_big": 230,
+    "best_big": [
+     "1388755.3"
+    ]
+   },
+   {
+    "query": "r6740/1",
+    "ref": "165436.436",
+    "n_big_rows": 1,
+    "n_sec": 0,
+    "best_s1_big": 127,
+    "r_s1_small": 42,
+    "r_AS_small": 158,
+    "best_AS_big": 290,
+    "best_big": [
+     "2511163.4"
+    ]
+   },
+   {
+    "query": "r9075/2",
+    "ref": "1913989.711",
+    "n_big_rows": 1,
+    "n_sec": 0,
+    "best_s1_big": 114,
+    "r_s1_small": 43,
+    "r_AS_small": 160,
+    "best_AS_big": 266,
+    "best_big": [
+     "1913989.5051"
+    ]
+   },
+   {
+    "query": "r10865/1",
+    "ref": "2975063.3",
+    "n_big_rows": 1,
+    "n_sec": 0,
+    "best_s1_big": 92,
+    "r_s1_small": 42,
+    "r_AS_small": 210,
+    "best_AS_big": 260,
+    "best_big": [
+     "1891238.1372"
+    ]
+   },
+   {
+    "query": "r12215/2",
+    "ref": "2026775.30",
+    "n_big_rows": 1,
+    "n_sec": 0,
+    "best_s1_big": 114,
+    "r_s1_small": 51,
+    "r_AS_small": 202,
+    "best_AS_big": 276,
+    "best_big": [
+     "1388755.3"
+    ]
+   }
+  ],
+  "decision:R joins set": [
+   {
+    "pair": 10865,
+    "ref": "2975063.3",
+    "before": [
+     0,
+     [
+      "1891238.1372"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "1891238.1372",
+      "2975063.3"
+     ]
+    ]
+   },
+   {
+    "pair": 19812,
+    "ref": "2780116.103",
+    "before": [
+     0,
+     [
+      "2780116.95"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "2780116.103",
+      "2780116.95"
+     ]
+    ]
+   },
+   {
+    "pair": 33929,
+    "ref": "335992.9",
+    "before": [
+     0,
+     [
+      "2780116.86"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "2780116.86",
+      "335992.9"
+     ]
+    ]
+   },
+   {
+    "pair": 75771,
+    "ref": "2077313.3",
+    "before": [
+     0,
+     [
+      "1587531.3"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "1587531.3",
+      "2077313.3"
+     ]
+    ]
+   },
+   {
+    "pair": 103896,
+    "ref": "2780116.103",
+    "before": [
+     0,
+     [
+      "2780116.27",
+      "2780116.95"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "2780116.103",
+      "2780116.27",
+      "2780116.95"
+     ]
+    ]
+   }
+  ],
+  "decision:R replaces/other set change": [
+   {
+    "pair": 69730,
+    "ref": "2780116.103",
+    "before": [
+     0,
+     [
+      "2780116.103",
+      "2780116.27",
+      "2780116.95"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "2780116.103"
+     ]
+    ]
+   },
+   {
+    "pair": 286295,
+    "ref": "2026775.30",
+    "before": [
+     0,
+     [
+      "1388755.3",
+      "2026775.30"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "2026775.30"
+     ]
+    ]
+   },
+   {
+    "pair": 524763,
+    "ref": "91750.1600",
+    "before": [
+     0,
+     [
+      "1913988.3142",
+      "91750.1600"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "91750.1600"
+     ]
+    ]
+   },
+   {
+    "pair": 951675,
+    "ref": "2026775.30",
+    "before": [
+     0,
+     [
+      "1388755.3",
+      "2026775.30"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "2026775.30"
+     ]
+    ]
+   },
+   {
+    "pair": 962106,
+    "ref": "1904441.376",
+    "before": [
+     0,
+     [
+      "1904441.376",
+      "1904441.391"
+     ]
+    ],
+    "after": [
+     0,
+     [
+      "1904441.376"
+     ]
+    ]
+   }
+  ],
+  "capped": [
+   {
+    "query": "r75639/1",
+    "ref": "1899355.40",
+    "n_big_rows": 1001,
+    "n_sec": 1000,
+    "best_s1_big": 61,
+    "r_s1_small": 36,
+    "r_AS_small": 94,
+    "best_AS_big": 144,
+    "best_big": [
+     "2608715.3"
+    ]
+   },
+   {
+    "query": "r111944/1",
+    "ref": "2975063.3",
+    "n_big_rows": 1001,
+    "n_sec": 1000,
+    "best_s1_big": 74,
+    "r_s1_small": 28,
+    "r_AS_small": 108,
+    "best_AS_big": 172,
+    "best_big": [
+     "1940289.4"
+    ]
+   },
+   {
+    "query": "r120052/2",
+    "ref": "2975063.3",
+    "n_big_rows": 1001,
+    "n_sec": 1000,
+    "best_s1_big": 65,
+    "r_s1_small": 65,
+    "r_AS_small": 138,
+    "best_AS_big": 160,
+    "best_big": [
+     "33029.3"
+    ]
+   },
+   {
+    "query": "r218939/1",
+    "ref": "2975063.3",
+    "n_big_rows": 1001,
+    "n_sec": 1000,
+    "best_s1_big": 105,
+    "r_s1_small": 42,
+    "r_AS_small": 88,
+    "best_AS_big": 190,
+    "best_big": [
+     "3023260.3"
+    ]
+   },
+   {
+    "query": "r441269/1",
+    "ref": "1898104.285",
+    "n_big_rows": 1001,
+    "n_sec": 1000,
+    "best_s1_big": 39,
+    "r_s1_small": 27,
+    "r_AS_small": 62,
+    "best_AS_big": 98,
+    "best_big": [
+     "2202144.89"
+    ]
+   }
+  ],
+  "other": [
+   {
+    "query": "r1733443/2",
+    "ref": "335992.9",
+    "n_big_rows": 21,
+    "n_sec": 20,
+    "best_s1_big": 138,
+    "r_s1_small": 78,
+    "r_AS_small": 210,
+    "best_AS_big": 300,
+    "best_big": [
+     "1388755.3"
+    ]
+   },
+   {
+    "query": "r3966604/2",
+    "ref": "2975063.3",
+    "n_big_rows": 346,
+    "n_sec": 345,
+    "best_s1_big": 143,
+    "r_s1_small": 78,
+    "r_AS_small": 250,
+    "best_AS_big": 300,
+    "best_big": [
+     "2546201.6"
+    ]
+   },
+   {
+    "query": "r5581930/1",
+    "ref": "2975063.3",
+    "n_big_rows": 300,
+    "n_sec": 299,
+    "best_s1_big": 104,
+    "r_s1_small": 61,
+    "r_AS_small": 184,
+    "best_AS_big": 254,
+    "best_big": [
+     "1655433.46"
+    ]
+   },
+   {
+    "query": "r5812443/1",
+    "ref": "2780116.103",
+    "n_big_rows": 434,
+    "n_sec": 433,
+    "best_s1_big": 41,
+    "r_s1_small": 33,
+    "r_AS_small": 102,
+    "best_AS_big": 180,
+    "best_big": [
+     "2838779.100"
+    ]
+   },
+   {
+    "query": "r5812443/1",
+    "ref": "335992.9",
+    "n_big_rows": 434,
+    "n_sec": 433,
+    "best_s1_big": 41,
+    "r_s1_small": 33,
+    "r_AS_small": 102,
+    "best_AS_big": 180,
+    "best_big": [
+     "2838779.100"
+    ]
+   }
+  ],
+  "decision:status uninformative->clustered": [
+   {
+    "pair": 26990258,
+    "ref": "335992.9",
+    "before": [
+     2,
+     []
+    ],
+    "after": [
+     0,
+     [
+      "335992.9"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1144,6 +1144,11 @@ def _entry_problem(synth, e, want):
         return f"status {e.get('status')}"
     if sorted(_built_gids(e)) != sorted(want):
         return f"built from {sorted(_built_gids(e))}, selected {sorted(want)}"
+    gd = e.get("gene_dna") or {}
+    if gd.get("missing_sources") and gd.get("store") and \
+            any(os.path.exists(os.path.join(gd["store"], f"{g}.json.gz"))
+                for g in gd["missing_sources"]):
+        return f"gene DNA of {gd['missing_sources']} is in the store now"
     return _outputs_problem(synth, e)
 
 
@@ -1517,7 +1522,10 @@ def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads
         return None
 
     # ---- genomes
-    build_key = _key({"e1": e1_key, "e2": e2_key, "knobs": kn, "v": VERSION})
+    # gene_dna: genomes built with their genes' DNA (synth.build with common.GENE_SEQS_STORE, since
+    # 2026-12-10); an earlier build key lacks it, so those genomes are built again with DNA
+    build_key = _key({"e1": e1_key, "e2": e2_key, "knobs": kn, "v": VERSION,
+                      **({"gene_dna": 1} if C.GENE_SEQS_STORE else {})})
     entries, digests, conflicts = {}, {}, set()
     if groups:
         entries, digests, conflicts, n_new = build_genomes(run_dir, groups, sel, build_key,

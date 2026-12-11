@@ -180,6 +180,78 @@ def patch(store, record=None):
         BSG.build_genome = orig
 
 
+def ensure(store, gids, *, workers=6):
+    """Fetch every gid not yet in the store (one retry for a failure; a BV-BRC hiccup); returns
+    {gid: error} of those still missing. Each attempt is one line of <store>/fetch_log.jsonl."""
+    os.makedirs(store, exist_ok=True)
+    todo = sorted({str(g) for g in gids if not os.path.exists(store_path(store, g))})
+    errors = {}
+    for attempt in (1, 2):
+        if not todo:
+            break
+        with open(os.path.join(store, "fetch_log.jsonl"), "a") as lf, \
+                cf.ThreadPoolExecutor(max_workers=workers) as ex:
+            for r in ex.map(lambda g: fetch_one(g, store), todo):
+                r.update(t=C.now_ct(), attempt=attempt)
+                lf.write(json.dumps(r) + "\n")
+                if r["status"] == "error":
+                    errors[r["gid"]] = r["error"]
+                else:
+                    errors.pop(r["gid"], None)
+        todo = sorted(errors)
+    if errors:
+        C.log(f"gene DNA: {len(errors)} source genome(s) not fetched after a retry "
+              f"({', '.join(sorted(errors)[:5])}); their genes stay without DNA", STAGE)
+    return errors
+
+
+def object_coverage(path):
+    """{features, dna, protein} counts of a built genome object (features and cdss with a
+    non-empty sequence); None when the file is absent."""
+    if not path or not os.path.isfile(path):
+        return None
+    with C.open_text(path) as fh:
+        g = json.load(fh)
+    feats = list(g.get("features") or [])
+    return dict(features=len(feats), dna=sum(1 for f in feats if f.get("dna_sequence")),
+                protein=sum(1 for f in feats if f.get("protein_translation")))
+
+
+def entry_summary(store, record, object_path):
+    """The manifest entry's gene_dna field: the store, per-source attach counts and the built
+    object's coverage; missing_sources lists the sources the store did not hold."""
+    return dict(store=store, sources=record,
+                missing_sources=sorted(g for g, n in record.items() if not n.get("in_store")),
+                coverage=object_coverage(object_path))
+
+
+def resolve_rebuilt(sample, mag, genome_object_path, root=None):
+    """(genome_path, genome_object_path) of the verified DNA version of a genome built before
+    gene DNA (analysis/gene_dna: <root>/<sample>/manifest.json), or None. Only an 'accepted'
+    entry whose original object path is the one asked for (the final/ entry it was rebuilt
+    from) resolves, so a genome rebuilt since then is never swapped for a stale copy."""
+    root = root or C.GENE_DNA_REBUILDS
+    p = os.path.join(root, sample, "manifest.json") if root and sample else None
+    if not p or not os.path.isfile(p):
+        return None
+    man = _REBUILT.get(p)
+    if man is None:
+        man = _REBUILT[p] = C.read_json(p)
+    e = man.get(mag) or {}
+    if e.get("status") != "accepted" or not genome_object_path:
+        return None
+    orig = (e.get("original") or {}).get("genome_object_path")
+    if not orig or os.path.realpath(orig) != os.path.realpath(genome_object_path):
+        return None
+    if not (os.path.isfile(e.get("genome_path") or "") and
+            os.path.isfile(e.get("genome_object_path") or "")):
+        return None
+    return e["genome_path"], e["genome_object_path"]
+
+
+_REBUILT = {}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)

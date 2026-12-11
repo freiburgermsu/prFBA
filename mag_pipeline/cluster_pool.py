@@ -3,8 +3,9 @@ references, and write the sample's pool of MAGs with the passing cluster genomes
 
   python -m mag_pipeline cluster-pool --run-dir runs/<run> [--threads 8] [--dry-run]
 
-A cluster genome (clusters/synth/) is a reference-derived function set with no sequence of its
-own (dna_size 0, no translations), so the MAG filters cannot be applied to it. They are applied to
+A cluster genome (clusters/synth/) is a reference-derived function set with no assembly of its
+own (since 2026-12-10 its features carry their source genes' DNA and proteins, but it has no
+contigs), so the MAG filters cannot be applied to it. They are applied to
 its evidence: the cluster's member contigs (clusters/fragment_clusters.parquet, kind = contig,
 sequences from fragments/pool.fa or the run's assembly), written as one bin per cluster and run
 through the pipeline's own CheckM2 and GUNC (qc.run_checkm2, qc.run_gunc) and thresholds
@@ -30,6 +31,13 @@ is 1.0); a cluster's are its consensus references (1 to 5). Pool entries of both
 probabilistic genome with its selection provenance), genome_object_path (the KBase genome object), the
 references and their number.
 
+Gene DNA (Andrew, 2026-12-10: "use the sequence-containing versions from now"): a MAG whose final/
+genome was built before gene DNA resolves to its verified DNA version (gene_seqs.resolve_rebuilt:
+common.GENE_DNA_REBUILDS/<sample>, built by analysis/gene_dna, 'accepted' and rebuilt from this very
+final/ object), so its pool entry's genome_path / genome_object_path point there; final/ is not
+changed. Every pool entry records gene_dna: 'built' (built with DNA), 'rebuilt' (resolved as above)
+or 'none', and final_genome_object_path when it was resolved.
+
 Writes only under <run>/pool/: cluster_bins/ (inputs), qc/ (CheckM2, GUNC), cluster_qc.tsv,
 manifest.json (the pool: KEEP MAGs from final/ plus pooled cluster genomes) and REPORT.md.
 Never writes into final/, clusters/ or the rollout.
@@ -41,6 +49,7 @@ import os
 import shutil
 
 from . import common as C
+from . import gene_seqs as G
 from . import qc as Q
 
 STAGE = "cluster-pool"
@@ -119,7 +128,7 @@ def pool_entries(mags, cluster_rows):
                            gunc_pass=r["gunc_pass"], n_contigs=r["n_contigs"], contig_bp=r["contig_bp"],
                            genomes=r["built_refs"], n_references=len(r["built_refs"]),
                            genome_path=r["genome_path"], genome_object_path=r["genome_object_path"],
-                           evidence_fasta=r["evidence_fasta"])
+                           gene_dna=r.get("gene_dna", "none"), evidence_fasta=r["evidence_fasta"])
     return pool
 
 
@@ -128,16 +137,26 @@ def _final_mags(run_dir):
     """{mag: {keep, hq, checkm2..., genomes, genome_path}} from final/refine_summary.tsv + manifest."""
     fin = os.path.join(run_dir, "final")
     man = C.read_json(os.path.join(fin, "manifest.json"))
+    rj = os.path.join(run_dir, "run.json")
+    sample = C.read_json(rj).get("sample") if os.path.isfile(rj) else None
     out = {}
     for r in C.read_tsv(os.path.join(fin, "refine_summary.tsv")):
         m = r["mag"]
         e = man.get(m) or {}
+        gp, op, dna = e.get("genome_path"), e.get("genome_object_path"), "none"
+        if (e.get("gene_dna") or {}).get("coverage"):
+            dna = "built"
+        else:
+            got = G.resolve_rebuilt(sample, m, op)
+            if got:
+                gp, op, dna = got[0], got[1], "rebuilt"
         out[m] = dict(keep=r["keep_final"] in ("1", "True"), hq=r["hq_final"] in ("1", "True"),
                       checkm2_completeness=Q._num(r["checkm2_completeness_final"]),
                       checkm2_contamination=Q._num(r["checkm2_contamination_final"]),
                       gunc_pass=r["gunc_pass_final"] in ("1", "True"), status=r["status"],
-                      genomes=e.get("genomes") or [], genome_path=e.get("genome_path"),
-                      genome_object_path=e.get("genome_object_path"),
+                      genomes=e.get("genomes") or [], genome_path=gp, genome_object_path=op,
+                      gene_dna=dna, **({"final_genome_object_path": e.get("genome_object_path")}
+                                       if dna == "rebuilt" else {}),
                       evidence_fasta=os.path.join(fin, "bins", f"{m}.fa"),
                       flags=list(e.get("flags") or []) + ([f"audit_status:{e['audit_status']}"]
                                                          if e.get("audit_status") else []))
@@ -231,7 +250,8 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
                            n_contigs=len(mem.get(cl, ())), contig_bp=sum(ln for _, ln in mem.get(cl, ())),
                            n_read_pairs=rp.get(cl, 0), on_mag_reference=on_ref, same_references_as=same,
                            built_refs=built, flags=flags_for(on_ref, same, r["tier"]),
-                           genome_path=e.get("genome_path"), genome_object_path=e.get("genome_object_path"))
+                           genome_path=e.get("genome_path"), genome_object_path=e.get("genome_object_path"),
+                           gene_dna="built" if (e.get("gene_dna") or {}).get("coverage") else "none")
         if mem.get(cl):
             members[key] = mem[cl]
     C.log(f"{len(by_key):,} built cluster genomes; {len(members):,} have member contigs "
@@ -273,7 +293,9 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
         _meta=dict(stage="mag_pipeline cluster-pool (decision 8)", created=C.now_ct(), run_dir=run_dir,
                    rule="MAGs: final KEEP (CheckM2 >= 50 / < 10, GUNC pass). Cluster genomes: the same filters "
                         "on the cluster's member-contig bin; flagged, and pooled only if they pass.",
-                   clusters_subdir=clusters_subdir, summary=summ, code=C.code_provenance()),
+                   clusters_subdir=clusters_subdir, summary=summ, code=C.code_provenance(),
+                   gene_dna=dict(collections.Counter(v.get("gene_dna", "none") for v in pool.values()),
+                                 rebuilds_root=C.GENE_DNA_REBUILDS or None)),
         **pool))
     write_report(os.path.join(out, "REPORT.md"), run_dir, summ, crow)
     C.log(f"pool: {summ['pool_mags']} MAGs + {summ['pool_clusters']} cluster genomes "

@@ -177,3 +177,36 @@ def test_write_bins_refuses_length_mismatch(tmp_path):
         CP.write_bins({"k": [("S__unbinned|n1", 5)]}, [str(tmp_path / "p.fa")], "S", str(tmp_path / "out"))
     with pytest.raises(FileNotFoundError):
         CP.write_bins({"k": [("S__unbinned|nX", 4)]}, [str(tmp_path / "p.fa")], "S", str(tmp_path / "out"))
+
+
+def test_final_mags_resolve_the_verified_dna_version(fake_run, tmp_path, monkeypatch):
+    """'use the sequence-containing versions from now' (2026-12-10): a MAG whose final/ object has an
+    accepted DNA rebuild of that very object resolves to it; final/ itself is untouched."""
+    from mag_pipeline import gene_seqs as G
+    G._REBUILT.clear()
+    root = tmp_path / "dna"
+    (root / "S" / "genome_objects").mkdir(parents=True)
+    gp, op = root / "S" / "S__bin.1.json", root / "S" / "genome_objects" / "S__bin.1.json"
+    gp.write_text("{}")
+    op.write_text("{}")
+    entry = {"status": "accepted", "original": {"genome_path": "/x/bin1.json", "genome_object_path": "/x/go/bin1.json"},
+             "genome_path": str(gp), "genome_object_path": str(op)}
+    (root / "S" / "manifest.json").write_text(json.dumps({"_meta": {}, "S__bin.1": entry}))
+    before = (fake_run / "final" / "manifest.json").read_text()
+    assert CP._final_mags(str(fake_run))["S__bin.1"]["gene_dna"] == "none"   # suite default: no rebuilds root
+    monkeypatch.setattr(C, "GENE_DNA_REBUILDS", str(root))
+    m = CP._final_mags(str(fake_run))["S__bin.1"]
+    assert (m["genome_path"], m["genome_object_path"], m["gene_dna"]) == (str(gp), str(op), "rebuilt")
+    assert m["final_genome_object_path"] == "/x/go/bin1.json"
+    assert (fake_run / "final" / "manifest.json").read_text() == before
+    # a rebuild of another object (final/ changed since) does not resolve
+    G._REBUILT.clear()
+    entry["original"]["genome_object_path"] = "/x/go/older.json"
+    (root / "S" / "manifest.json").write_text(json.dumps({"_meta": {}, "S__bin.1": entry}))
+    assert CP._final_mags(str(fake_run))["S__bin.1"]["gene_dna"] == "none"
+    # a final/ genome built with DNA is 'built' and keeps its own paths
+    man = json.loads(before)
+    man["S__bin.1"]["gene_dna"] = {"coverage": {"features": 3, "dna": 3, "protein": 3}}
+    (fake_run / "final" / "manifest.json").write_text(json.dumps(man))
+    m = CP._final_mags(str(fake_run))["S__bin.1"]
+    assert (m["genome_path"], m["gene_dna"]) == ("/x/bin1.json", "built")

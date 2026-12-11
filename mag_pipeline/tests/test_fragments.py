@@ -1360,3 +1360,23 @@ def test_append_progress_refuses_a_symlinked_progress_log(tmp_path):
     with pytest.raises(PermissionError, match="symlink"):
         Fr._append_progress(P, None, {"key": "k", "status": "built"})
     assert target.read_text() == "keep\n"
+
+
+def test_run_with_fragments_dir_symlinked_to_another_disk(toy, fakes, tmp_path):
+    """The 38-run fan-out puts each run's fragments/ on /mnt/hot through a symlink made before the run
+    (the root disk is too full): step 7 runs through the link, writes only at its target, and
+    resumes through it."""
+    rd = toy["rd"]
+    elsewhere = tmp_path / "hot" / "fragments"
+    elsewhere.mkdir(parents=True)
+    os.symlink(str(elsewhere), os.path.join(rd, "fragments"))
+    P = Fr.paths(rd)
+    summ = Fr.run(rd, builder=fakes["builder"], **KW)
+    assert os.path.islink(os.path.join(rd, "fragments"))
+    assert os.path.isfile(elsewhere / "routing.tsv") and os.path.isfile(P["manifest"])
+    assert os.path.realpath(P["manifest"]).startswith(str(elsewhere))
+    n_build = len(fakes["calls"]["build"])
+    again = Fr.run(rd, builder=fakes["builder"], **KW)
+    retried = [str(c) for c in fakes["calls"]["build"][n_build:]]
+    assert retried and all("200.1" in c for c in retried)          # resumed: only the failed key again
+    assert _routes(P) and summ["routing"]["by_route"] == again["routing"]["by_route"] == {"own_genome": 3, "pool": 4}

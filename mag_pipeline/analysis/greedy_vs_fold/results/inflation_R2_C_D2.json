@@ -1,0 +1,229 @@
+{
+ "sample": "R2_C_D2",
+ "own_library": "R2_C_D2",
+ "read_len": 151,
+ "n_fold_target_mags": 22,
+ "own_pairs_total": 2109367.9387674057,
+ "genus_fold_pairs": 694451.1895246082,
+ "genus_fold_pairs_off_target": 0.0,
+ "residual_placed_pairs": 1070279.6721540254,
+ "residual_unplaced_pairs": {
+  "other phylum": 948573.5564738265,
+  "no phylum on the top reference": 31341.041195114503
+ },
+ "unplaced_over_own_total": 0.4645536606769264,
+ "x_genus_fold": {
+  "n": 22,
+  "median": 1.1820260612645614,
+  "max": 3.0299906702441435,
+  "n_over_1_5": 8,
+  "n_over_2": 5
+ },
+ "x_all_fold": {
+  "n": 22,
+  "median": 1.6349758486702548,
+  "max": 6.14559780883399,
+  "n_over_1_5": 13,
+  "n_over_2": 8
+ },
+ "mags": [
+  {
+   "mag": "R2_C_D2__concoct.bin.003",
+   "own_pairs": 80013.2,
+   "genus_fold_pairs": 0,
+   "residual_fold_pairs": 20130.4,
+   "x_genus_fold": 1.0,
+   "x_all_fold": 1.2515878317766076,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__concoct.bin.006_sub",
+   "own_pairs": 87495.6,
+   "genus_fold_pairs": 6149.7,
+   "residual_fold_pairs": 51362.5,
+   "x_genus_fold": 1.070286087357257,
+   "x_all_fold": 1.6573153513094268,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__concoct.bin.059_sub",
+   "own_pairs": 143678.6,
+   "genus_fold_pairs": 37070.1,
+   "residual_fold_pairs": 28963.3,
+   "x_genus_fold": 1.258007097998917,
+   "x_all_fold": 1.4595911971933577,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__concoct.bin.063",
+   "own_pairs": 252653.3,
+   "genus_fold_pairs": 7803.1,
+   "residual_fold_pairs": 74479.2,
+   "x_genus_fold": 1.0308847125152039,
+   "x_all_fold": 1.3256728693129187,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__concoct.bin.072",
+   "own_pairs": 162675.8,
+   "genus_fold_pairs": 0,
+   "residual_fold_pairs": 74479.2,
+   "x_genus_fold": 1.0,
+   "x_all_fold": 1.4578381136332044,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__concoct.bin.089_sub",
+   "own_pairs": 34641.8,
+   "genus_fold_pairs": 36573.4,
+   "residual_fold_pairs": 51362.5,
+   "x_genus_fold": 2.0557609427787287,
+   "x_all_fold": 3.5384357671150815,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__maxbin2.Bin.005_sub",
+   "own_pairs": 51677.0,
+   "genus_fold_pairs": 44106.8,
+   "residual_fold_pairs": 221802.4,
+   "x_genus_fold": 1.8535088021418535,
+   "x_all_fold": 6.14559780883399,
+   "bp_share_depth_imputed": 0.39078217712699825
+  },
+  {
+   "mag": "R2_C_D2__maxbin2.Bin.006",
+   "own_pairs": 203942.5,
+   "genus_fold_pairs": 20494.8,
+   "residual_fold_pairs": 40204.1,
+   "x_genus_fold": 1.1004930219896398,
+   "x_all_fold": 1.2976277220803134,
+   "bp_share_depth_imputed": 0.023792161107091925
+  },
+  {
+   "mag": "R2_C_D2__maxbin2.Bin.017",
+   "own_pairs": 80800.5,
+   "genus_fold_pairs": 20494.8,
+   "residual_fold_pairs": 33258.7,
+   "x_genus_fold": 1.2536468692879896,
+   "x_all_fold": 1.6652618746760934,
+   "bp_share_depth_imputed": 0.09368631078476475
+  },
+  {
+   "mag": "R2_C_D2__maxbin2.Bin.019_sub",
+   "own_pairs": 62451.2,
+   "genus_fold_pairs": 45247.9,
+   "residual_fold_pairs": 37457.5,
+   "x_genus_fold": 1.7245331456259614,
+   "x_all_fold": 2.324320953591819,
+   "bp_share_depth_imputed": 0.18721847362649158
+  },
+  {
+   "mag": "R2_C_D2__maxbin2.Bin.039",
+   "own_pairs": 32102.2,
+   "genus_fold_pairs": 3544.3,
+   "residual_fold_pairs": 28229.6,
+   "x_genus_fold": 1.1104052532411333,
+   "x_all_fold": 1.9897701682305262,
+   "bp_share_depth_imputed": 0.47952299474316773
+  },
+  {
+   "mag": "R2_C_D2__maxbin2.Bin.073",
+   "own_pairs": 151121.4,
+   "genus_fold_pairs": 10335.8,
+   "residual_fold_pairs": 67731.7,
+   "x_genus_fold": 1.0683943327212122,
+   "x_all_fold": 1.5165883748509,
+   "bp_share_depth_imputed": 0.06589073553552438
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.019",
+   "own_pairs": 120976.5,
+   "genus_fold_pairs": 3544.3,
+   "residual_fold_pairs": 39211.6,
+   "x_genus_fold": 1.0292970639231893,
+   "x_all_fold": 1.3534228742081431,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.020",
+   "own_pairs": 92785.5,
+   "genus_fold_pairs": 5967.8,
+   "residual_fold_pairs": 4011.9,
+   "x_genus_fold": 1.0643181923074143,
+   "x_all_fold": 1.1075568458251708,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.024",
+   "own_pairs": 119534.7,
+   "genus_fold_pairs": 0,
+   "residual_fold_pairs": 14219.9,
+   "x_genus_fold": 1.0,
+   "x_all_fold": 1.1189600914592588,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.029_sub",
+   "own_pairs": 86910.1,
+   "genus_fold_pairs": 138701.1,
+   "residual_fold_pairs": 74479.2,
+   "x_genus_fold": 2.595913325342604,
+   "x_all_fold": 3.452881103308121,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.030_sub",
+   "own_pairs": 103412.6,
+   "genus_fold_pairs": 138701.1,
+   "residual_fold_pairs": 74479.2,
+   "x_genus_fold": 2.3412391302258175,
+   "x_all_fold": 3.0614528779888883,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.034",
+   "own_pairs": 80670.2,
+   "genus_fold_pairs": 35201.6,
+   "residual_fold_pairs": 14219.9,
+   "x_genus_fold": 1.4363647104886106,
+   "x_all_fold": 1.612636346031083,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.040_sub",
+   "own_pairs": 18122.4,
+   "genus_fold_pairs": 35201.6,
+   "residual_fold_pairs": 14219.9,
+   "x_genus_fold": 2.9424349336948437,
+   "x_all_fold": 3.7270909209167082,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.043",
+   "own_pairs": 67559.4,
+   "genus_fold_pairs": 0,
+   "residual_fold_pairs": 11791.1,
+   "x_genus_fold": 1.0,
+   "x_all_fold": 1.1745292725918122,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.044_sub",
+   "own_pairs": 33171.6,
+   "genus_fold_pairs": 67338.0,
+   "residual_fold_pairs": 74479.2,
+   "x_genus_fold": 3.0299906702441435,
+   "x_all_fold": 5.275261940613029,
+   "bp_share_depth_imputed": 0.0
+  },
+  {
+   "mag": "R2_C_D2__metabat2.bin.065",
+   "own_pairs": 42971.8,
+   "genus_fold_pairs": 37975.0,
+   "residual_fold_pairs": 19706.9,
+   "x_genus_fold": 1.8837195064157404,
+   "x_all_fold": 2.3423207073358627,
+   "bp_share_depth_imputed": 0.0
+  }
+ ]
+}

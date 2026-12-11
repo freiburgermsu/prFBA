@@ -1337,3 +1337,21 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     6 at a time, as soon as selection.json.gz exists.
   - Gate stopped at 12:38 and relaunched with the same command. R2_C_D2's step 7 resumed and rebuilt 2833524.3 with
     its DNA at 12:39.
+- ~1:30 PM CST 12-11 (received): taxfold [467e87], at Andrew's request (~1:25 PM, "relieve the cpu limitation on poplar
+  now that it's less subscribed, so run the clearinghouse jobs"):
+  - stopped the Dec 5 waiter (tmux ch_step8_skani) and started R2A_B_H2O's step-8 no-hit contig skani on poplar
+    directly at 1:28 PM (8 threads, nice 10; gtdb_r232, then novel_reps).
+  - Its queries are byte-identical to runs/R2A_B_H2O.v2/clearinghouse/contigs/queries.fa.
+  - Its unit cpg-pool-ch-fetch copies the hits into its shadow when the search is done.
+  - OPTIONAL for me: copy the same hits_*.tsv.gz into runs/R2A_B_H2O.v2/clearinghouse/contigs/ and run
+    `clearinghouse summarize` (the retired k-means pool's summary).
+- 2:19 PM CST 12-11: GATE PASSED. R2_C_D2 verify ok (/mnt/hot/magp_s78/R2_C_D2.verify.json):
+  - placement: symlinks to /mnt/hot; root growth 188 KB;
+  - gene DNA: 1,019 / 1,019 genomes, 3.4 M sequences equal the store, 4 below 95% DNA listed for review (0.83);
+  - flags: -p 0.2 on all three maps;
+  - tophits: 2,847,210 clustered / 9,302,420 no_hit / 3,346 uninformative (pool 12.1 M pairs);
+  - memory: read map 39.4 GB, 2,597 s; contigs 33.7 GB; E1 28.6 GB; step 8 1 h 31 min.
+  - NEED_GB stays 67.
+  - fragments/ is 14 GB with gene DNA (SF2 was 3.8 GB without); /mnt/hot 875 GB free; the lane stops under 150.
+  - The rest started at 2:19 PM with SF2_A_H2O first (its redo: E1 at -p 0.2 under way). Taxfold told; it waits for
+    SF2's tophits.

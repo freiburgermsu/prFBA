@@ -1409,3 +1409,15 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   MAGs bacterial).
   - Step-8 targets_digest (cluster.py) hashes the snapshot's target PATHS, like fragments' E2 key: R2_C_D2 c7f26d...
     vs SF2's old 4b0b88..., same files. A new snapshot would make every finished run's step-8 maps look stale.
+- 4:16 PM CST 12-11: SF2_A_H2O's step 8 was refused by the read-map memory guard at 4:05 PM. After the 32-min
+  contig map, 57 GB were available; the guard needs 39.2 + 20. s78_one.sh had no retry, so rc=1.
+  - s78_one.sh now retries a step-8 memory refusal: it waits for NEED_GB, then reruns (28cd853; atomic replace).
+  - SF2_A_H2O.redo7 removed, since step 7 was recorded done at 3:05 PM.
+  - R1_A_D1 was stopped 11 min into E1 and requeued, and magp-s78-lane relaunched.
+  - SF2 started step 8 at 4:26 PM. Its read map started ~4:54 PM; the guard passed this time.
+- 5:15 PM CST 12-11: greedy_vs_fold Amendment 2.
+  - The FM GEM run (greedyfold-run, 80 GB gate) was stopped after building nothing: the lane holds FM's memory.
+  - A scorer dry run found that v1's g picks rested on spurious skani hits (AF_query 0.02-0.15%).
+  - Plan v2 uses the MAG validation's AF_query >= 15% gate: 64 organisms, 211 models, plus 6 identity rebuilds.
+  - The builds move to TF (~/tf_runs/greedyfold, venv ~/venvs/greedyfold pinned to FM's versions, nice 19). The full
+    run starts only after two identity rebuilds match the FM-built main records.

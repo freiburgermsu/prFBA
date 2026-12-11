@@ -7,6 +7,8 @@ Arms (one panel genome each, ranked by sha256("greedyfold-v1|<source>|<candidate
   g_genus    ANI to the source in [91.5, 95.0) (their genus tier)
              ANI = the source's 100%-complete synthetic MAG (c100_x0) against the panel, skani, from the
              MAG validation's stored hits (plan_lowc.load_source 'grid'; read-only).
+             Amendment 2: only hits passing the MAG validation's own reliability gate count, AF_query >=
+             mag_skani_hits.ANI_KNOBS["cov_min"] (15%); v1 had no gate and picked spurious hits (AF_query 0.02-0.15%).
   f_order    same order, another family      (panel lineage, selection_10k)
   f_class    same class, another order
   f_phylum   same phylum, another class
@@ -37,6 +39,8 @@ SALT = "greedyfold-v1"
 BANDS = {"g_species": (95.0, 99.8), "g_genus": (91.5, 95.0)}
 RANK_ARMS = {"f_order": ("order", "family"), "f_class": ("class", "order"), "f_phylum": ("phylum", "class")}
 TOP_K = 30
+from mag_skani_hits import ANI_KNOBS  # noqa: E402
+AF_QUERY_MIN = 100 * ANI_KNOBS["cov_min"]   # skani AF in percent
 
 
 def log(*a):
@@ -59,7 +63,7 @@ def source_genome(gid):
 def candidates(g, recs, hits):
     r = recs[g]
     out = {}
-    h = [x for x in hits.get(f"{g}_c100_x0", []) if x["ref"] != g]
+    h = [x for x in hits.get(f"{g}_c100_x0", []) if x["ref"] != g and x["af_query"] >= AF_QUERY_MIN]
     for arm, (lo, hi) in BANDS.items():
         c = sorted({x["ref"] for x in h if lo <= x["ani"] < hi or (arm == "g_species" and x["ani"] == hi)},
                    key=lambda x: rank(g, x))
@@ -101,7 +105,8 @@ def main():
         return fset_cache[x]
 
     plan = {"meta": {"design": "mag_pipeline/analysis/greedy_vs_fold/README.md", "salt": SALT, "bands": BANDS,
-                     "rank_arms": RANK_ARMS, "top_k": TOP_K, "pins": G.PINS, "prfba_head": G.git_head(PL.REPO),
+                     "rank_arms": RANK_ARMS, "top_k": TOP_K, "af_query_min": AF_QUERY_MIN,
+                     "pins": G.PINS, "prfba_head": G.git_head(PL.REPO),
                      "main_plan_meta": {k: main_plan["meta"][k] for k in ("salt", "n", "pool", "prfba_head")}},
             "organisms": {}}
     counts = collections.Counter()

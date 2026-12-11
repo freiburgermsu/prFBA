@@ -140,3 +140,54 @@ bacterial MAG cannot be modelled faithfully. The archaeal 21% is reported descri
 - FM, few workers at low priority. Each organism starts only while FM has ≥ 80 GB available, so the step-7/8 lane's
   67 GB start condition keeps priority.
 - TF is saturated (load 34 on 24 threads at 3:32 PM CST), and the inputs (PGFam cache, genome cache) live on FM.
+
+## Amendment 2 (2026-12-11, ~5:10 PM CST, before any new model is built or any g arm is scored on a model)
+
+**1. Only reliable skani hits count for the greedy arms.**
+- A dry run of the scorer showed that v1's picks rested on spurious hits. The dry run used the PGFam F1 values the
+  plan stores; no model had been built.
+  - Several hits aligned only 0.02-0.15% of the source (`Align_fraction_query`).
+  - One 24-PGFam genome was picked 8 times, for sources in different phyla.
+  - These "same-species" picks had PGFam F1 of 0.006 to 0.10.
+- v1 applied no alignment-fraction gate. v2 counts only hits that pass the MAG validation's own reliability gate,
+  `AF_query >= mag_skani_hits.ANI_KNOBS["cov_min"]` (15%).
+  - This is the project's existing value, not tuned here.
+  - The candidate counts hardly depend on it: 41 `g_species` and 56 `g_genus` organisms at 15% and at 30%, and
+    41 and 55 at 50%.
+- v1's plan is kept as `/mnt/warm/greedy_vs_fold/plan_v1_no_af_gate.json`.
+- v2 has 254 new models. 64 organisms with a scoreable truth carry 211 of them, plus 6 identity rebuilds.
+- Its picks look sane:
+  - median PGFam F1: `g_species` 0.90, `g_genus` 0.87, f arms 0.24 to 0.49;
+  - no genome is reused more than 3 times in an arm.
+- Disclosure: v1's pre-build PGFam difference (median D +0.47 for `g_species`) was seen before this amendment.
+  The gate is the existing value and moves the counts little, so it was not chosen on that outcome.
+
+**2. Placeholder ranks abstain.**
+- The main run's Amendment 2 (`score.arm_reps`) abstains `null_family` when the source's family is an
+  `unclassified_` placeholder. The scorer mirrors that for `f_family`.
+- The scorer extends it to `f_order`, `f_class` and `f_phylum`, each at its own rank.
+- Among the 78 organisms with a g arm, this affects 2 `f_family`, 1 `f_order` and 2 `f_class` picks.
+
+**3. The builds move to TF.**
+- FM's memory is held by the step-7/8 lane, so the 80 GB gate never opened (0 organisms in 20 min).
+  - During SF2's contig map, FM had 27 GB available.
+  - Its read-map guard needs 59 GB.
+- TF has 58 GB available. Its CPUs are saturated (load ~34 on 24 threads), so the builds run at nice 19.
+- TF works from a local mirror under `~/tf_runs/greedyfold`, not the sshfs mount of FM:
+  - the pinned ModelSEEDpy c2e31a0, templates 21a8084 and ModelSEEDDatabase e8446e3e;
+  - the repo's .py files, the main run's rows and plan;
+  - the 295 genome dicts the builds read.
+- Paths are rewritten in the TF copies only. Diffed against FM, `gf_core.py` and `run_greedyfold.py` differ in path
+  strings alone.
+- The venv is `~/venvs/greedyfold`: Python 3.12.3, and 81 packages pinned to FM's versions. These include cobra
+  0.29.1, optlang 1.9.1, gurobipy 13.0.1, numpy 2.4.6, scipy 1.17.1 and pandas 3.0.3.
+- **Machine gate.** Two identity organisms (2494326.3 and 2894156.4, the first two by the run's own sha256 order) run
+  first. The full run starts only if:
+  - both of their `null_family` rebuilds are identical to the FM-built main records;
+  - their pFBA maximum difference is about 0.
+- The gate matters because `f_family` and `f_other` (62% of F's weight) are the FM-built main models, while every new
+  model is TF-built. If the gate fails, the run stops and is reported; machines are not mixed.
+- Rows and models are copied back to `/mnt/warm/greedy_vs_fold` for scoring.
+
+**4. A context readout:** PGFam D over every pick, before model gates (`D_pgfam_before_model_gates`). The criterion
+stays on the gated cells.

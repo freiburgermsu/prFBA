@@ -1,0 +1,28 @@
+{
+ "capped_mates": {
+  "n": 22830,
+  "best_equal": 21291,
+  "best_higher": 1510,
+  "best_lower": 29,
+  "genome_set_equal": 447,
+  "genome_set_superset": 22272,
+  "missing_at_N1000": 0
+ },
+ "control_uncapped_mates": {
+  "n": 4060,
+  "best_equal": 4060,
+  "best_higher": 0,
+  "best_lower": 0,
+  "genome_set_equal": 4056,
+  "genome_set_superset": 4,
+  "missing_at_N1000": 0
+ },
+ "mates_only_new": 0,
+ "pairs": {
+  "same": 15393,
+  "higher: new best genome absent at N50": 947,
+  "higher: same mates, higher score": 1354,
+  "higher: best genome gained a mate": 919,
+  "lower": 30
+ }
+}

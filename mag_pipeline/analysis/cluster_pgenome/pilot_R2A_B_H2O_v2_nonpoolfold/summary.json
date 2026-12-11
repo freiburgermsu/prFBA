@@ -1,0 +1,216 @@
+{
+ "stage": "cluster_pgenome",
+ "created": "2026-12-08 22:47:19 CST",
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/R2A_B_H2O.v2",
+ "sample": "R2A_B_H2O",
+ "clusters_subdir": "clusters",
+ "taxfold_dir": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/analysis/taxfold/pilot_R2A_B_H2O_v2_nonpoolfold",
+ "exclude_credited_from": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2A_B_H2O.combined_031/recruit/read_assignments.parquet",
+ "scale": 9.531044,
+ "join_check": {
+  "n": 141745,
+  "gid_mismatch": 0,
+  "identity_mismatch": 0,
+  "examples": [],
+  "members_without_paf_rows": 0
+ },
+ "n_scope_clusters": 2603,
+ "scope_by_reason": {
+  "no_gtdb_lineage": 1022,
+  "no_match": 1579,
+  "tier_below": 2
+ },
+ "members": {
+  "kept": 141745,
+  "dropped_credited": 299,
+  "read_pairs": 138004,
+  "contigs": 3741
+ },
+ "cluster_tiers": {
+  "below": 50,
+  "species": 918,
+  "genus": 1460,
+  "family": 175
+ },
+ "cluster_abstain": {
+  "score_below_floor": 2,
+  "selected": 2553,
+  "tier_below": 48
+ },
+ "abstained_pairs": {
+  "tier_below": 7968.1,
+  "score_below_floor": 258910.9
+ },
+ "flag_counts": {
+  "cluster_lw_score": 2234,
+  "uncalibrated": 2234,
+  "_c": 2234,
+  "low_score": 241,
+  "mixed_phyla": 353
+ },
+ "min_score": 0.01,
+ "low_score": 0.1,
+ "n_genomes": 2234,
+ "n_selected_distribution": {
+  "2": 439,
+  "1": 1148,
+  "5": 335,
+  "3": 197,
+  "4": 115
+ },
+ "build_status": {
+  "built": 2234
+ },
+ "same_references_as_mag": 0,
+ "source_dirs": [
+  "/home/freiburger/Documents/prFBA/mag_pipeline/cache/genomes",
+  "/home/freiburger/Documents/prFBA/bvbrc_cache/kbase_genome_cache",
+  "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/runs/_cluster_pgenome/genome_cache"
+ ],
+ "references_missing_from_caches": {},
+ "inputs": {
+  "lineages": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/cache/refdb/lineages.tsv",
+   "sha256": "3b9e389e64beb87c64a6930db6474ef7bc70248a37eedb2d0697cda73bc47b79",
+   "size": 2651270,
+   "mtime_ns": 1796405831017694450
+  },
+  "taxfold_clusters": {
+   "path": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/analysis/taxfold/pilot_R2A_B_H2O_v2_nonpoolfold/clusters.tsv",
+   "sha256": "4b7548046607d5ced183d82d21a752eca0fc75928dcbc37f67e4858fd3a95934",
+   "size": 338755,
+   "mtime_ns": 1796789292777865126
+  },
+  "exclude_credited_from": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2A_B_H2O.combined_031/recruit/read_assignments.parquet",
+   "sha256": "3002e7de729af3ba0634daec2b4fad3a8355169e942f00590aa095bed91140de",
+   "size": 37654551,
+   "mtime_ns": 1796781837160355082
+  }
+ },
+ "code": {
+  "git_head": "970a83644acf6bb9963b447114650f125ab18638",
+  "dirty": true,
+  "files": {
+   "mag_pipeline/__init__.py": {
+    "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38",
+    "git_status": ""
+   },
+   "mag_pipeline/__main__.py": {
+    "sha256": "97101a617a78b3a13135f570a4a2cb1a3682622d2a3cf7dde72eb079d59116c7",
+    "git_status": ""
+   },
+   "mag_pipeline/clearinghouse.py": {
+    "sha256": "e421129cbd6eb3c64420cb0c38cfd34cd66ff22116cccd98cc6f345ecf24a2df",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster.py": {
+    "sha256": "1b2aa99424b2e27fcef98c34899c0776a95a51768cfacc96bd025ec08f6ddc33",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster_merge.py": {
+    "sha256": "37219e9fd0dad53f2dd36d58f92a708faa0016da39d314ec56bf5ebef8bcf4f7",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster_pgenome.py": {
+    "sha256": "14d704b5910c0d660bf8c75bdc58bc94f62e50372e2e2f6225f100822d6773b4",
+    "git_status": "??"
+   },
+   "mag_pipeline/cluster_pool.py": {
+    "sha256": "5ecf866a6b6c8311989a744cd6329e5d1719a4f8a8efb3a0f99dc5c1cf297e53",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster_reads.py": {
+    "sha256": "58d7952a87b0e65e3deda4a61065be04c8bb0f6046ce0523502263da315d565b",
+    "git_status": ""
+   },
+   "mag_pipeline/common.py": {
+    "sha256": "647da88f2698b594133a86ac5512a4c7815914db74a4c3e9a22c4a5bfbaa3c4e",
+    "git_status": ""
+   },
+   "mag_pipeline/contig_audit.py": {
+    "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308",
+    "git_status": ""
+   },
+   "mag_pipeline/fragments.py": {
+    "sha256": "d27dc4b2908469f7605268d3b5d3a5f89977ba53d8db769a4aad8ac38c86c9f8",
+    "git_status": ""
+   },
+   "mag_pipeline/fragsearch.py": {
+    "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+    "git_status": ""
+   },
+   "mag_pipeline/novel_db.py": {
+    "sha256": "bc17f5efe97d1ecd5fd7cba7cefe2fd8054b5ee7bee0d502401e97d4b8650bae",
+    "git_status": ""
+   },
+   "mag_pipeline/pipeline.py": {
+    "sha256": "97ae9d5495c0eec5676115a10c4e904b98a3bfe68916bb2e261085106749db7e",
+    "git_status": ""
+   },
+   "mag_pipeline/qc.py": {
+    "sha256": "8b9112b78c6269fea7cb027c5114385e7a567c2bbe0dc2aa8b319e99bb74a470",
+    "git_status": ""
+   },
+   "mag_pipeline/recruit.py": {
+    "sha256": "cac24aba16a30242c91e357e40a2933262661ef55dbdd56856412df3c87dbf40",
+    "git_status": ""
+   },
+   "mag_pipeline/refdb.py": {
+    "sha256": "961884677d1836edca5e0ed4c8172c7915c2c633f4de3c62819c97faa85b8caf",
+    "git_status": ""
+   },
+   "mag_pipeline/refine.py": {
+    "sha256": "57f38feb860be5951012a4292a43d575d1892b1228c3fb0eaf062250a1f04b2a",
+    "git_status": ""
+   },
+   "mag_pipeline/refs.py": {
+    "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063",
+    "git_status": ""
+   },
+   "mag_pipeline/runs.py": {
+    "sha256": "b15ec83845ff098f68cf09de0f5fb9331b01b22dd798feb8b018b175d56289d1",
+    "git_status": ""
+   },
+   "mag_pipeline/synth.py": {
+    "sha256": "23da87bf56808a98597b6d418a4f818af3965ecb8d6f2c39eb6d09c391bc2d75",
+    "git_status": ""
+   },
+   "mag_pipeline/taxfold.py": {
+    "sha256": "da5b92e1678059a54b45ea201d15c5ef11b2659439080a610827691303f560f0",
+    "git_status": "??"
+   },
+   "mag_skani_hits.py": {
+    "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87",
+    "git_status": ""
+   },
+   "select_references.py": {
+    "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+    "git_status": ""
+   },
+   "build_synthetic_genomes.py": {
+    "sha256": "4324ff411d207153d0e339c81e1a0edbde4cb5b3f724c969bca0a9b53891275a",
+    "git_status": ""
+   },
+   "prefetch_gene_families.py": {
+    "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+    "git_status": ""
+   },
+   "mag_read_lca.py": {
+    "sha256": "8b9149555fd9dc8078f498a90f9ed8382893badee005c383a26e2ca604972072",
+    "git_status": ""
+   },
+   "pfunc_estimator.py": {
+    "sha256": "87d9bcdc56f330aa5922e1eee5fb52a1ae852e7c81fd7c24f4a1317d64d50868",
+    "git_status": ""
+   }
+  },
+  "external_modules": {
+   "bvbrc_to_kbase_genome": {
+    "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+    "sha256": "066f41f11fbf1b3c76b9f12c8288e7916b557f6ca2cef587293f2e5f1500c12b"
+   }
+  },
+  "recorded": "2026-12-08 22:47:19 CST"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "cap": 1000,
+ "contig": {
+  "old": {
+   "clustered": 9552,
+   "no_hit": 28943,
+   "uninformative": 26
+  },
+  "new": {
+   "clustered": 9568,
+   "no_hit": 28943,
+   "uninformative": 10
+  },
+  "old_capped": 403,
+  "new_capped": 3,
+  "old_cap_uninformative": 23,
+  "new_cap_uninformative": 0,
+  "transitions": {
+   "uninformative->clustered": 18,
+   "clustered->uninformative": 2
+  },
+  "mean_tophits_informative_old": 1.5148659966499163,
+  "mean_tophits_informative_new": 1.5260242474916388,
+  "both_informative_same_best_genome": 9522,
+  "both_informative": 9550
+ },
+ "read_pair": {
+  "old": {
+   "clustered": 318289,
+   "no_hit": 1673084,
+   "uninformative": 8627
+  },
+  "new": {
+   "clustered": 324730,
+   "no_hit": 1673084,
+   "uninformative": 2186
+  },
+  "old_capped": 18643,
+  "new_capped": 5550,
+  "old_cap_uninformative": 8551,
+  "new_cap_uninformative": 1016,
+  "transitions": {
+   "clustered->uninformative": 71,
+   "uninformative->clustered": 6512
+  },
+  "mean_tophits_informative_old": 1.4612349154384852,
+  "mean_tophits_informative_new": 1.7253934037508083,
+  "both_informative_same_best_genome": 317130,
+  "both_informative": 318218
+ },
+ "K1_contigs_uncapped": {
+  "n": 9236,
+  "same_best": 9236,
+  "same_genomes": 9233,
+  "same_both": 9233,
+  "missing": 0,
+  "share_same_both": 0.9996751840623647
+ },
+ "contigs_capped": {
+  "n": 403,
+  "same_best": 401,
+  "same_genomes": 21,
+  "same_both": 21,
+  "missing": 0,
+  "share_same_both": 0.052109181141439205
+ },
+ "K1_read_mates_uncapped": {
+  "n": 496180,
+  "same_best": 496179,
+  "same_genomes": 496165,
+  "same_both": 496164,
+  "missing": 0,
+  "share_same_both": 0.9999677536377928
+ },
+ "read_mates_capped": {
+  "n": 22830,
+  "same_best": 21291,
+  "same_genomes": 447,
+  "same_both": 434,
+  "missing": 0,
+  "share_same_both": 0.019010074463425317
+ },
+ "read_mates_only_new": 0,
+ "K2_capped_mates_vs_amend4": {
+  "n": 22830,
+  "same_best": 22830,
+  "same_genomes": 22830,
+  "same_both": 22830,
+  "missing": 0,
+  "share_same_both": 1.0
+ },
+ "K1_passed": true,
+ "K2_passed": true
+}

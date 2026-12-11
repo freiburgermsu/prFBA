@@ -1,0 +1,168 @@
+{
+ "live_c": 1903,
+ "live_seeds": 1903,
+ "seeds_total": 2084,
+ "refs_held": 2363,
+ "refs_shared": 30,
+ "iterations": 25,
+ "converged": true,
+ "test_read_pair_n_with_hits": 100024,
+ "test_read_pair_assigned_share": 0.8735503479165,
+ "test_read_pair_share_omega": 0.9496540578330323,
+ "test_read_pair_map_share_omega": 0.9496540578330323,
+ "test_read_pair_ambiguous_share": 0.21935085149240066,
+ "test_read_pair_tie_decided_share": 0.0641709393883904,
+ "test_read_pair_orphans": 12648,
+ "test_read_pair_censored_assigned_share": 4.577916132576451e-05,
+ "test_read_pair_same_target_as_current": 0.0,
+ "test_contig_n_with_hits": 3313,
+ "test_contig_assigned_share": 0.9345004527618472,
+ "test_contig_share_omega": 0.9708815357085109,
+ "test_contig_map_share_omega": 0.9708815357085109,
+ "test_contig_ambiguous_share": 0.25,
+ "test_contig_tie_decided_share": 0.01582687338501292,
+ "test_contig_orphans": 217,
+ "test_contig_censored_assigned_share": 0.0,
+ "test_contig_same_target_as_current": 0.0,
+ "build_read_pair_n_with_hits": 99562,
+ "build_read_pair_assigned_share": 0.888551857134248,
+ "build_read_pair_share_omega": 0.9573586769863813,
+ "build_read_pair_map_share_omega": 0.9573586769863813,
+ "build_read_pair_ambiguous_share": 0.21715687382723306,
+ "build_read_pair_tie_decided_share": 0.06325594013519319,
+ "build_read_pair_orphans": 11096,
+ "build_read_pair_censored_assigned_share": 7.912644405760406e-05,
+ "build_read_pair_same_target_as_current": 0.0,
+ "build_contig_n_with_hits": 3192,
+ "build_contig_assigned_share": 0.9808897243107769,
+ "build_contig_share_omega": 0.9907867899651859,
+ "build_contig_map_share_omega": 0.9907867899651859,
+ "build_contig_ambiguous_share": 0.23602682848930054,
+ "build_contig_tie_decided_share": 0.019482593420632386,
+ "build_contig_orphans": 61,
+ "build_contig_censored_assigned_share": 0.0,
+ "build_contig_same_target_as_current": 0.0,
+ "cover_curve": [
+  {
+   "k": 0,
+   "test_read_pair_share_omega": 0.03627827924499101,
+   "test_contig_share_omega": 0.3395430695156953
+  },
+  {
+   "k": 250,
+   "test_read_pair_share_omega": 0.8027843316996212,
+   "test_contig_share_omega": 0.8742109968720199
+  },
+  {
+   "k": 500,
+   "test_read_pair_share_omega": 0.8626225240316763,
+   "test_contig_share_omega": 0.9142490884059977
+  },
+  {
+   "k": 1000,
+   "test_read_pair_share_omega": 0.9117128842280245,
+   "test_contig_share_omega": 0.9482866257926595
+  },
+  {
+   "k": 1500,
+   "test_read_pair_share_omega": 0.9348516765380284,
+   "test_contig_share_omega": 0.9638081675247464
+  },
+  {
+   "k": 2084,
+   "test_read_pair_share_omega": 0.9497763006151883,
+   "test_contig_share_omega": 0.9730534356727324
+  }
+ ],
+ "picks": 2084,
+ "picks_contig_gain_share": 0.14984997908594783,
+ "fold_check": {
+  "genomes": 1903,
+  "folding": 1,
+  "folding_seeds": 1,
+  "by_rank": {
+   "genus": 1
+  },
+  "by_kind": {
+   "nonpool": 1
+  },
+  "free_rp_on_folding": 213.4,
+  "free_contigs_on_folding": 9.0,
+  "test_read_pair_share_omega_before": 0.9496540578330323,
+  "test_read_pair_share_omega_after_fold": 0.9484942971975235,
+  "test_contig_share_omega_before": 0.9708815357085109,
+  "test_contig_share_omega_after_fold": 0.9690883599855294
+ },
+ "fold_genus": {
+  "rule": "species|genus only",
+  "genomes": 1903,
+  "folding": 1,
+  "folding_seeds": 1,
+  "by_rank": {
+   "genus": 1
+  },
+  "by_kind": {
+   "nonpool": 1
+  },
+  "family_only_kept": 282,
+  "no_gtdb_lineage": 578,
+  "free_rp_on_folding": 213.4,
+  "free_contigs_on_folding": 9.0,
+  "free_rp_on_family_only": 53626.169646353104,
+  "test_read_pair_share_omega_before": 0.9496540578330323,
+  "test_read_pair_share_omega_after_fold": 0.9484942971975235,
+  "test_contig_share_omega_before": 0.9708815357085109,
+  "test_contig_share_omega_after_fold": 0.9690883599855294
+ },
+ "dissolved": {
+  "replaced_by_greedy": 2649,
+  "below_floor": 2,
+  "merged": 18,
+  "subset_merged": 161
+ },
+ "near_duplicates": {
+  "live": 1903,
+  "subset_of_another": 0,
+  "overlap_ge_half": 28,
+  "references_in_several_genomes": 30,
+  "references_held": 2363
+ },
+ "seconds": 232.3,
+ "half": "odd",
+ "C2": {
+  "rows": 3306,
+  "mismatches": 0,
+  "passed": true
+ },
+ "free": 1902626,
+ "pinned": 76466,
+ "pinned_by_dest": {
+  "fold_pass": 30219,
+  "fold_fail": 44719,
+  "pooled": 1528
+ },
+ "censored": 17,
+ "with_step8_hits": 336567,
+ "min_n": 10,
+ "min_bp": 2500.0,
+ "amb": 0.9,
+ "uninformative": "ignore",
+ "ignored_uninformative": {
+  "build_read_pair": {
+   "n": 1054,
+   "omega_share": 0.005738149190618625
+  },
+  "build_contig": {
+   "n": 4,
+   "omega_share": 0.00031548570704532545
+  },
+  "test_read_pair": {
+   "n": 1131,
+   "omega_share": 0.006543293945395395
+  },
+  "test_contig": {
+   "n": 6,
+   "omega_share": 0.00045427018030302907
+  }
+ }
+}

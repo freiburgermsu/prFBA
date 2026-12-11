@@ -1,0 +1,215 @@
+{
+ "V5": {
+  "orphans": {
+   "contig": 213,
+   "read_pair": 11987
+  },
+  "orphan_rp_by_dest": {
+   "abstain_floor": 8230,
+   "cgenome": 3603,
+   "abstain_tier": 148,
+   "unclustered:no_hit": 5,
+   "unclustered:uninformative": 1
+  },
+  "orphan_rp_by_ref_status": {
+   "never held by a step-8 genome": 8815,
+   "dropped by its surviving genome": 2205,
+   "held by a genome that dissolved (no_candidate)": 464,
+   "held by a genome that dissolved (below_floor)": 416,
+   "held by a genome that dissolved (no_members)": 87
+  },
+  "orphan_rp_by_tier": {
+   "species": 9466,
+   "genus": 2440,
+   "family": 77,
+   "below": 4
+  },
+  "orphan_rp_identity_median": 1.0,
+  "orphan_rp_seeded": 2123,
+  "orphan_rp_no_lineage": 4521,
+  "seeds": 246,
+  "seeds_alive": 220,
+  "seeds_alive_relation": {
+   "same family as a step-8 genome": 61,
+   "no GTDB lineage": 86,
+   "congener of a step-8 genome (same genus)": 54,
+   "family new to the `_c` genomes": 19
+  },
+  "seeds_alive_tier": {
+   "genus": 118,
+   "species": 101,
+   "below": 1
+  },
+  "seeds_alive_ref_status": {
+   "never held by a step-8 genome": 102,
+   "dropped by its surviving genome": 78,
+   "held by a genome that dissolved (below_floor)": 23,
+   "held by a genome that dissolved (no_candidate)": 14,
+   "held by a genome that dissolved (no_members)": 2,
+   "no build orphan had it as best": 1
+  },
+  "seed_members_quartiles": [
+   16.0,
+   25.0,
+   38.0
+  ],
+  "seed_refs_mean": 1.2181818181818183,
+  "seed_top_changed": 12,
+  "seed_top_families": {
+   "Pseudomonadaceae": 253.6,
+   "Oleiphilaceae": 216.2,
+   "Stappiaceae": 173.0,
+   "Burkholderiaceae": 156.4,
+   "Weeksellaceae": 147.2,
+   "Nostocaceae": 122.8,
+   "Arcobacteraceae": 105.8,
+   "Enterobacteriaceae": 96.0
+  },
+  "remaining_orphan_refs": 4783,
+  "remaining_orphans_per_ref": {
+   "2-4": 2124,
+   "1": 2319,
+   "5-9": 327,
+   ">=10": 13
+  },
+  "remaining_orphans_on_refs_with_1": 2319
+ },
+ "V5a": {
+  "orphans": {
+   "contig": 199,
+   "read_pair": 11163
+  },
+  "orphan_rp_by_dest": {
+   "abstain_floor": 8931,
+   "cgenome": 2090,
+   "abstain_tier": 132,
+   "unclustered:uninformative": 9,
+   "unclustered:no_hit": 1
+  },
+  "orphan_rp_by_ref_status": {
+   "never held by a step-8 genome": 9686,
+   "dropped by its surviving genome": 945,
+   "held by a genome that dissolved (no_candidate)": 404,
+   "held by a genome that dissolved (below_floor)": 128
+  },
+  "orphan_rp_by_tier": {
+   "species": 8986,
+   "genus": 2101,
+   "family": 75,
+   "below": 1
+  },
+  "orphan_rp_identity_median": 1.0,
+  "orphan_rp_seeded": 1232,
+  "orphan_rp_no_lineage": 4205,
+  "seeds": 179,
+  "seeds_alive": 159,
+  "seeds_alive_relation": {
+   "same family as a step-8 genome": 48,
+   "congener of a step-8 genome (same genus)": 33,
+   "no GTDB lineage": 55,
+   "family new to the `_c` genomes": 23
+  },
+  "seeds_alive_tier": {
+   "genus": 76,
+   "species": 82,
+   "below": 1
+  },
+  "seeds_alive_ref_status": {
+   "never held by a step-8 genome": 120,
+   "held by a genome that dissolved (no_candidate)": 13,
+   "dropped by its surviving genome": 21,
+   "held by a genome that dissolved (below_floor)": 5
+  },
+  "seed_members_quartiles": [
+   14.0,
+   19.0,
+   26.75
+  ],
+  "seed_refs_mean": 1.2264150943396226,
+  "seed_top_changed": 11,
+  "seed_top_families": {
+   "Nostocaceae": 115.3,
+   "Thalassobaculaceae": 85.0,
+   "UBA11574": 83.0,
+   "Cyclobacteriaceae": 82.5,
+   "Pseudomonadaceae": 82.0,
+   "Vibrionaceae": 76.0,
+   "Rhodobacteraceae": 70.5,
+   "Cellvibrionaceae": 66.0
+  },
+  "remaining_orphan_refs": 4921,
+  "remaining_orphans_per_ref": {
+   "2-4": 2201,
+   "1": 2410,
+   "5-9": 303,
+   ">=10": 7
+  },
+  "remaining_orphans_on_refs_with_1": 2410
+ },
+ "uninformative": {
+  "step8_status_counts": {
+   "contig|clustered": 9552,
+   "contig|no_hit": 28943,
+   "contig|uninformative": 26,
+   "read_pair|clustered": 318289,
+   "read_pair|no_hit": 1673084,
+   "read_pair|uninformative": 8627
+  },
+  "step8_cap_counts": {},
+  "free_with_hits_both_halves": 8601,
+  "n_near_quartiles": [
+   2.0,
+   7.0,
+   17.0
+  ],
+  "n_near_gt50": 78,
+  "near_genera": {
+   "4-10": 2782,
+   "2-3": 2052,
+   "1": 2600,
+   ">10": 1167
+  },
+  "near_families": {
+   ">3": 3427,
+   "2-3": 1801,
+   "1": 3373
+  },
+  "best_identity_quartiles": [
+   0.9496402740478516,
+   0.9795918464660645,
+   1.0
+  ],
+  "censored": 1787,
+  "top_best_genera": {
+   "Advenella": 253,
+   "Cardinium": 154,
+   "Burkholderia": 153,
+   "Pedobacter": 110,
+   "Marinobacter": 87,
+   "Klebsiella": 65,
+   "JADJPF01": 63,
+   "Sulfurimonas": 57,
+   "Caballeronia": 51,
+   "Pseudomonas_E": 50
+  },
+  "top_best_families": {
+   "Rhodobacteraceae": 542,
+   "Burkholderiaceae": 541,
+   "Amoebophilaceae": 158,
+   "Enterobacteriaceae": 151,
+   "Sphingobacteriaceae": 115,
+   "Oleiphilaceae": 100,
+   "Flavobacteriaceae": 97,
+   "Pseudomonadaceae": 74
+  }
+ },
+ "pinned_rp_by_fold": {
+  "pool:genus": 19045,
+  "pool:family": 39018,
+  "nonpool:genus": 13513,
+  "nonpool:family": 13636,
+  "pool:species": 8755,
+  "nonpool:species": 28082,
+  "pooled": 1158
+ }
+}

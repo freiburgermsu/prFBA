@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import glob
 import json
 import math
 import os
@@ -131,7 +132,10 @@ def main():
 
     # memory: GNU time's peak RSS in the run's logs
     mem = {}
+    # a run retried after a full disk (lane.sh) keeps its failed attempts' .err as <S>.enospc<k>.err
     for log, p in (("step 7 driver (lane .err)", f"/mnt/hot/magp_s78/{S}.err"),
+                   *((f"lane .err of attempt {os.path.basename(q)}", q)
+                     for q in sorted(glob.glob(f"/mnt/hot/magp_s78/{S}.enospc*.err"))),
                    ("step 8 to top hits", os.path.join(R, "logs", "cluster_tophits.log"))):
         if os.path.isfile(p):
             v = [int(x) for x in re.findall(r"Maximum resident set size \(kbytes\): (\d+)", open(p, errors="replace").read())]

@@ -359,3 +359,46 @@ or keep `-p 0.5`) and step 7's E1 at `-p 0.2` (recommended). `cluster.STEP8_P` n
   in the main stratum. This is the bound of Results 2 and 3.
 - **Otherwise** the result goes to Andrew with `-p 0.01` as the next candidate, as for contigs. Nothing in the lane
   is changed by this analysis.
+
+## Result 4, production at `-p 0.2` (2026-12-12, 6:02 PM CST; `results/real_p02.json`)
+
+**Confirmed.** On SF2_A_H2O's production read map at `-p 0.2` (the lane's step 8, finished 12-11 at 7:21 PM CST),
+the decisions of 0 of the 28,967 informative pairs in the main stratum differ from the permissive map's (0.0%; the
+bound is 0.1%).
+
+**Identity checks passed first.**
+- `targets.tsv`: the same 12,844 gids and sizes as the `-p 0.5` map.
+- The read pool has the same 28,067,444 pairs. All 400,000 sampled mates have the same sequence as in
+  `p_sweep/sample.fa`.
+- The map's command carries `-p 0.2` for reads.
+
+**Nesting.** All 399,231 mates under the cap nest both ways: the real `-p 0.2` rows lie within the permissive rows,
+and the `-p 0.5` production rows lie within the real `-p 0.2` rows. The 769 permissive-capped mates are skipped, as
+declared.
+
+**Decisions** (200,000 sampled pairs: 170,937 no hit, 28,967 clustered, 96 uninformative):
+
+| real `-p 0.2` against | main stratum, changed | permissive-capped stratum, changed |
+|---|---:|---:|
+| the permissive map | 0 | 3 (2 sets grow, 1 differs) |
+| the emulated 0.2 arm | 0 | 3 (sets grow) |
+| the `-p 0.5` production | 192 (155 grow, 32 differ, 5 shrink) | 116 |
+
+- Its status counts equal the permissive map's and the emulated arm's exactly.
+- The `-p 0.5` production kept 3 more pairs clustered and 3 fewer uninformative.
+- So the move to `-p 0.2` recovered what `-p 0.5` lost (Result 2), now on the real map, not an emulation.
+
+**Cost.**
+- Sample rows over `-p 0.5`: 1.172 (1,128,866 over 963,330), against the predicted 1.170.
+- Whole map:
+  - 159,062,909 PAF lines, +16.0% over `-p 0.5`'s 137,067,156 (predicted about 160 M, +17%);
+  - 6,639 s against 4,724 s (+41%);
+  - peak 41.3 GB against 42.7 GB.
+
+**Side checks.**
+- E1: the production rows equal `direct02_E.paf.gz` on all 30,629 queries (332,615 rows each).
+- Contigs: not compared. The new `queries_contigs.fa` differs from the old one (step 7's new E1 changed which contigs
+  reach step 8), so the declared condition for the comparison did not hold. The contig map ran at `-p 0.2`: 148,663
+  lines, 1,592 s, peak 37.7 GB.
+
+Nothing in the lane changes. `-p 0.2` stays the production setting for reads, contigs and E1.

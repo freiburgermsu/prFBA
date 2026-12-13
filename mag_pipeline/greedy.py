@@ -31,8 +31,10 @@ Before anything runs: recruit-qc's gate, fragments' step-6 stamp and step 8 (ste
 with its own records and files, at the current flags, and built from the current step-6 and step-7 files), as the
 driver's gate checks them (pipeline.gate_check). A failure exits with its own code and writes nothing: 4 for
 recruit-qc's gate or fragments' pool (pipeline.GATE_EXIT), 5 for step 8, 6 for a stale sub-stage, 7 for C0, 8 for
-memory, 9 when another greedy stage holds the run's lock (greedy/.lock). Step 8 also counts as running while a
-'mag_pipeline cluster' process has the same clusters/ (its split index may be elsewhere).
+memory, 9 when another greedy stage holds the run's lock (greedy/.lock), 10 while step 8 is running (wait, then
+rerun; never redo step 8 meanwhile). Step 8 counts as running while a temporary of a live writer is in
+clusters/work or a 'mag_pipeline cluster' process has the same clusters/ (its split index may be elsewhere); a
+temporary whose writer is dead is an orphan and is ignored.
 
 greedy/ is placed beside a symlinked clusters/ (runs.place_beside_clusters); every temporary is inside it.
 CPU only: minimap2 must stay on step 8's alignment-score scale, and the build is single-thread sparse work.
@@ -68,7 +70,8 @@ WAIT_MEM_H = 12.0
 TMP_PREFIX = ".tmp-"
 LOCK_NAME = ".lock"                  # flock held by a running stage (not a temporary: never swept)
 # exit codes: 4 is pipeline.GATE_EXIT (recruit-qc's gate or fragments' pool refused)
-EXIT_GATE, EXIT_STEP8, EXIT_STALE, EXIT_C0, EXIT_MEM, EXIT_BUSY = 4, 5, 6, 7, 8, 9
+EXIT_GATE, EXIT_STEP8, EXIT_STALE, EXIT_C0, EXIT_MEM, EXIT_BUSY, EXIT_STEP8_RUNNING = 4, 5, 6, 7, 8, 9, 10
+REDO_MARK = ".redo"                  # a --redo whose removal has not finished (resumed by the next run)
 
 
 class StaleStage(RuntimeError):
@@ -82,6 +85,10 @@ class GateRefused(RuntimeError):
 
 class Step8Mismatch(RuntimeError):
     """Step 8 is incomplete, inconsistent or stale for this stage (redo step 8, not this stage)."""
+
+
+class Step8Running(Step8Mismatch):
+    """Step 8 is running on this run's clusters/: wait for it, then rerun greedy (never redo step 8 meanwhile)."""
 
 
 class C0Refused(RuntimeError):
@@ -160,8 +167,51 @@ _CMD = re.compile(r"\[M::main\] CMD: (.*)$")
 _STEP8_KINDS = (("contigs", "contig", "contigs.paf.gz", "queries_contigs.fa", "contig_names"),
                 ("reads", "reads", "reads.paf.gz", "queries_reads.fa.gz", "read_ordinal"))
 # step-8 temporaries: '<file>.tmp.<pid>' (PAFs, parquet, atomic_open), '.mm2split.<pid>' (minimap2's split index
-# without --tmp-dir), '.<file>.part<pid>' (cluster's atomic JSON)
+# without --tmp-dir), '.<file>.part<pid>' (cluster's atomic JSON). A temporary whose writer is dead (a unit stopped
+# or killed: Python's finally does not run on SIGTERM or SIGKILL) is an orphan, not a running step 8; one with no pid
+# in its name counts as live.
 _TEMP = re.compile(r"\.tmp\.|^\.mm2split|^\..+\.part\d+$")
+_TEMP_PID = re.compile(r"\.tmp\.(\d+)$|^\..+\.part(\d+)$")
+_SPLIT_PID = re.compile(r"^\.mm2split\.(\d+)$")
+#: every problem of a running step 8 starts with this (pipeline.gate_check gives those another remedy)
+RUNNING = "step 8 is running"
+
+
+def _temp_pid(name):
+    """The writer's pid in a step-8 temporary's name, or None when the name carries none (or pid 0)."""
+    m = (_SPLIT_PID if name.startswith(".mm2split") else _TEMP_PID).search(name)
+    pid = int(next(g for g in m.groups() if g)) if m else 0
+    return pid or None
+
+
+def step8_temporaries(run_dir, proc="/proc"):
+    """(live, orphans): the step-8 temporaries in clusters/work whose writer is alive (or unknown), and those whose
+    writer is dead."""
+    w = os.path.join(os.path.abspath(run_dir), "clusters", "work")
+    live, orphans = [], []
+    try:
+        names = sorted(os.listdir(w))
+    except OSError:
+        return live, orphans
+    for n in names:
+        if not _TEMP.search(n):
+            continue
+        pid = _temp_pid(n)
+        (orphans if pid is not None and not os.path.exists(os.path.join(proc, str(pid))) else live).append(n)
+    return live, orphans
+
+
+def step8_busy(run_dir, proc="/proc"):
+    """Problems (each starting with RUNNING) when step 8 is running on this run: live temporaries in clusters/work,
+    or a 'mag_pipeline cluster' process on the same clusters/."""
+    live, _ = step8_temporaries(run_dir, proc)
+    probs = []
+    if live:
+        probs.append(f"{RUNNING} (temporaries of a live writer in clusters/work: {', '.join(live[:3])})")
+    pids = step8_running(run_dir, proc)
+    if pids:
+        probs.append(f"{RUNNING} on this clusters/ (pid {', '.join(map(str, pids[:3]))})")
+    return probs
 
 
 def step8_flags():
@@ -187,13 +237,17 @@ def _cmd_flags(log_path, n):
     return cmd[i + 1:i + 1 + n]
 
 
-def step8_consistent(run_dir):
+def step8_consistent(run_dir, proc="/proc"):
     """Problems (list of str; empty when fine) with step 8 as the greedy stage reads it: its records exist and chain
     (map.json params.pool = pool.json fingerprint, tophits.json params.map = map.json fingerprint); map.json and the
     PAF logs carry today's presets and flags (cluster's); the files are in the order step 8 writes them (mtimes
     floored to seconds: queries and pool.npz <= pool.json <= PAFs <= map.json <= tophits.npz <= tophits.json), which
-    a failed step-8 redo that replaced one PAF breaks; no step-8 temporary is present (step 8 running); no imported
-    PAF (the chain never handled one). Reads nothing large."""
+    a failed step-8 redo that replaced one PAF breaks; the top hits and the pool were made under today's cluster
+    constants; no imported PAF (the chain never handled one). A running step 8 (step8_busy) is reported alone,
+    before anything else. Reads nothing large."""
+    busy = step8_busy(run_dir, proc)
+    if busy:
+        return busy
     w = os.path.join(os.path.abspath(run_dir), "clusters", "work")
     probs = []
     recs = {n: _json(os.path.join(w, f"{n}.json")) for n in ("pool", "map", "tophits")}
@@ -213,6 +267,7 @@ def step8_consistent(run_dir):
         probs.append(f"tophits.json was made from map {tparams.get('map')}, map.json is {mp.get('fingerprint')}")
     if "imports" in mparams or any(isinstance(mp.get(k), dict) and mp[k].get("imported") for k in ("contigs", "reads")):
         probs.append("map.json records imported PAFs; the greedy stage reads only PAFs mapped under clusters/work")
+    probs += _step8_constants(pool.get("params") or {}, tparams)
     want = step8_flags()
     with zipfile.ZipFile(os.path.join(w, "pool.npz")) as z:
         arrays = z.namelist()
@@ -251,12 +306,21 @@ def step8_consistent(run_dir):
             for b in after:
                 if sec[a] > sec[b]:
                     probs.append(f"clusters/work/{a} is newer than {b}: step 8 was redone in part (a failed redo?)")
-    temps = sorted(f for f in os.listdir(w) if _TEMP.search(f))
-    if temps:
-        probs.append(f"step 8 looks to be running (temporaries in clusters/work: {', '.join(temps[:3])})")
-    live = step8_running(run_dir)
-    if live:
-        probs.append(f"step 8 is running on this clusters/ (pid {', '.join(map(str, live[:3]))})")
+    return probs
+
+
+def _step8_constants(pparams, tparams):
+    """Problems when step 8's top hits or pool were made under cluster constants other than today's (cluster.run's
+    own resume refuses them; the driver skips a cluster stage it recorded as done, so greedy checks them here)."""
+    from . import cluster as K
+    probs = []
+    for rec, got, want in (("top hits", tparams, {"ratio": K.TOPHIT_RATIO, "max_tophits": K.MAX_TOPHITS,
+                                                  "cap_rule": K.CAP_RULE}),
+                           ("the pool", pparams, {"credited": sorted(K.CREDITED),
+                                                  "own_routes": sorted(K.OWN_GENOME_ROUTES), "seed": K.SEED})):
+        for k, v in want.items():
+            if K._jsonable(got.get(k)) != K._jsonable(v):
+                probs.append(f"step 8 made {rec} with {k}={got.get(k)!r}; today's is {v!r}")
     return probs
 
 
@@ -331,9 +395,10 @@ def step8_fresh(run_dir):
     return probs
 
 
-def step8_problems(run_dir):
-    """step8_consistent, then step8_fresh: what pipeline.gate_check refuses greedy for."""
-    return step8_consistent(run_dir) or step8_fresh(run_dir)
+def step8_problems(run_dir, proc="/proc"):
+    """step8_consistent (a running step 8 first, alone), then step8_fresh: what pipeline.gate_check refuses greedy
+    for."""
+    return step8_consistent(run_dir, proc) or step8_fresh(run_dir)
 
 
 # ------------------------------------------------------------------------------------------------------ lineages
@@ -416,9 +481,11 @@ def outputs(gdir, sub):
 
 
 def remove_from(gdir, sub):
-    """--redo sub: remove sub's outputs and record and those of every later sub-stage."""
-    for s in SUBSTAGES[SUBSTAGES.index(sub):]:
-        for p in outputs(gdir, s) + [record_path(gdir, s)]:
+    """--redo sub: remove sub's record and outputs and those of every later sub-stage, the last sub-stage first and
+    each record before its outputs, so an interruption never leaves a later sub-stage looking done (summary.json, the
+    driver's sign that greedy finished, goes first). run() resumes an interrupted removal (REDO_MARK)."""
+    for s in reversed(SUBSTAGES[SUBSTAGES.index(sub):]):
+        for p in [record_path(gdir, s)] + outputs(gdir, s):
             if os.path.lexists(p):
                 os.remove(p)
         if s == "build" and os.path.isdir(os.path.join(gdir, "build")):
@@ -444,8 +511,9 @@ def code_hashes():
     return out
 
 
-def check_finished(gdir, sub, key):
-    """'done' (same key, outputs present), 'run' (no record, or outputs missing), or raise StaleStage."""
+def finished_state(gdir, sub, key):
+    """'done' (same key, outputs present), 'run' (no record, or outputs missing), or raise StaleStage. Writes
+    nothing."""
     rec = _json(record_path(gdir, sub))
     if not isinstance(rec, dict):
         return "run", None
@@ -454,15 +522,38 @@ def check_finished(gdir, sub, key):
                          f"{key}): rerun with --redo {sub}")
     if not all(os.path.exists(p) for p in outputs(gdir, sub)):
         return "run", rec
+    return "done", rec
+
+
+def note_code(gdir, sub, rec):
+    """Log a module changed under an unchanged version and append it to the record's code_seen, once per new hash:
+    a module is changed when its hash is none of those recorded for it (rec['code'] and code_seen; None, a module
+    not hashed then, is not a hash). A module first hashed now is appended as a baseline, unlogged."""
     now = code_hashes()
-    known = [rec.get("code") or {}] + [e.get("code") or {} for e in rec.get("code_seen") or []]
-    changed = sorted(m for m in now if now[m] is not None and all(k.get(m) not in (None, now[m]) for k in known))
+    known = {}
+    for snap in [rec.get("code") or {}] + [e.get("code") or {} for e in rec.get("code_seen") or []]:
+        for m, h in snap.items():
+            if h is not None:
+                known.setdefault(m, set()).add(h)
+    changed = sorted(m for m in now if now[m] is not None and m in known and now[m] not in known[m])
+    appeared = sorted(m for m in now if now[m] is not None and m not in known)
     if changed:
         C.log(f"code changed since {sub} ({', '.join(changed)}); kept under version {VERSIONS[sub]}; --redo {sub} "
               "to rebuild", STAGE)
-        rec.setdefault("code_seen", []).append({"seen": C.now_ct(), "changed": changed, "code": now})
+    if changed or appeared:
+        entry = {"seen": C.now_ct(), "changed": changed, "code": now}
+        if appeared:
+            entry["appeared"] = appeared
+        rec.setdefault("code_seen", []).append(entry)
         C.write_json(record_path(gdir, sub), rec)
-    return "done", rec
+
+
+def check_finished(gdir, sub, key):
+    """finished_state, then note_code for a finished sub-stage."""
+    state, rec = finished_state(gdir, sub, key)
+    if state == "done":
+        note_code(gdir, sub, rec)
+    return state, rec
 
 
 def write_record(gdir, sub, key, inputs, params, extra=None):
@@ -512,6 +603,8 @@ def run(run_dir, *, threads=8, redo=None, stop_after=None, wait_mem_h=WAIT_MEM_H
     gate = PL.gate_check(run_dir, STAGE, allow_ungated=allow_ungated_recruit)
     if not gate["ok"]:
         # gate_check sets 'step8' only once recruit-qc's gate and fragments' pool have passed
+        if gate.get("step8_running"):
+            raise Step8Running(gate["reason"])
         raise (Step8Mismatch if isinstance(gate.get("step8"), list) else GateRefused)(gate["reason"])
     gdir = stage_dir(run_dir)
     with _locked(gdir):
@@ -541,20 +634,53 @@ class _locked:
         return False
 
 
+def _pending_redo(gdir):
+    try:
+        with open(os.path.join(gdir, REDO_MARK)) as fh:
+            sub = fh.read().strip()
+    except OSError:
+        return None
+    return sub if sub in SUBSTAGES else SUBSTAGES[0]          # an unreadable mark redoes everything
+
+
+def _check_before(ctx, gdir, upto):
+    """Raise StaleStage for a stale sub-stage before `upto`, before a --redo deletes anything; stops at the first
+    sub-stage that is not finished (a later SPEC may read its outputs)."""
+    prev = None
+    for sub in SUBSTAGES[:SUBSTAGES.index(upto)]:
+        spec = SPECS[sub](ctx, prev)
+        key = key_of(prev, VERSIONS[sub], spec["inputs"], spec["params"])
+        if finished_state(gdir, sub, key)[0] != "done":
+            return
+        prev = key
+
+
 def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, mem_guard):
     sweep_tmp(gdir)
-    if redo:
-        remove_from(gdir, redo)
     ctx = {"run_dir": run_dir, "gdir": gdir, "threads": threads, "wait_mem_h": wait_mem_h, "mem_guard": mem_guard,
            "gate": gate}
+    pending = _pending_redo(gdir)
+    starts = [s for s in (redo, pending) if s]
+    if starts:
+        start = min(starts, key=SUBSTAGES.index)
+        if pending:
+            C.log(f"resuming the removal of an interrupted --redo {pending}", STAGE)
+        _check_before(ctx, gdir, start)
+        mark = os.path.join(gdir, REDO_MARK)
+        with open(mark, "w") as fh:
+            fh.write(start + "\n")
+        remove_from(gdir, start)
+        os.remove(mark)
     prev = None
     for sub in SUBSTAGES:
         spec = SPECS[sub](ctx, prev)
         key = key_of(prev, VERSIONS[sub], spec["inputs"], spec["params"])
-        state, _ = check_finished(gdir, sub, key)
+        state, rec = check_finished(gdir, sub, key)
         if state == "done":
             C.log(f"{sub}: done (key {key})", STAGE)
         else:
+            if rec is not None:      # outputs missing: a body that fails after publishing must not leave it done
+                os.remove(record_path(gdir, sub))
             C.log(f"{sub}: start (key {key})", STAGE)
             extra = BODIES[sub](ctx, spec) or {}
             write_record(gdir, sub, key, spec["inputs"], spec["params"], extra)
@@ -584,6 +710,9 @@ def _cli(a):
     except GateRefused as exc:
         print(f"greedy refused: {exc}", file=sys.stderr)
         sys.exit(EXIT_GATE)
+    except Step8Running as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_STEP8_RUNNING)
     except Step8Mismatch as exc:
         print(f"greedy refused: {exc}", file=sys.stderr)
         sys.exit(EXIT_STEP8)

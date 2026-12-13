@@ -1074,6 +1074,23 @@ def _pool_manifest(run_dir, meta):
 TAIL = ("greedy", "cluster-pool", "clearinghouse")
 
 
+def _plant_clearinghouse(run_dir, subdir="greedy"):
+    """clearinghouse/export.json as clearinghouse.export writes it (clusters_subdir, file_stamp inputs of the
+    cluster table and step 8's pool.npz, planted here when missing), then summary.json."""
+    run_dir = str(run_dir)
+    table = f"{subdir}/fragment_clusters.parquet"
+    for rel in (table, "clusters/work/pool.npz"):
+        p = os.path.join(run_dir, rel)
+        if not os.path.exists(p):
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "wb") as fh:
+                fh.write(rel.encode())
+    _plant(run_dir, "clearinghouse/export.json",
+           {"stage": "clearinghouse export", "clusters_subdir": subdir,
+            "inputs": {rel: C.file_stamp(os.path.join(run_dir, rel)) for rel in (table, "clusters/work/pool.npz")}})
+    _plant(run_dir, "clearinghouse/summary.json")
+
+
 def test_adopt_counts_stages_run_by_hand(run_dir, fake):
     for o in PL.OUTPUTS["refine"] + PL.OUTPUTS["checkm1-final"]:
         p = os.path.join(str(run_dir), o)
@@ -1165,8 +1182,9 @@ def test_adopt_counts_greedy_pool_and_clearinghouse_run_by_hand(run_dir, fake):
     """greedy, cluster-pool --clusters-subdir greedy and clearinghouse run by hand after a
     recorded cluster: all three adopted, nothing spawned; without --adopt all three run."""
     st = _record_done(run_dir, "cluster")
-    for o in ("clusters/work/tophits.json", "greedy/summary.json", "clearinghouse/summary.json"):
+    for o in ("clusters/work/tophits.json", "greedy/summary.json"):
         _plant(run_dir, o)
+    _plant_clearinghouse(run_dir)
     _pool_manifest(run_dir, {"stage": "mag_pipeline cluster-pool (decision 8)",
                              "clusters_subdir": "greedy"})
     got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
@@ -1179,13 +1197,40 @@ def test_adopt_counts_greedy_pool_and_clearinghouse_run_by_hand(run_dir, fake):
     assert all(st["stages"][s]["adopted"] and st["stages"][s]["argv"] is None for s in TAIL)
 
 
+def test_adopt_clearinghouse_only_from_the_current_greedy_inputs(run_dir, fake):
+    """clearinghouse is adopted only when its export names greedy/, its input stamps still describe the cluster
+    table and step 8's pool.npz, and its summary is not older than its export: a k-means-era clearinghouse, one made
+    before step 8 or greedy was redone, or one whose export was refreshed without a new summary runs again."""
+    st = _record_done(run_dir, "cluster-pool")
+    plan = lambda: dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["clearinghouse"]  # noqa: E731
+    _plant_clearinghouse(run_dir, subdir="clusters")                # k-means era (or no clusters_subdir at all)
+    assert plan() == "run"
+    _plant_clearinghouse(run_dir)
+    assert plan() == "skip (adopted)"
+    pool = os.path.join(str(run_dir), "clusters", "work", "pool.npz")
+    with open(pool, "ab") as fh:                                    # step 8 redone since the export
+        fh.write(b"more")
+    assert plan() == "run"
+    _plant_clearinghouse(run_dir)
+    st_pool = os.stat(pool)
+    os.utime(pool, ns=(st_pool.st_atime_ns, st_pool.st_mtime_ns + 10**9))   # touched, same bytes: still adopted
+    assert plan() == "skip (adopted)"
+    summary = os.path.join(str(run_dir), "clearinghouse", "summary.json")
+    ex = os.stat(os.path.join(str(run_dir), "clearinghouse", "export.json"))
+    os.utime(summary, ns=(ex.st_atime_ns, ex.st_mtime_ns - 10**9))  # export newer than the summary
+    assert plan() == "run"
+    os.remove(os.path.join(str(run_dir), "clearinghouse", "export.json"))
+    os.utime(summary)
+    assert plan() == "run"
+
+
 def test_adopt_stops_at_the_first_stage_that_runs(run_dir, fake):
     """Once a stage of the plan runs, every later stage without a record runs too (as --redo):
     a lane run whose step 8 has not reached top hits reruns cluster, so greedy/, pool/ and
     clearinghouse/ outputs present from before are not adopted, a greedy pool included."""
     st = _record_done(run_dir, "fragments")
-    for o in ("greedy/summary.json", "clearinghouse/summary.json"):
-        _plant(run_dir, o)
+    _plant(run_dir, "greedy/summary.json")
+    _plant_clearinghouse(run_dir)
     _pool_manifest(run_dir, {"clusters_subdir": "greedy"})
     got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
     assert [got[s] for s in ("cluster",) + TAIL] == ["run"] * 4

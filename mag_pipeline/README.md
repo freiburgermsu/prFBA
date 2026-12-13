@@ -96,8 +96,9 @@ cluster-pool and clearinghouse read the greedy genomes (`--clusters-subdir greed
 and its `clusters_v3/` left the driver on 2026-12-11 with the k-means clusters they merged (DESIGN
 9.0, 9.0a). `--until`, `--only`, `--redo STAGE` (that stage and every later one), `--args
 'STAGE=extra args'`, `--adopt` (stages already run by hand count as done when their outputs
-exist; only stages before the first one that runs, and cluster-pool only when its manifest was
-made from `greedy/`), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
+exist; only stages before the first one that runs; cluster-pool only when its manifest was made
+from `greedy/`; clearinghouse only when its export names `greedy/` and still matches the cluster
+table and step 8's `pool.npz`), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
 own memory guard the driver waits until FM has the stage's expected peak plus `--min-free-gb`
 (20 GB, the FM rule since 2026-12-11) available, plus 50 GB while the step-7/8 lane's current run
 is in step 8 (`runs.lane_state`, from `/mnt/hot/magp_s78/lane.status`; `MAGP_LANE_STATUS=''`
@@ -106,10 +107,15 @@ turns it off, `MAGP_LANE_STEP8_GB` changes it).
 * greedy (`greedy.py`; DESIGN 9.0a) runs its sub-stages targets → map → hits → build → format,
   each with a record and a content key, and refuses before writing anything when step 8 is
   incomplete, inconsistent, not at today's flags, built from step-6/7 files that changed since,
-  or still running (a `mag_pipeline cluster` process on the same `clusters/`): exit 4 for
-  recruit-qc's gate, 5 for step 8, 6 for a stale sub-stage (`--redo SUB` named), 7 when C0 (the
-  step-8 and MAG-target alignments' agreement) is below 0.99, 8 when memory stayed short for
-  `--wait-mem-h` (12 h), 9 when another greedy stage holds `greedy/.lock`. When `clusters/` is a
+  made under other cluster constants (top-hit ratio, cap, credited statuses, seed): exit 4 for
+  recruit-qc's gate, 5 for step 8, 6 for a stale sub-stage (`--redo SUB` named; checked before a
+  `--redo` removes anything), 7 when C0 (the step-8 and MAG-target alignments' agreement) is below
+  0.99, 8 when memory stayed short for `--wait-mem-h` (12 h), 9 when another greedy stage holds
+  `greedy/.lock`, and 10 while step 8 is still running (a temporary of a live writer in
+  `clusters/work`, or a `mag_pipeline cluster` process on the same `clusters/`): wait for it, then
+  rerun greedy; never redo step 8 meanwhile. Temporaries of a dead step 8 (a stopped or killed
+  unit) are not refused; `pipeline gate-check --stage greedy` lists them as `step8_orphans`, to
+  delete by hand. An interrupted `--redo` is finished by the next run (`greedy/.redo`). When `clusters/` is a
   symlink (the lane's `/mnt/hot` runs), `greedy/`, `pool/` and `clearinghouse/` are made beside
   its target and linked from the run (`runs.place_beside_clusters`).
 

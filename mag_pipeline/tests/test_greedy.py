@@ -532,12 +532,27 @@ def test_step8_file_order(s8, override, msg):
     assert len(probs) == 1 and probs[0].startswith(msg)
 
 
-@pytest.mark.parametrize("name", ["contigs.paf.gz.tmp.4242", "reads.paf.gz.tmp.17", ".mm2split.part0", ".mm2split.88",
-                                  ".map.json.part3131", "tophits.npz.tmp.5"])
-def test_step8_running(s8, name):
+@pytest.mark.parametrize("name,pid", [("contigs.paf.gz.tmp.4242", 4242), ("reads.paf.gz.tmp.17", 17),
+                                      (".mm2split.part0", None), (".mm2split.88", 88), (".map.json.part3131", 3131),
+                                      ("tophits.npz.tmp.5", 5)])
+def test_step8_running(s8, name, pid, tmp_path):
+    """A temporary of a live writer (a fake /proc holds its pid) is a running step 8, reported alone; one whose
+    writer is dead is an orphan, ignored by the check and listed by step8_temporaries; one with no pid in its name
+    counts as live."""
+    assert G._temp_pid(name) == pid
     open(os.path.join(s8.w, name), "w").close()
-    probs = G.step8_consistent(s8.run)
-    assert probs == [f"step 8 looks to be running (temporaries in clusters/work: {name})"]
+    proc = tmp_path / "proc"
+    proc.mkdir()
+    if pid is not None:
+        (proc / str(pid)).mkdir()
+    os.remove(os.path.join(s8.w, "map.json"))                      # a running step 8 is reported before the rest
+    assert G.step8_consistent(s8.run, proc=str(proc)) == [
+        f"{G.RUNNING} (temporaries of a live writer in clusters/work: {name})"]
+    assert G.step8_temporaries(s8.run, proc=str(proc)) == ([name], [])
+    if pid is not None:
+        (proc / str(pid)).rmdir()
+        assert G.step8_temporaries(s8.run, proc=str(proc)) == ([], [name])
+        assert G.step8_consistent(s8.run, proc=str(proc)) == ["clusters/work/map.json is missing or unreadable"]
 
 
 def _proc(root, pid, argv, cwd):
@@ -579,7 +594,24 @@ def test_step8_running_scans_processes(tmp_path):
 
 def test_step8_consistent_reports_a_live_step8(s8, monkeypatch):
     monkeypatch.setattr(G, "step8_running", lambda run_dir, proc="/proc": [4242, 4243])
-    assert G.step8_consistent(s8.run) == ["step 8 is running on this clusters/ (pid 4242, 4243)"]
+    assert G.step8_consistent(s8.run) == [f"{G.RUNNING} on this clusters/ (pid 4242, 4243)"]
+
+
+@pytest.mark.parametrize("const,rec,key,value", [
+    ("TOPHIT_RATIO", "top hits", "ratio", 0.8), ("MAX_TOPHITS", "top hits", "max_tophits", 40),
+    ("CAP_RULE", "top hits", "cap_rule", "bound-2026-12-20"),
+    ("CREDITED", "the pool", "credited", frozenset({"RECRUITED"})),
+    ("OWN_GENOME_ROUTES", "the pool", "own_routes", frozenset({"own_genome", "other"})),
+    ("SEED", "the pool", "seed", 7)])
+def test_step8_made_under_other_cluster_constants(s8, monkeypatch, const, rec, key, value):
+    """Top hits or a pool made under cluster constants other than today's are refused (cluster.run's resume would
+    refuse them; the driver skips a cluster stage it recorded as done)."""
+    old = getattr(K, const)
+    monkeypatch.setattr(K, const, value)
+    probs = G.step8_consistent(s8.run)
+    assert len(probs) == 1 and probs[0].startswith(f"step 8 made {rec} with {key}=")
+    monkeypatch.setattr(K, const, old)
+    assert G.step8_consistent(s8.run) == []
 
 
 def test_step8_kinds_must_agree_with_the_pool(tmp_path):
@@ -690,11 +722,12 @@ def test_step8_fresh_big_input_by_mtime(s8):
 
 def test_step8_problems_order(s8):
     """step8_problems: the consistency problems first, the freshness check only when step 8 is consistent."""
-    open(os.path.join(s8.w, "contigs.paf.gz.tmp.1"), "w").close()
+    tmp = os.path.join(s8.w, f"contigs.paf.gz.tmp.{os.getpid()}")    # a live writer
+    open(tmp, "w").close()
     os.remove(os.path.join(s8.run, "fragments", "routing.tsv"))
     probs = G.step8_problems(s8.run)
-    assert len(probs) == 1 and probs[0].startswith("step 8 looks to be running")
-    os.remove(os.path.join(s8.w, "contigs.paf.gz.tmp.1"))
+    assert len(probs) == 1 and probs[0].startswith(G.RUNNING)
+    os.remove(tmp)
     assert G.step8_problems(s8.run) == ["fragments/routing.tsv is missing (step 8 pooled from it)"]
     os.remove(os.path.join(s8.w, "pool.json"))
     assert G.step8_fresh(s8.run) == ["clusters/work/pool.json is missing or unreadable"]
@@ -954,9 +987,12 @@ def test_stage_code_change_logs_and_does_not_raise(run_dir, fake_stage, capsys):
                 in err)
     fake_stage.code["cpg_algos"] = "new"                            # a module the record did not have: no log
     capsys.readouterr()
-    fake_stage.code["greedy"] = "h1"
+    fake_stage.code["greedy"] = "h1"                                # back to a recorded hash: no log
     G.run(run_dir)
     assert "code changed" not in capsys.readouterr().err
+    fake_stage.code["cpg_algos"] = "newer"                          # changed after its first appearance: logged
+    G.run(run_dir)
+    assert "code changed since build (cpg_algos)" in capsys.readouterr().err
 
 
 def test_stage_code_change_is_appended_to_code_seen(run_dir, fake_stage):
@@ -983,14 +1019,25 @@ def test_stage_gate_refusal_writes_nothing(run_dir, fake_stage, monkeypatch):
 def test_stage_with_the_real_gate(tmp_path, monkeypatch):
     """greedy.run through the real pipeline.gate_check: a finished step 8 passes (recruit-qc's gate absent, allowed),
     a step 8 that is running refuses before anything is written; the real bodies are not ported yet."""
+    import subprocess
     run = tmp_path / "run"
     w = make_step8(run)
-    tmp = w + "/contigs.paf.gz.tmp.99"
+    tmp = w + f"/contigs.paf.gz.tmp.{os.getpid()}"                   # a live writer
     open(tmp, "w").close()
-    with pytest.raises(G.Step8Mismatch, match="step 8 is not ready for the greedy stage: step 8 looks to be running"):
+    with pytest.raises(G.Step8Running, match=r"step 8 is not ready for the greedy stage: step 8 is running .*Wait "
+                                             r"for it to finish, then rerun greedy"):
         G.run(str(run), allow_ungated_recruit=True)
+    g = PL.gate_check(str(run), "greedy", allow_ungated=True)
+    assert g["step8_running"] and "Redo step 8" not in g["reason"]
     assert not os.path.lexists(run / "greedy")
     os.remove(tmp)
+    dead = subprocess.Popen(["true"])
+    dead.wait()                                                     # reaped: its /proc entry is gone
+    orphan = w + f"/reads.paf.gz.tmp.{dead.pid}"                    # a killed step 8's leftover: not refused
+    open(orphan, "w").close()
+    g = PL.gate_check(str(run), "greedy", allow_ungated=True)
+    assert g["ok"] and g["step8"] == "ok" and g["step8_orphans"] == [os.path.basename(orphan)]
+    os.remove(orphan)
     with pytest.raises(G.GateRefused, match="recruit/qc/gate.json is missing"):
         G.run(str(run))
     calls = []
@@ -1140,6 +1187,7 @@ def test_remove_from_and_outputs(tmp_path):
 
 
 @pytest.mark.parametrize("exc,code", [(G.GateRefused, PL.GATE_EXIT), (G.Step8Mismatch, G.EXIT_STEP8),
+                                      (G.Step8Running, G.EXIT_STEP8_RUNNING),
                                       (G.StaleStage, G.EXIT_STALE), (G.C0Refused, G.EXIT_C0),
                                       (G.MemoryRefused, G.EXIT_MEM), (G.Busy, G.EXIT_BUSY)])
 def test_cli_exit_codes(monkeypatch, exc, code, capsys):
@@ -1153,7 +1201,8 @@ def test_cli_exit_codes(monkeypatch, exc, code, capsys):
         G._cli(a)
     assert ei.value.code == code and "greedy refused: why" in capsys.readouterr().err
     assert G.EXIT_GATE == PL.GATE_EXIT
-    assert len({G.EXIT_STEP8, G.EXIT_STALE, G.EXIT_C0, G.EXIT_MEM, G.EXIT_BUSY, PL.GATE_EXIT}) == 6
+    assert len({G.EXIT_STEP8, G.EXIT_STALE, G.EXIT_C0, G.EXIT_MEM, G.EXIT_BUSY, G.EXIT_STEP8_RUNNING,
+                PL.GATE_EXIT}) == 7
 
 
 def test_stage_lock_refuses_a_second_run(run_dir, fake_stage):
@@ -1169,6 +1218,74 @@ def test_stage_lock_refuses_a_second_run(run_dir, fake_stage):
         assert os.path.exists(lock)
     G.run(run_dir)
     assert fake_stage.calls == list(G.SUBSTAGES)
+
+
+def test_stage_code_seen_follows_a_module_first_hashed_late(run_dir, fake_stage, capsys):
+    """A module hashed None when the record was written (absent then) gets a baseline when it first appears; every
+    later new hash is logged and recorded."""
+    gdir = G.run(run_dir)
+    capsys.readouterr()
+    for h in ("a", "b", "c"):
+        fake_stage.code["cpg_algos"] = h
+        G.run(run_dir)
+    err = capsys.readouterr().err
+    rec = C.read_json(G.record_path(gdir, "build"))
+    assert [(e["changed"], e.get("appeared")) for e in rec["code_seen"]] == [
+        ([], ["cpg_algos"]), (["cpg_algos"], None), (["cpg_algos"], None)]
+    assert err.count("code changed since build (cpg_algos)") == 2
+
+
+def test_redo_removes_the_last_sub_stage_first_and_resumes(run_dir, fake_stage, monkeypatch):
+    """--redo removes from format back to the sub-stage asked for, each record before its outputs: interrupted
+    while removing build/, summary.json (the driver's sign of a finished greedy) is already gone, and the next run
+    finishes the removal (greedy/.redo) and reruns every sub-stage from the one asked for."""
+    gdir = G.run(run_dir)
+    fake_stage.calls.clear()
+    real = G.shutil.rmtree
+
+    def killed(path, *a, **kw):
+        raise KeyboardInterrupt("killed while removing build/")
+    monkeypatch.setattr(G.shutil, "rmtree", killed)
+    with pytest.raises(KeyboardInterrupt):
+        G.run(run_dir, redo="targets")
+    monkeypatch.setattr(G.shutil, "rmtree", real)
+    assert not os.path.exists(os.path.join(gdir, "summary.json"))
+    assert not PL._outputs_exist(run_dir, "greedy")
+    assert open(os.path.join(gdir, G.REDO_MARK)).read().strip() == "targets"
+    assert os.path.exists(G.record_path(gdir, "targets"))           # not reached yet
+    G.run(run_dir)
+    assert fake_stage.calls == list(G.SUBSTAGES) and not os.path.exists(os.path.join(gdir, G.REDO_MARK))
+
+
+def test_redo_checks_earlier_sub_stages_before_removing(run_dir, fake_stage):
+    """A --redo build while targets is stale refuses (StaleStage naming targets) before anything is removed."""
+    gdir = G.run(run_dir)
+    before = sorted(os.path.relpath(os.path.join(dp, f), gdir) for dp, ds, fs in os.walk(gdir) for f in fs)
+    fake_stage.params["targets"]["v"] = 2
+    with pytest.raises(G.StaleStage, match="--redo targets"):
+        G.run(run_dir, redo="build")
+    after = sorted(os.path.relpath(os.path.join(dp, f), gdir) for dp, ds, fs in os.walk(gdir) for f in fs)
+    assert after == before and not os.path.exists(os.path.join(gdir, G.REDO_MARK))
+
+
+def test_failed_rerun_of_a_sub_stage_leaves_it_unfinished(run_dir, fake_stage, monkeypatch):
+    """A sub-stage rerun because an output went missing loses its record before its body runs: a body that fails
+    after publishing (the hits body's C0 refusal) leaves it to run again, not done on the old record."""
+    gdir = G.run(run_dir)
+    os.remove(G.outputs(gdir, "hits")[0])
+    good = G.BODIES["hits"]
+
+    def fails_after_publishing(ctx, sp):
+        good(ctx, sp)
+        raise G.C0Refused("C0 0.97 < 0.99")
+    monkeypatch.setitem(G.BODIES, "hits", fails_after_publishing)
+    with pytest.raises(G.C0Refused):
+        G.run(run_dir)
+    assert not os.path.exists(G.record_path(gdir, "hits"))
+    monkeypatch.setitem(G.BODIES, "hits", good)
+    fake_stage.calls.clear()
+    G.run(run_dir)
+    assert fake_stage.calls == ["hits"]
 
 
 def test_stage_code_seen_is_not_repeated(run_dir, fake_stage):

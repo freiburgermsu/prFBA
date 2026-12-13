@@ -384,11 +384,18 @@ def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None, check_st
         from . import greedy as GR          # lazily, as recruit
         probs = GR.step8_problems(run_dir)
         out["step8"] = "ok" if not probs else probs
-        if probs:
+        if probs and all(p.startswith(GR.RUNNING) for p in probs):
+            out.update(ok=False, step8_running=True, reason=(
+                "step 8 is not ready for the greedy stage: " + "; ".join(probs)
+                + ". Wait for it to finish, then rerun greedy; do not start cluster on this run while it runs"))
+        elif probs:
             out.update(ok=False, reason=(
                 "step 8 is not ready for the greedy stage: " + "; ".join(probs)
                 + ". Redo step 8 (cluster --redo pool, or --redo map, with --stop-after tophits) from the "
                   "current code snapshot"))
+        _, orphans = GR.step8_temporaries(run_dir)
+        if orphans:
+            out["step8_orphans"] = orphans      # temporaries of a dead step 8: not refused; delete them by hand
     return out
 
 
@@ -492,9 +499,27 @@ def _outputs_exist(run_dir, stage):
 def _adoptable(run_dir, stage):
     """--adopt counts a stage as done only when its outputs exist and, for cluster-pool, were pooled from
     POOL_CLUSTERS_SUBDIR (pool/manifest.json _meta.clusters_subdir; a k-means or V3 pool, or one written before the
-    field, is pooled again, not adopted)."""
+    field, is pooled again, not adopted); for clearinghouse, when its export.json names POOL_CLUSTERS_SUBDIR and its
+    input stamps (the cluster table and step 8's pool.npz) still describe the files (_same_file), and its summary is
+    not older than its export."""
     if not _outputs_exist(run_dir, stage):
         return False
+    if stage == "clearinghouse":
+        ch = os.path.join(run_dir, "clearinghouse")
+        try:
+            ex = C.read_json(os.path.join(ch, "export.json"))
+        except (OSError, ValueError):
+            return False
+        if not isinstance(ex, dict) or ex.get("clusters_subdir") != POOL_CLUSTERS_SUBDIR:
+            return False
+        inputs = ex.get("inputs") or {}
+        want = (f"{POOL_CLUSTERS_SUBDIR}/fragment_clusters.parquet", "clusters/work/pool.npz")
+        if set(want) - set(inputs) or not all(_same_file(os.path.join(run_dir, p), inputs[p]) for p in want):
+            return False
+        try:
+            return os.stat(os.path.join(ch, "summary.json")).st_mtime >= os.stat(os.path.join(ch, "export.json")).st_mtime
+        except OSError:
+            return False
     if stage == "cluster-pool":
         try:
             meta = C.read_json(os.path.join(run_dir, "pool", "manifest.json")).get("_meta") or {}
@@ -502,6 +527,16 @@ def _adoptable(run_dir, stage):
             return False
         return isinstance(meta, dict) and meta.get("clusters_subdir") == POOL_CLUSTERS_SUBDIR
     return True
+
+
+def _same_file(path, rec):
+    """Whether a common.file_stamp record still describes path: the same size, and the same mtime_ns or sha256."""
+    if not isinstance(rec, dict) or not os.path.isfile(path):
+        return False
+    st = os.stat(path)
+    if st.st_size != rec.get("size"):
+        return False
+    return st.st_mtime_ns == rec.get("mtime_ns") or C.sha256_file(path) == rec.get("sha256")
 
 
 def plan(run_dir, st, a):

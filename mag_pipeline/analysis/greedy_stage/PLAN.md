@@ -79,7 +79,10 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
   `key = sha256(json(inputs + params + versions + source stamps))`. It chains the previous sub-stage's key.
 - A finished sub-stage with the same key is skipped. A different key raises `StaleStage` naming the earliest
   sub-stage whose key changed and `--redo <sub-stage>`. `--redo X` removes X's outputs and those of every later
-  sub-stage.
+  sub-stage (implementation, after the 2026-12-12 review: the sub-stages before X are checked first, so a stale
+  one refuses before anything is removed; removal runs from format back to X, each record before its outputs,
+  under a `greedy/.redo` mark that the next run resumes; a sub-stage rerun for a missing output loses its record
+  before its body runs).
 - Keys are content-based, never path-based, so a new code snapshot, a moved run or a symlinked directory does not
   make finished work look stale. This fixes the path-keyed targets_digest in the new stage only; cluster.py and
   fragments.py stay untouched.
@@ -126,7 +129,17 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
    - file order by the files' own mtimes, floored to seconds: queries and `pool.npz` ≤ `pool.json` ≤ the PAFs ≤
      `map.json` ≤ `tophits.npz` ≤ `tophits.json`. This catches a failed step-8 redo that left a new
      `contigs.paf.gz` beside old records;
-   - no `*.paf.gz.tmp.*` or `.mm2split.*` in `clusters/work` (step 8 running);
+   - kinds: a kind is mapped when `map.json` holds its result (cluster.run writes both kinds' flags into params
+     either way), and `pool.npz` must hold queries for exactly the mapped kinds (implementation, 2026-12-12);
+   - `tophits.json` params (ratio, max_tophits, cap_rule) and `pool.json` params (credited, own_routes, seed) equal
+     cluster's constants today (2026-12-12 review: the driver skips a recorded cluster stage, so only greedy would
+     see them change);
+   - step 8 not running: no step-8 temporary of a live writer in `clusters/work` (`<file>.tmp.<pid>`,
+     `.mm2split.<pid>`, `.<file>.part<pid>`; a name without a pid counts as live) and no `mag_pipeline cluster`
+     process on the same physical `clusters/` (the lane keeps its split index outside it, `--tmp-dir`). Checked
+     first and reported alone; it raises `Step8Running` (exit 10) and says to wait, never to redo step 8. A
+     temporary of a dead writer (a stopped or killed unit) is an orphan: not refused, listed in the gate's
+     `step8_orphans` for deletion by hand (2026-12-12 review);
    - no `imports` in `map.json` (the chain never handled imported PAFs).
    A failure raises `Step8Mismatch`, not `StaleStage`, naming both sides and saying "redo step 8"; it never suggests
    `greedy --redo map`.
@@ -267,7 +280,9 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
 - The poplar contig search stays manual, as now.
 
 ## Open, not decided here (Andrew's)
-- Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold, results pending.
+- Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
+  (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is
+  built on that answer, which stays Andrew's to confirm.
 - Objects with gene DNA for all greedy genomes or only pooled ones.
 - QC before or after the fold. A genome can pass QC and also fold; it is reported, not resolved.
 - Whether no-hit fragments the build placed stay clearinghouse queries.

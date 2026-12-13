@@ -117,7 +117,9 @@ turns it off, `MAGP_LANE_STEP8_GB` changes it).
   unit; its pid gone, or reused by a process started after the temporary last changed) are not
   refused; `pipeline gate-check --stage greedy` lists them as `step8_orphans`, to delete by hand.
   An interrupted `--redo` is finished by the next run, the driver's included (`greedy/.redo`,
-  written atomically; a corrupted mark redoes every sub-stage). A `--redo` that cannot check every
+  written atomically; a corrupted mark redoes every sub-stage). Finishing it is not re-checked: it
+  removes what that `--redo` asked for even when an earlier sub-stage has gone stale since, which is
+  then refused (exit 6) as usual. A `--redo` that cannot check every
   earlier sub-stage first (one unfinished before another with a record) is refused: run without
   `--redo` first. When `clusters/` is a
   symlink (the lane's `/mnt/hot` runs), `greedy/`, `pool/` and `clearinghouse/` are made beside

@@ -191,3 +191,78 @@ bacterial MAG cannot be modelled faithfully. The archaeal 21% is reported descri
 
 **4. A context readout:** PGFam D over every pick, before model gates (`D_pgfam_before_model_gates`). The criterion
 stays on the gated cells.
+
+## Result (scored 2026-12-12, ~6:05 PM CST; `score_greedyfold.py` → `results/greedyfold_summary.json`, `results/greedyfold_cells.csv`)
+
+**Verdict under the declared criterion: build them.**
+Both D intervals are above +0.05 for Biolog Jaccard and for PGFam F1, so separate greedy genomes beat folding their
+read mass into the nearest QC-passing MAG.
+
+**Checks first.**
+- The TF run finished at 6:03 PM CST on 12-11: the 2 gate organisms, then 62 of 62 (204 new models and 4 identity
+  rebuilds).
+- Identity: all 6 rebuilds (the 2 gate organisms and 4 in the run) are identical to the FM-built main records, with
+  a pFBA maximum difference of 0. TF-built and FM-built models can therefore share an F.
+- `f_family` and `f_other` match the main run's `null_family` and `null_template` cells on status and all three
+  primary readouts: 338 of 338.
+
+**D = g − F per organism** (F = step 0's fold mix over the f arms that answer, renormalized). Median D, bootstrap 95%
+interval of the median, Wilcoxon p, and the share of organisms with D > 0:
+
+| | readout | n | median D | 95% CI | p | D > 0 |
+|---|---|---:|---:|---|---:|---:|
+| species tier | Biolog Jaccard | 29 | +0.70 | [+0.57, +0.78] | 4e-6 | 93% |
+| | PGFam F1 | 32 | +0.57 | [+0.54, +0.59] | 5e-10 | 100% |
+| | glucose flux, internal | 32 | +0.52 | [+0.44, +0.62] | 9e-9 | 94% |
+| | glucose flux, exchange | 32 | +0.45 | [+0.31, +0.58] | 8e-8 | 91% |
+| genus tier | Biolog Jaccard | 40 | +0.66 | [+0.57, +0.77] | 4e-12 | 98% |
+| | PGFam F1 | 42 | +0.52 | [+0.49, +0.54] | 5e-13 | 100% |
+| | glucose flux, internal | 42 | +0.40 | [+0.30, +0.53] | 1e-12 | 98% |
+| | glucose flux, exchange | 42 | +0.22 | [+0.09, +0.38] | 5e-8 | 88% |
+
+**Each arm alone** (medians, on its own answering set):
+
+| arm | Biolog Jaccard | PGFam F1 | answered of 169 |
+|---|---:|---:|---:|
+| `g_species` (ANI 95.0–99.8) | 0.92 | 0.91 | 33 |
+| `g_genus` (ANI 91.5–95.0) | 0.84 | 0.88 | 42 |
+| `f_family` | 0.29 | 0.55 | 133 |
+| `f_order` | 0.15 | 0.45 | 45 |
+| `f_class` | 0.14 | 0.39 | 46 |
+| `f_phylum` | 0.07 | 0.33 | 48 |
+| `f_other` (another phylum) | 0.09 | 0.27 | 141 |
+
+**The verdict does not rest on the fold mix.** Against the closest fold alone (`f_family`, a MAG sharing a family),
+the greedy genome still wins clearly:
+- Biolog: species +0.48 [+0.36, +0.70], genus +0.47 [+0.33, +0.62];
+- PGFam: species +0.40 [+0.33, +0.44], genus +0.31 [+0.27, +0.38].
+
+Every other fold rank is further away and gives larger D. The all-five-answer sensitivity agrees: Biolog species
++0.74 [+0.69, +0.84] (n 8) and genus +0.60 [+0.30, +0.78] (n 14); PGFam +0.54 and +0.49.
+
+**Context, without a criterion.**
+- **Folding would inflate MAG abundances** (R2_C_D2, `fold_inflation.py`).
+  - The genus fold alone multiplies a fold-target MAG's read pairs by a median ×1.18 (max ×3.03; 5 of 22 MAGs
+    over ×2).
+  - Folding all standing mass onto the nearest MAG gives a median ×1.63 (max ×6.15; 8 of 22 over ×2).
+  - 0.98 M pairs have no MAG sharing their phylum, 46% of the MAGs' own credited total. Folding has no faithful
+    target for these.
+- **Archaea.** 21% of R2_C_D2's standing pairs are haloarchaeal, and all 22 MAGs are bacteria. Folding them would
+  give archaeal reads a bacterial model. Amendment 1 dropped `f_domain`, so this is not scored.
+
+**Limits.**
+- The truth organisms are borrowed from `gem_flux_validation`, not salterns organisms.
+- A greedy genome is modelled as a panel genome at the observed ANI tier. The test does not ask whether short reads
+  pick the right reference; that is the cpg_assign work.
+- n is 29 to 42 per tier (8 to 14 in the all-five sensitivity), because few panel organisms have a reliable
+  same-species or same-genus neighbour.
+- Two design items were not run:
+  - the S tier mix on organisms with both tiers;
+  - the fold mix recomputed on the pooled step-0 distribution of every built sample.
+  Neither can change the verdict, because every single fold rank, including the closest, gives intervals above
+  +0.05 on both primary readouts.
+- Amendment 2's disclosure stands: v1's pre-build PGFam difference was seen before the AF gate.
+
+**What it means for the pipeline.** Building greedy genomes as separate genomes, with objects and GEMs, is supported
+over folding their abundance into MAGs. Whether to build their objects (all greedy genomes, or only pooled ones;
+with gene DNA) stays Andrew's decision. The greedy stage keeps `object_status` "deferred" until then.

@@ -281,6 +281,26 @@ def test_parse_gunc_pilot_maxcss_table(tmp_path):
         "level": "phylum"}
 
 
+@pytest.mark.parametrize("coding", [("True", "False", "nan"), ("1.0", "0.0", "nan"), ("1", "0", ""),
+                                    ("true", "false", "NaN")])
+def test_parse_gunc_reads_bool_and_float_coded_pass(tmp_path, coding):
+    """GUNC 1.1.1 writes pass.GUNC as True/False/nan or, when pd.concat upcasts the column, as 1.0/0.0/nan (a
+    greedy pool, 2026-12-13); both read the same, and qc_rows keeps a passing bin under either."""
+    yes, no, na = coding
+    gd = str(tmp_path / "qc" / "gunc")
+    _write_gunc_table(gd, [("S__pass", "genus", 0.1, 0.0, 0.9, yes), ("S__fail", "phylum", 0.7, 0.4, 0.9, no),
+                           ("S__na", "kingdom", "nan", "nan", "nan", na)])
+    got = Q.parse_gunc(gd)
+    assert (got["S__pass"]["pass"], got["S__fail"]["pass"], got["S__na"]["pass"]) == (True, False, None)
+    _write_checkm2(str(tmp_path / "qc" / "checkm2" / "out" / "quality_report.tsv"),
+                   [(m, 95.0, 95.0, 1.0, "general") for m in ("S__pass", "S__fail", "S__na")])
+    _write_bins(tmp_path / "bins", {m: [("c1", 1000)] for m in ("S__pass", "S__fail", "S__na")})
+    rows = {r["mag"]: r for r in Q.qc_rows(0, str(tmp_path / "bins"), str(tmp_path / "qc"),
+                                           ["S__pass", "S__fail", "S__na"])}
+    assert [(rows[m]["gunc_pass"], rows[m]["keep"]) for m in ("S__pass", "S__fail", "S__na")] == [
+        (True, True), (False, False), (None, False)]
+
+
 def test_parse_gunc_without_a_table(tmp_path):
     assert Q.parse_gunc(str(tmp_path / "no_such_dir")) == {}
     (tmp_path / "empty").mkdir()

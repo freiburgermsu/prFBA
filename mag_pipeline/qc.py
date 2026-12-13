@@ -204,16 +204,23 @@ def _genome_key(name):
     return os.path.basename(str(name)).split(".fa")[0]
 
 
+# GUNC 1.1.1 builds one row per genome and joins them with pd.concat: an unscorable genome's pass.GUNC is NaN, the
+# rest bools, so the column is written as True/False/nan or, depending on the rows, as 1.0/0.0/nan (seen in a greedy
+# pool, 2026-12-13); both codings are read, anything else is None
+_GUNC_PASS = {"true": True, "1": True, "1.0": True, "false": False, "0": False, "0.0": False}
+
+
 def parse_gunc(gunc_dir):
-    """{mag: {pass, css, contamination_portion, rrs, level}} from GUNC's maxCSS table."""
+    """{mag: {pass, css, contamination_portion, rrs, level}} from GUNC's maxCSS table (pass: True, False, or None for
+    an unscorable genome; bool- and float-coded columns alike, _GUNC_PASS)."""
     path = _gunc_table(gunc_dir)
     if not path:
         return {}
     out = {}
     for r in C.read_tsv(path):
-        p = str(r.get("pass.GUNC", "")).strip()
+        p = str(r.get("pass.GUNC", "")).strip().lower()
         out[_genome_key(r["genome"])] = {
-            "pass": True if p == "True" else False if p == "False" else None,
+            "pass": _GUNC_PASS.get(p),
             "css": _num(r.get("clade_separation_score")),
             "contamination_portion": _num(r.get("contamination_portion")),
             "rrs": _num(r.get("reference_representation_score")),

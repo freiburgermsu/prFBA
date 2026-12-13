@@ -224,8 +224,9 @@ def write_bins(members, sources, sample, out_dir):
 
 # ----------------------------------------------------------------------------------- the stage
 def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clusters"):
-    """clusters_subdir: the step-8 output to pool: 'clusters' (cluster stage) or 'clusters_v3'
-    (cluster-merge, V3; the driver's choice since 2026-12-06)."""
+    """clusters_subdir: the step-8 output to pool: 'greedy' (the greedy stage; the driver's choice since
+    2026-12-11), 'clusters' (cluster stage) or 'clusters_v3' (cluster-merge, V3, retired with k-means).
+    pool/ is placed beside a symlinked clusters/ (runs.place_beside_clusters) before anything is written."""
     run_dir = os.path.abspath(run_dir)
     out = os.path.join(run_dir, "pool")
     plan = C.read_json(os.path.join(run_dir, "recruit", "plan.json"))
@@ -258,6 +259,8 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
           f"({sum(1 for v in by_key.values() if v['on_mag_reference']):,} on a MAG's reference)", STAGE)
     if dry_run:
         return by_key
+    from .runs import place_beside_clusters
+    place_beside_clusters(run_dir, "pool")
     bins = os.path.join(out, "cluster_bins")
     qd = os.path.join(out, "qc")
     done = os.path.join(qd, "DONE.json")
@@ -366,6 +369,7 @@ def add_cli(sub):
     p.add_argument("--dry-run", action="store_true", help="count and flag only; run no QC")
     p.add_argument("--force", action="store_true", help="rewrite the bins and rerun CheckM2 and GUNC")
     p.add_argument("--clusters-subdir", default="clusters",
-                   help="step-8 output to pool: clusters (default) or clusters_v3 (cluster-merge)")
+                   help="step-8 output to pool: greedy (the greedy stage; the driver's), clusters (default) or "
+                        "clusters_v3 (cluster-merge, retired)")
     p.set_defaults(fn=lambda a: run(a.run_dir, threads=a.threads, dry_run=a.dry_run, force=a.force,
                                     clusters_subdir=a.clusters_subdir))

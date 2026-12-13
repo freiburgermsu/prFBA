@@ -29,7 +29,8 @@ pairs exported are that subsample's, and their share is the subsample's. sylph 1
 profile -u against GTDB r232 c200: the share of no-hit pairs from a detected species is the sum of
 Sequence_abundance (sylph counts a species only at ANI >= 95 and above its detection limit).
 
-Writes only under <run>/clearinghouse/.
+Writes only under <run>/clearinghouse/, which is placed beside a symlinked clusters/ (runs.place_beside_clusters).
+--clusters-subdir names the fragment table's directory (the driver passes greedy since the greedy stage, 2026-12-11).
 """
 import collections
 import gzip
@@ -109,9 +110,9 @@ def stratum(n):
 
 
 # ------------------------------------------------------------------------------------------ export
-def _no_hit(run_dir):
+def _no_hit(run_dir, clusters_subdir="clusters"):
     import pyarrow.parquet as pq
-    t = pq.read_table(os.path.join(run_dir, "clusters", "fragment_clusters.parquet"),
+    t = pq.read_table(os.path.join(run_dir, clusters_subdir, "fragment_clusters.parquet"),
                       columns=["fragment", "kind", "length", "status"]).to_pydict()
     con, rd = {}, set()
     for fr, k, ln, st in zip(t["fragment"], t["kind"], t["length"], t["status"]):
@@ -124,14 +125,21 @@ def _no_hit(run_dir):
     return con, rd
 
 
-def export(run_dir):
+def export(run_dir, clusters_subdir="clusters"):
+    """Step 8's no-hit contigs and read pairs. The fragment table is <run>/<clusters_subdir>/fragment_clusters.parquet
+    (the greedy stage's greedy/, or step 8's clusters/); pool.npz and the query FASTAs are always step 8's, in
+    <run>/clusters/work. The no-hit set is step 8's no_hit status, the same in either table."""
     run_dir = os.path.abspath(run_dir)
+    if os.path.isabs(clusters_subdir) or ".." in clusters_subdir.split(os.sep):
+        raise ValueError(f"--clusters-subdir must be a directory inside the run: {clusters_subdir!r}")
     work = os.path.join(run_dir, "clusters", "work")
-    con, rd = _no_hit(run_dir)
+    con, rd = _no_hit(run_dir, clusters_subdir)
     z = np.load(os.path.join(work, "pool.npz"))
     names = z["contig_names"]
     ords = z["read_ordinal"] if "read_ordinal" in z.files else np.zeros(0, dtype=np.int64)
     reads_fa = os.path.join(work, "queries_reads.fa.gz")
+    from .runs import place_beside_clusters          # after the inputs are read, before anything is written
+    place_beside_clusters(run_dir, "clearinghouse")
     # contigs: queries_contigs.fa holds c<j> for pool.npz contig_names[j]
     od = _out(run_dir, "contigs")
     os.makedirs(od, exist_ok=True)
@@ -180,14 +188,14 @@ def export(run_dir):
         for f in ("profile_gtdb_r232.tsv", "profile_gtdb_r232.json"):
             if os.path.isfile(os.path.join(rdir, f)):
                 os.remove(os.path.join(rdir, f))
-    info = dict(stage="clearinghouse export", created=C.now_ct(), sample=sample,
+    table = f"{clusters_subdir}/fragment_clusters.parquet"
+    info = dict(stage="clearinghouse export", created=C.now_ct(), sample=sample, clusters_subdir=clusters_subdir,
                 contigs_sha256=c_sha, reads_sha256=rh.hexdigest(),
                 contigs=dict(n=len(recs), bp=sum(len(s) for _, s in recs),
                              by_length=dict(collections.Counter(stratum(len(s)) for _, s in recs))),
                 read_pairs=dict(n=n_pairs, of_subsample=int(len(ords)),
                                 note="step 8's random subsample of the pool; no-hit status exists only for it"),
-                inputs={p: C.file_stamp(os.path.join(run_dir, p)) for p in
-                        ("clusters/fragment_clusters.parquet", "clusters/work/pool.npz")})
+                inputs={p: C.file_stamp(os.path.join(run_dir, p)) for p in (table, "clusters/work/pool.npz")})
     C.write_json(_out(run_dir, "export.json"), info)
     C.log(f"exported {len(recs):,} no-hit contigs and {n_pairs:,} no-hit pairs -> {_out(run_dir)}", STAGE)
     return info
@@ -314,12 +322,16 @@ def summarize(run_dir):
     return res
 
 
-def local(run_dir, sylph_db=SYLPH_DB, threads=8):
+def local(run_dir, sylph_db=SYLPH_DB, threads=8, clusters_subdir="clusters"):
     """What runs on FM (the driver's clearinghouse stage): export, the reads profile, and the summary. The
     contig search needs the skani databases on poplar: contigs/run_skani.sh there, then `summarize` again."""
-    export(run_dir)
+    export(run_dir, clusters_subdir)
     reads(run_dir, sylph_db, threads)
     return summarize(run_dir)
+
+
+SUBDIR_HELP = ("the run's subdirectory holding fragment_clusters.parquet (default clusters; the driver passes greedy, the "
+               "greedy stage's); pool.npz and the query FASTAs are read from clusters/work either way")
 
 
 def add_cli(sub):
@@ -327,7 +339,8 @@ def add_cli(sub):
     sp = p.add_subparsers(dest="action", required=True)
     e = sp.add_parser("export")
     e.add_argument("--run-dir", required=True)
-    e.set_defaults(fn=lambda a: export(a.run_dir))
+    e.add_argument("--clusters-subdir", default="clusters", help=SUBDIR_HELP)
+    e.set_defaults(fn=lambda a: export(a.run_dir, a.clusters_subdir))
     c = sp.add_parser("contigs")
     c.add_argument("--run-dir", required=True)
     c.add_argument("--db", action="append", required=True, help="name=skani database (repeat)")
@@ -342,7 +355,8 @@ def add_cli(sub):
     lo.add_argument("--run-dir", required=True)
     lo.add_argument("--sylph-db", default=SYLPH_DB)
     lo.add_argument("--threads", type=int, default=8)
-    lo.set_defaults(fn=lambda a: local(a.run_dir, a.sylph_db, a.threads))
+    lo.add_argument("--clusters-subdir", default="clusters", help=SUBDIR_HELP)
+    lo.set_defaults(fn=lambda a: local(a.run_dir, a.sylph_db, a.threads, a.clusters_subdir))
     s = sp.add_parser("summarize")
     s.add_argument("--run-dir", required=True)
     s.set_defaults(fn=lambda a: summarize(a.run_dir))

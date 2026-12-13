@@ -1,0 +1,616 @@
+"""mag_pipeline.greedy: the greedy cover and genus fold of step 8's top hits, as a pipeline stage.
+
+Andrew retired step 8's k-means on 2026-12-09 ("Greedy cover REPLACES step 8's k-means") and approved this stage on
+2026-12-11 ~5:16 PM CST ("yes, incorporate the greedy stage"). It ports, behaviour unchanged, the taxfold session's
+per-sample production chain (_cpg_prod/run_chain.sh): cpg_prod targets, map-mags and hits, cpg_algos G1m with the FG
+genus fold, and cpg_pool's step-8 cluster format. The plan, its review and the parity record are in
+analysis/greedy_stage/ (PLAN.md).
+
+    python -m mag_pipeline greedy --run-dir R [--threads 8] [--redo targets|map|hits|build|format]
+                                  [--stop-after targets|map|hits|build] [--wait-mem-h 12] [--no-mem-guard]
+
+Sub-stages, each with a record and a content key (never a path), skipped when finished with the same key:
+
+    targets  greedy/stage/targets.json  mag_targets.fa/.json: the final MAGs and their selected step-1 refs
+    map      greedy/stage/map.json      mags_contigs.paf.gz, mags_reads.paf.gz: step 8's queries on those targets,
+                                        with step 8's presets and flags
+    hits     greedy/stage/hits.json     hits.npz (cpg_assign.build_hits) and C0, the agreement of the step-8 and
+                                        MAG-target alignments; C0 < 0.99 refuses before the build
+    build    greedy/build/build.json    cpg_algos G1m (--prod --half all, uninformative ignore, censor_n 1000)
+    format   greedy/summary.json        clusters.tsv, fragment_clusters.parquet, synth/manifest.json, greedy_map.tsv:
+                                        step 8's cluster format, read by cluster-pool and clearinghouse
+                                        (--clusters-subdir greedy)
+
+A key covers the sub-stage's input files (sha256 under 64 MB, size and mtime_ns above), step 8's stored
+fingerprints, the parameters and cluster constants it uses (by value), source stamps of the few step-8 functions it
+calls, and VERSIONS[sub-stage], which is bumped when that sub-stage's output would change. Whole-file hashes of the
+modules are recorded, not keyed: a code change under an unchanged version is logged, not refused. A changed key
+raises StaleStage naming --redo <sub-stage>; --redo X removes X and every later sub-stage.
+
+Before anything runs: recruit-qc's gate, fragments' step-6 stamp and step 8 (step8_problems: complete, consistent
+with its own records and files, at the current flags, and built from the current step-6 and step-7 files), as the
+driver's gate checks them (pipeline.gate_check). A failure exits with its own code and writes nothing: 4 for
+recruit-qc's gate or fragments' pool (pipeline.GATE_EXIT), 5 for step 8, 6 for a stale sub-stage, 7 for C0, 8 for
+memory, 9 when another greedy stage holds the run's lock (greedy/.lock). Step 8 also counts as running while a
+'mag_pipeline cluster' process has the same clusters/ (its split index may be elsewhere).
+
+greedy/ is placed beside a symlinked clusters/ (runs.place_beside_clusters); every temporary is inside it.
+CPU only: minimap2 must stay on step 8's alignment-score scale, and the build is single-thread sparse work.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import inspect
+import json
+import os
+import re
+import shutil
+import sys
+import time
+import zipfile
+
+from . import common as C
+from . import runs as RU
+
+STAGE = "greedy"
+SUBSTAGES = ("targets", "map", "hits", "build", "format")
+#: bump a sub-stage's version when its output would change (tests/test_greedy.py holds golden digests per version)
+VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 1, "format": 1}
+BIG_FILE = 64 * 1024 * 1024          # stamped by size and mtime_ns at or above this; sha256 below
+C0_MIN = 0.99                        # the chain owner's rule: C0 "must read passed True"
+# memory of the build (GiB): max(base + per_M x fragments / 1e6, floor). Points: 8.39 at 12.15 M (R2_C_D2, -p 0.2,
+# 32.5 M hit rows); 12.68 at 28.12 M (SF2_A_H2O, -p 0.5 hits, 33.0 M hit rows). The floor (12.7 + 2) covers hit-row
+# growth until SF2's -p 0.2 build is measured.
+MEM_BASE_GIB, MEM_PER_M_GIB, MEM_FLOOR_GIB = 6.0, 0.35, 14.7
+MEM_POLL_S = 300
+WAIT_MEM_H = 12.0
+TMP_PREFIX = ".tmp-"
+LOCK_NAME = ".lock"                  # flock held by a running stage (not a temporary: never swept)
+# exit codes: 4 is pipeline.GATE_EXIT (recruit-qc's gate or fragments' pool refused)
+EXIT_GATE, EXIT_STEP8, EXIT_STALE, EXIT_C0, EXIT_MEM, EXIT_BUSY = 4, 5, 6, 7, 8, 9
+
+
+class StaleStage(RuntimeError):
+    """A finished sub-stage's key no longer matches its inputs."""
+
+
+class GateRefused(RuntimeError):
+    """recruit-qc's gate (or fragments' pool) refuses the stage, as pipeline.gate_check refuses fragments and
+    cluster; fix step 6 or 7, not step 8."""
+
+
+class Step8Mismatch(RuntimeError):
+    """Step 8 is incomplete, inconsistent or stale for this stage (redo step 8, not this stage)."""
+
+
+class C0Refused(RuntimeError):
+    """The step-8 and MAG-target alignments disagree (C0 below C0_MIN)."""
+
+
+class MemoryRefused(RuntimeError):
+    """MemAvailable stayed below the need for --wait-mem-h."""
+
+
+class Busy(RuntimeError):
+    """Another greedy stage holds this run's lock."""
+
+
+# ------------------------------------------------------------------------------------------------ stamps and keys
+def stamp(path):
+    """Content stamp of a file, never its path: {'sha256', 'size'} below BIG_FILE, {'size', 'mtime_ns'} at or above
+    (rsync -a, which the hot-room mover uses, keeps both); None when the file is missing."""
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        return None
+    if st.st_size >= BIG_FILE:
+        return {"size": st.st_size, "mtime_ns": st.st_mtime_ns}
+    return {"sha256": C.sha256_file(path), "size": st.st_size}
+
+
+def source_stamp(*funcs):
+    """sha256 of the source of each function, in order: keys the few step-8 functions the stage calls without
+    keying the whole of cluster.py, which is edited often for other reasons."""
+    h = hashlib.sha256()
+    for f in funcs:
+        h.update(f"{f.__module__}.{f.__qualname__}\n".encode())
+        h.update(inspect.getsource(f).encode())
+    return h.hexdigest()
+
+
+def key_of(*parts):
+    """sha256 (first 16 hex) of the canonical JSON of the parts."""
+    return hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
+def _json(path):
+    try:
+        return C.read_json(path)
+    except (OSError, ValueError):
+        return None
+
+
+def npz_len(path, key):
+    """Length of one array in an .npz from its header, without loading the array."""
+    import numpy as np
+    fmt = np.lib.format
+    with zipfile.ZipFile(path) as z, z.open(f"{key}.npy") as fh:
+        version = fmt.read_magic(fh)
+        read = fmt.read_array_header_1_0 if version == (1, 0) else fmt.read_array_header_2_0
+        shape = read(fh)[0]
+    return int(shape[0]) if shape else 1
+
+
+def nfrag(run_dir):
+    """Step 8's fragments: contigs plus read pairs in clusters/work/pool.npz (setup_prod's 'fragments')."""
+    p = os.path.join(run_dir, "clusters", "work", "pool.npz")
+    with zipfile.ZipFile(p) as z:
+        names = z.namelist()
+    return npz_len(p, "contig_names") + (npz_len(p, "read_ordinal") if "read_ordinal.npy" in names else 0)
+
+
+def need_gib(n_fragments):
+    return max(MEM_BASE_GIB + MEM_PER_M_GIB * n_fragments / 1e6, MEM_FLOOR_GIB)
+
+
+# ----------------------------------------------------------------------------------------------- step-8 checks
+_CMD = re.compile(r"\[M::main\] CMD: (.*)$")
+# (map.json result key, map.json params key, PAF, queries, pool.npz array that counts the kind's queries)
+_STEP8_KINDS = (("contigs", "contig", "contigs.paf.gz", "queries_contigs.fa", "contig_names"),
+                ("reads", "reads", "reads.paf.gz", "queries_reads.fa.gz", "read_ordinal"))
+# step-8 temporaries: '<file>.tmp.<pid>' (PAFs, parquet, atomic_open), '.mm2split.<pid>' (minimap2's split index
+# without --tmp-dir), '.<file>.part<pid>' (cluster's atomic JSON)
+_TEMP = re.compile(r"\.tmp\.|^\.mm2split|^\..+\.part\d+$")
+
+
+def step8_flags():
+    """The minimap2 presets and flags step 8 must have used: {'contig': [...], 'reads': [...]} from cluster."""
+    from . import cluster as K
+    return {"contig": [K.CONTIG_PRESET, *K.CONTIG_MM_EXTRA], "reads": [K.READ_PRESET, *K.READ_MM_EXTRA]}
+
+
+def _cmd_flags(log_path, n):
+    """The n tokens after '-x' on the last '[M::main] CMD:' line of a minimap2 log, or None."""
+    cmd = None
+    try:
+        with open(log_path, errors="replace") as fh:
+            for line in fh:
+                m = _CMD.search(line.rstrip("\n"))
+                if m:
+                    cmd = m.group(1).split()
+    except OSError:
+        return None
+    if not cmd or "-x" not in cmd:
+        return None
+    i = cmd.index("-x")
+    return cmd[i + 1:i + 1 + n]
+
+
+def step8_consistent(run_dir):
+    """Problems (list of str; empty when fine) with step 8 as the greedy stage reads it: its records exist and chain
+    (map.json params.pool = pool.json fingerprint, tophits.json params.map = map.json fingerprint); map.json and the
+    PAF logs carry today's presets and flags (cluster's); the files are in the order step 8 writes them (mtimes
+    floored to seconds: queries and pool.npz <= pool.json <= PAFs <= map.json <= tophits.npz <= tophits.json), which
+    a failed step-8 redo that replaced one PAF breaks; no step-8 temporary is present (step 8 running); no imported
+    PAF (the chain never handled one). Reads nothing large."""
+    w = os.path.join(os.path.abspath(run_dir), "clusters", "work")
+    probs = []
+    recs = {n: _json(os.path.join(w, f"{n}.json")) for n in ("pool", "map", "tophits")}
+    for n, r in recs.items():
+        if not isinstance(r, dict):
+            probs.append(f"clusters/work/{n}.json is missing or unreadable")
+    for f in ("pool.npz", "tophits.npz"):
+        if not os.path.isfile(os.path.join(w, f)):
+            probs.append(f"clusters/work/{f} is missing")
+    if probs:
+        return probs
+    pool, mp, th = recs["pool"], recs["map"], recs["tophits"]
+    mparams, tparams = mp.get("params") or {}, th.get("params") or {}
+    if mparams.get("pool") != pool.get("fingerprint"):
+        probs.append(f"map.json was made from pool {mparams.get('pool')}, pool.json is {pool.get('fingerprint')}")
+    if tparams.get("map") != mp.get("fingerprint"):
+        probs.append(f"tophits.json was made from map {tparams.get('map')}, map.json is {mp.get('fingerprint')}")
+    if "imports" in mparams or any(isinstance(mp.get(k), dict) and mp[k].get("imported") for k in ("contigs", "reads")):
+        probs.append("map.json records imported PAFs; the greedy stage reads only PAFs mapped under clusters/work")
+    want = step8_flags()
+    with zipfile.ZipFile(os.path.join(w, "pool.npz")) as z:
+        arrays = z.namelist()
+    queries_first, pafs = [], []
+    for res_key, kind, paf, queries, array in _STEP8_KINDS:
+        # a kind was mapped when map.json holds its result (cluster.run records the flags of both kinds in params
+        # and skips a kind the pool does not hold); the pool must agree
+        mapped = isinstance(mp.get(res_key), dict)
+        pooled = f"{array}.npy" in arrays and npz_len(os.path.join(w, "pool.npz"), array) > 0
+        if mapped != pooled:
+            probs.append(f"map.json {'maps' if mapped else 'does not map'} {res_key}, but pool.npz holds "
+                         f"{'some' if pooled else 'none'}")
+        if not mapped:
+            continue
+        flags = mparams.get(kind)
+        if flags is None or list(flags) != want[kind]:
+            probs.append(f"step 8 mapped {res_key} with {' '.join(flags or ['(no flags)'])}; today's flags are "
+                         f"{' '.join(want[kind])}")
+        got = _cmd_flags(os.path.join(w, paf + ".log"), len(want[kind]))
+        if got != want[kind]:
+            probs.append(f"clusters/work/{paf}.log's minimap2 command carries {got}, not {want[kind]}")
+        for f in (paf, queries):
+            if not os.path.isfile(os.path.join(w, f)):
+                probs.append(f"clusters/work/{f} is missing")
+        pafs.append(paf)
+        queries_first.append(queries)
+    if not pafs and not probs:
+        probs.append("map.json maps neither contigs nor reads")
+    if probs:
+        return probs
+    sec = {f: int(os.stat(os.path.join(w, f)).st_mtime) for f in
+           queries_first + ["pool.npz", "pool.json", "map.json", "tophits.npz", "tophits.json"] + pafs}
+    chain = (queries_first + ["pool.npz"], ["pool.json"], pafs, ["map.json"], ["tophits.npz"], ["tophits.json"])
+    for before, after in zip(chain, chain[1:]):
+        for a in before:
+            for b in after:
+                if sec[a] > sec[b]:
+                    probs.append(f"clusters/work/{a} is newer than {b}: step 8 was redone in part (a failed redo?)")
+    temps = sorted(f for f in os.listdir(w) if _TEMP.search(f))
+    if temps:
+        probs.append(f"step 8 looks to be running (temporaries in clusters/work: {', '.join(temps[:3])})")
+    live = step8_running(run_dir)
+    if live:
+        probs.append(f"step 8 is running on this clusters/ (pid {', '.join(map(str, live[:3]))})")
+    return probs
+
+
+def _argv_run_dir(argv, cwd):
+    """The --run-dir of a 'mag_pipeline cluster' command line, else None. (Not 'pipeline run': the driver is the
+    greedy stage's own parent, and it runs step 8 as a 'mag_pipeline cluster' child, which is matched.)"""
+    if "mag_pipeline" not in argv:
+        return None
+    rest = argv[argv.index("mag_pipeline") + 1:]
+    if not rest or rest[0] != "cluster":
+        return None
+    for i, tok in enumerate(rest):
+        if tok == "--run-dir" and i + 1 < len(rest):
+            return os.path.join(cwd, rest[i + 1])
+        if tok.startswith("--run-dir="):
+            return os.path.join(cwd, tok.split("=", 1)[1])
+    return None
+
+
+def step8_running(run_dir, proc="/proc"):
+    """Pids of live 'python -m mag_pipeline cluster' processes (and wrappers such as /usr/bin/time around them) whose
+    run directory's clusters/ is this run's (same physical directory). The step-7/8 lane keeps minimap2's split index
+    outside clusters/work (--tmp-dir), so the temporaries check alone would miss it."""
+    mine = os.path.realpath(os.path.join(run_dir, "clusters"))
+    me, hits = os.getpid(), []
+    try:
+        pids = [int(p) for p in os.listdir(proc) if p.isdigit()]
+    except OSError:
+        return hits
+    for pid in pids:
+        if pid == me:
+            continue
+        try:
+            with open(os.path.join(proc, str(pid), "cmdline"), "rb") as fh:
+                argv = [a.decode(errors="replace") for a in fh.read().split(b"\0") if a]
+            cwd = os.readlink(os.path.join(proc, str(pid), "cwd"))
+        except OSError:
+            continue
+        rd = _argv_run_dir(argv, cwd)
+        if rd and os.path.realpath(os.path.join(rd, "clusters")) == mine:
+            hits.append(pid)
+    return sorted(hits)
+
+
+def step8_fresh(run_dir):
+    """Problems (list of str) when a step-6 or step-7 file step 8 was built from has changed since: each file in
+    clusters/work/pool.json params.inputs, judged under this run (the recorded path is ignored; os.stat follows the
+    /mnt/hot links), must have the recorded size and sha256 (mtime_ns when no sha256 was recorded), and a file absent
+    then must be absent now."""
+    run_dir = os.path.abspath(run_dir)
+    pool = _json(os.path.join(run_dir, "clusters", "work", "pool.json"))
+    if not isinstance(pool, dict):
+        return ["clusters/work/pool.json is missing or unreadable"]
+    probs = []
+    for rel, rec in sorted(((pool.get("params") or {}).get("inputs") or {}).items()):
+        p = os.path.join(run_dir, rel)
+        if rec is None:
+            if os.path.exists(p):
+                probs.append(f"{rel} exists now but did not when step 8 pooled")
+            continue
+        if not os.path.isfile(p):
+            probs.append(f"{rel} is missing (step 8 pooled from it)")
+            continue
+        st = os.stat(p)
+        if rec.get("size") is not None and st.st_size != rec["size"]:
+            probs.append(f"{rel} changed since step 8 pooled (size {st.st_size:,}, was {rec['size']:,})")
+        elif rec.get("sha256"):
+            if C.sha256_file(p) != rec["sha256"]:
+                probs.append(f"{rel} changed since step 8 pooled (sha256)")
+        elif rec.get("mtime_ns") is not None and st.st_mtime_ns != rec["mtime_ns"]:
+            probs.append(f"{rel} changed since step 8 pooled (mtime)")
+    return probs
+
+
+def step8_problems(run_dir):
+    """step8_consistent, then step8_fresh: what pipeline.gate_check refuses greedy for."""
+    return step8_consistent(run_dir) or step8_fresh(run_dir)
+
+
+# ------------------------------------------------------------------------------------------------------ lineages
+def lineage_digest(lineages_tsv, gids):
+    """sha256 of the GTDB species, genus and family of the given gids in REFDB's lineages.tsv (absent or unnamed gids
+    as null), sorted by gid. Keys what the fold can read, not the shared table, which grows with REFDB."""
+    from . import taxfold as TF
+    lin = TF.gtdb_lineages(lineages_tsv)
+    rows = {g: lin.get(g) for g in sorted(set(gids))}
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, default=str).encode()).hexdigest()
+
+
+# --------------------------------------------------------------------------------------- placement and publishing
+def stage_dir(run_dir):
+    """The physical greedy/ directory: placed beside a symlinked clusters/, else <run>/greedy."""
+    run_dir = os.path.abspath(run_dir)
+    placed = RU.place_beside_clusters(run_dir, STAGE)
+    if placed is None:
+        d = os.path.join(run_dir, STAGE)
+        C.check_writable(os.path.join(d, "x"))
+        os.makedirs(d, exist_ok=True)
+        placed = os.path.realpath(d)
+    return placed
+
+
+def sweep_tmp(gdir):
+    """Remove temporaries a crashed run left in the stage directory (and its stage/ and build/)."""
+    for d in (gdir, os.path.join(gdir, "stage"), os.path.join(gdir, "build")):
+        if not os.path.isdir(d):
+            continue
+        for n in os.listdir(d):
+            if n.startswith(TMP_PREFIX) or ".tmp." in n:
+                p = os.path.join(d, n)
+                shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
+                C.log(f"removed a stale temporary {p}", STAGE)
+
+
+def tmp_dir(gdir, sub):
+    import tempfile
+    return tempfile.mkdtemp(prefix=f"{TMP_PREFIX}{sub}-{os.getpid()}-", dir=gdir)
+
+
+def publish(tmp, dest):
+    """os.replace tmp onto dest, both on one filesystem (asserted, so a misplaced temporary fails before work is
+    lost rather than with EXDEV after it). A directory dest is replaced whole."""
+    parent = os.path.dirname(dest) or "."
+    if os.stat(tmp).st_dev != os.stat(parent).st_dev:
+        raise OSError(f"{tmp} and {dest} are on different filesystems")
+    C.check_writable(dest)
+    if os.path.isdir(dest) and not os.path.islink(dest):
+        old = os.path.join(parent, f"{TMP_PREFIX}old-{os.path.basename(dest)}-{os.getpid()}")   # swept if left
+        os.replace(dest, old)
+        os.replace(tmp, dest)
+        shutil.rmtree(old)
+    else:
+        os.replace(tmp, dest)
+
+
+# ---------------------------------------------------------------------------------------------- sub-stage records
+def record_path(gdir, sub):
+    if sub == "build":
+        return os.path.join(gdir, "build", "build.json")
+    if sub == "format":
+        return os.path.join(gdir, "summary.json")
+    return os.path.join(gdir, "stage", f"{sub}.json")
+
+
+def outputs(gdir, sub):
+    """The files a finished sub-stage leaves (besides its record)."""
+    st = os.path.join(gdir, "stage")
+    return {"targets": [os.path.join(st, "mag_targets.fa"), os.path.join(st, "mag_targets.json")],
+            "map": [os.path.join(st, "mags_contigs.paf.gz")],
+            "hits": [os.path.join(st, "hits.npz")],
+            "build": [os.path.join(gdir, "build", n) for n in
+                      ("assignment.parquet", "cover.tsv", "genomes.tsv", "fold_genus.tsv", "fold_check.tsv",
+                       "trajectory.tsv", "metrics.json")],
+            "format": [os.path.join(gdir, n) for n in
+                       ("clusters.tsv", "fragment_clusters.parquet", "greedy_map.tsv", "synth/manifest.json")],
+            }[sub]
+
+
+def remove_from(gdir, sub):
+    """--redo sub: remove sub's outputs and record and those of every later sub-stage."""
+    for s in SUBSTAGES[SUBSTAGES.index(sub):]:
+        for p in outputs(gdir, s) + [record_path(gdir, s)]:
+            if os.path.lexists(p):
+                os.remove(p)
+        if s == "build" and os.path.isdir(os.path.join(gdir, "build")):
+            shutil.rmtree(os.path.join(gdir, "build"))
+        if s == "format" and os.path.isdir(os.path.join(gdir, "synth")):
+            shutil.rmtree(os.path.join(gdir, "synth"))
+        if s == "map":
+            for n in os.listdir(os.path.join(gdir, "stage")) if os.path.isdir(os.path.join(gdir, "stage")) else ():
+                if n.startswith("mags_") and n.endswith((".paf.gz", ".paf.gz.log")):
+                    os.remove(os.path.join(gdir, "stage", n))
+    C.log(f"--redo {sub}: removed {', '.join(SUBSTAGES[SUBSTAGES.index(sub):])}", STAGE)
+
+
+CODE_MODULES = ("cpg_prod", "cpg_assign", "cpg_algos", "taxfold", "cpg_pool", "greedy")
+
+
+def code_hashes():
+    """Whole-file sha256 of the modules behind the stage: recorded, not keyed."""
+    out = {}
+    for m in CODE_MODULES:
+        p = os.path.join(C.PKG, f"{m}.py")
+        out[m] = C.sha256_file(p) if os.path.isfile(p) else None
+    return out
+
+
+def check_finished(gdir, sub, key):
+    """'done' (same key, outputs present), 'run' (no record, or outputs missing), or raise StaleStage."""
+    rec = _json(record_path(gdir, sub))
+    if not isinstance(rec, dict):
+        return "run", None
+    if rec.get("key") != key:
+        raise StaleStage(f"{sub} was made from other inputs, parameters or versions (key {rec.get('key')}, now "
+                         f"{key}): rerun with --redo {sub}")
+    if not all(os.path.exists(p) for p in outputs(gdir, sub)):
+        return "run", rec
+    now = code_hashes()
+    known = [rec.get("code") or {}] + [e.get("code") or {} for e in rec.get("code_seen") or []]
+    changed = sorted(m for m in now if now[m] is not None and all(k.get(m) not in (None, now[m]) for k in known))
+    if changed:
+        C.log(f"code changed since {sub} ({', '.join(changed)}); kept under version {VERSIONS[sub]}; --redo {sub} "
+              "to rebuild", STAGE)
+        rec.setdefault("code_seen", []).append({"seen": C.now_ct(), "changed": changed, "code": now})
+        C.write_json(record_path(gdir, sub), rec)
+    return "done", rec
+
+
+def write_record(gdir, sub, key, inputs, params, extra=None):
+    rec = {"stage": f"{STAGE}:{sub}", "key": key, "version": VERSIONS[sub], "inputs": inputs, "params": params,
+           "code": code_hashes(), "provenance": C.code_provenance(), "finished": C.now_ct()}
+    rec.update(extra or {})
+    path = record_path(gdir, sub)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    C.write_json(path, rec)
+    return rec
+
+
+# ------------------------------------------------------------------------------------------------------- memory
+def wait_for_memory(need, *, keep_free=None, wait_h=WAIT_MEM_H, poll_s=MEM_POLL_S, what="build", clock=time.time,
+                    sleep=time.sleep):
+    """Wait until MemAvailable covers need + KEEP_FREE_GB + the lane's step-8 reserve (runs.lane_state, re-read at
+    each poll); MemoryRefused after wait_h. Returns {'available_gib', 'need_gib', 'keep_free_gib', 'reserve_gib',
+    'lane_run', 'lane_status', 'waited_s'}, recorded in build.json."""
+    from . import cluster as K
+    keep_free = K.KEEP_FREE_GB if keep_free is None else keep_free
+    t0, last = clock(), -1e9
+    while True:
+        lane = RU.lane_state()
+        reserve = lane["reserve_gb"]
+        why = f" + {reserve:.0f} lane reserve for {lane['lane_run']} ({lane['status']})" if reserve else ""
+        avail = K._mem_available_gb()
+        want = need + keep_free + reserve
+        if avail >= want:
+            return {"available_gib": round(avail, 1), "need_gib": round(need, 2), "keep_free_gib": keep_free,
+                    "reserve_gib": reserve, "lane_run": lane["lane_run"], "lane_status": lane["status"],
+                    "waited_s": round(clock() - t0)}
+        if clock() - t0 >= wait_h * 3600:
+            raise MemoryRefused(f"{what}: MemAvailable stayed below {want:.0f} GiB ({need:.1f} needed + {keep_free} "
+                                f"kept free{why}) for {wait_h} h; last {avail:.0f} GiB")
+        if clock() - last >= 1800:
+            C.log(f"{what}: waiting for memory ({avail:.0f} GiB available, need {want:.0f}{why})", STAGE)
+            last = clock()
+        sleep(poll_s)
+
+
+# ------------------------------------------------------------------------------------------------------ the stage
+def run(run_dir, *, threads=8, redo=None, stop_after=None, wait_mem_h=WAIT_MEM_H, mem_guard=True,
+        allow_ungated_recruit=False):
+    """Run the sub-stages that are not finished (module docstring)."""
+    from . import pipeline as PL
+    run_dir = os.path.abspath(run_dir)
+    gate = PL.gate_check(run_dir, STAGE, allow_ungated=allow_ungated_recruit)
+    if not gate["ok"]:
+        # gate_check sets 'step8' only once recruit-qc's gate and fragments' pool have passed
+        raise (Step8Mismatch if isinstance(gate.get("step8"), list) else GateRefused)(gate["reason"])
+    gdir = stage_dir(run_dir)
+    with _locked(gdir):
+        return _run_locked(run_dir, gdir, gate, threads=threads, redo=redo, stop_after=stop_after,
+                           wait_mem_h=wait_mem_h, mem_guard=mem_guard)
+
+
+class _locked:
+    """An exclusive, non-blocking flock on <greedy>/.lock for the whole run (Busy when held): a second stage on
+    the same run would sweep the first one's temporaries."""
+
+    def __init__(self, gdir):
+        self.path = os.path.join(gdir, LOCK_NAME)
+
+    def __enter__(self):
+        import fcntl
+        self.fh = open(self.path, "a+")
+        try:
+            fcntl.flock(self.fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            self.fh.close()
+            raise Busy(f"another greedy stage is running on {os.path.dirname(self.path)} (flock on {self.path})")
+        return self
+
+    def __exit__(self, *exc):
+        self.fh.close()          # releases the flock; the file stays (removing it would race a waiting locker)
+        return False
+
+
+def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, mem_guard):
+    sweep_tmp(gdir)
+    if redo:
+        remove_from(gdir, redo)
+    ctx = {"run_dir": run_dir, "gdir": gdir, "threads": threads, "wait_mem_h": wait_mem_h, "mem_guard": mem_guard,
+           "gate": gate}
+    prev = None
+    for sub in SUBSTAGES:
+        spec = SPECS[sub](ctx, prev)
+        key = key_of(prev, VERSIONS[sub], spec["inputs"], spec["params"])
+        state, _ = check_finished(gdir, sub, key)
+        if state == "done":
+            C.log(f"{sub}: done (key {key})", STAGE)
+        else:
+            C.log(f"{sub}: start (key {key})", STAGE)
+            extra = BODIES[sub](ctx, spec) or {}
+            write_record(gdir, sub, key, spec["inputs"], spec["params"], extra)
+            C.log(f"{sub}: finished", STAGE)
+        prev = key
+        if sub == stop_after:
+            break
+    return gdir
+
+
+def _not_ported(ctx, spec):
+    raise NotImplementedError("the sub-stage bodies are ported from taxfold's production path once it is committed "
+                              "(analysis/greedy_stage/PLAN.md)")
+
+
+# Filled once taxfold's production path (cpg_prod, cpg_pool, cpg_algos --prod) is merged: each SPEC returns
+# {'inputs': ..., 'params': ...} cheaply; each BODY writes its outputs through a temporary and publishes them.
+SPECS = {s: (lambda ctx, prev: {"inputs": {}, "params": {}}) for s in SUBSTAGES}
+BODIES = {s: _not_ported for s in SUBSTAGES}
+
+
+# ---------------------------------------------------------------------------------------------------------- CLI
+def _cli(a):
+    try:
+        run(a.run_dir, threads=a.threads, redo=a.redo, stop_after=a.stop_after, wait_mem_h=a.wait_mem_h,
+            mem_guard=not a.no_mem_guard, allow_ungated_recruit=a.allow_ungated_recruit)
+    except GateRefused as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_GATE)
+    except Step8Mismatch as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_STEP8)
+    except StaleStage as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_STALE)
+    except C0Refused as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_C0)
+    except MemoryRefused as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_MEM)
+    except Busy as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_BUSY)
+
+
+def add_cli(sub):
+    p = sub.add_parser(STAGE, help="greedy cover and genus fold of step 8's top hits (taxfold's G1m/FG), in step 8's "
+                                   "cluster format under greedy/")
+    p.add_argument("--run-dir", required=True)
+    p.add_argument("--threads", type=int, default=8)
+    p.add_argument("--redo", choices=SUBSTAGES, help="rerun this sub-stage and every later one")
+    p.add_argument("--stop-after", choices=SUBSTAGES[:-1])
+    p.add_argument("--wait-mem-h", type=float, default=WAIT_MEM_H,
+                   help="wait this long for memory before the build, then refuse (exit 8)")
+    p.add_argument("--no-mem-guard", action="store_true")
+    p.add_argument("--allow-ungated-recruit", action="store_true",
+                   help="as pipeline run: read step 6's output when recruit-qc has not run on it (recorded)")
+    p.set_defaults(fn=_cli)

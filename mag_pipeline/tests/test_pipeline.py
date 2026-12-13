@@ -1,14 +1,22 @@
 """Tests of mag_pipeline.pipeline (the end-to-end driver): planning, argv, bookkeeping, the
 memory wait and the report. Stages are never really spawned: _spawn is replaced by a fake that
-writes each stage's outputs."""
+writes each stage's outputs, and greedy's step-8 check by one that accepts the fake step 8."""
 import argparse
+import importlib
 import json
 import os
 
 import pytest
 
 from mag_pipeline import common as C
+from mag_pipeline import greedy as GR
 from mag_pipeline import pipeline as PL
+from mag_pipeline import runs as RU
+
+from conftest import lane_of
+
+#: greedy's own step-8 check (records, flags, file order and step-6/7 stamps of clusters/work)
+REAL_STEP8_PROBLEMS = GR.step8_problems
 
 
 def args(run_dir, **kw):
@@ -117,12 +125,24 @@ class FakeSpawn:
         return 0, 1.5
 
 
+def _fake_step8_problems(run_dir):
+    """greedy.step8_problems for FakeSpawn's step 8, which leaves only cluster's OUTPUTS
+    (clusters/work/tophits.json), not the records and files the real check reads
+    (REAL_STEP8_PROBLEMS refuses it: test_greedy_is_refused_at_start_by_the_real_step8_check):
+    ready once that file exists."""
+    o = PL.OUTPUTS["cluster"][0]
+    return [] if os.path.exists(os.path.join(run_dir, o)) else [f"{o} is missing"]
+
+
 @pytest.fixture
 def fake(run_dir, monkeypatch):
     f = FakeSpawn(run_dir)
     monkeypatch.setattr(PL, "_spawn", f)
     monkeypatch.setattr(PL, "mem_available_gb", lambda: 500.0)
     monkeypatch.setattr(C, "code_provenance", lambda extra=(): {"files": {}})
+    monkeypatch.setattr(GR, "step8_problems", _fake_step8_problems)
+    # no lane reserve, whatever MAGP_LANE_STATUS the shell has (the reserve: test_wait_for_memory_*)
+    monkeypatch.setattr(RU, "lane_state", lane_of(lambda status_path=None: 0.0))
     return f
 
 
@@ -173,6 +193,113 @@ def test_stage_args_parser():
         PL._stage_args(["recruit"])
 
 
+def test_step8_and_later_stage_argv(run_dir):
+    """cluster stops at step 8's top hits; greedy clusters them; cluster-pool and clearinghouse
+    read greedy/ (POOL_CLUSTERS_SUBDIR); --args still come last."""
+    rd = str(run_dir)
+    a = args(run_dir)
+    assert PL.POOL_CLUSTERS_SUBDIR == "greedy"
+    assert PL.stage_argv("cluster", a) == ["cluster", "--run-dir", rd, "--threads", "8",
+                                           "--stop-after", "tophits"]
+    assert PL.stage_argv("cluster", args(run_dir, no_reads=True))[-3:] == [
+        "--stop-after", "tophits", "--no-reads"]
+    assert PL.stage_argv("greedy", a) == ["greedy", "--run-dir", rd, "--threads", "8"]
+    assert PL.stage_argv("cluster-pool", a) == ["cluster-pool", "--run-dir", rd, "--threads", "8",
+                                                "--clusters-subdir", "greedy"]
+    assert PL.stage_argv("clearinghouse", a) == ["clearinghouse", "local", "--run-dir", rd,
+                                                 "--threads", "8", "--clusters-subdir", "greedy"]
+    b = args(run_dir, threads=12, stage_args={"greedy": "--redo build", "cluster": "--redo map"})
+    assert PL.stage_argv("greedy", b) == ["greedy", "--run-dir", rd, "--threads", "12", "--redo",
+                                          "build"]
+    assert PL.stage_argv("cluster", b)[-4:] == ["--stop-after", "tophits", "--redo", "map"]
+
+
+#: the module whose add_cli registers each stage's command (__main__.main registers them all)
+STAGE_CLI_MODULE = {"init": "synth", "refine": "refine", "checkm1-final": "refine",
+                    "checkm1-fixed": "refine", "recruit": "recruit", "recruit-qc": "recruit",
+                    "fragments": "fragments", "cluster": "cluster", "greedy": "greedy",
+                    "cluster-pool": "cluster_pool", "clearinghouse": "clearinghouse"}
+
+
+def _every_stage_argv(run_dir):
+    """[(stage, argv)] the driver can spawn: init both ways, every stage with and without
+    --no-reads."""
+    out = [("init", PL.stage_argv("init", args(run_dir, init=["sample=S1", "bins-src=/x/bins",
+                                                              "assembly=/x/asm.fa"]))),
+           ("init", PL.stage_argv("init", args(run_dir, salterns_sample="R2A")))]
+    for no_reads in (False, True):
+        out += [(s, PL.stage_argv(s, args(run_dir, no_reads=no_reads))) for s in PL.STAGES]
+    return out
+
+
+def test_every_stage_argv_parses_with_its_stage_cli(run_dir, capsys):
+    """Each argv the driver spawns parses with its stage module's own add_cli: a flag typo in
+    stage_argv, or a flag the stage does not have, fails here, not when the stage starts."""
+    assert set(STAGE_CLI_MODULE) == {"init", *PL.STAGES}
+    ap = argparse.ArgumentParser(prog="python -m mag_pipeline")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for m in sorted(set(STAGE_CLI_MODULE.values())):
+        importlib.import_module(f"mag_pipeline.{m}").add_cli(sub)
+    bad = {}
+    for s, argv in _every_stage_argv(run_dir):
+        assert argv[0] == s
+        try:
+            ap.parse_args(argv)
+        except SystemExit:
+            bad[s] = capsys.readouterr().err.strip().splitlines()[-1]
+    assert bad == {}
+
+    def parse(stage, **kw):
+        return ap.parse_args(PL.stage_argv(stage, args(run_dir, **kw)))
+    rd = str(run_dir)
+    c = parse("cluster")
+    assert (c.run_dir, c.threads, c.stop_after, c.no_reads) == (rd, 8, "tophits", False)
+    assert parse("cluster", no_reads=True).no_reads is True
+    g = parse("greedy")
+    assert (g.cmd, g.run_dir, g.threads, g.redo, g.stop_after) == ("greedy", rd, 8, None, None)
+    cp = parse("cluster-pool")
+    assert (cp.cmd, cp.run_dir, cp.clusters_subdir, cp.dry_run) == ("cluster-pool", rd, "greedy",
+                                                                    False)
+    ch = parse("clearinghouse")
+    assert (ch.cmd, ch.action, ch.run_dir, ch.threads, ch.clusters_subdir) == (
+        "clearinghouse", "local", rd, 8, "greedy")
+
+
+class _Parsed(Exception):
+    """Carries the namespace __main__.main parsed, before it runs the command."""
+
+
+def _parse_with_main(argv, monkeypatch):
+    """argv parsed by `python -m mag_pipeline`'s own parser (__main__.main, with the commands of
+    every module in STAGE_MODULES), without running the command; argparse's SystemExit when it
+    does not parse."""
+    from mag_pipeline import __main__ as M
+    real = argparse.ArgumentParser.parse_args
+
+    def grab(self, args=None, namespace=None):
+        raise _Parsed(real(self, args, namespace))
+    with monkeypatch.context() as m:
+        m.setattr(argparse.ArgumentParser, "parse_args", grab)
+        try:
+            M.main(list(argv))
+        except _Parsed as got:
+            return got.args[0]
+    raise AssertionError("__main__.main returned without parsing its argv")
+
+
+def test_every_stage_argv_parses_with_python_m_mag_pipeline(run_dir, monkeypatch, capsys):
+    """The driver spawns `python -m mag_pipeline <argv>` (run_stage): every stage's command must
+    be registered through __main__.STAGE_MODULES (PLAN.md, Design: greedy is), or the stage
+    exits 2 before it starts."""
+    bad = {}
+    for s, argv in _every_stage_argv(run_dir):
+        try:
+            assert _parse_with_main(argv, monkeypatch).cmd == s
+        except SystemExit:
+            bad[s] = capsys.readouterr().err.strip().splitlines()[-1]
+    assert bad == {}
+
+
 # ------------------------------------------------------------------------------ plan
 def test_plan_runs_everything_on_a_new_run_and_skips_done_stages(run_dir):
     st = PL.load(str(run_dir))
@@ -189,7 +316,8 @@ def test_plan_redo_until_only(run_dir):
         st["stages"][s] = {"status": "done"}
     got = PL.plan(str(run_dir), st, args(run_dir, redo="recruit"))
     assert [s for s, act in got if act == "run"] == ["recruit", "recruit-qc", "fragments",
-                                                     "cluster", "cluster-merge", "cluster-pool", "clearinghouse"]
+                                                     "cluster", "greedy", "cluster-pool", "clearinghouse"]
+    assert "cluster-merge" not in PL.STAGES          # left the driver with k-means (2026-12-11)
     got = PL.plan(str(run_dir), st, args(run_dir, until="checkm1-fixed", redo="refine"))
     assert [s for s, _ in got] == ["refine", "checkm1-final", "checkm1-fixed"]
     assert all(act == "run" for _, act in got)
@@ -220,6 +348,11 @@ def test_run_records_every_stage_and_writes_the_report(run_dir, fake):
     rep = open(run_dir / "PIPELINE_REPORT.md").read()
     assert "2 MAGs; KEEP 1 -> 2, HQ 1 -> 1; 0.00 Mbp removed" in rep
     assert "* `n`: 1" in rep and "nested" not in rep
+    # one section per later stage's output; k-means' clusters/summary.json is no longer one
+    for o in ("clusters/work/tophits.json", "greedy/summary.json", "pool/manifest.json",
+              "clearinghouse/summary.json"):
+        assert f"(`{o}`)" in rep
+    assert "clusters/summary.json" not in rep and "Steps 8-9" not in rep
     # a second run skips everything
     assert PL.run(args(run_dir)) == 0
     assert len(fake.calls) == len(PL.STAGES)
@@ -238,7 +371,7 @@ def test_run_stops_at_the_first_failure(run_dir, fake):
     fake.fail = set()
     assert PL.run(args(run_dir)) == 0
     assert [c[0] for c in fake.calls][4:] == ["recruit", "recruit-qc", "fragments", "cluster",
-                                              "cluster-merge", "cluster-pool", "clearinghouse"]
+                                              "greedy", "cluster-pool", "clearinghouse"]
 
 
 def test_exit_zero_without_the_stage_outputs_is_a_failure(run_dir, fake):
@@ -356,7 +489,7 @@ def test_a_recorded_head_recruit_refuses_a_later_cluster(run_dir, fake):
         PL.run(args(run_dir, dry_run=True, redo="recruit",
                     stage_args={"recruit": "--reads-max-pairs 5"}))
     assert PL.run(args(run_dir, stage_args={"cluster": "--no-reads"})) == 0
-    assert [c[0] for c in fake.calls][n:] == ["cluster", "cluster-merge", "cluster-pool", "clearinghouse"]
+    assert [c[0] for c in fake.calls][n:] == ["cluster", "greedy", "cluster-pool", "clearinghouse"]
     assert "--no-reads" in fake.calls[n][1]
 
 
@@ -460,20 +593,23 @@ def test_a_valid_whole_pool_table_lets_cluster_follow_a_recorded_head_pilot(run_
 
 # ------------------------------------------------------- recruit-qc's gate before steps 7-8
 def test_a_full_run_checks_the_gate_before_fragments_and_cluster(run_dir, fake):
-    """recruit-qc runs before them in the plan: both are checked when they start, and the passing
-    check (the applied gate: m2 reverted, its one RECRUITED row GATE_REVERTED) is recorded."""
+    """recruit-qc runs before them in the plan: fragments, cluster and greedy are checked when
+    they start, and the passing check (the applied gate: m2 reverted, its one RECRUITED row
+    GATE_REVERTED; for greedy also step 8, greedy.step8_problems) is recorded."""
     assert PL.run(args(run_dir)) == 0
     st = PL.load(str(run_dir))
-    for s in ("fragments", "cluster"):          # literally: not PL.GATE_STAGES's own word
+    for s in ("fragments", "cluster", "greedy"):          # literally: not PL.GATE_STAGES's own word
         g = st["stages"][s]["gate"]
         assert (g["ok"], g["state"], g["reverted"], g["n_gate_reverted"]) == \
             (True, "applied", [MAGS[1]], 1)
         assert [x for x in st["attempts"] if x["stage"] == s][0]["gate"] == g
+        assert g.get("step8") == ("ok" if s == "greedy" else None)
     assert all("gate" not in st["stages"][s]
-               for s in ("refine", "checkm1-final", "checkm1-fixed", "recruit", "recruit-qc"))
+               for s in ("refine", "checkm1-final", "checkm1-fixed", "recruit", "recruit-qc",
+                         "cluster-pool", "clearinghouse"))
     assert st["runs"][0]["notes"] == [
         f"{s}: recruit-qc runs before it in this plan, so recruit-qc's gate is checked when "
-        f"{s} starts" for s in ("fragments", "cluster")]
+        f"{s} starts" for s in ("fragments", "cluster", "greedy")]
     rows = C.read_tsv(os.path.join(str(run_dir), "recruit", "contig_assignments.tsv"))
     assert [r["status"] for r in rows] == ["UNCLASSIFIED", "RECRUITED", "GATE_REVERTED"]
 
@@ -572,7 +708,7 @@ def test_a_recruit_rerun_clears_the_gate_so_recruit_qc_must_follow(run_dir, fake
     n = len(fake.calls)
     assert PL.run(args(run_dir, redo="recruit")) == 0
     assert [c[0] for c in fake.calls[n:]] == ["recruit", "recruit-qc", "fragments", "cluster",
-                                           "cluster-merge", "cluster-pool", "clearinghouse"]
+                                           "greedy", "cluster-pool", "clearinghouse"]
     assert PL.load(str(run_dir))["stages"]["cluster"]["gate"]["state"] == "applied"
 
 
@@ -629,6 +765,10 @@ def test_cluster_needs_a_step7_pool_built_from_the_current_table(run_dir, fake):
     C.write_json(pj, {"inputs": {"step6_stamp": {"sha256": "0" * 64}}})
     with pytest.raises(PL.PlanRefused, match="pool.json was built from another contig table"):
         PL.run(args(run_dir, redo="cluster"))
+    # greedy reads step 8 built from that pool: the same check when it runs without cluster
+    with pytest.raises(PL.PlanRefused, match="^greedy: fragments/pool.json was built from "
+                                             "another contig table.*greedy would join"):
+        PL.run(args(run_dir, only="greedy"))
     assert PL.gate_check(str(run_dir), "fragments")["ok"]          # step 7 itself is not judged
     n = len(fake.calls)
     assert PL.run(args(run_dir, redo="fragments")) == PL.GATE_EXIT  # the fake leaves pool.json
@@ -638,6 +778,108 @@ def test_cluster_needs_a_step7_pool_built_from_the_current_table(run_dir, fake):
     assert PL.run(args(run_dir, redo="cluster")) == 0
     g = PL.load(str(run_dir))["stages"]["cluster"]["gate"]
     assert g["fragments_pool_step6_sha256"] == sha == g["table_sha256"]
+
+
+def test_gate_check_greedy_also_needs_step8_ready(run_dir, monkeypatch, capsys):
+    """gate_check('greedy') passes recruit-qc's gate, then asks greedy.step8_problems: any problem
+    refuses (listed under 'step8'; the reason says to redo step 8), none passes (step8 'ok').
+    Only greedy asks by default, check_step8=False skips it, and a refused recruit gate is
+    reported without asking. The gate-check CLI does the same (exit GATE_EXIT)."""
+    from mag_pipeline import __main__ as M
+    rd = str(run_dir)
+    calls = []
+    probs = ["clusters/work/map.json is missing or unreadable", "clusters/work/pool.npz is missing"]
+    monkeypatch.setattr(GR, "step8_problems", lambda d: calls.append(d) or list(probs))
+    chk = PL.gate_check(rd, "greedy")
+    assert (chk["ok"], chk["state"], chk["step8"]) == (False, "no_recruit", probs)
+    assert chk["reason"].startswith("step 8 is not ready for the greedy stage: "
+                                    + "; ".join(probs) + ". Redo step 8")
+    assert "--stop-after tophits" in chk["reason"] and calls == [rd]
+    with pytest.raises(SystemExit) as exc:
+        M.main(["pipeline", "gate-check", "--run-dir", rd, "--stage", "greedy"])
+    out = json.loads(capsys.readouterr().out)
+    assert (exc.value.code, out["ok"], out["step8"]) == (PL.GATE_EXIT, False, probs)
+    probs.clear()
+    chk = PL.gate_check(rd, "greedy")
+    assert (chk["ok"], chk["state"], chk["step8"]) == (True, "no_recruit", "ok")
+    n = len(calls)
+    for chk in (PL.gate_check(rd, "fragments"), PL.gate_check(rd, "cluster"),
+                PL.gate_check(rd, "greedy", check_step8=False)):
+        assert chk["ok"] and "step8" not in chk
+    assert len(calls) == n
+    # recruit-qc's gate refused (absent: recruit ran, recruit-qc did not): step 8 is not asked
+    _plant_step6(rd)
+    probs.append("x")
+    chk = PL.gate_check(rd, "greedy")
+    assert (chk["ok"], chk["state"]) == (False, "absent") and "step8" not in chk
+    assert "recruit-qc has not run" in chk["reason"] and len(calls) == n
+
+
+def test_check_gate_plan_checks_step8_now_unless_step7_or_8_runs_first(run_dir, monkeypatch):
+    """At plan time greedy's step 8 is checked unless fragments or cluster runs before it in the
+    plan (then a note says it is checked when greedy starts); a cluster done or adopted does not
+    defer it."""
+    calls = []
+    monkeypatch.setattr(GR, "step8_problems", lambda d: calls.append(d) or ["p"])
+    rd, st, a = str(run_dir), PL.load(str(run_dir)), args(run_dir)
+    tail = [("greedy", "run"), ("cluster-pool", "run"), ("clearinghouse", "run")]
+    for ups in (["cluster"], ["fragments"], ["fragments", "cluster"]):
+        steps = [(s, "run" if s in ups else "skip (done)") for s in ("fragments", "cluster")]
+        notes = PL.check_gate_plan(rd, st, a, steps + tail)
+        assert (f"greedy: {', '.join(sorted(ups))} runs before it in this plan, so step 8 is "
+                "checked when greedy starts") in notes
+    assert calls == []
+    for act in ("skip (done)", "skip (adopted)"):
+        with pytest.raises(PL.PlanRefused, match=r"^greedy: step 8 is not ready for the greedy "
+                                                 r"stage: p\. Redo step 8"):
+            PL.check_gate_plan(rd, st, a, [("fragments", "skip (done)"), ("cluster", act)] + tail)
+    assert calls == [rd, rd]
+    monkeypatch.setattr(GR, "step8_problems", lambda d: [])
+    assert PL.check_gate_plan(rd, st, a, [("cluster", "skip (adopted)")] + tail) == [
+        f"greedy: {PL.gate_check(rd, 'greedy')['reason']}"]
+
+
+def test_greedy_is_checked_when_it_starts_after_step8_runs(run_dir, fake, monkeypatch, capsys):
+    """cluster done: greedy's step 8 is checked when the plan is made (refused). cluster in the
+    plan: the check is deferred (note) and made when greedy starts, which stops the run with
+    GATE_EXIT before greedy is spawned (the refusal recorded); once step 8 has no problems,
+    greedy and the later stages run and the passing check is recorded."""
+    assert PL.run(args(run_dir, until="cluster")) == 0
+    n = len(fake.calls)
+    calls, probs = [], ["clusters/work/contigs.paf.gz is newer than map.json"]
+    monkeypatch.setattr(GR, "step8_problems", lambda d: calls.append(d) or list(probs))
+    with pytest.raises(PL.PlanRefused, match="^greedy: step 8 is not ready"):
+        PL.run(args(run_dir))
+    assert len(calls) == 1 and len(fake.calls) == n
+    capsys.readouterr()
+    assert PL.run(args(run_dir, redo="cluster", dry_run=True)) == 0
+    assert ("note: greedy: cluster runs before it in this plan, so step 8 is checked when greedy "
+            "starts") in capsys.readouterr().out
+    assert len(calls) == 1
+    assert PL.run(args(run_dir, redo="cluster")) == PL.GATE_EXIT
+    assert [c[0] for c in fake.calls[n:]] == ["cluster"] and len(calls) == 2
+    st = PL.load(str(run_dir))
+    ref = st["runs"][-1]["refused"]
+    assert (ref["stage"], ref["gate"]["ok"], ref["gate"]["step8"]) == ("greedy", False, probs)
+    assert st["stages"]["cluster"]["status"] == "done" and "greedy" not in st["stages"]
+    assert "| greedy | not run |" in open(run_dir / "PIPELINE_REPORT.md").read()
+    probs.clear()
+    assert PL.run(args(run_dir)) == 0
+    assert [c[0] for c in fake.calls[n:]] == ["cluster", "greedy", "cluster-pool", "clearinghouse"]
+    assert PL.load(str(run_dir))["stages"]["greedy"]["gate"]["step8"] == "ok"
+
+
+def test_greedy_is_refused_at_start_by_the_real_step8_check(run_dir, fake, monkeypatch):
+    """With greedy's own step-8 check, the fake step 8 (tophits.json only: no pool.json, map.json
+    or .npz files) stops a full run before greedy is spawned."""
+    monkeypatch.setattr(GR, "step8_problems", REAL_STEP8_PROBLEMS)
+    assert PL.run(args(run_dir)) == PL.GATE_EXIT
+    assert [c[0] for c in fake.calls] == list(PL.STAGES[:PL.STAGES.index("greedy")])
+    st = PL.load(str(run_dir))
+    ref = st["runs"][-1]["refused"]
+    assert ref["stage"] == "greedy"
+    assert "clusters/work/pool.json is missing or unreadable" in ref["gate"]["step8"]
+    assert st["stages"]["cluster"]["status"] == "done" and "greedy" not in st["stages"]
 
 
 def test_gate_check_cli(run_dir, fake, capsys):
@@ -714,6 +956,7 @@ def test_cli_exits_with_the_refusal(run_dir, fake):
 
 # ---------------------------------------------------------------------------- memory
 def test_wait_for_memory(monkeypatch):
+    monkeypatch.setattr(RU, "lane_state", lane_of(lambda status_path=None: 0.0))   # no lane in step 8
     seq = iter([10.0, 20.0, 60.0])
     monkeypatch.setattr(PL, "mem_available_gb", lambda: next(seq))
     monkeypatch.setattr(PL.time, "sleep", lambda s: None)
@@ -722,6 +965,64 @@ def test_wait_for_memory(monkeypatch):
     assert PL.wait_for_memory("cluster", None, 40, max_wait_h=0) == 10.0   # guards itself
     with pytest.raises(RuntimeError, match="stayed below 55 GB"):
         PL.wait_for_memory("refine", 15, 40, max_wait_h=0)
+
+
+def test_wait_for_memory_keeps_the_lane_reserve_free(monkeypatch):
+    """The wait keeps need + min_free + runs.lane_reserve_gb() free, the reserve re-read at each
+    poll (the lane can leave step 8 while a stage waits); need None (the stage guards itself:
+    fragments, cluster, greedy) returns at once without asking for the reserve."""
+    sleeps = []
+    monkeypatch.setattr(PL.time, "sleep", sleeps.append)
+    monkeypatch.setattr(RU, "lane_state", lane_of(lambda status_path=None: 50.0))
+    avail = iter([60.0, 104.0, 105.0])
+    monkeypatch.setattr(PL, "mem_available_gb", lambda: next(avail))
+    assert PL.wait_for_memory("cluster-pool", 15, 40, max_wait_h=1) == 105.0
+    assert len(sleeps) == 2                                  # 60 and 104 < 15 + 40 + 50
+    reserve = iter([50.0, 50.0, 0.0])
+    monkeypatch.setattr(RU, "lane_state", lane_of(lambda status_path=None: next(reserve)))
+    monkeypatch.setattr(PL, "mem_available_gb", lambda: 60.0)
+    assert PL.wait_for_memory("clearinghouse", 15, 40, max_wait_h=1) == 60.0
+    assert len(sleeps) == 4
+    monkeypatch.setattr(RU, "lane_state", lane_of(lambda status_path=None: 50.0))
+    monkeypatch.setattr(PL, "mem_available_gb", lambda: 100.0)
+    with pytest.raises(RuntimeError, match=r"stayed below 105 GB \(15 expected \+ 40 kept free "
+                                           r"\+ 50 lane reserve for S"):
+        PL.wait_for_memory("cluster-pool", 15, 40, max_wait_h=0)
+
+    def no_reserve(status_path=None):
+        raise AssertionError("need_gb None: the stage guards itself")
+    monkeypatch.setattr(RU, "lane_state", lane_of(no_reserve))
+    monkeypatch.setattr(PL, "mem_available_gb", lambda: 10.0)
+    n = len(sleeps)
+    for s in ("fragments", "cluster", "greedy"):
+        assert PL.EXPECT_GB[s] is None
+        assert PL.wait_for_memory(s, PL.EXPECT_GB[s], 40, max_wait_h=0) == 10.0
+    assert len(sleeps) == n
+
+
+def test_wait_for_memory_reads_the_lane_status_named_by_the_environment(tmp_path, monkeypatch):
+    """The real runs.lane_reserve_gb behind the wait (status file and .out under tmp_path, in
+    s78_one.sh's format): MAGP_LANE_STEP8_GB is kept free only while the lane's current run is
+    in step 8 (its .out says 'step 8 to top hits', no rc= line yet)."""
+    lane = tmp_path / "lane"
+    lane.mkdir()
+    status, out = lane / "lane.status", lane / "S1.out"
+    status.write_text("[2026-12-12 11:52:00 CST] S0: start (fragments -> x, clusters -> y)\n"
+                      "[2026-12-12 14:23:50 CST] S0: rc=0 [2026-12-12 14:23:50 CST] verify: ok\n"
+                      "[2026-12-12 14:23:50 CST] S1: start (fragments -> x, clusters -> y)\n")
+    out.write_text("[2026-12-12 14:30:00 CST] step 7\n")
+    monkeypatch.setenv(RU.LANE_STATUS_ENV, str(status))
+    monkeypatch.setenv(RU.LANE_STEP8_GB_ENV, "30")
+    monkeypatch.setattr(PL, "mem_available_gb", lambda: 60.0)
+    monkeypatch.setattr(PL.time, "sleep", lambda s: None)
+    assert PL.wait_for_memory("cluster-pool", 16, 20, max_wait_h=0) == 60.0      # step 7
+    with open(out, "a") as fh:
+        fh.write("[2026-12-12 15:00:00 CST] step 8 to top hits: reads r1 r2, 12 threads\n")
+    with pytest.raises(RuntimeError, match=r"stayed below 66 GB .*\+ 30 lane reserve"):
+        PL.wait_for_memory("cluster-pool", 16, 20, max_wait_h=0)
+    with open(status, "a") as fh:
+        fh.write("[2026-12-12 17:03:38 CST] S1: rc=0 [2026-12-12 17:03:38 CST] verify: ok\n")
+    assert PL.wait_for_memory("cluster-pool", 16, 20, max_wait_h=0) == 60.0
 
 
 def test_stage_tables_cover_every_stage():
@@ -737,7 +1038,7 @@ def test_run_record_code_provenance_covers_refdb(run_dir, monkeypatch):
     assert PL.run(args(run_dir, until="refine")) == 0
     files = json.load(open(run_dir / "pipeline.json"))["runs"][0]["code"]["files"]
     assert {f"mag_pipeline/{m}.py" for m in ("refdb", "fragsearch", "fragments", "cluster",
-                                             "recruit", "pipeline")} <= set(files)
+                                             "greedy", "recruit", "pipeline")} <= set(files)
     assert all(len(v["sha256"]) == 64 for v in files.values())
 
 
@@ -747,16 +1048,152 @@ def test_cli_registers_the_pipeline_command():
         M.main(["pipeline", "-h"])
 
 
+def _record_done(run_dir, through):
+    """pipeline.json with every stage up to and including `through` recorded done (as run_stage
+    records one)."""
+    st = PL.load(str(run_dir))
+    for s in PL.STAGES[:PL.STAGES.index(through) + 1]:
+        st["stages"][s] = {"status": "done", "argv": [s], "exit": 0,
+                           "log": os.path.join(str(run_dir), "logs", f"{s}.log")}
+    PL.save(str(run_dir), st)
+    return st
+
+
+def _plant(run_dir, rel, obj=None):
+    """A stage output written by hand (outside the driver)."""
+    p = os.path.join(str(run_dir), rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    C.write_json(p, {"n": 1} if obj is None else obj)
+
+
+def _pool_manifest(run_dir, meta):
+    """pool/manifest.json as cluster_pool.run writes it: _meta, then one entry per pooled genome."""
+    _plant(run_dir, "pool/manifest.json", {"_meta": meta, "S__m1": {"keep": True}})
+
+
+TAIL = ("greedy", "cluster-pool", "clearinghouse")
+
+
 def test_adopt_counts_stages_run_by_hand(run_dir, fake):
     for o in PL.OUTPUTS["refine"] + PL.OUTPUTS["checkm1-final"]:
         p = os.path.join(str(run_dir), o)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w").close()
+    _plant(run_dir, "recruit/summary.json")               # but checkm1-fixed runs before recruit
     st = PL.load(str(run_dir))
     assert dict(PL.plan(str(run_dir), st, args(run_dir)))["refine"] == "run"
     got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
     assert got["refine"] == got["checkm1-final"] == "skip (adopted)"
     assert got["checkm1-fixed"] == "run"                 # no outputs to recognise it by
+    assert got["recruit"] == "run"           # adopted only before the first stage that runs
     assert PL.run(args(run_dir, adopt=True)) == 0
     assert [c[0] for c in fake.calls] == list(PL.STAGES[2:])
     assert PL.load(str(run_dir))["stages"]["refine"]["adopted"]
+
+
+def test_adopt_a_lane_run_adopts_step8_and_runs_greedy_on(run_dir, tmp_path, fake, monkeypatch,
+                                                          capsys):
+    """A run the step-7/8 lane finished (s78_one.sh): pipeline.json done through fragments, step 8
+    to top hits in a clusters/ linked to another disk, no cluster record. --adopt counts cluster
+    done and runs greedy, cluster-pool and clearinghouse, as the switch-over's dry run must show
+    (PLAN.md); without --adopt, cluster runs again."""
+    hot = tmp_path / "hot" / "S" / "clusters"
+    _plant(hot, "work/tophits.json", {"fingerprint": "f"})
+    os.symlink(hot, run_dir / "clusters")
+    st = _record_done(run_dir, "fragments")
+    i = PL.STAGES.index("cluster")
+    got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
+    assert [got[s] for s in PL.STAGES[:i]] == ["skip (done)"] * i
+    assert [got[s] for s in PL.STAGES[i:]] == ["skip (adopted)", "run", "run", "run"]
+    got = dict(PL.plan(str(run_dir), st, args(run_dir)))
+    assert [got[s] for s in PL.STAGES[i:]] == ["run"] * 4
+    # the switch-over's dry run: --adopt --until clearinghouse --threads 12 --dry-run
+    rd = str(run_dir)
+    capsys.readouterr()
+    assert PL.run(args(run_dir, adopt=True, until="clearinghouse", threads=12, dry_run=True)) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert f"{'fragments':15s} {'skip (done)':12s} " in lines
+    assert f"{'cluster':15s} {'skip (adopted)':12s} " in lines
+    for s, argv in (("greedy", f"greedy --run-dir {rd} --threads 12"),
+                    ("cluster-pool", f"cluster-pool --run-dir {rd} --threads 12 "
+                                     "--clusters-subdir greedy"),
+                    ("clearinghouse", f"clearinghouse local --run-dir {rd} --threads 12 "
+                                      "--clusters-subdir greedy")):
+        assert f"{s:15s} {'run':12s} {argv}" in lines
+    assert fake.calls == [] and "cluster" not in PL.load(rd)["stages"]
+    # greedy is checked when the plan is made (cluster adopted, not run): step 8 not ready refuses
+    monkeypatch.setattr(GR, "step8_problems", lambda d: ["clusters/work/map.json is missing"])
+    with pytest.raises(PL.PlanRefused, match="^greedy: step 8 is not ready"):
+        PL.run(args(run_dir, adopt=True, until="clearinghouse", threads=12, dry_run=True))
+    assert capsys.readouterr().out == ""
+
+
+def test_adopt_reruns_greedy_pool_and_clearinghouse_on_a_kmeans_run(run_dir, fake):
+    """R2A_B_H2O.v2's shape: cluster recorded done (k-means, with V3's clusters_v3/), cluster-pool
+    and clearinghouse run by hand on k-means clusters (pool/manifest.json's _meta has no
+    clusters_subdir, or another one), no greedy/: --adopt runs greedy, cluster-pool and
+    clearinghouse. A greedy/ made by hand since is adopted, but that pool is still pooled again
+    (and clearinghouse, after it, runs too)."""
+    st = _record_done(run_dir, "cluster")
+    for o in ("clusters/summary.json", "clusters/work/tophits.json", "clusters_v3/summary.json",
+              "clearinghouse/summary.json"):
+        _plant(run_dir, o)
+    metas = ({"stage": "mag_pipeline cluster-pool (decision 8)"},
+             {"clusters_subdir": "clusters_v3"}, {"clusters_subdir": "clusters"})
+    for meta in metas:
+        _pool_manifest(run_dir, meta)
+        got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
+        assert got["cluster"] == "skip (done)" and "cluster-merge" not in got
+        assert [got[s] for s in TAIL] == ["run"] * 3
+    _plant(run_dir, "greedy/summary.json")
+    for meta in metas:
+        _pool_manifest(run_dir, meta)
+        got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
+        assert [got[s] for s in TAIL] == ["skip (adopted)", "run", "run"]
+    mf = os.path.join(str(run_dir), "pool", "manifest.json")
+    for bad in ("{not json", "[]", '{"S__m1": {"keep": true}}'):     # unreadable, or no _meta
+        with open(mf, "w") as fh:
+            fh.write(bad)
+        got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
+        assert [got[s] for s in TAIL] == ["skip (adopted)", "run", "run"]
+    assert PL.run(args(run_dir, adopt=True)) == 0
+    assert [c[0] for c in fake.calls] == ["cluster-pool", "clearinghouse"]
+    assert fake.calls[0][1][-2:] == ["--clusters-subdir", "greedy"]
+
+
+def test_adopt_counts_greedy_pool_and_clearinghouse_run_by_hand(run_dir, fake):
+    """greedy, cluster-pool --clusters-subdir greedy and clearinghouse run by hand after a
+    recorded cluster: all three adopted, nothing spawned; without --adopt all three run."""
+    st = _record_done(run_dir, "cluster")
+    for o in ("clusters/work/tophits.json", "greedy/summary.json", "clearinghouse/summary.json"):
+        _plant(run_dir, o)
+    _pool_manifest(run_dir, {"stage": "mag_pipeline cluster-pool (decision 8)",
+                             "clusters_subdir": "greedy"})
+    got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
+    assert [got[s] for s in TAIL] == ["skip (adopted)"] * 3
+    got = dict(PL.plan(str(run_dir), st, args(run_dir)))
+    assert [got[s] for s in TAIL] == ["run"] * 3
+    assert PL.run(args(run_dir, adopt=True)) == 0
+    assert fake.calls == []
+    st = PL.load(str(run_dir))
+    assert all(st["stages"][s]["adopted"] and st["stages"][s]["argv"] is None for s in TAIL)
+
+
+def test_adopt_stops_at_the_first_stage_that_runs(run_dir, fake):
+    """Once a stage of the plan runs, every later stage without a record runs too (as --redo):
+    a lane run whose step 8 has not reached top hits reruns cluster, so greedy/, pool/ and
+    clearinghouse/ outputs present from before are not adopted, a greedy pool included."""
+    st = _record_done(run_dir, "fragments")
+    for o in ("greedy/summary.json", "clearinghouse/summary.json"):
+        _plant(run_dir, o)
+    _pool_manifest(run_dir, {"clusters_subdir": "greedy"})
+    got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
+    assert [got[s] for s in ("cluster",) + TAIL] == ["run"] * 4
+    _plant(run_dir, "clusters/work/tophits.json")
+    got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
+    assert [got[s] for s in ("cluster",) + TAIL] == ["skip (adopted)"] * 4
+    got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True, redo="greedy")))
+    assert got["cluster"] == "skip (adopted)" and [got[s] for s in TAIL] == ["run"] * 3
+    got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True, until="greedy")))
+    assert list(got) == list(PL.STAGES[:PL.STAGES.index("greedy") + 1])
+    assert got["greedy"] == "skip (adopted)"

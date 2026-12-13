@@ -13,6 +13,7 @@ init_run() stages the source bins into iter0/bins, renaming every contig '<mag>|
 from __future__ import annotations
 
 import os
+import re
 import shutil
 
 from . import common as C
@@ -21,7 +22,20 @@ MEMBERSHIP_COLUMNS = ("mag", "contig", "original_contig", "length")
 BIG_FILE = 500 * 1024 * 1024   # inputs above this are stamped by size/mtime only (no sha256)
 RUN_STATE = "refine_state.json"  # refine.STATE (refine imports this module, not the reverse)
 PIPELINE_JSON = "pipeline.json"  # pipeline.PIPELINE_JSON: the driver's stage records
-LATER_STAGE_DIRS = ("recruit", "fragments", "clusters", "pool", "clearinghouse")   # steps 6-9 and after (pipeline.OUTPUTS)
+LATER_STAGE_DIRS = ("recruit", "fragments", "clusters", "greedy", "pool",
+                    "clearinghouse")   # steps 6-9 and after (pipeline.OUTPUTS of the driver's STAGES)
+# later-stage directories of stages the driver no longer runs (later_stages still counts them): cluster-merge's V3
+# needs k-means output, retired by Andrew on 2026-12-09
+RETIRED_STAGE_DIRS = ("clusters_v3",)
+#: Stage directories placed beside the physical home of a symlinked clusters/ (place_beside_clusters)
+PLACED_STAGE_DIRS = ("greedy", "pool", "clearinghouse")
+# The lane's step-8 memory reserve (lane_state): on by default, read from LANE_STATUS_DEFAULT; MAGP_LANE_STATUS names
+# another status file, and MAGP_LANE_STATUS= (empty) turns the reserve off
+LANE_STATUS_ENV = "MAGP_LANE_STATUS"
+LANE_STATUS_DEFAULT = "/mnt/hot/magp_s78/lane.status"
+LANE_STEP8_GB_ENV = "MAGP_LANE_STEP8_GB"
+LANE_STEP8_GB = 50.0          # the taxfold owner's estimate (12-11 ~2:55 PM CST): SF2_A_H2O's read map at -p 0.2
+LANE_STEP8_MARK = "step 8 to top hits"
 # directory inputs: their other files are stamped too, at most DIR_STAMP_DEPTH levels below
 # the directory and at most DIR_STAMP_MAX_FILES of them (then 'truncated'); sha256 up to
 # DIR_HASH_MAX, size and mtime only above (pilot: 120 files, 0.46 GB hashed in 0.4-0.7 s)
@@ -183,13 +197,14 @@ def loop_state(run_dir):
 
 
 def later_stages(run_dir):
-    """What the stages after the refine loop leave in run_dir: recruit/, fragments/, clusters/, pool/, clearinghouse/,
+    """What the stages after the refine loop leave in run_dir: recruit/, fragments/, clusters/, greedy/, pool/,
+    clearinghouse/ (and a retired stage's clusters_v3/),
     and a pipeline.json whose records of stages other than init say 'done' (the driver skips
     those). Descriptions of those present (an unreadable pipeline.json counts too); init_run
     refuses them, reset or not, because a reset deletes only loop_state()."""
     if not os.path.isdir(run_dir):
         return []
-    out = [f"{d}/" for d in LATER_STAGE_DIRS if os.path.lexists(os.path.join(run_dir, d))]
+    out = [f"{d}/" for d in LATER_STAGE_DIRS + RETIRED_STAGE_DIRS if os.path.lexists(os.path.join(run_dir, d))]
     pj = os.path.join(run_dir, PIPELINE_JSON)
     if os.path.lexists(pj):
         try:
@@ -201,6 +216,114 @@ def later_stages(run_dir):
             if done:
                 out.append(f"{PIPELINE_JSON} (stages done: {', '.join(done)})")
     return out
+
+
+class PlacementError(RuntimeError):
+    """A stage directory cannot be placed beside clusters/ (place_beside_clusters)."""
+
+
+def place_beside_clusters(run_dir, name):
+    """Put <run>/<name> on the disk that holds clusters/ (revision 2 of analysis/greedy_stage/PLAN.md).
+
+    When <run>/clusters is a symlink (the step-7/8 lane puts it on /mnt/hot) and <run>/<name> does not exist, make
+    <dirname(realpath(clusters))>/<name> and link <run>/<name> to it, so the stage's output does not land on the run's
+    own disk (FM's root disk). Nothing is done when clusters/ is a real directory or missing, or when <run>/<name>
+    already exists (a directory or a link). Refused (PlacementError) when the physical target exists but the link does
+    not: an orphan left by _remove, which unlinks a stage link and keeps its target; linking it again would bring its
+    old outputs back. Returns the physical directory the stage writes to (realpath of <run>/<name>), or None when
+    <run>/<name> does not exist and nothing was placed."""
+    if name not in PLACED_STAGE_DIRS:
+        raise ValueError(f"place_beside_clusters: {name!r} is not one of {PLACED_STAGE_DIRS}")
+    run_dir = os.path.abspath(run_dir)
+    link = os.path.join(run_dir, name)
+    clusters = os.path.join(run_dir, "clusters")
+    if os.path.lexists(link):
+        if os.path.islink(link) and not os.path.exists(link):
+            raise PlacementError(f"{link} is a dangling link (to {os.readlink(link)}); remove it or restore its "
+                                 "target")
+        return os.path.realpath(link)
+    if not os.path.islink(clusters):
+        return None
+    if not os.path.isdir(clusters):
+        raise PlacementError(f"{clusters} is a dangling link (to {os.readlink(clusters)})")
+    target = os.path.join(os.path.dirname(os.path.realpath(clusters)), name)
+    if os.path.lexists(target):
+        raise PlacementError(
+            f"{target} exists but {link} does not: an orphan of an earlier {name}/ (a redo or reset unlinks the run's "
+            f"link and keeps its target). Move it aside or delete it before {name} runs again")
+    C.check_writable(os.path.join(target, "x"))
+    C.check_writable(link)
+    os.makedirs(target)
+    os.symlink(target, link)
+    C.log(f"{name}/ placed beside clusters/: {link} -> {target}", "runs")
+    return target
+
+
+_LANE_START = re.compile(r"^\[[^\]]*\] ([A-Za-z0-9_]+): start\b")
+
+
+def _lane_run_alive(sample):
+    """False only when /proc was read and no process runs s78_one.sh for `sample` (whatever unit started the lane);
+    True when one does, or on any error (fails closed: the reserve stays)."""
+    want = sample.encode()
+    try:
+        pids = [p for p in os.listdir("/proc") if p.isdigit()]
+    except OSError:
+        return True
+    for pid in pids:
+        try:
+            with open(f"/proc/{pid}/cmdline", "rb") as fh:
+                argv = fh.read().split(b"\0")
+        except OSError:
+            continue
+        if any(os.path.basename(a) == b"s78_one.sh" and argv[i + 1] == want for i, a in enumerate(argv[:-1])):
+            return True
+    return False
+
+
+def lane_state(status_path=None):
+    """The step-7/8 lane's memory reserve, beyond KEEP_FREE_GB (revision 2 of analysis/greedy_stage/PLAN.md; the taxfold
+    owner's rule in cpg_pool/run_sample.sh): {'reserve_gb', 'lane_run', 'in_step8', 'status'}.
+
+    The status file is status_path, else MAGP_LANE_STATUS, else LANE_STATUS_DEFAULT; an empty MAGP_LANE_STATUS turns
+    the reserve off. The reserve is MAGP_LANE_STEP8_GB (default 50) when the file exists, its last '<S>: start' run has
+    no '<S>: rc=' line after that start, <dir of the file>/<S>.out contains 'step 8 to top hits', and a process still
+    runs s78_one.sh for <S> (_lane_run_alive; a lane killed mid-run leaves no rc= line); else 0. Read afresh at each
+    call, so a memory wait sees the lane move."""
+    path = status_path if status_path is not None else os.environ.get(LANE_STATUS_ENV, LANE_STATUS_DEFAULT)
+    out = {"reserve_gb": 0.0, "lane_run": None, "in_step8": False, "status": path or "off"}
+    if not path or not os.path.isfile(path):
+        return out
+    try:
+        with open(path, errors="replace") as fh:
+            lines = fh.read().splitlines()
+    except OSError:
+        return out
+    cur, start_i = None, None
+    for i, ln in enumerate(lines):
+        m = _LANE_START.match(ln)
+        if m:
+            cur, start_i = m.group(1), i
+    if cur is None or any(f"{cur}: rc=" in ln for ln in lines[start_i + 1:]):
+        return out
+    out["lane_run"] = cur
+    try:
+        with open(os.path.join(os.path.dirname(path), f"{cur}.out"), errors="replace") as fh:
+            out["in_step8"] = LANE_STEP8_MARK in fh.read()
+    except OSError:
+        return out
+    if not out["in_step8"] or not _lane_run_alive(cur):
+        return out
+    try:
+        out["reserve_gb"] = float(os.environ.get(LANE_STEP8_GB_ENV, "") or LANE_STEP8_GB)
+    except ValueError:
+        out["reserve_gb"] = LANE_STEP8_GB
+    return out
+
+
+def lane_reserve_gb(status_path=None):
+    """lane_state(status_path)['reserve_gb']."""
+    return lane_state(status_path)["reserve_gb"]
 
 
 def _remove(path):

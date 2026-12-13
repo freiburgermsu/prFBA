@@ -7,7 +7,7 @@
                                         [--dry-run]
     python -m mag_pipeline pipeline status --run-dir RUN
     python -m mag_pipeline pipeline report --run-dir RUN
-    python -m mag_pipeline pipeline gate-check --run-dir RUN [--stage fragments|cluster]
+    python -m mag_pipeline pipeline gate-check --run-dir RUN [--stage fragments|cluster|greedy]
 
 Stages, in order, each run as its own process `python -m mag_pipeline <stage> ...` from the prFBA
 directory (so a stage sees the code on disk when it starts):
@@ -22,10 +22,17 @@ directory (so a stage sees the code on disk when it starts):
     fragments       step 7: leftover fragments >= L* get their own synthetic genomes; always
                     with --skip-reads (reads stay out of step 7 and go to step 8 unrouted,
                     DESIGN 8.3) and no --min-len-* (the floors are the length study's L*)
-    cluster         steps 8-9: top-hit clustering of what is left, one genome per cluster
-    cluster-merge   step 8b (V3, 2026-12-06): clusters whose lead references share an ANI-85
-                    neighbourhood are merged and their genomes rebuilt in clusters_v3/
-                    (uncalibrated; cluster_merge.py); cluster-pool pools clusters_v3/
+    cluster         step 8 to top hits (--stop-after tophits): what is left is mapped against REFDB
+                    at -N 1000 -p 0.2 and each fragment's top hits are kept; k-means is retired
+                    (Andrew, 2026-12-09)
+    greedy          the greedy cover of those hits with the genus fold (greedy.py, taxfold's G1m/FG
+                    production path), written in step 8's cluster format to greedy/ (uncalibrated)
+    cluster-pool    decision 8: the greedy genomes QC'd like MAGs (pool/; --clusters-subdir greedy)
+    clearinghouse   step 8's no-hits searched against the clearinghouse (clearinghouse/; the contig
+                    search runs on poplar)
+cluster-merge (V3, 2026-12-06) left the driver on 2026-12-11: it merges k-means clusters. Its module
+and CLI stay. greedy/, pool/ and clearinghouse/ are placed beside a symlinked clusters/
+(runs.place_beside_clusters).
 
 Reads and step 7 (DESIGN 8.3, decision 2026-12-03 CST): the driver always passes fragments
 --skip-reads and records why in the fragments stage record of pipeline.json ('decisions'), chosen
@@ -124,17 +131,19 @@ import sys
 import time
 
 from . import common as C
+from . import runs as RU
 
 PIPELINE_JSON = "pipeline.json"
 REPORT = "PIPELINE_REPORT.md"
 STAGES = ("refine", "checkm1-final", "checkm1-fixed", "recruit", "recruit-qc", "fragments",
-          "cluster", "cluster-merge", "cluster-pool", "clearinghouse")
-#: the step-8 output cluster-pool pools: cluster-merge's (V3, Andrew 2026-12-06 ~12:27 PM CST:
-#: "yes, make V3 production for now")
-POOL_CLUSTERS_SUBDIR = "clusters_v3"
+          "cluster", "greedy", "cluster-pool", "clearinghouse")
+#: the step-8 output cluster-pool pools and clearinghouse reads: the greedy stage's (Andrew 2026-12-11 ~5:16 PM CST:
+#: "yes, incorporate the greedy stage"; clusters_v3, V3, from 2026-12-06 until then)
+POOL_CLUSTERS_SUBDIR = "greedy"
 # expected peak RSS (GB) for the driver's memory wait; None = the stage guards itself
 EXPECT_GB = {"init": 1, "refine": 15, "checkm1-final": 16, "checkm1-fixed": 6, "recruit": 20,
-             "recruit-qc": 16, "fragments": None, "cluster": None, "cluster-merge": 8, "cluster-pool": 16,
+             "recruit-qc": 16, "fragments": None, "cluster": None, "greedy": None, "cluster-merge": 8,
+             "cluster-pool": 16,
              "clearinghouse": 24}
 # files that a finished stage leaves (checked after exit 0: a missing one fails the stage)
 OUTPUTS = {"init": ("run.json",),
@@ -144,7 +153,8 @@ OUTPUTS = {"init": ("run.json",),
            "recruit": ("recruit/summary.json",),
            "recruit-qc": ("recruit/qc/gate.json",),
            "fragments": ("fragments/summary.json",),
-           "cluster": ("clusters/summary.json",),
+           "cluster": ("clusters/work/tophits.json",),
+           "greedy": ("greedy/summary.json",),
            "cluster-merge": ("clusters_v3/summary.json",),
            "cluster-pool": ("pool/manifest.json",),
            "clearinghouse": ("clearinghouse/summary.json",)}
@@ -167,8 +177,9 @@ SKIP_READS_WHY_CLUSTER_NO_READS = (
 # cluster's --no-reads and the shortest abbreviation cluster's argparse resolves to it (no other
 # cluster option starts with '--no-r'; test_pipeline checks this against cluster.add_cli)
 CLUSTER_NO_READS, CLUSTER_NO_READS_SHORTEST = "--no-reads", "--no-r"
-#: Stages that read step 6's contig table: recruit-qc's gate is checked before each (gate_check)
-GATE_STAGES = ("fragments", "cluster")
+#: Stages that read step 6's contig table: recruit-qc's gate is checked before each (gate_check); greedy
+#: also needs step 8 built from the current step-6 and step-7 files (greedy.step8_fresh)
+GATE_STAGES = ("fragments", "cluster", "greedy")
 #: Exit code of a run refused when a GATE_STAGES stage was about to start (and of gate-check)
 GATE_EXIT = 4
 
@@ -218,19 +229,25 @@ def stage_argv(stage, a):
         # study's L* unless --args gives a floor
         argv = ["fragments", "--run-dir", rd, "--threads", t, "--skip-reads"]
     elif stage == "cluster":
-        argv = ["cluster", "--run-dir", rd, "--threads", t] + (["--no-reads"] if a.no_reads
-                                                               else [])
+        # step 8 stops at its top hits: k-means is retired (Andrew 2026-12-09); the greedy stage clusters
+        argv = ["cluster", "--run-dir", rd, "--threads", t, "--stop-after", "tophits"] + (
+            ["--no-reads"] if a.no_reads else [])
+    elif stage == "greedy":
+        # taxfold's greedy cover (G1m) and genus fold (FG), ported as a stage (2026-12-11); waits for memory itself
+        argv = ["greedy", "--run-dir", rd, "--threads", t] + (
+            ["--allow-ungated-recruit"] if getattr(a, "allow_ungated_recruit", False) else [])
     elif stage == "cluster-merge":
         # V3 (2026-12-06): merge clusters whose lead references share an ANI-85 neighbourhood
         argv = ["cluster-merge", "--run-dir", rd, "--threads", t]
     elif stage == "cluster-pool":
         # decision 8 (2026-12-05): QC the cluster genomes like MAGs, flag, pool those that pass;
-        # since 2026-12-06 the V3-merged clusters (cluster-merge)
+        # the greedy stage's genomes since 2026-12-11 (V3-merged clusters from 2026-12-06)
         argv = ["cluster-pool", "--run-dir", rd, "--threads", t, "--clusters-subdir", POOL_CLUSTERS_SUBDIR]
     elif stage == "clearinghouse":
         # step 8's no-hits against the clearinghouse (2026-12-05): export, reads, summary on FM;
         # the contig search runs on poplar (clearinghouse/contigs/run_skani.sh), then summarize
-        argv = ["clearinghouse", "local", "--run-dir", rd, "--threads", t]
+        argv = ["clearinghouse", "local", "--run-dir", rd, "--threads", t, "--clusters-subdir",
+                POOL_CLUSTERS_SUBDIR]
     else:
         raise ValueError(f"unknown stage {stage}")
     return argv + shlex.split((a.stage_args or {}).get(stage, ""))
@@ -352,15 +369,30 @@ def check_plan(st, a, steps):
         "or --redo recruit to rerun the later stages too)")
 
 
-def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None):
-    """Whether `stage` (fragments or cluster) may read step 6's output now (module docstring):
+def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None, check_step8=None):
+    """Whether `stage` (fragments, cluster or greedy) may read step 6's output now (module docstring):
     {'ok', 'stage', 'state', 'reason', ...} from recruit.gate_state of <run>/recruit. 'applied'
     and 'no_recruit' pass; 'absent' passes only with allow_ungated (--allow-ungated-recruit);
-    every other state is refused. With check_pool (default: stage == 'cluster') an existing
-    fragments/pool.json must also have been built from the current contig table. Writes
-    nothing."""
+    every other state is refused. With check_pool (default: stage cluster or greedy) an existing
+    fragments/pool.json must also have been built from the current contig table. With check_step8
+    (default: stage greedy) step 8 must be complete, consistent and built from the current step-6 and
+    step-7 files (greedy.step8_problems). Writes nothing."""
     run_dir = os.path.abspath(run_dir)
     rec = os.path.join(run_dir, "recruit")
+    out = _gate_recruit(run_dir, rec, stage, allow_ungated, check_pool)
+    if out["ok"] and (stage == "greedy" if check_step8 is None else check_step8):
+        from . import greedy as GR          # lazily, as recruit
+        probs = GR.step8_problems(run_dir)
+        out["step8"] = "ok" if not probs else probs
+        if probs:
+            out.update(ok=False, reason=(
+                "step 8 is not ready for the greedy stage: " + "; ".join(probs)
+                + ". Redo step 8 (cluster --redo pool, or --redo map, with --stop-after tophits) from the "
+                  "current code snapshot"))
+    return out
+
+
+def _gate_recruit(run_dir, rec, stage, allow_ungated, check_pool):
     if not os.path.isdir(rec):
         return {"ok": True, "stage": stage, "state": "no_recruit",
                 "reason": "no recruit/: step 6 has not run in this run directory (fragments "
@@ -387,7 +419,7 @@ def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None):
     if not gs["ok"] and gs["state"] != "absent":
         out["reason"] = f"recruit-qc's gate is {gs['state']!r}: {gs['reason']}"
     table = os.path.join(rec, "contig_assignments.tsv")
-    if out["ok"] and (stage == "cluster" if check_pool is None else check_pool) and \
+    if out["ok"] and (stage in ("cluster", "greedy") if check_pool is None else check_pool) and \
             os.path.isfile(table):
         pj = os.path.join(run_dir, "fragments", "pool.json")
         if os.path.isfile(pj):
@@ -403,7 +435,7 @@ def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None):
                 out.update(ok=False, reason=(
                     f"fragments/pool.json was built from another contig table (sha256 "
                     f"{str(built)[:12]}; recruit/contig_assignments.tsv is now {now[:12]}, "
-                    f"recruit-qc's gate {gs['state']!r}): cluster would join step 7's routing "
+                    f"recruit-qc's gate {gs['state']!r}): {stage} would join step 7's routing "
                     "to a table step 7 did not pool from. Rerun fragments first (--redo "
                     "fragments --args 'fragments=--redo-from pool')"))
     return out
@@ -439,8 +471,13 @@ def check_gate_plan(run_dir, st, a, steps):
                          "step-6 output is allowed by --allow-ungated-recruit (checked when "
                          f"{stage} starts)")
             continue
+        upstream = {"recruit", "recruit-qc", "fragments", "cluster"} & set(before)
+        if stage == "greedy" and upstream:
+            notes.append(f"greedy: {', '.join(sorted(upstream))} runs before it in this plan, so step 8 is checked "
+                         "when greedy starts")
         chk = gate_check(run_dir, stage, allow_ungated=allow,
-                         check_pool=stage == "cluster" and "fragments" not in before)
+                         check_pool=stage in ("cluster", "greedy") and "fragments" not in before,
+                         check_step8=stage == "greedy" and not upstream)
         if not chk["ok"]:
             raise PlanRefused(f"{stage}: {chk['reason']}")
         notes.append(f"{stage}: {chk['reason']}")
@@ -452,10 +489,26 @@ def _outputs_exist(run_dir, stage):
     return bool(outs) and all(os.path.exists(os.path.join(run_dir, o)) for o in outs)
 
 
+def _adoptable(run_dir, stage):
+    """--adopt counts a stage as done only when its outputs exist and, for cluster-pool, were pooled from
+    POOL_CLUSTERS_SUBDIR (pool/manifest.json _meta.clusters_subdir; a k-means or V3 pool, or one written before the
+    field, is pooled again, not adopted)."""
+    if not _outputs_exist(run_dir, stage):
+        return False
+    if stage == "cluster-pool":
+        try:
+            meta = C.read_json(os.path.join(run_dir, "pool", "manifest.json")).get("_meta") or {}
+        except (OSError, ValueError, AttributeError):
+            return False
+        return isinstance(meta, dict) and meta.get("clusters_subdir") == POOL_CLUSTERS_SUBDIR
+    return True
+
+
 def plan(run_dir, st, a):
     """[(stage, action)] with action 'run', 'skip (done)' or, with --adopt, 'skip (adopted)'
-    for a stage pipeline.json has no record of but whose outputs exist (run outside the driver);
-    init first when run.json is missing."""
+    for a stage pipeline.json has no record of but whose outputs exist (run outside the driver;
+    _adoptable), and only while no earlier stage of this plan runs: once one runs, every later stage
+    without a record runs too, as --redo does; init first when run.json is missing."""
     stages = list(STAGES)
     if not os.path.exists(os.path.join(run_dir, "run.json")):
         if not (a.salterns_sample or a.init):
@@ -466,17 +519,18 @@ def plan(run_dir, st, a):
     if a.until:
         stages = stages[:stages.index(a.until) + 1]
     redo_from = stages.index(a.redo) if a.redo in stages else None
-    out = []
+    out, started = [], False
     for i, s in enumerate(stages):
         rec = st["stages"].get(s)
         if redo_from is not None and i >= redo_from:
             out.append((s, "run"))
         elif (rec or {}).get("status") == "done":
             out.append((s, "skip (done)"))
-        elif rec is None and getattr(a, "adopt", False) and _outputs_exist(run_dir, s):
+        elif rec is None and getattr(a, "adopt", False) and not started and _adoptable(run_dir, s):
             out.append((s, "skip (adopted)"))
         else:
             out.append((s, "run"))
+        started = started or out[-1][1] == "run"
     return out
 
 
@@ -490,22 +544,26 @@ def mem_available_gb():
 
 
 def wait_for_memory(stage, need_gb, min_free_gb, max_wait_h, poll_s=60):
-    """Block until MemAvailable >= need + min_free (or raise after max_wait_h)."""
+    """Block until MemAvailable >= need + min_free + the lane's step-8 reserve (runs.lane_state, re-read at each
+    poll; 0 unless the lane is in step 8), or raise after max_wait_h."""
     if need_gb is None:
         return mem_available_gb()
-    want = need_gb + min_free_gb
     t0, last_log = time.time(), 0.0
     while True:
+        lane = RU.lane_state()
+        reserve = lane["reserve_gb"]
+        why = f" + {reserve:.0f} lane reserve for {lane['lane_run']} ({lane['status']})" if reserve else ""
+        want = need_gb + min_free_gb + reserve
         avail = mem_available_gb()
         if avail >= want:
             return avail
         waited = time.time() - t0
         if waited > max_wait_h * 3600:
             raise RuntimeError(f"{stage}: MemAvailable stayed below {want:.0f} GB "
-                               f"({need_gb} expected + {min_free_gb} kept free) for "
+                               f"({need_gb} expected + {min_free_gb} kept free{why}) for "
                                f"{max_wait_h} h; last {avail:.0f} GB")
         if time.time() - last_log >= 600:
-            C.log(f"{stage}: waiting for memory ({avail:.0f} GB available, need {want:.0f})",
+            C.log(f"{stage}: waiting for memory ({avail:.0f} GB available, need {want:.0f}{why})",
                   "pipeline")
             last_log = time.time()
         time.sleep(poll_s)
@@ -664,7 +722,8 @@ def write_report(run_dir, st=None):
         ("Step 6: recruitment (`recruit/summary.json`)", None, "recruit/summary.json"),
         ("Step 6: recruitment gate (`recruit/qc/gate.json`)", None, "recruit/qc/gate.json"),
         ("Step 7: fragments (`fragments/summary.json`)", None, "fragments/summary.json"),
-        ("Steps 8-9: clusters (`clusters/summary.json`)", None, "clusters/summary.json"),
+        ("Step 8: top hits (`clusters/work/tophits.json`)", None, "clusters/work/tophits.json"),
+        ("Greedy cover and genus fold (`greedy/summary.json`)", None, "greedy/summary.json"),
         ("Pool: cluster genomes QC'd as MAGs (`pool/manifest.json`)", None, "pool/manifest.json"),
         ("Clearinghouse: step 8's no-hits (`clearinghouse/summary.json`)", None,
          "clearinghouse/summary.json"),
@@ -763,7 +822,7 @@ def add_cli(sub):
     w.add_argument("--run-dir", required=True)
     w.set_defaults(fn=lambda a: print(write_report(os.path.abspath(a.run_dir))))
     g = ps.add_parser("gate-check", help="check recruit-qc's gate as the driver does before "
-                                         "fragments / cluster; print JSON, exit 4 when refused "
+                                         "fragments / cluster / greedy; print JSON, exit 4 when refused "
                                          "(writes nothing)")
     g.add_argument("--run-dir", required=True)
     g.add_argument("--stage", choices=GATE_STAGES, default="fragments")

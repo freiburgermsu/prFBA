@@ -82,8 +82,10 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
   sub-stage (implementation, after the 2026-12-12 reviews: the sub-stages before X are checked first, so a stale
   one refuses before anything is removed, and so does a `--redo` that cannot check one because an earlier
   sub-stage is unfinished; removal runs from format back to X, each record before its outputs, under a
-  `greedy/.redo` mark, written atomically, that the next run resumes; a sub-stage rerun for a missing output
-  loses its record before its body runs).
+  `greedy/.redo` mark, written atomically, that the next run resumes. The exception: finishing an interrupted
+  `--redo` is not re-checked; it removes what that `--redo` asked for, and a sub-stage before it that went stale
+  meanwhile is then refused as usual. A corrupted mark redoes every sub-stage. A sub-stage rerun for a missing
+  output loses its record before its body runs).
 - Keys are content-based, never path-based, so a new code snapshot, a moved run or a symlinked directory does not
   make finished work look stale. This fixes the path-keyed targets_digest in the new stage only; cluster.py and
   fragments.py stay untouched.
@@ -314,17 +316,20 @@ flags in the taxfold tree (p6); driver `--redo` propagation (k6); V3 leaving the
 (r0: V3 needs k-means, which Andrew retired); C0 as a hard gate (r3: the owner's rule); pooled genomes without
 objects (r6); the public-repo merge hazard (r9).
 
-## Reflection so far (2026-12-12, ~8:20 PM CST; interim: the sub-stage bodies are not ported yet)
+## Reflection so far (2026-12-12, written 8:20–9:40 PM CST; interim: the sub-stage bodies are not ported yet)
 
 Andrew asked on 2026-12-11 ~5:16 PM CST to incorporate the greedy stage and then reflect on how the integration
 went. This is the interim account, written at the point where the rest depends on taxfold's commit; the final one
 follows the parity check and the landing.
 
-**Where it stands.** On the local branch `greedy-stage` (worktree `~/Documents/prFBA-greedy`): the plan
-(a1001c7, revision 2), the stage framework, the step-8 checks, placement, the lane's memory reserve and the driver
-wiring (cb872ac, e25f2f5), and three rounds of review fixes (ac2c4a4, 414fd47, and the commit that adds this
-reflection). The full suite passes. On the ten real lane runs the checks pass the nine finished ones and refuse the one still in step 8,
-saying to wait. Not done: the sub-stage bodies, the parity check against `reference_R2_C_D2.json`, the
+**Where it stands.** On the branch `greedy-stage` (worktree `~/Documents/prFBA-greedy`; pushed to origin from
+7250770 on, no pull request): the plan (a1001c7, revision 2), the stage framework, the step-8 checks, placement,
+the lane's memory reserve and the driver wiring (cb872ac, e25f2f5), and three rounds of review fixes (ac2c4a4,
+414fd47, 7250770 at 8:51 PM CST). The full suite passes (1266, 27 skipped). At 9:38 PM CST, on the code of
+7250770, the gate passed the ten finished lane runs and refused R1_C_H2O, then mapping reads in step 8, as
+running (its `reads.paf.gz.tmp.<pid>` read as a live writer, no orphans listed), saying to wait. A rerun of the
+reviewers' fuzz (every record, output and key state crossed with every mark and `--redo`) found no advice loops
+and no unexpected exceptions; the states that remove and then refuse all finish a pending `--redo`, by design. Not done: the sub-stage bodies, the parity check against `reference_R2_C_D2.json`, the
 quiet-window landing and the switch-over. The bodies are taxfold's production path (cpg_prod, cpg_pool,
 cpg_algos `--prod`), which is uncommitted in its worktree; this plan forbids copying uncommitted files, so the port
 waits for Andrew to ask taxfold to commit. Until then the branch must not land: its driver includes a stage whose

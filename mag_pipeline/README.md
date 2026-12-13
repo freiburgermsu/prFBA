@@ -19,7 +19,7 @@ The frozen contracts (schemas, rules, thresholds, validation protocols) are in
 | 4–5 | prune → rebuild → CheckM2/GUNC → QC gate → re-audit, until nothing is flagged; final/ outputs and REPORT.md | `refine.py`, `qc.py` | done; pilot running |
 | 6 | unbinned contigs and reads mapped against the MAGs and their grouped references (`mag_read_lca`, CPU); contigs join the best MAG | `recruit.py` | in progress |
 | 7 | fragments ≥ L\* get their own synthetic genome; L\* from the V4-floor length study | `fragsearch.py`, `fragments.py`, `refdb.py`, `validation/length_study/` | in progress |
-| 8–9 | shorter fragments and reads: top hits vs REFDB → spherical k-means → consensus-reference genome per cluster | `cluster.py`, `validation/cluster_sim/` | in progress |
+| 8–9 | shorter fragments and reads: top hits vs REFDB (`cluster --stop-after tophits`) → greedy cover of the top-hit sets with a genus fold (taxfold's G1m/FG; step 8's k-means was retired 2026-12-09) → a probabilistic genome per greedy genome | `cluster.py`, `greedy.py`, `validation/cluster_sim/` | top hits in production; greedy stage being ported (`analysis/greedy_stage/PLAN.md`) |
 
 Validation: `validation/planted/` (steps 2–5: planted contaminants in real HQ MAGs; chooses
 the default rule by a pre-declared criterion), `validation/length_study/` (step 7 floor),
@@ -91,10 +91,27 @@ $PY -m mag_pipeline pipeline status --run-dir mag_pipeline/runs/R2A_B_H2O
 ```
 
 Stages: (init) → refine → checkm1-final → checkm1-fixed → recruit → recruit-qc → fragments →
-cluster. `--until`, `--only`, `--redo STAGE` (that stage and every later one), `--args
+cluster (step 8 to its top hits: `--stop-after tophits`) → greedy → cluster-pool → clearinghouse.
+cluster-pool and clearinghouse read the greedy genomes (`--clusters-subdir greedy`); cluster-merge
+and its `clusters_v3/` left the driver on 2026-12-11 with the k-means clusters they merged (DESIGN
+9.0, 9.0a). `--until`, `--only`, `--redo STAGE` (that stage and every later one), `--args
 'STAGE=extra args'`, `--adopt` (stages already run by hand count as done when their outputs
-exist), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its own memory
-guard the driver waits until FM has the stage's expected peak plus 40 GB available.
+exist; only stages before the first one that runs, and cluster-pool only when its manifest was
+made from `greedy/`), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
+own memory guard the driver waits until FM has the stage's expected peak plus `--min-free-gb`
+(20 GB, the FM rule since 2026-12-11) available, plus 50 GB while the step-7/8 lane's current run
+is in step 8 (`runs.lane_state`, from `/mnt/hot/magp_s78/lane.status`; `MAGP_LANE_STATUS=''`
+turns it off, `MAGP_LANE_STEP8_GB` changes it).
+
+* greedy (`greedy.py`; DESIGN 9.0a) runs its sub-stages targets → map → hits → build → format,
+  each with a record and a content key, and refuses before writing anything when step 8 is
+  incomplete, inconsistent, not at today's flags, built from step-6/7 files that changed since,
+  or still running (a `mag_pipeline cluster` process on the same `clusters/`): exit 4 for
+  recruit-qc's gate, 5 for step 8, 6 for a stale sub-stage (`--redo SUB` named), 7 when C0 (the
+  step-8 and MAG-target alignments' agreement) is below 0.99, 8 when memory stayed short for
+  `--wait-mem-h` (12 h), 9 when another greedy stage holds `greedy/.lock`. When `clusters/` is a
+  symlink (the lane's `/mnt/hot` runs), `greedy/`, `pool/` and `clearinghouse/` are made beside
+  its target and linked from the run (`runs.place_beside_clusters`).
 
 * recruit-qc's gate (2026-12-04 CST): recruit-qc reverts each MAG whose recruited version fails
   the QC gate to its final FASTA (`recruit/bins_gated/`) and rewrites
@@ -114,7 +131,8 @@ guard the driver waits until FM has the stage's expected peak plus 40 GB availab
   `fragments/pool.json`, when it exists, must come from the current table. The check runs when
   the plan is made (refused before anything is printed; a pass is printed as a note) and again
   right before the stage starts (exit 4 when refused there). `pipeline gate-check --run-dir RUN
-  [--stage fragments|cluster]` prints the check as JSON (exit 0, or 4) and writes nothing.
+  [--stage fragments|cluster|greedy]` prints the check as JSON (exit 0, or 4) and writes nothing;
+  for greedy it also runs the step-8 checks (`step8`: "ok" or the problems).
 
 * fragments always gets `--skip-reads` (DESIGN 8.3, decision 2026-12-03 CST). The reason is
   recorded in the fragments stage record of `pipeline.json` (`decisions`, also in its attempt)

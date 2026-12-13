@@ -1349,6 +1349,10 @@ designs have numbers.
 
 ## 9. Steps 8–9: clustering by top hits (`cluster.py`)
 
+> **Since 2026-12-09 (Andrew: "Greedy cover REPLACES step 8's k-means"), step 8 runs only to its top hits**
+> (`cluster --stop-after tophits`); the greedy cover and genus fold of section 9.0a replace the vectors,
+> k-means and per-cluster builds below, which are kept as the record of the calibrated design.
+
 * **Pool**: fragments not credited in step 6 and not routed to their own genome in step 7.
   Credited means RECRUITED or CLUSTER_CREDIT: GATE_REVERTED rows (recruit-qc's gate, section 7)
   are pooled (`cluster.pool_contigs` pools every other status; tested). Before cluster the
@@ -1575,6 +1579,10 @@ designs have numbers.
 
 ### 9.0 Step 8b: the V3 merge in production (`cluster_merge.py`; Andrew, 2026-12-06 ~12:27 PM CST)
 
+> **Left the driver on 2026-12-11** with the k-means clusters it merged: `pipeline.STAGES` no longer
+> holds `cluster-merge`, and `clusters_v3/` is a retired stage directory (`runs.RETIRED_STAGE_DIRS`:
+> still cleared by `runs.later_stages`). The module and its tests stay.
+
 Andrew: "yes, make V3 production for now and explore other non-reference methods of merging clusters
 on their coverage and internal likeness".
 
@@ -1601,6 +1609,38 @@ on their coverage and internal likeness".
 * **Next.** Non-reference merges (coverage, composition) are being explored in
   `analysis/cluster_merge/` (bar fixed in its PLAN.md before scoring).
 
+### 9.0a The greedy stage (`greedy.py`; Andrew, 2026-12-11 ~5:16 PM CST: "yes, incorporate the greedy stage")
+
+* **What.** Driver stage `greedy`, after `cluster --stop-after tophits`. It ports, behaviour unchanged, the
+  taxfold session's per-sample production chain (`_cpg_prod/run_chain.sh`): MAG targets (the final MAGs and
+  their selected step-1 references), step 8's queries mapped on them with step 8's presets and flags,
+  `cpg_assign.build_hits` with C0 (must be ≥ 0.99 before the build), `cpg_algos` G1m with the FG genus fold
+  (`--prod --half all`, uninformative ignored, censor n 1000), and cpg_pool's step-8 cluster format under
+  `<run>/greedy/` (`clusters.tsv`, `fragment_clusters.parquet`, `synth/manifest.json`, `greedy_map.tsv`;
+  `summary.json` last). Evidence for building greedy genomes rather than folding their abundance into the
+  nearest QC MAG: `analysis/greedy_vs_fold/` (2026-12-12).
+* **Keys, not paths.** Each sub-stage (targets, map, hits, build, format) has a record and a key over its
+  input files (sha256 below 64 MB, size and mtime_ns above), step 8's fingerprints, its parameters and the
+  cluster constants it uses (by value), source stamps of the step-8 functions it calls, and a version per
+  sub-stage. A changed key refuses (exit 6) and names `--redo SUB`; a module changed under an unchanged
+  version is logged and appended to the record's `code_seen`.
+* **Step 8 first.** `pipeline.gate_check(run, "greedy")` = recruit-qc's gate (exit 4), then
+  `greedy.step8_problems` (exit 5): records present and chained, kinds mapped as the pool holds them,
+  today's flags in map.json and in the minimap2 logs, files in step 8's write order, no temporaries, no
+  `mag_pipeline cluster` process on the same `clusters/`, no imported PAFs, and every step-6/7 file in
+  `pool.json` `params.inputs` unchanged.
+* **Memory.** The build waits (up to `--wait-mem-h` 12 h, then exit 8) for max(6 + 0.35 × fragments / 1e6,
+  14.7) GiB + `KEEP_FREE_GB` + the lane's step-8 reserve (50 GB while the step-7/8 lane's current run is in
+  step 8). CPU only: minimap2 stays on step 8's alignment-score scale and the build is single-thread
+  sparse work.
+* **Placement.** `greedy/`, `pool/` and `clearinghouse/` are made beside a symlinked `clusters/`
+  (`runs.place_beside_clusters`); every temporary is inside `greedy/`; one stage per run (`greedy/.lock`,
+  exit 9).
+* **Status.** The framework, checks and driver wiring are in; the sub-stage bodies are ported from
+  taxfold's committed production path and checked against the frozen R2_C_D2 reference
+  (`analysis/greedy_stage/reference_R2_C_D2.json`) before the stage runs on any sample
+  (`analysis/greedy_stage/PLAN.md`).
+
 ### 9.1 After step 9: the pool and the clearinghouse (decision 8 and a request, 2026-12-05)
 
 * **`cluster-pool`** (`cluster_pool.py`; Andrew's decision 8). Every built cluster genome is QC'd
@@ -1625,7 +1665,9 @@ on their coverage and internal likeness".
   there is no sylph database of them). Calls are recorded in `<run>/clearinghouse/`; REFDB, the
   clusters and the genomes are unchanged. The skani databases are on poplar, so `export` writes the
   queries and a script for that host, and `summarize` reads the hit tables copied back.
-* Both are driver stages after `cluster` (`pipeline.STAGES`; 2026-12-05). `cluster-pool` runs as
+* Both are driver stages after `greedy` (since 2026-12-11; after `cluster` from 2026-12-05) and read the greedy
+  genomes: the driver passes `--clusters-subdir greedy` to both. clearinghouse's no-hit fragments are step 8's
+  (`clusters/work`); the subdir only names the cluster table it reads. `cluster-pool` runs as
   above. `clearinghouse` runs `clearinghouse local` (export, the sylph reads profile against
   `MAGP_CH_SYLPH_DB`, and the summary); its contig search stays a poplar batch. With
   `cluster --no-reads` there are no no-hit pairs, so the reads part is skipped.

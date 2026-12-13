@@ -145,10 +145,12 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
      Calibration points: 8.39 GiB at 12.15 M (R2_C_D2, -p 0.2, 32.5 M hit rows); 12.68 GiB at 28.12 M (SF2,
      -p 0.5 hits, 33.0 M hit rows). The floor of 12.7 + 2 covers hit-row growth until SF2's -p 0.2 build is
      measured; refit then, before the 38-run fan-out.
-   - The guard keeps `KEEP_FREE_GB` (20) plus a reserve free. The reserve comes from `runs.lane_reserve_gb()`:
-     0 unless `MAGP_LANE_STATUS` names a lane.status file whose current run has started step 8 and has no `rc=`
-     line, then `MAGP_LANE_STEP8_GB` (default 50), the taxfold owner's rule for the same work. It is re-read at
-     every poll. The driver's `wait_for_memory` adds the same reserve, so cluster-pool and clearinghouse get it.
+   - The guard keeps `KEEP_FREE_GB` (20) plus a reserve free. The reserve comes from `runs.lane_state()`
+     (implementation, 2026-12-12: on by default). It reads `MAGP_LANE_STATUS`, else `/mnt/hot/magp_s78/lane.status`
+     (an empty `MAGP_LANE_STATUS` turns it off). When the current run has started step 8, has no `rc=` line, and
+     a process still runs s78_one.sh for it (a /proc scan; fails closed), the reserve is `MAGP_LANE_STEP8_GB`
+     (default 50), the taxfold owner's rule for the same work; else 0. It is re-read at every poll and logged with
+     the lane run. The driver's `wait_for_memory` adds the same reserve, so cluster-pool and clearinghouse get it.
    - It polls every 5 min up to `--wait-mem-h` (default 12, as s78_one.sh), then refuses with its own exit code.
    - `ru_maxrss`, nfrag, hit rows, the need, the reserve and the lane run go into `build.json`.
 
@@ -180,7 +182,7 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
     without a record runs, as `--redo` does);
   - cluster-pool is adopted only when `pool/manifest.json` `_meta.clusters_subdir` equals `POOL_CLUSTERS_SUBDIR`
     (a k-means or V3 pool, or one from before the field, is rebuilt, not adopted).
-- `wait_for_memory` adds `runs.lane_reserve_gb()`.
+- `wait_for_memory` adds the reserve of `runs.lane_state()` and logs the lane run it is kept for.
 - `runs.LATER_STAGE_DIRS` gains `greedy`. That also fixes `test_later_stage_names_are_the_drivers`, which has failed
   since fca2ff0 because `clusters_v3` was missing.
 - Reports, README and DESIGN are updated.

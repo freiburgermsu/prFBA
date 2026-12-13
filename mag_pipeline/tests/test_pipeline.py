@@ -1224,6 +1224,26 @@ def test_adopt_clearinghouse_only_from_the_current_greedy_inputs(run_dir, fake):
     assert plan() == "run"
 
 
+def test_adopt_clearinghouse_needs_the_reads_profile(run_dir, fake):
+    """An export with no-hit read pairs summarized before the sylph profile (export and summarize by hand) is not
+    what clearinghouse local leaves: run again, not adopted."""
+    st = _record_done(run_dir, "cluster-pool")
+    _plant_clearinghouse(run_dir)
+    ex_p = os.path.join(str(run_dir), "clearinghouse", "export.json")
+    ex = json.load(open(ex_p))
+    ex["read_pairs"] = {"n": 3, "note": "subsample"}
+    C.write_json(ex_p, ex)
+    plan = lambda: dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["clearinghouse"]  # noqa: E731
+    _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 3, "pending": "no sylph profile yet"}})
+    assert plan() == "run"
+    _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 3, "species_detected": 2}})
+    assert plan() == "skip (adopted)"
+    ex["read_pairs"] = {"n": 0}
+    C.write_json(ex_p, ex)
+    _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 0}})
+    assert plan() == "skip (adopted)"
+
+
 def test_adopt_stops_at_the_first_stage_that_runs(run_dir, fake):
     """Once a stage of the plan runs, every later stage without a record runs too (as --redo):
     a lane run whose step 8 has not reached top hits reruns cluster, so greedy/, pool/ and

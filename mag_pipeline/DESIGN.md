@@ -1622,9 +1622,10 @@ on their coverage and internal likeness".
 * **Keys, not paths.** Each sub-stage (targets, map, hits, build, format) has a record and a key over its
   input files (sha256 below 64 MB, size and mtime_ns above), step 8's fingerprints, its parameters and the
   cluster constants it uses (by value), source stamps of the step-8 functions it calls, and a version per
-  sub-stage. A changed key refuses (exit 6) and names `--redo SUB`, checked before a `--redo` removes anything;
-  removal runs from the last sub-stage back, each record first, and an interrupted one is resumed
-  (`greedy/.redo`). A module changed under an unchanged version is logged and appended to the record's
+  sub-stage. A changed key refuses (exit 6) and names `--redo SUB`, checked before a `--redo` removes anything
+  (a `--redo` that cannot check an earlier sub-stage, because one before it is unfinished, is refused); removal
+  runs from the last sub-stage back, each record first, and an interrupted one is resumed (`greedy/.redo`,
+  written atomically). A module changed under an unchanged version is logged and appended to the record's
   `code_seen`, once per new hash.
 * **Step 8 first.** `pipeline.gate_check(run, "greedy")` = recruit-qc's gate (exit 4), then
   `greedy.step8_problems`. A running step 8 (a temporary of a live writer in `clusters/work`, or a
@@ -1632,7 +1633,8 @@ on their coverage and internal likeness".
   step 8 meanwhile. Otherwise (exit 5): records present and chained, kinds mapped as the pool holds them,
   today's flags in map.json and in the minimap2 logs, top hits and pool made under today's cluster constants,
   files in step 8's write order, no imported PAFs, and every step-6/7 file in `pool.json` `params.inputs`
-  unchanged. Temporaries of a dead step 8 are orphans: not refused, listed as `step8_orphans`.
+  unchanged. Temporaries of a dead step 8 (no such pid, or a pid reused by a process started after the
+  temporary last changed) are orphans: not refused, listed as `step8_orphans`.
 * **Memory.** The build waits (up to `--wait-mem-h` 12 h, then exit 8) for max(6 + 0.35 × fragments / 1e6,
   14.7) GiB + `KEEP_FREE_GB` + the lane's step-8 reserve (50 GB while the step-7/8 lane's current run is in
   step 8). CPU only: minimap2 stays on step 8's alignment-score scale and the build is single-thread

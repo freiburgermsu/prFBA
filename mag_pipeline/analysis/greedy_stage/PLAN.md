@@ -79,10 +79,11 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
   `key = sha256(json(inputs + params + versions + source stamps))`. It chains the previous sub-stage's key.
 - A finished sub-stage with the same key is skipped. A different key raises `StaleStage` naming the earliest
   sub-stage whose key changed and `--redo <sub-stage>`. `--redo X` removes X's outputs and those of every later
-  sub-stage (implementation, after the 2026-12-12 review: the sub-stages before X are checked first, so a stale
-  one refuses before anything is removed; removal runs from format back to X, each record before its outputs,
-  under a `greedy/.redo` mark that the next run resumes; a sub-stage rerun for a missing output loses its record
-  before its body runs).
+  sub-stage (implementation, after the 2026-12-12 reviews: the sub-stages before X are checked first, so a stale
+  one refuses before anything is removed, and so does a `--redo` that cannot check one because an earlier
+  sub-stage is unfinished; removal runs from format back to X, each record before its outputs, under a
+  `greedy/.redo` mark, written atomically, that the next run resumes; a sub-stage rerun for a missing output
+  loses its record before its body runs).
 - Keys are content-based, never path-based, so a new code snapshot, a moved run or a symlinked directory does not
   make finished work look stale. This fixes the path-keyed targets_digest in the new stage only; cluster.py and
   fragments.py stay untouched.
@@ -138,8 +139,9 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
      `.mm2split.<pid>`, `.<file>.part<pid>`; a name without a pid counts as live) and no `mag_pipeline cluster`
      process on the same physical `clusters/` (the lane keeps its split index outside it, `--tmp-dir`). Checked
      first and reported alone; it raises `Step8Running` (exit 10) and says to wait, never to redo step 8. A
-     temporary of a dead writer (a stopped or killed unit) is an orphan: not refused, listed in the gate's
-     `step8_orphans` for deletion by hand (2026-12-12 review);
+     temporary of a dead writer (a stopped or killed unit: no such pid, or a pid reused by a process started
+     after the temporary last changed) is an orphan: not refused, listed in the gate's `step8_orphans` for
+     deletion by hand (2026-12-12 reviews);
    - no `imports` in `map.json` (the chain never handled imported PAFs).
    A failure raises `Step8Mismatch`, not `StaleStage`, naming both sides and saying "redo step 8"; it never suggests
    `greedy --redo map`.

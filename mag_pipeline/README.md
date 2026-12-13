@@ -97,8 +97,8 @@ and its `clusters_v3/` left the driver on 2026-12-11 with the k-means clusters t
 9.0, 9.0a). `--until`, `--only`, `--redo STAGE` (that stage and every later one), `--args
 'STAGE=extra args'`, `--adopt` (stages already run by hand count as done when their outputs
 exist; only stages before the first one that runs; cluster-pool only when its manifest was made
-from `greedy/`; clearinghouse only when its export names `greedy/` and still matches the cluster
-table and step 8's `pool.npz`), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
+from `greedy/`; clearinghouse only when its export names `greedy/`, still matches the cluster
+table and step 8's `pool.npz`, and was summarized after it with the no-hit reads profiled), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
 own memory guard the driver waits until FM has the stage's expected peak plus `--min-free-gb`
 (20 GB, the FM rule since 2026-12-11) available, plus 50 GB while the step-7/8 lane's current run
 is in step 8 (`runs.lane_state`, from `/mnt/hot/magp_s78/lane.status`; `MAGP_LANE_STATUS=''`
@@ -114,8 +114,11 @@ turns it off, `MAGP_LANE_STEP8_GB` changes it).
   `greedy/.lock`, and 10 while step 8 is still running (a temporary of a live writer in
   `clusters/work`, or a `mag_pipeline cluster` process on the same `clusters/`): wait for it, then
   rerun greedy; never redo step 8 meanwhile. Temporaries of a dead step 8 (a stopped or killed
-  unit) are not refused; `pipeline gate-check --stage greedy` lists them as `step8_orphans`, to
-  delete by hand. An interrupted `--redo` is finished by the next run (`greedy/.redo`). When `clusters/` is a
+  unit; its pid gone, or reused by a process started after the temporary last changed) are not
+  refused; `pipeline gate-check --stage greedy` lists them as `step8_orphans`, to delete by hand.
+  An interrupted `--redo` is finished by the next run (`greedy/.redo`, written atomically). A
+  `--redo` that cannot check every earlier sub-stage first (one unfinished before another with a
+  record) is refused: run without `--redo` first. When `clusters/` is a
   symlink (the lane's `/mnt/hot` runs), `greedy/`, `pool/` and `clearinghouse/` are made beside
   its target and linked from the run (`runs.place_beside_clusters`).
 

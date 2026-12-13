@@ -500,8 +500,9 @@ def _adoptable(run_dir, stage):
     """--adopt counts a stage as done only when its outputs exist and, for cluster-pool, were pooled from
     POOL_CLUSTERS_SUBDIR (pool/manifest.json _meta.clusters_subdir; a k-means or V3 pool, or one written before the
     field, is pooled again, not adopted); for clearinghouse, when its export.json names POOL_CLUSTERS_SUBDIR and its
-    input stamps (the cluster table and step 8's pool.npz) still describe the files (_same_file), and its summary is
-    not older than its export."""
+    input stamps (the cluster table and step 8's pool.npz) still describe the files (_same_file), its summary is
+    not older than its export, and the summary has the no-hit reads' profile when the export has no-hit reads (the
+    contig search stays a poplar batch, as after clearinghouse local)."""
     if not _outputs_exist(run_dir, stage):
         return False
     if stage == "clearinghouse":
@@ -517,9 +518,14 @@ def _adoptable(run_dir, stage):
         if set(want) - set(inputs) or not all(_same_file(os.path.join(run_dir, p), inputs[p]) for p in want):
             return False
         try:
-            return os.stat(os.path.join(ch, "summary.json")).st_mtime >= os.stat(os.path.join(ch, "export.json")).st_mtime
-        except OSError:
+            if os.stat(os.path.join(ch, "summary.json")).st_mtime < os.stat(os.path.join(ch, "export.json")).st_mtime:
+                return False
+            summ = C.read_json(os.path.join(ch, "summary.json"))
+        except (OSError, ValueError):
             return False
+        # clearinghouse local profiles the no-hit reads; an export summarized without that profile is not its output
+        reads = summ.get("reads") if isinstance(summ, dict) else None
+        return not ((ex.get("read_pairs") or {}).get("n") and (not isinstance(reads, dict) or reads.get("pending")))
     if stage == "cluster-pool":
         try:
             meta = C.read_json(os.path.join(run_dir, "pool", "manifest.json")).get("_meta") or {}

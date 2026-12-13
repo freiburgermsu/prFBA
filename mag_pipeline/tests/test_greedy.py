@@ -592,6 +592,29 @@ def test_step8_running_scans_processes(tmp_path):
     assert G.step8_running(str(run), proc=str(tmp_path / "no_proc")) == []
 
 
+def test_step8_temporary_of_a_reused_pid_is_an_orphan(s8):
+    """A temporary named with a live pid that started after the temporary last changed (the pid reused by another
+    process) is an orphan; with the real /proc."""
+    t = os.path.join(s8.w, f"reads.paf.gz.tmp.{os.getpid()}")
+    open(t, "w").close()
+    assert G.step8_temporaries(s8.run) == ([os.path.basename(t)], [])     # this process wrote it just now
+    os.utime(t, (1e9, 1e9))                                         # last changed in 2001: not this process's
+    assert G.step8_temporaries(s8.run) == ([], [os.path.basename(t)])
+    assert G.step8_consistent(s8.run) == []
+
+
+def test_writer_alive_reads_the_start_time(tmp_path):
+    proc = tmp_path / "proc"
+    (proc / "7").mkdir(parents=True)
+    assert G._writer_alive(str(proc), 7, 0.0)                       # no stat: unknown, counts as the writer
+    (proc / "stat").write_text("cpu 1 2 3\nbtime 1000\n")
+    fields = ["S"] + ["0"] * 18 + [str(500 * os.sysconf("SC_CLK_TCK"))] + ["0"] * 10
+    (proc / "7" / "stat").write_text("7 (a (b) c) " + " ".join(fields) + "\n")   # started at 1500
+    assert G._writer_alive(str(proc), 7, 1500.0) and G._writer_alive(str(proc), 7, 1499.0)
+    assert not G._writer_alive(str(proc), 7, 1400.0)
+    assert not G._writer_alive(str(proc), 8, 2000.0)
+
+
 def test_step8_consistent_reports_a_live_step8(s8, monkeypatch):
     monkeypatch.setattr(G, "step8_running", lambda run_dir, proc="/proc": [4242, 4243])
     assert G.step8_consistent(s8.run) == [f"{G.RUNNING} on this clusters/ (pid 4242, 4243)"]
@@ -1255,6 +1278,49 @@ def test_redo_removes_the_last_sub_stage_first_and_resumes(run_dir, fake_stage, 
     assert os.path.exists(G.record_path(gdir, "targets"))           # not reached yet
     G.run(run_dir)
     assert fake_stage.calls == list(G.SUBSTAGES) and not os.path.exists(os.path.join(gdir, G.REDO_MARK))
+
+
+def test_redo_mark_is_written_atomically(run_dir, fake_stage, monkeypatch):
+    """A run killed while writing greedy/.redo leaves no mark and removes nothing; a corrupted mark refuses a plain
+    run and is replaced by the --redo given."""
+    gdir = G.run(run_dir)
+    fake_stage.calls.clear()
+    real = G.os.replace
+
+    def killed(src, dst):
+        if dst.endswith(G.REDO_MARK):
+            raise KeyboardInterrupt("killed before the mark was in place")
+        return real(src, dst)
+    monkeypatch.setattr(G.os, "replace", killed)
+    with pytest.raises(KeyboardInterrupt):
+        G.run(run_dir, redo="format")
+    monkeypatch.setattr(G.os, "replace", real)
+    assert not os.path.exists(os.path.join(gdir, G.REDO_MARK)) and os.path.exists(G.record_path(gdir, "format"))
+    G.run(run_dir)
+    assert fake_stage.calls == []                                   # nothing was removed; the temporary is swept
+    assert not [n for n in os.listdir(gdir) if n.startswith(G.TMP_PREFIX)]
+    with open(os.path.join(gdir, G.REDO_MARK), "wb") as fh:
+        fh.write(b"\xff\xfe")
+    with pytest.raises(G.StaleStage, match="names no sub-stage"):
+        G.run(run_dir)
+    G.run(run_dir, redo="format")
+    assert fake_stage.calls == ["format"] and not os.path.exists(os.path.join(gdir, G.REDO_MARK))
+
+
+def test_redo_refuses_when_an_unfinished_sub_stage_hides_later_records(run_dir, fake_stage):
+    """targets unfinished (an output gone) while map keeps a record: --redo hits cannot check map's key before
+    removing, so it refuses and removes nothing; a first run given --redo (no records at all) just runs."""
+    gdir = G.run(run_dir)
+    os.remove(G.outputs(gdir, "targets")[0])
+    fake_stage.params["map"]["v"] = 2
+    before = sorted(os.listdir(gdir))
+    with pytest.raises(G.StaleStage, match="targets is not finished, so map cannot be checked before --redo hits"):
+        G.run(run_dir, redo="hits")
+    assert sorted(os.listdir(gdir)) == before and os.path.exists(G.record_path(gdir, "hits"))
+    shutil.rmtree(gdir)
+    fake_stage.calls.clear()
+    G.run(run_dir, redo="build")
+    assert fake_stage.calls == list(G.SUBSTAGES)
 
 
 def test_redo_checks_earlier_sub_stages_before_removing(run_dir, fake_stage):

@@ -184,9 +184,31 @@ def _temp_pid(name):
     return pid or None
 
 
+_PID_SLACK_S = 2.0                  # btime has 1 s resolution
+
+
+def _writer_alive(proc, pid, mtime):
+    """Whether process `pid` can be the writer of a temporary last changed at `mtime`: it exists and started no
+    later than that change (a pid reused by a process started afterwards is not the writer). A process whose start
+    time cannot be read counts as the writer (fails closed)."""
+    d = os.path.join(proc, str(pid))
+    if not os.path.exists(d):
+        return False
+    try:
+        with open(os.path.join(d, "stat")) as fh:
+            ticks = int(fh.read().rsplit(")", 1)[1].split()[19])      # field 22, after the comm field
+        with open(os.path.join(proc, "stat")) as fh:
+            btime = next(int(ln.split()[1]) for ln in fh if ln.startswith("btime "))
+        start = btime + ticks / os.sysconf("SC_CLK_TCK")
+    except (OSError, ValueError, IndexError, StopIteration):
+        return True
+    return start <= mtime + _PID_SLACK_S
+
+
 def step8_temporaries(run_dir, proc="/proc"):
-    """(live, orphans): the step-8 temporaries in clusters/work whose writer is alive (or unknown), and those whose
-    writer is dead."""
+    """(live, orphans): the step-8 temporaries in clusters/work whose writer is alive (or unknown: no pid in the
+    name, or an unreadable start time), and those whose writer is dead (no such pid, or one reused by a process
+    that started after the temporary last changed)."""
     w = os.path.join(os.path.abspath(run_dir), "clusters", "work")
     live, orphans = [], []
     try:
@@ -197,7 +219,11 @@ def step8_temporaries(run_dir, proc="/proc"):
         if not _TEMP.search(n):
             continue
         pid = _temp_pid(n)
-        (orphans if pid is not None and not os.path.exists(os.path.join(proc, str(pid))) else live).append(n)
+        try:
+            mtime = os.lstat(os.path.join(w, n)).st_mtime
+        except OSError:
+            continue                                                    # gone since the listing
+        (orphans if pid is not None and not _writer_alive(proc, pid, mtime) else live).append(n)
     return live, orphans
 
 
@@ -634,23 +660,49 @@ class _locked:
         return False
 
 
-def _pending_redo(gdir):
+def _pending_redo(gdir, redo):
+    """The sub-stage of an interrupted --redo (greedy/.redo, written atomically before any removal), or None. A
+    mark that names no sub-stage (corrupted) is replaced by the --redo given, else refused: how far its removal got
+    is unknown, and only the operator knows what was asked."""
     try:
-        with open(os.path.join(gdir, REDO_MARK)) as fh:
-            sub = fh.read().strip()
-    except OSError:
+        with open(os.path.join(gdir, REDO_MARK), "rb") as fh:
+            sub = fh.read().decode(errors="replace").strip()
+    except FileNotFoundError:
         return None
-    return sub if sub in SUBSTAGES else SUBSTAGES[0]          # an unreadable mark redoes everything
+    except OSError:
+        sub = None
+    if sub in SUBSTAGES:
+        return sub
+    if redo:
+        return None
+    raise StaleStage(f"{os.path.join(gdir, REDO_MARK)} names no sub-stage ({sub!r}): rerun with --redo <the "
+                     "sub-stage asked for> to finish that redo")
+
+
+def _write_mark(gdir, sub):
+    tmp = os.path.join(gdir, f"{TMP_PREFIX}redo-{os.getpid()}")
+    with open(tmp, "w") as fh:
+        fh.write(sub + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, os.path.join(gdir, REDO_MARK))
 
 
 def _check_before(ctx, gdir, upto):
-    """Raise StaleStage for a stale sub-stage before `upto`, before a --redo deletes anything; stops at the first
-    sub-stage that is not finished (a later SPEC may read its outputs)."""
+    """Before a --redo removes anything: raise StaleStage for a stale sub-stage before `upto`. The keys after an
+    unfinished sub-stage cannot be computed (their SPECs may read its outputs), so when a later one before `upto`
+    still has a record the --redo is refused too: run without --redo first (it reruns the unfinished sub-stage and
+    checks the rest)."""
     prev = None
-    for sub in SUBSTAGES[:SUBSTAGES.index(upto)]:
+    before = SUBSTAGES[:SUBSTAGES.index(upto)]
+    for i, sub in enumerate(before):
         spec = SPECS[sub](ctx, prev)
         key = key_of(prev, VERSIONS[sub], spec["inputs"], spec["params"])
         if finished_state(gdir, sub, key)[0] != "done":
+            later = [s for s in before[i + 1:] if os.path.lexists(record_path(gdir, s))]
+            if later:
+                raise StaleStage(f"{sub} is not finished, so {', '.join(later)} cannot be checked before --redo "
+                                 f"{upto} removes anything: run greedy without --redo first, then --redo {upto}")
             return
         prev = key
 
@@ -659,18 +711,16 @@ def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, m
     sweep_tmp(gdir)
     ctx = {"run_dir": run_dir, "gdir": gdir, "threads": threads, "wait_mem_h": wait_mem_h, "mem_guard": mem_guard,
            "gate": gate}
-    pending = _pending_redo(gdir)
+    pending = _pending_redo(gdir, redo)
     starts = [s for s in (redo, pending) if s]
     if starts:
         start = min(starts, key=SUBSTAGES.index)
         if pending:
             C.log(f"resuming the removal of an interrupted --redo {pending}", STAGE)
         _check_before(ctx, gdir, start)
-        mark = os.path.join(gdir, REDO_MARK)
-        with open(mark, "w") as fh:
-            fh.write(start + "\n")
+        _write_mark(gdir, start)
         remove_from(gdir, start)
-        os.remove(mark)
+        os.remove(os.path.join(gdir, REDO_MARK))
     prev = None
     for sub in SUBSTAGES:
         spec = SPECS[sub](ctx, prev)

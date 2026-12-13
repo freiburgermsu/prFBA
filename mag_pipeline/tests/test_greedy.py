@@ -1301,10 +1301,44 @@ def test_redo_mark_is_written_atomically(run_dir, fake_stage, monkeypatch):
     assert not [n for n in os.listdir(gdir) if n.startswith(G.TMP_PREFIX)]
     with open(os.path.join(gdir, G.REDO_MARK), "wb") as fh:
         fh.write(b"\xff\xfe")
-    with pytest.raises(G.StaleStage, match="names no sub-stage"):
-        G.run(run_dir)
-    G.run(run_dir, redo="format")
+    G.run(run_dir, redo="format")                                   # a corrupted mark is replaced by the --redo
     assert fake_stage.calls == ["format"] and not os.path.exists(os.path.join(gdir, G.REDO_MARK))
+    with open(os.path.join(gdir, G.REDO_MARK), "wb") as fh:
+        fh.write(b"\xff\xfe")
+    fake_stage.calls.clear()
+    G.run(run_dir)                                                  # ... else every sub-stage is redone
+    assert fake_stage.calls == list(G.SUBSTAGES) and not os.path.exists(os.path.join(gdir, G.REDO_MARK))
+
+
+def test_a_pending_redo_finishes_although_an_earlier_output_is_missing(run_dir, fake_stage, monkeypatch):
+    """An interrupted --redo build is finished by the next plain run (the driver's) even when an earlier output went
+    missing meanwhile: the removal is not re-checked, the earlier sub-stage reruns, and nothing loops."""
+    gdir = G.run(run_dir)
+    real = G.remove_from
+
+    def killed(gdir_, sub):
+        raise KeyboardInterrupt("killed before removing")
+    monkeypatch.setattr(G, "remove_from", killed)
+    with pytest.raises(KeyboardInterrupt):
+        G.run(run_dir, redo="build")
+    monkeypatch.setattr(G, "remove_from", real)
+    os.remove(G.outputs(gdir, "map")[0])
+    fake_stage.calls.clear()
+    G.run(run_dir)
+    assert fake_stage.calls == ["map", "build", "format"] and not os.path.exists(os.path.join(gdir, G.REDO_MARK))
+
+
+def test_split_index_dir_rewritten_in_place_reads_live(s8, monkeypatch):
+    """A .mm2split.<pid> directory whose part file was rewritten after the writer started is live even when the
+    directory's own mtime is old (fragsearch adopts an existing directory)."""
+    d = os.path.join(s8.w, f".mm2split.{os.getpid()}")
+    os.makedirs(d)
+    part = os.path.join(d, "part.0000.tmp")
+    open(part, "w").close()
+    os.utime(d, (1e9, 1e9))
+    assert G.step8_temporaries(s8.run) == ([os.path.basename(d)], [])
+    os.utime(part, (1e9, 1e9))
+    assert G.step8_temporaries(s8.run) == ([], [os.path.basename(d)])
 
 
 def test_redo_refuses_when_an_unfinished_sub_stage_hides_later_records(run_dir, fake_stage):

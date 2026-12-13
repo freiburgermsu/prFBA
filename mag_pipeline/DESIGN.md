@@ -1624,8 +1624,8 @@ on their coverage and internal likeness".
   cluster constants it uses (by value), source stamps of the step-8 functions it calls, and a version per
   sub-stage. A changed key refuses (exit 6) and names `--redo SUB`, checked before a `--redo` removes anything
   (a `--redo` that cannot check an earlier sub-stage, because one before it is unfinished, is refused); removal
-  runs from the last sub-stage back, each record first, and an interrupted one is resumed (`greedy/.redo`,
-  written atomically). A module changed under an unchanged version is logged and appended to the record's
+  runs from the last sub-stage back, each record first, and an interrupted one is finished by the next run
+  without a new check (`greedy/.redo`, written atomically; a corrupted mark redoes every sub-stage). A module changed under an unchanged version is logged and appended to the record's
   `code_seen`, once per new hash.
 * **Step 8 first.** `pipeline.gate_check(run, "greedy")` = recruit-qc's gate (exit 4), then
   `greedy.step8_problems`. A running step 8 (a temporary of a live writer in `clusters/work`, or a

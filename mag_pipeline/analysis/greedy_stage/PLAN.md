@@ -313,3 +313,61 @@ defaults without argparse (p2); `work`/`summary.json` names in general (p3, repl
 flags in the taxfold tree (p6); driver `--redo` propagation (k6); V3 leaving the driver as an unrecorded decision
 (r0: V3 needs k-means, which Andrew retired); C0 as a hard gate (r3: the owner's rule); pooled genomes without
 objects (r6); the public-repo merge hazard (r9).
+
+## Reflection so far (2026-12-12, ~8:20 PM CST; interim: the sub-stage bodies are not ported yet)
+
+Andrew asked on 2026-12-11 ~5:16 PM CST to incorporate the greedy stage and then reflect on how the integration
+went. This is the interim account, written at the point where the rest depends on taxfold's commit; the final one
+follows the parity check and the landing.
+
+**Where it stands.** On the local branch `greedy-stage` (worktree `~/Documents/prFBA-greedy`): the plan
+(a1001c7, revision 2), the stage framework, the step-8 checks, placement, the lane's memory reserve and the driver
+wiring (cb872ac, e25f2f5), and three rounds of review fixes (ac2c4a4, 414fd47, and the commit that adds this
+reflection). The full suite passes. On the ten real lane runs the checks pass the nine finished ones and refuse the one still in step 8,
+saying to wait. Not done: the sub-stage bodies, the parity check against `reference_R2_C_D2.json`, the
+quiet-window landing and the switch-over. The bodies are taxfold's production path (cpg_prod, cpg_pool,
+cpg_algos `--prod`), which is uncommitted in its worktree; this plan forbids copying uncommitted files, so the port
+waits for Andrew to ask taxfold to commit. Until then the branch must not land: its driver includes a stage whose
+bodies raise NotImplementedError.
+
+**What worked.**
+- Reviewing the plan adversarially before writing code (revision 1 to 2) settled the expensive design questions
+  first: content keys instead of paths, step-8 checks before key checks, placement beside a symlinked `clusters/`,
+  and a worktree with a quiet-window landing. None of these had to be reworked in code.
+- Freezing the parity reference before touching anything gives the port a fixed, byte-level target.
+- The worktree kept the live tree untouched while the step-7/8 lane ran from its code snapshot. R1_C_D1 finished
+  and R1_C_D2 ran during this work, with no interruption.
+- Running the checks on the real lane runs, not only on fixtures, found what no fixture had. map.json lists both
+  kinds' flags even when one kind is not mapped. The lane keeps minimap2's split index outside `clusters/work`
+  (`--tmp-dir`), so "step 8 is running" needs a process scan, not only a look for temporaries.
+
+**What did not.**
+- My own tests encoded my own assumptions. A tests-from-the-spec review found 5 real defects that my tests had
+  passed: a private numpy call, a contigs-only step 8 misread, the stage not registered on the CLI, a parked
+  directory that escaped the sweep, and code changes never recorded. A second, independent review found 8 more.
+  Verifying those fixes found 4 more, and verifying those found 2 more: one was a livelock that the previous fix
+  itself introduced, where finishing an interrupted `--redo` was refused with advice that led back to the same
+  refusal. Each round found less, and some of each round's defects came from the round before. Most sat on paths
+  that only a crash, a stopped unit or a hand-run stage reaches, which is where production goes and unit tests do
+  not:
+  - temporaries of a killed step 8 that blocked greedy for good;
+  - a "redo step 8" remedy, given for a step 8 that was still running, that would have started a second map
+    beside the lane's;
+  - `--redo` removing outputs before finding a stale earlier sub-stage;
+  - a body failing after publishing yet left recorded as done;
+  - `--adopt` taking an old k-means clearinghouse, or one whose reads were never profiled;
+  - a pid reused by an unrelated process read as a live writer.
+  The fuzzing in the later rounds (every record/output/key state crossed with every `--redo`, and a kill at every
+  filesystem call of a `--redo`) is what found the interaction defects. Exhaustive state checks of this kind should
+  come before a fix is called done, not after.
+- A safety default was off at first. The lane's memory reserve read an environment variable that a production
+  unit might not set, so the build could have run beside the lane's read map with no reserve. It is now on by
+  default and checks that the lane run is alive.
+- Order of work. The port's critical input, taxfold's commit, was not requested when the plan was approved
+  (12-11). The framework is done, but the stage cannot do its job yet. Asking for the commit with the plan would
+  have let the port start as soon as the framework was ready.
+
+**Next, and the real test.** The framework only guarantees that the stage refuses inputs that are prepared wrong
+and recovers from interruptions. Whether it reproduces taxfold's genomes is settled only by the parity check:
+the reference identity, then hits, build and format, the clearinghouse export hashes and the cluster-pool
+digest. Then an independent review of the ported bodies, then the landing.

@@ -205,6 +205,19 @@ def _writer_alive(proc, pid, mtime):
     return start <= mtime + _PID_SLACK_S
 
 
+def _last_change(path):
+    """mtime of a temporary; for a directory (minimap2's split index), the latest of it and its entries (a file
+    rewritten in place does not change the directory's mtime)."""
+    t = os.lstat(path).st_mtime
+    if os.path.isdir(path) and not os.path.islink(path):
+        for e in os.scandir(path):
+            try:
+                t = max(t, e.stat(follow_symlinks=False).st_mtime)
+            except OSError:
+                pass
+    return t
+
+
 def step8_temporaries(run_dir, proc="/proc"):
     """(live, orphans): the step-8 temporaries in clusters/work whose writer is alive (or unknown: no pid in the
     name, or an unreadable start time), and those whose writer is dead (no such pid, or one reused by a process
@@ -220,7 +233,7 @@ def step8_temporaries(run_dir, proc="/proc"):
             continue
         pid = _temp_pid(n)
         try:
-            mtime = os.lstat(os.path.join(w, n)).st_mtime
+            mtime = _last_change(os.path.join(w, n))
         except OSError:
             continue                                                    # gone since the listing
         (orphans if pid is not None and not _writer_alive(proc, pid, mtime) else live).append(n)
@@ -662,8 +675,8 @@ class _locked:
 
 def _pending_redo(gdir, redo):
     """The sub-stage of an interrupted --redo (greedy/.redo, written atomically before any removal), or None. A
-    mark that names no sub-stage (corrupted) is replaced by the --redo given, else refused: how far its removal got
-    is unknown, and only the operator knows what was asked."""
+    mark that names no sub-stage (corrupted by hand or by the disk) is replaced by the --redo given; without one,
+    every sub-stage is redone (how far its removal got, and what was asked, are unknown; redoing all converges)."""
     try:
         with open(os.path.join(gdir, REDO_MARK), "rb") as fh:
             sub = fh.read().decode(errors="replace").strip()
@@ -675,8 +688,8 @@ def _pending_redo(gdir, redo):
         return sub
     if redo:
         return None
-    raise StaleStage(f"{os.path.join(gdir, REDO_MARK)} names no sub-stage ({sub!r}): rerun with --redo <the "
-                     "sub-stage asked for> to finish that redo")
+    C.log(f"{os.path.join(gdir, REDO_MARK)} names no sub-stage ({sub!r}): redoing every sub-stage", STAGE)
+    return SUBSTAGES[0]
 
 
 def _write_mark(gdir, sub):
@@ -717,7 +730,10 @@ def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, m
         start = min(starts, key=SUBSTAGES.index)
         if pending:
             C.log(f"resuming the removal of an interrupted --redo {pending}", STAGE)
-        _check_before(ctx, gdir, start)
+        if start != pending:
+            # an explicit --redo earlier than any pending one: check before removing. Finishing a pending removal
+            # is not checked: it was checked when asked, and refusing it would also refuse every plain run.
+            _check_before(ctx, gdir, start)
         _write_mark(gdir, start)
         remove_from(gdir, start)
         os.remove(os.path.join(gdir, REDO_MARK))

@@ -283,6 +283,49 @@ reader of a `--clusters-subdir` treats `<subdir>/work` as step 8's work director
   shadows stay until each real run's summary matches.
 - The poplar contig search stays manual, as now.
 
+## Implementation notes (2026-12-15: the bodies)
+
+Taxfold's production path was committed on 2026-12-15 ~12:30 PM CST (8b0dd4b, with Andrew's approval) and merged
+into `greedy-stage` (120842a). Its cpg_* files have the blob hashes the parity reference holds. Where the code
+differs from the plan above:
+- **Code moves (37df24b).**
+  - `cpg_prod.c0_check(h, vocab, ng, refs1)` takes the hits `setup_prod` has already loaded, not `c0_check(work)`.
+    `Ctx` loads hits.npz twice already, and a third load would move the peak `need_gib` was fitted on.
+  - `cpg_pool.write_cluster_format` writes four files (CLUSTER_FORMAT); `shadow()` still writes its own
+    `summary.json`. The stage's `summary.json` is its format record, written last.
+  - The calibration label is a field of each manifest entry, as `cluster.build_cluster_genomes` writes it, not a
+    top-level key: `cluster_pool.run` reads the manifest by genome key.
+  - Flags and constants come from cluster. The values are equal (tests).
+  - Checked on taxfold's frozen R2_C_D2 chain (reference files unchanged): the four cluster-format files are
+    byte-identical, the counts are equal, and C0 is equal (0.9975, passed).
+- **Bodies.**
+  - Each runs taxfold's own entry point into a temporary and publishes the result.
+  - map-mags runs in a fresh temporary (`mag_targets.fa` linked in), so its reuse of an existing PAF never
+    applies.
+  - hits keeps the chain's source order: `build_hits` numbers the vocabulary by first appearance.
+  - C0 is recorded in `hits.json`. The refusal comes at the start of the build (exit 7), so a rerun refuses
+    without redoing hits.
+  - The build's argv comes from the key's params.
+  - The lineages are digested from the path `fold_inputs` reads (`C.CACHE_ROOT`) before and after the build. A
+    change refuses the publish as `StaleStage` (exit 6).
+  - `ru_maxrss` is recorded as the process's lifetime peak.
+- **One check added.** `step8_kinds`: the gate refuses a step 8 that did not map both kinds (exit 5). The chain reads
+  both unconditionally. None of the 39 runs is affected.
+- **Before the port, from the data.**
+  - Every one of the 39 runs has selected step-1 references, so C0 has pairs to compare.
+  - All 23 chain builds so far passed C0. The lowest is 0.9930 (R2A_B_H2O), close to the 0.99 line.
+  - The gate passes R2_C_D2 and R2_C_H2O (step 8 "ok").
+- **Tests.**
+  - A toy run through the real step 8 (minimap2), with:
+    - the chain's own commands run on the same run, whose outputs equal the stage's;
+    - a moved run resuming as a no-op;
+    - stale cases naming the right sub-stage;
+    - lineage keying;
+    - C0 and memory refusals;
+    - the PAF-reuse case;
+    - golden digests (`tests/greedy_golden.json`, under minimap2 2.28-r1209).
+  - Suite: 1305 passed, 27 skipped.
+
 ## Open, not decided here (Andrew's)
 - Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
   (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is

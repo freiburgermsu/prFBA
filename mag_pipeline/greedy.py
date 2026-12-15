@@ -27,9 +27,13 @@ calls, and VERSIONS[sub-stage], which is bumped when that sub-stage's output wou
 modules are recorded, not keyed: a code change under an unchanged version is logged, not refused. A changed key
 raises StaleStage naming --redo <sub-stage>; --redo X removes X and every later sub-stage.
 
+Each body runs taxfold's own entry point (cpg_prod.cmd_targets, cmd_map_mags, cmd_hits; cpg_algos.main; cpg_pool.
+write_cluster_format) into a temporary inside greedy/ and publishes its outputs; the record is written last. On
+taxfold's frozen R2_C_D2 chain and on the test toy the outputs equal the chain's (analysis/greedy_stage/PLAN.md).
+
 Before anything runs: recruit-qc's gate, fragments' step-6 stamp and step 8 (step8_problems: complete, consistent
-with its own records and files, at the current flags, and built from the current step-6 and step-7 files), as the
-driver's gate checks them (pipeline.gate_check). A failure exits with its own code and writes nothing: 4 for
+with its own records and files, at the current flags, built from the current step-6 and step-7 files, and with both
+contigs and read pairs mapped, which the chain reads), as the driver's gate checks them (pipeline.gate_check). A failure exits with its own code and writes nothing: 4 for
 recruit-qc's gate or fragments' pool (pipeline.GATE_EXIT), 5 for step 8, 6 for a stale sub-stage, 7 for C0, 8 for
 memory, 9 when another greedy stage holds the run's lock (greedy/.lock), 10 while step 8 is running (wait, then
 rerun; never redo step 8 meanwhile). Step 8 counts as running while a temporary of a live writer is in
@@ -434,10 +438,22 @@ def step8_fresh(run_dir):
     return probs
 
 
+def step8_kinds(run_dir):
+    """Problems when step 8 did not map both kinds. Taxfold's chain, which the stage runs unchanged, reads both query
+    files (cpg_prod map-mags) and both step-8 PAFs (hits), and setup_prod reads pool.npz read_ordinal, so a
+    contigs-only step 8 (complete for cluster) is refused here, before anything runs."""
+    mp = _json(os.path.join(os.path.abspath(run_dir), "clusters", "work", "map.json")) or {}
+    missing = [k for k in ("contigs", "reads") if not isinstance(mp.get(k), dict)]
+    if missing:
+        return [f"step 8 did not map {' or '.join(missing)}: the greedy stage (taxfold's chain) needs step 8's "
+                "contig and read-pair maps"]
+    return []
+
+
 def step8_problems(run_dir, proc="/proc"):
-    """step8_consistent (a running step 8 first, alone), then step8_fresh: what pipeline.gate_check refuses greedy
-    for."""
-    return step8_consistent(run_dir, proc) or step8_fresh(run_dir)
+    """step8_consistent (a running step 8 first, alone), then step8_fresh, then step8_kinds: what
+    pipeline.gate_check refuses greedy for."""
+    return step8_consistent(run_dir, proc) or step8_fresh(run_dir) or step8_kinds(run_dir)
 
 
 # ------------------------------------------------------------------------------------------------------ lineages
@@ -509,7 +525,7 @@ def outputs(gdir, sub):
     """The files a finished sub-stage leaves (besides its record)."""
     st = os.path.join(gdir, "stage")
     return {"targets": [os.path.join(st, "mag_targets.fa"), os.path.join(st, "mag_targets.json")],
-            "map": [os.path.join(st, "mags_contigs.paf.gz")],
+            "map": [os.path.join(st, "mags_contigs.paf.gz"), os.path.join(st, "mags_reads.paf.gz")],
             "hits": [os.path.join(st, "hits.npz")],
             "build": [os.path.join(gdir, "build", n) for n in
                       ("assignment.parquet", "cover.tsv", "genomes.tsv", "fold_genus.tsv", "fold_check.tsv",
@@ -757,15 +773,259 @@ def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, m
     return gdir
 
 
-def _not_ported(ctx, spec):
-    raise NotImplementedError("the sub-stage bodies are ported from taxfold's production path once it is committed "
-                              "(analysis/greedy_stage/PLAN.md)")
+# ------------------------------------------------------------------------------------------- the sub-stage bodies
+# Each SPEC returns {'inputs', 'params'} from stamps and small records (it runs on every invocation, resume included);
+# each BODY runs taxfold's own entry point (cpg_prod, cpg_algos, cpg_pool) into a temporary inside greedy/ and
+# publishes the outputs, record last (written by _run_locked). Inputs are keyed by run-relative names, never paths.
+BUILD = dict(variant="G1m", half="all", uninformative="ignore", censor_n=1000)     # run_chain.sh's build step
+OBJECT_STATUS = "deferred"           # the genome objects are an open decision (cpg_pool: object_status deferred)
 
 
-# Filled once taxfold's production path (cpg_prod, cpg_pool, cpg_algos --prod) is merged: each SPEC returns
-# {'inputs': ..., 'params': ...} cheaply; each BODY writes its outputs through a temporary and publishes them.
-SPECS = {s: (lambda ctx, prev: {"inputs": {}, "params": {}}) for s in SUBSTAGES}
-BODIES = {s: _not_ported for s in SUBSTAGES}
+def _ns(**kw):
+    import argparse
+    return argparse.Namespace(**kw)
+
+
+def _w8(ctx):
+    return os.path.join(ctx["run_dir"], "clusters", "work")
+
+
+def _stage_files(ctx):
+    return os.path.join(ctx["gdir"], "stage")
+
+
+def _fingerprint(path):
+    rec = _json(path)
+    return rec.get("fingerprint") if isinstance(rec, dict) else None
+
+
+def _lineages_tsv():
+    """REFDB's lineage table, at the path cpg_algos.fold_inputs reads it (MAGP_CACHE)."""
+    return os.path.join(C.CACHE_ROOT, "refdb", "lineages.tsv")
+
+
+def _reachable_gids(ctx):
+    """The gids the build can reach: hits.npz's vocabulary and the MAGs' selected step-1 references (None before
+    the hits sub-stage has published hits.npz)."""
+    import numpy as np
+    from . import cpg_prod as P
+    hp = os.path.join(_stage_files(ctx), "hits.npz")
+    sel = _json(os.path.join(ctx["run_dir"], "final", "selection.json"))
+    if not os.path.isfile(hp) or not isinstance(sel, dict):
+        return None
+    with np.load(hp, allow_pickle=False) as z:
+        vocab = z["vocab"].tolist()
+    return sorted(set(vocab) | set(P.selected_step1_refs(sel)))
+
+
+def _build_lineages(ctx):
+    gids, lin = _reachable_gids(ctx), _lineages_tsv()
+    if gids is None or not os.path.isfile(lin):
+        return None
+    return lineage_digest(lin, gids)
+
+
+def spec_targets(ctx, prev):
+    from . import cpg_prod as P
+    rd = ctx["run_dir"]
+    sel = _json(os.path.join(rd, "final", "selection.json"))
+    refs = P.selected_step1_refs(sel) if isinstance(sel, dict) else []
+    bins = os.path.join(rd, "final", "bins")
+    rdir = os.path.join(rd, "recruit", "db", "inputs", "refs")
+    return {"inputs": {"final/selection.json": stamp(os.path.join(rd, "final", "selection.json")),
+                       "final/bins": ({n: stamp(os.path.join(bins, n)) for n in sorted(os.listdir(bins))}
+                                      if os.path.isdir(bins) else None),
+                       "recruit/db/inputs/refs": {g: stamp(os.path.join(rdir, f"{g}.fna")) for g in refs}},
+            "params": {}}
+
+
+def body_targets(ctx, spec):
+    """cpg_prod targets: the final MAGs' bins and their selected step-1 references -> mag_targets.fa/.json."""
+    from . import cpg_prod as P
+    st = _stage_files(ctx)
+    tmp = tmp_dir(ctx["gdir"], "targets")
+    try:
+        P.cmd_targets(_ns(run_dir=ctx["run_dir"], work=tmp))
+        os.makedirs(st, exist_ok=True)
+        for n in ("mag_targets.fa", "mag_targets.json"):
+            publish(os.path.join(tmp, n), os.path.join(st, n))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    j = C.read_json(os.path.join(st, "mag_targets.json"))
+    return {"sequences": j["sequences"], "mags": len(j["mags"]), "step1_refs": len(j["refs"])}
+
+
+def spec_map(ctx, prev):
+    from . import cluster as K
+    from . import cpg_prod as P
+    w8 = _w8(ctx)
+    # the flags the body passes (cpg_prod's, which are cluster's: cpg_prod imports them)
+    return {"inputs": {q: stamp(os.path.join(w8, q)) for q in ("queries_contigs.fa", "queries_reads.fa.gz")},
+            "params": {"contig": [K.CONTIG_PRESET, *P.CONTIG_EXTRA], "reads": [K.READ_PRESET, *P.READ_EXTRA],
+                       "minimap2": C.tool_version(C.MINIMAP2, "--version")}}
+
+
+MAP_FILES = ("mags_contigs.paf.gz", "mags_contigs.paf.gz.log", "mags_reads.paf.gz", "mags_reads.paf.gz.log")
+
+
+def body_map(ctx, spec):
+    """cpg_prod map-mags: step 8's queries against mag_targets.fa. It runs in a fresh temporary (mag_targets.fa
+    linked in), so map-mags' reuse of an existing PAF never applies: an interrupted map never leaves a PAF of other
+    queries to be reused."""
+    from . import cpg_prod as P
+    st = _stage_files(ctx)
+    tmp = tmp_dir(ctx["gdir"], "map")
+    t0 = time.time()
+    try:
+        os.symlink(os.path.join(st, "mag_targets.fa"), os.path.join(tmp, "mag_targets.fa"))
+        P.cmd_map_mags(_ns(run_dir=ctx["run_dir"], work=tmp, threads=ctx["threads"]))
+        for n in MAP_FILES:
+            publish(os.path.join(tmp, n), os.path.join(st, n))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return {"threads": ctx["threads"], "seconds": round(time.time() - t0, 1)}
+
+
+def spec_hits(ctx, prev):
+    from . import cluster as K
+    from . import cpg_prod as P
+    w8 = _w8(ctx)
+    return {"inputs": {**{n: stamp(os.path.join(w8, n)) for n in ("contigs.paf.gz", "reads.paf.gz")},
+                       **{f"{n}.json": _fingerprint(os.path.join(w8, f"{n}.json")) for n in ("pool", "map", "tophits")}},
+            "params": {"step8_source": source_stamp(K._paf_block, K.iter_paf_runs, K.genome_hits, K.merge_mates),
+                       "fragsearch": K.fragsearch_sha256(), "c0_min": P.C0_MIN}}
+
+
+def c0_of(gdir, run_dir):
+    """cpg_prod.c0_check on the published hits, with the vocabulary as setup_prod extends it (the final MAGs not in
+    it appended)."""
+    from . import cpg_assign as A
+    from . import cpg_prod as P
+    st = os.path.join(gdir, "stage")
+    h = A.load_hits(st)
+    vocab = h["vocab"].astype(object)
+    known = set(vocab.tolist())
+    mags = sorted(C.read_json(os.path.join(run_dir, "final", "selection.json")))
+    ng = len(vocab) + sum(1 for m in mags if m not in known)
+    c0 = P.c0_check(h, vocab, ng, C.read_json(os.path.join(st, "mag_targets.json"))["refs"])
+    return c0, int(len(h["f"])), int(len(vocab))
+
+
+def body_hits(ctx, spec):
+    """cpg_prod hits (cpg_assign.build_hits over step 8's PAFs, then the MAG-target PAFs, in the chain's order: the
+    vocabulary follows first appearance), then C0, recorded in hits.json. The build refuses a C0 that did not
+    pass."""
+    from . import cpg_prod as P
+    st = _stage_files(ctx)
+    tmp = tmp_dir(ctx["gdir"], "hits")
+    t0 = time.time()
+    try:
+        for n in ("mags_contigs.paf.gz", "mags_reads.paf.gz"):
+            os.symlink(os.path.join(st, n), os.path.join(tmp, n))
+        P.cmd_hits(_ns(run_dir=ctx["run_dir"], work=tmp, step8_work=None))
+        publish(os.path.join(tmp, "hits.npz"), os.path.join(st, "hits.npz"))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    c0, rows, nvocab = c0_of(ctx["gdir"], ctx["run_dir"])
+    C.log(f"hits: {rows:,} rows over {nvocab:,} genomes; C0 {c0}", STAGE)
+    return {"c0": c0, "hit_rows": rows, "vocab": nvocab, "seconds": round(time.time() - t0, 1)}
+
+
+def spec_build(ctx, prev):
+    from . import cluster as K
+    from . import cpg_algos as AL
+    rd, w8 = ctx["run_dir"], _w8(ctx)
+    return {"inputs": {"pool.npz": stamp(os.path.join(w8, "pool.npz")),
+                       "tophits.npz": stamp(os.path.join(w8, "tophits.npz")),
+                       "recruit/plan.json": stamp(os.path.join(rd, "recruit", "plan.json")),
+                       "recruit/read_assignments.parquet": stamp(os.path.join(rd, "recruit",
+                                                                              "read_assignments.parquet")),
+                       "lineages": _build_lineages(ctx)},
+            "params": {**BUILD,
+                       "eligibility": list(AL.eligibility(_ns(half=BUILD["half"], min_n=None, min_bp=None))),
+                       "amb": AL.AMB, "genus_ranks": list(AL.GENUS_RANKS),
+                       "em": dict(soft_stop=AL.SOFT_STOP, soft_max=AL.SOFT_MAX, starved=AL.STARVED,
+                                  hard_max=AL.HARD_MAX),
+                       "cluster": dict(tiers=[list(t) for t in K.TIERS], tier_tol=K.TIER_TOL,
+                                       th=[K.TH_OK, K.TH_NO_HIT, K.TH_UNINFORMATIVE],
+                                       fragment_status={str(k): v for k, v in K.FRAGMENT_STATUS.items()},
+                                       min_members=K.MIN_MEMBERS, min_bp=K.MIN_BP),
+                       "tier_of": source_stamp(K.tier_of)}}
+
+
+def body_build(ctx, spec):
+    """cpg_algos run --prod with run_chain.sh's arguments (from spec['params'], so the key is what runs), after C0
+    and the memory guard. The REFDB lineages the build can reach are digested again after it: a change (a concurrent
+    step-7/8 ensure_lineages) refuses the publish."""
+    import resource
+    from . import cpg_algos as AL
+    from . import cpg_prod as P
+    gdir, rd, p = ctx["gdir"], ctx["run_dir"], spec["params"]
+    c0 = (_json(record_path(gdir, "hits")) or {}).get("c0")
+    if not (c0 or {}).get("passed"):
+        raise C0Refused(f"C0 did not pass ({c0}): the step-8 and MAG-target alignments must agree on at least "
+                        f"{P.C0_MIN:.0%} of their shared (fragment, step-1 reference) pairs; nothing was built")
+    if not os.path.isfile(_lineages_tsv()):
+        raise FileNotFoundError(f"{_lineages_tsv()}: REFDB lineages, which the genus fold reads (set MAGP_CACHE)")
+    n = nfrag(rd)
+    need = need_gib(n)
+    if ctx["mem_guard"]:
+        mem = wait_for_memory(need, wait_h=ctx["wait_mem_h"])
+    else:
+        mem = {"guard": "off (--no-mem-guard)", "need_gib": round(need, 2)}
+    tmp = tmp_dir(gdir, "build")
+    t0 = time.time()
+    try:
+        AL.main(["run", "--prod", "--run-dir", rd, "--work", _stage_files(ctx), "--out-root", tmp,
+                 "--half", p["half"], "--variants", p["variant"], "--uninformative", p["uninformative"],
+                 "--censor-n", str(p["censor_n"])])
+        after = _build_lineages(ctx)
+        if after != spec["inputs"]["lineages"]:
+            raise StaleStage("the REFDB lineages of the genomes this build can reach changed while it ran (a "
+                             "concurrent step-7/8 ensure_lineages?): nothing was published; rerun greedy")
+        publish(os.path.join(tmp, f"amend1_{p['variant']}_{p['half']}"), os.path.join(gdir, "build"))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    met = _json(os.path.join(gdir, "build", "metrics.json")) or {}
+    return {"memory": mem, "nfrag": n, "hit_rows": (_json(record_path(gdir, "hits")) or {}).get("hit_rows"),
+            "live_genomes": met.get("live_c"), "seconds": round(time.time() - t0, 1),
+            # the process's lifetime peak (every sub-stage of this invocation runs in it), not the build's alone
+            "ru_maxrss_gib_process": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, 2)}
+
+
+def spec_format(ctx, prev):
+    from . import cluster as K
+    run = _json(os.path.join(ctx["run_dir"], "run.json")) or {}
+    return {"inputs": {},
+            "params": {"sample": run.get("sample"), "calibration": K.UNCALIBRATED, "object_status": OBJECT_STATUS,
+                       "cluster": dict(th=[K.TH_OK, K.TH_NO_HIT, K.TH_UNINFORMATIVE],
+                                       fragment_status={str(k): v for k, v in K.FRAGMENT_STATUS.items()},
+                                       status_unclustered=K.STATUS_UNCLUSTERED, kind_names=list(K.KIND_NAMES),
+                                       sep=C.SEP)}}
+
+
+def body_format(ctx, spec):
+    """cpg_pool.write_cluster_format (taxfold's shadow format) on the build, published into greedy/; summary.json,
+    the record _run_locked writes after this, carries the counts, the sample and the calibration label."""
+    from . import cpg_pool as Q
+    gdir, p = ctx["gdir"], spec["params"]
+    if not p["sample"]:
+        raise ValueError(f"{os.path.join(ctx['run_dir'], 'run.json')} names no sample")
+    tmp = tmp_dir(gdir, "format")
+    try:
+        counts = Q.write_cluster_format(ctx["run_dir"], os.path.join(gdir, "build"),
+                                        os.path.join(_w8(ctx), "tophits.npz"), tmp, p["sample"],
+                                        calibration=p["calibration"])
+        for n in ("fragment_clusters.parquet", "clusters.tsv", "greedy_map.tsv", "synth"):
+            publish(os.path.join(tmp, n), os.path.join(gdir, n))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return {"sample": p["sample"], "calibration": p["calibration"], "object_status": p["object_status"],
+            "counts": counts}
+
+
+SPECS = {"targets": spec_targets, "map": spec_map, "hits": spec_hits, "build": spec_build, "format": spec_format}
+BODIES = {"targets": body_targets, "map": body_map, "hits": body_hits, "build": body_build, "format": body_format}
 
 
 # ---------------------------------------------------------------------------------------------------------- CLI

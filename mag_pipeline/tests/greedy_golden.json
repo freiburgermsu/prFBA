@@ -1,0 +1,45 @@
+{
+ "made": "2026-12-15 15:14:13 CST",
+ "versions": {
+  "targets": 1,
+  "map": 1,
+  "hits": 1,
+  "build": 1,
+  "format": 1
+ },
+ "minimap2": "2.28-r1209",
+ "digests": {
+  "targets": {
+   "mag_targets.fa": "6649ed57ae7543481f5f226d419fc30e50a4a42c933a347b737deadc865980ef",
+   "mag_targets.json": "c52fc28dd5373ab6e10fff51b69d7a4ac84ae640d62d6193fe5d8c19630f4194"
+  },
+  "map": {
+   "mags_contigs.paf.gz": "89b32344fad0a82492cf67c413a0c1b3317ba66223a03605204f2fa0d77cb636",
+   "mags_reads.paf.gz": "4b8b76c612c5aa43b11e5c1cff914640875d9a6ae21a7759b112a890523bab3a"
+  },
+  "hits": {
+   "c": "6555c8d471ca6fe3e1790d208b1f1d29cc472d087a47beaf8b21025c45c18db3",
+   "f": "2f11caff9cc3878b655b87a83c12d85740e6e95147d9d58548b8759fe5496789",
+   "g": "bb69213206b42242c03cb506aa407f41986b8402523d728f3fa710c753abdb98",
+   "m": "0422dbca79be557383e89cbb698612eab6771481678cb7a4aa4bd8297cd6e1fa",
+   "s": "b0561d72deb3ba2514c495637c977f1b61e0d04af8f71943b8ecc5da0d91117e",
+   "vocab": "fa39e5909241c628a1046cfa319496ce3ad02a651c36aceba55ece553683efe9"
+  },
+  "build": {
+   "genomes.tsv": "3aef11ca15f3a78b5ac4e2b9a8a72270fa6f100345038642024c20d4f19a4d36",
+   "cover.tsv": "d7aaaf7757987631a53f44792b94e0c0c6bddda920b913a21c2455f9aed30cf5",
+   "fold_genus.tsv": "54a0b2918a9e7defdab8222bfb3f5e9e86e24254e5eeb06a2c3efc3cc2833b99",
+   "fold_check.tsv": "8b66b5c3d56392a9d686133565d03b65f29d7ba7a0d10934ff12b55e14380b88",
+   "trajectory.tsv": "79806390467f295fccb2da34732d144207880a858bb25816592e242b8741ea5a",
+   "assignment.parquet": "80743b934ae3fce8c5f07264515e41ac57215c979f71d02d493bcc98c3623b6b",
+   "metrics.json": "e90236f3821b1d39726c4003851720446b7e3c746c72df05e1f572ada153c6c0"
+  },
+  "format": {
+   "clusters.tsv": "6ffc25b8c49568bc36df03b551d9b09f49631e1db12d4472ee7285b3f40db6af",
+   "greedy_map.tsv": "3a0fedb241596ddbee817db260102f719c6b3985156650b31d0b534eaa1bbbbe",
+   "synth/manifest.json": "db43bab17ba6907c7f4647c48af9a403b0e7bfe8bac4b70916122597792ee9c4",
+   "fragment_clusters.parquet": "67bfe21c4edbc5e1cc1be16f3afb30e12abf7a87fcdc6b591fc299fff673f587",
+   "counts": "8ac913ffa810afb8ea8219eba07996146f0a9e51722966718212153f0e78832b"
+  }
+ }
+}

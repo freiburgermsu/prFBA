@@ -29,8 +29,8 @@ raises StaleStage naming --redo <sub-stage>; --redo X removes X and every later 
 
 Each body runs taxfold's own entry point (cpg_prod.cmd_targets, cmd_map_mags, cmd_hits; cpg_algos.main; cpg_pool.
 write_cluster_format) into a temporary inside greedy/ and publishes its outputs; the record is written last. On the
-test toy the outputs equal the chain's; on R2_C_D2 the parity check is PLAN Verification 2
-(analysis/greedy_stage/PLAN.md).
+test toy and on R2_C_D2 (PLAN Verification 2, 2026-12-15: every output, and downstream cluster-pool and clearinghouse
+export) the outputs equal the chain's (analysis/greedy_stage/PLAN.md).
 
 Before anything runs, as the driver's gate checks them (pipeline.gate_check): recruit-qc's gate, fragments' step-6
 stamp, the step-7/8 lane's release of the run (runs.lane_release, taxfold's chain rule: its last lane line

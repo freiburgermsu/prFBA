@@ -446,6 +446,35 @@ So the slowness was FM's memory, not the stage. `body_build` now turns numpy's m
 unchanged (no version bump; the golden code stamp of `body_build` was regenerated). Taxfold's chain builds run
 the same code on the same machine; that is the taxfold owner's call.
 
+### Verification 2 and 3: results (2026-12-15)
+
+- **Reference and inputs.** Checked before the unit started (`/mnt/hot/magp_greedy_parity/R2_C_D2/precheck.json`).
+- **The stage on R2_C_D2.** Unit `magp-greedy-R2_C_D2` from the greedy-stage worktree, 3:18 to 4:33 PM CST, 8.6 GB
+  peak (`time_greedy.txt`). Compared with `_cpg_prod/R2_C_D2` and the shadow (`compare.py` ->
+  `parity.json`, `all_equal: true`), all equal:
+  - `mag_targets.fa` and `.json`; both `mags_*.paf.gz`, decompressed; the `hits.npz` arrays;
+  - `genomes.tsv`, `fold_genus.tsv`, `fold_check.tsv`, `cover.tsv`, `trajectory.tsv`, byte for byte;
+  - `assignment.parquet` as a table; `metrics.json` without `seconds`;
+  - `clusters.tsv`, `greedy_map.tsv` and `fragment_clusters.parquet`, byte for byte;
+  - the manifest without `calibration`; the summary counts.
+- **Downstream, on the real run** (units `magp-gpool-R2_C_D2`, 29 min; `magp-gch-R2_C_D2`, 6.5 min; from the
+  fixed code), equal to the shadow:
+  - `cluster-pool --clusters-subdir greedy`: `pool/qc/DONE.json` `members_sha256` 3a41337f… (2,080 bins), and
+    `cluster_qc.tsv` byte for byte. 33 MAGs and 0 cluster genomes pooled, as in the shadow.
+  - `clearinghouse export --clusters-subdir greedy`: `contigs_sha256` e6f78cb8… and `reads_sha256` 2c61a88c…
+    (29,030 no-hit contigs, 9,273,390 no-hit pairs). Poplar hits not copied and summarize not run: that is the
+    switch-over's step.
+- **The fixed code on the finished run.** After the fixes, a resume of greedy on R2_C_D2 (9cf2451) is a no-op:
+  every key is unchanged, and the only change is a `code_seen` note in the records. The build's madvise change
+  (8fcfbb0) leaves the keys unchanged.
+- **Verification 3 (adversarial review).** Three rounds:
+  - 951615d: 12 findings confirmed (fixed in 2755319);
+  - 2755319: 10 held (fixed in 9cf2451);
+  - 9cf2451: 7 confirmed (fixed in 3c9aeea).
+  A last narrow round over 3c9aeea and 8fcfbb0 asked only for reproduced failures of production behaviour (lane,
+  stamps and keys, numpy state, golden): none was found.
+- No difference blocks the switch. The switch-over itself waits for the taxfold owner (below).
+
 ## Open, not decided here (Andrew's)
 - Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
   (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is

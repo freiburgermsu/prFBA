@@ -1668,10 +1668,11 @@ on their coverage and internal likeness".
 * **Placement.** `greedy/`, `pool/` and `clearinghouse/` are made beside a symlinked `clusters/`
   (`runs.place_beside_clusters`); every temporary is inside `greedy/`; one stage per run (`greedy/.lock`,
   exit 9).
-* **Status.** The framework, checks and driver wiring are in; the sub-stage bodies are ported from
-  taxfold's committed production path and checked against the frozen R2_C_D2 reference
-  (`analysis/greedy_stage/reference_R2_C_D2.json`) before the stage runs on any sample
-  (`analysis/greedy_stage/PLAN.md`).
+* **Status.** The framework, checks, driver wiring and sub-stage bodies (ported from taxfold's committed
+  production path) are in. On R2_C_D2 (2026-12-15) every output equals taxfold's chain, and so do
+  cluster-pool's QC and clearinghouse export downstream (`analysis/greedy_stage/PLAN.md`, Verification 2).
+  Taxfold's chain keeps running for lane runs until the switch-over, which is coordinated with the taxfold
+  owner (PLAN, "Switch-over").
 
 ### 9.1 After step 9: the pool and the clearinghouse (decision 8 and a request, 2026-12-05)
 

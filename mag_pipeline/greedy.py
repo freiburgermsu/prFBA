@@ -144,29 +144,32 @@ def stamp(path):
 
 
 def loaded_source(f):
-    """inspect.getsource of f (unwrapped: a decorator's wrapper is not the keyed code), checked to be f's own block:
-    inspect reads the file on disk at the loaded line numbers, so a module edited since the import (lines inserted or
-    removed above f) would give another function's text. The block must parse to f's def (decorators allowed) and
-    reach the last line f's code has (SourceChanged otherwise). An edit inside f that moves no line is not seen;
-    step8_stamps keeps that window to the moments between the import and the start of a run. (The bytecode cannot be
-    compared: a .pyc's differs from a fresh compile of the same text.)"""
+    """inspect.getsource of f, checked to be f's own block. f is unwrapped first (inspect.unwrap follows
+    functools.wraps' __wrapped__, so a wraps-decorator's wrapper is not what is keyed; step8_stamps refuses a keyed
+    function behind a wrapper without wraps). inspect reads the file on disk at the loaded line numbers, so a module
+    edited since the import (lines inserted or removed above f) would give another function's text: the block must
+    parse to f's def (decorators allowed; an indented block, a method or a nested def, is parsed under 'if 1:', so a
+    line continued at column 0 parses as it does in the file) and reach the last line f's code has (SourceChanged
+    otherwise). An edit inside f that moves no line is not seen; step8_stamps keeps that window to the moments
+    between the import and the start of a run. (The bytecode cannot be compared: a .pyc's differs from a fresh
+    compile of the same text.)"""
     import ast
-    import textwrap
     f = inspect.unwrap(f)
     src = inspect.getsource(f)
     code = f.__code__
+    indented = src[:1].isspace()
     try:
-        tree = ast.parse(textwrap.dedent(src))
-        node = tree.body[0] if len(tree.body) == 1 else None
-    except SyntaxError:
+        tree = ast.parse("if 1:\n" + src if indented else src)
+        body = tree.body[0].body if indented else tree.body
+        node = body[0] if len(tree.body) == 1 and len(body) == 1 else None
+    except (SyntaxError, AttributeError):
         node = None
     last = max((ln for _, _, ln in code.co_lines() if ln is not None), default=code.co_firstlineno)
     if not (isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == code.co_name
-            and last <= code.co_firstlineno + node.end_lineno - 1):
+            and last <= code.co_firstlineno + node.end_lineno - indented - 1):
         raise SourceChanged(f"{f.__module__}.{f.__qualname__}: the source on disk ({code.co_filename}) is not the code "
                             "this process loaded (edited since the import?): rerun greedy; nothing needs redoing")
     return src
-
 
 def source_stamp(*funcs):
     """sha256 of the source of each function, in order (loaded_source): keys the few step-8 functions the stage calls
@@ -182,8 +185,17 @@ def step8_stamps():
     """The source stamps the hits and build keys hold, computed once per run (_run_locked) right after the imports,
     so a cluster.py edited during a run cannot change a key half-way: {'step8_source', 'tier_of'}."""
     from . import cluster as K
-    return {"step8_source": source_stamp(K._paf_block, K.iter_paf_runs, K.genome_hits, K.merge_mates),
-            "tier_of": source_stamp(K.tier_of)}
+
+    def keyed(name):
+        f = getattr(K, name)
+        inner = inspect.unwrap(f)
+        if getattr(inner, "__qualname__", "").rsplit(".", 1)[-1] != name:      # a wrapper's own name (inner, wrapper)
+            raise RuntimeError(f"cluster.{name} is a wrapper ({getattr(inner, '__module__', '?')}."
+                               f"{getattr(inner, '__qualname__', '?')}) that is not functools.wraps of the step-8 code: "
+                               "its stamp would key the wrapper, not cluster's code (decorate it with functools.wraps)")
+        return f
+    return {"step8_source": source_stamp(*map(keyed, ("_paf_block", "iter_paf_runs", "genome_hits", "merge_mates"))),
+            "tier_of": source_stamp(keyed("tier_of"))}
 
 
 def key_of(*parts):

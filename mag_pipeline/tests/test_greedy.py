@@ -17,6 +17,7 @@ import inspect
 import json
 import os
 import shutil
+import sys
 import tempfile
 import types
 
@@ -304,26 +305,85 @@ def test_lane_sample(tmp_path):
     assert RU.lane_sample(str(bare)) == "R2_C_D2"                   # run_sample.sh's rule without run.json
 
 
-@pytest.mark.parametrize("tail,state", [
-    ([], "still in the run: wait"),                                 # S2 started, not finished
-    ([f"{TS} S2: rc=1 "], "failed the run: fix the cause and rerun it through the lane"),
-    ([f"{TS} S2: rc=held (disk full during the run: check by hand)"], "held the run for a check by hand"),
-    ([f"{TS} S2: rc=0 {TS} verify: ok"], None),
-    ([f"{TS} S2: rc=held (disk full)", f"{TS} S2: rc=0 (cleared by hand: refs complete)"], None),
-    ([f"{TS} S2: rc=3 ", f"{TS} S2: rc=0 (cleared by hand: step 8 finished by hand)"], None),
-    ([f"{TS} S2: rc=0 ", f"{TS} S2: start (relaunched)"], "still in the run"),   # the last line counts
-    ([f"{TS} S2: rc=0 ", f"{TS} XS2: rc=1 ", f"{TS} S2_b: start (x)", f"{TS} lane: S2 note"], None),
+RETRY = f"{TS} lane: S2 hit a full disk (No space left on device); run again (1 of 3) once the disks have room"
+
+
+@pytest.mark.parametrize("tail,alive,lists,tophits,state", [
+    ([], True, [], False, "The lane is in the run now (s78_one.sh runs it): wait for it"),
+    ([], False, [], False, "No process runs it (the lane was stopped mid-run), before step 8's top hits, and no running "
+                           "lane will reach it again: fix the cause and rerun it through the lane"),
+    ([], False, [], True, "No process runs it (the lane stopped after step 8 wrote its top hits), and a relaunched lane "
+                          "skips a run whose top hits exist"),
+    ([], False, [["S1", "S2"]], False, "no running lane will reach it again"),     # the lane is past S2 in its list
+    ([f"{TS} S2: rc=1 "], True, [], False, "The lane failed the run (rc=1), before step 8's top hits, and no running "
+                                           "lane will reach it again"),
+    ([f"{TS} S2: rc=1 ", f"{TS} S3: start (x)"], True, [["S1", "S3", "S2"]], False,
+     "A running lane will reach it again (its run list holds it after its current run): wait for it"),
+    ([f"{TS} S2: rc=1 ", f"{TS} S3: start (x)"], True, [["S1", "S3", "S2"]], True,      # ... but skips it there
+     "The lane's run ended rc=1 after step 8 wrote its top hits, and a relaunched lane skips"),
+    ([f"{TS} S2: rc=3 ", RETRY], True, [["S1", "S2"]], False, "The lane will run it again (lane.sh's full-disk retry"),
+    ([f"{TS} S2: rc=3 ", RETRY], True, [["S1", "S2"]], True, "The lane will run it again (lane.sh's full-disk retry"),
+    ([f"{TS} S2: rc=3 ", RETRY], True, [], False, "no running lane will reach it again"),   # that lane is gone
+    ([f"{TS} S2: rc=1 "], True, None, False, "whether a running lane will reach it again is unknown"),
+    ([f"{TS} S2: rc=held (disk full during the run: check by hand)"], True, [], False,
+     "held the run for a check by hand"),
+    ([f"{TS} S2: rc=0 {TS} verify: ok"], True, [], False, None),
+    ([f"{TS} S2: rc=held (disk full)", f"{TS} S2: rc=0 (cleared by hand: refs complete)"], True, [], False, None),
+    ([f"{TS} S2: rc=3 ", f"{TS} S2: rc=0 (cleared by hand: step 8 finished by hand)"], True, [], False, None),
+    ([f"{TS} S2: rc=0 ", f"{TS} S2: start (relaunched)"], True, [], False, "in the run now"),   # the last line counts
+    ([f"{TS} S2: rc=0 ", f"{TS} XS2: rc=1 ", f"{TS} S2_b: start (x)", f"{TS} lane: S2 note"], True, [], False, None),
 ])
-def test_lane_release(tmp_path, monkeypatch, tail, state):
-    """Each state's reason carries its own remedy (a held or failed run is cleared by hand with an rc=0 line)."""
+def test_lane_release(tmp_path, monkeypatch, tail, alive, lists, tophits, state):
+    """Each state's reason carries the remedy the lane allows: wait while a process runs the sample or a running lane
+    will run it again; a run with top hits (a relaunched lane skips it) or held is checked and cleared by hand with an
+    rc=0 line; a run without top hits that no lane will reach is rerun through the lane, never beside a running one."""
     st = _lane(tmp_path, LANE + tail, {"S2": OUT_STEP8})
     monkeypatch.setenv(RU.LANE_STATUS_ENV, st)
-    why = RU.lane_release(_lane_run(tmp_path))
+    monkeypatch.setattr(RU, "_lane_run_alive", lambda sample: alive)
+    monkeypatch.setattr(RU, "_lane_lists", lambda path: lists)
+    run = _lane_run(tmp_path)
+    if tophits:
+        os.makedirs(os.path.join(run, "clusters", "work"))
+        open(os.path.join(run, "clusters", "work", "tophits.npz"), "w").close()
+    why = RU.lane_release(run)
     if state is None:
         assert why is None
-    else:
-        assert why.startswith("the step-7/8 lane has not released S2: its last line") and "'S2: rc=0'" in why
-        assert state in why and "S2: rc=0 (cleared by hand: <reason>)" in why
+        return
+    assert why.startswith("the step-7/8 lane has not released S2: its last line") and "'S2: rc=0'" in why
+    assert state in why
+    cleared = "S2: rc=0 (cleared by hand: <reason>)" in why
+    assert cleared == ((tophits and "retry" not in state) or "held" in state), why   # only where the lane allows it
+    if "rerun it through the lane" in why:
+        assert "never beside a running lane" in why
+
+
+def test_lane_lists_reads_the_running_lanes(tmp_path, monkeypatch):
+    """The real _lane_lists (conftest stubs it): a lane.sh process whose OUTD holds the status file gives its run
+    list (LIST relative to its cwd); another status file gives none."""
+    import subprocess
+    monkeypatch.undo()
+    lane_dir = tmp_path / "lane"
+    lane_dir.mkdir()
+    (lane_dir / "lane.status").write_text("")
+    (tmp_path / "list.txt").write_text("S1\n\nS2\n")
+    sh = tmp_path / "lane.sh"
+    sh.write_text("sleep 60\n")
+    other = tmp_path / "other.status"
+    other.write_text("")
+    p = subprocess.Popen(["bash", str(sh), "TAG", "list.txt", "16"], cwd=str(tmp_path),
+                         env={**os.environ, "MAGP_LANE_OUTD": str(lane_dir)})
+    try:
+        import time
+        for _ in range(100):
+            got = RU._lane_lists(str(lane_dir / "lane.status"))
+            if got:
+                break
+            time.sleep(0.05)
+        assert got == [["S1", "S2"]]
+        assert RU._lane_lists(str(other)) == []
+    finally:
+        p.kill()
+        p.wait()
 
 
 def test_lane_release_verify_and_scope(tmp_path, monkeypatch):
@@ -465,6 +525,44 @@ def test_loaded_source_of_decorated_functions_and_methods(tmp_path):
     assert G.source_stamp(mod.f) == G.source_stamp(mod.f.__wrapped__)
     assert G.source_stamp(mod.g) == G.source_stamp(inspect.unwrap(mod.g))
     assert len({G.source_stamp(mod.f), G.source_stamp(mod.g), G.source_stamp(mod.A.m)}) == 3
+
+
+def test_loaded_source_of_indented_blocks_continued_at_column_0(tmp_path):
+    """A method or nested def whose block continues a line at column 0 (a docstring, a backslash, brackets) is its
+    own unedited block, not an edit (the block is parsed under 'if 1:', not dedented)."""
+    import importlib.util
+    mod_path = tmp_path / "col0_mod.py"
+    mod_path.write_text(
+        'class A:\n    def doc0(self):\n        """Summary.\n\nDetails at column 0."""\n        return 1\n\n'
+        '    def backslash(self):\n        x = 1 + \\\n2\n        return x\n\n'
+        '    def paren0(self):\n        return [1,\n2]\n\n\n'
+        'def outer():\n    def inner():\n        return """a\nb"""\n    return inner\n')
+    spec = importlib.util.spec_from_file_location("col0_mod", str(mod_path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for f, head in ((mod.A.doc0, "    def doc0"), (mod.A.backslash, "    def backslash"), (mod.A.paren0, "    def paren0"),
+                    (mod.outer(), "    def inner")):
+        assert G.loaded_source(f).startswith(head)
+    assert len({G.source_stamp(f) for f in (mod.A.doc0, mod.A.backslash, mod.A.paren0, mod.outer())}) == 4
+
+
+def test_step8_stamps_refuse_a_keyed_function_behind_a_wrapper_without_wraps(monkeypatch):
+    """A decorator without functools.wraps would key its wrapper, whose source does not change with the step-8 code:
+    refused. A functools.wraps wrapper stamps as the function itself."""
+    import functools
+    real = K.merge_mates
+
+    def plain(fn):
+        def inner(*a, **k):
+            return fn(*a, **k)
+        return inner
+    monkeypatch.setattr(K, "merge_mates", plain(real))
+    with pytest.raises(RuntimeError, match=r"cluster.merge_mates is a wrapper \(.*inner\) that is not functools.wraps"):
+        G.step8_stamps()
+    monkeypatch.undo()
+    st = G.step8_stamps()
+    monkeypatch.setattr(K, "merge_mates", functools.wraps(real)(lambda *a, **k: real(*a, **k)))
+    assert G.step8_stamps() == st
 
 
 def test_npz_len_and_nfrag(tmp_path):
@@ -923,7 +1021,7 @@ def test_gate_check_greedy_lane_hold_comes_before_step8(s8, tmp_path, monkeypatc
     g = PL.gate_check(s8.run, "greedy", allow_ungated=True)
     assert not g["ok"] and "step8" not in g and g["lane_hold"].startswith("the step-7/8 lane has not released")
     assert "Never redo step 8 for this" in g["reason"] and "Redo step 8" not in g["reason"]
-    assert "still in the run: wait" in g["reason"]
+    assert "The lane is in the run now (s78_one.sh runs it): wait for it" in g["reason"]
     with pytest.raises(G.LaneHold, match="has not released"):
         G.run(s8.run, allow_ungated_recruit=True)
     assert not os.path.lexists(os.path.join(s8.run, "greedy"))     # nothing written
@@ -2284,38 +2382,50 @@ def _changed(got, gold):
 
 
 REGEN = "regenerate the golden file (GREEDY_GOLDEN_WRITE=1)"
+MINIMAP2_FREE = ("targets",)        # sub-stages whose outputs do not depend on minimap2 (cpg_prod.cmd_targets)
 
 
 def _golden_verdict(got, inputs, code, gold, versions, mm2):
-    """What the golden test says, by weight (test_toy_golden_digests). got is None when the PAF-dependent digests
-    are not compared (another minimap2). Returns a dict:
-    must_bump [(sub, changed outputs, changed code)]: the first sub-stage, walking SUBSTAGES, whose outputs changed
-        under its golden version while its inputs and every earlier sub-stage's inputs and outputs did not: a missed
-        bump, whatever else changed (another sub-stage's bump does not excuse it). Later sub-stages follow through
-        the chained keys, so the walk stops at the first changed sub-stage, bumped or not;
-    advisory [(sub, changed code)]: code on a sub-stage's path changed under its golden version, its toy outputs
-        unchanged or not compared (the toy may not reach the edited branch): bump it if its output can change;
-    bumped [sub]: versions changed since the golden file: regenerate;
-    toy_inputs (sub, changed inputs) or None: the toy's inputs changed (numpy's streams, the simulator, step 8), not
-        the stage's: no bump for that; the walk stops there (later outputs are not judged);
-    compared: whether outputs were compared (the same minimap2); judged: the sub-stages whose outputs were."""
+    """What the golden test says, by weight (test_toy_golden_digests). Walks SUBSTAGES comparing the toy's inputs and
+    outputs with the golden file's, and stops at the first sub-stage it cannot judge or whose outputs changed. Returns
+    a dict:
+    must_bump [(sub, changed outputs, changed code)]: the sub-stage whose outputs changed under its golden version
+        while its inputs and every earlier sub-stage's inputs and outputs did not: a missed bump, whatever else
+        changed (another sub-stage's bump does not excuse it);
+    judged [sub]: the sub-stages whose outputs were compared (equal, except a last one that changed);
+    stop {'at', 'why'} or None: where the walk stopped: 'toy inputs' (the toy's inputs changed: numpy's streams, the
+        simulator, step 8; not the stage's), 'minimap2' (another minimap2: only MINIMAP2_FREE sub-stages are
+        compared), 'bumped' (a bumped sub-stage changed: the later ones follow through the chained keys) or 'must bump';
+    advisory [(sub, changed code, judged)]: code on a sub-stage's path changed under its golden version, its outputs
+        unchanged (judged True: the toy may not reach the edited branch) or not judged;
+    unattributed [sub]: advisory sub-stages not judged because the toy's inputs changed or minimap2 differs: a missed
+        bump there cannot be told from the toy's change, so the golden file is not rewritten over them (unless forced);
+    bumped [sub]: versions changed since the golden file;
+    toy_inputs (sub, changed inputs) or None."""
     bumped = [sub for sub in G.SUBSTAGES if gold["versions"][sub] != versions[sub]]
-    must, toy_inputs, judged = [], None, []
-    compared = gold["minimap2"] == mm2 and got is not None
-    if compared:
-        for sub in G.SUBSTAGES:
-            if inputs[sub] != gold["inputs"][sub]:
-                toy_inputs = (sub, _changed(inputs[sub], gold["inputs"][sub]))
-                break
-            judged.append(sub)
-            if got[sub] != gold["digests"][sub]:
-                if sub not in bumped:
-                    must.append((sub, _changed(got[sub], gold["digests"][sub]), _changed(code[sub], gold["code"][sub])))
-                break
-    advisory = [(sub, _changed(code[sub], gold["code"][sub])) for sub in G.SUBSTAGES
-                if sub not in bumped and code[sub] != gold["code"][sub] and sub not in {m[0] for m in must}]
-    return {"must_bump": must, "advisory": advisory, "bumped": bumped, "toy_inputs": toy_inputs,
-            "compared": compared, "judged": judged}
+    must, judged, stop, toy_inputs = [], [], None, None
+    for sub in G.SUBSTAGES:
+        if inputs[sub] != gold["inputs"][sub]:
+            toy_inputs = (sub, _changed(inputs[sub], gold["inputs"][sub]))
+            stop = {"at": sub, "why": "toy inputs"}
+            break
+        if gold["minimap2"] != mm2 and sub not in MINIMAP2_FREE:
+            stop = {"at": sub, "why": "minimap2"}
+            break
+        judged.append(sub)
+        if got[sub] != gold["digests"][sub]:
+            if sub in bumped:
+                stop = {"at": sub, "why": "bumped"}
+            else:
+                must.append((sub, _changed(got[sub], gold["digests"][sub]), _changed(code[sub], gold["code"][sub])))
+                stop = {"at": sub, "why": "must bump"}
+            break
+    done = {m[0] for m in must}
+    advisory = [(sub, _changed(code[sub], gold["code"][sub]), sub in judged) for sub in G.SUBSTAGES
+                if sub not in bumped and sub not in done and code[sub] != gold["code"][sub]]
+    unattributed = [sub for sub, _, j in advisory if not j and stop and stop["why"] in ("toy inputs", "minimap2")]
+    return {"must_bump": must, "judged": judged, "stop": stop, "advisory": advisory, "unattributed": unattributed,
+            "bumped": bumped, "toy_inputs": toy_inputs}
 
 
 def _golden_message(v, versions):
@@ -2325,11 +2435,12 @@ def _golden_message(v, versions):
         out.append(f"{sub}'s outputs changed ({', '.join(outs)}) under version {versions[sub]}, its inputs and every "
                    "earlier sub-stage's unchanged" + (f" (its code changed: {', '.join(code)})" if code else "")
                    + f": bump VERSIONS['{sub}'] (finished runs keep the old {sub} as done otherwise), then {REGEN}")
-    if v["advisory"]:
-        out.append("code on the path of " + "; ".join(f"{sub} ({', '.join(c)})" for sub, c in v["advisory"])
-                   + " changed under unchanged versions, " + ("the toy's outputs unchanged (the toy may not reach "
-                   "the edited branch)" if v["compared"] else "the toy's outputs not compared (another minimap2)")
-                   + ": bump VERSIONS[sub] for each whose output can change; then " + REGEN)
+    for sub, code, judged in v["advisory"]:
+        st = v["stop"]
+        state = ("its toy outputs are unchanged (the toy may not reach the edited branch)" if judged else
+                 f"its toy outputs were not judged (the walk stopped at {st['at']}: {st['why']})")
+        out.append(f"code on {sub}'s path changed under version {versions[sub]} ({', '.join(code)}) and {state}: bump "
+                   f"VERSIONS['{sub}'] if its output can change; then {REGEN}")
     if v["bumped"]:
         out.append(f"VERSIONS changed for {', '.join(v['bumped'])} since the golden file: {REGEN}")
     if v["toy_inputs"]:
@@ -2339,33 +2450,57 @@ def _golden_message(v, versions):
     return " | ".join(out) or None
 
 
+def _golden_write_refusal(v, same_minimap2, force):
+    """Why GREEDY_GOLDEN_WRITE may not rewrite the golden file (None: it may). A missed bump always refuses. Without
+    force (GREEDY_GOLDEN_WRITE=force): another minimap2 refuses (the file would move off the reference machine's
+    minimap2, whose digests would then go unchecked there), and so does a code change on a sub-stage whose outputs the
+    toy's own change kept from being judged (regenerate in two steps: the toy's change first, then the stage's edit)."""
+    if v and v["must_bump"]:
+        return "a missed bump: " + _golden_message({**v, "advisory": [], "bumped": [], "toy_inputs": None}, {
+            sub: "(unchanged)" for sub in G.SUBSTAGES})
+    if force or v is None:
+        return None
+    if not same_minimap2:
+        return ("the golden file was made with another minimap2: rewriting it here moves its digests off the reference "
+                "machine's minimap2 (GREEDY_GOLDEN_WRITE=force to do so)")
+    if v["unattributed"]:
+        return (f"code changed on {', '.join(v['unattributed'])}, whose outputs the toy's own change kept from being "
+                "judged: regenerate in two steps, the toy's change first (without the stage's edit), then the edit "
+                "(GREEDY_GOLDEN_WRITE=force to write anyway)")
+    return None
+
+
 def test_toy_golden_digests(done):
     """A missed VERSIONS bump: the toy's outputs are digested and compared with tests/greedy_golden.json
     (_golden_verdict). A sub-stage whose outputs changed under its version, its inputs and the earlier sub-stages'
     unchanged, fails with a mandatory bump; code on a sub-stage's path that changed under its version (also in
-    branches the toy never reaches) fails with an advisory bump; bumped versions and changed toy inputs ask for new
-    digests. Under another minimap2 the versions and code are still checked, and only the PAF-dependent digests are
-    skipped. GREEDY_GOLDEN_WRITE=1 regenerates, and refuses while a mandatory bump is missing."""
+    branches the toy never reaches) fails with an advisory bump that says whether its outputs were judged; bumped
+    versions and changed toy inputs ask for new digests. Under another minimap2 the versions, the code and the
+    targets digests (which do not depend on minimap2) are still checked; the other digests are not. GREEDY_GOLDEN_WRITE
+    =1 regenerates (refusals: _golden_write_refusal); =force overrides all but a missed bump."""
     root, rd = done
     mm2 = C.tool_version(C.MINIMAP2, "--version")
     code, inputs = _code_digests(), _input_digests(root)
     got = _digests(os.path.join(rd, "greedy"))
     gold = json.load(open(GOLDEN)) if os.path.exists(GOLDEN) else None
     same = gold is not None and gold["minimap2"] == mm2
-    v = _golden_verdict(got if same else None, inputs, code, gold, G.VERSIONS, mm2) if gold else None
-    if os.environ.get("GREEDY_GOLDEN_WRITE") == "1":
-        if v and v["must_bump"]:
-            pytest.fail("refusing to write the golden file: " + _golden_message(
-                {**v, "advisory": [], "bumped": [], "toy_inputs": None}, G.VERSIONS))
+    v = _golden_verdict(got, inputs, code, gold, G.VERSIONS, mm2) if gold else None
+    write = os.environ.get("GREEDY_GOLDEN_WRITE", "")
+    if write in ("1", "force"):
+        why = _golden_write_refusal(v, same, write == "force")
+        if why:
+            pytest.fail(f"refusing to write {GOLDEN}: {why}")
         C.write_json(GOLDEN, {"made": C.now_ct(), "versions": dict(G.VERSIONS), "minimap2": mm2, "code": code,
                               "inputs": inputs, "digests": got})
         pytest.skip(f"wrote {GOLDEN}")
+    if gold is None:
+        pytest.fail(f"{GOLDEN} is missing: {REGEN}")
     msg = _golden_message(v, G.VERSIONS)
     if msg:
         pytest.fail(msg)
     if not same:
-        pytest.skip(f"versions and code checked; the digests were made with minimap2 {gold['minimap2']}, this one is "
-                    f"{mm2}")
+        pytest.skip(f"versions, code and the targets digests checked; the other digests were made with minimap2 "
+                    f"{gold['minimap2']}, this one is {mm2}")
 
 
 def _gv_case():
@@ -2384,24 +2519,27 @@ def _gv(gold, now, mm2="mm"):
 
 def test_golden_verdict_a_bump_elsewhere_does_not_excuse_a_missed_one():
     """hits' outputs changed with build bumped (the review's case): hits must bump, build's bump only asks to
-    regenerate, and the walk stops at hits."""
+    regenerate, and the walk stops at hits; the write refuses."""
     gold, now = _gv_case()
-    assert _gv(gold, now) == {"must_bump": [], "advisory": [], "bumped": [], "toy_inputs": None, "compared": True,
-                              "judged": list(G.SUBSTAGES)}
-    assert _golden_message(_gv(gold, now), now["versions"]) is None
+    v = _gv(gold, now)
+    assert v == {"must_bump": [], "judged": list(G.SUBSTAGES), "stop": None, "advisory": [], "unattributed": [],
+                 "bumped": [], "toy_inputs": None}
+    assert _golden_message(v, now["versions"]) is None and _golden_write_refusal(v, True, False) is None
     now["got"]["hits"] = {"hits.x": "new"}
     now["got"]["build"] = {"build.x": "new"}
     now["versions"]["build"] = 2
     v = _gv(gold, now)
     assert v["must_bump"] == [("hits", ["hits.x"], [])] and v["bumped"] == ["build"]
-    assert v["judged"] == ["targets", "map", "hits"]
+    assert v["judged"] == ["targets", "map", "hits"] and v["stop"] == {"at": "hits", "why": "must bump"}
     msg = _golden_message(v, now["versions"])
     assert msg.startswith("hits's outputs changed (hits.x) under version 1") and "bump VERSIONS['hits']" in msg
+    for force in (False, True):
+        assert _golden_write_refusal(v, True, force).startswith("a missed bump: hits's outputs changed")
 
 
 def test_golden_verdict_changed_code_and_changed_outputs_is_a_mandatory_bump():
-    """An edit that changes the toy's build outputs is a mandatory bump, not the tripwire's advisory; an edit whose
-    outputs did not change is advisory; a bumped sub-stage's code is not flagged."""
+    """An edit that changes the toy's build outputs is a mandatory bump, not an advisory; an edit whose outputs were
+    judged unchanged is advisory and says so; a bumped sub-stage's code is not flagged."""
     gold, now = _gv_case()
     now["code"]["build"] = {"build.x": "edited"}
     now["got"]["build"] = {"build.x": "new"}
@@ -2410,43 +2548,71 @@ def test_golden_verdict_changed_code_and_changed_outputs_is_a_mandatory_bump():
     now["got"]["build"] = dict(gold["digests"]["build"])
     now["code"]["hits"] = {"hits.x": "edited"}
     v = _gv(gold, now)
-    assert v["must_bump"] == [] and v["advisory"] == [("hits", ["hits.x"]), ("build", ["build.x"])]
-    assert "the toy may not reach the edited branch" in _golden_message(v, now["versions"])
+    assert v["must_bump"] == [] and v["advisory"] == [("hits", ["hits.x"], True), ("build", ["build.x"], True)]
+    msg = _golden_message(v, now["versions"])
+    assert "code on hits's path changed under version 1 (hits.x) and its toy outputs are unchanged" in msg
+    assert _golden_write_refusal(v, True, False) is None                        # judged: a refactor may regenerate
     now["versions"]["build"] = 2
-    assert _gv(gold, now)["advisory"] == [("hits", ["hits.x"])]
+    assert _gv(gold, now)["advisory"] == [("hits", ["hits.x"], True)]
 
 
 def test_golden_verdict_a_bumped_sub_stage_carries_the_later_ones():
-    """hits bumped and changed: build's changed outputs follow through the chained keys (no bump asked)."""
+    """hits bumped and changed: build's changed outputs follow through the chained keys (no bump asked), and build's
+    code change is advisory, 'not judged', without refusing the write."""
     gold, now = _gv_case()
     now["versions"]["hits"] = 2
     now["got"]["hits"] = {"hits.x": "new"}
     now["got"]["build"] = {"build.x": "new"}
+    now["code"]["build"] = {"build.x": "edited"}
     v = _gv(gold, now)
     assert v["must_bump"] == [] and v["bumped"] == ["hits"] and v["judged"] == ["targets", "map", "hits"]
+    assert v["stop"] == {"at": "hits", "why": "bumped"} and v["advisory"] == [("build", ["build.x"], False)]
+    assert "its toy outputs were not judged (the walk stopped at hits: bumped)" in _golden_message(v, now["versions"])
+    assert v["unattributed"] == [] and _golden_write_refusal(v, True, False) is None
 
 
-def test_golden_verdict_toy_inputs_stop_the_walk_after_the_earlier_sub_stages():
-    """Changed toy inputs for build: the earlier sub-stages are still judged (map's changed output must bump), build
-    and format are not."""
+def test_golden_verdict_toy_inputs_stop_the_walk_and_hold_the_write():
+    """Changed toy inputs for map: targets is still judged; build's code change (its outputs changed too) is not
+    attributable, so its advisory says 'not judged' and the write refuses unless forced (two-step regeneration)."""
     gold, now = _gv_case()
-    now["inputs"]["build"] = {"build.x": "new toy"}
+    now["inputs"]["map"] = {"map.x": "new toy"}
     now["got"]["build"] = {"build.x": "new"}
+    now["code"]["build"] = {"build.x": "edited"}
     v = _gv(gold, now)
-    assert v["must_bump"] == [] and v["toy_inputs"] == ("build", ["build.x"])
-    assert v["judged"] == ["targets", "map", "hits"]
-    now["got"]["map"] = {"map.x": "new"}
-    assert _gv(gold, now)["must_bump"] == [("map", ["map.x"], [])]
+    assert v["must_bump"] == [] and v["toy_inputs"] == ("map", ["map.x"]) and v["judged"] == ["targets"]
+    assert v["stop"] == {"at": "map", "why": "toy inputs"} and v["unattributed"] == ["build"]
+    msg = _golden_message(v, now["versions"])
+    assert "its toy outputs were not judged (the walk stopped at map: toy inputs)" in msg and "unchanged" not in msg
+    assert "regenerate in two steps" in _golden_write_refusal(v, True, False)
+    assert _golden_write_refusal(v, True, True) is None
+    now["got"]["targets"] = {"targets.x": "new"}                                 # earlier sub-stages are still judged
+    assert _gv(gold, now)["must_bump"] == [("targets", ["targets.x"], [])]
 
 
-def test_golden_verdict_another_minimap2_still_checks_versions_and_code():
+def test_golden_verdict_another_minimap2_judges_targets_and_holds_the_write():
+    """Another minimap2: versions, code and targets are still checked (targets' outputs do not depend on minimap2: a
+    missed targets bump is mandatory), the rest is not judged; the write refuses unless forced."""
     gold, now = _gv_case()
-    now["got"] = None
+    now["got"] = {sub: {f"{sub}.x": "other minimap2"} if sub not in MINIMAP2_FREE else now["got"][sub]
+                  for sub in G.SUBSTAGES}
     v = _gv(gold, now, mm2="other")
-    assert not v["compared"] and _golden_message(v, now["versions"]) is None          # then the test skips
+    assert v["judged"] == ["targets"] and v["stop"] == {"at": "map", "why": "minimap2"} and v["must_bump"] == []
+    assert _golden_message(v, now["versions"]) is None                         # then the test skips
+    assert "another minimap2" in _golden_write_refusal(v, False, False) and _golden_write_refusal(v, False, True) is None
     now["code"]["build"] = {"build.x": "edited"}
     v = _gv(gold, now, mm2="other")
-    assert v["advisory"] == [("build", ["build.x"])]
-    assert "not compared (another minimap2)" in _golden_message(v, now["versions"])
+    assert v["advisory"] == [("build", ["build.x"], False)] and v["unattributed"] == ["build"]
+    assert "the walk stopped at map: minimap2" in _golden_message(v, now["versions"])
+    now["got"]["targets"] = {"targets.x": "new"}
+    v = _gv(gold, now, mm2="other")
+    assert v["must_bump"] == [("targets", ["targets.x"], [])]
+    assert _golden_write_refusal(v, False, True).startswith("a missed bump")
     now["versions"]["targets"] = 2
     assert "VERSIONS changed for targets" in _golden_message(_gv(gold, now, mm2="other"), now["versions"])
+
+
+def test_golden_test_without_a_golden_file_names_it(done, monkeypatch, tmp_path):
+    monkeypatch.setattr(sys.modules[__name__], "GOLDEN", str(tmp_path / "missing.json"))
+    monkeypatch.delenv("GREEDY_GOLDEN_WRITE", raising=False)
+    with pytest.raises(pytest.fail.Exception, match=r"missing\.json is missing: regenerate the golden file"):
+        test_toy_golden_digests(done)

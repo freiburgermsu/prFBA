@@ -109,9 +109,12 @@ the taxfold owner's rule; `MAGP_LANE_STATUS=''` turns it off, `MAGP_LANE_STEP8_G
   each with a record and a content key. It refuses before writing anything while the step-7/8 lane
   has not released the run (`runs.lane_release`, taxfold's chain rule: the run's last lane line
   must be `<S>: rc=0` and its `<S>.out` must not hold `verify: FAILED`; also refused at plan time,
-  whatever runs before greedy; the reason names the remedy for the lane's state: wait while the lane
-  is in the run, check a held or failed run and append `<S>: rc=0 (cleared by hand: <reason>)`, and
-  after checking a failed verify move `<S>.out` aside), when step 8 is incomplete, inconsistent, not at today's flags, built from
+  whatever runs before greedy; the reason names the remedy the lane allows: wait while a process
+  runs the run or a running lane will run it again (its list, or its full-disk retry); a held run,
+  or one whose top hits exist (a relaunched lane skips it), is checked by hand and released with
+  `<S>: rc=0 (cleared by hand: <reason>)`; one without top hits that no lane will reach is rerun
+  through the lane, never beside a running one; a failed verify is released by moving `<S>.out`
+  aside after the check), when step 8 is incomplete, inconsistent, not at today's flags, built from
   step-6/7 files that changed since, made under other cluster constants (top-hit ratio, cap,
   credited statuses, seed) or without read pairs, and when REFDB's lineage table is missing. Exit 4
   for recruit-qc's gate, 5 for step 8, 6 for a stale sub-stage (`--redo SUB` named; checked before

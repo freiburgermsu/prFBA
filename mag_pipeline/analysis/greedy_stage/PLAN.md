@@ -400,6 +400,33 @@ two were refuted. Fixes:
 - Refuted: lane 2 (judging by sample name is taxfold's own rule; run directories of one sample share the lane's
   lines) and tests 10 as a failure.
 
+### Third round (2026-12-15)
+
+A third workflow (4 lenses, each finding checked by 2 independent agents) reviewed 9cf2451: 10 findings, 2 of them
+duplicates; 7 confirmed (all minor), 1 split, 1 refuted. Fixes:
+- **Lane remedies follow the lane (lane 0, 2).** The rc=N text advised rerunning or clearing seven SF2 runs that the
+  live lane still lists after its current run (their 12-13 `rc=3`), and the stopped-run text advised a relaunch
+  that skips a run whose top hits exist (lane.sh writes only `lane: skipped`). `lane_release` now reads the running
+  lanes from `/proc` (`_lane_lists`: lane.sh processes writing this status file and their run lists) and the
+  full-disk retry line, and gives: wait (a process runs it; the lane's full-disk retry reruns it whatever it left;
+  a running lane's list holds it after its current run and its top hits are missing); check by hand and clear (held,
+  or top hits exist); rerun through the lane, never beside a running one (no top hits and no lane will reach it);
+  and says when it cannot tell (`/proc` or a list unreadable). Live check: SF2_A_D2 and SF2_C_H2O read "a running
+  lane will reach it again: wait"; SF2_A_D1 "the lane is in the run now".
+- **loaded_source on indented blocks (keys 3 = docs 9).** `dedent` left a method or nested def whose block continues
+  a line at column 0 (a docstring, a backslash, brackets) unparseable, so an unedited function was refused for
+  good. Indented blocks are now parsed under `if 1:`. Latent (the keyed functions are module-level), and tested.
+- **A wrapper without functools.wraps (keys 4, split).** `step8_stamps` refuses a keyed cluster function whose
+  unwrapped function has another name (`inner`, `wrapper`): its stamp would key the wrapper.
+- **Golden wording and writes (golden 5 = docs 8, golden 6, golden 7).** The advisory now says, per sub-stage,
+  whether its outputs were judged (unchanged) or not (where the walk stopped and why). Under another minimap2 the
+  targets digests, which do not depend on minimap2, are still compared. `_golden_write_refusal` holds
+  `GREEDY_GOLDEN_WRITE=1` on a missed bump (always), on another minimap2, and on a code change in a sub-stage that
+  the toy's own change kept from being judged (two-step regeneration); `=force` overrides all but a missed bump. A
+  missing golden file fails with its path.
+- Refuted: lane 1 (the hand clear offered while the lane runs the sample; the text no longer offers it there
+  anyway).
+
 ## Open, not decided here (Andrew's)
 - Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
   (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is

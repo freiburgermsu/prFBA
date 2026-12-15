@@ -25,11 +25,13 @@ def _no_gene_dna(monkeypatch):
 @pytest.fixture(autouse=True)
 def _no_production_lane(monkeypatch, tmp_path_factory):
     """MAGP_LANE_STATUS '' (reserve off) and a default path that does not exist; a lane test that sets its own
-    status file sees its run as live (runs._lane_run_alive True) unless it patches that too."""
+    status file sees its run as live (runs._lane_run_alive True) and no lane.sh process writing it (runs._lane_lists
+    []) unless it patches those too."""
     monkeypatch.setenv(RU.LANE_STATUS_ENV, "")
     monkeypatch.delenv(RU.LANE_STEP8_GB_ENV, raising=False)
     monkeypatch.setattr(RU, "LANE_STATUS_DEFAULT", str(tmp_path_factory.getbasetemp() / "no_lane.status"))
     monkeypatch.setattr(RU, "_lane_run_alive", lambda sample: True)
+    monkeypatch.setattr(RU, "_lane_lists", lambda status_path: [])
 
 
 def lane_of(reserve):

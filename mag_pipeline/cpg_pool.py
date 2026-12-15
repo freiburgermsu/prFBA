@@ -50,14 +50,12 @@ import os
 import numpy as np
 
 from . import common as C
+# step 8's formats, from cluster (the greedy stage's code move, 2026-12-15; the values are those this module copied)
+from .cluster import FRAGMENT_STATUS, KIND_NAMES, STATUS_UNCLUSTERED, TH_NO_HIT, TH_OK, TH_UNINFORMATIVE  # noqa: F401
 
 STAGE = "cpg_pool"
-# step 8's formats (cluster.py, imported only for these constants)
 LINKS = ("run.json", "final", "recruit", "fragments")
-TH_OK, TH_NO_HIT, TH_UNINFORMATIVE = 0, 1, 2
-FRAGMENT_STATUS = {TH_OK: "clustered", TH_NO_HIT: "no_hit", TH_UNINFORMATIVE: "uninformative"}
-STATUS_UNCLUSTERED = "unclustered"
-KIND_NAMES = ("contig", "read_pair")
+CLUSTER_FORMAT = ("fragment_clusters.parquet", "clusters.tsv", "synth/manifest.json", "greedy_map.tsv")
 
 
 def log(msg):
@@ -94,23 +92,45 @@ def _link(src, dst):
     os.symlink(src, dst)
 
 
-def shadow(run_dir, build, tophits, out, *, sample=None):
-    import pandas as pd
-    import pyarrow as pa
-    import pyarrow.parquet as pq
-    run_dir, build, out = (os.path.abspath(p) for p in (run_dir, build, out))
+def _check_inputs(run_dir, build, tophits):
     need = [os.path.join(build, f) for f in ("genomes.tsv", "assignment.parquet", "fold_genus.tsv")]
     need += [tophits, os.path.join(run_dir, "clusters", "work", "pool.npz"), os.path.join(run_dir, "run.json")]
     missing = [p for p in need if not os.path.isfile(p)]
     if missing:                                       # before anything is written
         raise FileNotFoundError(f"missing inputs: {missing}")
+
+
+def shadow(run_dir, build, tophits, out, *, sample=None):
+    run_dir, build, out = (os.path.abspath(p) for p in (run_dir, build, out))
+    _check_inputs(run_dir, build, tophits)
     sample = sample or C.read_json(os.path.join(run_dir, "run.json"))["sample"]
     cl_dir = os.path.join(out, "clusters")
     os.makedirs(os.path.join(cl_dir, "synth"), exist_ok=True)
     for x in LINKS:
         _link(os.path.join(run_dir, x), os.path.join(out, x))
     _link(os.path.join(run_dir, "clusters", "work"), os.path.join(cl_dir, "work"))
+    counts = write_cluster_format(run_dir, build, tophits, cl_dir, sample)
+    C.write_json(os.path.join(cl_dir, "summary.json"), dict(
+        stage="cpg_pool shadow", created=C.now_ct(), sample=sample, run_dir=run_dir, build=build,
+        tophits=os.path.abspath(tophits), counts=counts, code=C.code_provenance(),
+        inputs={p: C.file_stamp(os.path.join(build, p)) for p in ("genomes.tsv", "assignment.parquet", "fold_genus.tsv")}))
+    log(f"shadow {out}: {json.dumps(counts)}")
+    return counts
 
+
+def write_cluster_format(run_dir, build, tophits, cl_dir, sample, *, calibration=None):
+    """A greedy build in step 8's cluster format, written into cl_dir (CLUSTER_FORMAT: fragment_clusters.parquet,
+    clusters.tsv, synth/manifest.json, greedy_map.tsv; the mapping in the module docstring); returns the counts.
+    shadow() writes them into <shadow>/clusters and adds its summary.json; the greedy stage (greedy.py, format)
+    writes them into a temporary it publishes as greedy/, with calibration (each manifest entry's 'calibration',
+    as cluster.build_cluster_genomes writes it; shadow() writes none)."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    run_dir, build, cl_dir = (os.path.abspath(p) for p in (run_dir, build, cl_dir))
+    _check_inputs(run_dir, build, tophits)
+    if not sample:
+        raise ValueError("write_cluster_format: no sample (the genome keys are <sample>__greedy.NNNN)")
+    os.makedirs(os.path.join(cl_dir, "synth"), exist_ok=True)
     pool = np.load(os.path.join(run_dir, "clusters", "work", "pool.npz"), allow_pickle=False)
     nc, nr = len(pool["contig_names"]), len(pool["read_ordinal"])
     n = nc + nr
@@ -188,6 +208,8 @@ def shadow(run_dir, build, tophits, out, *, sample=None):
         man[key[name]] = dict(status="built", object_status="deferred", tier=fr.get("tier"), built_refs=refs,
                               genomes=refs, genome_path=None, genome_object_path=None, greedy_genome=name,
                               note="greedy genome (cpg_algos G1m); object deferred: cluster-pool reads member contigs only")
+        if calibration is not None:
+            man[key[name]]["calibration"] = calibration
         gmap.append(dict(cluster=i, genome_key=key[name], greedy_genome=name, refs=";".join(refs),
                          n_contigs=int(m_c[i]), n_read_pairs=int(m_n[i] - m_c[i]), contigs_tie_decided=int(m_tie_c[i]),
                          fold_outcome=fr.get("outcome", ""), fold_rank=fr.get("fold_rank", ""),
@@ -210,11 +232,6 @@ def shadow(run_dir, build, tophits, out, *, sample=None):
                   in_genomes_but_not_informative=dict(collections.Counter(
                       f"{FRAGMENT_STATUS[int(status[i])]}:{'contig' if i < nc else 'read_pair'}"
                       for i in np.flatnonzero(off_status))))
-    C.write_json(os.path.join(cl_dir, "summary.json"), dict(
-        stage="cpg_pool shadow", created=C.now_ct(), sample=sample, run_dir=run_dir, build=build,
-        tophits=os.path.abspath(tophits), counts=counts, code=C.code_provenance(),
-        inputs={p: C.file_stamp(os.path.join(build, p)) for p in ("genomes.tsv", "assignment.parquet", "fold_genus.tsv")}))
-    log(f"shadow {out}: {json.dumps(counts)}")
     return counts
 
 

@@ -25,11 +25,15 @@ from . import common as C
 from . import cpg_assign as A
 
 STAGE = "cpg_prod"
-N_CAP = "1000"                                           # step 8's -N since 2026-12-10 (cluster.STEP8_N_CAP)
-STEP8_P = "0.2"        # step 8's -p for both maps (cluster.STEP8_P): reads since 2026-12-10 ~11:10 PM CST (main 62e6975),
-                       # contigs since 2026-12-11 ~10:20 AM CST (Andrew after lost_mates Result 3; main 2b0ac52)
-CONTIG_EXTRA = ("-c", "-N", N_CAP, "-p", STEP8_P)                         # = cluster.CONTIG_MM_EXTRA
-READ_EXTRA = (*CONTIG_EXTRA, "--secondary=yes", "--frag=no")              # = cluster.READ_MM_EXTRA
+# step 8's flags, from cluster (the greedy stage's code move, 2026-12-15; the values are those this module hard-coded:
+# -c -N 1000 -p 0.2, plus --secondary=yes --frag=no for reads, in that order). -N 1000 since 2026-12-10; -p 0.2 for
+# reads since 2026-12-10 ~11:10 PM CST (main 62e6975), for contigs since 2026-12-11 ~10:20 AM CST (Andrew after
+# lost_mates Result 3; main 2b0ac52)
+N_CAP = K.STEP8_N_CAP
+STEP8_P = K.STEP8_P
+CONTIG_EXTRA = K.CONTIG_MM_EXTRA
+READ_EXTRA = K.READ_MM_EXTRA
+C0_MIN = 0.99          # C0 passes when the alignments agree on at least this share of shared pairs
 
 
 def log(msg):
@@ -117,6 +121,25 @@ def tophit_status(path, nfrag):
     return st
 
 
+def c0_check(h, vocab, ng, refs1, min_share=C0_MIN):
+    """C0: step 8's alignment (source 0 of hits.npz) and the MAG-target alignment (source 1) agree on the step-1
+    references both contain: of the (fragment, reference) pairs both hold, the share with equal matched bases.
+    passed: at least min_share of them (False when there are none). h: cpg_assign.load_hits(work); vocab and ng: the
+    gid vocabulary as setup_prod extends it (the MAGs appended) and its length; refs1: mag_targets.json 'refs'.
+    Reads nothing: setup_prod passes the hits it loaded, and the greedy stage (greedy.py, hits) refuses its build on
+    a C0 that did not pass."""
+    import pandas as pd
+    s = h["s"]
+    r1 = np.isin(vocab[h["g"]], refs1)
+    k8, kn = r1 & (s == 0), r1 & (s == 1)
+    key8 = pd.Series(h["m"][k8], index=h["f"][k8] * ng + h["g"][k8])
+    keyn = pd.Series(h["m"][kn], index=h["f"][kn] * ng + h["g"][kn])
+    both = key8.index.intersection(keyn.index)
+    eq = int((key8.loc[both].to_numpy() == keyn.loc[both].to_numpy()).sum())
+    return dict(pairs_both=int(len(both)), equal=eq, share_equal=eq / max(len(both), 1),
+                passed=bool(eq >= min_share * len(both)) if len(both) else False)
+
+
 def setup_prod(a):
     """The cpg_assign.setup() dict for a run without step-8 clusters (amendment 8). Optional, for the pilot
     regression only: --exclude-credited-from (pairs credited there are out of scope)."""
@@ -186,16 +209,8 @@ def setup_prod(a):
     omega = np.asarray(Hm.max(axis=1).todense()).ravel()
     gid_rank = np.argsort(np.argsort(vocab.astype(str)))
 
-    # C0: step 8's and the MAG-target alignment agree on the step-1 references both contain
     refs1 = C.read_json(os.path.join(a.work, "mag_targets.json"))["refs"]
-    r1 = np.isin(vocab[h["g"]], refs1)
-    k8, kn = r1 & (s == 0), r1 & (s == 1)
-    key8 = pd.Series(h["m"][k8], index=h["f"][k8] * ng + h["g"][k8])
-    keyn = pd.Series(h["m"][kn], index=h["f"][kn] * ng + h["g"][kn])
-    both = key8.index.intersection(keyn.index)
-    eq = int((key8.loc[both].to_numpy() == keyn.loc[both].to_numpy()).sum())
-    c0 = dict(pairs_both=int(len(both)), equal=eq, share_equal=eq / max(len(both), 1),
-              passed=bool(eq >= 0.99 * len(both)) if len(both) else False)
+    c0 = c0_check(h, vocab, ng, refs1)
     log(f"C0: {c0}")
 
     plan = C.read_json(os.path.join(run_dir, "recruit", "plan.json"))

@@ -23,3 +23,12 @@ def test_live_genomes_only_alive_seeds_in_order():
 def test_hard_labels_empty():
     lab, tied = P.hard_labels(np.zeros(0, np.int64), np.zeros(0, object), np.zeros(0))
     assert lab == {} and tied == set()
+
+
+def test_constants_are_step8s():
+    """The greedy stage's code move (2026-12-15): step 8's formats come from cluster, with the values cpg_pool copied."""
+    from mag_pipeline import cluster as K
+    assert (P.TH_OK, P.TH_NO_HIT, P.TH_UNINFORMATIVE) == (K.TH_OK, K.TH_NO_HIT, K.TH_UNINFORMATIVE) == (0, 1, 2)
+    assert P.FRAGMENT_STATUS == K.FRAGMENT_STATUS == {0: "clustered", 1: "no_hit", 2: "uninformative"}
+    assert P.STATUS_UNCLUSTERED == K.STATUS_UNCLUSTERED == "unclustered"
+    assert P.KIND_NAMES == K.KIND_NAMES == ("contig", "read_pair")

@@ -862,6 +862,71 @@ def _keep_index_on_gpu(idx_dir, frac=0.5):
     return need < frac * avail_bytes()
 
 
+_GPU_SORT = [False]   # set while the GPU backend runs (classify, pass 0): large host-side sorts of candidate arrays use the card
+_GPU_SORT_MIN = int(os.environ.get("MAG_READ_LCA_GPU_SORT_MIN", 1_000_000))
+
+
+def _lexsort(keys):
+    """np.lexsort(keys) (last key primary). While the GPU backend runs and the arrays are large, the sort runs on the card:
+    on FM's loaded CPUs (2026-12-10) the lean store's 3-key sort of one dataset-tier batch (~28 M candidates) took 1-2 min
+    on the worker's main thread while the GPU sat idle. Both sorts are stable, so the permutation is the same; out of GPU
+    memory falls back to numpy."""
+    import numpy as np  # noqa: PLC0415
+    n = len(keys[0]) if len(keys) else 0
+    if _GPU_SORT[0] and n >= _GPU_SORT_MIN:
+        try:
+            import cupy as cp  # noqa: PLC0415
+        except ImportError:
+            cp = None
+        if cp is not None:
+            d = o = None
+            try:
+                d = cp.empty((len(keys), n), dtype=cp.int64)
+                for i, k_ in enumerate(keys):
+                    d[i] = cp.asarray(np.asarray(k_, dtype=np.int64))
+                o = cp.lexsort(d)
+                d = None
+                return cp.asnumpy(o).astype(np.intp, copy=False)
+            except MemoryError:   # cupy's OutOfMemoryError and thrust's bad_alloc are both MemoryError
+                pass
+            d = o = None          # outside the except block, so the failed attempt's arrays can be released
+            cp.get_default_memory_pool().free_all_blocks()
+    return np.lexsort(keys)
+
+
+class _HostTimer:
+    """Seconds the main thread spends per step of a GPU run, logged once per run (per tier) to show where batches go."""
+
+    def __init__(self, label):
+        self.label, self.t, self.n, self.last = label, Counter(), 0, time.perf_counter()
+
+    def lap(self, step):
+        now = time.perf_counter()
+        self.t[step] += now - self.last
+        self.last = now
+
+    def report(self):
+        tot = sum(self.t.values())
+        log(f"{self.label}: {self.n} batches, main-thread seconds " +
+            ", ".join(f"{k} {v:.1f}" for k, v in self.t.items()) + f" (total {tot:.1f})")
+
+
+def best_contig_counts(read, contig_id, score, columns, n_contigs):
+    """Per contig, the number of mates whose best passing candidate lies on it. Pass in only passing candidates
+    (pass 0's rule); a mate's best = highest score, then most columns, then lowest contig id. Each mate counts once,
+    so the counts sum to the number of distinct mates in `read`."""
+    import numpy as np  # noqa: PLC0415
+    r = np.asarray(read, np.int64)
+    if not r.size:
+        return np.zeros(n_contigs, np.int64)
+    c = np.asarray(contig_id, np.int64)
+    o = _lexsort((c, -np.asarray(columns, np.int64), -np.asarray(score, np.int64), r))
+    rs = r[o]
+    first = np.ones(rs.size, bool)
+    first[1:] = rs[1:] != rs[:-1]
+    return np.bincount(c[o][first], minlength=n_contigs).astype(np.int64)
+
+
 def lean_keep_mask(read_ordinal, mate, score, columns, min_columns):
     """Lean candidate store: keep rows aligning >= min_columns columns, plus each (read, mate)'s best row
     (highest score, then most columns, then first). All rows of a read must be in the arrays given."""
@@ -869,7 +934,7 @@ def lean_keep_mask(read_ordinal, mate, score, columns, min_columns):
     keep = columns >= min_columns
     if read_ordinal.size:
         key = read_ordinal.astype(np.int64) * 2 + (mate.astype(np.int64) - 1)
-        o = np.lexsort((-columns.astype(np.int64), -score.astype(np.int64), key))
+        o = _lexsort((-columns.astype(np.int64), -score.astype(np.int64), key))
         k = key[o]
         first = np.r_[True, k[1:] != k[:-1]]
         keep[o[first]] = True
@@ -915,19 +980,25 @@ class MappingStore:
         if res["read"].size:
             r = res["read"].astype(np.int64)
             unit = r % n if b["paired"] else r
-            cid = np.asarray(self.part_off, np.int64)[res["part"].astype(np.int64)] + res["contig"].astype(np.int64)
-            cols = {
-                "read_ordinal": unit + self.base,
-                "mate": ((r >= n).astype(np.int8) + 1) if b["paired"] else np.ones(r.size, np.int8),
-                "gid": res["gid"].astype(np.int32), "contig_id": cid.astype(np.int32),
-                "strand": res["strand"].astype(np.int8), "ref_end": (res["wstart"] + res["end_ref"]).astype(np.int64),
-                "query_end": res["end_query"].astype(np.int32), "score": res["score"].astype(np.int32),
-                "matches": res["matches"].astype(np.int32), "columns": res["columns"].astype(np.int32),
-                "identity": res["identity"].astype(np.float32), "seeds": res["seeds"].astype(np.int32)}
+            mate = ((r >= n).astype(np.int8) + 1) if b["paired"] else np.ones(r.size, np.int8)
             self.rows_scored += r.size
+            sel = slice(None)
+            if self.min_columns:   # lean store: pick the rows first, then build only their columns (same table)
+                sel = np.flatnonzero(lean_keep_mask(unit + self.base, mate, res["score"].astype(np.int32),
+                                                    res["columns"].astype(np.int32), self.min_columns))
+            g = {k: v[sel] for k, v in res.items() if k in ("part", "contig", "gid", "strand", "wstart", "end_ref",
+                                                             "end_query", "score", "matches", "columns", "identity",
+                                                             "seeds")}
+            cid = np.asarray(self.part_off, np.int64)[g["part"].astype(np.int64)] + g["contig"].astype(np.int64)
+            cols = {
+                "read_ordinal": unit[sel] + self.base, "mate": mate[sel],
+                "gid": g["gid"].astype(np.int32), "contig_id": cid.astype(np.int32),
+                "strand": g["strand"].astype(np.int8), "ref_end": (g["wstart"] + g["end_ref"]).astype(np.int64),
+                "query_end": g["end_query"].astype(np.int32), "score": g["score"].astype(np.int32),
+                "matches": g["matches"].astype(np.int32), "columns": g["columns"].astype(np.int32),
+                "identity": g["identity"].astype(np.float32), "seeds": g["seeds"].astype(np.int32)}
             if self.min_columns:
-                keep = lean_keep_mask(cols["read_ordinal"], cols["mate"], cols["score"], cols["columns"], self.min_columns)
-                cols = {k: v[keep] for k, v in cols.items() if k != "identity"}
+                del cols["identity"]
             t = pa.table(cols)
             if self.w is None:
                 self.w = pq.ParquetWriter(self.path, t.schema, compression="zstd")
@@ -947,7 +1018,6 @@ def gpu_records(stream, knobs, store, index, decisions=None, unresolved=None):
     each read's is-leaf decision to), the original FASTQ records of every read without a leaf call
     are written as each batch completes (no second pass over the reads)."""
     import numpy as np  # noqa: PLC0415
-    from gpusw import seedmap  # noqa: PLC0415
     k = knobs
     prev = None
 
@@ -957,7 +1027,7 @@ def gpu_records(stream, knobs, store, index, decisions=None, unresolved=None):
         n_ = pb["n"]
         dec = np.asarray(decisions[-n_:], dtype=bool) if n_ else np.zeros(0, bool)
         un = np.flatnonzero(~dec)
-        recs = seedmap.raw_records(pb, un)
+        recs = _raw_records(pb, un)
         unresolved[0].write(recs[0])
         if unresolved[1] is not None and len(recs) > 1:
             unresolved[1].write(recs[1])
@@ -985,6 +1055,25 @@ def gpu_records(stream, knobs, store, index, decisions=None, unresolved=None):
                     for j in range(s0, s1)} if s1 > s0 else {}
             yield b["ids"][i], int(lens1[i]), (1.0 - float(err[i]) if err is not None else None), hits, bool(anyal[i])
     flush(prev)
+
+
+def _raw_records(batch, units):
+    """seedmap.raw_records(batch, units), the same bytes: consecutive records are contiguous in the read buffer, so each
+    run of consecutive units is one slice (most units of a tier are unresolved: ~10x fewer slices than records)."""
+    import numpy as np  # noqa: PLC0415
+    u = np.asarray(units, np.int64)
+    out = []
+    for raw, sp in batch["raw"]:
+        if u.size == 0:
+            out.append(b"")
+            continue
+        s, e = sp[u, 0].astype(np.int64), sp[u, 1].astype(np.int64)
+        brk = np.flatnonzero(s[1:] != e[:-1]) + 1      # a new slice wherever a record does not start where the last ended
+        st = np.concatenate([[0], brk])
+        en = np.concatenate([brk, [u.size]]) - 1
+        mv = memoryview(raw)
+        out.append(b"".join(mv[a_:b_] for a_, b_ in zip(s[st].tolist(), e[en].tolist())))
+    return out
 
 
 RANKS7 = ["superkingdom", "phylum", "class", "order", "family", "genus", "species"]
@@ -1029,7 +1118,7 @@ def _decide_batch(b, best, k, vt, leaf_of, is_mag):
     anyal[u[sc > 0]] = True
     ok = (sc > 0) & (col >= k["min_block"]) & (idn >= k["id_floor"]) & (col >= k["cov_min"] * np.maximum(L, 1))
     u, sc, col, idn, gid, mt = u[ok], sc[ok], col[ok], idn[ok], gid[ok], mt[ok]
-    o = np.lexsort((gid, -mt, -sc, u))
+    o = _lexsort((gid, -mt, -sc, u))
     u, sc, col, idn, gid, mt = u[o], sc[o], col[o], idn[o], gid[o], mt[o]
     R = dict(n=nb, expid=expid, anyal=anyal)
     uu, st = np.unique(u, return_index=True)
@@ -1100,7 +1189,6 @@ def gpu_write_outputs(out, stream, gt, tax, knobs, store, index, unresolved=None
     import numpy as np  # noqa: PLC0415
     import pyarrow as pa  # noqa: PLC0415
     import pyarrow.parquet as pq  # noqa: PLC0415
-    from gpusw import seedmap  # noqa: PLC0415
     k = {**DEFAULT_READ_KNOBS, **(knobs or {})}
     vt = _VecTax(tax)
     names = index.genomes
@@ -1130,10 +1218,15 @@ def gpu_write_outputs(out, stream, gt, tax, knobs, store, index, unresolved=None
         return np.char.mod(f, a).astype(object) if a.size else np.zeros(0, object)
 
     base = 0
+    tm = _HostTimer(f"host time {os.path.basename(out)}")
     for b, res, best in stream:
+        tm.lap("map (GPU + waiting for reads)")
+        tm.n += 1
         if store is not None:
             store.write(b, res, index)
+            tm.lap("mapping store")
         R = _decide_batch(b, best, k, vt, leaf_of, is_mag)
+        tm.lap("decide")
         nb, uu = R["n"], R["uu"]
         lens1 = b["lens"][:nb]
         n += nb
@@ -1227,6 +1320,7 @@ def gpu_write_outputs(out, stream, gt, tax, knobs, store, index, unresolved=None
             if pw is None:
                 pw = pq.ParquetWriter(out + ".calls.parquet", t.schema, compression="zstd")
             pw.write_table(t)
+        tm.lap("calls table")
         # counters
         for rc, cnt in zip(*np.unique(reason_all, return_counts=True)):
             status[REASONS[int(rc)]] += int(cnt)
@@ -1243,11 +1337,13 @@ def gpu_write_outputs(out, stream, gt, tax, knobs, store, index, unresolved=None
                 leaf_ref[int(t_)] += int(cnt)
         if unresolved is not None:
             un = np.flatnonzero(~leafunit)
-            recs = seedmap.raw_records(b, un)
+            recs = _raw_records(b, un)
             unresolved[0].write(recs[0])
             if unresolved[1] is not None and len(recs) > 1:
                 unresolved[1].write(recs[1])
             unres_ord.append(orig[un])
+        tm.lap("counters + unresolved FASTQ")
+    tm.report()
     if sink is not None:
         sink.close()
     if pw is not None:
@@ -1302,6 +1398,7 @@ def classify(a):
                      _gz.open(upre + "_2.fq.gz", "wb", compresslevel=1) if getattr(a, "reads2", None) else None)
         ex = dict(backend="gpu", db=os.path.abspath(db), gpu_index=idx_dir, gpu_scheme=GPU_SCHEME,
                   seed=dict(k=idx.k, w=idx.w))
+        _GPU_SORT[0] = True
         try:
             if os.environ.get("MAG_READ_LCA_LOOP"):       # the per-read Python path (reference for checks)
                 summ = write_outputs(a.out, gpu_records(stream, knobs, store, idx, decisions, unres), gt, tax, knobs,
@@ -1316,6 +1413,7 @@ def classify(a):
                 if upre and uo is not None:
                     np.save(upre + ".ordinals.npy", uo)
         finally:
+            _GPU_SORT[0] = False
             store.close()
             for h in (unres or ()):
                 if h is not None:
@@ -1771,8 +1869,17 @@ def _unassembled_gpu(a):
     store = MappingStore(a.out + ".assembly.mappings.parquet", getattr(a, "store_min_columns", 0))
     n = n_un = mates_aligned = 0
     un_flags = []                                   # per raw pair: True = unassembled (goes on to the cascade)
+    # per-contig mate counts under pass 0's own rule, with the real read lengths (contig_mates.tsv)
+    c_off = np.cumsum([0] + [int(p["contig"].size) for p in idx.parts])[:-1].astype(np.int64)
+    c_names = [str(c) for p in idx.parts for c in p["contig"].tolist()]
+    contig_mates = np.zeros(len(c_names), np.int64)
+    _GPU_SORT[0] = True
+    tm = _HostTimer("host time pass 0")
     for b, res, _ in seedmap.map_stream(idx, a.reads, a.reads2, GPU_SCHEME, batch=a.gpu_reads_batch):
+        tm.lap("map (GPU + waiting for reads)")
+        tm.n += 1
         store.write(b, res, idx)
+        tm.lap("mapping store")
         nb = b["n"]
         assembled = np.zeros(nb, bool)
         if res["read"].size:
@@ -1780,13 +1887,21 @@ def _unassembled_gpu(a):
             ok = (res["columns"] >= a.min_qcov * L) & (res["identity"] >= a.min_id) & (res["score"] > 0)
             assembled[(res["read"][ok].astype(np.int64)) % nb] = True
             mates_aligned += int(np.unique(res["read"][ok]).size)
+            if ok.any():
+                cid = c_off[res["part"][ok].astype(np.int64)] + res["contig"][ok].astype(np.int64)
+                contig_mates += best_contig_counts(res["read"][ok], cid, res["score"][ok], res["columns"][ok],
+                                                   len(c_names))
         un = np.flatnonzero(~assembled)
         un_flags.append(~assembled)
-        w1, w2 = seedmap.raw_records(b, un)
+        tm.lap("assembled rule + contig_mates")
+        w1, w2 = _raw_records(b, un)
         o1.write(w1)
         o2.write(w2)
         n += nb
         n_un += un.size
+        tm.lap("unassembled FASTQ")
+    _GPU_SORT[0] = False
+    tm.report()
     for h in (o1, o2):
         h.close()
     store.close()
@@ -1796,12 +1911,24 @@ def _unassembled_gpu(a):
     idx.release()
     del idx
     shutil.rmtree(idx_dir, ignore_errors=True)
+    cm_path = a.out + ".assembly.contig_mates.tsv"
+    with open(cm_path + ".tmp", "w") as fh:
+        fh.write("contig\tmates\n")
+        for nm, k in zip(c_names, contig_mates.tolist()):
+            fh.write(f"{nm[len('assembly::'):] if nm.startswith('assembly::') else nm}\t{k}\n")
+    os.replace(cm_path + ".tmp", cm_path)
+    if int(contig_mates.sum()) != mates_aligned:
+        log(f"WARNING: contig_mates total {int(contig_mates.sum())} != mates_aligned {mates_aligned}")
     summ = dict(reads=a.reads, reads2=a.reads2, assembly=os.path.abspath(a.assembly), min_contig=a.min_contig,
                 backend="gpu", min_qcov=a.min_qcov, min_id=a.min_id, pairs=n, unassembled_pairs=n_un,
                 unassembled_share=round(n_un / max(n, 1), 5), mapping_rows=store.rows,
                 mates_aligned=mates_aligned, mates_aligned_share=round(mates_aligned / max(2 * n, 1), 5),
                 unassembled_mask=os.path.basename(a.out) + ".unassembled.mask.npy",
                 mapping_rows_scored=store.rows_scored, store_min_columns=store.min_columns,
+                contig_mates=os.path.basename(cm_path), contig_mates_total=int(contig_mates.sum()),
+                contig_mates_rule=("per contig >= min_contig: mates whose best passing candidate (pass 0's rule, "
+                                   "real mate lengths; highest score, then most columns, then lowest contig id) "
+                                   "lies on it; the total equals mates_aligned"),
                 rule=("unassembled = no mate has a gpusw.seedmap candidate covering >= min_qcov of the mate at "
                       ">= min_id gap-compressed identity on a contig >= min_contig"),
                 seconds=round(time.time() - t0, 1))

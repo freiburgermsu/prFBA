@@ -235,6 +235,70 @@ a parallel CPU side) add throughput; more GPU does not.
   ~1.5-2 days, started 10:51 AM by the prFBA session) runs beside two MEGAHITs and the Bakta job, and our running threads
   were 111, 135, 150 and 172 in four samples (11:00-11:02 AM). All three drivers (`wetland_main`, `wetland_big`,
   `wetland_rescue`) read the one slot file; running jobs keep their slots. Restore 2 when `salterns_kaiju` ends.
+- **`cpu_slots` -> 3 at 6:39 PM and -> 4 at 6:50 PM CST on 2026-12-05.** The 3 was set by the session that owns
+  steal.py after `salterns_kaiju` ended. The 4 is Andrew's choice ("go to 4 and raise the cap"): our poplar cap is about
+  210 busy threads while the wetland Bakta run (`wetland_bakta_asm/run_bakta_assemblies.sh 6 16`, 407 of 781 assemblies
+  done) runs, because its DIAMOND bursts (up to ~80–96 threads) plus 4 × 24 MEGAHIT threads reach about 200. It is
+  recorded as a temporary exception in `~/Documents/CLAUDE.md`. Go back to 160 threads and 3 slots when Bakta finishes.
+  SRR11593349 took the fourth slot at 6:51 PM.
+- **Correction, 12-07:** `cpu_slots` is set by an autoscaler, tmux `reasm_autoslots` on poplar, which a Documents session started at 6:42 PM
+  12-05. It overrode the fixed 4 within minutes and ran with CAP 160, swinging between 2 and 7 slots. Since 6:50 AM CST 12-07 it runs under
+  `autoslots_bakta_wrap.sh` with CAP 210, TARGET 198 and MIN 4 while Bakta runs; at 8:07 AM it held 8 slots at 168–191 busy threads.
+  The wrapper goes back to CAP 160 by itself once Bakta ends. Don't hand-edit `cpu_slots`.
+- **GROW complete (133/133) on 2026-12-05.** The last FM sample finished at 11:17 PM CST, and TF's `unasm-grow-tf` ended then too.
+  At 12:05 AM CST on 12-06, FM's `grow-poplar-push` and `grow-poplar-sync` were stopped and disabled, and on poplar
+  `unasm_grow/out/STOP` and `reads/STOP_FETCH` stopped the g0/g1 loops and the fetcher. `wetland-forward-poplar` stays enabled
+  for FM's PSU reboot (Monday 12-07): it calls poplar only after `ssh -O check poplar`, so it waits for the ControlMaster.
+
+- **Per-contig mate counts from pass 0 (2026-12-09, about 12:05 PM CST).** Andrew asked for every wetland read→contig
+  count to come from the GPU. Pass 0 (`_unassembled_gpu`) therefore also writes `<run>.assembly.contig_mates.tsv`:
+  - a `contig	mates` header, then one line per indexed contig, zeros included, without the `assembly::` prefix;
+  - each mate that passes pass 0's rule is counted once, on its best passing candidate (highest score, then most
+    columns, then lowest contig id).
+
+  `unassembled.json` gains `contig_mates`, `contig_mates_total` (which equals `mates_aligned`) and
+  `contig_mates_rule`. The poplar copy is in `code/prFBA` (the old file is kept as `.bak_20261209_pre_contig_mates`).
+  Workers pick the change up only when they restart. The consumer is MicrobiomeNotebooks
+  `wetland/reasm1k/kbase/gpu_contig_reads.py`.
+  As of about 2:15 PM CST, the file is a cross-check only. At about 2:10 PM Andrew asked for minimap2-like sensitivity,
+  so gpu_contig_reads.py now takes its primary count straight from the mappings parquet: each mate goes to its best
+  candidate with at least 30 columns at 80% identity or more. The workers are reloading between runs: poplar through
+  tmux `reload_w`, and FM through unit `wetland-fm-reload`.
+
+- **Main-thread sorts moved to the GPU (2026-12-10, about 9:00 PM CST).** Andrew asked to fix the per-batch code that
+  held up FM's GPU runs. With FM at load 70–90 on 64 threads, the card sat at about 18% use: each worker's main thread
+  ran at 80–90% of a core on CPU work between GPU calls.
+  - **Cause:** the lean store's 3-key sort of every scored candidate. A dataset-tier batch has about 28 M of them
+    (2.09 B over 74 batches for SRR13343984). On FM that sort takes 22–80 s per batch on the CPU (a 4-key sort, 47 s),
+    against about 74 s per batch observed for the whole tier.
+  - **Change (`mag_read_lca.py`):**
+    - `_lexsort` runs the large sorts on the card while the GPU backend runs: the lean store's, `_decide_batch`'s and
+      pass 0's `best_contig_counts`. It falls back to numpy when the card is out of memory.
+    - `MappingStore.write` builds columns only for the rows the lean store keeps.
+    - `_raw_records` joins runs of contiguous records, about 5× faster than `seedmap.raw_records`, with the same bytes.
+    - Each tier logs a `host time` line with main-thread seconds per step.
+  - **Checked:** on TF's 4060 Ti, outputs are identical to the old code's: calls, mappings, unresolved FASTQ,
+    ordinals, contig_mates and summaries. This was tested with tie-heavy 28 M-row sorts, a forced out-of-memory
+    fallback, and pass 0 plus the own and dataset cascade on 1.1 M pairs, with and without the deficit gate.
+    `tests/test_mag_read_lca.py` passes.
+    - One candidate in 1.6 M differs between two runs of the *old* code when the first run builds the index, so that
+      difference is not from this change.
+  - **Rollout:**
+    - The old file is at `/mnt/hot/unasm_wetland_fm/code_backup/mag_read_lca.py.pre_gpusort_20261210`.
+    - The FM workers reload at their next run boundary through units `wetland-fm-reload-gpusort-w1` / `-w2` (logs
+      `~/gtdbtk_kbase/reload_gpusort_w*.log`).
+    - Poplar's copy (`code/prFBA`) is unchanged.
+    - The FASTQ parser in the prefetch thread (gpusw `parse_fastq_chunk`, 1.6–9 s per mate file per batch depending on
+      FM's load) is unchanged. It is gpusw's code.
+  - **First run on the new code: worker 1, SRR16547334 (restarted 10:24 PM CST).** No errors.
+    - Dataset tier: 43 batches of about 51 M candidates each. Main-thread seconds: map 4,062 (GPU work inside gpusw plus
+      waiting for reads), mapping store 280 (6.5 per batch), decide 107, calls table 18.5.
+    - Per scored candidate: 2.06 µs, against 2.63 µs (SRR13343984) and 3.25 µs (SRR19627612, old code). This run has
+      93 candidates per pair, so per pair it is not faster (192 µs against 135 and 239).
+    - About 91% of the main thread is now inside `seedmap.map_stream`. The index has 49 parts, and each batch is mapped as
+      two halves over all of them. FM's GPU averaged 36% busy over 40 s. The next lever is in gpusw's per-part loop
+      (`GPUSW_PROFILE=1` times its stages).
+    - Worker 2 reloads at the end of SRR8556258, a 56 GB run.
 
 ## Pending
 

@@ -506,3 +506,147 @@ Recorded Thu 2026-12-10, about 12:05 AM CST.
   can be stated both ways.
 - Compute: CPU only. This is a sparse E/M of about 2 to 4 minutes per half; it has no GPU path worth building at that
   size.
+
+## Amendment 8: the build without k-means, option (b) (declared before any output)
+
+Declared Thu 2026-12-10, about 1:02 AM CST.
+
+- **Why.** At about 12:15 AM CST Andrew chose, in the step-8 session, an edit to cluster.py: step 8 maps at
+  `-N 1000` and stops at top hits, "so k-means never runs" (ORCHESTRATOR_TODO, 12:55 AM entry; commit 6281608).
+  - Production therefore has no k-means/V3 clusters, so taxfold has nothing to fold and the pool has no cluster
+    genome.
+  - Every pin in amendments 1–7 came from those clusters: about 76,000 fragments folded onto MAGs, and the pooled
+    genome R2A_B_H2O__cluster.0027.
+  - Option (b) is the only build production can run. This pilot measures what it changes; no threshold decides
+    anything.
+- **Variant** (`cpg_algos run --no-kmeans`, with G1m, `--uninformative ignore`, `-N 1000` hits and top hits, genus-only
+  inputs, both halves, tag `_genus_n1000_nokm`):
+  - no fragment is pinned; the fragments amendment 1 pinned become free;
+  - the pooled genome is dropped as a target and as a fold target, and its references become `_c` candidates;
+  - MAGs (pool and failed-QC) stay fixed targets, and only their references stay out of candidacy;
+  - then F-genus, which folds `_c` genomes onto MAGs at genus or finer. It is now the only fold.
+- **Reported against amendment 7's run** (`_genus_n1000_ignore`), both halves:
+  1. genomes after F-genus;
+  2. the test read-pair and contig share of Ω over every in-scope fragment with hits, with ignored fragments counted
+     as lost. In (a) a pinned fragment scores its pinned target, weighted over its targets;
+  3. the same share split into the fragments free in (a) and those pinned in (a);
+  4. where the formerly pinned fragments go in (b): the class of their target (MAG or `_c`), and the share that are
+     unassigned or ignored;
+  5. the ambiguous share of test read pairs.
+- Compute: CPU only, a sparse E/M of minutes per half; no GPU path is worth building at that size.
+
+## Amendment 9: what replaces k-means in the fold (declared before any output)
+
+Declared Thu 2026-12-10, about 10:02 AM CST.
+
+- **Andrew (about 9:58 AM CST):** "yes, explore other algorithms that can replace k-means in the folding portion of
+  the code too with a pilot run."
+- **Why.** Taxfold folded step-8 k-means clusters, and k-means no longer runs. Amendment 8's (b) folds whole greedy
+  genomes after the build instead. These arms vary the unit that folds.
+- **When the arms were chosen.** After amendment 8's numbers were seen. 36 of its 39 folding genomes hold a single
+  reference, so a best-reference fold after the build would repeat (b); only its pin-before-build version is new.
+- **Common to every arm.** Pilot R2A_B_H2O.v2, both halves:
+  - G1m at `-N 1000`, uninformative fragments left unassigned, built through the production path (`--prod`);
+  - production fold targets: every MAG with step-1 references, in one tier, a fold to several MAGs split by credited
+    pairs;
+  - each arm folds once, with its own unit, through taxfold's own matching: the top genome's GTDB lineage against the
+    MAGs' lineages capped by their step-1 tier, at the ranks the unit's tier allows, cut to species and genus;
+  - a unit whose top genome has no GTDB lineage never folds;
+  - a folded unit's fragments go to the fold targets, and the rest are built and assigned as in (b).
+- **Arms:**
+  - **FG, genome units, fold after the build.** Amendment 8's (b): F-genus on the G1m genomes. The tier comes from
+    the members' mean identity on the genome's top reference.
+  - **FF, fragment units, fold before the build.** Each free fragment that step 8 calls informative folds by itself.
+    Top = step 8's best genome; tier = `cluster.tier_of` of step 8's best identity. Folded fragments are pinned;
+    greedy and E/M run on the rest.
+  - **FR, best-genome units, fold before the build.** Free informative fragments are grouped by step 8's best genome.
+    Top = that genome; tier = `tier_of` of the mean best identity of the unit's build-half members. A folding unit's
+    fragments in both halves are pinned.
+  - **FL, reference communities, fold before the build.**
+    - The graph: genomes as nodes, edge weight = the number of build-half free informative fragments whose step-8
+      top-hit set holds both.
+    - Communities: `networkx.community.louvain_communities(weight="weight", resolution=1.0, seed=0)`.
+    - A fragment belongs to its best genome's community. Top = the community's genome that is best for the most
+      build-half fragments; tier = `tier_of` of the mean identity on top of build-half members that hit it.
+    - A folding community's fragments in both halves are pinned.
+- **Measures, per arm and half:**
+  1. **Labelled pairs: does the fold send a MAG's own reads to that MAG?**
+     - The set: the pairs of the pilot's 2 M draw that step 6 credits (`RECRUITED` in
+       R2A_B_H2O.combined_031's `read_assignments`) and that have step-8 hits: 57,104 pairs.
+     - They join as test-only fragments (never built on), with their MAG-target alignments removed, so they reach a
+       MAG only through a fold.
+     - Reported: their share on their own MAG, on another MAG, on `_c` genomes, and unassigned.
+     - This tests only the high-identity end (credited at ≥ 0.96). It is concentrated in three MAGs (Bin.015 52%,
+       Bin.025 31%, Bin.049 11%).
+  2. **Unit purity (FG, FR, FL).** Among folded test fragments at species-tier identity (step 8's best identity
+     ≥ 0.95) whose best genome has a GTDB lineage, the share whose best genome's genus is not a genus of the fold
+     targets. FF is 0 by construction.
+  3. **Half reproducibility.** For each best genome of folded test fragments in either half: is the majority fold
+     target set the same in the even and odd runs?
+  4. **Descriptive only:**
+     - fragments folded (count and Ω share);
+     - the test share of Ω over every in-scope fragment after the fold, which rewards not folding;
+     - genomes after the fold;
+     - agreement with the k-means fold, which is not truth;
+     - runtime.
+  - Labelled pairs are left out of measures 2–4.
+- **No threshold picks an arm.** The result goes to Andrew.
+- Compute: CPU only. Sparse E/M of minutes per arm; Louvain on a graph of about 10^4 nodes.
+
+## Amendment 10: the test that separates FF from FG (declared before any output)
+
+Declared Thu 2026-12-10, about 8:20 PM CST.
+
+- **Andrew (about 8:10 PM CST):** "yes, explore the test that would distinguish FF and FG."
+- **Why.** Amendment 9's measures 1–3 do not separate the two arms (RESULT, amendment 9). This test asks whose MAG
+  assignments the sample's own assembled genomes support.
+- **Evidence held out.** In each run, every test-half fragment loses its alignments to the MAGs' own contigs (the
+  MAG columns of `Hm` / `Hc`), as the labelled pairs did in amendment 9.
+  - Neither arm sees that evidence for the test half. Each MAG target keeps its step-1 group reference.
+  - The build half is unchanged, so FG builds the same kind of genomes as in production.
+  - The held-out alignments are the evidence.
+- **Runs.** Pilot R2A_B_H2O.v2, both halves, as amendment 9:
+  - G1m at `-N 1000` through `--prod`;
+  - uninformative fragments unassigned;
+  - production fold targets;
+  - 10 / 2,500 bp eligibility for the halves;
+  - credited pairs out of scope;
+  - no labelled pairs.
+  - Arms FG and FF only, the same code as amendment 9. The per-fragment assignments are saved.
+- **Support.** A test read pair is supported for MAG X when its held-out matched bases on X's contigs are > 0 and at
+  least its best matched bases on any reference genome. X's own assembled genome then explains the pair at least as
+  well as anything in REFDB.
+- **Measures (test read pairs, per half):**
+  1. **The separating measure, on the disputed mass.**
+     - FF-only MAG mass: Σ over pairs and MAGs of max(w_FF(pair, X) − w_FG(pair, X), 0). FG-only mass the same way
+       round.
+     - For each: its size, the share supported for its MAG X, the share with any held-out alignment to X's contigs,
+       and the median identity on X's contigs where there is one.
+  2. **Precision.** Of each arm's MAG mass on test read pairs, the share supported for that MAG.
+  3. **Recall.** Of the test read pairs supported for some MAG, the share of their mass each arm sends to a MAG they are
+     supported for, to another MAG, to `_c` genomes, or leaves unassigned.
+  4. **Baselines.** The support share of the agreed MAG mass (both arms send the pair to X: Σ min(w_FF, w_FG)). The
+     share of pairs both arms keep off every MAG that are supported for some MAG.
+  - Test contigs: the same measures, descriptive only.
+- **Limits, stated now.**
+  - MAGs are incomplete, so a pair from a MAG's organism can lack contig evidence. That lowers support for both arms
+    alike.
+  - Credited pairs (≥ 0.96 on MAG contigs) are out of scope, so supported pairs are the lower-identity remainder.
+  - Support is evidence, not truth.
+- **No threshold picks an arm.** The result goes to Andrew. A 5% subsample smoke test may run first, to check the code.
+- Compute: CPU only. Two arms per half, minutes each.
+
+## Decision: FG is the fold (Fri 2026-12-11, about 11:37 AM CST)
+
+- **Andrew:** "it sounds like FG is slightly more performant and also simpler, is this correct? if so, then yes implement
+  this to the approach."
+- **Basis (RESULT, amendments 9 and 10):**
+  - Measures 1–3 of amendment 9 did not separate FG from FF.
+  - Amendment 10, read pairs: FG's disputed mass is supported 2.5–2.8× as often as FF's in both halves, under relaxed
+    bars too. Power is low: about 37 against 15 supported pairs per half.
+  - Amendment 10, contigs, mixed: FG wins on recall (about +10 points of supported contigs) and on disputed support.
+    Precision ties. FF wins on identity, and FG sends more supported contigs to a wrong MAG.
+  - Simpler: FG makes one fold decision per built genome, after the build. FF folds each fragment, pins it before the
+    build, and adds a code path.
+- **What changes:** nothing in the code. The production build (`cpg_algos run --prod`, G1m, then F-genus) already is FG,
+  and FF exists only in `amend9_folds.py`. The decision is recorded in the `cpg_algos` module docstring.

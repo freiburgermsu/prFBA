@@ -1,0 +1,34 @@
+{
+ "FG": {
+  "best_genomes_folded_even": 196,
+  "odd": 224,
+  "in_both": 96,
+  "same_target_set": 94,
+  "same_share": 0.9791666666666666,
+  "folded_in_one_half_only": 228
+ },
+ "FF": {
+  "best_genomes_folded_even": 59,
+  "odd": 59,
+  "in_both": 59,
+  "same_target_set": 58,
+  "same_share": 0.9830508474576272,
+  "folded_in_one_half_only": 0
+ },
+ "FR": {
+  "best_genomes_folded_even": 59,
+  "odd": 59,
+  "in_both": 59,
+  "same_target_set": 59,
+  "same_share": 1.0,
+  "folded_in_one_half_only": 0
+ },
+ "FL": {
+  "best_genomes_folded_even": 4969,
+  "odd": 1818,
+  "in_both": 1288,
+  "same_target_set": 578,
+  "same_share": 0.44875776397515527,
+  "folded_in_one_half_only": 4211
+ }
+}

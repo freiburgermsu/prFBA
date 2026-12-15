@@ -1029,3 +1029,349 @@ regression check: RULE amendment 7.
   0.33 pt, from 97.42% to 97.09%; the even half's did not move. Ambiguity drops by about 1 point; 93% of the
   ignored pairs had more than one genome within 0.9 × their best (decision 3).
 - C2 passes (0 of 3,306) on both halves.
+
+## Amendment 8: the build without k-means, option (b) (Thu 2026-12-10, runs 1:03–1:22 AM CST, compared 7:55 AM CST)
+
+Step 8 now stops at top hits, so no k-means clusters exist to fold or pool fragments first. Option (b) unpins
+everything amendment 1 pinned (76,466 fragments), drops the pooled genome, and lets F-genus be the only fold. Rule:
+RULE amendment 8 (declared about 1:02 AM CST, before any output). Script: `amend8_compare.py`; numbers in
+`amend8_compare/compare.json`. (a) is amendment 7's run.
+
+Test shares of Ω are over every in-scope fragment with hits, with ignored fragments counted as lost; in (a) a pinned
+fragment scores its pinned target. "Before F-genus" is measure 2 as declared. "After F-genus" was added post hoc, after
+the first output (about 7:57 AM CST), and is now computed in the script.
+
+| G1m, `-N 1000`, uninformative unassigned (even / odd) | genomes before F-genus | after F-genus | `_c` genomes folded | test read pairs, before F-genus (declared) | after F-genus (post hoc) | test contigs, before | after (post hoc) | ambiguous test read pairs (free) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| (a) folds and pool pinned from k-means clusters | 1,964 / 1,903 | 1,961 / 1,902 | 3 / 1 | 73.28% / 73.05% | 73.14% / 72.98% | 80.21% / 79.71% | 80.15% / 79.62% | 22.5% / 21.9% |
+| **(b) no k-means** | 1,999 / 1,956 | **1,960 / 1,917** | 39 / 39 | 96.62% / 96.45% | **73.39% / 73.27%** | 98.76% / 98.81% | **81.80% / 81.35%** | 21.4% / 21.5% |
+
+- **The same in the end.** After F-genus, (b) has nearly the same genome count as (a) (−1 / +15). Its share of Ω over
+  every in-scope fragment is equal or slightly higher (read pairs +0.3 pt, contigs +1.7 pt).
+  - Ignored fragments count as lost in both. In (a), a pinned fragment scores its pinned target.
+- **Why the shares are about 73%, not 95%.** The fold, which Andrew kept on 12-09, sends fragments to a MAG of their
+  genus, and they align much worse to it than to their own `_c` genome.
+  - In (a) the pinned fragments score 35% of their Ω on their fold targets. That is 36% of test read-pair Ω and 55–57%
+    of contig Ω.
+  - Before F-genus, (b) scores 96.6% / 96.5% (read pairs) and 98.8% / 98.8% (contigs) over all in scope.
+  - In (b) the loss moves to F-genus. Its 39 folding genomes carry 47,584 read pairs and 2,124 contigs (both halves, even run).
+- **Fragments free in (a) are handled the same in (b):** test read-pair share 95.37% → 95.35% (even), 94.97% → 95.09%
+  (odd).
+- **Where the formerly pinned fragments go in (b), before F-genus** (both halves alike):
+  - 67.5% to `_c` genomes, 18.2% to failed-QC MAGs, 14.2% to pool MAGs; 0.2% unassigned (even half), 0% (odd);
+  - of the 44,719 folded onto failed-QC MAGs in (a): 30% stay with a failed-QC MAG and 69% go to `_c`;
+  - of the 30,219 folded onto pool MAGs: 35% stay with a pool MAG and 63% go to `_c`;
+  - the pooled genome's 1,528 go 94% to `_c`. The pooled genome's single reference is now a candidate.
+- No pinned fragment is uninformative at `-N 1000`, so the ignored set is the same 2,195.
+- **Cost:** 16–18 min per half, against 2–4 min for (a). 282,557 free fragments with hits, against 206,091.
+- **(b) has no pool route.**
+  - The pooled genome was a k-means cluster's consensus that passed QC. Without clusters nothing is QC'd into the pool:
+    its 1,528 fragments go to `_c` genomes.
+  - step 9's consensus, cluster-pool and the clearinghouse do not run either. The clearinghouse reads
+    `clusters/fragment_clusters.parquet`, which only consensus writes.
+  - Whether `_c` genomes should go through QC and into the pool is Andrew's call.
+- **Status:** (b) is forced by step 8 stopping at top hits, which was Andrew's choice at about 12:15 AM CST. He has not
+  adopted (b) in words.
+
+### The production path (`cpg_prod.py`, `cpg_algos run --prod`), checked on the pilot (Thu 2026-12-10, 9:24–9:28 AM CST)
+
+Production step 8 stops at top hits, so the build cannot read clusters, taxfold or cluster_pgenome outputs.
+`cpg_prod.setup_prod` builds the same context from the run alone:
+- the pool (`pool.npz`), step 8's top-hit status (`tophits.npz`) and `hits.npz`. `cpg_prod hits` parses `hits.npz`
+  from step 8's PAFs and from a map of the queries to the MAG targets (`cpg_prod targets` / `map-mags`, `-N 1000`);
+- the MAGs (`final/selection.json`) as fixed targets, with their recruit groups' references excluded from candidacy.
+
+`--half all` builds on every fragment; `--subsample` keeps a nested hash share; `--min-n` / `--min-bp` set greedy
+eligibility. The default is 20 / 5,000 bp for `--half all` (Andrew's decision, below) and the halved 10 / 2,500 bp for a pilot
+build half.
+
+**Regression on the pilot inputs**, the same `-N 1000` hits and status, against amendment 8's (b) runs:
+- **Context:** fragments, scope, bp, Ω, the build/test/free/ignored/censored masks, exclusions and `Hm` / `Hc` / `Hf`
+  are all equal. The only difference is the pilot's extra, empty pooled-genome row.
+- **Build:** identical on both halves.
+  - The same live genomes and references; only the MAG class label is `mag`, since no pool QC ran.
+  - The same assignment, row for row: 271,019 and 270,459 rows, largest weight difference 0.
+  - `fold_genus.tsv` is identical, and so is every metric.
+  - C2 shows 19 mismatches in both. C2 replays taxfold's fold of the k-means clusters, and dropping the pooled genome
+    as a fold target changes 19 of them, so C2 does not apply under (b).
+- **Cost:** 2–3 min per half, 1.9 GB peak. Amendment 8's 16–18 min at 1 AM was FM's load, not the code.
+- **Production fold targets.** Without a taxfold run, every MAG with step-1 references is a fold target, in one tier,
+  and a fold to several MAGs splits by credited pairs.
+  - On the even half, the same 39 genomes fold. 36 go to the same targets; 3 now split over two MAGs instead of the
+    one pool MAG.
+  - Test read-pair share after F-genus: 73.57%, against 73.66%.
+
+## Amendment 9: what replaces k-means in the fold (Thu 2026-12-10, runs 12:03–12:18 PM CST)
+
+Rule: RULE amendment 9 (declared about 10:02 AM CST, before any output). Script: `amend9_folds.py` (`run` per half,
+`compare` for reproducibility); numbers in `amend9_folds/arm_<arm>_<half>.json`, units in `units_<arm>_<half>.tsv`,
+reproducibility in `reproducibility.json`. A 5% subsample smoke test of the even half (12:00–12:03 PM CST) checked
+that the code ran end to end; nothing was changed after it.
+
+All arms: pilot R2A_B_H2O.v2, G1m at `-N 1000` through `--prod`, uninformative fragments unassigned, the 22
+production fold targets (every MAG with step-1 references, one tier, splits by credited pairs), fold cut to species
+and genus.
+
+**FG reproduces amendment 8's (b):** 1,999 → 1,960 genomes (even) and 1,956 → 1,917 (odd), 39 folding genomes in
+each.
+
+| arm (even / odd) | genomes after the fold | test read pairs folded (Ω share) | test contigs folded (Ω share) | test read-pair share of Ω after the fold | test contigs | runtime (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| FG genome units, after the build | 1,960 / 1,917 | 24,085 / 24,206 (25.1% / 25.0%) | 1,078 / 1,047 (28.9% / 28.5%) | 73.30% / 73.18% | 81.85% / 81.48% | 92 / 149 |
+| FF fragment units, before | 1,986 / 1,947 | 35,091 / 35,257 (35.1% / 35.0%) | 1,007 / 1,011 (26.4% / 25.6%) | 72.08% / 71.95% | 89.29% / 89.17% | 85 / 205 |
+| FR best-genome units, before | 1,968 / 1,903 | 35,121 / 35,297 (35.1% / 35.0%) | 2,161 / 2,131 (55.9% / 54.2%) | 70.97% / 70.55% | 77.98% / 78.20% | 81 / 295 |
+| FL Louvain communities, before | 847 / 1,432 | 91,616 / 67,433 (73.6% / 60.1%) | 3,445 / 3,018 (72.7% / 66.5%) | 32.01% / 44.08% | 53.34% / 56.38% | 146 / 184 |
+
+Test fragments exclude the labelled pairs; Ω shares are over every in-scope test fragment with hits, ignored ones
+counted as lost. The odd half's longer runtimes are FM's load (load about 90 on 64 threads) and more E/M iterations
+(16–27 against 8–9); peak 2.5 GB per half for all four arms.
+
+### 1. Labelled pairs (57,104 step-6-credited pairs with step-8 hits, MAG contig alignments removed)
+
+| arm | own MAG (even / odd) | of which through the fold | another MAG | `_c` genome | Bin.015 own (29,819) | Bin.025 own (17,602) | Bin.049 own (6,102) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FG | 99.19% / 99.08% | 0.61% / 0.51% | 0.42% / 0.41% | 0.38% / 0.49% | 99.98% | 99.79% | 95.61% |
+| FF | 98.50% / 98.46% | 98.39% / 98.39% | 1.05% / 1.05% | 0.44% / 0.48% | 99.98% | 98.48% | 93.72% |
+| FR | 81.48% / 81.47% | 81.39% / 81.39% | 18.04% / 18.04% | 0.47% / 0.48% | 99.98% | 64.00% | 35.46% |
+| FL | 78.66% / 79.32% | 77.38% / 76.23% | 20.99% / 20.34% | 0.34% / 0.33% | 99.98% | 64.00% | 35.47% |
+
+Per-MAG columns are the even half; the odd half agrees to 0.1 point.
+
+- **Deviation: under FG the labelled pairs mostly do not reach their MAG through the fold.**
+  - The rule said that, with their MAG alignments removed, the pairs reach a MAG only through a fold. That is not so:
+    a MAG target also holds its recruit group's step-1 reference (17 MAGs have one), and step 8 hits it.
+  - So under FG, the build's E-step sends them home directly (99.2%), and only 0.6% go home through F-genus.
+  - Under the fold-first arms, the fold claims them before the build can. Measure 1 therefore tests the fold itself
+    for FF, FR and FL, but not for FG.
+- **FR and FL pool two MAGs of one genus.**
+  - Bin.025 and Bin.049 are both *Pelagibacter*. Units that match only at genus rank fold to both, split by credited
+    pairs (29,497 : 16,587 = 64.0 : 36.0), which gives the 64.00% and 35.46%.
+  - The cause was checked post hoc (about 12:30 PM CST):
+    - 17,598 of Bin.025's 17,602 labelled pairs, and 5,807 of Bin.049's 6,102, sit in FR units of genus tier.
+    - The largest is the unit of Bin.025's own step-1 reference 2026775.30. Its mean identity over build-half members
+      is 0.947, so it matches only at genus rank.
+    - The build half holds only uncredited fragments: step 6's credited pairs, at ≥ 0.96, are out of scope, as they
+      are out of step 8's pool in production. So a MAG's own-reference unit averages over its lower-identity reads.
+- **FF matches each fragment at its own identity.** 96% of Bin.025's labelled pairs are species tier on their own
+  reference, so they match at species rank and reach their own MAG alone.
+- **Measure 1 is close to structural for FF.**
+  - 98.8% of the labelled pairs have their own MAG's step-1 reference as step-8 best genome (56,431 of 57,103
+    informative; checked post hoc).
+  - So FF's 98.4% largely confirms that a MAG's reference shares that MAG's lineage.
+  - FG sends more labelled pairs home in total (99.2%), through the build.
+
+### 2. Unit purity (folded test fragments at step-8 best identity ≥ 0.95, best genome with a GTDB genus)
+
+| arm | weight (even / odd) | best genus not a fold-target genus |
+|---|---:|---:|
+| FG | 15,184 / 14,998 | 0.39% / 0.51% |
+| FF | 20,483 / 20,326 | 0 (by construction) |
+| FR | 20,483 / 20,326 | 0 (by construction) |
+| FL | 48,274 / 36,510 | 68.5% / 62.9% |
+
+- **Deviation: FR is also 0 by construction.** The rule named only FF. A best-genome unit's top genome is each member's
+  best genome, so the genus that matched is the member's own.
+- **FL's communities span genera.** They are mostly singletons (1,103 / 1,137 of 1,213 / 1,255), plus a few very
+  large ones: up to 2,113 and 3,104 genomes. 8 and 5 communities fold.
+
+### 3. Half reproducibility (best genomes of folded test fragments: same majority fold-target set in both halves)
+
+| arm | best genomes folded (even / odd) | in both | same set | folded in one half only |
+|---|---:|---:|---:|---:|
+| FG | 196 / 224 | 96 | 94 (97.9%) | 228 |
+| FF | 59 / 59 | 59 | 58 (98.3%) | 0 |
+| FR | 59 / 59 | 59 | 59 (100%) | 0 |
+| FL | 4,969 / 1,818 | 1,288 | 578 (44.9%) | 4,211 |
+
+FG's per-best-genome sets are less stable because a best genome's fragments fold only when their greedy genome folds,
+and the greedy genomes differ between halves.
+
+### 4. Agreement with the k-means fold (not truth)
+
+The k-means fold covers 37,413 / 37,525 test fragments. The share the arm sends to one of their k-means fold targets:
+- FG 51.9% / 51.5%;
+- FF 77.9% / 77.8%;
+- FR 77.6% / 77.3%;
+- FL 58.7% / 54.8%.
+
+FF and FR fold about as much as k-means did (36,098 and 37,282 test fragments, against 37,413). FG folds a third less
+(25,163).
+
+### Summary for Andrew (no threshold picks an arm)
+
+- **FL is out as declared** (Louvain at resolution 1.0, not tuned).
+  - Its communities mix genera: 63–69% wrong genus.
+  - It is unstable between halves (45%).
+  - It folds 60–74% of test read-pair Ω and sends 20–21% of labelled pairs to another MAG.
+- **FR pools MAGs that share a genus.** A MAG's own-reference unit averages over uncredited, lower-identity reads, so
+  it drops to genus tier. Bin.025 and Bin.049 then lose 36% and 62% of their labelled pairs to each other. FR is the
+  closest to k-means in volume (37,282 test fragments folded, against 37,413).
+- **The pilot does not separate FG from FF on measures 1–3.**
+  - Measure 1: FG 99.2% home in total, FF 98.5%. FF's score is near-structural, since 98.8% of the pairs' best genome
+    is their MAG's own reference.
+  - Measure 2: FF is 0 by construction.
+  - Measure 3: FF's pins depend only on each fragment's own best hit, never on the half, so 0 one-half-only is
+    near-structural. FG's 228 is an unweighted count of best genomes: one fragment on a folding genome counts.
+- **What differs is descriptive.**
+  - FF folds 35% of test read-pair Ω before the build; FG folds 25% after it.
+  - FF ends with a 1.2-point lower read-pair share (72.1% against 73.3%) and a 7.4-point higher contig share (89.3%
+    against 81.9%).
+  - FF folds 36,098 test fragments, against FG's 25,163 and k-means' 37,413.
+- **A test that would separate them:** the read pairs on which FF and FG disagree.
+  - FF folds about 11,000 more test read pairs per half than FG (35,091 against 24,085, even).
+  - Where FG puts them is not saved, so scoring them needs a rerun of about 15 min that saves the per-fragment
+    assignments. It would be post hoc. Not run.
+- Adopting any arm, (b) included, remains Andrew's call.
+
+## The production path at scale: SF2_A_H2O, the largest pool (Thu 2026-12-10, 9:54 AM–12:40 PM CST)
+
+The owner's sizing run left step 8's top hits for SF2_A_H2O: 28,067,444 read pairs and 52,947 contigs. Run:
+- `cpg_prod targets` / `map-mags` / `hits` into `/mnt/hot/prfba_taxfold_runs/_cpg_prod/SF2_A_H2O` (`hits.npz` 790 MB);
+- then `cpg_algos run --prod --half all` with G1m, uninformative unassigned, at nested subsamples.
+
+`--half all` builds and scores on the same fragments, so every share below is **in-sample**.
+
+| depth | greedy eligibility (min pairs / bp) | picks | live genomes | read-pair share of Ω (in-sample) | ambiguous | F-genus folds | read-pair share after F-genus | contigs after | wall | peak RSS |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6.25% | 10 / 2,500 | 3,153 | 3,057 | 98.54% | 17.7% | 75 | 77.69% | 81.53% | 20.6 min | 10.3 GB |
+| 25% | 10 / 2,500 | 6,875 | 6,623 | 99.66% | 19.0% | 77 | 78.79% | 82.73% | 23.8 min | 11.3 GB |
+| 100% | 10 / 2,500 | 10,528 | 10,015 | 99.92% | 19.4% | 77 | 78.98% | 83.46% | 44.7 min | 13.2 GB |
+| 100% | 20 / 5,000 | 9,070 | 8,759 | 99.85% | 19.2% | 77 | 78.92% | 83.45% | 40.6 min | 13.3 GB |
+
+- **Genome count grows with depth and has not levelled off:** ×2.2 from 6.25% to 25%, and ×1.5 from 25% to 100%.
+- **Doubling the eligibility thresholds** removes 1,256 genomes (−12.5%) for −0.07 point of read-pair share.
+- **The F-genus fold is stable** (77 genomes at 25% and above). It moves about 21 points of read-pair share to MAGs.
+- **Uninformative fragments left unassigned:** 15,704 read pairs and 11 contigs, 0.20% of read-pair Ω.
+- **Cost:**
+  - well within FM: 13.3 GB peak, single-threaded, under 45 min (FM at load about 90 on 64 threads);
+  - CPU only, because minimap2 has no GPU path and the E/M is small sparse work.
+- **C0 fails at production:** 97.28% of 255,080 shared (fragment, step-1 reference) pairs agree, against the 99%
+  bound; the pilot is 98.93%.
+  - Of the unequal pairs, 6,838 of 6,929 at SF2 (969 of 1,053 at the pilot) score higher on the MAG-target map. The
+    median gap is 137 bp, about one read mate.
+  - That fits one mate's alignment to the reference being dropped from the 10^4-genome step-8 map, at `-N 1000 -p 0.5`,
+    but kept in the small MAG-target map. Not proven.
+  - Effect: on those pairs, a MAG target's similarity is up to a mate higher than step 8's on the same reference.
+- **Decided: 20 / 5,000 at production** (Andrew, about 6:55 PM CST: "keeping the higher minimum genome size
+  definitely makes sense then").
+  - The halving was a correction for building on half a sample. A whole-sample build uses step 8's own rule.
+  - At 10 / 2,500 bp, 1,372 genomes exist only under the halved rule. They hold a median of 18 read pairs each, 1.5% of
+    assigned read pairs. Without them, assigned read pairs fall only 0.3%, because most of those reads go to other
+    genomes.
+  - 968 genomes hold fewer than 20 assigned fragments, against 47.
+  - `cpg_algos.eligibility()` now defaults to 20 / 5,000 bp for `--half all`; explicit `--min-n` / `--min-bp` still
+    override it. Pilot halves are unchanged. Test: `test_eligibility_full_sample_keeps_step8_rule`.
+
+## Amendment 10: FF against FG on held-out MAG-contig evidence (Thu 2026-12-10, runs 8:22–8:27 PM CST)
+
+Pilot R2A_B_H2O.v2, both halves, as declared (RULE.md amendment 10). Outputs: `amend10_ffvsfg/` (`ffvsfg_<half>.json`,
+the per-fragment MAG weights, `mref_<half>.json`). CPU only, 2.5–5 min per half.
+
+- **C0** on these inputs: 98.93% (as in the production-path check). The arms build 1,960 / 1,917 (FG) and 1,986 / 1,947
+  (FF) genomes after the fold (even / odd); both converge.
+- **The evidence is thin.** Of about 971,000 test read pairs per half, 6,730 / 6,899 have any held-out alignment to a
+  MAG's own contigs and 2,901 / 2,936 are supported for some MAG. Credited pairs (≥ 0.96 on MAG contigs) are out of
+  scope by design, so the evidence left is the low-identity remainder.
+
+**Test read pairs** (even / odd; mass in read pairs):
+
+| measure | FF | FG |
+|---|---:|---:|
+| 1. disputed MAG mass (the arm's MAG mass the other arm does not give) | 2,156 / 2,109 | 2,145 / 2,128 |
+| 1. supported share of it | 0.68% / 0.63% | 1.72% / 1.79% |
+| 1. any held-out alignment to X's contigs | 1.9% / 2.2% | 3.9% / 4.2% |
+| 1. identity on X's contigs where aligned, median | 0.986 / 0.984 | 0.940 / 0.958 |
+| 1. matched bases on X's contigs where aligned, median | 68 / 61 | 94 / 74 |
+| 2. precision: supported share of all MAG mass | 1.21% / 1.14% | 1.28% / 1.21% |
+| 3. recall: supported pairs' mass to a MAG they are supported for | 14.7% / 13.7% | 15.5% / 14.6% |
+| 3. ... to another MAG | 4.6% / 5.0% | 3.6% / 4.2% |
+| 3. ... to `_c` genomes / unassigned | 8.9% / 71.8% (even) | 8.9% / 72.0% (even) |
+
+- **Baselines:** the agreed MAG mass (33,105 / 33,261) is 1.25% / 1.17% supported; pairs both arms keep off every MAG
+  are 0.25% supported. Both arms' MAG assignments are about five times enriched for support, at a low absolute level.
+- **The disputed mass is about 6% of each arm's MAG mass,** mostly the two Pelagibacter MAGs (Bin.025, Bin.049).
+- **Supported disputed mass per half:** about 37 read pairs for FG's extra against about 15 for FF's.
+
+**Post-hoc check of the support bar** (`amend10_mref.py`, added after the results; not part of the declared rule).
+Support needs held-out matched bases on X ≥ the pair's best reference matched bases (m_ref), so a lower bar for one arm
+could favour it.
+- The disputed sets face the same bar: m_ref quartiles 135 / 245 / 281 (FF-only) against 134 / 246 / 281 (FG-only),
+  even half; odd alike (median 245 against 218).
+- Where a held-out alignment exists, FG-only pairs face the higher bar (median m_ref 119 against 78, even; 92 against
+  79, odd).
+- Relaxing the bar keeps the ratio. At 0.9 × m_ref: FG-only 2.47% / 2.62% supported, FF-only 1.01% / 0.97%. At 0.8: 2.68%
+  / 2.97% against 1.21% / 1.22%.
+- FF-only pairs that do align to X's contigs align at higher identity over fewer bases; FG-only pairs align over more
+  bases at lower identity.
+
+**Test contigs (descriptive only):**
+- FG sends far more disputed contig mass to MAGs: 854 / 816 contigs against 95 / 90.
+- Supported share of the disputed mass: FG-only 16.1% / 15.7%, FF-only 5.1% / 8.3%; agreed baseline 17.8% / 20.1%.
+- Precision: FG 17.1% / 18.4%, FF 16.9% / 19.3%.
+- Recall of supported contigs to a supported MAG: FG 28.6% / 28.6%, FF 18.1% / 19.6%. To another MAG: FG 8.7% / 10.9%,
+  FF 6.9% / 7.4%. FF sends 28% of them to `_c` genomes, against 16% for FG.
+- Identity on X's contigs where aligned (median): FG-only 0.80 / 0.80, FF-only 0.91 / 0.90, agreed 0.85 / 0.85. At about
+  0.80, "supported" means the closest sequence the sample assembled, not the same organism.
+
+**Summary for Andrew (no threshold picks an arm):**
+- On read pairs, support favours FG in both halves and under relaxed bars (FG-only mass 2.5–2.8× as often supported).
+- The read-pair evidence has little power. Support covers about 1% of either arm's MAG mass, and the difference between
+  the arms is about 20 supported read pairs per half out of about 35,000 MAG-assigned.
+- Contigs (declared descriptive only) are mixed.
+  - Favouring FG: recall and disputed support. FG recovers about 10 points more of the supported contigs, and its extra
+    contig mass is supported at near the agreed baseline rate, against a third to a half of it for FF's.
+  - A tie: precision (17.1% / 18.4% against 16.9% / 19.3%).
+  - Favouring FF: identity, and FG sends more supported contigs to a wrong MAG. FG's extra contigs align to the MAG at a
+    median 0.80, so their support is weak evidence of the same organism.
+- On read pairs too, identity favours FF: where FF-only pairs align to the MAG's contigs, they do so at higher identity
+  (median 0.985 against 0.94–0.96), over fewer bases.
+
+## Note: some MAG targets lack the MAG's own step-1 reference (Thu 2026-12-10, about 9:15 PM CST; post hoc)
+
+Found while answering Andrew's question about how a pair can match a reference perfectly yet score below Ω after the fold.
+- **The mismatch.** A MAG's step-8 target holds its own contigs plus its step-6 group references (`recruit/plan.json`
+  groups). Its probabilistic genome is built from its step-1 selected references.
+  - A step-1 reference fails the group rule when two MAGs of the sample share it, or when it is below 95% ANI (genus
+    tier). It is then left out of the target.
+  - Only group references are excluded from `_c` candidacy, so such a reference can become a `_c` genome of its own.
+- **Pilot R2A_B_H2O.v2:** 5 of 22 step-1 references are outside their MAG's target (concoct.bin.031_sub, Bin.030,
+  Bin.036, Bin.058, metabat2.bin.023_sub).
+- **SF2_A_H2O, production build at 20 / 5,000:** 5 of 27 step-1 references are outside their MAG's target. Three live
+  `_c` genomes are each exactly such a reference, and each folds back into the MAGs that selected it:
+
+| `_c` genome | the step-1 reference of | why it is outside the target | free read pairs | contigs | fold targets |
+|---|---|---|---:|---:|---|
+| seed.91750.1600 | metabat2.bin.025, metabat2.bin.049_sub | shared by two MAGs | 10,342 | 25 | the same two MAGs |
+| seed.157276.100 | concoct.bin.030 | genus tier | 4,675 | 47 | bin.030, metabat2.bin.038_sub |
+| seed.1883427.1417 | concoct.bin.066_sub, maxbin2.Bin.087 | shared by two MAGs | 1,372 | 23.5 | the same two MAGs |
+
+- **Effect.**
+  - Those pairs match a reference the MAG's probabilistic genome is built from, but they score against a target that
+    lacks it, so they count as Ω lost in the fold.
+  - They are 16,388 of 658,197 folded read pairs (2.5%). The other 97.5% of the fold's mass sits on references of other
+    species of the MAG's genus.
+- **Fix options (Andrew's call):**
+  - make each MAG target hold all its step-1 selected references (`cpg_assign --mag-refs selected` exists on the pilot
+    path; `cpg_prod` uses groups only);
+  - or exclude every step-1 selected reference from `_c` candidacy, not only group references.
+
+## Note: step 8 moves to -p 0.2, so the SF2 production numbers above are stale (Fri 2026-12-11, about 9:05 AM CST; contigs added about 10:40 AM CST)
+
+Andrew adopted `-p 0.2` for step 8's read map (2026-12-10, about 11:10 PM CST; main 62e6975, `cluster.STEP8_READ_P`).
+At `-p 0.5`, minimap2's chain-score cutoff dropped secondaries that score close to the best hit. The owner's `lost_mates` analysis found this changed the top-hit set of 0.66% of informative read pairs at SF2_A_H2O.
+The owner's contig test (`lost_mates` Result 3, main 0e4c186) found `-p 0.5` changes 3.17% of informative step-8 contig decisions against `-p 0.01`, and `-p 0.2` changes 0.67%.
+Andrew chose `-p 0.2` for contigs too (2026-12-11, about 10:20 AM CST; main 2b0ac52, `cluster.STEP8_P` now covers both maps).
+- `cpg_prod.CONTIG_EXTRA` and `READ_EXTRA` now pass `-p 0.2`. They are the same tuples as `cluster.CONTIG_MM_EXTRA` and `READ_MM_EXTRA`.
+- `map-mags` reuses an existing PAF only if its minimap2 log shows the current flags. Otherwise it stops and asks for the file to be moved aside.
+  Both of SF2's MAG maps (`-p 0.5`) are now refused.
+- The SF2 production section above (`hits.npz`, the 6.25–100% table, C0) was built from step 8's `-p 0.5` PAFs and `-p 0.5` MAG maps.
+  The owner session is rerunning SF2's step 8 at `-p 0.2`. They are keeping the old outputs in `clusters/work_p05_2026-12-10`.
+  Step 7 (E1 now `-p 0.2`) reruns first, so `pool.npz` is regenerated too. After their rerun, `map-mags` (both maps), `hits` and the 20/5000 G1m build are to be repeated. C0 is to be checked again.
+- Amendments 1–10 also mapped at `-p 0.5` (RULE: `-N 50 -p 0.5`, and the `-N 1000` remaps), so every study number above is at the old setting.
+  They are not rerun. The lost_mates figures (0.66% of informative read pairs, 3.17% of informative contigs) suggest the scale, but they were measured at SF2 with `-N 1000`, not on the study inputs. Whether to rerun any of them is Andrew's call.
+
+## Decision: FG adopted (Fri 2026-12-11, about 11:37 AM CST)
+
+Andrew adopted FG, the genus fold of whole built genomes after the build, over FF; RULE.md, "Decision: FG is the fold".
+- The production path already builds this way, so no output above changes.
+- The FG/FF numbers above were measured at `-p 0.5` on the pilot.

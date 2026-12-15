@@ -1,0 +1,469 @@
+{
+ "half": "odd",
+ "arms": {
+  "FG": {
+   "genomes_after_fold": 1917,
+   "seconds": 140.5,
+   "picks": 2130,
+   "genomes_before_fold": 1956,
+   "folding_units": 39,
+   "fold_genus_by_rank": {
+    "genus": 37,
+    "species": 2
+   },
+   "family_only_kept": 281,
+   "converged": true,
+   "em_iterations": 16
+  },
+  "FF": {
+   "genomes_after_fold": 1947,
+   "seconds": 173.2,
+   "units": 277195,
+   "folding_units": 72366,
+   "unit_tiers": {
+    "family": 2256,
+    "below": 4348,
+    "genus": 101448,
+    "species": 169143
+   },
+   "picks": 2116,
+   "converged": true,
+   "em_iterations": 21
+  }
+ },
+ "c0": {
+  "pairs_both": 97999,
+  "equal": 96946,
+  "share_equal": 0.9892549923978816,
+  "passed": false
+ },
+ "fold_targets": 22,
+ "read_pair": {
+  "1_ff_only": {
+   "mass": 2109.031133613407,
+   "supported_share": 0.006313907498232801,
+   "any_alignment_share": 0.02202513022671927,
+   "identity_on_X_contigs_p25_p50_p75": [
+    0.9538,
+    0.9839,
+    1.0
+   ],
+   "by_mag": {
+    "maxbin2.Bin.025": {
+     "mass": 874.6,
+     "supported": 0.0008
+    },
+    "maxbin2.Bin.049": {
+     "mass": 742.9,
+     "supported": 0.0054
+    },
+    "maxbin2.Bin.017": {
+     "mass": 182.4,
+     "supported": 0.0027
+    },
+    "concoct.bin.031_sub": {
+     "mass": 118.0,
+     "supported": 0.0
+    },
+    "metabat2.bin.043": {
+     "mass": 42.1,
+     "supported": 0.0
+    },
+    "maxbin2.Bin.072_sub": {
+     "mass": 36.2,
+     "supported": 0.0378
+    }
+   },
+   "where_fg_puts_it": {
+    "c_genome_pairs": 454,
+    "pairs": 4072
+   }
+  },
+  "1_fg_only": {
+   "mass": 2128.391040373314,
+   "supported_share": 0.017899358199428814,
+   "any_alignment_share": 0.042056587911848756,
+   "identity_on_X_contigs_p25_p50_p75": [
+    0.913,
+    0.9577,
+    0.9867
+   ],
+   "by_mag": {
+    "maxbin2.Bin.049": {
+     "mass": 859.2,
+     "supported": 0.0183
+    },
+    "maxbin2.Bin.025": {
+     "mass": 793.0,
+     "supported": 0.0083
+    },
+    "maxbin2.Bin.072_sub": {
+     "mass": 140.0,
+     "supported": 0.0302
+    },
+    "maxbin2.Bin.015": {
+     "mass": 88.9,
+     "supported": 0.0169
+    },
+    "maxbin2.Bin.017": {
+     "mass": 49.5,
+     "supported": 0.0
+    },
+    "metabat2.bin.023_sub": {
+     "mass": 45.6,
+     "supported": 0.0349
+    }
+   },
+   "where_ff_puts_it": {
+    "c_genome_pairs": 467,
+    "pairs": 4105
+   }
+  },
+  "2_precision": {
+   "FF": {
+    "mass": 35369.97261904762,
+    "supported_share": 0.011395030521028138,
+    "any_alignment_share": 0.028204021096515635,
+    "identity_on_X_contigs_p25_p50_p75": [
+     0.9104,
+     0.963,
+     1.0
+    ],
+    "by_mag": {
+     "maxbin2.Bin.025": {
+      "mass": 9888.5,
+      "supported": 0.0023
+     },
+     "maxbin2.Bin.049": {
+      "mass": 5851.1,
+      "supported": 0.0063
+     },
+     "maxbin2.Bin.015": {
+      "mass": 5674.4,
+      "supported": 0.0199
+     },
+     "maxbin2.Bin.017": {
+      "mass": 2733.3,
+      "supported": 0.0034
+     },
+     "maxbin2.Bin.054_sub": {
+      "mass": 1680.7,
+      "supported": 0.0044
+     },
+     "maxbin2.Bin.055": {
+      "mass": 1245.0,
+      "supported": 0.0048
+     }
+    }
+   },
+   "FG": {
+    "mass": 35389.33252580752,
+    "supported_share": 0.012089024943930724,
+    "any_alignment_share": 0.029405376117284224,
+    "identity_on_X_contigs_p25_p50_p75": [
+     0.912,
+     0.9643,
+     1.0
+    ],
+    "by_mag": {
+     "maxbin2.Bin.025": {
+      "mass": 9806.9,
+      "supported": 0.003
+     },
+     "maxbin2.Bin.049": {
+      "mass": 5967.4,
+      "supported": 0.0082
+     },
+     "maxbin2.Bin.015": {
+      "mass": 5740.4,
+      "supported": 0.0199
+     },
+     "maxbin2.Bin.017": {
+      "mass": 2600.4,
+      "supported": 0.0034
+     },
+     "maxbin2.Bin.054_sub": {
+      "mass": 1693.3,
+      "supported": 0.0043
+     },
+     "maxbin2.Bin.072_sub": {
+      "mass": 1316.8,
+      "supported": 0.0138
+     }
+    }
+   }
+  },
+  "3_recall": {
+   "pairs_supported_for_some_mag": 2936,
+   "of_test": 970508,
+   "with_any_mag_contig_alignment": 6899,
+   "FF": {
+    "to_a_supported_mag": 0.1372758574666135,
+    "to_another_mag": 0.05047391546708315,
+    "to_c_genome": 0.08745458673932788,
+    "unassigned": 0.7247956403269755
+   },
+   "FG": {
+    "to_a_supported_mag": 0.1457161184106083,
+    "to_another_mag": 0.04210988392493079,
+    "to_c_genome": 0.08703775788244453,
+    "unassigned": 0.7251362397820164
+   }
+  },
+  "4_agreed": {
+   "mass": 33260.94148543421,
+   "supported_share": 0.011717217632102195,
+   "any_alignment_share": 0.028595816176077857,
+   "identity_on_X_contigs_p25_p50_p75": [
+    0.9099,
+    0.9623,
+    1.0
+   ],
+   "by_mag": {
+    "maxbin2.Bin.025": {
+     "mass": 9013.9,
+     "supported": 0.0025
+    },
+    "maxbin2.Bin.015": {
+     "mass": 5651.4,
+     "supported": 0.02
+    },
+    "maxbin2.Bin.049": {
+     "mass": 5108.2,
+     "supported": 0.0065
+    },
+    "maxbin2.Bin.017": {
+     "mass": 2550.9,
+     "supported": 0.0035
+    },
+    "maxbin2.Bin.054_sub": {
+     "mass": 1676.7,
+     "supported": 0.0044
+    },
+    "maxbin2.Bin.055": {
+     "mass": 1242.5,
+     "supported": 0.0048
+    }
+   }
+  },
+  "4_both_off_mag": {
+   "pairs": 934643,
+   "supported_for_some_mag": 2358,
+   "share": 0.0025228884183586676
+  }
+ },
+ "contig": {
+  "1_ff_only": {
+   "mass": 90.08601460104877,
+   "supported_share": 0.08268806914683241,
+   "any_alignment_share": 0.25287152732678897,
+   "identity_on_X_contigs_p25_p50_p75": [
+    0.8217,
+    0.8969,
+    0.9532
+   ],
+   "by_mag": {
+    "maxbin2.Bin.025": {
+     "mass": 33.1,
+     "supported": 0.0193
+    },
+    "maxbin2.Bin.015": {
+     "mass": 15.0,
+     "supported": 0.0667
+    },
+    "maxbin2.Bin.049": {
+     "mass": 14.6,
+     "supported": 0.0493
+    },
+    "maxbin2.Bin.036": {
+     "mass": 5.0,
+     "supported": 0.8
+    },
+    "concoct.bin.031_sub": {
+     "mass": 4.0,
+     "supported": 0.0
+    },
+    "maxbin2.Bin.027": {
+     "mass": 4.0,
+     "supported": 0.0
+    }
+   },
+   "where_fg_puts_it": {
+    "c_genome_pairs": 43,
+    "pairs": 128
+   }
+  },
+  "1_fg_only": {
+   "mass": 815.5860146010488,
+   "supported_share": 0.15723579599391613,
+   "any_alignment_share": 0.42070411829433596,
+   "identity_on_X_contigs_p25_p50_p75": [
+    0.7782,
+    0.7995,
+    0.8471
+   ],
+   "by_mag": {
+    "maxbin2.Bin.015": {
+     "mass": 267.0,
+     "supported": 0.1423
+    },
+    "maxbin2.Bin.036": {
+     "mass": 107.0,
+     "supported": 0.4953
+    },
+    "maxbin2.Bin.072_sub": {
+     "mass": 77.6,
+     "supported": 0.0235
+    },
+    "maxbin2.Bin.025": {
+     "mass": 74.4,
+     "supported": 0.0
+    },
+    "maxbin2.Bin.049": {
+     "mass": 61.4,
+     "supported": 0.1493
+    },
+    "maxbin2.Bin.030": {
+     "mass": 61.0,
+     "supported": 0.0656
+    }
+   },
+   "where_ff_puts_it": {
+    "c_genome_pairs": 763,
+    "pairs": 854
+   }
+  },
+  "2_precision": {
+   "FF": {
+    "mass": 1376.5,
+    "supported_share": 0.19341085899916072,
+    "any_alignment_share": 0.4449561104388798,
+    "identity_on_X_contigs_p25_p50_p75": [
+     0.7972,
+     0.8488,
+     0.9176
+    ],
+    "by_mag": {
+     "maxbin2.Bin.015": {
+      "mass": 491.0,
+      "supported": 0.2037
+     },
+     "maxbin2.Bin.025": {
+      "mass": 172.0,
+      "supported": 0.0398
+     },
+     "maxbin2.Bin.036": {
+      "mass": 123.0,
+      "supported": 0.626
+     },
+     "maxbin2.Bin.049": {
+      "mass": 107.0,
+      "supported": 0.1166
+     },
+     "maxbin2.Bin.072_sub": {
+      "mass": 78.1,
+      "supported": 0.1118
+     },
+     "maxbin2.Bin.017": {
+      "mass": 62.0,
+      "supported": 0.2581
+     }
+    }
+   },
+   "FG": {
+    "mass": 2102.0,
+    "supported_share": 0.1841200404448869,
+    "any_alignment_share": 0.44377844580499193,
+    "identity_on_X_contigs_p25_p50_p75": [
+     0.7861,
+     0.8231,
+     0.8945
+    ],
+    "by_mag": {
+     "maxbin2.Bin.015": {
+      "mass": 743.0,
+      "supported": 0.1844
+     },
+     "maxbin2.Bin.036": {
+      "mass": 225.0,
+      "supported": 0.56
+     },
+     "maxbin2.Bin.025": {
+      "mass": 213.2,
+      "supported": 0.0291
+     },
+     "maxbin2.Bin.049": {
+      "mass": 153.8,
+      "supported": 0.136
+     },
+     "maxbin2.Bin.072_sub": {
+      "mass": 153.0,
+      "supported": 0.069
+     },
+     "maxbin2.Bin.017": {
+      "mass": 117.0,
+      "supported": 0.1453
+     }
+    }
+   }
+  },
+  "3_recall": {
+   "pairs_supported_for_some_mag": 1355,
+   "of_test": 19261,
+   "with_any_mag_contig_alignment": 2442,
+   "FF": {
+    "to_a_supported_mag": 0.1964797397877083,
+    "to_another_mag": 0.07363096131930279,
+    "to_c_genome": 0.28044280442804426,
+    "unassigned": 0.44944649446494467
+   },
+   "FG": {
+    "to_a_supported_mag": 0.28562385609974333,
+    "to_another_mag": 0.10921009223974004,
+    "to_c_genome": 0.15498154981549817,
+    "unassigned": 0.45018450184501846
+   }
+  },
+  "4_agreed": {
+   "mass": 1286.4139853989514,
+   "supported_share": 0.2011646419776723,
+   "any_alignment_share": 0.4584075613367069,
+   "identity_on_X_contigs_p25_p50_p75": [
+    0.797,
+    0.8479,
+    0.9149
+   ],
+   "by_mag": {
+    "maxbin2.Bin.015": {
+     "mass": 476.0,
+     "supported": 0.208
+    },
+    "maxbin2.Bin.025": {
+     "mass": 138.9,
+     "supported": 0.0447
+    },
+    "maxbin2.Bin.036": {
+     "mass": 118.0,
+     "supported": 0.6186
+    },
+    "maxbin2.Bin.049": {
+     "mass": 92.4,
+     "supported": 0.1272
+    },
+    "maxbin2.Bin.072_sub": {
+     "mass": 75.3,
+     "supported": 0.1159
+    },
+    "maxbin2.Bin.017": {
+     "mass": 62.0,
+     "supported": 0.2581
+    }
+   }
+  },
+  "4_both_off_mag": {
+   "pairs": 17115,
+   "supported_for_some_mag": 808,
+   "share": 0.04721004966403739
+  }
+ }
+}

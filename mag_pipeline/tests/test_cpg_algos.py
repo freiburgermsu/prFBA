@@ -134,3 +134,13 @@ def test_uninformative_ignored_by_default_amendment7():
     assert s["build_read_pair"] == dict(n=1, omega_share=0.25)            # fragment 2 has no hits
     assert s["test_read_pair"]["n"] == 1 and abs(s["test_read_pair"]["omega_share"] - 150 / 210) < 1e-12
     assert s["test_contig"] == dict(n=0, omega_share=0.0)
+
+
+def test_eligibility_full_sample_keeps_step8_rule():
+    """Andrew 2026-12-10: a whole-sample build keeps step 8's 20 / 5,000 bp; pilot halves stay halved."""
+    import argparse
+    from mag_pipeline import cpg_algos as G
+    ns = argparse.Namespace
+    assert G.eligibility(ns(half="all", min_n=None, min_bp=None)) == (20, 5000.0)
+    assert G.eligibility(ns(half="even", min_n=None, min_bp=None)) == (10, 2500.0)
+    assert G.eligibility(ns(half="all", min_n=10, min_bp=2500)) == (10, 2500.0)

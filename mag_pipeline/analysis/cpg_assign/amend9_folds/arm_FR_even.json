@@ -1,0 +1,137 @@
+{
+ "genomes_after_fold": 1968,
+ "seconds": 81.2,
+ "units": 10230,
+ "units_without_build_members": 1411,
+ "folding_units": 59,
+ "unit_tiers": {
+  "genus": 1927,
+  "below": 1430,
+  "family": 21,
+  "species": 6852
+ },
+ "picks": 2133,
+ "converged": true,
+ "em_iterations": 8,
+ "labelled": {
+  "n": 57104,
+  "own_mag": 0.8147518417794299,
+  "own_mag_via_fold": 0.8139141888420992,
+  "other_mag": 0.18041195293430864,
+  "c_genome": 0.004748645745773792,
+  "ignored_uninformative": 1,
+  "unassigned": 8.755954048762175e-05,
+  "by_mag": {
+   "R2A_B_H2O__maxbin2.Bin.015": {
+    "n": 29819,
+    "own": 0.9998323216741004,
+    "other_mag": 0.0,
+    "c_genome": 0.0001341426607196754
+   },
+   "R2A_B_H2O__maxbin2.Bin.025": {
+    "n": 17602,
+    "own": 0.6400339428981846,
+    "other_mag": 0.35996605710181534,
+    "c_genome": 0.0
+   },
+   "R2A_B_H2O__maxbin2.Bin.049": {
+    "n": 6102,
+    "own": 0.3545561927002552,
+    "other_mag": 0.6238115555789975,
+    "c_genome": 0.021632251720747297
+   }
+  }
+ },
+ "purity": {
+  "weight": 20483.0,
+  "wrong_genus_share": 0.0
+ },
+ "_repro": {
+  "2321116.17": "R2A_B_H2O__maxbin2.Bin.027",
+  "1899355.40": "R2A_B_H2O__maxbin2.Bin.015",
+  "157276.100": "R2A_B_H2O__maxbin2.Bin.036",
+  "1899355.102": "R2A_B_H2O__maxbin2.Bin.015",
+  "1883427.1417": "R2A_B_H2O__maxbin2.Bin.017",
+  "2021391.213": "R2A_B_H2O__concoct.bin.031_sub;R2A_B_H2O__maxbin2.Bin.072_sub;R2A_B_H2O__metabat2.bin.023_sub",
+  "1655605.4": "R2A_B_H2O__maxbin2.Bin.025;R2A_B_H2O__maxbin2.Bin.049",
+  "1913989.2740": "R2A_B_H2O__metabat2.bin.028",
+  "197508.14": "R2A_B_H2O__maxbin2.Bin.027",
+  "1388755.3": "R2A_B_H2O__maxbin2.Bin.025;R2A_B_H2O__maxbin2.Bin.049",
+  "1913989.3862": "R2A_B_H2O__maxbin2.Bin.030",
+  "2162027.3": "R2A_B_H2O__maxbin2.Bin.025;R2A_B_H2O__maxbin2.Bin.049",
+  "2780116.103": "R2A_B_H2O__maxbin2.Bin.025;R2A_B_H2O__maxbin2.Bin.049",
+  "2030880.40": "R2A_B_H2O__metabat2.bin.016",
+  "2026775.30": "R2A_B_H2O__maxbin2.Bin.025;R2A_B_H2O__maxbin2.Bin.049",
+  "1587531.3": "R2A_B_H2O__metabat2.bin.028",
+  "1898104.31": "R2A_B_H2O__metabat2.bin.023_sub",
+  "2497747.3": "R2A_B_H2O__maxbin2.Bin.015",
+  "2510331.3": "R2A_B_H2O__maxbin2.Bin.017",
+  "666509.3": "R2A_B_H2O__maxbin2.Bin.060",
+  "2501589.8": "R2A_B_H2O__maxbin2.Bin.017",
+  "1898111.168": "R2A_B_H2O__concoct.bin.031_sub;R2A_B_H2O__maxbin2.Bin.072_sub;R2A_B_H2O__metabat2.bin.023_sub",
+  "2077313.3": "R2A_B_H2O__metabat2.bin.028",
+  "2026761.110": "R2A_B_H2O__maxbin2.Bin.054_sub",
+  "2780116.95": "R2A_B_H2O__maxbin2.Bin.025;R2A_B_H2O__maxbin2.Bin.049",
+  "1951023.5": "R2A_B_H2O__concoct.bin.031_sub;R2A_B_H2O__maxbin2.Bin.072_sub;R2A_B_H2O__metabat2.bin.023_sub",
+  "2053504.41": "R2A_B_H2O__maxbin2.Bin.058",
+  "1951161.3": "R2A_B_H2O__maxbin2.Bin.054_sub",
+  "1871037.622": "R2A_B_H2O__maxbin2.Bin.066_sub",
+  "2026719.23": "R2A_B_H2O__metabat2.bin.004",
+  "2975063.3": "R2A_B_H2O__maxbin2.Bin.054_sub",
+  "165436.435": "R2A_B_H2O__metabat2.bin.017;R2A_B_H2O__metabat2.bin.043",
+  "2030880.42": "R2A_B_H2O__metabat2.bin.016",
+  "1985113.166": "R2A_B_H2O__maxbin2.Bin.017",
+  "165436.436": "R2A_B_H2O__metabat2.bin.017",
+  "1898111.41": "R2A_B_H2O__concoct.bin.031_sub;R2A_B_H2O__maxbin2.Bin.072_sub;R2A_B_H2O__metabat2.bin.023_sub",
+  "91750.1600": "R2A_B_H2O__maxbin2.Bin.055",
+  "1871037.871": "R2A_B_H2O__metabat2.bin.017;R2A_B_H2O__metabat2.bin.043",
+  "2511163.4": "R2A_B_H2O__metabat2.bin.017;R2A_B_H2O__metabat2.bin.043",
+  "670884.5": "R2A_B_H2O__maxbin2.Bin.060",
+  "2562116.4": "R2A_B_H2O__concoct.bin.031_sub;R2A_B_H2O__maxbin2.Bin.072_sub;R2A_B_H2O__metabat2.bin.023_sub",
+  "1871037.254": "R2A_B_H2O__metabat2.bin.017;R2A_B_H2O__metabat2.bin.043",
+  "2304492.38": "R2A_B_H2O__maxbin2.Bin.020",
+  "2053504.6": "R2A_B_H2O__maxbin2.Bin.058",
+  "1871037.1145": "R2A_B_H2O__maxbin2.Bin.066_sub",
+  "2975058.3": "R2A_B_H2O__maxbin2.Bin.054_sub",
+  "1913988.3142": "R2A_B_H2O__maxbin2.Bin.055",
+  "281031.57": "R2A_B_H2O__maxbin2.Bin.055",
+  "2053504.31": "R2A_B_H2O__maxbin2.Bin.058",
+  "1661702.4": "R2A_B_H2O__maxbin2.Bin.028",
+  "1891238.1372": "R2A_B_H2O__maxbin2.Bin.054_sub",
+  "2026719.12": "R2A_B_H2O__metabat2.bin.004",
+  "2026719.10": "R2A_B_H2O__metabat2.bin.004",
+  "2201156.595": "R2A_B_H2O__maxbin2.Bin.028",
+  "1985115.4": "R2A_B_H2O__metabat2.bin.004",
+  "2162569.3": "R2A_B_H2O__maxbin2.Bin.055",
+  "2304492.11": "R2A_B_H2O__maxbin2.Bin.020",
+  "2053504.88": "R2A_B_H2O__maxbin2.Bin.058",
+  "2497619.64": "R2A_B_H2O__maxbin2.Bin.028"
+ },
+ "test_read_pair_share_omega_after_fold": 0.7097343432421258,
+ "test_read_pair_folded": {
+  "n": 35121,
+  "of": 136609,
+  "omega_share": 0.35126026791002907
+ },
+ "test_contig_share_omega_after_fold": 0.7797744526915845,
+ "test_contig_folded": {
+  "n": 2161,
+  "of": 5363,
+  "omega_share": 0.559291861602058
+ },
+ "kmeans_fold": {
+  "kmeans_folded_test": 37413,
+  "arm_folded_test": 37282,
+  "both_folded": 35999,
+  "arm_sends_kmeans_folded_to_a_kmeans_target": 0.7757040013327118
+ },
+ "arm": "FR",
+ "half": "even",
+ "c0": {
+  "pairs_both": 97999,
+  "equal": 96946,
+  "share_equal": 0.9892549923978816,
+  "passed": false
+ },
+ "fold_targets": 22
+}

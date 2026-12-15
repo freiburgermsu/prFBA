@@ -370,3 +370,57 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
             print("ok", name)
+
+
+def test_best_contig_counts():
+    import numpy as np
+    # mate 0: candidates on contigs 2 (score 50) and 1 (score 80) -> 1
+    # mate 1: tie on score 60; contig 0 has more columns -> 0
+    # mate 3: tie on score and columns between contigs 2 and 1 -> lowest id 1
+    read = np.array([0, 0, 1, 1, 3, 3])
+    cid = np.array([2, 1, 2, 0, 2, 1])
+    score = np.array([50, 80, 60, 60, 70, 70])
+    cols = np.array([100, 90, 100, 120, 100, 100])
+    got = M.best_contig_counts(read, cid, score, cols, 4).tolist()
+    assert got == [1, 2, 0, 0], got
+    assert M.best_contig_counts(np.zeros(0), np.zeros(0), np.zeros(0), np.zeros(0), 3).tolist() == [0, 0, 0]
+
+
+def test_unassembled_gpu_contig_mates():
+    """Pass 0 on the GPU writes per-contig mate counts that sum to mates_aligned."""
+    if not M.gpu_seed_available():
+        print("skip: no gpusw.seedmap / CUDA GPU")
+        return
+    tmp = tempfile.mkdtemp()
+    try:
+        rng = random.Random(7)
+        contigs = {f"NODE_{i}": _rand_seq(rng, 5000) for i in range(3)}
+        contigs["NODE_short"] = _rand_seq(rng, 500)                 # below --min-contig: not indexed
+        with open(os.path.join(tmp, "asm.fa"), "w") as fh:
+            for k, v in contigs.items():
+                fh.write(f">{k}\n{v}\n")
+
+        def rc(x):
+            return x.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+        noise = _rand_seq(rng, 5000)
+        pairs = [("p0", contigs["NODE_0"][100:250], rc(contigs["NODE_0"][350:500])),
+                 ("p1", contigs["NODE_0"][2000:2150], rc(contigs["NODE_0"][2300:2450])),
+                 ("p2", contigs["NODE_1"][1000:1150], noise[0:150]),
+                 ("p3", noise[1000:1150], noise[2000:2150])]
+        with open(os.path.join(tmp, "r1.fq"), "w") as f1, open(os.path.join(tmp, "r2.fq"), "w") as f2:
+            for name, a_, b_ in pairs:
+                f1.write(f"@{name}/1\n{a_}\n+\n{'I' * len(a_)}\n")
+                f2.write(f"@{name}/2\n{b_}\n+\n{'I' * len(b_)}\n")
+        out = os.path.join(tmp, "o", "s")
+        os.makedirs(os.path.dirname(out))
+        M.main(["unassembled", "--backend", "gpu", "--assembly", os.path.join(tmp, "asm.fa"), "--min-contig", "1000",
+                "--reads", os.path.join(tmp, "r1.fq"), "--reads2", os.path.join(tmp, "r2.fq"), "--out", out])
+        summ = json.load(open(out + ".unassembled.json"))
+        rows = [l.rstrip("\n").split("\t") for l in open(out + ".assembly.contig_mates.tsv")]
+        assert rows[0] == ["contig", "mates"]
+        got = {k: int(v) for k, v in rows[1:]}
+        assert got == {"NODE_0": 4, "NODE_1": 1, "NODE_2": 0}, got
+        assert summ["mates_aligned"] == 5 and summ["contig_mates_total"] == 5, summ
+        assert summ["unassembled_pairs"] == 1
+    finally:
+        shutil.rmtree(tmp)

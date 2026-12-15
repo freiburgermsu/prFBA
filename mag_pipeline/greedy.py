@@ -39,8 +39,9 @@ records and files, at the current flags, built from the current step-6 and step-
 read pairs mapped, which the chain reads); then REFDB's lineage table, which the build reads. Each refusal has its own
 exit code: 4 for recruit-qc's gate or fragments' pool (pipeline.GATE_EXIT), 5 for step 8, 6 for a stale sub-stage, 7
 for C0, 8 for memory, 9 when another greedy stage holds the run's lock (greedy/.lock), 10 while step 8 is running
-(wait, then rerun; never redo step 8 meanwhile), 11 while the lane holds the run (wait for it, or check and clear a
-held run by hand), 12 when the lineage table is missing (set MAGP_CACHE). Refusals 4, 5, 9, 10, 11 and 12, and 6
+(wait, then rerun; never redo step 8 meanwhile), 11 while the lane holds the run (the reason names the remedy for
+the lane's state; the driver also refuses it at plan time), 12 when the lineage table is missing (set MAGP_CACHE;
+checked before greedy/ is made or a --redo removes anything). Refusals 4, 5, 9, 10, 11 and 12, and 6
 raised before a body runs, write nothing. C0 (7), memory (8) and a build whose inputs changed while it waited or ran
 (6) come after targets, map and hits have finished: those keep their outputs and records (a rerun resumes from them),
 and nothing of the build is published. Step 8 counts as running while a temporary of a live writer is in
@@ -52,7 +53,6 @@ CPU only: minimap2 must stay on step 8's alignment-score scale, and the build is
 """
 from __future__ import annotations
 
-import gzip
 import hashlib
 import inspect
 import json
@@ -110,8 +110,8 @@ class SourceChanged(StaleStage):
 
 
 class LaneHold(RuntimeError):
-    """The step-7/8 lane has not released the run (runs.lane_release): wait for it, or check and clear a held run by
-    hand; never redo step 8 here."""
+    """The step-7/8 lane has not released the run (runs.lane_release, whose reason names the remedy for the lane's
+    state); never redo step 8 for it."""
 
 
 class MissingInput(RuntimeError):
@@ -144,18 +144,25 @@ def stamp(path):
 
 
 def loaded_source(f):
-    """inspect.getsource(f), checked to be f's own block: inspect reads the file on disk at the loaded line numbers, so
-    a module edited since the import (lines inserted or removed above f) would give another function's text. The block
-    must open with f's def (after its decorators) and span the lines f's code has (SourceChanged otherwise). An edit
-    inside f that moves no line is not seen; step8_stamps keeps that window to the moments between the import and the
-    start of a run. (The bytecode cannot be compared: a .pyc's differs from a fresh compile of the same text.)"""
+    """inspect.getsource of f (unwrapped: a decorator's wrapper is not the keyed code), checked to be f's own block:
+    inspect reads the file on disk at the loaded line numbers, so a module edited since the import (lines inserted or
+    removed above f) would give another function's text. The block must parse to f's def (decorators allowed) and
+    reach the last line f's code has (SourceChanged otherwise). An edit inside f that moves no line is not seen;
+    step8_stamps keeps that window to the moments between the import and the start of a run. (The bytecode cannot be
+    compared: a .pyc's differs from a fresh compile of the same text.)"""
+    import ast
+    import textwrap
+    f = inspect.unwrap(f)
     src = inspect.getsource(f)
     code = f.__code__
-    lines = src.splitlines()
-    body = [ln for ln in lines if not ln.lstrip().startswith("@")]
-    head = re.match(rf"\s*(async\s+)?def\s+{re.escape(code.co_name)}\s*\(", body[0]) if body else None
+    try:
+        tree = ast.parse(textwrap.dedent(src))
+        node = tree.body[0] if len(tree.body) == 1 else None
+    except SyntaxError:
+        node = None
     last = max((ln for _, _, ln in code.co_lines() if ln is not None), default=code.co_firstlineno)
-    if head is None or last > code.co_firstlineno + len(lines) - 1:
+    if not (isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == code.co_name
+            and last <= code.co_firstlineno + node.end_lineno - 1):
         raise SourceChanged(f"{f.__module__}.{f.__qualname__}: the source on disk ({code.co_filename}) is not the code "
                             "this process loaded (edited since the import?): rerun greedy; nothing needs redoing")
     return src
@@ -714,6 +721,7 @@ def run(run_dir, *, threads=8, redo=None, stop_after=None, wait_mem_h=WAIT_MEM_H
         if gate.get("step8_running"):
             raise Step8Running(gate["reason"])
         raise (Step8Mismatch if isinstance(gate.get("step8"), list) else GateRefused)(gate["reason"])
+    _require_lineages()                  # before greedy/ or its lock exists, and before a --redo removes anything
     gdir = stage_dir(run_dir)
     with _locked(gdir):
         return _run_locked(run_dir, gdir, gate, threads=threads, redo=redo, stop_after=stop_after,
@@ -859,8 +867,9 @@ def _lineages_tsv():
 
 
 def _require_lineages():
-    """MissingInput when REFDB's lineage table is missing: refused before anything runs (spec_targets) and never
-    keyed as absent (spec_build), so a wrong MAGP_CACHE cannot read as a stale build."""
+    """MissingInput when REFDB's lineage table is missing: refused before anything is written (run(), before greedy/
+    and its lock, and before a --redo removes anything), and never keyed as absent (spec_targets and spec_build check
+    again), so a wrong MAGP_CACHE cannot read as a stale build."""
     if not os.path.isfile(_lineages_tsv()):
         raise MissingInput(f"{_lineages_tsv()} is missing: REFDB's lineage table, which the build's genus fold reads "
                            "(set MAGP_CACHE to the cache that holds refdb/)")
@@ -888,7 +897,7 @@ def _build_lineages(ctx):
 
 def spec_targets(ctx, prev):
     from . import cpg_prod as P
-    _require_lineages()                  # the build reads it: refuse before anything runs, not after hits
+    _require_lineages()                  # also checked in run(); here for the build's re-check of its inputs
     rd = ctx["run_dir"]
     sel = _json(os.path.join(rd, "final", "selection.json"))
     refs = P.selected_step1_refs(sel) if isinstance(sel, dict) else []

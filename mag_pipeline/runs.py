@@ -344,12 +344,14 @@ def lane_sample(run_dir):
 
 
 def lane_release(run_dir, status_path=None):
-    """None when the step-7/8 lane has released the run, else why not: taxfold's chain rule (run_sample.sh, run_chain.sh),
-    which the greedy stage replaces. The status file is chosen as in lane_state (an empty MAGP_LANE_STATUS turns the
-    check off; a missing file passes). When the file has lines for the run's sample ('[time] <S>: ...'), the last must
-    carry '<S>: rc=0' (a run in progress, failed, or held by the lane, 'rc=held', is not released; a held run is cleared
-    by hand with an 'rc=0 (cleared by hand: ...)' line); a run with no lines is not a lane run and passes. In both cases
-    <dir of the file>/<S>.out must not contain 'verify: FAILED'."""
+    """None when the step-7/8 lane has released the run, else why not, with the remedy for that state: taxfold's chain
+    rule (run_sample.sh, run_chain.sh), which the greedy stage replaces. The status file is chosen as in lane_state (an
+    empty MAGP_LANE_STATUS turns the check off; a missing file passes). When the file has lines for the run's sample
+    ('[time] <S>: ...'), the last must carry '<S>: rc=0': a run in progress ('start' last: wait; a stopped lane is
+    relaunched), held ('rc=held': checked by hand, then released with an '<S>: rc=0 (cleared by hand: <reason>)' line)
+    or failed ('rc=N': rerun through the lane, or checked and cleared by hand) is not released; a run with no lines is
+    not a lane run and passes. In both cases <dir of the file>/<S>.out must not contain 'verify: FAILED' (the chain
+    reads the log itself, so no status line releases it: the run is checked by hand and the log moved aside)."""
     path = status_path if status_path is not None else os.environ.get(LANE_STATUS_ENV, LANE_STATUS_DEFAULT)
     if not path or not os.path.isfile(path):
         return None
@@ -360,9 +362,18 @@ def lane_release(run_dir, status_path=None):
             lines = [ln.rstrip("\n") for ln in fh if mine.search(ln)]
     except OSError as exc:
         return f"the lane status {path} is unreadable ({exc})"
+    clear = (f"check the run by hand, then append '[<time>] {sample}: rc=0 (cleared by hand: <reason>)' to {path} "
+             "(taxfold's chain reads the same line)")
     if lines and f"{sample}: rc=0" not in lines[-1]:
-        return (f"the step-7/8 lane has not released {sample}: its last line in {path} is {lines[-1]!r}, not "
-                f"'{sample}: rc=0'")
+        last = lines[-1]
+        rc = re.search(rf"{re.escape(sample)}: rc=(\S+)", last)
+        head = f"the step-7/8 lane has not released {sample}: its last line in {path} is {last!r}, not '{sample}: rc=0'"
+        if rc is None:
+            return (f"{head}. The lane is still in the run: wait for it; if the lane was stopped, relaunch it, or "
+                    f"{clear}")
+        if rc.group(1).startswith("held"):
+            return f"{head}. The lane held the run for a check by hand (lane.sh's header): {clear}"
+        return f"{head}. The lane failed the run: fix the cause and rerun it through the lane, or {clear}"
     out = os.path.join(os.path.dirname(path), f"{sample}.out")
     try:
         with open(out, errors="replace") as fh:
@@ -372,7 +383,9 @@ def lane_release(run_dir, status_path=None):
     except OSError as exc:
         return f"the lane's log {out} is unreadable ({exc})"
     if failed:
-        return f"the lane's verify FAILED for {sample} ({out} holds '{LANE_VERIFY_FAILED}')"
+        return (f"the lane's verify FAILED for {sample} ({out} holds '{LANE_VERIFY_FAILED}'). No status line releases "
+                f"it (taxfold's chain reads this log too): check the run by hand (verify_run.py), and only if it is "
+                f"fine move the log aside (e.g. to {sample}.out.verify_failed), which releases it for both")
     return None
 
 

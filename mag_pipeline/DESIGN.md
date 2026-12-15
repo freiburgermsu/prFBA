@@ -1631,7 +1631,12 @@ on their coverage and internal likeness".
 * **The lane, then step 8.** `pipeline.gate_check(run, "greedy")` = recruit-qc's gate (exit 4), then the
   step-7/8 lane's release of the run (`runs.lane_release`, taxfold's chain rule: its last lane line
   `<S>: rc=0`, no `verify: FAILED` in `<S>.out`; a run without lane lines passes; exit 11, judged before
-  step 8, since a run the lane is still in has no finished step 8), then `greedy.step8_problems`. A running
+  step 8, since a run the lane is still in has no finished step 8; the driver also judges it at plan time for
+  any plan that runs greedy, whatever runs before it, since no stage changes the lane's files and a plan
+  running cluster beside the lane would start a second step 8). The reason names the remedy for the lane's
+  state: a run still in the lane waits; a held (`rc=held`) or failed run is checked by hand and released by
+  an appended `<S>: rc=0 (cleared by hand: <reason>)`, which taxfold's chain reads too; a failed verify is
+  released by no status line, only by moving `<S>.out` aside after the check. Then `greedy.step8_problems`. A running
   step 8 (a temporary of a live writer in `clusters/work`, or a `mag_pipeline cluster` process on the same
   `clusters/`) is reported alone and exits 10: wait, never redo step 8 meanwhile. Otherwise (exit 5):
   records present and chained, kinds mapped as the pool holds them and both mapped (contigs and read pairs:
@@ -1640,11 +1645,13 @@ on their coverage and internal likeness".
   in step 8's write order, no imported PAFs, and every step-6/7 file in `pool.json` `params.inputs`
   unchanged. Temporaries of a dead step 8 (no such pid, or a pid reused by a process started after the
   temporary last changed) are orphans: not refused, listed as `step8_orphans`. REFDB's lineage table must
-  exist before anything runs (exit 12; never keyed as absent).
+  exist before anything runs (exit 12, before `greedy/` is made or a `--redo` removes anything; never keyed
+  as absent).
 * **Inputs during the build.** Every input keyed by the invocation (targets to build) is stamped again after
   the memory wait and after the build; a change (a step-8 redo, a concurrent lineage change) refuses before
   the build or before the publish (exit 6). The source stamps of the step-8 functions are computed once per
-  run, right after the imports, and each must be the function's own block in the file on disk.
+  run, right after the imports, and each must be the function's own block in the file on disk (parsed: the
+  block's first statement is a def of that name whose span covers the loaded code; decorators unwrapped).
 * **Memory.** The build waits (up to `--wait-mem-h` 12 h, then exit 8) for max(6 + 0.35 × fragments / 1e6,
   14.7) GiB + `KEEP_FREE_GB` + the lane's step-8 reserve (50 GB while the step-7/8 lane's current run is in
   step 8 or waiting for memory to start it). CPU only: minimap2 stays on step 8's alignment-score scale and

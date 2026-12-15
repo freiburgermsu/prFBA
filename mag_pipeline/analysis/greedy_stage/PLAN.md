@@ -365,6 +365,41 @@ agent) found no parity problem. These findings were confirmed (all minor after v
   of the toy test running the moved modules (equality with frozen code is Verification 2's job). `greedy.C0_MIN`,
   dead, was removed; C0's threshold is `cpg_prod.C0_MIN`.
 
+### Verification of the fixes (2026-12-15) and the second round
+
+A second workflow (12 findings, each verified by an independent agent) checked the fixes above. Ten held (all minor),
+two were refuted. Fixes:
+- **The lane at plan time (lane 0, plan 5).** `check_gate_plan` skipped the lane whenever recruit, recruit-qc,
+  fragments or cluster ran before greedy in the plan, so a plan on a run the lane had not released passed and
+  dead-ended at greedy (or ran cluster beside the lane). Now any plan that runs greedy is judged by the lane at
+  plan time: no stage changes the lane's files.
+- **Remedy per lane state (lane 1, plan 6).** The reason said "wait, or clear a held run" for every state. Now it
+  names the state's remedy: the lane is still in the run (wait; relaunch a stopped lane); held (`rc=held`: check by
+  hand, append `<S>: rc=0 (cleared by hand: <reason>)`); failed (fix and rerun through the lane, or the same
+  clear); and a failed verify, which no status line releases (taxfold's chain reads the log too): after the check
+  (`verify_run.py`), move `<S>.out` aside. The gate's reason ends "Never redo step 8 for this".
+- **Missing lineage table, before anything (keys 3, plan 7).** `MissingInput` was raised after `greedy/`, its lock
+  and a `--redo`'s removal; `--redo targets` deleted the finished stage and then refused. Now `run()` checks the
+  table before the stage directory is made.
+- **Decorated functions (keys 4).** `loaded_source` refused unedited functions with a decorator over several lines
+  or a `functools.wraps` wrapper (latent: no keyed function is decorated). It now unwraps (`inspect.unwrap`), parses
+  the block (`ast`) and checks that its first statement is a def of that name whose span covers the loaded code.
+  Same stamp values for the keyed functions.
+- **Golden order (tests 8, 9, 11).** One bumped sub-stage silenced a missed bump of another; the code tripwire fired
+  before outputs were compared, so a real output change got the advisory text a refactor gets; and another
+  minimap2 skipped the version and code checks too. `_golden_verdict` now walks SUBSTAGES: the first sub-stage
+  whose outputs changed under its golden version, with its inputs and the earlier sub-stages unchanged, must bump
+  (a bump elsewhere does not excuse it; the walk stops at the first changed sub-stage, since later ones follow
+  through the chained keys). A code change is advisory only where the toy's outputs did not change or were not
+  compared. Bumped versions and changed toy inputs ask for regeneration. Under another minimap2 the versions and
+  code are still checked. `GREEDY_GOLDEN_WRITE=1` refuses while a mandatory bump is missing. Five unit tests
+  cover the verdict on synthetic digests (the review's cases).
+- **Toy coverage (tests 10, refuted as not a present failure, done anyway).** test_toy_stage_end_to_end asserts what
+  the toy is meant to reach: no-hit and uninformative fragments, uninformative pairs and contigs ignored by the
+  build, at least 2 EM rounds that move read pairs, and a subset merge. A regenerated toy that loses them fails.
+- Refuted: lane 2 (judging by sample name is taxfold's own rule; run directories of one sample share the lane's
+  lines) and tests 10 as a failure.
+
 ## Open, not decided here (Andrew's)
 - Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
   (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is

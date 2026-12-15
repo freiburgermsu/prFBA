@@ -108,8 +108,10 @@ the taxfold owner's rule; `MAGP_LANE_STATUS=''` turns it off, `MAGP_LANE_STEP8_G
 * greedy (`greedy.py`; DESIGN 9.0a) runs its sub-stages targets → map → hits → build → format,
   each with a record and a content key. It refuses before writing anything while the step-7/8 lane
   has not released the run (`runs.lane_release`, taxfold's chain rule: the run's last lane line
-  must be `<S>: rc=0` and its `<S>.out` must not hold `verify: FAILED`; a held run is checked and
-  cleared by hand), when step 8 is incomplete, inconsistent, not at today's flags, built from
+  must be `<S>: rc=0` and its `<S>.out` must not hold `verify: FAILED`; also refused at plan time,
+  whatever runs before greedy; the reason names the remedy for the lane's state: wait while the lane
+  is in the run, check a held or failed run and append `<S>: rc=0 (cleared by hand: <reason>)`, and
+  after checking a failed verify move `<S>.out` aside), when step 8 is incomplete, inconsistent, not at today's flags, built from
   step-6/7 files that changed since, made under other cluster constants (top-hit ratio, cap,
   credited statuses, seed) or without read pairs, and when REFDB's lineage table is missing. Exit 4
   for recruit-qc's gate, 5 for step 8, 6 for a stale sub-stage (`--redo SUB` named; checked before
@@ -118,7 +120,7 @@ the taxfold owner's rule; `MAGP_LANE_STATUS=''` turns it off, `MAGP_LANE_STEP8_G
   holds `greedy/.lock`, 10 while step 8 is still running (a temporary of a live writer in
   `clusters/work`, or a `mag_pipeline cluster` process on the same `clusters/`): wait for it, then
   rerun greedy; never redo step 8 meanwhile; 11 while the lane holds the run, 12 when the lineage
-  table is missing (set `MAGP_CACHE`). C0 (7), memory (8) and a build whose inputs changed while
+  table is missing (set `MAGP_CACHE`; refused before `greedy/` is made or a `--redo` removes anything). C0 (7), memory (8) and a build whose inputs changed while
   it waited for memory or ran (6) come after targets, map and hits, which keep their outputs and
   records; nothing of the build is published. Temporaries of a dead step 8 (a stopped or killed
   unit; its pid gone, or reused by a process started after the temporary last changed) are not

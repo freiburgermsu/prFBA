@@ -391,10 +391,7 @@ def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None, check_st
         if hold:
             # judged before step 8: a run the lane is still in has no complete step 8, and redoing it would start a
             # second step 8 beside the lane's
-            out.update(ok=False, lane_hold=hold, reason=(
-                f"{hold}. Wait for the lane to finish the run; a run it held (rc=held) or whose verify FAILED is "
-                "checked by hand and released with an '<S>: rc=0 (cleared by hand: <reason>)' line, never by "
-                "redoing step 8 here"))
+            out.update(ok=False, lane_hold=hold, reason=lane_hold_reason(hold))
             return out
         probs = GR.step8_problems(run_dir)
         out["step8"] = "ok" if not probs else probs
@@ -417,6 +414,11 @@ def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None, check_st
         if orphans:
             out["step8_orphans"] = orphans      # temporaries of a dead step 8: not refused; delete them by hand
     return out
+
+
+def lane_hold_reason(hold):
+    """The refusal of a run the step-7/8 lane has not released (runs.lane_release's reason carries the remedy)."""
+    return f"{hold}. Never redo step 8 for this: the lane owns the run's steps 7 and 8"
 
 
 def _gate_recruit(run_dir, rec, stage, allow_ungated, check_pool):
@@ -474,8 +476,9 @@ def check_gate_plan(run_dir, st, a, steps):
     recruit-qc runs before it in this plan (then it is checked when it starts). A plan that runs
     recruit but not recruit-qc before it is refused unless --allow-ungated-recruit (recruit
     clears the gate). A plan that runs greedy after a cluster stage with --no-reads is refused
-    (greedy needs step 8's read-pair map). Returns notes (list of str) for run() to print and
-    record."""
+    (greedy needs step 8's read-pair map), and so is a plan that runs greedy on a run the
+    step-7/8 lane has not released (runs.lane_release), whatever runs before greedy. Returns
+    notes (list of str) for run() to print and record."""
     allow = bool(getattr(a, "allow_ungated_recruit", False))
     runs = [s for s, act in steps if act == "run"]
     if "greedy" in runs and "cluster" in runs[:runs.index("greedy")] and cluster_reads_off(a):
@@ -483,6 +486,12 @@ def check_gate_plan(run_dir, st, a, steps):
             "greedy runs after cluster in this plan, but cluster gets --no-reads (the driver's --no-reads or "
             "--args 'cluster=--no-reads'): greedy runs taxfold's chain unchanged, which needs step 8's read-pair "
             "map as well as its contig map. Stop at cluster (--until cluster), or drop --no-reads")
+    if "greedy" in runs:
+        # whatever runs before greedy: no stage of the plan changes the lane's status file or log, and a plan that
+        # runs cluster on a run the lane is still in would start a second step 8 beside the lane's
+        hold = RU.lane_release(run_dir)
+        if hold:
+            raise PlanRefused(f"greedy: {lane_hold_reason(hold)}")
     notes = []
     for stage in GATE_STAGES:
         if stage not in runs:

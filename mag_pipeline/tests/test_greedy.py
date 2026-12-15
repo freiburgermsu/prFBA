@@ -1,4 +1,4 @@
-"""Tests for the greedy stage as far as it is implemented (analysis/greedy_stage/PLAN.md, revision 2): placement of
+"""Tests for the greedy stage (analysis/greedy_stage/PLAN.md, revision 2): placement of
 greedy/, pool/ and clearinghouse/ beside a symlinked clusters/ (runs.place_beside_clusters), the lane's step-8 memory
 reserve (runs.lane_state), greedy.py's stamps and keys, its step-8 checks, its memory wait and its sub-stage
 framework (with fake SPECS and BODIES), the real sub-stage bodies on a toy run through the real step 8 (its outputs
@@ -276,6 +276,69 @@ def test_lane_reserve_status_path_argument(tmp_path, monkeypatch):
     assert RU.lane_reserve_gb(st) == 50.0                           # the argument wins over the environment
 
 
+
+def test_lane_reserve_while_the_lane_waits_to_start_step8(tmp_path, monkeypatch):
+    """s78_one.sh's wait for NEED_GB before step 8 ('waiting for memory') holds the reserve too (the owner's 12-14 rule
+    in run_sample.sh: a pool step must not take that memory first); a finished run's does not."""
+    wait = OUT_STEP7 + f"{TS} waiting for memory: 55 GB available, need 67 GB\n"
+    st = _lane(tmp_path, LANE, {"S2": wait})
+    monkeypatch.setenv(RU.LANE_STATUS_ENV, st)
+    assert RU.lane_state() == {"reserve_gb": 50.0, "lane_run": "S2", "in_step8": True, "status": st}
+    with open(st, "a") as fh:
+        fh.write(f"{TS} S2: rc=4 \n")
+    assert RU.lane_reserve_gb() == 0.0
+
+
+def _lane_run(tmp_path, sample="S2", name=None):
+    rd = tmp_path / (name or f"{sample}.combined_031")
+    rd.mkdir()
+    C.write_json(str(rd / "run.json"), {"sample": sample})
+    return str(rd)
+
+
+def test_lane_sample(tmp_path):
+    assert RU.lane_sample(_lane_run(tmp_path, "S2", "other.name")) == "S2"
+    bare = tmp_path / "R2_C_D2.combined_031"
+    bare.mkdir()
+    assert RU.lane_sample(str(bare)) == "R2_C_D2"                   # run_sample.sh's rule without run.json
+
+
+@pytest.mark.parametrize("tail,released", [
+    ([], False),                                                    # S2 started, not finished
+    ([f"{TS} S2: rc=1 "], False),
+    ([f"{TS} S2: rc=held (disk full during the run: check by hand)"], False),
+    ([f"{TS} S2: rc=0 {TS} verify: ok"], True),
+    ([f"{TS} S2: rc=held (disk full)", f"{TS} S2: rc=0 (cleared by hand: refs complete)"], True),
+    ([f"{TS} S2: rc=0 ", f"{TS} S2: start (relaunched)"], False),   # the last line counts, not any rc=0
+    ([f"{TS} S2: rc=0 ", f"{TS} XS2: rc=1 ", f"{TS} S2_b: start (x)", f"{TS} lane: S2 note"], True),
+])
+def test_lane_release(tmp_path, monkeypatch, tail, released):
+    st = _lane(tmp_path, LANE + tail, {"S2": OUT_STEP8})
+    monkeypatch.setenv(RU.LANE_STATUS_ENV, st)
+    why = RU.lane_release(_lane_run(tmp_path))
+    if released:
+        assert why is None
+    else:
+        assert why.startswith("the step-7/8 lane has not released S2: its last line") and "'S2: rc=0'" in why
+
+
+def test_lane_release_verify_and_scope(tmp_path, monkeypatch):
+    run = _lane_run(tmp_path)
+    st = _lane(tmp_path, LANE + [f"{TS} S2: rc=0 "], {"S2": OUT_STEP8 + f"{TS} verify: FAILED (placement)\n"})
+    monkeypatch.setenv(RU.LANE_STATUS_ENV, st)
+    assert "the lane's verify FAILED for S2" in RU.lane_release(run)
+    other = _lane_run(tmp_path, "S9")                               # no lane lines: not a lane run, passes
+    assert RU.lane_release(other) is None
+    with open(os.path.join(os.path.dirname(st), "S9.out"), "w") as fh:
+        fh.write("verify: FAILED\n")                                # ... unless its lane log failed verify
+    assert "verify FAILED for S9" in RU.lane_release(other)
+    monkeypatch.setenv(RU.LANE_STATUS_ENV, "")                     # off
+    assert RU.lane_release(run) is None
+    monkeypatch.setenv(RU.LANE_STATUS_ENV, str(tmp_path / "missing.status"))
+    assert RU.lane_release(run) is None
+    assert "verify FAILED" in RU.lane_release(run, status_path=st)  # the argument wins
+
+
 # =========================================================================================== 3. stamps and keys
 def test_stamp(tmp_path, monkeypatch):
     p = tmp_path / "a.txt"
@@ -325,6 +388,51 @@ def test_source_stamp():
     assert G.source_stamp(f2) != s1
     assert G.source_stamp(f1, f2) != G.source_stamp(f2, f1) != s1
     assert G.source_stamp(f1, f2) == G.source_stamp(f1b, f2)
+
+
+def test_loaded_source_refuses_a_module_edited_since_the_import(tmp_path):
+    """inspect reads the file on disk at the loaded line numbers: an edit since the import that moved the function
+    refuses (SourceChanged, a StaleStage: exit 6, nothing to redo) instead of keying another function's text."""
+    import importlib.util
+    import linecache
+    mod_path = tmp_path / "edited_mod.py"
+    text = ("import functools\n\n\n@functools.lru_cache(maxsize=None)\ndef f(x):\n    return x + 1\n\n\n"
+            "def g(x):\n    y = [x, 2]\n    return y\n")
+    mod_path.write_text(text)
+    spec = importlib.util.spec_from_file_location("edited_mod", str(mod_path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    f, g = mod.f.__wrapped__, mod.g
+    assert G.loaded_source(f).startswith("@functools.lru_cache") and G.loaded_source(g).startswith("def g(x)")
+    stamps = G.source_stamp(f), G.source_stamp(g)
+
+    def edit(new, t):
+        mod_path.write_text(new)
+        os.utime(mod_path, ns=(t, t))
+        linecache.checkcache(str(mod_path))
+    edit("import functools\n\n\ndef h():\n    return 0\n\n\n" + text.split("\n\n\n", 1)[1], 1)    # lines above f
+    with pytest.raises(G.SourceChanged, match=r"edited_mod.f: the source on disk .* is not the code this process "
+                                              r"loaded"):
+        G.source_stamp(f)
+    with pytest.raises(G.SourceChanged, match="edited_mod.g"):
+        G.source_stamp(g)
+    edit(text.replace("    y = [x, 2]\n    return y\n", "    return [x, 2]\n"), 2)            # g shorter than its code
+    assert G.source_stamp(f) == stamps[0]
+    with pytest.raises(G.SourceChanged, match="edited_mod.g"):
+        G.source_stamp(g)
+    edit(text, 3)                                                    # restored: the same stamps
+    assert (G.source_stamp(f), G.source_stamp(g)) == stamps
+
+
+def test_step8_stamps_are_the_keyed_functions():
+    st = G.step8_stamps()
+    assert st == {"step8_source": G.source_stamp(K._paf_block, K.iter_paf_runs, K.genome_hits, K.merge_mates),
+                  "tier_of": G.source_stamp(K.tier_of)}
+    real = K.merge_mates
+
+    def closure(*mates):                                            # a closure is not checked, only stamped
+        return real(*mates)
+    assert G.loaded_source(closure).lstrip().startswith("def closure")
 
 
 def test_npz_len_and_nfrag(tmp_path):
@@ -772,6 +880,31 @@ def test_gate_check_greedy_checks_step8(s8):
     assert "step8" not in PL.gate_check(s8.run, "cluster", allow_ungated=True)
 
 
+def test_gate_check_greedy_lane_hold_comes_before_step8(s8, tmp_path, monkeypatch):
+    """A run the lane has not released is refused with the lane's remedy, before step 8 is judged (a run the lane is
+    still in has no finished step 8; 'Redo step 8' would start a second one beside the lane's)."""
+    from mag_pipeline import greedy as GR
+    sample = RU.lane_sample(s8.run)
+    st = _lane(tmp_path, [f"{TS} {sample}: start (x)"], {sample: OUT_STEP7})
+    monkeypatch.setenv(RU.LANE_STATUS_ENV, st)
+    monkeypatch.setattr(GR, "step8_problems", lambda *a, **k: pytest.fail("step 8 judged before the lane"))
+    g = PL.gate_check(s8.run, "greedy", allow_ungated=True)
+    assert not g["ok"] and "step8" not in g and g["lane_hold"].startswith("the step-7/8 lane has not released")
+    assert "never by redoing step 8" in g["reason"] and "Redo step 8" not in g["reason"]
+    with pytest.raises(G.LaneHold, match="has not released"):
+        G.run(s8.run, allow_ungated_recruit=True)
+    assert not os.path.lexists(os.path.join(s8.run, "greedy"))     # nothing written
+    assert PL.gate_check(s8.run, "greedy", allow_ungated=True, check_step8=False)["ok"]   # the plan defers it too
+
+
+def test_gate_check_contigs_only_step8_names_the_reads_remedy(tmp_path):
+    run = tmp_path / "run"
+    make_step8(run, reads=False)
+    g = PL.gate_check(str(run), "greedy", allow_ungated=True)
+    assert not g["ok"] and g["step8"] == G.step8_kinds(str(run)) and g["step8"][0].startswith(G.KINDS)
+    assert "recruit --reads" in g["reason"] and "--until cluster" in g["reason"] and "--redo map" not in g["reason"]
+
+
 # ========================================================================================= 5. wait_for_memory
 class FakeClock:
     def __init__(self):
@@ -1204,8 +1337,10 @@ def test_remove_from_and_outputs(tmp_path):
 
 @pytest.mark.parametrize("exc,code", [(G.GateRefused, PL.GATE_EXIT), (G.Step8Mismatch, G.EXIT_STEP8),
                                       (G.Step8Running, G.EXIT_STEP8_RUNNING),
-                                      (G.StaleStage, G.EXIT_STALE), (G.C0Refused, G.EXIT_C0),
-                                      (G.MemoryRefused, G.EXIT_MEM), (G.Busy, G.EXIT_BUSY)])
+                                      (G.StaleStage, G.EXIT_STALE), (G.SourceChanged, G.EXIT_STALE),
+                                      (G.C0Refused, G.EXIT_C0), (G.MemoryRefused, G.EXIT_MEM),
+                                      (G.Busy, G.EXIT_BUSY), (G.LaneHold, G.EXIT_LANE),
+                                      (G.MissingInput, G.EXIT_INPUT)])
 def test_cli_exit_codes(monkeypatch, exc, code, capsys):
     def boom(*a, **kw):
         raise exc("why")
@@ -1218,7 +1353,7 @@ def test_cli_exit_codes(monkeypatch, exc, code, capsys):
     assert ei.value.code == code and "greedy refused: why" in capsys.readouterr().err
     assert G.EXIT_GATE == PL.GATE_EXIT
     assert len({G.EXIT_STEP8, G.EXIT_STALE, G.EXIT_C0, G.EXIT_MEM, G.EXIT_BUSY, G.EXIT_STEP8_RUNNING,
-                PL.GATE_EXIT}) == 7
+                G.EXIT_LANE, G.EXIT_INPUT, PL.GATE_EXIT}) == 9
 
 
 def test_stage_lock_refuses_a_second_run(run_dir, fake_stage):
@@ -1543,15 +1678,29 @@ def test_cluster_pool_placed_beside_a_linked_clusters(cp_run, tmp_path, monkeypa
 
 
 # ======================================================================== the real bodies on a toy run
-# A toy run with a real step 8 (cluster.run --stop-after tophits through minimap2, as test_cluster's toy_run): three
-# organisms near target genomes 101.1, 103.1 and 105.1 (102, 104, 106 are 4% variants), one final MAG (organism 101's
-# genome, selecting 101.1 as its step-1 reference), REFDB lineages under a cache of its own.
+# A toy run with a real step 8 (cluster.run --stop-after tophits through minimap2, as test_cluster's toy_run), one
+# final MAG (organism 101's genome, selecting 101.1 as its step-1 reference) and REFDB lineages under a cache of its
+# own. Targets: 101.1, 103.1, 105.1, their variants 102.1, 104.1 (4%) and 106.1 (15%), and 51 copies of one genome.
+# Organisms: near 101.1 and 103.1; a mosaic of 105.1 and 106.1 and one near 106.1 (their seeds end in a subset merge
+# after three EM rounds that move fragments); one with no target (no_hit); one near the 51 copies (uninformative,
+# ignored by the cover). The build's censoring at -N 1000 cannot occur in a toy: RUN_CHAIN_BUILD pins its argument.
 TOY_SAMPLE = "S"
 TOY_MAG = "S__mag.1"
+# 201.1-251.1: 51 copies of one genome, so its fragments have more than cluster.MAX_TOPHITS (50) top-hit genomes
+# (uninformative); 999.1: a row no build can reach
+TOY_SHARED = [f"{200 + i}.1" for i in range(1, 52)]
 TOY_LINEAGES = {"101.1": ("F1", "G1", "G1 a"), "102.1": ("F1", "G1", "G1 b"), "103.1": ("F1", "G2", "G2 a"),
                 "104.1": ("F1", "G2", "G2 b"), "105.1": ("F1", "G1", "G1 c"), "106.1": ("F1", "G1", "G1 d"),
-                "999.1": ("F9", "G9", "G9 a")}                       # 999.1: a row no build can reach
+                **{g: ("F5", "G5", "G5 a") for g in TOY_SHARED}, "999.1": ("F9", "G9", "G9 a")}
 GOLDEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "greedy_golden.json")
+# run_chain.sh's build step, as taxfold's chain runs it (/mnt/hot/prfba_taxfold_runs/_cpg_prod/<S>/run_chain.sh: cpg_algos
+# run --prod --run-dir $R --work $W --out-root $W/build --half all --variants G1m --uninformative ignore --censor-n 1000)
+RUN_CHAIN_BUILD = ["run", "--prod", "--run-dir", "{R}", "--work", "{W}", "--out-root", "{O}", "--half", "all",
+                   "--variants", "G1m", "--uninformative", "ignore", "--censor-n", "1000"]
+
+
+def _chain_build_argv(R, W, O):
+    return [x.format(R=R, W=W, O=O) for x in RUN_CHAIN_BUILD]
 
 
 def _write_lineages(cache, rows):
@@ -1581,7 +1730,10 @@ def _build_toy(root):
     genomes = {}
     for b, sq in base.items():
         genomes[f"{b}.1"] = sq
-        genomes[f"{b + 1}.1"] = mutate(sq, 0.04)
+        genomes[f"{b + 1}.1"] = mutate(sq, 0.15 if b == 105 else 0.04)
+    shared = genome(6000)
+    for g in TOY_SHARED:
+        genomes[g] = shared
     targets = []
     for g, sq in genomes.items():
         p = os.path.join(tdir, f"{g}.fna")
@@ -1590,12 +1742,18 @@ def _build_toy(root):
     rd = os.path.join(root, "run")
     os.makedirs(os.path.join(rd, "inputs"))
     contigs, ca_rows, rt_rows, r1, r2, org_of = [], [], [], [], [], {}
-    for b in base:
-        org = mutate(base[b], 0.02)
-        org_of[b] = org
+    # the sample's organisms: one near each base target; 107 with no target (no_hit); 201 near the 51 shared copies
+    # (uninformative); 115, a mosaic of 105.1 and 106.1 (half its sites from each), whose fragments sit between the two
+    org_of = {b: mutate(base[b], 0.02) for b in base if b != 105}
+    org_of[107] = genome(30000)
+    org_of[201] = mutate(shared, 0.01)
+    pick = rng.random(30000) < 0.5
+    org_of[115] = "".join(x if k else y for x, y, k in zip(genomes["105.1"], genomes["106.1"], pick))
+    org_of[116] = mutate(genomes["106.1"], 0.01)
+    for b, org in org_of.items():
         for i in range(8):
             L = 1500
-            st = int(rng.integers(0, 30000 - L))
+            st = int(rng.integers(0, len(org) - L))
             name = f"o{b}_f{i}"
             contigs.append((name, org[st:st + L]))
             full = f"{TOY_SAMPLE}__unbinned|{name}"
@@ -1737,8 +1895,7 @@ def test_toy_matches_taxfold_chain(done):
     W, SH = os.path.join(root, "prod"), os.path.join(root, "shadow")
     for cmd in ("targets", "map-mags", "hits"):
         P.main([cmd, "--run-dir", rd, "--work", W, "--threads", "2"])
-    AL.main(["run", "--prod", "--run-dir", rd, "--work", W, "--out-root", os.path.join(W, "build"), "--half", "all",
-             "--variants", "G1m", "--uninformative", "ignore", "--censor-n", "1000"])
+    AL.main(_chain_build_argv(rd, W, os.path.join(W, "build")))
     B = os.path.join(W, "build", "amend1_G1m_all")
     Q.shadow(rd, B, os.path.join(rd, "clusters", "work", "tophits.npz"), SH)
     g = os.path.join(rd, "greedy")
@@ -1823,14 +1980,19 @@ def test_toy_lineages_changed_during_the_build_refuse_the_publish(toy, monkeypat
     from mag_pipeline import cpg_algos as AL
     root, rd = toy
     real = AL.main
+    seen = []
 
     def main_then_rewrite(argv):
+        seen.append(list(argv))
         real(argv)
         _write_lineages(os.path.join(root, "cache"), {**TOY_LINEAGES, "103.1": ("F1", "G1", "G1 e")})
     monkeypatch.setattr(AL, "main", main_then_rewrite)
-    with pytest.raises(G.StaleStage, match="changed while it ran"):
+    with pytest.raises(G.StaleStage, match=r"changed while it ran \(build:lineages;"):
         G.run(rd, threads=2, allow_ungated_recruit=True)
     gdir = os.path.join(rd, "greedy")
+    out_root = seen[0][seen[0].index("--out-root") + 1]
+    assert os.path.dirname(out_root) == os.path.realpath(gdir) and os.path.basename(out_root).startswith(G.TMP_PREFIX)
+    assert seen == [_chain_build_argv(rd, os.path.join(os.path.realpath(gdir), "stage"), out_root)]   # run_chain.sh's
     assert not os.path.exists(os.path.join(gdir, "build")) and not os.path.exists(os.path.join(gdir, "summary.json"))
     assert not [n for n in os.listdir(gdir) if n.startswith(G.TMP_PREFIX)]
     monkeypatch.setattr(AL, "main", real)
@@ -1874,6 +2036,81 @@ def test_toy_memory_refusal_and_no_guard(toy, monkeypatch):
                                                                     "need_gib": G.MEM_FLOOR_GIB}
 
 
+def test_toy_missing_lineages_refuse_before_anything(toy):
+    """A missing REFDB lineage table (MAGP_CACHE unset or wrong) is refused before any sub-stage runs (exit 12), not
+    after targets, map and hits."""
+    root, rd = toy
+    os.remove(os.path.join(root, "cache", "refdb", "lineages.tsv"))
+    with pytest.raises(G.MissingInput, match="lineages.tsv is missing.*set MAGP_CACHE"):
+        G.run(rd, threads=2, allow_ungated_recruit=True)
+    gdir = os.path.join(rd, "greedy")
+    assert not any(os.path.exists(G.record_path(gdir, s)) for s in G.SUBSTAGES)
+    assert not os.path.exists(os.path.join(gdir, "stage"))
+
+
+def test_toy_missing_lineages_on_a_finished_run_is_not_stale(done, monkeypatch):
+    """... and on a finished run it is the same refusal, never a stale build whose advised --redo build would delete
+    the build and its format."""
+    root, rd = done
+    gdir = os.path.join(rd, "greedy")
+    before = _records(gdir)
+    os.remove(os.path.join(root, "cache", "refdb", "lineages.tsv"))
+    for redo in (None, "build"):
+        with pytest.raises(G.MissingInput):
+            G.run(rd, threads=2, allow_ungated_recruit=True, redo=redo)
+    assert _records(gdir) == before and os.path.isfile(os.path.join(gdir, "build", "genomes.tsv"))
+
+
+@pytest.mark.parametrize("what,changed,stale", [
+    ("recruit/plan.json", "build:recruit/plan.json", "build"),           # a build input
+    ("clusters/work/contigs.paf.gz", "hits:contigs.paf.gz", "hits"),     # a step-8 redo: the hits are of other PAFs
+])
+def test_toy_inputs_changed_while_the_build_waits_for_memory(toy, monkeypatch, what, changed, stale):
+    """A keyed input that changes while the build waits for memory refuses before the build (nothing built or
+    published; exit 6); the rerun then names the sub-stage the change makes stale."""
+    root, rd = toy
+    gdir = os.path.join(rd, "greedy")
+    p = os.path.join(rd, what)
+
+    def wait(need, **kw):
+        if what.endswith(".gz"):
+            st = os.stat(p)
+            data = gzip.open(p).read()
+            with gzip.GzipFile(p, "wb", mtime=12345) as fh:             # the same content, another file
+                fh.write(data)
+            os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))            # in step 8's write order: the gate passes
+        else:
+            C.write_json(p, {**C.read_json(p), "edited": True})
+        return {"need_gib": need}
+    monkeypatch.setattr(G, "wait_for_memory", wait)
+    with pytest.raises(G.StaleStage, match=rf"inputs changed while the build waited for memory \({changed}\)"):
+        G.run(rd, threads=2, allow_ungated_recruit=True)
+    assert not os.path.exists(os.path.join(gdir, "build")) and not os.path.exists(os.path.join(gdir, "summary.json"))
+    assert not [n for n in os.listdir(gdir) if n.startswith(G.TMP_PREFIX)]
+    monkeypatch.setattr(G, "wait_for_memory", lambda need, **kw: {"need_gib": need})
+    if stale == "build":                                            # not recorded: the build runs on the new input
+        G.run(rd, threads=2, allow_ungated_recruit=True)
+        assert os.path.isfile(os.path.join(gdir, "summary.json"))
+    else:
+        with pytest.raises(G.StaleStage, match=r"^hits .*--redo hits"):
+            G.run(rd, threads=2, allow_ungated_recruit=True)
+
+
+def test_toy_stamps_are_computed_once_per_run(done, monkeypatch):
+    """The source stamps are computed once, at the start of a run (step8_stamps), and reused by every key and by the
+    build's input checks."""
+    root, rd = done
+    calls = []
+    real = G.source_stamp
+
+    def counting(*funcs):
+        calls.append([f.__name__ for f in funcs])
+        return real(*funcs)
+    monkeypatch.setattr(G, "source_stamp", counting)
+    G.run(rd, threads=2, allow_ungated_recruit=True)
+    assert calls == [["_paf_block", "iter_paf_runs", "genome_hits", "merge_mates"], ["tier_of"]]
+
+
 def test_toy_map_never_reuses_a_paf(toy):
     """A MAG-target PAF left in stage/ without a map record (an interrupted map, then a step-8 redo) is never reused,
     whatever its log says: map-mags runs in a fresh temporary."""
@@ -1892,56 +2129,128 @@ def test_toy_map_never_reuses_a_paf(toy):
         assert "stale" not in text and text.count("\n") > 0
 
 
+def _sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def _table(p):
+    t = pq.read_table(p)
+    return _sha(json.dumps({c: t.column(c).to_pylist() for c in t.column_names}, default=str).encode())
+
+
+def _npz(p):
+    with np.load(p, allow_pickle=False) as z:
+        return {k: _sha(np.ascontiguousarray(z[k]).tobytes()) for k in sorted(z.files)}
+
+
 def _digests(gdir):
     """Content digests of every sub-stage's outputs: parquet as table content (the writer's version is in the
-    file), the PAFs decompressed, metrics.json without 'seconds', the summary's counts."""
-    def sha(b):
-        return hashlib.sha256(b).hexdigest()
-
+    file), the PAFs decompressed, metrics.json without 'seconds', the summary's counts; the hits sub-stage's C0, rows
+    and vocabulary as recorded in hits.json (the gate the build reads)."""
     def f(p):
-        return sha(open(p, "rb").read())
-
-    def table(p):
-        t = pq.read_table(p)
-        return sha(json.dumps({c: t.column(c).to_pylist() for c in t.column_names}, default=str).encode())
+        return _sha(open(p, "rb").read())
     st, b = os.path.join(gdir, "stage"), os.path.join(gdir, "build")
     met = C.read_json(os.path.join(b, "metrics.json"))
     met.pop("seconds")
-    with np.load(os.path.join(st, "hits.npz")) as z:
-        hits = {k: sha(np.ascontiguousarray(z[k]).tobytes()) for k in sorted(z.files)}
+    hj = C.read_json(G.record_path(gdir, "hits"))
     return {"targets": {n: f(os.path.join(st, n)) for n in ("mag_targets.fa", "mag_targets.json")},
-            "map": {n: sha(gzip.open(os.path.join(st, n)).read()) for n in ("mags_contigs.paf.gz", "mags_reads.paf.gz")},
-            "hits": hits,
+            "map": {n: _sha(gzip.open(os.path.join(st, n)).read()) for n in ("mags_contigs.paf.gz",
+                                                                             "mags_reads.paf.gz")},
+            "hits": {**_npz(os.path.join(st, "hits.npz")),
+                     "hits.json": _sha(json.dumps({k: hj[k] for k in ("c0", "hit_rows", "vocab")},
+                                                  sort_keys=True).encode())},
             "build": {**{n: f(os.path.join(b, n)) for n in ("genomes.tsv", "cover.tsv", "fold_genus.tsv",
                                                              "fold_check.tsv", "trajectory.tsv")},
-                      "assignment.parquet": table(os.path.join(b, "assignment.parquet")),
-                      "metrics.json": sha(json.dumps(met, sort_keys=True).encode())},
+                      "assignment.parquet": _table(os.path.join(b, "assignment.parquet")),
+                      "metrics.json": _sha(json.dumps(met, sort_keys=True).encode())},
             "format": {**{n: f(os.path.join(gdir, n)) for n in ("clusters.tsv", "greedy_map.tsv",
                                                                  "synth/manifest.json")},
-                       "fragment_clusters.parquet": table(os.path.join(gdir, "fragment_clusters.parquet")),
-                       "counts": sha(json.dumps(C.read_json(os.path.join(gdir, "summary.json"))["counts"],
-                                                sort_keys=True).encode())}}
+                       "fragment_clusters.parquet": _table(os.path.join(gdir, "fragment_clusters.parquet")),
+                       "counts": _sha(json.dumps(C.read_json(os.path.join(gdir, "summary.json"))["counts"],
+                                                 sort_keys=True).encode())}}
+
+
+def _input_digests(root):
+    """Content digests of the toy's inputs, by the sub-stage that first reads them (gzip decompressed, parquet and
+    npz by content): a change here is the toy's (numpy's streams, the simulator, step 8), not the stage's."""
+    rd = os.path.join(root, "run")
+    w8 = os.path.join(rd, "clusters", "work")
+
+    def f(p):
+        return _sha(open(p, "rb").read())
+    bins = os.path.join(rd, "final", "bins")
+    refs = os.path.join(rd, "recruit", "db", "inputs", "refs")
+    return {"targets": {"final/selection.json": f(os.path.join(rd, "final", "selection.json")),
+                        **{f"final/bins/{n}": f(os.path.join(bins, n)) for n in sorted(os.listdir(bins))},
+                        **{f"refs/{n}": f(os.path.join(refs, n)) for n in sorted(os.listdir(refs))}},
+            "map": {"queries_contigs.fa": f(os.path.join(w8, "queries_contigs.fa")),
+                    "queries_reads.fa.gz": _sha(gzip.open(os.path.join(w8, "queries_reads.fa.gz")).read())},
+            "hits": {n: _sha(gzip.open(os.path.join(w8, n)).read()) for n in ("contigs.paf.gz", "reads.paf.gz")},
+            "build": {**{f"pool.npz:{k}": v for k, v in _npz(os.path.join(w8, "pool.npz")).items()},
+                      **{f"tophits.npz:{k}": v for k, v in _npz(os.path.join(w8, "tophits.npz")).items()},
+                      "recruit/plan.json": f(os.path.join(rd, "recruit", "plan.json")),
+                      "read_assignments.parquet": _table(os.path.join(rd, "recruit", "read_assignments.parquet")),
+                      "lineages.tsv": f(os.path.join(root, "cache", "refdb", "lineages.tsv"))},
+            "format": {"run.json:sample": _sha(json.dumps(C.read_json(os.path.join(rd, "run.json"))["sample"]).encode())}}
+
+
+# the code on each sub-stage's production path: taxfold's modules whole (every helper counts, also those the toy cannot
+# reach: censoring at -N 1000, ties), the stage's own spec and body functions by source
+_CODE_MODULES = {"targets": ("cpg_prod",), "map": ("cpg_prod",), "hits": ("cpg_prod", "cpg_assign"),
+                 "build": ("cpg_prod", "cpg_assign", "cpg_algos", "taxfold"), "format": ("cpg_pool",)}
+_CODE_FUNCS = {"targets": ("spec_targets", "body_targets", "_require_lineages"),
+               "map": ("spec_map", "body_map"),
+               "hits": ("spec_hits", "body_hits", "c0_of"),
+               "build": ("spec_build", "body_build", "build_argv", "_build_lineages", "_reachable_gids",
+                         "lineage_digest", "need_gib", "nfrag"),
+               "format": ("spec_format", "body_format")}
+
+
+def _code_digests():
+    return {sub: {**{f"{m}.py": C.sha256_file(os.path.join(C.PKG, f"{m}.py")) for m in _CODE_MODULES[sub]},
+                  **{f"greedy.{fn}": G.source_stamp(getattr(G, fn)) for fn in _CODE_FUNCS[sub]}}
+            for sub in G.SUBSTAGES}
+
+
+def _changed(got, gold):
+    return sorted(k for k in set(got) | set(gold) if got.get(k) != gold.get(k))
 
 
 def test_toy_golden_digests(done):
     """A missed VERSIONS bump: the toy's outputs are digested and compared with tests/greedy_golden.json, made under
-    the versions it names. The first sub-stage whose outputs changed while its version did not fails the test (bump
-    it; later sub-stages follow through the chained keys); a bumped version asks for new digests. Regenerate with
-    GREEDY_GOLDEN_WRITE=1. Skipped under another minimap2 (the PAFs would differ for that reason alone)."""
+    the versions it names, in this order. (1) A bumped version asks for new digests. (2) A code tripwire: a module or
+    function on a sub-stage's production path that changed (also in branches the toy never reaches) fails, naming
+    each sub-stage: bump the version of every one whose output can change, then regenerate. (3) The toy's own inputs
+    changed (numpy's streams, the simulator, step 8): regenerate, no bump. (4) The first sub-stage whose outputs
+    changed while its version, its code and its inputs did not: bump it (later sub-stages follow through the chained
+    keys). Regenerate with GREEDY_GOLDEN_WRITE=1. Skipped under another minimap2 (the PAFs would differ for that
+    reason alone)."""
     root, rd = done
     got = _digests(os.path.join(rd, "greedy"))
+    inputs, code = _input_digests(root), _code_digests()
     mm2 = C.tool_version(C.MINIMAP2, "--version")
+    regen = "regenerate the golden file (GREEDY_GOLDEN_WRITE=1)"
     if os.environ.get("GREEDY_GOLDEN_WRITE") == "1":
-        C.write_json(GOLDEN, {"made": C.now_ct(), "versions": dict(G.VERSIONS), "minimap2": mm2, "digests": got})
+        C.write_json(GOLDEN, {"made": C.now_ct(), "versions": dict(G.VERSIONS), "minimap2": mm2, "code": code,
+                              "inputs": inputs, "digests": got})
         pytest.skip(f"wrote {GOLDEN}")
     gold = json.load(open(GOLDEN))
     if gold["minimap2"] != mm2:
         pytest.skip(f"golden digests made with minimap2 {gold['minimap2']}, this one is {mm2}")
+    bumped = [s for s in G.SUBSTAGES if gold["versions"][s] != G.VERSIONS[s]]
+    if bumped:
+        pytest.fail(f"VERSIONS changed for {', '.join(bumped)} since the golden file: {regen}")
+    code_changed = {s: _changed(code[s], gold["code"][s]) for s in G.SUBSTAGES}
+    code_changed = {s: c for s, c in code_changed.items() if c}
+    if code_changed:
+        pytest.fail("code on the sub-stages' path changed under unchanged versions: "
+                    + "; ".join(f"{s}: {', '.join(c)}" for s, c in code_changed.items())
+                    + ". For each sub-stage whose output can change, bump VERSIONS[sub]; then " + regen)
     for sub in G.SUBSTAGES:
-        if gold["versions"][sub] != G.VERSIONS[sub]:
-            pytest.fail(f"VERSIONS['{sub}'] is {G.VERSIONS[sub]}, the golden digests are of version "
-                        f"{gold['versions'][sub]}: regenerate them (GREEDY_GOLDEN_WRITE=1)")
+        if inputs[sub] != gold["inputs"][sub]:
+            pytest.fail(f"the toy's inputs for {sub} changed ({', '.join(_changed(inputs[sub], gold['inputs'][sub]))}):"
+                        f" the toy, not the stage; no bump: {regen}")
         if got[sub] != gold["digests"][sub]:
-            changed = sorted(k for k in got[sub] if got[sub][k] != gold["digests"][sub].get(k))
-            pytest.fail(f"{sub}'s outputs changed ({', '.join(changed)}) under version {G.VERSIONS[sub]}: bump "
-                        f"VERSIONS['{sub}'], then regenerate the golden digests (GREEDY_GOLDEN_WRITE=1)")
+            pytest.fail(f"{sub}'s outputs changed ({', '.join(_changed(got[sub], gold['digests'][sub]))}) under "
+                        f"version {G.VERSIONS[sub]}, its code and inputs unchanged: bump VERSIONS['{sub}'], then "
+                        f"{regen}")

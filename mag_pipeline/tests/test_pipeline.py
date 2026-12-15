@@ -459,11 +459,15 @@ def test_head_subsample_with_cluster_is_refused_before_anything_runs(run_dir, fa
 
 
 def test_head_subsample_is_allowed_when_cluster_reads_no_reads(run_dir, fake):
+    """... and the plan stops at cluster: greedy needs step 8's read-pair map, so a --no-reads plan that runs greedy is
+    refused before anything runs (test_no_reads_plan_stops_at_cluster)."""
     cap = {"recruit": "--reads-max-pairs 1000"}
-    assert PL.run(args(run_dir, dry_run=True, stage_args=cap, no_reads=True)) == 0
-    assert PL.run(args(run_dir, dry_run=True, stage_args=dict(cap, cluster="--no-reads"))) == 0
+    assert PL.run(args(run_dir, dry_run=True, stage_args=cap, no_reads=True, until="cluster")) == 0
+    assert PL.run(args(run_dir, dry_run=True, stage_args=dict(cap, cluster="--no-reads"), until="cluster")) == 0
     # an abbreviation cluster's argparse accepts counts too (test_cluster_no_reads_*)
-    assert PL.run(args(run_dir, dry_run=True, stage_args=dict(cap, cluster="--no-read"))) == 0
+    assert PL.run(args(run_dir, dry_run=True, stage_args=dict(cap, cluster="--no-read"), until="cluster")) == 0
+    with pytest.raises(PL.PlanRefused, match="greedy runs after cluster in this plan, but cluster gets --no-reads"):
+        PL.run(args(run_dir, dry_run=True, stage_args=dict(cap, cluster="--no-read")))
     assert PL.run(args(run_dir, dry_run=True, stage_args=cap, only="recruit")) == 0
     assert fake.calls == []
     # stop before cluster: runs, and pipeline.json records recruit's argv
@@ -483,14 +487,29 @@ def test_a_recorded_head_recruit_refuses_a_later_cluster(run_dir, fake):
     with pytest.raises(PL.PlanRefused, match="recorded in pipeline.json"):
         PL.run(args(run_dir, stage_args={"recruit": "--reads-max-pairs 0"}))
     assert len(fake.calls) == n
-    # rerunning recruit on the whole pool, or clustering contigs only, is allowed
+    # rerunning recruit on the whole pool, or clustering contigs only and stopping there, is allowed
     assert PL.run(args(run_dir, dry_run=True, redo="recruit")) == 0
     with pytest.raises(PL.PlanRefused, match="this run's recruit stage"):
         PL.run(args(run_dir, dry_run=True, redo="recruit",
                     stage_args={"recruit": "--reads-max-pairs 5"}))
-    assert PL.run(args(run_dir, stage_args={"cluster": "--no-reads"})) == 0
-    assert [c[0] for c in fake.calls][n:] == ["cluster", "greedy", "cluster-pool", "clearinghouse"]
+    with pytest.raises(PL.PlanRefused, match="greedy runs after cluster"):
+        PL.run(args(run_dir, stage_args={"cluster": "--no-reads"}))
+    assert len(fake.calls) == n
+    assert PL.run(args(run_dir, stage_args={"cluster": "--no-reads"}, until="cluster")) == 0
+    assert [c[0] for c in fake.calls][n:] == ["cluster"]
     assert "--no-reads" in fake.calls[n][1]
+
+
+def test_no_reads_plan_stops_at_cluster(run_dir, fake):
+    """greedy runs taxfold's chain unchanged, which reads step 8's contig and read-pair maps: a plan that runs greedy
+    after a cluster stage with --no-reads (the driver's, or --args) is refused before anything runs or is printed;
+    stopping at cluster is allowed, and so is a plan in which cluster does not run (the gate then judges the recorded
+    step 8: greedy.step8_kinds)."""
+    for kw in ({"no_reads": True}, {"stage_args": {"cluster": "--no-reads"}}):
+        with pytest.raises(PL.PlanRefused, match="Stop at cluster \\(--until cluster\\), or drop --no-reads"):
+            PL.run(args(run_dir, dry_run=True, **kw))
+        assert PL.run(args(run_dir, dry_run=True, until="cluster", **kw)) == 0
+    assert fake.calls == []
 
 
 def test_an_adopted_recruit_is_not_checked(run_dir):
@@ -932,7 +951,7 @@ def test_skip_reads_reason_follows_cluster_no_reads(run_dir, fake, tmp_path):
         d.mkdir()
         C.write_json(str(d / "run.json"), {"sample": "S"})
         fake.run_dir = str(d)
-        assert PL.run(args(d, stage_args={"cluster": tok})) == 0
+        assert PL.run(args(d, stage_args={"cluster": tok}, until="cluster")) == 0   # greedy needs reads
         st = json.load(open(d / "pipeline.json"))
         why = st["stages"]["fragments"]["decisions"]["--skip-reads"]
         assert why == PL.SKIP_READS_WHY_CLUSTER_NO_READS and "step 8" not in why

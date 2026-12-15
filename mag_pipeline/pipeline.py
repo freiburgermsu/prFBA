@@ -97,8 +97,10 @@ or is printed, a plan that runs cluster with reads after such a recruit stage:
     its 'runs' entry).
 It is allowed with --until fragments or earlier, or when cluster gets --no-reads (driver
 --no-reads, or --args 'cluster=--no-reads' or an abbreviation cluster's argparse accepts, e.g.
---no-read); rerunning recruit without the cap (--only recruit, or --redo recruit) lifts it. A
-recruit stage counted by --adopt has no recorded argv and is not checked.
+--no-read) and the plan stops at cluster (--until cluster: greedy needs step 8's read-pair map, so
+a plan that runs greedy after a cluster --no-reads is refused); rerunning recruit without the cap
+(--only recruit, or --redo recruit) lifts it. A recruit stage counted by --adopt has no recorded
+argv and is not checked.
 
 Bookkeeping: RUN/pipeline.json holds, per stage, the argv, status (running / done / failed),
 exit code, start and end times (US Central), wall seconds, peak RSS and log path, plus every
@@ -364,7 +366,8 @@ def check_plan(st, a, steps):
         f"{n}), written to recruit/read_assignments.head{n}.parquet, but cluster reads the whole "
         f"pool's recruit/read_assignments.parquet {table} and has no option to read the head "
         "table (its --max-read-pairs draws a different, random subset). Stop before cluster "
-        "(--until fragments or earlier), cluster contigs only (--args 'cluster=--no-reads'), or "
+        "(--until fragments or earlier), cluster contigs only and stop there (--args "
+        "'cluster=--no-reads' --until cluster: greedy needs read pairs), or "
         "classify the whole pool in recruit (rerun it without --reads-max-pairs: --only recruit, "
         "or --redo recruit to rerun the later stages too)")
 
@@ -375,19 +378,36 @@ def gate_check(run_dir, stage, *, allow_ungated=False, check_pool=None, check_st
     and 'no_recruit' pass; 'absent' passes only with allow_ungated (--allow-ungated-recruit);
     every other state is refused. With check_pool (default: stage cluster or greedy) an existing
     fragments/pool.json must also have been built from the current contig table. With check_step8
-    (default: stage greedy) step 8 must be complete, consistent and built from the current step-6 and
-    step-7 files (greedy.step8_problems). Writes nothing."""
+    (default: stage greedy) the step-7/8 lane must have released the run (runs.lane_release: its last
+    lane line '<S>: rc=0', no 'verify: FAILED'; 'lane_hold'), then step 8 must be complete, consistent,
+    built from the current step-6 and step-7 files and have mapped both contigs and read pairs
+    (greedy.step8_problems). Writes nothing."""
     run_dir = os.path.abspath(run_dir)
     rec = os.path.join(run_dir, "recruit")
     out = _gate_recruit(run_dir, rec, stage, allow_ungated, check_pool)
     if out["ok"] and (stage == "greedy" if check_step8 is None else check_step8):
         from . import greedy as GR          # lazily, as recruit
+        hold = RU.lane_release(run_dir)
+        if hold:
+            # judged before step 8: a run the lane is still in has no complete step 8, and redoing it would start a
+            # second step 8 beside the lane's
+            out.update(ok=False, lane_hold=hold, reason=(
+                f"{hold}. Wait for the lane to finish the run; a run it held (rc=held) or whose verify FAILED is "
+                "checked by hand and released with an '<S>: rc=0 (cleared by hand: <reason>)' line, never by "
+                "redoing step 8 here"))
+            return out
         probs = GR.step8_problems(run_dir)
         out["step8"] = "ok" if not probs else probs
         if probs and all(p.startswith(GR.RUNNING) for p in probs):
             out.update(ok=False, step8_running=True, reason=(
                 "step 8 is not ready for the greedy stage: " + "; ".join(probs)
                 + ". Wait for it to finish, then rerun greedy; do not start cluster on this run while it runs"))
+        elif probs and all(p.startswith(GR.KINDS) for p in probs):
+            out.update(ok=False, reason=(
+                "step 8 is not ready for the greedy stage: " + "; ".join(probs)
+                + ". Classify the read pairs in step 6 (recruit --reads, the whole pool) and redo step 8 with them "
+                  "(cluster --redo pool without --no-reads, --stop-after tophits); a contigs-only run stops at "
+                  "cluster (--until cluster)"))
         elif probs:
             out.update(ok=False, reason=(
                 "step 8 is not ready for the greedy stage: " + "; ".join(probs)
@@ -453,9 +473,16 @@ def check_gate_plan(run_dir, st, a, steps):
     GATE_STAGES stage the plan runs is checked now (gate_check; refused: PlanRefused), unless
     recruit-qc runs before it in this plan (then it is checked when it starts). A plan that runs
     recruit but not recruit-qc before it is refused unless --allow-ungated-recruit (recruit
-    clears the gate). Returns notes (list of str) for run() to print and record."""
+    clears the gate). A plan that runs greedy after a cluster stage with --no-reads is refused
+    (greedy needs step 8's read-pair map). Returns notes (list of str) for run() to print and
+    record."""
     allow = bool(getattr(a, "allow_ungated_recruit", False))
     runs = [s for s, act in steps if act == "run"]
+    if "greedy" in runs and "cluster" in runs[:runs.index("greedy")] and cluster_reads_off(a):
+        raise PlanRefused(
+            "greedy runs after cluster in this plan, but cluster gets --no-reads (the driver's --no-reads or "
+            "--args 'cluster=--no-reads'): greedy runs taxfold's chain unchanged, which needs step 8's read-pair "
+            "map as well as its contig map. Stop at cluster (--until cluster), or drop --no-reads")
     notes = []
     for stage in GATE_STAGES:
         if stage not in runs:
@@ -824,7 +851,8 @@ def add_cli(sub):
     r.add_argument("--threads", type=int, default=8)
     r.add_argument("--no-reads", action="store_true",
                    help="contigs only: recruit without --reads, cluster --no-reads (fragments "
-                        "gets --skip-reads either way: DESIGN 8.3)")
+                        "gets --skip-reads either way: DESIGN 8.3); greedy needs read pairs, so "
+                        "a plan with --no-reads stops at cluster (--until cluster)")
     r.add_argument("--until", choices=STAGES)
     r.add_argument("--only", choices=("init",) + STAGES)
     r.add_argument("--redo", choices=STAGES, help="rerun this stage and every later one")
@@ -834,7 +862,8 @@ def add_cli(sub):
                         "read_assignments.head<N>.parquet) is refused when cluster would then "
                         "run with reads (a later plan that does not rerun recruit is allowed "
                         "only while recruit's whole-pool table is valid; module docstring): "
-                        "add --until fragments (or earlier) or 'cluster=--no-reads'")
+                        "add --until fragments (or earlier), or 'cluster=--no-reads' with "
+                        "--until cluster")
     r.add_argument("--min-free-gb", type=float, default=20.0)
     r.add_argument("--wait-mem-h", type=float, default=6.0)
     r.add_argument("--adopt", action="store_true",

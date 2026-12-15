@@ -28,15 +28,22 @@ modules are recorded, not keyed: a code change under an unchanged version is log
 raises StaleStage naming --redo <sub-stage>; --redo X removes X and every later sub-stage.
 
 Each body runs taxfold's own entry point (cpg_prod.cmd_targets, cmd_map_mags, cmd_hits; cpg_algos.main; cpg_pool.
-write_cluster_format) into a temporary inside greedy/ and publishes its outputs; the record is written last. On
-taxfold's frozen R2_C_D2 chain and on the test toy the outputs equal the chain's (analysis/greedy_stage/PLAN.md).
+write_cluster_format) into a temporary inside greedy/ and publishes its outputs; the record is written last. On the
+test toy the outputs equal the chain's; on R2_C_D2 the parity check is PLAN Verification 2
+(analysis/greedy_stage/PLAN.md).
 
-Before anything runs: recruit-qc's gate, fragments' step-6 stamp and step 8 (step8_problems: complete, consistent
-with its own records and files, at the current flags, built from the current step-6 and step-7 files, and with both
-contigs and read pairs mapped, which the chain reads), as the driver's gate checks them (pipeline.gate_check). A failure exits with its own code and writes nothing: 4 for
-recruit-qc's gate or fragments' pool (pipeline.GATE_EXIT), 5 for step 8, 6 for a stale sub-stage, 7 for C0, 8 for
-memory, 9 when another greedy stage holds the run's lock (greedy/.lock), 10 while step 8 is running (wait, then
-rerun; never redo step 8 meanwhile). Step 8 counts as running while a temporary of a live writer is in
+Before anything runs, as the driver's gate checks them (pipeline.gate_check): recruit-qc's gate, fragments' step-6
+stamp, the step-7/8 lane's release of the run (runs.lane_release, taxfold's chain rule: its last lane line
+'<S>: rc=0' and no 'verify: FAILED' in its lane log) and step 8 (step8_problems: complete, consistent with its own
+records and files, at the current flags, built from the current step-6 and step-7 files, and with both contigs and
+read pairs mapped, which the chain reads); then REFDB's lineage table, which the build reads. Each refusal has its own
+exit code: 4 for recruit-qc's gate or fragments' pool (pipeline.GATE_EXIT), 5 for step 8, 6 for a stale sub-stage, 7
+for C0, 8 for memory, 9 when another greedy stage holds the run's lock (greedy/.lock), 10 while step 8 is running
+(wait, then rerun; never redo step 8 meanwhile), 11 while the lane holds the run (wait for it, or check and clear a
+held run by hand), 12 when the lineage table is missing (set MAGP_CACHE). Refusals 4, 5, 9, 10, 11 and 12, and 6
+raised before a body runs, write nothing. C0 (7), memory (8) and a build whose inputs changed while it waited or ran
+(6) come after targets, map and hits have finished: those keep their outputs and records (a rerun resumes from them),
+and nothing of the build is published. Step 8 counts as running while a temporary of a live writer is in
 clusters/work or a 'mag_pipeline cluster' process has the same clusters/ (its split index may be elsewhere); a
 temporary whose writer is dead is an orphan and is ignored.
 
@@ -64,7 +71,8 @@ SUBSTAGES = ("targets", "map", "hits", "build", "format")
 #: bump a sub-stage's version when its output would change (tests/test_greedy.py holds golden digests per version)
 VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 1, "format": 1}
 BIG_FILE = 64 * 1024 * 1024          # stamped by size and mtime_ns at or above this; sha256 below
-C0_MIN = 0.99                        # the chain owner's rule: C0 "must read passed True"
+# C0's threshold is cpg_prod.C0_MIN (0.99, the chain owner's rule: C0 "must read passed True"): c0_check, the hits key
+# and the build's refusal all read it there
 # memory of the build (GiB): max(base + per_M x fragments / 1e6, floor). Points: 8.39 at 12.15 M (R2_C_D2, -p 0.2,
 # 32.5 M hit rows); 12.68 at 28.12 M (SF2_A_H2O, -p 0.5 hits, 33.0 M hit rows). The floor (12.7 + 2) covers hit-row
 # growth until SF2's -p 0.2 build is measured.
@@ -75,6 +83,7 @@ TMP_PREFIX = ".tmp-"
 LOCK_NAME = ".lock"                  # flock held by a running stage (not a temporary: never swept)
 # exit codes: 4 is pipeline.GATE_EXIT (recruit-qc's gate or fragments' pool refused)
 EXIT_GATE, EXIT_STEP8, EXIT_STALE, EXIT_C0, EXIT_MEM, EXIT_BUSY, EXIT_STEP8_RUNNING = 4, 5, 6, 7, 8, 9, 10
+EXIT_LANE, EXIT_INPUT = 11, 12
 REDO_MARK = ".redo"                  # a --redo whose removal has not finished (resumed by the next run)
 
 
@@ -95,8 +104,22 @@ class Step8Running(Step8Mismatch):
     """Step 8 is running on this run's clusters/: wait for it, then rerun greedy (never redo step 8 meanwhile)."""
 
 
+class SourceChanged(StaleStage):
+    """A keyed function's source on disk is not the code this process loaded (its module was edited since the
+    import): rerun greedy; nothing needs redoing."""
+
+
+class LaneHold(RuntimeError):
+    """The step-7/8 lane has not released the run (runs.lane_release): wait for it, or check and clear a held run by
+    hand; never redo step 8 here."""
+
+
+class MissingInput(RuntimeError):
+    """An input outside the run is missing: REFDB's lineage table, which the build's genus fold reads (MAGP_CACHE)."""
+
+
 class C0Refused(RuntimeError):
-    """The step-8 and MAG-target alignments disagree (C0 below C0_MIN)."""
+    """The step-8 and MAG-target alignments disagree (C0 below cpg_prod.C0_MIN)."""
 
 
 class MemoryRefused(RuntimeError):
@@ -120,14 +143,40 @@ def stamp(path):
     return {"sha256": C.sha256_file(path), "size": st.st_size}
 
 
+def loaded_source(f):
+    """inspect.getsource(f), checked to be f's own block: inspect reads the file on disk at the loaded line numbers, so
+    a module edited since the import (lines inserted or removed above f) would give another function's text. The block
+    must open with f's def (after its decorators) and span the lines f's code has (SourceChanged otherwise). An edit
+    inside f that moves no line is not seen; step8_stamps keeps that window to the moments between the import and the
+    start of a run. (The bytecode cannot be compared: a .pyc's differs from a fresh compile of the same text.)"""
+    src = inspect.getsource(f)
+    code = f.__code__
+    lines = src.splitlines()
+    body = [ln for ln in lines if not ln.lstrip().startswith("@")]
+    head = re.match(rf"\s*(async\s+)?def\s+{re.escape(code.co_name)}\s*\(", body[0]) if body else None
+    last = max((ln for _, _, ln in code.co_lines() if ln is not None), default=code.co_firstlineno)
+    if head is None or last > code.co_firstlineno + len(lines) - 1:
+        raise SourceChanged(f"{f.__module__}.{f.__qualname__}: the source on disk ({code.co_filename}) is not the code "
+                            "this process loaded (edited since the import?): rerun greedy; nothing needs redoing")
+    return src
+
+
 def source_stamp(*funcs):
-    """sha256 of the source of each function, in order: keys the few step-8 functions the stage calls without
-    keying the whole of cluster.py, which is edited often for other reasons."""
+    """sha256 of the source of each function, in order (loaded_source): keys the few step-8 functions the stage calls
+    without keying the whole of cluster.py, which is edited often for other reasons."""
     h = hashlib.sha256()
     for f in funcs:
         h.update(f"{f.__module__}.{f.__qualname__}\n".encode())
-        h.update(inspect.getsource(f).encode())
+        h.update(loaded_source(f).encode())
     return h.hexdigest()
+
+
+def step8_stamps():
+    """The source stamps the hits and build keys hold, computed once per run (_run_locked) right after the imports,
+    so a cluster.py edited during a run cannot change a key half-way: {'step8_source', 'tier_of'}."""
+    from . import cluster as K
+    return {"step8_source": source_stamp(K._paf_block, K.iter_paf_runs, K.genome_hits, K.merge_mates),
+            "tier_of": source_stamp(K.tier_of)}
 
 
 def key_of(*parts):
@@ -179,6 +228,8 @@ _TEMP_PID = re.compile(r"\.tmp\.(\d+)$|^\..+\.part(\d+)$")
 _SPLIT_PID = re.compile(r"^\.mm2split\.(\d+)$")
 #: every problem of a running step 8 starts with this (pipeline.gate_check gives those another remedy)
 RUNNING = "step 8 is running"
+#: every problem of step8_kinds starts with this (pipeline.gate_check gives those another remedy)
+KINDS = "step 8 did not map"
 
 
 def _temp_pid(name):
@@ -445,8 +496,8 @@ def step8_kinds(run_dir):
     mp = _json(os.path.join(os.path.abspath(run_dir), "clusters", "work", "map.json")) or {}
     missing = [k for k in ("contigs", "reads") if not isinstance(mp.get(k), dict)]
     if missing:
-        return [f"step 8 did not map {' or '.join(missing)}: the greedy stage (taxfold's chain) needs step 8's "
-                "contig and read-pair maps"]
+        return [f"{KINDS} {' or '.join(missing)}: the greedy stage (taxfold's chain) needs step 8's contig and "
+                "read-pair maps"]
     return []
 
 
@@ -657,7 +708,9 @@ def run(run_dir, *, threads=8, redo=None, stop_after=None, wait_mem_h=WAIT_MEM_H
     run_dir = os.path.abspath(run_dir)
     gate = PL.gate_check(run_dir, STAGE, allow_ungated=allow_ungated_recruit)
     if not gate["ok"]:
-        # gate_check sets 'step8' only once recruit-qc's gate and fragments' pool have passed
+        # gate_check sets 'lane_hold', then 'step8', only once recruit-qc's gate and fragments' pool have passed
+        if gate.get("lane_hold"):
+            raise LaneHold(gate["reason"])
         if gate.get("step8_running"):
             raise Step8Running(gate["reason"])
         raise (Step8Mismatch if isinstance(gate.get("step8"), list) else GateRefused)(gate["reason"])
@@ -739,7 +792,7 @@ def _check_before(ctx, gdir, upto):
 def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, mem_guard):
     sweep_tmp(gdir)
     ctx = {"run_dir": run_dir, "gdir": gdir, "threads": threads, "wait_mem_h": wait_mem_h, "mem_guard": mem_guard,
-           "gate": gate}
+           "gate": gate, "stamps": step8_stamps(), "specs": {}}
     pending = _pending_redo(gdir, redo)
     starts = [s for s in (redo, pending) if s]
     if starts:
@@ -756,6 +809,7 @@ def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, m
     prev = None
     for sub in SUBSTAGES:
         spec = SPECS[sub](ctx, prev)
+        ctx["specs"][sub] = spec                 # what this invocation keyed (body_build checks it again)
         key = key_of(prev, VERSIONS[sub], spec["inputs"], spec["params"])
         state, rec = check_finished(gdir, sub, key)
         if state == "done":
@@ -804,6 +858,14 @@ def _lineages_tsv():
     return os.path.join(C.CACHE_ROOT, "refdb", "lineages.tsv")
 
 
+def _require_lineages():
+    """MissingInput when REFDB's lineage table is missing: refused before anything runs (spec_targets) and never
+    keyed as absent (spec_build), so a wrong MAGP_CACHE cannot read as a stale build."""
+    if not os.path.isfile(_lineages_tsv()):
+        raise MissingInput(f"{_lineages_tsv()} is missing: REFDB's lineage table, which the build's genus fold reads "
+                           "(set MAGP_CACHE to the cache that holds refdb/)")
+
+
 def _reachable_gids(ctx):
     """The gids the build can reach: hits.npz's vocabulary and the MAGs' selected step-1 references (None before
     the hits sub-stage has published hits.npz)."""
@@ -819,14 +881,14 @@ def _reachable_gids(ctx):
 
 
 def _build_lineages(ctx):
-    gids, lin = _reachable_gids(ctx), _lineages_tsv()
-    if gids is None or not os.path.isfile(lin):
-        return None
-    return lineage_digest(lin, gids)
+    _require_lineages()
+    gids = _reachable_gids(ctx)
+    return None if gids is None else lineage_digest(_lineages_tsv(), gids)
 
 
 def spec_targets(ctx, prev):
     from . import cpg_prod as P
+    _require_lineages()                  # the build reads it: refuse before anything runs, not after hits
     rd = ctx["run_dir"]
     sel = _json(os.path.join(rd, "final", "selection.json"))
     refs = P.selected_step1_refs(sel) if isinstance(sel, dict) else []
@@ -892,8 +954,8 @@ def spec_hits(ctx, prev):
     w8 = _w8(ctx)
     return {"inputs": {**{n: stamp(os.path.join(w8, n)) for n in ("contigs.paf.gz", "reads.paf.gz")},
                        **{f"{n}.json": _fingerprint(os.path.join(w8, f"{n}.json")) for n in ("pool", "map", "tophits")}},
-            "params": {"step8_source": source_stamp(K._paf_block, K.iter_paf_runs, K.genome_hits, K.merge_mates),
-                       "fragsearch": K.fragsearch_sha256(), "c0_min": P.C0_MIN}}
+            "params": {"step8_source": ctx["stamps"]["step8_source"], "fragsearch": K.fragsearch_sha256(),
+                       "c0_min": P.C0_MIN}}
 
 
 def c0_of(gdir, run_dir):
@@ -950,13 +1012,35 @@ def spec_build(ctx, prev):
                                        th=[K.TH_OK, K.TH_NO_HIT, K.TH_UNINFORMATIVE],
                                        fragment_status={str(k): v for k, v in K.FRAGMENT_STATUS.items()},
                                        min_members=K.MIN_MEMBERS, min_bp=K.MIN_BP),
-                       "tier_of": source_stamp(K.tier_of)}}
+                       "tier_of": ctx["stamps"]["tier_of"]}}
+
+
+def build_argv(params, run_dir, work, out_root):
+    """run_chain.sh's build step: cpg_algos run --prod with its arguments (from the build key's params, so the key is
+    what runs)."""
+    return ["run", "--prod", "--run-dir", run_dir, "--work", work, "--out-root", out_root, "--half", params["half"],
+            "--variants", params["variant"], "--uninformative", params["uninformative"],
+            "--censor-n", str(params["censor_n"])]
+
+
+def _changed_inputs(ctx):
+    """The inputs keyed by this invocation (ctx['specs'], targets to build) that differ now: '<sub>:<input>' names.
+    The build reads step 8's pool and top hits, the stage's hits and targets and the lineages; a step-8 redo, or a
+    REFDB lineage change, while the build waits for memory or runs would otherwise publish a build of mixed inputs
+    under the old key."""
+    changed = []
+    for sub in SUBSTAGES[:SUBSTAGES.index("build") + 1]:
+        was = ctx["specs"][sub]["inputs"]
+        now = SPECS[sub](ctx, None)["inputs"]
+        changed += [f"{sub}:{k}" for k in sorted(set(was) | set(now)) if was.get(k) != now.get(k)]
+    return changed
 
 
 def body_build(ctx, spec):
-    """cpg_algos run --prod with run_chain.sh's arguments (from spec['params'], so the key is what runs), after C0
-    and the memory guard. The REFDB lineages the build can reach are digested again after it: a change (a concurrent
-    step-7/8 ensure_lineages) refuses the publish."""
+    """cpg_algos run --prod with run_chain.sh's arguments (build_argv), after C0 and the memory guard. Every input
+    keyed by this invocation (targets to build: step 8's files, the stage's own, the REFDB lineages the build can
+    reach) is stamped again after the memory wait and after the build: a change (a step-8 redo, a concurrent
+    ensure_lineages) refuses before the build or before the publish."""
     import resource
     from . import cpg_algos as AL
     from . import cpg_prod as P
@@ -965,24 +1049,24 @@ def body_build(ctx, spec):
     if not (c0 or {}).get("passed"):
         raise C0Refused(f"C0 did not pass ({c0}): the step-8 and MAG-target alignments must agree on at least "
                         f"{P.C0_MIN:.0%} of their shared (fragment, step-1 reference) pairs; nothing was built")
-    if not os.path.isfile(_lineages_tsv()):
-        raise FileNotFoundError(f"{_lineages_tsv()}: REFDB lineages, which the genus fold reads (set MAGP_CACHE)")
     n = nfrag(rd)
     need = need_gib(n)
     if ctx["mem_guard"]:
         mem = wait_for_memory(need, wait_h=ctx["wait_mem_h"])
     else:
         mem = {"guard": "off (--no-mem-guard)", "need_gib": round(need, 2)}
+    changed = _changed_inputs(ctx)
+    if changed:
+        raise StaleStage(f"inputs changed while the build waited for memory ({', '.join(changed)}): nothing was "
+                         "built; rerun greedy")
     tmp = tmp_dir(gdir, "build")
     t0 = time.time()
     try:
-        AL.main(["run", "--prod", "--run-dir", rd, "--work", _stage_files(ctx), "--out-root", tmp,
-                 "--half", p["half"], "--variants", p["variant"], "--uninformative", p["uninformative"],
-                 "--censor-n", str(p["censor_n"])])
-        after = _build_lineages(ctx)
-        if after != spec["inputs"]["lineages"]:
-            raise StaleStage("the REFDB lineages of the genomes this build can reach changed while it ran (a "
-                             "concurrent step-7/8 ensure_lineages?): nothing was published; rerun greedy")
+        AL.main(build_argv(p, rd, _stage_files(ctx), tmp))
+        changed = _changed_inputs(ctx)
+        if changed:
+            raise StaleStage(f"inputs changed while it ran ({', '.join(changed)}; for build:lineages, a concurrent "
+                             "step-7/8 ensure_lineages?): nothing was published; rerun greedy")
         publish(os.path.join(tmp, f"amend1_{p['variant']}_{p['half']}"), os.path.join(gdir, "build"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1033,6 +1117,12 @@ def _cli(a):
     try:
         run(a.run_dir, threads=a.threads, redo=a.redo, stop_after=a.stop_after, wait_mem_h=a.wait_mem_h,
             mem_guard=not a.no_mem_guard, allow_ungated_recruit=a.allow_ungated_recruit)
+    except LaneHold as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_LANE)
+    except MissingInput as exc:
+        print(f"greedy refused: {exc}", file=sys.stderr)
+        sys.exit(EXIT_INPUT)
     except GateRefused as exc:
         print(f"greedy refused: {exc}", file=sys.stderr)
         sys.exit(EXIT_GATE)

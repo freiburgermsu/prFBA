@@ -1050,7 +1050,8 @@ shortfall is reported.
   cluster with reads after a recruit stage with `--reads-max-pairs N` (this run's, or the one
   `pipeline.json` records), because cluster reads only the whole pool's
   `read_assignments.parquet`; a head subsample is used with `--until fragments` or earlier, or
-  with cluster `--no-reads`.
+  with cluster `--no-reads` and `--until cluster` (greedy needs read pairs: since 2026-12-15 a plan
+  that runs greedy after a cluster `--no-reads` is refused).
 * **Driver gate check (2026-12-04 CST).** Before fragments and before cluster, `pipeline run`
   checks recruit-qc's gate (`pipeline.gate_check`): applied passes; legacy, stale and
   incomplete are refused with the remedy named (rerun recruit-qc: `--only recruit-qc` or
@@ -1627,18 +1628,27 @@ on their coverage and internal likeness".
   runs from the last sub-stage back, each record first, and an interrupted one is finished by the next run
   without a new check (`greedy/.redo`, written atomically; a corrupted mark redoes every sub-stage). A module changed under an unchanged version is logged and appended to the record's
   `code_seen`, once per new hash.
-* **Step 8 first.** `pipeline.gate_check(run, "greedy")` = recruit-qc's gate (exit 4), then
-  `greedy.step8_problems`. A running step 8 (a temporary of a live writer in `clusters/work`, or a
-  `mag_pipeline cluster` process on the same `clusters/`) is reported alone and exits 10: wait, never redo
-  step 8 meanwhile. Otherwise (exit 5): records present and chained, kinds mapped as the pool holds them,
-  today's flags in map.json and in the minimap2 logs, top hits and pool made under today's cluster constants,
-  files in step 8's write order, no imported PAFs, and every step-6/7 file in `pool.json` `params.inputs`
+* **The lane, then step 8.** `pipeline.gate_check(run, "greedy")` = recruit-qc's gate (exit 4), then the
+  step-7/8 lane's release of the run (`runs.lane_release`, taxfold's chain rule: its last lane line
+  `<S>: rc=0`, no `verify: FAILED` in `<S>.out`; a run without lane lines passes; exit 11, judged before
+  step 8, since a run the lane is still in has no finished step 8), then `greedy.step8_problems`. A running
+  step 8 (a temporary of a live writer in `clusters/work`, or a `mag_pipeline cluster` process on the same
+  `clusters/`) is reported alone and exits 10: wait, never redo step 8 meanwhile. Otherwise (exit 5):
+  records present and chained, kinds mapped as the pool holds them and both mapped (contigs and read pairs:
+  the chain reads both; the driver refuses a plan that runs greedy after a cluster `--no-reads`), today's
+  flags in map.json and in the minimap2 logs, top hits and pool made under today's cluster constants, files
+  in step 8's write order, no imported PAFs, and every step-6/7 file in `pool.json` `params.inputs`
   unchanged. Temporaries of a dead step 8 (no such pid, or a pid reused by a process started after the
-  temporary last changed) are orphans: not refused, listed as `step8_orphans`.
+  temporary last changed) are orphans: not refused, listed as `step8_orphans`. REFDB's lineage table must
+  exist before anything runs (exit 12; never keyed as absent).
+* **Inputs during the build.** Every input keyed by the invocation (targets to build) is stamped again after
+  the memory wait and after the build; a change (a step-8 redo, a concurrent lineage change) refuses before
+  the build or before the publish (exit 6). The source stamps of the step-8 functions are computed once per
+  run, right after the imports, and each must be the function's own block in the file on disk.
 * **Memory.** The build waits (up to `--wait-mem-h` 12 h, then exit 8) for max(6 + 0.35 × fragments / 1e6,
   14.7) GiB + `KEEP_FREE_GB` + the lane's step-8 reserve (50 GB while the step-7/8 lane's current run is in
-  step 8). CPU only: minimap2 stays on step 8's alignment-score scale and the build is single-thread
-  sparse work.
+  step 8 or waiting for memory to start it). CPU only: minimap2 stays on step 8's alignment-score scale and
+  the build is single-thread sparse work.
 * **Placement.** `greedy/`, `pool/` and `clearinghouse/` are made beside a symlinked `clusters/`
   (`runs.place_beside_clusters`); every temporary is inside `greedy/`; one stage per run (`greedy/.lock`,
   exit 9).
@@ -1675,8 +1685,9 @@ on their coverage and internal likeness".
   genomes: the driver passes `--clusters-subdir greedy` to both. clearinghouse's no-hit fragments are step 8's
   (`clusters/work`); the subdir only names the cluster table it reads. `cluster-pool` runs as
   above. `clearinghouse` runs `clearinghouse local` (export, the sylph reads profile against
-  `MAGP_CH_SYLPH_DB`, and the summary); its contig search stays a poplar batch. With
-  `cluster --no-reads` there are no no-hit pairs, so the reads part is skipped.
+  `MAGP_CH_SYLPH_DB`, and the summary); its contig search stays a poplar batch. Run alone after a
+  `cluster --no-reads` (the driver no longer reaches it then: greedy needs read pairs), it has no
+  no-hit pairs, so the reads part is skipped.
 
 ## 10. Compute placement
 

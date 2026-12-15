@@ -326,6 +326,45 @@ differs from the plan above:
     - golden digests (`tests/greedy_golden.json`, under minimap2 2.28-r1209).
   - Suite: 1305 passed, 27 skipped.
 
+### Review of the bodies (2026-12-15) and the fixes
+
+A 9-agent review of 951615d (five lenses: parity, keys, ops, tests, rules; each finding verified by an independent
+agent) found no parity problem. These findings were confirmed (all minor after verification), and these are the fixes:
+- **ops 0: the chain's lane preconditions were missing.** run_chain.sh and run_sample.sh start only when the run's
+  last lane line is `<S>: rc=0` and `<S>.out` has no `verify: FAILED`; lane.sh's `rc=held` relies on that. Now
+  `runs.lane_release`, checked by `pipeline.gate_check` for greedy before step 8 (a run the lane is still in has no
+  finished step 8, and the step-8 remedy would start a second one): `LaneHold`, exit 11, remedy "wait, or check and
+  clear by hand".
+- **ops 1: the lane reserve missed the pre-step-8 wait.** `runs.lane_state` now reserves on `step 8 to top hits` or
+  `waiting for memory` in the lane run's `.out`, run_sample.sh's regex (the owner's 12-14 rule). This also moves
+  the driver's wait for cluster-pool and clearinghouse.
+- **keys 0: build inputs were keyed before a memory wait of up to 12 h.** Every input keyed by the invocation
+  (targets to build) is stamped again after the wait and after the build (`_changed_inputs`); a change refuses
+  before the build or before the publish (exit 6). Keys are unchanged.
+- **keys 1: `inspect.getsource` reads the file on disk.** The stamps are computed once per run (`step8_stamps`, at
+  the start of `_run_locked`), and `loaded_source` refuses a block that is no longer the function's own (its def
+  line, its line span): `SourceChanged`, a `StaleStage`. A bytecode comparison was tried and dropped: the `.pyc`'s
+  `LOAD_GLOBAL` differs from a fresh compile of the same text (`cluster._paf_block`). Same stamp values.
+- **keys 3 / ops 2: a missing lineage table was keyed as None.** A resume without `MAGP_CACHE` read as a stale
+  build, and the advised `--redo build` deleted the build. Now `MissingInput`, exit 12, before any sub-stage runs.
+- **rules 0: `--no-reads` dead-ended at greedy.** `check_gate_plan` refuses a plan that runs greedy after a cluster
+  `--no-reads`; the gate gives a contigs-only step 8 its own remedy (classify reads, redo step 8, or `--until
+  cluster`); check_plan's message, the help texts, README, DESIGN and test_pipeline follow.
+- **rules 1 and 2: docstring.** The "writes nothing" sentence is split by exit code; the R2_C_D2 parity claim is
+  now limited to the toy until Verification 2 is recorded.
+- **tests 0: the toy did not reach the production paths.** It now has an organism with no target (no_hit), one near
+  51 copies of a genome (uninformative, ignored by the cover), and a mosaic of 105.1 and 106.1 with an organism
+  near 106.1 (three EM rounds with moved fragments, one subset merge). Censoring at -N 1000 cannot happen in a toy,
+  so the build's argv is asserted equal to run_chain.sh's literal (`RUN_CHAIN_BUILD`). For edits in branches no
+  toy reaches, the golden file has a code tripwire: the cpg_* modules whole and the stage's spec and body
+  functions, per sub-stage; a change fails, naming each sub-stage, until versions are bumped where output can
+  change and the file is regenerated.
+- **tests 1 and 2: golden attribution.** The hits digest includes hits.json's C0, rows and vocabulary; the golden
+  file holds the toy's input digests, so a change in the toy's inputs asks for regeneration, not a bump.
+- Refuted, and left as they were: hits keyed on tophits.json and C0_MIN; the lineage "before" timing; the chain arm
+  of the toy test running the moved modules (equality with frozen code is Verification 2's job). `greedy.C0_MIN`,
+  dead, was removed; C0's threshold is `cpg_prod.C0_MIN`.
+
 ## Open, not decided here (Andrew's)
 - Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
   (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is

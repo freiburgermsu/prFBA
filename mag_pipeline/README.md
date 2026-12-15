@@ -101,19 +101,26 @@ from `greedy/`; clearinghouse only when its export names `greedy/`, still matche
 table and step 8's `pool.npz`, and was summarized after it with the no-hit reads profiled), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
 own memory guard the driver waits until FM has the stage's expected peak plus `--min-free-gb`
 (20 GB, the FM rule since 2026-12-11) available, plus 50 GB while the step-7/8 lane's current run
-is in step 8 (`runs.lane_state`, from `/mnt/hot/magp_s78/lane.status`; `MAGP_LANE_STATUS=''`
-turns it off, `MAGP_LANE_STEP8_GB` changes it).
+is in step 8 or waiting for memory to start it (`runs.lane_state`, from
+`/mnt/hot/magp_s78/lane.status`: 'step 8 to top hits' or 'waiting for memory' in its `<S>.out`,
+the taxfold owner's rule; `MAGP_LANE_STATUS=''` turns it off, `MAGP_LANE_STEP8_GB` changes it).
 
 * greedy (`greedy.py`; DESIGN 9.0a) runs its sub-stages targets → map → hits → build → format,
-  each with a record and a content key, and refuses before writing anything when step 8 is
-  incomplete, inconsistent, not at today's flags, built from step-6/7 files that changed since,
-  made under other cluster constants (top-hit ratio, cap, credited statuses, seed): exit 4 for
-  recruit-qc's gate, 5 for step 8, 6 for a stale sub-stage (`--redo SUB` named; checked before a
-  `--redo` removes anything), 7 when C0 (the step-8 and MAG-target alignments' agreement) is below
-  0.99, 8 when memory stayed short for `--wait-mem-h` (12 h), 9 when another greedy stage holds
-  `greedy/.lock`, and 10 while step 8 is still running (a temporary of a live writer in
+  each with a record and a content key. It refuses before writing anything while the step-7/8 lane
+  has not released the run (`runs.lane_release`, taxfold's chain rule: the run's last lane line
+  must be `<S>: rc=0` and its `<S>.out` must not hold `verify: FAILED`; a held run is checked and
+  cleared by hand), when step 8 is incomplete, inconsistent, not at today's flags, built from
+  step-6/7 files that changed since, made under other cluster constants (top-hit ratio, cap,
+  credited statuses, seed) or without read pairs, and when REFDB's lineage table is missing. Exit 4
+  for recruit-qc's gate, 5 for step 8, 6 for a stale sub-stage (`--redo SUB` named; checked before
+  a `--redo` removes anything), 7 when C0 (the step-8 and MAG-target alignments' agreement) is
+  below 0.99, 8 when memory stayed short for `--wait-mem-h` (12 h), 9 when another greedy stage
+  holds `greedy/.lock`, 10 while step 8 is still running (a temporary of a live writer in
   `clusters/work`, or a `mag_pipeline cluster` process on the same `clusters/`): wait for it, then
-  rerun greedy; never redo step 8 meanwhile. Temporaries of a dead step 8 (a stopped or killed
+  rerun greedy; never redo step 8 meanwhile; 11 while the lane holds the run, 12 when the lineage
+  table is missing (set `MAGP_CACHE`). C0 (7), memory (8) and a build whose inputs changed while
+  it waited for memory or ran (6) come after targets, map and hits, which keep their outputs and
+  records; nothing of the build is published. Temporaries of a dead step 8 (a stopped or killed
   unit; its pid gone, or reused by a process started after the temporary last changed) are not
   refused; `pipeline gate-check --stage greedy` lists them as `step8_orphans`, to delete by hand.
   An interrupted `--redo` is finished by the next run, the driver's included (`greedy/.redo`,
@@ -150,7 +157,9 @@ turns it off, `MAGP_LANE_STEP8_GB` changes it).
   recorded in the fragments stage record of `pipeline.json` (`decisions`, also in its attempt)
   and follows the arguments of the run that starts fragments: with reads in use, they stay out of
   step 7 and go to step 8 unrouted; with `--args 'cluster=--no-reads'` they are classified in
-  step 6 only; with `--no-reads` no stage uses them. In the last two cases the flag only keeps
+  step 6 only; with `--no-reads` no stage uses them (both stop at cluster: `--until cluster`, since
+  greedy needs step 8's read-pair map and a plan that runs it after cluster `--no-reads` is
+  refused). In the last two cases the flag only keeps
   fragments' reads gate from refusing. `fragments/summary.json` `reads` records the gate's
   outcome (`eligible_skipped` when a read pair could reach a floor, else `too_short`, `no_reads`
   or `no_floor`).
@@ -174,7 +183,8 @@ turns it off, `MAGP_LANE_STEP8_GB` changes it).
     entry).
 
   Use the head subsample with `--until fragments` (or earlier) or with `--args
-  'cluster=--no-reads'` (or an abbreviation cluster accepts, e.g. `--no-read`); rerunning recruit
+  'cluster=--no-reads'` (or an abbreviation cluster accepts, e.g. `--no-read`) and `--until
+  cluster`; rerunning recruit
   without the cap (`--only recruit`, or `--redo recruit`) lifts the refusal. A recruit stage
   counted by `--adopt` has no recorded argv and is not checked.
 

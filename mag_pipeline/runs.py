@@ -36,6 +36,12 @@ LANE_STATUS_DEFAULT = "/mnt/hot/magp_s78/lane.status"
 LANE_STEP8_GB_ENV = "MAGP_LANE_STEP8_GB"
 LANE_STEP8_GB = 50.0          # the taxfold owner's estimate (12-11 ~2:55 PM CST): SF2_A_H2O's read map at -p 0.2
 LANE_STEP8_MARK = "step 8 to top hits"
+# the lane's current run holds the reserve once its .out shows either: in step 8, or waiting for memory to start it
+# (s78_one.sh waits for NEED_GB before step 8; the owner's 12-14 rule in cpg_pool/run_sample.sh: "a pool step must not
+# take it first"). The same regex as run_sample.sh's grep -qE.
+LANE_RESERVE_MARKS = re.compile(r"step 8 to top hits|waiting for memory")
+#: a line of the lane's .out that fails the run for the greedy stage (taxfold's chain rule: run_chain.sh, run_sample.sh)
+LANE_VERIFY_FAILED = "verify: FAILED"
 # directory inputs: their other files are stamped too, at most DIR_STAMP_DEPTH levels below
 # the directory and at most DIR_STAMP_MAX_FILES of them (then 'truncated'); sha256 up to
 # DIR_HASH_MAX, size and mtime only above (pilot: 120 files, 0.46 GB hashed in 0.4-0.7 s)
@@ -287,9 +293,10 @@ def lane_state(status_path=None):
 
     The status file is status_path, else MAGP_LANE_STATUS, else LANE_STATUS_DEFAULT; an empty MAGP_LANE_STATUS turns
     the reserve off. The reserve is MAGP_LANE_STEP8_GB (default 50) when the file exists, its last '<S>: start' run has
-    no '<S>: rc=' line after that start, <dir of the file>/<S>.out contains 'step 8 to top hits', and a process still
-    runs s78_one.sh for <S> (_lane_run_alive; a lane killed mid-run leaves no rc= line); else 0. Read afresh at each
-    call, so a memory wait sees the lane move."""
+    no '<S>: rc=' line after that start, <dir of the file>/<S>.out contains 'step 8 to top hits' or 'waiting for
+    memory' (LANE_RESERVE_MARKS: in step 8, or waiting to start it), and a process still runs s78_one.sh for <S>
+    (_lane_run_alive; a lane killed mid-run leaves no rc= line); else 0. 'in_step8' is True from that .out match on.
+    Read afresh at each call, so a memory wait sees the lane move."""
     path = status_path if status_path is not None else os.environ.get(LANE_STATUS_ENV, LANE_STATUS_DEFAULT)
     out = {"reserve_gb": 0.0, "lane_run": None, "in_step8": False, "status": path or "off"}
     if not path or not os.path.isfile(path):
@@ -309,7 +316,7 @@ def lane_state(status_path=None):
     out["lane_run"] = cur
     try:
         with open(os.path.join(os.path.dirname(path), f"{cur}.out"), errors="replace") as fh:
-            out["in_step8"] = LANE_STEP8_MARK in fh.read()
+            out["in_step8"] = LANE_RESERVE_MARKS.search(fh.read()) is not None
     except OSError:
         return out
     if not out["in_step8"] or not _lane_run_alive(cur):
@@ -324,6 +331,49 @@ def lane_state(status_path=None):
 def lane_reserve_gb(status_path=None):
     """lane_state(status_path)['reserve_gb']."""
     return lane_state(status_path)["reserve_gb"]
+
+
+def lane_sample(run_dir):
+    """The run's sample as the lane names it: run.json 'sample', else the run directory's name up to its first '.'
+    (run_sample.sh's rule: R2_C_D2.combined_031 -> R2_C_D2)."""
+    try:
+        s = (C.read_json(os.path.join(run_dir, "run.json")) or {}).get("sample")
+    except (OSError, ValueError, AttributeError):
+        s = None
+    return s or os.path.basename(os.path.abspath(run_dir)).split(".")[0]
+
+
+def lane_release(run_dir, status_path=None):
+    """None when the step-7/8 lane has released the run, else why not: taxfold's chain rule (run_sample.sh, run_chain.sh),
+    which the greedy stage replaces. The status file is chosen as in lane_state (an empty MAGP_LANE_STATUS turns the
+    check off; a missing file passes). When the file has lines for the run's sample ('[time] <S>: ...'), the last must
+    carry '<S>: rc=0' (a run in progress, failed, or held by the lane, 'rc=held', is not released; a held run is cleared
+    by hand with an 'rc=0 (cleared by hand: ...)' line); a run with no lines is not a lane run and passes. In both cases
+    <dir of the file>/<S>.out must not contain 'verify: FAILED'."""
+    path = status_path if status_path is not None else os.environ.get(LANE_STATUS_ENV, LANE_STATUS_DEFAULT)
+    if not path or not os.path.isfile(path):
+        return None
+    sample = lane_sample(run_dir)
+    mine = re.compile(rf"(^|\] ){re.escape(sample)}: ")
+    try:
+        with open(path, errors="replace") as fh:
+            lines = [ln.rstrip("\n") for ln in fh if mine.search(ln)]
+    except OSError as exc:
+        return f"the lane status {path} is unreadable ({exc})"
+    if lines and f"{sample}: rc=0" not in lines[-1]:
+        return (f"the step-7/8 lane has not released {sample}: its last line in {path} is {lines[-1]!r}, not "
+                f"'{sample}: rc=0'")
+    out = os.path.join(os.path.dirname(path), f"{sample}.out")
+    try:
+        with open(out, errors="replace") as fh:
+            failed = LANE_VERIFY_FAILED in fh.read()
+    except FileNotFoundError:
+        failed = False
+    except OSError as exc:
+        return f"the lane's log {out} is unreadable ({exc})"
+    if failed:
+        return f"the lane's verify FAILED for {sample} ({out} holds '{LANE_VERIFY_FAILED}')"
+    return None
 
 
 def _remove(path):

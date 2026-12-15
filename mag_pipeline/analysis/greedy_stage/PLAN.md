@@ -445,6 +445,15 @@ So the slowness was FM's memory, not the stage. `body_build` now turns numpy's m
 (`no_numpy_hugepages`, numpy's runtime switch, restored after; recorded in build.json). Outputs and keys are
 unchanged (no version bump; the golden code stamp of `body_build` was regenerated). Taxfold's chain builds run
 the same code on the same machine; that is the taxfold owner's call.
+- The in-code switch itself, checked 5:21-5:29 PM CST: the chain's build command run inside
+  `with no_numpy_hugepages():` (the stage's own wrapper; scratch unit, same inputs) printed `off`, finished in
+  453 s (381 s user, 70 s system), and the process's AnonHugePages (/proc/<pid>/smaps_rollup, 16 samples 30 s
+  apart) stayed 0 kB throughout. Its outputs equal the stage's parity build (`genomes.tsv`, `fold_*.tsv`,
+  `cover.tsv`, `trajectory.tsv`, `assignment.parquet` byte for byte; `metrics.json` equal but for `seconds`).
+  Files: /mnt/hot/magp_greedy_parity/R2_C_D2/thp_ctx/.
+- What it saves depends on FM's memory at the time: on R2_C_D2 the build took 3720 s with the madvise in the
+  parity unit and 794 s in the chain on 12-11, against 453-508 s without it. So up to about 50 min a build, and a
+  few minutes when memory is not fragmented.
 
 ### Verification 2 and 3: results (2026-12-15)
 
@@ -600,8 +609,9 @@ digest. Then an independent review of the ported bodies, then the landing.
   ran from one worktree while fixes went into a second; the second was merged back by fast-forward and removed.
 - The parity run doubled as a performance measurement. The stage records seconds and peak memory and the unit ran
   under `/usr/bin/time`, so the 4.7× slower build was visible at once. A side-by-side test traced it to FM's
-  transparent huge pages, not to the stage (PLAN, "The build's speed"). The fix saves about 50 min per build:
-  38 runs and SF2's larger pools were next.
+  transparent huge pages, not to the stage (PLAN, "The build's speed"). The fix saved up to about 50 min on this
+  build (a few minutes when FM's memory is not fragmented), with outputs unchanged, checked once more on the code
+  path itself: 38 runs and SF2's larger pools were next.
 - Checking the fixed code on the real finished run (a resume that is a no-op, keys unchanged) before calling the
   fixes done.
 

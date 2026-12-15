@@ -427,6 +427,25 @@ duplicates; 7 confirmed (all minor), 1 split, 1 refuted. Fixes:
 - Refuted: lane 1 (the hand clear offered while the lane runs the sample; the text no longer offers it there
   anyway).
 
+### The build's speed (2026-12-15)
+
+The parity unit's build took 3720 s; the chain's own build of the same run took 794 s on 12-11. Targets, map and hits
+ran at the chain's speed (41 s and 673 s against 69 s and 759 s). The unit spent 3461 s in the kernel against
+1292 s user, with 16.6M minor page faults (the chain's four steps: 5.3M). FM's THP is `madvise`, defrag `madvise`,
+and numpy madvises its large arrays for huge pages: on fragmented memory each such fault compacts synchronously
+(FM's /proc/vmstat: 25.1M compaction stalls since boot, 22.3M failed). Measurements:
+- 12 GiB of 1 GiB numpy allocations, touched: 77, 66 and then 1.6 s of system time with the madvise (the same
+  minute, as memory came and went), a steady ~8.5 s with `NUMPY_MADVISE_HUGEPAGE=0`.
+- The chain's build command, two units started together at 4:40 PM CST from the same inputs: with
+  `NUMPY_MADVISE_HUGEPAGE=0` it finished in 508 s (G1m 475 s; 427 s user, 79 s system), with outputs identical to
+  the stage's and the chain's (`genomes.tsv`, `fold_*.tsv`, `cover.tsv`, `trajectory.tsv` byte for byte,
+  `assignment.parquet` and `metrics.json` equal); with the madvise it had spent 1160 s in the kernel and 79 s in
+  user code after 21 min, not past EM round 1, and was stopped.
+So the slowness was FM's memory, not the stage. `body_build` now turns numpy's madvise off around `cpg_algos`
+(`no_numpy_hugepages`, numpy's runtime switch, restored after; recorded in build.json). Outputs and keys are
+unchanged (no version bump; the golden code stamp of `body_build` was regenerated). Taxfold's chain builds run
+the same code on the same machine; that is the taxfold owner's call.
+
 ## Open, not decided here (Andrew's)
 - Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
   (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is

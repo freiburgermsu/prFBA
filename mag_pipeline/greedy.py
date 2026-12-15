@@ -53,6 +53,7 @@ CPU only: minimap2 must stay on step 8's alignment-score scale, and the build is
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import inspect
 import json
@@ -1057,11 +1058,36 @@ def _changed_inputs(ctx):
     return changed
 
 
+def _numpy_hugepage_toggle():
+    """numpy's private runtime switch for madvise(MADV_HUGEPAGE) on its large arrays, or None (another numpy)."""
+    import numpy as np
+    return getattr(getattr(getattr(np, "_core", None), "multiarray", None), "_set_madvise_hugepage", None)
+
+
+@contextlib.contextmanager
+def no_numpy_hugepages():
+    """numpy's huge-page madvise off while the build runs, restored after. On FM (THP 'madvise', defrag 'madvise') a
+    fragmented memory makes each huge-page fault of a madvised array compact memory synchronously: R2_C_D2's build
+    took 3720 s in the stage and, started side by side on 2026-12-15, the chain's own command spent 1160 s of system
+    time (79 s user) in 21 min with it and finished in 508 s without it, with identical outputs
+    (analysis/greedy_stage/PLAN.md, 'The build's speed'). Yields 'off', or 'unchanged' when numpy has no switch."""
+    toggle = _numpy_hugepage_toggle()
+    if toggle is None:
+        yield "unchanged (numpy has no _set_madvise_hugepage)"
+        return
+    prev = toggle(False)
+    try:
+        yield "off"
+    finally:
+        toggle(prev)
+
+
 def body_build(ctx, spec):
     """cpg_algos run --prod with run_chain.sh's arguments (build_argv), after C0 and the memory guard. Every input
     keyed by this invocation (targets to build: step 8's files, the stage's own, the REFDB lineages the build can
     reach) is stamped again after the memory wait and after the build: a change (a step-8 redo, a concurrent
-    ensure_lineages) refuses before the build or before the publish."""
+    ensure_lineages) refuses before the build or before the publish. numpy's huge-page madvise is off while it runs
+    (no_numpy_hugepages)."""
     import resource
     from . import cpg_algos as AL
     from . import cpg_prod as P
@@ -1083,7 +1109,8 @@ def body_build(ctx, spec):
     tmp = tmp_dir(gdir, "build")
     t0 = time.time()
     try:
-        AL.main(build_argv(p, rd, _stage_files(ctx), tmp))
+        with no_numpy_hugepages() as hugepages:
+            AL.main(build_argv(p, rd, _stage_files(ctx), tmp))
         changed = _changed_inputs(ctx)
         if changed:
             raise StaleStage(f"inputs changed while it ran ({', '.join(changed)}; for build:lineages, a concurrent "
@@ -1093,7 +1120,7 @@ def body_build(ctx, spec):
         shutil.rmtree(tmp, ignore_errors=True)
     met = _json(os.path.join(gdir, "build", "metrics.json")) or {}
     return {"memory": mem, "nfrag": n, "hit_rows": (_json(record_path(gdir, "hits")) or {}).get("hit_rows"),
-            "live_genomes": met.get("live_c"), "seconds": round(time.time() - t0, 1),
+            "live_genomes": met.get("live_c"), "seconds": round(time.time() - t0, 1), "numpy_hugepages": hugepages,
             # the process's lifetime peak (every sub-stage of this invocation runs in it), not the build's alone
             "ru_maxrss_gib_process": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, 2)}
 

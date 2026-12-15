@@ -2167,6 +2167,49 @@ def test_toy_lineages_changed_during_the_build_refuse_the_publish(toy, monkeypat
     assert os.path.isfile(os.path.join(gdir, "summary.json"))
 
 
+def test_no_numpy_hugepages_is_restored(monkeypatch):
+    t = G._numpy_hugepage_toggle()
+    assert t is not None                                            # this numpy has the switch (2.x)
+    before = t(True)
+    try:
+        with G.no_numpy_hugepages() as state:
+            assert state == "off" and t(False) is False             # off inside (t returns the previous value)
+        assert t(True) is True                                      # restored
+        with pytest.raises(ValueError):
+            with G.no_numpy_hugepages():
+                raise ValueError("x")
+        assert t(True) is True                                      # restored after an error too
+    finally:
+        t(before)
+    monkeypatch.setattr(G, "_numpy_hugepage_toggle", lambda: None)
+    with G.no_numpy_hugepages() as state:
+        assert state.startswith("unchanged")
+
+
+def test_toy_build_runs_without_numpy_hugepages(toy, monkeypatch):
+    """The build runs with numpy's huge-page madvise off (on FM's fragmented memory it cost R2_C_D2's build 3720 s
+    against 475 s, identical outputs) and records it."""
+    from mag_pipeline import cpg_algos as AL
+    root, rd = toy
+    t = G._numpy_hugepage_toggle()
+    seen = []
+    real = AL.main
+
+    def main(argv):
+        prev = t(False)
+        t(prev)
+        seen.append(prev)
+        return real(argv)
+    monkeypatch.setattr(AL, "main", main)
+    before = t(True)
+    try:
+        G.run(rd, threads=2, allow_ungated_recruit=True)
+        assert seen == [False] and t(True) is True                  # off during the build, restored after
+    finally:
+        t(before)
+    assert C.read_json(G.record_path(os.path.join(rd, "greedy"), "build"))["numpy_hugepages"] == "off"
+
+
 def test_toy_c0_refuses_before_the_build(toy, monkeypatch):
     from mag_pipeline import cpg_prod as P
     root, rd = toy

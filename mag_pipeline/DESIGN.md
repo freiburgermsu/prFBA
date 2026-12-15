@@ -1661,7 +1661,10 @@ on their coverage and internal likeness".
 * **Memory.** The build waits (up to `--wait-mem-h` 12 h, then exit 8) for max(6 + 0.35 × fragments / 1e6,
   14.7) GiB + `KEEP_FREE_GB` + the lane's step-8 reserve (50 GB while the step-7/8 lane's current run is in
   step 8 or waiting for memory to start it). CPU only: minimap2 stays on step 8's alignment-score scale and
-  the build is single-thread sparse work.
+  the build is single-thread sparse work. numpy's huge-page madvise is off while the build runs
+  (`greedy.no_numpy_hugepages`, recorded as `numpy_hugepages`): on FM's fragmented memory each huge-page
+  fault compacted memory synchronously, and R2_C_D2's build took 3720 s with it against 475 s without,
+  with identical outputs (PLAN.md, "The build's speed").
 * **Placement.** `greedy/`, `pool/` and `clearinghouse/` are made beside a symlinked `clusters/`
   (`runs.place_beside_clusters`); every temporary is inside `greedy/`; one stage per run (`greedy/.lock`,
   exit 9).

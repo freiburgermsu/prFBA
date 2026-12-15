@@ -8,6 +8,11 @@ references, where identical reference sets merge and a genome whose reference se
 merges into it (about 11:45 PM CST: "if one reference set is a subset of another reference set, merge them"). Then
 F-genus. k-means is retired (about 7:30 PM CST).
 
+The fold is FG (Andrew, 2026-12-11 ~11:37 AM CST, after amendments 9 and 10: "it sounds like FG is slightly more
+performant and also simpler ... yes implement this"): whole built genomes fold after the build (F-genus above;
+amendment 8's (b), which `--prod` implies). The fragment-level fold before the build (FF) and the other arms exist only
+in analysis/cpg_assign/amend9_folds.py and are not used by this build.
+
 Read-only on the run dir and the taxfold, cluster_pgenome and cpg_hits outputs; writes only --out-root.
 Never calls refdb.manifest_info() or fragments.estimate().
 
@@ -31,10 +36,22 @@ from . import cpg_assign as A
 STAGE = "cpg_algos"
 AMB = 0.9                                  # step 8's ambiguity rule (runner-up >= 0.9 x best)
 MIN_N, MIN_BP = K.MIN_MEMBERS // 2, K.MIN_BP / 2   # step 8's eligibility, halved for one build half: 10, 2,500 bp
+
+
+def eligibility(a):
+    """Greedy eligibility (min new winners, min bp). Explicit --min-n / --min-bp win. Otherwise a pilot build half
+    (--half even|odd) uses step 8's rule halved (10 / 2,500 bp), and a whole-sample build (--half all, production)
+    uses step 8's own 20 / 5,000 bp: Andrew, 2026-12-10 about 6:55 PM CST, after SF2_A_H2O at full depth (20 / 5,000:
+    8,759 genomes; 10 / 2,500: 10,015, for +0.07 point of read-pair share)."""
+    whole = getattr(a, "half", None) == "all"
+    mn, mb = getattr(a, "min_n", None), getattr(a, "min_bp", None)
+    return (int(K.MIN_MEMBERS if whole else MIN_N) if mn is None else int(mn),
+            float(K.MIN_BP if whole else MIN_BP) if mb is None else float(mb))
 SOFT_STOP, SOFT_MAX, STARVED = 1e-4, 50, 0.5
 HARD_MAX = 30
 CENSOR_N = 50
 PINNED_DEST = ("fold_pass", "fold_fail", "pooled")
+POOLED = "R2A_B_H2O__cluster.0027"                       # the pilot's pooled step-8 genome (a k-means cluster)
 VARIANTS = ("V0", "V1c", "V1a", "V2c", "V2a", "V3", "V4", "V5", "V5a", "G2", "G1s", "G1m")   # V5a post hoc; G2
 # amendment 2; G1s amendment 4 (greedy + shared E/M); G1m amendment 5 (G1s + subset genomes merge into a superset)
 BUILD = "G1m"                                              # Andrew 2026-12-09 (see the module docstring)
@@ -163,7 +180,12 @@ class Ctx:
     """Shared state for one build half."""
 
     def __init__(self, a, half):
-        X = A.setup(a)
+        self.prod = bool(getattr(a, "prod", False))
+        if self.prod:                               # amendment 8: a production run, no step-8 clusters
+            from . import cpg_prod as P
+            X = P.setup_prod(a)
+        else:
+            X = A.setup(a)
         self.X = X
         self.a = a
         self.pd = X["pd"]
@@ -172,8 +194,16 @@ class Ctx:
             setattr(self, k, X[k])
         self.tclass = np.asarray(self.tclass[:-1], dtype=object)   # drop the trailing "unassigned"
         self.half = half
-        self.build = (self.parity == (0 if half == "even" else 1)) & self.in_scope
-        self.test = (self.parity == (1 if half == "even" else 0)) & self.in_scope
+        if half == "all":                           # production: build on everything; "test" = the same set
+            self.build = self.in_scope.copy()
+            self.test = self.in_scope.copy()
+        else:
+            self.build = (self.parity == (0 if half == "even" else 1)) & self.in_scope
+            self.test = (self.parity == (1 if half == "even" else 0)) & self.in_scope
+        self.labelled = np.asarray(X.get("labelled", np.zeros(self.nfrag, bool)), bool)
+        if self.labelled.any():                     # amendment 9: test-only, never built on
+            self.build &= ~self.labelled
+            self.test |= self.labelled
         self.pinned = self.in_scope & np.isin(self.dest.astype(str), PINNED_DEST)
         self.unpinned = np.zeros(self.nfrag, bool)
         unpin = set(getattr(a, "unpin_ranks", None) or [])
@@ -187,10 +217,24 @@ class Ctx:
                     self.unpinned[i] = True
             self.pinned &= ~self.unpinned
             log(f"amendment 3: unpinned {int(self.unpinned.sum()):,} fragments folded at {sorted(unpin)}")
+        self.no_kmeans = bool(getattr(a, "no_kmeans", False))
+        if self.no_kmeans and not self.prod:                          # amendment 8, option (b): step 8 stops at top hits
+            self.unpinned = self.unpinned | self.pinned  # no k-means clusters, so nothing folds or pools first
+            self.pinned = np.zeros(self.nfrag, bool)
+            prow = list(self.tnames).index(POOLED)  # the pooled genome is a k-means cluster's consensus
+            self.init_members[prow] = []
+            self.excluded = np.asarray(X["is_mag_col"], bool).copy()
+            for i in range(self.c0row):             # only MAGs' references stay out of _c candidacy
+                if i != prow:
+                    self.excluded[X["members"][i]] = True
+            log(f"amendment 8: no k-means; {int(self.unpinned.sum()):,} fragments unpinned, {POOLED} dropped "
+                f"(its {len(X['members'][prow])} references are candidates)")
         self.ignored = np.zeros(self.nfrag, bool)
         if (getattr(a, "uninformative", None) or "assign") == "ignore":   # amendment 7 (decision 3)
             tp = getattr(a, "tophits", None)
-            if tp:                                  # step 8's top-hit status from a re-run (e.g. -N 1000)
+            if self.prod:                           # setup_prod read step 8's own (-N 1000) tophits.npz
+                unin = np.asarray(X["status"]) == K.TH_UNINFORMATIVE
+            elif tp:                                # step 8's top-hit status from a re-run (e.g. -N 1000)
                 unin = np.asarray(np.load(tp, allow_pickle=True)["status"]) == K.TH_UNINFORMATIVE
                 assert len(unin) == self.nfrag, (len(unin), self.nfrag)
             else:                                   # the run's own step 8
@@ -415,7 +459,8 @@ def fixed_cover(ctx, st):
 def run_greedy(ctx, eligible, cover0, cand, label):
     M = cover_matrix(ctx, eligible)
     t0 = time.time()
-    picks, cover = greedy_cover(M, cover0, cand, ctx.bp, ctx.is_contig, ctx.gid_rank)
+    mn, mb = eligibility(ctx.a)
+    picks, cover = greedy_cover(M, cover0, cand, ctx.bp, ctx.is_contig, ctx.gid_rank, min_n=mn, min_bp=mb)
     log(f"{label}: greedy picked {len(picks):,} in {time.time() - t0:.0f} s")
     return picks
 
@@ -521,6 +566,15 @@ def metrics(ctx, st, res, soft=False):
 def fold_inputs(ctx):
     from . import taxfold as T
     lin = T.gtdb_lineages(os.path.join(C.CACHE_ROOT, "refdb", "lineages.tsv"))
+    if ctx.prod and not getattr(ctx.a, "taxfold_dir", None):
+        # amendment 8 in production: no pool QC ran, so every MAG with step-1 references is a fold target (no
+        # pool/non-pool order); a fold to several MAGs splits by their credited pairs (equally if none)
+        sel = json.load(open(os.path.join(ctx.run_dir, "final", "selection.json")))
+        refs = T.selected_refs(sel)
+        targets = {m: r for m, r in refs.items() if r}
+        own = dict(T.credited_pairs(os.path.join(ctx.run_dir, "recruit", "read_assignments.parquet"))["per_mag"])
+        tiers = {m: v.get("tier") for m, v in sel.items()}
+        return T, lin, targets, {}, own, tiers
     trows = C.read_tsv(os.path.join(ctx.a.taxfold_dir, "targets.tsv"))
     targets, nonpool, own = {}, {}, {}
     for r in trows:
@@ -535,12 +589,16 @@ def fold_inputs(ctx):
     sel = json.load(open(os.path.join(ctx.run_dir, "final", "selection.json")))
     tiers = {m: v.get("tier") for m, v in sel.items()}
     qc = {r["cluster"]: r for r in C.read_tsv(os.path.join(ctx.run_dir, "pool", "cluster_qc.tsv"))}
-    tiers["R2A_B_H2O__cluster.0027"] = qc["27"].get("tier")
+    tiers[POOLED] = qc["27"].get("tier")
+    if getattr(ctx, "no_kmeans", False) or ctx.prod:   # amendment 8: no pooled step-8 genome to fold onto
+        targets.pop(POOLED, None)
     return T, lin, targets, nonpool, own, tiers
 
 
 def check_c2(ctx, fin):
     T, lin, targets, nonpool, own, tiers = fin
+    if not getattr(ctx.a, "taxfold_dir", None):
+        return dict(skipped="no taxfold run (production: no step-8 clusters)")
     rows = C.read_tsv(os.path.join(ctx.a.taxfold_dir, "clusters.tsv"))
     recs = [dict(cluster=int(r["cluster"]), outcome=r["outcome"], tier=r["tier"] or None, top=r["top"] or None,
                  n_sampled=int(r["n_sampled"])) for r in rows]
@@ -783,7 +841,8 @@ def run_variants(a):
     base = dict(half=a.half, C2=c2, free=int(ctx.free.sum()), pinned=int(ctx.pinned.sum()),
                 pinned_by_dest={d: int((ctx.pinned & (ctx.dest == d)).sum()) for d in PINNED_DEST},
                 censored=int(ctx.censored.sum()), with_step8_hits=ctx.n_with_step8,
-                min_n=MIN_N, min_bp=MIN_BP, amb=AMB, uninformative=getattr(a, "uninformative", "assign"),
+                min_n=eligibility(a)[0], min_bp=eligibility(a)[1], amb=AMB, prod=ctx.prod,
+                c0=ctx.X.get("c0"), uninformative=getattr(a, "uninformative", "assign"),
                 ignored_uninformative=ignored_summary(ctx))
     states = {}
     empty = (np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0))
@@ -957,10 +1016,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    for k in ("--run-dir", "--work", "--taxfold-dir", "--cpg-dir", "--cpg-hits-dir", "--exclude-credited-from",
-              "--out-root"):
+    for k in ("--run-dir", "--work", "--out-root"):
         r.add_argument(k, required=True)
-    r.add_argument("--half", choices=("even", "odd"), required=True)
+    for k in ("--taxfold-dir", "--cpg-dir", "--cpg-hits-dir", "--exclude-credited-from"):
+        r.add_argument(k, help="pilot inputs (required without --prod)")
+    r.add_argument("--prod", action="store_true",
+                   help="amendment 8: a run whose step 8 stopped at top hits (cpg_prod.setup_prod; implies "
+                        "--no-kmeans); --work holds cpg_prod's hits.npz and mag_targets.json")
+    r.add_argument("--subsample", type=float, help="--prod only: keep this share of fragments (nested hash)")
+    r.add_argument("--min-n", type=int, help="greedy eligibility: members (default: 10 for a pilot half, 20 for "
+                                             "--half all)")
+    r.add_argument("--min-bp", type=float, help="greedy eligibility: bp (default: 2,500 for a pilot half, 5,000 for "
+                                                "--half all)")
+    r.add_argument("--half", choices=("even", "odd", "all"), required=True)
     r.add_argument("--variants", default=",".join(VARIANTS))
     r.add_argument("--k-extra", type=int, nargs="*", default=[])
     r.add_argument("--mag-refs", choices=("groups", "selected"), default="groups")
@@ -971,6 +1039,8 @@ def main(argv=None):
                         "unassigned (ignore); runs before amendment 7 assigned them (assign)")
     r.add_argument("--tophits", help="step 8's top-hit status for --work's hits (tophits_n1000.npz); default: the "
                                      "run's own step-8 status")
+    r.add_argument("--no-kmeans", action="store_true",
+                   help="amendment 8, option (b): no step-8 clusters, so no fold/pool pins and no pooled genome")
     r.add_argument("--censor-n", type=int, default=CENSOR_N,
                    help="step-8 -N of the hits in --work (amendment 5: 1000); fragments with that many are censored")
     c = sub.add_parser("compare")

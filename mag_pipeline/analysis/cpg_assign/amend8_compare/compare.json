@@ -1,0 +1,342 @@
+{
+ "even": {
+  "genomes_after_f_genus": {
+   "a": 1961,
+   "b": 1960
+  },
+  "live_before_f_genus": {
+   "a": 1964,
+   "b": 1999
+  },
+  "ambiguous_test_read_pairs_over_free": {
+   "a": 0.22457902107456365,
+   "b": 0.21397171717171717
+  },
+  "test_share_over_free_after_fold": {
+   "a": {
+    "read_pair": 0.9513672731304119,
+    "contig": 0.9715142406145894
+   },
+   "b": {
+    "read_pair": 0.7366217695466636,
+    "contig": 0.8181025505547044
+   }
+  },
+  "unpinned_in_b": {
+   "fragments": {
+    "read_pair": 72161,
+    "contig": 4305
+   },
+   "assigned_by_class": {
+    "mag_pool": 10819.416666666668,
+    "seed": 51580.10000000008,
+    "mag_failed_qc": 13943.483333333344
+   },
+   "unassigned": 123.0,
+   "genomes_mostly_unpinned": 42,
+   "genomes_with_any_unpinned": 170
+  },
+  "ignored_in_b": {
+   "build_read_pair": {
+    "n": 1131,
+    "omega_share": 0.004183913372698316
+   },
+   "build_contig": {
+    "n": 6,
+    "omega_share": 0.00020549937388823062
+   },
+   "test_read_pair": {
+    "n": 1054,
+    "omega_share": 0.003663567946462698
+   },
+   "test_contig": {
+    "n": 4,
+    "omega_share": 0.0001361700621515558
+   }
+  },
+  "ignored_in_a": {
+   "build_read_pair": {
+    "n": 1131,
+    "omega_share": 0.006543293945395395
+   },
+   "build_contig": {
+    "n": 6,
+    "omega_share": 0.00045427018030302907
+   },
+   "test_read_pair": {
+    "n": 1054,
+    "omega_share": 0.005738149190618625
+   },
+   "test_contig": {
+    "n": 4,
+    "omega_share": 0.00031548570704532545
+   }
+  },
+  "free": {
+   "a": 1902626,
+   "b": 1979092
+  },
+  "pinned": {
+   "a": 76466,
+   "b": 0
+  },
+  "test_share_of_omega_in_scope": {
+   "read_pair|all": {
+    "n": 136609,
+    "omega_share_of_all": 1.0,
+    "a": 0.7328273679802887,
+    "b": 0.966185802511908
+   },
+   "read_pair|free_in_a": {
+    "n": 99562,
+    "omega_share_of_all": 0.6347945523917664,
+    "a": 0.9536867768708532,
+    "b": 0.9534526924462351
+   },
+   "read_pair|pinned_in_a": {
+    "n": 35993,
+    "omega_share_of_all": 0.36154187966177087,
+    "a": 0.35246870280650217,
+    "b": 0.9983331052033059
+   },
+   "read_pair|ignored_in_a": {
+    "n": 1054,
+    "omega_share_of_all": 0.003663567946462698,
+    "a": 0.0,
+    "b": 0.0
+   },
+   "contig|all": {
+    "n": 5363,
+    "omega_share_of_all": 1.0,
+    "a": 0.8020733530591482,
+    "b": 0.9876288023769295
+   },
+   "contig|free_in_a": {
+    "n": 3192,
+    "omega_share_of_all": 0.4314842143503582,
+    "a": 0.972848558661121,
+    "b": 0.9742911934905126
+   },
+   "contig|pinned_in_a": {
+    "n": 2167,
+    "omega_share_of_all": 0.5683796155874903,
+    "a": 0.672621864962939,
+    "b": 0.9979906327549997
+   },
+   "contig|ignored_in_a": {
+    "n": 4,
+    "omega_share_of_all": 0.0001361700621515558,
+    "a": 0.0,
+    "b": 0.0
+   }
+  },
+  "test_share_of_omega_in_scope_after_f_genus_posthoc": {
+   "read_pair": {
+    "a": 0.7313549596416041,
+    "b": 0.7339231056430858
+   },
+   "contig": {
+    "a": 0.8014976158851469,
+    "b": 0.817991149479549
+   }
+  },
+  "pinned_in_a_where_in_b": {
+   "fragments": 76466,
+   "share_by_target_class": {
+    "mag_failed_qc": 0.18234879990235311,
+    "mag_pool": 0.14149316907732412,
+    "seed": 0.6745494729683781,
+    "unassigned_or_ignored": 0.0016085580519447085,
+    "ignored": 0.0
+   },
+   "fold_pass": {
+    "fragments": 30219,
+    "mag_failed_qc": 0.014372855929492483,
+    "mag_pool": 0.35382265020902964,
+    "seed": 0.6318044938614779
+   },
+   "fold_fail": {
+    "fragments": 44719,
+    "mag_failed_qc": 0.301966725552897,
+    "mag_pool": 0.0010006932176479797,
+    "seed": 0.6942820724971488
+   },
+   "pooled": {
+    "fragments": 1528,
+    "mag_failed_qc": 0.003599476439790576,
+    "mag_pool": 0.05399214659685864,
+    "seed": 0.9424083769633508
+   }
+  }
+ },
+ "odd": {
+  "genomes_after_f_genus": {
+   "a": 1902,
+   "b": 1917
+  },
+  "live_before_f_genus": {
+   "a": 1903,
+   "b": 1956
+  },
+  "ambiguous_test_read_pairs_over_free": {
+   "a": 0.21935085149240066,
+   "b": 0.21518598713764017
+  },
+  "test_share_over_free_after_fold": {
+   "a": {
+    "read_pair": 0.9484942971975235,
+    "contig": 0.9690883599855294
+   },
+   "b": {
+    "read_pair": 0.735792733897914,
+    "contig": 0.8136328189312348
+   }
+  },
+  "unpinned_in_b": {
+   "fragments": {
+    "read_pair": 72161,
+    "contig": 4305
+   },
+   "assigned_by_class": {
+    "mag_pool": 10824.116666666667,
+    "seed": 51757.23333333341,
+    "mag_failed_qc": 13884.65000000001
+   },
+   "unassigned": 0.0,
+   "genomes_mostly_unpinned": 43,
+   "genomes_with_any_unpinned": 170
+  },
+  "ignored_in_b": {
+   "build_read_pair": {
+    "n": 1054,
+    "omega_share": 0.003663567946462698
+   },
+   "build_contig": {
+    "n": 4,
+    "omega_share": 0.0001361700621515558
+   },
+   "test_read_pair": {
+    "n": 1131,
+    "omega_share": 0.004183913372698316
+   },
+   "test_contig": {
+    "n": 6,
+    "omega_share": 0.00020549937388823062
+   }
+  },
+  "ignored_in_a": {
+   "build_read_pair": {
+    "n": 1054,
+    "omega_share": 0.005738149190618625
+   },
+   "build_contig": {
+    "n": 4,
+    "omega_share": 0.00031548570704532545
+   },
+   "test_read_pair": {
+    "n": 1131,
+    "omega_share": 0.006543293945395395
+   },
+   "test_contig": {
+    "n": 6,
+    "omega_share": 0.00045427018030302907
+   }
+  },
+  "free": {
+   "a": 1902626,
+   "b": 1979092
+  },
+  "pinned": {
+   "a": 76466,
+   "b": 0
+  },
+  "test_share_of_omega_in_scope": {
+   "read_pair|all": {
+    "n": 137323,
+    "omega_share_of_all": 1.0,
+    "a": 0.7305053131174246,
+    "b": 0.9645331824204947
+   },
+   "read_pair|free_in_a": {
+    "n": 100024,
+    "omega_share_of_all": 0.6352360847914055,
+    "a": 0.9496540578330323,
+    "b": 0.9508553174663977
+   },
+   "read_pair|pinned_in_a": {
+    "n": 36168,
+    "omega_share_of_all": 0.3605799576826627,
+    "a": 0.35290588065709566,
+    "b": 0.9998214422869612
+   },
+   "read_pair|ignored_in_a": {
+    "n": 1131,
+    "omega_share_of_all": 0.004183913000113986,
+    "a": 0.0,
+    "b": 0.0
+   },
+   "contig|all": {
+    "n": 5457,
+    "omega_share_of_all": 1.0,
+    "a": 0.797053508828329,
+    "b": 0.9880745455714456
+   },
+   "contig|free_in_a": {
+    "n": 3313,
+    "omega_share_of_all": 0.4521670815231202,
+    "a": 0.9708815357085109,
+    "b": 0.9744867433932287
+   },
+   "contig|pinned_in_a": {
+    "n": 2138,
+    "omega_share_of_all": 0.5476274191029915,
+    "a": 0.6538256227360086,
+    "b": 0.9996645524525912
+   },
+   "contig|ignored_in_a": {
+    "n": 6,
+    "omega_share_of_all": 0.00020549937388823062,
+    "a": 0.0,
+    "b": 0.0
+   }
+  },
+  "test_share_of_omega_in_scope_after_f_genus_posthoc": {
+   "read_pair": {
+    "a": 0.7297685913120289,
+    "b": 0.7327141755896226
+   },
+   "contig": {
+    "a": 0.7962426937950103,
+    "b": 0.8134656178963695
+   }
+  },
+  "pinned_in_a_where_in_b": {
+   "fragments": 76466,
+   "share_by_target_class": {
+    "mag_failed_qc": 0.18157939476368584,
+    "mag_pool": 0.14155463430369924,
+    "seed": 0.676865970932615,
+    "unassigned_or_ignored": 0.0,
+    "ignored": 0.0
+   },
+   "fold_pass": {
+    "fragments": 30219,
+    "mag_failed_qc": 0.015056752374334029,
+    "mag_pool": 0.3542528431340107,
+    "seed": 0.6306904044916555
+   },
+   "fold_fail": {
+    "fragments": 44719,
+    "mag_failed_qc": 0.3001889577137235,
+    "mag_pool": 0.0008150897828663432,
+    "seed": 0.6989959525034102
+   },
+   "pooled": {
+    "fragments": 1528,
+    "mag_failed_qc": 0.003599476439790576,
+    "mag_pool": 0.05399214659685864,
+    "seed": 0.9424083769633508
+   }
+  }
+ }
+}

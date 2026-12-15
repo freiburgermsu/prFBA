@@ -568,3 +568,67 @@ bodies raise NotImplementedError.
 and recovers from interruptions. Whether it reproduces taxfold's genomes is settled only by the parity check:
 the reference identity, then hits, build and format, the clearinghouse export hashes and the cluster-pool
 digest. Then an independent review of the ported bodies, then the landing.
+
+## Reflection (2026-12-15, written ~5:20 PM CST, after the parity check; the landing and the switch-over are pending)
+
+**Where it stands.**
+- Branch `greedy-stage` at 6e6d15a, pushed, no pull request.
+- The stage runs taxfold's production path as five keyed sub-stages behind the driver. On R2_C_D2 every output
+  equals taxfold's chain, and so do cluster-pool's QC and clearinghouse export downstream (Verification 2).
+- Four review rounds today; the last, scoped to production behaviour, found nothing (Verification 3).
+- Suite: 1351 passed, 27 skipped.
+- Not done:
+  - the landing: a fast-forward of the live tree, in a quiet window taxfold gives (asked ~5:17 PM CST);
+  - the switch-over: per finished lane run, once the taxfold owner agrees;
+  - amendment 11 (`--stop-tol`): when it lands, `BUILD` params gain it and `VERSIONS['build']` is bumped;
+  - the build's memory refit for the SF2 runs, before the fan-out;
+  - Andrew's open decisions above.
+
+**Timeline.**
+- Request: 12-11 ~5:16 PM CST.
+- Framework and its reviews: 12-12.
+- Then the port waited about 2.6 days for taxfold's commit (8b0dd4b, 12-15 ~12:30 PM).
+- Bodies: 951615d at 3:16 PM.
+- Parity on R2_C_D2: 3:18–4:33 PM.
+- Downstream parity: 4:40–5:16 PM.
+
+**What worked.**
+- Porting taxfold's own entry points rather than reimplementing them. The first real run was byte-identical to
+  the chain, so no numerical debugging was needed. The frozen reference and `compare.py`, both written before the
+  run, gave the verdict in minutes.
+- The worktrees: the lane and taxfold's units ran from the live tree all day without interruption. The parity unit
+  ran from one worktree while fixes went into a second; the second was merged back by fast-forward and removed.
+- The parity run doubled as a performance measurement. The stage records seconds and peak memory and the unit ran
+  under `/usr/bin/time`, so the 4.7× slower build was visible at once. A side-by-side test traced it to FM's
+  transparent huge pages, not to the stage (PLAN, "The build's speed"). The fix saves about 50 min per build:
+  38 runs and SF2's larger pools were next.
+- Checking the fixed code on the real finished run (a resume that is a no-op, keys unchanged) before calling the
+  fixes done.
+
+**What did not.**
+- The first port missed the chain's preconditions. run_sample.sh and run_chain.sh start a run only after the
+  lane's `<S>: rc=0` and a clean verify; that rule lived in shell, not in the Python entry points I ported. The
+  first review found it (ops 0). Porting a pipeline means porting its wrappers' checks too.
+- Fix rounds made the next round's findings. Almost every confirmed finding in rounds 2 and 3 was in code the
+  previous round of fixes had written:
+  - the golden test's reordering silenced a missed bump;
+  - the decorator fix broke indented blocks;
+  - the per-state remedy text became wrong for runs the live lane still lists.
+  Each round added surface (remedy texts, test machinery), and that surface fed the next round. The round scoped to
+  reproduced failures of production behaviour converged. After the first round, reviews should be scoped that way.
+- Advice text is behaviour. The lane remedies went through three versions. The second told an operator to rerun
+  through the lane seven runs the running lane was about to rerun, which would have put two lanes on one run. The
+  refusal was right every time; the advice next to it was not. It is now computed from the lane's processes and
+  tested state by state.
+- The wait for taxfold's commit (already noted on 12-12) cost about 2.6 days. Asking for it with the plan would
+  have saved them.
+
+**Compute (all on FM; no GPU path for any step).**
+- minimap2 for the MAG targets stays on CPU to keep step 8's alignment-score scale; cpg_algos is single-thread
+  sparse numpy; CheckM2 and GUNC are DIAMOND-based; the tests are CPU.
+- Units today:
+  - parity: 1 h 15 min on about one core, 8.6 GB;
+  - huge-page A/B: 8.5 min, and 21 min before it was stopped;
+  - cluster-pool: 29 min, about 4 cores;
+  - clearinghouse export: 6.5 min.
+- poplar and TF were not used.

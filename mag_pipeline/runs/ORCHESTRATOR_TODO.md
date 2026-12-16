@@ -1515,6 +1515,6 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     (41475ae) and relaunched 5:17 PM; all 24 rerun to rc=0.
   Wall time 12-11 10:28 AM -> 12-16 7:02 AM: 4 d 20 h 34 min, including the 4 h 49 min stop on 12-13. SF2 runs
   took 1 h 36 min-2 h 28 min each. magp-s78-lane, magp-hot-room (exit 7:02 AM) and magp-dna-prefetch all inactive.
-  /mnt/hot 282 GB free; hot_room could not move SF2_C_D2's fragments (/mnt/cold < 32 GB free; 19 GB, 100%, per taxfold 7:40 AM). Taxfold told; its
+  /mnt/hot 282 GB free; hot_room could not move SF2_C_D2's fragments (/mnt/cold < 32 GB free; 19 GB free, 100%, checked 7:31 AM). Taxfold told; its
   PAUSE still set. Next: the greedy stage per Andrew's switch-over answer (A/B/C): 12 runs have no chain.log (3
   R2_restored, 9 SF2 incl. SF2_A_H2O); under A the stage takes them, under C taxfold's chain does.

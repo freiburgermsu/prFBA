@@ -1625,3 +1625,34 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (taxfold: 186,652 of 4,543,048 MAG-placed no-hit pairs over 27 samples, 4.11%). This later choice is the
   decision; the F1 test continues only as a check. Amendment-11 rebuild of the 29 tol-None samples (26 chain +
   R2_C_D2, R2_restored_H2O, SF2_A_H2O) queued after taxfold has each parity row and landing 2 has landed.
+- 12-16 ~2:50 PM CST, orchestrator: Andrew's questions on the clearinghouse (workflow wkizt2tvx, verified; scratch q234/):
+  (Q1) the ~99k converter-made objects on FM are NOT being corrected: nothing re-stamps them (0 of 434,918 files
+  changed after 12:08 PM). v4 ledger: 99,034 recomputable (the 308 "missing" gids resolve in on-disk private caches),
+  11,541 Archaea / 554 Unknown / 86,939 Bacteria; domain changes in 12,051 (102 GB), taxonomy string in all. The
+  1,698 git-tracked codiffusion originals keep Andrew's recorded choice (domain recoverable from ASVset_taxonomies:
+  54 Archaea, 38 mixed). Re-stamp = header splice (= parse+dump, = true rebuild) + manifest size/sha256 stamps +
+  re-link all hard-link aliases (953 inodes per role; 931 pairs + 22 five-way groups). Blockers: ek_r14_chain's next
+  start aborts on its 82 pinned targets (taxonomy changes in 82, domain in 1); a full re-stamp flips the default
+  template for 645 objects (GRAM_POS rule, KNOWN_ISSUE_TAXONOMY.md); iter*/synth writes need Andrew's OK. Scope
+  (domain-change ~12k vs all ~99k) waits on Andrew. (Q2) GTDB is in the clearinghouse (928,585 slots in 9,287
+  archives; 908,238 distinct assemblies) and complements the novel reps (contigs 47/27/25 GTDB-only/novel-only/both
+  over 3 greedy samples; reads: GTDB adds 0.3-7.5 points over novel alone, novel 0.5-4.4 over GTDB alone). Novel reps
+  were built against r220, so 29.0% (CI 26.6-31.4, ~22,700) now fall in r232 species: the joint sylph db flag splits
+  twin species arbitrarily (R2_C_D2: at most ~3.7 of novel's 4.4 points are species outside r232); landing 2 should
+  drop or map duplicated novel reps. GTDB's contig credit is mostly r232-new genomes, many self-derived Bin Chicken
+  MAGs. (Q3) a 500k stratified set: feasible (~1 poplar day, ~0.5 TB) but not worth building now; the full 5.8 M
+  search bounds it and moved 38 of 491 abstained MAGs (24 to self-derived refs only). Clearinghouse slide added to
+  both decks by prfba-68 (overview slide 9, update deck slide 48; code presentations/overview_clearinghouse.py, not
+  committed here).
+- 12-16 ~3:05 PM CST, orchestrator: the F1 check of the A1 read-pair bar (workflow w2yajf197: measure on 37
+  read_credit_tiers samples, independent replication on the primary 6, adversarial verifier; all three codes agree
+  exactly; analysis/a1_pair_bar/, uncommitted). F1 cannot pick the bar: the pooled argmax is cov any & id >= 0.92
+  (F1 0.300, balanced precision 0.25, natural 0.06), only 0.006 above crediting every placed pair, its identity moves
+  0.85-0.95 under every weighting/population variant, and in production it credits 88% of placed pairs, mostly pairs
+  step 6 left uncredited at t_L 0.96. The 0.8/0.96 bar gets F1 0.015 (precision 0.53 balanced / 0.27 natural,
+  recall 0.008). The truth set covers only MAGs with a grouped reference; 99.5% of argmax credit goes elsewhere. New
+  in production: 159,106 of the 186,652 pairs credited at 0.8/0.96 (85%) go to one MAG, R1_A_H2O
+  concoct.bin.027 (own_decoy, genus tier, not a test MAG; placed pairs' median identity 0.949), i.e. the upper tail
+  of a related ~95% population. At 0.8/0.97: 35,638 pairs (0.78%), 839 MAGs, top MAG 30%, test precision 0.72
+  balanced / 0.47 natural; at 0.8/0.98: 24,321 pairs, top MAG 42%, 0.81 / 0.65. Andrew's 0.96 decision stands
+  until he answers; put to him with these numbers.

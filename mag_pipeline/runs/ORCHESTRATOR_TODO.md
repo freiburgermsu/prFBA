@@ -1536,3 +1536,32 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   seconds; stop_reason tolerance after round 4), 339 s, 8.6 GB. Landing waits on taxfold's commit, which Andrew
   must ask it for (or his OK for this session to commit the patch). 11:00 AM: SF2_A_H2O greedy started (unit
   magp-greedyB-sf2) as the SF2 memory test before the remaining runs go serially.
+- 12-16 ~11:20-11:35 AM CST, Andrew (this session, typed), three decisions:
+  1. No-lineage taxonomy: "if a probabilistic genome has no taxonomical hit in GTDB or elsewhere, then keep it null"
+     (plus: are there ML classifiers to fill the void? literature search requested). Reading: the object's
+     taxonomy comes from GTDB r232 + the novel reps (decision 2); with no hit anywhere it stays null with a status
+     flag; NCBI names, if any, only in a separately named field (the brief's default), never mixed into GTDB names.
+  2. Sylph (taxfold's 1:25 AM question): "always reference the novel database profile combined with GTDB" -> the
+     clearinghouse reads step profiles against GTDB r232 (gtdb-r232-c200-dbv2.syl2db) AND the 78,132 novel reps
+     (novel_reps_sylph/novel_reps_c200.syldb) in ONE sylph call (joint, each read assigned once), for all 39 runs
+     under switch-over B. Method change: GTDB shares move vs the chain's profiles; state it as a confound in the
+     old-vs-new comparison. Contigs already search gtdb_r232 + novel_reps.
+  3. Greedy vs fold: "build greedy genomes and only fold them if they fail QC" -> settles cpg_pool's open case (a
+     genome that both passes QC and folds): a fold candidate (fold_genus outcome 'fold', target a pooled MAG) folds
+     only if its own cluster-pool QC fails; a QC-passing greedy genome stays its own genome.
+  Not yet wired: (2) in clearinghouse.reads/local, (3) wherever the fold outcome is acted on; both before step 4.
+- 12-16 ~11:40 AM-12:00 PM CST, Andrew (this session, typed), three more:
+  4. "allow taxfold to commit at its own discretion. this is imperative to prevent further impediments in
+     development" -> relayed; taxfold verified it in its own transcript and will commit amendment 11 and send the sha.
+  5. "yes, run the poplar jobs" -> the skani contig search (gtdb_r232 + novel_reps) for the 12 runs with no chain
+     (list_chpoplar.txt). Queue: analysis/greedy_stage/ch_poplar_lane.sh, unit magp-greedyB-chpoplar (12:01 PM),
+     8 threads per run, one run at a time, under /scratch1/afreiburger/clearinghouse_greedyB/<S>; each waits for its
+     greedy rc=0 in lane.status, exports from the snapshot with --clusters-subdir greedy, copies the hits back next
+     to the export. Status: /mnt/hot/magp_greedyB/chpoplar.status. R2_restored_H2O: export 7 min, skani 6 min.
+  6. "yes, fix the converter issue and derive taxonomy from something other than the "Cellular Organisms" entry of
+     BVBRC" -> codiffusion_bioreactor/bvbrc_to_kbase_genome.py d4a2463 (on codiffusion's branch
+     spieceasi-sparcc-comparison, local; codiffusion session told). domain and ranks now come from the NCBI taxdump
+     through the genome id's taxid (fallback: BV-BRC taxon_lineage_ranks, then the domain name); the consensus is
+     voted rank by rank from the domain down with no cross-source chimeras. R2_C_D2 re-aggregated: 143 of 1,019
+     Archaea (was 0). Existing objects keep the wrong header until a repair is decided. Switch-over B stages do not
+     import the converter, so parity is unaffected.

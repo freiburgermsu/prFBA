@@ -1518,3 +1518,12 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   /mnt/hot 282 GB free; hot_room could not move SF2_C_D2's fragments (/mnt/cold < 32 GB free; 19 GB free, 100%, checked 7:31 AM). Taxfold told; its
   PAUSE still set. Next: the greedy stage per Andrew's switch-over answer (A/B/C): 12 runs have no chain.log (3
   R2_restored, 9 SF2 incl. SF2_A_H2O); under A the stage takes them, under C taxfold's chain does.
+- 12-16 10:28 / 10:32 AM CST: Andrew (typed in the taxfold session; verified in its transcript as human-origin
+  messages, not only the peer's relay) approved amendment 11 for the build and chose switch-over B: the stage runs
+  all 39 samples (the 12 without a chain + reruns of the chain's 27) "so that there is exclusively new pipeline
+  content", and new vs old pipelines are compared. Taxfold stopped cpg-queue-runner 10:36 AM, PAUSE kept, keeps
+  _cpg_prod/_cpg_pool for the comparison. Plan in analysis/greedy_stage/PLAN.md ("Switch-over B"): greedy only now
+  (gate R2_restored_H2O, one SF2, then the rest; analysis/greedy_stage/greedy_lane.sh from snapshot
+  greedy_B_2026-12-16), parity on the 27, then amendment 11 -> rebuild + cluster-pool + clearinghouse.
+  /mnt/hot 260 GB free at 10:40 AM and falling ~7 GB/h (unasm_wetland_fm out/ + handoff/: 76 GB written in 90 min);
+  the launcher waits for 40 GB.

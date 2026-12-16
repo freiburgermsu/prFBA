@@ -642,3 +642,41 @@ digest. Then an independent review of the ported bodies, then the landing.
   - cluster-pool: 29 min, about 4 cores;
   - clearinghouse export: 6.5 min.
 - poplar and TF were not used.
+
+## Switch-over B: all 39 samples through the stage (2026-12-16)
+
+**Decisions.** Both typed by Andrew in the taxfold session; I read them in its transcript (human-origin
+messages), not only in the peer's relay:
+- 10:32 AM CST: "yes, run the outstanding runs through the new pipeline and rerun the old runs through the new
+  pipeline too so that there is exclusively new pipeline content. also compare the results between the new and old
+  pipelines to assess value of the new pipeline" (the question put to him: B = the stage runs the 12 runs without a
+  chain, plus reruns of the 27 the chain finished).
+- 10:28 AM CST: amendment 11 for the build ("yes build and implement it as i outlined and you described"): hard
+  E/M stops at the first round whose moved share is below 0.001, at a repeated state or an exact fixed point
+  (HARD_MAX 30 stays). Taxfold's patch to cpg_algos.py is under review; the stage then passes `stop_tol` and bumps
+  `VERSIONS["build"]`, which leaves targets, map and hits valid.
+
+**Order.**
+1. Now, greedy only (`pipeline run --adopt --until greedy`, from snapshot greedy_B_2026-12-16, one run at a time,
+   each under `/usr/bin/time -v`): R2_restored_H2O first as the gate (stamps, keys and the memory guard were only
+   exercised on R2_C_D2), then one SF2 run, read for its peak (the build's memory model was never refit on SF2),
+   then the rest. The launcher waits for room on /mnt/hot and /.
+2. Port parity on the 27 chain runs, recorded before any rebuild (a rebuild replaces build/).
+3. Once amendment 11 is in the stage: check that the bump reruns only build and format and how the driver treats
+   a done greedy record with a stale build key; then rebuild, cluster-pool and clearinghouse once per run.
+4. Clearinghouse contig hits: the 27 reuse the chain's poplar hits only where export's `contigs_sha256` equals the
+   shadow's (copied after export, then summarize). The 12 new runs need a poplar skani search (Andrew's call; their
+   summaries stay pending until then).
+
+**Comparison, stage against chain (what Andrew asked for).**
+- Must be equal (port parity, step 2): build outputs (`genomes.tsv`, `fold_*.tsv`, `cover.tsv`, `trajectory.tsv`
+  byte for byte, `assignment.parquet` as a table, `metrics.json` without `seconds`) and the cluster format files.
+- Amendment 11's effect (after step 3): rounds run and stop_reason; live genomes; fold count; test read-pair and
+  contig shares; fragment weight moved against the converged result; genomes added, lost or changed (by ordered
+  refs); pool outcomes; the clearinghouse summary.
+- Cost: user and system CPU seconds and peak RSS per unit, against the chain's time_*.txt. Wall time is reported
+  with its confounds: the chain ran with the huge-page stalls and beside the lane.
+- The 12 new runs have no chain baseline and are reported on their own.
+- Records: the stage records seconds for map, hits and build and peak RSS for build only; per-stage peaks come from
+  each unit's `/usr/bin/time -v` file.
+- Taxfold keeps `_cpg_prod/` and `_cpg_pool/` for this comparison (the stage never writes there).

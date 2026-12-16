@@ -1527,3 +1527,12 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   greedy_B_2026-12-16), parity on the 27, then amendment 11 -> rebuild + cluster-pool + clearinghouse.
   /mnt/hot 260 GB free at 10:40 AM and falling ~7 GB/h (unasm_wetland_fm out/ + handoff/: 76 GB written in 90 min);
   the launcher waits for 40 GB.
+- 12-16 10:58 AM CST gate R2_restored_H2O (greedy only, tol None, snapshot greedy_B_2026-12-16): rc=0, wall
+  16:17, peak 4.9 GB (map 18 s, hits 554 s, build 370 s), C0 0.99995, 1,595 genomes, greedy/ 718 MB. Parity
+  script analysis/greedy_stage/compare_chain.py: R2_C_D2 all_equal (/mnt/hot/magp_greedyB/parity/R2_C_D2.json).
+  Amendment 11 port (worktree ~/Documents/prFBA-amend11-stage, branch greedy-amend11, uncommitted: taxfold's patch
+  + greedy.BUILD stop_tol 0.001, build version 2, golden regenerated, suite 1355 passed / 27 skipped): the stage's
+  build argv on R2_C_D2's hits gives files byte-equal to taxfold's _amend11_verify build (metrics equal but for
+  seconds; stop_reason tolerance after round 4), 339 s, 8.6 GB. Landing waits on taxfold's commit, which Andrew
+  must ask it for (or his OK for this session to commit the patch). 11:00 AM: SF2_A_H2O greedy started (unit
+  magp-greedyB-sf2) as the SF2 memory test before the remaining runs go serially.

@@ -1499,3 +1499,21 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     dry-run plans identically from the live tree and the worktree (pipeline.json untouched); suite in the live tree
     1377 passed, 1 skipped (2 min 19 s). Taxfold told; its fetch hold released. No stage run on any salterns run
     until Andrew answers A/B/C.
+- 12-16 ~1:25 AM CST: taxfold proposed profiling the clearinghouse's no-hit read pairs against a sylph DB of the
+  78,132 novel reps too (Andrew asked for the DB 12-15): /mnt/warm/clearinghouse_db/novel_reps_sylph/
+  novel_reps_c200.syldb (9.0 GB, sylph 1.0.0, -c 200, k 31; sha256 ba6e3993... in novel_reps_c200.syldb.sha256 beside it (my first listing cut it off with head -5); poplar copy
+  /scratch/afreiburger/novel_reps_sylph/). Its proposal: several --sylph-db in one `sylph profile` call. That would
+  move GTDB r232 shares in every summarized run (each read assigned once across both DBs), so it is a method change:
+  put to Andrew with the alternative of a separate second profile (GTDB profile unchanged; B-self reps flagged by
+  provenance). Test run R2A_B_H2O (~6 M no-hit pairs, CPU). Nothing wired yet.
+- 12-16 7:02 AM CST: LANE DONE. All 38 runs of lane37.txt rc=0 with verify ok, plus the 12-11 gate run R2_C_D2
+  (gate passed 2:19 PM 12-11): every salterns sample (39) has step 7 and step 8 to top hits at -N 1000 -p 0.2
+  with gene DNA. Never an rc=held line or a hand clearing. Recovered failures:
+  - 12-11: SF2_A_H2O rc=3 (its 12-10 E2 hits were keyed to the old snapshot's skani DB path; e2/ cleared) and
+    rc=1 (step-8 read map refused by the memory guard, 57 GB free; s78_one.sh now retries) -> rc=0 7:23 PM;
+  - 12-13 12:28 PM: another session's MEGAHIT filled /; R2A_B_D2 and 23 queued runs rc=3 in 20 s; lane.sh fixed
+    (41475ae) and relaunched 5:17 PM; all 24 rerun to rc=0.
+  Wall time 12-11 10:28 AM -> 12-16 7:02 AM: 4 d 20 h 34 min, including the 4 h 49 min stop on 12-13. SF2 runs
+  took 1 h 40 min-2 h 28 min each. magp-s78-lane, magp-hot-room (exit 7:02 AM) and magp-dna-prefetch all inactive.
+  /mnt/hot 282 GB free; hot_room could not move SF2_C_D2's fragments (/mnt/cold < 32 GB free). Taxfold told; its
+  PAUSE still set. Next: the greedy stage per Andrew's switch-over answer (A/B/C).

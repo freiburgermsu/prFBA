@@ -1,0 +1,19 @@
+{
+ "tol": 0.001,
+ "builds": 27,
+ "stop_reasons": {
+  "fixed_point": 0,
+  "tolerance": 27,
+  "cycle": 0,
+  "limit": 0
+ },
+ "stop_round_median": 4,
+ "stop_round_range": [
+  3,
+  26
+ ],
+ "rounds_run_median": 11,
+ "reached_fixed_point": 23,
+ "moved_after_stop_share_median": 0.0002687321908859197,
+ "moved_after_stop_share_max": 0.025920163136811766
+}

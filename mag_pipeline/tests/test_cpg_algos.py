@@ -144,3 +144,113 @@ def test_eligibility_full_sample_keeps_step8_rule():
     assert G.eligibility(ns(half="all", min_n=None, min_bp=None)) == (20, 5000.0)
     assert G.eligibility(ns(half="even", min_n=None, min_bp=None)) == (10, 2500.0)
     assert G.eligibility(ns(half="all", min_n=10, min_bp=2500)) == (10, 2500.0)
+
+
+def test_hard_stop_tolerance_amendment11():
+    # an exact fixed point always stops, with or without a tolerance
+    assert G.hard_stop(0.0, 1000, None, False) == "fixed_point"
+    assert G.hard_stop(0.0, 1000, 0.001, True) == "fixed_point"
+    # without a tolerance (the validated default) only the fixed point stops, even on a repeated state
+    assert G.hard_stop(0.5, 1000, None, False) is None
+    assert G.hard_stop(0.5, 1000, None, True) is None
+    # with tol 0.001 of 1,000,000 fragments with hits: below 1,000 moved stops, at or above goes on
+    assert G.hard_stop(999.0, 1_000_000, 0.001, False) == "tolerance"
+    assert G.hard_stop(1000.0, 1_000_000, 0.001, False) is None
+    # a repeated state above the tolerance would only cycle: stop
+    assert G.hard_stop(5000.0, 1_000_000, 0.001, True) == "cycle"
+
+
+def _drive_hard_em(monkeypatch, assigns, moves, tol, max_iter=G.HARD_MAX, ctx=None):
+    """hard_em with its M-step, sims, E-step and move count stubbed: round i returns assigns[i-1] and moves[i-1]
+    (a number, put on fragment 0, or a per-fragment vector), so only the stop logic of the loop is exercised."""
+    import types
+    script = iter(zip(assigns, moves))
+    state = {}
+
+    def e_step(*a, **k):
+        nxt, mv = next(script)
+        state["mv"] = mv
+        return nxt
+
+    def moved(cur, new, nt, nfrag):
+        if np.ndim(state["mv"]):
+            return np.asarray(state["mv"], float)
+        out = np.zeros(nfrag)
+        out[0] = state["mv"]
+        return out
+
+    monkeypatch.setattr(G, "apply_m_step", lambda *a, **k: None)
+    monkeypatch.setattr(G, "objective_row", lambda *a, **k: dict(
+        live_c=2, live_seeds=2, test_read_pair_share_omega=0.0, test_contig_share_omega=0.0, note=""))
+    monkeypatch.setattr(G, "log", lambda msg: None)
+    monkeypatch.setattr(G.A, "e_step", e_step)
+    monkeypatch.setattr(G.A, "moved", moved)
+    if ctx is None:
+        n = 4
+        ctx = types.SimpleNamespace(free=np.ones(n, bool), build=np.ones(n, bool), omega=np.ones(n), nfrag=n)
+    ctx.stop_tol = tol
+    n = ctx.nfrag
+    st = types.SimpleNamespace(nt=2, mem=[[0], [1]], sims=lambda ctx, shared: (None, None, None, None))
+    start = (np.arange(n), np.zeros(n, np.int64), np.ones(n))
+    return G.hard_em(ctx, st, start, False, "t", max_iter=max_iter), st
+
+
+def _assign(targets):
+    t = np.array(targets, np.int64)
+    return (np.arange(len(t)), t, np.ones(len(t)))
+
+
+def test_hard_em_tolerance_stop_keeps_last_round(monkeypatch):
+    # 4 fragments with hits, tol 0.3: stop once a round moves under 1.2; round 2 moves 1.0
+    a1, a2, a3 = _assign([1, 0, 0, 0]), _assign([1, 1, 0, 0]), _assign([1, 1, 1, 0])
+    out, st = _drive_hard_em(monkeypatch, [a1, a2, a3], [2.0, 1.0, 1.0], 0.3)
+    assert out["iterations"] == 2 and out["converged"] is False
+    assert out["stop_reason"] == "tolerance" and out["stop_tol"] == 0.3
+    assert abs(out["moved_share_last"] - 0.25) < 1e-12
+    assert (st.cur[1] == a2[1]).all()                      # the stopping round's assignment is what is kept
+
+
+def test_hard_em_cycle_stop(monkeypatch):
+    # A, B, A: round 3 repeats round 1 while moving above tol -> cycle
+    a, b = _assign([1, 0, 0, 0]), _assign([0, 1, 0, 0])
+    out, st = _drive_hard_em(monkeypatch, [a, b, a, b], [2.0, 2.0, 2.0, 2.0], 0.01)
+    assert out["iterations"] == 3 and out["stop_reason"] == "cycle" and out["converged"] is False
+    assert out["traj"][3]["note"] == "repeats iteration 1"
+
+
+def test_hard_em_without_tolerance_unchanged(monkeypatch):
+    # tol None: the same repeating, slowly moving rounds run to the exact fixed point, and no amendment-11 keys
+    a, b = _assign([1, 0, 0, 0]), _assign([0, 1, 0, 0])
+    out, _ = _drive_hard_em(monkeypatch, [a, b, a, a], [2.0, 2.0, 0.5, 0.0], None)
+    assert out["iterations"] == 4 and out["converged"] is True
+    assert not {"stop_reason", "stop_tol", "moved_share_last"} & set(out)
+    # and the limit still ends a build that never settles
+    out, _ = _drive_hard_em(monkeypatch, [a, b, a], [2.0, 2.0, 2.0], None, max_iter=3)
+    assert out["iterations"] == 3 and out["converged"] is False and "stop_reason" not in out
+
+
+def test_hard_em_moved_share_denominator(monkeypatch):
+    # 6 fragments: 0-2 free build with hits, 3 free build without hits (omega 0), 4 free test-only, 5 pinned.
+    # Moves outside free & build (fragments 4 and 5) must not count; the denominator is 3 (free & build & omega > 0).
+    import types
+    ctx = types.SimpleNamespace(free=np.array([1, 1, 1, 1, 1, 0], bool), build=np.array([1, 1, 1, 1, 0, 1], bool),
+                                omega=np.array([5., 5., 5., 0., 5., 5.]), nfrag=6)
+    a1, a2 = _assign([1, 0, 0, 0, 0, 0]), _assign([1, 1, 0, 0, 0, 0])
+    mv1 = [1.0, 1.0, 0.0, 0.0, 9.0, 9.0]               # build moves 2.0 = 0.667 of 3: above tol 0.4
+    mv2 = [0.0, 1.0, 0.0, 0.0, 9.0, 9.0]               # build moves 1.0 = 0.333 of 3: below tol 0.4
+    out, _ = _drive_hard_em(monkeypatch, [a1, a2], [mv1, mv2], 0.4, ctx=ctx)
+    assert out["iterations"] == 2 and out["stop_reason"] == "tolerance"
+    assert abs(out["moved_share_last"] - 1.0 / 3.0) < 1e-12
+
+
+def test_hard_em_limit_under_tolerance(monkeypatch):
+    # with a tolerance, a build that keeps moving above it without repeating runs to max_iter and says "limit"
+    assigns = [_assign([1, 0, 0, 0]), _assign([1, 1, 0, 0]), _assign([1, 1, 1, 0])]
+    out, _ = _drive_hard_em(monkeypatch, assigns, [2.0, 2.0, 2.0], 0.1, max_iter=3)
+    assert out["iterations"] == 3 and out["stop_reason"] == "limit" and out["converged"] is False
+    assert abs(out["moved_share_last"] - 0.5) < 1e-12
+
+
+def test_hard_stop_tolerance_before_cycle():
+    # a repeated state that also moves below the tolerance is reported as a tolerance stop
+    assert G.hard_stop(500.0, 1_000_000, 0.001, True) == "tolerance"

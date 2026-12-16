@@ -1421,3 +1421,81 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Plan v2 uses the MAG validation's AF_query >= 15% gate: 64 organisms, 211 models, plus 6 identity rebuilds.
   - The builds move to TF (~/tf_runs/greedyfold, venv ~/venvs/greedyfold pinned to FM's versions, nice 19). The full
     run starts only after two identity rebuilds match the FM-built main records.
+- 12:28 PM CST 12-13: FM's root disk filled. Cause: the wetland kbsteal MEGAHIT run SRR10968224 (work dir on /; it is
+  owned by the "Job status across machines" session, not ours). R2A_B_D2 failed in step 7: ENOSPC on genome-cache
+  writes, 3 keys built 'failed', then the driver's pipeline.json save. The lane then failed the next 23 runs with
+  rc=3 in about 1 s each (the driver's first save hit ENOSPC) and wrote "lane done" at 12:29:21. magp-hot-room exited
+  at 12:38. The taxfold session reported it at 4:30 PM CST.
+  - Nothing was damaged. Every pipeline.json parses (atomic_open), no temporaries were left, and the other 23 run
+    dirs did not change. The failed .out/.err files and R2A_B_D2's fragments.log are in
+    /mnt/hot/magp_s78/enospc_2026-12-13/.
+  - lane.sh change (41475ae; reviewed by 3 lenses with adversarial verify):
+    - before each run it waits for 10 GB free on the run dirs' disk (exit 7 after 48 h);
+    - it retries a run that failed on a full disk, up to 3 times;
+    - a run that exits 0 after hitting ENOSPC is recorded "<S>: rc=held", which holds the greedy chain;
+    - its other lines start with "lane: ". Before this, a relaunch would have written "<S>: top hits exist; skipped"
+      as the LAST line of each finished run and blocked taxfold's chains (review blocker).
+    - Tests: tests/test_lane_sh.py, 16.
+  - 4:58 PM: the job-status session added wetland-fm-diskguard. It SIGSTOPs MEGAHIT runs to keep 25 GB of projected
+    space free on /, and stops them all below 10 GB. Its steal.py now gates new FM runs on / space.
+  - 5:17 PM CST: magp-s78-lane relaunched (same command as 12-11: NEED_GB=67, snapshot s78_dna_p02_2026-12-11,
+    lane37.txt, 16 threads), and magp-hot-room after it. 14 finished runs were skipped. R2A_B_D2 resumed: 365 keys
+    were replayed, and the 3 failed keys rebuilt as 'built' at 5:18 PM. 23 runs to go after it.
+- 12-15: the greedy stage is ported, reviewed and at parity on R2_C_D2 (branch greedy-stage bf7d540, pushed; not
+  yet landed in the live tree). Details in analysis/greedy_stage/PLAN.md.
+  - Bodies 951615d (after taxfold committed 8b0dd4b ~12:30 PM). Review fixes 2755319, 9cf2451, 3c9aeea; the live
+    branch merged in (03941f0). Suite 1351 passed, 27 skipped.
+  - Parity, unit magp-greedy-R2_C_D2 (3:18-4:33 PM): every output equals taxfold's chain (_cpg_prod/R2_C_D2 and the
+    shadow). Downstream on the real run (pool/ and clearinghouse/ on /mnt/hot/magp_runs/R2_C_D2): cluster-pool's
+    members digest and cluster_qc.tsv, and clearinghouse export's contigs/reads digests, equal the shadow's.
+    Poplar hits not copied, summarize not run.
+  - Build speed: 3720 s in the stage against 794 s for the chain on 12-11. FM's THP (madvise) compacts memory on
+    each huge-page fault of numpy's madvised arrays. Same command side by side: 508 s with
+    NUMPY_MADVISE_HUGEPAGE=0 (outputs identical), against >21 min and still in EM round 1 with the madvise. The build
+    now runs with the madvise off (8fcfbb0). Taxfold was told; its chain is its call.
+  - The lane remedies read the running lane from /proc: SF2_A_D2..SF2_C_H2O (rc=3 from 12-13, still in lane37.txt)
+    read "a running lane will reach it again: wait".
+  - 5:21-5:29 PM: the stage's own `no_numpy_hugepages()` wrapper checked on the same inputs: 453 s, AnonHugePages 0
+    throughout, outputs equal to the parity build. The saving is up to ~50 min a build (a few minutes on
+    unfragmented memory: the chain's 12-11 build took 794 s with the madvise).
+  - The landing leaves the lane alone: s78_one.sh runs Python from its snapshot and calls verify_run.py with
+    --snapshot (cluster/fragments/common from the snapshot); nothing under analysis/step78_launch or gene_dna, and
+    none of common/cluster/fragments/gene_seqs/synth, changes. hot_room.sh runs no Python. Taxfold's chain runs
+    cpg_prod/cpg_algos from prFBA-taxfold (run_chain.sh WorkingDirectory), but its pool step (run_sample.sh) runs
+    `python -m mag_pipeline cluster-pool` and `clearinghouse local` from the live tree, and the landing changes
+    __main__.py, pipeline.py, cluster_pool.py and clearinghouse.py: hence its PAUSE window.
+  - Next: the landing (ff of the live tree) in a quiet window from taxfold (_cpg_prod/PAUSE; asked ~5:17 PM), then
+    the switch-over per finished lane run, once the taxfold owner agrees. Both are coordinated, not automatic.
+  - 9:38 PM: taxfold set _cpg_prod/PAUSE. The window opens when cpg-chain-R2_C_H2O (launched 9:30 PM, pre-THP-fix
+    template) and its resume waiter end, ~2 h; taxfold messages then. Its position on the switch-over: option A
+    (the stage takes every lane run without a _cpg_prod/<S>/chain.log); it stops cpg-queue-runner after the landing.
+    Andrew has not answered A/B/C (asked 5:34 and 9:16 PM). SF2_A_H2O's run dir is already clean (clusters/work at
+    -p 0.2 from the 12-11 redo; the -p 0.5 files in work_p05_2026-12-10 and fragments_p05_2026-12-10); the stale
+    12-10 files are in taxfold's _cpg_prod/SF2_A_H2O, which the stage never reads.
+  - ~10 PM: taxfold relayed Andrew's "decision 3" for the deferred object step: "only build the probabilistic genomes
+    and associated taxonomies for the genome clusters with >1000 reads, but flag them nonQC passing and not to be
+    confused with the passing genomes", and "keep all QC-passing MAGs unique" (no merging). Over taxfold's 26
+    finished samples (production/greedy_qc.tsv, checked): 13,171 genomes with n_read_pairs > 1000 (62.3 M pairs,
+    73% of greedy pairs), 2,485 reference sets; all 5 POOLED_MQ are above 1,000. I take it in the stage (object
+    sub-step after cluster-pool; one builder that also reads a chain shadow); no builds until Andrew confirms the
+    reading: pairs, strictly; the 1,786 'fold' genomes; taxonomy for the 2,622 no_gtdb_lineage; no GEMs.
+    Design brief (read-only code map, workflow wf_d26ed711-48e): runs/greedy_objects_brief_2026-12-15.md. Main
+    points: a new driver stage last in STAGES writing greedy/object/; BSG.build_for_asv with fresh .source_links
+    (synth.build writes cache/genomes, so not usable); one object per genome_key (objects embed their key; ref order
+    picks the DNA donor); never write pool/manifest.json (every key there counts as pooled); ~12-17 MB per object,
+    ~155-224 GB for 26 samples vs 296 GB free on /mnt/hot -> size on R2_C_D2 (382 genomes) first, no bulk build
+    while the lane runs.
+  - Found: 143 of R2_C_D2's 1,019 step-7 objects have an archaeal lineage but domain "Bacteria" (the converter in
+    codiffusion_bioreactor/bvbrc_to_kbase_genome.py takes domain from the first lineage level, "cellular organisms").
+    Reported to Andrew; converter not edited (another project).
+  - 10:30 PM: taxfold holds every fetch, hand resume and live-tree `python -m mag_pipeline` until my "landed".
+    Taxonomy rule for objects (taxfold's answer): taxfold.cap_lineage(taxfold.gtdb_lineages(cache/refdb/
+    lineages.tsv).get(top), tier), top/tier from fold_genus.tsv (species kept at species tier); NCBI ranks above
+    family only if labelled NCBI. Missing gene DNA list: prFBA-taxfold/.../cpg_pool/production/
+    missing_gene_dna_gt1000.tsv (61 refs).
+  - LANDED 11:00 PM CST: taxfold's R2_C_H2O chain done 10:51 PM; landing gate (scratchpad landing_gate.sh) GO
+    before and after; taxfold's go 11:00 PM. Live tree ff 85a1522 -> bf7d540 (hardware-aware-alignment-dispatch,
+    pushed). `python -m mag_pipeline -h` lists every subcommand; R2_restored_H2O's --adopt --until clearinghouse
+    dry-run plans identically from the live tree and the worktree (pipeline.json untouched); suite in the live tree
+    1377 passed, 1 skipped (2 min 19 s). Taxfold told; its fetch hold released. No stage run on any salterns run
+    until Andrew answers A/B/C.

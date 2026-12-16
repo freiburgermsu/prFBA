@@ -1656,3 +1656,14 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   of a related ~95% population. At 0.8/0.97: 35,638 pairs (0.78%), 839 MAGs, top MAG 30%, test precision 0.72
   balanced / 0.47 natural; at 0.8/0.98: 24,321 pairs, top MAG 42%, 0.81 / 0.65. Andrew's 0.96 decision stands
   until he answers; put to him with these numbers.
+- 12-16 ~3:15 PM CST, taxfold (peer message; Andrew's adoption verified in taxfold's transcript, human queued turn
+  20:30:02Z: "adopt the new distance-weighting methodology as the official prFBA method"): (1) the amendment-11 redo
+  gate is count AND parity: 29 rows in old_vs_new/parity/, each with parity_exact true and empty parity_failures; a
+  sample whose row is missing, false or has failures is HELD OUT of the redo (the redo overwrites its only tol-None
+  build) until taxfold diagnoses it. R2_restored_H2O and SF2_A_H2O are new-only and preserved in _ovn_tolnone/, so free.
+  (2) taxfold confirms the A1 numbers; the bin.027 share is new to it too; the 0.96 vs 0.97 call is Andrew's.
+  (3) consensus vote adopted ~2:30 PM: taxfold ports it in a separate worktree; default stays union and the union path
+  must stay byte-identical for mag_pipeline. The greedy-B snapshots SYMLINK the live select_references.py,
+  build_synthetic_genomes.py and pfunc_estimator.py, so no merge into the live tree while any magp-greedyB-* unit runs.
+  Agreed order: lanes finish -> taxfold merges (union byte-identity shown) -> landing 2 -> redo snapshot that COPIES
+  those three files (pinned sha in provenance) -> redo lane.

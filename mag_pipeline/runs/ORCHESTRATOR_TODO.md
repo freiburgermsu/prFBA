@@ -1589,3 +1589,21 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   the chain lane. sylph trial (scratch, R2_C_D2 no-hit pairs, 9.27 M): novel-reps profile 46-55 s, 8.9 GB peak,
   8.67% of pairs detected, repeat equal up to the order of tied rows; GTDB profile 9 s, 4.2 GB, 11.75%.
   Landing 2 (A1, B1, C1, fold labels, taxonomy; format version 2) is being designed (workflow wm7ir50ue).
+- 12-16 12:34 PM CST, Andrew (taxfold's session, verified human turn 18:34:54 UTC): "is it possible to do GTDB & the
+  novel database combined but still flag whether a query hit GTDB or the novel database?  that would be the best
+  option:  hitting both resources simultaneously but retaining knowledge of which organism hit which database"
+  -> it is possible, so the reads profile is ONE joint sylph call over gtdb-r232-c200-dbv2.syl2db +
+  novel_reps_c200.syldb with a per-row db flag (gtdb_r232 | novel_reps) + source + b_self; this supersedes C1's two
+  separate calls (12:26 PM). Trial (scratch, R2_C_D2 full no-hit sketch, twice, -t 8): 43-56 s, 11.0 GB peak,
+  same rows both times; 200 genomes, 16.14% of pairs (GTDB 112 genomes 10.20%, novel 88 genomes 5.94%); vs the
+  separate profiles, 10 of 122 GTDB and 24 of 112 novel genomes drop out, none new. taxfold measured the same
+  (10.4 GB). GTDB shares therefore change vs the chain (designed difference); the chain's GTDB-only profiles are the
+  control on identical reads where reads_sha256 matches.
+- 12-16 ~1:00 PM CST: converter lineage rule v3 (codiffusion 849e0c8 on top of d4a2463, both local, unpushed;
+  Andrew's "fix the converter issue" ask): ranks from the NCBI taxdump via the genome id's taxid only when its path
+  shares a name below the domain with BV-BRC's lineage, else anchored on the deepest uniquely named BV-BRC taxon.
+  Fixes v2's 1733.* ids (M. tuberculosis given taxid 1733's lineage). R2_C_D2 re-aggregated: 143 Archaea / 876
+  Bacteria, all names at species rank, 1 mixed-domain warning. mag_pipeline tests under v3: 1384 passed, 1 skipped;
+  root tests 282 passed. No object built under v2 or v3; the lanes run --until greedy. Run provenance from today
+  on may record a different converter sha mid-lane (snapshots import the live converter). Archaeal top references
+  among greedy genomes: 3,228 of 13,171 (26 samples), 3,554 of 13,508 (27), not 3,173.

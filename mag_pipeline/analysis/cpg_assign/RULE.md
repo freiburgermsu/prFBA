@@ -650,3 +650,53 @@ Declared Thu 2026-12-10, about 8:20 PM CST.
     build, and adds a code path.
 - **What changes:** nothing in the code. The production build (`cpg_algos run --prod`, G1m, then F-genus) already is FG,
   and FF exists only in `amend9_folds.py`. The decision is recorded in the `cpg_algos` module docstring.
+
+## Amendment 11: stop tolerance for hard E/M (decision record)
+
+Recorded Wed 2026-12-16, about 11:00 AM CST. A decision record, not a declaration: the tolerance was chosen after
+reading the 23 converged production trajectories (as amendments 6 and 7 were).
+
+- **Andrew (2026-12-16, 10:28 AM CST):** "for the question regarding amendment 11 above, yes build and implement it as i
+  outlined and you described". Then (10:32 AM CST) the greedy stage reruns all 39 samples with it (switch-over B).
+- **Rule** (`cpg_algos.hard_stop`, `hard_em`; CLI `--stop-tol`, default None):
+  - moved share of a round = the free build fragments' moved assignment weight / the free build fragments with hits
+    (omega > 0). The denominator is fixed for the run and equals `build_read_pair_n_with_hits +
+    build_contig_n_with_hits` in `metrics.json`.
+  - With a tolerance, hard E/M stops at the first round whose moved share is below it ("tolerance"), or that repeats
+    an earlier state, assignment and reference sets ("cycle"). An exact fixed point ("fixed_point") stops with or
+    without a tolerance, and 30 rounds (HARD_MAX) stays the backstop ("limit").
+  - The stopping round is kept as it is: its genomes (the M-step of that round, from the previous round's members) and
+    its E-step assignment. Only at a fixed point are the two mutually consistent; after a tolerance or cycle stop the
+    written reference sets lag the assignment by half a round, as they already did at the limit. On R2_C_D2 that left
+    5 genomes' reference lists different from the round-6 fixed point: 2 in membership and 3 in order only (one of
+    those with a different top reference); centralities differ in 24 genomes.
+  - Production tolerance: 0.001.
+  - With tol None the loop and its outputs are unchanged (metrics.json apart from its `seconds` timing): hard_stop
+    reduces to the old fixed-point test and nothing is added (the validated default; the owner's stage parity on
+    R2_C_D2 holds there). With a tolerance, `metrics.json` gains `stop_reason`, `stop_tol` and
+    `moved_share_last`. `converged` keeps its meaning, an exact fixed point, so a tolerance stop writes
+    `converged: false`; readers report `stop_reason` (`analysis/cpg_pool/production_summary.py` does, with
+    "fixed_point"/"limit" for builds without a tolerance).
+- **Evidence** (`amend11_stoptol.py`, replaying the rule on the 27 production trajectories built without it; output
+  `amend11_stoptol.tsv`/`.json`):
+  - all 27 would stop by tolerance, at round 4 (median; range 3-26), against a median of 11 rounds run. The 4 builds
+    that reached the 30-round limit without a fixed point (R1_A_H2O, R2A_B_H2O, R2_A_D1, R2_B_H2O) are among them.
+  - The moves of the rounds cut, summed (an upper bound on the assignment weight that ends on a different genome,
+    since a fragment can move back), are under 0.1% of fragments with hits in 16 of 27 builds; median 0.027%. The tail:
+    R2_A_D1 2.59%, R2_A_H2O 1.12%, R1_A_H2O 0.87%, R2_B_H2O 0.77%, R2A_B_H2O 0.60%. Live genomes at the stop exceed
+    those of the last round by 2-16 in these builds.
+  - The rounds cut barely change the read-pair share. Production builds use `--half all`, so the "test" share is the
+    in-sample build share, not a held-out half. Between the stop and the last round it changes by at most 9.6e-5,
+    falling in 16 builds, rising in 7 (at most +3.8e-5) and unchanged in 4.
+  - The replay reproduces a live run: R2_C_D2 rebuilt with `--stop-tol 0.001` stops at round 4 with moved share
+    5.17e-5 (shares 0.049, 0.011, 0.0035, 0.00005), as replayed; live 6,934, fold 81, test rp 0.9974 (in-sample).
+    It was run twice (2026-12-15 4:03 PM and 2026-12-16 10:31 AM CST); the outputs are byte-identical.
+- **Tests:** `test_hard_stop_tolerance_amendment11` and `test_hard_stop_tolerance_before_cycle` (the decision table and
+  its order), and five `test_hard_em_*` tests that drive the loop with stubs: the tolerance stop keeps the stopping
+  round, the cycle stop, tol None unchanged (fixed point and limit), the denominator (moves outside free build
+  fragments and fragments without hits excluded) and the limit under a tolerance. Each of six deliberate breaks of the
+  rule (numerator, denominator, check order, keys written at tol None, round kept, cycle check) fails at least one.
+- **Where it runs:** the pipeline's greedy stage (owner's port: the stage's build parameters, argv, a build version
+  bump and its golden files). The taxfold production chain is retired by switch-over B and never ran with a
+  tolerance; only the two R2_C_D2 verification builds above did.
+- Compute: CPU only (single-thread sparse work; no GPU path).

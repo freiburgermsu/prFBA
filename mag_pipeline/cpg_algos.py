@@ -368,13 +368,33 @@ def objective_row(ctx, st, assign, v_sims, it, note, mv=None, extra=None):
     return row
 
 
+def hard_stop(n_moved, n_hits, tol, repeat):
+    """Why hard E/M stops after a round, or None to go on (amendment 11, Andrew 2026-12-15: "when the benefit of a
+    subsequent cycle is below a threshold of improvement ... the cycling stops automatically and the last round
+    orientation is kept"). An exact fixed point always stops. With a tolerance, a round that moves less than tol of
+    the free build fragments with hits stops too, and so does a round that repeats an earlier state (the loop would
+    only cycle). Without one (tol None, the validated default) only the fixed point or HARD_MAX stops."""
+    if n_moved < 1e-9:
+        return "fixed_point"
+    if tol is not None:
+        if n_moved < tol * n_hits:
+            return "tolerance"
+        if repeat:
+            return "cycle"
+    return None
+
+
 def hard_em(ctx, st, cur, shared, label, max_iter=HARD_MAX):
     """Hard E/M from assignment cur (free fragments only): M-step (build half), then E-step, to an exact fixed
-    point. Exclusive references unless shared (V2: centrality tie-break, identical sets merge)."""
+    point. Exclusive references unless shared (V2: centrality tie-break, identical sets merge). With ctx.stop_tol
+    (--stop-tol, amendment 11) it also stops as hard_stop says; the last round's assignment is kept either way."""
     traj, seen = [], {}
+    tol = getattr(ctx, "stop_tol", None)
+    n_hits = float((ctx.free & ctx.build & (ctx.omega > 0)).sum())
     sims = st.sims(ctx, shared)
     traj.append(objective_row(ctx, st, cur, sims[:3], 0, f"{label} start"))
     converged = False
+    stop, n_moved = "limit", None
     for it in range(1, max_iter + 1):
         apply_m_step(ctx, st, cur[0], cur[1], cur[2], ctx.build[cur[0]], shared, it)
         sims = st.sims(ctx, shared)
@@ -384,18 +404,25 @@ def hard_em(ctx, st, cur, shared, label, max_iter=HARD_MAX):
         row = objective_row(ctx, st, cur, sims[:3], it, "", mv)
         sig = hash((cur[0].tobytes(), cur[1].tobytes(), np.round(cur[2], 6).tobytes(),
                     tuple(tuple(m) for m in st.mem)))
-        if sig in seen:
+        repeat = sig in seen
+        if repeat:
             row["note"] = f"repeats iteration {seen[sig]}"
         seen.setdefault(sig, it)
         traj.append(row)
         n_moved = float(mv[ctx.free & ctx.build].sum())
         log(f"{label} iter {it}: live {row['live_c']} (seeds {row['live_seeds']}), moved {n_moved:,.1f}, "
-            f"test rp {row['test_read_pair_share_omega']:.4f}, contig {row['test_contig_share_omega']:.4f}")
-        if n_moved < 1e-9:
-            converged = True
+            f"test rp {row['test_read_pair_share_omega']:.4f}, contig {row['test_contig_share_omega']:.4f}"
+            + (f", moved share {n_moved / max(n_hits, 1.0):.5f} (stop below {tol})" if tol is not None else ""))
+        why = hard_stop(n_moved, n_hits, tol, repeat)
+        if why:
+            converged, stop = why == "fixed_point", why
             break
     st.cur = cur
-    return dict(traj=traj, converged=converged, iterations=len(traj) - 1, sims=sims)
+    out = dict(traj=traj, converged=converged, iterations=len(traj) - 1, sims=sims)
+    if tol is not None:                    # recorded only with a tolerance, so tol None writes what it always did
+        out.update(stop_reason=stop, stop_tol=tol,
+                   moved_share_last=None if n_moved is None else n_moved / max(n_hits, 1.0))
+    return out
 
 
 def soft_em(ctx, st, label, max_iter=SOFT_MAX):
@@ -539,6 +566,9 @@ def metrics(ctx, st, res, soft=False):
     out["refs_shared"] = int(sum(1 for c in held.values() if c > 1))
     out["iterations"] = res.get("iterations")
     out["converged"] = res.get("converged")
+    for k in ("stop_reason", "stop_tol", "moved_share_last"):          # amendment 11, only with --stop-tol
+        if k in res:
+            out[k] = res[k]
     for part, mpart in (("test", ctx.test), ("build", ctx.build)):
         for k in ("read_pair", "contig"):
             mk = ctx.free & mpart & (ctx.kind == k) & (ctx.omega > 0)
@@ -834,6 +864,7 @@ def ignored_summary(ctx):
 def run_variants(a):
     t_all = time.time()
     ctx = Ctx(a, a.half)
+    ctx.stop_tol = getattr(a, "stop_tol", None)                 # amendment 11 (hard_stop); None: exact fixed point
     fin = fold_inputs(ctx)
     c2 = check_c2(ctx, fin)
     log(f"C2: {c2}")
@@ -1043,6 +1074,10 @@ def main(argv=None):
                    help="amendment 8, option (b): no step-8 clusters, so no fold/pool pins and no pooled genome")
     r.add_argument("--censor-n", type=int, default=CENSOR_N,
                    help="step-8 -N of the hits in --work (amendment 5: 1000); fragments with that many are censored")
+    r.add_argument("--stop-tol", type=float, default=None,
+                   help="amendment 11: hard E/M also stops once a round moves less than this share of the free build "
+                        "fragments with hits, or repeats an earlier state; the last round is kept (production 0.001). "
+                        "Default: run to an exact fixed point or HARD_MAX, as validated")
     c = sub.add_parser("compare")
     c.add_argument("--out-root", required=True)
     a = ap.parse_args(argv)

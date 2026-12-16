@@ -1607,3 +1607,21 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   root tests 282 passed. No object built under v2 or v3; the lanes run --until greedy. Run provenance from today
   on may record a different converter sha mid-lane (snapshots import the live converter). Archaeal top references
   among greedy genomes: 3,228 of 13,171 (26 samples), 3,554 of 13,508 (27), not 3,173.
+- 12-16 ~1:15 PM CST, Andrew (orchestrator session), answering the five archaeal-write-up questions:
+  (1) "sure, put "unknown" for mixed kingdom organisms" -> converter lineage rule v4 (codiffusion d1d167c): sources
+  spanning domains give domain/taxonomy/scientific_name 'Unknown' + warning + mixed_domain counts, even with a
+  majority. R2_C_D2: 142 Archaea, 876 Bacteria, 1 Unknown. (2) "elaborate how ncbi is involved here. also if GTDB
+  doesn't hit anything, then it seems impossible for its taxonomy to contribute at all" -> GTDB field stays null when
+  the top reference has no GTDB record; proposal (open): the references' NCBI lineage in its own field, tier-cut,
+  never copied into the GTDB field. (3) "keep this approach and flag the folded probabilistic genome that can be
+  used later for simulated abundances" -> folds are labels only; the fold target is recorded as a flagged folded
+  genome (landing 2, greedy_fold.py). (4) token in ~/.kbase -> KBase re-versioning after the objects are corrected.
+  (5) "sure, push the codiffusion commits" -> d4a2463, 849e0c8, d1d167c pushed to codiffusion
+  spieceasi-sparcc-comparison ~1:25 PM. Same message: "select the read-pair threshold that best yields the best F1
+  based on the test assessments" -> F1 test on the read_credit_tiers arms (analysis/a1_pair_bar, workflow
+  w2yajf197, started 1:25 PM).
+- 12-16 1:58 PM CST, Andrew in taxfold's session (verified: human queued_command): "i agree with your proposed 96%
+  threshold, given the comparative table above" -> A1 read-pair bar = coverage >= 0.8 AND identity >= 0.96
+  (taxfold: 186,652 of 4,543,048 MAG-placed no-hit pairs over 27 samples, 4.11%). This later choice is the
+  decision; the F1 test continues only as a check. Amendment-11 rebuild of the 29 tol-None samples (26 chain +
+  R2_C_D2, R2_restored_H2O, SF2_A_H2O) queued after taxfold has each parity row and landing 2 has landed.

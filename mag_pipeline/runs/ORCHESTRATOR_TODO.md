@@ -1667,3 +1667,15 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   build_synthetic_genomes.py and pfunc_estimator.py, so no merge into the live tree while any magp-greedyB-* unit runs.
   Agreed order: lanes finish -> taxfold merges (union byte-identity shown) -> landing 2 -> redo snapshot that COPIES
   those three files (pinned sha in provenance) -> redo lane.
+- 12-16 ~3:45 PM CST, orchestrator: landing 2 implementation started (worktree prFBA-landing2, branch landing2 from
+  26b23d5; workflow wzfy03lk8 = 3 builders + 3 reviewers + fix + verify) from the verified design (workflow
+  wm7ir50ue; plan copied to /mnt/hot/clearinghouse_q234_evidence_2026-12-16/landing2_design/). Amendments to the
+  design: format v2 carries A1_CONTIG_MIN_IDENTITY (default None) and A1_EXCLUDE_GATE_REVERTED (default False) so
+  Andrew's answer is a constant flip; reads = joint profile + unchanged GTDB-only control; r232 twin label per novel
+  rep (reads.joint split gtdb / novel with twin / novel beyond r232; contig taxonomy_status novel_rep:r232_twin);
+  redo list from taxfold parity rows (exists, parity_exact, no failures); no NCBI field; no F1 bar. New question for
+  Andrew (taxfold agrees it should be asked): contig A1 identity floor. With 500 columns and no floor, 25,472 of
+  30,481 credited contigs (27 samples) are < 0.90 identity to their MAG, 12,663 were step-6 LOW_IDENTITY for that MAG,
+  125 gate-reverted; R2_C_D2 median 0.868, 84 with species-level calls elsewhere. Recommended default: id >= 0.95 +
+  exclude gate-reverted (~734 credited over 27 samples, fewer after exclusion). Redo snapshot pins the PRE-merge
+  prFBA files (taxfold agreed): runs/code_snapshots/premerge_prfba_pins_2026-12-16/ (SHA256SUMS; blobs at 26b23d5).

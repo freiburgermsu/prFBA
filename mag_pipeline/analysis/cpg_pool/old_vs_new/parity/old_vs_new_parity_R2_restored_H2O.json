@@ -1,0 +1,33 @@
+{
+ "samples": 1,
+ "by_status": {
+  "new only (tol None)": 1
+ },
+ "layer_status": {
+  "fmt_status_new": {
+   "ok": 1
+  },
+  "pool_status_new": {
+   "absent": 1
+  },
+  "ch_status": {
+   "ok": 1
+  },
+  "ch_status_new": {
+   "ok": 1
+  }
+ },
+ "new only (tol None)": {
+  "n": 1,
+  "samples": [
+   "R2_restored_H2O"
+  ],
+  "iterations_new_sum": 15,
+  "alive_new_median": 1595.0,
+  "stop_reasons": {
+   "fixed_point": 1
+  },
+  "build_wall_s_sum": 369.6,
+  "build_peak_gib_max": 4.89
+ }
+}

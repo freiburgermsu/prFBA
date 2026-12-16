@@ -1,0 +1,55 @@
+{
+ "samples": 1,
+ "by_status": {
+  "parity (tol None)": 1
+ },
+ "layer_status": {
+  "fmt_status_old": {
+   "ok": 1
+  },
+  "fmt_status_new": {
+   "ok": 1
+  },
+  "pool_status_old": {
+   "ok": 1
+  },
+  "pool_status_new": {
+   "absent": 1
+  },
+  "ch_status": {
+   "ok": 1
+  },
+  "ch_status_old": {
+   "ok": 1
+  },
+  "ch_status_new": {
+   "absent": 1
+  }
+ },
+ "parity (tol None)": {
+  "n": 1,
+  "same_build": 1,
+  "read_pair_agree_pooled": 1.0,
+  "read_pair_agree_assigned_pooled": 1.0,
+  "contig_agree_pooled": 1.0,
+  "contig_agree_assigned_pooled": 1.0,
+  "hits_read_pair_agree_pooled": 1.0,
+  "hits_read_pair_agree_assigned_pooled": 1.0,
+  "hits_contig_agree_pooled": 1.0,
+  "hits_contig_agree_assigned_pooled": 1.0,
+  "genome_jaccard_min": 1.0,
+  "iterations_old_sum": 30,
+  "iterations_new_sum": 30,
+  "old_build_wall_s_sum": 8080.0,
+  "old_build_peak_gib_max": 9.315189361572266,
+  "old_build_user_s_sum": 2534.16,
+  "old_build_sys_s_sum": 5486.48,
+  "new_build_wall_s_sum": 2635.1,
+  "new_build_peak_gib_max": 9.82,
+  "new_build_user_s_sum": null,
+  "new_build_sys_s_sum": null,
+  "parity_exact": 1,
+  "parity_not_exact": {},
+  "parity_layers_equal": "1/1"
+ }
+}

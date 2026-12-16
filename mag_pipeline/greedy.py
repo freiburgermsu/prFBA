@@ -16,7 +16,8 @@ Sub-stages, each with a record and a content key (never a path), skipped when fi
                                         with step 8's presets and flags
     hits     greedy/stage/hits.json     hits.npz (cpg_assign.build_hits) and C0, the agreement of the step-8 and
                                         MAG-target alignments; C0 < 0.99 refuses before the build
-    build    greedy/build/build.json    cpg_algos G1m (--prod --half all, uninformative ignore, censor_n 1000)
+    build    greedy/build/build.json    cpg_algos G1m (--prod --half all, uninformative ignore, censor_n 1000,
+                                        stop_tol 0.001: amendment 11, version 2)
     format   greedy/summary.json        clusters.tsv, fragment_clusters.parquet, synth/manifest.json, greedy_map.tsv:
                                         step 8's cluster format, read by cluster-pool and clearinghouse
                                         (--clusters-subdir greedy)
@@ -70,7 +71,7 @@ from . import runs as RU
 STAGE = "greedy"
 SUBSTAGES = ("targets", "map", "hits", "build", "format")
 #: bump a sub-stage's version when its output would change (tests/test_greedy.py holds golden digests per version)
-VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 1, "format": 1}
+VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 2, "format": 1}
 BIG_FILE = 64 * 1024 * 1024          # stamped by size and mtime_ns at or above this; sha256 below
 # C0's threshold is cpg_prod.C0_MIN (0.99, the chain owner's rule: C0 "must read passed True"): c0_check, the hits key
 # and the build's refusal all read it there
@@ -852,7 +853,8 @@ def _run_locked(run_dir, gdir, gate, *, threads, redo, stop_after, wait_mem_h, m
 # Each SPEC returns {'inputs', 'params'} from stamps and small records (it runs on every invocation, resume included);
 # each BODY runs taxfold's own entry point (cpg_prod, cpg_algos, cpg_pool) into a temporary inside greedy/ and
 # publishes the outputs, record last (written by _run_locked). Inputs are keyed by run-relative names, never paths.
-BUILD = dict(variant="G1m", half="all", uninformative="ignore", censor_n=1000)     # run_chain.sh's build step
+BUILD = dict(variant="G1m", half="all", uninformative="ignore", censor_n=1000,     # run_chain.sh's build step
+             stop_tol=0.001)                                                    # amendment 11 (Andrew 2026-12-16)
 OBJECT_STATUS = "deferred"           # the genome objects are an open decision (cpg_pool: object_status deferred)
 
 
@@ -1042,7 +1044,8 @@ def build_argv(params, run_dir, work, out_root):
     what runs)."""
     return ["run", "--prod", "--run-dir", run_dir, "--work", work, "--out-root", out_root, "--half", params["half"],
             "--variants", params["variant"], "--uninformative", params["uninformative"],
-            "--censor-n", str(params["censor_n"])]
+            "--censor-n", str(params["censor_n"])] + \
+        (["--stop-tol", str(params["stop_tol"])] if params.get("stop_tol") is not None else [])
 
 
 def _changed_inputs(ctx):

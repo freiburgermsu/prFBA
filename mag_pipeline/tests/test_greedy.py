@@ -1235,11 +1235,12 @@ def test_stage_changed_spec_is_stale_and_names_its_substage(run_dir, fake_stage,
 
 def test_stage_version_bump_is_stale(run_dir, fake_stage, monkeypatch):
     G.run(run_dir)
-    monkeypatch.setitem(G.VERSIONS, "build", 2)
+    bumped = G.VERSIONS["build"] + 1
+    monkeypatch.setitem(G.VERSIONS, "build", bumped)
     with pytest.raises(G.StaleStage, match=r"--redo build$"):
         G.run(run_dir)
     G.run(run_dir, redo="build")
-    assert C.read_json(G.record_path(G.stage_dir(run_dir), "build"))["version"] == 2
+    assert C.read_json(G.record_path(G.stage_dir(run_dir), "build"))["version"] == bumped
 
 
 def test_stage_redo_build(run_dir, fake_stage):
@@ -1848,10 +1849,11 @@ TOY_LINEAGES = {"101.1": ("F1", "G1", "G1 a"), "102.1": ("F1", "G1", "G1 b"), "1
                 "104.1": ("F1", "G2", "G2 b"), "105.1": ("F1", "G1", "G1 c"), "106.1": ("F1", "G1", "G1 d"),
                 **{g: ("F5", "G5", "G5 a") for g in TOY_SHARED}, "999.1": ("F9", "G9", "G9 a")}
 GOLDEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "greedy_golden.json")
-# run_chain.sh's build step, as taxfold's chain runs it (/mnt/hot/prfba_taxfold_runs/_cpg_prod/<S>/run_chain.sh: cpg_algos
-# run --prod --run-dir $R --work $W --out-root $W/build --half all --variants G1m --uninformative ignore --censor-n 1000)
+# run_chain.sh's build step, as taxfold's chain ran it (/mnt/hot/prfba_taxfold_runs/_cpg_prod/<S>/run_chain.sh: cpg_algos
+# run --prod --run-dir $R --work $W --out-root $W/build --half all --variants G1m --uninformative ignore --censor-n 1000),
+# plus amendment 11's --stop-tol 0.001 (Andrew 2026-12-16; build version 2). run_chain.sh is retired.
 RUN_CHAIN_BUILD = ["run", "--prod", "--run-dir", "{R}", "--work", "{W}", "--out-root", "{O}", "--half", "all",
-                   "--variants", "G1m", "--uninformative", "ignore", "--censor-n", "1000"]
+                   "--variants", "G1m", "--uninformative", "ignore", "--censor-n", "1000", "--stop-tol", "0.001"]
 
 
 def _chain_build_argv(R, W, O):

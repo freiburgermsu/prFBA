@@ -1,10 +1,10 @@
 {
- "made": "2026-12-15 17:01:34 CST",
+ "made": "2026-12-16 12:28:13 CST",
  "versions": {
   "targets": 1,
   "map": 1,
   "hits": 1,
-  "build": 1,
+  "build": 2,
   "format": 1
  },
  "minimap2": "2.28-r1209",
@@ -30,11 +30,11 @@
   "build": {
    "cpg_prod.py": "bf7a74503907c25545b62c8d2a8783477b39f5e6ddb8f12deef1388350627add",
    "cpg_assign.py": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c",
-   "cpg_algos.py": "2e518a80776b9d451d94500a3b4a6c85abdc00b163133d19504a7450ee80dfaa",
+   "cpg_algos.py": "a8c5cb74c69ec46b2866788b2688843d33ca138eec8032c27ef1a287cc14cfe8",
    "taxfold.py": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60",
    "greedy.spec_build": "1f3966c86d379927198ae003759a3add3ef13b5e44f39f20154d64e42ad491b1",
    "greedy.body_build": "a34791c2ddde1f3463e3612d579e0019851d9a44484aaf94bf4d715959938c41",
-   "greedy.build_argv": "6c61e5ae55fea5fe4fe3a82baa4f608ed747a30288881db06345f0e680f8e02f",
+   "greedy.build_argv": "5f103586e073c43f1aa163b34990d2bacaef2f322c6b5ebff34a2ad6c8bf9016",
    "greedy._build_lineages": "1234203685ddc4da21086aae88ac51fb084d7e38d61ef095412e7eeb17a9564d",
    "greedy._reachable_gids": "55b06d20c5be8bc87e1b11958fef5d7eff743a58c6bfa0fa0f285bfb10eda187",
    "greedy.lineage_digest": "a5eea562bcbdfaabf05b2cf6c25ef6cf24952e450f9f067ed0deab96ee8b3111",
@@ -110,7 +110,7 @@
    "fold_check.tsv": "ec7a344f6f6e7c957de7935eac5806b33103063042bf33d5dff10ffaf5948963",
    "trajectory.tsv": "290df5ada2b35802d16b5f7e205eadf1c289142495ceea450500a02a202b4acb",
    "assignment.parquet": "165bf9573dd04460b7702548e1ac6b4128f1296c9e7ce300dad5b352be8f6886",
-   "metrics.json": "de8c174feaf4730d837323120e156e3309374b56d1d4bb4954829333cbf94034"
+   "metrics.json": "d2ab231b6015bd4a9d45e9dbff73a23a82c79c88a0cb6f34613bc1f1c10a84bc"
   },
   "format": {
    "clusters.tsv": "abe62f2b7e8b74e2e6eeac9fff86953e3df865da4f20dbd278731cf92efb4ab4",

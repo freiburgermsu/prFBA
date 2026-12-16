@@ -1565,3 +1565,27 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
      voted rank by rank from the domain down with no cross-source chimeras. R2_C_D2 re-aggregated: 143 of 1,019
      Archaea (was 0). Existing objects keep the wrong header until a repair is decided. Switch-over B stages do not
      import the converter, so parity is unaffected.
+- 12-16 12:26 PM CST, Andrew (typed in taxfold's session; verified there as a human turn, 18:26:02 UTC), answering
+  taxfold's point-5 options: "yes, A1.  yes, B1.   C1, just ensure that they are both always searched."
+  - C1 SUPERSEDES this log's reading of decision 2 (one joint sylph call): reads get TWO SEPARATE profiles, the
+    GTDB r232 profile unchanged (profile_gtdb_r232.*, same summary keys) plus a second one against the 78,132 novel
+    reps, both always run, B-self provenance flagged. No joint call was built.
+  - A1: no-hit contigs the build placed on a MAG with >= 500 bp aligned are credited to that MAG as a separate,
+    flagged count (apart from step 6's credit) and leave the clearinghouse queries; below the bar they stay residual.
+    MAG-placed read pairs stay residual until Andrew sets a read-pair bar (taxfold is measuring; 500 bp > a pair).
+  - B1: step-8 no-hit fragments placed in greedy genomes lose greedy membership and go to the clearinghouse.
+  - Where: format + clearinghouse level (build untouched), designed in workflow wm7ir50ue; landing 2.
+  12:24 PM SF2_A_H2O greedy rc=0 (1:24:09, 13.3 GB). 12:26 PM chain lane (26 runs, pre-amendment snapshot, parity)
+  started as unit magp-greedyB-chain; the 10 other no-chain runs wait for the amendment-11 snapshot. Fetched poplar
+  hits are mirrored to /mnt/hot/magp_greedyB/hits_saved/<S>/ (unit magp-greedyB-hitmirror) because a re-export
+  with a smaller query set deletes them. Amendment 11 committed by taxfold (f724dd9), merged in worktree
+  greedy-amend11 with the stage port (golden digests equal to the earlier port's), suite running.
+- 12-16 12:32 PM CST landing 1 = amendment 11 only: merge of taxfold f724dd9 (dbae3de) + stage port 6e934d7 (BUILD
+  stop_tol 0.001, build version 2, golden regenerated, digests equal to the earlier port's) fast-forwarded onto the
+  live branch and pushed. Suite in the worktree: 1639 passed, 1 failed = tests/test_build_e3.py tieset-guard
+  provenance path (a worktree artefact: it records ../prFBA-amend11-stage/...; passes in the live tree).
+  Snapshot greedy_B_a11_2026-12-16 (2.0 GB; validation/*/work linked, as in greedy_B_2026-12-16). 12:34 PM the 10
+  remaining no-chain runs started from it (unit magp-greedyB-nochain, list_nochain10.txt, --until greedy), beside
+  the chain lane. sylph trial (scratch, R2_C_D2 no-hit pairs, 9.27 M): novel-reps profile 46-55 s, 8.9 GB peak,
+  8.67% of pairs detected, repeat equal up to the order of tied rows; GTDB profile 9 s, 4.2 GB, 11.75%.
+  Landing 2 (A1, B1, C1, fold labels, taxonomy; format version 2) is being designed (workflow wm7ir50ue).

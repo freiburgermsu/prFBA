@@ -125,7 +125,10 @@ The vote would then fall back to an equal-weight majority over 1-5 references.
   - It equals the union at n = 1.
   - At n = 2, one donor per family loses the second reference's function strings in shared families.
   - At n ≥ 3, families held by fewer than half the references are dropped.
-  - The tracer counted 582 step-7 genomes at n ≥ 3; this count was not independently re-verified.
+  - Recounted from `fragments/synth/manifest.json` over the 39 runs (10:45 AM CST): 44,626 built step-7 genomes.
+    By n: 39,660 at n = 1, 4,384 at n = 2, 360 at n = 3, 97 at n = 4, 125 at n = 5.
+    So 582 (1.3%) are at n ≥ 3 and 4,384 (9.8%) at n = 2.
+    None of the 3,045,772 `fragments/selection.json.gz` records carries `decisions`.
 - **Retired builders:** `cluster.build_cluster_genomes` (k-means; read only with `--clusters-subdir clusters`), `cluster_merge` and `cluster_pgenome` (`_c`). All are off the production path.
 
 ## Port gaps for the MAG amendment

@@ -1690,3 +1690,17 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   deployments' probabilistic genomes with the consensus vote and upload to KBase after tests (taxfold's task).
   Chain lane: oomd killed magp-greedyB-chain at 6:31 AM (user@1000 memory pressure 50.1%, mostly unasm-wetland-fm);
   relaunched 6:48 AM as magp-greedyB-chain2 for R2A_C_D1/D2/H2O (list_chain_rest3.txt). Parity rows 26/29 exact.
+- 12-17 ~10:10 AM CST, orchestrator: chain lane magp-greedyB-chain2 DONE 8:45 AM (R2A_C_D1/D2/H2O rc=0); taxfold's
+  parity rows 29/29 pushed (taxfold f7076b4, fbb5694): all 27 chain samples parity_exact true, no failures; the 2
+  new-only samples free. Amendment-11 redo gate met. Merge order: whichever of landing 2 / vote port is ready first.
+  Andrew in taxfold's session (verified human turns): 9:25 AM "all of the deployments means every implementation of
+  prFBA, including the MAG pipeline, unless there is compelling evidence to selectively apply this approach to some
+  applications versus others"; 9:47 AM "proceed with E3 even for n=1" (+ a flux test of E3 vs p=1 at n=1). Split:
+  taxfold = port knobs (stage 0 hard-coded to 16S DEFAULT_KNOBS), callers outside mag_pipeline, pre-declared GEM
+  tests (witnesses: VOTE_MAG_ARMS_PREDECLARE.md sha256 d9ef6938...9b8f 9:34:40 AM; E3_N1_FLUX_PREDECLARE.md sha256
+  47adc8fc...e4ed 9:48:57 AM); orchestrator = MAG-pipeline feedback map (workflow running) + step-1 vote shares
+  (analysis/vote_scope, verified by two independent recomputes + adversarial review): shipped port is a no-op on
+  step-1 genomes (810/909 fall back; 1 two-rep MAG differs); with ANI_KNOBS stage 0 the vote can change 88/909
+  (9.7%; genus 79/296, species 7/591), never moves rank-1 off the rep; PGFam shared cache lacks 179/250 reps ->
+  MAG caller should pass rep sets from cache/genomes. Cluster/fragment genomes (no decisions, up to 5 reps) get an
+  equal-weight majority vote: the larger effect. Switch-over B redo unaffected (copies of pre-merge union pins).

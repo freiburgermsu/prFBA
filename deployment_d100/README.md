@@ -12,6 +12,11 @@ uses BV-BRC (PATRIC) annotation only (section 10).
 - Re-running `d100_pipeline.sh` (default `PFUNC=e3`) makes a NEW BV-BRC-only build into a NEW
   `SYN`, and refuses to write into an existing one.
 
+**Status (2026-12-17): consensus-vote builds prepared, not yet run.** The vote is the official
+gene-content rule since 2026-12-16 and E3 now prices every selection size, n = 1 included. Section 12
+has the two `CONTENT=vote` entry points, their guards, resources and upload. The union builds and
+their KBase objects are untouched by them.
+
 The sections below record the setup as it was planned on 2026-10-29.
 
 The benchmark moved to 100-hit records (`align_hits.py` defaults `--k2 100 --prefilter-k 500
@@ -317,12 +322,13 @@ description. What it means for these deployments:
     `pfunc: {estimator: kn, estimator_id: k/n, gating_rule, min_n}` and the two input stamps
     (`selection_stamp`, `source_digests`, with `SYN/pfunc/source_digests.json`; top-level README).
   * **`PFUNC=e3` (the default) with a NEW `SYN`** gives an E3 build:
-    * For ASVs with >= 2 built source genomes, the feature (and CDS) probabilities become the E3
-      estimate, a 16S-neighbour vote in PGFam space plus an NCBI family/order prior.
+    * For ASVs with >= `--pfunc-min-n` built source genomes (2 for these builds, 1 by default since
+      2026-12-17), the feature (and CDS) probabilities become the E3 estimate, a 16S-neighbour vote
+      in PGFam space plus an NCBI family/order prior.
     * Features without a PGFam keep k/n. Before the BV-BRC-only rule that was about 55% of
       features, because of the RefSeq/PATRIC vocabulary mix in `fast_build_genome`'s CDS query.
       Now it is about 17% (20-ASV smoke, section 10).
-    * n = 1 genomes are unchanged.
+    * n = 1 genomes are unchanged (at `--pfunc-min-n 2`; the default floor is 1 since 2026-12-17).
     * The build stage **refuses to start** (exit 2, nothing written) when `SYN` exists and is not
       empty, for any `PFUNC` since 2026-11-13. The shipped `synthetic_genomes_d100/` is such a
       directory, and so is a half-written build after a crash (delete it first). `SYN` must still
@@ -354,9 +360,13 @@ description. What it means for these deployments:
       deployment. Its output was byte-identical (33/33 ASVs, all four per-ASV files) to
       `reweight_build_e3.py` applied to the same subset's k/n build. On 2026-11-13 both deployments
       were built through the pipeline (`STAGE=build bash run_*_d100.sh`, section 10).
-* **Why n >= 2 only.** Stage O established the flux gain only for multi-genome selections:
-  -0.0172 [-0.0221, -0.0118] of D, against -0.0048 [-0.0113, +0.0063] at n = 1. n = 1 is 62.5%
-  (EmilyKin) and 67.9% (codiffusion) of the built genomes.
+* **Why it was n >= 2 only, and why it no longer is.** Stage O established the flux gain only for
+  multi-genome selections: -0.0172 [-0.0221, -0.0118] of D, against -0.0048 [-0.0113, +0.0063] at
+  n = 1. n = 1 is 62.5% (EmilyKin) and 67.9% (codiffusion) of the built genomes. The builds of
+  2026-11-13 recorded in this section were therefore made at `--pfunc-min-n 2`. **Since 2026-12-17
+  (Andrew's decision) the default is `--pfunc-min-n 1`: E3 prices every selection size.** The
+  deployment builds that use it are the vote builds of section 12; `--pfunc-min-n 2` reproduces the
+  builds described here.
 * **Gate.** The production estimator on the 10k panel (exclude_0.987, n >= 2), E3(species) minus
   k/n: Brier -0.0530 [-0.0547, -0.0513] and AUROC +0.0538 [+0.0517, +0.0560]
   (`region_validation_d100/data/pfunc_e3_gate.json`).
@@ -631,15 +641,168 @@ It logs to `logs/kbase_upload_bvbrc_d100.log`.
 - **Notes text.** `--dataset-label EmilyKin` fixes the notes for the new EmilyKin versions. The
   2026-11-04 EmilyKin objects (version 1) still say "codiffusion bioreactor, V4-V5" in their notes.
 
+## 12. Consensus-vote builds (`CONTENT=vote`; prepared 2026-12-17, not yet run)
+
+Andrew adopted the consensus vote as the official gene-content rule on 2026-12-16 and released E3
+pricing at **every** selection size, a single source genome included, on 2026-12-17 (~9:45 AM CST).
+Both depth-100 deployments are rebuilt with it. The rule and the fallbacks are in the root
+`README.md` ("Gene content of the synthetic genomes: the consensus vote").
+
+**What is rebuilt and what is not.** Only the build stage runs. The alignment and the selection stay
+the union builds': the vote build reads their audit, so gene content is the only difference.
+
+| | codiffusion (A) | EmilyKin (B) |
+|---|---|---|
+| selection read (`SELECTION_IN`) | `synthetic_genomes_bvbrc_d100/asv_reference_selection_d100.json` | the same file in EmilyKin |
+| new build dir (`SYN`) | `synthetic_genomes_vote_bvbrc_d100/` | `synthetic_genomes_vote_bvbrc_d100/` |
+| private genome cache (`OVERLAY`) | `synthetic_genomes_vote_bvbrc_d100.genome_cache_overlay/` | the same, in EmilyKin |
+| ASVs / built in the union build | 3,276 / 3,225 | 3,950 / 3,755 |
+| entry point | `run_codif_vote_d100.sh` | `run_emilykin_vote_d100.sh` |
+
+```bash
+# TREE = the tree that holds these scripts (the consensus-vote worktree until the port is merged;
+# systemd-run starts in $HOME, so the path must be absolute)
+systemd-run --user --unit=prfba-codif-vote-d100 --collect -p MemoryMax=40G -p MemorySwapMax=0 \
+  -E PYTHONHASHSEED=0 -E GIT_OPTIONAL_LOCKS=0 nice -n 10 \
+  bash "$TREE/deployment_d100/run_codif_vote_d100.sh"
+# then, sized from A's final mempeak line (see Resources), EmilyKin:
+systemd-run --user --unit=prfba-emilykin-vote-d100 --collect -p MemoryMax=48G -p MemorySwapMax=0 \
+  -E PYTHONHASHSEED=0 -E GIT_OPTIONAL_LOCKS=0 nice -n 10 \
+  bash "$TREE/deployment_d100/run_emilykin_vote_d100.sh"
+```
+A and B run one after the other: the build stage takes `/tmp/prfba-vote-d100.lock` (`VOTE_LOCK`)
+before its memory gate, so a B launched while A runs waits for it. Add `--wait -E CHECK_ONLY=1` to
+either command to run every guard below and log the derived memory gate without writing anything.
+**Commit and push the port before the production builds** (the stage refuses otherwise, below).
+
+The scripts export `STAGE=build CONTENT=vote` and `exec` `d100_pipeline.sh`, which then runs, in
+order: `build_d100.py --content vote --selection $SELECTION_IN --out-dir $SYN --genome-cache-dir
+$OVERLAY`, `deployment_stats.py` (on the union's audit and hits), and
+`write_mapping_provenance.py` (its dataset name and alignment method read from the union build's
+`mapping_provenance.json`). The unit's output goes to the journal (`journalctl --user -u ...`).
+
+**Guards (all new in `d100_pipeline.sh` and `build_d100.py`).**
+- `CONTENT=${CONTENT:-$CONTENT_DEFAULT}`, with `CONTENT_DEFAULT=union` taken from the builder, so an
+  unset `CONTENT` cannot silently change a union build.
+- `CONTENT=vote` is accepted **only** with `STAGE=build`, a non-empty `SELECTION_IN`, an existing
+  PGFam cache and clade catalogue, and an absolute `OVERLAY` that is neither the shared cache nor a
+  file. A non-empty `SYN` aborts, naming `PFUNC` and `CONTENT`.
+- `build_d100.py` refuses `--content vote` into a non-empty `--out-dir` ("Nothing was written.") and
+  refuses `--tieset` with it.
+- **The overlay is a directory of its own** (review 2026-12-17). `OVERLAY` must end in
+  `.genome_cache_overlay`; it must not be, contain or lie inside the shared genome cache,
+  `CACHE_ROOT`, `SYN`, `OUT` or `UNION`; and an existing `OVERLAY` must hold the marker
+  `.prfba_vote_overlay`, which `overlay_setup` writes only into an overlay it creates. Before this
+  guard an `OVERLAY` inside the shared cache, or pointing at a union build or the hits directory,
+  was planted with `{gid}.json` symlinks.
+- **Committed, pushed code** (`commit_guard`). The stage refuses any uncommitted or untracked
+  `*.py`/`*.sh` in the tree (the pathspec `write_mapping_provenance.py` uses for
+  `pipeline.git.clean`) and a HEAD on no remote-tracking branch. Otherwise every KBase object would
+  cite a commit that does not hold the code that built it (19ea8ac holds none of the port).
+  `ALLOW_DIRTY=1` lets a smoke test through, with a warning; the vote uploader refuses such a build.
+  Note that the untracked `region_validation_d100/scripts/genecap_vote_*` and
+  `.../consensus/port_check*` scripts count: commit or remove them too.
+- **A memory cap and FM's floor** (`cap_guard`). The stage refuses to start unless its cgroup has a
+  `memory.max` (`systemd-run -p MemoryMax=...`; `ALLOW_UNCAPPED=1` overrides), and raises the memory
+  gate to cap + `FM_FREE_FLOOR_GB` (20): 60 GB for A at 40G, 68 GB for B at 48G. The old fixed gate of
+  32 GB could admit a 40G build with 32 GB available and push FM below its 20 GB floor.
+- **Private genome cache.** `overlay_setup` builds the overlay with
+  `cp -as --update=none "$GENOME_CACHE_DIR/." "$OVERLAY/"` — a tree of symlinks into
+  `prFBA/bvbrc_cache/kbase_genome_cache`. Every genome-cache writer (`build_genome`,
+  `_build_genome_atomic`, `consensus_vote.atomic_cache_loader.fetch_atomic`) writes a temp file and
+  `os.replace`s it, which replaces the symlink in the overlay instead of writing through it, so a
+  donor the vote fetches lands in the overlay and the shared cache is never written.
+  `shared_cache_check` afterwards lists anything in the shared cache newer than a stamp taken at the
+  start.
+- **Taxdump.** More anchors at `--pfunc-min-n 1` means more family/order fallbacks, so
+  `taxdump_guard` links `nodes.dmp` and `names.dmp` from `/home/freiburger/Documents/prFBA` into the
+  running tree first. `pfunc_estimator` never downloads a taxdump: a missing dump raises
+  `FileNotFoundError` and the build stops.
+
+**Resources.** The PGFam store grows with the n = 1 anchors and the vote's carriers: about
+29,994 (codiffusion) / 31,003 (EmilyKin) genomes, computed from the union builds' audits, against the
+23,318 / 23,734 those builds recorded. The store's clade members of references that fail to build add
+a little more. The BV-BRC-only union builds peaked at **21,418 MiB (codiffusion)** and **32,523 MiB
+(EmilyKin)** (cgroup `memory.peak`, which counts page cache, so the anonymous share is lower;
+`logs/codif_bvbrc_d100.log`, `logs/emilykin_bvbrc_d100.log:3825`; EmilyKin's E3 then covered 1,410
+ASVs against 3,755 now). Caps: **A 40G, B 48G**, with `MemorySwapMax=0`; both are estimates, since no
+vote build of this size has been measured. Read A's last `memory.peak=` line before launching B: the
+union builds' B/A ratio was 1.52, so if A's vote build peaked above about 31 GiB, raise B's cap (its
+gate rises with it) or lower its merge pool (`-E PROCS=6`). There is **no GPU path** for this stage: the merge, the vote and E3 are
+CPU and I/O bound (the GPU is used only by `align_hits.py`, which does not re-run).
+
+**Fetching is ON in a production vote build** (the pipeline passes neither `--pfunc-no-fetch` nor
+`--content-no-fetch`, because the adopted rule fetches a carrier it needs), and the e2e above ran
+offline, so the fetch volume is an **upper bound, not a measurement** (counted 2026-12-17 against the
+shared caches):
+
+| | PGFam sets missing from the shared cache (-> `SYN/pfunc/pgfam_fetched.json`) | carrier genomes with a PGFam set but no genome JSON (-> the overlay) |
+|---|---|---|
+| codiffusion | 737 of 29,994 | 15,124 of 23,181 vote candidates |
+| EmilyKin | 889 of 31,003 | 16,104 of 24,271 |
+
+Only the carriers the donor rule actually reaches are fetched, so the real number is lower, but plan
+for it: at the cached average of about 1.4 MB per genome JSON (16 GB over 11,815 genomes) the worst
+case is roughly 20 GB in each overlay, plus the BV-BRC API time. Watch
+`find $OVERLAY -maxdepth 1 -type f ! -name '.*' | wc -l` while the build runs.
+
+**A failed vote build is not resumed.** An OOM kill under `MemoryMax`, or any crash, leaves a
+partial, non-empty `SYN`, which both `d100_pipeline.sh` and `build_d100.py` refuse. Move it aside —
+never `rm -rf` next to the shipped `synthetic_genomes_bvbrc_d100` — and relaunch:
+```bash
+mv "$SYN" "$SYN.failed-$(date +%F-%H%M)"   # SYN = .../synthetic_genomes_vote_bvbrc_d100
+```
+Keep the overlay: its marker lets the relaunch reuse it, and the genome files a fetch put there stay
+valid (`cp -as --update=none` never clobbers them; `test_T17_d100_pipeline_vote_build_stage` runs the
+stage twice on one overlay).
+
+**Exit code.** The builders return `None`, so a failed ASV or an E3 pricing error does not fail the
+run: an rc = 0 build can still carry `_meta.content_meta.n_pricing_errors > 0` (the genome then ships
+at its initial p) and `not_applied_by_reason` entries (the ASV ships its union genome). Read both
+before the upload.
+
+**End-to-end check (2026-12-17, scratch, not a deployment build).** Real records of both deployments
+(a subset of each audit and its hits: codiffusion 13 records, EmilyKin 6 chosen for anchors outside
+the clade catalogue), fetching off, through the same pipeline the entry points run:
+- codiffusion: 11 built (5 at n = 1) and 2 abstained, the vote applied to 11 of 11, 0 pricing errors,
+  pricing 13,497 features by E3 and 1,825 at the initial p, 2 donor fall-throughs;
+- EmilyKin: 4 built, 4 of 4 applied, 1 feature at the initial vote p, prepare 67.3 s against 39 s at
+  `--pfunc-min-n 2`, `_meta.pfunc.catalogue.anchors_resolved_with_taxopy = 2` (the taxdump is really
+  used at n = 1);
+- the overlay held 11,815 symlinks and no regular file, the shared genome cache had no entry newer
+  than the run's start, and the shared PGFam cache and catalogue kept their size and mtime;
+- `deployment_stats.py` and `write_mapping_provenance.py` both rc = 0.
+
+**Upload.** `kbase_upload_vote_d100.sh`, same shape as section 11: `--new-version` of the same
+md5-named objects (version 3), `--prior-upload-log` = the union build's `kbase_upload_log.json`, new
+GenomeSets `codiffusion_synthetic_genomes_prFBA_d100_vote` and
+`emilykin_synthetic_genomes_prFBA_d100_vote`, `--dataset-label EmilyKin` for B. Its descriptions are
+written from each build's own manifest (vote applied, fallbacks by reason, E3 vs initial feature
+counts, pricing errors, the rule id and the estimator id), and it refuses a build whose
+`_meta.content` is not a VOTE rule id, that recorded failures, or that was not priced as the
+description says (`_meta.pfunc` estimator E3 with `min_n` 1 and the rule tail `p=E3(n>=1)`; a
+`PFUNC=kn` or `--pfunc-min-n` > 1 build is refused rather than described as E3 at every size).
+With `DRY_RUN=0` it also refuses a build whose `mapping_provenance.json` records an uncommitted tree
+(`pipeline.git.clean` false) or a build commit on no remote-tracking branch; a dry run only warns, and
+`upload_kbase_genomes.py` itself refuses the first case for any vote build. It names the uploading
+tree with `git describe --always --dirty` and runs the feature gate with `GATE_WORKERS=4` (the
+uploader's default is 8); launch it under `nice -n 10`. **`DRY_RUN=1` is the default**; only
+`DRY_RUN=0` writes to KBase. It has been checked with `bash -n` and, with the uploader replaced by
+`echo`, on synthetic build directories (a manifest and `mapping_provenance.json` written by
+`tests/test_consensus_vote.py::test_vote_upload_wrapper_refusals`) only — it has not been run
+against KBase or a real vote build.
+
 ## Files
 
 | file | role |
 |---|---|
 | `deployment_stats.py` | selection (+hits, +provenance) -> stats JSON; the published counting method |
 | `tieset_gene_cache.py` | small exact PGFam cache for an exact-tie union build |
-| `build_d100.py` | build_synthetic_genomes_parallel + User-Agent fix + tie-set guard + gc.freeze + atomic cache writes; `--pfunc` default e3 passes through (section 9); BV-BRC PATRIC annotation only (section 10) |
-| `d100_pipeline.sh` | the 5-stage pipeline (env-configured) |
+| `build_d100.py` | build_synthetic_genomes_parallel + User-Agent fix + tie-set guard + gc.freeze + atomic cache writes; `--pfunc` default e3 passes through (section 9); BV-BRC PATRIC annotation only (section 10); `--content vote` refuses a non-empty `--out-dir` (section 12) |
+| `d100_pipeline.sh` | the 5-stage pipeline (env-configured); `CONTENT` (default union) selects the vote build stage, with the overlay and taxdump guards (section 12) |
 | `run_codif_d100.sh`, `run_emilykin_d100.sh` | deployment A / B entry points (STAGE=align/build/all); SYN = the BV-BRC-only `synthetic_genomes_bvbrc_d100` |
+| `run_codif_vote_d100.sh`, `run_emilykin_vote_d100.sh` | the consensus-vote build of A / B (STAGE=build, CONTENT=vote); SYN = `synthetic_genomes_vote_bvbrc_d100`, selection read from the union build (section 12) |
+| `kbase_upload_vote_d100.sh` | the vote builds as new versions of the same objects + `*_d100_vote` GenomeSets (section 12; `DRY_RUN=1` is the default) |
 | `kbase_upload_d100.sh` | record of the 2026-11-04 upload of the mixed-annotation builds (refused now) |
 | `kbase_upload_bvbrc_d100.sh` | the BV-BRC-only builds as new versions of the same objects + `*_d100_bvbrc` GenomeSets (section 11; `DRY_RUN=1` for a dry run) |
 | `bvbrc_rebuild_summary.json` | the BV-BRC-only builds of 2026-11-13 from the repaired caches: selection changes vs shipped, verification, features per genome, E3 reach, near-empty and non-PATRIC sources |

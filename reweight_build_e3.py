@@ -31,7 +31,8 @@ What it checks first (run level, e3 mode, before any audit streaming or PGFam wo
 Then, per built ASV of the source manifest (in manifest order):
   * n = the manifest's n_genomes (= built source genomes, the n of k/n; cross-checked against
     provenance/{asv}.json 'genomes').
-  * n < --pfunc-min-n (default 2), or no estimate possible -> {asv}.json, genome_objects/,
+  * n < --pfunc-min-n (default 1 since 2026-12-17, i.e. no ASV; 2 up to then), or no estimate
+    possible -> {asv}.json, genome_objects/,
     provenance/ and taxonomies/ files are COPIED byte for byte.
   * per-ASV input-drift checks for n >= min_n (else COPIED, k/n kept, reason 'inputs drifted
     since build: <which>', counted in _meta.pfunc.n_inputs_drifted), in this order:
@@ -481,6 +482,11 @@ def main(argv=None):
     with open(manifest_path) as f:
         src_manifest = json.load(f)
     src_meta = src_manifest.pop("_meta", {}) or {}
+    if P.is_vote_content(src_meta.get("content")):
+        raise SystemExit("[reweight] refusing: the source build is a consensus-vote build "
+                         f"(manifest _meta.content {src_meta.get('content')!r}); its genomes are "
+                         "already priced (E3 on the vote's features) and their features "
+                         "are not the union this tool re-weights. Nothing was written.")
     if (src_meta.get("pfunc") or {}).get("estimator") == P.ESTIMATOR_NAME:
         raise SystemExit("[reweight] the source build already carries E3 probabilities "
                          "(manifest _meta.pfunc); reweight a k/n build")

@@ -321,13 +321,27 @@ prevalence of the anchor's NCBI family, else order (alpha = 2; at least 3 member
 one genome per species). The anchor is the first selected reference that built. A reference that failed
 to build stays a neighbour.
 
-**Scope: n >= 2 only.** E3 replaces k/n only for ASVs with at least 2 built source genomes. At n = 1
-the probability stays k/n (= 1.0), because Stage O established the flux gain only there:
+**Scope: every selection size, n = 1 included (since 2026-12-17).** E3 replaces the merge's own value
+for every ASV that resolves a PGFam, whatever its number of built source genomes. `--pfunc-min-n`
+is the floor and its default is now **1**; `--pfunc-min-n 2` reproduces the earlier builds exactly.
+Andrew's decision of 2026-12-17 (~9:45 AM CST, "proceed with E3 even for n=1"), taken with the
+consensus vote (next section). Before it, n = 1 kept k/n (= 1.0) because Stage O had measured the
+flux gain only at n >= 2:
 - n >= 2: truth-absent flux falls by 0.0172 [0.0118, 0.0221] of D (held-out confirm half).
 - n = 1: confirm half -0.0048 [-0.0113, +0.0063]; the tune half's gain did not replicate.
 
-n = 1 is 62.5% (EmilyKin) / 67.9% (codiffusion) of the deployed genomes, so E3 reaches about a third of
-them.
+n = 1 is 62.5% (EmilyKin) / 67.9% (codiffusion) of the deployed genomes, so the change moves most of
+them off 1.0. No flux measurement supports the n = 1 arm: the Stage O n = 1 stratum above did not
+replicate, and the 10k gate below is an n >= 2 setting. A flux test at n = 1 was pre-declared on
+2026-12-17, before any n = 1 E3-weighted solution was computed
+(`gem_flux_validation/E3_N1_FLUX_PREDECLARE.md`, written by the taxfold session, uncommitted).
+
+Practical consequence: the anchor set grows, so the shared PGFam store and the clade catalogue work
+grow with it (genomes in the E3 store: EmilyKin 30,807 at min_n 1 vs 21,026 at min_n 2; codiffusion
+29,782 vs 20,823).
+More anchors need taxopy's NCBI taxdump for the family/order fallback, so the deployment pipeline now
+links `nodes.dmp` and `names.dmp` into the tree before the build (no download is ever attempted; a
+missing dump raises `FileNotFoundError`).
 
 **Validation gate (passed; `region_validation_d100/data/pfunc_e3_gate.json`).** This is the production
 implementation on the 10k panel, in its own PGFam namespace. Setting: self-exclusion at 0.987,
@@ -517,6 +531,68 @@ Its part 4 also measures what dropping the RefSeq CDSs does to k/n draft models:
 - after gapfilling, growth changes by more than 2% in 6 of 90 genomes.
 
 `METHODS.md` covers the embedding space and does not describe p(function).
+
+## Gene content of the synthetic genomes: the consensus vote (`--content vote`, since 2026-12-17)
+
+All three builders take `--content {union,vote}`. **`union` (the default,
+`build_synthetic_genomes.CONTENT_DEFAULT`) is the merge described above** and is byte-identical to
+this code without the flag: no manifest key is added. **`--content vote`** replaces each answered
+ASV's gene content by the consensus vote that Andrew adopted on 2026-12-16 (`consensus_vote.py`,
+ported from `region_validation/shared_reference/picrust2_matching_review/consensus/`, benchmark of
+2026-12-11). The rule id goes into the manifest `_meta.content`:
+
+```
+VOTE|K=100|tau=0.02|species|reps_first=False|THR=0.5-1e-12|PGFam|TOPC=8|F2=reps|p=E3(n>=1)
+```
+
+- **Vote.** An identity-weighted PGFam vote over the ASV's 16S neighbours — the first 100 audit
+  decisions, stage-0 survivors, one genome per BV-BRC species, reps **not** first, K = 100,
+  w = exp(-(id1 - id)/0.02). A family enters at q >= 0.5 - 1e-12. Neighbours absent from the PGFam
+  store, or with an empty set, are dropped and q is renormalised over the rest.
+- **Donors.** A voted family enters with the function strings of its **first carrier** in weight
+  order (at most 8 considered) whose BV-BRC PATRIC dict actually holds that family. A carrier not in
+  the genome cache is fetched with an atomic write. With `--content-no-fetch` an uncached carrier
+  is skipped and the next of the family's (at most 8) carriers is tried; the family is dropped, and
+  counted in `n_no_donor_families`, only when none of them is usable.
+- **F2.** The built references' PGFam-less functions are kept as they are.
+- **Unchanged:** abstention (the selector's `n_selected == 0`), the reference set, and the taxonomy
+  (still the merge of the built references). Provenance `genomes` stays the built references and
+  `donor_genomes` lists the donors.
+- **Pricing.** n is the number of built references. The initial p is the vote q for a voted function
+  (max over the families that donate it) and k/n for an F2 function. With `--pfunc e3` the released
+  E3 then re-prices the vote genome at **every n** (sources = references + donors); a feature E3 does
+  not price (no PGFam, E3 = 0, no estimate) keeps its initial p. `--pfunc kn` keeps the initial p
+  everywhere. E3 resolves a feature's PGFam as in a union build (its own PGFAM alias, else a product
+  match against the sources), so two cases follow "E3 overrides wherever it is nonzero" (kept by
+  Andrew, 2026-12-17): a voted function that a built reference also carries is priced on that
+  reference's PGFam, and an F2 function whose product matches a PGFam-carrying feature of a reference
+  or a donor is E3-priced, not k/n.
+- **Stamps.** `_meta.pfunc.gating_rule` of a vote build names both kinds of genome: vote genomes keep
+  the vote's initial p where E3 does not price, union-fallback genomes keep k/n. The uploader gives a
+  fallback genome the union gating rule in its KBase provenance (`feature_probability`), and its
+  notes the union `Feature.probability` text. A `--pfunc kn` vote build stamps
+  `pfunc_estimator.KN_VOTE_GATING_RULE` instead of "k/n everywhere".
+- **Fallbacks.** An answered ASV with no usable neighbour, an **empty vote** (no voted family with a
+  donor and no F2 function — the D6 extension Andrew decided on 2026-12-17), or any error in the vote
+  path keeps the **union** genome, with the reason in the manifest entry (`content.applied: false`).
+  An E3 **pricing** failure is not a fallback: the vote genome ships at its initial p with
+  `content.pricing_error: true`, counted in `_meta.content_meta.n_pricing_errors`. Neither case
+  changes the exit code, so a build can finish rc = 0 with pricing errors — check `n_pricing_errors`.
+- **Store.** One PGFam-store pass covers both neighbour orders (the vote's and E3's), so an e3 vote
+  build streams the shared cache once.
+- `--content vote` needs `--builder fast`. `reweight_build_e3.py` refuses vote builds (apply the vote
+  at build time, into a new directory).
+
+**Outputs.** `_meta.content` (the rule id), `_meta.content_meta` (parameters, the donor and pricing
+rules in words, `code_provenance` for `consensus_vote.py` and the builders, the store record,
+`n_applied`, `not_applied_by_reason`, `n_no_donor_families`, `n_donor_fallthroughs`,
+`n_pricing_errors`, `pricing_feature_counts`), a per-entry `content` summary, and in
+`provenance/{asv}.json` the keys `donor_genomes`, `content` and `probability_initial` (the initial p
+of every feature E3 re-priced).
+
+**Status.** The vote is not the release default; `CONTENT_DEFAULT` stays `union`. The two depth-100
+deployments are rebuilt with it into new directories — `deployment_d100/README.md` section 12 has the
+scripts, the private genome-cache overlay, the resource numbers and the upload.
 
 ## Quick start
 

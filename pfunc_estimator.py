@@ -29,7 +29,11 @@ What E3 does, for one ASV:
      pi_c(f) = share of members carrying f; none admissible -> no prior.
   3. q_f = (sum_j w_j x_jf + alpha*has*pi_c(f)) / (sum_j w_j + alpha*has), alpha = 2,
      x_jf = 1[PGFams(f) & PGFams(g_j) non-empty]; q >= 1-1e-9 -> 1, q <= 1e-12 -> 0.
-  4. Only for n >= 2 built source genomes. At n = 1 the feature probability stays k/n (1.0).
+  4. For every selection size: n >= MIN_N = 1 built source genomes, n = 1 included (Andrew,
+     2026-12-17). Stage O established E3's gain at n >= 2; MIN_N was 2 until then, and n = 1
+     kept k/n = 1.0. `--pfunc-min-n 2` restores that, and every build records the min_n it ran
+     with (manifest _meta.pfunc.min_n, per-ASV 'pfunc' diagnostics), so the shipped n >= 2 builds
+     and their texts are unchanged.
 
 Memory / IO contract. The shared PGFam cache (bvbrc_cache/genome_gene_families.json, ~5 GB,
 genome_id -> sorted PGFam list) is NEVER json.load-ed and NEVER rewritten here. PGFamStore
@@ -87,7 +91,11 @@ K = 100                 # neighbours kept (PE:136 K3 = 100; selected.json famili
 TAU = 0.02              # identity-decay length scale (PE:135 TAU3; selected tau)
 ALPHA = 2.0             # clade-prior pseudo-count, in units of neighbour weight (selected alpha)
 MIN_CLADE = 3           # admissible clade: >= 3 member species (PE:144)
-MIN_N = 2               # E3 replaces k/n only for >= 2 built source genomes (Stage O scope)
+MIN_N = 1               # E3 prices EVERY selection size, n = 1 included (Andrew, 2026-12-17:
+#                         "proceed with E3 even for n=1"). Up to then it was 2 (Stage O's gain is
+#                         established only at n >= 2) and n = 1 kept k/n = 1.0. A build still
+#                         records its own min_n (manifest _meta.pfunc.min_n, per-ASV diagnostics),
+#                         and --pfunc-min-n 2 reproduces the earlier released behaviour exactly.
 HITS_USED = 100         # first 100 hits (PE:129 HITS_USED); d100 records hold exactly 100
 MAX_CLADE_SPECIES = 100  # production prior: at most 100 member species (sha1-ordered cap)
 CLADE_RANKS = ("family", "order")   # Stage E start = family, back off to order (PE:569-583)
@@ -972,17 +980,23 @@ def prior_anchor(rec, built_ids=None):
 
 
 def required_genomes(rec, catalogue, dedup="species", K=K, tau=TAU, taxdb=None,
-                     hits_used=HITS_USED, anchors=None):
+                     hits_used=HITS_USED, anchors=None, reps_first=True):
     """Genome ids reweight_asv will look up for this ASV (neighbours + clade members), for
     one batch PGFamStore.ensure() over a whole run. [] for a record without reps.
 
     anchors: the genome ids that may anchor the clade prior (prior_anchor); default
     [selected[0]]. A builder that cannot know before the merge which reps will build passes
     every rep (build_synthetic_genomes.anchor_candidates) so the store holds the clade members
-    of whichever rep turns out to be the first built one."""
+    of whichever rep turns out to be the first built one.
+
+    reps_first: the neighbour order (default True, E3's production rule, unchanged). The
+    consensus vote's neighbours use reps_first=False (consensus_vote.py), where a conspecific
+    assembly of a rep can take the rep's species slot, so a store for the vote needs that list
+    too (consensus_vote.required_genomes unions both)."""
     if not rec or not rec.get("selected"):
         return set()
-    nb = neighbours_from_decisions(rec, dedup=dedup, K=K, tau=tau, hits_used=hits_used)
+    nb = neighbours_from_decisions(rec, dedup=dedup, K=K, tau=tau, hits_used=hits_used,
+                                   reps_first=reps_first)
     out = {g for g, _ in nb}
     for a in (anchors if anchors else [str(rec["selected"][0]["genome_id"])]):
         _rank, mem = clade_members(str(a), catalogue, taxdb=taxdb)
@@ -1072,7 +1086,7 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, mode="e3",
         q = {f: v for f, v in q.items() if v > 0.0}
     diag["n_zero_kept_kn"] = len(zero)
     if not q:
-        return {**diag, "applied": False, "reason": "every estimate was 0 (kept k/n)"}, {}
+        return {**diag, "applied": False, "reason": E3_ALL_ZERO_REASON}, {}
     kn = apply_to_genome(genome_obj, q)
     changed = sum(1 for f, v in kn.items() if v is None or abs(float(v) - q[f]) > 1e-12)
     diag.update(applied=True, reason=None, n_features_changed=changed,
@@ -1081,18 +1095,74 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, mode="e3",
     return diag, kn
 
 
-def estimator_metadata(dedup="species", mode="e3", min_n=MIN_N):
+UNPRICED = ("features without a PGFam, or whose estimate is 0 although a "
+            "built source genome carries them")
+
+# reweight_asv's reason when every estimate is 0. It names k/n, which is what a UNION genome
+# keeps; a consensus-vote genome keeps the vote's initial p instead, so the vote path records
+# (and the description writers print) E3_ALL_ZERO_REASON_VOTE (vote_e3_reason).
+E3_ALL_ZERO_REASON = "every estimate was 0 (kept k/n)"
+E3_ALL_ZERO_REASON_VOTE = "every estimate was 0 (the vote's initial probability is kept)"
+
+# the clause the vote gating rules end with: a genome where the vote was not applied is the
+# union genome, whose base probability is k/n (review 2026-12-17: the run-level stamp is uploaded
+# as EVERY object's provenance 'feature_probability', fallback genomes included)
+VOTE_FALLBACK_CLAUSE = ("; in a genome where the vote was not applied (the union genome kept: no "
+                        "usable neighbour, an empty vote or an error in the vote) that base "
+                        "probability is k/n instead")
+
+# _meta.pfunc.gating_rule of a --pfunc kn --content vote build (content_stamp restates
+# estimator_metadata(mode='kn')'s 'k/n everywhere (--pfunc kn)', which a vote build contradicts)
+KN_VOTE_GATING_RULE = ("no E3 (--pfunc kn): every feature keeps the consensus vote's initial "
+                       "probability (consensus_vote.py step 7), at every selection size"
+                       + VOTE_FALLBACK_CLAUSE)
+
+
+def vote_e3_reason(reason):
+    """reweight_asv's not-applied reason as it reads on a consensus-vote genome: the one reason
+    that names k/n (E3_ALL_ZERO_REASON) names the vote's initial p instead; others unchanged."""
+    return E3_ALL_ZERO_REASON_VOTE if reason == E3_ALL_ZERO_REASON else reason
+
+
+def gating_rule_text(min_n=MIN_N, content=None):
+    """The manifest _meta.pfunc 'gating_rule' sentence: when E3 replaces the build's base
+    probability and what a feature E3 does not price keeps.
+
+    min_n >= 2 gives the exact text every build up to 2026-12-17 stamped (the shipped builds'
+    manifests, and their KBase provenance, carry it); at min_n <= 1 E3 prices every built
+    genome, so the 'otherwise' clause names only the unpriced features.
+    content: the manifest _meta['content'] stamp. In a consensus-vote build the base
+    probability is the vote's initial p (consensus_vote.py step 7), NOT k/n, so the text must
+    not say k/n (critic's minor item, 2026-12-17) for the vote genomes; it names the union
+    genomes of a vote build (vote not applied: base k/n) in VOTE_FALLBACK_CLAUSE, since this one
+    stamp is uploaded as every object's provenance 'feature_probability' (upload_kbase_genomes.
+    ws_provenance gives a fallback genome the union text, gating_rule_text(min_n, None))."""
+    base = "the vote's initial probability" if is_vote_content(content) else "k/n"
+    if int(min_n) >= 2:
+        if is_vote_content(content):
+            return (f"E3 prices the consensus vote's genome only when >= {min_n} source genomes "
+                    f"were built; otherwise (and for {UNPRICED}) probability = {base} "
+                    f"(consensus_vote.py step 7){VOTE_FALLBACK_CLAUSE}")
+        return (f"E3 replaces k/n only when >= {min_n} source genomes were built; "
+                f"otherwise (and for {UNPRICED}) probability = k/n")
+    if is_vote_content(content):
+        return (f"E3 prices the consensus vote's genome at every selection size (n >= 1); a "
+                f"feature E3 does not price ({UNPRICED}) keeps {base} (consensus_vote.py step 7)"
+                f"{VOTE_FALLBACK_CLAUSE}")
+    return (f"E3 replaces k/n at every selection size (n >= 1); {UNPRICED} keep k/n")
+
+
+def estimator_metadata(dedup="species", mode="e3", min_n=MIN_N, content=None):
     """The dict a build stamps into its manifest _meta (spec decision 5). mode 'kn' gives
-    only {estimator, estimator_id, gating_rule}: a k/n build carries no E3 parameters."""
+    only {estimator, estimator_id, gating_rule}: a k/n build carries no E3 parameters.
+    content: the build's gene-content stamp, for the gating rule (gating_rule_text)."""
     if mode != "e3":
         return {"estimator": "kn", "estimator_id": "k/n",
                 "gating_rule": "k/n everywhere (--pfunc kn)"}
     return {
         "estimator": ESTIMATOR_NAME,
         "estimator_id": ESTIMATOR_ID,
-        "gating_rule": (f"E3 replaces k/n only when >= {min_n} source genomes were built; "
-                        f"otherwise (and for features without a PGFam, or whose estimate is 0 although a "
-                        f"built source genome carries them) probability = k/n"),
+        "gating_rule": gating_rule_text(min_n, content),
         "K": K, "tau": TAU, "alpha": ALPHA, "min_clade_species": MIN_CLADE,
         "clade_ranks": list(CLADE_RANKS), "max_clade_species": MAX_CLADE_SPECIES,
         "hits_used": HITS_USED,
@@ -1149,12 +1219,60 @@ def functions_description(man_meta=None):
     return FUNCTIONS_BVBRC if is_bvbrc_only_build(man_meta) else FUNCTIONS_MIXED
 
 
-def probability_description(pfunc_meta=None, entry_pfunc=None):
+def is_vote_content(content):
+    """True for a manifest _meta['content'] stamp of a consensus-vote build ('VOTE|...',
+    consensus_vote.RULE_ID); None / absent = a union build (every build before --content)."""
+    return isinstance(content, str) and content.startswith("VOTE|")
+
+
+VOTE_INITIAL_DESCRIPTION = (
+    "the consensus vote's initial probability (a voted function: the largest identity-weighted "
+    "share q of the ASV's 16S neighbours whose BV-BRC PGFam set holds a family that donates it; "
+    "a function carried only by PGFam-less features of the source genomes: k/n over them)")
+
+
+def _vote_probability_description(pfunc_meta, entry_pfunc, entry_content):
+    """The vote's pricing text (Andrew, 2026-12-17: E3 prices the vote genome at EVERY selection
+    size; the earlier '1.0 at n = 1' branch is gone). A run with --pfunc-min-n m > 1 leaves
+    n < m at the vote's initial p, and says so."""
+    e3 = pfunc_meta and pfunc_meta.get("estimator") == ESTIMATOR_NAME
+    min_n = int((pfunc_meta or {}).get("min_n", MIN_N))
+    below = ("" if min_n <= 1 else
+             f"; genomes built from fewer than {min_n} source genomes keep that initial "
+             f"probability (--pfunc-min-n {min_n})")
+    if entry_content is not None and not entry_content.get("applied"):
+        return None                     # the union genome: the union text applies
+    if not e3:
+        return f"{VOTE_INITIAL_DESCRIPTION}, at every selection size (--pfunc kn)"
+    est = (f"E3 estimate ({pfunc_meta.get('estimator_id', ESTIMATOR_ID)}) applied to the "
+           f"vote genome's features")
+    if entry_pfunc is None:
+        return (f"{est}, for genomes built from >= {min_n} source genome(s); features E3 does not "
+                f"price keep {VOTE_INITIAL_DESCRIPTION}{below}; replaced initial values are kept "
+                f"in provenance/{{asv}}.json 'probability_initial'")
+    if entry_pfunc.get("applied"):
+        return (f"{est} for its features with a PGFam; the other features keep "
+                f"{VOTE_INITIAL_DESCRIPTION}; replaced initial values are kept in provenance "
+                f"'probability_initial'")
+    return (f"{VOTE_INITIAL_DESCRIPTION}; E3 not applied "
+            f"({vote_e3_reason(entry_pfunc.get('reason'))})")
+
+
+def probability_description(pfunc_meta=None, entry_pfunc=None, content=None, entry_content=None):
     """What Feature.probability means in a build, for metadata text (upload_kbase_genomes,
     write_mapping_provenance). `pfunc_meta` is the manifest `_meta['pfunc']` stamp; None (a
     build made before E3) or estimator 'kn' gives KN_DESCRIPTION, the text those writers
     printed before E3, unchanged. `entry_pfunc` (optional) is one ASV's manifest 'pfunc'
-    summary, to describe that genome specifically (applied or not, and why)."""
+    summary, to describe that genome specifically (applied or not, and why).
+    `content` is the manifest `_meta['content']` stamp: absent (a union build) leaves every text
+    above unchanged; a consensus-vote stamp describes the vote's pricing (E3 on the vote genome
+    at every selection size, else the vote's initial p), per genome when `entry_content` (the
+    ASV's manifest 'content' summary) is given; a genome where the vote fell back to the union
+    gets the union text."""
+    if is_vote_content(content):
+        v = _vote_probability_description(pfunc_meta, entry_pfunc, entry_content)
+        if v is not None:
+            return v
     if not pfunc_meta or pfunc_meta.get("estimator") != ESTIMATOR_NAME:
         return KN_DESCRIPTION
     min_n = pfunc_meta.get("min_n", MIN_N)
@@ -1166,8 +1284,12 @@ def probability_description(pfunc_meta=None, entry_pfunc=None):
           f"(alpha = {pfunc_meta.get('alpha', ALPHA)})")
     kn = f"{KN_DESCRIPTION} (k/n)"
     if entry_pfunc is None:
-        return (f"{e3}, for genomes built from >= {min_n} source genomes; features without a "
-                f"PGFam, and genomes built from fewer source genomes, keep the {kn}; replaced "
+        if int(min_n) >= 2:
+            return (f"{e3}, for genomes built from >= {min_n} source genomes; features without a "
+                    f"PGFam, and genomes built from fewer source genomes, keep the {kn}; replaced "
+                    f"k/n values are kept in provenance/{{asv}}.json 'probability_kn'")
+        return (f"{e3}, for every genome, whatever the number of source genomes it was built from "
+                f"(n >= 1); features without a PGFam keep the {kn}; replaced "
                 f"k/n values are kept in provenance/{{asv}}.json 'probability_kn'")
     if entry_pfunc.get("applied"):
         return (f"{e3}, for the {entry_pfunc.get('n_features_estimated')} features with a PGFam; "

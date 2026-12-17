@@ -30,8 +30,8 @@ bvbrc_only (see that module's docstring); the manifest _meta records 'annotation
 up to git 3ce12d0 also merged the imported RefSeq CDSs and are reproducible only from git at or
 before 3ce12d0.
 
---pfunc e3 (the DEFAULT) replaces k/n by E3 for ASVs with >= 2 built source genomes (see
-build_synthetic_genomes.py); --pfunc kn keeps k/n everywhere (genome, provenance and taxonomy
+--pfunc e3 (the DEFAULT) replaces k/n by E3 for ASVs with >= --pfunc-min-n built source genomes
+(1 since 2026-12-17: every selection size; see build_synthetic_genomes.py); --pfunc kn keeps k/n everywhere (genome, provenance and taxonomy
 files byte-identical to the same code's build without E3; the manifest _meta gains a minimal
 'pfunc' key). In every
 mode the manifest _meta also gains 'selection_stamp' (sha256/size/mtime_ns of the audit; None
@@ -46,6 +46,14 @@ sets out of the shared cache once, fetches the missing ones into OUT/pfunc/pgfam
 saves the slim store to OUT/pfunc/pgfam_store.json, and hands the store to the workers through
 the pool initializer of a fork-context pool (inherited copy-on-write, read-only; nothing is
 re-loaded per worker).
+
+--content vote (default union; see build_synthetic_genomes.py GENE CONTENT): the parent builds the
+PGFam store (one pass, shared with E3), then computes each answered ASV's vote up to its carriers
+and warms the genome cache for the selected genomes plus each voted family's rank-0 carrier (the
+expected donor) BEFORE the pool forks; a worker whose donor walk goes further down loads a cached
+carrier or fetches it with an atomic write. The store and the content context reach the workers
+through the fork-context pool initializer, as E3's do. Serial and parallel builds are
+byte-identical (tests/test_consensus_vote.py).
 
     python build_synthetic_genomes_parallel.py \
         --hits    /home/freiburger/Documents/EmilyKin/bvbrc_alignment_hits/asv_top20_alignment_hits.json \
@@ -72,16 +80,18 @@ import select_references as S
 # ---- worker globals (set per process in _winit) ----
 _CACHE_DIR = None
 _PFUNC = None
+_CONTENT = None
 
 
-def _winit(out_dir, cache_dir, pfunc=None):
+def _winit(out_dir, cache_dir, pfunc=None, content=None):
     """Per-worker: silence the headless matplotlib taxonomy viz, contain the merger's
     hardcoded relative side-effect dirs under out_dir, and stash the genome cache dir and the
-    (read-only) pfunc context. With the fork context used in e3 mode, `pfunc` is inherited,
-    not pickled."""
-    global _CACHE_DIR, _PFUNC
+    (read-only) pfunc and content contexts. With the fork context used in e3 / vote mode, they
+    are inherited, not pickled."""
+    global _CACHE_DIR, _PFUNC, _CONTENT
     _CACHE_DIR = cache_dir
     _PFUNC = pfunc
+    _CONTENT = content
     BSG._patch_taxonomy_viz()
     os.chdir(out_dir)
     for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
@@ -95,7 +105,7 @@ def _wbuild(task):
     dg = {}
     try:
         return asv, BSG.build_for_asv(asv, rec, genome_cache_dir=_CACHE_DIR, builder="fast",
-                                      pfunc=_PFUNC, digests=dg), dg
+                                      pfunc=_PFUNC, digests=dg, content=_CONTENT), dg
     except Exception as exc:  # never let one ASV kill the pool
         return asv, {"status": "failed", "tier": rec.get("tier"), "error": str(exc)[:300]}, {}
 
@@ -141,6 +151,17 @@ def warm_cache(gids, cache_dir, io_workers):
     return len(todo), err
 
 
+def expected_donors(rec, sets):
+    """The rank-0 carrier of each family the vote would vote for this ASV (consensus_vote steps
+    1-4 on the run's PGFam store), for the parent's cache warm; set() when nothing is usable."""
+    CV = BSG._cv()
+    kept, _d = CV.keep_filter(CV.vote_neighbours(rec), sets)
+    if not kept:
+        return set()
+    _q, voted = CV.vote(kept, sets)
+    return {lst[0] for lst in CV.carriers(kept, sets, voted, topc=1).values() if lst}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -163,6 +184,7 @@ def main():
                          "(reproduces the pre-P3 'old' selection for comparison)")
     ap.add_argument("--limit", type=int, default=0, help="first N ASVs (smoke test)")
     BSG.add_pfunc_args(ap)
+    BSG.add_content_args(ap)
     args = ap.parse_args()
 
     out_dir = os.path.abspath(args.out_dir)
@@ -171,6 +193,7 @@ def main():
     # E3 (the default) needs a current clade catalogue: fail now, not after selection/warm
     preflight = BSG.pfunc_preflight(args.pfunc, args.pfunc_catalogue, args.pfunc_pgfam_cache,
                                     allow_stale=args.pfunc_allow_stale_catalogue)
+    content_pre = BSG.content_preflight(args.content, args.pfunc_pgfam_cache, builder="fast")
     if args.selection:
         # ---- 1'. a prebuilt audit (no selection run) ----
         selection_out = os.path.abspath(args.selection)
@@ -214,39 +237,60 @@ def main():
         sel_stamp = BSG.file_stamp(selection_out)      # the audit as written
         print(f"[select] wrote exact audit -> {selection_out}", flush=True)
 
-    # ---- 2. warm the genome cache for every selected genome (threaded) ----
     gids = sorted({str(s["genome_id"]) for r in audit.values() for s in r["selected"]})
-    warm_cache(gids, cache_dir, args.io_workers)
-
-    # ---- 3. parallel per-ASV merge ----
-    os.makedirs(out_dir, exist_ok=True)
-    for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
-        os.makedirs(os.path.join(out_dir, d), exist_ok=True)
     tasks = [(a, audit[a]) for a in audit if audit[a]["n_selected"] > 0]
     abstains = {a: {"status": "abstain", "tier": audit[a]["tier"], "flags": audit[a]["flags"],
                     "midas_taxonomy": audit[a].get("midas_taxonomy")}
                 for a in audit if audit[a]["n_selected"] == 0}
-    # ---- 3a. --pfunc e3: one PGFam store for the whole run, built before the pool forks ----
+    code_files = BSG.PFUNC_PROVENANCE_FILES + [os.path.abspath(__file__)]
+    if content_pre is None:
+        # ---- 2. warm the genome cache for every selected genome (threaded) ----
+        warm_cache(gids, cache_dir, args.io_workers)
+    os.makedirs(out_dir, exist_ok=True)
+    for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
+        os.makedirs(os.path.join(out_dir, d), exist_ok=True)
+    # ---- 3a. --pfunc e3: one PGFam store for the whole run, built before the pool forks
+    #          (--content vote: the vote's genomes join the same single store pass) ----
+    content_need = BSG.content_required_genomes(dict(tasks)) if content_pre is not None else None
     pfunc, pfunc_meta = BSG.prepare_pfunc(
         dict(tasks), out_dir, mode=args.pfunc, min_n=args.pfunc_min_n, dedup=args.pfunc_dedup,
         pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache),
         catalogue=os.path.abspath(args.pfunc_catalogue), fetch=not args.pfunc_no_fetch,
         fetch_workers=args.pfunc_fetch_workers,
         allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight,
-        code_files=BSG.PFUNC_PROVENANCE_FILES + [os.path.abspath(__file__)])
+        code_files=code_files, extra_genomes=content_need)
+    content, content_meta = BSG.prepare_content(
+        dict(tasks), out_dir, mode=args.content, pfunc=pfunc,
+        pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache), fetch=not args.pfunc_no_fetch,
+        fetch_donors=not args.content_no_fetch, fetch_workers=args.pfunc_fetch_workers,
+        need=content_need, code_files=code_files)
+    if content.vote:
+        # ---- 2'. --content vote: store -> vote/donors -> warm (reps + expected donors) ----
+        # the expected donor of a voted family is its rank-0 carrier (the benchmark fetched only
+        # those, and every benchmark donor was rank 0); a worker that walks further down loads a
+        # cached carrier or fetches it with an atomic write (consensus_vote.atomic_cache_loader)
+        donors0 = set()
+        for _a, rec in tasks:
+            donors0 |= expected_donors(rec, content.store)
+        print(f"[content] warm: {len(gids)} selected genomes + {len(donors0 - set(gids))} "
+              f"expected donors (rank-0 carriers)", flush=True)
+        warm_cache(sorted(set(gids) | (donors0 if not args.content_no_fetch else set())),
+                   cache_dir, args.io_workers)
     print(f"[build] {len(tasks)} ASVs to build | {len(abstains)} abstain | "
-          f"procs={args.procs} | pfunc={args.pfunc} | out={out_dir}", flush=True)
+          f"procs={args.procs} | pfunc={args.pfunc} | content={args.content} | out={out_dir}",
+          flush=True)
 
     manifest, built, failed = {}, 0, 0
     run_digests, dig_conflicts = {}, set()
     t0 = time.perf_counter()
     pool_kw = {}
-    if pfunc.e3:
+    if pfunc.e3 or content.vote:
         # fork: the workers inherit the (read-only) PGFam store and catalogue instead of
         # unpickling a copy each
         pool_kw["mp_context"] = multiprocessing.get_context("fork")
     with ProcessPoolExecutor(max_workers=args.procs, initializer=_winit,
-                             initargs=(out_dir, cache_dir, pfunc if pfunc.e3 else None),
+                             initargs=(out_dir, cache_dir, pfunc if pfunc.e3 else None,
+                                       content if content.vote else None),
                              **pool_kw) as ex:
         for i, (asv, entry, dg) in enumerate(ex.map(_wbuild, tasks, chunksize=4), 1):
             manifest[asv] = entry
@@ -264,16 +308,17 @@ def main():
         pfunc_meta.update(BSG.pfunc_counts(manifest.values()))
     dig_meta = BSG.write_source_digests(out_dir, run_digests, dig_conflicts)
     man_path = os.path.join(out_dir, "synthetic_genome_manifest.json")
+    man_meta = {"selection": (selection_out if (args.selection or not args.limit)
+                              else "(limit run)"),
+                "selection_stamp": sel_stamp,
+                "gene_data": gene_data, "annotation": BSG.ANNOTATION_STAMP,
+                "builder": "fast",
+                "n_asvs": len(audit), "built": built,
+                "abstain": len(abstains), "failed": failed,
+                "source_digests": dig_meta, "pfunc": pfunc_meta}
+    BSG.content_stamp(man_meta, content, content_meta, manifest.values())
     with open(man_path, "w") as f:
-        json.dump({"_meta": {"selection": (selection_out if (args.selection or not args.limit)
-                                           else "(limit run)"),
-                             "selection_stamp": sel_stamp,
-                             "gene_data": gene_data, "annotation": BSG.ANNOTATION_STAMP,
-                             "builder": "fast",
-                             "n_asvs": len(audit), "built": built,
-                             "abstain": len(abstains), "failed": failed,
-                             "source_digests": dig_meta, "pfunc": pfunc_meta},
-                   **manifest}, f, indent=1)
+        json.dump({"_meta": man_meta, **manifest}, f, indent=1)
     dt = time.perf_counter() - t0
     print(f"[build] DONE: built={built} abstain={len(abstains)} failed={failed} in {dt:.0f}s "
           f"-> {man_path}", flush=True)

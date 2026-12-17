@@ -46,6 +46,13 @@ carrying the full mapping provenance in each object's metadata + workspace prove
     which source it came from, so an id of ANY of the ASV's sources passes); the per-genome rule
     is build_synthetic_genomes.bvbrc_only's. On the 2026-11-13 d100 BV-BRC-only builds it took
     28-37 s (8 processes; 3,225 / 3,755 genomes) and refused EmilyKin's on 7ac9047b alone.
+  * CONSENSUS-VOTE builds (manifest _meta.content 'VOTE|...', build_synthetic_genomes.py --content
+    vote): the feature gate accepts a PATRIC_id of the ASV's source genomes OR of its donor
+    genomes (provenance/{asv}.json 'genomes' + 'donor_genomes'), for those builds only; every
+    text that names the gene content (RAST ontology event method, notes, provenance method and
+    method_params[0]['gene_content'], ws metadata 'gene_content', the probability text, the
+    GenomeSet description) follows the manifest; a union build (no _meta.content) uploads with
+    exactly the text it had before.
   * --new-version (2026-11-15): upload a REBUILD of ASVs whose genomes are already in the
     workspace as a NEW VERSION of each same-named object (Workspace.save_objects with the same
     name saves version n+1), so the workspace keeps one object per ASV with its history. Chosen
@@ -191,21 +198,52 @@ def annotation_meta(annotation):
     return {"annotation": annotation} if annotation else {}
 
 
+UNION_SOURCES_TEXT = "the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes"
+VOTE_SOURCES_TEXT = ("the consensus vote (identity-weighted BV-BRC PGFam vote over the ASV's 16S "
+                     "neighbours, q >= 0.5; consensus_vote.py) anchored on the exact-tie "
+                     "de-duplicated selection (+P3 tie-break) of BV-BRC 16S-matched reference genomes")
+
+
+def is_vote_build(content):
+    """True for a manifest _meta['content'] naming the consensus vote (a union build has none)."""
+    return P.is_vote_content(content)
+
+
+def gene_content_text(content):
+    """The manifest-driven sentence for what the genome's functions are drawn from."""
+    if is_vote_build(content):
+        return f"{VOTE_SOURCES_TEXT} [{content}]"
+    return UNION_SOURCES_TEXT
+
+
 def to_kbase_genome(g, *, asv, sel, man, commit, keep_extra_keys=True, pfunc_meta=None,
-                    annotation=None, dataset=DEFAULT_DATASET):
+                    annotation=None, dataset=DEFAULT_DATASET, content=None):
     """pfunc_meta: the build manifest's _meta['pfunc'] (None for builds made before E3, or
     estimator 'kn': the probability text is then the original k/n sentence, unchanged).
     annotation: the manifest's _meta['annotation'] (BV-BRC PATRIC-only builds); None for a
     build made before it, whose functions mix PATRIC and RefSeq and are described so.
-    dataset: the dataset the ASV comes from, as named in the notes."""
+    dataset: the dataset the ASV comes from, as named in the notes.
+    content: the manifest's _meta['content'] (None for a union build: the text is unchanged; a
+    consensus-vote stamp names the vote in the method and the notes)."""
     g = copy.deepcopy(g)
     for k in ("assembly_ref", "taxon_ref"):
         if k in g and not g[k]:
             g.pop(k)
     ts = now_kbase()
     fdesc = P.functions_description(annotation_meta(annotation))
+    # the vote texts apply to THIS genome only when the vote was applied to it (manifest entry
+    # 'content'); an ASV where a vote build fell back to the union genome (D6, an error) is
+    # described as the union genome it is
+    m_content = (man or {}).get("content")
+    vote_on = is_vote_build(content) and bool((m_content or {}).get("applied"))
     if not g.get("ontology_events"):
-        if P.is_bvbrc_only_build(annotation_meta(annotation)):
+        if P.is_bvbrc_only_build(annotation_meta(annotation)) and vote_on:
+            method = ("prFBA synthetic genome: consensus vote over the BV-BRC (PATRIC) annotation "
+                      "PGFams of the ASV's 16S-matched neighbour genomes (donor genomes' functions), "
+                      "plus the selected reference genomes' PGFam-less functions")
+            desc = ("term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in "
+                    "feature.functions; prFBA " + commit)
+        elif P.is_bvbrc_only_build(annotation_meta(annotation)):
             method = ("prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the "
                       "selected 16S-matched reference genomes")
             desc = ("term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in "
@@ -235,11 +273,18 @@ def to_kbase_genome(g, *, asv, sel, man, commit, keep_extra_keys=True, pfunc_met
     selected = sel.get("selected") or []
     anchor = selected[0] if selected else {}
     srcs = ", ".join(f"{s.get('genome_id')} ({s.get('organism')}, id={s.get('identity')}, {s.get('role')})" for s in selected)
+    if vote_on:
+        donors = f" Donor genomes of voted families: {m_content.get('n_donor_genomes')}."
+        from_text = f"{gene_content_text(content)}: {srcs}.{donors}"
+    elif is_vote_build(content):
+        from_text = (f"{UNION_SOURCES_TEXT} (consensus vote not applied: "
+                     f"{(m_content or {}).get('reason')}): {srcs}.")
+    else:
+        from_text = f"{UNION_SOURCES_TEXT}: {srcs}."
     g["notes"] = (f"prFBA synthetic genome for 16S ASV {asv} ({dataset}). Built by prFBA commit "
-                  f"{commit} from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference "
-                  f"genomes: {srcs}. Tier={sel.get('tier')}, best identity={sel.get('best_identity')}, "
+                  f"{commit} from {from_text} Tier={sel.get('tier')}, best identity={sel.get('best_identity')}, "
                   f"flags={sel.get('flags')}. Functions: {fdesc}. Feature.probability = "
-                  f"{P.probability_description(pfunc_meta, (man or {}).get('pfunc'))} "
+                  f"{P.probability_description(pfunc_meta, (man or {}).get('pfunc'), content=content, entry_content=m_content)} "
                   f"(also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.")
     if anchor.get("taxon_id") is not None:
         g["taxon_assignments"] = {"ncbi": str(anchor["taxon_id"])}
@@ -254,15 +299,20 @@ def is_e3_build(pfunc_meta):
     return bool(pfunc_meta) and pfunc_meta.get("estimator") == P.ESTIMATOR_NAME
 
 
-def probability_estimator_tag(entry_pfunc):
-    """Short ws-metadata value: which estimator set THIS genome's feature probabilities."""
+def probability_estimator_tag(entry_pfunc, entry_content=None):
+    """Short ws-metadata value: which estimator set THIS genome's feature probabilities.
+    entry_content: the ASV's manifest 'content' summary in a vote build (None otherwise). E3
+    prices every selection size since 2026-12-17, so a vote genome E3 did not price kept the
+    vote's initial p (no '1.0 (n = 1)' case any more)."""
     pf = entry_pfunc or {}
     if pf.get("applied"):
         return "E3"
+    if entry_content and entry_content.get("applied"):
+        return f"vote initial p (E3 not applied: {P.vote_e3_reason(pf.get('reason'))})"[:200]
     return f"k/n (E3 not applied: {pf.get('reason')})"[:200]
 
 
-def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None):
+def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None, content=None):
     selected = sel.get("selected") or []
     anchor = selected[0] if selected else {}
     m = {
@@ -282,19 +332,30 @@ def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None):
                            else sel.get("midas_taxonomy"))[:800],
     }
     if is_e3_build(pfunc_meta):           # E3 builds only: k/n uploads keep their metadata
-        m["probability_estimator"] = probability_estimator_tag((man or {}).get("pfunc"))
+        m["probability_estimator"] = probability_estimator_tag(
+            (man or {}).get("pfunc"), (man or {}).get("content") if is_vote_build(content) else None)
+    if is_vote_build(content):            # vote builds only: union uploads keep their metadata
+        mc = (man or {}).get("content") or {}
+        m["gene_content"] = (f"consensus vote ({content})" if mc.get("applied") else
+                             f"union (vote not applied: {mc.get('reason')})")[:800]
     if P.is_bvbrc_only_build(annotation_meta(annotation)):   # stamped builds only
         m["function_annotation"] = "BV-BRC PATRIC (RASTtk) only"
     return {k: v for k, v in m.items() if v not in (None, "None")}
 
 
 def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=None,
-                  annotation=None):
+                  annotation=None, content=None, entry_content=None, donor_genomes=None):
     """pfunc_meta: the manifest _meta['pfunc']; for an E3 build it is recorded as
     method_params[0]['feature_probability'] (estimator, parameters, gating rule, code sha256
     and git state, counts). A k/n build's provenance is unchanged. annotation: the manifest
     _meta['annotation']; a BV-BRC PATRIC-only build records it as
-    method_params[0]['function_annotation'] and says so in the description."""
+    method_params[0]['function_annotation'] and says so in the description.
+    content / entry_content / donor_genomes (consensus-vote builds only): the manifest
+    _meta['content'] stamp, the ASV's manifest 'content' summary and its provenance
+    'donor_genomes'. When the vote was applied to this genome, its donor genomes (whose BV-BRC
+    PATRIC features the object holds) are listed in method_params[0]['donor_genomes'] and, the
+    ones that are not selected reps, in external_data (role 'donor genome of voted families');
+    method_params[0]['gene_content_applied'] says whether the vote was applied."""
     selected = sel.get("selected") or []
     knobs = ((prov.get("stages") or {}).get("3_selection") or {}).get("knobs") or {}
     ext = [{"resource_name": "BV-BRC", "resource_url": "https://www.bv-brc.org",
@@ -323,7 +384,29 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
                    "genome_json": os.path.join(gdir, f"{asv}.json")},
     }]
     if is_e3_build(pfunc_meta):
-        out[0]["method_params"][0]["feature_probability"] = pfunc_meta
+        fp = pfunc_meta
+        if is_vote_build(content) and not (entry_content or {}).get("applied"):
+            # the vote fell back to the union genome: it was priced as in a union build, so its
+            # provenance carries the union gating rule, not the run's vote one (a copy: the
+            # run-level pfunc_meta is shared by every object; review 2026-12-17)
+            fp = {**pfunc_meta, "gating_rule": P.gating_rule_text(
+                pfunc_meta.get("min_n", P.MIN_N), None)}
+        out[0]["method_params"][0]["feature_probability"] = fp
+    if is_vote_build(content):
+        out[0]["method"] += " --content vote (consensus_vote.py)"
+        out[0]["method_params"][0]["gene_content"] = content
+        applied = bool((entry_content or {}).get("applied"))
+        out[0]["method_params"][0]["gene_content_applied"] = (
+            True if applied else f"no: union genome ({(entry_content or {}).get('reason')})")
+        if applied:
+            donors = [str(g) for g in (donor_genomes or [])]
+            out[0]["method_params"][0]["donor_genomes"] = donors
+            reps = {str(s.get("genome_id")) for s in selected}
+            ext.extend({"resource_name": "BV-BRC", "resource_url": "https://www.bv-brc.org",
+                        "data_id": g, "data_url": f"https://www.bv-brc.org/view/Genome/{g}",
+                        "description": "donor genome of voted families (consensus vote): its "
+                                       "BV-BRC PATRIC features carry functions of this genome"}
+                       for g in donors if g not in reps)
     if P.is_bvbrc_only_build(annotation_meta(annotation)):
         out[0]["method_params"][0]["function_annotation"] = annotation
         out[0]["description"] += "; functions: " + P.FUNCTIONS_BVBRC
@@ -360,12 +443,39 @@ def save_batch(ws, ws_id, objs, log, keep_extra_keys, stats):
                 o2 = dict(o); o2["obj"] = dict(o["obj"]); o2["obj"]["data"] = to_kbase_genome(
                     o["raw"], asv=o["asv"], sel=o["sel"], man=o["man"], commit=o["commit"], keep_extra_keys=False,
                     pfunc_meta=o.get("pfunc_meta"), annotation=o.get("annotation"),
+                    content=o.get("content"),
                     dataset=o.get("dataset", DEFAULT_DATASET))
                 stats["stripped"] += 1
                 return save_batch(ws, ws_id, [o2], log, False, stats)
             log[o["asv"]] = {"error": msg[:2000]}
             stats["failed"] += 1
             print(f"[upload] FAILED {o['asv']}: {msg[:300]}", flush=True)
+
+
+def require_committed_vote_build(content, prov, gdir, dry_run=False):
+    """Refuse (SystemExit) a real upload of a consensus-vote build whose mapping_provenance.json
+    does not record a clean git state (pipeline.git.clean is True): its commit becomes every
+    object's prFBA_commit metadata and provenance service_ver / script_ver, which cannot be
+    corrected in KBase without new versions (review 2026-12-17: a build from the uncommitted
+    port would cite 19ea8ac, which holds none of it). A --dry-run only warns; a union build (no
+    content stamp) is not checked, so its uploads are unchanged. Commit (and push) the code,
+    then rebuild and rerun write_mapping_provenance.py."""
+    if not is_vote_build(content):
+        return
+    git = ((prov or {}).get("pipeline") or {}).get("git") or {}
+    if git.get("clean") is True and git.get("commit"):
+        return
+    dirty = git.get("uncommitted_pipeline_changes") or []
+    msg = (f"[upload] {gdir} is a consensus-vote build made from code that is not committed "
+           f"(mapping_provenance.json pipeline.git: commit {git.get('commit_short') or git.get('commit')!r}, "
+           f"clean {git.get('clean')!r}, {len(dirty)} uncommitted pipeline file(s)"
+           + (f": {', '.join(dirty[:8])}{' ...' if len(dirty) > 8 else ''}" if dirty else "")
+           + "). KBase would record that commit as the code of every object. Commit and push the "
+           "code, rebuild, rerun write_mapping_provenance.py, then upload.")
+    if dry_run:
+        print(msg.replace("[upload]", "[upload] WARNING (dry run; a real upload is refused):"))
+        return
+    raise SystemExit(msg + " Nothing was uploaded.")
 
 
 def require_bvbrc_only_build(man_meta, gdir):
@@ -424,11 +534,24 @@ def patric_id_violations(genome, source_ids):
             "foreign": dict(foreign), "examples": examples}
 
 
-def _read_source_genomes(gdir, asv):
-    """provenance/{asv}.json 'genomes' (the built source genomes of the ASV)."""
+def _read_source_genomes(gdir, asv, with_donors=False):
+    """provenance/{asv}.json 'genomes' (the built source genomes of the ASV); with_donors:
+    (genomes, donor_genomes) (a consensus-vote build's donors; [] when absent)."""
     with open(os.path.join(gdir, "provenance", f"{asv}.json"), "rb") as fh:
         prov = _json_bytes(fh.read())
-    return prov.get("genomes") if isinstance(prov, dict) else None
+    g = prov.get("genomes") if isinstance(prov, dict) else None
+    if not with_donors:
+        return g
+    d = prov.get("donor_genomes") if isinstance(prov, dict) else None
+    return g, (d if isinstance(d, list) else [])
+
+
+def _donor_genomes(gdir, asv, content, entry):
+    """provenance/{asv}.json 'donor_genomes' of a vote build's ASV where the vote was applied
+    (None otherwise: union builds and fallback genomes read nothing)."""
+    if not (is_vote_build(content) and ((entry or {}).get("content") or {}).get("applied")):
+        return None
+    return _read_source_genomes(gdir, asv, with_donors=True)[1]
 
 
 def check_built_genome(job):
@@ -437,9 +560,14 @@ def check_built_genome(job):
     {'error': ...} when the genome cannot be checked (no provenance source list, a list that
     differs from the manifest entry's, or an unreadable genome file); an error refuses the build
     too. Top-level, so a process pool can run it."""
-    gdir, asv, man_genomes = job
+    gdir, asv, man_genomes = job[:3]
+    allow_donors = len(job) > 3 and bool(job[3])
+    donors = []
     try:
-        srcs = _read_source_genomes(gdir, asv)
+        if allow_donors:
+            srcs, donors = _read_source_genomes(gdir, asv, with_donors=True)
+        else:
+            srcs = _read_source_genomes(gdir, asv)
     except (OSError, ValueError) as exc:
         return asv, {"error": f"provenance/{asv}.json unreadable ({type(exc).__name__}: {exc})"}
     if not (isinstance(srcs, list) and srcs and all(isinstance(g, str) and g for g in srcs)):
@@ -452,8 +580,11 @@ def check_built_genome(job):
         genome = _json_bytes(raw)
     except (OSError, ValueError) as exc:
         return asv, {"error": f"{asv}.json unreadable ({type(exc).__name__}: {exc})"}
-    res = patric_id_violations(genome, srcs)
+    res = patric_id_violations(genome, srcs + [g for g in donors
+                                               if isinstance(g, str) and g and g not in srcs])
     res["sources"] = len(srcs)
+    if allow_donors:
+        res["donors"] = len(donors)
     res["sha256"] = hashlib.sha256(raw).hexdigest()   # the --new-version stamp (same pass)
     return asv, res
 
@@ -466,8 +597,13 @@ def require_own_patric_ids(gdir, manifest, workers=8, log=print, return_digests=
     processes (serially for small builds). main() calls it after require_bvbrc_only_build and
     before reading the token or contacting KBase, so a refused build uploads and logs nothing.
     Returns {n_genomes, n_checked} when every genome passes, plus 'digests' {asv: sha256 of
-    {asv}.json} with return_digests (the --new-version stamp, from the same read)."""
+    {asv}.json} with return_digests (the --new-version stamp, from the same read).
+    A consensus-vote build (manifest _meta['content'] 'VOTE|...') also accepts the PATRIC ids of
+    each ASV's donor genomes (provenance 'donor_genomes'); any other build is gated on its
+    source genomes only, exactly as before."""
+    vote = is_vote_build((manifest.get("_meta") or {}).get("content"))
     jobs = [(gdir, a, (e.get("genomes") if isinstance(e.get("genomes"), list) else None))
+            + ((True,) if vote else ())
             for a, e in manifest.items()
             if not a.startswith("_") and isinstance(e, dict) and e.get("status") == "built"]
     t0 = time.perf_counter()
@@ -477,6 +613,7 @@ def require_own_patric_ids(gdir, manifest, workers=8, log=print, return_digests=
     else:
         results = [check_built_genome(j) for j in jobs]
     bad = [(a, r) for a, r in results if r.get("error") or r.get("n_bad")]
+    src_keys = "'genomes' + 'donor_genomes'" if vote else "'genomes'"
     n_checked = sum(r.get("n_checked", 0) for _, r in results)
     if bad:
         lines = []
@@ -499,7 +636,7 @@ def require_own_patric_ids(gdir, manifest, workers=8, log=print, return_digests=
         raise SystemExit(
             f"[upload] REFUSED: {len(bad)} of {len(jobs)} built genomes in {gdir} hold features "
             f"whose PATRIC_id is not 'fig|<g>.' for one of the ASV's source genomes "
-            f"(provenance/<asv>.json 'genomes'), i.e. not BV-BRC's own PATRIC annotation of a "
+            f"(provenance/<asv>.json {src_keys}), i.e. not BV-BRC's own PATRIC annotation of a "
             f"source genome:\n" + "\n".join(lines) + more + "\nRebuild those ASVs with the "
             f"current builder (build_synthetic_genomes.bvbrc_only keeps a genome's own PATRIC ids "
             f"only, since 2026-11-13). Nothing was uploaded.")
@@ -524,10 +661,14 @@ def upa_of(info):
 
 def build_id(man_meta, gdir):
     """A short label of the build for the ws metadata (informational: the resume stamp is the
-    per-genome sha256)."""
+    per-genome sha256). A consensus-vote build also names its gene-content rule, so two versions
+    of one object are told apart by what their genes are, not only by the estimator (a union
+    build's label is unchanged)."""
     sha = ((man_meta or {}).get("selection_stamp") or {}).get("sha256") or "?"
     est = ((man_meta or {}).get("pfunc") or {}).get("estimator_id") or "k/n"
-    return f"{os.path.basename(gdir.rstrip('/'))}|selection sha256 {sha[:12]}|{est}"[:300]
+    content = (man_meta or {}).get("content")
+    tail = f"|{content}" if is_vote_build(content) else ""
+    return f"{os.path.basename(gdir.rstrip('/'))}|selection sha256 {sha[:12]}|{est}{tail}"[:300]
 
 
 def uploader_commit():
@@ -676,6 +817,7 @@ def main():
     man_meta = manifest.get("_meta", {})
     pfunc_meta = man_meta.get("pfunc")       # None for builds made before E3 -> k/n text
     annotation = man_meta.get("annotation")  # None for builds made before the BV-BRC-only rule
+    content = man_meta.get("content")        # None for a union build (every build before --content)
     require_bvbrc_only_build(man_meta, gdir)  # exits non-zero, before any token/network use
     gate = require_own_patric_ids(gdir, manifest, workers=args.gate_workers,   # likewise
                                   return_digests=nv)
@@ -687,6 +829,7 @@ def main():
     prov_path = args.provenance or os.path.join(gdir, "mapping_provenance.json")
     prov = json.load(open(prov_path)) if os.path.exists(prov_path) else {}
     commit = ((prov.get("pipeline") or {}).get("git") or {}).get("commit") or "unknown"
+    require_committed_vote_build(content, prov, gdir, dry_run=args.dry_run)   # before any token use
     built = [a for a in manifest if not a.startswith("_") and manifest[a].get("status") == "built"]
     gs_name = args.genomeset_name or f"codiffusion_synthetic_genomes_prFBA_{commit[:7]}"
     upl = uploader_commit() if nv else None
@@ -749,13 +892,16 @@ def main():
         s = sel.get(asv, {}); m = manifest[asv]
         rel_ab = s.get("rel_ab")
         data = to_kbase_genome(raw, asv=asv, sel=s, man=m, commit=commit, keep_extra_keys=keep,
-                               pfunc_meta=pfunc_meta, annotation=annotation, dataset=args.dataset_label)
+                               pfunc_meta=pfunc_meta, annotation=annotation, dataset=args.dataset_label,
+                               content=content)
         name = object_name(asv)
         obj = {"type": GENOME_TYPE, "name": name, "data": data,
                "meta": ws_meta(asv, s, m, commit, rel_ab, pfunc_meta=pfunc_meta,
-                               annotation=annotation),
+                               annotation=annotation, content=content),
                "provenance": ws_provenance(asv, s, prov, commit, hits_path, sel_path, gdir,
-                                           pfunc_meta=pfunc_meta, annotation=annotation)}
+                                           pfunc_meta=pfunc_meta, annotation=annotation,
+                                           content=content, entry_content=m.get("content"),
+                                           donor_genomes=_donor_genomes(gdir, asv, content, m))}
         if nv:
             d = hashlib.sha256(b).hexdigest()
             if d != digests[asv]:           # the file changed after the gate read it
@@ -786,7 +932,8 @@ def main():
             print(f"[upload] {stats['n']}/{len(todo)} | {stats['bytes']/1e9:.2f} GB | {el/60:.1f} min | "
                   f"eta {el/max(stats['n'],1)*(len(todo)-stats['n'])/60:.0f} min | failed={stats['failed']}", flush=True)
         batch.append({"asv": asv, "obj": obj, "nbytes": nbytes, "raw": raw, "sel": s, "man": m, "commit": commit,
-                      "pfunc_meta": pfunc_meta, "annotation": annotation, "dataset": args.dataset_label})
+                      "pfunc_meta": pfunc_meta, "annotation": annotation, "dataset": args.dataset_label,
+                      "content": content})
         bsize += nbytes
     if batch and not args.dry_run:
         save_batch(ws, args.ws_id, batch, log, keep, stats)
@@ -843,7 +990,8 @@ def main():
     gs = {"description": args.genomeset_description or (f"prFBA synthetic genomes for the codiffusion bioreactor 16S V4-V5 ASVs: {len(elements)} of "
                           f"{man_meta.get('n_asvs')} ASVs ({n_abst} abstained: no BV-BRC reference passed the selection "
                           f"gates). prFBA commit {commit}; selection = exact-tie de-duplicated union + P3 gene tie-break; "
-                          f"functions = {P.functions_description(man_meta)}; "
+                          + (f"gene content = {gene_content_text(content)}; " if is_vote_build(content) else "")
+                          + f"functions = {P.functions_description(man_meta)}; "
                           f"see mapping_provenance.json / abstained_asvs.md in {gdir}."),
           "elements": elements}
     gs_prov = [{"time": now_kbase(), "service": "prFBA", "service_ver": commit, "method": "upload_kbase_genomes.py",

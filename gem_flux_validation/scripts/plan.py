@@ -60,6 +60,11 @@ for p in (MV, f"{REPO}/region_validation_d100/scripts"):   # d100 tree first: _c
 SALT = "gemflux-v1"
 ARMS = ("truth", "s16_fl_excl", "s16_v4_excl", "s16_fl_incl", "s16_v4_incl",
         "mag_c100_excl", "mag_c50_excl", "null_family", "null_template")
+# The committed run (069a531) gave E3 weights to 16S arms with >= 2 selected reps: the then
+# pfunc_estimator.MIN_N. MIN_N is 1 since 2026-12-17 (E3 at every selection size); this
+# harness keeps 2 as its own default so plan.json and the per-cell "shipped" prFBA values
+# reproduce that run (an n = 1 flux test opts in with --e3-min-n 1; E3_N1_FLUX_PREDECLARE.md).
+E3_MIN_N_COMMITTED = 2
 S16 = {"s16_fl_excl": ("FullLength16S", "exclude_0.987"), "s16_v4_excl": ("V4", "exclude_0.987"),
        "s16_fl_incl": ("FullLength16S", "include"), "s16_v4_incl": ("V4", "include")}
 MAGA = {"mag_c100_excl": "c100_x0", "mag_c50_excl": "c50_x0"}
@@ -251,6 +256,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--n-bacteria", type=int, default=195)
     ap.add_argument("--fetch-workers", type=int, default=4)
+    ap.add_argument("--e3-min-n", type=int, default=E3_MIN_N_COMMITTED,
+                    help="16S arms with at least this many selected reps get E3 weights, the rest "
+                         f"k/n (default {E3_MIN_N_COMMITTED}: the committed run; an n = 1 flux test "
+                         "opts in with --e3-min-n 1)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     os.makedirs(os.path.join(args.out, "weights"), exist_ok=True)
@@ -341,7 +350,7 @@ def main():
                           "recall": (i / len(T)) if T else None,
                           "precision": (i / len(U)) if U else None}
             a["weights"] = "kn"
-            if arm in S16 and len(reps) >= P.MIN_N:
+            if arm in S16 and len(reps) >= args.e3_min_n:
                 reg, mode = S16[arm]
                 rec = arms16[(g, arm)]["record"]
                 nb = P.neighbours_from_hits(rec, reps=reps, dedup="species", reps_first=True)

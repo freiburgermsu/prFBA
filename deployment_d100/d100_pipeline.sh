@@ -5,7 +5,49 @@
 # Required env: NAME FASTA TAXCSV OUT SYN     Optional: STAGE=all|align|build (default all),
 #   WORKERS=12 (align pool), PROCS=8 (merge pool), IOW=8 (fetch threads), MIN_AVAIL_GB=32,
 #   GENOME_CACHE_DIR (default prFBA/bvbrc_cache/kbase_genome_cache; a smoke test points it at scratch),
-#   PFUNC=e3|kn (default e3, the builders' default): the build stage's --pfunc.
+#   PFUNC=e3|kn (default e3, the builders' default): the build stage's --pfunc. With e3, E3
+#   prices EVERY selection size, a single source genome included (--pfunc-min-n 1, released
+#   2026-12-17); PFUNC=kn keeps k/n (a union build) or the vote's initial p (a vote build).
+#   CONTENT=union|vote (default $CONTENT_DEFAULT = build_synthetic_genomes.CONTENT_DEFAULT):
+#   the build stage's --content.
+#     union  the tie-set build stage below (tieset -> prefetch -> build_d100.py --tieset --hits).
+#     vote   the consensus-vote gene content. It is built from the UNION build's selection audit
+#            (SELECTION_IN), so the two differ in gene content only: no selection runs, hence no
+#            tie-set cache and no prefetch (build_d100.py refuses --tieset with --content vote).
+#            Required env: SELECTION_IN (the union build's asv_reference_selection_d100.json) and
+#            STAGE=build; UNION (the union build directory) supplies the provenance texts.
+#            CONTENT=vote is accepted ONLY into a NEW, empty SYN ending in _d100 (pfunc_guard),
+#            e.g. SYN=.../synthetic_genomes_vote_bvbrc_d100.
+#            The shared genome cache is NEVER written: the build runs against a private overlay
+#            ($OVERLAY, default $SYN.genome_cache_overlay) of symlinks to $GENOME_CACHE_DIR, so a
+#            newly fetched carrier or donor genome is os.replace()d into the overlay alone. The
+#            shared PGFam cache and clade catalogue are streamed read-only (absolute paths), and
+#            what the vote fetches from BV-BRC lands in $SYN/pfunc/pgfam_fetched.json.
+#            After the build: deployment_stats.py (the union's audit) and write_mapping_provenance.py.
+#            Guards of the vote build stage (review 2026-12-17), each refusing with rc=2 before
+#            anything is written:
+#              * OVERLAY must end in .genome_cache_overlay, must not be, contain or lie inside
+#                GENOME_CACHE_DIR, CACHE_ROOT, SYN, OUT or UNION, and an existing OVERLAY must
+#                hold the marker file .prfba_vote_overlay that overlay_setup writes when it
+#                creates one (so an old union build or the hits directory is never planted with
+#                symlinks);
+#              * the code must be committed and pushed: no uncommitted or untracked *.py/*.sh in
+#                this tree (the pathspec write_mapping_provenance.py's 'clean' uses) and HEAD on
+#                a remote-tracking branch, unless ALLOW_DIRTY=1 (smoke tests only: KBase cites
+#                the build's commit, and the vote uploader refuses a dirty build);
+#              * the enclosing cgroup must have a memory cap (memory.max not 'max', i.e. launched
+#                with systemd-run -p MemoryMax=...), unless ALLOW_UNCAPPED=1; the memory gate
+#                then waits for MemAvailable >= cap + FM_FREE_FLOOR_GB (default 20, FM's floor)
+#                (or MIN_AVAIL_GB if larger), so the build cannot push FM under 20 GB free;
+#              * one vote build at a time: the stage takes the lock $VOTE_LOCK (default
+#                /tmp/prfba-vote-d100.lock) before the memory gate; a second vote build waits.
+#            CHECK_ONLY=1 runs these checks, logs the derived memory gate and exits (rc 0 if the
+#            launch would be accepted) without writing anything. MEMMAX_FILE overrides the
+#            cgroup memory.max file read (tests).
+#            NOT resumable: a killed vote build leaves a partial, non-empty SYN that both this
+#            script and build_d100.py refuse. Recover with `mv "$SYN" "$SYN.failed-<date>"` (never
+#            rm -rf next to the shipped union build) and relaunch; the overlay is kept and reused
+#            (its fetched genome files stay valid). See README section 12.
 #   Every build is BV-BRC PATRIC annotation only (since 2026-11-13; no option to include RefSeq),
 #   so NO setting reproduces the shipped synthetic_genomes_d100 deployments (2026-10-29/30): they
 #   merged PATRIC and the imported RefSeq CDSs and are reproducible only from git at or before
@@ -18,7 +60,8 @@
 #   SYN (synthetic_genomes_bvbrc_d100, built 2026-11-13); it exists, so their build/all stages
 #   are refused: for another build call this script directly with a new SYN.
 #
-# Stages (each resumable; reruns only what is missing):
+# Stages (CONTENT=union: each resumable, reruns only what is missing; CONTENT=vote runs only the
+# build stage, which is NOT resumable -- see above):
 #   1 align     align_hits.py --force-backend cuda --k2 100 --prefilter-k 500 --gpu-cand 200
 #               --workers 12 --save-shortlist -> $OUT/asv_top20_alignment_hits.json (key `top20`
 #               holds up to 100 hits; the name is the pipeline's fixed schema). A crash after
@@ -32,18 +75,43 @@
 #               (shipped exact-tie union, P3 gene tie-break on: the parallel builder's defaults)
 #   5 stats     deployment_stats.py -> $SYN/deployment_stats_d100.json
 # Nothing outside $OUT and $SYN is written except NEW per-genome files in
-# bvbrc_cache/kbase_genome_cache (the build's additive genome cache).
+# bvbrc_cache/kbase_genome_cache (the build's additive genome cache). A CONTENT=vote build writes
+# nothing outside $SYN and $OVERLAY, and nothing at all in bvbrc_cache (see above).
+#
+# E3 and the taxdump: with PFUNC=e3 the store covers every ASV in scope, and an anchor genome that
+# the clade catalogue does not hold is resolved with taxopy on $PRFBA/{nodes.dmp,names.dmp}
+# (several GB of RAM, about a minute, loaded only if such an anchor occurs). At --pfunc-min-n 1
+# every answered ASV is in scope, so this is reached where --pfunc-min-n 2 never was (measured
+# 2026-12-17 on the two d100 audits: codiffusion 0 such anchors, EmilyKin 2). deployment_stats.py
+# reads the same two files. The build stage checks they are readable before it starts.
 set -uo pipefail
 # git status/log below only read; never take the optional index lock in the repos they inspect
 export GIT_OPTIONAL_LOCKS=0
 PY=/home/freiburger/Documents/py_venv/bin/python
-PRFBA=/home/freiburger/Documents/prFBA
+# this script's own tree, so a git worktree runs its own code (as deployment_d100/build_d100.py
+# does); in the live tree this is /home/freiburger/Documents/prFBA, as before
+PRFBA=$(dirname "$(dirname "$(realpath "${BASH_SOURCE[0]}")")")
 D=$PRFBA/deployment_d100
+SHARED_TREE=/home/freiburger/Documents/prFBA     # holds the shared caches and the NCBI taxdump
+CACHE_ROOT=${CACHE_ROOT:-$PRFBA/bvbrc_cache}
+[ -d "$CACHE_ROOT" ] || CACHE_ROOT=$SHARED_TREE/bvbrc_cache   # a worktree has no cache of its own
 cd "$PRFBA" || exit 2
 : "${NAME:?}" "${FASTA:?}" "${TAXCSV:?}" "${OUT:?}" "${SYN:?}"
 STAGE=${STAGE:-all}; WORKERS=${WORKERS:-12}; PROCS=${PROCS:-8}; IOW=${IOW:-8}; MIN_AVAIL_GB=${MIN_AVAIL_GB:-32}
-GENOME_CACHE_DIR=${GENOME_CACHE_DIR:-$PRFBA/bvbrc_cache/kbase_genome_cache}
+GENOME_CACHE_DIR=${GENOME_CACHE_DIR:-$CACHE_ROOT/kbase_genome_cache}
+PGFAM_CACHE=${PGFAM_CACHE:-$CACHE_ROOT/genome_gene_families.json}
+CATALOGUE=${CATALOGUE:-$CACHE_ROOT/e3_clade_catalogue.json}
 PFUNC=${PFUNC:-e3}
+CONTENT_DEFAULT=union        # build_synthetic_genomes.CONTENT_DEFAULT (tests assert they agree)
+CONTENT=${CONTENT:-$CONTENT_DEFAULT}
+SELECTION_IN=${SELECTION_IN:-}   # CONTENT=vote: the union build's selection audit
+UNION=${UNION:-}                 # CONTENT=vote: the union build directory (provenance texts)
+OVERLAY=${OVERLAY:-$SYN.genome_cache_overlay}   # CONTENT=vote: the private genome-cache overlay
+OVERLAY_MARKER=.prfba_vote_overlay               # written by overlay_setup into an overlay it creates
+ALLOW_DIRTY=${ALLOW_DIRTY:-0}; ALLOW_UNCAPPED=${ALLOW_UNCAPPED:-0}; CHECK_ONLY=${CHECK_ONLY:-0}
+FM_FREE_FLOOR_GB=${FM_FREE_FLOOR_GB:-20}         # keep FM >= 20 GB free (~/Documents/CLAUDE.md)
+VOTE_LOCK=${VOTE_LOCK:-/tmp/prfba-vote-d100.lock}
+MEMMAX_FILE=${MEMMAX_FILE:-}                     # default: this cgroup's memory.max
 HITS=$OUT/asv_top20_alignment_hits.json
 GC=$OUT/gene_families_tieset.json
 # every build is a new one: keep the shipped deployment's audit and stats in $OUT untouched
@@ -95,15 +163,222 @@ sys.exit(0 if ok and max(L) <= 100 and max(L) == 100 else 3)"
 
 pfunc_guard() {  # before any stage: a build never writes into an existing (e.g. shipped) build
   case "$PFUNC" in kn|e3) ;; *) log "[abort] PFUNC=$PFUNC (must be kn or e3)"; return 2;; esac
+  case "$CONTENT" in
+    union) ;;
+    vote)
+      # the vote arm never selects, so it needs the union build's audit and no tie-set cache
+      case "$STAGE" in
+        build) ;;
+        *) log "[abort] CONTENT=vote with STAGE=$STAGE: a vote build re-uses the union build's alignment and selection, so only STAGE=build is allowed (it must never re-align into \$OUT)"; return 2;;
+      esac
+      if [ -z "$SELECTION_IN" ] || [ ! -s "$SELECTION_IN" ]; then
+        log "[abort] CONTENT=vote needs SELECTION_IN=<the union build's asv_reference_selection_d100.json> (got '${SELECTION_IN:-}'): the vote genomes must come from the SAME selection as the union build, so that the two differ in gene content only"
+        return 2
+      fi
+      for f in "$PGFAM_CACHE" "$CATALOGUE"; do
+        [ -s "$f" ] || { log "[abort] CONTENT=vote: shared E3/vote input $f is missing or empty (CACHE_ROOT=$CACHE_ROOT)"; return 2; }
+      done
+      case "$OVERLAY" in
+        /*) ;;
+        *) log "[abort] OVERLAY=$OVERLAY must be an absolute path"; return 2;;
+      esac
+      if [ "$(realpath -m "$OVERLAY")" = "$(realpath -m "$GENOME_CACHE_DIR")" ]; then
+        log "[abort] OVERLAY=$OVERLAY is the shared genome cache: a vote build never writes into it"; return 2
+      fi
+      overlay_guard || return $?
+      ;;
+    *) log "[abort] CONTENT=$CONTENT (must be union or vote)"; return 2;;
+  esac
   if [ -d "$SYN" ] && [ -n "$(ls -A "$SYN" 2>/dev/null)" ]; then
-    log "[abort] SYN=$SYN exists and is not empty (PFUNC=$PFUNC). Every build is now BV-BRC PATRIC annotation only and cannot reproduce a build made at or before prFBA 3ce12d0 (the shipped synthetic_genomes_d100 merged PATRIC and RefSeq features); a build there would overwrite it in place. Give a NEW SYN ending in _d100, e.g. ${SYN%_d100}_bvbrc_d100"
+    log "[abort] SYN=$SYN exists and is not empty (PFUNC=$PFUNC CONTENT=$CONTENT). Every build is now BV-BRC PATRIC annotation only and cannot reproduce a build made at or before prFBA 3ce12d0 (the shipped synthetic_genomes_d100 merged PATRIC and RefSeq features); a build there would overwrite it in place. Give a NEW SYN ending in _d100, e.g. ${SYN%_d100}_bvbrc_d100"
     return 2
   fi
   return 0
 }
 
+under() {  # under A B: realpath A equals realpath B or lies inside it
+  local a b
+  a=$(realpath -m "$1"); b=$(realpath -m "$2")
+  case "$a/" in "$b"/*) return 0;; esac
+  return 1
+}
+
+overlay_guard() {  # CONTENT=vote: the overlay is a private directory of its own, nothing else
+  local p
+  case "$(realpath -m "$OVERLAY")" in
+    *.genome_cache_overlay) ;;
+    *) log "[abort] OVERLAY=$OVERLAY must end in .genome_cache_overlay (default \$SYN.genome_cache_overlay)"; return 2;;
+  esac
+  for p in "$GENOME_CACHE_DIR" "$CACHE_ROOT"; do
+    if under "$OVERLAY" "$p" || under "$p" "$OVERLAY"; then
+      log "[abort] OVERLAY=$OVERLAY is, contains or lies inside the shared cache $p: a vote build never writes there"; return 2
+    fi
+  done
+  for p in "$SYN" "$OUT" ${UNION:+"$UNION"}; do
+    if under "$OVERLAY" "$p" || under "$p" "$OVERLAY"; then
+      log "[abort] OVERLAY=$OVERLAY is, contains or lies inside $p (SYN/OUT/UNION): it must be a directory of its own"; return 2
+    fi
+  done
+  if [ -e "$OVERLAY" ] || [ -L "$OVERLAY" ]; then
+    if [ -L "$OVERLAY" ] || [ ! -d "$OVERLAY" ]; then
+      log "[abort] OVERLAY=$OVERLAY exists and is not a plain directory"; return 2
+    fi
+    if [ ! -f "$OVERLAY/$OVERLAY_MARKER" ]; then
+      log "[abort] OVERLAY=$OVERLAY exists but has no $OVERLAY_MARKER marker: it was not made by this script's overlay_setup (an old build or another directory would be planted with symlinks); give a new OVERLAY"; return 2
+    fi
+  fi
+  return 0
+}
+
+commit_guard() {  # CONTENT=vote: KBase cites the build's commit, so build from committed, pushed code
+  local dirty
+  if ! git -C "$PRFBA" rev-parse --git-dir >/dev/null 2>&1; then
+    [ "$ALLOW_DIRTY" = 1 ] && { log "[warn] $PRFBA is not a git checkout (ALLOW_DIRTY=1)"; return 0; }
+    log "[abort] $PRFBA is not a git checkout: the build could not record its commit (ALLOW_DIRTY=1 for a smoke test)"; return 2
+  fi
+  # the pathspec write_mapping_provenance._git_info uses for pipeline.git.clean
+  dirty=$(git -C "$PRFBA" status --porcelain -- '*.py' '*.sh' 2>/dev/null)
+  if [ -n "$dirty" ]; then
+    if [ "$ALLOW_DIRTY" = 1 ]; then
+      log "[warn] $(echo "$dirty" | wc -l) uncommitted *.py/*.sh in $PRFBA (ALLOW_DIRTY=1: smoke test; never upload this build)"
+    else
+      log "[abort] $(echo "$dirty" | wc -l) uncommitted or untracked *.py/*.sh in $PRFBA: the build would record commit $(git -C "$PRFBA" rev-parse --short HEAD) with clean=false, and KBase would cite it as the code of every genome. Commit (or remove) them and push first (ALLOW_DIRTY=1 for a smoke test):"
+      echo "$dirty" | head -30 | while read -r l; do log "[abort]   $l"; done
+      return 2
+    fi
+  fi
+  if [ -z "$(git -C "$PRFBA" branch -r --contains HEAD 2>/dev/null)" ]; then
+    if [ "$ALLOW_DIRTY" = 1 ]; then
+      log "[warn] HEAD $(git -C "$PRFBA" rev-parse --short HEAD) is on no remote-tracking branch (ALLOW_DIRTY=1)"
+    else
+      log "[abort] HEAD $(git -C "$PRFBA" rev-parse --short HEAD) is on no remote-tracking branch of $PRFBA (not pushed): push it first, so the commit KBase cites exists outside this machine (ALLOW_DIRTY=1 for a smoke test)"
+      return 2
+    fi
+  fi
+  return 0
+}
+
+cap_guard() {  # CONTENT=vote: a memory cap, and a memory gate that keeps FM's floor
+  local f cap capgb need
+  f=${MEMMAX_FILE:-/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup 2>/dev/null)/memory.max}
+  cap=$(cat "$f" 2>/dev/null || echo unreadable)
+  case "$cap" in
+    ''|*[!0-9]*)
+      if [ "$ALLOW_UNCAPPED" = 1 ]; then
+        log "[warn] no memory cap ($f = $cap; ALLOW_UNCAPPED=1): memory gate MIN_AVAIL_GB=$MIN_AVAIL_GB"; return 0
+      fi
+      log "[abort] no memory cap on this process's cgroup ($f = $cap): launch with systemd-run --user -p MemoryMax=<cap> -p MemorySwapMax=0 (run_*_vote_d100.sh give the command), or ALLOW_UNCAPPED=1"
+      return 2;;
+  esac
+  capgb=$(( (cap + 1073741823) / 1073741824 ))
+  need=$(( capgb + FM_FREE_FLOOR_GB ))
+  [ "$need" -gt "$MIN_AVAIL_GB" ] && MIN_AVAIL_GB=$need
+  log "memory cap ${capgb} GiB ($f) -> memory gate MIN_AVAIL_GB=$MIN_AVAIL_GB (cap + ${FM_FREE_FLOOR_GB} GB floor, or the given MIN_AVAIL_GB if larger)"
+  return 0
+}
+
+vote_lock() {  # one vote build at a time (fd 9 stays open, so the lock is held to the end)
+  exec 9>>"$VOTE_LOCK" || { log "[abort] cannot open the lock file $VOTE_LOCK"; return 2; }
+  if ! flock -n 9; then
+    [ "$CHECK_ONLY" = 1 ] && { log "[abort] $VOTE_LOCK is held: another consensus-vote build is running"; return 2; }
+    log "waiting for $VOTE_LOCK: another consensus-vote build is running (vote builds run one at a time)"
+    flock 9 || { log "[abort] flock $VOTE_LOCK failed"; return 2; }
+  fi
+  log "lock $VOTE_LOCK held"
+  return 0
+}
+
+taxdump_guard() {  # E3 resolves an anchor outside the clade catalogue with taxopy on these
+  [ "$PFUNC" = e3 ] || return 0
+  local n
+  for n in nodes.dmp names.dmp; do
+    if [ ! -s "$PRFBA/$n" ]; then
+      if [ -s "$SHARED_TREE/$n" ] && [ "$PRFBA" != "$SHARED_TREE" ]; then
+        ln -sfn "$SHARED_TREE/$n" "$PRFBA/$n" || { log "[abort] cannot link $PRFBA/$n -> $SHARED_TREE/$n"; return 2; }
+        log "taxdump: linked $PRFBA/$n -> $SHARED_TREE/$n (read-only; E3 and deployment_stats.py read it from this tree's root)"
+      else
+        log "[abort] $PRFBA/$n is missing: E3 needs the NCBI taxdump for anchors outside the clade catalogue, and deployment_stats.py needs it for the cross-phylum census"
+        return 2
+      fi
+    fi
+  done
+  return 0
+}
+
+overlay_setup() {  # a private genome cache: symlinks to the shared files, new fetches here only
+  local before after
+  if [ ! -d "$OVERLAY" ]; then
+    mkdir -p "$OVERLAY" || return 2
+    printf 'prFBA consensus-vote genome-cache overlay of %s for %s, created %s by %s\n' \
+      "$GENOME_CACHE_DIR" "$SYN" "$(date -Is)" "$D/d100_pipeline.sh" > "$OVERLAY/$OVERLAY_MARKER" || return 2
+  fi
+  before=$(ls -U "$OVERLAY" 2>/dev/null | wc -l)
+  # -s symlink, --update=none never clobber: genomes already fetched into the overlay stay put
+  step cp -as --update=none "$GENOME_CACHE_DIR/." "$OVERLAY/" || return $?
+  after=$(ls -U "$OVERLAY" 2>/dev/null | wc -l)
+  log "overlay $OVERLAY: $after entries ($(find "$OVERLAY" -maxdepth 1 -type l | wc -l) symlinks to $GENOME_CACHE_DIR, $(find "$OVERLAY" -maxdepth 1 -type f ! -name '.*' | wc -l) local files; was $before)"
+  [ "$after" -gt 0 ] || { log "[abort] overlay $OVERLAY is empty"; return 2; }
+  return 0
+}
+
+shared_cache_check() {  # nothing of the shared cache may change during a vote build
+  local stamp=$1 n
+  n=$(find "$GENOME_CACHE_DIR" -maxdepth 1 -newer "$stamp" -print 2>/dev/null | head -20)
+  if [ -n "$n" ]; then
+    log "[warn] files in the shared genome cache changed during this run (another job may be writing there):"
+    echo "$n" | while read -r f; do log "[warn]   $f"; done
+  else
+    log "shared genome cache $GENOME_CACHE_DIR unchanged during this run (no entry newer than the build start)"
+  fi
+}
+
+build_vote() {
+  pfunc_guard || return $?
+  taxdump_guard || return $?
+  [ -s "$HITS" ] || { log "[abort] build: no hits at $HITS (deployment_stats.py and write_mapping_provenance.py read them)"; return 2; }
+  commit_guard || return $?
+  cap_guard || return $?
+  vote_lock || return $?
+  if [ "$CHECK_ONLY" = 1 ]; then
+    log "CHECK_ONLY=1: every vote-build guard passed (memory gate MIN_AVAIL_GB=$MIN_AVAIL_GB); no SYN, overlay or build written"
+    return 0
+  fi
+  overlay_setup || return $?
+  wait_mem build
+  mkdir -p "$SYN"
+  # the mtime reference for shared_cache_check; NOT inside $SYN, which the builder requires empty
+  local stamp; stamp=$(mktemp) || return 2
+  # texts for write_mapping_provenance.py: the union build's own, so the two provenance files
+  # describe the same alignment and selection (the dataset name gains the gene-content clause)
+  local dsname="" amethod="" extra=()
+  if [ -n "$UNION" ] && [ -s "$UNION/mapping_provenance.json" ]; then
+    dsname=$($PY -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['dataset']['name'])" "$UNION/mapping_provenance.json" 2>/dev/null)
+    amethod=$($PY -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['stages']['1_alignment']['method'])" "$UNION/mapping_provenance.json" 2>/dev/null)
+  fi
+  [ -n "$dsname" ] && dsname="$dsname, consensus-vote gene content"
+  [ -n "$dsname" ] && extra+=(--dataset-name "$dsname")
+  [ -n "$amethod" ] && extra+=(--alignment-method "$amethod")
+  local bcmd="CONTENT=vote STAGE=build bash deployment_d100/d100_pipeline.sh ($NAME): $PY $D/build_d100.py --selection $SELECTION_IN --content vote --pfunc $PFUNC --pfunc-pgfam-cache $PGFAM_CACHE --pfunc-catalogue $CATALOGUE --genome-cache-dir $OVERLAY --out-dir $SYN --procs $PROCS --io-workers $IOW (gene content = the consensus vote on the union build's selection; private genome-cache overlay of symlinks to $GENOME_CACHE_DIR, which is never written; prFBA $(git -C "$PRFBA" rev-parse --short HEAD))"
+  step $PY $D/build_d100.py --selection "$SELECTION_IN" \
+       --content vote --pfunc "$PFUNC" \
+       --pfunc-pgfam-cache "$PGFAM_CACHE" --pfunc-catalogue "$CATALOGUE" \
+       --genome-cache-dir "$OVERLAY" \
+       --out-dir "$SYN" --procs "$PROCS" --io-workers "$IOW" || { shared_cache_check "$stamp"; rm -f "$stamp"; return 1; }
+  shared_cache_check "$stamp"
+  rm -f "$stamp"
+  step $PY $D/deployment_stats.py --selection "$SELECTION_IN" --hits "$HITS" \
+       --provenance-dir "$SYN/provenance" --out "$STATS" --force || return $?
+  step $PY $PRFBA/write_mapping_provenance.py --hits "$HITS" --selection "$SELECTION_IN" \
+       --genome-dir "$SYN" --asv-fasta "$FASTA" --taxonomy-csv "$TAXCSV" \
+       --gene-cache "$PGFAM_CACHE" --genome-cache-dir "$OVERLAY" \
+       --record-depth 100 --alignment-script align_hits.py "${extra[@]}" \
+       --build-command "$bcmd"
+}
+
 build() {
   pfunc_guard || return $?
+  [ "$CONTENT" = vote ] && { build_vote; return $?; }
+  taxdump_guard || return $?
   [ -s "$HITS" ] || { log "[abort] build: no hits at $HITS (run the align stage first)"; return 2; }
   if [ ! -s "$GC" ] || [ "$HITS" -nt "$GC" ]; then
     step $PY $D/tieset_gene_cache.py --hits "$HITS" --out "$GC" --force || return $?
@@ -114,13 +389,21 @@ build() {
   wait_mem build
   mkdir -p "$(dirname "$SEL")"
   step $PY $D/build_d100.py --tieset "$GC.tieset.json" --hits "$HITS" --gene-cache "$GC" \
-       --genome-cache-dir "$GENOME_CACHE_DIR" --pfunc "$PFUNC" \
+       --genome-cache-dir "$GENOME_CACHE_DIR" --pfunc "$PFUNC" --content "$CONTENT" \
        --out-dir "$SYN" --selection-out "$SEL" --procs "$PROCS" --io-workers "$IOW" || return $?
   step $PY $D/deployment_stats.py --selection "$SEL" --hits "$HITS" --provenance-dir "$SYN/provenance" \
        --out "$STATS" --force
 }
 
-log "START stage=$STAGE FASTA=$FASTA OUT=$OUT SYN=$SYN pfunc=$PFUNC genome_cache=$GENOME_CACHE_DIR workers=$WORKERS procs=$PROCS io=$IOW host=$(hostname) prFBA=$(git -C $PRFBA rev-parse --short HEAD)"
+log "START stage=$STAGE FASTA=$FASTA OUT=$OUT SYN=$SYN pfunc=$PFUNC content=$CONTENT genome_cache=$GENOME_CACHE_DIR workers=$WORKERS procs=$PROCS io=$IOW host=$(hostname) prFBA=$PRFBA@$(git -C $PRFBA rev-parse --short HEAD)"
+if [ "$CONTENT" = vote ]; then
+  log "START vote: selection_in=$SELECTION_IN union=${UNION:-<unset>} overlay=$OVERLAY pgfam_cache=$PGFAM_CACHE catalogue=$CATALOGUE"
+  # the align stage must never run for a vote build: it would rewrite the union build's hits
+  case "$STAGE" in
+    build) ;;
+    *) log "[abort] CONTENT=vote with STAGE=$STAGE: only STAGE=build is allowed (a vote build re-uses the union build's alignment and selection)"; log "END stage=$STAGE rc=2"; exit 2;;
+  esac
+fi
 log "merge module: codiffusion_bioreactor/bvbrc_to_kbase_genome.py @ $(git -C /home/freiburger/Documents/codiffusion_bioreactor log -1 --format=%h -- bvbrc_to_kbase_genome.py) (dirty: $(git -C /home/freiburger/Documents/codiffusion_bioreactor status --porcelain -- bvbrc_to_kbase_genome.py | wc -l))"
 rc=0
 case "$STAGE" in build|all) pfunc_guard || { log "END stage=$STAGE rc=2"; exit 2; } ;; esac

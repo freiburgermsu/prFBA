@@ -29,11 +29,15 @@ THE TUNED CALL (TUNED_PRFBA_KWARGS) AND ITS EVIDENCE
       -0.0128 [-0.0186, -0.0088]; ex_weight 1 alone with k/n gives -0.0040.
     * The gain is ESTABLISHED ONLY AT n >= 2. At n = 1 it is not established:
       -0.0048 [-0.0113, +0.0063] on the confirm half, after -0.0124 on the tune half.
-      The design therefore scopes the genome builder's E3 to multi-genome selections
-      (n >= 2), with k/n (= 1.0) kept at n = 1. The production validation gate passed
-      (10k panel, exclude_0.987, n >= 2: Brier -0.0530, AUROC +0.0538 against k/n), so E3 is
-      the builder's default (--pfunc e3; --pfunc kn reproduces the earlier builds). This
-      module does not decide that: it prices whatever feature probabilities the genome
+      The design therefore scoped the genome builder's E3 to multi-genome selections
+      (n >= 2), with k/n (= 1.0) kept at n = 1, and the production validation gate passed
+      on that scope (10k panel, exclude_0.987, n >= 2: Brier -0.0530, AUROC +0.0538 against
+      k/n), making E3 the builder's default (--pfunc e3; --pfunc kn keeps k/n everywhere).
+      SINCE 2026-12-17 the builder prices EVERY selection size with E3, n = 1 included
+      (--pfunc-min-n 1, Andrew's decision; --pfunc-min-n 2 reproduces the earlier builds).
+      The evidence above is unchanged by that: the flux gain remains established only at
+      n >= 2, and the n = 1 interval above remains the only flux evidence there. This
+      module does not decide any of it: it prices whatever feature probabilities the genome
       carries.
   The tuned LP differs from the released one only in ex_weight (100 -> 1); the estimator
   enters through the probabilities written onto the reactions.

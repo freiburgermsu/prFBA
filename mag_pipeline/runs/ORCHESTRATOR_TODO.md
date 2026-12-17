@@ -1679,3 +1679,14 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   125 gate-reverted; R2_C_D2 median 0.868, 84 with species-level calls elsewhere. Recommended default: id >= 0.95 +
   exclude gate-reverted (~734 credited over 27 samples, fewer after exclusion). Redo snapshot pins the PRE-merge
   prFBA files (taxfold agreed): runs/code_snapshots/premerge_prfba_pins_2026-12-16/ (SHA256SUMS; blobs at 26b23d5).
+- 12-17 ~7:55 AM CST, Andrew in taxfold's session (verified human queued turns 13:45-13:54Z): (a) A1 gate-reverted:
+  "it's okay that the credited contigs/reads map to MAGs that they were QC-rejected from, as long as they are not
+  added to the MAG but are just credited for the possible sake of addition in a simulation" -> A1_EXCLUDE_GATE_REVERTED
+  stays False (A1 is a separate flagged count, never added to the MAG). (b) He asked for pros/cons of the proposed
+  identity bars vs a lower one like step 8's 0.80 abstention floor; taxfold's sweep (taxfold b02aa49,
+  production/a1_threshold_sweep.*): pairs cov>=0.8 at id 0.80/0.95/0.96/0.97 = 1,647,935 / 679,223 / 186,652 /
+  35,638 (bin.027 95% at 0.80, 85% at 0.96); contigs >=500 cols at id 0.80/0.95/0.96/0.97 = 22,556 / 734 / 354 /
+  159. Bars held at (0.80 cov, 0.96 id) pairs and no contig floor until he answers. (c) 7:45 AM: rebuild the
+  deployments' probabilistic genomes with the consensus vote and upload to KBase after tests (taxfold's task).
+  Chain lane: oomd killed magp-greedyB-chain at 6:31 AM (user@1000 memory pressure 50.1%, mostly unasm-wetland-fm);
+  relaunched 6:48 AM as magp-greedyB-chain2 for R2A_C_D1/D2/H2O (list_chain_rest3.txt). Parity rows 26/29 exact.

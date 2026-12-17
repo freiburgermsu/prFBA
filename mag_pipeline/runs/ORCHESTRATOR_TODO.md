@@ -1704,3 +1704,27 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (9.7%; genus 79/296, species 7/591), never moves rank-1 off the rep; PGFam shared cache lacks 179/250 reps ->
   MAG caller should pass rep sets from cache/genomes. Cluster/fragment genomes (no decisions, up to 5 reps) get an
   equal-weight majority vote: the larger effect. Switch-over B redo unaffected (copies of pre-merge union pins).
+- 12-17 ~11:05 AM CST, orchestrator: LANDING 2 LANDED. Branch landing2 commit 3569cad (base 26b23d5), merged into the
+  live tree as a47236f and pushed. Before the commit, the verifier's minor findings were fixed:
+  (M1) a clearinghouse re-export keeps an import's source and time in export.json's hits block;
+  (M2) greedy_lane_redo.sh refuses a snapshot unless the four files in
+  premerge_prfba_pins_2026-12-16/SHA256SUMS are in it as real copies (not links) with the pinned sha256, and the two
+  clearinghouse tables are present. It logs the tables' sha256s at the start.
+  (M3) The fourth r232 bucket (novel_reps_twin_unresolved: 61 reps, 0% in R2_C_D2) is kept as is; Andrew is told as an
+  FYI.
+  Test suites: worktree 1490 passed, 27 skipped; live tree after the merge 1516 passed, 1 skipped (MAGP_SKANI set).
+  Taxfold's vote port has NOT merged; it waited for the snapshot. Its d100 port touches only top-level modules,
+  deployment_d100/ and tests/. Its MAG amendment (synth.py, gene_seqs.py, gene_dna/rebuild.py, module list) comes to
+  the orchestrator for review first.
+  Redo snapshot runs/code_snapshots/greedy_L2_2026-12-17, made by tools/code_snapshot.sh from a47236f:
+  - the four pre-merge pins are swapped in as copies (PINS.SHA256SUMS beside SHA256SUMS);
+  - imports from inside it resolve to the copies, and the sha256s match;
+  - no pinned file and no mag_pipeline module imports the port's other files (reweight_build_e3,
+    upload_kbase_genomes, write_mapping_provenance, consensus_vote).
+  Caveat: code_provenance's git_head names the live tree's HEAD. After the port merges, that HEAD is not the pinned
+  code; the per-file sha256s are authoritative.
+  Dry runs passed for all three gate samples. Gate run 1: unit magp-greedyL2-gate1 (11:03 AM), R2_C_D2, build mode,
+  hits from taxfold's shadow. It runs alone. After it, and after its gate.json is checked against the landing-2
+  verification numbers: SF2_A_H2O (build, saved) and R2_restored_C_black (format, saved). Then the lanes: build for
+  the 26 chain runs plus R2_restored_H2O, format for the other 9 no-chain runs. Lists in /mnt/hot/magp_greedyB
+  (list_L2_*); status in redo_L2/lane.status; job_watch purpose "Landing-2 redo".

@@ -1728,3 +1728,27 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   verification numbers: SF2_A_H2O (build, saved) and R2_restored_C_black (format, saved). Then the lanes: build for
   the 26 chain runs plus R2_restored_H2O, format for the other 9 no-chain runs. Lists in /mnt/hot/magp_greedyB
   (list_L2_*); status in redo_L2/lane.status; job_watch purpose "Landing-2 redo".
+- 12-17 ~2:30 PM CST, orchestrator: all three landing-2 gate samples passed, each with rc=0 and "gate ok" in
+  redo_L2/lane.status; snapshot greedy_L2_2026-12-17, stop_tol 0.001.
+  - R2_C_D2 (build, from taxfold's shadow; 55 min, peak 11.0 GB): equal to the verification run in every count.
+    - A1: 1,484 contigs (3,059,375 bp, 39 MAGs) and 361 of 58,751 pairs. B1: 100 contigs and 106 pairs.
+    - Export: 27,546 of 29,030. Joint profile: 200 genomes, 16.14% (r232 split 112/15/73).
+    - Control share: 11.7559% vs the chain's 11.7538%.
+    - Folds: 81, all FAILED_QC.
+    - Stage records carry the pinned sha256s.
+    - Taxfold's old-vs-new (taxfold 4ac3ad9): every layer ok. same_build true; 36 outcome changes, all B1.
+  - SF2_A_H2O (build, saved hits; 1 h 33 min, 13.4 GB): equal to verification.
+    - A1: 820 contigs (3,272,365 bp, 26 MAGs) and 27 pairs. B1: 79 contigs and 194 pairs.
+    - Export: 39,092 of 39,912. Joint profile: 535 genomes, 8.624%.
+    - One twin genome (0.026 points) moved from twin to gtdb_r232: the joint db's arbitrary twin split. "Beyond"
+      is unchanged.
+  - R2_restored_C_black (format, saved; 51 min, 11.1 GB):
+    - A1: 1,052 contigs (1,989,251 bp, 52 MAGs) and 420 of 84,434 pairs. B1: 235 contigs and 198 pairs.
+    - Export: 45,338 of 46,390. Joint profile: 156 genomes, 10.009%.
+    - Folds: 121 candidates, all fold.
+  Full lanes: unit magp-greedyL2-lanes (2:30 PM), run in sequence.
+  - list_L2_build_saved (R2_restored_H2O), then list_L2_format_saved (9 no-chain), then list_L2_build_shadow (24
+    chain).
+  - HELD: list_L2_build_shadow_pilot2 (R2_B_D2, R2A_B_H2O). Taxfold's re-binning pilot (explore_ab, option b)
+    reads their greedy/fragment_clusters.parquet and greedy_map.tsv. Start that list only after taxfold sends
+    "pilot done with R2_B_D2 and R2A_B_H2O".

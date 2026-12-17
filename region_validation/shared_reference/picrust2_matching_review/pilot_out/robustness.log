@@ -1,0 +1,26 @@
+      picrust2  prfba_legacy_forced  base_nn1       H      Hp       C    n  H-forced  C-forced    C-P2    H-P2
+fold                                                                                                          
+0       0.7895               0.7594    0.7644  0.7798  0.7881  0.7949  618    0.0204    0.0355  0.0054 -0.0097
+1       0.7533               0.7218    0.7187  0.7546  0.7564  0.7497  561    0.0328    0.0279 -0.0036  0.0013
+2       0.7756               0.7369    0.7339  0.7728  0.7770  0.7706  576    0.0359    0.0337 -0.0050 -0.0028
+3       0.7501               0.7200    0.7191  0.7486  0.7504  0.7474  574    0.0286    0.0274 -0.0027 -0.0015
+4       0.7598               0.7245    0.7190  0.7479  0.7559  0.7593  571    0.0234    0.0348 -0.0005 -0.0119 
+
+          picrust2  prfba_legacy_forced  base_nn1       H      Hp       C     n  H-forced  C-forced    C-P2    H-P2
+domain                                                                                                             
+Archaea     0.7825               0.7629    0.7645  0.7549  0.7630  0.7675   198   -0.0080    0.0046 -0.0150 -0.0276
+Bacteria    0.7649               0.7308    0.7292  0.7615  0.7662  0.7647  2702    0.0307    0.0339 -0.0002 -0.0034 
+
+                picrust2  prfba_legacy_forced  base_nn1       H      Hp       C     n
+rank1_identity                                                                       
+[0.0, 0.865)      0.6048               0.5401    0.5396  0.5953  0.6033  0.5801   381
+[0.865, 0.945)    0.7759               0.7486    0.7464  0.7703  0.7768  0.7786  1460
+[0.945, 0.987)    0.8107               0.7816    0.7803  0.8088  0.8102  0.8132  1058
+[0.987, 1.0)      0.7506               0.0000    0.7860  0.0000  0.0000  0.0000     1 
+
+lt {'picrust2': (np.float64(0.65), np.float64(0.641), np.float64(241.0)), 'prfba_legacy_forced': (np.float64(0.506), np.float64(0.69), np.float64(334.0)), 'base_nn1': (np.float64(0.529), np.float64(0.649), np.float64(303.0)), 'H': (np.float64(0.6), np.float64(0.672), np.float64(264.0)), 'Hp': (np.float64(0.613), np.float64(0.676), np.float64(266.0)), 'C': (np.float64(0.543), np.float64(0.736), np.float64(321.0))}
+ge {'picrust2': (np.float64(0.827), np.float64(0.778), np.float64(437.0)), 'prfba_legacy_forced': (np.float64(0.749), np.float64(0.808), np.float64(507.0)), 'base_nn1': (np.float64(0.772), np.float64(0.777), np.float64(470.0)), 'H': (np.float64(0.824), np.float64(0.776), np.float64(436.0)), 'Hp': (np.float64(0.822), np.float64(0.785), np.float64(444.0)), 'C': (np.float64(0.807), np.float64(0.805), np.float64(463.0))}
+H vs forced: better 0.719 worse 0.28 median d 0.0223
+C vs forced: better 0.785 worse 0.214 median d 0.024
+Hp vs forced: better 0.764 worse 0.234 median d 0.0229
+C vs P2: better 0.549 worse 0.451

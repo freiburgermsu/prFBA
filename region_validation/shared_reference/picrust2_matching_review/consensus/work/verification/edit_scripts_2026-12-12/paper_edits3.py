@@ -1,0 +1,22 @@
+import sys; sys.path.insert(0, '/tmp/claude-1000/-home-freiburger-Documents-prFBA/0d5f9fac-fbf1-57cf-b710-0be7653100ff/scratchpad/fix3')
+from apply import apply
+E = []
+# v3 #1/#2/#23 merged: rule-timing sentence
+E.append((r"""The full run's rule, with its two endpoints, the vote's settings and the extensions' grids, was written on 2026-12-11 before any prediction outside the pilot was computed; the objective test's contrasts and pooling and the genome-scale variants' details were written after the benchmark had been scored but before any flux-test model was scored, and the patristic kernel's confirmation outside the pilot after the benchmark results had been read but before any tree outside the pilot was built; the isotonic recalibration of \Cref{eq:frequency}, the pilot's comparison of the patristic kernel with a tuned identity kernel (the rule compared it with the identity kernel at $\tau=0.02$) and the patristic vote's comparisons with PICRUSt2 and the forced vote are not in the rule.""",
+r"""The full run's rule, with its two endpoints, the vote's settings and the grids of the genus and redundancy weights (its part on the patristic kernel set no grid of widths), was written on 2026-12-11 before any prediction outside the pilot was computed; the contrasts and pooling of the vote's models in the second post-hoc test of the \nameref{sec:prfba} section and the genome-scale variants' details were written after the benchmark had been scored but before any flux-test model was scored, and the patristic kernel's confirmation outside the pilot after the benchmark results had been read but before any tree outside the pilot was built; the isotonic recalibration of \Cref{eq:frequency}, the pilot's comparison of the patristic kernel with a tuned identity kernel (the rule compared it with the identity kernel at $\tau=0.02$) and the patristic vote's comparisons with PICRUSt2 and the forced vote are not in the rule, and neither are several descriptive breakdowns computed after the results had been read, among them the reliability of $q_p$ by identity band and the share of \Cref{eq:frequency}'s weight at 0 or 1 with its presence rate at 1."""))
+# v3 #0: neighbourhood definition
+E.append((r"""It was first tried on the pilot's 2{,}900 cells and on the pilot's own neighborhoods (EC numbers, the first 100 hits that pass the reliability gate, one per genome, no family floor), with each kernel's width chosen by leave-one-fold-out:""",
+r"""It was first tried on the pilot's 2{,}900 cells and on the pilot's own neighborhoods (EC numbers, the first 100 hits that pass the reliability gate, one per genome, restricted, as PICRUSt2's arm is, to reference genomes of the query's true domain, no family floor, and the first 200 hits when fewer than three neighbors survive), with each kernel's width chosen by leave-one-fold-out:"""))
+E.append((r"""but part of its lead over the forced vote is its unit and neighborhood, since the identity kernel""",
+r"""but part of its lead over the forced vote is its unit and its neighborhood, which, unlike the forced vote's, is restricted to the query's true domain, since the identity kernel"""))
+# v3 #4
+E.append((r"""A clarification of the rule then fixed both widths at the pilot's choices and built a local tree for each of the 30{,}415 queries outside the pilot's groups (30{,}267 trees; the 148 cells with fewer than three neighbors copy their neighbors' union under both kernels).""",
+r"""A clarification of the rule then fixed both widths at the pilot's choices and built a local tree for each query outside the pilot's groups with at least three neighbors, 30{,}267 of the 30{,}415 (the other 148 queries, one cell each, copy their neighbors' union under both kernels)."""))
+# v3 #3
+E.append((r"""where the 10\% of cells with a neighbor of the vote missing from the local tree keep the vote's prediction""",
+r"""where the 11\% of cells whose local tree is missing or lacks a neighbor of the vote keep the vote's prediction"""))
+# v3 #23
+E.append((r"""In the objective test, the vote's models route less of their gene-backed flux""",
+r"""In the second post-hoc test of the \nameref{sec:prfba} section, the vote's models route less of their gene-backed flux"""))
+E.append((r"""four times the objective test's smallest effect of interest of 0.01""", r"""four times that test's smallest effect of interest of 0.01"""))
+apply('/home/freiburger/Documents/prFBA_paper/prFBA.tex', E)

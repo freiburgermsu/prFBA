@@ -1,0 +1,11 @@
+{
+ "n_queries": 606,
+ "n_traits": 2184,
+ "n_nontie_calls": 1323504,
+ "n_agree": 1323504,
+ "n_disagree": 0,
+ "n_tie_calls": 0,
+ "pass": true,
+ "disagreement_examples": [],
+ "wall_seconds": 58.8
+}

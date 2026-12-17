@@ -1,0 +1,54 @@
+modelseedpy 0.4.3
+13:56:15 1 organisms to run, 1 workers
+modelseedpy 0.4.3
+Set parameter Username
+Set parameter LicenseID to value 2806771
+Academic license - for non-commercial use only - expires 2027-04-14
+Set parameter Threads to value 1
+No gapfilling solution found before filtering for Etho activating ATPM_c0
+No gapfilling solution found before filtering for mal-L activating ATPM_c0
+No gapfilling solution found before filtering for H2.SO4 activating ATPM_c0
+No gapfilling solution found before filtering for empty activating ATPM_c0
+No gapfilling solution found before filtering for Light activating ATPM_c0
+No gapfilling solution found before filtering for ANME activating ATPM_c0
+No gapfilling solution found before filtering for Methane activating ATPM_c0
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/flux_gem.py:499: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/flux_gem/r1_add.json' mode='r' encoding='UTF-8'>
+  r1_add = json.load(open(os.path.join(OUT, "r1_add.json")))[gid]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+No gapfilling solution found before filtering for Etho activating ATPM_c0
+No gapfilling solution found before filtering for mal-L activating ATPM_c0
+No gapfilling solution found before filtering for H2.SO4 activating ATPM_c0
+No gapfilling solution found before filtering for empty activating ATPM_c0
+No gapfilling solution found before filtering for Light activating ATPM_c0
+No gapfilling solution found before filtering for ANME activating ATPM_c0
+No gapfilling solution found before filtering for Methane activating ATPM_c0
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+No gapfilling solution found before filtering for Etho activating ATPM_c0
+No gapfilling solution found before filtering for mal-L activating ATPM_c0
+No gapfilling solution found before filtering for H2.SO4 activating ATPM_c0
+No gapfilling solution found before filtering for empty activating ATPM_c0
+No gapfilling solution found before filtering for Light activating ATPM_c0
+No gapfilling solution found before filtering for ANME activating ATPM_c0
+No gapfilling solution found before filtering for Methane activating ATPM_c0
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/flux_gem.py:538: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/flux_gem/rows/1005740.3.json.tmp' mode='w' encoding='UTF-8'>
+  json.dump(res, open(tmp, "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+14:06:30 1/1 1005740.3 ok 573.86 
+EXIT=0

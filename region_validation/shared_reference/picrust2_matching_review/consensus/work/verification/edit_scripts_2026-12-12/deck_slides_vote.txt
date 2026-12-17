@@ -1,0 +1,129 @@
+===== SLIDE 30
+NEW
+A weighted vote of relatives instead of tie copying
+An alternative to selection · declared post hoc · evaluated, not released
+First 100 hits
+reliability gate + family floor, one per species
+Weight by identity
+w = exp(−(id₁ − id) / 0.02)
+Vote per gene family
+q = weighted share of relatives carrying it
+Keep q ≥ 0.5
+families → ECs, reactions, a gene-backed genome
+Exact-tie union (shipped)
+copies every reference tied at the best identity
+Consensus vote
+a family most relatives carry enters, even if no tied reference has it
+Same hits, same abstention: only the prediction changes
+q is E3 without its family prior · E3 prices the union; the vote decides the content · picrust2_matching_review/CONSENSUS_RUN_RULE.md
+--- NOTES:
+This is a post-hoc alternative to the exact-tie union, evaluated on the controlled genus-blocked benchmark but not part of the released pipeline. It uses exactly the neighbourhood of the released E3 estimator: the first 100 hits of the query's record that pass the reliability gate (coverage ≥ 0.90, |SW − edlib| ≤ 0.02) and the 0.865 family floor, one per species, each weighted by exp(−(id₁ − id)/0.02). For every BV-BRC gene family (PGFam), q is the weighted share of those relatives whose genome carries it; the predicted gene content is every family with q ≥ 0.5. ECs are the families' ECs (this map reproduces the truth EC set of all 8,872 panel genomes); reactions are the families' ModelSEED reactions. q is E3 without its family prior. The shipped pipeline uses E3 only to price the functions already in the union; the vote uses q to decide which families are there, so a family most relatives carry enters although no tied reference carries it, and one that only a tied reference carries but most relatives lack is dropped. Abstention is copied from the exact-tie selector (10.7% of cells), so both answer exactly the same cells. A forced variant, for comparison with the forced arms and PICRUSt2 at full coverage, answers the declined cells by voting over the hits that pass the reliability gate without the family floor; when no hit passes the gate it falls back to the forced legacy selection at equal weights (3 cells), and when that is empty too it predicts nothing (32 of 63,871 cells). Gene families, not ECs, are the unit, because the synthetic genome the vote feeds must carry genes, with function strings and weights, for the reconstruction and prFBA's objective to attach reactions and probabilities to; an EC-unit vote scores 0.0045 higher on answered cells and is a diagnostic only. History: a 400-genome pilot (2026-12-09, rule written before its predictions) then the full run (rule written 2026-12-11 before any prediction outside the pilot); the kernel itself (K = 100, τ = 0.02) was tuned on these folds for E3, so nothing here is blind. Manuscript: sections 'An alternative to selection: a weighted vote of relatives' (Methods) and 'A weighted vote of relatives narrows the controlled gap' (Results).
+
+===== SLIDE 31
+NEW
+Voting narrows the gap; abstention keeps the rest
+Population EC F1 · leave-genus-out · the same cells as the k-fold result
+[CHART categories=['Constant floor', 'prFBA, exact-tie (shipped)', 'prFBA, pre-registered (legacy)', 'Consensus vote', 'Copy nearest reference', 'prFBA, forced (legacy)', 'Consensus vote, forced', 'PICRUSt2', 'Clade-max oracle'] values=[[0.6462, 0.685, 0.6867, 0.7086, 0.7451, 0.7473, 0.7727, 0.7787, 0.7898]]]
++0.024
+vote − exact-tie · same cells · CI +0.022 to +0.026
+−0.0022
+vote − PICRUSt2, cells it answers · CI −0.0066 to +0.0004
+−0.070
+vote − PICRUSt2, all cells: the 10.7% declined
+63,871 cells · cluster bootstrap, 2,376 groups · SESOI 0.02 · declared post hoc
+--- NOTES:
+Population F1 is the benchmark's primary scale (abstention scores 0), so the vote is shown on the k-fold result's axis rather than on answered cells alone. P1: the vote reaches 0.709 against the exact-tie rule's 0.685 at identical coverage, +0.024 (95% CI +0.022 to +0.026), clearing the 0.02 SESOI with its whole interval; outside the pilot's groups +0.024 (+0.021 to +0.028). Those outside-pilot cells are not fresh evidence: E3's thresholded gain over the union, which the EC-unit vote reproduces, had been scored on every answered cell before the vote was proposed, so P1 was largely predictable. Against the legacy reducer (the pre-registered prFBA arm) the gain is +0.022 (+0.020 to +0.024), its lower bound at the threshold. Both answer the same cells from the same hits, so the gain is all inference: on the 57,021 answered cells the vote scores 0.794 against 0.767 (exact-tie) and 0.766 (nn1). P2: on those cells it trails PICRUSt2 (0.796) by 0.0022 (difference vote − PICRUSt2 −0.0022, CI −0.0066 to +0.0004); outside the pilot by 0.0035 (difference −0.0035, CI −0.0055 to −0.0014), an interval that excludes 0: within the SESOI, slightly below PICRUSt2, not a tie. PICRUSt2 still leads in population F1 by 0.070 (0.059 to 0.086) because the vote declines the same 10.7% of cells as the selector; the abstaining vote is still below nn1 (0.709 vs 0.745). Forced to answer, the vote reaches 0.773, +0.025 over the forced legacy arm, and trails PICRUSt2 by 0.006 (0.003 to 0.011), against 0.031 for the forced legacy arm (0.033 for the forced exact-tie rule). The gain over exact-tie holds in every fold and every region. Gene families scored directly (PGFam F1, answered cells): vote 0.590 against 0.520 for the exact-tie union, a gain in precision (0.73 vs 0.51) at slightly lower recall (0.48 vs 0.51). Sources: consensus_constants.json (snapshot of picrust2_matching_review/consensus/work) and shared_reference/data/summary_genus.json.
+
+===== SLIDE 32
+NEW
+Near PICRUSt2 above the floor, furthest below it
+EC F1 by identity of the nearest surviving reference · forced arms
+[CHART categories=['< 0.865 (prFBA declines)\n6,775 cells', '0.865–0.945\n33,554 cells', '≥ 0.945\n23,542 cells'] values=[[0.5991, 0.774, 0.8207], [0.6338, 0.7782, 0.821], [0.5666, 0.7489, 0.7969]]]
+−0.0042
+forced vote − PICRUSt2 at 0.865–0.945 · CI −0.0109 to −0.0001
+61%
+of the forced gap to PICRUSt2 lies below the floor
+Below 0.865 every cell is declined by prFBA; the forced arms answer it · post hoc
+--- NOTES:
+Cells binned by the identity of the nearest surviving reference. At ≥ 0.945 the forced vote is level with PICRUSt2: 0.821 vs 0.821 (23,542 cells; difference −0.0003, CI −0.0028 to +0.0016; exact-tie 0.796). At 0.865–0.945 it is slightly below: 0.774 vs 0.778 (33,554 cells; −0.0042, CI −0.0109 to −0.0001; outside the pilot's groups −0.0067, CI −0.0095 to −0.0041; exact-tie 0.745). The bars use the forced vote, which equals the vote except on the few above-floor cells the selector declines (0.17% and 0.08%). Below the floor (6,775 cells, all declined by the shipped selector) the forced vote reaches 0.599, between forced legacy prFBA (0.567) and PICRUSt2 (0.634). Of the forced vote's population gap to PICRUSt2, 61% lies below the floor and 37% in the 0.865–0.945 band (outside the pilot's groups 58% and 45%; the ≥ 0.945 band is slightly negative there): most of what is left lies where a vote over the hit record has no near relative.
+
+===== SLIDE 33
+NEW
+q is overconfident when relatives are distant
+Families the vote admits (q ≥ 0.5): share present in the truth genome
+[CHART categories=['q 0.5–0.7', 'q 0.7–0.9', 'q 0.9–1.0'] values=[[0.594, 0.804, 0.979], [0.444, 0.667, 0.834], [0.556, 0.772, 0.928]]]
+44%
+present at q 0.5–0.7, mid identity (mean q 0.59)
+0.025 vs 0.047
+Brier: q vs tied references' k/n (0.033 once k/n is recalibrated)
+Candidate families per answered cell · weighted to the full candidate set · threshold kept at 0.5
+--- NOTES:
+Reliability of q among the families the vote admits, by rank-1 identity tier (pairs weighted to the full candidate population; work/ec/reliability_by_tier.txt). At 0.865–0.945, families admitted at q 0.5–0.7 (mean 0.59) are present 44% of the time, and at q ≥ 0.9 83%; at ≥ 0.945 the same bins are present 56% and 93%. So at mid identity the 0.5 threshold admits a band of families (q 0.5–0.7) that are more often absent than present. The threshold stays (it defines the vote; Andrew's decision). A logistic calibration of q on (1 − id₁), cross-fitted by fold, lowers the Brier score over all candidate families (the 100-family sample per cell) from 0.0249 to 0.0239 (−0.0010, CI −0.0014 to −0.0007), most of it in the 0.865–0.945 band (0.0304 → 0.0284); whether it would price prFBA's objective better is untested. Against k/n of the tied references, q's Brier is 0.0249 vs 0.0472, over candidate families (q > 0 or k/n > 0; median 22,620 per cell). Most of that gap is calibration k/n could gain alone: k/n is 0 or 1 for 99% of the candidate weight, a family at k/n = 1 is present 55% of the time, and k/n recalibrated out of fold by isotonic regression (100-family sample per cell, weighted to the full set) reaches 0.0333; q still lowers Brier by 0.0083 (CI 0.0075 to 0.0090). These are not comparable with the E3 slide's Brier scores, which are over the EC vocabulary.
+
+===== SLIDE 34
+NEW
+Five refinements: real gains, all small
+Genus, redundancy, tree kernel: set on the pilot's groups, confirmed outside them
+[CHART categories=['Flatten dense genera', 'Down-weight near-identical 16S', 'Tree kernel vs tuned identity (outside pilot)', 'Reaction-level vote (reaction F1)'] values=[[0.0012, 0.0019, 0.003861662664251248, 0.006]]]
+−0.0010
+Brier from calibrating q on distance
+−0.0003
+tree weights inside the vote, cells it answers · CI −0.0009 to +0.0003
+All distinguishable from zero; adoption is open
+Reaction F1 for the first bar, EC F1 for the others · cluster bootstrap · post hoc
+--- NOTES:
+Each extension changes one thing, but they were not all tested the same way. Genus and redundancy had a setting chosen on the pilot's groups and were confirmed outside them, paired against the vote. The reaction-level vote and the calibration have nothing to choose and are reported on all answered cells, the calibration cross-fitted by fold. The tree kernel was tuned on the pilot's cells, against an identity kernel re-tuned the same way on the same neighbourhoods, and then confirmed outside the pilot's groups with both widths fixed (clarification 14; next slide). Reaction-level vote: admits every reaction a weighted majority of relatives can make, whichever family provides it; it can only add reactions (every relative carrying a family carries its reactions). It adds 29 per answered cell, 57% of them true (the family vote's own reactions are 83% precise), and raises reaction F1 from 0.790 to 0.796, +0.0060 (+0.0050 to +0.0066). Its gate passed, so reaction-vote models are built in the GEM harness. Genus flattening (each genus's total weight replaced by its largest member weight times (total/max)^β; β = 0 gives each genus the weight of its nearest member, β = 1 leaves the vote unchanged; β = 0.5 chosen on the pilot's groups): +0.0012 (+0.0008 to +0.0018) outside the pilot. Redundancy weights (each neighbour's weight divided by its kernel-weighted count of near-identical neighbours in the aligned 16S; τr = 0.01 chosen on the pilot's groups): +0.0019 (+0.0015 to +0.0023). Calibration of q on (1 − id₁), cross-fitted: Brier −0.0010 (−0.0014 to −0.0007), mostly at 0.865–0.945. Tree kernel: patristic distance on local FastTree trees, pilot's 2,900 cells only, on the pilot's own neighbourhoods (EC numbers, one hit per genome, no family floor), τd = 0.08 in all five leave-one-fold-out splits: F1 0.7692 against 0.7657 for an identity kernel tuned the same way (τ = 0.015), +0.0035 (+0.0005 to +0.0080). Outside the pilot's groups (32,092 cells, a new local tree per query): 0.7768 against 0.7730, +0.0039 (+0.0027 to +0.0052); the bar shows this. Inside the vote itself (its own neighbourhood and families, tree weights in place of identity weights, cells it answers) it adds nothing: −0.0003 (−0.0009 to +0.0003), the card. Every extension's primary contrast is distinguishable from zero and every F1 gain over all cells is below a third of the 0.02 SESOI. The vote was frozen before these were tested; none is part of its reported results, and whether to adopt any of them is open.
+
+===== SLIDE 35
+Tree kernel gains mostly where the vote abstains
+Patristic vs identity kernel · 32,092 cells outside the pilot · 30,267 new local trees
+[CHART categories=['Inside the vote, cells it answers (28,405)', 'Identity ≥ 0.945 (11,424)', 'Identity 0.865–0.945 (17,018)', 'Below the family floor (vote abstains; 3,650 cells)'] values=[[-0.00032733512798309173, 0.000830059502602449, 0.002693224136814862, 0.01879796989126174]]]
++0.0039
+all cells · CI +0.0027 to +0.0052 · confirms the pilot
+0.623 vs 0.637
+tree vote vs PICRUSt2 below the floor (forced vote 0.597) · post hoc
+Adds below the floor; nothing inside the vote
+EC F1 · cluster bootstrap, 2,113 groups · τd = 0.08, τ = 0.015 fixed from the pilot · folds 1–4 · clarification 14
+--- NOTES:
+Clarification 14 of the consensus rule, written after Andrew's go-ahead and before any tree outside the pilot was built. One local FastTree tree (-nt -gtr -gamma, the pilot's binary and alignment) per query outside the pilot's groups, on the pilot's own neighbourhoods: EC numbers, the first 100 hits passing the reliability gate, one per genome, no family floor. Patristic weights exp(−(d − dmin)/τd) at the pilot's τd = 0.08, against identity weights at the pilot's τ = 0.015; both fixed before the run. Primary: 0.7768 against 0.7730, +0.0039 (+0.0027 to +0.0052) over 32,092 cells (31,944 with a tree; 148 cells with fewer than 3 neighbours copy their union under both kernels); against identity at τ = 0.02 +0.0042 (+0.0030 to +0.0055). Confirmed. Each kernel's grid outside the pilot peaks at the pilot's width. By rank-1 identity: below the family floor +0.0188 (+0.0127 to +0.0253), 0.865–0.945 +0.0027 (+0.0017 to +0.0037), ≥ 0.945 +0.0008 (−0.0007 to +0.0025). The prediction differs from the identity kernel's on 96% of cells. Secondary (what adoption into the vote would mean): tree weights in place of identity weights inside the vote's own neighbourhood and families, τd re-chosen on the pilot's answered cells (0.08), on the 28,405 answered cells outside the pilot: −0.0003 (−0.0009 to +0.0003), not captured; against an identity kernel re-tuned the same way −0.0008 (−0.0016 to +0.0001). 10% of those cells have a vote neighbour missing from the local tree and keep the vote's prediction. Post hoc, descriptive (chosen after these results were read): below the floor the tree vote scores 0.623 against PICRUSt2's 0.637 (−0.014 (−0.021 to −0.006)) and the forced vote's 0.597 (+0.027 (+0.020 to +0.033)); part of that lead over the forced vote is unit and neighbourhood, since the identity kernel on the same neighbourhoods already leads it by +0.008 (+0.005 to +0.011). Over all cells, forced to answer, the tree vote scores 0.777 against PICRUSt2's 0.775 (+0.0022 (+0.0003 to +0.0043)), within the SESOI; it is an EC-number vote, so it yields no gene-associated genome. On the vote's answered cells the same neighbourhoods at identity weights already score +0.0061 (+0.0053 to +0.0070) above the vote, of which the EC unit is +0.0037 (+0.0033 to +0.0042). Controls passed: the vote recomputed equals the stored vote (0 mismatches); pilot neighbourhoods rebuilt 2,887/2,887; 40 of 40 rebuilt pilot trees give identical distances; distance code equals Bio.Phylo to 3e-16. Compute: FastTree has no GPU path; 12 workers on FM's CPU, about 3.5 hours (TF saturated, poplar under the weekend exception). Source: consensus/work/trees (summary.json, cells.csv.gz, posthoc_paired.json).
+
+===== SLIDE 46
+Vote models: less truth-absent flux, no Biolog gain
+Stage O, 360 amplicons · GEM harness, 169 organisms · both post hoc
+[CHART categories=['Vote, tuned objective', 'Vote, two-tier', 'Union, oracle pricing', 'Union, tuned objective', 'Union, two-tier'] values=[[0.0906966092281297, 0.09850515268085382, 0.12342313173555385, 0.13096547772043438, 0.1414958065757623]]]
+−0.043
+vote − union, truth-absent flux, matched pricing · CI −0.074 to −0.017
++0.090
+gene-family F1, V4 consensus vs V4 16S probabilistic genome (all 200 organisms)
+0 of 4
+GEM primary contrasts significant after BH (Biolog, internal flux)
+Better gene content; no gain in Biolog growth or glucose flux
+Stage O: SESOI 0.01, cluster bootstrap · GEM: paired Wilcoxon, BH over 4 · consensus/work/stage_o, consensus/work/flux_gem
+--- NOTES:
+Two flux tests, declared in the vote's rule before any consensus model was built and detailed in clarifications written before any of their results were scored. Stage O: each of the objective test's 360 amplicons rebuilt with the vote's EC set in place of the union's, everything else unchanged (same harness, pins c2e31a0/21a8084). At matched two-tier pricing, truth-absent flux falls by 0.043 (CI 0.017 to 0.074) at population weights and by 0.042 in the multi-genome strata (CI 0.030 to 0.055), four times Stage O's 0.01 SESOI; under the tuned objective by 0.040 (CI 0.016 to 0.071) and 0.030 (CI 0.018 to 0.042). Caveat: each model's TAF is divided by its own gene-backed flux and charges only reactions the model has that the source lacks, so it credits the vote's precision and not its recall: in the multi-genome strata the vote's models hold 123 fewer gene-backed reactions at a static precision +0.069 higher, and are gapfilled with 7.0 more; at population weights (single-genome selections carry 0.868 of the weight) they hold about as many (−14, CI −44 to +31), at a static precision +0.028 higher, and are gapfilled with 4.5 fewer. In the multi-genome strata pricing adds less on the vote's content (tuned − two-tier −0.011 vs −0.023 on the union's), and the vote at two-tier pricing (0.088) is below the union under oracle pricing (0.105); at population weights neither difference is distinguishable from zero. Rebuild control: 7 of 8 union models reproduced exactly; the eighth found a different gapfill solution of the same size (TAF moved by 0.0005). GEM harness: the consensus genomes capture the organism's own gene families better (mean F1 +0.024 full-length 16S, +0.090 V4), but none of the four primary contrasts is significant after BH: full-length Biolog −0.037 (CI −0.067 to −0.006, median 0, q 0.051), internal flux −0.024; V4 −0.022 and +0.015. V4 final reaction sets agree better (+0.035, uncorrected) but need 12.8 more gapfilled reactions. Pricing the vote's functions at q instead of 1 lowered the full-length 16S models' prFBA glucose-flux agreement (−0.012, CI −0.025 to −0.001; V4 −0.008, CI −0.020 to +0.003). Reaction-level vote models: Biolog +0.014, p 0.052; gapfill scores from q_r: more gapfilled reactions the truth draft carries with a gene, slightly worse flux. Controls passed (empty scores reproduced all 20 control organisms, 16 with a scoreable truth model; penalty factor exact; stored fluxes reproduced 338/338).
+
+===== SLIDE 54
+Where this leaves us
+Done since Nov 1
+E3 + tuned objective shipped
+1
+Re-scored; manuscript revised
+2
+ModelSEEDpy PRs #19, #20 merged
+3
+BV-BRC builds in KBase
+4
+Vote + tree kernel scored (post hoc)
+5
+Open
+Template fixes: PRs #11–#13 in review
+1
+Seven-reaction fix: PR #15 in review
+2
+GTDB accession map: deferred
+3
+Vote of relatives: adopt or not
+4
+github.com/freiburgermsu/prFBA  ·  github.com/freiburgermsu/prFBA_paper
+--- NOTES:
+Done since the deck of 2026-11-01. First, every result downstream of BV-BRC gene data is re-scored (2026-11-16) on the repaired gene-family cache of 2026-11-13; alignments and 16S work are reused, and every number in this deck is the re-scored one. The manuscript is re-numbered on the re-score, with the claims whose meaning it changed rewritten, checked by four independent verifications and pushed to the prFBA_paper main branch on 2026-11-17 (38706bd). Second, both ModelSEEDpy fixes are merged into freiburgermsu/ModelSEEDpy main (2026-11-17): MSProbability.prFBA's single-model path (pull request #20, 4db2435), which the tuned objective calls, and the gapfill-reversal fix (#19, e6f94f6). Third, both depth-100 deployment builds are in KBase since 2026-11-04, and since 2026-11-15 as the BV-BRC-only rebuilds from the repaired gene-family cache (version 2 of the same objects): the codiffusion build (3,225 genomes from 3,276 ASVs) as GenomeSet 261948/6468/1, beside the 20-hit build in workspace 261948, and the EmilyKin build (3,755 genomes from 3,950 ASVs) as GenomeSet 275568/3758/1 in a new narrative, with 0 failed uploads (deployment_d100/logs/kbase_upload_bvbrc_d100.log; the 2026-11-04 GenomeSets 261948/6467/1 and 275568/3757/1 keep the earlier mixed-annotation versions). Fourth, self-exclusion is scored at 0.995 beside 0.987, for taxonomy and gene capture, with the real-ASV bracket. Fifth, the collaborators gave permission to use the 291 real MAGs. Sixth, the Stage E estimator (E3) and the tuned objective (E3's p, linear cost, gapfilled reactions at p = 0, exchange weight 1) are integrated. Seventh, a post-hoc alternative to selection, a weighted vote of relatives (slides on the vote), is scored on the controlled benchmark: it narrows the population-F1 gap to PICRUSt2 without closing it, and whether to adopt it, or any of its five extensions, is open. E3 and the tuned objective are now in the shipped pipeline (integrated 2026-11-12). The synthetic-genome builders default to E3 for selections of two or more genomes, where Stage O established the flux gain, and keep k/n (= 1) for single-genome selections; --pfunc kn reproduces the earlier builds byte for byte. Production E3 matches functions by BV-BRC protein family (PGFam); 8-11% of the multi-genome genomes' features have no family and keep k/n. It keeps one neighbour per species and builds the family prior from the gene-family cache. Before it became the default it had to beat k/n on the 10,000-organism panel at self-exclusion 0.987 and n ≥ 2, a criterion declared before the run: union Brier −0.052 [−0.054, −0.050], AUROC +0.050 [+0.048, +0.052] (passed 2026-11-12; re-run on the repaired gene-family cache, passed again 2026-11-15; region_validation_d100/data/pfunc_e3_gate.json), about 48% of the Brier gain being recalibration that k/n could have alone (gate review, pfunc_e3_gate/review_recompute.json). The tuned objective ships as prFBA's recommended call, prfba_objective.run_prfba (exchange weight 1, gapfilled reactions at p = 0, biomass bio1; it needs the ModelSEEDpy branch fix-prfba-single-model), which reproduces Stage O's tuned copy exactly on 8 of 8 amplicons (wrapper_equivalence.json). ModelSEEDpy's own default stays at exchange weight 100, because the lower weight raises total exchange flux and has not been tested on measured exchange data. Both deployments are rebuilt from BV-BRC's own annotation only (its PATRIC annotation; the imported RefSeq annotation BV-BRC also serves is no longer merged in, which about halves the features per genome: median ratio 0.54-0.56) into synthetic_genomes_bvbrc_d100, with E3 on EmilyKin's 1,410 and codiffusion's 1,034 multi-genome genomes (deployment_d100/bvbrc_rebuild_summary.json). Both rebuilds are in KBase since 2026-11-15 as version 2 of the same objects, in new GenomeSets 261948/6468/1 and 275568/3758/1 (deployment_d100/README.md section 11); the earlier GenomeSets 261948/6467/1 and 275568/3757/1 still point at the mixed-annotation k/n versions. Downstream, no production decision reads p today: member gapfilling passes no reaction scores and nothing calls prFBA. In the compartment-aware community-gapfill prototype, E3 changes 8,628 of 734,632 candidate penalties on day 174 (that community gapfill finds no solution under either probability set), and on 80 production models the tuned objective re-routes a median 1.7% of internal flux at unchanged growth (deployment_d100/downstream_e3, results_bvbrc). On the Stage E and Stage O slides, 'pre-E3' marks the pipeline before this integration. Open. The five-reaction template fix and the two curated direction branches are open upstream as ModelSEED/ModelSEEDTemplates pull requests #11–#13 (filed 2026-10-27, awaiting review); the seven-reaction branch fix-draft-atp-loops (7fd1ab1, 1f84188, 627ffaa) is open upstream as pull request #15 (opened 2026-11-12, stacked on #11). The GTDB accession map stays deferred to future work, because wiring it in changes which genomes a GTDB hit selects. Two faults from the audit slide also stay open: the legacy reducer's two scoring passes disagree on self-exclusion abstentions, and in the k-means and random trees some full-length cells' source taxon differs from the truth file's. Standing decisions: the exact-tie union is used throughout the paper and the deck, with the legacy reducer a user option; the C12 fix was adopted as SPEC amendment A-C12, post hoc and disclosed; amendment A-C13 reran both phenotype passes on ModelSEEDpy c2e31a0; C12 passes on the rerun (0 gated truth rows, 0 of 8,660 rows gated), so the leave-genus-out artefact is valid under the amendment. After that: close the loop to flux by propagating probability-weighted genomes through community prFBA and validating against paired metagenomes.

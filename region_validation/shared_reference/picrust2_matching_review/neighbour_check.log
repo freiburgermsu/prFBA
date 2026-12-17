@@ -1,0 +1,58 @@
+# Output of neighbour_check.py, run 2026-12-09 ~6:08 PM CST on FM (CPU only, set arithmetic; 2 min, 5.8 GB peak RSS)
+scoreable cells (picrust2 row): 63871
+GATE nn1 recompute: max |diff| 5.00e-05, cells >1e-4: 0 / 63871
+GATE picrust2 recompute: max |diff| 5.00e-05, cells >1e-4: 0 / 63871
+     mean F1: nn1 cells 0.7451 recompute 0.7451 | picrust2 cells 0.7787 recompute 0.7787
+
+closest tip == prFBA rank1 genome: 0.395 of 63871 cells
+missing closest tip: 0
+population F1 (all scoreable cells):
+  picrust2 (HSP)          0.7787
+  copy PICRUSt2 closest   0.7418  (precision on answered 0.7603)
+  copy prFBA rank1 (nn1)  0.7451
+  prfba_legacy_forced     0.7473
+on the 38653 cells where the neighbours differ: closest-copy 0.7290  nn1 0.7344  picrust2 0.7749
+on the 25218 cells where they agree: copy 0.7614  picrust2 0.7845
+
+prfba_legacy abstained cells: 6850
+  f1_picrust2              0.6344
+  f1_base_constant         0.4913
+  f1_prfba_legacy_forced   0.5649
+  f1_base_nn1              0.5695
+  f_place                  0.5688
+
+matched answered cells 57021; mean f1_accessory: picrust2 0.7984 legacy 0.7749 nn1 0.7705; precision picrust2 0.8357 legacy 0.7583 nn1 0.7800
+
+by prFBA rank1 identity:
+                     n  picrust2  legacy_forced     nn1  constant  same_nb
+[0.0, 0.865)     6775    0.6338         0.5666  0.5686    0.4909   0.2585
+[0.865, 0.9)     9008    0.7341         0.7028  0.7006    0.6304   0.3746
+[0.9, 0.93)     14060    0.7843         0.7561  0.7523    0.6660   0.4187
+[0.93, 0.945)   10486    0.8080         0.7788  0.7754    0.6729   0.4118
+[0.945, 0.96)   10978    0.8185         0.7928  0.7904    0.6727   0.4272
+[0.96, 0.975)    8961    0.8232         0.7997  0.7986    0.6740   0.4118
+[0.975, 0.987)   3601    0.8232         0.8032  0.8007    0.6718   0.4188
+[0.987, 1.01)       2    0.6988         0.0000  0.5073    0.5034   0.0000
+
+# Density slopes (last block of neighbour_check.py; first run as an inline groupby over cells.csv.gz, EC space, scoreable cells; per log10 reference tips 1,774 / 3,549 / 7,098)
+                arm  density     pop     cov    cond
+    base_clade_max     0.25  0.7705  1.0000  0.7705
+    base_clade_max     0.50  0.7811  1.0000  0.7811
+    base_clade_max     1.00  0.7898  1.0000  0.7898
+          base_nn1     0.25  0.7270  1.0000  0.7270
+          base_nn1     0.50  0.7339  1.0000  0.7339
+          base_nn1     1.00  0.7451  1.0000  0.7451
+          picrust2     0.25  0.7606  1.0000  0.7606
+          picrust2     0.50  0.7697  1.0000  0.7697
+          picrust2     1.00  0.7787  1.0000  0.7787
+   prfba_exact_tie     0.25  0.6212  0.8182  0.7592
+   prfba_exact_tie     0.50  0.6527  0.8581  0.7606
+   prfba_exact_tie     1.00  0.6850  0.8928  0.7672
+      prfba_legacy     0.25  0.6225  0.8182  0.7608
+      prfba_legacy     0.50  0.6548  0.8581  0.7631
+      prfba_legacy     1.00  0.6867  0.8928  0.7692
+base_clade_max  slope pop 0.0321 cond 0.0321 cov 0.0000
+base_nn1        slope pop 0.0301 cond 0.0301 cov 0.0000
+picrust2        slope pop 0.0299 cond 0.0299 cov 0.0000
+prfba_exact_tie slope pop 0.1059 cond 0.0134 cov 0.1238
+prfba_legacy    slope pop 0.1066 cond 0.0140 cov 0.1238

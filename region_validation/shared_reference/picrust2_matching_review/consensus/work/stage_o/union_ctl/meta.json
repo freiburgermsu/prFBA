@@ -1,0 +1,217 @@
+{
+ "args": {
+  "allow_stub": false,
+  "arms": [
+   "two_tier/lin/G0/X100",
+   "kn/lin/G0/X100",
+   "est/lin/G0/X100",
+   "est/lin/G0/X1",
+   "oracle/lin/G0/X100"
+  ],
+  "ec_universe": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/panel_ec_universe.json",
+  "expect_modelseedpy": "c2e31a0",
+  "fva_arms": [],
+  "half": "all",
+  "limit": null,
+  "maxtasksperchild": 1,
+  "msd": "/home/freiburger/Documents/ModelSEEDDatabase",
+  "no_integrate_reversals": false,
+  "only": "1220023.5__V4,1259555.5__FullLength16S,1048380.9__V3-V4,1071719.8__V4,1003997.3__V3-V4,1117645.940__V4-V5,1017270.21__V4-V5,1017351.5__V4",
+  "outdir": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/stage_o/union_ctl",
+  "population": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/weighted_objective/population.json",
+  "prior": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/weighted_objective/per_amplicon.jsonl",
+  "repro_check": false,
+  "seed": 1729,
+  "templates": "/home/freiburger/Documents/ModelSEEDTemplates-c12run/templates/v7.0/",
+  "validate_only": false,
+  "weights": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/pfunc_estimators/stage_o_weights_E3.json",
+  "workers": 6
+ },
+ "design": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/PFUNC_ESTIMATORS_AND_OBJECTIVE_TUNING.md",
+ "design_sha256": "86f822a779b8539832ef922757b739cecf200bd7ca263433579be842eeb53b5a",
+ "est_attach": {
+  "genomes_masked": 722
+ },
+ "factors": {
+  "C": [
+   "lin",
+   "log"
+  ],
+  "G": [
+   "G0",
+   "Gmeas",
+   "G0.2"
+  ],
+  "P": [
+   "kn",
+   "est",
+   "est_shuffled",
+   "two_tier",
+   "oracle"
+  ],
+  "P_candidates": [
+   "kn",
+   "est"
+  ],
+  "X": [
+   "X100",
+   "X10",
+   "X1"
+  ],
+  "cost": {
+   "lin": "max(0.01, 1 - p)",
+   "log": "max(0.01, ln(max(p, 0.01)) / ln(0.01))"
+  },
+  "d_arm": "two_tier/lin/G0/X100",
+  "g_values": {
+   "G0": 0.0,
+   "G0.2": 0.2,
+   "Gmeas": 0.08353788250695467
+  },
+  "min_prob": 0.01,
+  "shipped": "kn/lin/G0/X100",
+  "x_values": {
+   "X1": 1,
+   "X10": 10,
+   "X100": 100
+  }
+ },
+ "g_meas": 0.08353788250695467,
+ "g_meas_info": {
+  "half": "tune",
+  "n_rows": 167,
+  "rule": "sum n_gapfilled_supported / sum n_gapfilled over the prior run's tune-half rows (status ok)",
+  "sum_n_gapfilled": 12222,
+  "sum_n_gapfilled_supported": 1021
+ },
+ "generated": "2026-12-11T14:30:19-0600",
+ "git_commit": "53a6cb8b3fd8fef9d8773ac1537317f25d5c0382",
+ "isotonic": null,
+ "libraries": {
+  "cobra": {
+   "git_commit": null,
+   "git_dirty": null,
+   "path": "/home/freiburger/Documents/py_venv/lib/python3.12/site-packages/cobra",
+   "version": "0.29.1"
+  },
+  "cobrakbase": {
+   "git_commit": "5e4eedb8363f28471ba81b984f6788308b9138ce",
+   "git_dirty": false,
+   "path": "/home/freiburger/Documents/cobrakbase/cobrakbase",
+   "version": "0.4.0"
+  },
+  "gurobipy": {
+   "git_commit": null,
+   "git_dirty": null,
+   "path": "/home/freiburger/Documents/py_venv/lib/python3.12/site-packages/gurobipy",
+   "version": "13.0.1"
+  },
+  "modelseedpy": {
+   "git_commit": "c2e31a0c775eba831a74cc89ed0774f3a3a62fe6",
+   "git_dirty": false,
+   "path": "/home/freiburger/Documents/ModelSEEDpy-c2e31a0/modelseedpy",
+   "version": "0.4.3"
+  },
+  "mscommunity": {
+   "git_commit": "f5a6373bbd23d18e2834c32e18c7705e56b408f1",
+   "git_dirty": false,
+   "path": "/home/freiburger/Documents/MSCommunity/mscommunity"
+  },
+  "optlang": {
+   "git_commit": null,
+   "git_dirty": null,
+   "path": "/home/freiburger/Documents/py_venv/lib/python3.12/site-packages/optlang",
+   "version": "1.9.1"
+  }
+ },
+ "n_done_at_start": 0,
+ "n_jobs": 8,
+ "outputs": {
+  "per_amplicon_jsonl": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/stage_o/union_ctl/per_amplicon.jsonl"
+ },
+ "phenotype_arm_sha256": "0d3342eea5374c132395706fba3e5019dc4d1385716a6c6cdf806e1218edeb77",
+ "phenotype_fold_sha256": "defa403b937786a74fa9bf4e37bb20a23a91ca9f295dc5a2d4f716b10f44eac0",
+ "run": {
+  "finished": "2026-12-11T14:36:21-0600",
+  "largest_child_maxrss_gb": 1.553,
+  "n_rows": 8,
+  "parent_maxrss_gb": 1.03,
+  "prior_match_fail": [],
+  "released_check_fail": [],
+  "seconds_this_invocation": 361.7,
+  "status": {
+   "ok": 8
+  }
+ },
+ "script": {
+  "path": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/scripts/objective_tuning.py",
+  "sha256": "cf6f9f66c7bd487f3bc66dda81ae51da55945489a7104c474cc43bd0a864f67d"
+ },
+ "spec": {
+  "arms": [
+   "two_tier/lin/G0/X100",
+   "kn/lin/G0/X100",
+   "est/lin/G0/X100",
+   "est/lin/G0/X1",
+   "oracle/lin/G0/X100"
+  ],
+  "fva_arms": [],
+  "g_meas": 0.08353788250695467,
+  "integrate_reversals": true,
+  "min_prob": 0.01,
+  "population_sha256": "5d13cf1e2d4e75c45810578ec1e1a9283f8cb5707dfe7051312d195fe0a6ae90",
+  "prior_sha256": "d44a27e713e05f41ec0278eb06d0fd6313212301186f4d655eaa558d935bb88f",
+  "repro_check": false,
+  "seed": 1729,
+  "templates": "/home/freiburger/Documents/ModelSEEDTemplates-c12run/templates/v7.0",
+  "weights_sha256": "ead0d11eeb94f1223e17e066f444de240c65b15ddedee952e702ea4b8444fc6f"
+ },
+ "split": {
+  "n_jobs_by_half": {
+   "confirm": 4,
+   "tune": 4
+  },
+  "rule": "tune iff int(sha256(('1729|' + group_id).encode()).hexdigest(), 16) % 2 == 0"
+ },
+ "templates": {
+  "dir": "/home/freiburger/Documents/ModelSEEDTemplates-c12run/templates/v7.0/",
+  "files": {
+   "ArchaeaTemplateV6.json": "db83de02a37fe16d203de778107f51a7c23bb6c052515feabdc7e894323d1cb6",
+   "Core-V6.json": "22f82b02be39b40da402f3268f5589f2ea9a7ebb8b689eb684df232fd17d8f7a",
+   "GramNegModelTemplateV7.json": "d4c8ec4abc660b22dc6d029730286f3b6195099c566f2b16579c6c7f3fbfffc1",
+   "GramPosModelTemplateV7.json": "8c96f43e87fd53455c1e5343d4cc65e48cc398dfa372d43a0175fb3c2c025adc"
+  },
+  "git_commit": "21a808428560c1e3e11e304512d0baab6616ab78"
+ },
+ "weighted_objective_test_sha256": "d44e7fa30c144a8b26032d0c45aaa89103dea8250b889200c0d4784bb36affde",
+ "weights": {
+  "counts": {
+   "reps_not_among_neighbours": 0,
+   "reps_with_weight_ne_1": 0,
+   "rows_with_a_rep_missing_or_ne_1": 0,
+   "rows_without_neighbours": 0
+  },
+  "meta": {
+   "K": 100,
+   "alpha": 2.0,
+   "clade_rank_rule": "family -> order; start at family, back off one rank while the anchor's clade (anchor = reps[0]) has < 3 genomes in the fold reference (_cache_ec_subset keys) or its panel label is a placeholder ('unclassified_*'); none admissible -> clade null, alpha 0",
+   "dedup": "genome",
+   "derived_from": {
+    "change": "isotonic map removed: Stage O carries E3, not E4(E3). E4 vs E3 universe Brier -0.0003 [-0.0007, 0.0001] and union Brier -0.0006 [-0.0024, 0.0010] cover 0, macro F1 -0.0043 [-0.0067, -0.0017]; the map is fitted on all five folds (in-sample for these 360 amplicons), on per-EC values (applied at role level it extrapolates), and caps p at 0.943 so no reaction reaches the cost floor.",
+    "file": "stage_o_weights.json",
+    "sha256": "54b781fc9b9026d4f80a389e597617f3268702df1e2163b2b9127a9ecf5b8980"
+   },
+   "estimator": "E3",
+   "generated": "2026-11-16T12:07:13-0600",
+   "generated_e3": "2026-11-16T12:07:14-06:00",
+   "isotonic": null,
+   "script_sha256": "47d5b6c132176eca49c335519d700cecc3442e5648fa7ca8d7f9471dc606974b",
+   "tau": 0.02
+  },
+  "n_alpha_with_null_clade": 0,
+  "n_amplicons_in_file": 360,
+  "path": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/pfunc_estimators/stage_o_weights_E3.json",
+  "sha256": "ead0d11eeb94f1223e17e066f444de240c65b15ddedee952e702ea4b8444fc6f",
+  "stub": false
+ }
+}

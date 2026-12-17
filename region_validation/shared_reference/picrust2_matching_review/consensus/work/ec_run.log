@@ -1,0 +1,15 @@
+12:52:28 shared state: 20808 PGFam sets, vocab 2513768, 2235 ECs, 2548 reactions; rxn_role check 223/223 equal (52 s)
+12:52:53 cells: 63871 (picrust2-scoreable), exact_tie abstained 0.1072
+12:53:30 fold 1: inputs loaded (11106 hit records, 11895 cells, 35 s)
+12:53:31 fold 2: inputs loaded (11225 hit records, 12195 cells, 35 s)
+12:53:33 fold 0: inputs loaded (12773 hit records, 15953 cells, 38 s)
+12:58:12 fold 1: done, 11895 cells, {'fold': 1, 'abstain_mismatch': 0, 'missing_record': 0, 'fallback_reps': 0, 'no_nbr_answered': 0, 'forced_nofloor': 1528, 'forced_reps': 2, 'forced_empty': 9, 'n_md5': 11103, 'n_excluded_nbrs': 0, 'excl_weight_share_mean': 0.0, 'excl_weight_share_max': 0.0, 'seconds': 316.4}
+12:58:34 fold 2: done, 12195 cells, {'fold': 2, 'abstain_mismatch': 0, 'missing_record': 0, 'fallback_reps': 0, 'no_nbr_answered': 0, 'forced_nofloor': 1144, 'forced_reps': 0, 'forced_empty': 10, 'n_md5': 11221, 'n_excluded_nbrs': 0, 'excl_weight_share_mean': 0.0, 'excl_weight_share_max': 0.0, 'seconds': 337.9}
+12:58:49 fold 3: inputs loaded (10851 hit records, 11602 cells, 34 s)
+12:59:16 fold 4: inputs loaded (11365 hit records, 12226 cells, 38 s)
+12:59:46 fold 0: done, 15953 cells, {'fold': 0, 'abstain_mismatch': 0, 'missing_record': 0, 'fallback_reps': 0, 'no_nbr_answered': 0, 'forced_nofloor': 1014, 'forced_reps': 0, 'forced_empty': 5, 'n_md5': 12770, 'n_excluded_nbrs': 0, 'excl_weight_share_mean': 0.0, 'excl_weight_share_max': 0.0, 'seconds': 411.4}
+13:03:26 fold 3: done, 11602 cells, {'fold': 3, 'abstain_mismatch': 0, 'missing_record': 0, 'fallback_reps': 0, 'no_nbr_answered': 0, 'forced_nofloor': 1390, 'forced_reps': 1, 'forced_empty': 2, 'n_md5': 10850, 'n_excluded_nbrs': 0, 'excl_weight_share_mean': 0.0, 'excl_weight_share_max': 0.0, 'seconds': 311.1}
+13:04:16 fold 4: done, 12226 cells, {'fold': 4, 'abstain_mismatch': 0, 'missing_record': 0, 'fallback_reps': 0, 'no_nbr_answered': 0, 'forced_nofloor': 1351, 'forced_reps': 0, 'forced_empty': 6, 'n_md5': 11360, 'n_excluded_nbrs': 0, 'excl_weight_share_mean': 0.0, 'excl_weight_share_max': 0.0, 'seconds': 338.5}
+13:04:32 control: {'n': 2887, 'nbr_equal': 2887, 'pred_equal': 2887}
+13:04:32 wrote 63871 cell rows
+EXIT=0

@@ -1,0 +1,23 @@
+pilot cells 2900 unique amplicons 2900
+base_nn1                 rows 2900 uniq 2900 in_pilot 2900 f1_nan 0 nan&abstained 0 abstained 0 outcomes {'scored': 2900}
+picrust2                 rows 2900 uniq 2900 in_pilot 2900 f1_nan 0 nan&abstained 0 abstained 0 outcomes {'scored': 2900}
+prfba_exact_tie          rows 2900 uniq 2900 in_pilot 2900 f1_nan 386 nan&abstained 386 abstained 386 outcomes {'scored': 2514, 'abstained': 386}
+prfba_exact_tie_forced   rows 2900 uniq 2900 in_pilot 2900 f1_nan 3 nan&abstained 3 abstained 3 outcomes {'scored': 2897, 'abstained': 3}
+prfba_legacy             rows 2900 uniq 2900 in_pilot 2900 f1_nan 386 nan&abstained 386 abstained 386 outcomes {'scored': 2514, 'abstained': 386}
+prfba_legacy_forced      rows 2900 uniq 2900 in_pilot 2900 f1_nan 3 nan&abstained 3 abstained 3 outcomes {'scored': 2897, 'abstained': 3}
+lt0.865 381 groups 79
+   d_H__C 0.0152 [np.float64(-0.0075), np.float64(0.0401)]
+   d_Hp__C 0.0232 [np.float64(0.0054), np.float64(0.0446)]
+   d_H__picrust2 -0.0095 [np.float64(-0.0219), np.float64(0.0048)]
+   d_C__picrust2 -0.0246 [np.float64(-0.0472), np.float64(-0.0063)]
+   d_Hp__picrust2 -0.0014 [np.float64(-0.0081), np.float64(0.0071)]
+   d_H__prfba_legacy_forced 0.0552 [np.float64(0.0299), np.float64(0.0824)]
+   d_C__prfba_legacy_forced 0.04 [np.float64(0.0273), np.float64(0.053)]
+ge0.865 2519 groups 246
+   d_H__C -0.0067 [np.float64(-0.0107), np.float64(-0.0018)]
+   d_Hp__C -0.0023 [np.float64(-0.0056), np.float64(0.0017)]
+   d_H__picrust2 -0.0044 [np.float64(-0.0084), np.float64(-0.0002)]
+   d_C__picrust2 0.0024 [np.float64(-0.0031), np.float64(0.0066)]
+   d_Hp__picrust2 0.0 [np.float64(-0.0033), np.float64(0.0026)]
+   d_H__prfba_legacy_forced 0.024 [np.float64(0.0155), np.float64(0.0308)]
+   d_C__prfba_legacy_forced 0.0307 [np.float64(0.0223), np.float64(0.0367)]

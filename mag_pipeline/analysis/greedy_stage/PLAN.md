@@ -484,13 +484,43 @@ the same code on the same machine; that is the taxfold owner's call.
   stamps and keys, numpy state, golden): none was found.
 - No difference blocks the switch. The switch-over itself waits for the taxfold owner (below).
 
+## Decided 2026-12-16 (Andrew; landing 2)
+- Greedy genomes, or fold into the nearest QC-passing MAG: build the greedy genomes. greedy_vs_fold answered
+  "build" (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus), and
+  Andrew confirmed it: "build greedy genomes and only fold them if they fail QC". Their objects and GEMs are the
+  object stage, which needs its own approval (below).
+- QC before or after the fold: QC first, and the fold is a label (decision B). A fold candidate folds only when its
+  QC fails (FAILED_QC or NOT_ASSESSABLE); a candidate that passes QC is kept (`kept:qc_passed`); a folded genome is
+  flagged, kept, and nothing is removed or re-credited. cluster-pool writes `pool/greedy_fold.tsv`
+  (`greedy_fold.py`; `cluster-pool --labels-only` relabels; `fold_labels_chain.py` labels the chain's shadows).
+- Whether no-hit fragments the build placed stay clearinghouse queries ("yes, A1" and "yes, B1", 12:26 PM CST;
+  greedy format version 2, `cpg_pool.py`): one placed on a greedy genome loses its membership there and stays a
+  query (B1); one placed on a MAG target whose own alignment to that MAG clears the bar (contigs >= 500 aligned
+  columns; read pairs coverage >= 0.80 and identity >= 0.96, 1:58 PM CST; no F1 bar) is credited to the MAG as a
+  separate, flagged count and is no query (A1); the rest stay queries. The contig identity floor and the exclusion
+  of gate-reverted contigs are one-constant switches, off (`A1_CONTIG_MIN_IDENTITY`, `A1_EXCLUDE_GATE_REVERTED`).
+  The four constants live in `a1_bar.py`, outside the code digests: a flip is one line there and `greedy --redo
+  format` (the driver refuses a done greedy recorded under another bar), with no VERSIONS bump.
+- The clearinghouse reads (12:34 PM CST): one joint profile, GTDB r232 and the novel representatives in one sylph
+  call, plus the GTDB-only profile as the control (export version 2, `clearinghouse.py`; sketched at -t 12, it
+  equals the chain's except column 1, Sample_file, the run's own path, when no pair is A1-credited, and
+  `landing2_gate.py --control-profile` checks that with Sample_file dropped; the joint profile is never compared
+  row by row). The joint block's r232 split is three named buckets plus `novel_reps_twin_unresolved` (61 novel
+  reps whose census genome is not an r232 genome), with `r232_split_sum_pct` equal to the joint share. GTDB
+  fields come only from a GTDB record, or for a contig call from a novel representative's r232 twin (ANI >= 95);
+  a novel representative's read rows stay null. There is no NCBI lineage field.
+- The redo of the 39 runs on build version 2 (amendment 11) and format version 2: `greedy_lane_redo.sh`; a build
+  redo admits a sample only with taxfold's exact parity row (the amendment-11 redo gate: `parity_exact` true, no
+  `parity_failures`), R2_restored_H2O and SF2_A_H2O by their tol-None copies; no run starts while taxfold's
+  `compare_old_new` runs; `landing2_gate.py` checks every run. Its snapshot holds real copies (not links) of
+  the four pre-merge prFBA files in `runs/code_snapshots/premerge_prfba_pins_2026-12-16/SHA256SUMS`, so the
+  consensus-vote port in the live tree does not reach the redo, and the two clearinghouse tables under
+  `reference_maps/`; the launcher refuses a snapshot without them and logs the tables' sha256s.
+
 ## Open, not decided here (Andrew's)
-- Greedy genome objects and GEMs, or fold into the nearest QC-passing MAG: greedy_vs_fold answered "build"
-  (dfb3f0a, 2026-12-12: median D +0.70 Biolog / +0.57 PGFam at species, +0.66 / +0.52 at genus); the stage is
-  built on that answer, which stays Andrew's to confirm.
+- The object stage: greedy genome objects and GEMs, built only after its own approval.
 - Objects with gene DNA for all greedy genomes or only pooled ones.
-- QC before or after the fold. A genome can pass QC and also fold; it is reported, not resolved.
-- Whether no-hit fragments the build placed stay clearinghouse queries.
+- What a fold does once flagged (read credit to the targets, no object): no production code acts on the flag.
 - The MAG-target gap: `--mag-refs selected`, or exclude every selected step-1 reference from candidacy.
 - Key names (`<S>__greedy.NNNN` here) and a dataset-wide `_c` iterativeID registry.
 - Fold targets include MAGs that fail QC. This is RULE amendment 9; the wording elsewhere says "QC-passing".

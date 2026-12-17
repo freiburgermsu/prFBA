@@ -20,7 +20,9 @@ Sub-stages, each with a record and a content key (never a path), skipped when fi
                                         stop_tol 0.001: amendment 11, version 2)
     format   greedy/summary.json        clusters.tsv, fragment_clusters.parquet, synth/manifest.json, greedy_map.tsv:
                                         step 8's cluster format, read by cluster-pool and clearinghouse
-                                        (--clusters-subdir greedy)
+                                        (--clusters-subdir greedy); version 2 adds the no-hit rules (cpg_pool:
+                                        B1, the nohit_route column, A1 from stage/hits.npz) and their outputs
+                                        mag_credit.tsv and a1_fragments.parquet
 
 A key covers the sub-stage's input files (sha256 under 64 MB, size and mtime_ns above), step 8's stored
 fingerprints, the parameters and cluster constants it uses (by value), source stamps of the few step-8 functions it
@@ -31,7 +33,9 @@ raises StaleStage naming --redo <sub-stage>; --redo X removes X and every later 
 Each body runs taxfold's own entry point (cpg_prod.cmd_targets, cmd_map_mags, cmd_hits; cpg_algos.main; cpg_pool.
 write_cluster_format) into a temporary inside greedy/ and publishes its outputs; the record is written last. On the
 test toy and on R2_C_D2 (PLAN Verification 2, 2026-12-15: every output, and downstream cluster-pool and clearinghouse
-export) the outputs equal the chain's (analysis/greedy_stage/PLAN.md).
+export) the outputs equal the chain's (analysis/greedy_stage/PLAN.md). Format version 2 (2026-12-16) writes the
+no-hit rules, which the chain's `cpg_pool shadow` writes only with --nohit-rules --hits (its default stays version 1);
+on the toy the two are equal with those flags (tests/test_greedy.py).
 
 Before anything runs, as the driver's gate checks them (pipeline.gate_check): recruit-qc's gate, fragments' step-6
 stamp, the step-7/8 lane's release of the run (runs.lane_release, taxfold's chain rule: its last lane line
@@ -71,7 +75,7 @@ from . import runs as RU
 STAGE = "greedy"
 SUBSTAGES = ("targets", "map", "hits", "build", "format")
 #: bump a sub-stage's version when its output would change (tests/test_greedy.py holds golden digests per version)
-VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 2, "format": 1}
+VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 2, "format": 2}
 BIG_FILE = 64 * 1024 * 1024          # stamped by size and mtime_ns at or above this; sha256 below
 # C0's threshold is cpg_prod.C0_MIN (0.99, the chain owner's rule: C0 "must read passed True"): c0_check, the hits key
 # and the build's refusal all read it there
@@ -603,7 +607,8 @@ def outputs(gdir, sub):
                       ("assignment.parquet", "cover.tsv", "genomes.tsv", "fold_genus.tsv", "fold_check.tsv",
                        "trajectory.tsv", "metrics.json")],
             "format": [os.path.join(gdir, n) for n in
-                       ("clusters.tsv", "fragment_clusters.parquet", "greedy_map.tsv", "synth/manifest.json")],
+                       ("clusters.tsv", "fragment_clusters.parquet", "greedy_map.tsv", "synth/manifest.json",
+                        "mag_credit.tsv", "a1_fragments.parquet")],
             }[sub]
 
 
@@ -1129,29 +1134,54 @@ def body_build(ctx, spec):
 
 
 def spec_format(ctx, prev):
+    """The format's key: the cluster constants it writes with and the no-hit rules (cpg_pool, format version 2): the
+    routes and the A1 bar, read from cpg_pool's constants now (cpg_pool.a1_params), so a flip of one A1 constant
+    re-keys the format only (`--redo format`). A1's evidence, stage/hits.npz, is already in the key through the chain
+    (format -> build -> hits). Step 6's statuses (cpg_pool.GATE_STATUS_TABLE, the gate-reverted exclusion's input)
+    are stamped always, whether the exclusion is on or off: the format reads them either way (a1_fragments.parquet's
+    gate_reverted_same_mag, counts a1), and step 8's pool already pins that table (pool.json), so the stamp changes
+    only with a step-6 change that makes step 8 stale anyway."""
     from . import cluster as K
-    run = _json(os.path.join(ctx["run_dir"], "run.json")) or {}
-    return {"inputs": {},
+    from . import cpg_pool as Q
+    rd = ctx["run_dir"]
+    run = _json(os.path.join(rd, "run.json")) or {}
+    return {"inputs": {Q.GATE_STATUS_TABLE: stamp(os.path.join(rd, Q.GATE_STATUS_TABLE))},
             "params": {"sample": run.get("sample"), "calibration": K.UNCALIBRATED, "object_status": OBJECT_STATUS,
                        "cluster": dict(th=[K.TH_OK, K.TH_NO_HIT, K.TH_UNINFORMATIVE],
                                        fragment_status={str(k): v for k, v in K.FRAGMENT_STATUS.items()},
                                        status_unclustered=K.STATUS_UNCLUSTERED, kind_names=list(K.KIND_NAMES),
-                                       sep=C.SEP)}}
+                                       sep=C.SEP),
+                       "nohit_rules": {
+                           "route_column": Q.ROUTE_COLUMN, "routes": list(Q.ROUTES),
+                           "skip_routes": list(Q.CLEARINGHOUSE_SKIP_ROUTES),
+                           "a1": {**Q.a1_params(), "credit_kind": Q.A1_CREDIT_KIND,
+                                  "evidence": "stage/hits.npz source-1 m, c summed per (fragment, placed MAG)",
+                                  # short tokens (params are keyed; the meaning is in this docstring)
+                                  "gate_status_input": {"table": Q.GATE_STATUS_TABLE, "status": Q.GATE_REVERTED,
+                                                        "match": "same_contig_same_mag", "stamped": "always"}}}}}
 
 
 def body_format(ctx, spec):
-    """cpg_pool.write_cluster_format (taxfold's shadow format) on the build, published into greedy/; summary.json,
-    the record _run_locked writes after this, carries the counts, the sample and the calibration label."""
+    """cpg_pool.write_cluster_format (taxfold's shadow format) on the build with the no-hit rules (format version 2:
+    B1, nohit_route, A1 from stage/hits.npz with the bar the key holds), published into greedy/; summary.json, the
+    record _run_locked writes after this, carries the counts, the sample and the calibration label. Refuses before
+    anything is written when stage/hits.npz is missing (a sub-stage output removed after the hits sub-stage was
+    checked)."""
     from . import cpg_pool as Q
     gdir, p = ctx["gdir"], spec["params"]
     if not p["sample"]:
         raise ValueError(f"{os.path.join(ctx['run_dir'], 'run.json')} names no sample")
+    hits = os.path.join(_stage_files(ctx), "hits.npz")
+    if not os.path.isfile(hits):
+        raise FileNotFoundError(f"{hits} is missing: A1's evidence; rerun greedy (the hits sub-stage remakes it)")
+    a1 = {k: p["nohit_rules"]["a1"][k] for k in ("contig_min_cols", "contig_min_identity", "exclude_gate_reverted",
+                                                 "pair_bar")}
     tmp = tmp_dir(gdir, "format")
     try:
         counts = Q.write_cluster_format(ctx["run_dir"], os.path.join(gdir, "build"),
                                         os.path.join(_w8(ctx), "tophits.npz"), tmp, p["sample"],
-                                        calibration=p["calibration"])
-        for n in ("fragment_clusters.parquet", "clusters.tsv", "greedy_map.tsv", "synth"):
+                                        calibration=p["calibration"], hits=hits, nohit_rules=True, a1=a1)
+        for n in ("fragment_clusters.parquet", "clusters.tsv", "greedy_map.tsv", "synth", *Q.NOHIT_FORMAT):
             publish(os.path.join(tmp, n), os.path.join(gdir, n))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

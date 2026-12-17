@@ -1668,6 +1668,57 @@ on their coverage and internal likeness".
 * **Placement.** `greedy/`, `pool/` and `clearinghouse/` are made beside a symlinked `clusters/`
   (`runs.place_beside_clusters`); every temporary is inside `greedy/`; one stage per run (`greedy/.lock`,
   exit 9).
+* **Format version 2: the no-hit rules** (landing 2; Andrew 2026-12-16, 12:26 PM CST: "yes, A1" and "yes, B1").
+  Step 8 calls a fragment `no_hit` when its best step-8 score is ≤ 0, but the build's hits keep every
+  alignment with matched bases > 0, so the build can place a fragment step 8 found nothing for.
+  `fragment_clusters.parquet` keeps step 8's status and adds `nohit_route` (null unless `no_hit`):
+  `residual`; `residual_from_greedy` (B1: placed on a live greedy genome, whose membership it loses; the
+  genome stays, and one left without members is NOT_ASSESSABLE in cluster-pool); `a1_credited` (A1: placed on
+  a MAG target, and its own alignment to that MAG clears the bar: credited to the MAG as a separate, flagged
+  count, never step 6's RECRUITED or CLUSTER_CREDIT, and no clearinghouse query); `residual_mag_below_bar`,
+  `residual_mag_no_bar`, `residual_mag_gate_reverted`. The evidence is the build's own: `stage/hits.npz` rows
+  of source 1 whose genome is the placed MAG itself, matched bases m and alignment columns c summed per
+  (fragment, MAG). The bar is four constants in `a1_bar.py`, read at call time through cpg_pool: a contig at
+  c ≥ `A1_CONTIG_MIN_COLS` (500); a read pair at `A1_PAIR_BAR` (0.80, 0.96): c ≥ 0.80 × its length (both
+  mates) and m ≥ 0.96 × c (Andrew 2026-12-16, 1:58 PM CST); no F1 bar. Two switches are one constant each and
+  off: `A1_CONTIG_MIN_IDENTITY` (None; m ≥ floor × c for contigs) and `A1_EXCLUDE_GATE_REVERTED` (False; a
+  contig that step 6's gate reverted from that same MAG is not credited). Any A1 flip is one line of
+  `a1_bar.py`, which holds only the four constants and is outside the sub-stages' code digests: the bar's
+  values are in the format key (`params.nohit_rules.a1`), so a flip changes that key only, needs no
+  `VERSIONS` bump and no golden regeneration (the toy test pins its own bar), and costs `greedy --redo
+  format`, then the export and reads profiles, but no rebuild, QC or poplar search. New outputs:
+  `mag_credit.tsv` (one row per MAG target, zeros included) and `a1_fragments.parquet` (every MAG-placed
+  no-hit fragment, its evidence and route); `summary.json` records the bar (`params.nohit_rules.a1`) and
+  `counts.a1`, `counts.nohit_route`, `counts.nohit_removed_from_genomes`. R2_C_D2 (the format on the stage's
+  build version 1, scratch, 2026-12-16): 1,484 of 2,281 MAG-placed no-hit contigs credited, over 39 MAGs,
+  and 361 of 58,751 read pairs; B1 takes 100 contigs and 106 pairs out of 186 genomes. taxfold's `cpg_pool
+  shadow` keeps format version 1 unless `--nohit-rules`.
+* **Versions and the driver** (landing 2). `greedy.VERSIONS` build 2 (amendment 11: `--stop-tol 0.001`,
+  Andrew 2026-12-16) and format 2. A stage recorded done is checked against today's versions
+  (`pipeline._done_but_stale`): greedy on an older build or format is refused at plan time, naming `--redo
+  greedy --args 'greedy=--redo build|format'`, and so is greedy whose recorded A1 bar
+  (`summary.json` `params.nohit_rules.a1`) is not today's `a1_bar.py` (`--redo format`; `pipeline.greedy_a1_stale`,
+  `greedy_redo_hint`, which cluster-pool's and the clearinghouse's own refusals also name). cluster-pool made
+  from another greedy key (`pool/manifest.json` `_meta.greedy_key`) runs again, and so does the clearinghouse
+  when its export is unreadable, below version 2, or stamped with inputs that are no longer the files on disk
+  (a greedy redo under a done export). `--adopt` takes greedy only at today's versions and A1 bar,
+  cluster-pool only at the current greedy key, the clearinghouse only at export version 2 with the route
+  column, current inputs and, with read pairs, both profiles made against today's databases (path and size).
+  `OUTPUTS` adds `greedy/mag_credit.tsv` and `pool/greedy_fold.tsv`.
+* **The redo lane and its gate.** `analysis/greedy_stage/greedy_lane_redo.sh <tag> <list> <build|format>
+  <shadow|saved>` runs, from a code snapshot, `pipeline run --adopt --redo greedy --until clearinghouse --args
+  'greedy=--redo <mode>' --args 'clearinghouse=--hits-from SRC'`, after a dry run whose plan must skip every
+  earlier stage. A build redo admits a sample only with taxfold's parity row (the amendment-11 redo gate,
+  Andrew 2026-12-16: `parity_exact` true, no `parity_failures`), or, for R2_restored_H2O and SF2_A_H2O, while
+  their tol-None copies exist. No run starts while taxfold's parity comparison (`compare_old_new`, matched by
+  `GREEDY_REDO_BUSY`) is running, since taxfold's watcher does not see this launcher; every Python call runs
+  with `PYTHONDONTWRITEBYTECODE=1`, so the checksummed snapshot stays as it was. After each run
+  `analysis/greedy_stage/landing2_gate.py` recounts A1 and B1 without importing the package (from the build,
+  the evidence and step 8's top hits) and checks the format, the pool's join and keys and the export against
+  the recount; with hits from the chain shadow it is also given that shadow's GTDB-only profile
+  (`--control-profile`) and, when no read pair is A1-credited, requires the run's control to equal it with
+  column 1 (Sample_file, the run's own path) dropped. A failed gate stops the lane. `compare_chain.py` refuses
+  (exit 3) a run off the chain's versions (build 1, format 1).
 * **Status.** The framework, checks, driver wiring and sub-stage bodies (ported from taxfold's committed
   production path) are in. On R2_C_D2 (2026-12-15) every output equals taxfold's chain, and so do
   cluster-pool's QC and clearinghouse export downstream (`analysis/greedy_stage/PLAN.md`, Verification 2).
@@ -1685,6 +1736,19 @@ on their coverage and internal likeness".
   clusters are pooled when they pass, and so are unflagged ones (Andrew confirmed both on
   2026-12-05, 11:20 PM CST). Writes `<run>/pool/` only; `pool/manifest.json` is the sample's
   pool: the KEEP MAGs of `final/` plus the pooled cluster genomes.
+  * Fold labels (decision B, Andrew 2026-12-16: "build greedy genomes and only fold them if they fail QC";
+    folds are labels). With `--clusters-subdir greedy`, cluster-pool refuses a greedy table that is not at
+    format version 2 with the route column (`greedy --redo format`), records the greedy key in
+    `_meta.greedy_key`, and writes `pool/greedy_fold.tsv` and `.json` (`greedy_fold.py`): `fold_candidate`
+    (greedy_map.tsv's fold_outcome 'fold'), `effective_fold` (a candidate whose QC outcome is in
+    `greedy_fold.FOLD_FAIL_OUTCOMES`, FAILED_QC or NOT_ASSESSABLE), `folded` (= effective_fold, a flag only:
+    the genome is kept, nothing is removed or re-credited), `targets_in_pool` (all, some or none of its fold
+    targets are pool MAGs) and `fold_status` (not_candidate, kept:qc_passed, folds,
+    folds:no_pooled_target). A join guard writes no labels when greedy_map.tsv and cluster_qc.tsv disagree on
+    the genomes, their references or their member counts. `cluster-pool --labels-only` relabels from the
+    existing QC and writes only the two label files. `analysis/greedy_stage/fold_labels_chain.py` labels
+    taxfold's chain shadows the same way (27 shadows, build version 1: 2,375 candidates, 2,238 FAILED_QC and
+    137 NOT_ASSESSABLE, so every one folds; 440 of them have no pooled target).
 * MAG and cluster genomes are the same kind of probabilistic genome (Andrew, 2026-12-05: "cluster
   genomes should be a probabilistic genome just the same as MAG-sourced probabilistic genomes").
   Both are built by `synth.build` (the fast builder, BV-BRC annotation). A feature's probability
@@ -1694,15 +1758,55 @@ on their coverage and internal likeness".
   whose step 1 abstained has none of them.
 * **`clearinghouse`** (`clearinghouse.py`). Step 8's `no_hit` contigs (skani, step 7's call
   rule: AF_query ≥ 50, tiers 95 / 85 / 80) and read pairs (sylph 1.0.0 `profile -u`) are searched
-  against GTDB r232 species representatives and the 78,132 novel representatives (contigs only;
-  there is no sylph database of them). Calls are recorded in `<run>/clearinghouse/`; REFDB, the
-  clusters and the genomes are unchanged. The skani databases are on poplar, so `export` writes the
-  queries and a script for that host, and `summarize` reads the hit tables copied back.
+  against GTDB r232 species representatives and the 78,132 novel representatives: genomes outside
+  GTDB r220 species (the set was built on 2026-10-04 against r220; about 29% of them now fall inside
+  a GTDB r232 species). Calls are recorded in `<run>/clearinghouse/`; REFDB, the clusters and the
+  genomes are unchanged. The skani databases are on poplar, so `export` writes the queries and a
+  script for that host, and `summarize` reads the hit tables copied back.
+  * Export version 2 (landing 2, 2026-12-16). A no-hit fragment whose `nohit_route` is in
+    `cpg_pool.CLEARINGHOUSE_SKIP_ROUTES` (`a1_credited`: credited to its MAG) is no query; the greedy
+    table must be at greedy format version 2 and carry the column, else the export refuses (`greedy
+    --redo format`, or `--redo build` when the build is older too). A `clusters/` table without the column
+    (step 8's, or taxfold's version-1 shadows) gives a version-1 export: `export_version` 1, every no-hit
+    fragment a query, only the GTDB-only reads profile, and none of version 2's summary blocks.
+    `export.json` adds `export_version`, `rule`, `contigs_sha256_all_nohit` (the version-1 query set)
+    and its FASTA's file sha, the skipped counts and `hits` (kept, searched_sha256; an import rewrites it
+    with its source and time). `local` checks the reads' databases and reference tables before it exports.
+  * Hit tables searched with this export's queries or with every no-hit contig are kept whole as a
+    subset (`contigs/hits_searched.json`); summarize scores only `queries.fa`'s names. Other tables
+    are deleted, and `contig_calls.tsv` is kept only for the same queries and export version. `import-hits --run-dir R --from DIR` (and `local --hits-from DIR`) copies tables
+    searched elsewhere (a shadow's `clearinghouse/contigs`, `hits_saved/<S>`) after five checks: the
+    source export is this sample's and names one of the two query sets, its `queries.fa` or
+    `queries.fa.sha256` matches, the counts agree, both tables name only those queries and the log
+    says `done <db> rc=0`, and no `R2A_B_H2O.v2` path.
+  * Reads: one sketch (`-t 12`, `SKETCH_THREADS`: the thread count sets the sketch's k-mers), two profiles
+    (`profile_gtdb_r232.tsv`, unchanged, the control: equal to the chain's except column 1, Sample_file, the
+    run's own path, when no pair is A1-credited; compare with `cut -f2-`; `profile_joint.tsv`, GTDB r232 + the
+    novel representatives in one call, never compared row by row: its row order is not stable). Each call
+    must load exactly the expected database sizes and name no genome twice. The summary's `reads` keeps the
+    GTDB keys and adds `version` 2 and `joint`: shares by database, by novel source, by self_derived and by
+    r232 twin (`reads/read_taxonomy.tsv` per genome). The r232 split has three named buckets (`gtdb_r232`,
+    `novel_reps_with_r232_twin`, `novel_reps_beyond_r232`) plus `novel_reps_twin_unresolved` (novel reps
+    whose census genome is not an r232 genome: 61 of 78,132, none detected on R2_C_D2 or SF2_A_H2O);
+    `r232_split_sum_pct` is the four shares' sum before rounding and equals `share_pct`, and
+    `r232_split_note` says so. A novel-only profile is one line in `PROFILES`.
+  * Taxonomy: `contig_calls.tsv` adds the best reference per database, the best database and ANI,
+    `gtdb_taxonomy` (the GTDB r232 lineage cut at the call's tier) and `taxonomy_status`. A novel
+    representative has no GTDB record; one with an r232 twin (`reference_maps/clearinghouse_r232_twins.tsv.gz`,
+    skani ANI ≥ 95 to a GTDB r232 genome) gets the twin species' lineage (`novel_rep:r232_twin`),
+    others none (`novel_rep:lineage_unavailable`). On read rows every novel representative stays null
+    and `novel_rep:lineage_unavailable`; the joint block's r232 split reads the twin table.
+    `reference_maps/clearinghouse_self_derived.tsv.gz`
+    flags references derived from the salterns samples (1 / 0 / unchecked); both tables are built by
+    `analysis/greedy_stage/build_self_derived.py` and `build_r232_twins.py`, with every input's sha256 and
+    path; the twin table's inputs (the clearinghouse census `rep_to_gtdb95.tsv` and GTDB r232's two taxonomy
+    tables, CC BY-SA 4.0) are kept in `reference_maps/raw/clearinghouse_r232_twins/`, its defaults.
 * Both are driver stages after `greedy` (since 2026-12-11; after `cluster` from 2026-12-05) and read the greedy
   genomes: the driver passes `--clusters-subdir greedy` to both. clearinghouse's no-hit fragments are step 8's
   (`clusters/work`); the subdir only names the cluster table it reads. `cluster-pool` runs as
-  above. `clearinghouse` runs `clearinghouse local` (export, the sylph reads profile against
-  `MAGP_CH_SYLPH_DB`, and the summary); its contig search stays a poplar batch. Run alone after a
+  above. `clearinghouse` runs `clearinghouse local` (export, the sylph reads profiles against
+  `MAGP_CH_SYLPH_DB` and `MAGP_CH_SYLPH_NOVEL_DB`, and the summary); its contig search stays a poplar
+  batch, or `--hits-from` imports tables already searched. Run alone after a
   `cluster --no-reads` (the driver no longer reaches it then: greedy needs read pairs), it has no
   no-hit pairs, so the reads part is skipped.
 

@@ -8,6 +8,7 @@ import os
 
 import pytest
 
+from mag_pipeline import clearinghouse as CH
 from mag_pipeline import common as C
 from mag_pipeline import greedy as GR
 from mag_pipeline import pipeline as PL
@@ -122,7 +123,63 @@ class FakeSpawn:
                         ["mag", "status", "bp_removed", "keep_0", "keep_final", "hq_0", "hq_final"])
                 else:
                     open(p, "w").close()
+            _plant_records(self.run_dir, stage)
         return 0, 1.5
+
+
+GREEDY_KEY = "gkey-test"
+
+
+def _plant_records(run_dir, stage):
+    """What the greedy tail's real stages leave beside their OUTPUTS and the driver reads (landing 2): greedy's build
+    and format records at today's versions (and its key), the pool's _meta.greedy_key, clearinghouse's export.json
+    at export version 2 (no no-hit reads)."""
+    if stage == "greedy":
+        g = os.path.join(run_dir, "greedy")
+        rec = C.read_json(os.path.join(g, "summary.json"))
+        C.write_json(os.path.join(g, "summary.json"), dict(rec, version=GR.VERSIONS["format"], key=GREEDY_KEY,
+                                                           params=_a1_params()))
+        C.write_json(os.path.join(g, "build", "build.json"), {"version": GR.VERSIONS["build"], "key": "bkey"})
+    elif stage == "cluster-pool":
+        p = os.path.join(run_dir, "pool", "manifest.json")
+        rec = C.read_json(p)
+        key = (C.read_json(os.path.join(run_dir, "greedy", "summary.json")) if os.path.isfile(
+            os.path.join(run_dir, "greedy", "summary.json")) else {}).get("key")
+        C.write_json(p, dict(rec, _meta={"clusters_subdir": PL.POOL_CLUSTERS_SUBDIR, "greedy_key": key}))
+    elif stage == "clearinghouse":
+        table = f"{PL.POOL_CLUSTERS_SUBDIR}/fragment_clusters.parquet"
+        for rel in (table, "clusters/work/pool.npz"):          # the export's inputs, stamped as export() does
+            p = os.path.join(run_dir, rel)
+            if not os.path.exists(p):
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, "wb") as fh:
+                    fh.write(rel.encode())
+        C.write_json(os.path.join(run_dir, "clearinghouse", "export.json"),
+                     {"stage": "clearinghouse export", "export_version": CH.EXPORT_VERSION,
+                      "clusters_subdir": PL.POOL_CLUSTERS_SUBDIR, "rule": {"route_column": True},
+                      "read_pairs": {"n": 0},
+                      "inputs": {rel: C.file_stamp(os.path.join(run_dir, rel)) for rel in (table,
+                                                                                         "clusters/work/pool.npz")}})
+
+
+#: the A1 bar the tests below flip from: Andrew's of 2026-12-16 (a1_bar.py's comments); bar_1216 pins it on cpg_pool,
+#: so a flip of an a1_bar.py constant is one line and no test edit (amendment 1)
+BAR_1216 = dict(A1_CONTIG_MIN_COLS=500, A1_CONTIG_MIN_IDENTITY=None, A1_EXCLUDE_GATE_REVERTED=False,
+                A1_PAIR_BAR=(0.80, 0.96))
+
+
+@pytest.fixture
+def bar_1216(monkeypatch):
+    from mag_pipeline import cpg_pool as Q
+    for k, v in BAR_1216.items():
+        monkeypatch.setattr(Q, k, v)
+
+
+def _a1_params(**flip):
+    """greedy/summary.json's params as the format records the A1 bar (greedy.spec_format: params.nohit_rules.a1),
+    today's (cpg_pool.a1_params) unless flip changes keys."""
+    from mag_pipeline import cpg_pool as Q
+    return {"nohit_rules": {"a1": {**Q.a1_params(), "credit_kind": Q.A1_CREDIT_KIND, **flip}}}
 
 
 def _fake_step8_problems(run_dir):
@@ -1086,16 +1143,38 @@ def _plant(run_dir, rel, obj=None):
 
 
 def _pool_manifest(run_dir, meta):
-    """pool/manifest.json as cluster_pool.run writes it: _meta, then one entry per pooled genome."""
+    """pool/manifest.json as cluster_pool.run writes it: _meta, then one entry per pooled genome; and the fold labels
+    (pool/greedy_fold.tsv) beside it."""
     _plant(run_dir, "pool/manifest.json", {"_meta": meta, "S__m1": {"keep": True}})
+    with open(os.path.join(str(run_dir), "pool", "greedy_fold.tsv"), "w") as fh:
+        fh.write("genome_key\n")
 
 
 TAIL = ("greedy", "cluster-pool", "clearinghouse")
 
 
-def _plant_clearinghouse(run_dir, subdir="greedy"):
-    """clearinghouse/export.json as clearinghouse.export writes it (clusters_subdir, file_stamp inputs of the
-    cluster table and step 8's pool.npz, planted here when missing), then summary.json."""
+def _plant_greedy(run_dir, fmt=None, build=None, key=GREEDY_KEY, a1=None):
+    """greedy/ as the greedy stage leaves it: summary.json (the format record: version, key, the A1 bar in
+    params.nohit_rules.a1), build/build.json (the build record) and mag_credit.tsv; versions default to today's
+    (greedy.VERSIONS), the bar to today's (a1: keys changed, or False for a record without params)."""
+    rec = {"stage": "greedy:format", "key": key, "version": GR.VERSIONS["format"] if fmt is None else fmt}
+    if a1 is not False:
+        rec["params"] = _a1_params(**(a1 or {}))
+    _plant(run_dir, "greedy/summary.json", rec)
+    _plant(run_dir, "greedy/build/build.json", {"stage": "greedy:build",
+                                                "version": GR.VERSIONS["build"] if build is None else build})
+    with open(os.path.join(str(run_dir), "greedy", "mag_credit.tsv"), "w") as fh:
+        fh.write("mag\n")
+
+
+def _greedy_pool_meta(**kw):
+    return dict({"stage": "mag_pipeline cluster-pool (decision 8)", "clusters_subdir": "greedy",
+                 "greedy_key": GREEDY_KEY}, **kw)
+
+
+def _plant_clearinghouse(run_dir, subdir="greedy", export_version=None, route_column=True):
+    """clearinghouse/export.json as clearinghouse.export writes it (export version, the route rule, clusters_subdir,
+    file_stamp inputs of the cluster table and step 8's pool.npz, planted here when missing), then summary.json."""
     run_dir = str(run_dir)
     table = f"{subdir}/fragment_clusters.parquet"
     for rel in (table, "clusters/work/pool.npz"):
@@ -1106,8 +1185,36 @@ def _plant_clearinghouse(run_dir, subdir="greedy"):
                 fh.write(rel.encode())
     _plant(run_dir, "clearinghouse/export.json",
            {"stage": "clearinghouse export", "clusters_subdir": subdir,
+            "export_version": CH.EXPORT_VERSION if export_version is None else export_version,
+            "rule": {"route_column": route_column},
             "inputs": {rel: C.file_stamp(os.path.join(run_dir, rel)) for rel in (table, "clusters/work/pool.npz")}})
     _plant(run_dir, "clearinghouse/summary.json")
+
+
+@pytest.fixture
+def sylph_dbs(tmp_path, monkeypatch):
+    """Two small files standing in for the sylph databases (clearinghouse.SYLPH_DB, SYLPH_NOVEL_DB)."""
+    d = tmp_path / "sylph_dbs"
+    d.mkdir()
+    paths = {"gtdb_r232": str(d / "gtdb.syl2db"), "novel_reps": str(d / "novel.syldb")}
+    for k, p in paths.items():
+        with open(p, "w") as fh:
+            fh.write(k * 3)
+    monkeypatch.setattr(CH, "SYLPH_DB", paths["gtdb_r232"])
+    monkeypatch.setattr(CH, "SYLPH_NOVEL_DB", paths["novel_reps"])
+    return paths
+
+
+def _plant_profiles(run_dir, paths, **override):
+    """reads/profile_<name>.json for every clearinghouse.PROFILES entry, its dbs stamped (path, size) as _profile
+    records them; override {db: {path?, size?}} changes one database's record."""
+    for name, dbs in CH.PROFILES.items():
+        rec = {}
+        for db in dbs:
+            rec[db] = dict(path=os.path.abspath(paths[db]), size=os.path.getsize(paths[db]))
+            rec[db].update(override.get(db) or {})
+        _plant(run_dir, f"clearinghouse/reads/profile_{name}.json", {"profile": name, "databases": list(dbs),
+                                                                     "dbs": rec})
 
 
 def test_adopt_counts_stages_run_by_hand(run_dir, fake):
@@ -1181,8 +1288,8 @@ def test_adopt_reruns_greedy_pool_and_clearinghouse_on_a_kmeans_run(run_dir, fak
         got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
         assert got["cluster"] == "skip (done)" and "cluster-merge" not in got
         assert [got[s] for s in TAIL] == ["run"] * 3
-    _plant(run_dir, "greedy/summary.json")
-    for meta in metas:
+    _plant_greedy(run_dir)
+    for meta in metas + (_greedy_pool_meta(greedy_key="an older greedy table"), _greedy_pool_meta(greedy_key=None)):
         _pool_manifest(run_dir, meta)
         got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
         assert [got[s] for s in TAIL] == ["skip (adopted)", "run", "run"]
@@ -1201,11 +1308,10 @@ def test_adopt_counts_greedy_pool_and_clearinghouse_run_by_hand(run_dir, fake):
     """greedy, cluster-pool --clusters-subdir greedy and clearinghouse run by hand after a
     recorded cluster: all three adopted, nothing spawned; without --adopt all three run."""
     st = _record_done(run_dir, "cluster")
-    for o in ("clusters/work/tophits.json", "greedy/summary.json"):
-        _plant(run_dir, o)
+    _plant(run_dir, "clusters/work/tophits.json")
+    _plant_greedy(run_dir)
     _plant_clearinghouse(run_dir)
-    _pool_manifest(run_dir, {"stage": "mag_pipeline cluster-pool (decision 8)",
-                             "clusters_subdir": "greedy"})
+    _pool_manifest(run_dir, _greedy_pool_meta())
     got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
     assert [got[s] for s in TAIL] == ["skip (adopted)"] * 3
     got = dict(PL.plan(str(run_dir), st, args(run_dir)))
@@ -1219,10 +1325,17 @@ def test_adopt_counts_greedy_pool_and_clearinghouse_run_by_hand(run_dir, fake):
 def test_adopt_clearinghouse_only_from_the_current_greedy_inputs(run_dir, fake):
     """clearinghouse is adopted only when its export names greedy/, its input stamps still describe the cluster
     table and step 8's pool.npz, and its summary is not older than its export: a k-means-era clearinghouse, one made
-    before step 8 or greedy was redone, or one whose export was refreshed without a new summary runs again."""
+    before step 8 or greedy was redone, or one whose export was refreshed without a new summary runs again. Since
+    landing 2 also an export before version 2, or one whose fragment table had no route column."""
     st = _record_done(run_dir, "cluster-pool")
+    _plant_greedy(run_dir)
+    _pool_manifest(run_dir, _greedy_pool_meta())
     plan = lambda: dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["clearinghouse"]  # noqa: E731
     _plant_clearinghouse(run_dir, subdir="clusters")                # k-means era (or no clusters_subdir at all)
+    assert plan() == "run"
+    _plant_clearinghouse(run_dir, export_version=1)                 # before landing 2
+    assert plan() == "run"
+    _plant_clearinghouse(run_dir, route_column=False)               # a greedy table without the route column
     assert plan() == "run"
     _plant_clearinghouse(run_dir)
     assert plan() == "skip (adopted)"
@@ -1243,24 +1356,46 @@ def test_adopt_clearinghouse_only_from_the_current_greedy_inputs(run_dir, fake):
     assert plan() == "run"
 
 
-def test_adopt_clearinghouse_needs_the_reads_profile(run_dir, fake):
-    """An export with no-hit read pairs summarized before the sylph profile (export and summarize by hand) is not
-    what clearinghouse local leaves: run again, not adopted."""
+def test_adopt_clearinghouse_needs_the_reads_profile(run_dir, fake, sylph_dbs):
+    """An export with no-hit read pairs summarized before the sylph profiles (export and summarize by hand) is not
+    what clearinghouse local leaves: run again, not adopted. Since landing 2 the summary must also hold reads.joint
+    (not pending), and every profile json must name today's sylph databases (path and size)."""
     st = _record_done(run_dir, "cluster-pool")
+    _plant_greedy(run_dir)
+    _pool_manifest(run_dir, _greedy_pool_meta())
     _plant_clearinghouse(run_dir)
     ex_p = os.path.join(str(run_dir), "clearinghouse", "export.json")
     ex = json.load(open(ex_p))
     ex["read_pairs"] = {"n": 3, "note": "subsample"}
     C.write_json(ex_p, ex)
     plan = lambda: dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["clearinghouse"]  # noqa: E731
+    _plant_profiles(run_dir, sylph_dbs)
     _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 3, "pending": "no sylph profile yet"}})
     assert plan() == "run"
     _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 3, "species_detected": 2}})
+    assert plan() == "run"                                          # no joint block
+    _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 3, "species_detected": 2,
+                                                             "joint": {"n_pairs": 3, "pending": "no joint profile"}}})
+    assert plan() == "run"                                          # joint pending
+    _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 3, "species_detected": 2,
+                                                             "joint": {"n_pairs": 3, "genomes": 2}}})
     assert plan() == "skip (adopted)"
+    # a profile made against another database file, or one of another size, or a profile json missing: run
+    _plant_profiles(run_dir, sylph_dbs, novel_reps={"path": "/elsewhere/novel.syldb"})
+    assert plan() == "run"
+    _plant_profiles(run_dir, sylph_dbs, gtdb_r232={"size": 1})
+    assert plan() == "run"
+    _plant_profiles(run_dir, sylph_dbs)
+    assert plan() == "skip (adopted)"
+    os.remove(os.path.join(str(run_dir), "clearinghouse", "reads", "profile_joint.json"))
+    assert plan() == "run"
+    _plant_profiles(run_dir, sylph_dbs)
+    os.remove(sylph_dbs["novel_reps"])                              # today's database is gone: not adoptable
+    assert plan() == "run"
     ex["read_pairs"] = {"n": 0}
     C.write_json(ex_p, ex)
     _plant(run_dir, "clearinghouse/summary.json", {"reads": {"n_pairs": 0}})
-    assert plan() == "skip (adopted)"
+    assert plan() == "skip (adopted)"                              # no reads: no profile is needed
 
 
 def test_adopt_stops_at_the_first_stage_that_runs(run_dir, fake):
@@ -1268,9 +1403,9 @@ def test_adopt_stops_at_the_first_stage_that_runs(run_dir, fake):
     a lane run whose step 8 has not reached top hits reruns cluster, so greedy/, pool/ and
     clearinghouse/ outputs present from before are not adopted, a greedy pool included."""
     st = _record_done(run_dir, "fragments")
-    _plant(run_dir, "greedy/summary.json")
+    _plant_greedy(run_dir)
     _plant_clearinghouse(run_dir)
-    _pool_manifest(run_dir, {"clusters_subdir": "greedy"})
+    _pool_manifest(run_dir, _greedy_pool_meta())
     got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))
     assert [got[s] for s in ("cluster",) + TAIL] == ["run"] * 4
     _plant(run_dir, "clusters/work/tophits.json")
@@ -1281,3 +1416,170 @@ def test_adopt_stops_at_the_first_stage_that_runs(run_dir, fake):
     got = dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True, until="greedy")))
     assert list(got) == list(PL.STAGES[:PL.STAGES.index("greedy") + 1])
     assert got["greedy"] == "skip (adopted)"
+
+
+# ------------------------------------------------------------------- landing 2: versions of the greedy tail
+def test_outputs_name_the_landing2_files():
+    assert "greedy/mag_credit.tsv" in PL.OUTPUTS["greedy"] and "pool/greedy_fold.tsv" in PL.OUTPUTS["cluster-pool"]
+
+
+def test_greedy_stale_names_the_sub_stage(run_dir, bar_1216):
+    vb, vf = GR.VERSIONS["build"], GR.VERSIONS["format"]
+    assert PL.greedy_stale(str(run_dir)) is None                    # no greedy/ at all: it runs from scratch
+    _plant_greedy(run_dir)
+    assert PL.greedy_stale(str(run_dir)) is None
+    _plant_greedy(run_dir, fmt=vf - 1)                              # R2_restored_C_black: build 2, format 1
+    assert PL.greedy_stale(str(run_dir)) == "format"
+    _plant_greedy(run_dir, fmt=vf - 1, build=vb - 1)                # R2_C_D2 (12-15): build 1, format 1
+    assert PL.greedy_stale(str(run_dir)) == "build"
+    _plant_greedy(run_dir, build=vb - 1)
+    assert PL.greedy_stale(str(run_dir)) == "build"
+    os.remove(os.path.join(str(run_dir), "greedy", "build", "build.json"))
+    assert PL.greedy_stale(str(run_dir)) == "build"                 # a summary without its build: rebuild
+    _plant_greedy(run_dir)
+    os.remove(os.path.join(str(run_dir), "greedy", "summary.json"))
+    assert PL.greedy_stale(str(run_dir)) is None                    # the format sub-stage simply runs
+    with open(os.path.join(str(run_dir), "greedy", "summary.json"), "w") as fh:
+        fh.write("{not json")
+    assert PL.greedy_stale(str(run_dir)) is None                    # unreadable counts as missing
+    # landing 2: an A1 bar other than a1_bar.py's now (a flip since the format ran) is a format redo; so is a format
+    # record that names no bar; the build decides first
+    _plant_greedy(run_dir, a1={"pair_bar": [0.8, 0.97]})
+    assert PL.greedy_stale(str(run_dir)) == "format" and PL.greedy_a1_stale(str(run_dir))
+    _plant_greedy(run_dir, a1=False)
+    assert PL.greedy_stale(str(run_dir)) == "format"
+    _plant_greedy(run_dir, build=vb - 1, a1={"pair_bar": None})
+    assert PL.greedy_stale(str(run_dir)) == "build"
+    _plant_greedy(run_dir, a1={"credit_kind": "ignored: not a bar key"})
+    assert PL.greedy_stale(str(run_dir)) is None and not PL.greedy_a1_stale(str(run_dir))
+    assert PL.greedy_redo_hint(str(run_dir)) == "format"            # a refusal elsewhere names format by default
+    _plant_greedy(run_dir, fmt=vf - 1, build=vb - 1)
+    assert PL.greedy_redo_hint(str(run_dir)) == "build"
+
+
+@pytest.mark.parametrize("fmt,build,sub", [(1, None, "format"), (1, 1, "build"), (None, 1, "build")])
+def test_done_greedy_on_older_versions_is_refused_with_the_remedy(run_dir, fake, capsys, fmt, build, sub):
+    """A lane from a post-landing snapshot must not skip a greedy made by older code: refused when the plan is made
+    (nothing printed or written), naming --redo greedy --args 'greedy=--redo <sub>'; that remedy (or --only) plans."""
+    st = _record_done(run_dir, "clearinghouse")
+    _plant_greedy(run_dir, fmt=fmt, build=build)
+    with pytest.raises(PL.PlanRefused, match=f"--redo greedy --args 'greedy=--redo {sub}'"):
+        PL.plan(str(run_dir), st, args(run_dir))
+    before = open(os.path.join(str(run_dir), "pipeline.json")).read()
+    with pytest.raises(PL.PlanRefused):
+        PL.run(args(run_dir, dry_run=True))
+    assert capsys.readouterr().out == "" and fake.calls == []
+    assert open(os.path.join(str(run_dir), "pipeline.json")).read() == before
+    a = args(run_dir, redo="greedy", stage_args={"greedy": f"--redo {sub}"})
+    got = dict(PL.plan(str(run_dir), st, a))
+    assert [got[s] for s in TAIL] == ["run"] * 3
+    assert got["cluster"] == "skip (done)"
+    assert PL.stage_argv("greedy", a)[-2:] == ["--redo", sub]
+    assert PL.plan(str(run_dir), st, args(run_dir, only="cluster-pool")) == [("cluster-pool", "run")]
+    assert dict(PL.plan(str(run_dir), st, args(run_dir, until="cluster")))["cluster"] == "skip (done)"
+
+
+def test_done_pool_and_clearinghouse_rerun_on_older_outputs(run_dir, fake):
+    """A cluster-pool recorded done but pooled from another greedy key (or before greedy_key existed), and a
+    clearinghouse recorded done with an export before version 2 (or without export.json), run again."""
+    st = _record_done(run_dir, "clearinghouse")
+    _plant_greedy(run_dir)
+    _pool_manifest(run_dir, _greedy_pool_meta())
+    _plant_clearinghouse(run_dir)
+    got = dict(PL.plan(str(run_dir), st, args(run_dir)))
+    assert [got[s] for s in TAIL] == ["skip (done)"] * 3
+    _plant_greedy(run_dir, key="a newer greedy table")
+    got = dict(PL.plan(str(run_dir), st, args(run_dir)))
+    assert [got[s] for s in TAIL] == ["skip (done)", "run", "skip (done)"]
+    _plant_greedy(run_dir)
+    _pool_manifest(run_dir, {"clusters_subdir": "greedy"})          # a pool from before landing 2
+    assert dict(PL.plan(str(run_dir), st, args(run_dir)))["cluster-pool"] == "run"
+    _pool_manifest(run_dir, _greedy_pool_meta())
+    _plant_clearinghouse(run_dir, export_version=1)
+    got = dict(PL.plan(str(run_dir), st, args(run_dir)))
+    assert [got[s] for s in TAIL] == ["skip (done)", "skip (done)", "run"]
+    os.remove(os.path.join(str(run_dir), "clearinghouse", "export.json"))
+    assert dict(PL.plan(str(run_dir), st, args(run_dir)))["clearinghouse"] == "run"
+    _plant_clearinghouse(run_dir)
+    assert PL.run(args(run_dir)) == 0 and fake.calls == []
+
+
+@pytest.mark.parametrize("flip", [{"pair_bar": [0.8, 0.97]}, {"contig_min_identity": 0.95},
+                                  {"exclude_gate_reverted": True}, {"pair_bar": None}])
+def test_done_greedy_with_another_a1_bar_is_refused_with_the_format_remedy(run_dir, fake, capsys, monkeypatch, flip,
+                                                                            bar_1216):
+    """A flip of one a1_bar.py constant after greedy finished: the driver does not plan that greedy as done (nor
+    --adopt it); it refuses at plan time naming --redo greedy --args 'greedy=--redo format', and that remedy plans the
+    three tail stages. The same holds when the constant is flipped in the code and the record holds the old bar."""
+    st = _record_done(run_dir, "clearinghouse")
+    _plant_greedy(run_dir, a1=flip)
+    _pool_manifest(run_dir, _greedy_pool_meta())
+    _plant_clearinghouse(run_dir)
+    with pytest.raises(PL.PlanRefused, match=r"A1 bar .* is not today's .*--redo greedy --args 'greedy=--redo format'"):
+        PL.plan(str(run_dir), st, args(run_dir))
+    with pytest.raises(PL.PlanRefused):
+        PL.run(args(run_dir, dry_run=True))
+    assert capsys.readouterr().out == "" and fake.calls == []
+    a = args(run_dir, redo="greedy", stage_args={"greedy": "--redo format"})
+    got = dict(PL.plan(str(run_dir), st, a))
+    assert [got[s] for s in TAIL] == ["run"] * 3 and got["cluster"] == "skip (done)"
+    assert PL.stage_argv("greedy", a)[-2:] == ["--redo", "format"]
+    st0 = dict(st, stages={k: v for k, v in st["stages"].items() if k not in TAIL})   # by hand: not adopted
+    assert dict(PL.plan(str(run_dir), st0, args(run_dir, adopt=True)))["greedy"] == "run"
+    # the code flipped instead: the record holds the old bar
+    _plant_greedy(run_dir)
+    assert dict(PL.plan(str(run_dir), st, args(run_dir)))["greedy"] == "skip (done)"
+    from mag_pipeline import cpg_pool as Q
+    name = {"pair_bar": "A1_PAIR_BAR", "contig_min_identity": "A1_CONTIG_MIN_IDENTITY",
+            "exclude_gate_reverted": "A1_EXCLUDE_GATE_REVERTED"}[next(iter(flip))]
+    value = next(iter(flip.values()))
+    monkeypatch.setattr(Q, name, tuple(value) if isinstance(value, list) else value)
+    with pytest.raises(PL.PlanRefused, match="--redo greedy --args 'greedy=--redo format'"):
+        PL.plan(str(run_dir), st, args(run_dir))
+
+
+def test_done_clearinghouse_reruns_when_greedy_was_redone_under_it(run_dir, fake):
+    """greedy --redo format run by hand after the clearinghouse (the remedy of an A1 flip): cluster-pool runs (another
+    greedy key), and so does the clearinghouse, whose export.json no longer describes greedy/fragment_clusters.parquet.
+    The same bytes touched stay done; an export.json without its input stamps runs."""
+    st = _record_done(run_dir, "clearinghouse")
+    _plant_greedy(run_dir)
+    _pool_manifest(run_dir, _greedy_pool_meta())
+    _plant_clearinghouse(run_dir)
+    plan = lambda: [dict(PL.plan(str(run_dir), st, args(run_dir)))[s] for s in TAIL]  # noqa: E731
+    assert plan() == ["skip (done)"] * 3
+    table = os.path.join(str(run_dir), "greedy", "fragment_clusters.parquet")
+    stt = os.stat(table)
+    os.utime(table, ns=(stt.st_atime_ns, stt.st_mtime_ns + 10**9))  # rewritten with the same bytes
+    assert plan() == ["skip (done)"] * 3
+    with open(table, "ab") as fh:                                   # the format redone: other routes
+        fh.write(b"another route column")
+    _plant_greedy(run_dir, key="the format redone")
+    assert plan() == ["skip (done)", "run", "run"]
+    _plant_clearinghouse(run_dir)
+    _pool_manifest(run_dir, _greedy_pool_meta(greedy_key="the format redone"))
+    assert plan() == ["skip (done)"] * 3
+    ex_p = os.path.join(str(run_dir), "clearinghouse", "export.json")
+    ex = C.read_json(ex_p)
+    ex.pop("inputs")
+    C.write_json(ex_p, ex)
+    assert plan() == ["skip (done)", "skip (done)", "run"]
+
+
+def test_adopt_greedy_only_at_todays_versions(run_dir, fake):
+    """A greedy/ made by hand is adopted only at today's build and format versions and with mag_credit.tsv; a pool
+    only with its fold labels and the greedy key."""
+    st = _record_done(run_dir, "cluster")
+    _plant(run_dir, "clusters/work/tophits.json")
+    for fmt, build in ((GR.VERSIONS["format"] - 1, None), (None, GR.VERSIONS["build"] - 1)):
+        _plant_greedy(run_dir, fmt=fmt, build=build)
+        assert dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["greedy"] == "run"
+    _plant_greedy(run_dir)
+    assert dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["greedy"] == "skip (adopted)"
+    os.remove(os.path.join(str(run_dir), "greedy", "mag_credit.tsv"))
+    assert dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["greedy"] == "run"
+    _plant_greedy(run_dir)
+    _pool_manifest(run_dir, _greedy_pool_meta())
+    assert dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["cluster-pool"] == "skip (adopted)"
+    os.remove(os.path.join(str(run_dir), "pool", "greedy_fold.tsv"))
+    assert dict(PL.plan(str(run_dir), st, args(run_dir, adopt=True)))["cluster-pool"] == "run"

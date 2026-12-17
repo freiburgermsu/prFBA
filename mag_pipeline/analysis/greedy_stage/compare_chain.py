@@ -1,15 +1,35 @@
 """Port parity of the greedy stage with taxfold's chain on one run (PLAN.md "Switch-over B", step 2). Read-only.
   compare_chain.py <sample> <out.json>   (stage: <run>/greedy; chain: _cpg_prod/<S> and _cpg_pool/<S>/shadow/clusters)
-Must be run before the stage rebuilds the run under amendment 11 (a rebuild replaces greedy/build)."""
+Must be run before the stage rebuilds the run under amendment 11 (a rebuild replaces greedy/build).
+The chain is build version 1 (stop_tol None) and format version 1 (no no-hit rules): a run whose greedy/build/build.json
+or greedy/summary.json is at another version (amendment 11's build 2, landing 2's format 2) is refused as not
+comparable (exit 3, nothing written). MAGP_COMPARE_RUNS / MAGP_COMPARE_CHAIN move the run and chain roots (tests)."""
 import gzip, hashlib, json, os, sys
 import numpy as np
 import pyarrow.parquet as pq
 S, OUT = sys.argv[1], sys.argv[2]
-R = f"/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/{S}.combined_031"
+RUNS = os.environ.get("MAGP_COMPARE_RUNS", "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all")
+CHAIN = os.environ.get("MAGP_COMPARE_CHAIN", "/mnt/hot/prfba_taxfold_runs")
+R = f"{RUNS}/{S}.combined_031"
 G = os.path.realpath(f"{R}/greedy")
-PROD = f"/mnt/hot/prfba_taxfold_runs/_cpg_prod/{S}"
-SH = f"/mnt/hot/prfba_taxfold_runs/_cpg_pool/{S}/shadow/clusters"
+PROD = f"{CHAIN}/_cpg_prod/{S}"
+SH = f"{CHAIN}/_cpg_pool/{S}/shadow/clusters"
 B = f"{PROD}/build/amend1_G1m_all"
+CHAIN_VERSIONS = {"build/build.json": 1, "summary.json": 1}      # the chain's: build tol None, format version 1
+
+
+def version(rel):
+    try:
+        return json.load(open(f"{G}/{rel}")).get("version")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+got = {rel: version(rel) for rel in CHAIN_VERSIONS}
+if got != CHAIN_VERSIONS:
+    print(f"{S}: not comparable: the stage's greedy/ is at {got}, the chain at {CHAIN_VERSIONS} (a rebuild under "
+          f"amendment 11 or a landing-2 format replaced it); nothing written to {OUT}", file=sys.stderr)
+    sys.exit(3)
 
 
 def sha(path, gz=False):

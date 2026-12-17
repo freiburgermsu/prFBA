@@ -1,0 +1,70 @@
+{
+ "file": "clearinghouse_self_derived.tsv.gz",
+ "sha256": "ac544a0769cc75fed987c835f96bb9289bb62cd25021719e3caca796246627bb",
+ "rows": 278055,
+ "columns": [
+  "genome_id",
+  "db",
+  "source",
+  "self_derived",
+  "salterns_sample",
+  "how"
+ ],
+ "counts": {
+  "gtdb_r232:GTDB:0": 44,
+  "gtdb_r232:GTDB:1": 47,
+  "gtdb_r232:GTDB:unchecked": 199832,
+  "novel_reps:ATB:0": 4116,
+  "novel_reps:BV-BRC:unchecked": 11,
+  "novel_reps:MGnify:0": 8,
+  "novel_reps:MGnify:unchecked": 9836,
+  "novel_reps:SPIRE:0": 63956,
+  "novel_reps:SPIRE:1": 205
+ },
+ "spire_local_vs_provenance": {
+  "0/0": 24,
+  "1/1": 106
+ },
+ "gtdb_provenance_rows": {
+  "exact:0": 44,
+  "exact:1": 47
+ },
+ "inputs": {
+  "novel_names": {
+   "file": "novel_reps_names.txt",
+   "sha256": "099a9a448b3fd9bf3d9395b261def36c299ca1cfaf05249210bf4850d2aac82b",
+   "size": 1411172,
+   "what": "taxfold analysis/novel_reps_sylph/novel_reps_names.txt (the 78,132 genomes of the novel sylph database)"
+  },
+  "provenance": {
+   "file": "provenance.tsv",
+   "sha256": "6fe8a62fd5a66be7111aa2a8820788f52e4503230a4e23e105dc49856b6c254a",
+   "size": 60193,
+   "what": "novel_db provenance.tsv (runs/novel_mag_db; network-looked-up provenance of qualifying hits)"
+  },
+  "manifest": {
+   "file": "manifest.tsv",
+   "sha256": "c3cd22d9a72c0923e532a34e4fe3f6b6a14079fc5f7dc4ca73670041871c6d65",
+   "size": 7741,
+   "what": "salterns reassembly_2026 manifest.tsv (the 39 samples and their BioSamples)"
+  },
+  "spire_meta": {
+   "file": "spire_v1_genome_metadata.tsv.gz",
+   "sha256": "f73582647c6385b0d187919b8d34ffd67a87ca2cefbb78fe05ab1b50b2d9458d",
+   "size": 95520280,
+   "what": "SPIRE v1 genome metadata (derived_from_sample)"
+  },
+  "gtdb_reps_taxonomy": {
+   "file": "gtdb_taxonomy.tsv",
+   "sha256": "e1dc884087f922d1dbc7bb238ad9ac730f99cfa12cc8983c5962d19af17fbb4d",
+   "size": 28238571,
+   "what": "GTDB-Tk r232 package taxonomy/gtdb_taxonomy.tsv (the 199,923 species reps)"
+  }
+ },
+ "novel_sylph_db": {
+  "file": "novel_reps_c200.syldb",
+  "sha256_from_sidecar": "ba6e39930ee9dbf7b1850649bed4cbb761a7c95f026d96e1464690ab65c21975"
+ },
+ "built": "2026-12-16 10:48 PM CST",
+ "script": "mag_pipeline/analysis/greedy_stage/build_self_derived.py"
+}

@@ -1690,7 +1690,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   deployments' probabilistic genomes with the consensus vote and upload to KBase after tests (taxfold's task).
   Chain lane: oomd killed magp-greedyB-chain at 6:31 AM (user@1000 memory pressure 50.1%, mostly unasm-wetland-fm);
   relaunched 6:48 AM as magp-greedyB-chain2 for R2A_C_D1/D2/H2O (list_chain_rest3.txt). Parity rows 26/29 exact.
-- 12-17 ~10:10 AM CST, orchestrator: chain lane magp-greedyB-chain2 DONE 8:45 AM (R2A_C_D1/D2/H2O rc=0); taxfold's
+- 12-17 ~9:50 AM CST, orchestrator: chain lane magp-greedyB-chain2 DONE 8:45 AM (R2A_C_D1/D2/H2O rc=0); taxfold's
   parity rows 29/29 pushed (taxfold f7076b4, fbb5694): all 27 chain samples parity_exact true, no failures; the 2
   new-only samples free. Amendment-11 redo gate met. Merge order: whichever of landing 2 / vote port is ready first.
   Andrew in taxfold's session (verified human turns): 9:25 AM "all of the deployments means every implementation of

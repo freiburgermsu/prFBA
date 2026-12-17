@@ -40,6 +40,10 @@ REPLAY = os.path.join(HERE, "..", "..", "cpg_assign", "amend11_stoptol.tsv")
 TOL = 0.001
 BAR, BAR_TIGHT, JACCARD_BAR = 0.99, 0.999, 0.95
 A1_CONTIG_COLS = 500                      # Andrew's A1 bar for contigs (12-16 12:26 PM CST): alignment columns
+A1_DEFAULTS = dict(contig_min_cols=A1_CONTIG_COLS, contig_min_identity=None, exclude_gate_reverted=False)
+# Format v2 records the bar it used in counts.a1 of the cluster format's summary.json (landing 2); its switches
+# default to these values until Andrew answers the contig identity-floor question (12-17). The bar VALUES are read
+# from there; the counting below is this script's own.
 BIG_PAIRS = 1000                          # objects are built for greedy genomes with more than 1,000 read pairs
 GTDB_PREFIX = "gtdb_genomes_reps_r232/"   # sylph Genome_file prefix of the GTDB r232 representatives
 NOVEL_MARK = "/novel_reps_sylph/"         # path component of the novel representatives' FASTA files
@@ -56,7 +60,8 @@ def sides(s):
                time=f"{PROD}/{s}/time_build.txt", chain=f"{PROD}/{s}/chain.log", run_chain=f"{PROD}/{s}/run_chain.sh",
                hits=f"{PROD}/{s}/hits.npz")
     new = dict(tag="new", build=f"{run}/greedy/build", clusters=f"{run}/greedy", pool=f"{run}/pool",
-               ch=f"{run}/clearinghouse", time=None, chain=None, run_chain=None, hits=f"{run}/greedy/stage/hits.npz")
+               ch=f"{run}/clearinghouse", time=None, chain=None, run_chain=None, hits=f"{run}/greedy/stage/hits.npz",
+               recruit=f"{run}/recruit/contig_assignments.tsv")
     return old, new
 
 
@@ -398,9 +403,25 @@ def profile_shares(path):
             {str(k): int(v) for k, v in g.size().items()})
 
 
-def a1_credited_contigs(d, ft, lab_build, bar=A1_CONTIG_COLS):
+def a1_bar(d):
+    """The contig A1 bar a side's format used (counts.a1 in its summary.json), else the defaults; and the raw record."""
+    p = f"{d['clusters']}/summary.json"
+    rec = None
+    if os.path.exists(p):
+        rec = (json.load(open(p)).get("counts") or {}).get("a1")
+    bar = dict(A1_DEFAULTS)
+    if rec:
+        bar.update({k: rec[k] for k in bar if k in rec})
+    return bar, rec
+
+
+def a1_credited_contigs(d, ft, lab_build, contig_min_cols=A1_CONTIG_COLS, contig_min_identity=None,
+                        exclude_gate_reverted=False):
     """Independent recomputation of A1 for contigs: step-8 no-hit contigs whose build label is a MAG target and whose
-    alignment to that MAG (hits.npz rows with s == 1, columns c summed) has at least `bar` columns."""
+    alignment to that MAG (hits.npz rows with s == 1, matches m and columns c summed) has at least contig_min_cols
+    columns and, if set, identity m/c >= contig_min_identity; with exclude_gate_reverted, contigs that step 6's
+    recruit-QC gate reverted from that same MAG (recruit/contig_assignments.tsv, status GATE_REVERTED, matched on
+    contig and MAG) are left out. Returns (credited set, counts)."""
     gen = pd.read_csv(f"{d['build']}/genomes.tsv", sep="\t", usecols=["genome", "cls"], dtype={"genome": str})
     mags = set(gen.loc[gen["cls"].astype(str) == "mag", "genome"])
     kind, st = ft["kind"].to_numpy(), ft["status"].to_numpy()
@@ -408,11 +429,26 @@ def a1_credited_contigs(d, ft, lab_build, bar=A1_CONTIG_COLS):
     z = np.load(d["hits"])
     vocab = {str(n): i for i, n in enumerate(z["vocab"])}
     s1 = z["s"] == 1
-    h = pd.DataFrame({"fid": z["f"][s1], "gi": z["g"][s1], "c": z["c"][s1]})
-    h = h[h["fid"].isin(fid)].groupby(["fid", "gi"])["c"].sum()
+    h = pd.DataFrame({"fid": z["f"][s1], "gi": z["g"][s1], "m": z["m"][s1], "c": z["c"][s1]})
+    h = h[h["fid"].isin(fid)].groupby(["fid", "gi"])[["m", "c"]].sum()
     want = pd.MultiIndex.from_arrays([fid, [vocab.get(t, -1) for t in lab_build[fid]]], names=["fid", "gi"])
-    c = h.reindex(want).fillna(0).to_numpy()
-    return set(ft["fragment"].to_numpy()[fid[c >= bar]])
+    mc = h.reindex(want).fillna(0)
+    c, m = mc["c"].to_numpy(), mc["m"].to_numpy()
+    ok = c >= contig_min_cols
+    n_bar = int(ok.sum())
+    if contig_min_identity is not None:
+        ok &= m >= contig_min_identity * c
+    n_floor = int(ok.sum())
+    names = ft["fragment"].to_numpy()[fid]
+    n_gr = None
+    if exclude_gate_reverted:
+        t = pd.read_csv(d["recruit"], sep="\t", usecols=["contig", "mag", "status"], dtype=str)
+        t = t[t["status"] == "GATE_REVERTED"]
+        gr = set(zip(t["contig"], t["mag"]))
+        g = np.array([(x, y) in gr for x, y in zip(names, lab_build[fid])], dtype=bool)
+        n_gr = int((ok & g).sum())
+        ok &= ~g
+    return set(names[ok]), dict(placed=len(fid), passing_cols=n_bar, passing_floor=n_floor, gate_reverted_excluded=n_gr)
 
 
 def ch_measures(d, e):
@@ -446,7 +482,11 @@ def m5(old, new, ft, lab_new, statuses):
         except Stale as err:
             statuses[d["tag"]] = f"stale: {err}"
     if "new" in q and os.path.exists(new["hits"]):
-        cred = a1_credited_contigs(new, ft, lab_new)
+        bar, rec = a1_bar(new)
+        cred, cnt = a1_credited_contigs(new, ft, lab_new, **bar)
+        out["a1_bar"] = json.dumps(bar, sort_keys=True)
+        out["a1_counts_v2"] = json.dumps(rec, sort_keys=True) if rec else None
+        out.update({f"a1_{k}": v for k, v in cnt.items()})
         out["a1_credited_n"] = len(cred)
         out["a1_credited_still_queried"] = len(cred & q["new"])
         if "old" in q:

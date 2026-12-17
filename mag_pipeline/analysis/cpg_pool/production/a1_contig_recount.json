@@ -1,0 +1,16 @@
+{
+ "bar_cols": 500,
+ "floor": 0.95,
+ "totals": {
+  "placed": 49592,
+  "bar": 30481,
+  "bar_floor": 734,
+  "bar_gate_reverted_same_mag": 125,
+  "bar_floor_gate_reverted_same_mag": 116,
+  "bar_gate_reverted_any_mag": 125,
+  "placed_gate_reverted_same_mag": 125,
+  "credited_floor_excl": 618,
+  "credited_floor_excl_bp": 1488938,
+  "samples": 27
+ }
+}

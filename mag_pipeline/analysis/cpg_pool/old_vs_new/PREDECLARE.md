@@ -171,3 +171,16 @@ changes the instrument, not the bars: 0.99, 0.999 and 0.95 stay.
    table above". The bar is at least 80% of the pair aligned to the placed MAG at identity m/c ≥ 0.96. On the 27
    production samples it credits 186,652 of the 4,543,048 MAG-placed no-hit pairs (4.11%). Read-pair A1 lives in the
    pipeline (landing 2); this script does not recompute it.
+
+### Note to item 7 (2026-12-17, 5:49 AM CST)
+
+The contig A1 recomputation now takes the bar from format version 2's own record (`counts.a1` in the cluster
+format's `summary.json`: `contig_min_cols`, `contig_min_identity`, `exclude_gate_reverted`) when it is present.
+Without a record it uses 500 columns, no identity floor and no gate-reverted exclusion, which are landing 2's
+defaults until Andrew answers the contig identity-floor question. With a floor, a contig counts only if its
+summed matches m reach floor × summed columns c to the labelled MAG. With exclusion, a contig is dropped if step 6's
+recruit gate reverted it from that same MAG (`recruit/contig_assignments.tsv`, status `GATE_REVERTED`, matched on
+contig and MAG). New output columns: `a1_bar` (the bar used), `a1_counts_v2` (format version 2's record, verbatim),
+`a1_placed`, `a1_passing_cols`, `a1_passing_floor` and `a1_gate_reverted_excluded`. The counting is this script's
+own, so a mismatch with format version 2's counts is a finding, not a default. On R2_C_D2 the defaults give 1,484
+contigs and a 0.95 floor gives 15, both equal to landing 2's numbers; 0 contigs are gate-reverted.

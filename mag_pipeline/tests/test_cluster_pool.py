@@ -210,3 +210,339 @@ def test_final_mags_resolve_the_verified_dna_version(fake_run, tmp_path, monkeyp
     (fake_run / "final" / "manifest.json").write_text(json.dumps(man))
     m = CP._final_mags(str(fake_run))["S__bin.1"]
     assert (m["genome_path"], m["gene_dna"]) == ("/x/bin1.json", "built")
+
+
+# ================================================================ landing 2: the greedy layout and decision B's labels
+from mag_pipeline import greedy_fold as GF  # noqa: E402
+
+GREEDY_KEY = "gkey-pool-test"
+# the fake run's three built clusters as greedy genomes: fold candidates with targets in, partly in and outside the pool
+FAKE_FOLDS = {"S__cluster.0000": ("fold", "genus", "S__bin.1"),            # POOLED_MQ: kept:qc_passed
+              "S__cluster.0001": ("fold", "genus", "S__bin.1;S__bin.9"),   # FAILED_QC: folds (some in the pool)
+              "S__cluster.0002": ("fold", "species", "S__bin.9")}          # NOT_ASSESSABLE: folds:no_pooled_target
+GMAP_COLUMNS = ("cluster", "genome_key", "greedy_genome", "refs", "n_contigs", "n_read_pairs", "contigs_tie_decided",
+                "fold_outcome", "fold_rank", "fold_targets", "nohit_removed_contigs", "nohit_removed_read_pairs")
+
+
+def make_greedy_layout(rd, *, version=None, route=True, key=GREEDY_KEY, folds=None, build_version=None):
+    """The fake run's cluster format moved to greedy/ as the greedy stage leaves it: the fragment table with the
+    no-hit route column (route=False: without), summary.json (the format record: version, key), build/build.json (the
+    build record: version) and greedy_map.tsv, consistent with cluster_qc.tsv (the join guard's fields: refs,
+    n_contigs, n_read_pairs)."""
+    import shutil
+    from mag_pipeline import cpg_pool as P
+    from mag_pipeline import greedy as GR
+    rd = str(rd)
+    g = os.path.join(rd, "greedy")
+    os.makedirs(g, exist_ok=True)
+    for n in ("clusters.tsv", "fragment_clusters.parquet", "synth"):
+        if os.path.lexists(os.path.join(rd, "clusters", n)):
+            shutil.move(os.path.join(rd, "clusters", n), os.path.join(g, n))
+    p = os.path.join(g, "fragment_clusters.parquet")
+    t = pq.read_table(p)
+    if P.ROUTE_COLUMN in t.column_names:
+        t = t.drop([P.ROUTE_COLUMN])
+    if route:
+        t = t.append_column(P.ROUTE_COLUMN, pa.array([None] * t.num_rows, pa.string()))
+    pq.write_table(t, p)
+    C.write_json(os.path.join(g, "summary.json"), {"stage": "greedy:format", "key": key,
+                                                   "version": GR.VERSIONS["format"] if version is None else version})
+    C.write_json(os.path.join(g, "build", "build.json"), {
+        "stage": "greedy:build", "version": GR.VERSIONS["build"] if build_version is None else build_version})
+    fr = t.to_pydict()
+    rows = []
+    for r in C.read_tsv(os.path.join(g, "clusters.tsv")):
+        if r["status"] != "built":
+            continue
+        cl = int(r["cluster"])
+        mem = [k for k, c in zip(fr["kind"], fr["cluster"]) if c == c and c is not None and int(c) == cl]
+        fo, rank, tg = (folds or FAKE_FOLDS).get(r["genome_key"], ("no_match", "", ""))
+        refs = C.read_json(os.path.join(g, "synth", "manifest.json"))[r["genome_key"]]["built_refs"]
+        rows.append(dict(cluster=cl, genome_key=r["genome_key"], greedy_genome=f"seed.{cl}", refs=";".join(refs),
+                         n_contigs=sum(k == "contig" for k in mem), n_read_pairs=sum(k != "contig" for k in mem),
+                         contigs_tie_decided=0, fold_outcome=fo, fold_rank=rank, fold_targets=tg,
+                         nohit_removed_contigs=0, nohit_removed_read_pairs=0))
+    C.write_tsv(os.path.join(g, "greedy_map.tsv"), rows, GMAP_COLUMNS)
+    return g
+
+
+def _fake_qc(monkeypatch, calls=None):
+    """CheckM2 and GUNC replaced by test_run_end_to_end's fakes (cluster 0 MQ, cluster 1 fails)."""
+    calls = calls if calls is not None else []
+
+    def fake_checkm2(inp, out, threads=16):
+        names = sorted(f[:-3] for f in os.listdir(inp))
+        calls.append(names)
+        res = {"S__cluster.0000": ("55.0", "40.0", "Gradient Boost (General Model)", "3.0"),
+               "S__cluster.0001": ("20.0", "18.0", "Gradient Boost (General Model)", "0.5")}
+        _tsv(os.path.join(out, "out", "quality_report.tsv"),
+             [dict(Name=n, Completeness_General=res[n][0], Completeness_Specific=res[n][1],
+                   Completeness_Model_Used=res[n][2], Contamination=res[n][3]) for n in names],
+             ["Name", "Completeness_General", "Completeness_Specific", "Completeness_Model_Used", "Contamination"])
+
+    def fake_gunc(inp, out, threads=16):
+        names = sorted(f[:-3] for f in os.listdir(inp))
+        _tsv(os.path.join(out, "GUNC.progenomes_2.1.maxCSS_level.tsv"),
+             [{"genome": n, "pass.GUNC": "True", "clade_separation_score": "0.1", "contamination_portion": "0",
+               "reference_representation_score": "0.9", "taxonomic_level": "kingdom"} for n in names],
+             ["genome", "pass.GUNC", "clade_separation_score", "contamination_portion",
+              "reference_representation_score", "taxonomic_level"])
+
+    monkeypatch.setattr(Q, "run_checkm2", fake_checkm2)
+    monkeypatch.setattr(Q, "run_gunc", fake_gunc)
+    monkeypatch.setattr(C, "code_provenance", lambda extra=(): {"stub": True})
+    return calls
+
+
+def _gm(key, fo="fold", targets="M1", refs="g1", n_c="1", n_r="2"):
+    return dict(cluster="0", genome_key=key, greedy_genome=f"seed.{key}", refs=refs, n_contigs=n_c, n_read_pairs=n_r,
+                fold_outcome=fo, fold_rank="genus" if fo == "fold" else "", fold_targets=targets if fo == "fold" else "")
+
+
+def _qc(key, outcome, refs="g1", n_c="1", n_r="2"):
+    return dict(genome_key=key, built_refs=refs, n_contigs=n_c, n_read_pairs=n_r, outcome=outcome)
+
+
+def test_greedy_fold_constants_follow_cluster_pool_and_taxfold():
+    from mag_pipeline import taxfold as TF
+    assert GF.QC_OUTCOMES == CP.OUTCOMES
+    assert set(GF.FOLD_FAIL_OUTCOMES) <= set(TF.FOLD_OUTCOMES)            # taxfold.py's precedent
+    assert set(GF.QC_OUTCOMES) - set(GF.FOLD_FAIL_OUTCOMES) == set(TF.POOLED)
+
+
+def test_greedy_fold_labels_every_status():
+    gm = [_gm("a", fo="no_match"), _gm("b"), _gm("c", targets="M1;M9"), _gm("d", targets="M9"),
+          _gm("e", targets="M1"), _gm("f", fo="kept_separate:family_only")]
+    qc = [_qc("a", "FAILED_QC"), _qc("b", "POOLED_HQ"), _qc("c", "FAILED_QC"), _qc("d", "FAILED_QC"),
+          _qc("e", "NOT_ASSESSABLE"), _qc("f", "POOLED_MQ")]
+    rows = {r["genome_key"]: r for r in GF.labels(gm, qc, {"M1", "M2"})}
+    assert [r["genome_key"] for r in GF.labels(gm, qc, {"M1"})] == list("abcdef")     # greedy_map's order
+    want = {"a": ("not_candidate", False, False, ""), "b": ("kept:qc_passed", True, False, "all"),
+            "c": ("folds", True, True, "some"), "d": ("folds:no_pooled_target", True, True, "none"),
+            "e": ("folds", True, True, "all"), "f": ("not_candidate", False, False, "")}
+    for k, (status, cand, eff, tip) in want.items():
+        r = rows[k]
+        assert (r["fold_status"], r["fold_candidate"], r["effective_fold"], r["targets_in_pool"]) == \
+            (status, cand, eff, tip), k
+        assert r["folded"] == r["effective_fold"]                       # the flag the genome carries
+        assert set(r) == set(GF.COLUMNS)
+    c = GF.counts(list(rows.values()))
+    assert c["fold_status"] == {"not_candidate": 2, "kept:qc_passed": 1, "folds": 2, "folds:no_pooled_target": 1}
+    assert c["candidates"] == 4 and c["folded"] == 3 and c["folded_read_pairs"] == 6 and c["folded_contigs"] == 3
+    assert c["candidates_by_qc_outcome"] == {"POOLED_HQ": 1, "FAILED_QC": 2, "NOT_ASSESSABLE": 1}
+    assert GF.labels([], [], set()) == [] and GF.counts([])["fold_status"]["folds"] == 0
+
+
+def test_not_assessable_follows_the_constant(monkeypatch):
+    gm, qc = [_gm("e")], [_qc("e", "NOT_ASSESSABLE")]
+    assert GF.labels(gm, qc, {"M1"})[0]["fold_status"] == "folds"
+    monkeypatch.setattr(GF, "FOLD_FAIL_OUTCOMES", ("FAILED_QC",))
+    r = GF.labels(gm, qc, {"M1"})[0]
+    assert (r["fold_status"], r["effective_fold"], r["folded"]) == ("kept:qc_passed", False, False)
+    monkeypatch.setattr(GF, "FOLD_FAIL_OUTCOMES", ("FAILED_QC", "too_small"))      # not a cluster-pool outcome
+    with pytest.raises(ValueError, match="not cluster-pool outcomes"):
+        GF.labels(gm, qc, {"M1"})
+
+
+def test_targets_in_pool_and_pooled_mags():
+    assert GF.targets_in_pool([], {"M1"}) == ""
+    assert GF.targets_in_pool(["M1"], {"M1"}) == "all"
+    assert GF.targets_in_pool(["M1", "M2"], {"M1"}) == "some"
+    assert GF.targets_in_pool(["M2"], {"M1"}) == "none"
+    man = {"_meta": {"source": "mag"}, "M1": {"source": "mag"}, "S__greedy.0001": {"source": "cluster_genome"},
+           "M3": {"keep": True}}
+    assert GF.pooled_mags(man) == {"M1"}
+
+
+@pytest.mark.parametrize("what,gm,qc,match", [
+    ("keys", [_gm("a")], [_qc("a", "FAILED_QC"), _qc("b", "FAILED_QC")], "other genomes"),
+    ("keys", [_gm("a"), _gm("c")], [_qc("a", "FAILED_QC")], "only in greedy_map"),
+    ("refs", [_gm("a", refs="g1;g2")], [_qc("a", "FAILED_QC", refs="g2;g1")], "refs for 1"),
+    ("n_read_pairs", [_gm("a", n_r="5")], [_qc("a", "FAILED_QC")], "n_read_pairs for 1"),
+    ("n_contigs", [_gm("a", n_c="0")], [_qc("a", "FAILED_QC")], "n_contigs for 1"),
+    ("dup", [_gm("a"), _gm("a")], [_qc("a", "FAILED_QC")], "appears twice")])
+def test_join_guard_refusals(what, gm, qc, match):
+    with pytest.raises(GF.JoinRefused, match=match):
+        GF.labels(gm, qc, {"M1"})
+
+
+def test_unknown_qc_outcome_is_refused():
+    with pytest.raises(ValueError, match="not one of"):
+        GF.labels([_gm("a")], [_qc("a", "POOLED")], {"M1"})
+
+
+def test_greedy_layout_writes_the_labels(fake_run, tmp_path, monkeypatch):
+    """--clusters-subdir greedy: the pool as before (cluster_qc.tsv byte-equal to the clusters layout's on the same
+    bins, the same manifest members), _meta.greedy_key, and pool/greedy_fold.tsv + .json after it."""
+    import shutil
+    calls = _fake_qc(monkeypatch)
+    twin = tmp_path / "twin"
+    shutil.copytree(fake_run, twin)
+    CP.run(str(twin), threads=1)                                         # the clusters layout: no labels
+    assert not os.path.exists(twin / "pool" / GF.LABELS_TSV) and not os.path.exists(twin / "pool" / GF.LABELS_JSON)
+    assert "greedy_key" not in C.read_json(str(twin / "pool" / "manifest.json"))["_meta"]
+    make_greedy_layout(fake_run)
+    s = CP.run(str(fake_run), threads=1, clusters_subdir="greedy")
+    assert calls[-1] == ["S__cluster.0000", "S__cluster.0001"]
+    pool = fake_run / "pool"
+    assert (pool / "cluster_qc.tsv").read_bytes() == (twin / "pool" / "cluster_qc.tsv").read_bytes()
+    man, man2 = (C.read_json(str(d / "pool" / "manifest.json")) for d in (fake_run, twin))
+    assert sorted(man) == sorted(man2) and man["_meta"]["greedy_key"] == GREEDY_KEY
+    assert man["_meta"]["clusters_subdir"] == "greedy"
+    rows = {r["genome_key"]: r for r in C.read_tsv(str(pool / GF.LABELS_TSV))}
+    assert {k: r["fold_status"] for k, r in rows.items()} == {
+        "S__cluster.0000": "kept:qc_passed", "S__cluster.0001": "folds", "S__cluster.0002": "folds:no_pooled_target"}
+    assert {k: (r["targets_in_pool"], r["folded"]) for k, r in rows.items()} == {
+        "S__cluster.0000": ("all", "0"), "S__cluster.0001": ("some", "1"), "S__cluster.0002": ("none", "1")}
+    js = C.read_json(str(pool / GF.LABELS_JSON))
+    assert js["greedy_key"] == GREEDY_KEY and js["fold_fail_outcomes"] == ["FAILED_QC", "NOT_ASSESSABLE"]
+    assert js["inputs"]["cluster_qc.tsv"]["sha256"] == C.sha256_file(str(pool / "cluster_qc.tsv"))
+    assert js["inputs"]["greedy_map.tsv"]["sha256"] == C.sha256_file(str(fake_run / "greedy" / "greedy_map.tsv"))
+    assert js["counts"]["fold_status"] == {"not_candidate": 0, "kept:qc_passed": 1, "folds": 1,
+                                           "folds:no_pooled_target": 1}
+    assert s["fold_labels"] == js["counts"]
+    assert set(C.read_tsv(str(pool / "cluster_qc.tsv"))[0]) == set(CP.TSV_COLUMNS)   # no new column
+    # a clusters-layout pool after a greedy one removes the labels (they would describe another pool)
+    shutil.copytree(fake_run / "greedy", fake_run / "clusters", dirs_exist_ok=True)
+    CP.run(str(fake_run), threads=1)
+    assert not os.path.exists(pool / GF.LABELS_TSV) and not os.path.exists(pool / GF.LABELS_JSON)
+
+
+@pytest.mark.parametrize("kw,match,sub", [({"version": 1}, "greedy format version 1", "format"),
+                                          ({"route": False}, "without the nohit_route column", "format"),
+                                          ({"key": None}, "key None", "format"),
+                                          ({"version": 1, "build_version": 1}, "greedy format version 1", "build")])
+def test_greedy_layout_refuses_an_older_table(fake_run, monkeypatch, kw, match, sub):
+    """The refusal names the greedy sub-stage to redo: build when build.json is older too (greedy refuses --redo
+    format behind a stale build), else format."""
+    calls = _fake_qc(monkeypatch)
+    make_greedy_layout(fake_run, **kw)
+    for dry in (True, False):
+        with pytest.raises(ValueError, match=match) as e:
+            CP.run(str(fake_run), threads=1, clusters_subdir="greedy", dry_run=dry)
+        assert f"--redo {sub}` (or the driver's --redo greedy --args 'greedy=--redo {sub}')" in str(e.value)
+    assert calls == [] and not os.path.lexists(fake_run / "pool")
+    with pytest.raises(ValueError, match=match):
+        CP.relabel(str(fake_run))
+
+
+def test_labels_only_touches_neither_qc_nor_the_manifest(fake_run, monkeypatch):
+    calls = _fake_qc(monkeypatch)
+    make_greedy_layout(fake_run)
+    CP.run(str(fake_run), threads=1, clusters_subdir="greedy")
+    pool = fake_run / "pool"
+    keep = {p: (os.stat(p).st_mtime_ns, open(p, "rb").read()) for p in
+            [str(pool / "manifest.json"), str(pool / "cluster_qc.tsv"), str(pool / "REPORT.md")] +
+            [os.path.join(d, f) for d, _, fs in os.walk(pool / "qc") for f in fs]}
+    n_calls = len(calls)
+    monkeypatch.setattr(GF, "FOLD_FAIL_OUTCOMES", ("FAILED_QC",))      # Andrew moves the rule: a relabel, no re-pool
+    c = CP.relabel(str(fake_run))
+    assert len(calls) == n_calls
+    assert {p: (os.stat(p).st_mtime_ns, open(p, "rb").read()) for p in keep} == keep
+    rows = {r["genome_key"]: r["fold_status"] for r in C.read_tsv(str(pool / GF.LABELS_TSV))}
+    assert rows["S__cluster.0002"] == "kept:qc_passed" and c["fold_status"]["folds:no_pooled_target"] == 0
+    assert C.read_json(str(pool / GF.LABELS_JSON))["fold_fail_outcomes"] == ["FAILED_QC"]
+    # dry run: computed, nothing written
+    before = (pool / GF.LABELS_TSV).read_bytes()
+    monkeypatch.setattr(GF, "FOLD_FAIL_OUTCOMES", ("FAILED_QC", "NOT_ASSESSABLE"))
+    assert CP.relabel(str(fake_run), dry_run=True)["fold_status"]["folds:no_pooled_target"] == 1
+    assert (pool / GF.LABELS_TSV).read_bytes() == before
+    # a pool of another greedy table, or the clusters layout: refused
+    make_greedy_layout(fake_run, key="a newer greedy table")
+    with pytest.raises(ValueError, match="run cluster-pool"):
+        CP.relabel(str(fake_run))
+    with pytest.raises(ValueError, match="greedy layout"):
+        CP.relabel(str(fake_run), clusters_subdir="clusters")
+    assert (pool / GF.LABELS_TSV).read_bytes() == before
+
+
+def test_a_join_failure_leaves_no_labels(fake_run, monkeypatch):
+    _fake_qc(monkeypatch)
+    make_greedy_layout(fake_run)
+    CP.run(str(fake_run), threads=1, clusters_subdir="greedy")
+    gm_p = str(fake_run / "greedy" / "greedy_map.tsv")
+    rows = C.read_tsv(gm_p)
+    rows[0]["n_contigs"] = "9"
+    C.write_tsv(gm_p, rows, GMAP_COLUMNS)
+    with pytest.raises(GF.JoinRefused, match="n_contigs"):
+        CP.run(str(fake_run), threads=1, clusters_subdir="greedy")
+    assert not os.path.exists(fake_run / "pool" / GF.LABELS_TSV)
+    assert not os.path.exists(fake_run / "pool" / GF.LABELS_JSON)
+    with pytest.raises(GF.JoinRefused):
+        CP.relabel(str(fake_run))
+
+
+def test_cli_labels_only(monkeypatch):
+    import argparse
+    got = []
+    monkeypatch.setattr(CP, "relabel", lambda run_dir, **kw: got.append(("relabel", run_dir, kw)))
+    monkeypatch.setattr(CP, "run", lambda run_dir, **kw: got.append(("run", run_dir, kw["clusters_subdir"])))
+    ap = argparse.ArgumentParser()
+    CP.add_cli(ap.add_subparsers(dest="cmd"))
+    for argv in (["cluster-pool", "--run-dir", "R", "--clusters-subdir", "greedy", "--labels-only"],
+                 ["cluster-pool", "--run-dir", "R", "--clusters-subdir", "greedy"]):
+        a = ap.parse_args(argv)
+        a.fn(a)
+    assert got == [("relabel", "R", {"clusters_subdir": "greedy", "dry_run": False}), ("run", "R", "greedy")]
+
+
+# ------------------------------------------------------------------ analysis/greedy_stage/fold_labels_chain.py
+def _load_script(name):
+    import importlib.util
+    p = os.path.join(os.path.dirname(CP.__file__), "analysis", "greedy_stage", f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"_l2_{name}", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def _plant_shadow(root, s, gm, qc, mags=("M1",)):
+    sh = os.path.join(str(root), s, "shadow")
+    C.write_tsv(os.path.join(sh, "clusters", "greedy_map.tsv"), gm, tuple(gm[0]))
+    C.write_tsv(os.path.join(sh, "pool", "cluster_qc.tsv"), qc, tuple(qc[0]))
+    C.write_json(os.path.join(sh, "pool", "manifest.json"),
+                 {"_meta": {"clusters_subdir": "clusters"}, **{m: {"source": "mag"} for m in mags}})
+
+
+def test_fold_labels_chain_labels_shadows_read_only(tmp_path):
+    FL = _load_script("fold_labels_chain")
+    root, out = tmp_path / "_cpg_pool", tmp_path / "out"
+    _plant_shadow(root, "S1", [_gm("a"), _gm("b", targets="M9"), _gm("c", fo="no_match")],
+                  [_qc("a", "FAILED_QC"), _qc("b", "NOT_ASSESSABLE"), _qc("c", "POOLED_MQ")])
+    _plant_shadow(root, "S2", [_gm("a", n_r="3")], [_qc("a", "FAILED_QC")])          # join guard fails
+    _plant_shadow(root, "R2A_B_H2O.v2", [_gm("a")], [_qc("a", "FAILED_QC")])         # the pilot: excluded
+    os.makedirs(root / "S3" / "shadow" / "clusters")                                 # no pool yet: skipped
+    before = {os.path.join(d, f): open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(root) for f in fs}
+    assert FL.main(["--root", str(root), "--out", str(out)]) == 3
+    assert {os.path.join(d, f): open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(root) for f in fs} == before
+    assert sorted(os.listdir(out)) == ["S1.greedy_fold.tsv", "summary.json"]
+    rows = {r["genome_key"]: r["fold_status"] for r in C.read_tsv(str(out / "S1.greedy_fold.tsv"))}
+    assert rows == {"a": "folds", "b": "folds:no_pooled_target", "c": "not_candidate"}
+    js = C.read_json(str(out / "summary.json"))
+    assert list(js["samples"]) == ["S1"] and "n_read_pairs" in js["refused"]["S2"] and "S3" in js["skipped"]
+    assert js["totals"]["candidates"] == 2 and js["totals"]["fold_status:folds:no_pooled_target"] == 1
+    assert "R2A_B_H2O.v2" not in js["samples"] and js["excluded"] == ["R2A_B_H2O.v2"]
+    assert FL.main(["--root", str(root), "--out", str(out), "--samples", "S1"]) == 0
+    with pytest.raises(SystemExit, match="inside the shadows' root"):
+        FL.main(["--root", str(root), "--out", str(root / "S1" / "labels")])
+
+
+def test_fold_labels_chain_refuses_an_out_that_links_into_the_root(tmp_path):
+    """The guard resolves symlinks: an --out that is a link into the root, or sits under one (existing or not yet),
+    and a root reached through a link, are refused before anything is written."""
+    FL = _load_script("fold_labels_chain")
+    root = tmp_path / "_cpg_pool"
+    _plant_shadow(root, "S1", [_gm("a")], [_qc("a", "FAILED_QC")])
+    os.symlink(root / "S1", tmp_path / "into_shadow")                   # a link to a directory inside the root
+    os.symlink(root, tmp_path / "root_link")                            # a link to the root itself
+    before = {os.path.join(d, f): open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(root) for f in fs}
+    for out in (tmp_path / "into_shadow", tmp_path / "into_shadow" / "labels" / "new",
+                tmp_path / "root_link" / "S1" / "labels"):
+        with pytest.raises(SystemExit, match="inside the shadows' root"):
+            FL.main(["--root", str(root), "--out", str(out)])
+    with pytest.raises(SystemExit, match="inside the shadows' root"):     # the root named through its link
+        FL.main(["--root", str(tmp_path / "root_link"), "--out", str(root / "S1" / "labels")])
+    after = {os.path.join(d, f): open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(root) for f in fs}
+    assert after == before and not os.path.exists(root / "S1" / "labels")
+    assert FL.main(["--root", str(tmp_path / "root_link"), "--out", str(tmp_path / "out")]) == 0
+    assert sorted(os.listdir(tmp_path / "out")) == ["S1.greedy_fold.tsv", "summary.json"]

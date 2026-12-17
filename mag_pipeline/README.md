@@ -96,9 +96,11 @@ cluster-pool and clearinghouse read the greedy genomes (`--clusters-subdir greed
 and its `clusters_v3/` left the driver on 2026-12-11 with the k-means clusters they merged (DESIGN
 9.0, 9.0a). `--until`, `--only`, `--redo STAGE` (that stage and every later one), `--args
 'STAGE=extra args'`, `--adopt` (stages already run by hand count as done when their outputs
-exist; only stages before the first one that runs; cluster-pool only when its manifest was made
-from `greedy/`; clearinghouse only when its export names `greedy/`, still matches the cluster
-table and step 8's `pool.npz`, and was summarized after it with the no-hit reads profiled), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
+exist; only stages before the first one that runs; greedy only at today's build and format
+versions and A1 bar; cluster-pool only when its manifest was made from `greedy/` at the current greedy key;
+clearinghouse only when its export, version 2 with the route column, names `greedy/`, still matches
+the cluster table and step 8's `pool.npz`, and was summarized after it with the no-hit reads profiled,
+both profiles against today's databases), `--allow-ungated-recruit` (below), `--dry-run`. Before a stage without its
 own memory guard the driver waits until FM has the stage's expected peak plus `--min-free-gb`
 (20 GB, the FM rule since 2026-12-11) available, plus 50 GB while the step-7/8 lane's current run
 is in step 8 or waiting for memory to start it (`runs.lane_state`, from
@@ -136,6 +138,17 @@ the taxfold owner's rule; `MAGP_LANE_STATUS=''` turns it off, `MAGP_LANE_STEP8_G
   `--redo` first. When `clusters/` is a
   symlink (the lane's `/mnt/hot` runs), `greedy/`, `pool/` and `clearinghouse/` are made beside
   its target and linked from the run (`runs.place_beside_clusters`).
+
+* Landing 2 (2026-12-17; DESIGN 9.0a, 9.1): greedy's format version 2 applies the no-hit rules (B1:
+  a no-hit fragment on a greedy genome loses its membership; A1: one on a MAG target that clears the
+  bar is credited to the MAG, `greedy/mag_credit.tsv` and `a1_fragments.parquet`, and is no
+  clearinghouse query); cluster-pool writes the fold labels `pool/greedy_fold.tsv` (`greedy_fold.py`;
+  `cluster-pool --labels-only` relabels); the clearinghouse export is version 2 (version 1 for a
+  `clusters/` table, which has no route column). The A1 bar is the four constants of `a1_bar.py`: a flip
+  is one line there, then `--redo format`, with no version bump. A run whose greedy is recorded done at an
+  older build or format version, or under another A1 bar, is refused at plan time, naming `--redo greedy
+  --args 'greedy=--redo build|format'`; cluster-pool and clearinghouse outputs made from older inputs
+  run again. The redo of the salterns runs goes through `analysis/greedy_stage/greedy_lane_redo.sh`.
 
 * recruit-qc's gate (2026-12-04 CST): recruit-qc reverts each MAG whose recruited version fails
   the QC gate to its final FASTA (`recruit/bins_gated/`) and rewrites

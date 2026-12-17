@@ -102,6 +102,22 @@ a plan that runs greedy after a cluster --no-reads is refused); rerunning recrui
 (--only recruit, or --redo recruit) lifts it. A recruit stage counted by --adopt has no recorded
 argv and is not checked.
 
+Versions of the greedy tail (landing 2, 2026-12-16). greedy's format version 2 (cpg_pool's no-hit rules), the pool's
+fold labels and clearinghouse export version 2 change what a finished greedy, cluster-pool or clearinghouse is, so
+the driver no longer takes an older one as done. --adopt counts greedy only at the current versions
+(greedy/summary.json 'version' == greedy.VERSIONS['format'], greedy/build/build.json 'version' ==
+VERSIONS['build']); cluster-pool only when pool/manifest.json's _meta.greedy_key is greedy/summary.json's key (and
+pool/greedy_fold.tsv exists); clearinghouse only at export.json export_version == clearinghouse.EXPORT_VERSION with
+its route rule applied and, when it has no-hit read pairs, a summary whose reads.joint is present and not pending and
+profile jsons whose databases (path and size) are today's sylph databases (clearinghouse.SYLPH_DB, SYLPH_NOVEL_DB).
+A greedy recorded done on older versions, or whose greedy/summary.json holds another A1 bar than a1_bar.py's now (a
+flip of one constant: greedy_a1_stale; --adopt does not count such a greedy either), is refused when the plan is made
+(PlanRefused), naming the remedy, since running greedy without a sub-stage redo would stop at its stale key (exit 6):
+--redo greedy --args 'greedy=--redo build' when build.json is older, else --args 'greedy=--redo format'. A
+cluster-pool recorded done whose greedy_key is not greedy/summary.json's, or a clearinghouse recorded done with
+export_version < 2 or whose export.json input stamps no longer describe the fragment table or pool.npz (a greedy
+--redo format run by hand since), runs again. A --redo covering the stage (or --only) bypasses these checks.
+
 Bookkeeping: RUN/pipeline.json holds, per stage, the argv, status (running / done / failed),
 exit code, start and end times (US Central), wall seconds, peak RSS and log path, plus every
 attempt in order; RUN/logs/<stage>.log holds the stage's output (appended across attempts). A
@@ -156,9 +172,9 @@ OUTPUTS = {"init": ("run.json",),
            "recruit-qc": ("recruit/qc/gate.json",),
            "fragments": ("fragments/summary.json",),
            "cluster": ("clusters/work/tophits.json",),
-           "greedy": ("greedy/summary.json",),
+           "greedy": ("greedy/summary.json", "greedy/mag_credit.tsv"),
            "cluster-merge": ("clusters_v3/summary.json",),
-           "cluster-pool": ("pool/manifest.json",),
+           "cluster-pool": ("pool/manifest.json", "pool/greedy_fold.tsv"),
            "clearinghouse": ("clearinghouse/summary.json",)}
 TIME_BIN = "/usr/bin/time"
 # why the driver passes fragments --skip-reads (recorded in the fragments stage record)
@@ -532,16 +548,125 @@ def _outputs_exist(run_dir, stage):
     return bool(outs) and all(os.path.exists(os.path.join(run_dir, o)) for o in outs)
 
 
+def _read_version(path):
+    """A record's 'version' (greedy/summary.json, greedy/build/build.json), or None when the file is missing or
+    unreadable."""
+    try:
+        rec = C.read_json(path)
+    except (OSError, ValueError):
+        return None
+    return rec.get("version") if isinstance(rec, dict) else None
+
+
+def greedy_versions(run_dir):
+    """(build version, format version) of <run>/greedy's records (None: missing or unreadable)."""
+    g = os.path.join(run_dir, "greedy")
+    return _read_version(os.path.join(g, "build", "build.json")), _read_version(os.path.join(g, "summary.json"))
+
+
+def greedy_a1(run_dir):
+    """(recorded, today) A1 bars: greedy/summary.json's params.nohit_rules.a1 (its four bar keys; None when the record
+    names none) and cpg_pool.a1_params() now (a1_bar.py's constants); None when summary.json is missing or
+    unreadable."""
+    from . import cpg_pool as Q
+    try:
+        rec = C.read_json(os.path.join(run_dir, "greedy", "summary.json"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(rec, dict):
+        return None
+    now = Q.a1_params()
+    a1 = ((rec.get("params") or {}).get("nohit_rules") or {}).get("a1")
+    return ({k: a1.get(k) for k in now} if isinstance(a1, dict) else None), now
+
+
+def greedy_a1_stale(run_dir):
+    """Whether greedy/summary.json's A1 bar differs from cpg_pool.a1_params() now (an a1_bar.py constant flipped
+    since the format ran; a record that names no bar counts as differing): the format must be redone. False when
+    summary.json is missing or unreadable (the format sub-stage simply runs)."""
+    got = greedy_a1(run_dir)
+    return got is not None and got[0] != got[1]
+
+
+def greedy_stale(run_dir):
+    """None when greedy's records are at today's versions (greedy.VERSIONS) and A1 bar (greedy_a1_stale), or both
+    records are absent (greedy runs from scratch); else the greedy sub-stage to redo: 'build' when build.json is
+    missing or older (the format follows), 'format' when only summary.json is older or holds another A1 bar. A missing
+    summary.json behind a current build.json is no refusal (the format sub-stage simply runs)."""
+    from . import greedy as GR
+    bv, fv = greedy_versions(run_dir)
+    if bv is None and fv is None:
+        return None
+    if bv != GR.VERSIONS["build"]:
+        return "build"
+    if fv is not None and (fv != GR.VERSIONS["format"] or greedy_a1_stale(run_dir)):
+        return "format"
+    return None
+
+
+def greedy_redo_hint(run_dir):
+    """The greedy sub-stage a stale or missing greedy table needs: greedy_stale's, else 'format' (for the refusals of
+    cluster-pool and clearinghouse, which read the table)."""
+    return greedy_stale(run_dir) or "format"
+
+
+def _greedy_key(run_dir):
+    try:
+        rec = C.read_json(os.path.join(run_dir, "greedy", "summary.json"))
+    except (OSError, ValueError):
+        return None
+    return rec.get("key") if isinstance(rec, dict) else None
+
+
+def _pool_current(run_dir):
+    """pool/manifest.json pooled from POOL_CLUSTERS_SUBDIR with _meta.greedy_key == greedy/summary.json's key."""
+    try:
+        meta = C.read_json(os.path.join(run_dir, "pool", "manifest.json")).get("_meta") or {}
+    except (OSError, ValueError, AttributeError):
+        return False
+    key = _greedy_key(run_dir)
+    return (isinstance(meta, dict) and meta.get("clusters_subdir") == POOL_CLUSTERS_SUBDIR and key is not None
+            and meta.get("greedy_key") == key)
+
+
+def _profiles_current(run_dir):
+    """Every read profile clearinghouse.PROFILES names has its json, made against today's sylph databases: each of
+    its databases' recorded path and size equal clearinghouse.SYLPH_DB / SYLPH_NOVEL_DB on disk."""
+    from . import clearinghouse as CH
+    paths = {"gtdb_r232": CH.SYLPH_DB, "novel_reps": CH.SYLPH_NOVEL_DB}
+    rdir = os.path.join(run_dir, "clearinghouse", "reads")
+    for name, dbs in CH.PROFILES.items():
+        try:
+            meta = C.read_json(os.path.join(rdir, f"profile_{name}.json"))
+            got = (meta.get("dbs") or {}) if isinstance(meta, dict) else {}
+            for db in dbs:
+                want = paths[db]
+                rec = got.get(db) or {}
+                if rec.get("path") != os.path.abspath(want) or rec.get("size") != os.path.getsize(want):
+                    return False
+        except (OSError, ValueError, KeyError, AttributeError):
+            return False
+    return True
+
+
 def _adoptable(run_dir, stage):
-    """--adopt counts a stage as done only when its outputs exist and, for cluster-pool, were pooled from
-    POOL_CLUSTERS_SUBDIR (pool/manifest.json _meta.clusters_subdir; a k-means or V3 pool, or one written before the
-    field, is pooled again, not adopted); for clearinghouse, when its export.json names POOL_CLUSTERS_SUBDIR and its
-    input stamps (the cluster table and step 8's pool.npz) still describe the files (_same_file), its summary is
-    not older than its export, and the summary has the no-hit reads' profile when the export has no-hit reads (the
-    contig search stays a poplar batch, as after clearinghouse local)."""
+    """--adopt counts a stage as done only when its outputs exist and, for greedy, its records are at today's
+    versions (greedy_stale); for cluster-pool, it was pooled from POOL_CLUSTERS_SUBDIR (pool/manifest.json
+    _meta.clusters_subdir; a k-means or V3 pool, or one written before the field, is pooled again, not adopted) from
+    the greedy table there now (_meta.greedy_key == greedy/summary.json key); for clearinghouse, when its export.json
+    is at clearinghouse.EXPORT_VERSION with the route rule applied, names POOL_CLUSTERS_SUBDIR and its input stamps
+    (the cluster table and step 8's pool.npz) still describe the files (_same_file), its summary is not older than
+    its export, and, when the export has no-hit reads, the summary has their profiles (the GTDB keys and reads.joint,
+    neither pending) made against today's sylph databases (_profiles_current; the contig search stays a poplar
+    batch, as after clearinghouse local)."""
     if not _outputs_exist(run_dir, stage):
         return False
+    if stage == "greedy":
+        from . import greedy as GR
+        return (greedy_versions(run_dir) == (GR.VERSIONS["build"], GR.VERSIONS["format"])
+                and not greedy_a1_stale(run_dir))
     if stage == "clearinghouse":
+        from . import clearinghouse as CH
         ch = os.path.join(run_dir, "clearinghouse")
         try:
             ex = C.read_json(os.path.join(ch, "export.json"))
@@ -549,9 +674,9 @@ def _adoptable(run_dir, stage):
             return False
         if not isinstance(ex, dict) or ex.get("clusters_subdir") != POOL_CLUSTERS_SUBDIR:
             return False
-        inputs = ex.get("inputs") or {}
-        want = (f"{POOL_CLUSTERS_SUBDIR}/fragment_clusters.parquet", "clusters/work/pool.npz")
-        if set(want) - set(inputs) or not all(_same_file(os.path.join(run_dir, p), inputs[p]) for p in want):
+        if ex.get("export_version") != CH.EXPORT_VERSION or not (ex.get("rule") or {}).get("route_column"):
+            return False
+        if not _export_inputs_current(run_dir, ex):
             return False
         try:
             if os.stat(os.path.join(ch, "summary.json")).st_mtime < os.stat(os.path.join(ch, "export.json")).st_mtime:
@@ -559,16 +684,29 @@ def _adoptable(run_dir, stage):
             summ = C.read_json(os.path.join(ch, "summary.json"))
         except (OSError, ValueError):
             return False
-        # clearinghouse local profiles the no-hit reads; an export summarized without that profile is not its output
+        # clearinghouse local profiles the no-hit reads; an export summarized without those profiles is not its output
         reads = summ.get("reads") if isinstance(summ, dict) else None
-        return not ((ex.get("read_pairs") or {}).get("n") and (not isinstance(reads, dict) or reads.get("pending")))
-    if stage == "cluster-pool":
-        try:
-            meta = C.read_json(os.path.join(run_dir, "pool", "manifest.json")).get("_meta") or {}
-        except (OSError, ValueError, AttributeError):
+        if not (ex.get("read_pairs") or {}).get("n"):
+            return True
+        if not isinstance(reads, dict) or reads.get("pending"):
             return False
-        return isinstance(meta, dict) and meta.get("clusters_subdir") == POOL_CLUSTERS_SUBDIR
+        joint = reads.get("joint")
+        if not isinstance(joint, dict) or joint.get("pending"):
+            return False
+        return _profiles_current(run_dir)
+    if stage == "cluster-pool":
+        return _pool_current(run_dir)
     return True
+
+
+def _export_inputs_current(run_dir, ex):
+    """Whether export.json's input stamps (its <clusters_subdir>/fragment_clusters.parquet and step 8's pool.npz) are
+    both there and still describe the files (_same_file): a greedy --redo format run by hand since the export (an A1
+    flip) changes the table under a clearinghouse recorded done."""
+    sub = ex.get("clusters_subdir") or "clusters"
+    inputs = ex.get("inputs") or {}
+    want = (f"{sub}/fragment_clusters.parquet", "clusters/work/pool.npz")
+    return not (set(want) - set(inputs)) and all(_same_file(os.path.join(run_dir, p), inputs[p]) for p in want)
 
 
 def _same_file(path, rec):
@@ -581,11 +719,51 @@ def _same_file(path, rec):
     return st.st_mtime_ns == rec.get("mtime_ns") or C.sha256_file(path) == rec.get("sha256")
 
 
+def _done_but_stale(run_dir, stage):
+    """For a stage pipeline.json records done: 'run' when its outputs are older than today's versions or inputs and
+    the stage simply runs again (a cluster-pool not made from greedy/summary.json's key; a clearinghouse export before
+    version 2, or whose input stamps no longer describe the fragment table or pool.npz), PlanRefused for a greedy on
+    older versions or another A1 bar (running it without a sub-stage redo stops at its stale key, exit 6), else
+    None."""
+    if stage == "greedy":
+        sub = greedy_stale(run_dir)
+        if sub:
+            bv, fv = greedy_versions(run_dir)
+            from . import greedy as GR
+            if (bv, fv) == (GR.VERSIONS["build"], GR.VERSIONS["format"]):
+                got, now = greedy_a1(run_dir)
+                raise PlanRefused(
+                    f"greedy is recorded done, but greedy/summary.json's A1 bar {got} is not today's {now} "
+                    f"(a1_bar.py): rerun it with --redo greedy --args 'greedy=--redo {sub}' (cluster-pool and "
+                    "clearinghouse rerun after it)")
+            raise PlanRefused(
+                f"greedy is recorded done, but greedy/ is at build version {bv} and format version {fv} (today "
+                f"{GR.VERSIONS['build']} and {GR.VERSIONS['format']}): rerun it with --redo greedy --args "
+                f"'greedy=--redo {sub}' (cluster-pool and clearinghouse rerun after it)")
+    elif stage == "cluster-pool":
+        if not _pool_current(run_dir):
+            return "run"
+    elif stage == "clearinghouse":
+        from . import clearinghouse as CH
+        try:
+            ex = C.read_json(os.path.join(run_dir, "clearinghouse", "export.json"))
+        except (OSError, ValueError):
+            return "run"
+        if not isinstance(ex, dict) or (ex.get("export_version") or 1) < CH.EXPORT_VERSION:
+            return "run"
+        if not _export_inputs_current(run_dir, ex):
+            return "run"
+    return None
+
+
 def plan(run_dir, st, a):
     """[(stage, action)] with action 'run', 'skip (done)' or, with --adopt, 'skip (adopted)'
     for a stage pipeline.json has no record of but whose outputs exist (run outside the driver;
     _adoptable), and only while no earlier stage of this plan runs: once one runs, every later stage
-    without a record runs too, as --redo does; init first when run.json is missing."""
+    without a record runs too, as --redo does; init first when run.json is missing. A stage recorded
+    done is checked against today's versions (_done_but_stale): greedy on older versions is refused
+    (PlanRefused naming the sub-stage redo), cluster-pool and clearinghouse made from older outputs run.
+    A --redo covering the stage skips the checks."""
     stages = list(STAGES)
     if not os.path.exists(os.path.join(run_dir, "run.json")):
         if not (a.salterns_sample or a.init):
@@ -602,7 +780,7 @@ def plan(run_dir, st, a):
         if redo_from is not None and i >= redo_from:
             out.append((s, "run"))
         elif (rec or {}).get("status") == "done":
-            out.append((s, "skip (done)"))
+            out.append((s, _done_but_stale(run_dir, s) or "skip (done)"))
         elif rec is None and getattr(a, "adopt", False) and not started and _adoptable(run_dir, s):
             out.append((s, "skip (adopted)"))
         else:

@@ -1,0 +1,84 @@
+{
+ "file": "clearinghouse_r232_twins.tsv.gz",
+ "sha256": "56142d1e7525e2ab54e3a05049116e7ebcc89fb74fdcb2fa68758899a31c9b86",
+ "rows": 78132,
+ "columns": [
+  "genome_id",
+  "r232_twin_status",
+  "r232_twin_genome",
+  "r232_twin_species",
+  "r232_twin_species_rep",
+  "twin_ani",
+  "census_gtdb_genome",
+  "accession_match",
+  "unresolved_reason",
+  "criterion"
+ ],
+ "criterion": "best GTDB r232 genome at skani ANI >= 95 in the clearinghouse skani_distances census, ANI-only; species via GTDB r232 taxonomy",
+ "counts": {
+  "r232_twin": 23090,
+  "beyond_r232": 54981,
+  "unresolved": 61
+ },
+ "accession_match": {
+  "exact": 23073,
+  "gca_gcf_pair": 17
+ },
+ "unresolved_why": {
+  "not_in_r232": 59,
+  "another_version": 2
+ },
+ "census_rows": 23151,
+ "r232_genomes": 901341,
+ "r232_species": 199923,
+ "twins_at_a_species_rep": 20005,
+ "twin_species": 22516,
+ "note": "novel reps were selected outside GTDB r220 species (2026-10-04); r232_twin rows fall inside an r232 species by this criterion. A twin tags a hit; it changes no call or share.",
+ "inputs": {
+  "census": [
+   {
+    "file": "rep_to_gtdb95.tsv",
+    "path": "reference_maps/raw/clearinghouse_r232_twins/rep_to_gtdb95.tsv",
+    "sha256": "1c4478cea0b5b11b08ec8a4467e2a127f30a05ed0cf71f4e53dc213de8b1359f",
+    "size": 895422,
+    "what": "rep_to_gtdb95.tsv: per novel rep, the best GTDB genome of the clearinghouse store at ANI >= 95 (KBDL genome_clearhouse.skani_distances, GTDB rows vs novel_all_representatives; poplar, 2026-12-16 ~2:35 PM CST)"
+   }
+  ],
+  "r232_taxonomy": [
+   {
+    "file": "gtdb232dir_r232_bac120_taxonomy.tsv.gz",
+    "path": "reference_maps/raw/clearinghouse_r232_twins/gtdb232dir_r232_bac120_taxonomy.tsv.gz",
+    "sha256": "d565d92730db443cd394a4b685ea682fe3691a3a1da3713804bbef2025d2cc71",
+    "size": 9886191,
+    "what": "GTDB r232 bac120 + ar53 taxonomy (every r232 genome)"
+   },
+   {
+    "file": "gtdb232dir_r232_ar53_taxonomy.tsv.gz",
+    "path": "reference_maps/raw/clearinghouse_r232_twins/gtdb232dir_r232_ar53_taxonomy.tsv.gz",
+    "sha256": "53c71cf120662c527ade15fa3994550f0012fdc0f37b2f32b0ca0eaa17424f84",
+    "size": 311583,
+    "what": "GTDB r232 bac120 + ar53 taxonomy (every r232 genome)"
+   }
+  ],
+  "gtdb_reps_taxonomy": [
+   {
+    "file": "gtdb_taxonomy.tsv",
+    "path": "~/Documents/gtdbtk_data/release232/taxonomy/gtdb_taxonomy.tsv",
+    "sha256": "e1dc884087f922d1dbc7bb238ad9ac730f99cfa12cc8983c5962d19af17fbb4d",
+    "size": 28238571,
+    "what": "GTDB-Tk r232 package taxonomy/gtdb_taxonomy.tsv (the 199,923 species reps)"
+   }
+  ],
+  "novel_names": [
+   {
+    "file": "novel_reps_names.txt",
+    "path": "~/Documents/prFBA-taxfold/mag_pipeline/analysis/novel_reps_sylph/novel_reps_names.txt",
+    "sha256": "099a9a448b3fd9bf3d9395b261def36c299ca1cfaf05249210bf4850d2aac82b",
+    "size": 1411172,
+    "what": "taxfold analysis/novel_reps_sylph/novel_reps_names.txt (the 78,132 novel reps)"
+   }
+  ]
+ },
+ "built": "2026-12-17 08:58 AM CST",
+ "script": "mag_pipeline/analysis/greedy_stage/build_r232_twins.py"
+}

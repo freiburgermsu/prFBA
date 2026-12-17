@@ -1,11 +1,11 @@
 {
- "made": "2026-12-16 12:28:13 CST",
+ "made": "2026-12-17 09:27:01 CST",
  "versions": {
   "targets": 1,
   "map": 1,
   "hits": 1,
   "build": 2,
-  "format": 1
+  "format": 2
  },
  "minimap2": "2.28-r1209",
  "code": {
@@ -42,9 +42,9 @@
    "greedy.nfrag": "bff2972d8da30a10b4a80d04ef289d13e96c77a6182fa4916e299a500822cb26"
   },
   "format": {
-   "cpg_pool.py": "b01cdb356d52e9aa0758d86142593863086f314410543b250bf90ff4c07b3e03",
-   "greedy.spec_format": "aa9207c1efb69868cb65a1c68a2638c0fd2247f7234711dc0bee3004eec333af",
-   "greedy.body_format": "333ad4882beb4e9e97f9840f91f05390e48584a1411a0b62bc7bce42d89041b5"
+   "cpg_pool.py": "0b315bb8b561cfe0c20150f91fc679a8c284e77e04c3aa0dfac131d6acc2d439",
+   "greedy.spec_format": "151dca0183c93f64bf3a10a86f0cc03289af9b0297a490c8f295d8113007ef3c",
+   "greedy.body_format": "f72de5025e7f02e45a6d9bca7873c0eb29b3ce816e3b7855b5641bceb18f8b42"
   }
  },
  "inputs": {
@@ -82,7 +82,8 @@
    "lineages.tsv": "d6a500a6a3eea099887abb685d016f884ee4e99bb5de401fcb0d4e72f27dea5a"
   },
   "format": {
-   "run.json:sample": "52bd5f3d03badf80f7ab61b0ebd226fa4b122255c1293fd4530e227c9a66a3f4"
+   "run.json:sample": "52bd5f3d03badf80f7ab61b0ebd226fa4b122255c1293fd4530e227c9a66a3f4",
+   "a1_bar": "0c707b71687509b464e65a03369fa0e293ad0b82019b07e555852d8f4990d39b"
   }
  },
  "digests": {
@@ -114,10 +115,12 @@
   },
   "format": {
    "clusters.tsv": "abe62f2b7e8b74e2e6eeac9fff86953e3df865da4f20dbd278731cf92efb4ab4",
-   "greedy_map.tsv": "c76c4ab8404c7d1a8345a4f2864b72da44eaca5cf61d66b68f885131e9aec058",
+   "greedy_map.tsv": "163da506ac259fb5573b909ba3c3267415f8a006d4a9615eaa6158775c03102a",
    "synth/manifest.json": "a5f83cbcb5ca84451f04848078f4a56bde6f9dd430523195f91d860d67905a72",
-   "fragment_clusters.parquet": "39e80f8f8228e1434aaa2c308582accaa9580f80e0b3ac7235f5fec448a99fc8",
-   "counts": "4012e6dbb7cf49051fb74d39b4540e39680a7a200e2a440989ea78f2c5aef7a8"
+   "mag_credit.tsv": "03171a97f99628a8e3f0449c70f991fa235e6782cc5eee3d794afc65bc04572a",
+   "fragment_clusters.parquet": "887cc8f7ef51ebe3751aa3bdf10b622d50905b7b62077ed0c857487df39ac7bc",
+   "a1_fragments.parquet": "ea8a4199eec767c392217ee2e15070bad0e10714cb3e42e5373e330ee1734f05",
+   "counts": "0e5bcad0a31f39d95492d0dfa7a447bac5cd7763e6ea30f0aba22fe0612ddca1"
   }
  }
 }

@@ -36,7 +36,7 @@ The rule is in RULE.md, declared at 11:21 AM CST 2026-12-06, with amendments 1 (
 
 ## Second pass: GTDB r232 plus novel_reps (iteration 0, 4:09 PM)
 
-* **novel_reps** is the KBDL clearinghouse's representative set of genomes outside GTDB (SPIRE and MGnify species representatives). Its search finished at 1:10 PM.
+* **novel_reps** is the KBDL clearinghouse's representative set of genomes outside GTDB r220 species (built 2026-10-04; SPIRE and MGnify species representatives). Its search finished at 1:10 PM.
 * **Provenance of the 136 novel_reps genomes with a qualifying hit** (128 SPIRE MAGs, 8 MGnify genomes):
   * SPIRE: the MAG's `derived_from_sample` (SPIRE v1 genome metadata) is a BioSample. **106 of the 128 were binned from our own 39 BioSamples**, so SPIRE re-binned these salterns runs, as Bin Chicken did. The other 22 are independent.
   * MGnify: the genome's ENA sample (MGnify API). All 8 are independent: MAG BioSamples of a 2021 Danish coastal study, derived from ERS samples that are not ours.

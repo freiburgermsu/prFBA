@@ -11,6 +11,7 @@ Everything is written under pytest's tmp_path, except the cross-device cases, wh
 Run (from prFBA/): ~/Documents/py_venv/bin/python -m pytest -q mag_pipeline/tests/test_greedy.py -p no:cacheprovider
 """
 import argparse
+import collections
 import gzip
 import hashlib
 import inspect
@@ -30,6 +31,7 @@ from mag_pipeline import clearinghouse as CH
 from mag_pipeline import cluster as K
 from mag_pipeline import cluster_pool as CP
 from mag_pipeline import common as C
+from mag_pipeline import cpg_pool as CPG
 from mag_pipeline import greedy as G
 from mag_pipeline import pipeline as PL
 from mag_pipeline import qc as Q
@@ -1700,6 +1702,18 @@ def test_greedy_is_a_cli_stage():
 
 
 # ========================================================================================== 7. clearinghouse
+def _greedy_format_v2(gdir):
+    """Make gdir's fragment table the greedy format's (version G.VERSIONS['format']): the nohit_route column
+    (residual on every no-hit row, none credited) and summary.json's version. The clearinghouse export refuses a
+    greedy table without them (landing 2)."""
+    from mag_pipeline import cpg_pool as P
+    p = os.path.join(gdir, "fragment_clusters.parquet")
+    t = pq.read_table(p)
+    route = pa.array([P.ROUTE_RESIDUAL if st == "no_hit" else None for st in t["status"].to_pylist()], pa.string())
+    pq.write_table(t.append_column(P.ROUTE_COLUMN, route), p)
+    C.write_json(os.path.join(gdir, "summary.json"), {"stage": "greedy:format", "version": G.VERSIONS["format"]})
+
+
 def test_clearinghouse_export_reads_the_greedy_table(ch_run):
     run = str(ch_run)
     default = CH.export(run)
@@ -1709,6 +1723,9 @@ def test_clearinghouse_export_reads_the_greedy_table(ch_run):
                os.path.join(run, "greedy", "fragment_clusters.parquet"))
     with pytest.raises(FileNotFoundError):
         CH.export(run)                                              # the default reads clusters/ only
+    with pytest.raises(ValueError, match="--redo format"):
+        CH.export(run, clusters_subdir="greedy")                    # no route column, no format version
+    _greedy_format_v2(os.path.join(run, "greedy"))
     g = CH.export(run, clusters_subdir="greedy")
     assert (g["contigs_sha256"], g["reads_sha256"]) == (default["contigs_sha256"], default["reads_sha256"])
     assert (g["contigs"], g["read_pairs"]) == (default["contigs"], default["read_pairs"])
@@ -1719,7 +1736,7 @@ def test_clearinghouse_export_reads_the_greedy_table(ch_run):
     assert C.read_json(os.path.join(run, "clearinghouse", "export.json"))["clusters_subdir"] == "greedy"
     assert not os.path.exists(os.path.join(run, "greedy", "work"))  # pool.npz and queries: clusters/work
     # clusters/ now holds another table (every fragment no_hit): the greedy export does not read it, the default does
-    t = pq.read_table(os.path.join(run, "greedy", "fragment_clusters.parquet")).to_pydict()
+    t = pq.read_table(os.path.join(run, "greedy", "fragment_clusters.parquet")).drop(["nohit_route"]).to_pydict()
     t["status"] = ["no_hit"] * len(t["status"])
     pq.write_table(pa.table(t), os.path.join(run, "clusters", "fragment_clusters.parquet"))
     assert CH.export(run, clusters_subdir="greedy")["contigs_sha256"] == default["contigs_sha256"]
@@ -1740,6 +1757,7 @@ def test_clearinghouse_placed_beside_a_linked_clusters(ch_run, tmp_path):
     gd = RU.place_beside_clusters(run, "greedy")
     os.replace(os.path.join(run, "clusters", "fragment_clusters.parquet"),
                os.path.join(gd, "fragment_clusters.parquet"))
+    _greedy_format_v2(gd)
     info = CH.export(run, clusters_subdir="greedy")
     assert info["contigs"]["n"] == 2 and info["read_pairs"]["n"] == 1
     assert os.path.islink(os.path.join(run, "clearinghouse"))
@@ -1751,8 +1769,9 @@ def test_clearinghouse_placed_beside_a_linked_clusters(ch_run, tmp_path):
 
 def test_clearinghouse_cli_passes_the_subdir(monkeypatch):
     got = []
-    monkeypatch.setattr(CH, "export",
-                        lambda run_dir, clusters_subdir="clusters": got.append(("export", clusters_subdir)))
+    monkeypatch.setattr(CH, "export",                   # local passes a preflight (the reads' inputs, before any write)
+                        lambda run_dir, clusters_subdir="clusters", preflight=None:
+                        got.append(("export", clusters_subdir) + (("preflight",) if preflight else ())))
     monkeypatch.setattr(CH, "reads", lambda *a, **kw: got.append(("reads",)))
     monkeypatch.setattr(CH, "summarize", lambda *a, **kw: got.append(("summarize",)))
     ap = argparse.ArgumentParser()
@@ -1762,16 +1781,40 @@ def test_clearinghouse_cli_passes_the_subdir(monkeypatch):
                  ["clearinghouse", "export", "--run-dir", "R"]):
         a = ap.parse_args(argv)
         a.fn(a)
-    assert got == [("export", "greedy"), ("export", "greedy"), ("reads",), ("summarize",), ("export", "clusters")]
+    assert got == [("export", "greedy"), ("export", "greedy", "preflight"), ("reads",), ("summarize",),
+                   ("export", "clusters")]
+
+
+def test_compare_chain_refuses_a_run_off_the_chains_versions(tmp_path):
+    """analysis/greedy_stage/compare_chain.py compares with the chain (build version 1, tol None; format version 1):
+    a run rebuilt under amendment 11 (build 2) or formatted under landing 2 (format 2), or missing a record, is
+    refused as not comparable (exit 3, nothing written)."""
+    import subprocess
+    script = os.path.join(os.path.dirname(G.__file__), "analysis", "greedy_stage", "compare_chain.py")
+    g = tmp_path / "runs" / "S.combined_031" / "greedy"
+    (g / "build").mkdir(parents=True)
+    out = tmp_path / "out.json"
+    env = dict(os.environ, MAGP_COMPARE_RUNS=str(tmp_path / "runs"), MAGP_COMPARE_CHAIN=str(tmp_path / "chain"))
+    for build, fmt in ((2, 1), (1, 2), (2, 2), (None, 1)):
+        for rel, v in (("build/build.json", build), ("summary.json", fmt)):
+            if v is None:
+                if (g / rel).exists():
+                    os.remove(g / rel)
+            else:
+                C.write_json(str(g / rel), {"version": v})
+        p = subprocess.run([sys.executable, script, "S", str(out)], env=env, capture_output=True, text=True,
+                           timeout=60)
+        assert p.returncode == 3 and "S: not comparable" in p.stderr, (build, fmt, p.stderr)
+        assert not out.exists()
 
 
 # =========================================================================================== 8. cluster-pool
-def _greedy_layout(run):
-    """Move the cluster-format files from clusters/ to greedy/ (where the greedy stage writes them)."""
-    g = os.path.join(run, "greedy")
-    os.makedirs(g, exist_ok=True)
-    for n in ("clusters.tsv", "fragment_clusters.parquet", "synth"):
-        shutil.move(os.path.join(run, "clusters", n), os.path.join(g, n))
+def _greedy_layout(run, **kw):
+    """Move the cluster-format files from clusters/ to greedy/ (where the greedy stage writes them), as the greedy
+    format (version G.VERSIONS['format']) leaves them: the route column, summary.json's version and key, and
+    greedy_map.tsv (test_cluster_pool.make_greedy_layout)."""
+    from test_cluster_pool import make_greedy_layout
+    return make_greedy_layout(run, **kw)
 
 
 def test_cluster_pool_dry_run_reads_greedy(cp_run):
@@ -1780,6 +1823,10 @@ def test_cluster_pool_dry_run_reads_greedy(cp_run):
     _greedy_layout(run)
     with pytest.raises(FileNotFoundError):
         CP.run(run, dry_run=True)                                   # clusters/ holds no cluster format now
+    _greedy_layout(run, version=1)
+    with pytest.raises(ValueError, match="--redo format"):
+        CP.run(run, dry_run=True, clusters_subdir="greedy")         # a format-version-1 table (before landing 2)
+    _greedy_layout(run)
     by_key = CP.run(run, dry_run=True, clusters_subdir="greedy")
     assert by_key == want
     assert sorted(by_key) == ["S__cluster.0000", "S__cluster.0001", "S__cluster.0002"]
@@ -1823,10 +1870,12 @@ def test_cluster_pool_placed_beside_a_linked_clusters(cp_run, tmp_path, monkeypa
     assert calls == [["S__cluster.0000", "S__cluster.0001"]]
     assert os.path.islink(os.path.join(run, "pool"))
     assert os.path.realpath(os.path.join(run, "pool")) == os.path.join(base, "pool")
-    for f in ("manifest.json", "cluster_qc.tsv", "REPORT.md", "qc/DONE.json", "cluster_bins/S__cluster.0000.fa"):
+    for f in ("manifest.json", "cluster_qc.tsv", "REPORT.md", "qc/DONE.json", "cluster_bins/S__cluster.0000.fa",
+              "greedy_fold.tsv", "greedy_fold.json"):
         assert os.path.isfile(os.path.join(base, "pool", f)), f
     man = C.read_json(os.path.join(base, "pool", "manifest.json"))
     assert man["_meta"]["clusters_subdir"] == "greedy" == PL.POOL_CLUSTERS_SUBDIR
+    assert man["_meta"]["greedy_key"] == C.read_json(os.path.join(run, "greedy", "summary.json"))["key"]
     assert s["outcomes"] == {"POOLED_HQ": 0, "POOLED_MQ": 1, "FAILED_QC": 1, "NOT_ASSESSABLE": 1}
     assert PL._adoptable(run, "cluster-pool")                       # pooled from greedy/: --adopt takes it
     CP.run(run, threads=1, clusters_subdir="greedy")                # again: the same link, QC reused
@@ -1959,8 +2008,18 @@ def _build_toy(root):
     return rd
 
 
+# the toy's A1 bar, pinned (the 2026-12-16 decisions): the bar is a keyed format parameter (greedy.spec_format), not
+# code, so a production flip of an a1_bar.py constant (`greedy --redo format` on the runs) leaves every toy test and
+# the golden digests as they are; the golden file records this bar as a toy input of the format (_input_digests)
+TOY_A1 = dict(A1_CONTIG_MIN_COLS=500, A1_CONTIG_MIN_IDENTITY=None, A1_EXCLUDE_GATE_REVERTED=False,
+              A1_PAIR_BAR=(0.80, 0.96))
+
+
 def _toy_env(mp, root):
-    """The toy's lineages; no provenance git calls, no lane; MemAvailable ample (the toy never waits on the host)."""
+    """The toy's lineages; no provenance git calls, no lane; MemAvailable ample (the toy never waits on the host);
+    the A1 bar TOY_A1 (a test that flips one sets it after this)."""
+    for name, value in TOY_A1.items():
+        mp.setattr(CPG, name, value)
     mp.setattr(C, "CACHE_ROOT", os.path.join(root, "cache"))
     mp.setattr(K, "_mem_available_gb", lambda: 1000.0)
     mp.setattr(C, "code_provenance", lambda extra=(): {"stub": True})
@@ -2049,6 +2108,25 @@ def test_toy_stage_end_to_end(done):
     assert not [n for n in os.listdir(gdir) if n.startswith(G.TMP_PREFIX)]
     assert sorted(os.listdir(os.path.join(gdir, "stage"))) == sorted(
         ["targets.json", "map.json", "hits.json", "mag_targets.fa", "mag_targets.json", "hits.npz", *G.MAP_FILES])
+    # format version 2: the route column and the no-hit counts are there; the toy reaches neither A1 nor B1 (no no_hit
+    # fragment is placed on a MAG target or a greedy genome), so their counts are zero and mag_credit.tsv has one
+    # all-zero row for the MAG
+    assert "nohit_route" in pq.read_schema(os.path.join(gdir, "fragment_clusters.parquet")).names
+    cnt = summ["counts"]
+    assert cnt["a1"]["contigs_credited"] == cnt["a1"]["read_pairs_credited"] == 0
+    assert cnt["nohit_removed_from_genomes"]["contigs"] == cnt["nohit_removed_from_genomes"]["read_pairs"] == 0
+    ft = pq.read_table(os.path.join(gdir, "fragment_clusters.parquet"), columns=["kind", "status", "nohit_route"])
+    ft = ft.to_pydict()
+    assert cnt["nohit_route"] == {f"residual:{k}": v for k, v in collections.Counter(
+        k for k, st in zip(ft["kind"], ft["status"]) if st == "no_hit").items()}
+    assert all((r is None) == (st != "no_hit") for st, r in zip(ft["status"], ft["nohit_route"]))
+    mc = C.read_tsv(os.path.join(gdir, "mag_credit.tsv"))
+    assert [r["mag"] for r in mc] == [TOY_MAG] and mc[0]["contigs_credited"] == mc[0]["read_pairs_credited"] == "0"
+    assert pq.read_table(os.path.join(gdir, "a1_fragments.parquet")).num_rows == 0
+    assert summ["params"]["nohit_rules"]["a1"]["pair_bar"] == list(TOY_A1["A1_PAIR_BAR"])
+    assert cnt["a1"]["read_pair_scale"] == {"pool_json": True, "max_read_pairs": None,
+                                            "n_read_pairs": cnt["read_pairs"]}       # the whole pool
+    assert set(summ["inputs"]) == {"recruit/contig_assignments.tsv"} and summ["inputs"]["recruit/contig_assignments.tsv"]
 
 
 
@@ -2066,7 +2144,9 @@ def test_toy_matches_taxfold_chain(done):
         P.main([cmd, "--run-dir", rd, "--work", W, "--threads", "2"])
     AL.main(_chain_build_argv(rd, W, os.path.join(W, "build")))
     B = os.path.join(W, "build", "amend1_G1m_all")
-    Q.shadow(rd, B, os.path.join(rd, "clusters", "work", "tophits.npz"), SH)
+    TH = os.path.join(rd, "clusters", "work", "tophits.npz")
+    # format version 2 on both sides: the chain's shadow with the no-hit rules and the chain's own hits.npz
+    Q.shadow(rd, B, TH, SH, nohit_rules=True, hits=os.path.join(W, "hits.npz"))
     g = os.path.join(rd, "greedy")
     st, gb, sc = os.path.join(g, "stage"), os.path.join(g, "build"), os.path.join(SH, "clusters")
 
@@ -2087,12 +2167,33 @@ def test_toy_matches_taxfold_chain(done):
     ma, mb = (C.read_json(os.path.join(d, "metrics.json")) for d in (B, gb))
     ma.pop("seconds"), mb.pop("seconds")
     assert ma == mb
-    for n in ("clusters.tsv", "greedy_map.tsv", "fragment_clusters.parquet"):
+    for n in ("clusters.tsv", "greedy_map.tsv", "fragment_clusters.parquet", "mag_credit.tsv", "a1_fragments.parquet"):
         same(os.path.join(sc, n), os.path.join(g, n))
     man = C.read_json(os.path.join(g, "synth", "manifest.json"))
     assert {k: {f: v for f, v in e.items() if f != "calibration"} for k, e in man.items()} == \
         C.read_json(os.path.join(sc, "synth", "manifest.json"))
     assert C.read_json(os.path.join(g, "summary.json"))["counts"] == C.read_json(os.path.join(sc, "summary.json"))["counts"]
+    assert C.read_json(os.path.join(sc, "summary.json"))["nohit_rules"]["a1"] == \
+        {k: v for k, v in C.read_json(os.path.join(g, "summary.json"))["params"]["nohit_rules"]["a1"].items()
+         if k in ("contig_min_cols", "contig_min_identity", "exclude_gate_reverted", "pair_bar")}
+    # shadow()'s default stays format version 1 (taxfold's run_sample.sh): no route column, no new greedy_map columns
+    # or counts, no A1 outputs; its membership files equal the version-2 ones wherever B1 removes nothing (the toy)
+    V1 = os.path.join(root, "shadow_v1")
+    counts1 = Q.shadow(rd, B, TH, V1)
+    s1 = os.path.join(V1, "clusters")
+    assert pq.read_schema(os.path.join(s1, "fragment_clusters.parquet")).names == \
+        ["fragment", "kind", "length", "cluster", "n_tophits", "best_gid", "best_identity", "status"]
+    assert C.read_tsv(os.path.join(s1, "greedy_map.tsv"))[0].keys() == {
+        "cluster", "genome_key", "greedy_genome", "refs", "n_contigs", "n_read_pairs", "contigs_tie_decided",
+        "fold_outcome", "fold_rank", "fold_targets"}
+    assert not any(os.path.exists(os.path.join(s1, n)) for n in Q.NOHIT_FORMAT)
+    assert not {"a1", "nohit_route", "nohit_removed_from_genomes"} & set(counts1)
+    assert "nohit_rules" not in C.read_json(os.path.join(s1, "summary.json"))
+    v2 = C.read_json(os.path.join(g, "summary.json"))["counts"]
+    assert counts1 == {k: v for k, v in v2.items() if k not in ("a1", "nohit_route", "nohit_removed_from_genomes")}
+    same(os.path.join(s1, "clusters.tsv"), os.path.join(g, "clusters.tsv"))
+    t1 = pq.read_table(os.path.join(s1, "fragment_clusters.parquet"))
+    assert t1.equals(pq.read_table(os.path.join(g, "fragment_clusters.parquet")).drop(["nohit_route"]))
 
 
 def test_toy_resume_of_a_moved_run_is_a_no_op(done, monkeypatch):
@@ -2339,6 +2440,208 @@ def test_toy_map_never_reuses_a_paf(toy):
         assert "stale" not in text and text.count("\n") > 0
 
 
+# ------------------------------------------------------------------ format version 2: the no-hit rules (cpg_pool)
+def test_format_outputs_include_the_a1_files(tmp_path):
+    gdir = str(tmp_path / "greedy")
+    outs = G.outputs(gdir, "format")
+    assert [os.path.basename(p) for p in outs[-2:]] == ["mag_credit.tsv", "a1_fragments.parquet"]
+    from mag_pipeline import cpg_pool as Q
+    assert {os.path.basename(p) for p in outs} >= set(Q.NOHIT_FORMAT)
+    for p in outs + [G.record_path(gdir, "format")]:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w").close()
+    G.remove_from(gdir, "format")
+    assert not any(os.path.exists(p) for p in outs + [G.record_path(gdir, "format")])
+
+
+@pytest.mark.parametrize("const,value,param", [("A1_PAIR_BAR", (0.80, 0.97), ("pair_bar", [0.8, 0.97])),
+                                               ("A1_PAIR_BAR", None, ("pair_bar", None)),
+                                               ("A1_CONTIG_MIN_IDENTITY", 0.95, ("contig_min_identity", 0.95)),
+                                               ("A1_EXCLUDE_GATE_REVERTED", True, ("exclude_gate_reverted", True)),
+                                               ("A1_CONTIG_MIN_COLS", 400, ("contig_min_cols", 400))])
+def test_toy_a1_flip_rekeys_format_only(done, monkeypatch, const, value, param):
+    """A flip of one A1 constant (cpg_pool) changes the format key only: a finished run is stale at format, naming
+    --redo format; the earlier records are untouched; --redo format writes the new bar into the record and outputs."""
+    from mag_pipeline import cpg_pool as Q
+    root, rd = done
+    gdir = os.path.join(rd, "greedy")
+    before = _records(gdir)
+    monkeypatch.setattr(Q, const, value)
+    with pytest.raises(G.StaleStage, match=r"^format .*--redo format"):
+        G.run(rd, threads=2, allow_ungated_recruit=True)
+    assert _records(gdir) == before
+    calls = []
+    real = dict(G.BODIES)
+    monkeypatch.setattr(G, "BODIES", {s: (lambda s: lambda ctx, spec: (calls.append(s), real[s](ctx, spec))[1])(s)
+                                      for s in G.SUBSTAGES})
+    G.run(rd, threads=2, allow_ungated_recruit=True, redo="format")
+    assert calls == ["format"]
+    after = _records(gdir)
+    assert all(after[s] == before[s] for s in G.SUBSTAGES if s != "format") and after["format"] != before["format"]
+    summ = C.read_json(os.path.join(gdir, "summary.json"))
+    assert summ["params"]["nohit_rules"]["a1"][param[0]] == param[1] and summ["counts"]["a1"][param[0]] == param[1]
+    mc = C.read_tsv(os.path.join(gdir, "mag_credit.tsv"))[0]
+    if param[0] == "pair_bar":
+        assert (mc["pair_min_coverage"], mc["pair_min_identity"]) == \
+            (("", "") if value is None else (C._cell(value[0]), C._cell(value[1])))
+    else:
+        assert mc[param[0]] == C._cell(param[1])
+
+
+def test_toy_format_keys_step6s_statuses(done):
+    """spec_format stamps recruit/contig_assignments.tsv always (the gate-reverted exclusion's input); its params
+    carry the routes and the A1 bar."""
+    from mag_pipeline import cpg_pool as Q
+    root, rd = done
+    ctx = {"run_dir": rd, "gdir": os.path.join(rd, "greedy")}
+    sp = G.spec_format(ctx, None)
+    table = os.path.join(rd, "recruit", "contig_assignments.tsv")
+    assert sp["inputs"] == {"recruit/contig_assignments.tsv": G.stamp(table)} and G.stamp(table)["sha256"]
+    nr = sp["params"]["nohit_rules"]
+    assert nr["routes"] == list(Q.ROUTES) and nr["skip_routes"] == ["a1_credited"] and nr["route_column"] == "nohit_route"
+    assert {k: nr["a1"][k] for k in Q.a1_params()} == Q.a1_params()
+    assert nr["a1"]["gate_status_input"]["table"] == "recruit/contig_assignments.tsv"
+    json.dumps(sp)                                                       # the record is JSON
+    os.remove(table)
+    assert G.spec_format(ctx, None)["inputs"] == {"recruit/contig_assignments.tsv": None}
+
+
+def test_toy_format_refuses_without_the_build_hits(done):
+    """body_format refuses, before it writes anything, when stage/hits.npz is gone (through run() the hits sub-stage
+    would remake it first: a missing output reruns that sub-stage)."""
+    root, rd = done
+    gdir = os.path.join(rd, "greedy")
+    os.remove(os.path.join(gdir, "stage", "hits.npz"))
+    ctx = {"run_dir": rd, "gdir": gdir}
+    with pytest.raises(FileNotFoundError, match="hits.npz is missing"):
+        G.body_format(ctx, G.spec_format(ctx, None))
+    assert not [n for n in os.listdir(gdir) if n.startswith(G.TMP_PREFIX)]
+
+
+def _landing2_gate():
+    import importlib.util
+    path = os.path.join(os.path.dirname(G.__file__), "analysis", "greedy_stage", "landing2_gate.py")
+    spec = importlib.util.spec_from_file_location("landing2_gate", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _toy_fake_qc(monkeypatch):
+    """CheckM2 and GUNC fakes for any genome names (the toy's genomes are not test_cluster_pool's)."""
+    def fake_checkm2(inp, out, threads=16):
+        names = sorted(f[:-3] for f in os.listdir(inp))
+        _tsv(os.path.join(out, "out", "quality_report.tsv"),
+             [dict(Name=n, Completeness_General="60.0", Completeness_Specific="55.0",
+                   Completeness_Model_Used="Gradient Boost (General Model)", Contamination="2.0") for n in names],
+             ["Name", "Completeness_General", "Completeness_Specific", "Completeness_Model_Used", "Contamination"])
+
+    def fake_gunc(inp, out, threads=16):
+        names = sorted(f[:-3] for f in os.listdir(inp))
+        _tsv(os.path.join(out, "GUNC.progenomes_2.1.maxCSS_level.tsv"),
+             [{"genome": n, "pass.GUNC": "True", "clade_separation_score": "0.1", "contamination_portion": "0",
+               "reference_representation_score": "0.9", "taxonomic_level": "kingdom"} for n in names],
+             ["genome", "pass.GUNC", "clade_separation_score", "contamination_portion",
+              "reference_representation_score", "taxonomic_level"])
+
+    monkeypatch.setattr(Q, "run_checkm2", fake_checkm2)
+    monkeypatch.setattr(Q, "run_gunc", fake_gunc)
+
+
+def test_toy_landing2_gate(done, monkeypatch, tmp_path):
+    """analysis/greedy_stage/landing2_gate.py (import-free recount of A1 and B1) passes on the toy's greedy format,
+    cluster-pool and clearinghouse export (the toy reaches neither rule: its counts are zeros, recounted the same);
+    a tampered count fails (exit 3, the check named); a missing input is exit 2. Read-only on the run."""
+    root, rd = done
+    gate = _landing2_gate()
+    out = str(tmp_path / "gate.json")
+    assert gate.main(["--run-dir", rd, "--out", out]) == 0
+    res = C.read_json(out)
+    assert res["ok"] and res["checks"]["pool"] == {"ok": True, "absent": "no pool/cluster_qc.tsv"}
+    assert res["checks"]["export"] == {"ok": True, "absent": "no clearinghouse/export.json"}
+    summ = C.read_json(os.path.join(rd, "greedy", "summary.json"))
+    assert {k: summ["counts"]["a1"][k] for k in res["evidence"]["recount"] if k in summ["counts"]["a1"]} == \
+        {k: v for k, v in res["evidence"]["recount"].items() if k in summ["counts"]["a1"]}
+    _toy_fake_qc(monkeypatch)
+    _tsv(os.path.join(rd, "final", "refine_summary.tsv"),        # step 9's table for the toy's one MAG (KEEP)
+         [dict(mag=TOY_MAG, status="CONVERGED", keep_final="1", hq_final="0", checkm2_completeness_final="70",
+               checkm2_contamination_final="2", gunc_pass_final="1")],
+         ["mag", "status", "keep_final", "hq_final", "checkm2_completeness_final", "checkm2_contamination_final",
+          "gunc_pass_final"])
+    C.write_json(os.path.join(rd, "final", "manifest.json"), {"_meta": {}, TOY_MAG: {"genomes": ["101.1"]}})
+    CP.run(rd, threads=1, clusters_subdir="greedy")
+    CH.export(rd, clusters_subdir="greedy")
+    before = {os.path.join(d, f): os.path.getmtime(os.path.join(d, f))
+              for d, _, fs in os.walk(rd) for f in fs}
+    assert gate.main(["--run-dir", rd, "--out", out]) == 0
+    res = C.read_json(out)
+    assert res["ok"] and not res["failed"]
+    assert {"pool.join_keys", "pool.join_fields", "pool.manifest_greedy_key", "pool.labels_greedy_key",
+            "export.version", "export.queries_gone_eq_a1_contigs", "export.contig_counts",
+            "export.read_pair_counts", "export.read_pairs_eq_nohit_minus_credited"} <= set(res["checks"])
+    assert {os.path.join(d, f): os.path.getmtime(os.path.join(d, f)) for d, _, fs in os.walk(rd) for f in fs} == before
+    # the gate recounts under the bar the format recorded (summary.json params.nohit_rules.a1), not one of its own: a
+    # run formatted after an a1_bar.py flip passes with that bar (the toy's counts are zeros under any bar)
+    sp = os.path.join(rd, "greedy", "summary.json")
+    flipped = json.loads(json.dumps(summ))
+    new_bar = dict(contig_min_cols=700, contig_min_identity=0.95, exclude_gate_reverted=True, pair_bar=[0.8, 0.97])
+    for rec in (flipped["params"]["nohit_rules"]["a1"], flipped["counts"]["a1"]):
+        rec.update(new_bar)
+    C.write_json(sp, flipped)
+    assert gate.main(["--run-dir", rd, "--out", out]) == 0
+    assert C.read_json(out)["evidence"]["a1_bar"] == new_bar
+    flipped["counts"]["a1"]["pair_bar"] = [0.8, 0.96]                   # counts naming another bar than params: fails
+    C.write_json(sp, flipped)
+    assert gate.main(["--run-dir", rd, "--out", out]) == 3
+    assert C.read_json(out)["failed"] == ["versions.a1_bar_recorded"]
+    C.write_json(sp, summ)
+    # tampered: the summary's A1 count, then the build version; a missing input
+    summ["counts"]["a1"]["contigs_credited"] += 1
+    C.write_json(sp, summ)
+    assert gate.main(["--run-dir", rd, "--out", out]) == 3
+    assert C.read_json(out)["failed"] == ["format.a1_counts"]
+    bp = os.path.join(rd, "greedy", "build", "build.json")
+    C.write_json(bp, dict(C.read_json(bp), version=1))
+    assert gate.main(["--run-dir", rd, "--out", out]) == 3
+    assert C.read_json(out)["failed"] == ["format.a1_counts", "versions"]
+    os.remove(os.path.join(rd, "greedy", "mag_credit.tsv"))
+    assert gate.main(["--run-dir", rd]) == 2
+
+
+def test_landing2_gate_control_profile(tmp_path):
+    """Plan G2's control: the run's GTDB-only profile equals the chain's without column 1 (Sample_file, each run's own
+    path) and in any row order when no pair was credited (a check); with credited pairs only the share shift is
+    reported; a missing profile is 'absent'."""
+    gate = _landing2_gate()
+    head = "Sample_file\tGenome_file\tTaxonomic_abundance\tSequence_abundance\tAdjusted_ANI\tContig_name\n"
+
+    def prof(path, sample, rows):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
+            fh.write(head + "".join(f"{sample}\t{g}\t1.0\t{ab}\t97.0\tc\n" for g, ab in rows))
+    run = tmp_path / "run"
+    mine = str(run / "clearinghouse" / "reads" / "profile_gtdb_r232.tsv")
+    chain = str(tmp_path / "shadow" / "profile_gtdb_r232.tsv")
+    prof(mine, "/runs/S/clearinghouse/reads/nohit_1.fa.gz", [("g1", 2.5), ("g2", 1.25)])
+    prof(chain, "/shadows/S/shadow/clearinghouse/reads/nohit_1.fa.gz", [("g2", 1.25), ("g1", 2.5)])
+    G_ = gate.Gate()
+    gate.check_control_profile(G_, str(run), chain, 0)
+    assert G_.checks["control_profile.equal_without_sample_file"]["ok"]
+    ev = G_.evidence["control_profile"]
+    assert ev["rows_equal"] and not ev["row_order_equal"] and ev["share_shift_pct"] == 0.0
+    assert open(mine).read() != open(chain).read()                     # the raw files differ (Sample_file, order)
+    prof(mine, "/runs/S/x", [("g1", 2.4), ("g2", 1.25)])
+    G_ = gate.Gate()
+    gate.check_control_profile(G_, str(run), chain, 0)
+    assert not G_.checks["control_profile.equal_without_sample_file"]["ok"]
+    G_ = gate.Gate()
+    gate.check_control_profile(G_, str(run), chain, 12)                  # credited pairs: evidence only
+    assert G_.checks == {} and G_.evidence["control_profile"]["share_shift_pct"] == -0.1
+    G_ = gate.Gate()
+    gate.check_control_profile(G_, str(run), str(tmp_path / "missing.tsv"), 0)
+    assert G_.checks["control_profile"]["absent"].startswith("the control profile is missing: ")
+
+
 def _sha(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -2374,15 +2677,17 @@ def _digests(gdir):
                       "assignment.parquet": _table(os.path.join(b, "assignment.parquet")),
                       "metrics.json": _sha(json.dumps(met, sort_keys=True).encode())},
             "format": {**{n: f(os.path.join(gdir, n)) for n in ("clusters.tsv", "greedy_map.tsv",
-                                                                 "synth/manifest.json")},
+                                                                 "synth/manifest.json", "mag_credit.tsv")},
                        "fragment_clusters.parquet": _table(os.path.join(gdir, "fragment_clusters.parquet")),
+                       "a1_fragments.parquet": _table(os.path.join(gdir, "a1_fragments.parquet")),
                        "counts": _sha(json.dumps(C.read_json(os.path.join(gdir, "summary.json"))["counts"],
                                                  sort_keys=True).encode())}}
 
 
 def _input_digests(root):
     """Content digests of the toy's inputs, by the sub-stage that first reads them (gzip decompressed, parquet and
-    npz by content): a change here is the toy's (numpy's streams, the simulator, step 8), not the stage's."""
+    npz by content): a change here is the toy's (numpy's streams, the simulator, step 8, its A1 bar TOY_A1, read while
+    _toy_env's patch is on), not the stage's."""
     rd = os.path.join(root, "run")
     w8 = os.path.join(rd, "clusters", "work")
 
@@ -2401,7 +2706,9 @@ def _input_digests(root):
                       "recruit/plan.json": f(os.path.join(rd, "recruit", "plan.json")),
                       "read_assignments.parquet": _table(os.path.join(rd, "recruit", "read_assignments.parquet")),
                       "lineages.tsv": f(os.path.join(root, "cache", "refdb", "lineages.tsv"))},
-            "format": {"run.json:sample": _sha(json.dumps(C.read_json(os.path.join(rd, "run.json"))["sample"]).encode())}}
+            "format": {"run.json:sample": _sha(json.dumps(C.read_json(os.path.join(rd, "run.json"))["sample"]).encode()),
+                       # the toy's A1 bar (TOY_A1, keyed by value): a change of it is the toy's, not a missed bump
+                       "a1_bar": _sha(json.dumps(CPG.a1_params(), sort_keys=True).encode())}}
 
 
 # the code on each sub-stage's production path: taxfold's modules whole (every helper counts, also those the toy cannot

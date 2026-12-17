@@ -14,8 +14,9 @@ one-sample pilot, not a verdict for the salterns system.
 * GTDB r232 species representatives: 199,923 genomes, as the prebuilt skani database
   (`/scratch1/afreiburger/kbdl_refs/gtdb_r232_skani`) and as sylph's prebuilt
   `gtdb-r232-c200-dbv2.syl2db`.
-* The clearinghouse's `novel_all_representatives`: 78,132 genomes that fall outside GTDB's species
-  (SPIRE 64,161, MGnify 9,844, AllTheBacteria 4,116, BV-BRC 11), as a skani database
+* The clearinghouse's `novel_all_representatives`: 78,132 genomes outside GTDB r220 species
+  (SPIRE 64,161, MGnify 9,844, AllTheBacteria 4,116, BV-BRC 11; the clearinghouse built the set on
+  2026-10-04 against r220, and about 29% of them now fall inside a GTDB r232 species), as a skani database
   (`/scratch1/chenry/kbdl/skani_dbs/ad1c32979e1b4cc897c5f32631e2cc9e`).
 
 A representative stands for its species (95% ANI). A query that misses every representative

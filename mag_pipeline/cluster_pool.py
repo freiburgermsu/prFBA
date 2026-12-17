@@ -38,9 +38,20 @@ final/ object), so its pool entry's genome_path / genome_object_path point there
 changed. Every pool entry records gene_dna: 'built' (built with DNA), 'rebuilt' (resolved as above)
 or 'none', and final_genome_object_path when it was resolved.
 
+The greedy layout (--clusters-subdir greedy, the driver's; landing 2, 2026-12-16). The greedy table must be at the
+greedy stage's current format version (greedy/summary.json 'version' == greedy.VERSIONS['format']) and carry the
+no-hit route column (cpg_pool.ROUTE_COLUMN), else the run is refused before anything is read or written (`greedy
+--redo format`): format version 2 applies B1 (no no_hit fragment stays a genome member), so a version-1 table would be
+QC'd on other bins. manifest.json's _meta records greedy_key (greedy/summary.json's key), and after the pool
+greedy_fold.labels (decision B) writes pool/greedy_fold.tsv and greedy_fold.json: fold candidates, effective_fold
+(candidate AND outcome in greedy_fold.FOLD_FAIL_OUTCOMES), the folded flag, fold_status and targets_in_pool, after a
+join guard between greedy/greedy_map.tsv and cluster_qc.tsv. Labels only: nothing is removed or re-credited, and
+cluster_qc.tsv and the manifest's members are unchanged. `cluster-pool --labels-only` rewrites only the labels, from
+the existing cluster_qc.tsv and manifest.json (no QC), when the manifest's greedy_key is the greedy table's.
+
 Writes only under <run>/pool/: cluster_bins/ (inputs), qc/ (CheckM2, GUNC), cluster_qc.tsv,
-manifest.json (the pool: KEEP MAGs from final/ plus pooled cluster genomes) and REPORT.md.
-Never writes into final/, clusters/ or the rollout.
+manifest.json (the pool: KEEP MAGs from final/ plus pooled cluster genomes), REPORT.md and, for the greedy
+layout, greedy_fold.tsv and greedy_fold.json. Never writes into final/, clusters/, greedy/ or the rollout.
 """
 import collections
 import hashlib
@@ -50,6 +61,7 @@ import shutil
 
 from . import common as C
 from . import gene_seqs as G
+from . import greedy_fold as GF
 from . import qc as Q
 
 STAGE = "cluster-pool"
@@ -222,6 +234,78 @@ def write_bins(members, sources, sample, out_dir):
     return len(members)
 
 
+# ------------------------------------------------------------------------- the greedy layout's checks and labels
+def is_greedy(clusters_subdir):
+    return os.path.normpath(clusters_subdir) == "greedy"
+
+
+def greedy_summary(run_dir, clusters_subdir="greedy"):
+    """greedy/summary.json (the format record), or ValueError naming the remedy when the greedy table is not at the
+    current format version (greedy.VERSIONS['format']), has no key, or lacks the no-hit route column."""
+    import pyarrow.parquet as pq
+    from . import cpg_pool as P
+    from . import greedy as GR
+    d = os.path.join(run_dir, clusters_subdir)
+    sp, table = os.path.join(d, "summary.json"), os.path.join(d, "fragment_clusters.parquet")
+    try:
+        summ = C.read_json(sp) if os.path.isfile(sp) else None
+    except ValueError:
+        summ = None
+    summ = summ if isinstance(summ, dict) else {}
+    has_route = os.path.isfile(table) and P.ROUTE_COLUMN in pq.read_schema(table).names
+    if summ.get("version") != GR.VERSIONS["format"] or not summ.get("key") or not has_route:
+        from .pipeline import greedy_redo_hint                # 'build' when build.json is older too (29 of 39 runs)
+        sub = greedy_redo_hint(run_dir)
+        raise ValueError(
+            f"{d}: greedy format version {summ.get('version')}, key {summ.get('key')}, "
+            f"{'with' if has_route else 'without'} the {P.ROUTE_COLUMN} column; cluster-pool reads greedy format "
+            f"version {GR.VERSIONS['format']} (the no-hit rules): run `greedy --run-dir {run_dir} --redo {sub}` "
+            f"(or the driver's --redo greedy --args 'greedy=--redo {sub}') first")
+    return summ
+
+
+def _remove_labels(out):
+    for n in (GF.LABELS_JSON, GF.LABELS_TSV):            # the record first
+        p = os.path.join(out, n)
+        if os.path.lexists(p):
+            os.remove(p)
+
+
+def write_labels(run_dir, out, clusters_subdir, gsum):
+    """Decision B's labels (greedy_fold) of the greedy genomes from <clusters_subdir>/greedy_map.tsv, the pool's
+    cluster_qc.tsv and manifest.json, into out/greedy_fold.tsv and .json; returns the json's counts."""
+    rows, inputs = GF.label_files(os.path.join(run_dir, clusters_subdir, "greedy_map.tsv"),
+                                  os.path.join(out, "cluster_qc.tsv"), os.path.join(out, "manifest.json"))
+    rec = GF.write(out, rows, inputs, greedy_key=gsum["key"],
+                   extra=dict(clusters_subdir=clusters_subdir, greedy_format_version=gsum.get("version")))
+    C.log(f"fold labels: {json.dumps(rec['counts']['fold_status'])} -> {os.path.join(out, GF.LABELS_TSV)}", STAGE)
+    return rec["counts"]
+
+
+def relabel(run_dir, *, clusters_subdir="greedy", dry_run=False):
+    """`cluster-pool --labels-only`: the labels again from the existing pool (cluster_qc.tsv, manifest.json; no QC,
+    neither touched), refused unless the pool was made from this greedy table (manifest _meta.greedy_key). dry_run:
+    computed and logged, nothing written."""
+    run_dir = os.path.abspath(run_dir)
+    if not is_greedy(clusters_subdir):
+        raise ValueError(f"--labels-only labels the greedy layout (--clusters-subdir greedy), not {clusters_subdir!r}")
+    gsum = greedy_summary(run_dir, clusters_subdir)
+    out = os.path.join(run_dir, "pool")
+    man_p = os.path.join(out, "manifest.json")
+    meta = (C.read_json(man_p).get("_meta") or {}) if os.path.isfile(man_p) else {}
+    if meta.get("clusters_subdir") != clusters_subdir or meta.get("greedy_key") != gsum["key"]:
+        raise ValueError(f"{man_p}: pooled from {meta.get('clusters_subdir')!r} with greedy_key "
+                         f"{meta.get('greedy_key')!r}, the greedy table's key is {gsum['key']!r}: run cluster-pool "
+                         "(the pool, then the labels), not --labels-only")
+    if dry_run:
+        rows, _ = GF.label_files(os.path.join(run_dir, clusters_subdir, "greedy_map.tsv"),
+                                 os.path.join(out, "cluster_qc.tsv"), man_p)
+        c = GF.counts(rows)
+        C.log(f"fold labels (dry run, nothing written): {json.dumps(c['fold_status'])}", STAGE)
+        return c
+    return write_labels(run_dir, out, clusters_subdir, gsum)
+
+
 # ----------------------------------------------------------------------------------- the stage
 def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clusters"):
     """clusters_subdir: the step-8 output to pool: 'greedy' (the greedy stage; the driver's choice since
@@ -229,6 +313,7 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
     pool/ is placed beside a symlinked clusters/ (runs.place_beside_clusters) before anything is written."""
     run_dir = os.path.abspath(run_dir)
     out = os.path.join(run_dir, "pool")
+    gsum = greedy_summary(run_dir, clusters_subdir) if is_greedy(clusters_subdir) else None   # before anything is read
     plan = C.read_json(os.path.join(run_dir, "recruit", "plan.json"))
     groups = plan["groups"]
     mags = _final_mags(run_dir)
@@ -261,6 +346,7 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
         return by_key
     from .runs import place_beside_clusters
     place_beside_clusters(run_dir, "pool")
+    _remove_labels(out)                          # labels of an earlier pool never outlive it
     bins = os.path.join(out, "cluster_bins")
     qd = os.path.join(out, "qc")
     done = os.path.join(qd, "DONE.json")
@@ -287,6 +373,9 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
                   "keep", "hq", "n50"):
             v[f] = q.get(f) if q else None
     crow = [by_key[k] for k in sorted(by_key, key=lambda k: by_key[k]["cluster"])]
+    if gsum is not None and greedy_summary(run_dir, clusters_subdir).get("key") != gsum["key"]:
+        raise RuntimeError(f"{os.path.join(run_dir, clusters_subdir)} changed while the pool ran (greedy key "
+                           f"{gsum['key']}): rerun cluster-pool")
     C.write_tsv(os.path.join(out, "cluster_qc.tsv"),
                 [{c: (";".join(map(str, r[c])) if isinstance(r[c], list) else r[c]) for c in TSV_COLUMNS}
                  for r in crow], TSV_COLUMNS)
@@ -296,11 +385,14 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
         _meta=dict(stage="mag_pipeline cluster-pool (decision 8)", created=C.now_ct(), run_dir=run_dir,
                    rule="MAGs: final KEEP (CheckM2 >= 50 / < 10, GUNC pass). Cluster genomes: the same filters "
                         "on the cluster's member-contig bin; flagged, and pooled only if they pass.",
-                   clusters_subdir=clusters_subdir, summary=summ, code=C.code_provenance(),
+                   clusters_subdir=clusters_subdir, **({"greedy_key": gsum["key"]} if gsum is not None else {}),
+                   summary=summ, code=C.code_provenance(),
                    gene_dna=dict(collections.Counter(v.get("gene_dna", "none") for v in pool.values()),
                                  rebuilds_root=C.GENE_DNA_REBUILDS or None)),
         **pool))
     write_report(os.path.join(out, "REPORT.md"), run_dir, summ, crow)
+    if gsum is not None:                         # decision B's labels, after the pool (greedy_fold)
+        summ = dict(summ, fold_labels=write_labels(run_dir, out, clusters_subdir, gsum))
     C.log(f"pool: {summ['pool_mags']} MAGs + {summ['pool_clusters']} cluster genomes "
           f"({summ['pool_clusters_on_mag_reference']} on a MAG's reference)", STAGE)
     return summ
@@ -371,5 +463,10 @@ def add_cli(sub):
     p.add_argument("--clusters-subdir", default="clusters",
                    help="step-8 output to pool: greedy (the greedy stage; the driver's), clusters (default) or "
                         "clusters_v3 (cluster-merge, retired)")
-    p.set_defaults(fn=lambda a: run(a.run_dir, threads=a.threads, dry_run=a.dry_run, force=a.force,
-                                    clusters_subdir=a.clusters_subdir))
+    p.add_argument("--labels-only", action="store_true",
+                   help="greedy layout: rewrite only pool/greedy_fold.tsv and .json (decision B's fold labels) from the "
+                        "existing cluster_qc.tsv and manifest.json; no QC, the pool untouched")
+    p.set_defaults(fn=lambda a: (relabel(a.run_dir, clusters_subdir=a.clusters_subdir, dry_run=a.dry_run)
+                                 if a.labels_only else
+                                 run(a.run_dir, threads=a.threads, dry_run=a.dry_run, force=a.force,
+                                     clusters_subdir=a.clusters_subdir)))

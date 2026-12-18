@@ -1752,3 +1752,16 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - HELD: list_L2_build_shadow_pilot2 (R2_B_D2, R2A_B_H2O). Taxfold's re-binning pilot (explore_ab, option b)
     reads their greedy/fragment_clusters.parquet and greedy_map.tsv. Start that list only after taxfold sends
     "pilot done with R2_B_D2 and R2A_B_H2O".
+- 12-18 ~2:50 AM CST, orchestrator: redo lanes at 13 of 39 passed (rc=0 + gate ok), all 9 format samples done.
+  - Build lane: 24 of 24 admitted at 12:30 AM; R1_A_D1 passed at 2:03 AM.
+  - Taxfold released R2_B_D2 and R2A_B_H2O at 2:45 AM: its re-binning pilot is finished, and no reader of their
+    greedy/ was found. They're queued as unit magp-greedyL2-pilot2 (/mnt/hot/magp_greedyB/run_L2_pilot2_after_lanes.sh).
+    It waits for magp-greedyL2-lanes and runs only if lane.status ends with "lane: done"; both passed a dry run.
+  - Reviewed taxfold's explore_ab/REPORT.md (options a/b; uncommitted, taxfold tree), before it goes to Andrew.
+    - Confirmed: the floors (assembly and MaxBin2 1 kb; MetaBAT2 and CONCOCT 2.5 kb); arm R = landing-2 R2_C_D2
+      queries.fa exactly; the 150 class B abstentions.
+    - Resolved its open item 13: the INV vs R gap of 897 contigs = 797 below-bar contigs + 100 B1 contigs
+      (185,613 bp = the "unexplained" 0.19 Mbp).
+    - Flagged: its five-sample next step must wait for "gate ok" on those samples' redo. Adopting new MAGs writes
+      final/ and mags_kept/, needs Andrew's OK, and should wait until switch-over B's old-vs-new comparison is
+      closed.

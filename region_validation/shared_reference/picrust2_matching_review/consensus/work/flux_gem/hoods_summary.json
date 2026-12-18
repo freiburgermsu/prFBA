@@ -1,0 +1,18 @@
+{
+ "fl_fallback_reps": 0,
+ "fl_ok": 199,
+ "v4_fallback_reps": 0,
+ "v4_ok": 200,
+ "fl_empty": 1,
+ "fl_n_nbrs_median": 27.0,
+ "fl_n_cons_median": 1339.0,
+ "fl_w_src_species_share_max": 0.2746473895060333,
+ "fl_w_src_species_share_mean": 0.00138013763570871,
+ "fl_w_nopgfam_share_mean": 0.008303226063320393,
+ "v4_n_nbrs_median": 31.5,
+ "v4_n_cons_median": 1184.0,
+ "v4_w_src_species_share_max": 0.09716862388330817,
+ "v4_w_src_species_share_mean": 0.00048584311941654085,
+ "v4_w_nopgfam_share_mean": 0.0142259973190322,
+ "fetch_needed_round1": 662
+}

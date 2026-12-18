@@ -1,0 +1,122 @@
+{
+ "control": {
+  "total": {
+   "n": 2887,
+   "nbr_equal": 2887,
+   "pred_equal": 2887
+  },
+  "by_fold": {
+   "0": {
+    "n": 609,
+    "nbr_equal": 609,
+    "pred_equal": 609,
+    "diffs": []
+   },
+   "1": {
+    "n": 557,
+    "nbr_equal": 557,
+    "pred_equal": 557,
+    "diffs": []
+   },
+   "2": {
+    "n": 576,
+    "nbr_equal": 576,
+    "pred_equal": 576,
+    "diffs": []
+   },
+   "3": {
+    "n": 574,
+    "nbr_equal": 574,
+    "pred_equal": 574,
+    "diffs": []
+   },
+   "4": {
+    "n": 571,
+    "nbr_equal": 571,
+    "pred_equal": 571,
+    "diffs": []
+   }
+  }
+ },
+ "meta": {
+  "0": {
+   "fold": 0,
+   "abstain_mismatch": 0,
+   "missing_record": 0,
+   "fallback_reps": 0,
+   "no_nbr_answered": 0,
+   "forced_nofloor": 1014,
+   "forced_reps": 0,
+   "forced_empty": 5,
+   "n_md5": 12770,
+   "n_excluded_nbrs": 0,
+   "excl_weight_share_mean": 0.0,
+   "excl_weight_share_max": 0.0,
+   "seconds": 411.4
+  },
+  "1": {
+   "fold": 1,
+   "abstain_mismatch": 0,
+   "missing_record": 0,
+   "fallback_reps": 0,
+   "no_nbr_answered": 0,
+   "forced_nofloor": 1528,
+   "forced_reps": 2,
+   "forced_empty": 9,
+   "n_md5": 11103,
+   "n_excluded_nbrs": 0,
+   "excl_weight_share_mean": 0.0,
+   "excl_weight_share_max": 0.0,
+   "seconds": 316.4
+  },
+  "2": {
+   "fold": 2,
+   "abstain_mismatch": 0,
+   "missing_record": 0,
+   "fallback_reps": 0,
+   "no_nbr_answered": 0,
+   "forced_nofloor": 1144,
+   "forced_reps": 0,
+   "forced_empty": 10,
+   "n_md5": 11221,
+   "n_excluded_nbrs": 0,
+   "excl_weight_share_mean": 0.0,
+   "excl_weight_share_max": 0.0,
+   "seconds": 337.9
+  },
+  "3": {
+   "fold": 3,
+   "abstain_mismatch": 0,
+   "missing_record": 0,
+   "fallback_reps": 0,
+   "no_nbr_answered": 0,
+   "forced_nofloor": 1390,
+   "forced_reps": 1,
+   "forced_empty": 2,
+   "n_md5": 10850,
+   "n_excluded_nbrs": 0,
+   "excl_weight_share_mean": 0.0,
+   "excl_weight_share_max": 0.0,
+   "seconds": 311.1
+  },
+  "4": {
+   "fold": 4,
+   "abstain_mismatch": 0,
+   "missing_record": 0,
+   "fallback_reps": 0,
+   "no_nbr_answered": 0,
+   "forced_nofloor": 1351,
+   "forced_reps": 0,
+   "forced_empty": 6,
+   "n_md5": 11360,
+   "n_excluded_nbrs": 0,
+   "excl_weight_share_mean": 0.0,
+   "excl_weight_share_max": 0.0,
+   "seconds": 338.5
+  }
+ },
+ "rxn_role_check": [
+  223,
+  223
+ ]
+}

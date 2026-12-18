@@ -64,7 +64,9 @@ Building from a prebuilt --selection that is gene_data:"estimated" is refused un
 
 FEATURE PROBABILITY (--pfunc, default e3). The merge writes p = k/n (the share of the ASV's n
 built source genomes carrying the feature's function string). `--pfunc e3` (the DEFAULT since
-the 10k-panel gate passed, 2026-11-12) replaces it, for ASVs with n >= --pfunc-min-n (2)
+the 10k-panel gate passed, 2026-11-12) replaces it, for ASVs with n >= --pfunc-min-n (1 since
+2026-12-17: EVERY selection size, a single source genome included, Andrew "proceed with E3 even
+for n=1"; it was 2, and n = 1 kept k/n = 1.0, up to then -- `--pfunc-min-n 2` reproduces that)
 built source genomes, by the Stage E/O estimator E3 (pfunc_estimator.py: identity-weighted
 16S neighbours + NCBI family/order prior, PGFam namespace), in BOTH written copies
 ({asv}.json and genome_objects/{asv}.json, features and CDS); features without a PGFam and
@@ -84,6 +86,24 @@ gating_rule, min_n}. It does not reproduce the shipped k/n builds: they mix RefS
 (see BV-BRC ANNOTATION ONLY above).
 reweight_build_e3.py applies E3 to an existing k/n build (copy-on-write) with the same code.
 
+GENE CONTENT (--content, default union = CONTENT_DEFAULT). `--content union` is the merge above,
+byte-identical to this code without the flag (no manifest key is added). `--content vote` (Andrew,
+2026-12-16/17; the release default flips only after its gates) replaces each answered ASV's gene
+content by the consensus vote (consensus_vote.py, rule id in the manifest _meta.content): the
+identity-weighted PGFam vote over the ASV's 16S neighbours (first 100 audit hits, stage 0, one per
+species, reps not first, K 100, tau 0.02), families with q >= 0.5 - 1e-12 entering with the function
+strings of their first carrier (weight order, <= 8) whose BV-BRC PATRIC dict holds the family
+(carriers missing from the genome cache are fetched with an atomic write unless
+--content-no-fetch), plus the built reps' PGFam-less functions (F2). Abstention, the reps, and the
+taxonomy (the merge of the reps) are unchanged; provenance 'genomes' stays the reps and
+'donor_genomes' lists the donors. Pricing, at EVERY n (n = 1 included, Andrew 2026-12-17): E3 on
+the vote genome (--pfunc e3; features E3 does not price keep the vote's initial p) or the initial p
+(--pfunc kn); an E3 failure keeps the vote genome at its initial p (content 'pricing_error').
+The PGFam store covers both neighbour orders for every answered ASV (one pass, shared with E3); an
+ASV with no usable neighbour, an empty vote or an error in the vote keeps the union genome
+(manifest 'content' applied false). --content vote needs --builder fast. reweight_build_e3.py
+refuses vote builds.
+
 INPUT STAMPS (every --pfunc mode, for reweight_build_e3.py's drift checks; no per-ASV file
 changes): the manifest _meta gains 'selection_stamp' = {sha256, size, mtime_ns} of the
 selection audit as read (--selection) or written (--hits), and 'source_digests' (a record of)
@@ -102,6 +122,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 from collections import Counter
@@ -329,14 +350,26 @@ def fetch_source_genome(gid, builder):
 def build_genome(gid, cache_dir, builder):
     """The source genome dict for one genome id: read from cache_dir/{gid}.json when present
     (load_source_genome), else built (fetch_source_genome) and cached. Either way it holds
-    only BV-BRC PATRIC-annotation features."""
+    only BV-BRC PATRIC-annotation features. The cache write is atomic ({gid}.json.tmp.<pid>.
+    <thread>, then os.replace, as deployment_d100/build_d100.py's patch does; a failed write
+    removes the temp file), so a reader (another worker, a --content vote donor walk) never
+    sees a partial file; the file's bytes are the ones a plain json.dump writes."""
     os.makedirs(cache_dir, exist_ok=True)
     path = os.path.join(cache_dir, f"{gid}.json")
     if os.path.exists(path):
         return load_source_genome(path)
     g = fetch_source_genome(gid, builder)
-    with open(path, "w") as f:
-        json.dump(g, f)
+    tmp = f"{path}.tmp.{os.getpid()}.{threading.get_ident()}"
+    try:
+        with open(tmp, "w") as f:
+            json.dump(g, f)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
     return g
 
 
@@ -468,7 +501,9 @@ def add_pfunc_args(ap, default="e3"):
                         "annotation only")
     g.add_argument("--pfunc-min-n", type=int, default=P.MIN_N,
                    help="E3 replaces k/n only when at least this many source genomes were built "
-                        f"(default {P.MIN_N}; Stage O's gain is established only at n >= 2)")
+                        f"(default {P.MIN_N} since 2026-12-17: every selection size, a single "
+                        "source genome included; 2 was the earlier released value, Stage O's "
+                        "gain being established only at n >= 2, and reproduces those builds)")
     g.add_argument("--pfunc-dedup", choices=["species", "genome"], default="species",
                    help="E3 neighbour dedup (default species: one neighbour per BV-BRC species)")
     g.add_argument("--pfunc-pgfam-cache", default=P.DEFAULT_PGFAM_CACHE,
@@ -583,7 +618,11 @@ def anchor_candidates(rec, built_ids=None):
     unreadable, an uncached one can fail to fetch, and reps often sit in different families
     (cross-phylum merges) -- so EVERY rep is a candidate. Measured on the d100 deployments'
     n >= 2 ASVs (2026-11-12) this enlarges the store by ~13% (EmilyKin 21,003 -> 23,709
-    genomes, codiffusion 20,774 -> 23,262), all of them already in the shared PGFam cache."""
+    genomes, codiffusion 20,774 -> 23,262), all of them already in the shared PGFam cache.
+    At --pfunc-min-n 1 (the default since 2026-12-17) every answered ASV is in scope, which
+    enlarges the store again: measured 2026-12-17 on the two d100 audits, E3 needs 30,807
+    genomes for EmilyKin (21,026 at min_n 2) and 29,782 for codiffusion (20,823), and a vote
+    build's single shared store 31,003 and 29,994."""
     reps = [str(s["genome_id"]) for s in rec.get("selected") or []]
     if not reps:
         return []
@@ -595,7 +634,7 @@ def anchor_candidates(rec, built_ids=None):
 def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species",
                   pgfam_cache=P.DEFAULT_PGFAM_CACHE, catalogue=P.DEFAULT_CATALOGUE, fetch=True,
                   fetch_workers=8, n_by_asv=None, built_by_asv=None, allow_stale=False,
-                  preflight=None, code_files=None, taxdb="auto", log=print):
+                  preflight=None, code_files=None, taxdb="auto", log=print, extra_genomes=None):
     """Build the PfuncContext for a run, ONCE, before any merge (spec: one PGFam pass per run).
 
     records: {asv: selection-audit record} of the ASVs the run builds. An ASV is in E3 scope
@@ -615,6 +654,10 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
     `pgfam_cache`) -> SystemExit unless allow_stale, or unless `preflight` (pfunc_preflight's
     snapshot) shows it was current when the run started and the cache has changed since
     (this run's selection/prefetch wrote to it: warned, recorded as staled_by_this_run).
+
+    extra_genomes: more genome ids for the same single ensure() pass (a --content vote build
+    passes consensus_vote.required_genomes of every answered ASV, so E3 and the vote share one
+    store); None (every other caller) leaves the store and the stamp exactly as before.
 
     Returns (PfuncContext, meta) -- meta is the manifest _meta['pfunc'] stamp. kn: only
     {estimator, estimator_id, gating_rule, min_n}. e3: estimator, parameters, gating rule,
@@ -663,6 +706,9 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
         anchors = anchor_candidates(
             rec, built_ids=(built_by_asv or {}).get(asv) if built_by_asv is not None else None)
         need |= P.required_genomes(rec, cat, dedup=dedup, taxdb=taxdb, anchors=anchors)
+    n_e3_need = len(need)
+    if extra_genomes:
+        need |= {str(g) for g in extra_genomes}
     pdir = os.path.join(out_dir, PFUNC_DIR)
     os.makedirs(pdir, exist_ok=True)
     store = P.PGFamStore()
@@ -695,10 +741,339 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
                         "absent_examples": sorted(store.missing)[:20], **st},
         "seconds_prepare": round(time.time() - t0, 1),
     })
+    if extra_genomes:
+        meta["pgfam_store"]["genomes_needed_by_e3"] = n_e3_need
+        meta["pgfam_store"]["genomes_added_for_content_vote"] = len(need) - n_e3_need
     if log:
         log(f"[pfunc] E3 store: {len(store)}/{len(need)} genomes for {n_scope} in-scope ASVs "
             f"({len(store.missing)} absent; {st.get('fetched', 0)} fetched) in {time.time() - t0:.0f}s")
     return PfuncContext("e3", min_n=min_n, dedup=dedup, store=store, catalogue=cat), meta
+
+
+# --------------------------------------------------------------------------- content (--content)
+# Gene content of a 16S synthetic genome: 'union' (the exact-tie union of the selected reps' genes,
+# the merge as it has always been) or 'vote' (the consensus vote, consensus_vote.py; Andrew,
+# 2026-12-16/17). The release default stays 'union' until the vote's gates pass; mag_pipeline
+# calls build_for_asv(..., pfunc=None) with no content argument and is unaffected.
+CONTENT_DEFAULT = "union"
+CONTENT_MODES = ("union", "vote")
+
+
+def _cv():
+    """consensus_vote, imported on first use: a union build (and mag_pipeline, whose code
+    snapshots symlink this file but not modules added after the snapshot) never imports it."""
+    import consensus_vote
+    return consensus_vote
+
+
+def add_content_args(ap, default=None):
+    """The gene-content flags, shared by the serial and parallel builders and build_d100 (which
+    forwards them)."""
+    default = default or CONTENT_DEFAULT
+    g = ap.add_argument_group("gene content (--content)")
+    g.add_argument("--content", choices=list(CONTENT_MODES), default=default,
+                   help=f"gene content of each answered ASV (default {default}): union = the "
+                        "exact-tie union of the selected reps' functions (the merge); vote = the "
+                        "consensus vote (consensus_vote.py: identity-weighted PGFam vote over the "
+                        "16S neighbours, q >= 0.5, donor features, F2; the reps stay the taxonomic "
+                        "call and the abstention rule). Priced by --pfunc at every selection "
+                        "size (n = 1 included): e3 = E3 on the vote genome; kn = the vote's "
+                        "initial p")
+    g.add_argument("--content-no-fetch", action="store_true",
+                   help="(--content vote) never fetch a carrier's genome dict from BV-BRC: a "
+                        "carrier missing from the genome cache is skipped in the donor walk "
+                        "(PGFam sets follow --pfunc-no-fetch)")
+    return g
+
+
+def content_preflight(mode, pgfam_cache, builder="fast", log=print):
+    """Check, BEFORE selection, that a vote run can prepare its PGFam store: the PGFam cache
+    exists, and the builder is 'fast' (donor detection reads each feature's pgfam_id, which the
+    fast builder's dicts carry). None for union."""
+    if mode not in CONTENT_MODES:
+        raise SystemExit(f"[content] --content must be one of {CONTENT_MODES}, not {mode!r}")
+    if mode != "vote":
+        return None
+    if builder != "fast":
+        raise SystemExit("[content] --content vote needs --builder fast: the donor rule reads each "
+                         "source feature's pgfam_id, which only the fast builder's dicts carry")
+    if not pgfam_cache or not os.path.exists(pgfam_cache):
+        raise SystemExit(f"[content] PGFam cache {pgfam_cache} not found (--pfunc-pgfam-cache); "
+                         f"--content vote cannot run")
+    if log:
+        log(f"[content] preflight: consensus vote, PGFam cache {os.path.abspath(pgfam_cache)}")
+    return {"pgfam_cache": os.path.abspath(pgfam_cache)}
+
+
+def content_required_genomes(records):
+    """The genome ids a vote run's PGFam store must hold: consensus_vote.required_genomes (the
+    reps_first=False and reps_first=True neighbour lists) of every answered ASV (n >= 1)."""
+    CV = _cv()
+    need = set()
+    for rec in records.values():
+        if rec.get("selected"):
+            need |= CV.required_genomes(rec)
+    return need
+
+
+def _external_file_provenance(path):
+    """{path, sha256, git_head, git_status} of a module outside the prFBA repo (the merge)."""
+    path = os.path.abspath(path)
+    d = os.path.dirname(path)
+
+    def git(*a):
+        try:
+            r = subprocess.run(["git", "-C", d, *a], capture_output=True, text=True, timeout=30)
+            return r.stdout if r.returncode == 0 else None
+        except Exception:
+            return None
+    head = git("rev-parse", "HEAD")
+    st = git("status", "--porcelain", "--", os.path.basename(path))
+    return {"path": path, "sha256": _sha256_file(path) if os.path.exists(path) else None,
+            "git_head": head.strip() if head else None,
+            "git_status": None if st is None else (st.splitlines()[0][:2] if st.strip() else "")}
+
+
+def _side_file_ids(path):
+    if path and os.path.exists(path):
+        with open(path) as f:
+            return frozenset(json.load(f))
+    return frozenset()
+
+
+class ContentContext:
+    """What build_for_asv needs for --content vote (None or mode 'union': the union build,
+    unchanged). `store` is the run's PGFamStore (the E3 one in an e3 run), read-only during the
+    build (shared with fork-started workers); `fetched` the ids whose PGFam set came from BV-BRC
+    for this run (OUT/pfunc/pgfam_fetched.json); fetch_donors: fetch a carrier's genome dict
+    missing from the genome cache (atomic write)."""
+
+    def __init__(self, mode="union", store=None, fetched=frozenset(), fetch_donors=True,
+                 pricing="e3", min_n=P.MIN_N, dedup="species"):
+        if mode not in CONTENT_MODES:
+            raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
+        if mode == "vote" and store is None:
+            raise ValueError("content mode 'vote' needs a PGFam store")
+        if pricing not in ("e3", "kn"):
+            raise ValueError(f"content pricing must be 'e3' or 'kn', not {pricing!r}")
+        self.mode, self.store, self.fetched = mode, store, frozenset(fetched or ())
+        self.fetch_donors, self.pricing = bool(fetch_donors), pricing
+        # the e3 run's --pfunc-min-n / --pfunc-dedup: named in the rule id and pricing rule
+        self.min_n, self.dedup = int(min_n), dedup
+
+    @property
+    def vote(self):
+        return self.mode == "vote"
+
+    @property
+    def rule_id(self):
+        return (_cv().rule_id(self.pricing, min_n=self.min_n, dedup=self.dedup)
+                if self.vote else "union")
+
+    def apply(self, asv, synth, rec, sources, built_ids, *, genome_cache_dir, builder,
+              pfunc=None, digests=None):
+        """The vote on one merged genome, in place (consensus_vote; spec D1-D7). `synth` is the
+        union merge of the built reps (`sources`, ids `built_ids`): its header (taxonomy,
+        scientific_name, source_id ...) is kept and its features are replaced by the vote's.
+        Pricing (D1, Andrew 2026-12-17), n = len(built_ids), at EVERY n (n = 1 included):
+          pfunc e3     PE.reweight_asv (the released E3: reps_first=True neighbours, clade
+                       prior, this store) on the vote genome with sources = reps + donors; a
+                       feature E3 does not price (no PGFam, E3 = 0, no estimate, or
+                       n < pfunc.min_n) keeps its initial p;
+          otherwise    the initial p everywhere (consensus_vote step 7).
+        An E3 FAILURE keeps the vote genome at its initial p (every probability restored, the
+        error logged, counted as 'pricing_error'), instead of throwing the vote away (Andrew,
+        2026-12-17); only the vote itself failing falls back to the union genome.
+        Raises consensus_vote.NoUsableNeighbour (D6) or any error from the vote; the caller then
+        keeps the union genome. Returns (diag, extra): extra = {pfunc_diag, probability_initial,
+        donor_genomes, donor_digests}."""
+        CV = _cv()
+        n = len(built_ids)
+        log = lambda m: print(f"[{asv}] {m}", flush=True)       # noqa: E731
+        load = CV.atomic_cache_loader(genome_cache_dir, builder, self.fetch_donors,
+                                      load_source_genome, fetch_source_genome, log=log)
+        res = CV.vote_content(rec, sources, self.store, load, self.fetched)
+        items = CV.vote_items(sources, res["donor_dicts"], res["donors"], res["weights"])
+        if not items:
+            raise CV.NoUsableNeighbour("the vote produced no feature (no voted family with a "
+                                       "donor, no F2 function)")
+        donor_ids = res["diag"]["donor_genomes"]
+        donor_dicts = [res["donor_dicts"][g] for g in donor_ids]
+        CV.rewrite_features(synth, asv, items, res["weights"])
+        route = res["route"]
+        pf_diag, replaced, pricing_error = None, {}, False
+        if pfunc is not None and pfunc.e3:
+            rep_dig = digests if digests is not None else P.source_digests(built_ids, sources)
+            snap = _snapshot_probabilities(synth)
+            try:
+                pf_diag, replaced = pfunc.reweight(synth, rec, list(sources) + donor_dicts, n,
+                                                   built_ids=built_ids, source_digests=rep_dig)
+            except Exception as exc:      # noqa: BLE001  the vote stands, priced at its initial p
+                _restore_probabilities(snap)
+                replaced, pricing_error = {}, True
+                pf_diag = {"estimator": P.ESTIMATOR_NAME, "mode": pfunc.mode, "n_built": n,
+                           "min_n": pfunc.min_n, "applied": False,
+                           "reason": f"error: {type(exc).__name__}: {str(exc)[:300]}"}
+                log(f"[vote] E3 pricing failed ({pf_diag['reason']}); the vote genome keeps its "
+                    f"initial probabilities")
+            if pf_diag and not pf_diag.get("applied"):
+                # reweight_asv's 'every estimate was 0 (kept k/n)' is the union genome's wording;
+                # this genome keeps the vote's initial p (review 2026-12-17)
+                pf_diag = {**pf_diag, "reason": P.vote_e3_reason(pf_diag.get("reason"))}
+        pricing = Counter()
+        fn_of = {f["id"]: f["functions"][0] for f in synth.get("features") or ()}
+        for fid, fn in fn_of.items():
+            if fid in replaced:
+                pricing["e3"] += 1
+            else:
+                pricing[f"initial_{route[fn].replace('+', '_')}"] += 1
+        diag = {**res["diag"], "rule_id": self.rule_id, "applied": True, "reason": None,
+                "n_built": n, "pricing": dict(pricing), "pricing_error": pricing_error,
+                "pricing_e3_zero_kept_initial": (pf_diag or {}).get("n_zero_kept_kn"),
+                "n_features": len(fn_of)}
+        extra = {"pfunc_diag": pf_diag, "probability_initial": replaced,
+                 "donor_genomes": donor_ids,
+                 "donor_digests": P.source_digests(donor_ids, donor_dicts)}
+        return diag, extra
+
+
+def content_pricing_rule(min_n=P.MIN_N, dedup="species"):
+    """The manifest content_meta.pricing_rule text, with the e3 run's --pfunc-min-n and
+    --pfunc-dedup (the released 1 and species give CONTENT_PRICING_RULE)."""
+    m = max(1, int(min_n))
+    e3_scope = ("every n (n >= 1, a single source genome included) with --pfunc e3" if m == 1 else
+                f"n >= {m} (--pfunc-min-n {int(min_n)}) with --pfunc e3")
+    below = "" if m == 1 else f" n < {m} with --pfunc e3: the initial p (E3 not applied)."
+    return ("n = built reps. Initial p: a voted function = max q over the families that donate "
+            "it; an F2 function = k/n over the built reps; both = the max. "
+            f"{e3_scope}: the released E3 (pfunc_estimator.reweight_asv: reps_first=True "
+            f"neighbours, {dedup} dedup, family->order clade prior, this run's store) on the vote "
+            "genome with sources = reps + donors; features E3 does not price (no PGFam, E3 = 0, "
+            f"no estimate) keep the initial p.{below} --pfunc kn: the initial p at every n. "
+            "An E3 failure keeps the vote genome at its initial p (content 'pricing_error').")
+
+
+CONTENT_PRICING_RULE = content_pricing_rule()
+
+
+def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P.DEFAULT_PGFAM_CACHE,
+                    fetch=True, fetch_donors=True, fetch_workers=8, need=None, code_files=None,
+                    log=print):
+    """Build the ContentContext for a run, ONCE, before any merge. union -> (ContentContext
+    ('union'), None): nothing is read or written. vote -> the PGFam store: the e3 run's store
+    (prepare_pfunc already filled it with content_required_genomes through extra_genomes), else
+    a new store filled by ONE ensure() pass (side file OUT/pfunc/pgfam_fetched.json, then the
+    shared cache, streamed and never written, then BV-BRC when `fetch`) and saved to
+    OUT/pfunc/pgfam_store.json. Returns (ContentContext, meta): meta is the manifest
+    _meta['content_meta'] stamp (the caller adds the counts, consensus_vote.counts)."""
+    if mode not in CONTENT_MODES:
+        raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
+    if mode == "union":
+        return ContentContext("union"), None
+    CV = _cv()
+    t0 = time.time()
+    if need is None:
+        need = content_required_genomes(records)
+    pdir = os.path.join(out_dir, PFUNC_DIR)
+    os.makedirs(pdir, exist_ok=True)
+    side = os.path.join(pdir, PFUNC_FETCHED)
+    st = {}
+    if pfunc is not None and pfunc.e3:
+        store = pfunc.store
+        want = set(need) - store.genome_ids() - store.missing
+        if want:     # prepare_pfunc was not given extra_genomes: one more pass for the rest
+            st = store.ensure(want, cache_path=pgfam_cache, side_path=side, fetch=fetch,
+                              workers=fetch_workers, log=log)
+            store.save(os.path.join(pdir, PFUNC_STORE))
+        shared = True
+    else:
+        store = P.PGFamStore()
+        if need:
+            st = store.ensure(need, cache_path=pgfam_cache, side_path=side, fetch=fetch,
+                              workers=fetch_workers, log=log)
+        store.save(os.path.join(pdir, PFUNC_STORE))
+        shared = False
+    fetched = _side_file_ids(side) & store.genome_ids()
+    pricing = "e3" if (pfunc is not None and pfunc.e3) else "kn"
+    e3_min_n = pfunc.min_n if pricing == "e3" else P.MIN_N
+    e3_dedup = pfunc.dedup if pricing == "e3" else "species"
+    ctx = ContentContext("vote", store=store, fetched=fetched, fetch_donors=fetch_donors,
+                         pricing=pricing, min_n=e3_min_n, dedup=e3_dedup)
+    files = list(code_files or PFUNC_PROVENANCE_FILES)
+    cvf = os.path.abspath(CV.__file__)
+    if cvf not in [os.path.abspath(f) for f in files]:
+        files.append(cvf)
+    meta = {
+        "rule_id": ctx.rule_id, "mode": "vote", "reference": CV.REFERENCE,
+        "parameters": {"K": CV.K, "tau": CV.TAU, "hits_used": CV.HITS_USED, "dedup": CV.DEDUP,
+                       "reps_first": CV.REPS_FIRST, "THR": CV.THR, "TOPC": CV.TOPC,
+                       "unit": "PGFam (BV-BRC PATRIC)", "f2": "PGFam-less functions of the built reps"},
+        "neighbours": "pfunc_estimator.neighbours_from_decisions(rec, dedup='species', "
+                      "reps_first=False) over the first 100 audit decisions",
+        "keep_filter": "neighbours absent from the PGFam store or with an empty set are dropped; "
+                       "q renormalised over the kept ones",
+        "donor_rule": "first carrier (weight order, <= TOPC) whose BV-BRC PATRIC dict has a feature "
+                      "with the family's pgfam_id; all its function strings in that family; "
+                      "carriers missing from the genome cache are "
+                      + ("fetched (atomic write)" if fetch_donors else "skipped (--content-no-fetch)")
+                      + "; no donor -> the family is dropped and counted",
+        "pricing_rule": content_pricing_rule(e3_min_n, e3_dedup), "pricing": pricing,
+        "abstention": "the selector's (n_selected == 0), unchanged",
+        "fallback": "an answered ASV with no usable neighbour, a vote with no feature (no voted "
+                    "family with a donor AND no F2 function: D6 extended to the empty vote, "
+                    "Andrew 2026-12-17), or any error in the vote path keeps the union genome "
+                    "(manifest 'content' applied false, with the reason). An E3 PRICING failure "
+                    "is not a fallback: the vote genome stands at its initial p "
+                    "('pricing_error'); a vote with voted families but no donor still ships its "
+                    "F2 functions",
+        "taxonomy": "the union merge of the built reps (scientific_name, taxonomy, source_id)",
+        "prevalence_tags": "selection_provenance / source_genome_count / gene_union are computed "
+                           "over the built reps as in a union build; donor-only functions are "
+                           "tagged 'unknown' (source_genome_count 0)",
+        "provenance_keys": "provenance/{asv}.json: genomes = built reps, donor_genomes, content "
+                           "(diagnostics), probability_initial ({fid: initial p} E3 replaced), "
+                           "pfunc (E3 pricing diagnostics)",
+        "code_provenance": code_provenance(files),
+        "merge_module": _external_file_provenance(KB.__file__),
+        "pgfam_cache": os.path.abspath(pgfam_cache) if pgfam_cache else None,
+        "pgfam_store": {"file": os.path.join(PFUNC_DIR, PFUNC_STORE),
+                        "fetched_file": os.path.join(PFUNC_DIR, PFUNC_FETCHED),
+                        "shared_with_e3": shared, "genomes_needed": len(need),
+                        "genomes_available": len(set(need) & store.genome_ids()),
+                        "genomes_absent": len(set(need) - store.genome_ids()),
+                        "genomes_from_fetch_side_file": len(fetched & set(need)), **st},
+        "n_asvs_in_scope": sum(1 for r in records.values() if r.get("selected")),
+        "seconds_prepare": round(time.time() - t0, 1),
+    }
+    if log:
+        log(f"[content] vote store: {meta['pgfam_store']['genomes_available']}/{len(need)} genomes "
+            f"for {meta['n_asvs_in_scope']} answered ASVs ({'shared with E3' if shared else 'own'}; "
+            f"{meta['pgfam_store']['genomes_absent']} absent) in {time.time() - t0:.0f}s")
+    return ctx, meta
+
+
+def content_stamp(man_meta, content, content_meta, entries):
+    """Add the vote stamps to a manifest _meta in place: 'content' = the rule id (consensus_vote.
+    RULE_ID form; what the uploader's donor gate and the description texts key on) and
+    'content_meta' (prepare_content's meta + consensus_vote.counts). A union build adds nothing,
+    so its manifest is the one this code wrote before --content existed.
+
+    In a vote build the _meta['pfunc'] gating rule is restated for the vote: what a feature E3
+    does not price keeps is the vote's INITIAL probability, not k/n, and a genome where the vote
+    was not applied (the union genome) keeps k/n (that stamp is uploaded as each object's
+    provenance 'feature_probability'; the uploader gives a fallback genome the union text). A
+    --pfunc kn vote build's 'k/n everywhere (--pfunc kn)' becomes P.KN_VOTE_GATING_RULE: its vote
+    genomes carry the vote's initial p, not k/n (review 2026-12-17)."""
+    if content is None or not content.vote:
+        return man_meta
+    man_meta["content"] = content.rule_id
+    man_meta["content_meta"] = {**(content_meta or {}), **_cv().counts(entries)}
+    pf = man_meta.get("pfunc")
+    if isinstance(pf, dict) and pf.get("estimator") == P.ESTIMATOR_NAME:
+        pf["gating_rule"] = P.gating_rule_text(pf.get("min_n", P.MIN_N), man_meta["content"])
+    elif isinstance(pf, dict) and pf.get("estimator") == "kn":
+        pf["gating_rule"] = P.KN_VOTE_GATING_RULE
+    return man_meta
 
 
 _PFUNC_SUMMARY_KEYS = ("applied", "reason", "estimator", "n_built", "clade_rank", "n_neighbours",
@@ -795,7 +1170,7 @@ def reweighted_q(genome_obj, kn_by_fid):
 
 
 # --------------------------------------------------------------------------- per-ASV
-def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=None):
+def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=None, content=None):
     """Runs with cwd == the output dir, so the merger's hardcoded relative side-effect
     dirs (genome_objects/, taxonomies/) land under the output dir.
 
@@ -818,7 +1193,16 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
     'probability_kn' and 'pfunc' (full diagnostics, incl. the per-source digests), the
     manifest entry a 'pfunc' summary. If E3 raises, the genome keeps k/n (every probability is
     restored; genome_objects/ is left as the converter wrote it) and the entry records
-    pfunc {'applied': False, 'reason': 'error: ...'}: an E3 failure never loses a genome."""
+    pfunc {'applied': False, 'reason': 'error: ...'}: an E3 failure never loses a genome.
+
+    content: None or a union ContentContext -> the union build above, byte-identical. A vote
+    ContentContext -> after the merge (and BEFORE the core/accessory annotation) the merged
+    genome's features are replaced by the consensus vote's and priced (ContentContext.apply);
+    genome_objects/{asv}.json is re-dumped; the provenance gains 'donor_genomes', 'content',
+    and (E3 pricing) 'probability_initial' / 'pfunc'; the entry a 'content' summary (and the
+    'pfunc' one); the donors' digests join `digests`. If the ASV has no usable neighbour, the
+    vote has no feature, or the vote raises, the genome is the union build exactly (E3 included)
+    and the entry/provenance record content {'applied': False, 'reason': ...} (D6)."""
     gids = [str(s["genome_id"]) for s in rec["selected"]]
     sources, ok, failed = [], [], []
     for g in gids:
@@ -838,8 +1222,28 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
         asv, genomes=sources, template_file=None, save_taxonomy=True, taxonomy=None,
         taxonomy_output_dir="taxonomies", genome_output_dir="genome_objects", verbose=False)
 
+    ct_diag, ct_extra = None, None
+    if content is not None and content.vote:
+        CV = _cv()
+        whole = json.loads(json.dumps(synth))       # the union genome, to restore (D6)
+        try:
+            ct_diag, ct_extra = content.apply(
+                asv, synth, rec, sources, ok, genome_cache_dir=genome_cache_dir, builder=builder,
+                pfunc=pfunc, digests=P.source_digests(ok, sources))
+            _dump_json(synth, os.path.join("genome_objects", f"{asv}.json"))
+        except Exception as exc:
+            synth.clear()
+            synth.update(whole)
+            _dump_json(synth, os.path.join("genome_objects", f"{asv}.json"))
+            why = (str(exc) if isinstance(exc, CV.NoUsableNeighbour)
+                   else f"error: {type(exc).__name__}: {str(exc)[:300]}")
+            ct_diag, ct_extra = {"rule_id": content.rule_id, "applied": False, "reason": why}, None
+    vote_applied = bool(ct_diag and ct_diag.get("applied"))
+
     pf_diag, pf_kn = None, {}
-    if pfunc is not None and pfunc.e3:
+    if vote_applied:
+        pf_diag = ct_extra["pfunc_diag"]
+    elif pfunc is not None and pfunc.e3:
         snap = _snapshot_probabilities(synth)
         try:
             pf_diag, pf_kn = pfunc.reweight(synth, rec, sources, len(ok), built_ids=ok,
@@ -873,7 +1277,15 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
                                      if c >= max(1, (len(ok) + 1) // 2)),
             "accessory_functions": sorted(fn for fn, c in prevalence.items() if c == 1),
             "function_prevalence": dict(prevalence)}
-    if pf_diag is not None and pf_diag.get("applied"):
+    if vote_applied:
+        prov["donor_genomes"] = ct_extra["donor_genomes"]
+        prov["content"] = ct_diag
+        if pf_diag is not None and pf_diag.get("applied"):
+            prov["probability_initial"] = ct_extra["probability_initial"]   # {fid: initial p}
+            prov["pfunc"] = pf_diag
+    elif ct_diag is not None:
+        prov["content"] = ct_diag
+    if not vote_applied and pf_diag is not None and pf_diag.get("applied"):
         prov["probability_kn"] = pf_kn       # {fid: the k/n E3 replaced}
         prov["pfunc"] = pf_diag
     with open(f"{asv}.json", "w") as f:
@@ -890,8 +1302,12 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
              "genome_file": f"{asv}.json", "provenance_file": f"provenance/{asv}.json"}
     if pf_diag is not None:
         entry["pfunc"] = pfunc_summary(pf_diag)
+    if ct_diag is not None:
+        entry["content"] = _cv().summary(ct_diag)
     if digests is not None:
         digests.update(dig)
+        if vote_applied:
+            digests.update(ct_extra["donor_digests"])
     return entry
 
 
@@ -957,6 +1373,7 @@ def main():
     ap.add_argument("--allow-estimated", action="store_true", help="(with --selection) permit an estimated audit")
     ap.add_argument("--limit", type=int, default=0, help="first N ASVs (smoke test)")
     add_pfunc_args(ap)
+    add_content_args(ap)
     args = ap.parse_args()
     if not args.hits and not args.selection:
         ap.error("provide --hits (exact end-to-end) or --selection (prebuilt audit)")
@@ -981,22 +1398,33 @@ def main():
               "everywhere (manifest reason 'no feature resolved to a PGFam'); use --builder "
               "fast for E3", flush=True)
 
+    content_pre = content_preflight(args.content, args.pfunc_pgfam_cache, builder=args.builder)
+
     audit, gene_data = get_selection(args, gene_cache=gene_cache, selection_out=selection_out)
     sel_src = selection_out if args.hits else os.path.abspath(args.selection)
     sel_stamp = file_stamp(sel_src)        # the audit as read / written now (every mode)
 
     os.makedirs(out_dir, exist_ok=True)
     asvs = list(audit)[:args.limit] if args.limit else list(audit)
+    run_recs = {a: audit[a] for a in asvs}
+    content_need = content_required_genomes(run_recs) if content_pre is not None else None
     pfunc, pfunc_meta = prepare_pfunc(
-        {a: audit[a] for a in asvs}, out_dir, mode=args.pfunc, min_n=args.pfunc_min_n,
+        run_recs, out_dir, mode=args.pfunc, min_n=args.pfunc_min_n,
         dedup=args.pfunc_dedup, pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache),
         catalogue=os.path.abspath(args.pfunc_catalogue), fetch=not args.pfunc_no_fetch,
         fetch_workers=args.pfunc_fetch_workers,
-        allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight)
+        allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight,
+        extra_genomes=content_need)
+    content, content_meta = prepare_content(
+        run_recs, out_dir, mode=args.content, pfunc=pfunc,
+        pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache), fetch=not args.pfunc_no_fetch,
+        fetch_donors=not args.content_no_fetch, fetch_workers=args.pfunc_fetch_workers,
+        need=content_need)
     os.chdir(out_dir)  # contain the merger's hardcoded relative side-effect dirs here
     for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
         os.makedirs(d, exist_ok=True)
-    print(f"[build] {len(asvs)} ASVs | builder={args.builder} | pfunc={args.pfunc} | out={out_dir}")
+    print(f"[build] {len(asvs)} ASVs | builder={args.builder} | pfunc={args.pfunc} | "
+          f"content={args.content} | out={out_dir}")
 
     manifest, t0 = {}, time.perf_counter()
     built = abst = failed = 0
@@ -1011,7 +1439,8 @@ def main():
         dg = {}
         try:
             entry = build_for_asv(asv, rec, genome_cache_dir=genome_cache_dir, builder=args.builder,
-                                  pfunc=pfunc, digests=dg)
+                                  pfunc=pfunc, digests=dg,
+                                  content=content if content.vote else None)
         except Exception as exc:
             entry = {"status": "failed", "tier": rec["tier"], "error": str(exc)[:300]}
         if entry["status"] == "built":
@@ -1026,13 +1455,14 @@ def main():
     if pfunc.e3:
         pfunc_meta.update(pfunc_counts(manifest.values()))
     dig_meta = write_source_digests(out_dir, run_digests, dig_conflicts)
+    man_meta = {"selection": sel_src, "selection_stamp": sel_stamp,
+                "gene_data": gene_data, "annotation": ANNOTATION_STAMP,
+                "builder": args.builder, "n_asvs": len(asvs), "built": built,
+                "abstain": abst, "failed": failed, "source_digests": dig_meta,
+                "pfunc": pfunc_meta}
+    content_stamp(man_meta, content, content_meta, manifest.values())
     with open("synthetic_genome_manifest.json", "w") as f:
-        json.dump({"_meta": {"selection": sel_src, "selection_stamp": sel_stamp,
-                             "gene_data": gene_data, "annotation": ANNOTATION_STAMP,
-                             "builder": args.builder, "n_asvs": len(asvs), "built": built,
-                             "abstain": abst, "failed": failed, "source_digests": dig_meta,
-                             "pfunc": pfunc_meta},
-                   **manifest}, f, indent=1)
+        json.dump({"_meta": man_meta, **manifest}, f, indent=1)
     print(f"[build] done: built={built} abstain={abst} failed={failed} "
           f"-> {os.path.join(out_dir, 'synthetic_genome_manifest.json')}")
 

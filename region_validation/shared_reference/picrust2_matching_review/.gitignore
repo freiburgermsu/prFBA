@@ -1,0 +1,13 @@
+# Bulk outputs kept only on FM (2026-12-17). Every file here, committed or not, is listed with its size and sha256 in
+# MANIFEST_SHA256.tsv.gz; COMMITTED.md says what was left out and why.
+__pycache__/
+consensus/work/sim/
+consensus/work/trees/fa/
+consensus/work/trees/ctl_fa/
+consensus/work/trees/*.pkl
+consensus/work/flux_gem/rows/
+consensus/work/flux_gem/models/
+consensus/work/flux_gem/genomes/
+consensus/work/flux_gem/hoods.pkl
+consensus/work/pgfam_sets.pkl
+consensus/work/backup_pre_verify2_2026-12-12/

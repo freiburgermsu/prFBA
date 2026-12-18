@@ -1,0 +1,8 @@
+[   59.0s] A: 10k-panel hits loaded, 67991 records
+[   96.9s] A: 400 excluded records written; 14996 distinct genomes in their first 100 hits; hits removed by exclusion median 8
+[  148.0s] B: PGFam cache loaded, 159753 genomes; need 21676
+[  185.6s] B: 20808 sets written, vocab 2513768; missing panel 0, orgs 0, nbrs 868; empty panel 0, nbrs 85
+[  202.2s] C: region_validation/picrust2_comparison: equal 8872, differ 0, panel genomes without a truth entry 0
+[  212.7s] C: region_validation_d100/picrust2_comparison: equal 8872, differ 0, panel genomes without a truth entry 0
+[  213.2s] done
+EXIT=0

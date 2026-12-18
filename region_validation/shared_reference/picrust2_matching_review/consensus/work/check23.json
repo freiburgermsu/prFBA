@@ -1,0 +1,3584 @@
+[
+ {
+  "gid": "1005740.3",
+  "template": "gramneg",
+  "n_fn": 3085,
+  "n_role_fn": 1068,
+  "n_role_fn_only_nopgfam": 294,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "2'-5' RNA ligase",
+   "2,3-butanediol dehydrogenase, R-alcohol forming, (R)- and (S)-acetoin-specific (EC 1.1.1.4)"
+  ],
+  "n_draft_gene_rxn": 745,
+  "n_pgfam_rxn": 705,
+  "inter": 634,
+  "recall_of_draft": 0.851006711409396,
+  "precision_vs_draft": 0.8992907801418439
+ },
+ {
+  "gid": "103891.3",
+  "template": "grampos",
+  "n_fn": 1356,
+  "n_role_fn": 902,
+  "n_role_fn_only_nopgfam": 63,
+  "only_nopgfam_examples": [
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "ABC-type Fe3+-siderophore transport system, ATPase component",
+   "Aldose 1-epimerase (EC 5.1.3.3)",
+   "Arginase (EC 3.5.3.1)",
+   "Arsenical resistance operon repressor"
+  ],
+  "n_draft_gene_rxn": 696,
+  "n_pgfam_rxn": 760,
+  "inter": 653,
+  "recall_of_draft": 0.9382183908045977,
+  "precision_vs_draft": 0.8592105263157894
+ },
+ {
+  "gid": "105841.130",
+  "template": "grampos",
+  "n_fn": 1713,
+  "n_role_fn": 1020,
+  "n_role_fn_only_nopgfam": 5,
+  "only_nopgfam_examples": [
+   "Maltose O-acetyltransferase (EC 2.3.1.79)",
+   "PTS system, mannose-specific IIC component (EC 2.7.1.69)",
+   "Phage antirepressor protein",
+   "Undecaprenyl-phosphate galactosephosphotransferase (EC 2.7.8.6)",
+   "putative esterase"
+  ],
+  "n_draft_gene_rxn": 748,
+  "n_pgfam_rxn": 923,
+  "inter": 746,
+  "recall_of_draft": 0.9973262032085561,
+  "precision_vs_draft": 0.8082340195016251
+ },
+ {
+  "gid": "1094.9",
+  "template": "gramneg",
+  "n_fn": 1378,
+  "n_role_fn": 857,
+  "n_role_fn_only_nopgfam": 14,
+  "only_nopgfam_examples": [
+   "ATP-dependent DNA helicase",
+   "COG3178: Predicted phosphotransferase related to Ser/Thr protein kinases",
+   "Capsular polysaccharide ABC transporter, permease protein KpsM",
+   "Conjugative transfer protein TrbG",
+   "DNA-binding protein"
+  ],
+  "n_draft_gene_rxn": 698,
+  "n_pgfam_rxn": 824,
+  "inter": 696,
+  "recall_of_draft": 0.997134670487106,
+  "precision_vs_draft": 0.8446601941747572
+ },
+ {
+  "gid": "1119529.9",
+  "template": "grampos",
+  "n_fn": 1659,
+  "n_role_fn": 1003,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 669,
+  "n_pgfam_rxn": 847,
+  "inter": 667,
+  "recall_of_draft": 0.9970104633781763,
+  "precision_vs_draft": 0.7874852420306966
+ },
+ {
+  "gid": "1122129.6",
+  "template": "grampos",
+  "n_fn": 1475,
+  "n_role_fn": 945,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "Phage Holliday junction resolvase"
+  ],
+  "n_draft_gene_rxn": 806,
+  "n_pgfam_rxn": 919,
+  "inter": 789,
+  "recall_of_draft": 0.9789081885856079,
+  "precision_vs_draft": 0.8585418933623504
+ },
+ {
+  "gid": "113287.10",
+  "template": "grampos",
+  "n_fn": 1307,
+  "n_role_fn": 854,
+  "n_role_fn_only_nopgfam": 177,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA processing protein RimM",
+   "2-deoxyglucose-6-phosphate hydrolase YniC",
+   "2-haloalkanoic acid dehalogenase (EC 3.8.1.2)"
+  ],
+  "n_draft_gene_rxn": 694,
+  "n_pgfam_rxn": 646,
+  "inter": 542,
+  "recall_of_draft": 0.7809798270893372,
+  "precision_vs_draft": 0.8390092879256966
+ },
+ {
+  "gid": "115852.5",
+  "template": "gramneg",
+  "n_fn": 1520,
+  "n_role_fn": 922,
+  "n_role_fn_only_nopgfam": 78,
+  "only_nopgfam_examples": [
+   "1,4-alpha-glucan branching enzyme (EC 2.4.1.18)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "2'-5' RNA ligase",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "4'-phosphopantetheinyl transferase (EC 2.7.8.-)"
+  ],
+  "n_draft_gene_rxn": 718,
+  "n_pgfam_rxn": 814,
+  "inter": 688,
+  "recall_of_draft": 0.958217270194986,
+  "precision_vs_draft": 0.8452088452088452
+ },
+ {
+  "gid": "1181883.5",
+  "template": "grampos",
+  "n_fn": 2121,
+  "n_role_fn": 1239,
+  "n_role_fn_only_nopgfam": 42,
+  "only_nopgfam_examples": [
+   "2,3-dihydro-2,3-dihydroxybenzoate dehydrogenase (EC 1.3.1.28) of siderophore biosynthesis",
+   "3-carboxy-cis,cis-muconate cycloisomerase (EC 5.5.1.2)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100)",
+   "ABC transporter (iron.B12.siderophore.hemin) , permease component",
+   "ABC transporter ATP-binding protein"
+  ],
+  "n_draft_gene_rxn": 974,
+  "n_pgfam_rxn": 1074,
+  "inter": 925,
+  "recall_of_draft": 0.9496919917864476,
+  "precision_vs_draft": 0.861266294227188
+ },
+ {
+  "gid": "1196024.5",
+  "template": "gramneg",
+  "n_fn": 1430,
+  "n_role_fn": 963,
+  "n_role_fn_only_nopgfam": 205,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (cytosine(1402)-N(4))-methyltransferase (EC 2.1.1.199)",
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM"
+  ],
+  "n_draft_gene_rxn": 888,
+  "n_pgfam_rxn": 779,
+  "inter": 702,
+  "recall_of_draft": 0.7905405405405406,
+  "precision_vs_draft": 0.9011553273427471
+ },
+ {
+  "gid": "1218495.25",
+  "template": "grampos",
+  "n_fn": 779,
+  "n_role_fn": 514,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 425,
+  "n_pgfam_rxn": 501,
+  "inter": 424,
+  "recall_of_draft": 0.9976470588235294,
+  "precision_vs_draft": 0.846307385229541
+ },
+ {
+  "gid": "1221500.35",
+  "template": "grampos",
+  "n_fn": 4305,
+  "n_role_fn": 1330,
+  "n_role_fn_only_nopgfam": 149,
+  "only_nopgfam_examples": [
+   "2,3-diketo-5-methylthiopentyl-1-phosphate enolase",
+   "2-dehydropantoate 2-reductase (EC 1.1.1.169)",
+   "2-hydroxy-3-keto-5-methylthiopentenyl-1- phosphate phosphatase",
+   "3,4-dihydroxyphenylacetate 2,3-dioxygenase",
+   "6-phospho-3-hexuloisomerase"
+  ],
+  "n_draft_gene_rxn": 936,
+  "n_pgfam_rxn": 1100,
+  "inter": 930,
+  "recall_of_draft": 0.9935897435897436,
+  "precision_vs_draft": 0.8454545454545455
+ },
+ {
+  "gid": "1278643.3",
+  "template": "gramneg",
+  "n_fn": 1722,
+  "n_role_fn": 984,
+  "n_role_fn_only_nopgfam": 13,
+  "only_nopgfam_examples": [
+   "ABC transporter ATP-binding protein",
+   "Beta-lactamase (EC 3.5.2.6)",
+   "Cell division inhibitor",
+   "Ferric siderophore transport system, periplasmic binding protein TonB",
+   "GTP-binding protein HflX"
+  ],
+  "n_draft_gene_rxn": 824,
+  "n_pgfam_rxn": 927,
+  "inter": 819,
+  "recall_of_draft": 0.9939320388349514,
+  "precision_vs_draft": 0.883495145631068
+ },
+ {
+  "gid": "1280637.5",
+  "template": "grampos",
+  "n_fn": 2761,
+  "n_role_fn": 1420,
+  "n_role_fn_only_nopgfam": 4,
+  "only_nopgfam_examples": [
+   "NAD-dependent epimerase/dehydratase family protein",
+   "Phage tail fiber protein",
+   "Redox-sensing transcriptional regulator QorR",
+   "transposase"
+  ],
+  "n_draft_gene_rxn": 1122,
+  "n_pgfam_rxn": 1192,
+  "inter": 1082,
+  "recall_of_draft": 0.964349376114082,
+  "precision_vs_draft": 0.9077181208053692
+ },
+ {
+  "gid": "1295609.11",
+  "template": "gramneg",
+  "n_fn": 1166,
+  "n_role_fn": 690,
+  "n_role_fn_only_nopgfam": 6,
+  "only_nopgfam_examples": [
+   "Ca ion P-type ATPase",
+   "Cytochrome c nitrite reductase, small subunit NrfH",
+   "O-antigen export system permease protein RfbD",
+   "Teichoic acid export ATP-binding protein TagH (EC 3.6.3.40)",
+   "sensor histidine kinase"
+  ],
+  "n_draft_gene_rxn": 546,
+  "n_pgfam_rxn": 643,
+  "inter": 538,
+  "recall_of_draft": 0.9853479853479854,
+  "precision_vs_draft": 0.8367029548989113
+ },
+ {
+  "gid": "1323370.3",
+  "template": "grampos",
+  "n_fn": 1274,
+  "n_role_fn": 799,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 585,
+  "n_pgfam_rxn": 667,
+  "inter": 572,
+  "recall_of_draft": 0.9777777777777777,
+  "precision_vs_draft": 0.8575712143928036
+ },
+ {
+  "gid": "1323948.3",
+  "template": "gramneg",
+  "n_fn": 1352,
+  "n_role_fn": 836,
+  "n_role_fn_only_nopgfam": 79,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "23S rRNA (uracil(1939)-C(5))-methyltransferase (EC 2.1.1.190)",
+   "6-phosphogluconolactonase (EC 3.1.1.31), eukaryotic type"
+  ],
+  "n_draft_gene_rxn": 708,
+  "n_pgfam_rxn": 749,
+  "inter": 633,
+  "recall_of_draft": 0.8940677966101694,
+  "precision_vs_draft": 0.8451268357810414
+ },
+ {
+  "gid": "135079.3",
+  "template": "grampos",
+  "n_fn": 1449,
+  "n_role_fn": 891,
+  "n_role_fn_only_nopgfam": 23,
+  "only_nopgfam_examples": [
+   "2-haloalkanoic acid dehalogenase (EC 3.8.1.2)",
+   "Alpha-ribazole-5'-phosphate phosphatase (EC 3.1.3.73)",
+   "CRISPR-associated protein Cas1",
+   "Conjugative transfer protein TrbI",
+   "Ferric siderophore transport system, periplasmic binding protein TonB"
+  ],
+  "n_draft_gene_rxn": 707,
+  "n_pgfam_rxn": 774,
+  "inter": 680,
+  "recall_of_draft": 0.9618104667609618,
+  "precision_vs_draft": 0.8785529715762274
+ },
+ {
+  "gid": "1378168.13",
+  "template": "grampos",
+  "n_fn": 1341,
+  "n_role_fn": 838,
+  "n_role_fn_only_nopgfam": 111,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "2,4-dienoyl-CoA reductase [NADPH] (EC 1.3.1.34)",
+   "3-hydroxyacyl-[acyl-carrier-protein] dehydratase, FabZ form (EC 4.2.1.59)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100)",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)"
+  ],
+  "n_draft_gene_rxn": 624,
+  "n_pgfam_rxn": 642,
+  "inter": 521,
+  "recall_of_draft": 0.8349358974358975,
+  "precision_vs_draft": 0.8115264797507789
+ },
+ {
+  "gid": "1387555.3",
+  "template": "grampos",
+  "n_fn": 1384,
+  "n_role_fn": 840,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 574,
+  "n_pgfam_rxn": 672,
+  "inter": 574,
+  "recall_of_draft": 1.0,
+  "precision_vs_draft": 0.8541666666666666
+ },
+ {
+  "gid": "1387557.3",
+  "template": "grampos",
+  "n_fn": 1596,
+  "n_role_fn": 946,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 638,
+  "n_pgfam_rxn": 747,
+  "inter": 638,
+  "recall_of_draft": 1.0,
+  "precision_vs_draft": 0.8540829986613119
+ },
+ {
+  "gid": "1399876.114",
+  "template": "gramneg",
+  "n_fn": 970,
+  "n_role_fn": 694,
+  "n_role_fn_only_nopgfam": 205,
+  "only_nopgfam_examples": [
+   "(2E,6E)-farnesyl diphosphate synthase (EC 2.5.1.10)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (EC 4.6.1.12)"
+  ],
+  "n_draft_gene_rxn": 651,
+  "n_pgfam_rxn": 530,
+  "inter": 463,
+  "recall_of_draft": 0.7112135176651305,
+  "precision_vs_draft": 0.8735849056603774
+ },
+ {
+  "gid": "1457232.4",
+  "template": "grampos",
+  "n_fn": 2445,
+  "n_role_fn": 1369,
+  "n_role_fn_only_nopgfam": 81,
+  "only_nopgfam_examples": [
+   "2-oxo-4-hydroxy-4-carboxy-5-ureidoimidazoline (OHCU) decarboxylase (EC 4.1.1.97)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100)",
+   "ABC transporter ATP-binding protein uup",
+   "ABC transporter, ATP-binding protein (cluster 5, nickel/peptides/opines)",
+   "ATP-dependent RNA helicase Atu1833"
+  ],
+  "n_draft_gene_rxn": 969,
+  "n_pgfam_rxn": 1085,
+  "inter": 910,
+  "recall_of_draft": 0.9391124871001032,
+  "precision_vs_draft": 0.8387096774193549
+ },
+ {
+  "gid": "1477000.3",
+  "template": "grampos",
+  "n_fn": 951,
+  "n_role_fn": 599,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 488,
+  "n_pgfam_rxn": 554,
+  "inter": 475,
+  "recall_of_draft": 0.9733606557377049,
+  "precision_vs_draft": 0.8574007220216606
+ },
+ {
+  "gid": "154046.355",
+  "template": "grampos",
+  "n_fn": 1993,
+  "n_role_fn": 1170,
+  "n_role_fn_only_nopgfam": 4,
+  "only_nopgfam_examples": [
+   "ABC transporter, permease protein",
+   "Glycerol-3-phosphate ABC transporter, ATP-binding protein UgpC (TC 3.A.1.1.3)",
+   "PTS system, cellobiose-specific IIB component (EC 2.7.1.205)",
+   "Pyrimidine-specific ribonucleoside hydrolase RihA"
+  ],
+  "n_draft_gene_rxn": 771,
+  "n_pgfam_rxn": 939,
+  "inter": 768,
+  "recall_of_draft": 0.9961089494163424,
+  "precision_vs_draft": 0.8178913738019169
+ },
+ {
+  "gid": "156202.3",
+  "template": "grampos",
+  "n_fn": 1312,
+  "n_role_fn": 863,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "DNA polymerase X family"
+  ],
+  "n_draft_gene_rxn": 667,
+  "n_pgfam_rxn": 766,
+  "inter": 640,
+  "recall_of_draft": 0.95952023988006,
+  "precision_vs_draft": 0.835509138381201
+ },
+ {
+  "gid": "157225.5",
+  "template": "grampos",
+  "n_fn": 1631,
+  "n_role_fn": 1021,
+  "n_role_fn_only_nopgfam": 41,
+  "only_nopgfam_examples": [
+   "2,5-dioxovalerate dehydrogenase (EC 1.2.1.26)",
+   "2-dehydro-3-deoxygluconokinase (EC 2.7.1.45)",
+   "23S rRNA (guanine(748)-N(1))-methyltransferase (EC 2.1.1.188)",
+   "ABC transporter, permease protein 1 (cluster 5, nickel/peptides/opines)",
+   "ABC transporter, permease protein 2 (cluster 1, maltose/g3p/polyamine/iron)"
+  ],
+  "n_draft_gene_rxn": 877,
+  "n_pgfam_rxn": 977,
+  "inter": 834,
+  "recall_of_draft": 0.95096921322691,
+  "precision_vs_draft": 0.8536335721596725
+ },
+ {
+  "gid": "157691.3",
+  "template": "gramneg",
+  "n_fn": 1220,
+  "n_role_fn": 764,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 597,
+  "n_pgfam_rxn": 715,
+  "inter": 596,
+  "recall_of_draft": 0.998324958123953,
+  "precision_vs_draft": 0.8335664335664336
+ },
+ {
+  "gid": "1578720.20",
+  "template": "gramneg",
+  "n_fn": 1031,
+  "n_role_fn": 678,
+  "n_role_fn_only_nopgfam": 9,
+  "only_nopgfam_examples": [
+   "Adenosine (5')-pentaphospho-(5'')-adenosine pyrophosphohydrolase (EC 3.6.1.-)",
+   "CMP-N-acetylneuraminate-beta-galactosamide-alpha-2,3-sialyltransferase (EC 2.4.99.-)",
+   "Carbonic anhydrase (EC 4.2.1.1)",
+   "Cell division protein FtsH (EC 3.4.24.-)",
+   "FIG000605: protein co-occurring with transport systems (COG1739)"
+  ],
+  "n_draft_gene_rxn": 582,
+  "n_pgfam_rxn": 638,
+  "inter": 551,
+  "recall_of_draft": 0.9467353951890034,
+  "precision_vs_draft": 0.8636363636363636
+ },
+ {
+  "gid": "1586267.6",
+  "template": "gramneg",
+  "n_fn": 1083,
+  "n_role_fn": 726,
+  "n_role_fn_only_nopgfam": 95,
+  "only_nopgfam_examples": [
+   "16S rRNA processing protein RimM",
+   "2,4-dienoyl-CoA reductase [NADPH] (EC 1.3.1.34)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "3-hydroxybutyryl-CoA dehydrogenase (EC 1.1.1.157)",
+   "4-hydroxybenzoyl-CoA thioesterase family active site"
+  ],
+  "n_draft_gene_rxn": 664,
+  "n_pgfam_rxn": 704,
+  "inter": 612,
+  "recall_of_draft": 0.9216867469879518,
+  "precision_vs_draft": 0.8693181818181818
+ },
+ {
+  "gid": "1606.88",
+  "template": "grampos",
+  "n_fn": 864,
+  "n_role_fn": 590,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 501,
+  "n_pgfam_rxn": 553,
+  "inter": 500,
+  "recall_of_draft": 0.998003992015968,
+  "precision_vs_draft": 0.9041591320072333
+ },
+ {
+  "gid": "1617889.4",
+  "template": "grampos",
+  "n_fn": 1366,
+  "n_role_fn": 835,
+  "n_role_fn_only_nopgfam": 11,
+  "only_nopgfam_examples": [
+   "Aminopeptidase YpdF (MP-, MA-, MS-, AP-, NP- specific)",
+   "Arginase (EC 3.5.3.1)",
+   "Cinnamoyl-CoA reductase (EC 1.2.1.44)",
+   "Competence protein CoiA",
+   "Flavodoxin reductases (ferredoxin-NADPH reductases) family 1"
+  ],
+  "n_draft_gene_rxn": 613,
+  "n_pgfam_rxn": 622,
+  "inter": 538,
+  "recall_of_draft": 0.8776508972267537,
+  "precision_vs_draft": 0.864951768488746
+ },
+ {
+  "gid": "1660078.3",
+  "template": "gramneg",
+  "n_fn": 1022,
+  "n_role_fn": 711,
+  "n_role_fn_only_nopgfam": 112,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "16S rRNA processing protein RimM",
+   "23S rRNA (pseudouridine(1915)-N(3))-methyltransferase (EC 2.1.1.177)"
+  ],
+  "n_draft_gene_rxn": 624,
+  "n_pgfam_rxn": 595,
+  "inter": 506,
+  "recall_of_draft": 0.8108974358974359,
+  "precision_vs_draft": 0.8504201680672269
+ },
+ {
+  "gid": "166793.3",
+  "template": "grampos",
+  "n_fn": 2005,
+  "n_role_fn": 1241,
+  "n_role_fn_only_nopgfam": 366,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "1-phosphofructokinase (EC 2.7.1.56)",
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA processing protein RimM",
+   "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (EC 4.6.1.12)"
+  ],
+  "n_draft_gene_rxn": 1012,
+  "n_pgfam_rxn": 902,
+  "inter": 777,
+  "recall_of_draft": 0.7677865612648221,
+  "precision_vs_draft": 0.8614190687361419
+ },
+ {
+  "gid": "1697795.5",
+  "template": "grampos",
+  "n_fn": 1466,
+  "n_role_fn": 970,
+  "n_role_fn_only_nopgfam": 24,
+  "only_nopgfam_examples": [
+   "2-oxoglutarate oxidoreductase, delta subunit, putative (EC 1.2.7.3)",
+   "23S rRNA methyltransferase (EC 2.1.1.-)",
+   "ABC transporter, permease protein 1 (cluster 1, maltose/g3p/polyamine/iron)",
+   "ATP phosphoribosyltransferase (EC 2.4.2.17)",
+   "Beta-hexosaminidase (EC 3.2.1.52)"
+  ],
+  "n_draft_gene_rxn": 748,
+  "n_pgfam_rxn": 779,
+  "inter": 655,
+  "recall_of_draft": 0.8756684491978609,
+  "precision_vs_draft": 0.8408215661103979
+ },
+ {
+  "gid": "1705727.3",
+  "template": "gramneg",
+  "n_fn": 1328,
+  "n_role_fn": 847,
+  "n_role_fn_only_nopgfam": 79,
+  "only_nopgfam_examples": [
+   "3-hydroxydecanoyl-[ACP] dehydratase (EC 4.2.1.60)",
+   "3-oxoacyl-[ACP] synthase",
+   "4-amino-6-deoxy-N-Acetyl-D-hexosaminyl-(Lipid carrier) acetyltrasferase",
+   "4-oxalocrotonate tautomerase (EC 5.3.2.-)",
+   "ABC-type siderophore export system, fused ATPase and permease components"
+  ],
+  "n_draft_gene_rxn": 641,
+  "n_pgfam_rxn": 689,
+  "inter": 601,
+  "recall_of_draft": 0.9375975039001561,
+  "precision_vs_draft": 0.872278664731495
+ },
+ {
+  "gid": "1739304.3",
+  "template": "grampos",
+  "n_fn": 857,
+  "n_role_fn": 544,
+  "n_role_fn_only_nopgfam": 145,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "16S rRNA processing protein RimM",
+   "2-keto-3-deoxy-D-arabino-heptulosonate-7-phosphate synthase I beta (EC 2.5.1.54)"
+  ],
+  "n_draft_gene_rxn": 350,
+  "n_pgfam_rxn": 269,
+  "inter": 234,
+  "recall_of_draft": 0.6685714285714286,
+  "precision_vs_draft": 0.8698884758364313
+ },
+ {
+  "gid": "1742972.4",
+  "template": "gramneg",
+  "n_fn": 1465,
+  "n_role_fn": 942,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 728,
+  "n_pgfam_rxn": 818,
+  "inter": 725,
+  "recall_of_draft": 0.9958791208791209,
+  "precision_vs_draft": 0.8863080684596577
+ },
+ {
+  "gid": "179109.28",
+  "template": "gramneg",
+  "n_fn": 1073,
+  "n_role_fn": 752,
+  "n_role_fn_only_nopgfam": 25,
+  "only_nopgfam_examples": [
+   "Bacterioferritin (EC 1.16.3.1)",
+   "BarA sensory histidine kinase (= VarS = GacS)",
+   "Branched-chain amino acid dehydrogenase [deaminating] (EC 1.4.1.9)(EC 1.4.1.23)",
+   "Carbonic anhydrase, beta class (EC 4.2.1.1)",
+   "Chemotaxis response regulator protein-glutamate methylesterase CheB (EC 3.1.1.61)"
+  ],
+  "n_draft_gene_rxn": 640,
+  "n_pgfam_rxn": 719,
+  "inter": 629,
+  "recall_of_draft": 0.9828125,
+  "precision_vs_draft": 0.874826147426982
+ },
+ {
+  "gid": "180332.43",
+  "template": "grampos",
+  "n_fn": 1916,
+  "n_role_fn": 1126,
+  "n_role_fn_only_nopgfam": 9,
+  "only_nopgfam_examples": [
+   "Hypothetical glycoside hydrolase, family 43, similar to arabinosidase",
+   "NAD(P)H dehydrogenase (quinone) (EC 1.6.5.2)",
+   "Phage antirepressor",
+   "Phage antirepressor protein",
+   "Regulatory sensor-transducer, BlaR1/MecR1 family"
+  ],
+  "n_draft_gene_rxn": 806,
+  "n_pgfam_rxn": 955,
+  "inter": 805,
+  "recall_of_draft": 0.9987593052109182,
+  "precision_vs_draft": 0.8429319371727748
+ },
+ {
+  "gid": "1825069.3",
+  "template": "grampos",
+  "n_fn": 1264,
+  "n_role_fn": 786,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 614,
+  "n_pgfam_rxn": 676,
+  "inter": 613,
+  "recall_of_draft": 0.998371335504886,
+  "precision_vs_draft": 0.9068047337278107
+ },
+ {
+  "gid": "1841863.14",
+  "template": "grampos",
+  "n_fn": 1490,
+  "n_role_fn": 867,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 716,
+  "n_pgfam_rxn": 760,
+  "inter": 645,
+  "recall_of_draft": 0.9008379888268156,
+  "precision_vs_draft": 0.8486842105263158
+ },
+ {
+  "gid": "184914.4",
+  "template": "gramneg",
+  "n_fn": 2571,
+  "n_role_fn": 1396,
+  "n_role_fn_only_nopgfam": 88,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "2'-5' RNA ligase",
+   "3-demethylubiquinone-9 3-methyltransferase( EC:2.1.1.64 )",
+   "4-carboxymuconolactone decarboxylase (EC 4.1.1.44)",
+   "5-hydroxyisourate hydrolase (EC 3.5.2.17)"
+  ],
+  "n_draft_gene_rxn": 1014,
+  "n_pgfam_rxn": 1125,
+  "inter": 971,
+  "recall_of_draft": 0.9575936883629191,
+  "precision_vs_draft": 0.8631111111111112
+ },
+ {
+  "gid": "1850254.3",
+  "template": "gramneg",
+  "n_fn": 1445,
+  "n_role_fn": 950,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "Coenzyme PQQ synthesis protein A"
+  ],
+  "n_draft_gene_rxn": 820,
+  "n_pgfam_rxn": 924,
+  "inter": 819,
+  "recall_of_draft": 0.998780487804878,
+  "precision_vs_draft": 0.8863636363636364
+ },
+ {
+  "gid": "1852386.4",
+  "template": "grampos",
+  "n_fn": 1031,
+  "n_role_fn": 691,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 613,
+  "n_pgfam_rxn": 687,
+  "inter": 612,
+  "recall_of_draft": 0.99836867862969,
+  "precision_vs_draft": 0.8908296943231441
+ },
+ {
+  "gid": "1871002.48",
+  "template": "grampos",
+  "n_fn": 1299,
+  "n_role_fn": 810,
+  "n_role_fn_only_nopgfam": 5,
+  "only_nopgfam_examples": [
+   "Biofilm PGA synthesis N-glycosyltransferase PgaC (EC 2.4.-.-)",
+   "CRISPR-associated protein Cas2",
+   "Helicase loader DnaI",
+   "Vitamin B12 ABC transporter, ATPase component BtuD",
+   "acetyltransferase, GNAT family"
+  ],
+  "n_draft_gene_rxn": 608,
+  "n_pgfam_rxn": 731,
+  "inter": 607,
+  "recall_of_draft": 0.9983552631578947,
+  "precision_vs_draft": 0.8303693570451436
+ },
+ {
+  "gid": "1871024.7",
+  "template": "grampos",
+  "n_fn": 1313,
+  "n_role_fn": 821,
+  "n_role_fn_only_nopgfam": 25,
+  "only_nopgfam_examples": [
+   "2'-5' RNA ligase",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100), FadG",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ATP synthase epsilon chain (EC 3.6.3.14)",
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)"
+  ],
+  "n_draft_gene_rxn": 630,
+  "n_pgfam_rxn": 735,
+  "inter": 609,
+  "recall_of_draft": 0.9666666666666667,
+  "precision_vs_draft": 0.8285714285714286
+ },
+ {
+  "gid": "1872398.11",
+  "template": "grampos",
+  "n_fn": 1194,
+  "n_role_fn": 797,
+  "n_role_fn_only_nopgfam": 9,
+  "only_nopgfam_examples": [
+   "FIG139598: Potential ribosomal protein",
+   "Glycosyltransferase",
+   "L-proline glycine betaine ABC transport system permease protein ProV (TC 3.A.1.12.1)",
+   "Maltose O-acetyltransferase (EC 2.3.1.79)",
+   "Phage DNA binding protein"
+  ],
+  "n_draft_gene_rxn": 623,
+  "n_pgfam_rxn": 674,
+  "inter": 591,
+  "recall_of_draft": 0.9486356340288925,
+  "precision_vs_draft": 0.8768545994065282
+ },
+ {
+  "gid": "1895621.3",
+  "template": "gramneg",
+  "n_fn": 1048,
+  "n_role_fn": 719,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 610,
+  "n_pgfam_rxn": 694,
+  "inter": 607,
+  "recall_of_draft": 0.9950819672131147,
+  "precision_vs_draft": 0.8746397694524496
+ },
+ {
+  "gid": "1896206.3",
+  "template": "gramneg",
+  "n_fn": 1322,
+  "n_role_fn": 811,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 698,
+  "n_pgfam_rxn": 818,
+  "inter": 698,
+  "recall_of_draft": 1.0,
+  "precision_vs_draft": 0.8533007334963325
+ },
+ {
+  "gid": "1899430.14",
+  "template": "grampos",
+  "n_fn": 939,
+  "n_role_fn": 617,
+  "n_role_fn_only_nopgfam": 9,
+  "only_nopgfam_examples": [
+   "Autolysis response regulater LytR",
+   "DNA-3-methyladenine glycosylase (EC 3.2.2.20)",
+   "FIG005686: hypothetical protein",
+   "NUDIX hydrolase",
+   "Predicted nucleoside phosphatase"
+  ],
+  "n_draft_gene_rxn": 504,
+  "n_pgfam_rxn": 525,
+  "inter": 463,
+  "recall_of_draft": 0.9186507936507936,
+  "precision_vs_draft": 0.8819047619047619
+ },
+ {
+  "gid": "1919259.3",
+  "template": "gramneg",
+  "n_fn": 1133,
+  "n_role_fn": 773,
+  "n_role_fn_only_nopgfam": 8,
+  "only_nopgfam_examples": [
+   "Bis(5'-nucleosyl)-tetraphosphatase (asymmetrical) (EC 3.6.1.17)",
+   "Branched-chain amino acid transport ATP-binding protein LivG (TC 3.A.1.4.1)",
+   "Hypothetical protein, Slr0957 homolog",
+   "Lipid A export ATP-binding/permease protein MsbA",
+   "Molybdenum cofactor biosynthesis protein MoaE"
+  ],
+  "n_draft_gene_rxn": 632,
+  "n_pgfam_rxn": 659,
+  "inter": 596,
+  "recall_of_draft": 0.9430379746835443,
+  "precision_vs_draft": 0.9044006069802731
+ },
+ {
+  "gid": "1930849.3",
+  "template": "grampos",
+  "n_fn": 1637,
+  "n_role_fn": 1003,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 681,
+  "n_pgfam_rxn": 782,
+  "inter": 679,
+  "recall_of_draft": 0.9970631424375918,
+  "precision_vs_draft": 0.8682864450127877
+ },
+ {
+  "gid": "1934309.3",
+  "template": "gramneg",
+  "n_fn": 2000,
+  "n_role_fn": 1202,
+  "n_role_fn_only_nopgfam": 102,
+  "only_nopgfam_examples": [
+   "2-succinyl-6-hydroxy-2,4-cyclohexadiene-1-carboxylate synthase (EC 4.2.99.20)",
+   "3'(2'),5'-bisphosphate nucleotidase (EC 3.1.3.7)",
+   "5-hydroxyisourate hydrolase (EC 3.5.2.17)",
+   "ATP synthase delta chain (EC 3.6.3.14)",
+   "ATP synthase protein I"
+  ],
+  "n_draft_gene_rxn": 815,
+  "n_pgfam_rxn": 940,
+  "inter": 787,
+  "recall_of_draft": 0.9656441717791411,
+  "precision_vs_draft": 0.8372340425531914
+ },
+ {
+  "gid": "1938898.3",
+  "template": "gramneg",
+  "n_fn": 1193,
+  "n_role_fn": 738,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 659,
+  "n_pgfam_rxn": 772,
+  "inter": 657,
+  "recall_of_draft": 0.9969650986342944,
+  "precision_vs_draft": 0.8510362694300518
+ },
+ {
+  "gid": "1943581.23",
+  "template": "gramneg",
+  "n_fn": 1244,
+  "n_role_fn": 839,
+  "n_role_fn_only_nopgfam": 255,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "2'-5' RNA ligase"
+  ],
+  "n_draft_gene_rxn": 668,
+  "n_pgfam_rxn": 567,
+  "inter": 489,
+  "recall_of_draft": 0.7320359281437125,
+  "precision_vs_draft": 0.8624338624338624
+ },
+ {
+  "gid": "1944635.22",
+  "template": "gramneg",
+  "n_fn": 1320,
+  "n_role_fn": 831,
+  "n_role_fn_only_nopgfam": 71,
+  "only_nopgfam_examples": [
+   "2'-5' RNA ligase",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ABC transporter ATP-binding protein",
+   "ABC-type Fe3+-siderophore transport system, permease component",
+   "Acetylglutamate kinase (EC 2.7.2.8)"
+  ],
+  "n_draft_gene_rxn": 746,
+  "n_pgfam_rxn": 784,
+  "inter": 716,
+  "recall_of_draft": 0.9597855227882037,
+  "precision_vs_draft": 0.9132653061224489
+ },
+ {
+  "gid": "1964360.3",
+  "template": "gramneg",
+  "n_fn": 1165,
+  "n_role_fn": 719,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "DNA-binding protein"
+  ],
+  "n_draft_gene_rxn": 607,
+  "n_pgfam_rxn": 721,
+  "inter": 605,
+  "recall_of_draft": 0.9967051070840197,
+  "precision_vs_draft": 0.8391123439667129
+ },
+ {
+  "gid": "1965576.196",
+  "template": "grampos",
+  "n_fn": 981,
+  "n_role_fn": 631,
+  "n_role_fn_only_nopgfam": 7,
+  "only_nopgfam_examples": [
+   "Electron transfer flavoprotein, alpha subunit",
+   "Helicase loader DnaI",
+   "HtrA protease/chaperone protein",
+   "Ribokinase (EC 2.7.1.15)",
+   "Ribonuclease P protein component (EC 3.1.26.5)"
+  ],
+  "n_draft_gene_rxn": 535,
+  "n_pgfam_rxn": 640,
+  "inter": 533,
+  "recall_of_draft": 0.9962616822429906,
+  "precision_vs_draft": 0.8328125
+ },
+ {
+  "gid": "1971214.22",
+  "template": "grampos",
+  "n_fn": 1135,
+  "n_role_fn": 676,
+  "n_role_fn_only_nopgfam": 2,
+  "only_nopgfam_examples": [
+   "4-diphosphocytidyl-2-C-methyl-D-erythritol kinase (EC 2.7.1.148)",
+   "transposase"
+  ],
+  "n_draft_gene_rxn": 512,
+  "n_pgfam_rxn": 558,
+  "inter": 478,
+  "recall_of_draft": 0.93359375,
+  "precision_vs_draft": 0.8566308243727598
+ },
+ {
+  "gid": "1974203.6",
+  "template": "gramneg",
+  "n_fn": 1436,
+  "n_role_fn": 883,
+  "n_role_fn_only_nopgfam": 89,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "2'-5' RNA ligase",
+   "2,4-diaminopentanoate dehydrogenase (EC 1.4.1.12)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)"
+  ],
+  "n_draft_gene_rxn": 866,
+  "n_pgfam_rxn": 879,
+  "inter": 778,
+  "recall_of_draft": 0.8983833718244804,
+  "precision_vs_draft": 0.8850967007963595
+ },
+ {
+  "gid": "198822.17",
+  "template": "gramneg",
+  "n_fn": 2036,
+  "n_role_fn": 1270,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 965,
+  "n_pgfam_rxn": 1105,
+  "inter": 962,
+  "recall_of_draft": 0.9968911917098445,
+  "precision_vs_draft": 0.8705882352941177
+ },
+ {
+  "gid": "1996.8",
+  "template": "grampos",
+  "n_fn": 2587,
+  "n_role_fn": 1390,
+  "n_role_fn_only_nopgfam": 4,
+  "only_nopgfam_examples": [
+   "ATP-binding protein",
+   "NADPH quinone oxidoreductase",
+   "Very-short-patch mismatch repair endonuclease (G-T specific)",
+   "transposase"
+  ],
+  "n_draft_gene_rxn": 1087,
+  "n_pgfam_rxn": 1213,
+  "inter": 1085,
+  "recall_of_draft": 0.9981600735970562,
+  "precision_vs_draft": 0.8944765045342127
+ },
+ {
+  "gid": "2013807.3",
+  "template": "gramneg",
+  "n_fn": 954,
+  "n_role_fn": 687,
+  "n_role_fn_only_nopgfam": 268,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytidine(1402)-2'-O)-methyltransferase (EC 2.1.1.198)",
+   "16S rRNA (cytosine(1402)-N(4))-methyltransferase (EC 2.1.1.199)",
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)"
+  ],
+  "n_draft_gene_rxn": 581,
+  "n_pgfam_rxn": 436,
+  "inter": 381,
+  "recall_of_draft": 0.6557659208261618,
+  "precision_vs_draft": 0.8738532110091743
+ },
+ {
+  "gid": "2021.10",
+  "template": "grampos",
+  "n_fn": 1791,
+  "n_role_fn": 1068,
+  "n_role_fn_only_nopgfam": 3,
+  "only_nopgfam_examples": [
+   "CBS domain-containing protein",
+   "DNA-cytosine methyltransferase (EC 2.1.1.37)",
+   "Putative transcriptional regulator"
+  ],
+  "n_draft_gene_rxn": 815,
+  "n_pgfam_rxn": 961,
+  "inter": 810,
+  "recall_of_draft": 0.9938650306748467,
+  "precision_vs_draft": 0.8428720083246618
+ },
+ {
+  "gid": "2025039.3",
+  "template": "grampos",
+  "n_fn": 1597,
+  "n_role_fn": 827,
+  "n_role_fn_only_nopgfam": 60,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase",
+   "3-oxoacyl-[acyl-carrier-protein] synthase II",
+   "ABC transporter ATP-binding protein",
+   "ATP-dependent DNA helicase",
+   "CRISPR-associated protein Cas2"
+  ],
+  "n_draft_gene_rxn": 655,
+  "n_pgfam_rxn": 725,
+  "inter": 654,
+  "recall_of_draft": 0.9984732824427481,
+  "precision_vs_draft": 0.9020689655172414
+ },
+ {
+  "gid": "2039241.89",
+  "template": "grampos",
+  "n_fn": 875,
+  "n_role_fn": 585,
+  "n_role_fn_only_nopgfam": 8,
+  "only_nopgfam_examples": [
+   "Cation-transporting ATPase, E1-E2 family?",
+   "DNA polymerase III alpha subunit (EC 2.7.7.7)",
+   "Phage baseplate assembly protein J",
+   "Phage integrase",
+   "Phage protein"
+  ],
+  "n_draft_gene_rxn": 522,
+  "n_pgfam_rxn": 575,
+  "inter": 521,
+  "recall_of_draft": 0.9980842911877394,
+  "precision_vs_draft": 0.9060869565217391
+ },
+ {
+  "gid": "2041044.12",
+  "template": "grampos",
+  "n_fn": 1665,
+  "n_role_fn": 926,
+  "n_role_fn_only_nopgfam": 8,
+  "only_nopgfam_examples": [
+   "CRISPR-associated protein, Csm1 family",
+   "CRISPR-associated protein, Csm2 family",
+   "CRISPR-associated protein, Csm5 family",
+   "Chloramphenicol acetyltransferase (EC 2.3.1.28)",
+   "DNA repair exonuclease family protein YhaO"
+  ],
+  "n_draft_gene_rxn": 652,
+  "n_pgfam_rxn": 790,
+  "inter": 649,
+  "recall_of_draft": 0.995398773006135,
+  "precision_vs_draft": 0.8215189873417722
+ },
+ {
+  "gid": "2053624.170",
+  "template": "gramneg",
+  "n_fn": 2273,
+  "n_role_fn": 734,
+  "n_role_fn_only_nopgfam": 153,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "16S rRNA processing protein RimM",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "2-dehydropantoate 2-reductase (EC 1.1.1.169)"
+  ],
+  "n_draft_gene_rxn": 624,
+  "n_pgfam_rxn": 616,
+  "inter": 549,
+  "recall_of_draft": 0.8798076923076923,
+  "precision_vs_draft": 0.8912337662337663
+ },
+ {
+  "gid": "2058474.219",
+  "template": "archaea",
+  "n_fn": 1053,
+  "n_role_fn": 663,
+  "n_role_fn_only_nopgfam": 3,
+  "only_nopgfam_examples": [
+   "Mobile element protein",
+   "Putative cytochrome C-type biogenesis protein",
+   "Type I restriction-modification system, DNA-methyltransferase subunit M (EC 2.1.1.72)"
+  ],
+  "n_draft_gene_rxn": 412,
+  "n_pgfam_rxn": 470,
+  "inter": 409,
+  "recall_of_draft": 0.9927184466019418,
+  "precision_vs_draft": 0.8702127659574468
+ },
+ {
+  "gid": "2060325.13",
+  "template": "archaea",
+  "n_fn": 625,
+  "n_role_fn": 435,
+  "n_role_fn_only_nopgfam": 12,
+  "only_nopgfam_examples": [
+   "23S rRNA (pseudouridine(1915)-N(3))-methyltransferase (EC 2.1.1.177)",
+   "CRISPR-associated RAMP Cmr1",
+   "Citrate lyase beta chain (EC 4.1.3.6)",
+   "Cysteine synthase (EC 2.5.1.47)",
+   "Energy-conserving hydrogenase (ferredoxin), subunit B"
+  ],
+  "n_draft_gene_rxn": 284,
+  "n_pgfam_rxn": 316,
+  "inter": 273,
+  "recall_of_draft": 0.9612676056338029,
+  "precision_vs_draft": 0.8639240506329114
+ },
+ {
+  "gid": "2093856.4",
+  "template": "gramneg",
+  "n_fn": 1349,
+  "n_role_fn": 806,
+  "n_role_fn_only_nopgfam": 6,
+  "only_nopgfam_examples": [
+   "ATP-dependent Clp protease ATP-binding subunit ClpA",
+   "Lipid A biosynthesis lauroyl acyltransferase (EC 2.3.1.-)",
+   "Phage terminase, large subunit (3'-extended COS ends)",
+   "Probable Co/Zn/Cd efflux system membrane fusion protein",
+   "UDP-N-acetylglucosamine 4,6-dehydratase (EC 4.2.1.-)"
+  ],
+  "n_draft_gene_rxn": 624,
+  "n_pgfam_rxn": 698,
+  "inter": 598,
+  "recall_of_draft": 0.9583333333333334,
+  "precision_vs_draft": 0.8567335243553008
+ },
+ {
+  "gid": "2094568.3",
+  "template": "grampos",
+  "n_fn": 2124,
+  "n_role_fn": 1198,
+  "n_role_fn_only_nopgfam": 13,
+  "only_nopgfam_examples": [
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100)",
+   "Cell division protein FtsK",
+   "Chromosome segregation ATPase",
+   "High-affnity carbon uptake protein Hat/HatR",
+   "Homoserine kinase (EC 2.7.1.39)"
+  ],
+  "n_draft_gene_rxn": 974,
+  "n_pgfam_rxn": 1057,
+  "inter": 936,
+  "recall_of_draft": 0.9609856262833676,
+  "precision_vs_draft": 0.8855250709555346
+ },
+ {
+  "gid": "210623.3",
+  "template": "grampos",
+  "n_fn": 1553,
+  "n_role_fn": 1000,
+  "n_role_fn_only_nopgfam": 160,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "23S rRNA (guanosine(2251)-2'-O)-methyltransferase (EC 2.1.1.185)",
+   "23S rRNA (uracil(1939)-C(5))-methyltransferase (EC 2.1.1.190)"
+  ],
+  "n_draft_gene_rxn": 750,
+  "n_pgfam_rxn": 700,
+  "inter": 618,
+  "recall_of_draft": 0.824,
+  "precision_vs_draft": 0.8828571428571429
+ },
+ {
+  "gid": "2151.16",
+  "template": "grampos",
+  "n_fn": 433,
+  "n_role_fn": 298,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 221,
+  "n_pgfam_rxn": 297,
+  "inter": 221,
+  "recall_of_draft": 1.0,
+  "precision_vs_draft": 0.7441077441077442
+ },
+ {
+  "gid": "2283384.10",
+  "template": "gramneg",
+  "n_fn": 1590,
+  "n_role_fn": 1010,
+  "n_role_fn_only_nopgfam": 223,
+  "only_nopgfam_examples": [
+   "2,4-dienoyl-CoA reductase [NADPH] (EC 1.3.1.34)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "2-oxoglutarate/2-oxoacid ferredoxin oxidoreductase, delta subunit, ferredoxin-like 4Fe-4S binding protein (EC 1.2.7.-)",
+   "3-hydroxyacyl-[acyl-carrier-protein] dehydratase, FabZ form (EC 4.2.1.59)",
+   "4-hydroxy-tetrahydrodipicolinate reductase (EC 1.17.1.8)"
+  ],
+  "n_draft_gene_rxn": 840,
+  "n_pgfam_rxn": 787,
+  "inter": 679,
+  "recall_of_draft": 0.8083333333333333,
+  "precision_vs_draft": 0.8627700127064803
+ },
+ {
+  "gid": "2315334.3",
+  "template": "gramneg",
+  "n_fn": 1222,
+  "n_role_fn": 758,
+  "n_role_fn_only_nopgfam": 40,
+  "only_nopgfam_examples": [
+   "4-hydroxy-2-oxovalerate aldolase (EC 4.1.3.39)",
+   "ABC-type multidrug transport system, permease component",
+   "Acetyltransferase, GNAT family",
+   "Aspartate racemase (EC 5.1.1.13)",
+   "Beta-1,4-galactosyltransferase"
+  ],
+  "n_draft_gene_rxn": 626,
+  "n_pgfam_rxn": 696,
+  "inter": 578,
+  "recall_of_draft": 0.9233226837060703,
+  "precision_vs_draft": 0.8304597701149425
+ },
+ {
+  "gid": "2316078.3",
+  "template": "gramneg",
+  "n_fn": 1082,
+  "n_role_fn": 702,
+  "n_role_fn_only_nopgfam": 29,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "CCA tRNA nucleotidyltransferase (EC 2.7.7.72)",
+   "DNA primase (EC 2.7.7.-)",
+   "FIG146085: 3'-to-5' oligoribonuclease A, Bacillus type",
+   "FIGfam012970: transmembrane protein"
+  ],
+  "n_draft_gene_rxn": 597,
+  "n_pgfam_rxn": 638,
+  "inter": 544,
+  "recall_of_draft": 0.9112227805695142,
+  "precision_vs_draft": 0.8526645768025078
+ },
+ {
+  "gid": "2321118.5",
+  "template": "gramneg",
+  "n_fn": 1449,
+  "n_role_fn": 926,
+  "n_role_fn_only_nopgfam": 11,
+  "only_nopgfam_examples": [
+   "Alpha-L-Rha alpha-1,3-L-rhamnosyltransferase (EC 2.4.1.-)",
+   "CRISPR-associated protein Cas1",
+   "Choline-phosphate cytidylyltransferase (EC 2.7.7.15)",
+   "Cytochrome c551 peroxidase (EC 1.11.1.5)",
+   "Dihydroneopterin aldolase (EC 4.1.2.25)"
+  ],
+  "n_draft_gene_rxn": 760,
+  "n_pgfam_rxn": 870,
+  "inter": 747,
+  "recall_of_draft": 0.9828947368421053,
+  "precision_vs_draft": 0.8586206896551725
+ },
+ {
+  "gid": "2321400.392",
+  "template": "grampos",
+  "n_fn": 942,
+  "n_role_fn": 633,
+  "n_role_fn_only_nopgfam": 8,
+  "only_nopgfam_examples": [
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)",
+   "Alpha-L-Rha alpha-1,3-L-rhamnosyltransferase (EC 2.4.1.-)",
+   "Cytidine deaminase (EC 3.5.4.5)",
+   "D-arabino-3-hexulose 6-phosphate formaldehyde-lyase (EC 4.1.2.43)",
+   "D-cysteine desulfhydrase (EC 4.4.1.15)"
+  ],
+  "n_draft_gene_rxn": 579,
+  "n_pgfam_rxn": 670,
+  "inter": 572,
+  "recall_of_draft": 0.9879101899827288,
+  "precision_vs_draft": 0.8537313432835821
+ },
+ {
+  "gid": "2478476.12",
+  "template": "archaea",
+  "n_fn": 2093,
+  "n_role_fn": 655,
+  "n_role_fn_only_nopgfam": 63,
+  "only_nopgfam_examples": [
+   "6-phospho-3-hexuloisomerase",
+   "ABC transporter ATP-binding protein",
+   "ATP-binding protein",
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)",
+   "CBS domain-containing protein"
+  ],
+  "n_draft_gene_rxn": 406,
+  "n_pgfam_rxn": 439,
+  "inter": 377,
+  "recall_of_draft": 0.9285714285714286,
+  "precision_vs_draft": 0.8587699316628702
+ },
+ {
+  "gid": "2478538.3",
+  "template": "gramneg",
+  "n_fn": 1626,
+  "n_role_fn": 1004,
+  "n_role_fn_only_nopgfam": 44,
+  "only_nopgfam_examples": [
+   "2-polyprenylphenol hydroxylase and related flavodoxin oxidoreductases",
+   "3-hydroxybutyryl-CoA dehydrogenase (EC 1.1.1.157)",
+   "3-oxoacyl-[ACP] synthase",
+   "6-phosphogluconolactonase (EC 3.1.1.31), eukaryotic type",
+   "Allophanate hydrolase"
+  ],
+  "n_draft_gene_rxn": 863,
+  "n_pgfam_rxn": 944,
+  "inter": 823,
+  "recall_of_draft": 0.9536500579374276,
+  "precision_vs_draft": 0.871822033898305
+ },
+ {
+  "gid": "2484901.4",
+  "template": "gramneg",
+  "n_fn": 1740,
+  "n_role_fn": 979,
+  "n_role_fn_only_nopgfam": 27,
+  "only_nopgfam_examples": [
+   "2-hydroxychromene-2-carboxylate isomerase",
+   "Adenylylsulfate kinase (EC 2.7.1.25)",
+   "Aquaporin Z",
+   "BatD",
+   "Bis(5'-nucleosyl)-tetraphosphatase (asymmetrical) (EC 3.6.1.17)"
+  ],
+  "n_draft_gene_rxn": 719,
+  "n_pgfam_rxn": 855,
+  "inter": 681,
+  "recall_of_draft": 0.9471488178025035,
+  "precision_vs_draft": 0.7964912280701755
+ },
+ {
+  "gid": "2484948.4",
+  "template": "gramneg",
+  "n_fn": 1751,
+  "n_role_fn": 969,
+  "n_role_fn_only_nopgfam": 14,
+  "only_nopgfam_examples": [
+   "4-amino-6-deoxy-N-Acetyl-D-hexosaminyl-(Lipid carrier) acetyltrasferase",
+   "6-phosphogluconolactonase (EC 3.1.1.31), eukaryotic type",
+   "ABC transporter ATP-binding protein",
+   "Alpha-L-Rha alpha-1,3-L-rhamnosyltransferase (EC 2.4.1.-)",
+   "Death on curing protein, Doc toxin"
+  ],
+  "n_draft_gene_rxn": 722,
+  "n_pgfam_rxn": 874,
+  "inter": 689,
+  "recall_of_draft": 0.9542936288088643,
+  "precision_vs_draft": 0.7883295194508009
+ },
+ {
+  "gid": "2490954.3",
+  "template": "grampos",
+  "n_fn": 1182,
+  "n_role_fn": 761,
+  "n_role_fn_only_nopgfam": 12,
+  "only_nopgfam_examples": [
+   "3-dehydroquinate dehydratase I (EC 4.2.1.10)",
+   "CRISPR-associated protein Cas1",
+   "CRISPR-associated protein Cas2",
+   "CRISPR-associated protein, SAG0894 family",
+   "DNA primase (EC 2.7.7.-)"
+  ],
+  "n_draft_gene_rxn": 612,
+  "n_pgfam_rxn": 660,
+  "inter": 573,
+  "recall_of_draft": 0.9362745098039216,
+  "precision_vs_draft": 0.8681818181818182
+ },
+ {
+  "gid": "2494326.3",
+  "template": "gramneg",
+  "n_fn": 1397,
+  "n_role_fn": 897,
+  "n_role_fn_only_nopgfam": 146,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "2'-5' RNA ligase",
+   "2-C-methyl-D-erythritol 4-phosphate cytidylyltransferase (EC 2.7.7.60)",
+   "2-haloalkanoic acid dehalogenase (EC 3.8.1.2)"
+  ],
+  "n_draft_gene_rxn": 747,
+  "n_pgfam_rxn": 654,
+  "inter": 586,
+  "recall_of_draft": 0.784471218206158,
+  "precision_vs_draft": 0.8960244648318043
+ },
+ {
+  "gid": "2506407.3",
+  "template": "gramneg",
+  "n_fn": 2417,
+  "n_role_fn": 1512,
+  "n_role_fn_only_nopgfam": 207,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16 kDa heat shock protein A",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "2,3-dihydroxybenzoate-AMP ligase (EC 2.7.7.58)",
+   "2,4-dienoyl-CoA reductase [NADPH] (EC 1.3.1.34)"
+  ],
+  "n_draft_gene_rxn": 1106,
+  "n_pgfam_rxn": 1126,
+  "inter": 1002,
+  "recall_of_draft": 0.9059674502712477,
+  "precision_vs_draft": 0.8898756660746003
+ },
+ {
+  "gid": "2584944.3",
+  "template": "gramneg",
+  "n_fn": 1355,
+  "n_role_fn": 865,
+  "n_role_fn_only_nopgfam": 73,
+  "only_nopgfam_examples": [
+   "2'-5' RNA ligase",
+   "3-oxoacyl-[ACP] synthase",
+   "4-carboxymuconolactone decarboxylase (EC 4.1.1.44)",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ABC transporter, ATP-binding protein (cluster 5, nickel/peptides/opines)"
+  ],
+  "n_draft_gene_rxn": 793,
+  "n_pgfam_rxn": 824,
+  "inter": 752,
+  "recall_of_draft": 0.9482976040353089,
+  "precision_vs_draft": 0.912621359223301
+ },
+ {
+  "gid": "258723.5",
+  "template": "grampos",
+  "n_fn": 1342,
+  "n_role_fn": 904,
+  "n_role_fn_only_nopgfam": 5,
+  "only_nopgfam_examples": [
+   "Ferric iron ABC transporter, ATP-binding protein",
+   "Non-specific DNA-binding protein Dps / Iron-binding ferritin-like antioxidant protein / Ferroxidase (EC 1.16.3.1)",
+   "PTS system, glucitol/sorbitol-specific IIA component",
+   "Phytoene synthase (EC 2.5.1.32)",
+   "Sorbitol operon transcription regulator"
+  ],
+  "n_draft_gene_rxn": 704,
+  "n_pgfam_rxn": 758,
+  "inter": 669,
+  "recall_of_draft": 0.9502840909090909,
+  "precision_vs_draft": 0.8825857519788918
+ },
+ {
+  "gid": "2591385.3",
+  "template": "gramneg",
+  "n_fn": 1554,
+  "n_role_fn": 898,
+  "n_role_fn_only_nopgfam": 8,
+  "only_nopgfam_examples": [
+   "ATP-dependent DNA helicase RecQ",
+   "COG2363",
+   "Death on curing protein, Doc toxin",
+   "N-acetylmannosaminyltransferase (EC 2.4.1.187)",
+   "Transcriptional regulator, AraC family"
+  ],
+  "n_draft_gene_rxn": 759,
+  "n_pgfam_rxn": 865,
+  "inter": 754,
+  "recall_of_draft": 0.9934123847167325,
+  "precision_vs_draft": 0.8716763005780347
+ },
+ {
+  "gid": "2605789.3",
+  "template": "gramneg",
+  "n_fn": 1227,
+  "n_role_fn": 816,
+  "n_role_fn_only_nopgfam": 243,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "2'-5' RNA ligase"
+  ],
+  "n_draft_gene_rxn": 669,
+  "n_pgfam_rxn": 544,
+  "inter": 466,
+  "recall_of_draft": 0.6965620328849028,
+  "precision_vs_draft": 0.8566176470588235
+ },
+ {
+  "gid": "2614158.4",
+  "template": "grampos",
+  "n_fn": 1487,
+  "n_role_fn": 885,
+  "n_role_fn_only_nopgfam": 46,
+  "only_nopgfam_examples": [
+   "ABC-type Fe3+-siderophore transport system, permease 2 component",
+   "Acetyltransferase (EC 2.3.1.-)",
+   "Cell division protein DivIC (FtsB), stabilizes FtsL against RasP cleavage",
+   "Colicin V production protein",
+   "Competence-specific sigma factor ComX"
+  ],
+  "n_draft_gene_rxn": 646,
+  "n_pgfam_rxn": 711,
+  "inter": 640,
+  "recall_of_draft": 0.9907120743034056,
+  "precision_vs_draft": 0.90014064697609
+ },
+ {
+  "gid": "264574.13",
+  "template": "gramneg",
+  "n_fn": 2211,
+  "n_role_fn": 1447,
+  "n_role_fn_only_nopgfam": 23,
+  "only_nopgfam_examples": [
+   "Arginine/ornithine antiporter ArcD",
+   "Cytochrome c-type biogenesis protein DsbD, protein-disulfide reductase (EC 1.8.1.8)",
+   "FIG027190: Putative transmembrane protein",
+   "Flagellar biosynthesis protein FliS",
+   "Flagellin protein FlaC"
+  ],
+  "n_draft_gene_rxn": 1013,
+  "n_pgfam_rxn": 1139,
+  "inter": 1009,
+  "recall_of_draft": 0.9960513326752222,
+  "precision_vs_draft": 0.8858647936786654
+ },
+ {
+  "gid": "2691918.48",
+  "template": "gramneg",
+  "n_fn": 1172,
+  "n_role_fn": 762,
+  "n_role_fn_only_nopgfam": 10,
+  "only_nopgfam_examples": [
+   "2-oxoglutarate/malate translocator",
+   "CRISPR-associated protein, Csn1 family",
+   "Formiminoglutamase (EC 3.5.3.8)",
+   "Guanine-hypoxanthine permease",
+   "N-Acetyltransferase PseH involved in the biosynthesis of pseudaminic acid"
+  ],
+  "n_draft_gene_rxn": 632,
+  "n_pgfam_rxn": 741,
+  "inter": 624,
+  "recall_of_draft": 0.9873417721518988,
+  "precision_vs_draft": 0.8421052631578947
+ },
+ {
+  "gid": "2708052.3",
+  "template": "grampos",
+  "n_fn": 886,
+  "n_role_fn": 570,
+  "n_role_fn_only_nopgfam": 10,
+  "only_nopgfam_examples": [
+   "5'-nucleotidase SurE (EC 3.1.3.5)",
+   "Exoenzymes regulatory protein AepA precursor",
+   "Ferrous iron transporter FeoB",
+   "Hydrolase (HAD superfamily), YqeK",
+   "Microsomal dipeptidase (EC 3.4.13.19)"
+  ],
+  "n_draft_gene_rxn": 339,
+  "n_pgfam_rxn": 404,
+  "inter": 335,
+  "recall_of_draft": 0.9882005899705014,
+  "precision_vs_draft": 0.8292079207920792
+ },
+ {
+  "gid": "2714929.3",
+  "template": "grampos",
+  "n_fn": 1050,
+  "n_role_fn": 654,
+  "n_role_fn_only_nopgfam": 98,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100), FadG",
+   "ABC transporter ATP-binding protein",
+   "ABC transporter ATP-binding protein uup",
+   "ATP synthase delta chain (EC 3.6.3.14)"
+  ],
+  "n_draft_gene_rxn": 485,
+  "n_pgfam_rxn": 531,
+  "inter": 427,
+  "recall_of_draft": 0.8804123711340206,
+  "precision_vs_draft": 0.8041431261770244
+ },
+ {
+  "gid": "2729995.28",
+  "template": "gramneg",
+  "n_fn": 730,
+  "n_role_fn": 546,
+  "n_role_fn_only_nopgfam": 213,
+  "only_nopgfam_examples": [
+   "(2E,6E)-farnesyl diphosphate synthase (EC 2.5.1.10)",
+   "1,2-dihydroxy-3-keto-5-methylthiopentene dioxygenase (EC 1.13.11.54)",
+   "1,4-dihydroxy-6-naphtoate synthase",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)"
+  ],
+  "n_draft_gene_rxn": 581,
+  "n_pgfam_rxn": 353,
+  "inter": 314,
+  "recall_of_draft": 0.540447504302926,
+  "precision_vs_draft": 0.8895184135977338
+ },
+ {
+  "gid": "2748865.3",
+  "template": "gramneg",
+  "n_fn": 1542,
+  "n_role_fn": 928,
+  "n_role_fn_only_nopgfam": 34,
+  "only_nopgfam_examples": [
+   "1-phosphofructokinase (EC 2.7.1.56)",
+   "Aldehyde dehydrogenase (EC 1.2.1.3)",
+   "COG1272: Predicted membrane protein hemolysin III homolog",
+   "Cell division inhibitor",
+   "DNA-binding protein HU"
+  ],
+  "n_draft_gene_rxn": 728,
+  "n_pgfam_rxn": 821,
+  "inter": 690,
+  "recall_of_draft": 0.9478021978021978,
+  "precision_vs_draft": 0.8404384896467723
+ },
+ {
+  "gid": "275.29",
+  "template": "grampos",
+  "n_fn": 1199,
+  "n_role_fn": 747,
+  "n_role_fn_only_nopgfam": 15,
+  "only_nopgfam_examples": [
+   "Acetylornithine deacetylase (EC 3.5.1.16)",
+   "Aminodeoxychorismate lyase (EC 4.1.3.38)",
+   "DNA repair protein RecN",
+   "L-aspartate oxidase (EC 1.4.3.16)",
+   "NAD-independent protein deacetylase AcuC"
+  ],
+  "n_draft_gene_rxn": 676,
+  "n_pgfam_rxn": 752,
+  "inter": 662,
+  "recall_of_draft": 0.9792899408284024,
+  "precision_vs_draft": 0.8803191489361702
+ },
+ {
+  "gid": "2759694.3",
+  "template": "grampos",
+  "n_fn": 917,
+  "n_role_fn": 539,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "Negative regulator of beta-lactamase expression"
+  ],
+  "n_draft_gene_rxn": 363,
+  "n_pgfam_rxn": 459,
+  "inter": 352,
+  "recall_of_draft": 0.9696969696969697,
+  "precision_vs_draft": 0.7668845315904139
+ },
+ {
+  "gid": "2763033.3",
+  "template": "grampos",
+  "n_fn": 2459,
+  "n_role_fn": 813,
+  "n_role_fn_only_nopgfam": 118,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase",
+   "16S rRNA processing protein RimM",
+   "5'-nucleotidase SurE (EC 3.1.3.5)",
+   "6-phospho-3-hexuloisomerase",
+   "ABC transporter ATP-binding protein"
+  ],
+  "n_draft_gene_rxn": 625,
+  "n_pgfam_rxn": 711,
+  "inter": 591,
+  "recall_of_draft": 0.9456,
+  "precision_vs_draft": 0.8312236286919831
+ },
+ {
+  "gid": "2775598.3",
+  "template": "gramneg",
+  "n_fn": 1081,
+  "n_role_fn": 729,
+  "n_role_fn_only_nopgfam": 8,
+  "only_nopgfam_examples": [
+   "ABC transporter ATP-binding protein",
+   "ATP-binding protein",
+   "Cell division trigger factor (EC 5.2.1.8)",
+   "DNA adenine methyltransferase, phage-associated",
+   "Fibronectin type III domain protein"
+  ],
+  "n_draft_gene_rxn": 614,
+  "n_pgfam_rxn": 680,
+  "inter": 612,
+  "recall_of_draft": 0.996742671009772,
+  "precision_vs_draft": 0.9
+ },
+ {
+  "gid": "2781736.3",
+  "template": "gramneg",
+  "n_fn": 1736,
+  "n_role_fn": 1073,
+  "n_role_fn_only_nopgfam": 229,
+  "only_nopgfam_examples": [
+   "1,4-dihydroxy-2-naphthoate polyprenyltransferase (EC 2.5.1.74)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "3',5'-cyclic-nucleotide phosphodiesterase (EC 3.1.4.17)",
+   "3'-to-5' exoribonuclease RNase R"
+  ],
+  "n_draft_gene_rxn": 798,
+  "n_pgfam_rxn": 776,
+  "inter": 680,
+  "recall_of_draft": 0.8521303258145363,
+  "precision_vs_draft": 0.8762886597938144
+ },
+ {
+  "gid": "2795313.3",
+  "template": "gramneg",
+  "n_fn": 898,
+  "n_role_fn": 589,
+  "n_role_fn_only_nopgfam": 32,
+  "only_nopgfam_examples": [
+   "ATPase associated with various cellular activities, AAA_5",
+   "Acetylornithine deacetylase/Succinyl-diaminopimelate desuccinylase and related deacylases",
+   "Alpha-1,3-N-acetylgalactosamine transferase PglA (EC 2.4.1.-)",
+   "Alpha-ribazole-5'-phosphate phosphatase (EC 3.1.3.73)",
+   "BarA sensory histidine kinase (= VarS = GacS)"
+  ],
+  "n_draft_gene_rxn": 498,
+  "n_pgfam_rxn": 559,
+  "inter": 468,
+  "recall_of_draft": 0.9397590361445783,
+  "precision_vs_draft": 0.8372093023255814
+ },
+ {
+  "gid": "280293.3",
+  "template": "grampos",
+  "n_fn": 2808,
+  "n_role_fn": 1512,
+  "n_role_fn_only_nopgfam": 212,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "2'-5' RNA ligase",
+   "2,3-dihydro-2,3-dihydroxybenzoate dehydrogenase (EC 1.3.1.28) of siderophore biosynthesis",
+   "2,4-dihydroxyhept-2-ene-1,7-dioic acid aldolase (EC 4.1.2.52)",
+   "2,5-diamino-6-ribitylamino-pyrimidinone 5-phosphate deaminase, fungal (EC 3.5.4.-)"
+  ],
+  "n_draft_gene_rxn": 1127,
+  "n_pgfam_rxn": 1105,
+  "inter": 999,
+  "recall_of_draft": 0.8864241348713399,
+  "precision_vs_draft": 0.9040723981900453
+ },
+ {
+  "gid": "2805490.3",
+  "template": "gramneg",
+  "n_fn": 2240,
+  "n_role_fn": 1404,
+  "n_role_fn_only_nopgfam": 225,
+  "only_nopgfam_examples": [
+   "(2E,6E)-farnesyl diphosphate synthase (EC 2.5.1.10)",
+   "1,2-phenylacetyl-CoA epoxidase, subunit D (EC 1.14.13.149)",
+   "1,2-phenylacetyl-CoA epoxidase, subunit E (EC 1.14.13.149)",
+   "16S rRNA (cytidine(1402)-2'-O)-methyltransferase (EC 2.1.1.198)",
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)"
+  ],
+  "n_draft_gene_rxn": 1013,
+  "n_pgfam_rxn": 1041,
+  "inter": 918,
+  "recall_of_draft": 0.9062191510365252,
+  "precision_vs_draft": 0.8818443804034583
+ },
+ {
+  "gid": "2815798.16",
+  "template": "grampos",
+  "n_fn": 1290,
+  "n_role_fn": 826,
+  "n_role_fn_only_nopgfam": 8,
+  "only_nopgfam_examples": [
+   "ATP-binding protein",
+   "ATP-dependent DNA helicase Rep",
+   "Acetyl-coenzyme A carboxyl transferase beta chain (EC 6.4.1.2)",
+   "Alpha-arabinosides ABC transport system, permease protein AraP",
+   "Dienelactone hydrolase and related enzymes"
+  ],
+  "n_draft_gene_rxn": 628,
+  "n_pgfam_rxn": 760,
+  "inter": 625,
+  "recall_of_draft": 0.9952229299363057,
+  "precision_vs_draft": 0.8223684210526315
+ },
+ {
+  "gid": "2821536.3",
+  "template": "gramneg",
+  "n_fn": 1154,
+  "n_role_fn": 782,
+  "n_role_fn_only_nopgfam": 9,
+  "only_nopgfam_examples": [
+   "Adenylate kinase (EC 2.7.4.3)",
+   "Biotin carboxyl carrier protein of acetyl-CoA carboxylase",
+   "Death on curing protein, Doc toxin",
+   "LSU ribosomal protein L17p",
+   "LSU ribosomal protein L18p (L5e)"
+  ],
+  "n_draft_gene_rxn": 774,
+  "n_pgfam_rxn": 864,
+  "inter": 766,
+  "recall_of_draft": 0.9896640826873385,
+  "precision_vs_draft": 0.8865740740740741
+ },
+ {
+  "gid": "2838522.6",
+  "template": "grampos",
+  "n_fn": 1038,
+  "n_role_fn": 705,
+  "n_role_fn_only_nopgfam": 23,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "2'-5' RNA ligase",
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)",
+   "DNA-entry nuclease (Competence-specific nuclease) (EC 3.1.30.-)",
+   "Lactoylglutathione lyase (EC 4.4.1.5)"
+  ],
+  "n_draft_gene_rxn": 562,
+  "n_pgfam_rxn": 648,
+  "inter": 557,
+  "recall_of_draft": 0.9911032028469751,
+  "precision_vs_draft": 0.8595679012345679
+ },
+ {
+  "gid": "2839658.3",
+  "template": "gramneg",
+  "n_fn": 1639,
+  "n_role_fn": 1022,
+  "n_role_fn_only_nopgfam": 201,
+  "only_nopgfam_examples": [
+   "1,4-dihydroxy-2-naphthoate polyprenyltransferase (EC 2.5.1.74)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "3',5'-cyclic-nucleotide phosphodiesterase (EC 3.1.4.17)"
+  ],
+  "n_draft_gene_rxn": 796,
+  "n_pgfam_rxn": 789,
+  "inter": 690,
+  "recall_of_draft": 0.8668341708542714,
+  "precision_vs_draft": 0.8745247148288974
+ },
+ {
+  "gid": "2850322.3",
+  "template": "grampos",
+  "n_fn": 1855,
+  "n_role_fn": 1091,
+  "n_role_fn_only_nopgfam": 54,
+  "only_nopgfam_examples": [
+   "/ Glutamine transport system permease protein GlnP (TC 3.A.1.3.2)",
+   "3-hydroxybutyryl-CoA dehydratase (EC 4.2.1.55)",
+   "4-carboxymuconolactone decarboxylase (EC 4.1.1.44)",
+   "4Fe-4S ferredoxin, iron-sulfur binding",
+   "ABC-type sugar transport system, permease component"
+  ],
+  "n_draft_gene_rxn": 779,
+  "n_pgfam_rxn": 858,
+  "inter": 712,
+  "recall_of_draft": 0.9139922978177151,
+  "precision_vs_draft": 0.8298368298368298
+ },
+ {
+  "gid": "2872177.12",
+  "template": "gramneg",
+  "n_fn": 1473,
+  "n_role_fn": 882,
+  "n_role_fn_only_nopgfam": 3,
+  "only_nopgfam_examples": [
+   "Histone acetyltransferase HPA2 and related acetyltransferases",
+   "Polysaccharide deacetylase",
+   "dTDP-3-amino-3,6-dideoxy-alpha-D-galactopyranose transaminase (EC 2.6.1.90)"
+  ],
+  "n_draft_gene_rxn": 722,
+  "n_pgfam_rxn": 848,
+  "inter": 720,
+  "recall_of_draft": 0.997229916897507,
+  "precision_vs_draft": 0.8490566037735849
+ },
+ {
+  "gid": "2881436.3",
+  "template": "gramneg",
+  "n_fn": 963,
+  "n_role_fn": 684,
+  "n_role_fn_only_nopgfam": 4,
+  "only_nopgfam_examples": [
+   "Lipoprotein signal peptidase (EC 3.4.23.36)",
+   "Oxidoreductase, short-chain dehydrogenase/reductase family",
+   "Periplasmic divalent cation tolerance protein CutA",
+   "Type III restriction-modification system methylation subunit (EC 2.1.1.72)"
+  ],
+  "n_draft_gene_rxn": 593,
+  "n_pgfam_rxn": 659,
+  "inter": 593,
+  "recall_of_draft": 1.0,
+  "precision_vs_draft": 0.8998482549317147
+ },
+ {
+  "gid": "2890314.3",
+  "template": "grampos",
+  "n_fn": 1018,
+  "n_role_fn": 634,
+  "n_role_fn_only_nopgfam": 2,
+  "only_nopgfam_examples": [
+   "Ribokinase (EC 2.7.1.15)",
+   "Ribose operon repressor"
+  ],
+  "n_draft_gene_rxn": 442,
+  "n_pgfam_rxn": 542,
+  "inter": 438,
+  "recall_of_draft": 0.9909502262443439,
+  "precision_vs_draft": 0.8081180811808119
+ },
+ {
+  "gid": "2891568.3",
+  "template": "grampos",
+  "n_fn": 1130,
+  "n_role_fn": 685,
+  "n_role_fn_only_nopgfam": 164,
+  "only_nopgfam_examples": [
+   "2-deoxy-D-gluconate 3-dehydrogenase (EC 1.1.1.125)",
+   "3-ketoacyl-CoA thiolase [fadN-fadA-fadE operon] (EC 2.3.1.16)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100), FadG",
+   "3-oxoacyl-[acyl-carrier-protein] synthase, KASIII (EC 2.3.1.180)",
+   "ABC transporter ATP-binding protein"
+  ],
+  "n_draft_gene_rxn": 467,
+  "n_pgfam_rxn": 510,
+  "inter": 410,
+  "recall_of_draft": 0.8779443254817987,
+  "precision_vs_draft": 0.803921568627451
+ },
+ {
+  "gid": "2893170.6",
+  "template": "grampos",
+  "n_fn": 921,
+  "n_role_fn": 620,
+  "n_role_fn_only_nopgfam": 3,
+  "only_nopgfam_examples": [
+   "Phage portal protein",
+   "Phage-associated homing endonuclease",
+   "phage protein"
+  ],
+  "n_draft_gene_rxn": 516,
+  "n_pgfam_rxn": 559,
+  "inter": 510,
+  "recall_of_draft": 0.9883720930232558,
+  "precision_vs_draft": 0.9123434704830053
+ },
+ {
+  "gid": "2894156.4",
+  "template": "grampos",
+  "n_fn": 810,
+  "n_role_fn": 564,
+  "n_role_fn_only_nopgfam": 62,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "2-C-methyl-D-erythritol 4-phosphate cytidylyltransferase (EC 2.7.7.60)",
+   "3-dehydroquinate dehydratase II (EC 4.2.1.10)",
+   "4-diphosphocytidyl-2-C-methyl-D-erythritol kinase (EC 2.7.1.148)",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)"
+  ],
+  "n_draft_gene_rxn": 430,
+  "n_pgfam_rxn": 457,
+  "inter": 387,
+  "recall_of_draft": 0.9,
+  "precision_vs_draft": 0.8468271334792122
+ },
+ {
+  "gid": "2895513.40",
+  "template": "grampos",
+  "n_fn": 277,
+  "n_role_fn": 200,
+  "n_role_fn_only_nopgfam": 3,
+  "only_nopgfam_examples": [
+   "Cytidine deaminase (EC 3.5.4.5)",
+   "Macrolide export ATP-binding/permease protein MacB (EC 3.6.3.-)",
+   "Phage minor capsid protein"
+  ],
+  "n_draft_gene_rxn": 152,
+  "n_pgfam_rxn": 161,
+  "inter": 150,
+  "recall_of_draft": 0.9868421052631579,
+  "precision_vs_draft": 0.9316770186335404
+ },
+ {
+  "gid": "2898793.7",
+  "template": "gramneg",
+  "n_fn": 1913,
+  "n_role_fn": 1184,
+  "n_role_fn_only_nopgfam": 20,
+  "only_nopgfam_examples": [
+   "4'-phosphopantetheinyl transferase (EC 2.7.8.-)",
+   "Adenylate cyclase (EC 4.6.1.1)",
+   "Biotin carboxylase (EC 6.3.4.14)",
+   "Chitinase (EC 3.2.1.14)",
+   "GTP pyrophosphokinase (EC 2.7.6.5)"
+  ],
+  "n_draft_gene_rxn": 892,
+  "n_pgfam_rxn": 1060,
+  "inter": 889,
+  "recall_of_draft": 0.9966367713004485,
+  "precision_vs_draft": 0.8386792452830188
+ },
+ {
+  "gid": "2904537.3",
+  "template": "grampos",
+  "n_fn": 345,
+  "n_role_fn": 257,
+  "n_role_fn_only_nopgfam": 76,
+  "only_nopgfam_examples": [
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "23S rRNA (guanosine(2251)-2'-O)-methyltransferase (EC 2.1.1.185)",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ABC transporter ATP-binding protein",
+   "Acyl-CoA:1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)"
+  ],
+  "n_draft_gene_rxn": 222,
+  "n_pgfam_rxn": 222,
+  "inter": 159,
+  "recall_of_draft": 0.7162162162162162,
+  "precision_vs_draft": 0.7162162162162162
+ },
+ {
+  "gid": "2908146.3",
+  "template": "grampos",
+  "n_fn": 1467,
+  "n_role_fn": 932,
+  "n_role_fn_only_nopgfam": 15,
+  "only_nopgfam_examples": [
+   "4-carboxymuconolactone decarboxylase (EC 4.1.1.44)",
+   "ADP-ribosylglycohydrolase",
+   "ATP-dependent DNA helicase UvrD/PcrA",
+   "Copper metallochaperone, bacterial analog of Cox17 protein",
+   "FIG111991: hypothetical protein"
+  ],
+  "n_draft_gene_rxn": 796,
+  "n_pgfam_rxn": 890,
+  "inter": 792,
+  "recall_of_draft": 0.9949748743718593,
+  "precision_vs_draft": 0.8898876404494382
+ },
+ {
+  "gid": "2922724.3",
+  "template": "gramneg",
+  "n_fn": 1368,
+  "n_role_fn": 887,
+  "n_role_fn_only_nopgfam": 324,
+  "only_nopgfam_examples": [
+   "(S)-2-hydroxy-acid oxidase (EC 1.1.3.15)",
+   "1-deoxy-D-xylulose 5-phosphate reductoisomerase (EC 1.1.1.267)",
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM"
+  ],
+  "n_draft_gene_rxn": 819,
+  "n_pgfam_rxn": 633,
+  "inter": 548,
+  "recall_of_draft": 0.6691086691086691,
+  "precision_vs_draft": 0.8657187993680885
+ },
+ {
+  "gid": "2927224.4",
+  "template": "gramneg",
+  "n_fn": 1274,
+  "n_role_fn": 809,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "DNA adenine methyltransferase, phage-associated"
+  ],
+  "n_draft_gene_rxn": 665,
+  "n_pgfam_rxn": 783,
+  "inter": 661,
+  "recall_of_draft": 0.9939849624060151,
+  "precision_vs_draft": 0.8441890166028098
+ },
+ {
+  "gid": "292733.6",
+  "template": "gramneg",
+  "n_fn": 1882,
+  "n_role_fn": 1178,
+  "n_role_fn_only_nopgfam": 10,
+  "only_nopgfam_examples": [
+   "Cytosine deaminase (EC 3.5.4.1)",
+   "FIG003620: Proteophosphoglycan precursor (Fragment)",
+   "FolM Alternative dihydrofolate reductase 1",
+   "Phage DNA binding protein",
+   "Phage-related protein"
+  ],
+  "n_draft_gene_rxn": 892,
+  "n_pgfam_rxn": 1062,
+  "inter": 886,
+  "recall_of_draft": 0.9932735426008968,
+  "precision_vs_draft": 0.8342749529190208
+ },
+ {
+  "gid": "2927979.5",
+  "template": "gramneg",
+  "n_fn": 1335,
+  "n_role_fn": 891,
+  "n_role_fn_only_nopgfam": 240,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (EC 4.6.1.12)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "23S rRNA (cytosine(1962)-C(5))-methyltransferase (EC 2.1.1.191)"
+  ],
+  "n_draft_gene_rxn": 803,
+  "n_pgfam_rxn": 675,
+  "inter": 574,
+  "recall_of_draft": 0.7148194271481942,
+  "precision_vs_draft": 0.8503703703703703
+ },
+ {
+  "gid": "2933922.3",
+  "template": "gramneg",
+  "n_fn": 2062,
+  "n_role_fn": 1183,
+  "n_role_fn_only_nopgfam": 25,
+  "only_nopgfam_examples": [
+   "2-hydroxy-3-oxopropionate reductase (EC 1.1.1.60)",
+   "2-succinyl-6-hydroxy-2,4-cyclohexadiene-1-carboxylate synthase (EC 4.2.99.20)",
+   "4'-phosphopantetheinyl transferase (EC 2.7.8.-)",
+   "ATP-binding protein",
+   "Carboxysome protein CcmN"
+  ],
+  "n_draft_gene_rxn": 880,
+  "n_pgfam_rxn": 1002,
+  "inter": 870,
+  "recall_of_draft": 0.9886363636363636,
+  "precision_vs_draft": 0.8682634730538922
+ },
+ {
+  "gid": "2935859.4",
+  "template": "grampos",
+  "n_fn": 1038,
+  "n_role_fn": 642,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 448,
+  "n_pgfam_rxn": 550,
+  "inter": 445,
+  "recall_of_draft": 0.9933035714285714,
+  "precision_vs_draft": 0.8090909090909091
+ },
+ {
+  "gid": "2940528.3",
+  "template": "gramneg",
+  "n_fn": 1900,
+  "n_role_fn": 1049,
+  "n_role_fn_only_nopgfam": 11,
+  "only_nopgfam_examples": [
+   "Aminopeptidase YpdF (MP-, MA-, MS-, AP-, NP- specific)",
+   "Lipopolysaccharide core biosynthesis protein RfaS",
+   "N-Acetylneuraminate cytidylyltransferase (EC 2.7.7.43)",
+   "PTS system, fructose-specific IIA component (EC 2.7.1.69) / PTS system, fructose-specific IIB component (EC 2.7.1.69) / PTS system, fructose-specific IIC component (EC 2.7.1.69)",
+   "Putative N-acetylgalactosaminyl-diphosphoundecaprenol glucuronosyltransferase"
+  ],
+  "n_draft_gene_rxn": 769,
+  "n_pgfam_rxn": 905,
+  "inter": 737,
+  "recall_of_draft": 0.9583875162548765,
+  "precision_vs_draft": 0.8143646408839779
+ },
+ {
+  "gid": "29508.7",
+  "template": "gramneg",
+  "n_fn": 1785,
+  "n_role_fn": 970,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "Acetyl-coenzyme A synthetase (EC 6.2.1.1)"
+  ],
+  "n_draft_gene_rxn": 754,
+  "n_pgfam_rxn": 907,
+  "inter": 722,
+  "recall_of_draft": 0.9575596816976127,
+  "precision_vs_draft": 0.7960308710033076
+ },
+ {
+  "gid": "29520.4",
+  "template": "gramneg",
+  "n_fn": 644,
+  "n_role_fn": 398,
+  "n_role_fn_only_nopgfam": 1,
+  "only_nopgfam_examples": [
+   "Glycine betaine ABC transport system, ATP-binding protein OpuAA (EC 3.6.3.32)"
+  ],
+  "n_draft_gene_rxn": 268,
+  "n_pgfam_rxn": 306,
+  "inter": 265,
+  "recall_of_draft": 0.9888059701492538,
+  "precision_vs_draft": 0.8660130718954249
+ },
+ {
+  "gid": "2953688.6",
+  "template": "gramneg",
+  "n_fn": 1923,
+  "n_role_fn": 1123,
+  "n_role_fn_only_nopgfam": 16,
+  "only_nopgfam_examples": [
+   "Amine oxidase, flavin-containing",
+   "Cobalt-precorrin-6A reductase (EC 1.3.1.106)",
+   "Cytochrome b6-f complex subunit V (PetG)",
+   "Cytochrome bd-type quinol oxidase, subunit 1",
+   "FIG140336: TPR domain protein"
+  ],
+  "n_draft_gene_rxn": 806,
+  "n_pgfam_rxn": 904,
+  "inter": 803,
+  "recall_of_draft": 0.9962779156327544,
+  "precision_vs_draft": 0.8882743362831859
+ },
+ {
+  "gid": "2961520.4",
+  "template": "gramneg",
+  "n_fn": 1579,
+  "n_role_fn": 980,
+  "n_role_fn_only_nopgfam": 39,
+  "only_nopgfam_examples": [
+   "2-polyprenylphenol hydroxylase and related flavodoxin oxidoreductases",
+   "5-hydroxyisourate hydrolase (EC 3.5.2.17)",
+   "Acyl carrier protein phosphodiesterase (EC 3.1.4.14)",
+   "Aerotaxis sensor receptor protein",
+   "CopG protein"
+  ],
+  "n_draft_gene_rxn": 764,
+  "n_pgfam_rxn": 888,
+  "inter": 749,
+  "recall_of_draft": 0.9803664921465969,
+  "precision_vs_draft": 0.8434684684684685
+ },
+ {
+  "gid": "2969628.3",
+  "template": "gramneg",
+  "n_fn": 1477,
+  "n_role_fn": 921,
+  "n_role_fn_only_nopgfam": 80,
+  "only_nopgfam_examples": [
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "5'-nucleotidase (EC 3.1.3.5)",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "7,8 dihydropteroate synthase (methanopterin)",
+   "ATP synthase delta chain (EC 3.6.3.14)"
+  ],
+  "n_draft_gene_rxn": 808,
+  "n_pgfam_rxn": 872,
+  "inter": 728,
+  "recall_of_draft": 0.900990099009901,
+  "precision_vs_draft": 0.8348623853211009
+ },
+ {
+  "gid": "2970471.5",
+  "template": "gramneg",
+  "n_fn": 1421,
+  "n_role_fn": 928,
+  "n_role_fn_only_nopgfam": 128,
+  "only_nopgfam_examples": [
+   "23S rRNA (guanine(745)-N(1))-methyltransferase (EC 2.1.1.187)",
+   "3-hydroxyacyl-[acyl-carrier-protein] dehydratase, FabZ form (EC 4.2.1.59)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100), FadG",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "6-phosphogluconolactonase (EC 3.1.1.31), eukaryotic type"
+  ],
+  "n_draft_gene_rxn": 824,
+  "n_pgfam_rxn": 810,
+  "inter": 710,
+  "recall_of_draft": 0.8616504854368932,
+  "precision_vs_draft": 0.8765432098765432
+ },
+ {
+  "gid": "2975959.3",
+  "template": "grampos",
+  "n_fn": 2867,
+  "n_role_fn": 1499,
+  "n_role_fn_only_nopgfam": 72,
+  "only_nopgfam_examples": [
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "16S rRNA processing protein RimM",
+   "2,5-diamino-6-ribosylamino-pyrimidinone 5-phosphate reductase (EC 1.1.1.302) homolog",
+   "2,5-didehydrogluconate reductase (2-dehydro-D-gluconate-forming) (EC 1.1.1.274)",
+   "2-hydroxy-3-oxopropionate reductase (EC 1.1.1.60)"
+  ],
+  "n_draft_gene_rxn": 1067,
+  "n_pgfam_rxn": 1193,
+  "inter": 1038,
+  "recall_of_draft": 0.9728209934395501,
+  "precision_vs_draft": 0.8700754400670578
+ },
+ {
+  "gid": "2984207.3",
+  "template": "gramneg",
+  "n_fn": 2030,
+  "n_role_fn": 1123,
+  "n_role_fn_only_nopgfam": 118,
+  "only_nopgfam_examples": [
+   "2-C-methyl-D-erythritol 4-phosphate cytidylyltransferase (EC 2.7.7.60)",
+   "3'-phosphatase, 5'-polynucleotide kinase, phage- associated",
+   "4-carboxymuconolactone decarboxylase (EC 4.1.1.44)",
+   "4-hydroxy-tetrahydrodipicolinate reductase (EC 1.17.1.8)",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)"
+  ],
+  "n_draft_gene_rxn": 964,
+  "n_pgfam_rxn": 1015,
+  "inter": 878,
+  "recall_of_draft": 0.9107883817427386,
+  "precision_vs_draft": 0.865024630541872
+ },
+ {
+  "gid": "2992112.3",
+  "template": "gramneg",
+  "n_fn": 1622,
+  "n_role_fn": 1008,
+  "n_role_fn_only_nopgfam": 97,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "2-dehydropantoate 2-reductase (EC 1.1.1.169)",
+   "3'-to-5' oligoribonuclease A, Bacillus type",
+   "4-hydroxy-tetrahydrodipicolinate synthase (EC 4.3.3.7)",
+   "4-hydroxybenzoyl-CoA thioesterase family active site"
+  ],
+  "n_draft_gene_rxn": 826,
+  "n_pgfam_rxn": 908,
+  "inter": 745,
+  "recall_of_draft": 0.9019370460048426,
+  "precision_vs_draft": 0.8204845814977973
+ },
+ {
+  "gid": "2995310.3",
+  "template": "gramneg",
+  "n_fn": 2567,
+  "n_role_fn": 1417,
+  "n_role_fn_only_nopgfam": 48,
+  "only_nopgfam_examples": [
+   "Acetolactate synthase large subunit (EC 2.2.1.6)",
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)",
+   "Arginine pathway regulatory protein ArgR, repressor of arg regulon",
+   "Argininosuccinate lyase (EC 4.3.2.1)",
+   "AttE component of AttEFGH ABC transport system"
+  ],
+  "n_draft_gene_rxn": 1025,
+  "n_pgfam_rxn": 1157,
+  "inter": 1008,
+  "recall_of_draft": 0.9834146341463414,
+  "precision_vs_draft": 0.8712186689714779
+ },
+ {
+  "gid": "2996787.3",
+  "template": "gramneg",
+  "n_fn": 1607,
+  "n_role_fn": 960,
+  "n_role_fn_only_nopgfam": 221,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "2'-5' RNA ligase",
+   "2-aminomuconate semialdehyde dehydrogenase (EC 1.2.1.32)"
+  ],
+  "n_draft_gene_rxn": 785,
+  "n_pgfam_rxn": 693,
+  "inter": 604,
+  "recall_of_draft": 0.7694267515923567,
+  "precision_vs_draft": 0.8715728715728716
+ },
+ {
+  "gid": "3002863.7",
+  "template": "archaea",
+  "n_fn": 919,
+  "n_role_fn": 574,
+  "n_role_fn_only_nopgfam": 22,
+  "only_nopgfam_examples": [
+   "5'-nucleotidase (EC 3.1.3.5)",
+   "Alkyl hydroperoxide reductase protein F",
+   "Arginine decarboxylase, catabolic (EC 4.1.1.19)",
+   "COG2078: Uncharacterized ACR",
+   "DNA-3-methyladenine glycosylase II (EC 3.2.2.21)"
+  ],
+  "n_draft_gene_rxn": 382,
+  "n_pgfam_rxn": 427,
+  "inter": 373,
+  "recall_of_draft": 0.9764397905759162,
+  "precision_vs_draft": 0.8735362997658079
+ },
+ {
+  "gid": "3003625.4",
+  "template": "grampos",
+  "n_fn": 302,
+  "n_role_fn": 227,
+  "n_role_fn_only_nopgfam": 108,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "16S rRNA processing protein RimM",
+   "23S rRNA (guanosine(2251)-2'-O)-methyltransferase (EC 2.1.1.185)",
+   "3'-to-5' oligoribonuclease A, Bacillus type"
+  ],
+  "n_draft_gene_rxn": 173,
+  "n_pgfam_rxn": 84,
+  "inter": 75,
+  "recall_of_draft": 0.43352601156069365,
+  "precision_vs_draft": 0.8928571428571429
+ },
+ {
+  "gid": "3015208.5",
+  "template": "gramneg",
+  "n_fn": 1230,
+  "n_role_fn": 824,
+  "n_role_fn_only_nopgfam": 132,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "2'-5' RNA ligase",
+   "2-haloalkanoic acid dehalogenase (EC 3.8.1.2)"
+  ],
+  "n_draft_gene_rxn": 753,
+  "n_pgfam_rxn": 619,
+  "inter": 560,
+  "recall_of_draft": 0.7436918990703851,
+  "precision_vs_draft": 0.9046849757673667
+ },
+ {
+  "gid": "3024400.8",
+  "template": "gramneg",
+  "n_fn": 1722,
+  "n_role_fn": 1100,
+  "n_role_fn_only_nopgfam": 81,
+  "only_nopgfam_examples": [
+   "23S rRNA (cytosine(1962)-C(5))-methyltransferase (EC 2.1.1.191)",
+   "3-deoxy-D-manno-octulosonate 8-phosphate phosphatase (EC 3.1.3.45)",
+   "3-hydroxyanthranilate 3,4-dioxygenase (EC 1.13.11.6)",
+   "3-hydroxybutyrate dehydrogenase (EC 1.1.1.30)",
+   "4-oxalocrotonate decarboxylase (EC 4.1.1.77)"
+  ],
+  "n_draft_gene_rxn": 881,
+  "n_pgfam_rxn": 969,
+  "inter": 837,
+  "recall_of_draft": 0.9500567536889898,
+  "precision_vs_draft": 0.8637770897832817
+ },
+ {
+  "gid": "3025679.6",
+  "template": "grampos",
+  "n_fn": 2186,
+  "n_role_fn": 1306,
+  "n_role_fn_only_nopgfam": 22,
+  "only_nopgfam_examples": [
+   "2-dehydropantoate 2-reductase (EC 1.1.1.169)",
+   "3-deoxy-D-manno-octulosonate 8-phosphate phosphatase (EC 3.1.3.45)",
+   "3-deoxy-manno-octulosonate cytidylyltransferase (EC 2.7.7.38)",
+   "Chorismate mutase II (EC 5.4.99.5)",
+   "Glycosyl transferase, family 2"
+  ],
+  "n_draft_gene_rxn": 1005,
+  "n_pgfam_rxn": 1169,
+  "inter": 998,
+  "recall_of_draft": 0.9930348258706467,
+  "precision_vs_draft": 0.853721129170231
+ },
+ {
+  "gid": "3030833.3",
+  "template": "gramneg",
+  "n_fn": 2416,
+  "n_role_fn": 1483,
+  "n_role_fn_only_nopgfam": 34,
+  "only_nopgfam_examples": [
+   "2'-5' RNA ligase",
+   "ABC-type amino acid transport/signal transduction systems, periplasmic component/domain",
+   "Acyl-CoA dehydrogenase, short-chain specific (EC 1.3.8.1)",
+   "Alginate lyase precursor (EC 4.2.2.3)",
+   "Alginate o-acetyltransferase AlgF"
+  ],
+  "n_draft_gene_rxn": 1016,
+  "n_pgfam_rxn": 1132,
+  "inter": 1004,
+  "recall_of_draft": 0.9881889763779528,
+  "precision_vs_draft": 0.8869257950530035
+ },
+ {
+  "gid": "3035454.3",
+  "template": "gramneg",
+  "n_fn": 2330,
+  "n_role_fn": 1424,
+  "n_role_fn_only_nopgfam": 16,
+  "only_nopgfam_examples": [
+   "3-deoxy-D-manno-octulosonic acid kinase (EC 2.7.1.166)",
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)",
+   "Alginate lyase precursor (EC 4.2.2.3)",
+   "FixO3 cytochrome-c oxidase subunit",
+   "General secretion pathway protein H"
+  ],
+  "n_draft_gene_rxn": 1007,
+  "n_pgfam_rxn": 1111,
+  "inter": 972,
+  "recall_of_draft": 0.9652432969215492,
+  "precision_vs_draft": 0.8748874887488749
+ },
+ {
+  "gid": "3036126.4",
+  "template": "grampos",
+  "n_fn": 1667,
+  "n_role_fn": 985,
+  "n_role_fn_only_nopgfam": 83,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "2,4-dienoyl-CoA reductase [NADPH] (EC 1.3.1.34)",
+   "3-hydroxybutyryl-CoA dehydratase (EC 4.2.1.55)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100), FadG"
+  ],
+  "n_draft_gene_rxn": 671,
+  "n_pgfam_rxn": 738,
+  "inter": 615,
+  "recall_of_draft": 0.9165424739195231,
+  "precision_vs_draft": 0.8333333333333334
+ },
+ {
+  "gid": "3036252.14",
+  "template": "gramneg",
+  "n_fn": 888,
+  "n_role_fn": 627,
+  "n_role_fn_only_nopgfam": 211,
+  "only_nopgfam_examples": [
+   "(2E,6E)-farnesyl diphosphate synthase (EC 2.5.1.10)",
+   "16S rRNA (cytidine(1402)-2'-O)-methyltransferase (EC 2.1.1.198)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (EC 4.6.1.12)"
+  ],
+  "n_draft_gene_rxn": 570,
+  "n_pgfam_rxn": 448,
+  "inter": 388,
+  "recall_of_draft": 0.6807017543859649,
+  "precision_vs_draft": 0.8660714285714286
+ },
+ {
+  "gid": "3036303.3",
+  "template": "grampos",
+  "n_fn": 1155,
+  "n_role_fn": 688,
+  "n_role_fn_only_nopgfam": 6,
+  "only_nopgfam_examples": [
+   "ABC transporter ATP-binding protein",
+   "DNA helicase, phage-associated",
+   "DNA-damage-inducible protein J",
+   "Phage DNA binding protein",
+   "Phage-related protein"
+  ],
+  "n_draft_gene_rxn": 506,
+  "n_pgfam_rxn": 533,
+  "inter": 455,
+  "recall_of_draft": 0.8992094861660079,
+  "precision_vs_draft": 0.8536585365853658
+ },
+ {
+  "gid": "3058373.5",
+  "template": "gramneg",
+  "n_fn": 1304,
+  "n_role_fn": 790,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 602,
+  "n_pgfam_rxn": 721,
+  "inter": 601,
+  "recall_of_draft": 0.9983388704318937,
+  "precision_vs_draft": 0.8335644937586685
+ },
+ {
+  "gid": "3064574.3",
+  "template": "grampos",
+  "n_fn": 1747,
+  "n_role_fn": 1090,
+  "n_role_fn_only_nopgfam": 187,
+  "only_nopgfam_examples": [
+   "(R)-2-hydroxyacid dehydrogenase, similar to L-sulfolactate dehydrogenase (EC 1.1.1.272)",
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase (EC 2.3.1.51)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "2,3-butanediol dehydrogenase, S-alcohol forming, (S)-acetoin-specific (EC 1.1.1.76)",
+   "2,3-dehydroadipyl-CoA hydratase (EC 4.2.1.17)"
+  ],
+  "n_draft_gene_rxn": 873,
+  "n_pgfam_rxn": 829,
+  "inter": 730,
+  "recall_of_draft": 0.8361970217640321,
+  "precision_vs_draft": 0.8805790108564535
+ },
+ {
+  "gid": "3066226.3",
+  "template": "gramneg",
+  "n_fn": 77,
+  "n_role_fn": 58,
+  "n_role_fn_only_nopgfam": 3,
+  "only_nopgfam_examples": [
+   "Argininosuccinate synthase (EC 6.3.4.5)",
+   "LSU ribosomal protein L11p (L12e)",
+   "SSU ribosomal protein S10p (S20e)"
+  ],
+  "n_draft_gene_rxn": 32,
+  "n_pgfam_rxn": 27,
+  "inter": 26,
+  "recall_of_draft": 0.8125,
+  "precision_vs_draft": 0.9629629629629629
+ },
+ {
+  "gid": "3082953.3",
+  "template": "grampos",
+  "n_fn": 770,
+  "n_role_fn": 525,
+  "n_role_fn_only_nopgfam": 18,
+  "only_nopgfam_examples": [
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100), FadG",
+   "ABC transporter ATP-binding protein",
+   "Arginase (EC 3.5.3.1)",
+   "Cell division protein FtsA",
+   "DNA polymerase III delta prime subunit (EC 2.7.7.7)"
+  ],
+  "n_draft_gene_rxn": 456,
+  "n_pgfam_rxn": 485,
+  "inter": 437,
+  "recall_of_draft": 0.9583333333333334,
+  "precision_vs_draft": 0.9010309278350516
+ },
+ {
+  "gid": "3088144.3",
+  "template": "gramneg",
+  "n_fn": 1770,
+  "n_role_fn": 1073,
+  "n_role_fn_only_nopgfam": 4,
+  "only_nopgfam_examples": [
+   "Molybdenum cofactor guanylyltransferase (EC 2.7.7.77)",
+   "NifU-like protein",
+   "Type III restriction-modification system methylation subunit (EC 2.1.1.72)",
+   "photosystem I subunit IX (PsaJ)"
+  ],
+  "n_draft_gene_rxn": 797,
+  "n_pgfam_rxn": 868,
+  "inter": 765,
+  "recall_of_draft": 0.9598494353826851,
+  "precision_vs_draft": 0.881336405529954
+ },
+ {
+  "gid": "309035.5",
+  "template": "gramneg",
+  "n_fn": 1300,
+  "n_role_fn": 800,
+  "n_role_fn_only_nopgfam": 47,
+  "only_nopgfam_examples": [
+   "4Fe-4S ferredoxin, iron-sulfur binding",
+   "5-oxoprolinase (EC 3.5.2.9)",
+   "5-oxoprolinase (EC 3.5.2.9), HyuB-like domain",
+   "Aquaporin Z",
+   "Bis(5'-nucleosyl)-tetraphosphatase (asymmetrical) (EC 3.6.1.17)"
+  ],
+  "n_draft_gene_rxn": 667,
+  "n_pgfam_rxn": 726,
+  "inter": 640,
+  "recall_of_draft": 0.95952023988006,
+  "precision_vs_draft": 0.8815426997245179
+ },
+ {
+  "gid": "3093863.3",
+  "template": "grampos",
+  "n_fn": 1991,
+  "n_role_fn": 1201,
+  "n_role_fn_only_nopgfam": 50,
+  "only_nopgfam_examples": [
+   "1,2-phenylacetyl-CoA epoxidase, subunit B (EC 1.14.13.149)",
+   "2-dehydropantoate 2-reductase (EC 1.1.1.169)",
+   "4-amino-6-deoxy-N-Acetyl-D-hexosaminyl-(Lipid carrier) acetyltrasferase",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ATP-dependent DNA ligase (EC 6.5.1.1) clustered with Ku protein, LigD"
+  ],
+  "n_draft_gene_rxn": 902,
+  "n_pgfam_rxn": 1048,
+  "inter": 885,
+  "recall_of_draft": 0.9811529933481153,
+  "precision_vs_draft": 0.8444656488549618
+ },
+ {
+  "gid": "3115366.3",
+  "template": "grampos",
+  "n_fn": 2442,
+  "n_role_fn": 1342,
+  "n_role_fn_only_nopgfam": 74,
+  "only_nopgfam_examples": [
+   "2,4-dihydroxyhept-2-ene-1,7-dioic acid aldolase (EC 4.1.2.52)",
+   "2-dehydropantoate 2-reductase (EC 1.1.1.169)",
+   "2H phosphoesterase superfamily protein Bsu1186 (yjcG)",
+   "3'-to-5' oligoribonuclease A, Bacillus type",
+   "3-oxoacyl-[acyl-carrier-protein] synthase, KASII (EC 2.3.1.41)"
+  ],
+  "n_draft_gene_rxn": 1060,
+  "n_pgfam_rxn": 1113,
+  "inter": 1010,
+  "recall_of_draft": 0.9528301886792453,
+  "precision_vs_draft": 0.9074573225516622
+ },
+ {
+  "gid": "3118333.3",
+  "template": "gramneg",
+  "n_fn": 1290,
+  "n_role_fn": 833,
+  "n_role_fn_only_nopgfam": 18,
+  "only_nopgfam_examples": [
+   "4-hydroxybenzoyl-CoA thioesterase family active site",
+   "ABC-type tungstate transport system, ATP-binding protein",
+   "ATPase component NikO of energizing module of nickel ECF transporter",
+   "Chloride channel protein",
+   "Excinuclease ABC, C subunit-like"
+  ],
+  "n_draft_gene_rxn": 645,
+  "n_pgfam_rxn": 733,
+  "inter": 637,
+  "recall_of_draft": 0.9875968992248062,
+  "precision_vs_draft": 0.869031377899045
+ },
+ {
+  "gid": "3131934.4",
+  "template": "gramneg",
+  "n_fn": 1330,
+  "n_role_fn": 863,
+  "n_role_fn_only_nopgfam": 67,
+  "only_nopgfam_examples": [
+   "16S rRNA processing protein RimM",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ABC transporter, transmembrane region:ABC transporter:Peptidase C39, bacteriocin processing",
+   "ATP synthase delta chain (EC 3.6.3.14)",
+   "Aldose 1-epimerase family protein YeaD"
+  ],
+  "n_draft_gene_rxn": 724,
+  "n_pgfam_rxn": 813,
+  "inter": 710,
+  "recall_of_draft": 0.9806629834254144,
+  "precision_vs_draft": 0.8733087330873309
+ },
+ {
+  "gid": "3132260.3",
+  "template": "grampos",
+  "n_fn": 2210,
+  "n_role_fn": 1303,
+  "n_role_fn_only_nopgfam": 12,
+  "only_nopgfam_examples": [
+   "2'-5' RNA ligase",
+   "ADA regulatory protein",
+   "Allantoin permease",
+   "Exopolyphosphatase (EC 3.6.1.11)",
+   "Methylmalonyl-CoA epimerase (EC 5.1.99.1)"
+  ],
+  "n_draft_gene_rxn": 1024,
+  "n_pgfam_rxn": 1178,
+  "inter": 1006,
+  "recall_of_draft": 0.982421875,
+  "precision_vs_draft": 0.8539898132427843
+ },
+ {
+  "gid": "3136281.3",
+  "template": "gramneg",
+  "n_fn": 3193,
+  "n_role_fn": 1029,
+  "n_role_fn_only_nopgfam": 117,
+  "only_nopgfam_examples": [
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100)",
+   "6-pyruvoyl tetrahydrobiopterin synthase (EC 4.2.3.12)",
+   "ABC transporter ATP-binding protein",
+   "ABC-type amino acid transport/signal transduction systems, periplasmic component/domain",
+   "ATP-binding protein"
+  ],
+  "n_draft_gene_rxn": 719,
+  "n_pgfam_rxn": 820,
+  "inter": 694,
+  "recall_of_draft": 0.9652294853963839,
+  "precision_vs_draft": 0.8463414634146341
+ },
+ {
+  "gid": "314319.6",
+  "template": "gramneg",
+  "n_fn": 1668,
+  "n_role_fn": 1048,
+  "n_role_fn_only_nopgfam": 141,
+  "only_nopgfam_examples": [
+   "1-phosphofructokinase (EC 2.7.1.56)",
+   "2'-5' RNA ligase",
+   "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (EC 4.6.1.12)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "2-deoxyglucose-6-phosphate hydrolase YniC"
+  ],
+  "n_draft_gene_rxn": 878,
+  "n_pgfam_rxn": 909,
+  "inter": 776,
+  "recall_of_draft": 0.8838268792710706,
+  "precision_vs_draft": 0.8536853685368537
+ },
+ {
+  "gid": "3153602.3",
+  "template": "gramneg",
+  "n_fn": 4924,
+  "n_role_fn": 1392,
+  "n_role_fn_only_nopgfam": 156,
+  "only_nopgfam_examples": [
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "2-dehydropantoate 2-reductase",
+   "A/G-specific adenine glycosylase (EC 3.2.2.-)",
+   "ABC transporter ATP-binding protein"
+  ],
+  "n_draft_gene_rxn": 905,
+  "n_pgfam_rxn": 1003,
+  "inter": 894,
+  "recall_of_draft": 0.9878453038674033,
+  "precision_vs_draft": 0.8913260219341974
+ },
+ {
+  "gid": "3154576.4",
+  "template": "grampos",
+  "n_fn": 2795,
+  "n_role_fn": 1454,
+  "n_role_fn_only_nopgfam": 54,
+  "only_nopgfam_examples": [
+   "1,2-phenylacetyl-CoA epoxidase, subunit B (EC 1.14.13.149)",
+   "16S rRNA processing protein RimM",
+   "2,5-diamino-6-ribosylamino-pyrimidinone 5-phosphate reductase (EC 1.1.1.302) homolog",
+   "5'-nucleotidase SurE (EC 3.1.3.5)",
+   "5-hydroxyisourate hydrolase (EC 3.5.2.17)"
+  ],
+  "n_draft_gene_rxn": 1039,
+  "n_pgfam_rxn": 1182,
+  "inter": 1014,
+  "recall_of_draft": 0.9759384023099134,
+  "precision_vs_draft": 0.8578680203045685
+ },
+ {
+  "gid": "3154889.4",
+  "template": "grampos",
+  "n_fn": 2697,
+  "n_role_fn": 1443,
+  "n_role_fn_only_nopgfam": 66,
+  "only_nopgfam_examples": [
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "16S rRNA processing protein RimM",
+   "2,5-diamino-6-ribosylamino-pyrimidinone 5-phosphate reductase (EC 1.1.1.302) homolog",
+   "2-hydroxy-6-oxo-6-phenylhexa-2,4-dienoate hydrolase (EC 3.7.1.-)",
+   "3-(3-hydroxyphenyl)propanoate hydroxylase (EC 1.14.13.127)"
+  ],
+  "n_draft_gene_rxn": 1035,
+  "n_pgfam_rxn": 1177,
+  "inter": 1008,
+  "recall_of_draft": 0.9739130434782609,
+  "precision_vs_draft": 0.8564146134239592
+ },
+ {
+  "gid": "3230362.3",
+  "template": "grampos",
+  "n_fn": 1897,
+  "n_role_fn": 1177,
+  "n_role_fn_only_nopgfam": 46,
+  "only_nopgfam_examples": [
+   "2'-5' RNA ligase",
+   "4-hydroxybenzoyl-CoA thioesterase family active site",
+   "5-hydroxyisourate hydrolase (EC 3.5.2.17)",
+   "ABC transporter, ATP-binding protein (cluster 5, nickel/peptides/opines)",
+   "Aminopeptidase YpdF (MP-, MA-, MS-, AP-, NP- specific)"
+  ],
+  "n_draft_gene_rxn": 840,
+  "n_pgfam_rxn": 923,
+  "inter": 810,
+  "recall_of_draft": 0.9642857142857143,
+  "precision_vs_draft": 0.8775731310942578
+ },
+ {
+  "gid": "33034.3",
+  "template": "grampos",
+  "n_fn": 1217,
+  "n_role_fn": 728,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 464,
+  "n_pgfam_rxn": 611,
+  "inter": 461,
+  "recall_of_draft": 0.9935344827586207,
+  "precision_vs_draft": 0.7545008183306056
+ },
+ {
+  "gid": "3342855.3",
+  "template": "gramneg",
+  "n_fn": 844,
+  "n_role_fn": 606,
+  "n_role_fn_only_nopgfam": 180,
+  "only_nopgfam_examples": [
+   "1-deoxy-D-xylulose 5-phosphate reductoisomerase (EC 1.1.1.267)",
+   "16S rRNA (cytosine(1402)-N(4))-methyltransferase (EC 2.1.1.199)",
+   "16S rRNA (cytosine(967)-C(5))-methyltransferase (EC 2.1.1.176)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (EC 4.6.1.12)"
+  ],
+  "n_draft_gene_rxn": 568,
+  "n_pgfam_rxn": 460,
+  "inter": 401,
+  "recall_of_draft": 0.7059859154929577,
+  "precision_vs_draft": 0.8717391304347826
+ },
+ {
+  "gid": "3342864.3",
+  "template": "gramneg",
+  "n_fn": 993,
+  "n_role_fn": 682,
+  "n_role_fn_only_nopgfam": 192,
+  "only_nopgfam_examples": [
+   "1,4-dihydroxy-6-naphtoate synthase",
+   "16S rRNA (cytosine(1402)-N(4))-methyltransferase (EC 2.1.1.199)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (EC 4.6.1.12)"
+  ],
+  "n_draft_gene_rxn": 584,
+  "n_pgfam_rxn": 481,
+  "inter": 426,
+  "recall_of_draft": 0.7294520547945206,
+  "precision_vs_draft": 0.8856548856548857
+ },
+ {
+  "gid": "3351349.3",
+  "template": "grampos",
+  "n_fn": 2092,
+  "n_role_fn": 1186,
+  "n_role_fn_only_nopgfam": 7,
+  "only_nopgfam_examples": [
+   "Dihydrofolate reductase (EC 1.5.1.3)",
+   "Hemin ABC transporter, permease protein",
+   "Homoserine kinase (EC 2.7.1.39)",
+   "Phosphoglycolate phosphatase (EC 3.1.3.18)",
+   "Protein containing domains DUF404, DUF407"
+  ],
+  "n_draft_gene_rxn": 930,
+  "n_pgfam_rxn": 1050,
+  "inter": 926,
+  "recall_of_draft": 0.9956989247311828,
+  "precision_vs_draft": 0.8819047619047619
+ },
+ {
+  "gid": "3378803.3",
+  "template": "grampos",
+  "n_fn": 1336,
+  "n_role_fn": 799,
+  "n_role_fn_only_nopgfam": 4,
+  "only_nopgfam_examples": [
+   "ATP-dependent Clp protease ATP-binding subunit ClpA",
+   "Beta-ureidopropionase (EC 3.5.1.6)",
+   "Shikimate 5-dehydrogenase I alpha (EC 1.1.1.25)",
+   "transposase"
+  ],
+  "n_draft_gene_rxn": 591,
+  "n_pgfam_rxn": 680,
+  "inter": 588,
+  "recall_of_draft": 0.9949238578680203,
+  "precision_vs_draft": 0.8647058823529412
+ },
+ {
+  "gid": "3391145.3",
+  "template": "gramneg",
+  "n_fn": 1460,
+  "n_role_fn": 938,
+  "n_role_fn_only_nopgfam": 37,
+  "only_nopgfam_examples": [
+   "23S rRNA (guanosine-2'-O-) -methyltransferase rlmB (EC 2.1.1.-)",
+   "3-hydroxydecanoyl-[ACP] dehydratase (EC 4.2.1.60)",
+   "3-oxoacyl-[ACP] synthase",
+   "Adenine-specific methyltransferase (EC 2.1.1.72)",
+   "Aerobic glycerol-3-phosphate dehydrogenase (EC 1.1.5.3)"
+  ],
+  "n_draft_gene_rxn": 728,
+  "n_pgfam_rxn": 802,
+  "inter": 692,
+  "recall_of_draft": 0.9505494505494505,
+  "precision_vs_draft": 0.8628428927680798
+ },
+ {
+  "gid": "3391614.4",
+  "template": "gramneg",
+  "n_fn": 1184,
+  "n_role_fn": 799,
+  "n_role_fn_only_nopgfam": 153,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytosine(1402)-N(4))-methyltransferase (EC 2.1.1.199)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "2-succinyl-6-hydroxy-2,4-cyclohexadiene-1-carboxylate synthase (EC 4.2.99.20)"
+  ],
+  "n_draft_gene_rxn": 717,
+  "n_pgfam_rxn": 651,
+  "inter": 577,
+  "recall_of_draft": 0.8047419804741981,
+  "precision_vs_draft": 0.8863287250384024
+ },
+ {
+  "gid": "3399565.3",
+  "template": "grampos",
+  "n_fn": 4393,
+  "n_role_fn": 1350,
+  "n_role_fn_only_nopgfam": 151,
+  "only_nopgfam_examples": [
+   "2,3-diketo-5-methylthiopentyl-1-phosphate enolase",
+   "2-hydroxy-3-keto-5-methylthiopentenyl-1- phosphate phosphatase",
+   "3,4-dihydroxyphenylacetate 2,3-dioxygenase",
+   "6-phospho-3-hexuloisomerase",
+   "ABC transporter ATP-binding protein"
+  ],
+  "n_draft_gene_rxn": 941,
+  "n_pgfam_rxn": 1112,
+  "inter": 940,
+  "recall_of_draft": 0.9989373007438895,
+  "precision_vs_draft": 0.8453237410071942
+ },
+ {
+  "gid": "341220.44",
+  "template": "grampos",
+  "n_fn": 1656,
+  "n_role_fn": 1049,
+  "n_role_fn_only_nopgfam": 79,
+  "only_nopgfam_examples": [
+   "2-amino-3,7-dideoxy-D-threo-hept-6-ulosonate synthase (EC 2.2.1.10)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "2-haloalkanoic acid dehalogenase (EC 3.8.1.2)",
+   "2-keto-3-deoxy-L-fuconate dehydrogenase",
+   "3-dehydroquinate dehydratase I (EC 4.2.1.10)"
+  ],
+  "n_draft_gene_rxn": 751,
+  "n_pgfam_rxn": 794,
+  "inter": 679,
+  "recall_of_draft": 0.9041278295605859,
+  "precision_vs_draft": 0.8551637279596978
+ },
+ {
+  "gid": "38402.6",
+  "template": "grampos",
+  "n_fn": 1079,
+  "n_role_fn": 654,
+  "n_role_fn_only_nopgfam": 2,
+  "only_nopgfam_examples": [
+   "Phage protein",
+   "Phage resolvase"
+  ],
+  "n_draft_gene_rxn": 476,
+  "n_pgfam_rxn": 545,
+  "inter": 444,
+  "recall_of_draft": 0.9327731092436975,
+  "precision_vs_draft": 0.8146788990825689
+ },
+ {
+  "gid": "394092.4",
+  "template": "gramneg",
+  "n_fn": 2577,
+  "n_role_fn": 1427,
+  "n_role_fn_only_nopgfam": 65,
+  "only_nopgfam_examples": [
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100)",
+   "ABC-type Na+ transport system, ATPase component",
+   "ADP-ribosylglycohydrolase",
+   "ATP-binding protein",
+   "Acetate kinase (EC 2.7.2.1)"
+  ],
+  "n_draft_gene_rxn": 1028,
+  "n_pgfam_rxn": 1168,
+  "inter": 1004,
+  "recall_of_draft": 0.9766536964980544,
+  "precision_vs_draft": 0.8595890410958904
+ },
+ {
+  "gid": "408139.6",
+  "template": "gramneg",
+  "n_fn": 1666,
+  "n_role_fn": 960,
+  "n_role_fn_only_nopgfam": 9,
+  "only_nopgfam_examples": [
+   "4-amino-6-deoxy-N-Acetyl-D-hexosaminyl-(Lipid carrier) acetyltrasferase",
+   "6-phosphogluconolactonase (EC 3.1.1.31), eukaryotic type",
+   "D-glycero-alpha-D-manno-heptose 1-phosphate guanylyltransferase (EC 2.7.7.71)",
+   "Myo-inositol 2-dehydrogenase (EC 1.1.1.18)",
+   "N-acylneuraminate cytidylyltransferase (EC 2.7.7.43)"
+  ],
+  "n_draft_gene_rxn": 694,
+  "n_pgfam_rxn": 884,
+  "inter": 671,
+  "recall_of_draft": 0.9668587896253602,
+  "precision_vs_draft": 0.7590497737556561
+ },
+ {
+  "gid": "422442.4",
+  "template": "grampos",
+  "n_fn": 2077,
+  "n_role_fn": 1241,
+  "n_role_fn_only_nopgfam": 11,
+  "only_nopgfam_examples": [
+   "Cyclohexanone monooxygenase (EC 1.14.13.22)",
+   "Flagellar assembly factor FliW",
+   "Flagellar assembly protein FliH",
+   "Flagellar biosynthesis protein FliO",
+   "Gentisate 1,2-dioxygenase (EC 1.13.11.4)"
+  ],
+  "n_draft_gene_rxn": 938,
+  "n_pgfam_rxn": 1094,
+  "inter": 934,
+  "recall_of_draft": 0.9957356076759062,
+  "precision_vs_draft": 0.8537477148080439
+ },
+ {
+  "gid": "43.35",
+  "template": "gramneg",
+  "n_fn": 3198,
+  "n_role_fn": 1552,
+  "n_role_fn_only_nopgfam": 184,
+  "only_nopgfam_examples": [
+   "2-oxo-4-hydroxy-4-carboxy-5-ureidoimidazoline (OHCU) decarboxylase (EC 4.1.1.97)",
+   "3'-to-5' oligoribonuclease (orn)",
+   "3-hydroxyisobutyryl-CoA hydrolase (EC 3.1.2.4)",
+   "3-oxoacyl-[acyl-carrier protein] reductase (EC 1.1.1.100)",
+   "4-keto-6-deoxy-N-Acetyl-D-hexosaminyl-(Lipid carrier) aminotransferase"
+  ],
+  "n_draft_gene_rxn": 1089,
+  "n_pgfam_rxn": 1168,
+  "inter": 1012,
+  "recall_of_draft": 0.9292929292929293,
+  "precision_vs_draft": 0.8664383561643836
+ },
+ {
+  "gid": "478807.24",
+  "template": "gramneg",
+  "n_fn": 723,
+  "n_role_fn": 402,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 266,
+  "n_pgfam_rxn": 303,
+  "inter": 266,
+  "recall_of_draft": 1.0,
+  "precision_vs_draft": 0.8778877887788779
+ },
+ {
+  "gid": "496831.5",
+  "template": "grampos",
+  "n_fn": 1381,
+  "n_role_fn": 875,
+  "n_role_fn_only_nopgfam": 90,
+  "only_nopgfam_examples": [
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "2-amino-4-ketopentanoate thiolase, alpha subunit",
+   "2-dehydropantoate 2-reductase (EC 1.1.1.169)",
+   "3-dehydroquinate synthase (EC 4.2.3.4)"
+  ],
+  "n_draft_gene_rxn": 641,
+  "n_pgfam_rxn": 673,
+  "inter": 585,
+  "recall_of_draft": 0.9126365054602185,
+  "precision_vs_draft": 0.8692421991084696
+ },
+ {
+  "gid": "53522.7",
+  "template": "grampos",
+  "n_fn": 1957,
+  "n_role_fn": 1122,
+  "n_role_fn_only_nopgfam": 12,
+  "only_nopgfam_examples": [
+   "Acetoacetyl-CoA reductase (EC 1.1.1.36)",
+   "Aerobic carbon monoxide dehydrogenase (quinone), small chain (EC 1.2.5.3)",
+   "Branched-chain amino acid ABC transporter, amino acid-binding protein",
+   "Branched-chain amino acid transport ATP-binding protein LivF (TC 3.A.1.4.1)",
+   "CRISPR-associated helicase Cas3, protein"
+  ],
+  "n_draft_gene_rxn": 878,
+  "n_pgfam_rxn": 1008,
+  "inter": 856,
+  "recall_of_draft": 0.9749430523917996,
+  "precision_vs_draft": 0.8492063492063492
+ },
+ {
+  "gid": "561176.4",
+  "template": "grampos",
+  "n_fn": 2042,
+  "n_role_fn": 1197,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 947,
+  "n_pgfam_rxn": 1051,
+  "inter": 945,
+  "recall_of_draft": 0.9978880675818373,
+  "precision_vs_draft": 0.8991436726926736
+ },
+ {
+  "gid": "56877.33",
+  "template": "gramneg",
+  "n_fn": 916,
+  "n_role_fn": 625,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 544,
+  "n_pgfam_rxn": 631,
+  "inter": 541,
+  "recall_of_draft": 0.9944852941176471,
+  "precision_vs_draft": 0.8573692551505546
+ },
+ {
+  "gid": "604330.71",
+  "template": "grampos",
+  "n_fn": 977,
+  "n_role_fn": 650,
+  "n_role_fn_only_nopgfam": 4,
+  "only_nopgfam_examples": [
+   "ATP-binding protein",
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)",
+   "Phosphoenolpyruvate-dihydroxyacetone phosphotransferase (EC 2.7.1.121), ADP-binding subunit DhaL",
+   "Transcriptional regulator, MerR family"
+  ],
+  "n_draft_gene_rxn": 525,
+  "n_pgfam_rxn": 628,
+  "inter": 523,
+  "recall_of_draft": 0.9961904761904762,
+  "precision_vs_draft": 0.8328025477707006
+ },
+ {
+  "gid": "626937.62",
+  "template": "grampos",
+  "n_fn": 1069,
+  "n_role_fn": 692,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 600,
+  "n_pgfam_rxn": 706,
+  "inter": 600,
+  "recall_of_draft": 1.0,
+  "precision_vs_draft": 0.8498583569405099
+ },
+ {
+  "gid": "638849.30",
+  "template": "gramneg",
+  "n_fn": 1303,
+  "n_role_fn": 871,
+  "n_role_fn_only_nopgfam": 293,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytidine(1402)-2'-O)-methyltransferase (EC 2.1.1.198)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (guanine(966)-N(2))-methyltransferase (EC 2.1.1.171)",
+   "16S rRNA processing protein RimM",
+   "2'-5' RNA ligase"
+  ],
+  "n_draft_gene_rxn": 671,
+  "n_pgfam_rxn": 583,
+  "inter": 496,
+  "recall_of_draft": 0.7391952309985097,
+  "precision_vs_draft": 0.8507718696397941
+ },
+ {
+  "gid": "647910.7",
+  "template": "grampos",
+  "n_fn": 1773,
+  "n_role_fn": 1092,
+  "n_role_fn_only_nopgfam": 3,
+  "only_nopgfam_examples": [
+   "Arsenical resistance operon repressor",
+   "Hypothetical protein, Lmo2313 homolog [Bacteriophage A118]",
+   "Late competence protein ComGF, access of DNA to ComEA, FIG012620"
+  ],
+  "n_draft_gene_rxn": 845,
+  "n_pgfam_rxn": 951,
+  "inter": 824,
+  "recall_of_draft": 0.9751479289940829,
+  "precision_vs_draft": 0.8664563617245006
+ },
+ {
+  "gid": "663364.12",
+  "template": "gramneg",
+  "n_fn": 1514,
+  "n_role_fn": 949,
+  "n_role_fn_only_nopgfam": 41,
+  "only_nopgfam_examples": [
+   "3-hydroxydecanoyl-[ACP] dehydratase (EC 4.2.1.60)",
+   "Allophanate hydrolase 2 subunit 1 (EC 3.5.1.54)",
+   "Bax protein",
+   "Bipolar DNA helicase",
+   "COG2078: Uncharacterized ACR"
+  ],
+  "n_draft_gene_rxn": 753,
+  "n_pgfam_rxn": 856,
+  "inter": 746,
+  "recall_of_draft": 0.9907038512616202,
+  "precision_vs_draft": 0.8714953271028038
+ },
+ {
+  "gid": "663365.7",
+  "template": "gramneg",
+  "n_fn": 1509,
+  "n_role_fn": 934,
+  "n_role_fn_only_nopgfam": 15,
+  "only_nopgfam_examples": [
+   "ADP-heptose--lipooligosaccharide heptosyltransferase II (EC 2.4.1.-)",
+   "Alpha-L-Rha alpha-1,3-L-rhamnosyltransferase (EC 2.4.1.-)",
+   "Antibiotic biosynthesis monooxygenase",
+   "D-glycero-D-manno-heptose 1,7-bisphosphate phosphatase (EC 3.1.1.-)",
+   "Dihydroneopterin aldolase (EC 4.1.2.25)"
+  ],
+  "n_draft_gene_rxn": 753,
+  "n_pgfam_rxn": 871,
+  "inter": 742,
+  "recall_of_draft": 0.9853917662682603,
+  "precision_vs_draft": 0.851894374282434
+ },
+ {
+  "gid": "713585.9",
+  "template": "gramneg",
+  "n_fn": 1961,
+  "n_role_fn": 1206,
+  "n_role_fn_only_nopgfam": 0,
+  "only_nopgfam_examples": [],
+  "n_draft_gene_rxn": 886,
+  "n_pgfam_rxn": 1022,
+  "inter": 881,
+  "recall_of_draft": 0.9943566591422122,
+  "precision_vs_draft": 0.8620352250489237
+ },
+ {
+  "gid": "753702.4",
+  "template": "grampos",
+  "n_fn": 1326,
+  "n_role_fn": 859,
+  "n_role_fn_only_nopgfam": 41,
+  "only_nopgfam_examples": [
+   "2-C-methyl-D-erythritol 4-phosphate cytidylyltransferase (EC 2.7.7.60)",
+   "Acylphosphate phosphohydrolase (EC 3.6.1.7)",
+   "Adenylate cyclase (EC 4.6.1.1)",
+   "Beta-1,3-glucosyltransferase",
+   "Biotin--protein ligase (EC 6.3.4.9)(EC 6.3.4.10)(EC 6.3.4.11)(EC 6.3.4.15)"
+  ],
+  "n_draft_gene_rxn": 649,
+  "n_pgfam_rxn": 693,
+  "inter": 606,
+  "recall_of_draft": 0.9337442218798151,
+  "precision_vs_draft": 0.8744588744588745
+ },
+ {
+  "gid": "760192.29",
+  "template": "gramneg",
+  "n_fn": 1114,
+  "n_role_fn": 672,
+  "n_role_fn_only_nopgfam": 100,
+  "only_nopgfam_examples": [
+   "16S rRNA (cytidine(1402)-2'-O)-methyltransferase (EC 2.1.1.198)",
+   "16S rRNA (guanine(527)-N(7))-methyltransferase (EC 2.1.1.170)",
+   "16S rRNA (uracil(1498)-N(3))-methyltransferase (EC 2.1.1.193)",
+   "2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrophosphokinase (EC 2.7.6.3)",
+   "3-methylmercaptopropionyl-CoA dehydrogenase (DmdC)"
+  ],
+  "n_draft_gene_rxn": 662,
+  "n_pgfam_rxn": 666,
+  "inter": 562,
+  "recall_of_draft": 0.8489425981873112,
+  "precision_vs_draft": 0.8438438438438438
+ },
+ {
+  "gid": "79881.13",
+  "template": "grampos",
+  "n_fn": 2147,
+  "n_role_fn": 1265,
+  "n_role_fn_only_nopgfam": 72,
+  "only_nopgfam_examples": [
+   "2-dehydro-3-deoxygluconokinase (EC 2.7.1.45)",
+   "2-polyprenyl-6-methoxyphenol hydroxylase and related FAD-dependent oxidoreductases",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "5-hydroxyisourate hydrolase (EC 3.5.2.17)",
+   "ATP-binding protein"
+  ],
+  "n_draft_gene_rxn": 976,
+  "n_pgfam_rxn": 1130,
+  "inter": 949,
+  "recall_of_draft": 0.9723360655737705,
+  "precision_vs_draft": 0.8398230088495575
+ },
+ {
+  "gid": "83462.19",
+  "template": "gramneg",
+  "n_fn": 5324,
+  "n_role_fn": 1491,
+  "n_role_fn_only_nopgfam": 184,
+  "only_nopgfam_examples": [
+   "1,2-dihydroxy-3-keto-5-methylthiopentene dioxygenase (EC 1.13.11.54)",
+   "1-acyl-sn-glycerol-3-phosphate acyltransferase",
+   "2-dehydropantoate 2-reductase",
+   "2-hydroxychromene-2-carboxylate isomerase",
+   "3-demethylubiquinone-9 3-methyltransferase( EC:2.1.1.64 )"
+  ],
+  "n_draft_gene_rxn": 1016,
+  "n_pgfam_rxn": 1126,
+  "inter": 963,
+  "recall_of_draft": 0.9478346456692913,
+  "precision_vs_draft": 0.8552397868561279
+ },
+ {
+  "gid": "857252.13",
+  "template": "gramneg",
+  "n_fn": 2126,
+  "n_role_fn": 1321,
+  "n_role_fn_only_nopgfam": 6,
+  "only_nopgfam_examples": [
+   "6-carboxy-5,6,7,8-tetrahydropterin synthase (EC 4.1.2.50)",
+   "Maltose O-acetyltransferase (EC 2.3.1.79)",
+   "Predicted zinc-binding protein",
+   "integrase",
+   "integron integrase"
+  ],
+  "n_draft_gene_rxn": 975,
+  "n_pgfam_rxn": 1101,
+  "inter": 972,
+  "recall_of_draft": 0.9969230769230769,
+  "precision_vs_draft": 0.8828337874659401
+ },
+ {
+  "gid": "90427.40",
+  "template": "archaea",
+  "n_fn": 2271,
+  "n_role_fn": 732,
+  "n_role_fn_only_nopgfam": 71,
+  "only_nopgfam_examples": [
+   "2-dehydropantoate 2-reductase",
+   "ABC transporter ATP-binding protein",
+   "Adenine-specific methyltransferase (EC 2.1.1.72)",
+   "CBS domain-containing protein",
+   "D-tyrosyl-tRNA(Tyr) deacylase"
+  ],
+  "n_draft_gene_rxn": 426,
+  "n_pgfam_rxn": 485,
+  "inter": 425,
+  "recall_of_draft": 0.9976525821596244,
+  "precision_vs_draft": 0.8762886597938144
+ },
+ {
+  "gid": "947009.3",
+  "template": "grampos",
+  "n_fn": 1645,
+  "n_role_fn": 954,
+  "n_role_fn_only_nopgfam": 97,
+  "only_nopgfam_examples": [
+   "2,3-dihydroxybenzoate-AMP ligase (EC 2.7.7.58)",
+   "4-hydroxybenzoyl-CoA thioesterase family active site",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ATP synthase F0 sector subunit c (EC 3.6.3.14)",
+   "ATP synthase protein I"
+  ],
+  "n_draft_gene_rxn": 684,
+  "n_pgfam_rxn": 721,
+  "inter": 630,
+  "recall_of_draft": 0.9210526315789473,
+  "precision_vs_draft": 0.8737864077669902
+ },
+ {
+  "gid": "983873.6",
+  "template": "grampos",
+  "n_fn": 1780,
+  "n_role_fn": 1059,
+  "n_role_fn_only_nopgfam": 40,
+  "only_nopgfam_examples": [
+   "1,4-alpha-glucan branching enzyme (EC 2.4.1.18)",
+   "5-formyltetrahydrofolate cyclo-ligase (EC 6.3.3.2)",
+   "ABC transporter (iron.B12.siderophore.hemin) , ATP-binding component",
+   "ATP-binding protein",
+   "Acetyl-CoA acetyltransferase"
+  ],
+  "n_draft_gene_rxn": 816,
+  "n_pgfam_rxn": 929,
+  "inter": 772,
+  "recall_of_draft": 0.946078431372549,
+  "precision_vs_draft": 0.8310010764262648
+ }
+]

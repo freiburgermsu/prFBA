@@ -1,0 +1,59 @@
+== 1. identity kernel (tau 0.02), cells with >= 3 neighbours
+  all: {'cells': 2882, 'neighbours_median': 100.0, 'weight_sum_median': 13.15, 'top1_share_median': 0.076, 'top1_share_iqr': [0.041, 0.166], 'n_eff_median': 39.4, 'n_eff_iqr': [15.1, 68.4], 'identity_gap_at_half_weight_median': 0.0238}
+  rank1 >= 0.865: {'cells': 2501, 'neighbours_median': 100.0, 'weight_sum_median': 12.47, 'top1_share_median': 0.08, 'top1_share_iqr': [0.043, 0.174], 'n_eff_median': 36.2, 'n_eff_iqr': [13.3, 65.6], 'identity_gap_at_half_weight_median': 0.0234}
+  rank1 < 0.865: {'cells': 381, 'neighbours_median': 99.0, 'weight_sum_median': 19.9, 'top1_share_median': 0.05, 'top1_share_iqr': [0.03, 0.098], 'n_eff_median': 61.0, 'n_eff_iqr': [33.7, 81.9], 'identity_gap_at_half_weight_median': 0.0252}
+  weight at identity gap d: 0.00->1.000, 0.01->0.779, 0.01->0.607, 0.02->0.368, 0.03->0.223, 0.04->0.135, 0.06->0.050, 0.10->0.007
+
+== 2. calibration over candidate ECs (cells with >= 3 neighbours)
+  vote q: Brier 0.1001 over 3,804,379 (cell, EC) pairs
+                     n  mean_p  true_rate
+b                                        
+[0.0, 1e-09)      8442   0.000      0.792
+[1e-09, 0.1)   1593898   0.027      0.030
+[0.1, 0.2)      363701   0.145      0.120
+[0.2, 0.3)      229165   0.247      0.198
+[0.3, 0.4)      172891   0.348      0.283
+[0.4, 0.5)      149236   0.449      0.375
+[0.5, 0.6)      137977   0.550      0.462
+[0.6, 0.7)      138461   0.650      0.565
+[0.7, 0.8)      151936   0.751      0.672
+[0.8, 0.9)      197497   0.853      0.783
+[0.9, 1.0)      566929   0.965      0.922
+[1.0, 1.0001)    94246   1.000      0.986
+  old k/n: Brier 0.1485 over 3,804,379 (cell, EC) pairs
+                     n  mean_p  true_rate
+b                                        
+[0.0, 1e-09)   2407770   0.000      0.103
+[0.2, 0.3)       13495   0.223      0.281
+[0.3, 0.4)       13035   0.333      0.311
+[0.4, 0.5)        5050   0.400      0.383
+[0.5, 0.6)      130417   0.500      0.417
+[0.6, 0.7)       15891   0.650      0.571
+[0.7, 0.8)        5166   0.750      0.655
+[0.8, 0.9)        5892   0.800      0.672
+[1.0, 1.0001)  1207663   1.000      0.775
+
+== 2b. calibration of q by rank-1 identity (pairs with q >= 0.5, and Brier over all candidate pairs)
+  rank1 >= 0.945: {'pairs': 1360420, 'brier_q': 0.0973, 'brier_old_kn': 0.1429, 'q>=0.5: mean_q': 0.866, 'q>=0.5: true_rate': 0.844, '0.4<=q<0.6: mean_q': 0.497, '0.4<=q<0.6: true_rate': 0.481}
+  0.865 <= rank1 < 0.945: {'pairs': 1907107, 'brier_q': 0.0995, 'brier_old_kn': 0.1504, 'q>=0.5: mean_q': 0.844, 'q>=0.5: true_rate': 0.794, '0.4<=q<0.6: mean_q': 0.498, '0.4<=q<0.6: true_rate': 0.433}
+  rank1 < 0.865: {'pairs': 536852, 'brier_q': 0.1093, 'brier_old_kn': 0.1563, 'q>=0.5: mean_q': 0.778, 'q>=0.5: true_rate': 0.521, '0.4<=q<0.6: mean_q': 0.495, '0.4<=q<0.6: true_rate': 0.237}
+
+== 3. vote (q >= 0.5) vs old forced set, per cell (all 2,900 cells)
+  all: {'cells': 2900, 'kept': 393.6, 'added': 50.8, 'added_true_rate': 0.51, 'dropped': 90.4, 'dropped_true_rate': 0.305, 'truth_ecs': 437.9, 'truth_outside_every_neighbour': 4.4}
+  rank1 >= 0.865: {'cells': 2519, 'kept': 415.5, 'added': 47.5, 'added_true_rate': 0.556, 'dropped': 91.2, 'dropped_true_rate': 0.322, 'truth_ecs': 469.8, 'truth_outside_every_neighbour': 4.8}
+  rank1 < 0.865: {'cells': 381, 'kept': 248.8, 'added': 72.5, 'added_true_rate': 0.311, 'dropped': 85.2, 'dropped_true_rate': 0.186, 'truth_ecs': 226.7, 'truth_outside_every_neighbour': 1.6}
+  n_reps == 1: {'cells': 1765, 'kept': 365.0, 'added': 69.3, 'added_true_rate': 0.524, 'dropped': 65.0, 'dropped_true_rate': 0.329, 'truth_ecs': 422.6, 'truth_outside_every_neighbour': 4.2}
+  n_reps >= 2: {'cells': 1132, 'kept': 439.3, 'added': 22.1, 'added_true_rate': 0.443, 'dropped': 130.3, 'dropped_true_rate': 0.286, 'truth_ecs': 461.2, 'truth_outside_every_neighbour': 3.1}
+
+== 4. population F1 of the vote (q >= 0.5; <3 neighbours copy their union) by tau (K 100) and K (tau 0.02)
+  tau = 0.005: 0.7473
+  tau = 0.01: 0.7612
+  tau = 0.02: 0.7649
+  tau = 0.05: 0.7496
+  tau = 0.1: 0.7385
+  tau = inf: 0.7302
+  K = 5: 0.7569
+  K = 10: 0.7628
+  K = 25: 0.7666
+  K = 50: 0.7666
+  K = 100: 0.7649

@@ -1,0 +1,22 @@
+HSP cells only: 2882
+f1_picrust2                  0.7676
+f1_prfba_legacy_forced       0.7346
+f1_prfba_exact_tie_forced    0.7336
+f1_base_nn1                  0.7324
+f1_H                         0.7648
+f1_Hp                        0.7697
+f1_C                         0.7687
+Archaea HSP cells: 183
+f1_picrust2                  0.8081
+f1_prfba_legacy_forced       0.7783
+f1_prfba_exact_tie_forced    0.7795
+f1_base_nn1                  0.7803
+f1_H                         0.8011
+f1_Hp                        0.8099
+f1_C                         0.8147
+d_H__prfba_legacy_forced 0.0303 [np.float64(0.0244), np.float64(0.0385)]
+d_C__prfba_legacy_forced 0.0341 [np.float64(0.0295), np.float64(0.0391)]
+d_Hp__prfba_legacy_forced 0.0352 [np.float64(0.0299), np.float64(0.042)]
+d_H__picrust2 -0.0027 [np.float64(-0.0056), np.float64(0.0006)]
+d_C__picrust2 0.0011 [np.float64(-0.0055), np.float64(0.0058)]
+d_Hp__picrust2 0.0022 [np.float64(0.0006), np.float64(0.0035)]

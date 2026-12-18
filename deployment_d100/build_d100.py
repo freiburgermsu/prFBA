@@ -43,6 +43,17 @@ feature-probability flags --pfunc {kn,e3} (default e3 since the 10k-panel gate p
 In e3 mode the E3 store is built in the parent before the merge pool forks, so patch 3's
 gc.freeze() also covers it; this file's sha256 joins the manifest's _meta.pfunc code record.
 
+Gene content: --content {union,vote} (default union, build_synthetic_genomes.CONTENT_DEFAULT) and
+--content-no-fetch pass through as well. --content vote REFUSES --tieset (the tie-set guard
+certifies the small cache only for the union build; nothing is written): build a vote set from
+the union's audit with --selection AUDIT --content vote (no selection runs, no tie-set). It also
+refuses a non-empty --out-dir, because a vote build is a NEW build and would otherwise replace an
+existing build's files one ASV at a time. This file's sha256 also joins the vote's
+_meta.content_meta code record.
+
+The prFBA root is this file's real location (../), so a worktree runs its own code; in the
+live tree that is /home/freiburger/Documents/prFBA, as before.
+
     python deployment_d100/build_d100.py --tieset GC.tieset.json \
         --hits H --gene-cache GC --out-dir OUT --selection-out SEL --procs 8 --io-workers 8
 
@@ -59,7 +70,7 @@ import threading
 import time
 import urllib.request
 
-PRFBA = "/home/freiburger/Documents/prFBA"
+PRFBA = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))   # /home/freiburger/Documents/prFBA
 sys.path.insert(0, PRFBA)
 
 import build_synthetic_genomes as BSG            # noqa: E402
@@ -106,10 +117,44 @@ def _pop_arg(argv, name):
     return None
 
 
+def _content_of(argv):
+    """The --content value the parallel builder will see in a pass-through argv, parsed with
+    the builders' own --content arguments (build_synthetic_genomes.add_content_args): the LAST
+    occurrence wins, '--content=vote' and abbreviations are read as argparse reads them, and
+    the builders' default applies when absent."""
+    import argparse
+    ap = argparse.ArgumentParser(add_help=False)
+    BSG.add_content_args(ap)
+    return ap.parse_known_args(argv)[0].content
+
+
+def _out_dir_of(argv):
+    """The --out-dir the parallel builder will see (same parsing rules as _content_of)."""
+    import argparse
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("--out-dir", default=None)
+    return ap.parse_known_args(argv)[0].out_dir
+
+
 def main():
     argv = sys.argv[1:]
     tieset_path = _pop_arg(argv, "--tieset")
     from_selection = any(a == "--selection" or a.startswith("--selection=") for a in argv)
+    if _content_of(argv) == "vote":
+        if tieset_path:
+            raise SystemExit("[build_d100] refusing --tieset with --content vote: the tie-set guard "
+                             "certifies the small gene cache only for the union build. Build a vote "
+                             "set from the union's selection audit instead (--selection AUDIT "
+                             "--content vote, no --tieset). Nothing was written.")
+        # a vote build is a NEW build: never write into an existing one (a union build, or an
+        # earlier vote build), whose files it would replace one ASV at a time
+        od = _out_dir_of(argv)
+        if od and os.path.isdir(od) and os.listdir(od):
+            raise SystemExit(f"[build_d100] refusing --content vote into the non-empty --out-dir "
+                             f"{od} ({len(os.listdir(od))} entries): a vote build is a new build "
+                             f"and would overwrite what is there. Give a NEW output directory "
+                             f"(ending in _d100 for the depth-100 standard, e.g. "
+                             f"synthetic_genomes_vote_bvbrc_d100). Nothing was written.")
     sys.argv = [os.path.join(PRFBA, "build_synthetic_genomes_parallel.py")] + argv
     # the E3 code record in the manifest (_meta.pfunc.code_provenance) includes this wrapper
     me = os.path.abspath(__file__)

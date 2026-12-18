@@ -45,7 +45,7 @@ PIPELINE_SCRIPTS = [
     "gpu_align.py", "align_hits.py", "edlib_biopython_hits.py", "prefetch_gene_families.py",
     "select_references.py", "build_synthetic_genomes.py", "build_synthetic_genomes_parallel.py",
     "write_mapping_provenance.py", "upload_kbase_genomes.py", "pfunc_estimator.py",
-    "reweight_build_e3.py",
+    "reweight_build_e3.py", "consensus_vote.py",
 ]
 
 
@@ -53,7 +53,23 @@ def build_method_text(man_meta):
     """The 4_synthetic_genome_build 'method' sentence: which functions were merged (the
     manifest _meta['annotation']: BV-BRC (PATRIC) annotations for a stamped build, the mixed
     PATRIC + RefSeq text for a build made before the stamp) and the feature-probability
-    estimator recorded in _meta['pfunc'] (absent or kn: the original k/n text)."""
+    estimator recorded in _meta['pfunc'] (absent or kn: the original k/n text). A consensus-vote
+    build (_meta['content'] 'VOTE|...') is described as the vote; a union build (no
+    _meta['content']) gets the text it always had."""
+    content = (man_meta or {}).get("content")
+    if P.is_vote_content(content):
+        return ("build_synthetic_genomes_parallel.py --content vote: per-ASV consensus vote "
+                f"({content}; consensus_vote.py): the identity-weighted share q of the ASV's 16S "
+                "neighbours (first 100 hits, stage 0, one per species, w = exp(-(id1 - id)/0.02)) "
+                "whose BV-BRC PGFam set holds each family; families with q >= 0.5 enter with the "
+                "function strings of their first carrier holding the family (donor), plus the "
+                "selected genomes' PGFam-less functions; the taxonomy, abstention and the reps are "
+                "the exact-tie selection's (bvbrc_to_kbase_genome.LocalGenomeConverter."
+                "create_synthetic_genome on the reps, features replaced), the functions being "
+                f"{P.functions_description(man_meta)}, each feature tagged probability = "
+                f"{P.probability_description((man_meta or {}).get('pfunc'), content=content)}, "
+                "selection_provenance core/accessory over the reps (donor-only functions 'unknown'), "
+                "source_genome_count")
     return ("build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by "
             "function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the "
             f"functions being {P.functions_description(man_meta)}, each "
@@ -340,8 +356,11 @@ def main():
         "alignment_hits": _file_record(args.hits),
         "selection_audit": _file_record(args.selection),
         "pgfam_gene_cache": _file_record(args.gene_cache, hash_it=False),
+        # dot files are not genomes: a vote build's overlay holds the .prfba_vote_overlay marker
+        # (d100_pipeline.sh); the shared cache has none, so its count is unchanged
         "kbase_genome_cache_dir": {"path": args.genome_cache_dir,
-                                   "n_cached_genomes": len(os.listdir(args.genome_cache_dir))
+                                   "n_cached_genomes": sum(1 for f in os.listdir(args.genome_cache_dir)
+                                                           if not f.startswith("."))
                                    if os.path.isdir(args.genome_cache_dir) else None},
         "build_manifest": _file_record(man_path),
     }
@@ -417,7 +436,10 @@ def main():
                 "outputs": {"genome_json": f"{gdir}/{{asv}}.json (KBaseGenomes.Genome-shaped)",
                             "per_asv_provenance": f"{gdir}/provenance/{{asv}}.json (source genomes, equivalents, "
                                                   "core/accessory functions, function prevalence"
-                                                  + ("; E3 genomes also: probability_kn, pfunc diagnostics"
+                                                  + ("; vote genomes also: donor_genomes, content "
+                                                     "diagnostics, and with E3 probability_initial, pfunc"
+                                                     if P.is_vote_content((man_meta or {}).get("content"))
+                                                     else "; E3 genomes also: probability_kn, pfunc diagnostics"
                                                      if ((man_meta or {}).get("pfunc") or {}).get("estimator")
                                                      == P.ESTIMATOR_NAME else "") + ")",
                             "taxonomy": f"{gdir}/taxonomies/{{asv}}.json", "manifest": man_path},

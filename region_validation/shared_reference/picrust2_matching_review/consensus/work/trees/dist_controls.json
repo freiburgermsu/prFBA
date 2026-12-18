@@ -1,0 +1,13 @@
+{
+ "control3_rebuilt_pilot_trees": {
+  "n": 40,
+  "equal": 40,
+  "max_abs_diff": 0.0,
+  "fail": []
+ },
+ "control4_distance_code": {
+  "n": 40,
+  "equal": 40,
+  "max_abs_diff": 3.3306690738754696e-16
+ }
+}

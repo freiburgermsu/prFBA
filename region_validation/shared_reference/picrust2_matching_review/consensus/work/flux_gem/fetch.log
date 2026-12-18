@@ -1,0 +1,16 @@
+13:19:14 fetch: 662 genomes, 4 threads
+13:19:28 fetch 50/662 139337.3 ok=True 1.0s 
+13:19:40 fetch 100/662 1642495.3 ok=True 1.0s 
+13:19:53 fetch 150/662 1896216.3 ok=True 0.8s 
+13:20:03 fetch 200/662 2026787.4 ok=True 0.8s 
+13:20:12 fetch 250/662 2316732.3 ok=True 1.3s 
+13:20:21 fetch 300/662 2678889.3 ok=True 0.7s 
+13:20:34 fetch 350/662 2818556.3 ok=True 1.3s 
+13:20:47 fetch 400/662 2928707.4 ok=True 1.3s 
+13:20:58 fetch 450/662 3039803.1368 ok=True 0.9s 
+13:21:10 fetch 500/662 3154695.4 ok=True 1.0s 
+13:21:23 fetch 550/662 427369.3 ok=True 0.9s 
+13:21:34 fetch 600/662 56459.117 ok=True 0.9s 
+13:21:47 fetch 650/662 86473.1868 ok=True 0.9s 
+13:21:50 fetch done: 662 tried, 0 failed in total
+EXIT=0

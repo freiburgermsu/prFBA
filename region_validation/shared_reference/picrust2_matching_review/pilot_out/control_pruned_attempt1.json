@@ -1,0 +1,72 @@
+{
+ "n_queries": 606,
+ "n_traits": 2184,
+ "n_nontie_calls": 1323504,
+ "n_agree": 1323393,
+ "n_disagree": 111,
+ "n_tie_calls": 0,
+ "pass": false,
+ "disagreement_examples": [
+  [
+   "06deb3773c537deeca86deeed3911e3b",
+   "2.7.1.35",
+   1.0,
+   false
+  ],
+  [
+   "06deb3773c537deeca86deeed3911e3b",
+   "2.7.1.5",
+   0.0,
+   true
+  ],
+  [
+   "076a0bda5441f2b40fe16feab5b2bc95",
+   "3.5.2.17",
+   1.0,
+   false
+  ],
+  [
+   "080022f89d7601b557f8be61c5d38289",
+   "3.5.2.17",
+   1.0,
+   false
+  ],
+  [
+   "0a960a37fbe808bfcd93ec255fa4c4a0",
+   "1.4.99.6",
+   1.0,
+   false
+  ],
+  [
+   "0cf6f9fecc2a376cbef8dd7bfe73084c",
+   "1.4.4.2",
+   1.0,
+   false
+  ],
+  [
+   "0cf6f9fecc2a376cbef8dd7bfe73084c",
+   "2.1.2.10",
+   1.0,
+   false
+  ],
+  [
+   "0cf6f9fecc2a376cbef8dd7bfe73084c",
+   "3.5.2.7",
+   1.0,
+   false
+  ],
+  [
+   "0cf6f9fecc2a376cbef8dd7bfe73084c",
+   "4.2.1.49",
+   1.0,
+   false
+  ],
+  [
+   "0cf6f9fecc2a376cbef8dd7bfe73084c",
+   "4.3.1.3",
+   1.0,
+   false
+  ]
+ ],
+ "wall_seconds": 30.7
+}

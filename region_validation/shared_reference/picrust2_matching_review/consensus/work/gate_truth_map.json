@@ -1,0 +1,14 @@
+{
+ "region_validation/picrust2_comparison": {
+  "equal": 8872,
+  "differ": 0,
+  "no_truth_entry": 0,
+  "examples": []
+ },
+ "region_validation_d100/picrust2_comparison": {
+  "equal": 8872,
+  "differ": 0,
+  "no_truth_entry": 0,
+  "examples": []
+ }
+}

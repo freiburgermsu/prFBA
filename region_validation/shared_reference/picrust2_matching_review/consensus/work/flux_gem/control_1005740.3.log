@@ -1,0 +1,31 @@
+modelseedpy 0.4.3
+Set parameter Username
+Set parameter LicenseID to value 2806771
+Academic license - for non-commercial use only - expires 2027-04-14
+Set parameter Threads to value 1
+No gapfilling solution found before filtering for Etho activating ATPM_c0
+No gapfilling solution found before filtering for mal-L activating ATPM_c0
+No gapfilling solution found before filtering for H2.SO4 activating ATPM_c0
+No gapfilling solution found before filtering for empty activating ATPM_c0
+No gapfilling solution found before filtering for Light activating ATPM_c0
+No gapfilling solution found before filtering for ANME activating ATPM_c0
+No gapfilling solution found before filtering for Methane activating ATPM_c0
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+13:41:59 control 1005740.3 truth: {'draft_rxns': True, 'gene_rxns': True, 'gapfill_new': True, 'final_rxns': True, 'biolog': True, 'growth_glucose': True, 'growth_glucose_vals': [0.225083, 0.225083]}
+No gapfilling solution found before filtering for Etho activating ATPM_c0
+No gapfilling solution found before filtering for mal-L activating ATPM_c0
+No gapfilling solution found before filtering for H2.SO4 activating ATPM_c0
+No gapfilling solution found before filtering for empty activating ATPM_c0
+No gapfilling solution found before filtering for Light activating ATPM_c0
+No gapfilling solution found before filtering for ANME activating ATPM_c0
+No gapfilling solution found before filtering for Methane activating ATPM_c0
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+13:43:41 control 1005740.3 s16_fl_excl: {'draft_rxns': True, 'gene_rxns': True, 'gapfill_new': True, 'final_rxns': True, 'biolog': True, 'growth_glucose': True, 'growth_glucose_vals': [0.771809, 0.771809]}
+/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/flux_gem.py:605: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/flux_gem/control_1005740.3.json' mode='w' encoding='UTF-8'>
+  json.dump(out, open(os.path.join(OUT, f"control_{gid}.json"), "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+EXIT=0

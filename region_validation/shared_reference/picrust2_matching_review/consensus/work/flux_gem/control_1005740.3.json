@@ -1,0 +1,27 @@
+{
+ "genome_id": "1005740.3",
+ "truth": {
+  "draft_rxns": true,
+  "gene_rxns": true,
+  "gapfill_new": true,
+  "final_rxns": true,
+  "biolog": true,
+  "growth_glucose": true,
+  "growth_glucose_vals": [
+   0.225083,
+   0.225083
+  ]
+ },
+ "s16_fl_excl": {
+  "draft_rxns": true,
+  "gene_rxns": true,
+  "gapfill_new": true,
+  "final_rxns": true,
+  "biolog": true,
+  "growth_glucose": true,
+  "growth_glucose_vals": [
+   0.771809,
+   0.771809
+  ]
+ }
+}

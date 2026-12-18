@@ -1,0 +1,6007 @@
+{
+ "stats": {
+  "fl_global_fallback_pgfams": 0,
+  "v4_global_fallback_pgfams": 0
+ },
+ "n_global_pgfams": 0,
+ "per_org": {
+  "1005740.3": {
+   "fl": {
+    "cons_digest": "2cf9f99bb0f9a00f",
+    "shipped_digest": "33b3a57db704c0db",
+    "n_cons_pgfam": 1056,
+    "n_f2": 129,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1056
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.005216353670554463
+   },
+   "v4": {
+    "cons_digest": "fb29d09de8eb8d03",
+    "shipped_digest": "3406fd7f608c6cc7",
+    "n_cons_pgfam": 955,
+    "n_f2": 224,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 955
+    },
+    "n_nbrs": 40,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0045962946271919936
+   }
+  },
+  "103891.3": {
+   "fl": {
+    "cons_digest": "b24feb0882379aa9",
+    "shipped_digest": "e54a4c5447d139bb",
+    "n_cons_pgfam": 1098,
+    "n_f2": 53,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1098
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "cbdfa77cd77c67b6",
+    "shipped_digest": "5b83df7a24a73460",
+    "n_cons_pgfam": 1128,
+    "n_f2": 13,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1128
+    },
+    "n_nbrs": 48,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.015293954305432178
+   }
+  },
+  "105841.130": {
+   "fl": {
+    "cons_digest": "bd7ef308ca8ed7bd",
+    "shipped_digest": "b5b41187a4f416a5",
+    "n_cons_pgfam": 2203,
+    "n_f2": 20,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2203
+    },
+    "n_nbrs": 9,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "9d0dc355b51ba232",
+    "shipped_digest": "ed2b91f9904d823c",
+    "n_cons_pgfam": 1223,
+    "n_f2": 87,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1223
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1094.9": {
+   "fl": {
+    "cons_digest": "13debf1116f8feb4",
+    "shipped_digest": "cd2bf8419e85ec4b",
+    "n_cons_pgfam": 1289,
+    "n_f2": 13,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1289
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "2186b48ce574fe99",
+    "shipped_digest": "24fe5cb8afc91009",
+    "n_cons_pgfam": 1364,
+    "n_f2": 91,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1364
+    },
+    "n_nbrs": 30,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1119529.9": {
+   "fl": {
+    "cons_digest": "4a1b3b0f7fd36a74",
+    "shipped_digest": "4a1b3b0f7fd36a74",
+    "n_cons_pgfam": 2407,
+    "n_f2": 1,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2407
+    },
+    "n_nbrs": 4,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4a1b3b0f7fd36a74",
+    "shipped_digest": "4a1b3b0f7fd36a74",
+    "n_cons_pgfam": 2407,
+    "n_f2": 1,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2407
+    },
+    "n_nbrs": 48,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1122129.6": {
+   "fl": {
+    "cons_digest": "d1b8febb08eed681",
+    "shipped_digest": "93693f84a36633ff",
+    "n_cons_pgfam": 1505,
+    "n_f2": 45,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1505
+    },
+    "n_nbrs": 50,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "98f747d146596f5b",
+    "shipped_digest": "c995d19f52491522",
+    "n_cons_pgfam": 1470,
+    "n_f2": 149,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1470
+    },
+    "n_nbrs": 41,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.02515364781139406
+   }
+  },
+  "113287.10": {
+   "fl": {
+    "cons_digest": "77185d78c794e224",
+    "shipped_digest": "e9b881e2bc6f8ace",
+    "n_cons_pgfam": 955,
+    "n_f2": 264,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 955
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "0dbbf6f4422da8f7",
+    "shipped_digest": "ad4001289d268aa9",
+    "n_cons_pgfam": 1287,
+    "n_f2": 40,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1287
+    },
+    "n_nbrs": 27,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "115852.5": {
+   "fl": {
+    "cons_digest": "e8244f3c8a7fb16b",
+    "shipped_digest": "8992d74219e211ab",
+    "n_cons_pgfam": 1289,
+    "n_f2": 181,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1289
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.09245514981860656
+   },
+   "v4": {
+    "cons_digest": "7a4f6f4fb3b1ba31",
+    "shipped_digest": "db7b74507314a647",
+    "n_cons_pgfam": 1261,
+    "n_f2": 37,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1261
+    },
+    "n_nbrs": 30,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1181883.5": {
+   "fl": {
+    "cons_digest": "75cd20f72764fd3e",
+    "shipped_digest": "3d3c0ea48cfe7f26",
+    "n_cons_pgfam": 1439,
+    "n_f2": 82,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1439
+    },
+    "n_nbrs": 54,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "cd27eec7cb37f558",
+    "shipped_digest": "26da01fc93317cfb",
+    "n_cons_pgfam": 1302,
+    "n_f2": 87,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1302
+    },
+    "n_nbrs": 39,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1196024.5": {
+   "fl": {
+    "cons_digest": "132d0ca6f77f6e9c",
+    "shipped_digest": "570fd30a89441243",
+    "n_cons_pgfam": 997,
+    "n_f2": 218,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 997
+    },
+    "n_nbrs": 29,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "9fd9327a3bdce13c",
+    "shipped_digest": "33fb6ed58468c45c",
+    "n_cons_pgfam": 965,
+    "n_f2": 684,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 965
+    },
+    "n_nbrs": 30,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0007109185398965183
+   }
+  },
+  "1218495.25": {
+   "fl": {
+    "cons_digest": "37e259a032230a97",
+    "shipped_digest": "39efa1ad385c8c67",
+    "n_cons_pgfam": 850,
+    "n_f2": 8,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 850
+    },
+    "n_nbrs": 15,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7207a17f16cfe29f",
+    "shipped_digest": "4f051fe8d4ec8369",
+    "n_cons_pgfam": 823,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 823
+    },
+    "n_nbrs": 15,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1221500.35": {
+   "fl": {
+    "cons_digest": "d147b6ad91507b2a",
+    "shipped_digest": "de831f19ebbb5fe9",
+    "n_cons_pgfam": 2726,
+    "n_f2": 1,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2726
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.020912722778792286
+   },
+   "v4": {
+    "cons_digest": "d402a2d757289196",
+    "shipped_digest": "816884a8096ab051",
+    "n_cons_pgfam": 2141,
+    "n_f2": 142,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2141
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1278643.3": {
+   "fl": {
+    "cons_digest": "d63231bdef887c77",
+    "shipped_digest": "0d9210255a55d9c9",
+    "n_cons_pgfam": 2035,
+    "n_f2": 38,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2035
+    },
+    "n_nbrs": 65,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "d2f8ae443c6071c7",
+    "shipped_digest": "9ce8682856246c2a",
+    "n_cons_pgfam": 1988,
+    "n_f2": 165,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1988
+    },
+    "n_nbrs": 50,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1280637.5": {
+   "fl": {
+    "cons_digest": "24dd47c99ae5d7dd",
+    "shipped_digest": "f5c101ccd7be9119",
+    "n_cons_pgfam": 2805,
+    "n_f2": 111,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2805
+    },
+    "n_nbrs": 58,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a73e742fb23d061e",
+    "shipped_digest": "f0dede612a7df582",
+    "n_cons_pgfam": 2987,
+    "n_f2": 265,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2987
+    },
+    "n_nbrs": 31,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1295609.11": {
+   "fl": {
+    "cons_digest": "73f5855d82a44d77",
+    "shipped_digest": "4dd83d49d995f7ac",
+    "n_cons_pgfam": 1190,
+    "n_f2": 26,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1190
+    },
+    "n_nbrs": 13,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "2282eeed370cad30",
+    "shipped_digest": "d7efb0753af779c6",
+    "n_cons_pgfam": 917,
+    "n_f2": 11,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 917
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1323370.3": {
+   "fl": {
+    "cons_digest": "53a4e7ffa6de0d14",
+    "shipped_digest": "53a4e7ffa6de0d14",
+    "n_cons_pgfam": 2014,
+    "n_f2": 24,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2014
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "bf2d55aa72f7d27b",
+    "shipped_digest": "3b2ec2fd5594b68b",
+    "n_cons_pgfam": 1034,
+    "n_f2": 919,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1034
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1323948.3": {
+   "fl": {
+    "cons_digest": "89abc0eb70f52bf4",
+    "shipped_digest": "89abc0eb70f52bf4",
+    "n_cons_pgfam": 2472,
+    "n_f2": 11,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2472
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "3e11d5480371fbdb",
+    "shipped_digest": "89abc0eb70f52bf4",
+    "n_cons_pgfam": 1396,
+    "n_f2": 11,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1396
+    },
+    "n_nbrs": 26,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.056622558615612946
+   }
+  },
+  "135079.3": {
+   "fl": {
+    "cons_digest": "d3889984b7e46588",
+    "shipped_digest": "794f890c0881f751",
+    "n_cons_pgfam": 1554,
+    "n_f2": 56,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1554
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b64a07408381fe75",
+    "shipped_digest": "a253c50384d30042",
+    "n_cons_pgfam": 1079,
+    "n_f2": 3,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1079
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.05510849377121558
+   }
+  },
+  "1378168.13": {
+   "fl": {
+    "cons_digest": "01ac2de37db8fa4c",
+    "shipped_digest": "cc0f80112ac5712c",
+    "n_cons_pgfam": 1010,
+    "n_f2": 145,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1010
+    },
+    "n_nbrs": 44,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "3e0809ad541924c1",
+    "shipped_digest": "3ec72aeef9e090aa",
+    "n_cons_pgfam": 619,
+    "n_f2": 199,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 619
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.02615587391726201
+   }
+  },
+  "1387555.3": {
+   "fl": {
+    "cons_digest": "02c38a2477558a9f",
+    "shipped_digest": "ea287486e737bb9e",
+    "n_cons_pgfam": 1976,
+    "n_f2": 36,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1976
+    },
+    "n_nbrs": 8,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "1e7227839b16a3e1",
+    "shipped_digest": "db5f809c06df62b0",
+    "n_cons_pgfam": 1699,
+    "n_f2": 24,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1699
+    },
+    "n_nbrs": 40,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.01003694010369653
+   }
+  },
+  "1387557.3": {
+   "fl": {
+    "cons_digest": "ff193a6fee93bb00",
+    "shipped_digest": "2cec85a7681299ee",
+    "n_cons_pgfam": 1883,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1883
+    },
+    "n_nbrs": 8,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b0cfc06e5c65ad97",
+    "shipped_digest": "53397940e4129b7d",
+    "n_cons_pgfam": 2422,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2422
+    },
+    "n_nbrs": 48,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.012345693119207416
+   }
+  },
+  "1399876.114": {
+   "fl": {
+    "cons_digest": "94a25d62173cb641",
+    "shipped_digest": "ac57867d85396f9c",
+    "n_cons_pgfam": 668,
+    "n_f2": 40,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 668
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4f06758ff76965d4",
+    "shipped_digest": "1eaf62e3d69560db",
+    "n_cons_pgfam": 623,
+    "n_f2": 541,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 623
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.11870122758901738
+   }
+  },
+  "1457232.4": {
+   "fl": {
+    "cons_digest": "f0877138d880f3e1",
+    "shipped_digest": "2dd28c8dee9829a3",
+    "n_cons_pgfam": 1984,
+    "n_f2": 118,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1984
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "ba42297f902224f2",
+    "shipped_digest": "6455a53ee8209389",
+    "n_cons_pgfam": 1931,
+    "n_f2": 1638,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1931
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1477000.3": {
+   "fl": {
+    "cons_digest": "12eed36b7ee32a7a",
+    "shipped_digest": "538949d67540904a",
+    "n_cons_pgfam": 985,
+    "n_f2": 31,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 985
+    },
+    "n_nbrs": 41,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.07981120785730597
+   },
+   "v4": {
+    "cons_digest": "1f480736eb95ba44",
+    "shipped_digest": "1f480736eb95ba44",
+    "n_cons_pgfam": 1647,
+    "n_f2": 37,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1647
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "154046.355": {
+   "fl": {
+    "cons_digest": "18816a39e735b0ca",
+    "shipped_digest": "55fa668d85ccc7d3",
+    "n_cons_pgfam": 3079,
+    "n_f2": 36,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3079
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b0649dad73174dac",
+    "shipped_digest": "65b3d0df0ba8cd7f",
+    "n_cons_pgfam": 1748,
+    "n_f2": 254,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1748
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "156202.3": {
+   "fl": {
+    "cons_digest": "d3598e3957a2aa1d",
+    "shipped_digest": "61fa452d24c49dad",
+    "n_cons_pgfam": 1618,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1618
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7919769ab1189053",
+    "shipped_digest": "3171446e039fdacd",
+    "n_cons_pgfam": 1710,
+    "n_f2": 5,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1710
+    },
+    "n_nbrs": 9,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "157225.5": {
+   "fl": {
+    "cons_digest": "6c9cc7d514e9c888",
+    "shipped_digest": "1f68f0b5430e4ce5",
+    "n_cons_pgfam": 1580,
+    "n_f2": 100,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1580
+    },
+    "n_nbrs": 47,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0076524348154675985
+   },
+   "v4": {
+    "cons_digest": "47aea5b1c6227d5a",
+    "shipped_digest": "3a7cc97f35d737db",
+    "n_cons_pgfam": 1662,
+    "n_f2": 152,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1662
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "157691.3": {
+   "fl": {
+    "cons_digest": "a0cdcbeafebf2824",
+    "shipped_digest": "4b72f6869e0330b1",
+    "n_cons_pgfam": 1592,
+    "n_f2": 29,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1592
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "952e3ba2f9c4ed01",
+    "shipped_digest": "cf0e4aa539f08f8f",
+    "n_cons_pgfam": 1489,
+    "n_f2": 232,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1489
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1578720.20": {
+   "fl": {
+    "cons_digest": "d848d16c8a1a48f6",
+    "shipped_digest": "78c70ed83e24da48",
+    "n_cons_pgfam": 1035,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1035
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "51c0b81bcf8250e1",
+    "shipped_digest": "c9320e4953ebcf3e",
+    "n_cons_pgfam": 1034,
+    "n_f2": 50,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1034
+    },
+    "n_nbrs": 11,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1586267.6": {
+   "fl": {
+    "cons_digest": "3de3d05ef3624f13",
+    "shipped_digest": "0dc85260afb217ea",
+    "n_cons_pgfam": 1024,
+    "n_f2": 115,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1024
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "12b244d003d88d68",
+    "shipped_digest": "01111856c68883c8",
+    "n_cons_pgfam": 906,
+    "n_f2": 172,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 906
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1606.88": {
+   "fl": {
+    "cons_digest": "3e3d42d04de2f7f4",
+    "shipped_digest": "3e3d42d04de2f7f4",
+    "n_cons_pgfam": 908,
+    "n_f2": 46,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 908
+    },
+    "n_nbrs": 3,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "414e9e80c1babb3f",
+    "shipped_digest": "300a55a58cf6bd4f",
+    "n_cons_pgfam": 917,
+    "n_f2": 387,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 917
+    },
+    "n_nbrs": 14,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1617889.4": {
+   "fl": {
+    "cons_digest": "f92bcddb09ee2ac5",
+    "shipped_digest": "a8f12eaf31ac6c17",
+    "n_cons_pgfam": 1416,
+    "n_f2": 26,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1416
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "e5b70e5dbff15c47",
+    "shipped_digest": "f98edad5b5764cf7",
+    "n_cons_pgfam": 1163,
+    "n_f2": 142,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1163
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.023162612333410437
+   }
+  },
+  "1660078.3": {
+   "fl": {
+    "cons_digest": "1bcd471d1b8ea363",
+    "shipped_digest": "1bcd471d1b8ea363",
+    "n_cons_pgfam": 903,
+    "n_f2": 202,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 903
+    },
+    "n_nbrs": 3,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "93e8e7dd62948281",
+    "shipped_digest": "1bcd471d1b8ea363",
+    "n_cons_pgfam": 1213,
+    "n_f2": 202,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1213
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "166793.3": {
+   "fl": {
+    "cons_digest": "e2315c1b7427ef6f",
+    "shipped_digest": "8fef40f56d49ff56",
+    "n_cons_pgfam": 1085,
+    "n_f2": 697,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1085
+    },
+    "n_nbrs": 8,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7ba6088726ad4cc8",
+    "shipped_digest": "4a5381fc06570275",
+    "n_cons_pgfam": 681,
+    "n_f2": 496,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 681
+    },
+    "n_nbrs": 11,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1697795.5": {
+   "fl": {
+    "cons_digest": "dcdba476ce1774ba",
+    "shipped_digest": "db7b9db6c3aea3fe",
+    "n_cons_pgfam": 1282,
+    "n_f2": 6,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1282
+    },
+    "n_nbrs": 24,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "1741448f36fe13dc",
+    "shipped_digest": "2d5c1c2561985e3d",
+    "n_cons_pgfam": 1193,
+    "n_f2": 12,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1193
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.06661176960663402
+   }
+  },
+  "1705727.3": {
+   "fl": {
+    "cons_digest": "9a7f26acc1dc33c5",
+    "shipped_digest": "652d8dd4f556545a",
+    "n_cons_pgfam": 1046,
+    "n_f2": 199,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1046
+    },
+    "n_nbrs": 7,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "d251e8ce0d815793",
+    "shipped_digest": "812ce8590055641c",
+    "n_cons_pgfam": 874,
+    "n_f2": 286,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 874
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1739304.3": {
+   "fl": {
+    "cons_digest": "869c6f2319b994ce",
+    "shipped_digest": "3438b126d8f2ea55",
+    "n_cons_pgfam": 651,
+    "n_f2": 259,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 651
+    },
+    "n_nbrs": 43,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "6169e5d9df4ef83a",
+    "shipped_digest": "8b93748b05bec082",
+    "n_cons_pgfam": 714,
+    "n_f2": 7,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 714
+    },
+    "n_nbrs": 49,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1742972.4": {
+   "fl": {
+    "cons_digest": "82a475922decec25",
+    "shipped_digest": "d705a7e284902cd7",
+    "n_cons_pgfam": 1787,
+    "n_f2": 31,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1787
+    },
+    "n_nbrs": 15,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a3a13617d2275b20",
+    "shipped_digest": "535d01f4ddd527b6",
+    "n_cons_pgfam": 1333,
+    "n_f2": 76,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1333
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "179109.28": {
+   "fl": {
+    "cons_digest": "a39106eb0ded550c",
+    "shipped_digest": "c8abe849436f77ab",
+    "n_cons_pgfam": 1280,
+    "n_f2": 432,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1280
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "999881c4c4e5717a",
+    "shipped_digest": "44e3c2d1540d9a1b",
+    "n_cons_pgfam": 1073,
+    "n_f2": 618,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1073
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.03825313412481094
+   }
+  },
+  "180332.43": {
+   "fl": {
+    "cons_digest": "02d341063fba4649",
+    "shipped_digest": "0ad427958472af3a",
+    "n_cons_pgfam": 1123,
+    "n_f2": 231,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1123
+    },
+    "n_nbrs": 26,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "8278d9c801387875",
+    "shipped_digest": "6b24f6bf03676f0a",
+    "n_cons_pgfam": 929,
+    "n_f2": 480,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 929
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1825069.3": {
+   "fl": {
+    "cons_digest": "d933f0399414bd86",
+    "shipped_digest": "f54b30671dc05212",
+    "n_cons_pgfam": 1257,
+    "n_f2": 5,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1257
+    },
+    "n_nbrs": 31,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "c38017d31cef414a",
+    "shipped_digest": "0503a32945a15ff2",
+    "n_cons_pgfam": 1249,
+    "n_f2": 153,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1249
+    },
+    "n_nbrs": 13,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1841863.14": {
+   "fl": {
+    "cons_digest": "b6ca812c5163fbfc",
+    "shipped_digest": "1ff7ff1ea2a663b8",
+    "n_cons_pgfam": 1524,
+    "n_f2": 42,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1524
+    },
+    "n_nbrs": 42,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "d9848022f713ed5b",
+    "shipped_digest": "5b78e49202b08e7e",
+    "n_cons_pgfam": 1017,
+    "n_f2": 116,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1017
+    },
+    "n_nbrs": 37,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.04268076051802901
+   }
+  },
+  "184914.4": {
+   "fl": {
+    "cons_digest": "29ca06e0f447f84a",
+    "shipped_digest": "8501a1e3be3c74a3",
+    "n_cons_pgfam": 4174,
+    "n_f2": 372,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 4174
+    },
+    "n_nbrs": 41,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "844b4736c817ec35",
+    "shipped_digest": "b766d87bab300680",
+    "n_cons_pgfam": 3921,
+    "n_f2": 8,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3921
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1850254.3": {
+   "fl": {
+    "cons_digest": "81a9b2440a5f452f",
+    "shipped_digest": "d2d4b93838f06f84",
+    "n_cons_pgfam": 1541,
+    "n_f2": 19,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1541
+    },
+    "n_nbrs": 45,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "cf7b315ab740f5c3",
+    "shipped_digest": "24ae6f2a8d4970b1",
+    "n_cons_pgfam": 1521,
+    "n_f2": 119,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1521
+    },
+    "n_nbrs": 40,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1852386.4": {
+   "fl": {
+    "cons_digest": "09e9abbd9d7861c0",
+    "shipped_digest": "75058add030812c7",
+    "n_cons_pgfam": 936,
+    "n_f2": 3,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 936
+    },
+    "n_nbrs": 49,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "12fcb628eb918e91",
+    "shipped_digest": "f562d1ce39ea82c0",
+    "n_cons_pgfam": 817,
+    "n_f2": 136,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 817
+    },
+    "n_nbrs": 46,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1871002.48": {
+   "fl": {
+    "cons_digest": "e7c16ef4baa8ab27",
+    "shipped_digest": "501b13ed70dc7a15",
+    "n_cons_pgfam": 1339,
+    "n_f2": 9,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1339
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "8948731534127356",
+    "shipped_digest": "7c3f3152a317d4cd",
+    "n_cons_pgfam": 842,
+    "n_f2": 1,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 842
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.04654620480675351
+   }
+  },
+  "1871024.7": {
+   "fl": {
+    "cons_digest": "c944213c61464fd1",
+    "shipped_digest": "1a96ad2e885e57b2",
+    "n_cons_pgfam": 1202,
+    "n_f2": 45,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1202
+    },
+    "n_nbrs": 26,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "48e3ec8b06410896",
+    "shipped_digest": "0f149ed3b71d3ba0",
+    "n_cons_pgfam": 1163,
+    "n_f2": 102,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1163
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1872398.11": {
+   "fl": {
+    "cons_digest": "53ac72fee001b490",
+    "shipped_digest": "22b40d9ed4806d42",
+    "n_cons_pgfam": 932,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 932
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "deaef4b42f09b0c1",
+    "shipped_digest": "281e519ab9ddaffa",
+    "n_cons_pgfam": 944,
+    "n_f2": 180,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 944
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.08789032576766116
+   }
+  },
+  "1895621.3": {
+   "fl": {
+    "cons_digest": "d6c6d4f553e2929e",
+    "shipped_digest": "54a662d3f0fc9e15",
+    "n_cons_pgfam": 1092,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1092
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "130d9b10e78a0178",
+    "shipped_digest": "85021339101b367e",
+    "n_cons_pgfam": 1193,
+    "n_f2": 17,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1193
+    },
+    "n_nbrs": 7,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1896206.3": {
+   "fl": {
+    "cons_digest": "f180fdc8031d6577",
+    "shipped_digest": "2f0697a700d3df07",
+    "n_cons_pgfam": 1620,
+    "n_f2": 10,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1620
+    },
+    "n_nbrs": 30,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a36cf7244ca23679",
+    "shipped_digest": "bc9ccb3e3e1ac2c4",
+    "n_cons_pgfam": 1574,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1574
+    },
+    "n_nbrs": 43,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0035163255685592633
+   }
+  },
+  "1899430.14": {
+   "fl": {
+    "cons_digest": "737739d328557426",
+    "shipped_digest": "620dd93b729fa3a3",
+    "n_cons_pgfam": 909,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 909
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "3a4509d4be14dda5",
+    "shipped_digest": "e838436412869907",
+    "n_cons_pgfam": 853,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 853
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1919259.3": {
+   "fl": {
+    "cons_digest": "f3e312c8f1e868b4",
+    "shipped_digest": "e16c7afc59f774fa",
+    "n_cons_pgfam": 972,
+    "n_f2": 492,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 972
+    },
+    "n_nbrs": 72,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "310d92a5189b1931",
+    "shipped_digest": "3fb68890d3107ad2",
+    "n_cons_pgfam": 971,
+    "n_f2": 771,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 971
+    },
+    "n_nbrs": 66,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1930849.3": {
+   "fl": {
+    "cons_digest": "373306bc534b3128",
+    "shipped_digest": "abf0abca864f7389",
+    "n_cons_pgfam": 2147,
+    "n_f2": 29,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2147
+    },
+    "n_nbrs": 7,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "955446bca5cb4d8d",
+    "shipped_digest": "0f16dbd18fc8b19c",
+    "n_cons_pgfam": 919,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 919
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.004045591364062473
+   }
+  },
+  "1934309.3": {
+   "fl": {
+    "cons_digest": "bd36f5f39636dd21",
+    "shipped_digest": "555c223a99d668d2",
+    "n_cons_pgfam": 1821,
+    "n_f2": 38,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1821
+    },
+    "n_nbrs": 76,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "3912f3e4f9a12970",
+    "shipped_digest": "2f6db0859afabb3f",
+    "n_cons_pgfam": 1794,
+    "n_f2": 102,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1794
+    },
+    "n_nbrs": 71,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1938898.3": {
+   "fl": {
+    "cons_digest": "4a9fcca135979cb4",
+    "shipped_digest": "2ed10894ba3b874d",
+    "n_cons_pgfam": 1683,
+    "n_f2": 15,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1683
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "197ec3a85e2448b6",
+    "shipped_digest": "5e85bb3fb3b51721",
+    "n_cons_pgfam": 1606,
+    "n_f2": 28,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1606
+    },
+    "n_nbrs": 45,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0022293829307825546
+   }
+  },
+  "1943581.23": {
+   "fl": {
+    "cons_digest": "c6b03e2bebba88ff",
+    "shipped_digest": "3b4a4557763693d8",
+    "n_cons_pgfam": 914,
+    "n_f2": 422,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 914
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "ec65f47665d2da10",
+    "shipped_digest": "ec65f47665d2da10",
+    "n_cons_pgfam": 912,
+    "n_f2": 384,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 912
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0055085178560398415
+   }
+  },
+  "1944635.22": {
+   "fl": {
+    "cons_digest": "00766392251990eb",
+    "shipped_digest": "77c28561bdb94270",
+    "n_cons_pgfam": 748,
+    "n_f2": 3,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 748
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.07567284921324394
+   },
+   "v4": {
+    "cons_digest": "5868fe43558fc1f0",
+    "shipped_digest": "c5a2247fb75744f8",
+    "n_cons_pgfam": 735,
+    "n_f2": 240,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 735
+    },
+    "n_nbrs": 30,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.01014346216821109
+   }
+  },
+  "1964360.3": {
+   "fl": {
+    "cons_digest": "142913e69974a0ef",
+    "shipped_digest": "e52f2c582174a2bc",
+    "n_cons_pgfam": 1835,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1835
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "197ec3a85e2448b6",
+    "shipped_digest": "5e85bb3fb3b51721",
+    "n_cons_pgfam": 1606,
+    "n_f2": 28,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1606
+    },
+    "n_nbrs": 45,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0022293829307825546
+   }
+  },
+  "1965576.196": {
+   "fl": {
+    "cons_digest": "b910a6bca02777fe",
+    "shipped_digest": "fc549104272908c7",
+    "n_cons_pgfam": 1118,
+    "n_f2": 43,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1118
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "8d071d775b1b8b5e",
+    "shipped_digest": "be7f77b392419d95",
+    "n_cons_pgfam": 680,
+    "n_f2": 27,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 680
+    },
+    "n_nbrs": 37,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.026376515880937583
+   }
+  },
+  "1971214.22": {
+   "fl": {
+    "cons_digest": "2e6a6a2971270499",
+    "shipped_digest": "ea1f228a775e3682",
+    "n_cons_pgfam": 1227,
+    "n_f2": 45,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1227
+    },
+    "n_nbrs": 55,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.05527891067772292
+   },
+   "v4": {
+    "cons_digest": "1f480736eb95ba44",
+    "shipped_digest": "1f480736eb95ba44",
+    "n_cons_pgfam": 1647,
+    "n_f2": 37,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1647
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1974203.6": {
+   "fl": {
+    "cons_digest": "a0d60afce2a9e2ec",
+    "shipped_digest": "c55b10a47c474fc8",
+    "n_cons_pgfam": 548,
+    "n_f2": 247,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 548
+    },
+    "n_nbrs": 9,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b60fbf7a968241ef",
+    "shipped_digest": "1e89cd5d7fa8168e",
+    "n_cons_pgfam": 430,
+    "n_f2": 303,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 430
+    },
+    "n_nbrs": 8,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.06370909607594646
+   }
+  },
+  "198822.17": {
+   "fl": {
+    "cons_digest": "5f7b1dc9ae518e71",
+    "shipped_digest": "239e095380ebbb37",
+    "n_cons_pgfam": 3126,
+    "n_f2": 55,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3126
+    },
+    "n_nbrs": 67,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.012786407540518891
+   },
+   "v4": {
+    "cons_digest": "0d6104b57df7b156",
+    "shipped_digest": "8b3de56b554b307b",
+    "n_cons_pgfam": 3231,
+    "n_f2": 34,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3231
+    },
+    "n_nbrs": 43,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "1996.8": {
+   "fl": {
+    "cons_digest": "3f5b987312e9178d",
+    "shipped_digest": "7e139cff6ab250e5",
+    "n_cons_pgfam": 2574,
+    "n_f2": 94,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2574
+    },
+    "n_nbrs": 68,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "f89b39e67ccdb108",
+    "shipped_digest": "eb4d0534abff486c",
+    "n_cons_pgfam": 2585,
+    "n_f2": 20,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2585
+    },
+    "n_nbrs": 57,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2013807.3": {
+   "fl": {
+    "cons_digest": "63db0ba81855e3c6",
+    "shipped_digest": "63db0ba81855e3c6",
+    "n_cons_pgfam": 571,
+    "n_f2": 260,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 571
+    },
+    "n_nbrs": 2,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "5f0c7fc1671a1c85",
+    "shipped_digest": "5f0c7fc1671a1c85",
+    "n_cons_pgfam": 576,
+    "n_f2": 243,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 576
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.06293066206449736
+   }
+  },
+  "2021.10": {
+   "fl": {
+    "cons_digest": "57418270c63ebf04",
+    "shipped_digest": "95cc7d5dd430ac6f",
+    "n_cons_pgfam": 2148,
+    "n_f2": 55,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2148
+    },
+    "n_nbrs": 60,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a5c228c720364388",
+    "shipped_digest": "afb362c27bda6c1d",
+    "n_cons_pgfam": 2452,
+    "n_f2": 156,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2452
+    },
+    "n_nbrs": 59,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.014251497210877836
+   }
+  },
+  "2025039.3": {
+   "fl": {
+    "cons_digest": "f594964409988060",
+    "shipped_digest": "ba28ad7b57697bfd",
+    "n_cons_pgfam": 1165,
+    "n_f2": 38,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1165
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "9715440a70f89891",
+    "shipped_digest": "6f2a54cdf216c4d5",
+    "n_cons_pgfam": 1008,
+    "n_f2": 20,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1008
+    },
+    "n_nbrs": 10,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2039241.89": {
+   "fl": {
+    "cons_digest": "23010e701e7a58e3",
+    "shipped_digest": "651c29540c732b91",
+    "n_cons_pgfam": 874,
+    "n_f2": 103,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 874
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.03497323543104485
+   },
+   "v4": {
+    "cons_digest": "241b87909967ca49",
+    "shipped_digest": "5f61edc21a158ade",
+    "n_cons_pgfam": 830,
+    "n_f2": 354,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 830
+    },
+    "n_nbrs": 47,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.021918004177154494
+   }
+  },
+  "2041044.12": {
+   "fl": {
+    "cons_digest": "6178c481801591c9",
+    "shipped_digest": "650252aa08bbab0b",
+    "n_cons_pgfam": 804,
+    "n_f2": 12,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 804
+    },
+    "n_nbrs": 24,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "dc00a1c8b586820f",
+    "shipped_digest": "6c766863a1a375e9",
+    "n_cons_pgfam": 800,
+    "n_f2": 63,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 800
+    },
+    "n_nbrs": 15,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2053624.170": {
+   "fl": {
+    "cons_digest": "06124bfdc12dd177",
+    "shipped_digest": "06124bfdc12dd177",
+    "n_cons_pgfam": 1494,
+    "n_f2": 52,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1494
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.007314593146988444
+   },
+   "v4": {
+    "cons_digest": "76aba7d4244a2e17",
+    "shipped_digest": "72b77689ebb10762",
+    "n_cons_pgfam": 761,
+    "n_f2": 93,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 761
+    },
+    "n_nbrs": 29,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.028105362051559436
+   }
+  },
+  "2058474.219": {
+   "fl": {
+    "cons_digest": "3d06fb1020036d84",
+    "shipped_digest": "3d06fb1020036d84",
+    "n_cons_pgfam": 508,
+    "n_f2": 242,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 508
+    },
+    "n_nbrs": 1,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7cd79a025b7cd32a",
+    "shipped_digest": "7cd79a025b7cd32a",
+    "n_cons_pgfam": 497,
+    "n_f2": 239,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 497
+    },
+    "n_nbrs": 1,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2060325.13": {
+   "fl": {
+    "cons_digest": "b7c21b03fe5c634c",
+    "shipped_digest": "b7c21b03fe5c634c",
+    "n_cons_pgfam": 693,
+    "n_f2": 143,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 693
+    },
+    "n_nbrs": 9,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "de22ee3eb6ecf265",
+    "shipped_digest": "4aee21b3aa4d7aa3",
+    "n_cons_pgfam": 699,
+    "n_f2": 191,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 699
+    },
+    "n_nbrs": 10,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2093856.4": {
+   "fl": {
+    "cons_digest": "772253cc757ae660",
+    "shipped_digest": "7ac06eae6d588674",
+    "n_cons_pgfam": 2311,
+    "n_f2": 10,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2311
+    },
+    "n_nbrs": 26,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "12f14c8032322c89",
+    "shipped_digest": "c8259cde9441de06",
+    "n_cons_pgfam": 1420,
+    "n_f2": 62,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1420
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.07731995083764023
+   }
+  },
+  "2094568.3": {
+   "fl": {
+    "cons_digest": "d8edcbe0ef79ca0d",
+    "shipped_digest": "d8edcbe0ef79ca0d",
+    "n_cons_pgfam": 3725,
+    "n_f2": 79,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3725
+    },
+    "n_nbrs": 1,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0063055472873359076
+   },
+   "v4": {
+    "cons_digest": "d8edcbe0ef79ca0d",
+    "shipped_digest": "d8edcbe0ef79ca0d",
+    "n_cons_pgfam": 3725,
+    "n_f2": 79,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3725
+    },
+    "n_nbrs": 2,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.006312931008175323
+   }
+  },
+  "210623.3": {
+   "fl": {
+    "cons_digest": "9d2e6328f877e8ad",
+    "shipped_digest": "af770c09a2d28e83",
+    "n_cons_pgfam": 1126,
+    "n_f2": 295,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1126
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "368bf7acd30c8b18",
+    "shipped_digest": "178f439f7bd67de4",
+    "n_cons_pgfam": 945,
+    "n_f2": 395,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 945
+    },
+    "n_nbrs": 44,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2151.16": {
+   "fl": {
+    "cons_digest": "7c090efa5ceca84d",
+    "shipped_digest": "0edce9c067de7553",
+    "n_cons_pgfam": 396,
+    "n_f2": 5,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 396
+    },
+    "n_nbrs": 14,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "aed02330265f40aa",
+    "shipped_digest": "acfa4e6d7758ebec",
+    "n_cons_pgfam": 382,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 382
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2283384.10": {
+   "fl": {
+    "cons_digest": "55d38e83d48dc880",
+    "shipped_digest": "fb188ac7088ec86c",
+    "n_cons_pgfam": 989,
+    "n_f2": 150,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 989
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4ffff2682d0133a3",
+    "shipped_digest": "150afdaea0e2d876",
+    "n_cons_pgfam": 951,
+    "n_f2": 177,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 951
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2315334.3": {
+   "fl": {
+    "cons_digest": "983fe814eeaccd48",
+    "shipped_digest": "a578fa306798f8d0",
+    "n_cons_pgfam": 963,
+    "n_f2": 140,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 963
+    },
+    "n_nbrs": 47,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.02157632067526636
+   },
+   "v4": {
+    "cons_digest": "0fe5695081d43d23",
+    "shipped_digest": "2fdc34dcc5f18a94",
+    "n_cons_pgfam": 899,
+    "n_f2": 186,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 899
+    },
+    "n_nbrs": 41,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2316078.3": {
+   "fl": {
+    "cons_digest": "1e429fefeada73c5",
+    "shipped_digest": "7d39a23e77e2df89",
+    "n_cons_pgfam": 1035,
+    "n_f2": 13,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1035
+    },
+    "n_nbrs": 17,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4ac15b87bb498e5c",
+    "shipped_digest": "a6a2282571076709",
+    "n_cons_pgfam": 993,
+    "n_f2": 97,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 993
+    },
+    "n_nbrs": 15,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2321118.5": {
+   "fl": {
+    "cons_digest": "09faa9273597ab14",
+    "shipped_digest": "4efb556d0e185939",
+    "n_cons_pgfam": 1574,
+    "n_f2": 51,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1574
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a87865daf23e62e8",
+    "shipped_digest": "9dd9368b9900cb65",
+    "n_cons_pgfam": 1452,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1452
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2321400.392": {
+   "fl": {
+    "cons_digest": "f599b5c1aca42c76",
+    "shipped_digest": "144a92c8be4095ad",
+    "n_cons_pgfam": 917,
+    "n_f2": 5,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 917
+    },
+    "n_nbrs": 50,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "e851ef09581a7123",
+    "shipped_digest": "f562d1ce39ea82c0",
+    "n_cons_pgfam": 820,
+    "n_f2": 136,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 820
+    },
+    "n_nbrs": 45,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2478476.12": {
+   "fl": {
+    "cons_digest": "8766bcea1c9f76d3",
+    "shipped_digest": "2aeab01215ca0409",
+    "n_cons_pgfam": 1075,
+    "n_f2": 138,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1075
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.00705133833844616
+   },
+   "v4": {
+    "cons_digest": "f24e5a0964bcf549",
+    "shipped_digest": "9ca79c963a5ba9e1",
+    "n_cons_pgfam": 1503,
+    "n_f2": 234,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1503
+    },
+    "n_nbrs": 24,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2478538.3": {
+   "fl": {
+    "cons_digest": "0dd6ede2a58c1c69",
+    "shipped_digest": "238f3db0c71ace56",
+    "n_cons_pgfam": 1567,
+    "n_f2": 1,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1567
+    },
+    "n_nbrs": 45,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "9d341a6430940353",
+    "shipped_digest": "748ae0aa3b3eb595",
+    "n_cons_pgfam": 1463,
+    "n_f2": 28,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1463
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2484901.4": {
+   "fl": {
+    "cons_digest": "7b3981f1d72c0680",
+    "shipped_digest": "b4da40dad3f255d2",
+    "n_cons_pgfam": 2832,
+    "n_f2": 206,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2832
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "9bb7a0a064c0e51a",
+    "shipped_digest": "f1b9803b5d05593a",
+    "n_cons_pgfam": 2687,
+    "n_f2": 456,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2687
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2484948.4": {
+   "fl": {
+    "cons_digest": "0a255c7b25c63567",
+    "shipped_digest": "348a459abf341250",
+    "n_cons_pgfam": 2186,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2186
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "0028538ee617f740",
+    "shipped_digest": "f1b9803b5d05593a",
+    "n_cons_pgfam": 1939,
+    "n_f2": 456,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1939
+    },
+    "n_nbrs": 17,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2490954.3": {
+   "fl": {
+    "cons_digest": "98a5cf0b030804c7",
+    "shipped_digest": "24a0cd01111b6ed5",
+    "n_cons_pgfam": 1133,
+    "n_f2": 46,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1133
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4d11ed7ca3f51ee2",
+    "shipped_digest": "24a0cd01111b6ed5",
+    "n_cons_pgfam": 972,
+    "n_f2": 46,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 972
+    },
+    "n_nbrs": 42,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2494326.3": {
+   "fl": {
+    "cons_digest": "cb30fdc2e096c80f",
+    "shipped_digest": "4dfdfc28f3a407f8",
+    "n_cons_pgfam": 1356,
+    "n_f2": 265,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1356
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "6dc378dcf4fb93ca",
+    "shipped_digest": "484d09e127662252",
+    "n_cons_pgfam": 1041,
+    "n_f2": 262,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1041
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.010929684315667144
+   }
+  },
+  "2506407.3": {
+   "fl": {
+    "cons_digest": "ee89ce62c1b72e4a",
+    "shipped_digest": "ee89ce62c1b72e4a",
+    "n_cons_pgfam": 2486,
+    "n_f2": 323,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2486
+    },
+    "n_nbrs": 31,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "c3c9a76797efda21",
+    "shipped_digest": "ee89ce62c1b72e4a",
+    "n_cons_pgfam": 1398,
+    "n_f2": 323,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1398
+    },
+    "n_nbrs": 37,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.010003726906911235
+   }
+  },
+  "2584944.3": {
+   "fl": {
+    "cons_digest": "aace35f34d63c81f",
+    "shipped_digest": "77c28561bdb94270",
+    "n_cons_pgfam": 739,
+    "n_f2": 3,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 739
+    },
+    "n_nbrs": 24,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.07370386268677641
+   },
+   "v4": {
+    "cons_digest": "bcd4ca5cdd00ca8d",
+    "shipped_digest": "c5a2247fb75744f8",
+    "n_cons_pgfam": 736,
+    "n_f2": 240,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 736
+    },
+    "n_nbrs": 30,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.010137206712390387
+   }
+  },
+  "258723.5": {
+   "fl": {
+    "cons_digest": "9428ca814533221f",
+    "shipped_digest": "ee4bae5fe02288d2",
+    "n_cons_pgfam": 1145,
+    "n_f2": 78,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1145
+    },
+    "n_nbrs": 27,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "5c2c419eb3b02859",
+    "shipped_digest": "0aecadf6d3304f29",
+    "n_cons_pgfam": 1019,
+    "n_f2": 355,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1019
+    },
+    "n_nbrs": 11,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2591385.3": {
+   "fl": {
+    "cons_digest": "913de631a956307d",
+    "shipped_digest": "b6b2fd8b445c2611",
+    "n_cons_pgfam": 2230,
+    "n_f2": 3,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2230
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "48f3e97b0bd8265c",
+    "shipped_digest": "796c20e19a5cef1b",
+    "n_cons_pgfam": 2177,
+    "n_f2": 8,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2177
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2605789.3": {
+   "fl": {
+    "cons_digest": "88ddaf09f9dd2e20",
+    "shipped_digest": "45d4a34074dfa04b",
+    "n_cons_pgfam": 908,
+    "n_f2": 383,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 908
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "f55f31b9ec631eeb",
+    "shipped_digest": "45d4a34074dfa04b",
+    "n_cons_pgfam": 913,
+    "n_f2": 383,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 913
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0045378358739229475
+   }
+  },
+  "2614158.4": {
+   "fl": {
+    "cons_digest": "ddca486009018757",
+    "shipped_digest": "7869564f5ff32a03",
+    "n_cons_pgfam": 1290,
+    "n_f2": 123,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1290
+    },
+    "n_nbrs": 4,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "91b9e72920560efc",
+    "shipped_digest": "f2eed2ee3878adb9",
+    "n_cons_pgfam": 1123,
+    "n_f2": 146,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1123
+    },
+    "n_nbrs": 8,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "264574.13": {
+   "fl": {
+    "cons_digest": "7b2d18c588e0db3e",
+    "shipped_digest": "8c5aea0f7944c2d8",
+    "n_cons_pgfam": 2382,
+    "n_f2": 34,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2382
+    },
+    "n_nbrs": 26,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.11641506848952536
+   },
+   "v4": {
+    "cons_digest": "f18016c5a484602e",
+    "shipped_digest": "0b1577b281b00ba2",
+    "n_cons_pgfam": 2176,
+    "n_f2": 212,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2176
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.09268126861178981
+   }
+  },
+  "2691918.48": {
+   "fl": {
+    "cons_digest": "d8e4e46fda5136a0",
+    "shipped_digest": "0c3cdf519e504b24",
+    "n_cons_pgfam": 1522,
+    "n_f2": 26,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1522
+    },
+    "n_nbrs": 3,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7170ef790fa0171e",
+    "shipped_digest": "ab11d77dfd91fbbf",
+    "n_cons_pgfam": 1246,
+    "n_f2": 324,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1246
+    },
+    "n_nbrs": 17,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2708052.3": {
+   "fl": {
+    "cons_digest": "b643e06a9071223a",
+    "shipped_digest": "00dd52bf3fb4489c",
+    "n_cons_pgfam": 1021,
+    "n_f2": 23,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1021
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "c6be4136ccfb9421",
+    "shipped_digest": "945f7d5f67593016",
+    "n_cons_pgfam": 1784,
+    "n_f2": 191,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1784
+    },
+    "n_nbrs": 46,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2714929.3": {
+   "fl": {
+    "cons_digest": "da2eecda2393bd88",
+    "shipped_digest": "df1662f9ffe1d21f",
+    "n_cons_pgfam": 869,
+    "n_f2": 341,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 869
+    },
+    "n_nbrs": 39,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "2b266fe11b84b90b",
+    "shipped_digest": "5a8ff7313732c243",
+    "n_cons_pgfam": 945,
+    "n_f2": 288,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 945
+    },
+    "n_nbrs": 38,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2729995.28": {
+   "fl": {
+    "cons_digest": "4944338fda10c962",
+    "shipped_digest": "4944338fda10c962",
+    "n_cons_pgfam": 445,
+    "n_f2": 301,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 445
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "eb674cd43e76e82f",
+    "shipped_digest": "bc27ea3990c34217",
+    "n_cons_pgfam": 455,
+    "n_f2": 317,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 455
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2748865.3": {
+   "fl": {
+    "cons_digest": "ffdf490f23146ff2",
+    "shipped_digest": "663906b0aeedd5f4",
+    "n_cons_pgfam": 2111,
+    "n_f2": 124,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2111
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.00462522352032024
+   },
+   "v4": {
+    "cons_digest": "034c29c455cb45e1",
+    "shipped_digest": "2173102c87189726",
+    "n_cons_pgfam": 1860,
+    "n_f2": 170,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1860
+    },
+    "n_nbrs": 37,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.001095655135712617
+   }
+  },
+  "275.29": {
+   "fl": {
+    "cons_digest": "a5377ab73c0c4e31",
+    "shipped_digest": "dc8c9774d00ed6e5",
+    "n_cons_pgfam": 1781,
+    "n_f2": 22,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1781
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "60efc481b3e21b0d",
+    "shipped_digest": "7f682b46ae1a9f7d",
+    "n_cons_pgfam": 1751,
+    "n_f2": 135,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1751
+    },
+    "n_nbrs": 37,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2759694.3": {
+   "fl": {
+    "cons_digest": "52fdad22cf73c7e6",
+    "shipped_digest": "e5cfe5a00af1dc84",
+    "n_cons_pgfam": 810,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 810
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "ba37b235a806bdfa",
+    "shipped_digest": "9f707fedb54fa773",
+    "n_cons_pgfam": 992,
+    "n_f2": 3,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 992
+    },
+    "n_nbrs": 9,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2763033.3": {
+   "fl": {
+    "cons_digest": "06bc38d89c0efb2b",
+    "shipped_digest": "d69e2e10cf624aa8",
+    "n_cons_pgfam": 1357,
+    "n_f2": 15,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1357
+    },
+    "n_nbrs": 31,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4a262b808a8027fb",
+    "shipped_digest": "2014e9f2f17e0617",
+    "n_cons_pgfam": 988,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 988
+    },
+    "n_nbrs": 42,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.009017790357194364
+   }
+  },
+  "2775598.3": {
+   "fl": {
+    "cons_digest": "149237bb03e65358",
+    "shipped_digest": "d6fff103e15fb76b",
+    "n_cons_pgfam": 955,
+    "n_f2": 565,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 955
+    },
+    "n_nbrs": 74,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "310d92a5189b1931",
+    "shipped_digest": "3fb68890d3107ad2",
+    "n_cons_pgfam": 971,
+    "n_f2": 771,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 971
+    },
+    "n_nbrs": 66,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2781736.3": {
+   "fl": {
+    "cons_digest": "d80e355573f18bba",
+    "shipped_digest": "9bceeeddfb69c747",
+    "n_cons_pgfam": 1280,
+    "n_f2": 348,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1280
+    },
+    "n_nbrs": 79,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "258055d2750da040",
+    "shipped_digest": "9bceeeddfb69c747",
+    "n_cons_pgfam": 1276,
+    "n_f2": 348,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1276
+    },
+    "n_nbrs": 79,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.007704461171068432
+   }
+  },
+  "2795313.3": {
+   "fl": {
+    "cons_digest": "a2ea0661b97964cf",
+    "shipped_digest": "72f76ba0b223f06d",
+    "n_cons_pgfam": 1224,
+    "n_f2": 1289,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1224
+    },
+    "n_nbrs": 54,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.1687806316565051
+   },
+   "v4": {
+    "cons_digest": "69411f316857dd62",
+    "shipped_digest": "ae1dff20d7f9eb61",
+    "n_cons_pgfam": 1070,
+    "n_f2": 132,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1070
+    },
+    "n_nbrs": 57,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "280293.3": {
+   "fl": {
+    "cons_digest": "57a561c0a3a2c4d6",
+    "shipped_digest": "a13a008b7e0b6dfa",
+    "n_cons_pgfam": 1633,
+    "n_f2": 490,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1633
+    },
+    "n_nbrs": 46,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "05519cf9b3fbafdf",
+    "shipped_digest": "762b99908f123f68",
+    "n_cons_pgfam": 1911,
+    "n_f2": 519,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1911
+    },
+    "n_nbrs": 51,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2805490.3": {
+   "fl": {
+    "cons_digest": "20ca1a92924f58d5",
+    "shipped_digest": "3ec0302e79ff8e86",
+    "n_cons_pgfam": 1720,
+    "n_f2": 905,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1720
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "bc15a7a4ccd6671b",
+    "shipped_digest": "cbfd3752a89f28db",
+    "n_cons_pgfam": 1237,
+    "n_f2": 550,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1237
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2815798.16": {
+   "fl": {
+    "cons_digest": "f92c388e9d5ef99c",
+    "shipped_digest": "de9dc74f17521c23",
+    "n_cons_pgfam": 1609,
+    "n_f2": 34,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1609
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "5b7985b5e5ba4507",
+    "shipped_digest": "b1bf65dac9500940",
+    "n_cons_pgfam": 1416,
+    "n_f2": 337,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1416
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2821536.3": {
+   "fl": {
+    "cons_digest": "3329f790122f1c01",
+    "shipped_digest": "deb1a6cc5e9ce06d",
+    "n_cons_pgfam": 1921,
+    "n_f2": 31,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1921
+    },
+    "n_nbrs": 9,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "3329f790122f1c01",
+    "shipped_digest": "deb1a6cc5e9ce06d",
+    "n_cons_pgfam": 1921,
+    "n_f2": 31,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1921
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2838522.6": {
+   "fl": {
+    "cons_digest": "510a60afc0af08e5",
+    "shipped_digest": "86f9f61f11573187",
+    "n_cons_pgfam": 948,
+    "n_f2": 35,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 948
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "535734af1e442a22",
+    "shipped_digest": "8cc475df546709aa",
+    "n_cons_pgfam": 902,
+    "n_f2": 58,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 902
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2839658.3": {
+   "fl": {
+    "cons_digest": "cb35fc946181781e",
+    "shipped_digest": "9bceeeddfb69c747",
+    "n_cons_pgfam": 1325,
+    "n_f2": 348,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1325
+    },
+    "n_nbrs": 79,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "258055d2750da040",
+    "shipped_digest": "9bceeeddfb69c747",
+    "n_cons_pgfam": 1276,
+    "n_f2": 348,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1276
+    },
+    "n_nbrs": 79,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.007704461171068432
+   }
+  },
+  "2850322.3": {
+   "fl": {
+    "cons_digest": "285b5bc115a090c1",
+    "shipped_digest": "0f4d489be5fa2174",
+    "n_cons_pgfam": 1290,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1290
+    },
+    "n_nbrs": 27,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "98901ce51d0c9b8c",
+    "shipped_digest": "5a2dab054330463d",
+    "n_cons_pgfam": 1117,
+    "n_f2": 86,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1117
+    },
+    "n_nbrs": 29,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2872177.12": {
+   "fl": {
+    "cons_digest": "ed51374042daf137",
+    "shipped_digest": "7ac06eae6d588674",
+    "n_cons_pgfam": 2209,
+    "n_f2": 10,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2209
+    },
+    "n_nbrs": 27,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "2f8b1e3c9837655d",
+    "shipped_digest": "9ff2bd61525ba401",
+    "n_cons_pgfam": 1088,
+    "n_f2": 55,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1088
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.13154089702497465
+   }
+  },
+  "2881436.3": {
+   "fl": {
+    "cons_digest": "e78a6eaa31602020",
+    "shipped_digest": "b75dab242b751fb8",
+    "n_cons_pgfam": 884,
+    "n_f2": 356,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 884
+    },
+    "n_nbrs": 8,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.19520611862027426
+   },
+   "v4": {
+    "cons_digest": "b85580bfc370fc7c",
+    "shipped_digest": "4c2d88e835c0a52d",
+    "n_cons_pgfam": 689,
+    "n_f2": 354,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 689
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2890314.3": {
+   "fl": {
+    "cons_digest": "3bc66f933789782a",
+    "shipped_digest": "78ab2fe35c7d9543",
+    "n_cons_pgfam": 982,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 982
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "e3bdfbeb7f08c407",
+    "shipped_digest": "eeddb5b8fd19441f",
+    "n_cons_pgfam": 845,
+    "n_f2": 176,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 845
+    },
+    "n_nbrs": 38,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2891568.3": {
+   "fl": {
+    "cons_digest": "77748abe32369ec3",
+    "shipped_digest": "674c6e021475feef",
+    "n_cons_pgfam": 898,
+    "n_f2": 190,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 898
+    },
+    "n_nbrs": 40,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "aa6eb389226bf7ec",
+    "shipped_digest": "4a209dedba67ed50",
+    "n_cons_pgfam": 890,
+    "n_f2": 174,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 890
+    },
+    "n_nbrs": 39,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2893170.6": {
+   "fl": {
+    "cons_digest": "cb62e8dde619720e",
+    "shipped_digest": "b957c818574313c8",
+    "n_cons_pgfam": 835,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 835
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a6f3fa366b45b226",
+    "shipped_digest": "a0ba401fa52007c5",
+    "n_cons_pgfam": 827,
+    "n_f2": 162,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 827
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2894156.4": {
+   "fl": {
+    "cons_digest": "45aaefd65add9555",
+    "shipped_digest": "627b4ff5e25a65e8",
+    "n_cons_pgfam": 717,
+    "n_f2": 100,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 717
+    },
+    "n_nbrs": 49,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b9814e93fc778dfb",
+    "shipped_digest": "d12757d8df8cce6c",
+    "n_cons_pgfam": 817,
+    "n_f2": 41,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 817
+    },
+    "n_nbrs": 46,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2895513.40": {
+   "fl": {
+    "cons_digest": "3e9e5081510108f1",
+    "shipped_digest": "4d65b817e0d30d9f",
+    "n_cons_pgfam": 378,
+    "n_f2": 10,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 378
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b291d159a8c2873c",
+    "shipped_digest": "1a891ac74f8a8080",
+    "n_cons_pgfam": 295,
+    "n_f2": 86,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 295
+    },
+    "n_nbrs": 24,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2898793.7": {
+   "fl": {
+    "cons_digest": "1d906f0db65f7636",
+    "shipped_digest": "39237de16c8a5bb5",
+    "n_cons_pgfam": 1970,
+    "n_f2": 46,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1970
+    },
+    "n_nbrs": 80,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "01aabec6cddb86ac",
+    "shipped_digest": "a7855ccdf7acfe4b",
+    "n_cons_pgfam": 1941,
+    "n_f2": 984,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1941
+    },
+    "n_nbrs": 69,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2904537.3": {
+   "fl": {
+    "cons_digest": "07960dc801559210",
+    "shipped_digest": "9f0c4c4df2a0f57c",
+    "n_cons_pgfam": 235,
+    "n_f2": 107,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 235
+    },
+    "n_nbrs": 62,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "d138fbf7a0ef50a9",
+    "shipped_digest": "4a88faabceb5194a",
+    "n_cons_pgfam": 238,
+    "n_f2": 126,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 238
+    },
+    "n_nbrs": 60,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0017154376497503332
+   }
+  },
+  "2908146.3": {
+   "fl": {
+    "cons_digest": "9259f77f7f93a4b5",
+    "shipped_digest": "b1c5b44d5963d0ea",
+    "n_cons_pgfam": 1781,
+    "n_f2": 36,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1781
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a4c772eb597c38a0",
+    "shipped_digest": "024a23cfdc173865",
+    "n_cons_pgfam": 1690,
+    "n_f2": 148,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1690
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2922724.3": {
+   "fl": {
+    "cons_digest": "74e6829c3ffd4d0c",
+    "shipped_digest": "ac12c6704ee0fdce",
+    "n_cons_pgfam": 752,
+    "n_f2": 324,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 752
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "60748753c3c06585",
+    "shipped_digest": "490ae2ff753e1765",
+    "n_cons_pgfam": 710,
+    "n_f2": 868,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 710
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.06344028617989773
+   }
+  },
+  "2927224.4": {
+   "fl": {
+    "cons_digest": "70a4ec30bfebfda2",
+    "shipped_digest": "9b839a49c805d059",
+    "n_cons_pgfam": 1492,
+    "n_f2": 21,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1492
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.015461573501711394
+   },
+   "v4": {
+    "cons_digest": "9fed1208689e764d",
+    "shipped_digest": "b09bc0a3f4be47df",
+    "n_cons_pgfam": 602,
+    "n_f2": 1378,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 602
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "292733.6": {
+   "fl": {
+    "cons_digest": "cf83df8ce89b02ae",
+    "shipped_digest": "c71d2164363f4a8a",
+    "n_cons_pgfam": 1901,
+    "n_f2": 88,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1901
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7799df0ba062d969",
+    "shipped_digest": "ef0c26ef11a7f45d",
+    "n_cons_pgfam": 1769,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1769
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0339294346793812
+   }
+  },
+  "2927979.5": {
+   "fl": {
+    "cons_digest": "1d22f1d8c4080f1c",
+    "shipped_digest": "3a569f0b93da3650",
+    "n_cons_pgfam": 769,
+    "n_f2": 371,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 769
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.02697981633860679
+   },
+   "v4": {
+    "cons_digest": "cf672638c6f586d4",
+    "shipped_digest": "c96155260882a39a",
+    "n_cons_pgfam": 717,
+    "n_f2": 208,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 717
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.03254922455290414
+   }
+  },
+  "2933922.3": {
+   "fl": {
+    "cons_digest": "41cefb9f9934e28f",
+    "shipped_digest": "84e0a2aadbd4df07",
+    "n_cons_pgfam": 2113,
+    "n_f2": 107,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2113
+    },
+    "n_nbrs": 77,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "8a4773dba6a0139a",
+    "shipped_digest": "7a0c590cdfeba45b",
+    "n_cons_pgfam": 1904,
+    "n_f2": 108,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1904
+    },
+    "n_nbrs": 74,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.007917088664855361
+   }
+  },
+  "2935859.4": {
+   "fl": {
+    "cons_digest": "19d553f9aad18657",
+    "shipped_digest": "78ab2fe35c7d9543",
+    "n_cons_pgfam": 973,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 973
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "e3bdfbeb7f08c407",
+    "shipped_digest": "eeddb5b8fd19441f",
+    "n_cons_pgfam": 845,
+    "n_f2": 176,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 845
+    },
+    "n_nbrs": 38,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2940528.3": {
+   "fl": {
+    "cons_digest": "2e6f9947bbe4eaa4",
+    "shipped_digest": "7d15bdf9e3344a9c",
+    "n_cons_pgfam": 1259,
+    "n_f2": 156,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1259
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "128ca5180e359bd6",
+    "shipped_digest": "2ae4d564460156ad",
+    "n_cons_pgfam": 1015,
+    "n_f2": 228,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1015
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.032984295351174045
+   }
+  },
+  "29508.7": {
+   "fl": {
+    "cons_digest": "3e62cf3b41d49f6f",
+    "shipped_digest": "348a459abf341250",
+    "n_cons_pgfam": 2188,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2188
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "0028538ee617f740",
+    "shipped_digest": "f1b9803b5d05593a",
+    "n_cons_pgfam": 1939,
+    "n_f2": 456,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1939
+    },
+    "n_nbrs": 17,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "29520.4": {
+   "fl": {
+    "cons_digest": "26241b71ba42d45a",
+    "shipped_digest": "a62fbababd7e4ca4",
+    "n_cons_pgfam": 853,
+    "n_f2": 10,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 853
+    },
+    "n_nbrs": 27,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "67a90618adb64259",
+    "shipped_digest": "b563ddabc6334839",
+    "n_cons_pgfam": 810,
+    "n_f2": 89,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 810
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2953688.6": {
+   "fl": {
+    "cons_digest": "2f9fe0d568e8e853",
+    "shipped_digest": "882b83f7b341f609",
+    "n_cons_pgfam": 2164,
+    "n_f2": 112,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2164
+    },
+    "n_nbrs": 77,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "863ade18abfe0b66",
+    "shipped_digest": "882b83f7b341f609",
+    "n_cons_pgfam": 3086,
+    "n_f2": 112,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3086
+    },
+    "n_nbrs": 66,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.013889021150112466
+   }
+  },
+  "2961520.4": {
+   "fl": {
+    "cons_digest": "d233ffbe4c40324d",
+    "shipped_digest": "f158f01938b7aec9",
+    "n_cons_pgfam": 1533,
+    "n_f2": 96,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1533
+    },
+    "n_nbrs": 49,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "765478772d0cd729",
+    "shipped_digest": "f158f01938b7aec9",
+    "n_cons_pgfam": 1213,
+    "n_f2": 96,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1213
+    },
+    "n_nbrs": 29,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2969628.3": {
+   "fl": {
+    "cons_digest": "af87899e7532dc85",
+    "shipped_digest": "b271f517bb4c8fa3",
+    "n_cons_pgfam": 1403,
+    "n_f2": 170,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1403
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.19776111710168925
+   },
+   "v4": {
+    "cons_digest": "b0c267d689a487ae",
+    "shipped_digest": "c931278c98376781",
+    "n_cons_pgfam": 1299,
+    "n_f2": 183,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1299
+    },
+    "n_nbrs": 31,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.174887345561263
+   }
+  },
+  "2970471.5": {
+   "fl": {
+    "cons_digest": "2e187eefe8bb3392",
+    "shipped_digest": "82a7f2ffdb882b37",
+    "n_cons_pgfam": 989,
+    "n_f2": 369,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 989
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4ffff2682d0133a3",
+    "shipped_digest": "150afdaea0e2d876",
+    "n_cons_pgfam": 951,
+    "n_f2": 177,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 951
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2975959.3": {
+   "fl": {
+    "cons_digest": "480a764a468c1fba",
+    "shipped_digest": "5af96fb9a6f1dbfc",
+    "n_cons_pgfam": 2459,
+    "n_f2": 194,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2459
+    },
+    "n_nbrs": 66,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "72108089e0c18d2f",
+    "shipped_digest": "447c82a897836849",
+    "n_cons_pgfam": 2522,
+    "n_f2": 143,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2522
+    },
+    "n_nbrs": 51,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2984207.3": {
+   "fl": {
+    "cons_digest": "cce8df8c50d3f1fd",
+    "shipped_digest": "fbb7c3d60a0adfa9",
+    "n_cons_pgfam": 1424,
+    "n_f2": 155,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1424
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "fd2fe317551b5fb2",
+    "shipped_digest": "51c5b7cb8e31884e",
+    "n_cons_pgfam": 1541,
+    "n_f2": 210,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1541
+    },
+    "n_nbrs": 55,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.020162842594789062
+   }
+  },
+  "2992112.3": {
+   "fl": {
+    "cons_digest": "2c4a6a78e3f923b2",
+    "shipped_digest": "4e2ad2da0e0ed4df",
+    "n_cons_pgfam": 1418,
+    "n_f2": 207,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1418
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "ad0556efe11438fe",
+    "shipped_digest": "5166d4a1290ca960",
+    "n_cons_pgfam": 1156,
+    "n_f2": 269,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1156
+    },
+    "n_nbrs": 24,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.01851171659539554
+   }
+  },
+  "2995310.3": {
+   "fl": {
+    "cons_digest": "7353ed78bf685dfd",
+    "shipped_digest": "858168cce60477da",
+    "n_cons_pgfam": 4013,
+    "n_f2": 194,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 4013
+    },
+    "n_nbrs": 46,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "1c43338753dede82",
+    "shipped_digest": "aca8e2f674ef1b50",
+    "n_cons_pgfam": 4084,
+    "n_f2": 720,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 4084
+    },
+    "n_nbrs": 24,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "2996787.3": {
+   "fl": {
+    "cons_digest": "c35fe8516f731236",
+    "shipped_digest": "c35fe8516f731236",
+    "n_cons_pgfam": 1439,
+    "n_f2": 343,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1439
+    },
+    "n_nbrs": 15,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0028186936330864302
+   },
+   "v4": {
+    "cons_digest": "6952a15284f37fd7",
+    "shipped_digest": "e27ca0dc7a0ae133",
+    "n_cons_pgfam": 755,
+    "n_f2": 389,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 755
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.010716154411412724
+   }
+  },
+  "3002863.7": {
+   "fl": {
+    "cons_digest": "0d91c85ea6d5417a",
+    "shipped_digest": "c001706edb10315d",
+    "n_cons_pgfam": 631,
+    "n_f2": 118,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 631
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "54a92d767bff390a",
+    "shipped_digest": "dd99f00e9fb5d60b",
+    "n_cons_pgfam": 597,
+    "n_f2": 296,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 597
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.6940641992272769
+   }
+  },
+  "3003625.4": {
+   "fl": {
+    "cons_digest": "8b606c4ac42e4029",
+    "shipped_digest": "8b606c4ac42e4029",
+    "n_cons_pgfam": 145,
+    "n_f2": 160,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 145
+    },
+    "n_nbrs": 4,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7cb20e9986f44f61",
+    "shipped_digest": "7cb20e9986f44f61",
+    "n_cons_pgfam": 152,
+    "n_f2": 158,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 152
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3015208.5": {
+   "fl": {
+    "cons_digest": "8e68e0eba91ca390",
+    "shipped_digest": "47e732425245cc52",
+    "n_cons_pgfam": 1051,
+    "n_f2": 276,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1051
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "cacc63b8a903e89e",
+    "shipped_digest": "119dca0419ae5bd1",
+    "n_cons_pgfam": 909,
+    "n_f2": 351,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 909
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3024400.8": {
+   "fl": {
+    "cons_digest": "a0a8421848f7ee5d",
+    "shipped_digest": "d62417d307800328",
+    "n_cons_pgfam": 1273,
+    "n_f2": 143,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1273
+    },
+    "n_nbrs": 71,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "97886c430f87b04f",
+    "shipped_digest": "b3f71bfe64981c7c",
+    "n_cons_pgfam": 1382,
+    "n_f2": 196,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1382
+    },
+    "n_nbrs": 73,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.02355022092875767
+   }
+  },
+  "3025679.6": {
+   "fl": {
+    "cons_digest": "48658d899b81c770",
+    "shipped_digest": "dec98cfe1f79b8a1",
+    "n_cons_pgfam": 1772,
+    "n_f2": 85,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1772
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "22d9c6c7ea0698da",
+    "shipped_digest": "add56169ed552094",
+    "n_cons_pgfam": 1980,
+    "n_f2": 692,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1980
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3030833.3": {
+   "fl": {
+    "cons_digest": "337c379ab4666d89",
+    "shipped_digest": "fe03eafe40cab2bb",
+    "n_cons_pgfam": 2485,
+    "n_f2": 60,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2485
+    },
+    "n_nbrs": 54,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "659f934340c73b98",
+    "shipped_digest": "f25602b59f2c8109",
+    "n_cons_pgfam": 2633,
+    "n_f2": 135,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2633
+    },
+    "n_nbrs": 7,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3035454.3": {
+   "fl": {
+    "cons_digest": "79a440c94bb0757b",
+    "shipped_digest": "d9d9d7327c2383ab",
+    "n_cons_pgfam": 2472,
+    "n_f2": 78,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2472
+    },
+    "n_nbrs": 55,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "659f934340c73b98",
+    "shipped_digest": "f25602b59f2c8109",
+    "n_cons_pgfam": 2633,
+    "n_f2": 135,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2633
+    },
+    "n_nbrs": 7,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3036126.4": {
+   "fl": {
+    "cons_digest": "4258a9b0e2be6548",
+    "shipped_digest": "4258a9b0e2be6548",
+    "n_cons_pgfam": 1623,
+    "n_f2": 146,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1623
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "46e541a400dd19ab",
+    "shipped_digest": "6ebe27d79bb1ee0d",
+    "n_cons_pgfam": 1131,
+    "n_f2": 307,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1131
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3036252.14": {
+   "fl": {
+    "cons_digest": "bc1a63c836dc17e7",
+    "shipped_digest": "744607ec507a9532",
+    "n_cons_pgfam": 628,
+    "n_f2": 271,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 628
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "88aadc761eb2940d",
+    "shipped_digest": "9d6bcf4b8a6cf8d7",
+    "n_cons_pgfam": 583,
+    "n_f2": 388,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 583
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.04205121306291031
+   }
+  },
+  "3036303.3": {
+   "fl": {
+    "cons_digest": "39acaac4e8c23f9e",
+    "shipped_digest": "e2e7a3ce8a034af3",
+    "n_cons_pgfam": 1064,
+    "n_f2": 28,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1064
+    },
+    "n_nbrs": 41,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.09804709827962557
+   },
+   "v4": {
+    "cons_digest": "1f480736eb95ba44",
+    "shipped_digest": "1f480736eb95ba44",
+    "n_cons_pgfam": 1647,
+    "n_f2": 37,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1647
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3058373.5": {
+   "fl": {
+    "cons_digest": "eeeedb43bbc7b927",
+    "shipped_digest": "d62bda06b909d5aa",
+    "n_cons_pgfam": 1485,
+    "n_f2": 4,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1485
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "5e9b3864e4c77af5",
+    "shipped_digest": "b35ec6983810c35c",
+    "n_cons_pgfam": 1097,
+    "n_f2": 144,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1097
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3064574.3": {
+   "fl": {
+    "cons_digest": "df8c8f01286679bb",
+    "shipped_digest": "8428cb173da5f733",
+    "n_cons_pgfam": 1138,
+    "n_f2": 378,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1138
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "40596aa2d072ec0c",
+    "shipped_digest": "c294873ec8064fc5",
+    "n_cons_pgfam": 779,
+    "n_f2": 151,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 779
+    },
+    "n_nbrs": 10,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3066226.3": {
+   "fl": {
+    "cons_digest": "969279430c214ab7",
+    "shipped_digest": "969279430c214ab7",
+    "n_cons_pgfam": 216,
+    "n_f2": 1,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 216
+    },
+    "n_nbrs": 3,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "4cd793ef7c8c6020",
+    "shipped_digest": "969279430c214ab7",
+    "n_cons_pgfam": 123,
+    "n_f2": 1,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 123
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0024581492407516016
+   }
+  },
+  "3082953.3": {
+   "fl": {
+    "cons_digest": "07505d5c0864f3ad",
+    "shipped_digest": "35ae30f449ceeaf8",
+    "n_cons_pgfam": 1076,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1076
+    },
+    "n_nbrs": 26,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "db3a5a6da2bc5941",
+    "shipped_digest": "84a8b033605b3f4f",
+    "n_cons_pgfam": 961,
+    "n_f2": 290,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 961
+    },
+    "n_nbrs": 42,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3088144.3": {
+   "fl": {
+    "cons_digest": "ef7e6c4ce0f33c51",
+    "shipped_digest": "c73cac0f1f5f679f",
+    "n_cons_pgfam": 1624,
+    "n_f2": 17,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1624
+    },
+    "n_nbrs": 57,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.006365575704129497
+   },
+   "v4": {
+    "cons_digest": "57a8e4921e4f222a",
+    "shipped_digest": "34e41ba32e0a5ea1",
+    "n_cons_pgfam": 1628,
+    "n_f2": 12,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1628
+    },
+    "n_nbrs": 67,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.01594402101183179
+   }
+  },
+  "309035.5": {
+   "fl": {
+    "cons_digest": "ab6979ad44f4d9a5",
+    "shipped_digest": "0695c7abad805d7e",
+    "n_cons_pgfam": 1666,
+    "n_f2": 66,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1666
+    },
+    "n_nbrs": 60,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b7908f3b87638e5e",
+    "shipped_digest": "0695c7abad805d7e",
+    "n_cons_pgfam": 1650,
+    "n_f2": 66,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1650
+    },
+    "n_nbrs": 73,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3093863.3": {
+   "fl": {
+    "cons_digest": "a7b6f2a297047815",
+    "shipped_digest": "6f020a8e8f838809",
+    "n_cons_pgfam": 2362,
+    "n_f2": 286,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2362
+    },
+    "n_nbrs": 25,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "f98ca65cb8fa205c",
+    "shipped_digest": "2e14e0c913054b9a",
+    "n_cons_pgfam": 2125,
+    "n_f2": 1885,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2125
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3115366.3": {
+   "fl": {
+    "cons_digest": "934b3744d1a55efa",
+    "shipped_digest": "9f7aefe467faf42f",
+    "n_cons_pgfam": 2283,
+    "n_f2": 220,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2283
+    },
+    "n_nbrs": 58,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "15d8614468d8620e",
+    "shipped_digest": "2ac81c88c0c04914",
+    "n_cons_pgfam": 2117,
+    "n_f2": 853,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2117
+    },
+    "n_nbrs": 54,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3118333.3": {
+   "fl": {
+    "cons_digest": "e9be117634f4b86b",
+    "shipped_digest": "c0253f68e1e6c9d3",
+    "n_cons_pgfam": 1499,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1499
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "62879551e15f5bf4",
+    "shipped_digest": "37196da8cf88317b",
+    "n_cons_pgfam": 1434,
+    "n_f2": 21,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1434
+    },
+    "n_nbrs": 43,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3131934.4": {
+   "fl": {
+    "cons_digest": "01dc1079458b268a",
+    "shipped_digest": "7e24023335d2922a",
+    "n_cons_pgfam": 1318,
+    "n_f2": 197,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1318
+    },
+    "n_nbrs": 54,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b568ac3c3aac39d9",
+    "shipped_digest": "889b55281bcff0d4",
+    "n_cons_pgfam": 1014,
+    "n_f2": 154,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1014
+    },
+    "n_nbrs": 53,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3132260.3": {
+   "fl": {
+    "cons_digest": "b2e1a640f464d11f",
+    "shipped_digest": "8122f2c39701ae8b",
+    "n_cons_pgfam": 1939,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1939
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "d63241243001ff9e",
+    "shipped_digest": "9c36b8861bec8c2c",
+    "n_cons_pgfam": 1992,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1992
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3136281.3": {
+   "fl": {
+    "cons_digest": "d6b335ccc5226b54",
+    "shipped_digest": "6f6f2306c79ef265",
+    "n_cons_pgfam": 2010,
+    "n_f2": 14,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2010
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.002241589872276286
+   },
+   "v4": {
+    "cons_digest": "49ccd37d13df99a8",
+    "shipped_digest": "9393e8fe8b9c72a3",
+    "n_cons_pgfam": 1793,
+    "n_f2": 107,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1793
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0016118192975451194
+   }
+  },
+  "314319.6": {
+   "fl": {
+    "cons_digest": "b03f97c320037b19",
+    "shipped_digest": "4931d596c3bad5ef",
+    "n_cons_pgfam": 1473,
+    "n_f2": 271,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1473
+    },
+    "n_nbrs": 29,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "151b8fed00dccef1",
+    "shipped_digest": "9c7ed89f4e500002",
+    "n_cons_pgfam": 723,
+    "n_f2": 175,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 723
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3153602.3": {
+   "fl": {
+    "cons_digest": "5f066864d017e5db",
+    "shipped_digest": "2880f0b7f04deb3a",
+    "n_cons_pgfam": 2091,
+    "n_f2": 56,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2091
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a35827308ea065e8",
+    "shipped_digest": "1021bc3cbd7677b1",
+    "n_cons_pgfam": 2830,
+    "n_f2": 93,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2830
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3154576.4": {
+   "fl": {
+    "cons_digest": "d9f3e98d497da176",
+    "shipped_digest": "83b558748b61bd77",
+    "n_cons_pgfam": 2422,
+    "n_f2": 455,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2422
+    },
+    "n_nbrs": 70,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "72108089e0c18d2f",
+    "shipped_digest": "447c82a897836849",
+    "n_cons_pgfam": 2522,
+    "n_f2": 143,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2522
+    },
+    "n_nbrs": 51,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3154889.4": {
+   "fl": {
+    "cons_digest": "fa6c523040649e98",
+    "shipped_digest": "c4637ac46304315c",
+    "n_cons_pgfam": 2423,
+    "n_f2": 497,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2423
+    },
+    "n_nbrs": 70,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "72108089e0c18d2f",
+    "shipped_digest": "447c82a897836849",
+    "n_cons_pgfam": 2522,
+    "n_f2": 143,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2522
+    },
+    "n_nbrs": 51,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3230362.3": {
+   "fl": {
+    "cons_digest": "9a9ed10c5aaa01d4",
+    "shipped_digest": "c531da56b837eb2f",
+    "n_cons_pgfam": 1745,
+    "n_f2": 216,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1745
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "9c456efcb2c688e8",
+    "shipped_digest": "16ccd26e5c3989b2",
+    "n_cons_pgfam": 2481,
+    "n_f2": 299,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2481
+    },
+    "n_nbrs": 10,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "33034.3": {
+   "fl": {
+    "cons_digest": "2535d603460a7731",
+    "shipped_digest": "36aafe44b0cdde50",
+    "n_cons_pgfam": 1062,
+    "n_f2": 261,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1062
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.20277587454274362
+   },
+   "v4": {
+    "cons_digest": "fc81e5393e4e15a7",
+    "shipped_digest": "25ef2682ed359cb9",
+    "n_cons_pgfam": 910,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 910
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.029548307056912575
+   }
+  },
+  "3342855.3": {
+   "fl": {
+    "cons_digest": "e6c07cee15826bbf",
+    "shipped_digest": "e6c07cee15826bbf",
+    "n_cons_pgfam": 1270,
+    "n_f2": 177,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1270
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "16a8ee9571903280",
+    "shipped_digest": "9e06f2fc33112a41",
+    "n_cons_pgfam": 871,
+    "n_f2": 291,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 871
+    },
+    "n_nbrs": 28,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3342864.3": {
+   "fl": {
+    "cons_digest": "1061d8e755262f8a",
+    "shipped_digest": "1061d8e755262f8a",
+    "n_cons_pgfam": 121,
+    "n_f2": 42,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 121
+    },
+    "n_nbrs": 14,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.005070421900256296
+   },
+   "v4": {
+    "cons_digest": "5ee7327d518775d2",
+    "shipped_digest": "e87bc766a00be992",
+    "n_cons_pgfam": 804,
+    "n_f2": 561,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 804
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3351349.3": {
+   "fl": {
+    "cons_digest": "89e9d53508236656",
+    "shipped_digest": "89e9d53508236656",
+    "n_cons_pgfam": 0,
+    "n_f2": 54,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {},
+    "n_nbrs": 0,
+    "w_src_species_share": null,
+    "w_nopgfam_share": null
+   },
+   "v4": {
+    "cons_digest": "d8edcbe0ef79ca0d",
+    "shipped_digest": "d8edcbe0ef79ca0d",
+    "n_cons_pgfam": 3725,
+    "n_f2": 79,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3725
+    },
+    "n_nbrs": 2,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.006431111093042294
+   }
+  },
+  "3378803.3": {
+   "fl": {
+    "cons_digest": "0d84ca7669a7db29",
+    "shipped_digest": "df50d99faf5144ac",
+    "n_cons_pgfam": 1944,
+    "n_f2": 62,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1944
+    },
+    "n_nbrs": 31,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a238b9c642c4e4ca",
+    "shipped_digest": "e2dec755dc58bbbd",
+    "n_cons_pgfam": 1948,
+    "n_f2": 771,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1948
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3391145.3": {
+   "fl": {
+    "cons_digest": "44bd071206472782",
+    "shipped_digest": "a3ec34dbbbbe3665",
+    "n_cons_pgfam": 1282,
+    "n_f2": 4,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1282
+    },
+    "n_nbrs": 54,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "3a317728cea206dc",
+    "shipped_digest": "328a0a47c2990fc7",
+    "n_cons_pgfam": 1162,
+    "n_f2": 19,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1162
+    },
+    "n_nbrs": 57,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "3391614.4": {
+   "fl": {
+    "cons_digest": "d63950f006396795",
+    "shipped_digest": "570fd30a89441243",
+    "n_cons_pgfam": 1050,
+    "n_f2": 218,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1050
+    },
+    "n_nbrs": 26,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b95723f1dfa552ba",
+    "shipped_digest": "d17577fbe0d693d2",
+    "n_cons_pgfam": 1033,
+    "n_f2": 712,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1033
+    },
+    "n_nbrs": 27,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0007926164806430846
+   }
+  },
+  "3399565.3": {
+   "fl": {
+    "cons_digest": "25c1051b52ce75cf",
+    "shipped_digest": "0db3742e9c7a4d9e",
+    "n_cons_pgfam": 2147,
+    "n_f2": 258,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2147
+    },
+    "n_nbrs": 23,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.012172864448923942
+   },
+   "v4": {
+    "cons_digest": "d402a2d757289196",
+    "shipped_digest": "816884a8096ab051",
+    "n_cons_pgfam": 2141,
+    "n_f2": 142,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2141
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "341220.44": {
+   "fl": {
+    "cons_digest": "a756081f833bd014",
+    "shipped_digest": "24d1b0a8bddb849f",
+    "n_cons_pgfam": 1211,
+    "n_f2": 15,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1211
+    },
+    "n_nbrs": 38,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "e71311612e105772",
+    "shipped_digest": "968f0a8c7a31c048",
+    "n_cons_pgfam": 1131,
+    "n_f2": 124,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1131
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "38402.6": {
+   "fl": {
+    "cons_digest": "9ecb7ec7841d0928",
+    "shipped_digest": "77b8979699b11349",
+    "n_cons_pgfam": 1347,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1347
+    },
+    "n_nbrs": 17,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "c14e49b085afd6fd",
+    "shipped_digest": "791218bc81635c43",
+    "n_cons_pgfam": 1276,
+    "n_f2": 37,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1276
+    },
+    "n_nbrs": 33,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "394092.4": {
+   "fl": {
+    "cons_digest": "ccddd10bc79396f7",
+    "shipped_digest": "4162cedc50b31696",
+    "n_cons_pgfam": 3665,
+    "n_f2": 73,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3665
+    },
+    "n_nbrs": 50,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "d980b677d42a71ff",
+    "shipped_digest": "86508649ce5c4954",
+    "n_cons_pgfam": 2850,
+    "n_f2": 333,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2850
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "408139.6": {
+   "fl": {
+    "cons_digest": "0f77c76fb10350ce",
+    "shipped_digest": "426680adf4e27ba7",
+    "n_cons_pgfam": 2478,
+    "n_f2": 58,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2478
+    },
+    "n_nbrs": 7,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "6f7783efb9fc973d",
+    "shipped_digest": "3c8a1d6b3a1cf847",
+    "n_cons_pgfam": 2552,
+    "n_f2": 251,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2552
+    },
+    "n_nbrs": 5,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "422442.4": {
+   "fl": {
+    "cons_digest": "63374bca1d17bfcb",
+    "shipped_digest": "6b35283cbde6ec0e",
+    "n_cons_pgfam": 1665,
+    "n_f2": 38,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1665
+    },
+    "n_nbrs": 41,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "1d10a5b5ab460c5d",
+    "shipped_digest": "eb2c6c94d1023213",
+    "n_cons_pgfam": 1554,
+    "n_f2": 231,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1554
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.025472517684213686
+   }
+  },
+  "43.35": {
+   "fl": {
+    "cons_digest": "0280f946d2c6f827",
+    "shipped_digest": "011dba051eafa558",
+    "n_cons_pgfam": 3799,
+    "n_f2": 158,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3799
+    },
+    "n_nbrs": 49,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "fbe4295914a187ae",
+    "shipped_digest": "d630fda0054aadac",
+    "n_cons_pgfam": 3506,
+    "n_f2": 147,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3506
+    },
+    "n_nbrs": 47,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "478807.24": {
+   "fl": {
+    "cons_digest": "a171640cd3940afd",
+    "shipped_digest": "61cb442277dff294",
+    "n_cons_pgfam": 854,
+    "n_f2": 41,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 854
+    },
+    "n_nbrs": 10,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "77a61e9283e627de",
+    "shipped_digest": "2b89813de6d96f43",
+    "n_cons_pgfam": 865,
+    "n_f2": 21,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 865
+    },
+    "n_nbrs": 19,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "496831.5": {
+   "fl": {
+    "cons_digest": "c4c16251a27a133d",
+    "shipped_digest": "905689a5705a99f2",
+    "n_cons_pgfam": 1026,
+    "n_f2": 77,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1026
+    },
+    "n_nbrs": 10,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "7bd4e8280ffab860",
+    "shipped_digest": "45ae91b08272abad",
+    "n_cons_pgfam": 1175,
+    "n_f2": 210,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1175
+    },
+    "n_nbrs": 52,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "53522.7": {
+   "fl": {
+    "cons_digest": "a745dd58f9369ea7",
+    "shipped_digest": "a98b335b937b6a75",
+    "n_cons_pgfam": 2032,
+    "n_f2": 4,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2032
+    },
+    "n_nbrs": 62,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "194a410046fc9a21",
+    "shipped_digest": "403982bb17cc9285",
+    "n_cons_pgfam": 2414,
+    "n_f2": 56,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2414
+    },
+    "n_nbrs": 61,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.013391621011990594
+   }
+  },
+  "561176.4": {
+   "fl": {
+    "cons_digest": "5e7b0f5c06f970df",
+    "shipped_digest": "293c7eab4fd3475e",
+    "n_cons_pgfam": 1719,
+    "n_f2": 127,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1719
+    },
+    "n_nbrs": 66,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.011252540656015692
+   },
+   "v4": {
+    "cons_digest": "5f15ccc71705e827",
+    "shipped_digest": "39bcb65f4f80b25a",
+    "n_cons_pgfam": 1869,
+    "n_f2": 158,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1869
+    },
+    "n_nbrs": 55,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "56877.33": {
+   "fl": {
+    "cons_digest": "b13cfa37d4b8ceb6",
+    "shipped_digest": "8ef791fb1b64932f",
+    "n_cons_pgfam": 1041,
+    "n_f2": 47,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1041
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.013723553864041794
+   },
+   "v4": {
+    "cons_digest": "ef0b3973f8b3bb99",
+    "shipped_digest": "2cba9efccb764784",
+    "n_cons_pgfam": 1078,
+    "n_f2": 87,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1078
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "604330.71": {
+   "fl": {
+    "cons_digest": "f9cc7e81b0bae6e8",
+    "shipped_digest": "cdee8bde8076aed6",
+    "n_cons_pgfam": 812,
+    "n_f2": 226,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 812
+    },
+    "n_nbrs": 49,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "b610415438ad9c96",
+    "shipped_digest": "899f2baaa22ea0cf",
+    "n_cons_pgfam": 819,
+    "n_f2": 181,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 819
+    },
+    "n_nbrs": 49,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "626937.62": {
+   "fl": {
+    "cons_digest": "3ef39bfb83dce671",
+    "shipped_digest": "59125c8a88610ca1",
+    "n_cons_pgfam": 995,
+    "n_f2": 201,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 995
+    },
+    "n_nbrs": 30,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "1597cecbcbe7f3a7",
+    "shipped_digest": "2014e9f2f17e0617",
+    "n_cons_pgfam": 1070,
+    "n_f2": 0,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1070
+    },
+    "n_nbrs": 42,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "638849.30": {
+   "fl": {
+    "cons_digest": "3bc646cbb4523e44",
+    "shipped_digest": "3b4a4557763693d8",
+    "n_cons_pgfam": 912,
+    "n_f2": 422,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 912
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "6a79570da68fa1be",
+    "shipped_digest": "6a79570da68fa1be",
+    "n_cons_pgfam": 4649,
+    "n_f2": 59,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 4649
+    },
+    "n_nbrs": 11,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.006854258568352046
+   }
+  },
+  "647910.7": {
+   "fl": {
+    "cons_digest": "073e676ff95e4355",
+    "shipped_digest": "a883775b21a7709e",
+    "n_cons_pgfam": 2203,
+    "n_f2": 38,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2203
+    },
+    "n_nbrs": 6,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "41bbae87a4c92d48",
+    "shipped_digest": "278f6cb5ffefbca2",
+    "n_cons_pgfam": 1256,
+    "n_f2": 6,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1256
+    },
+    "n_nbrs": 16,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "663364.12": {
+   "fl": {
+    "cons_digest": "52728b5976bb8fe9",
+    "shipped_digest": "160a2c5b834b05c4",
+    "n_cons_pgfam": 1646,
+    "n_f2": 39,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1646
+    },
+    "n_nbrs": 47,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "ce9c804257a1acde",
+    "shipped_digest": "0cd4953a84544b06",
+    "n_cons_pgfam": 1347,
+    "n_f2": 52,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1347
+    },
+    "n_nbrs": 52,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "663365.7": {
+   "fl": {
+    "cons_digest": "e52aca9073e11bea",
+    "shipped_digest": "15435c0b006d2409",
+    "n_cons_pgfam": 1668,
+    "n_f2": 57,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1668
+    },
+    "n_nbrs": 35,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "3328c50c74b3f5da",
+    "shipped_digest": "5cee695c5d57bcfc",
+    "n_cons_pgfam": 1431,
+    "n_f2": 212,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1431
+    },
+    "n_nbrs": 32,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "713585.9": {
+   "fl": {
+    "cons_digest": "75194b24daf3fd3d",
+    "shipped_digest": "cc8f828ec3f82202",
+    "n_cons_pgfam": 1697,
+    "n_f2": 103,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1697
+    },
+    "n_nbrs": 43,
+    "w_src_species_share": 0.2746473895060333,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "dc1277040a94e90e",
+    "shipped_digest": "77101ab5bb444312",
+    "n_cons_pgfam": 1137,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1137
+    },
+    "n_nbrs": 40,
+    "w_src_species_share": 0.09716862388330817,
+    "w_nopgfam_share": 0.02489320912475927
+   }
+  },
+  "753702.4": {
+   "fl": {
+    "cons_digest": "b734f34ca8b31afc",
+    "shipped_digest": "52d2ad0c81888e3c",
+    "n_cons_pgfam": 1196,
+    "n_f2": 175,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1196
+    },
+    "n_nbrs": 27,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "a203ef7af27a10c3",
+    "shipped_digest": "0aecadf6d3304f29",
+    "n_cons_pgfam": 1062,
+    "n_f2": 355,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1062
+    },
+    "n_nbrs": 17,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "760192.29": {
+   "fl": {
+    "cons_digest": "5356810dfa544dc7",
+    "shipped_digest": "961bf65a4be662c4",
+    "n_cons_pgfam": 673,
+    "n_f2": 143,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 673
+    },
+    "n_nbrs": 18,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.006210659153815482
+   },
+   "v4": {
+    "cons_digest": "d186f14c9c5a71ee",
+    "shipped_digest": "ef1fcf53287f78b4",
+    "n_cons_pgfam": 910,
+    "n_f2": 185,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 910
+    },
+    "n_nbrs": 22,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.1690089569971143
+   }
+  },
+  "79881.13": {
+   "fl": {
+    "cons_digest": "5b9cf8e7036fea5c",
+    "shipped_digest": "b8859101f5af1fa2",
+    "n_cons_pgfam": 2304,
+    "n_f2": 455,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2304
+    },
+    "n_nbrs": 21,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "c5445aa4ab4b6aad",
+    "shipped_digest": "9dfc853028328843",
+    "n_cons_pgfam": 2302,
+    "n_f2": 504,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2302
+    },
+    "n_nbrs": 12,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "83462.19": {
+   "fl": {
+    "cons_digest": "cafb37407a96531e",
+    "shipped_digest": "ee6aa2a2f8ea9243",
+    "n_cons_pgfam": 4210,
+    "n_f2": 233,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 4210
+    },
+    "n_nbrs": 40,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "844b4736c817ec35",
+    "shipped_digest": "b766d87bab300680",
+    "n_cons_pgfam": 3921,
+    "n_f2": 8,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 3921
+    },
+    "n_nbrs": 20,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "857252.13": {
+   "fl": {
+    "cons_digest": "62dd68ba48911800",
+    "shipped_digest": "cd5ac463277c980a",
+    "n_cons_pgfam": 2694,
+    "n_f2": 10,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2694
+    },
+    "n_nbrs": 34,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "fbd02847941f9e5d",
+    "shipped_digest": "bf335468b1b3df0d",
+    "n_cons_pgfam": 2590,
+    "n_f2": 2,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 2590
+    },
+    "n_nbrs": 37,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.11694266447943164
+   }
+  },
+  "90427.40": {
+   "fl": {
+    "cons_digest": "93cde5e55e3917d8",
+    "shipped_digest": "4ffdc5eb6a1ce7b7",
+    "n_cons_pgfam": 523,
+    "n_f2": 280,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 523
+    },
+    "n_nbrs": 17,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.012151285304325611
+   },
+   "v4": {
+    "cons_digest": "cedd7462219c1f15",
+    "shipped_digest": "cdd7df2718f16524",
+    "n_cons_pgfam": 419,
+    "n_f2": 153,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 419
+    },
+    "n_nbrs": 36,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.01766165218681931
+   }
+  },
+  "947009.3": {
+   "fl": {
+    "cons_digest": "105295385a6b0ac9",
+    "shipped_digest": "105295385a6b0ac9",
+    "n_cons_pgfam": 1757,
+    "n_f2": 173,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1757
+    },
+    "n_nbrs": 31,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   },
+   "v4": {
+    "cons_digest": "f863fda297af5a0f",
+    "shipped_digest": "105295385a6b0ac9",
+    "n_cons_pgfam": 1213,
+    "n_f2": 173,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1213
+    },
+    "n_nbrs": 57,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  },
+  "983873.6": {
+   "fl": {
+    "cons_digest": "425da40ddfd13b76",
+    "shipped_digest": "35e1aac5dae6cfd3",
+    "n_cons_pgfam": 1897,
+    "n_f2": 41,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1897
+    },
+    "n_nbrs": 46,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.05357134607481483
+   },
+   "v4": {
+    "cons_digest": "708eb8707d81a21b",
+    "shipped_digest": "d1b61db360509ec5",
+    "n_cons_pgfam": 1690,
+    "n_f2": 279,
+    "n_global": 0,
+    "global_pgfams": [],
+    "donor_rank": {
+     "0": 1690
+    },
+    "n_nbrs": 61,
+    "w_src_species_share": 0.0,
+    "w_nopgfam_share": 0.0
+   }
+  }
+ }
+}

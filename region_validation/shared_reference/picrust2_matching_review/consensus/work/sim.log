@@ -1,0 +1,11 @@
+12:48:23 sim on cuda
+12:48:25 sim f0 bac: 5707 rows, width 3770, median off-diag 0.7640
+12:48:25 sim f0 arc: 1081 rows, width 1706, median off-diag 0.7520
+12:48:27 sim f1 bac: 6347 rows, width 4300, median off-diag 0.7694
+12:48:27 sim f1 arc: 828 rows, width 2483, median off-diag 0.7527
+12:48:29 sim f2 bac: 6282 rows, width 4416, median off-diag 0.7698
+12:48:29 sim f2 arc: 893 rows, width 2242, median off-diag 0.7488
+12:48:30 sim f3 bac: 6434 rows, width 4015, median off-diag 0.7688
+12:48:31 sim f3 arc: 741 rows, width 2476, median off-diag 0.7539
+12:48:33 sim f4 bac: 6266 rows, width 4409, median off-diag 0.7692
+12:48:33 sim f4 arc: 909 rows, width 2174, median off-diag 0.7459

@@ -1,0 +1,2623 @@
+{
+ "builds": {
+  "e3_par": {
+   "asv_d6/genome_objects": "8dfed539e7aaa7eb26e168f97e7efd0e957fed91268d96b23c5d0a4f52e1e51f",
+   "asv_d6/provenance": "5cccdf50a7d05fbe43defe7b5e6c643e5d8f8c196e6180275d89e7ae0f8935a2",
+   "asv_d6/root": "0d81e114b2424a64ffcb8e0fc6acae45b922be73840f6425158bca72ce3b66fa",
+   "asv_n1/genome_objects": "b218bedb83a36d58a5664fafca16b0316e95030464edda097f4c93dbd470e71c",
+   "asv_n1/provenance": "f6f2e1eeda070dcfd1043415d03ae38143449ed87a7b27d47006c76e523f8c2f",
+   "asv_n1/root": "727671d894713bdcdee10f2e3e1f3b9f6fe59cada6a623ab330a54d7a9810da4",
+   "asv_n2/genome_objects": "2416ce655952390ef9e67daa7386ca4d2577b3a90138ac65ef37ba9141fa97b0",
+   "asv_n2/provenance": "a8060bae7a78109632c00d4dcf50894c129a909fe11f24af8fffb032ccc42c7c",
+   "asv_n2/root": "2dbd81238517ed86c6d6585dc84ea696bb199253f9460dc6716eee00e75df081",
+   "manifest_entries": "1af04ee6894e63a7be6470c8dcafc7835804f8f52619783663a1ea7b59fb9d6a"
+  },
+  "e3_ser": {
+   "asv_d6/genome_objects": "8dfed539e7aaa7eb26e168f97e7efd0e957fed91268d96b23c5d0a4f52e1e51f",
+   "asv_d6/provenance": "5cccdf50a7d05fbe43defe7b5e6c643e5d8f8c196e6180275d89e7ae0f8935a2",
+   "asv_d6/root": "0d81e114b2424a64ffcb8e0fc6acae45b922be73840f6425158bca72ce3b66fa",
+   "asv_n1/genome_objects": "b218bedb83a36d58a5664fafca16b0316e95030464edda097f4c93dbd470e71c",
+   "asv_n1/provenance": "f6f2e1eeda070dcfd1043415d03ae38143449ed87a7b27d47006c76e523f8c2f",
+   "asv_n1/root": "727671d894713bdcdee10f2e3e1f3b9f6fe59cada6a623ab330a54d7a9810da4",
+   "asv_n2/genome_objects": "2416ce655952390ef9e67daa7386ca4d2577b3a90138ac65ef37ba9141fa97b0",
+   "asv_n2/provenance": "a8060bae7a78109632c00d4dcf50894c129a909fe11f24af8fffb032ccc42c7c",
+   "asv_n2/root": "2dbd81238517ed86c6d6585dc84ea696bb199253f9460dc6716eee00e75df081",
+   "manifest_entries": "1af04ee6894e63a7be6470c8dcafc7835804f8f52619783663a1ea7b59fb9d6a"
+  },
+  "e3n1_par": {
+   "asv_d6/genome_objects": "8dfed539e7aaa7eb26e168f97e7efd0e957fed91268d96b23c5d0a4f52e1e51f",
+   "asv_d6/provenance": "5cccdf50a7d05fbe43defe7b5e6c643e5d8f8c196e6180275d89e7ae0f8935a2",
+   "asv_d6/root": "0d81e114b2424a64ffcb8e0fc6acae45b922be73840f6425158bca72ce3b66fa",
+   "asv_n1/genome_objects": "ae3e07154bf2d934c2d0acdaa9864e6b171413207f27dbc3169c257bdfec2e0b",
+   "asv_n1/provenance": "e1b7aee98208ce4b3cbaadf71e2d9993b4a2f0f44b01af9aea973f8c828daae4",
+   "asv_n1/root": "7ca3dff76facfaae10b35c49b919b7563a6ff549715e953717e2ff05aebf4c26",
+   "asv_n2/genome_objects": "2416ce655952390ef9e67daa7386ca4d2577b3a90138ac65ef37ba9141fa97b0",
+   "asv_n2/provenance": "a2a882827374c2926654e700bef1acd4363bb045deac7c0924cdfe5d11884dd3",
+   "asv_n2/root": "2dbd81238517ed86c6d6585dc84ea696bb199253f9460dc6716eee00e75df081",
+   "manifest_entries": "a1e9a1be44b623c604637e3e77d833c1c592e53cd886bb116b51f208de1b53c5"
+  },
+  "e3n1_ser": {
+   "asv_d6/genome_objects": "8dfed539e7aaa7eb26e168f97e7efd0e957fed91268d96b23c5d0a4f52e1e51f",
+   "asv_d6/provenance": "5cccdf50a7d05fbe43defe7b5e6c643e5d8f8c196e6180275d89e7ae0f8935a2",
+   "asv_d6/root": "0d81e114b2424a64ffcb8e0fc6acae45b922be73840f6425158bca72ce3b66fa",
+   "asv_n1/genome_objects": "ae3e07154bf2d934c2d0acdaa9864e6b171413207f27dbc3169c257bdfec2e0b",
+   "asv_n1/provenance": "e1b7aee98208ce4b3cbaadf71e2d9993b4a2f0f44b01af9aea973f8c828daae4",
+   "asv_n1/root": "7ca3dff76facfaae10b35c49b919b7563a6ff549715e953717e2ff05aebf4c26",
+   "asv_n2/genome_objects": "2416ce655952390ef9e67daa7386ca4d2577b3a90138ac65ef37ba9141fa97b0",
+   "asv_n2/provenance": "a2a882827374c2926654e700bef1acd4363bb045deac7c0924cdfe5d11884dd3",
+   "asv_n2/root": "2dbd81238517ed86c6d6585dc84ea696bb199253f9460dc6716eee00e75df081",
+   "manifest_entries": "a1e9a1be44b623c604637e3e77d833c1c592e53cd886bb116b51f208de1b53c5"
+  },
+  "kn_par": {
+   "asv_d6/genome_objects": "8dfed539e7aaa7eb26e168f97e7efd0e957fed91268d96b23c5d0a4f52e1e51f",
+   "asv_d6/provenance": "5cccdf50a7d05fbe43defe7b5e6c643e5d8f8c196e6180275d89e7ae0f8935a2",
+   "asv_d6/root": "0d81e114b2424a64ffcb8e0fc6acae45b922be73840f6425158bca72ce3b66fa",
+   "asv_n1/genome_objects": "b218bedb83a36d58a5664fafca16b0316e95030464edda097f4c93dbd470e71c",
+   "asv_n1/provenance": "f6f2e1eeda070dcfd1043415d03ae38143449ed87a7b27d47006c76e523f8c2f",
+   "asv_n1/root": "727671d894713bdcdee10f2e3e1f3b9f6fe59cada6a623ab330a54d7a9810da4",
+   "asv_n2/genome_objects": "ceb6b7584786539cb4d5187f03d0a0f33acf06938c4aadb27b188c5f70c5bbb0",
+   "asv_n2/provenance": "67c568f49618b4b448096bc1b25726e3595862f947becbe9823dff032f03bd93",
+   "asv_n2/root": "a8d7d83fbddf5558cac898a8a40a8400c3c1f871dcc5199a9700676b65991366",
+   "manifest_entries": "971e94d0cf73ca3e164f61758bf96833726b8520211e6d363bb69fcf6c7d1272"
+  },
+  "kn_ser": {
+   "asv_d6/genome_objects": "8dfed539e7aaa7eb26e168f97e7efd0e957fed91268d96b23c5d0a4f52e1e51f",
+   "asv_d6/provenance": "5cccdf50a7d05fbe43defe7b5e6c643e5d8f8c196e6180275d89e7ae0f8935a2",
+   "asv_d6/root": "0d81e114b2424a64ffcb8e0fc6acae45b922be73840f6425158bca72ce3b66fa",
+   "asv_n1/genome_objects": "b218bedb83a36d58a5664fafca16b0316e95030464edda097f4c93dbd470e71c",
+   "asv_n1/provenance": "f6f2e1eeda070dcfd1043415d03ae38143449ed87a7b27d47006c76e523f8c2f",
+   "asv_n1/root": "727671d894713bdcdee10f2e3e1f3b9f6fe59cada6a623ab330a54d7a9810da4",
+   "asv_n2/genome_objects": "ceb6b7584786539cb4d5187f03d0a0f33acf06938c4aadb27b188c5f70c5bbb0",
+   "asv_n2/provenance": "67c568f49618b4b448096bc1b25726e3595862f947becbe9823dff032f03bd93",
+   "asv_n2/root": "a8d7d83fbddf5558cac898a8a40a8400c3c1f871dcc5199a9700676b65991366",
+   "manifest_entries": "971e94d0cf73ca3e164f61758bf96833726b8520211e6d363bb69fcf6c7d1272"
+  }
+ },
+ "generated_from": "prFBA 19ea8ac (pre-port) via tests/fixtures/make_union_frozen.py, 2026-12-17",
+ "texts": [
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": null,
+    "pfunc_meta": null
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": {
+     "applied": true
+    },
+    "pfunc_meta": null
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": {
+     "applied": false,
+     "reason": "n_built 1 < min_n 2"
+    },
+    "pfunc_meta": null
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": null,
+    "pfunc_meta": null
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": {
+     "applied": true
+    },
+    "pfunc_meta": null
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": {
+     "applied": false,
+     "reason": "n_built 1 < min_n 2"
+    },
+    "pfunc_meta": null
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": null,
+    "pfunc_meta": {
+     "estimator": "kn",
+     "estimator_id": "k/n",
+     "gating_rule": "k/n everywhere (--pfunc kn)",
+     "min_n": 2
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": {
+     "applied": true
+    },
+    "pfunc_meta": {
+     "estimator": "kn",
+     "estimator_id": "k/n",
+     "gating_rule": "k/n everywhere (--pfunc kn)",
+     "min_n": 2
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": {
+     "applied": false,
+     "reason": "n_built 1 < min_n 2"
+    },
+    "pfunc_meta": {
+     "estimator": "kn",
+     "estimator_id": "k/n",
+     "gating_rule": "k/n everywhere (--pfunc kn)",
+     "min_n": 2
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": null,
+    "pfunc_meta": {
+     "estimator": "kn",
+     "estimator_id": "k/n",
+     "gating_rule": "k/n everywhere (--pfunc kn)",
+     "min_n": 2
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": {
+     "applied": true
+    },
+    "pfunc_meta": {
+     "estimator": "kn",
+     "estimator_id": "k/n",
+     "gating_rule": "k/n everywhere (--pfunc kn)",
+     "min_n": 2
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": {
+     "applied": false,
+     "reason": "n_built 1 < min_n 2"
+    },
+    "pfunc_meta": {
+     "estimator": "kn",
+     "estimator_id": "k/n",
+     "gating_rule": "k/n everywhere (--pfunc kn)",
+     "min_n": 2
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = fraction of source genomes carrying the function, selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = fraction of source genomes carrying the function (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": null,
+    "pfunc_meta": {
+     "K": 100,
+     "alpha": 2.0,
+     "clade_ranks": [
+      "family",
+      "order"
+     ],
+     "clamp": {
+      "to_one_at": 0.999999999,
+      "to_zero_at": 1e-12
+     },
+     "estimator": "E3",
+     "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+     "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+     "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+     "hits_used": 100,
+     "max_clade_species": 100,
+     "min_clade_species": 3,
+     "min_n": 2,
+     "neighbour_dedup": "species",
+     "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+     "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+     "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+     "stage0": {
+      "cov_min": 0.9,
+      "family_floor": 0.865,
+      "swed_max": 0.02
+     },
+     "tau": 0.02
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn', selection_provenance core/accessory, source_genome_count",
+    "probability_description": "E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn'",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn' (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "probability_estimator": "k/n (E3 not applied: None)",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "feature_probability": {
+         "K": 100,
+         "alpha": 2.0,
+         "clade_ranks": [
+          "family",
+          "order"
+         ],
+         "clamp": {
+          "to_one_at": 0.999999999,
+          "to_zero_at": 1e-12
+         },
+         "estimator": "E3",
+         "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+         "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+         "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+         "hits_used": 100,
+         "max_clade_species": 100,
+         "min_clade_species": 3,
+         "min_n": 2,
+         "neighbour_dedup": "species",
+         "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+         "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+         "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+         "stage0": {
+          "cov_min": 0.9,
+          "family_floor": 0.865,
+          "swed_max": 0.02
+         },
+         "tau": 0.02
+        },
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": {
+     "applied": true
+    },
+    "pfunc_meta": {
+     "K": 100,
+     "alpha": 2.0,
+     "clade_ranks": [
+      "family",
+      "order"
+     ],
+     "clamp": {
+      "to_one_at": 0.999999999,
+      "to_zero_at": 1e-12
+     },
+     "estimator": "E3",
+     "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+     "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+     "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+     "hits_used": 100,
+     "max_clade_species": 100,
+     "min_clade_species": 3,
+     "min_n": 2,
+     "neighbour_dedup": "species",
+     "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+     "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+     "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+     "stage0": {
+      "cov_min": 0.9,
+      "family_floor": 0.865,
+      "swed_max": 0.02
+     },
+     "tau": 0.02
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn', selection_provenance core/accessory, source_genome_count",
+    "probability_description": "E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for the None features with a PGFam; the other features keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance 'probability_kn'",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for the None features with a PGFam; the other features keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance 'probability_kn' (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "probability_estimator": "E3",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "feature_probability": {
+         "K": 100,
+         "alpha": 2.0,
+         "clade_ranks": [
+          "family",
+          "order"
+         ],
+         "clamp": {
+          "to_one_at": 0.999999999,
+          "to_zero_at": 1e-12
+         },
+         "estimator": "E3",
+         "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+         "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+         "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+         "hits_used": 100,
+         "max_clade_species": 100,
+         "min_clade_species": 3,
+         "min_n": 2,
+         "neighbour_dedup": "species",
+         "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+         "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+         "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+         "stage0": {
+          "cov_min": 0.9,
+          "family_floor": 0.865,
+          "swed_max": 0.02
+         },
+         "tau": 0.02
+        },
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": null,
+    "entry_pfunc": {
+     "applied": false,
+     "reason": "n_built 1 < min_n 2"
+    },
+    "pfunc_meta": {
+     "K": 100,
+     "alpha": 2.0,
+     "clade_ranks": [
+      "family",
+      "order"
+     ],
+     "clamp": {
+      "to_one_at": 0.999999999,
+      "to_zero_at": 1e-12
+     },
+     "estimator": "E3",
+     "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+     "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+     "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+     "hits_used": 100,
+     "max_clade_species": 100,
+     "min_clade_species": 3,
+     "min_n": 2,
+     "neighbour_dedup": "species",
+     "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+     "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+     "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+     "stage0": {
+      "cov_min": 0.9,
+      "family_floor": 0.865,
+      "swed_max": 0.02
+     },
+     "tau": 0.02
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule), each feature tagged probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn', selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function (k/n); E3 not applied (n_built 1 < min_n 2)",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC genome_feature CDS products of both annotations BV-BRC serves, its own PATRIC (RASTtk) annotation and the imported RefSeq (PGAP) one (a build made at or before prFBA 3ce12d0, before the BV-BRC-only rule). Feature.probability = fraction of source genomes carrying the function (k/n); E3 not applied (n_built 1 < min_n 2) (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the function strings carried in feature.functions (BV-BRC PATRIC and RefSeq products; build made before the BV-BRC-only rule); prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC genome_feature CDS products (PATRIC and imported RefSeq annotations) of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "probability_estimator": "k/n (E3 not applied: n_built 1 < min_n 2)",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "feature_probability": {
+         "K": 100,
+         "alpha": 2.0,
+         "clade_ranks": [
+          "family",
+          "order"
+         ],
+         "clamp": {
+          "to_one_at": 0.999999999,
+          "to_zero_at": 1e-12
+         },
+         "estimator": "E3",
+         "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+         "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+         "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+         "hits_used": 100,
+         "max_clade_species": 100,
+         "min_clade_species": 3,
+         "min_n": 2,
+         "neighbour_dedup": "species",
+         "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+         "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+         "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+         "stage0": {
+          "cov_min": 0.9,
+          "family_floor": 0.865,
+          "swed_max": 0.02
+         },
+         "tau": 0.02
+        },
+        "flags": [],
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": null,
+    "pfunc_meta": {
+     "K": 100,
+     "alpha": 2.0,
+     "clade_ranks": [
+      "family",
+      "order"
+     ],
+     "clamp": {
+      "to_one_at": 0.999999999,
+      "to_zero_at": 1e-12
+     },
+     "estimator": "E3",
+     "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+     "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+     "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+     "hits_used": 100,
+     "max_clade_species": 100,
+     "min_clade_species": 3,
+     "min_n": 2,
+     "neighbour_dedup": "species",
+     "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+     "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+     "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+     "stage0": {
+      "cov_min": 0.9,
+      "family_floor": 0.865,
+      "swed_max": 0.02
+     },
+     "tau": 0.02
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn', selection_provenance core/accessory, source_genome_count",
+    "probability_description": "E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn'",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn' (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "probability_estimator": "k/n (E3 not applied: None)",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "feature_probability": {
+         "K": 100,
+         "alpha": 2.0,
+         "clade_ranks": [
+          "family",
+          "order"
+         ],
+         "clamp": {
+          "to_one_at": 0.999999999,
+          "to_zero_at": 1e-12
+         },
+         "estimator": "E3",
+         "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+         "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+         "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+         "hits_used": 100,
+         "max_clade_species": 100,
+         "min_clade_species": 3,
+         "min_n": 2,
+         "neighbour_dedup": "species",
+         "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+         "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+         "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+         "stage0": {
+          "cov_min": 0.9,
+          "family_floor": 0.865,
+          "swed_max": 0.02
+         },
+         "tau": 0.02
+        },
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": {
+     "applied": true
+    },
+    "pfunc_meta": {
+     "K": 100,
+     "alpha": 2.0,
+     "clade_ranks": [
+      "family",
+      "order"
+     ],
+     "clamp": {
+      "to_one_at": 0.999999999,
+      "to_zero_at": 1e-12
+     },
+     "estimator": "E3",
+     "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+     "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+     "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+     "hits_used": 100,
+     "max_clade_species": 100,
+     "min_clade_species": 3,
+     "min_n": 2,
+     "neighbour_dedup": "species",
+     "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+     "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+     "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+     "stage0": {
+      "cov_min": 0.9,
+      "family_floor": 0.865,
+      "swed_max": 0.02
+     },
+     "tau": 0.02
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn', selection_provenance core/accessory, source_genome_count",
+    "probability_description": "E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for the None features with a PGFam; the other features keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance 'probability_kn'",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for the None features with a PGFam; the other features keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance 'probability_kn' (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "probability_estimator": "E3",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "feature_probability": {
+         "K": 100,
+         "alpha": 2.0,
+         "clade_ranks": [
+          "family",
+          "order"
+         ],
+         "clamp": {
+          "to_one_at": 0.999999999,
+          "to_zero_at": 1e-12
+         },
+         "estimator": "E3",
+         "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+         "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+         "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+         "hits_used": 100,
+         "max_clade_species": 100,
+         "min_clade_species": 3,
+         "min_n": 2,
+         "neighbour_dedup": "species",
+         "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+         "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+         "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+         "stage0": {
+          "cov_min": 0.9,
+          "family_floor": 0.865,
+          "swed_max": 0.02
+         },
+         "tau": 0.02
+        },
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  },
+  {
+   "case": {
+    "annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "entry_pfunc": {
+     "applied": false,
+     "reason": "n_built 1 < min_n 2"
+    },
+    "pfunc_meta": {
+     "K": 100,
+     "alpha": 2.0,
+     "clade_ranks": [
+      "family",
+      "order"
+     ],
+     "clamp": {
+      "to_one_at": 0.999999999,
+      "to_zero_at": 1e-12
+     },
+     "estimator": "E3",
+     "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+     "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+     "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+     "hits_used": 100,
+     "max_clade_species": 100,
+     "min_clade_species": 3,
+     "min_n": 2,
+     "neighbour_dedup": "species",
+     "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+     "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+     "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+     "stage0": {
+      "cov_min": 0.9,
+      "family_floor": 0.865,
+      "swed_max": 0.02
+     },
+     "tau": 0.02
+    }
+   },
+   "out": {
+    "build_method_text": "build_synthetic_genomes_parallel.py: per-ASV union of the selected genomes' genes by function (bvbrc_to_kbase_genome.LocalGenomeConverter.create_synthetic_genome), the functions being BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded), each feature tagged probability = E3 estimate (E3|K=100|tau=0.02|family->order|alpha=2|PGFam, neighbour dedup species): the identity-weighted share of the ASV's 16S neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/0.02)) whose BV-BRC PGFam set contains the feature's PGFam, shrunk toward the anchor's NCBI family (else order) PGFam prevalence (alpha = 2.0), for genomes built from >= 2 source genomes; features without a PGFam, and genomes built from fewer source genomes, keep the fraction of source genomes carrying the function (k/n); replaced k/n values are kept in provenance/{asv}.json 'probability_kn', selection_provenance core/accessory, source_genome_count",
+    "probability_description": "fraction of source genomes carrying the function (k/n); E3 not applied (n_built 1 < min_n 2)",
+    "to_kbase_genome": {
+     "cdss": [],
+     "features": [
+      {
+       "aliases": [],
+       "functions": [
+        "x"
+       ],
+       "id": "f1",
+       "inference_data": [
+        {
+         "category": "prFBA",
+         "evidence": "0.5",
+         "type": "probability"
+        }
+       ],
+       "probability": 0.5
+      }
+     ],
+     "notes": "prFBA synthetic genome for 16S ASV a (codiffusion bioreactor, V4-V5). Built by prFBA commit c from the exact-tie de-duplicated union (+P3 tie-break) of BV-BRC 16S-matched reference genomes: 1.1 (o, id=0.99, anchor). Tier=species, best identity=0.99, flags=[]. Functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded). Feature.probability = fraction of source genomes carrying the function (k/n); E3 not applied (n_built 1 < min_n 2) (also in inference_data category=prFBA). No sequences: functions + RAST ontology + PATRIC/PGFam aliases only.",
+     "ontology_events": [
+      {
+       "description": "term keys are the BV-BRC (PATRIC, RASTtk) function strings carried in feature.functions; prFBA c",
+       "id": "RAST",
+       "method": "prFBA synthetic genome: union of the BV-BRC (PATRIC) annotation functions of the selected 16S-matched reference genomes",
+       "method_version": "c",
+       "timestamp": "2026-01-01T00:00:00+0000"
+      }
+     ],
+     "taxon_assignments": {
+      "ncbi": "1"
+     },
+     "warnings": []
+    },
+    "ws_meta": {
+     "anchor_genome": "1.1",
+     "anchor_identity": "0.99",
+     "anchor_ncbi_taxon_id": "1",
+     "anchor_organism": "o",
+     "asv": "a",
+     "asv_len": "400",
+     "best_identity": "0.99",
+     "flags": "",
+     "function_annotation": "BV-BRC PATRIC (RASTtk) only",
+     "midas_taxonomy": "null",
+     "n_equivalent_genomes": "0",
+     "n_features": "1",
+     "n_source_genomes": "1",
+     "prFBA_commit": "c",
+     "probability_estimator": "k/n (E3 not applied: n_built 1 < min_n 2)",
+     "rel_abundance": "0.1",
+     "selection": "exact-tie dedup union + P3 gene tie-break (select_references.DEFAULT_KNOBS)",
+     "source_genomes": "1.1",
+     "tier": "species"
+    },
+    "ws_provenance": [
+     {
+      "custom": {
+       "alignment_hits": "h",
+       "genome_json": "/g/a.json",
+       "mapping_provenance": "/g/mapping_provenance.json",
+       "per_asv_provenance": "/g/provenance/a.json",
+       "selection_audit": "s"
+      },
+      "description": "prFBA 16S ASV -> reference-genome -> synthetic-genome mapping; commit c (None); repo None; functions: BV-BRC (PATRIC) annotations: the RASTtk function strings of BV-BRC's own annotation of each source genome (BV-BRC's imported RefSeq/PGAP features excluded)",
+      "external_data": [
+       {
+        "data_id": "1.1",
+        "data_url": "https://www.bv-brc.org/view/Genome/1.1",
+        "description": "source reference genome: o; 16S identity=0.99, coverage=None, role=anchor, confidence=None",
+        "resource_name": "BV-BRC",
+        "resource_url": "https://www.bv-brc.org"
+       }
+      ],
+      "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
+      "method_params": [
+       {
+        "alignment_scoring": null,
+        "asv": "a",
+        "best_identity": 0.99,
+        "feature_probability": {
+         "K": 100,
+         "alpha": 2.0,
+         "clade_ranks": [
+          "family",
+          "order"
+         ],
+         "clamp": {
+          "to_one_at": 0.999999999,
+          "to_zero_at": 1e-12
+         },
+         "estimator": "E3",
+         "estimator_id": "E3|K=100|tau=0.02|family->order|alpha=2|PGFam",
+         "function_namespace": "PGFam (feature PGFAM alias, else source-CDS product match)",
+         "gating_rule": "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features without a PGFam, or whose estimate is 0 although a built source genome carries them) probability = k/n",
+         "hits_used": 100,
+         "max_clade_species": 100,
+         "min_clade_species": 3,
+         "min_n": 2,
+         "neighbour_dedup": "species",
+         "prior_anchor": "first BUILT selected rep (selected[0] unless it failed to build); reps that failed to build stay neighbours",
+         "source": "region_validation/shared_reference/scripts/pfunc_estimators.py (Stage E, selected E3) ; objective_tuning.py (Stage O)",
+         "source_digest": "sha256 of the JSON list (compact, ensure_ascii=False) of sorted [function string, PGFam id or ''] pairs over the genome's features (one pair per function x PGFam: the feature's PGFAM alias(es) and top-level pgfam_id)",
+         "stage0": {
+          "cov_min": 0.9,
+          "family_floor": 0.865,
+          "swed_max": 0.02
+         },
+         "tau": 0.02
+        },
+        "flags": [],
+        "function_annotation": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+        "gene_data": "bvbrc",
+        "p3_gene_tiebreak": true,
+        "selected": [
+         {
+          "confidence": null,
+          "coverage": null,
+          "est_genes": null,
+          "gene_set_empty": null,
+          "genome_id": "1.1",
+          "identity": 0.99,
+          "organism": "o",
+          "role": "anchor",
+          "taxon_id": 1
+         }
+        ],
+        "selection_knobs": {},
+        "tier": "species"
+       }
+      ],
+      "script": "upload_kbase_genomes.py",
+      "script_command_line": "upload_kbase_genomes.py --frozen",
+      "script_ver": "c",
+      "service": "prFBA",
+      "service_ver": "c",
+      "time": "2026-01-01T00:00:00+0000"
+     }
+    ]
+   }
+  }
+ ]
+}

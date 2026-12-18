@@ -1,0 +1,181 @@
+{
+ "fold": 0,
+ "checks": {
+  "ec.md5_found": {
+   "n": 11751,
+   "n_equal": 11751,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.selector_answers": {
+   "n": 11751,
+   "n_equal": 11751,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.selector_reps_equal_exact_tie": {
+   "n": 11751,
+   "n_equal": 11751,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.pathA_eq_pathB": {
+   "n": 11751,
+   "n_equal": 11751,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.cells_all_columns": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "stageo.ec_set": {
+   "n": 96,
+   "n_equal": 96,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.empty_kept_raises_NoUsableNeighbour": {
+   "n": 0,
+   "n_equal": 0,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "trees.md5_found": {
+   "n": 551,
+   "n_equal": 551,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "trees.cv_nbrs": {
+   "n": 551,
+   "n_equal": 551,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "trees.cv_pathB": {
+   "n": 551,
+   "n_equal": 551,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "trees.dup_keys_agree": {
+   "n": 0,
+   "n_equal": 0,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "trees.negctl_reps_first_true_differs": {
+   "n": 551,
+   "n_equal": 531,
+   "n_differ": 20,
+   "first_differences": [
+    {
+     "key": "0|093a3d5458267ba776d9e81d8221a23f|bac"
+    },
+    {
+     "key": "0|0b08651c8f7a19782b899369fcb92837|bac"
+    },
+    {
+     "key": "0|0cbaa7b97b444e4eac507a2a6eeee54d|bac"
+    },
+    {
+     "key": "0|0fd83fd98f3439a13189171fde43a10a|bac"
+    },
+    {
+     "key": "0|19d2ee61e46bbddb5cba57f0ae12990d|bac"
+    }
+   ]
+  },
+  "ec.tp_CV": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.np_CV": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.tp_fam_CV": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.np_fam_CV": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.n_nbrs": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.n_nbrs_raw": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.excl_w": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.id1": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  },
+  "ec.route": {
+   "n": 14841,
+   "n_equal": 14841,
+   "n_differ": 0,
+   "first_differences": []
+  }
+ },
+ "meta": {
+  "seconds": 699.6,
+  "maxrss_mb": 1458.6,
+  "n_records": 11751,
+  "trees": {
+   "path": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/trees/hoods_f0.pkl",
+   "sha256": "1e5ff2f2ee6a5d7e915d9516f6dbe55802d740cf1ab6f34609e6c4c0ea6df75e",
+   "n_keys": 609,
+   "n_keys_with_cv": 551,
+   "n_keys_without_cv": 58,
+   "n_md5_with_cv": 551,
+   "n_md5_checked": 551,
+   "n_keys_checked": 551
+  }
+ },
+ "code_at_import": {
+  "files": {
+   "consensus_vote.py": "4e047213e06619f39823ad3deb1c3757a039d5708e6292e9018df92c4c4466ba",
+   "pfunc_estimator.py": "f380dd2779349dbd8bf5e1ae61536e925cc02e402267d1ba037de714408ca68a",
+   "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+   "build_synthetic_genomes.py": "c5d9992ffb6f885b106d3fa5b77b3dd9e5415a959e129308d91132798f495e1b",
+   "build_synthetic_genomes_parallel.py": "244ce3292e24dfde6f26df36e090ffa4d97086aff2dc2ccaf718ce501ad71e47",
+   "region_validation/shared_reference/picrust2_matching_review/consensus/port_check.py": "eaabbe4f80ec13c15b189a6a433e0d67ddc642eb0e2e12f4b82c684de67f5bbb"
+  },
+  "time": "2026-12-17 10:40:11 CST",
+  "git_head": "19ea8aca82a35366b138cdf9ed359d694eda17d3",
+  "git_status": [
+   " M build_synthetic_genomes.py",
+   " M build_synthetic_genomes_parallel.py",
+   " M pfunc_estimator.py",
+   "?? consensus_vote.py",
+   "?? region_validation/shared_reference/picrust2_matching_review/consensus/port_check.py"
+  ]
+ }
+}

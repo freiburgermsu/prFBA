@@ -1,0 +1,351 @@
+17:37:11 shared state: 20808 PGFam sets, vocab 2513768, 2235 ECs, 2548 reactions; rxn_role check 223/223 equal (73 s)
+17:37:14 prep: 30415 outside keys, 2887 pilot keys, 40 control trees
+17:37:45 fold 1: hits loaded (11106 records; 7670 outside, 557 pilot keys)
+17:37:47 fold 0: hits loaded (12773 records; 0 outside, 609 pilot keys)
+17:38:11 fold 0: 609 hoods, 11 alignments, 0 without a query row (56 s)
+17:38:37 fold 2: hits loaded (11225 records; 7129 outside, 576 pilot keys)
+17:43:25 fold 1: 8227 hoods, 7617 alignments, 0 without a query row (370 s)
+17:43:52 fold 3: hits loaded (10851 records; 7554 outside, 574 pilot keys)
+17:44:13 fold 2: 7705 hoods, 7096 alignments, 0 without a query row (362 s)
+17:44:35 fold 4: hits loaded (11365 records; 8062 outside, 571 pilot keys)
+17:48:54 fold 3: 8128 hoods, 7531 alignments, 0 without a query row (328 s)
+17:50:25 fold 4: 8633 hoods, 8052 alignments, 0 without a query row (372 s)
+17:50:27 stage prep done
+17:50:27 trees: 30307 alignments, 30307 to build, 12 workers
+17:54:11 trees: 500/30307 in 0.06 h (5.4 s per tree per worker), 0 failed; ETA 3.70 h
+17:57:39 trees: 1000/30307 in 0.12 h (5.2 s per tree per worker), 0 failed; ETA 3.52 h
+18:01:28 trees: 1500/30307 in 0.18 h (5.3 s per tree per worker), 0 failed; ETA 3.52 h
+18:04:54 trees: 2000/30307 in 0.24 h (5.2 s per tree per worker), 0 failed; ETA 3.41 h
+18:08:12 trees: 2500/30307 in 0.30 h (5.1 s per tree per worker), 0 failed; ETA 3.29 h
+18:11:20 trees: 3000/30307 in 0.35 h (5.0 s per tree per worker), 0 failed; ETA 3.17 h
+18:14:32 trees: 3500/30307 in 0.40 h (5.0 s per tree per worker), 0 failed; ETA 3.07 h
+18:17:33 trees: 4000/30307 in 0.45 h (4.9 s per tree per worker), 0 failed; ETA 2.97 h
+18:20:33 trees: 4500/30307 in 0.50 h (4.8 s per tree per worker), 0 failed; ETA 2.88 h
+18:23:45 trees: 5000/30307 in 0.56 h (4.8 s per tree per worker), 0 failed; ETA 2.81 h
+18:27:05 trees: 5500/30307 in 0.61 h (4.8 s per tree per worker), 0 failed; ETA 2.75 h
+18:30:28 trees: 6000/30307 in 0.67 h (4.8 s per tree per worker), 0 failed; ETA 2.70 h
+18:34:01 trees: 6500/30307 in 0.73 h (4.8 s per tree per worker), 0 failed; ETA 2.66 h
+18:37:23 trees: 7000/30307 in 0.78 h (4.8 s per tree per worker), 0 failed; ETA 2.60 h
+18:40:53 trees: 7500/30307 in 0.84 h (4.8 s per tree per worker), 0 failed; ETA 2.56 h
+18:44:19 trees: 8000/30307 in 0.90 h (4.8 s per tree per worker), 0 failed; ETA 2.50 h
+18:47:52 trees: 8500/30307 in 0.96 h (4.9 s per tree per worker), 0 failed; ETA 2.45 h
+18:51:14 trees: 9000/30307 in 1.01 h (4.9 s per tree per worker), 0 failed; ETA 2.40 h
+18:54:31 trees: 9500/30307 in 1.07 h (4.9 s per tree per worker), 0 failed; ETA 2.34 h
+18:57:51 trees: 10000/30307 in 1.12 h (4.9 s per tree per worker), 0 failed; ETA 2.28 h
+19:01:09 trees: 10500/30307 in 1.18 h (4.8 s per tree per worker), 0 failed; ETA 2.22 h
+19:04:29 trees: 11000/30307 in 1.23 h (4.8 s per tree per worker), 0 failed; ETA 2.17 h
+19:07:41 trees: 11500/30307 in 1.29 h (4.8 s per tree per worker), 0 failed; ETA 2.11 h
+19:10:57 trees: 12000/30307 in 1.34 h (4.8 s per tree per worker), 0 failed; ETA 2.05 h
+19:14:02 trees: 12500/30307 in 1.39 h (4.8 s per tree per worker), 0 failed; ETA 1.98 h
+19:17:13 trees: 13000/30307 in 1.45 h (4.8 s per tree per worker), 0 failed; ETA 1.93 h
+19:20:19 trees: 13500/30307 in 1.50 h (4.8 s per tree per worker), 0 failed; ETA 1.86 h
+19:23:14 trees: 14000/30307 in 1.55 h (4.8 s per tree per worker), 0 failed; ETA 1.80 h
+19:26:21 trees: 14500/30307 in 1.60 h (4.8 s per tree per worker), 0 failed; ETA 1.74 h
+19:29:10 trees: 15000/30307 in 1.65 h (4.7 s per tree per worker), 0 failed; ETA 1.68 h
+19:32:03 trees: 15500/30307 in 1.69 h (4.7 s per tree per worker), 0 failed; ETA 1.62 h
+19:35:01 trees: 16000/30307 in 1.74 h (4.7 s per tree per worker), 0 failed; ETA 1.56 h
+19:37:54 trees: 16500/30307 in 1.79 h (4.7 s per tree per worker), 0 failed; ETA 1.50 h
+19:40:30 trees: 17000/30307 in 1.83 h (4.7 s per tree per worker), 0 failed; ETA 1.44 h
+19:43:11 trees: 17500/30307 in 1.88 h (4.6 s per tree per worker), 0 failed; ETA 1.37 h
+19:45:58 trees: 18000/30307 in 1.93 h (4.6 s per tree per worker), 0 failed; ETA 1.32 h
+19:48:58 trees: 18500/30307 in 1.98 h (4.6 s per tree per worker), 0 failed; ETA 1.26 h
+19:52:11 trees: 19000/30307 in 2.03 h (4.6 s per tree per worker), 0 failed; ETA 1.21 h
+19:55:32 trees: 19500/30307 in 2.08 h (4.6 s per tree per worker), 0 failed; ETA 1.16 h
+19:58:48 trees: 20000/30307 in 2.14 h (4.6 s per tree per worker), 0 failed; ETA 1.10 h
+20:02:08 trees: 20500/30307 in 2.19 h (4.6 s per tree per worker), 0 failed; ETA 1.05 h
+20:05:23 trees: 21000/30307 in 2.25 h (4.6 s per tree per worker), 0 failed; ETA 1.00 h
+20:08:32 trees: 21500/30307 in 2.30 h (4.6 s per tree per worker), 0 failed; ETA 0.94 h
+20:11:39 trees: 22000/30307 in 2.35 h (4.6 s per tree per worker), 0 failed; ETA 0.89 h
+20:14:47 trees: 22500/30307 in 2.41 h (4.6 s per tree per worker), 0 failed; ETA 0.83 h
+20:18:00 trees: 23000/30307 in 2.46 h (4.6 s per tree per worker), 0 failed; ETA 0.78 h
+20:21:04 trees: 23500/30307 in 2.51 h (4.6 s per tree per worker), 0 failed; ETA 0.73 h
+20:24:20 trees: 24000/30307 in 2.56 h (4.6 s per tree per worker), 0 failed; ETA 0.67 h
+20:27:20 trees: 24500/30307 in 2.61 h (4.6 s per tree per worker), 0 failed; ETA 0.62 h
+20:30:37 trees: 25000/30307 in 2.67 h (4.6 s per tree per worker), 0 failed; ETA 0.57 h
+20:33:48 trees: 25500/30307 in 2.72 h (4.6 s per tree per worker), 0 failed; ETA 0.51 h
+20:37:06 trees: 26000/30307 in 2.78 h (4.6 s per tree per worker), 0 failed; ETA 0.46 h
+20:40:21 trees: 26500/30307 in 2.83 h (4.6 s per tree per worker), 0 failed; ETA 0.41 h
+20:43:40 trees: 27000/30307 in 2.89 h (4.6 s per tree per worker), 0 failed; ETA 0.35 h
+20:46:54 trees: 27500/30307 in 2.94 h (4.6 s per tree per worker), 0 failed; ETA 0.30 h
+20:50:13 trees: 28000/30307 in 3.00 h (4.6 s per tree per worker), 0 failed; ETA 0.25 h
+20:53:08 trees: 28500/30307 in 3.04 h (4.6 s per tree per worker), 0 failed; ETA 0.19 h
+20:56:16 trees: 29000/30307 in 3.10 h (4.6 s per tree per worker), 0 failed; ETA 0.14 h
+20:59:10 trees: 29500/30307 in 3.15 h (4.6 s per tree per worker), 0 failed; ETA 0.09 h
+21:02:05 trees: 30000/30307 in 3.19 h (4.6 s per tree per worker), 0 failed; ETA 0.03 h
+21:03:52 trees: 30307/30307 in 3.22 h (4.6 s per tree per worker), 0 failed; ETA 0.00 h
+21:03:55 stage trees done
+21:06:16 dist: 30267 trees parsed, 0 without the query tip
+21:06:32 control 3 (rebuilt pilot trees): 40/40 equal, max |diff| 0.00e+00
+21:06:32 control 4 (distance code): 40/40 equal, max |diff| 3.33e-16
+21:06:32 stage dist done
+21:07:38 shared state: 20808 PGFam sets, vocab 2513768, 2235 ECs, 2548 reactions; rxn_role check 223/223 equal (65 s)
+21:07:44 control 2 (pilot neighbourhoods): 2887/2887 equal
+21:10:10 primary: 32092 cells, status {'tree': 31944, 'lt3': 148}
+21:10:11 primary: T 0.77682 I 0.77296 T-I {'est': 0.00386, 'ci95': [0.00271, 0.00515], 'n': 32092}
+21:10:49 secondary selection on 2514 pilot cells: {'0.0025': np.float64(0.76131), '0.005': np.float64(0.76349), '0.01': np.float64(0.76844), '0.02': np.float64(0.77681), '0.04': np.float64(0.78689), '0.08': np.float64(0.7905), '0.16': np.float64(0.78611)}; pick tau_d = 0.08; identity {'0.005': np.float64(0.77513), '0.01': np.float64(0.78587), '0.015': np.float64(0.78916), '0.02': np.float64(0.78901), '0.025': np.float64(0.78825), '0.03': np.float64(0.78738), '0.04': np.float64(0.78532), '0.05': np.float64(0.78384), '0.08': np.float64(0.78127)}, pick tau = 0.015; CV mismatches 0, identity-0.02 vs CV mismatches 0
+21:14:56 control 1 (CV recomputed, outside answered cells): 0 mismatches of 28405
+21:14:58 secondary: S 0.78852 CV 0.78884 S-CV {'est': -0.00033, 'ci95': [-0.00094, 0.00031], 'n': 28405}
+{
+ "rule": "CONSENSUS_RUN_RULE.md clarification 14",
+ "tau_d": 0.08,
+ "tau_i": 0.015,
+ "controls": {
+  "c1_cv_mismatch_outside": 0,
+  "c1_cv_mismatch_pilot": 0,
+  "c2_pilot_hoods_equal": [
+   2887,
+   2887
+  ],
+  "control3_rebuilt_pilot_trees": {
+   "n": 40,
+   "equal": 40,
+   "max_abs_diff": 0.0,
+   "fail": []
+  },
+  "control4_distance_code": {
+   "n": 40,
+   "equal": 40,
+   "max_abs_diff": 3.3306690738754696e-16
+  }
+ },
+ "primary": {
+  "n_cells": 32092,
+  "n_groups": 2113,
+  "n_keys": 30415,
+  "status_cells": {
+   "tree": 31944,
+   "lt3": 148
+  },
+  "f1_T": 0.77682,
+  "f1_I": 0.77296,
+  "f1_C": 0.77264,
+  "T_minus_I": {
+   "est": 0.00386,
+   "ci95": [
+    0.00271,
+    0.00515
+   ],
+   "n": 32092
+  },
+  "T_minus_C": {
+   "est": 0.00419,
+   "ci95": [
+    0.003,
+    0.00551
+   ],
+   "n": 32092
+  },
+  "share_cells_T_differs_I": 0.9633,
+  "grid_T": {
+   "0.0025": 0.72818,
+   "0.005": 0.73033,
+   "0.01": 0.73657,
+   "0.02": 0.74941,
+   "0.04": 0.76799,
+   "0.08": 0.77682,
+   "0.16": 0.7649
+  },
+  "grid_I": {
+   "0.005": 0.75643,
+   "0.01": 0.76932,
+   "0.015": 0.77296,
+   "0.02": 0.77264,
+   "0.025": 0.77026,
+   "0.03": 0.76653,
+   "0.04": 0.75851,
+   "0.05": 0.75263,
+   "0.08": 0.74352
+  },
+  "by_tier": {
+   "0.865-0.945": {
+    "f1_T": 0.77334,
+    "f1_I": 0.77065,
+    "T_minus_I": {
+     "est": 0.00269,
+     "ci95": [
+      0.00169,
+      0.0037
+     ],
+     "n": 17018
+    }
+   },
+   "<0.865": {
+    "f1_T": 0.6233,
+    "f1_I": 0.6045,
+    "T_minus_I": {
+     "est": 0.0188,
+     "ci95": [
+      0.01266,
+      0.02534
+     ],
+     "n": 3650
+    }
+   },
+   ">=0.945": {
+    "f1_T": 0.83105,
+    "f1_I": 0.83022,
+    "T_minus_I": {
+     "est": 0.00083,
+     "ci95": [
+      -0.00067,
+      0.00252
+     ],
+     "n": 11424
+    }
+   }
+  },
+  "by_region": {
+   "FullLength16S": {
+    "n": 3567,
+    "T_minus_I": 0.0027
+   },
+   "V1-V2": {
+    "n": 3584,
+    "T_minus_I": 0.00349
+   },
+   "V1-V3": {
+    "n": 3629,
+    "T_minus_I": 0.006
+   },
+   "V3-V4": {
+    "n": 3880,
+    "T_minus_I": 0.00551
+   },
+   "V4": {
+    "n": 4483,
+    "T_minus_I": 0.00446
+   },
+   "V4-V5": {
+    "n": 4484,
+    "T_minus_I": 0.00439
+   },
+   "V4-V5_944R": {
+    "n": 4247,
+    "T_minus_I": 0.00358
+   },
+   "V7-V9": {
+    "n": 4218,
+    "T_minus_I": 0.00089
+   }
+  },
+  "confirmed": true,
+  "tree_cells_only": {
+   "n": 31944,
+   "T_minus_I": {
+    "est": 0.00388,
+    "ci95": [
+     0.0027,
+     0.0052
+    ],
+    "n": 31944
+   }
+  }
+ },
+ "secondary": {
+  "selection_pilot_cells": {
+   "n": 2514,
+   "f1_CV": 0.78901,
+   "f1_by_tau_d": {
+    "0.0025": 0.76131,
+    "0.005": 0.76349,
+    "0.01": 0.76844,
+    "0.02": 0.77681,
+    "0.04": 0.78689,
+    "0.08": 0.7905,
+    "0.16": 0.78611
+   },
+   "pick": 0.08,
+   "identity_f1_by_tau": {
+    "0.005": 0.77513,
+    "0.01": 0.78587,
+    "0.015": 0.78916,
+    "0.02": 0.78901,
+    "0.025": 0.78825,
+    "0.03": 0.78738,
+    "0.04": 0.78532,
+    "0.05": 0.78384,
+    "0.08": 0.78127
+   },
+   "identity_pick": 0.015,
+   "status": {
+    "tree": 2274,
+    "tip_missing": 225,
+    "no_tree": 15
+   }
+  },
+  "n_cells": 28405,
+  "status_cells": {
+   "tree": 25389,
+   "tip_missing": 2931,
+   "no_tree": 85
+  },
+  "f1_CV": 0.78884,
+  "f1_S": 0.78852,
+  "f1_SI": 0.7893,
+  "S_minus_CV": {
+   "est": -0.00033,
+   "ci95": [
+    -0.00094,
+    0.00031
+   ],
+   "n": 28405
+  },
+  "S_minus_SI": {
+   "est": -0.00078,
+   "ci95": [
+    -0.0016,
+    0.00015
+   ],
+   "n": 28405
+  },
+  "SI_minus_CV": {
+   "est": 0.00046,
+   "ci95": [
+    -4e-05,
+    0.00096
+   ],
+   "n": 28405
+  },
+  "by_tier": {
+   "0.865-0.945": {
+    "S_minus_CV": {
+     "est": -0.00033,
+     "ci95": [
+      -0.00106,
+      0.00042
+     ],
+     "n": 16989
+    },
+    "S_minus_SI": {
+     "est": -0.00052,
+     "ci95": [
+      -0.00159,
+      0.00047
+     ],
+     "n": 16989
+    }
+   },
+   ">=0.945": {
+    "S_minus_CV": {
+     "est": -0.00033,
+     "ci95": [
+      -0.00133,
+      0.00071
+     ],
+     "n": 11416
+    },
+    "S_minus_SI": {
+     "est": -0.00118,
+     "ci95": [
+      -0.00255,
+      0.0002
+     ],
+     "n": 11416
+    }
+   }
+  },
+  "captured": false
+ }
+}
+21:15:04 stage score done
+EXIT=0

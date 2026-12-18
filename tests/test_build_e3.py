@@ -262,14 +262,17 @@ def test_e3_changes_only_probabilities_in_both_copies(world):
     assert meta["pgfam_store"]["genomes_absent"] == 1 and meta["catalogue"]["current_vs_pgfam_cache"]
 
 
-def test_e3_n1_and_failed_fetch_below_min_n_are_noops(world, monkeypatch):
+def test_e3_below_min_n_is_a_noop(world, monkeypatch):
+    """--pfunc-min-n 2 (the default up to 2026-12-17) keeps k/n at n = 1, whether the ASV
+    selected one genome or only one of its selected genomes could be built."""
     kn_dir, e3_dir = world["tmp"] / "kn", world["tmp"] / "e3"
-    ctx, _ = e3_ctx(world, e3_dir)
+    ctx, _ = e3_ctx(world, e3_dir, min_n=2)
     build_one(kn_dir, "asv_n1", None, world["cache"])
     entry = build_one(e3_dir, "asv_n1", ctx, world["cache"])
     for k in ("root", "genome_objects", "provenance"):
         assert rb(files(kn_dir, "asv_n1")[k]) == rb(files(e3_dir, "asv_n1")[k])
-    assert entry["pfunc"]["applied"] is False and entry["pfunc"]["reason"].startswith("n_built 1")
+    assert entry["pfunc"]["applied"] is False
+    assert entry["pfunc"]["reason"] == "n_built 1 < min_n 2"
     # n_selected 2, but 2.1 cannot be built -> n_built 1 -> k/n kept
     cache2 = world["tmp"] / "cache2"
     cache2.mkdir()
@@ -281,6 +284,39 @@ def test_e3_n1_and_failed_fetch_below_min_n_are_noops(world, monkeypatch):
     e = build_one(world["tmp"] / "e3b", "asv_n2", ctx, str(cache2))
     assert e["n_genomes"] == 1 and e["pfunc"]["applied"] is False
     assert "probability_kn" not in jl(files(world["tmp"] / "e3b", "asv_n2")["provenance"])
+
+
+def test_e3_prices_n1_by_default(world):
+    """Released 2026-12-17 (Andrew: 'proceed with E3 even for n = 1'): the default min_n 1
+    prices a one-genome ASV by E3, changing probabilities only; features without a PGFam keep
+    k/n (at n = 1 that is 1.0), and the clade prior is the only term that moves them."""
+    kn_dir, e3_dir = world["tmp"] / "kn", world["tmp"] / "e3"
+    build_one(kn_dir, "asv_n1", None, world["cache"])
+    ctx, meta = e3_ctx(world, e3_dir)
+    assert ctx.min_n == 1 and meta["min_n"] == 1
+    entry = build_one(e3_dir, "asv_n1", ctx, world["cache"])
+    assert entry["pfunc"]["applied"] is True and entry["pfunc"]["n_built"] == 1
+    for k in ("root", "genome_objects"):
+        a, b = rb(files(kn_dir, "asv_n1")[k]), rb(files(e3_dir, "asv_n1")[k])
+        assert a != b and only_probabilities_differ(a, b), k
+    root = jl(files(e3_dir, "asv_n1")["root"])
+    fn = {f["functions"][0]: f["id"] for f in root["features"]}
+    p = {f["id"]: f["probability"] for f in root["features"]}
+    # the evidence is the ASV's neighbours (every decision above the floor), not its selection,
+    # so the estimate is the same one asv_n2 gets: reps 1.1, 2.1 (w 1), 3.1 (w e^-1), 4.1
+    # empty, 5.1 absent; family members = species 1, 2, 3, 11, 12, 13
+    w3 = math.exp(-(0.99 - 0.97) / P.TAU)
+    den = 1 + 1 + w3 + P.ALPHA
+    assert p[fn["Prod A"]] == pytest.approx((2 + w3 + P.ALPHA * 4 / 6) / den)   # PGF_A: +11.1
+    assert p[fn["Prod C"]] == pytest.approx((1 + P.ALPHA * 1 / 6) / den)        # PGF_C: 1.1 only
+    # no PGFam of their own and no product match (1.1 is the only source): k/n, 1.0 at n = 1
+    assert p[fn["Prod B"]] == 1.0 and p[fn["Prod E"]] == 1.0
+    prov = jl(files(e3_dir, "asv_n1")["provenance"])
+    assert set(prov["probability_kn"]) == {fn["Prod A"], fn["Prod C"]}
+    assert all(v == 1.0 for v in prov["probability_kn"].values())
+    assert prov["pfunc"]["applied"] and prov["pfunc"]["n_built"] == 1
+    assert prov["pfunc"]["feature_resolution"] == {"own_alias": 2, "product_match": 0,
+                                                   "unresolved": 2, "features": 4}
 
 
 def test_prepare_pfunc_scope_store_fetch_and_shared_cache_untouched(world, monkeypatch):
@@ -295,8 +331,8 @@ def test_prepare_pfunc_scope_store_fetch_and_shared_cache_untouched(world, monke
     out = world["tmp"] / "out"
     ctx, meta = BSG.prepare_pfunc(AUDIT, str(out), mode="e3", pgfam_cache=world["pgfam"],
                                   catalogue=world["catalogue"], fetch=True, taxdb=None, log=None)
-    # in scope: asv_n2 and asv_n3 (n_selected >= 2); asv_n1 / asv_abst are not
-    assert meta["n_asvs_in_scope"] == 2
+    # in scope: every answered ASV, asv_n1 included (min_n 1 since 2026-12-17); asv_abst is not
+    assert meta["n_asvs_in_scope"] == 3
     assert calls == ["5.1"]
     assert jl(out / BSG.PFUNC_DIR / BSG.PFUNC_FETCHED) == {"5.1": ["PGF_A", "PGF_Z"]}
     saved = jl(out / BSG.PFUNC_DIR / BSG.PFUNC_STORE)
@@ -362,8 +398,8 @@ def test_serial_and_parallel_builders_agree_in_both_modes(world, monkeypatch):
         assert ms["asv_abst"]["status"] == "abstain"
     # kn builds carry no pfunc entries / files; e3 builds do
     assert "pfunc" not in ms_kn_entry(world) and ms["asv_n2"]["pfunc"]["applied"]
-    assert ms["_meta"]["pfunc"]["n_applied"] == 2          # asv_n2, asv_n3 (asv_n1: n = 1)
-    assert ms["_meta"]["pfunc"]["not_applied_by_reason"] == {"n_built < min_n": 1}
+    assert ms["_meta"]["pfunc"]["n_applied"] == 3          # every built ASV, asv_n1 (n = 1) too
+    assert ms["_meta"]["pfunc"]["not_applied_by_reason"] == {}
     for a in built:   # e3 vs kn: only probabilities differ
         for k in ("root", "genome_objects"):
             assert only_probabilities_differ(rb(files(world["tmp"] / "s_kn", a)[k]),
@@ -391,10 +427,12 @@ def test_retro_cli_matches_build_time_e3_and_never_touches_source(world, monkeyp
             for k in ("root", "genome_objects", "provenance"):
                 assert rb(files(out, a)[k]) == rb(files(world["tmp"] / "s_e3", a)[k]), (procs, a, k)
             assert man[a]["pfunc"] == e3m[a]["pfunc"]
-        for k in ("root", "genome_objects", "provenance"):      # n = 1: a byte copy
-            assert rb(files(out, "asv_n1")[k]) == rb(files(src_dir, "asv_n1")[k])
+        for k in ("root", "genome_objects"):      # n = 1 is re-priced too (min_n 1)
+            assert only_probabilities_differ(rb(files(src_dir, "asv_n1")[k]),
+                                             rb(files(out, "asv_n1")[k]))
+            assert rb(files(out, "asv_n1")[k]) != rb(files(src_dir, "asv_n1")[k])
         assert rb(out / "taxonomies" / "asv_n2.json") == rb(src_dir / "taxonomies" / "asv_n2.json")
-        assert man["_meta"]["pfunc"]["n_applied"] == 2 and man["asv_abst"]["status"] == "abstain"
+        assert man["_meta"]["pfunc"]["n_applied"] == 3 and man["asv_abst"]["status"] == "abstain"
         assert man["_meta"]["reweighted_from"]["build_dir"] == str(src_dir)
         assert man["_meta"]["selection"] == world["selection"]
     assert tree_digest(src_dir) == before
@@ -557,8 +595,10 @@ def test_cli_default_is_e3():
         ap = argparse.ArgumentParser()
         default_call(ap)
         a = ap.parse_args([])
-        assert a.pfunc == "e3" and a.pfunc_min_n == 2 and not a.pfunc_allow_stale_catalogue
+        # min_n 1 since 2026-12-17 (E3 prices every selection size); 2 up to then
+        assert a.pfunc == "e3" and a.pfunc_min_n == 1 and not a.pfunc_allow_stale_catalogue
         assert ap.parse_args(["--pfunc", "kn"]).pfunc == "kn"
+        assert ap.parse_args(["--pfunc-min-n", "2"]).pfunc_min_n == 2
 
 
 def test_default_e3_build_runs_offline_when_every_genome_is_cached(world, offline, monkeypatch):
@@ -570,7 +610,7 @@ def test_default_e3_build_runs_offline_when_every_genome_is_cached(world, offlin
     assert offline == []                                   # nothing fetched, no network used
     for m in (ms, mp_):
         pm = m["_meta"]["pfunc"]
-        assert pm["estimator"] == "E3" and pm["n_applied"] == 2
+        assert pm["estimator"] == "E3" and pm["n_applied"] == 3   # asv_n1 (n = 1) included
         assert pm["pgfam_store"]["genomes_absent"] == 0 and pm["pgfam_store"].get("fetched", 0) == 0
         assert m["asv_n2"]["pfunc"]["applied"] and m["asv_n3"]["pfunc"]["n_neighbours_missing"] == 0
     for a in BUILT:                                        # default == explicit e3, serial == parallel
@@ -595,8 +635,13 @@ def test_explicit_kn_reproduces_the_pre_e3_build(world, monkeypatch):
         assert m[a] == e and "pfunc" not in m[a]
         for k in KINDS4:
             assert rb(files4(world["tmp"] / "kn", a)[k]) == rb(files4(ref, a)[k]), (a, k)
+    # the ONLY kn-visible change of the 2026-12-17 pricing release: the recorded default
+    # min_n is 1, not 2.  The genome files, manifest entries and k/n values are unchanged
+    # (asserted byte-for-byte against the pfunc=None path above).
     assert m["_meta"]["pfunc"] == {"estimator": "kn", "estimator_id": "k/n",
-                                   "gating_rule": "k/n everywhere (--pfunc kn)", "min_n": 2}
+                                   "gating_rule": "k/n everywhere (--pfunc kn)", "min_n": 1}
+    assert cli(world, world["tmp"] / "kn_mn2", ["--pfunc", "kn", "--pfunc-min-n", "2"],
+               monkeypatch)["_meta"]["pfunc"]["min_n"] == 2
     # the input stamps (every mode): only OUT/pfunc/source_digests.json and two _meta keys
     assert os.listdir(world["tmp"] / "kn" / BSG.PFUNC_DIR) == [BSG.SOURCE_DIGESTS]
     st = os.stat(world["selection"])
@@ -864,7 +909,9 @@ def test_retro_input_drift_guards(world, monkeypatch):
     for a in ("asv_n2", "asv_n3"):
         assert m[a]["pfunc"]["reason"] == "inputs drifted since build: function_prevalence"
         assert_byte_copy(world["tmp"] / "ra", src, a)
-    assert m["_meta"]["pfunc"]["n_inputs_drifted"] == 2 and m["_meta"]["pfunc"]["n_applied"] == 0
+    # asv_n1 does not use 2.1 (its only rep is 1.1), so it is priced (min_n 1)
+    assert m["_meta"]["pfunc"]["n_inputs_drifted"] == 2 and m["_meta"]["pfunc"]["n_applied"] == 1
+    assert m["asv_n1"]["pfunc"]["applied"] is True
     # (b) the audit's selected genomes differ from what the build used; (c) record missing.
     # On a stamped build these are shadowed by the run-level sha256 check (test below), so
     # they are exercised on a legacy build, with --allow-audit-newer (the drifted audit is
@@ -898,7 +945,7 @@ def test_retro_input_drift_guards(world, monkeypatch):
     assert "allowed by --allow-audit-newer" in sa["result"]
     # legacy build, audit older than the manifest: runs without any flag
     rc, m = retro(world, leg, world["tmp"] / "rb_ok")
-    assert rc == 0 and m["_meta"]["pfunc"]["n_applied"] == 2
+    assert rc == 0 and m["_meta"]["pfunc"]["n_applied"] == 3
     assert m["_meta"]["pfunc"]["input_checks"]["selection_audit"]["result"] == \
         "audit not newer than the build"
 
@@ -932,7 +979,7 @@ def test_retro_stamped_audit_mismatch_keeps_kn_everywhere(world, monkeypatch):
     shutil.copyfile(world["selection"], cp)
     set_mtime(cp, time.time() + 100)
     rc, m = retro(world, src, world["tmp"] / "rc", selection=str(cp))
-    assert rc == 0 and m["_meta"]["pfunc"]["n_applied"] == 2
+    assert rc == 0 and m["_meta"]["pfunc"]["n_applied"] == 3
     assert m["_meta"]["pfunc"]["input_checks"]["selection_audit"]["result"] == "match"
 
 
@@ -967,7 +1014,7 @@ def test_retro_source_digest_guard_from_a_real_build(world, monkeypatch):
     for f in os.listdir(fresh):
         set_mtime(fresh / f, time.time() + 100)
     rc, m = retro(world, src, world["tmp"] / "rf", cache=str(fresh))
-    assert m["_meta"]["pfunc"]["n_applied"] == 2
+    assert m["_meta"]["pfunc"]["n_applied"] == 3
 
 
 def test_retro_legacy_build_cache_newer_than_build(world, monkeypatch):
@@ -1011,7 +1058,7 @@ def test_retro_errors_keep_kn_and_built_always_has_files(world, monkeypatch):
     real = P.reweight_asv
 
     def flaky(genome_obj, rec, *a, **k):
-        if rec and len(rec.get("selected") or []) == 2:      # asv_n2 only (n1's rec is None)
+        if rec and len(rec.get("selected") or []) == 2:      # asv_n2 only (n1 selected one)
             raise RuntimeError("estimator blew up")
         return real(genome_obj, rec, *a, **k)
     with monkeypatch.context() as mp:
@@ -1035,8 +1082,8 @@ def test_retro_errors_keep_kn_and_built_always_has_files(world, monkeypatch):
     with monkeypatch.context() as mp:
         mp.setattr(BSG, "_dump_json", dump_then_fail)
         rc, m = retro(world, src, world["tmp"] / "rp")
-    assert rc == 1 and m["_meta"]["pfunc"]["n_errors"] == 2
-    for a in ("asv_n2", "asv_n3"):
+    assert rc == 1 and m["_meta"]["pfunc"]["n_errors"] == 3    # every built ASV is in scope
+    for a in BUILT:
         assert m[a]["status"] == "built" and m[a]["pfunc"]["reason"] == "error: OSError: disk full"
         assert_byte_copy(world["tmp"] / "rp", src, a)
     # a broken source build: missing provenance (n3), truncated root (n2), missing root (n1)
@@ -1053,14 +1100,24 @@ def test_retro_errors_keep_kn_and_built_always_has_files(world, monkeypatch):
     assert "root" in m["asv_n1"]["error"]
     assert m["_meta"]["built"] == 0 and m["_meta"]["failed"] == 3
     assert m["_meta"]["pfunc"]["n_built_demoted_to_failed"] == 3
-    assert m["_meta"]["pfunc"]["n_built_demoted_unreadable_output"] == 1     # asv_n1
+    # in scope at min_n 1, so the missing root is an error, not a silent copy
+    assert m["_meta"]["pfunc"]["n_built_demoted_unreadable_output"] == 0
+    assert m["asv_n1"]["pfunc"]["reason"].startswith("error: FileNotFoundError")
     assert m["_meta"]["pfunc"]["n_errors_kept_kn"] == 0
+    # the copy path (an ASV outside the E3 scope) is demoted without any error: --pfunc-min-n 2
+    rc, m = retro(world, br, world["tmp"] / "rbr_mn2", extra=["--pfunc-min-n", "2"])
+    assert rc == 1 and m["_meta"]["pfunc"]["n_built_demoted_to_failed"] == 3
+    assert m["_meta"]["pfunc"]["n_built_demoted_unreadable_output"] == 1     # asv_n1
+    assert m["asv_n1"]["pfunc"]["reason"] == "n_built 1 < min_n 2"
+    assert "root" in m["asv_n1"]["error"]
     # FINDING 3: a truncated n = 1 root raises nothing (it is only copied) but must not stay
     # 'built' with an unparseable file
     br1 = world["tmp"] / "s_broken1"
     shutil.copytree(src, br1)
     (br1 / "asv_n1.json").write_bytes(rb(br1 / "asv_n1.json")[: len(rb(br1 / "asv_n1.json")) // 3])
-    rc, m = retro(world, br1, world["tmp"] / "rbr1", extra=["--procs", "2"])
+    # --pfunc-min-n 2 keeps asv_n1 out of scope, which is the copy path this guards
+    rc, m = retro(world, br1, world["tmp"] / "rbr1",
+                  extra=["--procs", "2", "--pfunc-min-n", "2"])
     assert rc == 1
     assert m["asv_n1"]["status"] == "failed" and "root" in m["asv_n1"]["error"]
     assert "copied from the source build" in m["asv_n1"]["error"]
@@ -1166,7 +1223,7 @@ def test_d100_pipeline_default_e3_and_refuses_any_existing_syn(tmp_path):
         r = run_pipe(tmp_path, env)
         assert r.returncode == 2 and f"[abort] SYN={syn} exists and is not empty" in r.stdout, \
             r.stdout
-        assert f"(PFUNC={pf or 'e3'})" in r.stdout and "_bvbrc_d100" in r.stdout
+        assert f"(PFUNC={pf or 'e3'} CONTENT=union)" in r.stdout and "_bvbrc_d100" in r.stdout
         assert "3ce12d0" in r.stdout
     r = run_pipe(tmp_path, {"OUT": str(out), "SYN": str(syn), "PFUNC": "bogus"})
     assert r.returncode == 2 and "PFUNC=bogus (must be kn or e3)" in r.stdout

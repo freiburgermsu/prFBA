@@ -43,7 +43,8 @@ def w(id1, x):
 
 # =========================================================================== constants
 def test_constants_match_stage_e_and_select_references():
-    assert (P.K, P.TAU, P.ALPHA, P.MIN_CLADE, P.MIN_N) == (100, 0.02, 2.0, 3, 2)
+    # MIN_N 1 since 2026-12-17 (Andrew: E3 prices every selection size, n = 1 included; it was 2)
+    assert (P.K, P.TAU, P.ALPHA, P.MIN_CLADE, P.MIN_N) == (100, 0.02, 2.0, 3, 1)
     assert P.COV_MIN == S.DEFAULT_KNOBS["cov_min"] == 0.90
     assert P.SWED_MAX == S.DEFAULT_KNOBS["swed_max"] == 0.02
     assert P.FAMILY_FLOOR == S.DEFAULT_KNOBS["family_floor"] == 0.865
@@ -441,13 +442,18 @@ def asv_fixture():
     return rec, store, cat
 
 
-def test_reweight_asv_kn_mode_and_n1_are_noops():
+def test_reweight_asv_kn_mode_and_below_min_n_are_noops():
+    """kn mode, and n_built below min_n, change nothing. n = 1 is a no-op only with an explicit
+    --pfunc-min-n 2 (the released value up to 2026-12-17): at the default min_n = 1 E3 prices it
+    (test_reweight_asv_e3_applied_at_n1)."""
     rec, store, cat = asv_fixture()
-    for kw in ({"mode": "kn", "n_built": 2}, {"mode": "e3", "n_built": 1}):
+    for kw in ({"mode": "kn", "n_built": 2}, {"mode": "e3", "n_built": 1, "min_n": 2}):
         g = make_genome()
         before = copy.deepcopy(g)
         diag, kn = P.reweight_asv(g, rec, make_sources(), store, cat, **kw)
         assert kn == {} and diag["applied"] is False and g == before
+    assert P.reweight_asv(make_genome(), rec, make_sources(), store, cat, mode="e3",
+                          n_built=1, min_n=2)[0]["reason"] == "n_built 1 < min_n 2"
     g = make_genome()
     diag, kn = P.reweight_asv(g, {"selected": [], "decisions": []}, make_sources(), store, cat,
                               n_built=3)
@@ -479,10 +485,44 @@ def test_reweight_asv_e3_applied_at_n2():
     assert P.required_genomes(rec, cat) == {"1.1", "2.1", "3.1", "m1", "m2", "m3"}
 
 
+def test_reweight_asv_e3_applied_at_n1():
+    """The 2026-12-17 default (MIN_N 1): E3 prices a single-source genome too, with exactly the
+    values it gives at n = 2 -- n gates E3, it is not an input to q (the neighbours, the prior and
+    the store are the same). min_n and n_built are recorded."""
+    rec, store, cat = asv_fixture()
+    g1, g2 = make_genome(), make_genome()
+    d1, kn1 = P.reweight_asv(g1, rec, make_sources(), store, cat, n_built=1)
+    _d2, kn2 = P.reweight_asv(g2, rec, make_sources(), store, cat, n_built=2)
+    assert d1["applied"] and d1["reason"] is None
+    assert (d1["n_built"], d1["min_n"]) == (1, 1)
+    assert kn1 == kn2 == {"asv_1": 1.0, "asv_2": 0.5, "asv_4": 1.0}
+    assert {f["id"]: f["probability"] for f in g1["features"]} == \
+        {f["id"]: f["probability"] for f in g2["features"]}
+    assert {c["id"]: c["probability"] for c in g1["cdss"]} == \
+        {c["id"]: c["probability"] for c in g2["cdss"]}
+
+
 def test_estimator_metadata():
     m = P.estimator_metadata()
     assert m["estimator"] == "E3" and m["neighbour_dedup"] == "species" and m["K"] == 100
     assert P.estimator_metadata(mode="kn")["estimator"] == "kn"
+    # the gating rule follows min_n and the gene-content rule (2026-12-17)
+    assert m["gating_rule"].startswith("E3 replaces k/n at every selection size (n >= 1)")
+    assert P.estimator_metadata(min_n=2)["gating_rule"] == (
+        "E3 replaces k/n only when >= 2 source genomes were built; otherwise (and for features "
+        "without a PGFam, or whose estimate is 0 although a built source genome carries them) "
+        "probability = k/n")             # the text the shipped builds' manifests carry
+    vote = P.estimator_metadata(content="VOTE|x")["gating_rule"]
+    # the vote genomes keep the vote's initial p, never k/n; the one stamp is uploaded for every
+    # object, so it also names the union-fallback genomes, whose base is k/n (review 2026-12-17)
+    assert vote.endswith(P.VOTE_FALLBACK_CLAUSE) and vote.count(P.VOTE_FALLBACK_CLAUSE) == 1
+    head = vote[:-len(P.VOTE_FALLBACK_CLAUSE)]
+    assert "k/n" not in head and "the vote's initial probability" in head
+    assert "the union genome kept" in P.VOTE_FALLBACK_CLAUSE and "k/n instead" in P.VOTE_FALLBACK_CLAUSE
+    v2 = P.estimator_metadata(min_n=2, content="VOTE|x")["gating_rule"]
+    assert v2.endswith(P.VOTE_FALLBACK_CLAUSE) and "k/n" not in v2[:-len(P.VOTE_FALLBACK_CLAUSE)]
+    # the union texts carry no fallback clause
+    assert P.VOTE_FALLBACK_CLAUSE not in P.estimator_metadata()["gating_rule"]
 
 
 # =========================================================================== fix round 2

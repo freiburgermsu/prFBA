@@ -1,0 +1,67 @@
+{
+ "samples": 1,
+ "by_status": {
+  "amendment 11": 1
+ },
+ "layer_status": {
+  "fmt_status_old": {
+   "ok": 1
+  },
+  "fmt_status_new": {
+   "ok": 1
+  },
+  "pool_status_old": {
+   "ok": 1
+  },
+  "pool_status_new": {
+   "ok": 1
+  },
+  "pool_compare_status": {
+   "ok": 1
+  },
+  "ch_status": {
+   "ok": 1
+  },
+  "ch_status_old": {
+   "ok": 1
+  },
+  "ch_status_new": {
+   "ok": 1
+  }
+ },
+ "amendment 11": {
+  "n": 1,
+  "same_build": 1,
+  "read_pair_agree_pooled": 0.9999824850602944,
+  "read_pair_agree_assigned_pooled": 0.9999407764590265,
+  "contig_agree_pooled": 0.9999717860820743,
+  "contig_agree_assigned_pooled": 0.999942394654224,
+  "hits_read_pair_agree_pooled": 0.9999403001308694,
+  "hits_read_pair_agree_assigned_pooled": 0.9999399591434308,
+  "hits_contig_agree_pooled": 0.9999380056414866,
+  "hits_contig_agree_assigned_pooled": 0.9999379171193543,
+  "genome_jaccard_min": 0.9998701130016885,
+  "iterations_old_sum": 11,
+  "iterations_new_sum": 4,
+  "old_build_wall_s_sum": 5714.0,
+  "old_build_peak_gib_max": 13.416873931884766,
+  "old_build_user_s_sum": 1427.61,
+  "old_build_sys_s_sum": 4231.98,
+  "new_build_wall_s_sum": 768.2,
+  "new_build_peak_gib_max": 15.58,
+  "new_build_user_s_sum": null,
+  "new_build_sys_s_sum": null,
+  "pooled_compared": 1,
+  "pooled_same_set": 1,
+  "queries_compared": 1,
+  "same_queries": 0,
+  "queries_gone_eq_a1": "1/1",
+  "attribution": {
+   "same": 1
+  },
+  "unexplained": [],
+  "stops_at_replay": 1,
+  "expect_0999": 1,
+  "meets_0999": 1
+ }
+}

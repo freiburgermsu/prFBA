@@ -333,7 +333,7 @@ Component by component (AUD sections 2–4; AUD line citations and cache sizes n
 |---|---|---|---|
 | PILOT R | 27,546 | 46.89 | Exactly landing 2's `clearinghouse/contigs/queries.fa` (re-checked by THIS) |
 | REBIN RES | 29,030 | 49.9 | Adds the A1 contigs (1,484; 3.06 Mbp) |
-| INV | 26,649 | 44.95 | Excludes 1.75 Mbp placed on a MAG below the A1 bar; a further 0.19 Mbp of the 1.94 Mbp gap is unexplained |
+| INV | 26,649 | 44.95 | Excludes 1.75 Mbp placed on a MAG below the A1 bar; the other 0.19 Mbp is R2_C_D2's 100 B1 contigs (185,613 bp), which INV counted as greedy members and landing 2 returns to the queries (`format.b1_counts` in the landing-2 gate); 797 + 100 = 897 contigs, the whole gap |
 
 ### 3.2 The two experiments use different designs; their numbers are not pooled
 
@@ -513,7 +513,8 @@ Component by component (AUD sections 2–4; AUD line citations and cache sizes n
 - CONCOCT: 2,314–4,176 s per sample for U and up to 6,452 s for F, at 2–4 threads and about 1 GB RAM.
 - DAS Tool: 16–73 s. CheckM2 with the cache: minutes. GUNC: 614 s for 27 bins at 8 threads.
 - MetaBAT2 1.5 kb: 379–863 s (REBIN draft).
-- About 1–2 h per sample, or about 40–80 lane-hours for 39 samples (est.), plus rerunning steps 6–9 where samples change (unknown).
+- About 1–2 h per sample, or about 40–80 lane-hours for 39 samples (est.), plus rerunning steps 6–9 where samples change.
+  - For scale (pipeline owner): the step-7/8 lane of 12-11 to 12-16 took about 4.7 days of FM for 38 runs, and a landing-2 greedy redo adds about 0.5–1.5 h per sample.
 - CONCOCT coverage tables are on FM for only 15 samples. FM's `rollout_poplar/` copies of the other 24 hold ≥1 kb depth but no coverage table and no raw binner output (THIS). The tables would come from poplar (not checked) or need remapping.
 
 **MEGAHIT re-assembly** of one sample's step-6 read pool (R2_C_D2: 12.2 M pairs, INV):
@@ -623,11 +624,13 @@ Component by component (AUD sections 2–4; AUD line citations and cache sizes n
      - Test the arm "non-MAG plus non-KEEP-MAG contigs"?
      - Test CheckM2 + GUNC selection in place of the DAS Tool score (verifier's addition)?
    - Option a: D1 (annotation) and D5 (self-derived references).
+   - Adoption, when it comes: new final MAGs write `mags_kept/` and the run's `final/`, which need your explicit OK. They would also change samples in the middle of switch-over B's old-vs-new comparison, so adopt nothing until that comparison is closed.
 2. **(b) Test CONCOCT `-l 1000` and MetaBAT2 `--minContig 1500` on several samples.**
    - Input: non-MAG plus non-KEEP-MAG contigs, as extra DAS Tool sets with kept MAGs frozen. Also score the raw bins directly with CheckM2 + GUNC.
    - Samples: R2_C_D2, R2A_B_H2O, R2_restored_H2O, plus one R1 and one SF2 sample. R1 and SF2 coverage tables are not on FM and need a read-only copy from poplar.
    - Two CONCOCT seeds, then CheckM2 + GUNC, a merge check, then refinement.
    - Write the bar before scoring; run on FM within 8 threads.
+   - Timing: the owner's redo lanes are rewriting these run dirs (`greedy/`, `pool/`, `clearinghouse/`). Start only after `lane.status` shows "gate ok" for each sample used (all expected around the night of 12-18/19); R2_C_D2 and R2_restored_H2O are already done. Reading only `final/`, depth and binner inputs is safe now, since the lanes never touch them.
 3. **(b) One MEGAHIT re-assembly** of R2_C_D2's step-6 read pool on FM (about 10–12 h, est.), binned and QC'd the same way. Size a site-level co-assembly only if it yields genomes.
 4. **(a) Steps a0 and a1**, which need no rule change:
    - a cross-sample MAG search for no-hit contigs;

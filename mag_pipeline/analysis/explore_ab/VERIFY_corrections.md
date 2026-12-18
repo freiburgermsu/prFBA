@@ -83,6 +83,7 @@
 13. **R2_C_D2 residual table (section 3.1).** The INV vs PILOT R gap is not fully explained.
     - INV has 26,649 contigs / 44.95 Mbp; PILOT R has 27,546 / 46.89 Mbp. The gap is 897 contigs / 1.94 Mbp.
     - INV's "no-hit on a MAG below the A1 bar" explains 1.75 Mbp of it; **0.19 Mbp is unexplained**.
+    - **Resolved 12-18 ~3:00 AM CST (pipeline owner; checked by the orchestrator):** the 0.19 Mbp is R2_C_D2's 100 B1 contigs, 185,613 bp (`/mnt/hot/magp_greedyB/redo_L2/R2_C_D2.gate.json`, `format.b1_counts`: contigs 100, contig_bp 185613). INV counted them as greedy members; landing 2 returns them to the queries. 797 below-bar + 100 B1 = 897 contigs, the whole gap.
     - Sources: `.../binning_inventory/per_sample.tsv`; `PIL/prep_info.json`.
 
 14. **"Unreconciled: REBIN says R2_B_D2 lacks ≥1 kb depth."** This can be reconciled.

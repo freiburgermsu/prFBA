@@ -1765,3 +1765,21 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     - Flagged: its five-sample next step must wait for "gate ok" on those samples' redo. Adopting new MAGs writes
       final/ and mags_kept/, needs Andrew's OK, and should wait until switch-over B's old-vs-new comparison is
       closed.
+- 12-19 ~4:15 AM CST, orchestrator: LANDING-2 REDO DONE. All 39 salterns runs have rc=0 and "lane: gate ok" in
+  /mnt/hot/magp_greedyB/redo_L2/lane.status. The last, R2A_B_H2O, passed at 3:48 AM. No refused, held or failed
+  sample.
+  - Units: magp-greedyL2-gate1, magp-greedyL2-gate23, magp-greedyL2-lanes and magp-greedyL2-pilot2, all from snapshot
+    greedy_L2_2026-12-17 (pre-merge pins copied in). Every build has stop_tol 0.001 (amendment 11).
+  - 38.1 h of lane wall time; the longest run took 1.55 h, and peak RSS reached 18.1 GB (R2_B_D2).
+  - The only waits were for taxfold's compare_old_new (by design). On FM CPU throughout; these stages have no GPU path.
+  - Totals over the 39 gate.json files (A1 bar cov >= 0.8 and id >= 0.96 for pairs; contigs >= 500 columns, no
+    identity floor; gate-reverted not excluded):
+    - A1 credits 45,704 contigs (113,941,208 bp) and 191,658 of 5,283,787 MAG-placed no-hit pairs.
+    - B1 removes 4,530 contigs and 6,946 pairs.
+    - The clearinghouse export holds 1,310,951 of 1,356,655 no-hit contigs and 586,262,691 pairs.
+    - Fold labels: 2,925 candidates, all failing QC, so all fold (flag only).
+  - Provenance: samples whose git_head was stamped after 6:35:19 AM on 12-18 name 89face7 (the vote-port merge). Their
+    files are the pinned pre-merge copies, and the per-file sha256s in the stage records are authoritative.
+  - Next: taxfold's old-vs-new rows for the chain samples (switch-over B's comparison), then the report to Andrew.
+    Still open with Andrew: the identity bars, the re-stamp scope, the 335-MAG probabilistic-genome forks plus the
+    class B scope, and the KBase refs in tracked files.

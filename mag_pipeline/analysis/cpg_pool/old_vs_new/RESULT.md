@@ -1,6 +1,6 @@
 # Old (taxfold chain) vs new (pipeline greedy stage) on the salterns production samples: result
 
-**DRAFT for the pipeline owner's review (Sat 2026-12-19, 7:30 PM CST). Andrew has not seen it.**
+Written Sat 2026-12-19, 7:30 PM CST. The pipeline owner reviewed it (two corrections applied, 7:37 PM CST).
 
 Pre-declaration: `PREDECLARE.md` beside this file, with Revisions 1 and 2 and the note of 2026-12-17. Andrew,
 2026-12-16: "compare the results between the new and old pipelines to assess value of the new pipeline".
@@ -143,8 +143,10 @@ Andrew is still reviewing this bar. Changing it re-runs only the format and the 
 | Gate checks: queries gone = A1 contigs; exported pairs = no-hit minus credited | 39 / 39; 39 / 39 | | |
 
 The 27-sample pair credit, 186,652 of 4,543,048 (4.11%), equals the figure given for the 0.96 bar in Revision 2 item 9.
-The owner also reports 2,925 fold candidates, all of which fail QC and fold. That number is the owner's and does not
-come from the gate records.
+Fold labels (39 samples, gate records, `evidence.fold_labels`):
+- 2,925 fold candidates: 2,750 FAILED_QC and 175 NOT_ASSESSABLE. No QC-passed genome is a candidate.
+- All 2,925 carry a fold label; 614 of them have no pooled target (`folds:no_pooled_target`).
+- The folded genomes hold 26,245,013 read pairs and 150,850 contigs.
 
 ### Contig queries (27 samples)
 
@@ -263,7 +265,7 @@ Before the redo, the owner built every chain sample through the stage at tol Non
 - **Code provenance of the redo lanes:**
   - The lanes ran from snapshot `greedy_L2_2026-12-17` with pinned pre-merge copies of the four prFBA files that the vote
     port changes.
-  - The live tree merged the port at 6:35 AM CST on 2026-12-18 (89face7, local). Run records written after that read
+  - The live tree merged the port at 6:35 AM CST on 2026-12-18 (89face7, pushed in 8fef613 on hardware-aware-alignment-dispatch). Run records written after that read
     `git_head` 89face7, but the files executed are the pinned copies.
   - To tell which code a build ran, read the per-file sha256, not `git_head`.
 - **Wall time:** confounded by load on FM and by the huge-page setting (above). It is descriptive only.

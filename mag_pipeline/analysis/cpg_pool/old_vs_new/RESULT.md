@@ -143,6 +143,7 @@ Andrew is still reviewing this bar. Changing it re-runs only the format and the 
 | Gate checks: queries gone = A1 contigs; exported pairs = no-hit minus credited | 39 / 39; 39 / 39 | | |
 
 The 27-sample pair credit, 186,652 of 4,543,048 (4.11%), equals the figure given for the 0.96 bar in Revision 2 item 9.
+
 Fold labels (39 samples, gate records, `evidence.fold_labels`):
 - 2,925 fold candidates: 2,750 FAILED_QC and 175 NOT_ASSESSABLE. No QC-passed genome is a candidate.
 - All 2,925 carry a fold label; 614 of them have no pooled target (`folds:no_pooled_target`).

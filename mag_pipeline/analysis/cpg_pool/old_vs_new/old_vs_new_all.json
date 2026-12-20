@@ -1,0 +1,94 @@
+{
+ "samples": 39,
+ "by_status": {
+  "amendment 11": 27,
+  "new only (amendment 11)": 12
+ },
+ "layer_status": {
+  "fmt_status_old": {
+   "ok": 27
+  },
+  "fmt_status_new": {
+   "ok": 39
+  },
+  "pool_status_old": {
+   "ok": 27
+  },
+  "pool_status_new": {
+   "ok": 39
+  },
+  "pool_compare_status": {
+   "ok": 27
+  },
+  "ch_status": {
+   "ok": 39
+  },
+  "ch_status_old": {
+   "ok": 27
+  },
+  "ch_status_new": {
+   "ok": 39
+  }
+ },
+ "amendment 11": {
+  "n": 27,
+  "same_build": 26,
+  "read_pair_agree_pooled": 0.9998117252476126,
+  "read_pair_agree_assigned_pooled": 0.9990811036065034,
+  "contig_agree_pooled": 0.9996719094028167,
+  "contig_agree_assigned_pooled": 0.999194272795299,
+  "hits_read_pair_agree_pooled": 0.9990448278170568,
+  "hits_read_pair_agree_assigned_pooled": 0.9990350296133073,
+  "hits_contig_agree_pooled": 0.9991290258649764,
+  "hits_contig_agree_assigned_pooled": 0.9991271092681482,
+  "genome_jaccard_min": 0.9883211678832117,
+  "iterations_old_sum": 391,
+  "iterations_new_sum": 189,
+  "old_build_wall_s_sum": 199204.39,
+  "old_build_peak_gib_max": 17.772994995117188,
+  "old_build_user_s_sum": 34591.689999999995,
+  "old_build_sys_s_sum": 163919.86,
+  "new_build_wall_s_sum": 20592.5,
+  "new_build_peak_gib_max": 18.12,
+  "new_build_user_s_sum": null,
+  "new_build_sys_s_sum": null,
+  "pooled_compared": 27,
+  "pooled_same_set": 27,
+  "queries_compared": 27,
+  "same_queries": 0,
+  "queries_gone_eq_a1": "27/27",
+  "attribution": {
+   "same": 26,
+   "amendment_11": 1
+  },
+  "unexplained": [],
+  "stops_at_replay": 27,
+  "expect_0999": 16,
+  "meets_0999": 16
+ },
+ "new only (amendment 11)": {
+  "n": 12,
+  "samples": [
+   "R2_restored_C_black",
+   "R2_restored_D_shore",
+   "R2_restored_H2O",
+   "SF2_A_D1",
+   "SF2_A_D2",
+   "SF2_A_H2O",
+   "SF2_B_D1",
+   "SF2_B_D2",
+   "SF2_B_H2O",
+   "SF2_C_D1",
+   "SF2_C_D2",
+   "SF2_C_H2O"
+  ],
+  "iterations_new_sum": 102,
+  "alive_new_median": 8038.5,
+  "stop_reasons": {
+   "tolerance": 11,
+   "limit": 1
+  },
+  "build_wall_s_sum": 13097.900000000001,
+  "build_peak_gib_max": 13.51
+ }
+}

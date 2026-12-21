@@ -1783,3 +1783,36 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Next: taxfold's old-vs-new rows for the chain samples (switch-over B's comparison), then the report to Andrew.
     Still open with Andrew: the identity bars, the re-stamp scope, the 335-MAG probabilistic-genome forks plus the
     class B scope, and the KBase refs in tracked files.
+- 12-20 ~10:50 PM CST, orchestrator: A1 RULE OF 12-20 LANDED (format version 3) AND THE 39-RUN FORMAT REDO STARTED.
+  - The rule, Andrew 12-20 (CST), from the taxfold session's cards and messages:
+    - 9:37 PM: read pairs need identity >= 0.92, at any coverage, with c > 0.
+    - 9:39 PM: modeling credit goes only to QC-passing MAGs (keep_final 1 in final/refine_summary.tsv).
+    - 9:49 PM: save the mappings to failing MAGs and clustered genomes.
+    - 10:01 PM: move a fragment on a failing MAG to the passing MAG with the most own matched bases among those that
+      clear the same bar. Ties go to build order and are flagged. A fragment with no such MAG is recorded only and
+      stays a clearinghouse query.
+    - Contigs are unchanged: >= 500 columns, no identity floor, gate-reverted contigs not excluded.
+  - Code and tests:
+    - c1923a3: six a1_bar.py constants; new route residual_mag_failed_qc; new a1_fragments columns; new
+      b1_fragments.parquet; landing2_gate mirrors the gate and the move. 1528 tests pass; golden file regenerated
+      (format outputs only).
+    - 7d4d516 and 5796433: analysis/greedy_stage/l3_compare.py, which checks each redo against its format-2 records.
+    - taxfold merged vote-default on top (558282e). It changes nothing under mag_pipeline/. I pushed it.
+  - Redo setup:
+    - Snapshot greedy_L3_2026-12-20, with real copies of the pre-merge pins (sha256 checked).
+    - OUTD /mnt/hot/magp_greedyB/redo_L3 (redo_L2 kept). Format-2 records of all 39 runs in redo_L3/pre_format3.
+    - Lists /mnt/hot/magp_greedyB/list_L3_*.txt.
+    - All 39 kept hit tables were searched with the every-no-hit set, so there is no re-search.
+  - Gate samples: R1_A_D1 and R1_A_H2O (shadow hits) and R2_restored_C_black (saved hits). All three have rc=0,
+    "gate ok" and pass l3_compare.
+    - Pairs on the placed MAG at the 0.92 bar equal a1_pair_bar's production counts: 63,206 and 2,632,797.
+    - Old credit equals the 0.96 column: 535 and 160,610.
+    - Contigs: direct + bar-passing on a failing MAG = the old credit.
+    - Each run took 10-17 min and peaked under 11.1 GB. The sketch and both sylph profiles were remade.
+  - The 36 others run as units magp-greedyL3-lane-a, -b (shadow, 13 + 12) and -saved (11), 8 threads each, on FM CPU
+    (these stages have no GPU path).
+    - magp-greedyL3-stopwatch touches redo_L3/STOP on any gate FAILED or non-zero rc.
+  - Next:
+    - l3_compare on all 39 into analysis/greedy_stage/l3/.
+    - Check the sums: 4,009,623 pairs at 0.92 over the 27 chain samples; 45,704 old contig credit over the 39.
+    - Send the totals to taxfold for RESULT.md.

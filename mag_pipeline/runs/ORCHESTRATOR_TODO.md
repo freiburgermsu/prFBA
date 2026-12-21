@@ -1816,3 +1816,22 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     - l3_compare on all 39 into analysis/greedy_stage/l3/.
     - Check the sums: 4,009,623 pairs at 0.92 over the 27 chain samples; 45,704 old contig credit over the 39.
     - Send the totals to taxfold for RESULT.md.
+- 12-21 2:35 AM CST, orchestrator: L3 REDO DONE.
+  - All 39 runs have rc=0 and "gate ok"; the last finished at 2:29 AM. Nothing was held, refused or failed; the stopwatch stayed quiet.
+  - l3_compare passes on all 39 (883bfba, analysis/greedy_stage/l3/).
+  - Exact reconciliations:
+    - 27 chain samples: pairs clearing 0.92 on their placed MAG = 4,009,623; old credit = 186,652.
+    - 39 samples: contig credit plus bar-passing contigs on failing MAGs = the old 45,704; old pair credit 191,658;
+      placed pairs 5,283,787.
+  - New totals over 39:
+    - Credit goes to the 1,054 QC-passing MAGs only.
+    - Contigs: 30,852 (30,333 direct, 519 moved), 67.7 Mbp. Pairs: 3,946,888 (3,912,991 direct, 33,897 moved).
+    - Recorded only: 23,868 contigs and 862,945 pairs. B1: 11,476. Fold labels: 2,925.
+    - Queries: contigs 1,310,951 -> 1,325,803; pairs 586,262,691 -> 582,507,461.
+    - R1_A_H2O__concoct.bin.027 holds 65.1% of the pair credit.
+  - Moved contigs are credited at a median identity of 0.81 (no contig identity floor). Flagged to taxfold as a
+    possible one-constant change.
+  - Totals sent to taxfold for RESULT.md. Lane wall time was ~3.7 h; runs took 10-17 min and peaked at 11.1 GB, on
+    FM CPU (no GPU path).
+  - Still open with Andrew: the re-stamp scope; the 335-MAG forks F1-F4 and the class B scope; the KBase refs in
+    tracked files; the DAS/GUNC rerun scope (sized 12-20).

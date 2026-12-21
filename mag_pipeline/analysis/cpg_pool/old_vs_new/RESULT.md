@@ -344,7 +344,7 @@ both rules and re-runs the format and the export, with no rebuild. The new total
   - Median credit per MAG (IQR): 618 read pairs (270–1,244), and 11 contigs (4–31) over the 961 MAGs with any.
 - **Clearinghouse queries.** Changed by exactly the credit moved (contigs 1,310,951 → 1,325,803; read pairs 586,262,691 → 582,507,461). The joint sylph profile was remade in all 39 runs, with no re-search. The build, genome sets, pool QC and fold labels are unchanged in every sample.
 - **Caveats:**
-  - (a) **One MAG holds most of the pair credit.** R1_A_H2O `concoct.bin.027` alone holds 2,568,420 credited pairs, 65.1% of the total. The other 38 samples hold 1,361,319, a median of 29,948 per sample.
+  - (a) **One MAG holds most of the pair credit.** R1_A_H2O `concoct.bin.027` alone holds 2,568,420 credited pairs, 65.1% of the total. The other 38 samples hold 1,361,319, a median of 29,480 per sample.
   - (b) **Moved contigs are credited at low identity.** The 519 moved contigs are credited at a median identity of 0.81 (5–95%: 0.76–0.93) on the receiving MAG, because the contig bar has columns only. A contig identity floor is a one-constant change in `a1_bar.py` plus a format-only redo of about 3.5 h, if Andrew wants one.
   - (c) **Moved read pairs are short partial alignments.** The 33,897 moved pairs have a median of 71 aligned columns of about 300 (median coverage 0.24), credited at a median identity of 0.993. The any-coverage bar allows this.
   - (d) **Ties.** 22,349 credited fragments had their placement decided by a build tie, and 513 moves were decided by a tie between passing MAGs (flagged). These follow from crediting many more pairs; placed tie flags are unchanged.

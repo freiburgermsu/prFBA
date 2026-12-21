@@ -47,7 +47,7 @@ saves the slim store to OUT/pfunc/pgfam_store.json, and hands the store to the w
 the pool initializer of a fork-context pool (inherited copy-on-write, read-only; nothing is
 re-loaded per worker).
 
---content vote (default union; see build_synthetic_genomes.py GENE CONTENT): the parent builds the
+--content vote (the default since 2026-12-20; --content union for the merge; see build_synthetic_genomes.py GENE CONTENT): the parent builds the
 PGFam store (one pass, shared with E3), then computes each answered ASV's vote up to its carriers
 and warms the genome cache for the selected genomes plus each voted family's rank-0 carrier (the
 expected donor) BEFORE the pool forks; a worker whose donor walk goes further down loads a cached
@@ -193,6 +193,7 @@ def main():
     # E3 (the default) needs a current clade catalogue: fail now, not after selection/warm
     preflight = BSG.pfunc_preflight(args.pfunc, args.pfunc_catalogue, args.pfunc_pgfam_cache,
                                     allow_stale=args.pfunc_allow_stale_catalogue)
+    BSG.content_outdir_guard(out_dir, args.content)
     content_pre = BSG.content_preflight(args.content, args.pfunc_pgfam_cache, builder="fast")
     if args.selection:
         # ---- 1'. a prebuilt audit (no selection run) ----

@@ -21,4 +21,7 @@ export FASTA=/home/freiburger/Documents/codiffusion_bioreactor/new_data/dna-sequ
 export TAXCSV=/home/freiburger/Documents/codiffusion_bioreactor/new_data/taxonomy_codif_all.csv
 export OUT=/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_alignment_hits_d100
 export SYN=/home/freiburger/Documents/codiffusion_bioreactor/synthetic_genomes_bvbrc_d100
+# the union build (align + tie-set build): explicit since the builders' default became the
+# consensus vote (2026-12-20); the vote build is run_codif_vote_d100.sh, from this build's audit
+export CONTENT=union
 exec /bin/bash /home/freiburger/Documents/prFBA/deployment_d100/d100_pipeline.sh

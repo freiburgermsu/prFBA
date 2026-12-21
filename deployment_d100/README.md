@@ -682,8 +682,10 @@ $OVERLAY`, `deployment_stats.py` (on the union's audit and hits), and
 `mapping_provenance.json`). The unit's output goes to the journal (`journalctl --user -u ...`).
 
 **Guards (all new in `d100_pipeline.sh` and `build_d100.py`).**
-- `CONTENT=${CONTENT:-$CONTENT_DEFAULT}`, with `CONTENT_DEFAULT=union` taken from the builder, so an
-  unset `CONTENT` cannot silently change a union build.
+- `CONTENT=${CONTENT:-$CONTENT_DEFAULT}`, with `CONTENT_DEFAULT` taken from the builder: `vote` since
+  2026-12-20 (was `union`). A vote build needs a union build's selection, so an unset `CONTENT` with
+  `STAGE=all` or `align` stops with rc 2 and says to pass `CONTENT=union`; `run_codif_d100.sh` and
+  `run_emilykin_d100.sh` (the union builds) export `CONTENT=union`.
 - `CONTENT=vote` is accepted **only** with `STAGE=build`, a non-empty `SELECTION_IN`, an existing
   PGFam cache and clade catalogue, and an absolute `OVERLAY` that is neither the shared cache nor a
   file. A non-empty `SYN` aborts, naming `PFUNC` and `CONTENT`.
@@ -799,7 +801,7 @@ against KBase or a real vote build.
 | `deployment_stats.py` | selection (+hits, +provenance) -> stats JSON; the published counting method |
 | `tieset_gene_cache.py` | small exact PGFam cache for an exact-tie union build |
 | `build_d100.py` | build_synthetic_genomes_parallel + User-Agent fix + tie-set guard + gc.freeze + atomic cache writes; `--pfunc` default e3 passes through (section 9); BV-BRC PATRIC annotation only (section 10); `--content vote` refuses a non-empty `--out-dir` (section 12) |
-| `d100_pipeline.sh` | the 5-stage pipeline (env-configured); `CONTENT` (default union) selects the vote build stage, with the overlay and taxdump guards (section 12) |
+| `d100_pipeline.sh` | the 5-stage pipeline (env-configured); `CONTENT` (default vote since 2026-12-20; the union wrappers set `CONTENT=union`) selects the vote build stage, with the overlay and taxdump guards (section 12) |
 | `run_codif_d100.sh`, `run_emilykin_d100.sh` | deployment A / B entry points (STAGE=align/build/all); SYN = the BV-BRC-only `synthetic_genomes_bvbrc_d100` |
 | `run_codif_vote_d100.sh`, `run_emilykin_vote_d100.sh` | the consensus-vote build of A / B (STAGE=build, CONTENT=vote); SYN = `synthetic_genomes_vote_bvbrc_d100`, selection read from the union build (section 12) |
 | `kbase_upload_vote_d100.sh` | the vote builds as new versions of the same objects + `*_d100_vote` GenomeSets (section 12; `DRY_RUN=1` is the default) |

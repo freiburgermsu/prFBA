@@ -266,18 +266,43 @@ def test_T1_union_context_is_byte_identical_to_no_context(world):
                 assert rb(files(a, asv)[k]) == rb(files(b, asv)[k]), (pf, asv, k)
 
 
-def test_T1_cli_union_default_equals_explicit_union(world, monkeypatch):
-    assert BSG.CONTENT_DEFAULT == "union"
+def test_T1_cli_default_is_vote_and_equals_explicit_vote(world, monkeypatch):
+    """The default is the consensus vote since 2026-12-20 (Andrew: "use the consensus as the default
+    for probabilistic genome reconstruction"): a run without --content equals --content vote."""
+    assert BSG.CONTENT_DEFAULT == "vote"
     for par in (False, True):
-        m0 = run_cli(world, world["tmp"] / f"d{par}", monkeypatch, parallel=par)
-        m1 = run_cli(world, world["tmp"] / f"u{par}", monkeypatch, parallel=par, content="union")
-        assert "content" not in m0["_meta"] and "content_meta" not in m0["_meta"]
+        m0 = run_cli(world, world["tmp"] / f"dv{par}", monkeypatch, parallel=par)
+        m1 = run_cli(world, world["tmp"] / f"ev{par}", monkeypatch, parallel=par, content="vote")
+        assert m0["_meta"]["content"] == m1["_meta"]["content"] == CV.RULE_ID
         assert {k: v for k, v in m0.items() if k != "_meta"} == \
             {k: v for k, v in m1.items() if k != "_meta"}
         for a in BUILT:
             for k in ("root", "genome_objects", "provenance"):
-                assert rb(files(world["tmp"] / f"d{par}", a)[k]) == \
-                    rb(files(world["tmp"] / f"u{par}", a)[k])
+                assert rb(files(world["tmp"] / f"dv{par}", a)[k]) == \
+                    rb(files(world["tmp"] / f"ev{par}", a)[k]), (par, a, k)
+
+
+def test_T1_cli_explicit_union_has_no_content_stamp(world, monkeypatch):
+    for par in (False, True):
+        m1 = run_cli(world, world["tmp"] / f"u0{par}", monkeypatch, parallel=par, content="union")
+        assert "content" not in m1["_meta"] and "content_meta" not in m1["_meta"]
+
+
+def test_T1_cli_refuses_mixing_content_in_an_existing_build(world, monkeypatch):
+    """A run that relies on the default (vote) must not write into an existing union build, nor
+    the reverse: the builders refuse before writing anything."""
+    for par in (False, True):
+        u = world["tmp"] / f"mixu{par}"
+        run_cli(world, u, monkeypatch, parallel=par, content="union")
+        before = {p: rb(p) for p in sorted(u.rglob("*")) if p.is_file()}
+        with pytest.raises(SystemExit, match="refusing --content vote"):
+            run_cli(world, u, monkeypatch, parallel=par)                  # the default, vote
+        assert {p: rb(p) for p in sorted(u.rglob("*")) if p.is_file()} == before
+        v = world["tmp"] / f"mixv{par}"
+        run_cli(world, v, monkeypatch, parallel=par, content="vote")
+        with pytest.raises(SystemExit, match="refusing --content union"):
+            run_cli(world, v, monkeypatch, parallel=par, content="union")
+        run_cli(world, u, monkeypatch, parallel=par, content="union")      # continuing is allowed
 
 
 def test_T1_mag_pipeline_call_shape_unchanged():
@@ -555,7 +580,7 @@ def test_vote_genome_object_and_merge_rule(world):
 
 
 def test_T9_abstention_and_coverage_parity(world, monkeypatch):
-    mu = run_cli(world, world["tmp"] / "su", monkeypatch)
+    mu = run_cli(world, world["tmp"] / "su", monkeypatch, content="union")
     mv = run_cli(world, world["tmp"] / "sv", monkeypatch, content="vote")
     assert {a: e["status"] for a, e in mu.items() if a != "_meta"} == \
         {a: e["status"] for a, e in mv.items() if a != "_meta"}
@@ -1269,7 +1294,8 @@ def _frozen_digests(out, tmp):
 
 
 def test_T1_union_builds_equal_the_pre_port_code(world, frozen, monkeypatch):
-    """The serial and parallel builders, with no --content and with --content union, write the
+    """The serial and parallel builders with --content union (the default until 2026-12-20, when
+    it became vote: test_T1_cli_default_is_vote_and_equals_explicit_vote) write the
     same per-ASV files and manifest entries as the 19ea8ac builders did.  Three arms: the
     released default (E3 at every n, which the 19ea8ac code reproduces when it is run with
     --pfunc-min-n 1 -- the fixture's 'e3n1' arms), --pfunc-min-n 2 (19ea8ac's own default --
@@ -1278,7 +1304,7 @@ def test_T1_union_builds_equal_the_pre_port_code(world, frozen, monkeypatch):
                            ("kn", (), "kn")):
         for par in (False, True):
             exp = frozen["builds"][f"{key}_{'par' if par else 'ser'}"]
-            for content in (None, "union"):
+            for content in ("union",):
                 out = world["tmp"] / f"fz_{key}_{par}_{content}"
                 run_cli(world, out, monkeypatch, parallel=par, pfunc=pf, content=content,
                         extra=extra)

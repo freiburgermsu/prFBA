@@ -100,7 +100,8 @@ def old_run(OLD, WORLD, OUT):
         for par in (False, True):
             out = os.path.join(tmp, f"{key}_{'par' if par else 'ser'}")
             common = ["--selection", selp, "--out-dir", out, "--genome-cache-dir", cache, "--pfunc", pf,
-                      "--pfunc-pgfam-cache", pg, "--pfunc-catalogue", cat, "--pfunc-no-fetch", *extra]
+                      "--pfunc-pgfam-cache", pg, "--pfunc-catalogue", cat, "--pfunc-no-fetch", *extra,
+                      "--content", "union"]     # explicit since the default became vote (2026-12-20)
             sys.argv = (["build_synthetic_genomes_parallel.py", *common, "--procs", "2", "--io-workers", "2"]
                         if par else ["build_synthetic_genomes.py", *common])
             os.chdir(tmp)

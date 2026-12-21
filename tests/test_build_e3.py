@@ -364,7 +364,7 @@ def run_serial(world, out, mode, monkeypatch):
     argv = ["build_synthetic_genomes.py", "--selection", world["selection"], "--out-dir", str(out),
             "--genome-cache-dir", world["cache"], "--pfunc", mode,
             "--pfunc-pgfam-cache", world["pgfam"], "--pfunc-catalogue", world["catalogue"],
-            "--pfunc-no-fetch"]
+            "--pfunc-no-fetch", "--content", "union"]     # E3 on the union (vote: test_consensus_vote)
     monkeypatch.setattr(sys, "argv", argv)
     monkeypatch.chdir(world["tmp"])
     BSG.main()
@@ -375,7 +375,7 @@ def run_parallel(world, out, mode, monkeypatch, procs=2):
     argv = ["build_synthetic_genomes_parallel.py", "--selection", world["selection"],
             "--out-dir", str(out), "--genome-cache-dir", world["cache"], "--procs", str(procs),
             "--io-workers", "2", "--pfunc", mode, "--pfunc-pgfam-cache", world["pgfam"],
-            "--pfunc-catalogue", world["catalogue"], "--pfunc-no-fetch"]
+            "--pfunc-catalogue", world["catalogue"], "--pfunc-no-fetch", "--content", "union"]
     monkeypatch.setattr(sys, "argv", argv)
     monkeypatch.chdir(world["tmp"])
     BSGP.main()
@@ -583,6 +583,8 @@ def cli(world, out, extra, monkeypatch, parallel=False, pgfam=None, catalogue=No
              "--genome-cache-dir", cache or world["cache"],
              "--pfunc-pgfam-cache", pgfam or world["pgfam"],
              "--pfunc-catalogue", catalogue or world["catalogue"]] + list(extra)
+    if not any(a == "--content" or a.startswith("--content=") for a in extra):
+        argv += ["--content", "union"]     # these tests are E3 on the union build (default vote since 12-20)
     monkeypatch.setattr(sys, "argv", argv)
     monkeypatch.chdir(world["tmp"])
     (BSGP.main if parallel else BSG.main)()
@@ -1183,7 +1185,7 @@ def test_build_d100_selection_says_tieset_guard_not_applicable(world):
            "--tieset", str(tie), "--selection", world["selection"], "--out-dir", str(out),
            "--genome-cache-dir", world["cache"], "--procs", "1", "--io-workers", "1",
            "--pfunc-pgfam-cache", world["pgfam"], "--pfunc-catalogue", world["catalogue"],
-           "--pfunc-no-fetch"]
+           "--pfunc-no-fetch", "--content", "union"]    # a tie-set build is a union build
     r = subprocess.run(cmd, cwd=world["tmp"], capture_output=True, text=True, timeout=300)
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
     assert "tie-set guard not applicable with --selection" in r.stdout
@@ -1201,11 +1203,31 @@ PIPE = os.path.join(ROOT, "deployment_d100", "d100_pipeline.sh")
 
 
 def run_pipe(tmp, env_extra, script=PIPE):
-    env = {k: v for k, v in os.environ.items() if k != "PFUNC"}
+    """d100_pipeline.sh on the union path (CONTENT=union unless env_extra sets CONTENT: these are
+    the union build's tests; the vote default is tested in test_consensus_vote.py)."""
+    env = {k: v for k, v in os.environ.items() if k not in ("PFUNC", "CONTENT")}
     env.update(NAME="t_d100", FASTA="/nonexistent.fasta", TAXCSV="/nonexistent.csv",
-               STAGE="build", MIN_AVAIL_GB="0", **env_extra)
+               STAGE="build", MIN_AVAIL_GB="0", CONTENT="union")
+    env.update(env_extra)
+    if env.get("CONTENT") is None:
+        env.pop("CONTENT")
     return subprocess.run(["/bin/bash", script], env=env, capture_output=True, text=True,
                           timeout=120)
+
+
+def test_d100_pipeline_default_content_vote_refuses_align_and_all(tmp_path):
+    """CONTENT defaults to vote since 2026-12-20, and a vote build needs a union build's selection:
+    STAGE=all or align without CONTENT=union stops before anything is written, and says how to run
+    the union build (run_codif_d100.sh / run_emilykin_d100.sh set CONTENT=union)."""
+    out, syn = tmp_path / "hits_d100", tmp_path / "syn_d100"
+    for stage in ("all", "align"):
+        r = run_pipe(tmp_path, {"OUT": str(out), "SYN": str(syn), "STAGE": stage, "CONTENT": None})
+        assert r.returncode == 2 and "content=vote" in r.stdout, r.stdout
+        assert "pass CONTENT=union" in r.stdout, r.stdout
+        assert not out.exists() and not syn.exists()
+    for dep in ("codif", "emilykin"):
+        assert "export CONTENT=union" in open(os.path.join(ROOT, "deployment_d100",
+                                                           f"run_{dep}_d100.sh")).read()
 
 
 def test_d100_pipeline_default_e3_and_refuses_any_existing_syn(tmp_path):

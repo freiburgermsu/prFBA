@@ -22,4 +22,7 @@ export FASTA=/home/freiburger/Documents/EmilyKin/asvs.fasta
 export TAXCSV=/home/freiburger/Documents/EmilyKin/bvbrc_embedding_hits/inputs/taxonomy.csv
 export OUT=/home/freiburger/Documents/EmilyKin/bvbrc_alignment_hits_d100
 export SYN=/home/freiburger/Documents/EmilyKin/synthetic_genomes_bvbrc_d100
+# the union build (align + tie-set build): explicit since the builders' default became the
+# consensus vote (2026-12-20); the vote build is run_emilykin_vote_d100.sh, from this build's audit
+export CONTENT=union
 exec /bin/bash /home/freiburger/Documents/prFBA/deployment_d100/d100_pipeline.sh

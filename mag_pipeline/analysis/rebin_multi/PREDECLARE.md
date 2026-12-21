@@ -186,7 +186,7 @@ It uses the explore tables of 2026-12-17 (`ch_value/p2_*`, `p34_*`, `p1_*`), wit
   - at most about 26 threads of ours at once.
 - **Writes** go only under `/mnt/hot/prfba_taxfold_runs/explore_ab/{multi,reasm}/` and this folder. Nothing is written under `runs/`, `rollout/`, `mags_kept/`, `qc/` or any `final/`.
 
-## 11. Amendment 1, 2026-12-21 about 10:05 AM CST (before any N, Q or A cell was scored)
+## 11. Amendment 1, 2026-12-21 about 9:55 AM CST (before any N, Q or A cell was scored)
 
 At the time of writing, cells B at 0.5 and 0.3 had been run on all five samples. Gate 1 passes on all five: cell B at 0.5 equals production's DAS Tool contig2bin exactly. Gate 2 passes on R2_C_D2: max |Δ completeness| 0.70, max |Δ contamination| 0.31, KEEP equal (30 = 30). In a code test, R2_C_D2's B at 0.3 was also evaluated, with GUNC still incomplete: 0 gains. R2_C_D2 is a seen sample and does not count for the bar. No other cell had been evaluated.
 

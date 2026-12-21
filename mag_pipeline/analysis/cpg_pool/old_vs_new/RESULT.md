@@ -322,3 +322,30 @@ content as possible within reason".
 The landing-2 totals and the clearinghouse and read sections above were made under the earlier bar. The build
 comparison (verdict, genome sets, pool outcomes, cost) does not depend on A1 and stands. The pipeline owner implements
 both rules and re-runs the format and the export, with no rebuild. The new totals will be added here.
+
+## Note added 2026-12-21, about 9:55 AM CST: A1 totals under the 12-20 rule (all 39 samples)
+
+**The redo.** The pipeline owner ran the format-3 redo (L3) on all 39 runs. Every run returned rc=0 and passed its gate and `l3_compare`; the last finished at 2:29 AM CST on 12-21. Results are pushed as 883bfba (`mag_pipeline/analysis/greedy_stage/l3/l3_summary.json`, `l3_per_sample.tsv`, `l3_mag_credit.tsv`). The figures below were checked against `l3_summary.json`.
+
+| A1 credit, 39 samples | Contigs | Read pairs |
+|---|---|---|
+| Credited, old rule (cov ≥ 0.8, id ≥ 0.96; any MAG) | 45,704 (113.9 Mbp) | 191,658 |
+| Credited, 12-20 rule (id ≥ 0.92, any coverage; QC-passing MAGs) | 30,852 (67.7 Mbp) | 3,946,888 |
+| Direct, on the placed MAG | 30,333 | 3,912,991 |
+| Moved to a passing MAG | 519 | 33,897 |
+| Placed on a QC-failing MAG | 24,387 | 896,842 |
+| of which clearing the bar on that MAG | 15,371 | 645,098 |
+| Recorded only (mapping saved, still a query) | 23,868 | 862,945 |
+
+- **Contigs.** About a third of the old contig credit (15,371 of 45,704) was on MAGs that fail QC. That credit is now removed or moved. The contig bar (≥ 500 aligned columns) is unchanged.
+- **MAGs.**
+  - All 1,054 QC-passing MAGs now take credit; under the old rule 1,323 MAGs did.
+  - 340 failing MAGs have placements but hold no credit.
+  - Median credit per MAG (IQR): 618 read pairs (270–1,244), and 11 contigs (4–31) over the 961 MAGs with any.
+- **Clearinghouse queries.** Changed by exactly the credit moved (contigs 1,310,951 → 1,325,803; read pairs 586,262,691 → 582,507,461). The joint sylph profile was remade in all 39 runs, with no re-search. The build, genome sets, pool QC and fold labels are unchanged in every sample.
+- **Caveats:**
+  - (a) **One MAG holds most of the pair credit.** R1_A_H2O `concoct.bin.027` alone holds 2,568,420 credited pairs, 65.1% of the total. The other 38 samples hold 1,361,319, a median of 29,948 per sample.
+  - (b) **Moved contigs are credited at low identity.** The 519 moved contigs are credited at a median identity of 0.81 (5–95%: 0.76–0.93) on the receiving MAG, because the contig bar has columns only. A contig identity floor is a one-constant change in `a1_bar.py` plus a format-only redo of about 3.5 h, if Andrew wants one.
+  - (c) **Moved read pairs are short partial alignments.** The 33,897 moved pairs have a median of 71 aligned columns of about 300 (median coverage 0.24), credited at a median identity of 0.993. The any-coverage bar allows this.
+  - (d) **Ties.** 22,349 credited fragments had their placement decided by a build tie, and 513 moves were decided by a tie between passing MAGs (flagged). These follow from crediting many more pairs; placed tie flags are unchanged.
+- **Compute.** FM CPU, 3 lanes × 8 threads, 10–17 min per run, peak 11.1 GB. These stages have no GPU path.

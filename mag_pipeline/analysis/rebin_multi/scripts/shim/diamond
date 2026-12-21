@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /home/freiburger/Documents/py_venv/bin/python -I /home/freiburger/Documents/prFBA-taxfold/mag_pipeline/analysis/rebin_multi/scripts/dmnd_cache.py "$@"

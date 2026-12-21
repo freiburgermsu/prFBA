@@ -46,6 +46,9 @@ arms = pd.DataFrame(rows)
 bar = []
 for (pool, sel), g in arms.groupby(["pool", "sel"]):
     seeds = g.set_index("seed")
+    if (seeds.samples < len(UNSEEN)).any():
+        bar.append(dict(pool=pool, sel=sel, passes=None, note=f"incomplete: {seeds.samples.to_dict()} unseen samples"))
+        continue
     a = bool((seeds.mean_gains >= 1.0).all())
     tot = seeds.gains.sum()
     rep = seeds.reproduced.sum() / tot if pool != "B" and tot > 0 else np.nan

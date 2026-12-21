@@ -82,6 +82,8 @@ gate2["pass"] = bool(gate2["matched"] == gate2["bins"] and gate2["max_abs_d_comp
                      and gate2["max_abs_d_cont"] <= 0.5 and gate2["keep_mismatch"] == 0)
 json.dump(gate2, open(f"{E}/gate2.json", "w"), indent=1)
 print("gate 2:", gate2, flush=True)
+if not gate2["pass"] and "--past-gate" not in sys.argv:
+    sys.exit("gate 2 failed: no cell is read (PREDECLARE.md section 5)")
 
 
 def skani(qh, refs, out):
@@ -151,19 +153,29 @@ for (cell, sel), (c, r) in runs.items():
             if pool in ("N", "Q"):
                 row["cls"] = "dup" if row["sp_kept"] else ("rescue" if row["sp_failed"] else "new")
             elif vsB:
-                if row["sp_failed"] or row["holds_failed_B"]:
+                # amendment 1 (PREDECLARE.md section 11): the same species as a kept MAG is never a gain, as in N/Q
+                lit = ("rescue" if (row["sp_failed"] or row["holds_failed_B"]) else
+                       ("new" if row["max_frac_in_B"] < 0.5 and not row["sp_kept"] else "other"))
+                row["cls_declared"] = lit
+                if row["sp_kept"]:
+                    row["cls"] = "dup" if row["max_frac_in_B"] < 0.5 else "existing"
+                elif row["sp_failed"] or row["holds_failed_B"]:
                     row["cls"] = "rescue"
-                elif row["max_frac_in_B"] < 0.5 and not row["sp_kept"]:
+                elif row["max_frac_in_B"] < 0.5:
                     row["cls"] = "new"
                 else:
-                    row["cls"] = "dup" if row["max_frac_in_B"] < 0.5 else "existing"
+                    row["cls"] = "existing"
             else:
                 row["cls"] = "baseline"
         row.update({f"bp_{k}": v for k, v in catbp(x.contigs).items()})
         bin_rows.append(row)
     fates = {}
     if vsB:
-        for _, b in B[B.keep].iterrows():
+        # fates of every B bin that is KEEP at iteration 0 or whose MAG is kept after refinement (amendment 1);
+        # a refinement-rescued bin is not KEEP in B, so for it the cell bin need not be KEEP either
+        tracked = B[B.keep | (S + "__" + B.bin).isin(kept)]
+        for _, b in tracked.iterrows():
+            need_keep = bool(b.keep)
             f = "lost"
             best_j, merged, altered = 0.0, False, False
             for _, x in r.iterrows():
@@ -172,18 +184,19 @@ for (cell, sel), (c, r) in runs.items():
                     continue
                 ob = sum(int(ln[cc]) for cc in inter)
                 j = len(inter) / len(b.contigs | x.contigs)
-                if j >= 0.95 and x.keep:
+                if j >= 0.95 and (x.keep or not need_keep):
                     best_j = max(best_j, j)
                 if ob / b.bp >= 0.5:
                     outside = x.bp - ob
                     held = sum(1 for bb, v in overlaps(x.contigs).items() if bb in Bkeep and v / Bbp[bb] >= 0.5)
                     if outside >= 500_000 or held >= 2:
                         merged = True
-                    if x.keep:
+                    if x.keep or not need_keep:
                         altered = True
             f = "unchanged" if best_j >= 0.95 else ("merged" if merged else ("altered" if altered else "lost"))
             fates[f] = fates.get(f, 0) + 1
-            fate_rows.append(dict(sample=S, cell=cell, sel=sel, prod_bin=b.bin, fate=f))
+            fate_rows.append(dict(sample=S, cell=cell, sel=sel, prod_bin=b.bin, keep_iter0=bool(b.keep),
+                                  kept_final=(S + "__" + b.bin) in kept, fate=f))
     rb = pd.DataFrame([x for x in bin_rows if x["cell"] == cell and x["sel"] == sel])
     gains = rb[rb.cls.isin(["new", "rescue"])] if len(rb) else rb
     rr = dict(sample=S, cell=cell, pool=pool, seed=c["seed"], sel=sel, bins=len(r), mqp=int(r.mqp.sum()),
@@ -191,7 +204,7 @@ for (cell, sel), (c, r) in runs.items():
               unscored=int(r.completeness.isna().sum()),
               new=int((rb.cls == "new").sum()) if len(rb) else 0, rescue=int((rb.cls == "rescue").sum()) if len(rb) else 0,
               dup=int((rb.cls == "dup").sum()) if len(rb) else 0,
-              rescue_also_kept_species=int(((rb.cls == "rescue") & (rb.sp_kept != "")).sum()) if len(rb) else 0,
+              gains_declared=int(rb.get("cls_declared", pd.Series(dtype=str)).isin(["new", "rescue"]).sum()) if len(rb) and vsB else np.nan,
               gains=len(gains), gain_bp=int(gains.bp.sum()) if len(gains) else 0,
               gain_cont_median=float(gains.contamination.median()) if len(gains) else np.nan,
               gain_bp_credited_elsewhere=int(gains[[f"bp_{k}" for k in CREDITED]].sum().sum()) if len(gains) else 0,

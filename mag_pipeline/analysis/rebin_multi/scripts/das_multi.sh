@@ -20,8 +20,9 @@ DAS_Tool -i "$I" -l "$L" -c $P/sets/A.fa -o $O/$S -p $P/das/prot.faa --resume --
   --score_threshold $TH --duplicate_penalty 0.6 --megabin_penalty 0.5 --write_bin_evals -t 2 > $O/dastool.stdout 2>&1
 rc=$?
 echo "$SETS" > $O/sets.txt
-echo "threshold=$TH setdir=$SD rc=$rc" > $O/run.txt
+note=""
+if [ $rc -ne 0 ] && grep -q "No bins with bin-score" $O/dastool.stdout; then rc=0; note=" no_bin_above_threshold"; fi
+echo "threshold=$TH setdir=$SD rc=$rc$note" > $O/run.txt
 n=0; [ -s $O/${S}_DASTool_contig2bin.tsv ] && n=$(cut -f2 $O/${S}_DASTool_contig2bin.tsv | sort -u | wc -l)
-if [ $rc -ne 0 ] && grep -q "No bins with bin-score" $O/dastool.stdout; then rc=0; echo "no bin above threshold" >> $O/run.txt; fi
 echo "$(date '+%F %T') $S $NAME rc=$rc wall=$(( $(date +%s)-t0 ))s bins=$n thr=$TH sets=$L"
 exit $rc

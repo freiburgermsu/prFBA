@@ -185,3 +185,21 @@ It uses the explore tables of 2026-12-17 (`ch_value/p2_*`, `p34_*`, `p1_*`), wit
   - no job starts below 30 GB MemAvailable;
   - at most about 26 threads of ours at once.
 - **Writes** go only under `/mnt/hot/prfba_taxfold_runs/explore_ab/{multi,reasm}/` and this folder. Nothing is written under `runs/`, `rollout/`, `mags_kept/`, `qc/` or any `final/`.
+
+## 11. Amendment 1, 2026-12-21 about 10:05 AM CST (before any N, Q or A cell was scored)
+
+At the time of writing, cells B at 0.5 and 0.3 had been run on all five samples. Gate 1 passes on all five: cell B at 0.5 equals production's DAS Tool contig2bin exactly. Gate 2 passes on R2_C_D2: max |Δ completeness| 0.70, max |Δ contamination| 0.31, KEEP equal (30 = 30). In a code test, R2_C_D2's B at 0.3 was also evaluated, with GUNC still incomplete: 0 gains. R2_C_D2 is a seen sample and does not count for the bar. No other cell had been evaluated.
+
+1. **Rescue is the same rule in every pool.** In A cells and in the B variants (0.3, GD, CG), a KEEP bin of the same species as a `keep_final = 1` MAG is never a gain, as in N and Q.
+   - Otherwise a cell bin holding a B bin that refinement already rescued would count as a "rescue" for A and CG only. Example: R2_C_D2 has 30 KEEP bins at iteration 0 against 33 kept MAGs.
+   - The section 6 rule as first written is kept in `eval/bins.tsv` (`cls_declared`) and reported beside the amended count (`gains_declared`).
+2. **Bar (d) tracks every kept MAG.** Fates are computed for each B bin that is KEEP at iteration 0, or whose MAG has `keep_final = 1`.
+   - For a bin rescued by refinement (not KEEP in B), the cell bin that makes it unchanged or altered need not be KEEP either, because production's own bin was not.
+3. **MetaBAT2's seed has no effect.** Checked on 7 pools of 5 samples: `--seed 1` and `--seed 2` give the identical contig partition, and only the bin labels differ.
+   - MaxBin2 is one run shared by both seeds. So the two seeds of a cell differ only in CONCOCT, and criterion (b), reproducibility across seeds, is partly met by construction.
+   - It is reported as CONCOCT's seed reproducibility, not as binning reproducibility in general.
+4. **Running mechanics.** None of these changes a cell, a selection, a pool or a threshold.
+   - An arm's bar is read only when all three unseen samples are scored in both seeds.
+   - A DAS Tool run that keeps no bin is recorded as an empty selection, not dropped.
+   - The evaluation stops if gate 2 fails.
+   - R1_A_D1's binner jobs were split across two lanes for time (same commands).

@@ -22,7 +22,8 @@ Sub-stages, each with a record and a content key (never a path), skipped when fi
                                         step 8's cluster format, read by cluster-pool and clearinghouse
                                         (--clusters-subdir greedy); version 2 adds the no-hit rules (cpg_pool:
                                         B1, the nohit_route column, A1 from stage/hits.npz) and their outputs
-                                        mag_credit.tsv and a1_fragments.parquet
+                                        mag_credit.tsv and a1_fragments.parquet; version 3 A1's QC gate and move
+                                        (final/refine_summary.tsv) and b1_fragments.parquet
 
 A key covers the sub-stage's input files (sha256 under 64 MB, size and mtime_ns above), step 8's stored
 fingerprints, the parameters and cluster constants it uses (by value), source stamps of the few step-8 functions it
@@ -75,7 +76,10 @@ from . import runs as RU
 STAGE = "greedy"
 SUBSTAGES = ("targets", "map", "hits", "build", "format")
 #: bump a sub-stage's version when its output would change (tests/test_greedy.py holds golden digests per version)
-VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 2, "format": 2}
+# format 3 (2026-12-20): A1's QC gate (route residual_mag_failed_qc, input final/refine_summary.tsv, new columns), the
+# move to the best passing MAG, a read pair's c > 0 at any coverage floor (Andrew 2026-12-20 9:37, 9:39 and 10:01 PM
+# CST) and B1's per-fragment record b1_fragments.parquet
+VERSIONS = {"targets": 1, "map": 1, "hits": 1, "build": 2, "format": 3}
 BIG_FILE = 64 * 1024 * 1024          # stamped by size and mtime_ns at or above this; sha256 below
 # C0's threshold is cpg_prod.C0_MIN (0.99, the chain owner's rule: C0 "must read passed True"): c0_check, the hits key
 # and the build's refusal all read it there
@@ -608,7 +612,7 @@ def outputs(gdir, sub):
                        "trajectory.tsv", "metrics.json")],
             "format": [os.path.join(gdir, n) for n in
                        ("clusters.tsv", "fragment_clusters.parquet", "greedy_map.tsv", "synth/manifest.json",
-                        "mag_credit.tsv", "a1_fragments.parquet")],
+                        "mag_credit.tsv", "a1_fragments.parquet", "b1_fragments.parquet")],
             }[sub]
 
 
@@ -1134,18 +1138,20 @@ def body_build(ctx, spec):
 
 
 def spec_format(ctx, prev):
-    """The format's key: the cluster constants it writes with and the no-hit rules (cpg_pool, format version 2): the
-    routes and the A1 bar, read from cpg_pool's constants now (cpg_pool.a1_params), so a flip of one A1 constant
-    re-keys the format only (`--redo format`). A1's evidence, stage/hits.npz, is already in the key through the chain
-    (format -> build -> hits). Step 6's statuses (cpg_pool.GATE_STATUS_TABLE, the gate-reverted exclusion's input)
-    are stamped always, whether the exclusion is on or off: the format reads them either way (a1_fragments.parquet's
-    gate_reverted_same_mag, counts a1), and step 8's pool already pins that table (pool.json), so the stamp changes
-    only with a step-6 change that makes step 8 stale anyway."""
+    """The format's key: the cluster constants it writes with and the no-hit rules (cpg_pool, format version 3): the
+    routes and the A1 bar, read from cpg_pool's constants now (cpg_pool.a1_params), so a flip of one A1 constant re-keys
+    the format only (`--redo format`). Step 9's final/refine_summary.tsv (cpg_pool.MAG_QC_TABLE, keep_final, which A1's
+    QC gate reads) is stamped always, like step 6's statuses. A1's evidence, stage/hits.npz, is already in the key
+    through the chain (format -> build -> hits). Step 6's statuses (cpg_pool.GATE_STATUS_TABLE, the gate-reverted
+    exclusion's input) are stamped always, whether the exclusion is on or off: the format reads them either way
+    (a1_fragments.parquet's gate_reverted_same_mag, counts a1), and step 8's pool already pins that table (pool.json),
+    so the stamp changes only with a step-6 change that makes step 8 stale anyway."""
     from . import cluster as K
     from . import cpg_pool as Q
     rd = ctx["run_dir"]
     run = _json(os.path.join(rd, "run.json")) or {}
-    return {"inputs": {Q.GATE_STATUS_TABLE: stamp(os.path.join(rd, Q.GATE_STATUS_TABLE))},
+    return {"inputs": {Q.GATE_STATUS_TABLE: stamp(os.path.join(rd, Q.GATE_STATUS_TABLE)),
+                       Q.MAG_QC_TABLE: stamp(os.path.join(rd, Q.MAG_QC_TABLE))},
             "params": {"sample": run.get("sample"), "calibration": K.UNCALIBRATED, "object_status": OBJECT_STATUS,
                        "cluster": dict(th=[K.TH_OK, K.TH_NO_HIT, K.TH_UNINFORMATIVE],
                                        fragment_status={str(k): v for k, v in K.FRAGMENT_STATUS.items()},
@@ -1162,9 +1168,9 @@ def spec_format(ctx, prev):
 
 
 def body_format(ctx, spec):
-    """cpg_pool.write_cluster_format (taxfold's shadow format) on the build with the no-hit rules (format version 2:
-    B1, nohit_route, A1 from stage/hits.npz with the bar the key holds), published into greedy/; summary.json, the
-    record _run_locked writes after this, carries the counts, the sample and the calibration label. Refuses before
+    """cpg_pool.write_cluster_format (taxfold's shadow format) on the build with the no-hit rules (format version 3: B1,
+    nohit_route, A1 from stage/hits.npz with the bar and QC gate the key holds), published into greedy/; summary.json,
+    the record _run_locked writes after this, carries the counts, the sample and the calibration label. Refuses before
     anything is written when stage/hits.npz is missing (a sub-stage output removed after the hits sub-stage was
     checked)."""
     from . import cpg_pool as Q
@@ -1174,8 +1180,7 @@ def body_format(ctx, spec):
     hits = os.path.join(_stage_files(ctx), "hits.npz")
     if not os.path.isfile(hits):
         raise FileNotFoundError(f"{hits} is missing: A1's evidence; rerun greedy (the hits sub-stage remakes it)")
-    a1 = {k: p["nohit_rules"]["a1"][k] for k in ("contig_min_cols", "contig_min_identity", "exclude_gate_reverted",
-                                                 "pair_bar")}
+    a1 = {k: p["nohit_rules"]["a1"][k] for k in Q.A1_KEYS}
     tmp = tmp_dir(gdir, "format")
     try:
         counts = Q.write_cluster_format(ctx["run_dir"], os.path.join(gdir, "build"),

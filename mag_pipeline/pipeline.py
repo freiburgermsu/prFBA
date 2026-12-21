@@ -565,8 +565,8 @@ def greedy_versions(run_dir):
 
 
 def greedy_a1(run_dir):
-    """(recorded, today) A1 bars: greedy/summary.json's params.nohit_rules.a1 (its four bar keys; None when the record
-    names none) and cpg_pool.a1_params() now (a1_bar.py's constants); None when summary.json is missing or
+    """(recorded, today) A1 bars: greedy/summary.json's params.nohit_rules.a1 (its bar keys, cpg_pool.A1_KEYS; None when
+    the record names none) and cpg_pool.a1_params() now (a1_bar.py's constants); None when summary.json is missing or
     unreadable."""
     from . import cpg_pool as Q
     try:

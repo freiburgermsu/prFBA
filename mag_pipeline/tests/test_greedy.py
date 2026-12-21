@@ -1997,6 +1997,12 @@ def _build_toy(root):
     C.write_json(os.path.join(rd, "final", "selection.json"), {TOY_MAG: {
         "tier": "species", "decisions": [{"genome_id": "101.1", "disposition": "selected"},
                                          {"genome_id": "102.1", "disposition": "rejected"}]}})
+    # step 9's table for the toy's one MAG (KEEP): A1's QC gate reads keep_final (format version 3)
+    _tsv(os.path.join(rd, "final", "refine_summary.tsv"),
+         [dict(mag=TOY_MAG, status="CONVERGED", keep_final="1", hq_final="0", checkm2_completeness_final="70",
+               checkm2_contamination_final="2", gunc_pass_final="1")],
+         ["mag", "status", "keep_final", "hq_final", "checkm2_completeness_final", "checkm2_contamination_final",
+          "gunc_pass_final"])
     C.write_fasta(os.path.join(rd, "recruit", "db", "inputs", "refs", "101.1.fna"), [("101.1|ctg1", genomes["101.1"])])
     C.write_json(os.path.join(rd, "recruit", "plan.json"), {"groups": {"101.1": TOY_MAG}})
     lin = {g: {"Family": f, "Genus": ge, "Species": sp} for g, (f, ge, sp) in TOY_LINEAGES.items()}
@@ -2012,7 +2018,8 @@ def _build_toy(root):
 # code, so a production flip of an a1_bar.py constant (`greedy --redo format` on the runs) leaves every toy test and
 # the golden digests as they are; the golden file records this bar as a toy input of the format (_input_digests)
 TOY_A1 = dict(A1_CONTIG_MIN_COLS=500, A1_CONTIG_MIN_IDENTITY=None, A1_EXCLUDE_GATE_REVERTED=False,
-              A1_PAIR_BAR=(0.80, 0.96))
+              A1_PAIR_BAR=(0.0, 0.92), A1_REQUIRE_MAG_QC=True,      # Andrew's 2026-12-20 bar, QC gate and move
+              A1_MOVE_TO_PASSING_MAG=True)
 
 
 def _toy_env(mp, root):
@@ -2126,7 +2133,9 @@ def test_toy_stage_end_to_end(done):
     assert summ["params"]["nohit_rules"]["a1"]["pair_bar"] == list(TOY_A1["A1_PAIR_BAR"])
     assert cnt["a1"]["read_pair_scale"] == {"pool_json": True, "max_read_pairs": None,
                                             "n_read_pairs": cnt["read_pairs"]}       # the whole pool
-    assert set(summ["inputs"]) == {"recruit/contig_assignments.tsv"} and summ["inputs"]["recruit/contig_assignments.tsv"]
+    assert set(summ["inputs"]) == {"recruit/contig_assignments.tsv", "final/refine_summary.tsv"}
+    assert summ["inputs"]["recruit/contig_assignments.tsv"] and summ["inputs"]["final/refine_summary.tsv"]
+    assert pq.read_table(os.path.join(gdir, "b1_fragments.parquet")).column_names == list(CPG.B1_FRAGMENT_COLUMNS)
 
 
 
@@ -2175,7 +2184,7 @@ def test_toy_matches_taxfold_chain(done):
     assert C.read_json(os.path.join(g, "summary.json"))["counts"] == C.read_json(os.path.join(sc, "summary.json"))["counts"]
     assert C.read_json(os.path.join(sc, "summary.json"))["nohit_rules"]["a1"] == \
         {k: v for k, v in C.read_json(os.path.join(g, "summary.json"))["params"]["nohit_rules"]["a1"].items()
-         if k in ("contig_min_cols", "contig_min_identity", "exclude_gate_reverted", "pair_bar")}
+         if k in Q.A1_KEYS}
     # shadow()'s default stays format version 1 (taxfold's run_sample.sh): no route column, no new greedy_map columns
     # or counts, no A1 outputs; its membership files equal the version-2 ones wherever B1 removes nothing (the toy)
     V1 = os.path.join(root, "shadow_v1")
@@ -2444,7 +2453,8 @@ def test_toy_map_never_reuses_a_paf(toy):
 def test_format_outputs_include_the_a1_files(tmp_path):
     gdir = str(tmp_path / "greedy")
     outs = G.outputs(gdir, "format")
-    assert [os.path.basename(p) for p in outs[-2:]] == ["mag_credit.tsv", "a1_fragments.parquet"]
+    assert [os.path.basename(p) for p in outs[-3:]] == ["mag_credit.tsv", "a1_fragments.parquet",
+                                                        "b1_fragments.parquet"]
     from mag_pipeline import cpg_pool as Q
     assert {os.path.basename(p) for p in outs} >= set(Q.NOHIT_FORMAT)
     for p in outs + [G.record_path(gdir, "format")]:
@@ -2458,7 +2468,8 @@ def test_format_outputs_include_the_a1_files(tmp_path):
                                                ("A1_PAIR_BAR", None, ("pair_bar", None)),
                                                ("A1_CONTIG_MIN_IDENTITY", 0.95, ("contig_min_identity", 0.95)),
                                                ("A1_EXCLUDE_GATE_REVERTED", True, ("exclude_gate_reverted", True)),
-                                               ("A1_CONTIG_MIN_COLS", 400, ("contig_min_cols", 400))])
+                                               ("A1_CONTIG_MIN_COLS", 400, ("contig_min_cols", 400)),
+                                               ("A1_MOVE_TO_PASSING_MAG", False, ("move_to_passing_mag", False))])
 def test_toy_a1_flip_rekeys_format_only(done, monkeypatch, const, value, param):
     """A flip of one A1 constant (cpg_pool) changes the format key only: a finished run is stale at format, naming
     --redo format; the earlier records are untouched; --redo format writes the new bar into the record and outputs."""
@@ -2489,21 +2500,25 @@ def test_toy_a1_flip_rekeys_format_only(done, monkeypatch, const, value, param):
 
 
 def test_toy_format_keys_step6s_statuses(done):
-    """spec_format stamps recruit/contig_assignments.tsv always (the gate-reverted exclusion's input); its params
-    carry the routes and the A1 bar."""
+    """spec_format stamps recruit/contig_assignments.tsv (the gate-reverted exclusion's input) and
+    final/refine_summary.tsv (A1's QC gate's input) always; its params carry the routes and the A1 bar."""
     from mag_pipeline import cpg_pool as Q
     root, rd = done
     ctx = {"run_dir": rd, "gdir": os.path.join(rd, "greedy")}
     sp = G.spec_format(ctx, None)
     table = os.path.join(rd, "recruit", "contig_assignments.tsv")
-    assert sp["inputs"] == {"recruit/contig_assignments.tsv": G.stamp(table)} and G.stamp(table)["sha256"]
+    qc_table = os.path.join(rd, "final", "refine_summary.tsv")
+    assert sp["inputs"] == {"recruit/contig_assignments.tsv": G.stamp(table),
+                            "final/refine_summary.tsv": G.stamp(qc_table)}
+    assert G.stamp(table)["sha256"] and G.stamp(qc_table)["sha256"]
     nr = sp["params"]["nohit_rules"]
     assert nr["routes"] == list(Q.ROUTES) and nr["skip_routes"] == ["a1_credited"] and nr["route_column"] == "nohit_route"
     assert {k: nr["a1"][k] for k in Q.a1_params()} == Q.a1_params()
     assert nr["a1"]["gate_status_input"]["table"] == "recruit/contig_assignments.tsv"
     json.dumps(sp)                                                       # the record is JSON
     os.remove(table)
-    assert G.spec_format(ctx, None)["inputs"] == {"recruit/contig_assignments.tsv": None}
+    assert G.spec_format(ctx, None)["inputs"] == {"recruit/contig_assignments.tsv": None,
+                                                  "final/refine_summary.tsv": G.stamp(qc_table)}
 
 
 def test_toy_format_refuses_without_the_build_hits(done):
@@ -2584,7 +2599,8 @@ def test_toy_landing2_gate(done, monkeypatch, tmp_path):
     # run formatted after an a1_bar.py flip passes with that bar (the toy's counts are zeros under any bar)
     sp = os.path.join(rd, "greedy", "summary.json")
     flipped = json.loads(json.dumps(summ))
-    new_bar = dict(contig_min_cols=700, contig_min_identity=0.95, exclude_gate_reverted=True, pair_bar=[0.8, 0.97])
+    new_bar = dict(contig_min_cols=700, contig_min_identity=0.95, exclude_gate_reverted=True, pair_bar=[0.8, 0.97],
+                   require_mag_qc=True, move_to_passing_mag=True)
     for rec in (flipped["params"]["nohit_rules"]["a1"], flipped["counts"]["a1"]):
         rec.update(new_bar)
     C.write_json(sp, flipped)
@@ -2680,6 +2696,7 @@ def _digests(gdir):
                                                                  "synth/manifest.json", "mag_credit.tsv")},
                        "fragment_clusters.parquet": _table(os.path.join(gdir, "fragment_clusters.parquet")),
                        "a1_fragments.parquet": _table(os.path.join(gdir, "a1_fragments.parquet")),
+                       "b1_fragments.parquet": _table(os.path.join(gdir, "b1_fragments.parquet")),
                        "counts": _sha(json.dumps(C.read_json(os.path.join(gdir, "summary.json"))["counts"],
                                                  sort_keys=True).encode())}}
 
@@ -2708,7 +2725,9 @@ def _input_digests(root):
                       "lineages.tsv": f(os.path.join(root, "cache", "refdb", "lineages.tsv"))},
             "format": {"run.json:sample": _sha(json.dumps(C.read_json(os.path.join(rd, "run.json"))["sample"]).encode()),
                        # the toy's A1 bar (TOY_A1, keyed by value): a change of it is the toy's, not a missed bump
-                       "a1_bar": _sha(json.dumps(CPG.a1_params(), sort_keys=True).encode())}}
+                       "a1_bar": _sha(json.dumps(CPG.a1_params(), sort_keys=True).encode()),
+                       # step 9's keep_final, A1's QC gate's input (format version 3)
+                       "final/refine_summary.tsv": f(os.path.join(rd, "final", "refine_summary.tsv"))}}
 
 
 # the code on each sub-stage's production path: taxfold's modules whole (every helper counts, also those the toy cannot

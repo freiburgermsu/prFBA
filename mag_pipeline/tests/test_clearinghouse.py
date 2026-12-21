@@ -269,11 +269,12 @@ def v2_run(tmp_path):
     t = pa.table({"fragment": [f"S__unbinned|{x}" for x in "abcd"] + ["S__reads|7", "S__reads|11", "S__reads|13"],
                   "kind": ["contig"] * 4 + ["read_pair"] * 3, "length": [4, 6, 2, 3, 8, 8, 8],
                   "status": ["no_hit", "clustered", "no_hit", "no_hit", "clustered", "no_hit", "no_hit"],
-                  ROUTE: pa.array(["a1_credited", None, "residual_from_greedy", "residual", None, "a1_credited",
-                                   "residual_mag_below_bar"], pa.string())})
+                  ROUTE: pa.array(["a1_credited", None, "residual_from_greedy", "residual_mag_failed_qc", None,
+                                   "a1_credited", "residual_mag_below_bar"], pa.string())})
     pq.write_table(t, str(rd / "greedy" / "fragment_clusters.parquet"))
-    C.write_json(str(rd / "greedy" / "summary.json"), {"stage": "greedy:format", "version": 2})
-    C.write_json(str(rd / "greedy" / "build" / "build.json"), {"stage": "greedy:build", "version": 2})
+    from mag_pipeline import greedy as G                 # the greedy stage's current versions (format 3, build 2)
+    C.write_json(str(rd / "greedy" / "summary.json"), {"stage": "greedy:format", "version": G.VERSIONS["format"]})
+    C.write_json(str(rd / "greedy" / "build" / "build.json"), {"stage": "greedy:build", "version": G.VERSIONS["build"]})
     C.write_json(str(rd / "run.json"), {"sample": "S"})
     return rd
 
@@ -282,6 +283,8 @@ ALL_NOHIT = [("S__unbinned|a", "ACGT"), ("S__unbinned|c", "AT"), ("S__unbinned|d
 
 
 def test_route_column_skips_the_a1_credited_contigs_and_pairs(v2_run):
+    """Only a1_credited is skipped: d (residual_mag_failed_qc, A1's QC gate) and pair 13 (below the bar) stay queries."""
+    from mag_pipeline import greedy as G
     info = CH.export(str(v2_run), "greedy")
     od = v2_run / "clearinghouse" / "contigs"
     assert [n for n, _, _ in C.read_fasta(str(od / "queries.fa"))] == ["S__unbinned|c", "S__unbinned|d"]
@@ -290,7 +293,8 @@ def test_route_column_skips_the_a1_credited_contigs_and_pairs(v2_run):
     assert info["read_pairs"]["a1_credited_skipped"] == {"n": 1, "bp": 8}
     assert info["contigs"]["n"] == 2 and info["contigs"]["all_nohit"] == {"n": 3, "bp": 9}
     assert info["read_pairs"]["n"] == 1
-    assert info["rule"] == {"route_column": True, "skip_routes": ["a1_credited"], "clusters_format_version": 2}
+    assert info["rule"] == {"route_column": True, "skip_routes": ["a1_credited"],
+                            "clusters_format_version": G.VERSIONS["format"]}
     assert info["export_version"] == CH.EXPORT_VERSION == 2
     # the version-1 rule's sha over every no-hit contig, and the file form of that FASTA (sha256sum of write_fasta's)
     assert info["contigs_sha256_all_nohit"] == hashlib.sha256(

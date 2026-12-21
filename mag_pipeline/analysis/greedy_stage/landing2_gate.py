@@ -6,21 +6,32 @@ the clearinghouse export wrote. Read-only on the run.
       [--no-reads-fasta] [--control-profile <chain shadow>/clearinghouse/reads/profile_gtdb_r232.tsv]
 
 Recomputed from <run>/greedy/build/{genomes.tsv, assignment.parquet}, greedy/stage/hits.npz,
-clusters/work/{tophits.npz, pool.npz} and recruit/contig_assignments.tsv (step 6's GATE_REVERTED rows), with the A1 bar
-the format recorded (greedy/summary.json params.nohit_rules.a1):
+clusters/work/{tophits.npz, pool.npz}, recruit/contig_assignments.tsv (step 6's GATE_REVERTED rows) and, when the bar
+requires MAG QC, final/refine_summary.tsv (step 9's keep_final), with the A1 bar the format recorded
+(greedy/summary.json params.nohit_rules.a1):
   hard label   each fragment's largest-weight target in assignment.parquet, ties to the first row in fid order (a
                stable sort by fid, then weight descending)
   B1           step 8's no_hit (tophits status 1) placed on a live greedy genome (genomes.tsv cls seed, alive True)
   A1           step 8's no_hit placed on a MAG target (cls mag); m and c summed over hits.npz rows of source 1 whose
                genome is that MAG (vocab); a contig is credited at c >= contig_min_cols (and m >= floor x c when a
                floor is set; not when the gate-reverted exclusion is on and step 6 reverted it from that MAG), a read
-               pair at c >= cov x L and m >= id x c (L from pool.npz) when pair_bar is set
+               pair at c > 0, c >= cov x L and m >= id x c (L from pool.npz; cov may be 0) when pair_bar is set; with
+               require_mag_qc (format version 3), only on a MAG whose keep_final is 1 or True: a fragment placed on
+               any other MAG (or on one with no row) is residual_mag_failed_qc, a clearinghouse query, unless
+               move_to_passing_mag credits it to the passing MAG with the most matched bases among those its own
+               source-1 (m, c) clears the same bar on (ties to the MAG targets' genomes.tsv order, flagged)
+  B1 record    b1_fragments.parquet: each B1 fragment, its greedy genome and key, and the genome's reference with the
+               most matched bases over source-0 rows
 Checks (each {ok, got, want}; the gate passes when all pass; a part whose outputs do not exist yet is 'absent'):
   versions     build.json and summary.json at EXPECT_VERSIONS; counts.a1 records the bar of params.nohit_rules.a1
   format       counts.nohit_removed_from_genomes and counts.a1 equal the recount; the fragment table's nohit_route
                marks exactly the recounted B1 (residual_from_greedy) and A1 (a1_credited) fragments, and no no_hit
                fragment has a cluster; a1_fragments.parquet holds exactly the MAG-placed no-hit fragments with the
-               recounted m, c and routes; mag_credit.tsv sums to counts.a1
+               recounted m, c and routes; mag_credit.tsv sums to counts.a1; with require_mag_qc, the route
+               residual_mag_failed_qc marks exactly the recounted fragments on failed MAGs, every MAG target has a
+               refine_summary row, mag_credit.tsv's mag_qc_passed is keep_final's and no failed MAG has credit;
+               a1_fragments' credited_mag, credited m and c, moved and tie flags and modeling_credit equal the
+               recount; mag_credit.tsv's credit per MAG is by credited MAG; the B1 record equals its recount
   pool         pool/cluster_qc.tsv and greedy/greedy_map.tsv describe the same genomes (keys, refs, n_contigs,
                n_read_pairs); manifest _meta.greedy_key and greedy_fold.json greedy_key are greedy/summary.json's key
   export       export_version EXPECT_EXPORT; every no-hit contig not in queries.fa is a credited contig and every
@@ -46,7 +57,12 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-EXPECT_VERSIONS = {"build": 2, "format": 2}
+EXPECT_VERSIONS = {"build": 2, "format": 3}
+# the A1 parameters as the format records them (cpg_pool.A1_KEYS; not imported: this gate imports no mag_pipeline code)
+A1_KEYS = ("contig_min_cols", "contig_min_identity", "exclude_gate_reverted", "pair_bar", "require_mag_qc",
+           "move_to_passing_mag")
+MAG_QC_TABLE = os.path.join("final", "refine_summary.tsv")
+ROUTE_MAG_FAILED_QC = "residual_mag_failed_qc"
 EXPECT_EXPORT = 2
 TH_NO_HIT = 1                        # step 8's tophits status of a fragment without a usable hit
 GATE_REVERTED = "GATE_REVERTED"
@@ -102,6 +118,20 @@ def evidence_mc(hits_path, fids, mags):
     return j.m.to_numpy(), j.c.to_numpy()
 
 
+def rows_by_source(hits_path, fids, source):
+    """hits.npz rows of one source on the given fids, m and c summed per (fid, genome name): a DataFrame."""
+    with np.load(hits_path, allow_pickle=False) as z:
+        vocab = np.asarray([str(x) for x in z["vocab"]], dtype=object)
+        s = z["s"] == source
+        f = z["f"][s]
+        keep = np.isin(f, np.asarray(fids, np.int64))
+        df = pd.DataFrame({"fid": f[keep], "gi": z["g"][s][keep].astype(np.int64),
+                           "m": z["m"][s][keep].astype(np.float64), "c": z["c"][s][keep].astype(np.float64)})
+    df = df.groupby(["fid", "gi"], as_index=False)[["m", "c"]].sum()
+    df["genome"] = vocab[df.gi.to_numpy()] if len(df) else []
+    return df[["fid", "genome", "m", "c"]]
+
+
 def recount(run_dir, a1):
     g = os.path.join(run_dir, "greedy")
     w8 = os.path.join(run_dir, "clusters", "work")
@@ -131,31 +161,92 @@ def recount(run_dir, a1):
         t = t[t.status == GATE_REVERTED]
         gate = set(zip(t.contig, t.mag))
     gated = np.asarray([bool(i) and (names[f], t) in gate for f, t, i in zip(fid, pm.target, is_c)], bool)
+    qc, qc_missing = None, []
+    if a1.get("require_mag_qc"):
+        t = tsv(os.path.join(run_dir, MAG_QC_TABLE))
+        qc = dict(zip(t.mag, t.keep_final.isin(["1", "True"])))
+        qc_missing = sorted(mags - set(qc))
+    ok = np.ones(len(fid), bool) if qc is None else np.asarray([bool(qc.get(t, False)) for t in pm.target], bool)
     cbar = c >= a1["contig_min_cols"]
     if a1["contig_min_identity"] is not None:
         cbar &= m >= a1["contig_min_identity"] * c
-    ccred = is_c & cbar & ~(gated if a1["exclude_gate_reverted"] else np.zeros(len(fid), bool))
+    excl = gated if a1["exclude_gate_reverted"] else np.zeros(len(fid), bool)
+    cwould = is_c & cbar & ~excl                   # clears the bar (and the exclusion), before the QC gate
     if a1["pair_bar"] is not None:
         cov, ident = a1["pair_bar"]
-        pcred = ~is_c & (c >= cov * L) & (m >= ident * c)
+        pbar = (c > 0) & (c >= cov * L) & (m >= ident * c)
     else:
-        pcred = np.zeros(len(fid), bool)
-    cred = ccred | pcred
+        pbar = np.zeros(len(fid), bool)
+    pwould = ~is_c & pbar
+    direct = (cwould | pwould) & ok
+    credited_mag = np.where(direct, pm.target.to_numpy().astype(object), None)
+    cm, cc = np.where(direct, m, np.nan), np.where(direct, c, np.nan)
+    moved, mtie = np.zeros(len(fid), bool), np.zeros(len(fid), bool)
+    if qc is not None and a1.get("move_to_passing_mag") and (~ok).any():
+        order = list(gen.loc[gen.cls == "mag", "genome"])               # build order of the MAG targets
+        rank = {t: k for k, t in enumerate(order)}
+        passing = {t for t in order if qc.get(t, False)}
+        at = {f: k for k, f in enumerate(fid.tolist())}
+        cd = rows_by_source(os.path.join(g, "stage", "hits.npz"), fid[~ok], 1)
+        cd = cd[cd.genome.isin(passing)]
+        cf = cd.fid.to_numpy()
+        c_is = cf < nc
+        cL = lengths[cf] if len(cf) else np.zeros(0)
+        cbar2 = cd.c.to_numpy() >= a1["contig_min_cols"]
+        if a1["contig_min_identity"] is not None:
+            cbar2 &= cd.m.to_numpy() >= a1["contig_min_identity"] * cd.c.to_numpy()
+        if a1["exclude_gate_reverted"]:
+            cbar2 &= ~np.asarray([(names[x], t) in gate for x, t in zip(cf, cd.genome)], bool)
+        if a1["pair_bar"] is not None:
+            cov, ident = a1["pair_bar"]
+            pbar2 = (cd.c.to_numpy() > 0) & (cd.c.to_numpy() >= cov * cL) & (cd.m.to_numpy() >= ident * cd.c.to_numpy())
+        else:
+            pbar2 = np.zeros(len(cd), bool)
+        cd = cd[np.where(c_is, cbar2, pbar2)]
+        if len(cd):
+            cd = cd.assign(r=cd.genome.map(rank)).sort_values(["fid", "m", "r"], ascending=[True, False, True])
+            top = cd.groupby("fid").m.transform("max")
+            ntop = cd[cd.m == top].groupby("fid").size()
+            best = cd.drop_duplicates("fid")
+            k = np.asarray([at[f] for f in best.fid], np.int64)
+            moved[k] = True
+            mtie[k] = ntop.reindex(best.fid).to_numpy() >= 2
+            credited_mag[k] = best.genome.to_numpy()
+            cm[k], cc[k] = best.m.to_numpy(), best.c.to_numpy()
+    cred = direct | moved
+    ccred, pcred = is_c & cred, ~is_c & cred
     return dict(nc=nc, names=names, lengths=lengths, status=status, sample=sample,
                 b1_names=set(names[b1.fid.to_numpy()]), b1_contigs=int((b1.fid < nc).sum()),
                 b1_pairs=int((b1.fid >= nc).sum()), b1_contig_bp=int(lengths[b1.fid[b1.fid < nc].to_numpy()].sum()),
                 placed=pd.DataFrame({"fragment": names[fid], "mag": pm.target.to_numpy(), "m": m, "c": c,
-                                     "kind_contig": is_c, "credited": cred, "L": L, "gated": gated}),
+                                     "kind_contig": is_c, "credited": cred, "L": L, "gated": gated, "mag_ok": ok,
+                                     "credited_mag": credited_mag, "credited_m": cm, "credited_c": cc,
+                                     "moved": moved, "move_tie": mtie}),
+                b1=pd.DataFrame({"fragment": names[b1.fid.to_numpy()], "genome": b1.target.to_numpy(),
+                                 "fid": b1.fid.to_numpy()}),
+                genome_refs={r.genome: [x for x in r.refs.split(";") if x] for r in gen.itertuples()},
+                mag_qc=qc, mag_qc_missing=qc_missing, mag_targets=sorted(mags),
                 counts=dict(mag_placed_nohit_contigs=int(is_c.sum()), mag_placed_nohit_read_pairs=int((~is_c).sum()),
                             contigs_credited=int(ccred.sum()), read_pairs_credited=int(pcred.sum()),
                             contig_bp_credited=int(L[ccred].sum()), read_pair_bp_credited=int(L[pcred].sum()),
-                            contigs_below_bar=int((is_c & ~cbar).sum()),
-                            read_pairs_below_bar=int((~is_c & ~pcred).sum()) if a1["pair_bar"] is not None else 0,
-                            contigs_gate_reverted_excluded=int((is_c & cbar & gated).sum())
+                            contigs_below_bar=int((is_c & ~cbar & ok).sum()),
+                            read_pairs_below_bar=int((~is_c & ~pbar & ok).sum()) if a1["pair_bar"] is not None else 0,
+                            contigs_gate_reverted_excluded=int((is_c & cbar & gated & ok).sum())
                             if a1["exclude_gate_reverted"] else 0,
                             no_own_alignment=dict(contigs=int((is_c & (c == 0)).sum()),
                                                   read_pairs=int((~is_c & (c == 0)).sum())),
-                            mags_with_credit=int(pm.target[cred].nunique())))
+                            mags_with_credit=int(pd.Series(credited_mag[cred]).nunique()),
+                            **(dict(contigs_mag_failed_qc=int((is_c & ~ok).sum()),
+                                    read_pairs_mag_failed_qc=int((~is_c & ~ok).sum()),
+                                    contigs_passing_bar_mag_failed_qc=int((cwould & ~ok).sum()),
+                                    read_pairs_passing_bar_mag_failed_qc=int((pwould & ~ok).sum()),
+                                    mags_failed_qc_with_placements=int(pm.target[~ok].nunique()),
+                                    contigs_moved_to_passing_mag=int((is_c & moved).sum()),
+                                    read_pairs_moved_to_passing_mag=int((~is_c & moved).sum()),
+                                    contigs_recorded_only=int((is_c & ~ok & ~moved).sum()),
+                                    read_pairs_recorded_only=int((~is_c & ~ok & ~moved).sum()),
+                                    move_tie_decided=int(mtie.sum()))
+                               if qc is not None else {})))
 
 
 def check_format(G, run_dir, summ, r):
@@ -183,11 +274,78 @@ def check_format(G, run_dir, summ, r):
                                             (x.c.fillna(0).to_numpy() != pl.c.to_numpy())).sum()), 0)
         G.eq("format.a1_fragments_credited", int(((x.nohit_route == "a1_credited").to_numpy() != pl.credited
                                                   .to_numpy()).sum()), 0)
+        if "credited_mag" in x.columns:                                  # format version 3
+            G.eq("format.a1_fragments_credited_mag",
+                 int((x.credited_mag.fillna("").to_numpy() != pd.Series(pl.credited_mag).fillna("").to_numpy())
+                     .sum()), 0)
+            G.eq("format.a1_fragments_moved", int((x.moved_to_passing_mag.to_numpy() != pl.moved.to_numpy()).sum()) +
+                 int((x.move_tie_decided.to_numpy() != pl.move_tie.to_numpy()).sum()), 0)
+            G.eq("format.a1_fragments_credited_mc",
+                 int(((x.credited_m.fillna(-1).to_numpy() != np.nan_to_num(pl.credited_m.to_numpy(), nan=-1)) |
+                      (x.credited_c.fillna(-1).to_numpy() != np.nan_to_num(pl.credited_c.to_numpy(), nan=-1))).sum()),
+                 0)
+            G.eq("format.a1_fragments_modeling_credit",
+                 int((x.modeling_credit.to_numpy() != pl.credited.to_numpy()).sum()), 0)
     mc = tsv(os.path.join(g, "mag_credit.tsv"))
     G.eq("format.mag_credit_sums", dict(contigs=int(mc.contigs_credited.astype(int).sum()),
                                         read_pairs=int(mc.read_pairs_credited.astype(int).sum())),
          dict(contigs=r["counts"]["contigs_credited"], read_pairs=r["counts"]["read_pairs_credited"]))
+    pc = r["placed"][r["placed"].credited]
+    want_mc = {t: [0, 0] for t in mc.mag}
+    for t, kc in zip(pc.credited_mag, pc.kind_contig):
+        want_mc.setdefault(t, [0, 0])[0 if kc else 1] += 1
+    G.eq("format.mag_credit_by_credited_mag",
+         {t: [int(a), int(b)] for t, a, b in zip(mc.mag, mc.contigs_credited, mc.read_pairs_credited)},
+         {t: v for t, v in want_mc.items()})
+    if r["mag_qc"] is not None:
+        qc = r["mag_qc"]
+        failed = set(r["placed"].fragment[~r["placed"].mag_ok & ~r["placed"].moved])
+        G.eq("format.mag_qc_rows_missing", r["mag_qc_missing"], [])
+        G.eq("format.route_failed_qc_set", set(ft.fragment[ft.nohit_route == ROUTE_MAG_FAILED_QC]) == failed, True)
+        want = {t: str(int(bool(qc.get(t, False)))) for t in r["mag_targets"]}
+        G.eq("format.mag_credit_qc_column", {t: str(v) for t, v in zip(mc.mag, mc.mag_qc_passed)}, want)
+        bad = mc[~mc.mag.map(lambda t: bool(qc.get(t, False))) &
+                 ((mc.contigs_credited.astype(int) > 0) | (mc.read_pairs_credited.astype(int) > 0))]
+        G.eq("format.no_credit_on_failed_qc_mag", sorted(bad.mag), [])
+        G.evidence["mag_qc"] = dict(mag_targets=len(r["mag_targets"]),
+                                    failed=sum(1 for t in r["mag_targets"] if not qc.get(t, False)))
+    check_b1_record(G, run_dir, r)
     return ft
+
+
+def check_b1_record(G, run_dir, r):
+    """b1_fragments.parquet (format version 3): exactly the recounted B1 fragments, each with the genome the build
+    placed it in, that genome's key in greedy_map.tsv, and the reference with the most matched bases over source-0 rows
+    (ties to the genome's refs order), recounted here; modeling_credit False throughout."""
+    g = os.path.join(run_dir, "greedy")
+    p = os.path.join(g, "b1_fragments.parquet")
+    if not os.path.isfile(p):
+        G.eq("format.b1_record_present", False, True)
+        return
+    t = pq.read_table(p).to_pandas()
+    b = r["b1"].sort_values("fid")
+    G.eq("format.b1_record_set", list(t.fragment) == list(b.fragment), True)
+    if list(t.fragment) != list(b.fragment):
+        return
+    G.eq("format.b1_record_genome", int((t.genome.to_numpy() != b.genome.to_numpy()).sum()), 0)
+    gm = tsv(os.path.join(g, "greedy_map.tsv"))
+    key = dict(zip(gm.greedy_genome, gm.genome_key))
+    G.eq("format.b1_record_key", int(sum(key.get(x) != k for x, k in zip(t.genome, t.genome_key))), 0)
+    G.eq("format.b1_record_no_credit", int(t.modeling_credit.sum()), 0)
+    rows = rows_by_source(os.path.join(g, "stage", "hits.npz"), b.fid.to_numpy(), 0)
+    by = {f: d for f, d in rows.groupby("fid")}
+    bad = 0
+    for f, gname, ref, m, c in zip(b.fid, b.genome, t.ref, t.m, t.c):
+        refs = r["genome_refs"].get(gname, [])
+        d = by.get(f)
+        d = d[d.genome.isin(refs)] if d is not None else None
+        if d is None or not len(d):
+            bad += not (ref is None and (pd.isna(m) or m == 0))
+            continue
+        d = d.assign(k=d.genome.map({x: i for i, x in enumerate(refs)})).sort_values(["m", "k"],
+                                                                                   ascending=[False, True])
+        bad += not (ref == d.genome.iloc[0] and m == d.m.iloc[0] and c == d.c.iloc[0])
+    G.eq("format.b1_record_evidence", bad, 0)
 
 
 def check_pool(G, run_dir, summ):
@@ -333,7 +491,10 @@ def main(argv=None):
     summ, build = jread(os.path.join(g, "summary.json")), jread(os.path.join(g, "build", "build.json"))
     G.eq("versions", dict(build=build.get("version"), format=summ.get("version")), EXPECT_VERSIONS)
     bar = ((summ.get("params") or {}).get("nohit_rules") or {}).get("a1") or {}
-    bar = {k: bar.get(k) for k in ("contig_min_cols", "contig_min_identity", "exclude_gate_reverted", "pair_bar")}
+    bar = {k: bar.get(k) for k in A1_KEYS}
+    if bar.get("require_mag_qc") and not os.path.isfile(os.path.join(rd, MAG_QC_TABLE)):
+        print(f"landing2_gate: missing inputs {[os.path.join(rd, MAG_QC_TABLE)]}", file=sys.stderr)
+        return 2
     G.eq("versions.a1_bar_recorded", {k: (summ.get("counts") or {}).get("a1", {}).get(k) for k in bar}, bar)
     G.evidence["build_stop_tol"] = (build.get("params") or {}).get("stop_tol")
     G.evidence["a1_bar"] = bar

@@ -22,7 +22,7 @@ Mapping (fixed before any QC ran):
 * Members: each fragment's largest-weight target in assignment.parquet, ties to the first row as the build orders
   them (cpg_algos' own idiom: sort by fid, then weight descending; keep the first). A fragment whose target is a MAG,
   and a fragment the build left unassigned, belongs to no genome. One bin per contig, as with k-means. Under the
-  no-hit rules (format version 2, below) a fragment step 8 calls no_hit is a member of no genome either (B1).
+  no-hit rules (format version 2 and on, below) a fragment step 8 calls no_hit is a member of no genome either (B1).
 * The fold: the bins are taken BEFORE the genus fold (fold_genus.tsv), and the fold outcome is carried as a column
   of greedy_map.tsv. This module applies no fold. Decision B (Andrew 2026-12-16: "build greedy genomes and only fold
   them if they fail QC"; folds are labels): cluster-pool labels each genome after its QC in pool/greedy_fold.tsv
@@ -36,11 +36,12 @@ Mapping (fixed before any QC ran):
 * Genome objects: cluster-pool QCs a genome on its member-contig bin only and needs no object. The objects are
   deferred (synth manifest `object_status: deferred`, genome_path null); `cpg_pool objects` builds them later.
 
-The no-hit rules (nohit_rules=True; the greedy stage's format version 2, Andrew 2026-12-16 12:26 PM CST "yes, A1" and
-"yes, B1"; shadow() only with --nohit-rules). Why they are needed: step 8 calls a fragment no_hit when its best
-step-8 score is <= 0 (cluster.decide_tophits), while the build's hits (cpg_assign.build_hits) keep every alignment
-row with matched bases > 0, so the build can place a fragment step 8 found nothing for. `status` keeps step 8's word
-(no_hit); a new column nohit_route (null unless status is no_hit) says what became of it (ROUTES):
+The no-hit rules (nohit_rules=True; the greedy stage's format version 2, and version 3 with A1's QC gate; Andrew
+2026-12-16 12:26 PM CST "yes, A1" and "yes, B1"; shadow() only with --nohit-rules). Why they are needed: step 8 calls a
+fragment no_hit when its best step-8 score is <= 0 (cluster.decide_tophits), while the build's hits
+(cpg_assign.build_hits) keep every alignment row with matched bases > 0, so the build can place a fragment step 8 found
+nothing for. `status` keeps step 8's word (no_hit); a new column nohit_route (null unless status is no_hit) says what
+became of it (ROUTES):
   residual                  placed on nothing (or on a genome that is not a live greedy genome or a MAG target): a
                             clearinghouse query, as in version 1
   residual_from_greedy      B1: placed on a greedy genome; its membership there is removed (genome rows and keys stay,
@@ -55,15 +56,20 @@ row with matched bases > 0, so the build can place a fragment step 8 found nothi
                             any fragment when no hits are given)
   residual_mag_gate_reverted  a contig that clears the bar but that recruit-qc's gate reverted from that same MAG
                             (step 6 status GATE_REVERTED, same MAG), when A1_EXCLUDE_GATE_REVERTED is on
+  residual_mag_failed_qc    format version 3: placed on a MAG target without keep_final = 1 in step 9's
+                            final/refine_summary.tsv (MAG_QC_TABLE), when A1_REQUIRE_MAG_QC is on (Andrew 2026-12-20
+                            9:39 PM CST, "Only QC-passing MAGs"), whatever its evidence: a clearinghouse query, as
+                            with no A1 at all. The bar is still judged, so the counts say how many would have cleared it
 A1's evidence is the build's own: hits.npz rows of source 1 (the MAG-target alignment) whose genome is the placed MAG
 itself (not its grouped step-1 references, not step 8's rows), matched bases m and alignment columns c summed per
 (fragment, MAG), which is the build's Hc entry. A contig clears the bar when c >= A1_CONTIG_MIN_COLS (and m >=
-A1_CONTIG_MIN_IDENTITY x c when that floor is set); a read pair when A1_PAIR_BAR = (cov, id) is set and c >= cov x L
-and m >= id x c, L the pair's length in pool.npz (both mates). A tie-decided hard label is credited to the build-order
-winner and flagged. Two more outputs: a1_fragments.parquet (every MAG-placed no-hit fragment with its evidence and
-route) and mag_credit.tsv (one row per MAG target, zeros included). The bar values are A1_* constants read at call
-time (a1_params); they live in a1_bar.py, outside the code digests, so a flip of one constant there is one change
-of the greedy format key (`greedy --redo format`), with no VERSIONS bump.
+A1_CONTIG_MIN_IDENTITY x c when that floor is set); a read pair when A1_PAIR_BAR = (cov, id) is set and c > 0, c >= cov
+x L and m >= id x c, L the pair's length in pool.npz (both mates); cov may be 0 (Andrew 2026-12-20 9:37 PM CST, identity
+>= 0.92 at any coverage), and c > 0 still keeps a pair with no own-MAG alignment uncredited. A tie-decided hard label is
+credited to the build-order winner and flagged. Two more outputs: a1_fragments.parquet (every MAG-placed no-hit fragment
+with its evidence and route) and mag_credit.tsv (one row per MAG target, zeros included). The bar values (and the QC
+gate's switch) are A1_* constants read at call time (a1_params); they live in a1_bar.py, outside the code digests, so a
+flip of one constant there is one change of the greedy format key (`greedy --redo format`), with no VERSIONS bump.
 
 The clearinghouse searches step 8's `no_hit` fragments, which no clustering changes: the same set as under k-means
 (checked by `compare` when the k-means fragment table exists); under the no-hit rules minus the A1-credited ones.
@@ -89,29 +95,49 @@ from .cluster import FRAGMENT_STATUS, KIND_NAMES, STATUS_UNCLUSTERED, TH_NO_HIT,
 STAGE = "cpg_pool"
 LINKS = ("run.json", "final", "recruit", "fragments")
 CLUSTER_FORMAT = ("fragment_clusters.parquet", "clusters.tsv", "synth/manifest.json", "greedy_map.tsv")
-# ---- the no-hit rules (format version 2; module docstring). Each bar value is ONE constant of a1_bar.py (outside
-# the code digests), re-exported here and read at call time (a1_params) by the greedy stage's key (greedy.spec_format)
-# and by the writer: a flip edits a1_bar.py only and costs `greedy --redo format`.
-from .a1_bar import A1_CONTIG_MIN_COLS, A1_CONTIG_MIN_IDENTITY, A1_EXCLUDE_GATE_REVERTED, A1_PAIR_BAR  # noqa: E402,F401
+# ---- the no-hit rules (format versions 2 and 3; module docstring). Each bar value is ONE constant of a1_bar.py
+# (outside the code digests), re-exported here and read at call time (a1_params) by the greedy stage's key
+# (greedy.spec_format) and by the writer: a flip edits a1_bar.py only and costs `greedy --redo format`.
+from .a1_bar import (A1_CONTIG_MIN_COLS, A1_CONTIG_MIN_IDENTITY, A1_EXCLUDE_GATE_REVERTED,  # noqa: E402,F401
+                     A1_MOVE_TO_PASSING_MAG, A1_PAIR_BAR, A1_REQUIRE_MAG_QC)
 A1_CREDIT_KIND = "a1_placed_nohit"   # mag_credit.tsv's credit_kind: never step 6's RECRUITED / CLUSTER_CREDIT
 ROUTE_COLUMN = "nohit_route"
 ROUTE_RESIDUAL, ROUTE_FROM_GREEDY, ROUTE_CREDITED = "residual", "residual_from_greedy", "a1_credited"
 ROUTE_BELOW_BAR, ROUTE_NO_BAR, ROUTE_GATE_REVERTED = ("residual_mag_below_bar", "residual_mag_no_bar",
                                                       "residual_mag_gate_reverted")
-ROUTES = (ROUTE_RESIDUAL, ROUTE_FROM_GREEDY, ROUTE_CREDITED, ROUTE_BELOW_BAR, ROUTE_NO_BAR, ROUTE_GATE_REVERTED)
+ROUTE_MAG_FAILED_QC = "residual_mag_failed_qc"     # format version 3: placed on a MAG without keep_final = 1
+ROUTES = (ROUTE_RESIDUAL, ROUTE_FROM_GREEDY, ROUTE_CREDITED, ROUTE_BELOW_BAR, ROUTE_NO_BAR, ROUTE_GATE_REVERTED,
+          ROUTE_MAG_FAILED_QC)
+# the A1 parameters (a1_params' keys; the greedy format key holds them, the landing-2 gate checks them as recorded)
+A1_KEYS = ("contig_min_cols", "contig_min_identity", "exclude_gate_reverted", "pair_bar", "require_mag_qc",
+           "move_to_passing_mag")
 CLEARINGHOUSE_SKIP_ROUTES = (ROUTE_CREDITED,)      # no clearinghouse query: credited to its MAG
-NOHIT_FORMAT = ("a1_fragments.parquet", "mag_credit.tsv")    # written only under the no-hit rules
+NOHIT_FORMAT = ("a1_fragments.parquet", "mag_credit.tsv", "b1_fragments.parquet")   # only under the no-hit rules
 # step 6's per-contig statuses, gated (recruit.py: recruit-qc rewrites RECRUITED rows of a MAG its gate reverts to
 # GATE_REVERTED, mag kept); the value is recruit.GATE_REVERTED's (a test checks; recruit is not imported here)
 GATE_STATUS_TABLE = os.path.join("recruit", "contig_assignments.tsv")
 GATE_REVERTED = "GATE_REVERTED"
+# step 9's per-MAG QC (keep_final), read by A1's QC gate (A1_REQUIRE_MAG_QC): '1' or 'True' passes (cluster_pool's
+# reading)
+MAG_QC_TABLE = os.path.join("final", "refine_summary.tsv")
 A1_FRAGMENT_COLUMNS = ("fragment", "kind", "length", "mag", "w", "tie_decided", "m", "c", "identity", "coverage",
-                       "gate_reverted_same_mag", ROUTE_COLUMN)
+                       "gate_reverted_same_mag", "mag_qc_passed", "credited_mag", "credited_m", "credited_c",
+                       "moved_to_passing_mag", "move_tie_decided", "modeling_credit", ROUTE_COLUMN)
+# B1's per-fragment record (format version 3; Andrew 2026-12-20 9:49 PM CST "save the mappings of reads/contigs to
+# QC-failing MAGs and clustered genomes"): each no-hit fragment the build placed on a live greedy genome, the genome
+# (build name and key), its reference with the most matched bases (source-0 rows, the build's Hm for references) and
+# that m, c. A record only: no membership, no credit (modeling_credit False), still a clearinghouse query
+B1_FRAGMENT_COLUMNS = ("fragment", "kind", "length", "genome", "genome_key", "w", "tie_decided", "ref", "m", "c",
+                       "identity", "coverage", "modeling_credit", ROUTE_COLUMN)
 MAG_CREDIT_COLUMNS = ("mag", "credit_kind", "contigs_credited", "contig_bp_credited", "aligned_cols_credited",
                       "read_pairs_credited", "read_pair_bp_credited", "contigs_below_bar", "read_pairs_below_bar",
                       "contigs_no_bar", "read_pairs_no_bar", "contigs_gate_reverted", "contigs_no_own_alignment",
-                      "read_pairs_no_own_alignment", "credited_tie_decided", "contig_min_cols",
-                      "contig_min_identity", "exclude_gate_reverted", "pair_min_coverage", "pair_min_identity")
+                      "read_pairs_no_own_alignment", "credited_tie_decided", "mag_qc_passed", "contigs_mag_failed_qc",
+                      "read_pairs_mag_failed_qc", "contigs_passing_bar_mag_failed_qc",
+                      "read_pairs_passing_bar_mag_failed_qc", "contigs_moved_in", "read_pairs_moved_in",
+                      "contigs_moved_out", "read_pairs_moved_out", "contig_min_cols", "contig_min_identity",
+                      "exclude_gate_reverted", "pair_min_coverage", "pair_min_identity", "require_mag_qc",
+                      "move_to_passing_mag")
 
 
 def log(msg):
@@ -134,15 +160,16 @@ def hard_labels(fid, target, w):
 def a1_params():
     """The A1 bar from the module constants, read now (so a monkeypatched or edited constant is what both the greedy
     format key and the writer see), JSON-able: {contig_min_cols, contig_min_identity, exclude_gate_reverted,
-    pair_bar: [cov, id] or None}."""
+    pair_bar: [cov, id] or None, require_mag_qc}."""
     return check_a1(dict(contig_min_cols=A1_CONTIG_MIN_COLS, contig_min_identity=A1_CONTIG_MIN_IDENTITY,
                          exclude_gate_reverted=bool(A1_EXCLUDE_GATE_REVERTED),
-                         pair_bar=None if A1_PAIR_BAR is None else [float(x) for x in A1_PAIR_BAR]))
+                         pair_bar=None if A1_PAIR_BAR is None else [float(x) for x in A1_PAIR_BAR],
+                         require_mag_qc=bool(A1_REQUIRE_MAG_QC), move_to_passing_mag=bool(A1_MOVE_TO_PASSING_MAG)))
 
 
 def check_a1(a1):
     """a1 (a1_params' shape) validated; ValueError on an unknown key or a value out of range."""
-    want = {"contig_min_cols", "contig_min_identity", "exclude_gate_reverted", "pair_bar"}
+    want = set(A1_KEYS)
     if set(a1) != want:
         raise ValueError(f"A1 parameters {sorted(a1)}, expected {sorted(want)}")
     if not (isinstance(a1["contig_min_cols"], (int, float)) and a1["contig_min_cols"] > 0):
@@ -150,9 +177,25 @@ def check_a1(a1):
     if a1["contig_min_identity"] is not None and not 0 < a1["contig_min_identity"] <= 1:
         raise ValueError(f"A1 contig_min_identity {a1['contig_min_identity']!r}: None or in (0, 1]")
     pb = a1["pair_bar"]
-    if pb is not None and not (len(pb) == 2 and all(0 < x <= 1 for x in pb)):
-        raise ValueError(f"A1 pair_bar {pb!r}: None or (min coverage, min identity), each in (0, 1]")
+    if pb is not None and not (len(pb) == 2 and 0 <= pb[0] <= 1 and 0 < pb[1] <= 1):
+        raise ValueError(f"A1 pair_bar {pb!r}: None or (min coverage in [0, 1], min identity in (0, 1]); a pair needs "
+                         "an own-MAG alignment (c > 0) also at coverage 0")
+    if not isinstance(a1["require_mag_qc"], bool):
+        raise ValueError(f"A1 require_mag_qc {a1['require_mag_qc']!r}: True or False")
+    if not isinstance(a1["move_to_passing_mag"], bool):
+        raise ValueError(f"A1 move_to_passing_mag {a1['move_to_passing_mag']!r}: True or False")
+    if a1["move_to_passing_mag"] and not a1["require_mag_qc"]:
+        raise ValueError("A1 move_to_passing_mag needs require_mag_qc (a move leaves a QC-failing MAG)")
     return a1
+
+
+def mag_qc(run_dir):
+    """{mag: keep_final passed} from step 9's MAG_QC_TABLE under run_dir ('1' or 'True' passes, as cluster_pool
+    reads it), or None when the table is missing."""
+    p = os.path.join(run_dir, MAG_QC_TABLE)
+    if not os.path.isfile(p):
+        return None
+    return {r["mag"]: r["keep_final"] in ("1", "True") for r in C.read_tsv(p)}
 
 
 def gate_reverted_pairs(run_dir):
@@ -194,6 +237,58 @@ def a1_evidence(hits_path, fids, mags):
         np.add.at(m_out, p1, z["m"][sel].astype(np.float64))
         np.add.at(c_out, p1, z["c"][sel].astype(np.float64))
     return m_out, c_out
+
+
+def _hit_rows(hits_path, fids, source):
+    """hits.npz rows of one source whose fragment is in fids, as (f, gid name, m, c) summed per (f, gid): a
+    DataFrame. Masks to the source and fids before anything else."""
+    import pandas as pd
+    fids = np.unique(np.asarray(fids, np.int64))
+    if not len(fids):
+        return pd.DataFrame(dict(f=np.zeros(0, np.int64), g=np.zeros(0, object), m=np.zeros(0), c=np.zeros(0)))
+    with np.load(hits_path, allow_pickle=False) as z:
+        vocab = np.asarray([str(x) for x in z["vocab"]], dtype=object)
+        sel = np.flatnonzero(z["s"] == source)
+        sel = sel[np.isin(z["f"][sel], fids)]
+        df = pd.DataFrame(dict(f=z["f"][sel].astype(np.int64), gi=z["g"][sel].astype(np.int64),
+                               m=z["m"][sel].astype(np.float64), c=z["c"][sel].astype(np.float64)))
+    df = df.groupby(["f", "gi"], as_index=False, sort=True)[["m", "c"]].sum()
+    df["g"] = vocab[df.gi.to_numpy()] if len(df) else np.zeros(0, object)
+    return df[["f", "g", "m", "c"]]
+
+
+def a1_candidates(hits_path, fids, mags):
+    """The move's evidence (A1_MOVE_TO_PASSING_MAG): every own-MAG alignment of the fids to the MAGs named (source-1
+    rows whose genome is that MAG itself, as a1_evidence reads them), m and c summed per (fid, MAG): a DataFrame f, mag,
+    m, c."""
+    df = _hit_rows(hits_path, fids, 1)
+    df = df[df.g.isin(set(mags))].rename(columns={"g": "mag"})
+    return df.reset_index(drop=True)
+
+
+def b1_evidence(hits_path, fids, refs):
+    """B1's record evidence: for each fid and the reference gids of the greedy genome it was placed in (refs, aligned
+    with fids), the reference with the most matched bases over source-0 rows (step 8's hits, which the build's Hm
+    holds for reference columns), m and c summed per (fid, gid); ties to the first in the genome's refs order. Returns
+    (ref names or None, m, c) aligned with fids ((None, 0, 0) without a row)."""
+    fids = np.asarray(fids, np.int64)
+    ref_out = np.full(len(fids), None, dtype=object)
+    m_out, c_out = np.zeros(len(fids)), np.zeros(len(fids))
+    if not len(fids):
+        return ref_out, m_out, c_out
+    df = _hit_rows(hits_path, fids, 0)
+    rows = {f: g for f, g in df.groupby("f")}
+    for i, (f, rs) in enumerate(zip(fids.tolist(), refs)):
+        g = rows.get(f)
+        if g is None:
+            continue
+        rank = {r: k for k, r in enumerate(rs)}
+        g = g[g.g.isin(rank)]
+        if not len(g):
+            continue
+        g = g.assign(k=g.g.map(rank)).sort_values(["m", "k"], ascending=[False, True], kind="stable")
+        ref_out[i], m_out[i], c_out[i] = g.g.iloc[0], g.m.iloc[0], g.c.iloc[0]
+    return ref_out, m_out, c_out
 
 
 def live_genomes(genomes_rows):
@@ -258,11 +353,12 @@ def write_cluster_format(run_dir, build, tophits, cl_dir, sample, *, calibration
     writes them into a temporary it publishes as greedy/, with calibration (each manifest entry's 'calibration',
     as cluster.build_cluster_genomes writes it; shadow() writes none).
 
-    nohit_rules=True (format version 2; module docstring): B1, the nohit_route column and A1, with the build's
-    hits.npz as A1's evidence (hits; None: every MAG-placed no-hit fragment is residual_mag_no_bar), the A1 bar a1
-    (a1_params' shape; None: a1_params() now) and step 6's GATE_STATUS_TABLE under run_dir (read when it exists;
-    required when a1 excludes gate-reverted contigs); also writes NOHIT_FORMAT. nohit_rules=False writes version 1,
-    byte for byte as before."""
+    nohit_rules=True (format version 2, and 3 with A1's QC gate; module docstring): B1, the nohit_route column and A1,
+    with the build's hits.npz as A1's evidence (hits; None: every MAG-placed no-hit fragment is residual_mag_no_bar),
+    the A1 bar a1 (a1_params' shape; None: a1_params() now), step 6's GATE_STATUS_TABLE under run_dir (read when it
+    exists; required when a1 excludes gate-reverted contigs) and step 9's MAG_QC_TABLE (required, with a row for every
+    MAG target, when a1 requires MAG QC); also writes NOHIT_FORMAT. nohit_rules=False writes version 1, byte for byte as
+    before."""
     import pyarrow as pa
     import pyarrow.parquet as pq
     run_dir, build, cl_dir = (os.path.abspath(p) for p in (run_dir, build, cl_dir))
@@ -277,6 +373,10 @@ def write_cluster_format(run_dir, build, tophits, cl_dir, sample, *, calibration
         if a1["exclude_gate_reverted"] and gate is None:
             raise FileNotFoundError(f"{os.path.join(run_dir, GATE_STATUS_TABLE)} is missing: step 6's statuses, "
                                     "which A1's gate-reverted exclusion reads")
+        qc = mag_qc(run_dir) if a1["require_mag_qc"] else None
+        if a1["require_mag_qc"] and qc is None:
+            raise FileNotFoundError(f"{os.path.join(run_dir, MAG_QC_TABLE)} is missing: step 9's keep_final, which "
+                                    "A1's QC gate reads")
     elif hits is not None or a1 is not None:
         raise ValueError("write_cluster_format: hits and a1 are read only under nohit_rules")
     os.makedirs(os.path.join(cl_dir, "synth"), exist_ok=True)
@@ -318,8 +418,13 @@ def write_cluster_format(run_dir, build, tophits, cl_dir, sample, *, calibration
         b1 = (status == TH_NO_HIT) & (cluster >= 0)
         cluster[b1] = -1
         mag_targets = [r["genome"] for r in g_rows if r["cls"] == "mag"]      # genomes.tsv's class, not 'not in cid'
+        if qc is not None and set(mag_targets) - set(qc):
+            miss = sorted(set(mag_targets) - set(qc))
+            raise ValueError(f"{os.path.join(run_dir, MAG_QC_TABLE)} has no row for {len(miss)} MAG target(s) of "
+                             f"{os.path.join(build, 'genomes.tsv')}: {miss[:5]}")
         route, a1_cols, credit_rows, a1_counts = _nohit_routes(
-            status, b1, lab, tied, asg, mag_targets, nc, lengths, names, hits, a1, gate)
+            status, b1, lab, tied, asg, mag_targets, nc, lengths, names, hits, a1, gate, qc)
+        b1_cols = _b1_record(b1, lab, tied, asg, key, g_rows, nc, lengths, names, hits)
         if ((status == TH_NO_HIT) & (cluster >= 0)).any():
             raise RuntimeError("B1: a no_hit fragment kept a genome membership")
 
@@ -415,14 +520,19 @@ def write_cluster_format(run_dir, build, tophits, cl_dir, sample, *, calibration
             nohit_route=dict(collections.Counter(
                 f"{route[i]}:{'contig' if i < nc else 'read_pair'}" for i in np.flatnonzero(status == TH_NO_HIT))),
             a1=dict(a1_counts, read_pair_scale=_read_pair_scale(run_dir)))
-        _write_a1_outputs(cl_dir, a1_cols, credit_rows)
+        _write_a1_outputs(cl_dir, a1_cols, credit_rows, b1_cols)
     return counts
 
 
-def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, hits, a1, gate):
+def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, hits, a1, gate, qc=None):
     """The no-hit rules' routes (module docstring) for every fragment (None unless step 8 calls it no_hit), and A1:
     the a1_fragments.parquet columns (every no-hit fragment the build placed on a MAG target), mag_credit.tsv's rows
-    (one per MAG target, zeros included) and counts['a1']."""
+    (one per MAG target, zeros included) and counts['a1']. qc ({mag: keep_final passed}, every MAG target in it;
+    None: no QC gate) routes every fragment placed on a MAG that did not pass to residual_mag_failed_qc, whatever its
+    evidence; the bar is still judged first, so the counts say how many of them would have cleared it. With
+    a1['move_to_passing_mag'], such a fragment is credited instead (route a1_credited, moved_to_passing_mag) to the
+    passing MAG with the most matched bases among those its own-MAG alignment (a1_candidates) clears the same bar on,
+    ties to build order (mag_targets) and flagged; mag_credit.tsv counts credit by the credited MAG."""
     n = len(status)
     route = np.full(n, None, dtype=object)
     route[status == TH_NO_HIT] = ROUTE_RESIDUAL
@@ -440,6 +550,7 @@ def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, h
     gate_true = np.asarray([x is True for x in gate_flag], bool)
     mag_ix = {t: j for j, t in enumerate(mag_targets)}
     mi = np.asarray([mag_ix[t] for t in pm], np.int64)
+    mag_ok = np.ones(len(pf), bool) if qc is None else np.asarray([bool(qc[t]) for t in pm], bool)
     r = np.full(len(pf), ROUTE_NO_BAR, dtype=object)
     have = hits is not None
     passing_gate = np.zeros(len(pf), bool)
@@ -458,11 +569,24 @@ def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, h
         r[excluded] = ROUTE_GATE_REVERTED
         if a1["pair_bar"] is not None:
             cov, ident = a1["pair_bar"]
-            pbar = (c >= cov * L) & (m >= ident * c)
+            # c > 0: a pair with no alignment to its placed MAG clears no bar, also at coverage 0
+            pbar = (c > 0) & (c >= cov * L) & (m >= ident * c)
             r[~is_c] = ROUTE_BELOW_BAR
             r[~is_c & pbar] = ROUTE_CREDITED
     else:
         m = c = None
+    would = r == ROUTE_CREDITED                      # cleared the bar (and the gate-reverted exclusion), before QC
+    failed = ~mag_ok
+    r[failed] = ROUTE_MAG_FAILED_QC
+    direct = r == ROUTE_CREDITED
+    credited_mag = np.full(len(pf), None, dtype=object)
+    credited_mag[direct] = np.asarray(pm, dtype=object)[direct] if len(pf) else credited_mag[direct]
+    cm = np.where(direct, m, np.nan) if have else np.full(len(pf), np.nan)
+    cc = np.where(direct, c, np.nan) if have else np.full(len(pf), np.nan)
+    moved, move_tie = np.zeros(len(pf), bool), np.zeros(len(pf), bool)
+    if have and qc is not None and a1["move_to_passing_mag"] and failed.any():
+        _move_to_passing(r, credited_mag, cm, cc, moved, move_tie, pf, failed, mag_targets, qc, nc, lengths,
+                         names, hits, a1, gate)
     route[pf] = r
     cred = r == ROUTE_CREDITED
     a1_cols = dict(
@@ -470,17 +594,20 @@ def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, h
         length=lengths[pf], mag=pm, w=w, tie_decided=tie, m=m, c=c,
         identity=None if m is None else np.divide(m, c, out=np.full(len(pf), np.nan), where=c > 0),
         coverage=None if c is None else np.divide(c, L, out=np.full(len(pf), np.nan), where=L > 0),
-        gate_reverted_same_mag=gate_flag, nohit_route=r)
+        gate_reverted_same_mag=gate_flag, mag_qc_passed=None if qc is None else mag_ok, credited_mag=credited_mag,
+        credited_m=cm, credited_c=cc, moved_to_passing_mag=moved, move_tie_decided=move_tie, modeling_credit=cred,
+        nohit_route=r)
     pair_bar = a1["pair_bar"] or [None, None]
     rows = []
     for j, t in enumerate(mag_targets):
         k = mi == j
         kc, kr = k & is_c, k & ~is_c
+        ct = cred & (credited_mag == t)                  # credited to t: placed there, or moved there
         rows.append(dict(
             mag=t, credit_kind=A1_CREDIT_KIND,
-            contigs_credited=int((kc & cred).sum()), contig_bp_credited=int(lengths[pf[kc & cred]].sum()),
-            aligned_cols_credited=int(c[kc & cred].sum()) if have else 0,
-            read_pairs_credited=int((kr & cred).sum()), read_pair_bp_credited=int(lengths[pf[kr & cred]].sum()),
+            contigs_credited=int((ct & is_c).sum()), contig_bp_credited=int(lengths[pf[ct & is_c]].sum()),
+            aligned_cols_credited=int(cc[ct & is_c].sum()) if have else 0,
+            read_pairs_credited=int((ct & ~is_c).sum()), read_pair_bp_credited=int(lengths[pf[ct & ~is_c]].sum()),
             contigs_below_bar=int((kc & (r == ROUTE_BELOW_BAR)).sum()),
             read_pairs_below_bar=int((kr & (r == ROUTE_BELOW_BAR)).sum()),
             contigs_no_bar=int((kc & (r == ROUTE_NO_BAR)).sum()),
@@ -488,10 +615,17 @@ def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, h
             contigs_gate_reverted=int((kc & (r == ROUTE_GATE_REVERTED)).sum()),
             contigs_no_own_alignment=int((kc & (c == 0)).sum()) if have else None,
             read_pairs_no_own_alignment=int((kr & (c == 0)).sum()) if have else None,
-            credited_tie_decided=int((k & cred & tie).sum()),
+            credited_tie_decided=int((ct & ((tie & ~moved) | move_tie)).sum()),
+            mag_qc_passed=None if qc is None else int(bool(qc[t])),
+            contigs_mag_failed_qc=int((kc & failed).sum()), read_pairs_mag_failed_qc=int((kr & failed).sum()),
+            contigs_passing_bar_mag_failed_qc=int((kc & failed & would).sum()),
+            read_pairs_passing_bar_mag_failed_qc=int((kr & failed & would).sum()),
+            contigs_moved_in=int((ct & is_c & moved).sum()), read_pairs_moved_in=int((ct & ~is_c & moved).sum()),
+            contigs_moved_out=int((kc & moved).sum()), read_pairs_moved_out=int((kr & moved).sum()),
             contig_min_cols=a1["contig_min_cols"], contig_min_identity=a1["contig_min_identity"],
             exclude_gate_reverted=a1["exclude_gate_reverted"], pair_min_coverage=pair_bar[0],
-            pair_min_identity=pair_bar[1]))
+            pair_min_identity=pair_bar[1], require_mag_qc=a1["require_mag_qc"],
+            move_to_passing_mag=a1["move_to_passing_mag"]))
     counts = dict(
         **a1, credit_kind=A1_CREDIT_KIND,
         evidence=("stage hits.npz rows of source 1 on the placed MAG itself, m and c summed per (fragment, MAG)"
@@ -499,7 +633,7 @@ def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, h
         gate_status_table="present" if gate is not None else "missing",
         mag_placed_nohit_contigs=int(is_c.sum()), mag_placed_nohit_read_pairs=int((~is_c).sum()),
         contigs_credited=int((is_c & cred).sum()), contig_bp_credited=int(lengths[pf[is_c & cred]].sum()),
-        aligned_cols_credited=int(c[is_c & cred].sum()) if have else 0,
+        aligned_cols_credited=int(cc[is_c & cred].sum()) if have else 0,
         read_pairs_credited=int((~is_c & cred).sum()), read_pair_bp_credited=int(lengths[pf[~is_c & cred]].sum()),
         contigs_below_bar=int((is_c & (r == ROUTE_BELOW_BAR)).sum()),
         read_pairs_below_bar=int((~is_c & (r == ROUTE_BELOW_BAR)).sum()),
@@ -510,8 +644,81 @@ def _nohit_routes(status, b1, lab, tied, asg, mag_targets, nc, lengths, names, h
         contigs_gate_reverted_excluded=int((r == ROUTE_GATE_REVERTED).sum()),
         no_own_alignment=dict(contigs=int((is_c & (c == 0)).sum()), read_pairs=int((~is_c & (c == 0)).sum()))
         if have else None,
-        mags_with_credit=len({t for t, x in zip(pm, cred) if x}), tie_decided=int((cred & tie).sum()))
+        mags_with_credit=len({t for t, x in zip(credited_mag, cred) if x}),
+        tie_decided=int((cred & tie & ~moved).sum()),
+        mag_qc_table="read" if qc is not None else "not read",
+        contigs_mag_failed_qc=int((is_c & failed).sum()), read_pairs_mag_failed_qc=int((~is_c & failed).sum()),
+        contigs_passing_bar_mag_failed_qc=int((is_c & failed & would).sum()),
+        read_pairs_passing_bar_mag_failed_qc=int((~is_c & failed & would).sum()),
+        mags_failed_qc_with_placements=len({t for t, ok in zip(pm, mag_ok) if not ok}),
+        contigs_moved_to_passing_mag=int((moved & is_c).sum()),
+        read_pairs_moved_to_passing_mag=int((moved & ~is_c).sum()),
+        contigs_recorded_only=int((failed & ~moved & is_c).sum()),
+        read_pairs_recorded_only=int((failed & ~moved & ~is_c).sum()), move_tie_decided=int(move_tie.sum()))
     return route, a1_cols, rows, counts
+
+
+def _b1_record(b1, lab, tied, asg, key, g_rows, nc, lengths, names, hits):
+    """B1_FRAGMENT_COLUMNS' values: each no-hit fragment the build placed on a live greedy genome (b1), its genome
+    (build name and key), the build's weight and tie flag, and the genome's reference with the most matched bases
+    (b1_evidence; no evidence without hits)."""
+    bf = np.flatnonzero(b1)
+    gen = [lab[int(f)] for f in bf]
+    refs = {r["genome"]: [x for x in (r.get("refs") or "").split(";") if x] for r in g_rows}
+    L = lengths[bf].astype(np.float64)
+    w = asg[asg.fid.isin(bf)].groupby("fid").w.max().reindex(bf).to_numpy(np.float64) if len(bf) else np.zeros(0)
+    if hits is not None:
+        ref, m, c = b1_evidence(hits, bf, [refs.get(g, []) for g in gen])
+        ident = np.divide(m, c, out=np.full(len(bf), np.nan), where=c > 0)
+        cov = np.divide(c, L, out=np.full(len(bf), np.nan), where=L > 0)
+    else:
+        ref = m = c = ident = cov = None
+    return dict(fragment=[names[f] for f in bf], kind=[KIND_NAMES[0] if f < nc else KIND_NAMES[1] for f in bf],
+                length=lengths[bf], genome=gen, genome_key=[key[g] for g in gen], w=w,
+                tie_decided=np.asarray([int(f) in tied for f in bf], bool), ref=ref, m=m, c=c, identity=ident,
+                coverage=cov)
+
+
+def _move_to_passing(r, credited_mag, cm, cc, moved, move_tie, pf, failed, mag_targets, qc, nc, lengths, names, hits,
+                     a1, gate):
+    """A1_MOVE_TO_PASSING_MAG, in place on _nohit_routes' arrays (aligned with pf): each fragment placed on a
+    QC-failing MAG whose own-MAG alignment to a passing MAG (a1_candidates) clears the same bar there (contigs:
+    columns, the identity floor and the gate-reverted exclusion against that MAG; pairs: c > 0 and the pair bar) is
+    credited to the one with the most matched bases, ties to build order (mag_targets) and flagged."""
+    passing = [t for t in mag_targets if qc[t]]
+    ix = np.flatnonzero(failed)
+    cand = a1_candidates(hits, pf[ix], passing)
+    if not len(cand):
+        return
+    pos = dict(zip(pf[ix].tolist(), ix.tolist()))
+    f = cand.f.to_numpy()
+    isc = f < nc
+    L = lengths[f].astype(np.float64)
+    m, c = cand.m.to_numpy(), cand.c.to_numpy()
+    okc = c >= a1["contig_min_cols"]
+    if a1["contig_min_identity"] is not None:
+        okc &= m >= a1["contig_min_identity"] * c
+    if a1["exclude_gate_reverted"] and gate is not None:
+        okc &= ~np.asarray([(names[x], t) in gate for x, t in zip(f.tolist(), cand.mag)], bool)
+    if a1["pair_bar"] is not None:
+        cov, ident = a1["pair_bar"]
+        okp = (c > 0) & (c >= cov * L) & (m >= ident * c)
+    else:
+        okp = np.zeros(len(cand), bool)
+    cand = cand[np.where(isc, okc, okp)]
+    if not len(cand):
+        return
+    order = {t: j for j, t in enumerate(mag_targets)}
+    cand = cand.assign(k=cand.f.map(pos), o=cand.mag.map(order))
+    cand = cand.sort_values(["k", "m", "o"], ascending=[True, False, True], kind="stable")
+    n_top = cand[cand.m == cand.groupby("k").m.transform("max")].groupby("k").size()
+    best = cand.drop_duplicates("k")
+    k = best.k.to_numpy()
+    r[k] = ROUTE_CREDITED
+    moved[k] = True
+    credited_mag[k] = best.mag.to_numpy()
+    cm[k], cc[k] = best.m.to_numpy(), best.c.to_numpy()
+    move_tie[k] = n_top.reindex(best.k).to_numpy() >= 2
 
 
 def _read_pair_scale(run_dir):
@@ -525,20 +732,32 @@ def _read_pair_scale(run_dir):
             "n_read_pairs": rec.get("n_read_pairs")}
 
 
-def _write_a1_outputs(cl_dir, a1_cols, credit_rows):
-    """a1_fragments.parquet (A1_FRAGMENT_COLUMNS) and mag_credit.tsv (MAG_CREDIT_COLUMNS) into cl_dir."""
+def _num(x, typ, nn, rnd=None):
     import pyarrow as pa
+    if x is None:
+        return pa.nulls(nn, typ)
+    x = np.asarray(x, np.float64)
+    if rnd is not None:
+        x = np.round(x, rnd)
+    return pa.array(np.nan_to_num(x).astype(np.int64) if typ == pa.int64() else x, typ, mask=np.isnan(x))
+
+
+def _write_parquet(cl_dir, name, tbl):
     import pyarrow.parquet as pq
+    tmp = os.path.join(cl_dir, f"{name}.tmp.{os.getpid()}")
+    pq.write_table(tbl, tmp, compression="zstd")
+    os.replace(tmp, os.path.join(cl_dir, name))
+
+
+def _write_a1_outputs(cl_dir, a1_cols, credit_rows, b1_cols):
+    """a1_fragments.parquet (A1_FRAGMENT_COLUMNS), mag_credit.tsv (MAG_CREDIT_COLUMNS) and b1_fragments.parquet
+    (B1_FRAGMENT_COLUMNS) into cl_dir."""
+    import pyarrow as pa
     d = a1_cols
     nn = len(d["fragment"])
 
     def num(x, typ, rnd=None):
-        if x is None:
-            return pa.nulls(nn, typ)
-        x = np.asarray(x, np.float64)
-        if rnd is not None:
-            x = np.round(x, rnd)
-        return pa.array(x.astype(np.int64) if typ == pa.int64() else x, typ, mask=np.isnan(x))
+        return _num(x, typ, nn, rnd)
     tbl = pa.table({
         "fragment": pa.array(d["fragment"], pa.string()), "kind": pa.array(d["kind"], pa.string()),
         "length": pa.array(np.asarray(d["length"], np.int64), pa.int64()), "mag": pa.array(d["mag"], pa.string()),
@@ -546,12 +765,31 @@ def _write_a1_outputs(cl_dir, a1_cols, credit_rows):
         "m": num(d["m"], pa.int64()), "c": num(d["c"], pa.int64()),
         "identity": num(d["identity"], pa.float64(), 6), "coverage": num(d["coverage"], pa.float64(), 6),
         "gate_reverted_same_mag": pa.array(list(d["gate_reverted_same_mag"]), pa.bool_()),
+        "mag_qc_passed": pa.nulls(nn, pa.bool_()) if d["mag_qc_passed"] is None
+        else pa.array(np.asarray(d["mag_qc_passed"], bool), pa.bool_()),
+        "credited_mag": pa.array(list(d["credited_mag"]), pa.string()),
+        "credited_m": num(d["credited_m"], pa.int64()), "credited_c": num(d["credited_c"], pa.int64()),
+        "moved_to_passing_mag": pa.array(np.asarray(d["moved_to_passing_mag"], bool), pa.bool_()),
+        "move_tie_decided": pa.array(np.asarray(d["move_tie_decided"], bool), pa.bool_()),
+        "modeling_credit": pa.array(np.asarray(d["modeling_credit"], bool), pa.bool_()),
         ROUTE_COLUMN: pa.array(list(d["nohit_route"]), pa.string())})
     assert tuple(tbl.column_names) == A1_FRAGMENT_COLUMNS
-    tmp = os.path.join(cl_dir, f"a1_fragments.parquet.tmp.{os.getpid()}")
-    pq.write_table(tbl, tmp, compression="zstd")
-    os.replace(tmp, os.path.join(cl_dir, "a1_fragments.parquet"))
+    _write_parquet(cl_dir, "a1_fragments.parquet", tbl)
     C.write_tsv(os.path.join(cl_dir, "mag_credit.tsv"), credit_rows, MAG_CREDIT_COLUMNS)
+    b = b1_cols
+    nb = len(b["fragment"])
+    tb = pa.table({
+        "fragment": pa.array(b["fragment"], pa.string()), "kind": pa.array(b["kind"], pa.string()),
+        "length": pa.array(np.asarray(b["length"], np.int64), pa.int64()),
+        "genome": pa.array(b["genome"], pa.string()), "genome_key": pa.array(b["genome_key"], pa.string()),
+        "w": _num(b["w"], pa.float64(), nb), "tie_decided": pa.array(np.asarray(b["tie_decided"], bool), pa.bool_()),
+        "ref": pa.array(list(b["ref"]) if b["ref"] is not None else [None] * nb, pa.string()),
+        "m": _num(b["m"], pa.int64(), nb), "c": _num(b["c"], pa.int64(), nb),
+        "identity": _num(b["identity"], pa.float64(), nb, 6), "coverage": _num(b["coverage"], pa.float64(), nb, 6),
+        "modeling_credit": pa.array(np.zeros(nb, bool), pa.bool_()),
+        ROUTE_COLUMN: pa.array([ROUTE_FROM_GREEDY] * nb, pa.string())})
+    assert tuple(tb.column_names) == B1_FRAGMENT_COLUMNS
+    _write_parquet(cl_dir, "b1_fragments.parquet", tb)
 
 
 def compare(shadow_dir, kmeans_run):
@@ -603,7 +841,8 @@ def main(argv=None):
     s.add_argument("--tophits", required=True, help="step 8's tophits.npz the build used")
     s.add_argument("--shadow", required=True)
     s.add_argument("--nohit-rules", action="store_true",
-                   help="format version 2 (B1, nohit_route, A1; the greedy stage's format); default: version 1")
+                   help="the no-hit rules (B1, nohit_route, A1; the greedy stage's format, version 3); "
+                        "default: version 1")
     s.add_argument("--hits", help="the build's hits.npz, A1's evidence (with --nohit-rules; without it every "
                                   "MAG-placed no-hit fragment is residual_mag_no_bar)")
     c = sub.add_parser("compare")

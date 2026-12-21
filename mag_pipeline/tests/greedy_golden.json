@@ -1,11 +1,11 @@
 {
- "made": "2026-12-17 09:27:01 CST",
+ "made": "2026-12-20 22:08:25 CST",
  "versions": {
   "targets": 1,
   "map": 1,
   "hits": 1,
   "build": 2,
-  "format": 2
+  "format": 3
  },
  "minimap2": "2.28-r1209",
  "code": {
@@ -42,9 +42,9 @@
    "greedy.nfrag": "bff2972d8da30a10b4a80d04ef289d13e96c77a6182fa4916e299a500822cb26"
   },
   "format": {
-   "cpg_pool.py": "0b315bb8b561cfe0c20150f91fc679a8c284e77e04c3aa0dfac131d6acc2d439",
-   "greedy.spec_format": "151dca0183c93f64bf3a10a86f0cc03289af9b0297a490c8f295d8113007ef3c",
-   "greedy.body_format": "f72de5025e7f02e45a6d9bca7873c0eb29b3ce816e3b7855b5641bceb18f8b42"
+   "cpg_pool.py": "a8a113a685a93042098acd1aadd3f103c53dabea677d4f221b8fd824752c32cb",
+   "greedy.spec_format": "63ac313e4b62cc6f503920021acf45ba2fa8c14b6a19f679b0f26eb8c52b8161",
+   "greedy.body_format": "a72f16e7c8409b268b40e209822d2b8f7a96196cc3470d825ffcf9d21f0bb792"
   }
  },
  "inputs": {
@@ -83,7 +83,8 @@
   },
   "format": {
    "run.json:sample": "52bd5f3d03badf80f7ab61b0ebd226fa4b122255c1293fd4530e227c9a66a3f4",
-   "a1_bar": "0c707b71687509b464e65a03369fa0e293ad0b82019b07e555852d8f4990d39b"
+   "a1_bar": "3a1545cb18f3df369063224a6859776391bfc5d7c27bd9d7283138ad2068921c",
+   "final/refine_summary.tsv": "f1ab4e4a0aa437f5f3bb4f26f10a1804c2cb44d3828ed2f9f43466a43b744c98"
   }
  },
  "digests": {
@@ -117,10 +118,11 @@
    "clusters.tsv": "abe62f2b7e8b74e2e6eeac9fff86953e3df865da4f20dbd278731cf92efb4ab4",
    "greedy_map.tsv": "163da506ac259fb5573b909ba3c3267415f8a006d4a9615eaa6158775c03102a",
    "synth/manifest.json": "a5f83cbcb5ca84451f04848078f4a56bde6f9dd430523195f91d860d67905a72",
-   "mag_credit.tsv": "03171a97f99628a8e3f0449c70f991fa235e6782cc5eee3d794afc65bc04572a",
+   "mag_credit.tsv": "8a0d2b850e685bc53ceff3bfc0b89693e27656ca7f303eacb5d40165e08cccf0",
    "fragment_clusters.parquet": "887cc8f7ef51ebe3751aa3bdf10b622d50905b7b62077ed0c857487df39ac7bc",
-   "a1_fragments.parquet": "ea8a4199eec767c392217ee2e15070bad0e10714cb3e42e5373e330ee1734f05",
-   "counts": "0e5bcad0a31f39d95492d0dfa7a447bac5cd7763e6ea30f0aba22fe0612ddca1"
+   "a1_fragments.parquet": "407194b06d773e0a06e892da56e0831754b54ecc06926a532ee9734d2b19d111",
+   "b1_fragments.parquet": "db26dfb9fc5331318df401dc175e8581d587660d03018fa092921dc73706996e",
+   "counts": "67099a9a3c42986c08a22edb378fa05fa4a2b7fdf78cee9d0f7661baf079b017"
   }
  }
 }

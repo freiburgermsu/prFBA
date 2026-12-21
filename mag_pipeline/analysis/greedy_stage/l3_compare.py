@@ -20,6 +20,8 @@ Checks per sample (all must hold; a failing one is named in the row's failures):
   tables         clusters.tsv and greedy_map.tsv are byte-equal;
   pool           pool/cluster_qc.tsv's outcome, keep and hq and pool/greedy_fold.tsv's fold columns are unchanged;
   no_failed      no MAG with keep_final != 1 holds credit (mag_credit.tsv and a1_fragments.parquet);
+  reads          the exported pairs fall by exactly the pair credit gained, and the joint sylph profile was remade
+                 (new sketch, later created) wherever pair credit changed;
   clearinghouse  export.json's skipped contigs = the new contig credit, its queries + skipped = the every-no-hit set,
                  and the hit tables were kept whole (imported or in place, searched with this export's queries or
                  its every-no-hit set) with the same hits block as before (no new search).
@@ -174,6 +176,18 @@ def compare(S, pre, prod):
         fail.append(f"clearinghouse: hits block {json.dumps(hb)[:200]}")
     cs_n = jload(os.path.join(new_d, "clearinghouse", "summary.json"))["reads"]
     cs_o = jload(os.path.join(old_d, "clearinghouse", "summary.json"))["reads"]
+    # the exported pairs are the no-hit pairs less the credited ones: the export shrinks by exactly the credit gained
+    d_q = (row["old_read_pair_queries"] or 0) - (row["read_pair_queries"] or 0)
+    d_c = na["read_pairs_credited"] - oa["read_pairs_credited"]
+    if d_q != d_c:
+        fail.append(f"reads: pair queries fell by {d_q:,}, pair credit rose by {d_c:,}")
+    if row["contig_queries"] - row["old_contig_queries"] != oa["contigs_credited"] - na["contigs_credited"]:
+        fail.append("clearinghouse: contig queries did not change by the contig credit lost")
+    jn, jo = (cs_n.get("joint") or {}).get("profile_json") or {}, (cs_o.get("joint") or {}).get("profile_json") or {}
+    sk_n, sk_o = (jn.get("sketch") or {}).get("sha256"), (jo.get("sketch") or {}).get("sha256")
+    row["sketch_remade"] = bool(sk_n and sk_n != sk_o and str(jn.get("created")) > str(jo.get("created")))
+    if d_c and not row["sketch_remade"]:
+        fail.append(f"reads: pair credit changed but the joint profile was not remade (sketch {sk_o} -> {sk_n})")
     row.update(old_joint_share_pct=(cs_o.get("joint") or {}).get("share_pct"),
                joint_share_pct=(cs_n.get("joint") or {}).get("share_pct"),
                old_joint_genomes=(cs_o.get("joint") or {}).get("genomes"),
@@ -219,7 +233,7 @@ def main(argv=None):
         mc[keep].to_csv(os.path.join(a.out, "l3_mag_credit.tsv"), sep="\t", index=False)
     if len(mv):
         mv.to_csv(os.path.join(a.out, "l3_moves.tsv"), sep="\t", index=False)
-    num = [c for c in df.columns if c not in ("sample", "failures", "ok", "hits_kept") and
+    num = [c for c in df.columns if c not in ("sample", "failures", "ok", "hits_kept", "sketch_remade") and
            pd.api.types.is_numeric_dtype(df[c]) and not c.endswith(("_pct", "_genomes"))]
     tot = {c: (None if df[c].isna().all() else int(df[c].fillna(0).sum())) for c in num}
     dist = {}

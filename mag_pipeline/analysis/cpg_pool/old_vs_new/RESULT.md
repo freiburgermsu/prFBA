@@ -299,10 +299,15 @@ content as possible within reason".
 
 1. Read pairs: credited at identity m/c ≥ 0.92 with no coverage floor, replacing cov ≥ 0.8 and id ≥ 0.96. This is the
    F1 argmax in `mag_pipeline/analysis/a1_pair_bar/`. On the 27 chain samples it credits 4,009,623 of 4,543,048 placed
-   pairs, against 186,652. Contigs are unchanged.
+   pairs, against 186,652. Contigs are unchanged. The held-out test's precision at this bar is 0.252 with balanced
+   weights and 0.061 with natural counts. In R1_A_H2O, which holds 66% of this credit, it is 0.088. So most credited
+   pairs come from organisms other than the MAG, which align to it at a median identity of about 0.94; the MAG stands
+   in for them. (The question card put this as "about 3 in 4 from a relative", which is the balanced figure.)
 2. A1 credits only QC-passing MAGs (`keep_final` 1). Fragments placed on a failed MAG stay clearinghouse queries. Under
    the bar used above, 340 of the 1,394 MAGs that receive credit failed QC; they hold 15,371 of the 45,704 credited
-   contigs and 4,445 credited pairs.
+   contigs and 4,445 credited pairs. Andrew's words are "the closest QC-passing MAG": a fragment placed on a failed
+   MAG could instead go to the best QC-passing MAG it aligns to. That refinement (896,842 placed pairs and 24,387
+   placed contigs sit on failed MAGs over the 39 samples) is open with Andrew and the pipeline owner.
 
 The landing-2 totals and the clearinghouse and read sections above were made under the earlier bar. The build
 comparison (verdict, genome sets, pool outcomes, cost) does not depend on A1 and stands. The pipeline owner implements

@@ -1,0 +1,161 @@
+{
+ "samples": 39,
+ "ok": 39,
+ "failed": [],
+ "totals": {
+  "mags_failed_qc_with_placements": 340,
+  "mags_with_credit": 1054,
+  "old_mags_with_credit": 1323,
+  "placed_contigs": 73268,
+  "placed_read_pairs": 5283787,
+  "old_contigs_credited": 45704,
+  "contigs_credited": 30852,
+  "contigs_direct": 30333,
+  "contigs_passing_bar_mag_failed_qc": 15371,
+  "contigs_mag_failed_qc": 24387,
+  "contigs_moved": 519,
+  "contigs_recorded_only": 23868,
+  "old_contig_bp_credited": 113941208,
+  "contig_bp_credited": 67699707,
+  "old_read_pairs_credited": 191658,
+  "read_pairs_credited": 3946888,
+  "read_pairs_direct": 3912991,
+  "read_pairs_passing_bar_mag_failed_qc": 645098,
+  "read_pairs_mag_failed_qc": 896842,
+  "read_pairs_moved": 33897,
+  "read_pairs_recorded_only": 862945,
+  "move_tie_decided": 513,
+  "tie_decided": 22349,
+  "prod_092": 4009623,
+  "prod_096": 186652,
+  "route_changes": 4645760,
+  "b1_fragments": 11476,
+  "b1_records": 11476,
+  "fold_folded": 2925,
+  "old_contig_queries": 1310951,
+  "contig_queries": 1325803,
+  "old_read_pair_queries": 586262691,
+  "read_pair_queries": 582507461
+ },
+ "per_mag": {
+  "passing_mags": 1054,
+  "passing_mags_with_credit": 1054,
+  "failing_mags": 340,
+  "contigs_per_credited_mag": {
+   "n": 961,
+   "q05": 1.0,
+   "q25": 4.0,
+   "q50": 11.0,
+   "q75": 31.0,
+   "q95": 127.0,
+   "mean": 32.1041
+  },
+  "read_pairs_per_credited_mag": {
+   "n": 1054,
+   "q05": 86.3,
+   "q25": 270.25,
+   "q50": 618.0,
+   "q75": 1243.75,
+   "q95": 3801.8,
+   "mean": 3744.6755
+  },
+  "top_read_pair_share": 0.6507,
+  "top_read_pair_mag": "R1_A_H2O__concoct.bin.027"
+ },
+ "moves": {
+  "contig": {
+   "n": 519,
+   "credited_identity": {
+    "n": 519,
+    "q05": 0.7617,
+    "q25": 0.785,
+    "q50": 0.8107,
+    "q75": 0.8451,
+    "q95": 0.934,
+    "mean": 0.8217
+   },
+   "placed_identity": {
+    "n": 518,
+    "q05": 0.7636,
+    "q25": 0.7932,
+    "q50": 0.8249,
+    "q75": 0.8591,
+    "q95": 0.9229,
+    "mean": 0.8303
+   },
+   "credited_columns": {
+    "n": 519,
+    "q05": 548.0,
+    "q25": 722.0,
+    "q50": 975.0,
+    "q75": 1387.5,
+    "q95": 2172.2,
+    "mean": 1136.8092
+   },
+   "credited_coverage": {
+    "n": 519,
+    "q05": 0.0824,
+    "q25": 0.2704,
+    "q50": 0.4952,
+    "q75": 0.8188,
+    "q95": 0.9813,
+    "mean": 0.5309
+   },
+   "credited_identity_ge_placed": 194,
+   "tie_decided": 0
+  },
+  "read_pair": {
+   "n": 33897,
+   "credited_identity": {
+    "n": 33897,
+    "q05": 0.9296,
+    "q25": 0.9639,
+    "q50": 0.9929,
+    "q75": 1.0,
+    "q95": 1.0,
+    "mean": 0.9806
+   },
+   "placed_identity": {
+    "n": 33897,
+    "q05": 0.8842,
+    "q25": 0.9352,
+    "q50": 0.9737,
+    "q75": 1.0,
+    "q95": 1.0,
+    "mean": 0.9617
+   },
+   "credited_columns": {
+    "n": 33897,
+    "q05": 34.0,
+    "q25": 50.0,
+    "q50": 71.0,
+    "q75": 98.0,
+    "q95": 155.0,
+    "mean": 78.6356
+   },
+   "credited_coverage": {
+    "n": 33897,
+    "q05": 0.1133,
+    "q25": 0.1689,
+    "q50": 0.2367,
+    "q75": 0.33,
+    "q95": 0.5355,
+    "mean": 0.2665
+   },
+   "credited_identity_ge_placed": 26081,
+   "tie_decided": 513
+  }
+ },
+ "rule": {
+  "contig_min_cols": 500,
+  "contig_min_identity": null,
+  "exclude_gate_reverted": false,
+  "pair_bar": [
+   0.0,
+   0.92
+  ],
+  "require_mag_qc": true,
+  "move_to_passing_mag": true
+ },
+ "pre": "/mnt/hot/magp_greedyB/redo_L3/pre_format3"
+}

@@ -43,8 +43,9 @@ feature-probability flags --pfunc {kn,e3} (default e3 since the 10k-panel gate p
 In e3 mode the E3 store is built in the parent before the merge pool forks, so patch 3's
 gc.freeze() also covers it; this file's sha256 joins the manifest's _meta.pfunc code record.
 
-Gene content: --content {union,vote} (default union, build_synthetic_genomes.CONTENT_DEFAULT) and
---content-no-fetch pass through as well. --content vote REFUSES --tieset (the tie-set guard
+Gene content: --content {union,vote} (default vote since 2026-12-20, build_synthetic_genomes.
+CONTENT_DEFAULT) and --content-no-fetch pass through as well. A tie-set (union) build must pass
+--content union explicitly: --content vote, the default included, REFUSES --tieset (the tie-set guard
 certifies the small cache only for the union build; nothing is written): build a vote set from
 the union's audit with --selection AUDIT --content vote (no selection runs, no tie-set). It also
 refuses a non-empty --out-dir, because a vote build is a NEW build and would otherwise replace an
@@ -54,7 +55,7 @@ _meta.content_meta code record.
 The prFBA root is this file's real location (../), so a worktree runs its own code; in the
 live tree that is /home/freiburger/Documents/prFBA, as before.
 
-    python deployment_d100/build_d100.py --tieset GC.tieset.json \
+    python deployment_d100/build_d100.py --tieset GC.tieset.json --content union \
         --hits H --gene-cache GC --out-dir OUT --selection-out SEL --procs 8 --io-workers 8
 
 Interpreter: ~/Documents/py_venv/bin/python
@@ -142,10 +143,11 @@ def main():
     from_selection = any(a == "--selection" or a.startswith("--selection=") for a in argv)
     if _content_of(argv) == "vote":
         if tieset_path:
-            raise SystemExit("[build_d100] refusing --tieset with --content vote: the tie-set guard "
-                             "certifies the small gene cache only for the union build. Build a vote "
-                             "set from the union's selection audit instead (--selection AUDIT "
-                             "--content vote, no --tieset). Nothing was written.")
+            raise SystemExit("[build_d100] refusing --tieset with --content vote (the default since "
+                             "2026-12-20): the tie-set guard certifies the small gene cache only for "
+                             "the union build. Pass --content union for a tie-set build, or build a "
+                             "vote set from the union's selection audit (--selection AUDIT --content "
+                             "vote, no --tieset). Nothing was written.")
         # a vote build is a NEW build: never write into an existing one (a union build, or an
         # earlier vote build), whose files it would replace one ASV at a time
         od = _out_dir_of(argv)

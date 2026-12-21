@@ -8,8 +8,11 @@
 #   PFUNC=e3|kn (default e3, the builders' default): the build stage's --pfunc. With e3, E3
 #   prices EVERY selection size, a single source genome included (--pfunc-min-n 1, released
 #   2026-12-17); PFUNC=kn keeps k/n (a union build) or the vote's initial p (a vote build).
-#   CONTENT=union|vote (default $CONTENT_DEFAULT = build_synthetic_genomes.CONTENT_DEFAULT):
-#   the build stage's --content.
+#   CONTENT=union|vote (default $CONTENT_DEFAULT = build_synthetic_genomes.CONTENT_DEFAULT, vote since
+#   2026-12-20): the build stage's --content. A vote build needs a union build's selection, so a
+#   from-scratch deployment is two launches: CONTENT=union (STAGE=all: align + the union build;
+#   run_codif_d100.sh / run_emilykin_d100.sh set it), then CONTENT=vote STAGE=build with SELECTION_IN
+#   (run_codif_vote_d100.sh / run_emilykin_vote_d100.sh).
 #     union  the tie-set build stage below (tieset -> prefetch -> build_d100.py --tieset --hits).
 #     vote   the consensus-vote gene content. It is built from the UNION build's selection audit
 #            (SELECTION_IN), so the two differ in gene content only: no selection runs, hence no
@@ -102,7 +105,7 @@ GENOME_CACHE_DIR=${GENOME_CACHE_DIR:-$CACHE_ROOT/kbase_genome_cache}
 PGFAM_CACHE=${PGFAM_CACHE:-$CACHE_ROOT/genome_gene_families.json}
 CATALOGUE=${CATALOGUE:-$CACHE_ROOT/e3_clade_catalogue.json}
 PFUNC=${PFUNC:-e3}
-CONTENT_DEFAULT=union        # build_synthetic_genomes.CONTENT_DEFAULT (tests assert they agree)
+CONTENT_DEFAULT=vote         # build_synthetic_genomes.CONTENT_DEFAULT (tests assert they agree)
 CONTENT=${CONTENT:-$CONTENT_DEFAULT}
 SELECTION_IN=${SELECTION_IN:-}   # CONTENT=vote: the union build's selection audit
 UNION=${UNION:-}                 # CONTENT=vote: the union build directory (provenance texts)
@@ -401,7 +404,7 @@ if [ "$CONTENT" = vote ]; then
   # the align stage must never run for a vote build: it would rewrite the union build's hits
   case "$STAGE" in
     build) ;;
-    *) log "[abort] CONTENT=vote with STAGE=$STAGE: only STAGE=build is allowed (a vote build re-uses the union build's alignment and selection)"; log "END stage=$STAGE rc=2"; exit 2;;
+    *) log "[abort] CONTENT=vote with STAGE=$STAGE: only STAGE=build is allowed (a vote build re-uses the union build's alignment and selection). CONTENT defaults to vote since 2026-12-20: for the alignment and the union build pass CONTENT=union (run_codif_d100.sh / run_emilykin_d100.sh do), then run the vote build with CONTENT=vote STAGE=build SELECTION_IN=<that build's asv_reference_selection_d100.json>"; log "END stage=$STAGE rc=2"; exit 2;;
   esac
 fi
 log "merge module: codiffusion_bioreactor/bvbrc_to_kbase_genome.py @ $(git -C /home/freiburger/Documents/codiffusion_bioreactor log -1 --format=%h -- bvbrc_to_kbase_genome.py) (dirty: $(git -C /home/freiburger/Documents/codiffusion_bioreactor status --porcelain -- bvbrc_to_kbase_genome.py | wc -l))"

@@ -590,7 +590,10 @@ rules in words, `code_provenance` for `consensus_vote.py` and the builders, the 
 `provenance/{asv}.json` the keys `donor_genomes`, `content` and `probability_initial` (the initial p
 of every feature E3 re-priced).
 
-**Status.** The vote is not the release default; `CONTENT_DEFAULT` stays `union`. The two depth-100
+**Status.** The vote is the default gene content since 2026-12-20 (`CONTENT_DEFAULT = "vote"`; Andrew: "use the
+consensus as the default for probabilistic genome reconstruction, given its matched performance compared with
+PICRUSt"); pass `--content union` for the merge. A builder refuses to write one content into an existing build of
+the other. `build_for_asv` without a content argument (the MAG pipeline) stays the union. The two depth-100
 deployments are rebuilt with it into new directories — `deployment_d100/README.md` section 12 has the
 scripts, the private genome-cache overlay, the resource numbers and the upload.
 

@@ -86,9 +86,10 @@ gating_rule, min_n}. It does not reproduce the shipped k/n builds: they mix RefS
 (see BV-BRC ANNOTATION ONLY above).
 reweight_build_e3.py applies E3 to an existing k/n build (copy-on-write) with the same code.
 
-GENE CONTENT (--content, default union = CONTENT_DEFAULT). `--content union` is the merge above,
-byte-identical to this code without the flag (no manifest key is added). `--content vote` (Andrew,
-2026-12-16/17; the release default flips only after its gates) replaces each answered ASV's gene
+GENE CONTENT (--content, default vote = CONTENT_DEFAULT since 2026-12-20: Andrew, "use the
+consensus as the default for probabilistic genome reconstruction, given its matched performance
+compared with PICRUSt"). `--content union` is the merge above, byte-identical to this code before
+--content existed (no manifest key is added). `--content vote` (Andrew, 2026-12-16/17) replaces each answered ASV's gene
 content by the consensus vote (consensus_vote.py, rule id in the manifest _meta.content): the
 identity-weighted PGFam vote over the ASV's 16S neighbours (first 100 audit hits, stage 0, one per
 species, reps not first, K 100, tau 0.02), families with q >= 0.5 - 1e-12 entering with the function
@@ -753,9 +754,12 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
 # --------------------------------------------------------------------------- content (--content)
 # Gene content of a 16S synthetic genome: 'union' (the exact-tie union of the selected reps' genes,
 # the merge as it has always been) or 'vote' (the consensus vote, consensus_vote.py; Andrew,
-# 2026-12-16/17). The release default stays 'union' until the vote's gates pass; mag_pipeline
-# calls build_for_asv(..., pfunc=None) with no content argument and is unaffected.
-CONTENT_DEFAULT = "union"
+# 2026-12-16/17). The CLI default is 'vote' since 2026-12-20 (Andrew: "use the consensus as the
+# default for probabilistic genome reconstruction, given its matched performance compared with
+# PICRUSt"); pass --content union for the merge. mag_pipeline calls build_for_asv(...) with no
+# content argument (content=None = the union path) and is unaffected: the MAG vote is the pipeline
+# owner's own amendment.
+CONTENT_DEFAULT = "vote"
 CONTENT_MODES = ("union", "vote")
 
 
@@ -784,6 +788,31 @@ def add_content_args(ap, default=None):
                         "carrier missing from the genome cache is skipped in the donor walk "
                         "(PGFam sets follow --pfunc-no-fetch)")
     return g
+
+
+def content_outdir_guard(out_dir, mode):
+    """Refuse, before anything is written, to build gene content `mode` into an out_dir whose
+    existing synthetic_genome_manifest.json was written with the other content (the manifest's
+    _meta.content: absent = union, a consensus_vote.RULE_ID string = vote). The builders write into
+    an existing out_dir file by file; without this a run that relies on the default (vote since
+    2026-12-20) would mix vote genomes into an old union build, or the reverse. A missing or
+    unreadable manifest passes (a new or partial directory)."""
+    man = os.path.join(out_dir, "synthetic_genome_manifest.json")
+    if not os.path.isfile(man):
+        return None
+    try:
+        with open(man) as fh:
+            meta = (json.load(fh) or {}).get("_meta") or {}
+    except (OSError, ValueError, AttributeError):
+        return None
+    have = "vote" if meta.get("content") else "union"
+    if have != mode:
+        raise SystemExit(f"[content] refusing --content {mode} into {out_dir}: its manifest is a "
+                         f"{have} build (_meta.content {meta.get('content')!r}), and the two would "
+                         f"mix in one directory. The default is --content {CONTENT_DEFAULT} since "
+                         f"2026-12-20; pass --content {have} to continue that build, or give a NEW "
+                         f"--out-dir. Nothing was written.")
+    return have
 
 
 def content_preflight(mode, pgfam_cache, builder="fast", log=print):
@@ -1398,6 +1427,7 @@ def main():
               "everywhere (manifest reason 'no feature resolved to a PGFam'); use --builder "
               "fast for E3", flush=True)
 
+    content_outdir_guard(out_dir, args.content)
     content_pre = content_preflight(args.content, args.pfunc_pgfam_cache, builder=args.builder)
 
     audit, gene_data = get_selection(args, gene_cache=gene_cache, selection_out=selection_out)

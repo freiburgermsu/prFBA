@@ -39,7 +39,7 @@ EK = f"{DOC}/EmilyKin"
 # session scratchpad on 2026-11-15). codiffusion's was built from the repaired caches; EmilyKin's
 # was rebuilt after the foreign_patric_id fix (2026-11-13 15:04; it differs from the first one in
 # ASV 7ac9047b only). Regenerate: deployment_d100/build_d100.py --selection
-# <deployment>/synthetic_genomes_bvbrc_d100/<its audit> --pfunc kn --out-dir kn_builds/<deployment>.
+# <deployment>/synthetic_genomes_bvbrc_d100/<its audit> --pfunc kn --content union --out-dir kn_builds/<deployment>.
 BVBRC_KN = {"codiffusion": f"{OUT}/kn_builds/codiffusion",
             "emilykin": f"{OUT}/kn_builds/emilykin"}
 
@@ -52,7 +52,7 @@ BVBRC_KN = {"codiffusion": f"{OUT}/kn_builds/codiffusion",
 #   bvbrc  the BV-BRC (PATRIC) annotation only builds of 2026-11-13 made from the REPAIRED caches
 #          (bvbrc_cache/CORRECTIONS_2026-11-13.json): E3 = d100_pipeline.sh STAGE=build
 #          (synthetic_genomes_bvbrc_d100, re-selected from the shipped hits; audit in that dir), and
-#          k/n = build_d100.py --selection <that audit> --pfunc kn (BVBRC_KN, kn_builds/
+#          k/n = build_d100.py --selection <that audit> --pfunc kn --content union (BVBRC_KN, kn_builds/
 #          here, git-ignored). They replace the interim rebuilds from the shipped audits and the unrepaired
 #          caches (synthetic_genomes_d100_bvbrc, deleted 2026-11-13); results_bvbrc/ was re-run on them.
 #          The EmilyKin E3 build and k/n arm were rebuilt once more (15:04) after the foreign_patric_id

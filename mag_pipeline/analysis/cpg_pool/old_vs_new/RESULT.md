@@ -289,3 +289,21 @@ Before the redo, the owner built every chain sample through the stage at tol Non
    is, or raise the limit for that sample.
 3. **Decks and `prFBA.tex`:** after Andrew has seen this result, move them to new-pipeline-only content, with
    regime labels.
+
+## Note added 2026-12-20, 9:45 PM CST: Andrew's A1 decisions
+
+After reading this result, Andrew set A1's rules (two question cards in the taxfold session, about 9:35 PM CST). His reason:
+"the point of the read/contig creditation is to have these reads be represented somehow in modeling ... mapping to the
+closest QC-passing MAG seems like the best possible way to do that ... the goal is to utilize as much of the genomic
+content as possible within reason".
+
+1. Read pairs: credited at identity m/c ≥ 0.92 with no coverage floor, replacing cov ≥ 0.8 and id ≥ 0.96. This is the
+   F1 argmax in `mag_pipeline/analysis/a1_pair_bar/`. On the 27 chain samples it credits 4,009,623 of 4,543,048 placed
+   pairs, against 186,652. Contigs are unchanged.
+2. A1 credits only QC-passing MAGs (`keep_final` 1). Fragments placed on a failed MAG stay clearinghouse queries. Under
+   the bar used above, 340 of the 1,394 MAGs that receive credit failed QC; they hold 15,371 of the 45,704 credited
+   contigs and 4,445 credited pairs.
+
+The landing-2 totals and the clearinghouse and read sections above were made under the earlier bar. The build
+comparison (verdict, genome sets, pool outcomes, cost) does not depend on A1 and stands. The pipeline owner implements
+both rules and re-runs the format and the export, with no rebuild. The new totals will be added here.

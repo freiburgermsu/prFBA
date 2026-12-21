@@ -285,10 +285,16 @@ Before the redo, the owner built every chain sample through the stage at tol Non
 
 1. **The A1 bar:** read pairs 0.96 vs 0.97 vs 0.80, or tiers; a contig identity floor. 86% of the 27-sample pair
    credit is in R1_A_H2O. A change re-runs the format and the export only.
+   *Decided 2026-12-20, 9:45 PM CST: see the note below.*
 2. **SF2_C_H2O reached the 30-round limit under amendment 11** (last-round moved share 0.0038). Options: keep it as it
    is, or raise the limit for that sample.
+   *Decided 2026-12-20, about 11:35 PM CST: keep the current round limit.* Andrew: "keep the current loop limit for MAG
+   refinement and don't worry if one of the samples has a slight but meaningful deference after this change, as is the
+   case with SF2_C_H2O." SF2_C_H2O's build stays as it is, and no sample's limit changes.
 3. **Decks and `prFBA.tex`:** after Andrew has seen this result, move them to new-pipeline-only content, with
    regime labels.
+   *In progress from 2026-12-20, about 11:35 PM CST: Andrew asked to make the paper current with what is implemented and
+   push it.*
 
 ## Note added 2026-12-20, 9:45 PM CST: Andrew's A1 decisions
 

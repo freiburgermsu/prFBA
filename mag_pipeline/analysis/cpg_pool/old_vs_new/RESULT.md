@@ -305,9 +305,13 @@ content as possible within reason".
    in for them. (The question card put this as "about 3 in 4 from a relative", which is the balanced figure.)
 2. A1 credits only QC-passing MAGs (`keep_final` 1). Fragments placed on a failed MAG stay clearinghouse queries. Under
    the bar used above, 340 of the 1,394 MAGs that receive credit failed QC; they hold 15,371 of the 45,704 credited
-   contigs and 4,445 credited pairs. Andrew's words are "the closest QC-passing MAG": a fragment placed on a failed
-   MAG could instead go to the best QC-passing MAG it aligns to. That refinement (896,842 placed pairs and 24,387
-   placed contigs sit on failed MAGs over the 39 samples) is open with Andrew and the pipeline owner.
+   contigs and 4,445 credited pairs. At 9:49 PM Andrew added: "save the mappings of reads/contigs to QC-failing MAGs
+   and clustered genomes, but ultimately apply the modeling-used crediting to the QC-passing MAGs". At about 10:00 PM
+   he chose, through a question card, that a fragment placed on a failed MAG moves to the best QC-passing MAG it
+   aligns to over the same bar: the largest matched bases m, with ties going to build order and flagged. Otherwise it
+   stays a clearinghouse query. Over the 39 samples, 896,842 placed pairs and 24,387 placed contigs sit on failed
+   MAGs. In the pipeline owner's R1_A_D1 probe, 448 of 15,653 such fragments would move, about 3%. The mappings to
+   failed MAGs and to clustered genomes (B1) are saved per fragment, as provenance only.
 
 The landing-2 totals and the clearinghouse and read sections above were made under the earlier bar. The build
 comparison (verdict, genome sets, pool outcomes, cost) does not depend on A1 and stands. The pipeline owner implements

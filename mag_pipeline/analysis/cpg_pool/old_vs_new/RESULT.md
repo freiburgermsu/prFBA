@@ -323,7 +323,7 @@ The landing-2 totals and the clearinghouse and read sections above were made und
 comparison (verdict, genome sets, pool outcomes, cost) does not depend on A1 and stands. The pipeline owner implements
 both rules and re-runs the format and the export, with no rebuild. The new totals will be added here.
 
-## Note added 2026-12-21, about 9:55 AM CST: A1 totals under the 12-20 rule (all 39 samples)
+## Note added 2026-12-21, about 9:30 AM CST: A1 totals under the 12-20 rule (all 39 samples)
 
 **The redo.** The pipeline owner ran the format-3 redo (L3) on all 39 runs. Every run returned rc=0 and passed its gate and `l3_compare`; the last finished at 2:29 AM CST on 12-21. Results are pushed as 883bfba (`mag_pipeline/analysis/greedy_stage/l3/l3_summary.json`, `l3_per_sample.tsv`, `l3_mag_credit.tsv`). The figures below were checked against `l3_summary.json`.
 

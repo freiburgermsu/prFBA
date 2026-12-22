@@ -203,3 +203,46 @@ At the time of writing, cells B at 0.5 and 0.3 had been run on all five samples.
    - A DAS Tool run that keeps no bin is recorded as an empty selection, not dropped.
    - The evaluation stops if gate 2 fails.
    - R1_A_D1's binner jobs were split across two lanes for time (same commands).
+
+## 12. Amendment 2, 2026-12-21 about 7:35 PM CST (after SF2_A_H2O's gate 2; before any SF2_A_H2O or R1_A_D1 cell was read)
+
+**State at the time of writing.**
+- Gate 2 passed on three samples, whose cells were then evaluated:
+
+  | Sample | Max \|Δ completeness\| | Max \|Δ contamination\| | KEEP | Cells read |
+  |---|---|---|---|---|
+  | R2_C_D2 (seen) | 0.70 | 0.31 | 30 = 30 | – |
+  | R2_restored_H2O (unseen) | 0.25 | 0.21 | 4 = 4 | 4:31 PM |
+  | R2A_B_H2O (seen) | 0.50 | 0.37 | 11 = 11 | about 7:00 PM |
+
+- **SF2_A_H2O (unseen) failed gate 2.**
+  - Measures: 30 of 30 bins matched, max |Δ completeness| 0.68, max |Δ contamination| 0.51, KEEP equal (11 = 11).
+  - The only bin outside the tolerance is `maxbin2.Bin.086_sub`: contamination 12.91 against production's 12.40, completeness 99.00 against 99.03, GUNC fail. It is outside MQ+ in both our scores and production's.
+  - Its `eval/` holds only `das_validation.json` and the gate files: no SF2_A_H2O cell has been read.
+- **R1_A_D1 (unseen) is still in CheckM2.** Its gate 2 is unknown.
+- **The contamination difference grows with contamination.** Over the 107 B bins of the four gated samples:
+
+  | Production contamination | Bins | Mean \|Δ\| | Max \|Δ\| |
+  |---|---|---|---|
+  | Below 2% | 42 | 0.007 | 0.07 |
+  | 2–5% | 28 | 0.048 | 0.31 |
+  | 5–10% | 12 | 0.043 | 0.18 |
+  | 10% or more | 25 | 0.107 | 0.51 |
+
+  On the 73 bins that are MQ+ on both sides, the largest differences are 0.31 in contamination and 0.70 in completeness.
+
+**Rule.**
+1. **What counts as marginal.** A gate-2 failure is marginal when all three hold:
+   - every B bin is matched;
+   - KEEP is equal for every bin;
+   - every bin outside the tolerance is outside MQ+ in both our scores and production's.
+
+   Such a failure leaves the gate's purpose intact: our scoring reproduces production's KEEP decisions.
+2. **Marginal samples are read, and flagged.** A marginal sample is evaluated with `eval_multi.py --past-gate` and flagged in every summary table (`gate2_status`).
+3. **The bar and the decisions are reported twice:**
+   - **strict**, reading only samples that pass gate 2; an arm with fewer than three unseen samples is marked incomplete, as before;
+   - **amended**, adding the marginal samples.
+
+   Which reading counts is Andrew's call, and the report gives both.
+4. **Any other failure still leaves the sample unread.** That means an unmatched bin, a KEEP mismatch, or an out-of-tolerance bin that is MQ+ on either side.
+5. **No other change.** The tolerance is not changed, and no bin is re-scored.

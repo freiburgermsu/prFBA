@@ -1,0 +1,31 @@
+reading	pool	sel	passes	note	unseen_read	flagged_marginal	a_mean_gains_ge1_each_seed	b_repro	b_met	c_med_cont	c_met	d_no_lost_or_merged
+strict	A	CG		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	A	D3		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	A	D5		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	A	GD		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	B	CG		incomplete: {0: 1} unseen samples	R2_restored_H2O							
+strict	B	D3		incomplete: {0: 1} unseen samples	R2_restored_H2O							
+strict	B	GD		incomplete: {0: 1} unseen samples	R2_restored_H2O							
+strict	N	CG		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	N	D3		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	N	D5		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	N	GD		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	Q	CG		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	Q	D3		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	Q	D5		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+strict	Q	GD		incomplete: {1: 1, 2: 1} unseen samples	R2_restored_H2O							
+amended	A	CG	False		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.9354838709677419	True	4.205	True	False
+amended	A	D3	False		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.9411764705882353	True	4.275	True	False
+amended	A	D5	False		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.9230769230769231	True	3.0549999999999997	True	False
+amended	A	GD	False		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.9090909090909091	True	2.71	True	False
+amended	B	CG	False		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True			4.52	True	False
+amended	B	D3	False		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True			6.16	False	True
+amended	B	GD	False		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True			1.38	True	False
+amended	N	CG	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.7619047619047619	True	3.89	True	True
+amended	N	D3	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.8571428571428571	True	4.4350000000000005	True	True
+amended	N	D5	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.75	True	3.99	True	True
+amended	N	GD	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.8	True	3.0650000000000004	True	True
+amended	Q	CG	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.8363636363636363	True	4.75	True	True
+amended	Q	D3	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.85	True	4.77	True	True
+amended	Q	D5	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.8333333333333334	True	4.53	True	True
+amended	Q	GD	True		R2_restored_H2O,R1_A_D1,SF2_A_H2O	R1_A_D1,SF2_A_H2O	True	0.8421052631578947	True	4.415	True	True

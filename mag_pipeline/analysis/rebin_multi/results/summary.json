@@ -1,0 +1,17 @@
+{
+ "samples": [
+  "R1_A_D1",
+  "R2A_B_H2O",
+  "R2_C_D2",
+  "R2_restored_H2O",
+  "SF2_A_H2O"
+ ],
+ "missing_unseen": [],
+ "gate2": {
+  "R2_restored_H2O": "pass",
+  "R1_A_D1": "marginal",
+  "SF2_A_H2O": "marginal",
+  "R2_C_D2": "pass",
+  "R2A_B_H2O": "pass"
+ }
+}

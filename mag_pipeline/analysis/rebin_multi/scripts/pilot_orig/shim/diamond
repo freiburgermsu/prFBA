@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /home/freiburger/Documents/py_venv/bin/python -I /tmp/claude-1000/-home-freiburger-Documents-prFBA/3952e96b-d3b4-5e88-9398-6d8531e08c7a/scratchpad/explore_ab/pilot/dmnd_cache.py "$@"

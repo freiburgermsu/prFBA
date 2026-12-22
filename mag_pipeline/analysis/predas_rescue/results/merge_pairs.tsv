@@ -1,0 +1,9 @@
+mag	comp	cont	partner	partner_comp	partner_cont	partner_band	shared	ANI	AF	bp	merged_bp
+R2A_C_D1__concoct.bin.006	45.32	3.07	R2A_C_D1__metabat2.bin.037	56.67	7.03	1 GUNC only	0.914	100.0	90.95	1854334	2335801
+R2_A_H2O__maxbin2.Bin.058	40.99	5.67	R2_A_H2O__concoct.bin.074	58.12	11.02	2 cont 10-20	0.264	100.0	26.35	816786	1588864
+R2_C_D2__maxbin2.Bin.001	45.66	2.7	R2_C_D2__concoct.bin.040	43.45	5.05	7 comp 40-50, cont < 10	0.611	100.0	61.25	235492	429819
+R2_C_D2__concoct.bin.040	43.45	5.05	R2_C_D2__maxbin2.Bin.001	45.66	2.7	7 comp 40-50, cont < 10	0.611	100.0	61.25	338168	429819
+R2_C_H2O__metabat2.bin.018	49.78	8.76	R2_C_H2O__concoct.bin.032	73.05	24.06	3 cont 20-30	0.793	100.0	79.39	2114542	3857763
+R2_C_H2O__metabat2.bin.018	49.78	8.76	R2_C_H2O__maxbin2.Bin.023	68.6	38.35	4 cont 30-50	0.361	99.83	36.74	2114542	5642214
+R2_C_H2O__concoct.bin.054	46.83	0.89	R2_C_H2O__metabat2.bin.038	60.08	12.49	2 cont 10-20	0.924	100.0	92.22	1674219	2652687
+R2_C_H2O__concoct.bin.054	46.83	0.89	R2_C_H2O__maxbin2.Bin.023	68.6	38.35	4 cont 30-50	0.366	99.6	36.66	1674219	5353309

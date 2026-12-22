@@ -1,0 +1,336 @@
+{
+ "_meta": {
+  "written": "2026-12-21 09:47:00 CST",
+  "script": "presentations/sankey_counts.py"
+ },
+ "s16": {
+  "asvs": 7226,
+  "asvs_by_deployment": {
+   "codiffusion": 3276,
+   "emilykin": 3950
+  },
+  "tiers": {
+   "species": 3666,
+   "genus": 2346,
+   "family": 1028,
+   "below": 186
+  },
+  "outcomes": {
+   "n1": 4536,
+   "n3plus": 1327,
+   "n2": 1117,
+   "abstain_below_family": 186,
+   "abstain_reliability": 60
+  },
+  "tier_to_outcome": {
+   "below|abstain_below_family": 186,
+   "family|abstain_reliability": 1,
+   "family|n1": 836,
+   "family|n2": 102,
+   "family|n3plus": 89,
+   "genus|abstain_reliability": 11,
+   "genus|n1": 1789,
+   "genus|n2": 345,
+   "genus|n3plus": 201,
+   "species|abstain_reliability": 48,
+   "species|n1": 1911,
+   "species|n2": 670,
+   "species|n3plus": 1037
+  },
+  "answered": 6980,
+  "references_kept": 16059,
+  "candidate_hits": 722600,
+  "inputs": {
+   "codiffusion": {
+    "path": "/home/freiburger/Documents/codiffusion_bioreactor/synthetic_genomes_bvbrc_d100/asv_reference_selection_d100.json",
+    "size": 159380954,
+    "sha256": "346a575a938d7419b628e631cc67b6dc2dfb9eebbb11b4cc73863577cef311e0"
+   },
+   "emilykin": {
+    "path": "/home/freiburger/Documents/EmilyKin/synthetic_genomes_bvbrc_d100/asv_reference_selection_d100.json",
+    "size": 190622329,
+    "sha256": "ec61cca64f07d8857c82da8e875388d55bd8e983e84d3392d2f0b80b2e141b53"
+   }
+  }
+ },
+ "mags": {
+  "samples": 39,
+  "mags": 1394,
+  "keep": 1054,
+  "fate": {
+   "species": 591,
+   "genus": 296,
+   "B-self": 258,
+   "B": 150,
+   "C": 77,
+   "family": 22
+  },
+  "fate_keep": {
+   "species": 444,
+   "B-self": 218,
+   "genus": 215,
+   "B": 117,
+   "C": 43,
+   "family": 17
+  },
+  "refinement": {
+   "keep": {
+    "before": 935,
+    "after": 1054
+   },
+   "hq": {
+    "before": 473,
+    "after": 505
+   },
+   "gunc_pass": {
+    "before": 1097,
+    "after": 1225
+   },
+   "keep_gained": 119,
+   "keep_lost": 0,
+   "hq_gained": 35,
+   "hq_lost": 3,
+   "contam_ge10": {
+    "before": 186,
+    "after": 144
+   },
+   "contam_median": {
+    "before": 2.88,
+    "after": 2.385
+   },
+   "compl_median": {
+    "before": 88.655,
+    "after": 88.025
+   },
+   "mags_pruned": 1146,
+   "contigs_removed": 30014,
+   "bp_removed": 107545974,
+   "bp_before": 3908547651,
+   "status": {
+    "CONVERGED": 1189,
+    "FROZEN_QC": 100,
+    "ABSTAINED_NO_CHANGE": 72,
+    "MINORITY_ANCHOR": 25,
+    "IDENTITY_CONFLICT": 3,
+    "MAX_ITER": 3,
+    "FLOOR": 2
+   },
+   "iterations": {
+    "0": 155,
+    "1": 893,
+    "2": 255,
+    "3": 77,
+    "4": 9,
+    "5": 5
+   },
+   "transitions": {
+    "HQ|HQ": 470,
+    "HQ|MQ": 3,
+    "HQ|fail": 0,
+    "MQ|HQ": 10,
+    "MQ|MQ": 452,
+    "MQ|fail": 0,
+    "fail|HQ": 25,
+    "fail|MQ": 94,
+    "fail|fail": 340
+   },
+   "pruned_by_class_before": {
+    "HQ": 384,
+    "MQ": 388,
+    "fail": 374
+   }
+  },
+  "inputs": {
+   "refine_summaries": 39,
+   "classes": {
+    "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/novel_mag_db/final/classes.tsv",
+    "size": 241710,
+    "sha256": "8d8bb8990185529fc1f7410117fb1092e1f7635b41095774eccdeb3febb51e85"
+   }
+  }
+ },
+ "contigs": {
+  "sample": "R2_C_D2",
+  "assembly_contigs": 98027,
+  "binned_refine": 25571,
+  "unbinned_step6_pool": 72456,
+  "step6_recruited_pregate": 1361,
+  "step6_gate_reverted": 1170,
+  "step6_recruited_kept": 191,
+  "step7_pool": 72265,
+  "step7_own_genome": 28929,
+  "step7_bands": {
+   "e2": 16398,
+   "e1": 55867
+  },
+  "step7_outcomes": {
+   "e1:low_coverage": 3341,
+   "e1:low_identity": 2797,
+   "e1:no_hit": 23776,
+   "e1:resolved": 25953,
+   "e2:low_coverage": 221,
+   "e2:no_hit": 13201,
+   "e2:resolved": 2976
+  },
+  "step7_tiers": {
+   "e1:family": 5465,
+   "e1:genus": 10930,
+   "e1:species": 9558,
+   "e2:genus": 195,
+   "e2:species": 2781
+  },
+  "step7_knobs": {
+   "cov_min": 0.5,
+   "t_species": 0.95,
+   "t_genus": 0.85,
+   "t_family": 0.8,
+   "family_floor": 0.8,
+   "select_all": true,
+   "select_all_window": 0.0,
+   "select_all_species_dedup": true,
+   "tie_on": "score"
+  },
+  "step7_genome_sizes": {
+   "single_contig": 503,
+   "largest": 1367
+  },
+  "step7_to_step8": 43336,
+  "step7_genomes": 1019,
+  "step7_floors_bp": {
+   "e1_minimap2_refdb": 150,
+   "e2_skani_gtdb_r226": 2000
+  },
+  "step8_status": {
+   "no_hit": 29030,
+   "clustered": 12181,
+   "unclustered": 2118,
+   "uninformative": 7
+  },
+  "greedy_genomes": 6934,
+  "greedy_genomes_with_contigs": 2044,
+  "clearinghouse": {
+   "no_hit": 29030,
+   "gtdb_only": 1395,
+   "novel_only": 646,
+   "both": 574,
+   "neither": 26415
+  },
+  "nohit_route": {
+   "a1_credited": 1202,
+   "residual": 26649,
+   "residual_from_greedy": 100,
+   "residual_mag_below_bar": 618,
+   "residual_mag_failed_qc": 461
+  },
+  "a1_credited": 1202,
+  "a1_named_by_clearinghouse": 77,
+  "clearinghouse_residual": {
+   "n": 27828,
+   "neither": 25290,
+   "novel_only": 619,
+   "gtdb_only": 1366,
+   "both": 553
+  },
+  "inputs": {
+   "fragments_summary": {
+    "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_C_D2.combined_031/fragments/summary.json",
+    "size": 17688,
+    "sha256": "9f614e98756fb5a8edcd5a849837d5dcc2d5a3d3c62f6cbb27ae82b9aa44be99"
+   },
+   "greedy_summary": {
+    "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_C_D2.combined_031/greedy/summary.json",
+    "size": 10568,
+    "sha256": "606734ccfc71abc918b76456a983c230515e83b66d2bcbdc94e78d9d1165e88f"
+   },
+   "contig_clearinghouse": {
+    "path": "/mnt/hot/clearinghouse_q234_evidence_2026-12-16/q234/C/contig_shadow.json",
+    "size": 119182,
+    "sha256": "79dda735f49ecf0bbff5977930ba46b1ba46020f665d1dc596396a7429c6a989"
+   },
+   "fragment_clusters": {
+    "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_C_D2.combined_031/greedy/fragment_clusters.parquet",
+    "size": 52389043,
+    "sha256": "13e914abb2d0c494d0d526ebf3a68398e47860e5fe57f3409b4c794fa84b3c9e"
+   },
+   "clearinghouse_hits_gtdb": {
+    "path": "/mnt/hot/prfba_taxfold_runs/_cpg_pool/R2_C_D2/shadow/clearinghouse/contigs/hits_gtdb_r232.tsv.gz",
+    "size": 44691,
+    "sha256": "1c05d4691ac44a8a6c1f3dd5f166121184cfea358b98b24ea38d0214e919acd1"
+   },
+   "clearinghouse_hits_novel": {
+    "path": "/mnt/hot/prfba_taxfold_runs/_cpg_pool/R2_C_D2/shadow/clearinghouse/contigs/hits_novel_reps.tsv.gz",
+    "size": 26510,
+    "sha256": "dc05cace7efd8daa42b934c5cc0ea051bc496fc422ec1fbf91468cd414c91780"
+   }
+  }
+ },
+ "reads": {
+  "sample": "R2_C_D2",
+  "pairs": 17737687,
+  "origin": {
+   "unbinned_contig": 2189216,
+   "unassembled": 10013818,
+   "binned": 5534653
+  },
+  "origin_to_step6": {
+   "unassembled|P": 33666,
+   "unassembled|L": 7108,
+   "unassembled|none": 9973044,
+   "unbinned_contig|P": 44577,
+   "unbinned_contig|L": 8043,
+   "unbinned_contig|none": 2136596
+  },
+  "origin_to_step8": {
+   "unassembled|clustered": 2145101,
+   "unassembled|no_hit": 7748907,
+   "unassembled|unclustered": 76019,
+   "unassembled|uninformative": 3017,
+   "unbinned_contig|clustered": 596304,
+   "unbinned_contig|no_hit": 1524483,
+   "unbinned_contig|unclustered": 15487,
+   "unbinned_contig|uninformative": 322
+  },
+  "step8_status": {
+   "no_hit": 9273390,
+   "clustered": 2741405,
+   "unclustered": 91506,
+   "uninformative": 3339
+  },
+  "nohit_route": {
+   "residual": 9214533,
+   "a1_credited": 28724,
+   "residual_mag_failed_qc": 16641,
+   "residual_mag_below_bar": 13386,
+   "residual_from_greedy": 106
+  },
+  "a1_credited": 28724,
+  "greedy_finished": "2026-12-21 01:50:23 CST",
+  "greedy_format": 3,
+  "greedy_genomes": 6934,
+  "read_pairs_in_genomes": 2741405,
+  "mags": 42,
+  "sylph_joint_pct_of_no_hit": {
+   "gtdb_r232": 10.2,
+   "novel_reps": 5.94,
+   "total": 16.137
+  },
+  "step6_backend": "gpu",
+  "inputs": {
+   "read_assignments": {
+    "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_C_D2.combined_031/recruit/read_assignments.parquet",
+    "size": 23657887,
+    "sha256": "ee72a2cc0ced9c7ceb53694a6c658e99412c8c88fba29736626aa3f64e8aadf6"
+   },
+   "fragment_clusters": {
+    "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_C_D2.combined_031/greedy/fragment_clusters.parquet",
+    "size": 52389043,
+    "sha256": "13e914abb2d0c494d0d526ebf3a68398e47860e5fe57f3409b4c794fa84b3c9e"
+   },
+   "unassembled_mask": {
+    "path": "/home/freiburger/Documents/unassembled_nt_lca/salterns/runs/R2_C_D2/R2_C_D2.unassembled.mask.npy",
+    "size": 2217339,
+    "sha256": "31f669ac766dea8de537902aaaf883c8838c5a69d2f1f522597f733440bc5d20"
+   }
+  }
+ }
+}

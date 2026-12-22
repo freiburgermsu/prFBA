@@ -1,0 +1,57 @@
+{
+ "runs": 39,
+ "rounds": [
+  {
+   "audited": 1394,
+   "mags_flagged": 1239,
+   "contigs_flagged": 30829,
+   "undone": 0,
+   "round": 0
+  },
+  {
+   "audited": 1146,
+   "mags_flagged": 346,
+   "contigs_flagged": 2538,
+   "undone": 93,
+   "round": 1
+  },
+  {
+   "audited": 340,
+   "mags_flagged": 91,
+   "contigs_flagged": 257,
+   "undone": 6,
+   "round": 2
+  },
+  {
+   "audited": 90,
+   "mags_flagged": 14,
+   "contigs_flagged": 18,
+   "undone": 1,
+   "round": 3
+  },
+  {
+   "audited": 14,
+   "mags_flagged": 5,
+   "contigs_flagged": 6,
+   "undone": 0,
+   "round": 4
+  },
+  {
+   "audited": 5,
+   "mags_flagged": 0,
+   "contigs_flagged": 0,
+   "undone": 0,
+   "round": 5
+  }
+ ],
+ "status": {
+  "MINORITY_ANCHOR": 25,
+  "CONVERGED": 1189,
+  "ABSTAINED_NO_CHANGE": 72,
+  "FROZEN_QC": 100,
+  "FLOOR": 2,
+  "IDENTITY_CONFLICT": 3,
+  "MAX_ITER": 3
+ },
+ "mags": 1394
+}

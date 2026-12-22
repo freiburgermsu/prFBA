@@ -1,0 +1,3295 @@
+{
+ "_meta": {
+  "written": "2026-12-22 (CST)",
+  "script": "presentations/update_constants.py"
+ },
+ "classifier": {
+  "methods": {
+   "PrGR": {
+    "known": 0.8943932488095983,
+    "novel": 0.3506511894630105,
+    "novel_common": 0.551,
+    "novel_called": 0.7044057769625377,
+    "species_overcall": 0.45502038750826596
+   },
+   "VSEARCH top hit": {
+    "known": 0.8940316033755057,
+    "novel": 0.5441319243459531,
+    "novel_common": 0.5329999999999999,
+    "novel_called": 0.6486837414935757,
+    "species_overcall": 0.7815185631238734
+   },
+   "RDP 0.5": {
+    "known": 0.847227725513874,
+    "novel": 0.5736063234909036,
+    "novel_common": 0.584,
+    "novel_called": 0.7817619866368171,
+    "species_overcall": 0.4400157023704762
+   },
+   "QIIME 2 region-trained": {
+    "known": 0.8237984386725533,
+    "novel": 0.5684549387453773,
+    "novel_common": 0.556,
+    "novel_called": 0.8445156904288872,
+    "species_overcall": 0.31432479404894503
+   },
+   "RDP 0.8": {
+    "known": 0.7948633186775255,
+    "novel": 0.485774483289144,
+    "novel_common": 0.499,
+    "novel_called": 0.875034589976292,
+    "species_overcall": 0.20631670799820398
+   },
+   "SINTAX 0.5": {
+    "known": 0.7906265110774792,
+    "novel": 0.49592411454952273,
+    "novel_common": 0.48700000000000004,
+    "novel_called": 0.8130645534944012,
+    "species_overcall": 0.3395685508193607
+   },
+   "SINTAX 0.8": {
+    "known": 0.659605586432399,
+    "novel": 0.2848508807465998,
+    "novel_common": 0.311,
+    "novel_called": 0.8932611578053344,
+    "species_overcall": 0.12367647664055387
+   },
+   "QIIME 2 default": {
+    "known": 0.6882783832873963,
+    "novel": 0.44359410955550205,
+    "novel_common": 0.44299999999999995,
+    "novel_called": 0.6877733246938206,
+    "species_overcall": 0.3229722575772736
+   }
+  },
+  "amplicons": {
+   "original": 67991,
+   "kmeans": 74704,
+   "random": 75328
+  },
+  "emptied": [
+   0.082,
+   0.293,
+   0.406
+  ],
+  "source": "classifier_benchmark/results/tables/panel_means_all.csv and report_tables.md; reports/16S classifier benchmark vs prFBA.md"
+ },
+ "venues": {
+  "routes": {
+   "SEED full pipeline": {
+    "exact": 0.9957,
+    "other_empty": 0.0006,
+    "rxn": 0.9991,
+    "rxn_metabolic": 0.9974,
+    "n": 66588
+   },
+   "SEED proteins, real name": {
+    "exact": 0.9938,
+    "other_empty": 0.0019,
+    "rxn": 0.9989,
+    "rxn_metabolic": 0.9971,
+    "n": 67417
+   },
+   "Local, contigs": {
+    "exact": 0.9753,
+    "other_empty": 0.0212,
+    "rxn": 0.9971,
+    "rxn_metabolic": 0.9922,
+    "n": 66591
+   },
+   "Local, proteins": {
+    "exact": 0.9734,
+    "other_empty": 0.0227,
+    "rxn": 0.9969,
+    "rxn_metabolic": 0.9916,
+    "n": 67417
+   },
+   "SEED proteins, no name": {
+    "exact": 0.9748,
+    "other_empty": 0.0214,
+    "rxn": 0.997,
+    "rxn_metabolic": 0.9918,
+    "n": 67417
+   },
+   "SEED proteins, as piloted": {
+    "exact": 0.9518,
+    "other_empty": 0.048,
+    "rxn": 0.9916,
+    "rxn_metabolic": 0.9772,
+    "n": 67417
+   }
+  },
+  "self": 0.9805,
+  "self_n": 256,
+  "pgfam_B1": {
+   "bv_with_pgfam": 85237,
+   "same": 0.98939,
+   "different": 0.00015,
+   "none": 0.01045,
+   "releases": {
+    "release_2018-0531": 84349
+   }
+  },
+  "pgfam_A2": {
+   "bv_with_pgfam": 86760,
+   "same": 0.98784,
+   "different": 0.00012,
+   "none": 0.01204,
+   "releases": {
+    "release_2018-0531": 85715
+   }
+  },
+  "seconds_A1": 1.7,
+  "source": "funcvote_rast/VENUE_VALIDATION_RESULT.md and LOCAL_RASTTK_RESULT.md; ~/prfba_funcvote/venue_pilot"
+ },
+ "rast_table": {
+  "pilot": {
+   "genomes": 40,
+   "genomes_scored": 38,
+   "named": 63638,
+   "coverage": 0.9439458890190902,
+   "exact": 0.9558,
+   "blank": 0.0441,
+   "rxn_metabolic": 0.9786,
+   "identical_when_named": 0.9998356182398002,
+   "hypothetical_named": 0.0,
+   "genome_exact": {
+    "median": 0.9822,
+    "min": 0.7923,
+    "max": 1.0
+   }
+  },
+  "further": {
+   "genomes": 1916,
+   "genomes_scored": 1914,
+   "named": 2825610,
+   "coverage": 0.9852148559944268,
+   "exact": 0.966,
+   "blank": 0.0332,
+   "rxn_metabolic": 0.9825,
+   "identical_when_named": 0.9991485305379559,
+   "hypothetical_named": 0.003754531017008741,
+   "genome_exact": {
+    "median": 0.9861,
+    "min": 0.4358,
+    "max": 1.0
+   }
+  },
+  "blanks": 2804,
+  "routes": {
+   "A1": {
+    "exact": 0,
+    "other": 0
+   },
+   "A3": {
+    "exact": 1419,
+    "other": 191
+   },
+   "A3n": {
+    "exact": 2476,
+    "other": 217
+   }
+  },
+  "same_as_A1": [
+   111260,
+   111265
+  ],
+  "blank_share_top8": 0.6130527817403709,
+  "source": "funcvote_rast/VAULT_SAMPLE_NOTE.md and VAULT_SAMPLE_RESULT.md; ~/prfba_funcvote/vault_sample"
+ },
+ "borrow": {
+  "gate": [
+   80,
+   70
+  ],
+  "arms": {
+   "all": {
+    "agree": 0.9942159288925334,
+    "lo": 0.9913522452896993,
+    "hi": 0.9964369400249938,
+    "borrowed": 83677,
+    "wrong": 166,
+    "den": 68291,
+    "strict": 0.9895645076662974
+   },
+   "species": {
+    "agree": 0.9947590191027798,
+    "lo": 0.9920515586370381,
+    "hi": 0.9968698865186122,
+    "borrowed": 82349,
+    "wrong": 151,
+    "den": 67163,
+    "strict": 0.9905410013491676
+   },
+   "genus": {
+    "agree": 0.9599604661318868,
+    "lo": 0.9509632619613015,
+    "hi": 0.9695061494346273,
+    "borrowed": 46168,
+    "wrong": 839,
+    "den": 43507,
+    "strict": 0.9468589176811989
+   },
+   "family": {
+    "agree": 0.9804978188350013,
+    "lo": 0.9750661820155222,
+    "hi": 0.9856582917857705,
+    "borrowed": 7889,
+    "wrong": 88,
+    "den": 7794,
+    "strict": 0.9742478327383988
+   }
+  },
+  "draft_jac": 0.9777486011770723,
+  "rxn_lost": 11.0,
+  "biolog": 1.0,
+  "reach": {
+   "mag_tried": 80,
+   "mag_too_few_relatives": 38,
+   "mag_too_few_pgfams": 12,
+   "iso_tried": 37,
+   "iso_too_few_relatives": 7
+  },
+  "genes": 98935,
+  "lost_rxn": [
+   712,
+   23233
+  ],
+  "models_ge99": [
+   8,
+   30
+  ],
+  "source": "funcvote_rast/BORROW_RESULT.md; ~/prfba_funcvote/borrow/out"
+ },
+ "string_vote": {
+  "arms": {
+   "PGFam vote": {
+    "ec": {
+     "mean": [
+      0.8063,
+      0.7845,
+      0.81346
+     ],
+     "minus_CV": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "rx": {
+     "mean": [
+      0.79871,
+      0.77402,
+      0.80684
+     ],
+     "minus_CV": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "Raw strings": {
+    "ec": {
+     "mean": [
+      0.81378,
+      0.7931,
+      0.82062
+     ],
+     "minus_CV": [
+      0.00748,
+      0.00696,
+      0.00908
+     ]
+    },
+    "rx": {
+     "mean": [
+      0.80836,
+      0.78501,
+      0.8162
+     ],
+     "minus_CV": [
+      0.00965,
+      0.00895,
+      0.01183
+     ]
+    }
+   },
+   "Normalised strings": {
+    "ec": {
+     "mean": [
+      0.81382,
+      0.79313,
+      0.82065
+     ],
+     "minus_CV": [
+      0.00752,
+      0.007,
+      0.00912
+     ]
+    },
+    "rx": {
+     "mean": [
+      0.8084,
+      0.78507,
+      0.81624
+     ],
+     "minus_CV": [
+      0.00969,
+      0.00901,
+      0.01187
+     ]
+    }
+   },
+   "Split strings": {
+    "ec": {
+     "mean": [
+      0.81586,
+      0.7948,
+      0.82271
+     ],
+     "minus_CV": [
+      0.00956,
+      0.00883,
+      0.01094
+     ]
+    },
+    "rx": {
+     "mean": [
+      0.81081,
+      0.78732,
+      0.81864
+     ],
+     "minus_CV": [
+      0.0121,
+      0.01126,
+      0.01433
+     ]
+    }
+   },
+   "Union": {
+    "ec": {
+     "mean": [
+      0.78828,
+      0.76805,
+      0.79556
+     ],
+     "minus_CV": [
+      -0.01802,
+      -0.01998,
+      -0.01397
+     ]
+    },
+    "rx": {
+     "mean": [
+      0.78548,
+      0.76376,
+      0.79332
+     ],
+     "minus_CV": [
+      -0.01323,
+      -0.01545,
+      -0.0078
+     ]
+    }
+   },
+   "Raw strings + unvoted": {
+    "ec": {
+     "mean": [
+      0.8116,
+      0.79043,
+      0.81851
+     ],
+     "minus_CV": [
+      0.00529,
+      0.00463,
+      0.00629
+     ]
+    },
+    "rx": {
+     "mean": [
+      0.80562,
+      0.78225,
+      0.81341
+     ],
+     "minus_CV": [
+      0.00691,
+      0.00621,
+      0.00868
+     ]
+    }
+   }
+  },
+  "old_truth": {
+   "FV_K1": 0.803,
+   "CV": 0.799,
+   "diff": [
+    0.005,
+    0.002,
+    0.006
+   ]
+  },
+  "cells": 28616,
+  "groups": 257,
+  "source": "funcvote_rast/FV_PILOT_RESULT.md; ~/prfba_funcvote/fv_pilot/summary.json"
+ },
+ "blend": {
+  "blend": {
+   "main": {
+    "diff": {
+     "B": {
+      "est": 0.01953,
+      "ci95": [
+       0.00149,
+       0.04906
+      ],
+      "ci90": [
+       0.0033,
+       0.04333
+      ]
+     },
+     "A": {
+      "est": 0.01067,
+      "ci95": [
+       0.0042,
+       0.021
+      ],
+      "ci90": [
+       0.00514,
+       0.01925
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.09764,
+      "A": 0.08634
+     },
+     "blend": {
+      "B": 0.11717,
+      "A": 0.09701
+     }
+    }
+   },
+   "ec": {
+    "diff": {
+     "B": {
+      "est": 0.02475,
+      "ci95": [
+       0.00693,
+       0.05456
+      ],
+      "ci90": [
+       0.00864,
+       0.04858
+      ]
+     },
+     "A": {
+      "est": 0.02517,
+      "ci95": [
+       0.01308,
+       0.04557
+      ],
+      "ci90": [
+       0.01453,
+       0.0412
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.09851,
+      "A": 0.08782
+     },
+     "blend": {
+      "B": 0.12326,
+      "A": 0.11299
+     }
+    }
+   },
+   "whole": {
+    "diff": {
+     "B": {
+      "est": 0.0173,
+      "ci95": [
+       0.00024,
+       0.04411
+      ],
+      "ci90": [
+       0.00215,
+       0.03957
+      ]
+     },
+     "A": {
+      "est": 0.00968,
+      "ci95": [
+       0.00269,
+       0.01988
+      ],
+      "ci90": [
+       0.00382,
+       0.01763
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.11706,
+      "A": 0.10358
+     },
+     "blend": {
+      "B": 0.13436,
+      "A": 0.11326
+     }
+    }
+   },
+   "tuned": {
+    "diff": {
+     "B": {
+      "est": 0.01574,
+      "ci95": [
+       -0.00205,
+       0.0453
+      ],
+      "ci90": [
+       -0.00021,
+       0.03966
+      ]
+     },
+     "A": {
+      "est": 0.0067,
+      "ci95": [
+       -8e-05,
+       0.01534
+      ],
+      "ci90": [
+       0.00101,
+       0.01343
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.08987,
+      "A": 0.07566
+     },
+     "blend": {
+      "B": 0.10561,
+      "A": 0.08236
+     }
+    }
+   }
+  },
+  "sizectl": {
+   "main": {
+    "diff": {
+     "B": {
+      "est": 0.00819,
+      "ci95": [
+       -0.00415,
+       0.02075
+      ],
+      "ci90": [
+       -0.00214,
+       0.01828
+      ]
+     },
+     "A": {
+      "est": 0.01578,
+      "ci95": [
+       0.00981,
+       0.02376
+      ],
+      "ci90": [
+       0.01081,
+       0.02214
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.09766,
+      "A": 0.08653
+     },
+     "sizectl": {
+      "B": 0.10585,
+      "A": 0.10231
+     }
+    }
+   },
+   "ec": {
+    "diff": {
+     "B": {
+      "est": 0.00914,
+      "ci95": [
+       -0.00333,
+       0.02161
+      ],
+      "ci90": [
+       -0.00121,
+       0.01921
+      ]
+     },
+     "A": {
+      "est": 0.01975,
+      "ci95": [
+       0.01312,
+       0.02788
+      ],
+      "ci90": [
+       0.01437,
+       0.02649
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.09853,
+      "A": 0.08802
+     },
+     "sizectl": {
+      "B": 0.10768,
+      "A": 0.10777
+     }
+    }
+   },
+   "whole": {
+    "diff": {
+     "B": {
+      "est": 0.00826,
+      "ci95": [
+       -0.00414,
+       0.02109
+      ],
+      "ci90": [
+       -0.00219,
+       0.01868
+      ]
+     },
+     "A": {
+      "est": 0.01436,
+      "ci95": [
+       0.00802,
+       0.02168
+      ],
+      "ci90": [
+       0.00906,
+       0.02037
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.11709,
+      "A": 0.10381
+     },
+     "sizectl": {
+      "B": 0.12535,
+      "A": 0.11817
+     }
+    }
+   },
+   "tuned": {
+    "diff": {
+     "B": {
+      "est": 0.00878,
+      "ci95": [
+       -0.00518,
+       0.02144
+      ],
+      "ci90": [
+       -0.00311,
+       0.01942
+      ]
+     },
+     "A": {
+      "est": 0.01866,
+      "ci95": [
+       0.01254,
+       0.02615
+      ],
+      "ci90": [
+       0.01363,
+       0.02484
+      ]
+     }
+    },
+    "means": {
+     "vote": {
+      "B": 0.08989,
+      "A": 0.07585
+     },
+     "sizectl": {
+      "B": 0.09867,
+      "A": 0.09452
+     }
+    }
+   }
+  },
+  "amplicons": {
+   "up_gt_0.01": 84,
+   "down_gt_0.01": 34,
+   "within_0.01": 242,
+   "median": 0.00038
+  },
+  "add": {
+   "stats": {
+    "reaction_added": 11328,
+    "already_with_gene": 537,
+    "gene_attached": 6,
+    "not_in_template": 6
+   },
+   "pseudo_per_model_median": 28.0,
+   "pseudo_per_model_mean": 31.48,
+   "share_in_role_truth": 0.5707,
+   "share_in_ec_truth": 0.463,
+   "share_of_D_mean": 0.02935,
+   "models_with_added_flux": 303,
+   "gapfilled_overlap": 0
+  },
+  "add_ctl": {
+   "stats": {
+    "reaction_added": 11130,
+    "gene_attached": 66
+   },
+   "pseudo_per_model_median": 28.0,
+   "pseudo_per_model_mean": 31.36,
+   "share_in_role_truth": 0.1638,
+   "share_in_ec_truth": 0.1309,
+   "share_of_D_mean": 0.02551,
+   "models_with_added_flux": 300,
+   "gapfilled_overlap": 0
+  },
+  "n": 360,
+  "n_ctl": 357,
+  "status": {
+   "vote": {
+    "ok": 360
+   },
+   "blend": {
+    "ok": 360
+   },
+   "sizectl": {
+    "ok": 357,
+    "gated": 3
+   }
+  },
+  "weights": {
+   "B": {
+    "n1": 0.868,
+    "n2": 0.0920687905272061,
+    "n3": 0.024673244995771074,
+    "n4+": 0.015257964477022837
+   },
+   "A": {
+    "n2": 0.6974908373273189,
+    "n3": 0.1869185226952354,
+    "n4+": 0.11559063997744573
+   }
+  },
+  "verdict": "worse",
+  "source": "picrust2_matching_review/BLEND_STAGE_O_RESULT.md, BLEND_STAGE_O_RULE.md and blend_stage_o/work/summary.json"
+ },
+ "votemag": {
+  "primary": {
+   "biolog_jaccard|vote_mag_c100_excl-mag_c100_excl": {
+    "n": 146,
+    "median_diff": 0.0,
+    "mean_diff": 0.0021064892845917287,
+    "mean_diff_ci": [
+     -0.007536330843561508,
+     0.012502688227584904
+    ],
+    "wilcoxon_p": 0.47690655496758394,
+    "frac_a_better": 0.04794520547945205,
+    "frac_tie": 0.9246575342465754,
+    "q_bh": 0.47690655496758394,
+    "family_size": 4
+   },
+   "flux_glc_internal|vote_mag_c100_excl-mag_c100_excl": {
+    "n": 162,
+    "median_diff": 0.0,
+    "mean_diff": 0.003338950477019928,
+    "mean_diff_ci": [
+     -0.00795229911343877,
+     0.014401957828097178
+    ],
+    "wilcoxon_p": 0.17037111380912562,
+    "frac_a_better": 0.14814814814814814,
+    "frac_tie": 0.7530864197530864,
+    "q_bh": 0.34074222761825124,
+    "family_size": 4
+   },
+   "biolog_jaccard|vote_mag_c50_excl-mag_c50_excl": {
+    "n": 142,
+    "median_diff": 0.0,
+    "mean_diff": 0.008677371022462268,
+    "mean_diff_ci": [
+     -0.0003695481845453751,
+     0.01867688015171189
+    ],
+    "wilcoxon_p": 0.1005251728089838,
+    "frac_a_better": 0.06338028169014084,
+    "frac_tie": 0.9084507042253521,
+    "q_bh": 0.34074222761825124,
+    "family_size": 4
+   },
+   "flux_glc_internal|vote_mag_c50_excl-mag_c50_excl": {
+    "n": 158,
+    "median_diff": 0.0,
+    "mean_diff": 0.004324944597101171,
+    "mean_diff_ci": [
+     -0.005684108620489415,
+     0.015340308388349043
+    ],
+    "wilcoxon_p": 0.42775653334389163,
+    "frac_a_better": 0.13924050632911392,
+    "frac_tie": 0.7468354430379747,
+    "q_bh": 0.47690655496758394,
+    "family_size": 4
+   }
+  },
+  "pgfam": {
+   "mag_c100_excl": {
+    "vote": {
+     "results_md_scoreable": {
+      "vote": {
+       "n": 161,
+       "median": 0.8565121412803532,
+       "mean": 0.8413126127666914,
+       "median_ci": [
+        0.843167701863354,
+        0.8639846743295019
+       ],
+       "mean_ci": [
+        0.8303914036372769,
+        0.8517896637905098
+       ],
+       "q1": 0.7988394306510644,
+       "q3": 0.8942226977203522
+      },
+      "union": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 161,
+       "median_diff": 0.0,
+       "mean_diff": 0.0069392278216302596,
+       "mean_diff_ci": [
+        0.004184386928109075,
+        0.01028284997278389
+       ],
+       "wilcoxon_p": 2.45033651981296e-07,
+       "frac_pos": 0.2422360248447205,
+       "frac_zero": 0.7515527950310559
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "DECISION population: truth passes the gates, stored union cell ok with PGFam F1 defined (score.pgfam_fields), vote cell not gated (checked where a row exists)"
+     },
+     "all_answered": {
+      "vote": {
+       "n": 200,
+       "median": 0.8498789346246973,
+       "mean": 0.8297126861341876,
+       "median_ci": [
+        0.8356500408830744,
+        0.8575345826832563
+       ],
+       "mean_ci": [
+        0.8186703480123716,
+        0.8406166828893968
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.8893277950557672
+      },
+      "union": {
+       "n": 200,
+       "median": 0.8401919658727337,
+       "mean": 0.818775499820911,
+       "median_ci": [
+        0.8175182481751825,
+        0.8522898369426796
+       ],
+       "mean_ci": [
+        0.8043234091593504,
+        0.8327937383487161
+       ],
+       "q1": 0.778997186089603,
+       "q3": 0.8831859811141141
+      },
+      "vote_minus_union": {
+       "n": 200,
+       "median_diff": 0.0,
+       "mean_diff": 0.01093718631327662,
+       "mean_diff_ci": [
+        0.004879636852401074,
+        0.02090720021605148
+       ],
+       "wilcoxon_p": 2.273089196416967e-08,
+       "frac_pos": 0.23,
+       "frac_zero": 0.76
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: every answered organism with a truth PGFam set; union F1 = 0 where no rep carries a PGFam (the harness leaves those undefined)"
+     },
+     "truth_scoreable": {
+      "vote": {
+       "n": 169,
+       "median": 0.852752880921895,
+       "mean": 0.8367985850818189,
+       "median_ci": [
+        0.8409328228332753,
+        0.8620850864890136
+       ],
+       "mean_ci": [
+        0.8246532275686475,
+        0.8488306864166064
+       ],
+       "q1": 0.7931562922517648,
+       "q3": 0.8936479850766741
+      },
+      "union": {
+       "n": 169,
+       "median": 0.8482108254747449,
+       "mean": 0.8250226572156216,
+       "median_ci": [
+        0.8206881812353067,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8088799839027365,
+        0.840210163334288
+       ],
+       "q1": 0.788080941303045,
+       "q3": 0.8917181732670654
+      },
+      "vote_minus_union": {
+       "n": 169,
+       "median_diff": 0.0,
+       "mean_diff": 0.011775927866197262,
+       "mean_diff_ci": [
+        0.004630577319066914,
+        0.023678135073831947
+       ],
+       "wilcoxon_p": 1.1095309646973987e-07,
+       "frac_pos": 0.24260355029585798,
+       "frac_zero": 0.7514792899408284
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: all_answered with the truth model passing the gates"
+     },
+     "union_cell_scoreable": {
+      "vote": {
+       "n": 161,
+       "median": 0.8565121412803532,
+       "mean": 0.8413126127666914,
+       "median_ci": [
+        0.843167701863354,
+        0.8639846743295019
+       ],
+       "mean_ci": [
+        0.8303914036372769,
+        0.8517896637905098
+       ],
+       "q1": 0.7988394306510644,
+       "q3": 0.8942226977203522
+      },
+      "union": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 161,
+       "median_diff": 0.0,
+       "mean_diff": 0.0069392278216302596,
+       "mean_diff_ci": [
+        0.004184386928109075,
+        0.01028284997278389
+       ],
+       "wilcoxon_p": 2.45033651981296e-07,
+       "frac_pos": 0.2422360248447205,
+       "frac_zero": 0.7515527950310559
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: results_md_scoreable without the vote-cell condition"
+     },
+     "arm_gate_pass_overall": {
+      "vote": {
+       "n": 172,
+       "median": 0.8522290879077159,
+       "mean": 0.8367275772037838,
+       "median_ci": [
+        0.8406746356639921,
+        0.8617756512493354
+       ],
+       "mean_ci": [
+        0.8256593490775739,
+        0.8474019825055812
+       ],
+       "q1": 0.7891296583394833,
+       "q3": 0.8927722633063014
+      },
+      "union": {
+       "n": 172,
+       "median": 0.8481400572700322,
+       "mean": 0.8302321372079555,
+       "median_ci": [
+        0.8242555067124755,
+        0.8591331269349846
+       ],
+       "mean_ci": [
+        0.8182397509578592,
+        0.8419069309705455
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "vote_minus_union": {
+       "n": 172,
+       "median_diff": 0.0,
+       "mean_diff": 0.006495439995828324,
+       "mean_diff_ci": [
+        0.0038227368899322535,
+        0.009630773146685742
+       ],
+       "wilcoxon_p": 2.45033651981296e-07,
+       "frac_pos": 0.22674418604651161,
+       "frac_zero": 0.7674418604651163
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: union (and vote, where run) model passes the gates over every row, whatever the truth's gate (RESULTS.md gate-pass table, 174 / 169), F1 defined"
+     }
+    },
+    "e1": {
+     "results_md_scoreable": {
+      "vote": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "union": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 161,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "DECISION population: truth passes the gates, stored union cell ok with PGFam F1 defined (score.pgfam_fields), vote cell not gated (checked where a row exists)"
+     },
+     "all_answered": {
+      "vote": {
+       "n": 200,
+       "median": 0.8401919658727337,
+       "mean": 0.818775499820911,
+       "median_ci": [
+        0.8175182481751825,
+        0.8522898369426796
+       ],
+       "mean_ci": [
+        0.8043234091593504,
+        0.8327937383487161
+       ],
+       "q1": 0.778997186089603,
+       "q3": 0.8831859811141141
+      },
+      "union": {
+       "n": 200,
+       "median": 0.8401919658727337,
+       "mean": 0.818775499820911,
+       "median_ci": [
+        0.8175182481751825,
+        0.8522898369426796
+       ],
+       "mean_ci": [
+        0.8043234091593504,
+        0.8327937383487161
+       ],
+       "q1": 0.778997186089603,
+       "q3": 0.8831859811141141
+      },
+      "vote_minus_union": {
+       "n": 200,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: every answered organism with a truth PGFam set; union F1 = 0 where no rep carries a PGFam (the harness leaves those undefined)"
+     },
+     "truth_scoreable": {
+      "vote": {
+       "n": 169,
+       "median": 0.8482108254747449,
+       "mean": 0.8250226572156216,
+       "median_ci": [
+        0.8206881812353067,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8088799839027365,
+        0.840210163334288
+       ],
+       "q1": 0.788080941303045,
+       "q3": 0.8917181732670654
+      },
+      "union": {
+       "n": 169,
+       "median": 0.8482108254747449,
+       "mean": 0.8250226572156216,
+       "median_ci": [
+        0.8206881812353067,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8088799839027365,
+        0.840210163334288
+       ],
+       "q1": 0.788080941303045,
+       "q3": 0.8917181732670654
+      },
+      "vote_minus_union": {
+       "n": 169,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: all_answered with the truth model passing the gates"
+     },
+     "union_cell_scoreable": {
+      "vote": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "union": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 161,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: results_md_scoreable without the vote-cell condition"
+     },
+     "arm_gate_pass_overall": {
+      "vote": {
+       "n": 172,
+       "median": 0.8481400572700322,
+       "mean": 0.8302321372079555,
+       "median_ci": [
+        0.8242555067124755,
+        0.8591331269349846
+       ],
+       "mean_ci": [
+        0.8182397509578592,
+        0.8419069309705455
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "union": {
+       "n": 172,
+       "median": 0.8481400572700322,
+       "mean": 0.8302321372079555,
+       "median_ci": [
+        0.8242555067124755,
+        0.8591331269349846
+       ],
+       "mean_ci": [
+        0.8182397509578592,
+        0.8419069309705455
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "vote_minus_union": {
+       "n": 172,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: union (and vote, where run) model passes the gates over every row, whatever the truth's gate (RESULTS.md gate-pass table, 174 / 169), F1 defined"
+     }
+    },
+    "e2": {
+     "results_md_scoreable": {
+      "vote": {
+       "n": 161,
+       "median": 0.8565121412803532,
+       "mean": 0.8417113222637171,
+       "median_ci": [
+        0.8446993838963246,
+        0.8639846743295019
+       ],
+       "mean_ci": [
+        0.8311492840080283,
+        0.8520135581399596
+       ],
+       "q1": 0.8023568421706639,
+       "q3": 0.8942226977203522
+      },
+      "union": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 161,
+       "median_diff": 0.0,
+       "mean_diff": 0.007337937318655993,
+       "mean_diff_ci": [
+        0.004297459122407882,
+        0.011088464592314417
+       ],
+       "wilcoxon_p": 7.997998522529751e-07,
+       "frac_pos": 0.2857142857142857,
+       "frac_zero": 0.6708074534161491
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "DECISION population: truth passes the gates, stored union cell ok with PGFam F1 defined (score.pgfam_fields), vote cell not gated (checked where a row exists)"
+     },
+     "all_answered": {
+      "vote": {
+       "n": 200,
+       "median": 0.8502105817145873,
+       "mean": 0.8306182508747371,
+       "median_ci": [
+        0.8373222337842525,
+        0.8575345826832563
+       ],
+       "mean_ci": [
+        0.8197885612573356,
+        0.8415078174463977
+       ],
+       "q1": 0.7845450198991429,
+       "q3": 0.891146852746429
+      },
+      "union": {
+       "n": 200,
+       "median": 0.8401919658727337,
+       "mean": 0.818775499820911,
+       "median_ci": [
+        0.8175182481751825,
+        0.8522898369426796
+       ],
+       "mean_ci": [
+        0.8043234091593504,
+        0.8327937383487161
+       ],
+       "q1": 0.778997186089603,
+       "q3": 0.8831859811141141
+      },
+      "vote_minus_union": {
+       "n": 200,
+       "median_diff": 0.0,
+       "mean_diff": 0.01184275105382608,
+       "mean_diff_ci": [
+        0.005403252529688819,
+        0.02189659746454441
+       ],
+       "wilcoxon_p": 2.5077989635638648e-08,
+       "frac_pos": 0.275,
+       "frac_zero": 0.685
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: every answered organism with a truth PGFam set; union F1 = 0 where no rep carries a PGFam (the harness leaves those undefined)"
+     },
+     "truth_scoreable": {
+      "vote": {
+       "n": 169,
+       "median": 0.852752880921895,
+       "mean": 0.8371875691515165,
+       "median_ci": [
+        0.8406746356639921,
+        0.8620850864890136
+       ],
+       "mean_ci": [
+        0.8252621412420191,
+        0.8490156720450333
+       ],
+       "q1": 0.7967359253107751,
+       "q3": 0.8936479850766741
+      },
+      "union": {
+       "n": 169,
+       "median": 0.8482108254747449,
+       "mean": 0.8250226572156216,
+       "median_ci": [
+        0.8206881812353067,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8088799839027365,
+        0.840210163334288
+       ],
+       "q1": 0.788080941303045,
+       "q3": 0.8917181732670654
+      },
+      "vote_minus_union": {
+       "n": 169,
+       "median_diff": 0.0,
+       "mean_diff": 0.012164911935894859,
+       "mean_diff_ci": [
+        0.0048175733754703435,
+        0.023972009048622643
+       ],
+       "wilcoxon_p": 3.3513221213811856e-07,
+       "frac_pos": 0.28402366863905326,
+       "frac_zero": 0.6745562130177515
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: all_answered with the truth model passing the gates"
+     },
+     "union_cell_scoreable": {
+      "vote": {
+       "n": 161,
+       "median": 0.8565121412803532,
+       "mean": 0.8417113222637171,
+       "median_ci": [
+        0.8446993838963246,
+        0.8639846743295019
+       ],
+       "mean_ci": [
+        0.8311492840080283,
+        0.8520135581399596
+       ],
+       "q1": 0.8023568421706639,
+       "q3": 0.8942226977203522
+      },
+      "union": {
+       "n": 161,
+       "median": 0.8508474576271187,
+       "mean": 0.8343733849450612,
+       "median_ci": [
+        0.8295788442703232,
+        0.8607863974495218
+       ],
+       "mean_ci": [
+        0.8229100551526664,
+        0.845667252064605
+       ],
+       "q1": 0.7906158147312543,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 161,
+       "median_diff": 0.0,
+       "mean_diff": 0.007337937318655993,
+       "mean_diff_ci": [
+        0.004297459122407882,
+        0.011088464592314417
+       ],
+       "wilcoxon_p": 7.997998522529751e-07,
+       "frac_pos": 0.2857142857142857,
+       "frac_zero": 0.6708074534161491
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: results_md_scoreable without the vote-cell condition"
+     },
+     "arm_gate_pass_overall": {
+      "vote": {
+       "n": 172,
+       "median": 0.8525865939438283,
+       "mean": 0.8371007878376276,
+       "median_ci": [
+        0.8403373178319961,
+        0.8617756512493354
+       ],
+       "mean_ci": [
+        0.8260508199922059,
+        0.84768407777722
+       ],
+       "q1": 0.7884051387273248,
+       "q3": 0.8927722633063014
+      },
+      "union": {
+       "n": 172,
+       "median": 0.8481400572700322,
+       "mean": 0.8302321372079555,
+       "median_ci": [
+        0.8242555067124755,
+        0.8591331269349846
+       ],
+       "mean_ci": [
+        0.8182397509578592,
+        0.8419069309705455
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "vote_minus_union": {
+       "n": 172,
+       "median_diff": 0.0,
+       "mean_diff": 0.006868650629672179,
+       "mean_diff_ci": [
+        0.0037551228536796873,
+        0.010339271305710277
+       ],
+       "wilcoxon_p": 7.997998522529751e-07,
+       "frac_pos": 0.26744186046511625,
+       "frac_zero": 0.6918604651162791
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: union (and vote, where run) model passes the gates over every row, whatever the truth's gate (RESULTS.md gate-pass table, 174 / 169), F1 defined"
+     }
+    }
+   },
+   "mag_c50_excl": {
+    "vote": {
+     "results_md_scoreable": {
+      "vote": {
+       "n": 157,
+       "median": 0.8572411420708634,
+       "mean": 0.8419450463703526,
+       "median_ci": [
+        0.843167701863354,
+        0.8639846743295019
+       ],
+       "mean_ci": [
+        0.8303245751907756,
+        0.8529398110402117
+       ],
+       "q1": 0.8023568421706639,
+       "q3": 0.8942365785482396
+      },
+      "union": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "vote_minus_union": {
+       "n": 157,
+       "median_diff": 0.0,
+       "mean_diff": 0.006354091708773972,
+       "mean_diff_ci": [
+        0.0035787074101729837,
+        0.009383232720927106
+       ],
+       "wilcoxon_p": 2.9029241955217862e-06,
+       "frac_pos": 0.24203821656050956,
+       "frac_zero": 0.7452229299363057
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "DECISION population: truth passes the gates, stored union cell ok with PGFam F1 defined (score.pgfam_fields), vote cell not gated (checked where a row exists)"
+     },
+     "all_answered": {
+      "vote": {
+       "n": 196,
+       "median": 0.8485776095493964,
+       "mean": 0.8293201296683498,
+       "median_ci": [
+        0.8338626293085396,
+        0.8576947853875667
+       ],
+       "mean_ci": [
+        0.8173971622577474,
+        0.840743837469931
+       ],
+       "q1": 0.7879433297627868,
+       "q3": 0.8906355377085882
+      },
+      "union": {
+       "n": 196,
+       "median": 0.8403373178319961,
+       "mean": 0.8183500500199666,
+       "median_ci": [
+        0.8177922232722876,
+        0.8528503505580788
+       ],
+       "mean_ci": [
+        0.8031653292199874,
+        0.8327305518804966
+       ],
+       "q1": 0.7782084409991388,
+       "q3": 0.8831859811141141
+      },
+      "vote_minus_union": {
+       "n": 196,
+       "median_diff": 0.0,
+       "mean_diff": 0.010970079648383119,
+       "mean_diff_ci": [
+        0.004621943456884543,
+        0.020927215262057472
+       ],
+       "wilcoxon_p": 2.1311973946657259e-07,
+       "frac_pos": 0.23469387755102042,
+       "frac_zero": 0.75
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: every answered organism with a truth PGFam set; union F1 = 0 where no rep carries a PGFam (the harness leaves those undefined)"
+     },
+     "truth_scoreable": {
+      "vote": {
+       "n": 165,
+       "median": 0.8535630383711824,
+       "mean": 0.8372631007701177,
+       "median_ci": [
+        0.843167701863354,
+        0.8617756512493354
+       ],
+       "mean_ci": [
+        0.8252449957568212,
+        0.8490122501576682
+       ],
+       "q1": 0.7988394306510644,
+       "q3": 0.8942064027053733
+      },
+      "union": {
+       "n": 165,
+       "median": 0.8498789346246973,
+       "mean": 0.8259545089403215,
+       "median_ci": [
+        0.8292565947242206,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8084020560226773,
+        0.8411771640304838
+       ],
+       "q1": 0.788231600526766,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 165,
+       "median_diff": 0.0,
+       "mean_diff": 0.011308591829796162,
+       "mean_diff_ci": [
+        0.004052941243741926,
+        0.0233508833901158
+       ],
+       "wilcoxon_p": 1.2650351015061667e-06,
+       "frac_pos": 0.24242424242424243,
+       "frac_zero": 0.7454545454545455
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: all_answered with the truth model passing the gates"
+     },
+     "union_cell_scoreable": {
+      "vote": {
+       "n": 157,
+       "median": 0.8572411420708634,
+       "mean": 0.8419450463703526,
+       "median_ci": [
+        0.843167701863354,
+        0.8639846743295019
+       ],
+       "mean_ci": [
+        0.8303245751907756,
+        0.8529398110402117
+       ],
+       "q1": 0.8023568421706639,
+       "q3": 0.8942365785482396
+      },
+      "union": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "vote_minus_union": {
+       "n": 157,
+       "median_diff": 0.0,
+       "mean_diff": 0.006354091708773972,
+       "mean_diff_ci": [
+        0.0035787074101729837,
+        0.009383232720927106
+       ],
+       "wilcoxon_p": 2.9029241955217862e-06,
+       "frac_pos": 0.24203821656050956,
+       "frac_zero": 0.7452229299363057
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: results_md_scoreable without the vote-cell condition"
+     },
+     "arm_gate_pass_overall": {
+      "vote": {
+       "n": 168,
+       "median": 0.8522290879077159,
+       "mean": 0.8361458197107868,
+       "median_ci": [
+        0.8376127689104789,
+        0.8614433811802233
+       ],
+       "mean_ci": [
+        0.8240984087105194,
+        0.8472752447770617
+       ],
+       "q1": 0.7915060508286357,
+       "q3": 0.893585209748858
+      },
+      "union": {
+       "n": 168,
+       "median": 0.8481400572700322,
+       "mean": 0.8302077697210397,
+       "median_ci": [
+        0.823784949539893,
+        0.8587353879606195
+       ],
+       "mean_ci": [
+        0.8177464349574981,
+        0.8426496446650737
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "vote_minus_union": {
+       "n": 168,
+       "median_diff": 0.0,
+       "mean_diff": 0.0059380499897471045,
+       "mean_diff_ci": [
+        0.003265081938921696,
+        0.008931709275129303
+       ],
+       "wilcoxon_p": 2.9029241955217862e-06,
+       "frac_pos": 0.2261904761904762,
+       "frac_zero": 0.7619047619047619
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: union (and vote, where run) model passes the gates over every row, whatever the truth's gate (RESULTS.md gate-pass table, 174 / 169), F1 defined"
+     }
+    },
+    "e1": {
+     "results_md_scoreable": {
+      "vote": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "union": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "vote_minus_union": {
+       "n": 157,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "DECISION population: truth passes the gates, stored union cell ok with PGFam F1 defined (score.pgfam_fields), vote cell not gated (checked where a row exists)"
+     },
+     "all_answered": {
+      "vote": {
+       "n": 196,
+       "median": 0.8403373178319961,
+       "mean": 0.8183500500199666,
+       "median_ci": [
+        0.8177922232722876,
+        0.8528503505580788
+       ],
+       "mean_ci": [
+        0.8031653292199874,
+        0.8327305518804966
+       ],
+       "q1": 0.7782084409991388,
+       "q3": 0.8831859811141141
+      },
+      "union": {
+       "n": 196,
+       "median": 0.8403373178319961,
+       "mean": 0.8183500500199666,
+       "median_ci": [
+        0.8177922232722876,
+        0.8528503505580788
+       ],
+       "mean_ci": [
+        0.8031653292199874,
+        0.8327305518804966
+       ],
+       "q1": 0.7782084409991388,
+       "q3": 0.8831859811141141
+      },
+      "vote_minus_union": {
+       "n": 196,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: every answered organism with a truth PGFam set; union F1 = 0 where no rep carries a PGFam (the harness leaves those undefined)"
+     },
+     "truth_scoreable": {
+      "vote": {
+       "n": 165,
+       "median": 0.8498789346246973,
+       "mean": 0.8259545089403215,
+       "median_ci": [
+        0.8292565947242206,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8084020560226773,
+        0.8411771640304838
+       ],
+       "q1": 0.788231600526766,
+       "q3": 0.8924410783367408
+      },
+      "union": {
+       "n": 165,
+       "median": 0.8498789346246973,
+       "mean": 0.8259545089403215,
+       "median_ci": [
+        0.8292565947242206,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8084020560226773,
+        0.8411771640304838
+       ],
+       "q1": 0.788231600526766,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 165,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: all_answered with the truth model passing the gates"
+     },
+     "union_cell_scoreable": {
+      "vote": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "union": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "vote_minus_union": {
+       "n": 157,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: results_md_scoreable without the vote-cell condition"
+     },
+     "arm_gate_pass_overall": {
+      "vote": {
+       "n": 168,
+       "median": 0.8481400572700322,
+       "mean": 0.8302077697210397,
+       "median_ci": [
+        0.823784949539893,
+        0.8587353879606195
+       ],
+       "mean_ci": [
+        0.8177464349574981,
+        0.8426496446650737
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "union": {
+       "n": 168,
+       "median": 0.8481400572700322,
+       "mean": 0.8302077697210397,
+       "median_ci": [
+        0.823784949539893,
+        0.8587353879606195
+       ],
+       "mean_ci": [
+        0.8177464349574981,
+        0.8426496446650737
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "vote_minus_union": {
+       "n": 168,
+       "median_diff": 0.0,
+       "mean_diff": 0.0,
+       "mean_diff_ci": [
+        0.0,
+        0.0
+       ],
+       "wilcoxon_p": 1.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: union (and vote, where run) model passes the gates over every row, whatever the truth's gate (RESULTS.md gate-pass table, 174 / 169), F1 defined"
+     }
+    },
+    "e2": {
+     "results_md_scoreable": {
+      "vote": {
+       "n": 157,
+       "median": 0.8572411420708634,
+       "mean": 0.8422335311012726,
+       "median_ci": [
+        0.8446993838963246,
+        0.8647574904817084
+       ],
+       "mean_ci": [
+        0.8304785021126226,
+        0.8530547227434759
+       ],
+       "q1": 0.804047152313834,
+       "q3": 0.8942365785482396
+      },
+      "union": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "vote_minus_union": {
+       "n": 157,
+       "median_diff": 0.0,
+       "mean_diff": 0.006642576439694025,
+       "mean_diff_ci": [
+        0.003627587453393463,
+        0.009865044148977563
+       ],
+       "wilcoxon_p": 1.919487760956313e-06,
+       "frac_pos": 0.2802547770700637,
+       "frac_zero": 0.6751592356687898
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "DECISION population: truth passes the gates, stored union cell ok with PGFam F1 defined (score.pgfam_fields), vote cell not gated (checked where a row exists)"
+     },
+     "all_answered": {
+      "vote": {
+       "n": 196,
+       "median": 0.8498789346246973,
+       "mean": 0.8298366112790666,
+       "median_ci": [
+        0.8361934477379095,
+        0.8583921498706737
+       ],
+       "mean_ci": [
+        0.8181407697483923,
+        0.8412143168674285
+       ],
+       "q1": 0.7845450198991429,
+       "q3": 0.891146852746429
+      },
+      "union": {
+       "n": 196,
+       "median": 0.8403373178319961,
+       "mean": 0.8183500500199666,
+       "median_ci": [
+        0.8177922232722876,
+        0.8528503505580788
+       ],
+       "mean_ci": [
+        0.8031653292199874,
+        0.8327305518804966
+       ],
+       "q1": 0.7782084409991388,
+       "q3": 0.8831859811141141
+      },
+      "vote_minus_union": {
+       "n": 196,
+       "median_diff": 0.0,
+       "mean_diff": 0.011486561259099953,
+       "mean_diff_ci": [
+        0.005031067848589011,
+        0.021476322230904926
+       ],
+       "wilcoxon_p": 7.602886510242759e-08,
+       "frac_pos": 0.27040816326530615,
+       "frac_zero": 0.6887755102040817
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: every answered organism with a truth PGFam set; union F1 = 0 where no rep carries a PGFam (the harness leaves those undefined)"
+     },
+     "truth_scoreable": {
+      "vote": {
+       "n": 165,
+       "median": 0.8535630383711824,
+       "mean": 0.8375496500728637,
+       "median_ci": [
+        0.843167701863354,
+        0.8620850864890136
+       ],
+       "mean_ci": [
+        0.8254903099208488,
+        0.8494295333054527
+       ],
+       "q1": 0.8011519525362185,
+       "q3": 0.8942064027053733
+      },
+      "union": {
+       "n": 165,
+       "median": 0.8498789346246973,
+       "mean": 0.8259545089403215,
+       "median_ci": [
+        0.8292565947242206,
+        0.8594948550046773
+       ],
+       "mean_ci": [
+        0.8084020560226773,
+        0.8411771640304838
+       ],
+       "q1": 0.788231600526766,
+       "q3": 0.8924410783367408
+      },
+      "vote_minus_union": {
+       "n": 165,
+       "median_diff": 0.0,
+       "mean_diff": 0.011595141132542276,
+       "mean_diff_ci": [
+        0.004236437772593581,
+        0.023619424902977602
+       ],
+       "wilcoxon_p": 7.997998522529751e-07,
+       "frac_pos": 0.2787878787878788,
+       "frac_zero": 0.6787878787878788
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: all_answered with the truth model passing the gates"
+     },
+     "union_cell_scoreable": {
+      "vote": {
+       "n": 157,
+       "median": 0.8572411420708634,
+       "mean": 0.8422335311012726,
+       "median_ci": [
+        0.8446993838963246,
+        0.8647574904817084
+       ],
+       "mean_ci": [
+        0.8304785021126226,
+        0.8530547227434759
+       ],
+       "q1": 0.804047152313834,
+       "q3": 0.8942365785482396
+      },
+      "union": {
+       "n": 157,
+       "median": 0.8517052948935369,
+       "mean": 0.8355909546615786,
+       "median_ci": [
+        0.8295788442703232,
+        0.8611111111111112
+       ],
+       "mean_ci": [
+        0.8231206272093115,
+        0.8476895232602266
+       ],
+       "q1": 0.79214965357518,
+       "q3": 0.8936479850766741
+      },
+      "vote_minus_union": {
+       "n": 157,
+       "median_diff": 0.0,
+       "mean_diff": 0.006642576439694025,
+       "mean_diff_ci": [
+        0.003627587453393463,
+        0.009865044148977563
+       ],
+       "wilcoxon_p": 1.919487760956313e-06,
+       "frac_pos": 0.2802547770700637,
+       "frac_zero": 0.6751592356687898
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: results_md_scoreable without the vote-cell condition"
+     },
+     "arm_gate_pass_overall": {
+      "vote": {
+       "n": 168,
+       "median": 0.8525198273583517,
+       "mean": 0.8364154155605157,
+       "median_ci": [
+        0.8374350086655112,
+        0.8619303688691745
+       ],
+       "mean_ci": [
+        0.8241196730576401,
+        0.8475166868526717
+       ],
+       "q1": 0.7884051387273248,
+       "q3": 0.8927722633063014
+      },
+      "union": {
+       "n": 168,
+       "median": 0.8481400572700322,
+       "mean": 0.8302077697210397,
+       "median_ci": [
+        0.823784949539893,
+        0.8587353879606195
+       ],
+       "mean_ci": [
+        0.8177464349574981,
+        0.8426496446650737
+       ],
+       "q1": 0.7858349364580297,
+       "q3": 0.891393459727191
+      },
+      "vote_minus_union": {
+       "n": 168,
+       "median_diff": 0.0,
+       "mean_diff": 0.006207645839475964,
+       "mean_diff_ci": [
+        0.0032984078188531968,
+        0.00933762594415386
+       ],
+       "wilcoxon_p": 1.919487760956313e-06,
+       "frac_pos": 0.2619047619047619,
+       "frac_zero": 0.6964285714285714
+      },
+      "ci_wholly_below_0": false,
+      "population_note": "sensitivity: union (and vote, where run) model passes the gates over every row, whatever the truth's gate (RESULTS.md gate-pass table, 174 / 169), F1 defined"
+     }
+    }
+   }
+  },
+  "e3n1": {
+   "vote|s16_fl_excl|internal": {
+    "n": 131,
+    "mean_diff": -0.014992903934468548,
+    "mean_ci95": [
+     -0.026881131169945605,
+     -0.002703499833132684
+    ],
+    "median_diff": -0.001012122729634135,
+    "q_bh": 0.000591142600383179,
+    "decision": "effect: negative (E3 agrees worse with the truth)"
+   },
+   "vote|s16_v4_excl|internal": {
+    "n": 70,
+    "mean_diff": -0.003071601271932974,
+    "mean_ci95": [
+     -0.018069387846807818,
+     0.010100447379184202
+    ],
+    "median_diff": 0.0,
+    "q_bh": 0.9104748392332517,
+    "decision": "inconclusive"
+   }
+  },
+  "scope": [
+   88,
+   909
+  ],
+  "source": "prFBA-votemag gem_flux_validation/VOTE_MAG_ARMS_RESULT.md and e3_n1/RESULT.md"
+ },
+ "atp": {
+  "arms": {
+   "A1:gated": {
+    "n": 300,
+    "leak": 0,
+    "grows": 295,
+    "usable": 295,
+    "ruz": 0.1516
+   },
+   "A1:passing": {
+    "n": 300,
+    "leak": 0,
+    "grows": 284,
+    "usable": 284,
+    "ruz": 0.6738
+   },
+   "A2:gated": {
+    "n": 100,
+    "leak": 5,
+    "grows": 100,
+    "usable": 95,
+    "ruz": 0.184
+   },
+   "A2:passing": {
+    "n": 60,
+    "leak": 2,
+    "grows": 60,
+    "usable": 58,
+    "ruz": 0.9335
+   },
+   "A3:gated": {
+    "n": 100,
+    "leak": 0,
+    "grows": 99,
+    "usable": 99,
+    "ruz": 0.1557
+   },
+   "A3:passing": {
+    "n": 60,
+    "leak": 0,
+    "grows": 57,
+    "usable": 57,
+    "ruz": 0.6468
+   },
+   "A5:gated": {
+    "n": 100,
+    "leak": 0,
+    "grows": 99,
+    "usable": 99,
+    "ruz": 0.1668
+   },
+   "A5:passing": {
+    "n": 60,
+    "leak": 0,
+    "grows": 58,
+    "usable": 58,
+    "ruz": 0.7198
+   }
+  },
+  "trial": {
+   "n": 685,
+   "panel_built": 616,
+   "trial": {
+    "usable": 685
+   },
+   "panel": {
+    "usable": 568,
+    "leak": 48
+   },
+   "bad": {},
+   "blocked_median": 391,
+   "blocked_over_2000": 0,
+   "blocked_max": 886,
+   "t_gapfill": 244.52,
+   "t_total_mean": 286.5577810218978,
+   "outcome": {
+    "kept, soft cap exceeded": 24,
+    "passed": 661
+   },
+   "soft": {
+    "Pyr.SO3": 20,
+    "Pyr.O2": 4,
+    "Dlac.O2": 1,
+    "Pyr.NO3": 1
+   },
+   "soft_ratio": [
+    2.68,
+    2.74,
+    2.95,
+    3.28,
+    3.35,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    6.15
+   ],
+   "f12_blocked_over_2000": 199,
+   "f12_n": 685,
+   "f12_t_gapfill": 231.84
+  },
+  "leaks": {
+   "built": 46841,
+   "leak": 4020,
+   "truth": 9996,
+   "truth_leak": 1840,
+   "arm": 36845,
+   "arm_leak": 2180,
+   "growth_ratio": {
+    "gated": 0.271,
+    "passing": 0.94
+   }
+  },
+  "headline": {
+   "n_org": 150,
+   "truth": {
+    "A0": {
+     "ok": 128,
+     "gated:sanity_gate": 22
+    },
+    "A1": {
+     "ok": 150
+    }
+   },
+   "s16_fl_incl": {
+    "n0": 126,
+    "mean0": 0.825026,
+    "n1": 150,
+    "mean1": 0.833359,
+    "n_both": 126,
+    "both0": 0.825026,
+    "both1": 0.830864,
+    "diff": 0.005838,
+    "diff_ci": [
+     -0.017975,
+     0.028932
+    ],
+    "rescued_n": 22,
+    "rescued_mean": 0.869495,
+    "new_n": 24,
+    "new_mean": 0.846461,
+    "gated0": 2,
+    "gated1": 0,
+    "missing1": 0,
+    "error1": 0
+   },
+   "s16_fl_excl": {
+    "n0": 120,
+    "mean0": 0.657193,
+    "n1": 150,
+    "mean1": 0.635344,
+    "n_both": 120,
+    "both0": 0.657193,
+    "both1": 0.652591,
+    "diff": -0.004602,
+    "diff_ci": [
+     -0.035233,
+     0.025914
+    ],
+    "rescued_n": 22,
+    "rescued_mean": 0.641708,
+    "new_n": 30,
+    "new_mean": 0.566356,
+    "gated0": 8,
+    "gated1": 0,
+    "missing1": 0,
+    "error1": 0
+   },
+   "s16_v4_excl": {
+    "n0": 119,
+    "mean0": 0.617342,
+    "n1": 150,
+    "mean1": 0.567773,
+    "n_both": 119,
+    "both0": 0.617342,
+    "both1": 0.590509,
+    "diff": -0.026833,
+    "diff_ci": [
+     -0.053018,
+     0.000403
+    ],
+    "rescued_n": 22,
+    "rescued_mean": 0.498299,
+    "new_n": 31,
+    "new_mean": 0.480496,
+    "gated0": 9,
+    "gated1": 0,
+    "missing1": 0,
+    "error1": 0
+   },
+   "s16_fl_fmask": {
+    "n0": 117,
+    "mean0": 0.550309,
+    "n1": 150,
+    "mean1": 0.488515,
+    "n_both": 117,
+    "both0": 0.550309,
+    "both1": 0.518829,
+    "diff": -0.03148,
+    "diff_ci": [
+     -0.059834,
+     -0.003667
+    ],
+    "rescued_n": 22,
+    "rescued_mean": 0.424313,
+    "new_n": 33,
+    "new_mean": 0.381038,
+    "gated0": 11,
+    "gated1": 0,
+    "missing1": 0,
+    "error1": 0
+   },
+   "common_A0": {
+    "n": 106,
+    "s16_fl_incl": 0.821122,
+    "s16_fl_excl": 0.656167,
+    "s16_v4_excl": 0.624811,
+    "s16_fl_fmask": 0.559961
+   },
+   "common_A1": {
+    "n": 150,
+    "s16_fl_incl": 0.833359,
+    "s16_fl_excl": 0.635344,
+    "s16_v4_excl": 0.567773,
+    "s16_fl_fmask": 0.488515
+   },
+   "gap": {
+    "s16_fl_incl-s16_fl_excl": {
+     "n": 119,
+     "gap0": 0.164872,
+     "gap0_ci": [
+      0.126487,
+      0.205087
+     ],
+     "gap1": 0.176059,
+     "gap1_ci": [
+      0.132169,
+      0.221264
+     ],
+     "change": 0.011186,
+     "change_ci": [
+      -0.020801,
+      0.04398
+     ]
+    },
+    "s16_fl_incl-s16_fl_fmask": {
+     "n": 115,
+     "gap0": 0.276011,
+     "gap0_ci": [
+      0.231758,
+      0.321561
+     ],
+     "gap1": 0.316014,
+     "gap1_ci": [
+      0.266193,
+      0.364784
+     ],
+     "change": 0.040003,
+     "change_ci": [
+      0.006853,
+      0.073178
+     ]
+    },
+    "s16_fl_excl-s16_fl_fmask": {
+     "n": 115,
+     "gap0": 0.10355,
+     "gap0_ci": [
+      0.066318,
+      0.142565
+     ],
+     "gap1": 0.13366,
+     "gap1_ci": [
+      0.094578,
+      0.17369
+     ],
+     "change": 0.030111,
+     "change_ci": [
+      -0.002193,
+      0.062518
+     ]
+    },
+    "s16_fl_excl-s16_v4_excl": {
+     "n": 112,
+     "gap0": 0.032432,
+     "gap0_ci": [
+      -0.000777,
+      0.068258
+     ],
+     "gap1": 0.055825,
+     "gap1_ci": [
+      0.020191,
+      0.091267
+     ],
+     "change": 0.023393,
+     "change_ci": [
+      -0.008132,
+      0.053543
+     ]
+    }
+   },
+   "common_both": {
+    "n": 106,
+    "s16_fl_incl_A0": 0.821122,
+    "s16_fl_incl_A1": 0.829363,
+    "s16_fl_excl_A0": 0.656167,
+    "s16_fl_excl_A1": 0.654566,
+    "s16_v4_excl_A0": 0.624811,
+    "s16_v4_excl_A1": 0.598797,
+    "s16_fl_fmask_A0": 0.559961,
+    "s16_fl_fmask_A1": 0.523369
+   }
+  },
+  "replayed": 84,
+  "solver": {
+   "n": 40,
+   "mean": 0.9405229139038958,
+   "median": 0.9853241759846647,
+   "min": 0.6066874140785541,
+   "below_0.9": 8,
+   "loopless_changed": 0
+  },
+  "report": {
+   "fix1_fix2": [
+    300,
+    300
+   ],
+   "main_run_gated": [
+    31,
+    200
+   ],
+   "templates_gated": {
+    "gram-negative": [
+     553,
+     4676
+    ],
+    "gram-positive": [
+     1031,
+     4032
+    ],
+    "archaea": [
+     256,
+     1288
+    ]
+   }
+  },
+  "source": "reports/ATP from nothing in panel models.pdf; gem_flux_validation/atp_loops/data; data/pin_check/ll_truth40.json"
+ },
+ "launch": {
+  "criterion": "PASS iff the lower 95% cluster-bootstrap bound of mean(F1_vote - F1_union) > -0.005 in overall, n = 1 and n >= 2 (exclude_0.987, scored = union outcome ok or pred_empty; B = 2000, seed 1729, clusters = source genomes)",
+  "verdict": "PASS",
+  "overall": {
+   "n_amplicons": 61290,
+   "n_sources": 9439,
+   "f1_union": 0.602174,
+   "f1_vote": 0.678808,
+   "delta_f1": 0.076634,
+   "delta_f1_ci95": [
+    0.074652,
+    0.078458
+   ],
+   "recall_union": 0.674317,
+   "recall_vote": 0.620368,
+   "delta_recall": -0.053949,
+   "delta_recall_ci95": [
+    -0.055701,
+    -0.052094
+   ],
+   "precision_union": 0.593766,
+   "precision_vote": 0.793853,
+   "delta_precision": 0.200131
+  },
+  "n1": {
+   "n_amplicons": 41748,
+   "n_sources": 8936,
+   "f1_union": 0.621145,
+   "f1_vote": 0.672109,
+   "delta_f1": 0.050963,
+   "delta_f1_ci95": [
+    0.048841,
+    0.052999
+   ],
+   "recall_union": 0.634943,
+   "recall_vote": 0.616915,
+   "delta_recall": -0.018028,
+   "delta_recall_ci95": [
+    -0.020153,
+    -0.016091
+   ],
+   "precision_union": 0.645339,
+   "precision_vote": 0.783244,
+   "delta_precision": 0.137909
+  },
+  "n2+": {
+   "n_amplicons": 19542,
+   "n_sources": 6891,
+   "f1_union": 0.561646,
+   "f1_vote": 0.69312,
+   "delta_f1": 0.131474,
+   "delta_f1_ci95": [
+    0.12819,
+    0.134679
+   ],
+   "recall_union": 0.758433,
+   "recall_vote": 0.627744,
+   "delta_recall": -0.130689,
+   "delta_recall_ci95": [
+    -0.132785,
+    -0.128469
+   ],
+   "precision_union": 0.48423,
+   "precision_vote": 0.816515,
+   "delta_precision": 0.332285
+  },
+  "population": {
+   "f1_union": 0.545054,
+   "f1_vote": 0.614419,
+   "delta_f1": 0.069365
+  },
+  "per_region": {
+   "FullLength16S": {
+    "n": 6802,
+    "f1_union": 0.653513,
+    "f1_vote": 0.703607,
+    "delta_f1": 0.050093
+   },
+   "V1-V2": {
+    "n": 7029,
+    "f1_union": 0.63935,
+    "f1_vote": 0.702608,
+    "delta_f1": 0.063258
+   },
+   "V1-V3": {
+    "n": 7130,
+    "f1_union": 0.645368,
+    "f1_vote": 0.702313,
+    "delta_f1": 0.056945
+   },
+   "V3-V4": {
+    "n": 7394,
+    "f1_union": 0.587449,
+    "f1_vote": 0.669574,
+    "delta_f1": 0.082125
+   },
+   "V4": {
+    "n": 8449,
+    "f1_union": 0.558185,
+    "f1_vote": 0.658484,
+    "delta_f1": 0.100299
+   },
+   "V4-V5": {
+    "n": 8439,
+    "f1_union": 0.578031,
+    "f1_vote": 0.665434,
+    "delta_f1": 0.087404
+   },
+   "V4-V5_944R": {
+    "n": 8088,
+    "f1_union": 0.582023,
+    "f1_vote": 0.668186,
+    "delta_f1": 0.086164
+   },
+   "V7-V9": {
+    "n": 7959,
+    "f1_union": 0.593227,
+    "f1_vote": 0.670667,
+    "delta_f1": 0.077441
+   }
+  },
+  "c12": {
+   "verdict": "PASS",
+   "models": 800,
+   "gated": 0,
+   "genomes": 200,
+   "vote_rows": 400
+  },
+  "source": "/mnt/hot/prfba_taxfold_runs/vote_gates (GENECAP_GATE_PREDECLARE.md, C12_VOTE_PREDECLARE.md and their results; commit 7ed8d8d)"
+ },
+ "greedy": {
+  "genomes": 263761,
+  "outcomes": {
+   "FAILED_QC": 85056,
+   "NOT_ASSESSABLE": 178696,
+   "POOLED_MQ": 9
+  },
+  "scored": 85039,
+  "median_completeness": 6.38,
+  "completeness_ge_50": 41,
+  "contamination_lt_10": 84986,
+  "hist": [
+   84089,
+   636,
+   151,
+   95,
+   27,
+   15,
+   9,
+   4,
+   9,
+   4
+  ],
+  "pairs_in_genomes": 123127389,
+  "large": 17192,
+  "large_share": 0.7118188870227729,
+  "fates": {
+   "pairs": 714894988,
+   "contigs": 2116427,
+   "nohit": 586454349,
+   "credited": 3946888,
+   "credited_contigs": 30852,
+   "in_genomes": 123127389,
+   "hit_on_mag": 3997442,
+   "searched_further": 582507461,
+   "unassigned": 1315808
+  },
+  "l3": {
+   "mags_failed_qc_with_placements": 340,
+   "mags_with_credit": 1054,
+   "old_mags_with_credit": 1323,
+   "placed_contigs": 73268,
+   "placed_read_pairs": 5283787,
+   "old_contigs_credited": 45704,
+   "contigs_credited": 30852,
+   "contigs_direct": 30333,
+   "contigs_passing_bar_mag_failed_qc": 15371,
+   "contigs_mag_failed_qc": 24387,
+   "contigs_moved": 519,
+   "contigs_recorded_only": 23868,
+   "old_contig_bp_credited": 113941208,
+   "contig_bp_credited": 67699707,
+   "old_read_pairs_credited": 191658,
+   "read_pairs_credited": 3946888,
+   "read_pairs_direct": 3912991,
+   "read_pairs_passing_bar_mag_failed_qc": 645098,
+   "read_pairs_mag_failed_qc": 896842,
+   "read_pairs_moved": 33897,
+   "read_pairs_recorded_only": 862945,
+   "move_tie_decided": 513,
+   "tie_decided": 22349,
+   "prod_092": 4009623,
+   "prod_096": 186652,
+   "route_changes": 4645760,
+   "b1_fragments": 11476,
+   "b1_records": 11476,
+   "fold_folded": 2925,
+   "old_contig_queries": 1310951,
+   "contig_queries": 1325803,
+   "old_read_pair_queries": 586262691,
+   "read_pair_queries": 582507461
+  },
+  "l3_mag": {
+   "median_pairs": 618.0,
+   "top_share": 0.6507,
+   "top_mag": "R1_A_H2O__concoct.bin.027"
+  },
+  "bar": {
+   "chosen": {
+    "bar": "cov>=0.0&id>=0.92",
+    "F1": 0.30017031029754204,
+    "precision": 0.25170814818420917,
+    "recall": 0.3717431985029509,
+    "TP": 15495.0,
+    "FP": 46064.389760637365,
+    "FN": 26187.0
+   },
+   "earlier": {
+    "bar": "cov>=0.8&id>=0.96",
+    "F1": 0.014949052956892476,
+    "precision": 0.5311588331862627,
+    "recall": 0.007581210114677798,
+    "TP": 316.0,
+    "FP": 278.9256234795358,
+    "FN": 41366.0
+   },
+   "natural": {
+    "argmax": "cov>=0.3&id>=0.95",
+    "F1": 0.13126537700805635,
+    "precision": 0.13197846437406024,
+    "recall": 0.1305599539369512,
+    "F1_at_primary_argmax": 0.10463691093200796,
+    "changes": true
+   },
+   "population": {
+    "P": 41682,
+    "N": 315609,
+    "samples": 37,
+    "test_mags": 405,
+    "samples_without_positives": [],
+    "samples_without_negatives": []
+   },
+   "natural_precision": 0.060887675108552565
+  },
+  "old_new": {
+   "n": 27,
+   "same_build": 26,
+   "rounds": [
+    391,
+    189
+   ],
+   "genomes": [
+    174040,
+    174137
+   ],
+   "lost": 0,
+   "added": 97,
+   "pooled": [
+    6,
+    6
+   ],
+   "parity": 27,
+   "stopped_on_tolerance": 38,
+   "rows": 39
+  },
+  "fold_labels": {
+   "labelled": 2925,
+   "no_pooled_target": 614
+  },
+  "source": "mag_pipeline runs (pool/cluster_qc.tsv and greedy/summary.json of 39 samples); greedy_stage/l3/l3_summary.json; a1_pair_bar/result.json; cpg_pool/old_vs_new/RESULT.md"
+ },
+ "rebin": {
+  "arms": {
+   "A|CG": {
+    "1": {
+     "per_sample": 10.333333333333334,
+     "gains": 31,
+     "lost": 6.0,
+     "merged": 2.0
+    },
+    "2": {
+     "per_sample": 10.333333333333334,
+     "gains": 31,
+     "lost": 6.0,
+     "merged": 3.0
+    }
+   },
+   "A|D3": {
+    "1": {
+     "per_sample": 5.666666666666667,
+     "gains": 17,
+     "lost": 0.0,
+     "merged": 9.0
+    },
+    "2": {
+     "per_sample": 5.666666666666667,
+     "gains": 17,
+     "lost": 2.0,
+     "merged": 8.0
+    }
+   },
+   "A|D5": {
+    "1": {
+     "per_sample": 4.333333333333333,
+     "gains": 13,
+     "lost": 0.0,
+     "merged": 9.0
+    },
+    "2": {
+     "per_sample": 4.333333333333333,
+     "gains": 13,
+     "lost": 2.0,
+     "merged": 8.0
+    }
+   },
+   "A|GD": {
+    "1": {
+     "per_sample": 5.333333333333333,
+     "gains": 16,
+     "lost": 3.0,
+     "merged": 9.0
+    },
+    "2": {
+     "per_sample": 5.666666666666667,
+     "gains": 17,
+     "lost": 3.0,
+     "merged": 8.0
+    }
+   },
+   "B|CG": {
+    "0": {
+     "per_sample": 6.333333333333333,
+     "gains": 19,
+     "lost": 7.0,
+     "merged": 0.0
+    }
+   },
+   "B|D3": {
+    "0": {
+     "per_sample": 1.3333333333333333,
+     "gains": 4,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "B|GD": {
+    "0": {
+     "per_sample": 2.6666666666666665,
+     "gains": 8,
+     "lost": 4.0,
+     "merged": 1.0
+    }
+   },
+   "N|CG": {
+    "1": {
+     "per_sample": 3.0,
+     "gains": 9,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 4.0,
+     "gains": 12,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "N|D3": {
+    "1": {
+     "per_sample": 2.3333333333333335,
+     "gains": 7,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 2.3333333333333335,
+     "gains": 7,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "N|D5": {
+    "1": {
+     "per_sample": 1.3333333333333333,
+     "gains": 4,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 1.3333333333333333,
+     "gains": 4,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "N|GD": {
+    "1": {
+     "per_sample": 1.6666666666666667,
+     "gains": 5,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 1.6666666666666667,
+     "gains": 5,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "Q|CG": {
+    "1": {
+     "per_sample": 8.666666666666666,
+     "gains": 26,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 9.666666666666666,
+     "gains": 29,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "Q|D3": {
+    "1": {
+     "per_sample": 7.0,
+     "gains": 21,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 6.333333333333333,
+     "gains": 19,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "Q|D5": {
+    "1": {
+     "per_sample": 6.333333333333333,
+     "gains": 19,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 5.666666666666667,
+     "gains": 17,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   },
+   "Q|GD": {
+    "1": {
+     "per_sample": 6.666666666666667,
+     "gains": 20,
+     "lost": 0.0,
+     "merged": 0.0
+    },
+    "2": {
+     "per_sample": 6.0,
+     "gains": 18,
+     "lost": 0.0,
+     "merged": 0.0
+    }
+   }
+  },
+  "five_samples": {
+   "1": 27,
+   "2": 26
+  },
+  "hq_judging": {
+   "1": 2,
+   "2": 3
+  },
+  "new_judging": {
+   "1": 7,
+   "2": 6
+  },
+  "median_contamination": 4.42,
+  "median_completeness": 81,
+  "today_five": {
+   "gained": 9,
+   "lost": 8,
+   "merged": 1
+  },
+  "reassembly": {
+   "contigs": 58737,
+   "mbp": 95.9,
+   "new_mbp": 12.0,
+   "pairs_M": 12.2,
+   "map_back": 0.157,
+   "new_organisms_max": 1
+  },
+  "clearinghouse": {
+   "bvbrc": [
+    5389,
+    7.3
+   ],
+   "other": [
+    19132,
+    32.6
+   ],
+   "other_independent": [
+    7079,
+    12.9
+   ],
+   "same_samples": [
+    68271,
+    145.3
+   ],
+   "mags": {
+    "abstained": 485,
+    "independent": 150,
+    "self": 258,
+    "none": 77
+   }
+  },
+  "source": "prFBA-taxfold mag_pipeline/analysis/rebin_multi/RESULT.md, PREDECLARE.md and results/"
+ },
+ "depth": {
+  "abstained": {
+   "V3-V4": 924,
+   "V4": 1126,
+   "V4-V5": 1098,
+   "V4-V5_944R": 1026,
+   "FullLength16S": 469,
+   "V7-V9": 908,
+   "V1-V2": 474,
+   "V1-V3": 432
+  },
+  "emptied": {
+   "V3-V4": 841,
+   "V4": 1049,
+   "V4-V5": 1003,
+   "V4-V5_944R": 978,
+   "FullLength16S": 338,
+   "V7-V9": 836,
+   "V1-V2": 278,
+   "V1-V3": 275
+  },
+  "still_empty": {
+   "500": {
+    "FullLength16S": 92,
+    "V4": 380
+   },
+   "5000": {
+    "FullLength16S": 1,
+    "V4": 32
+   }
+  },
+  "source": "gem_flux_validation/PANEL10K_DESIGN.md (Outcome); region_validation_d100/picrust2_comparison/data/prfba_selection.json"
+ },
+ "held_predas": {
+  "candidates": 234,
+  "whole_pass": 16,
+  "exclusive_pass": 12,
+  "by_dastool_class": {
+   "clean": {
+    "n": 44,
+    "exclusive_pass": 4
+   },
+   "redundant": {
+    "n": 190,
+    "exclusive_pass": 8
+   }
+  },
+  "whole_bands": {
+   "0 passes": 16,
+   "1 GUNC only": 21,
+   "2 cont 10-20": 61,
+   "3 cont 20-30": 28,
+   "4 cont 30-50": 19,
+   "5 cont >= 50": 17,
+   "6 comp 40-50, cont >= 10": 7,
+   "7 comp 40-50, cont < 10": 32,
+   "8 comp < 40": 33
+  },
+  "exclusive_bands": {
+   "0 passes": {
+    "n": 12,
+    "refined_pass": 0
+   },
+   "1 GUNC only": {
+    "n": 13,
+    "refined_pass": 3
+   },
+   "2 cont 10-20": {
+    "n": 54,
+    "refined_pass": 5
+   },
+   "3 cont 20-30": {
+    "n": 30,
+    "refined_pass": 1
+   },
+   "4 cont 30-50": {
+    "n": 14,
+    "refined_pass": 0
+   },
+   "5 cont >= 50": {
+    "n": 14,
+    "refined_pass": 0
+   },
+   "6 comp 40-50, cont >= 10": {
+    "n": 7,
+    "refined_pass": 0
+   },
+   "7 comp 40-50, cont < 10": {
+    "n": 36,
+    "refined_pass": 0
+   },
+   "8 comp < 40": {
+    "n": 54,
+    "refined_pass": 0
+   }
+  },
+  "passing": 21,
+  "accepted": 17,
+  "classes": [
+   [
+    "as is",
+    "new",
+    9
+   ],
+   [
+    "refined",
+    "new",
+    8
+   ]
+  ],
+  "new": 17,
+  "new_as_is": 9,
+  "new_refined": 8,
+  "new_species_to_collection": 8,
+  "new_replacing_failed_mag": 0,
+  "new_hq": 0,
+  "new_comp_median": 60.23,
+  "new_cont_median": 5.06,
+  "new_mbp": 34.33,
+  "new_by_sample": {
+   "R2A_A_D1": 2,
+   "R2A_B_H2O": 2,
+   "R2A_C_D1": 1,
+   "R2A_C_D2": 3,
+   "R2_A_H2O": 1,
+   "R2_B_D1": 4,
+   "R2_C_D1": 1,
+   "R2_C_D2": 2,
+   "R2_restored_C_black": 1
+  },
+  "status": "CONFIRM: rerun in progress",
+  "source": "predas_rescue/RESULT.md (under correction since 2026-12-22)"
+ }
+}

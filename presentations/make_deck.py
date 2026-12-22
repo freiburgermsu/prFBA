@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Build the prFBA update deck from the repositories' own result files.
+"""Build the PrGR and prFBA update deck from the repositories' own result files.
 
 Every number on a slide is read from the JSON/CSV the pipeline produced --
 ``taxacc_region_summary.json``, ``gene_capture_by_region.json``,
@@ -22,6 +22,21 @@ emptied constants from ``--constants`` (default presentations/deck_constants_d10
 ``--depth 20`` points the same inputs at the earlier depth-20 trees, but the slide text now
 describes the depth-100 result; the deck as cited at depth 20 is
 presentations/prFBA_updates_2026-10.pptx at commit 007deec.
+
+Names (Andrew, 2026-12-21): PrGR, probabilistic genome reconstruction, is everything that turns a
+sequence into a probabilistic genome (alignment, selection, abstention, the vote, E3's
+probabilities, the merge) and every comparison of gene or EC content; prFBA is only the weighted
+flux simulation. File, code, repository and KBase object names keep their spelling.
+
+Revision of 2026-12-22: eleven slides added (classifier benchmark, annotation outside BV-BRC, an
+existing RAST annotation, gene borrowing, string-vote pilot, 10,000-genome flux panel, the gapfill screen's fault, the reaction
+blend, the vote on MAGs and E3 at n = 1, fates of leftover fragments, second binning round); their
+numbers come from update_constants_2026-12-22.json, a snapshot written by update_constants.py.
+After a check of the draft the same day: seven section openers (SECTIONS), slides moved next to the
+ones that need them, the launch-gate slide (s16b_vote_method) shows results only, and thresholds
+are drawn as one labelled line (threshold_line).
+s06e_msprob and s14b_rule are retired from the deck (kept for the record), and s18l_rescue_held is
+drafted but held back (--with-held builds it) until its rerun is confirmed.
 
 Style (since 2026-10-27): short takeaway titles, phrases rather than sentences, one dominant
 visual per slide, and the full explanation, caveats and sources in the speaker notes.
@@ -100,7 +115,7 @@ def configure_depth(depth, rule="union", constants=None):
     print("[make_deck] DEPTH=%d rule=%s: tax/cap <- %s, cmp <- %s, tp3 <- %s, constants <- %s"
           % (depth, rule, AMP_RV, CMP_SUMMARY, TP3_JSON, path))
 
-# --- palette: teal/mint for the biology and for prFBA; amber for PICRUSt2 where the two
+# --- palette: teal/mint for the biology and for PrGR; amber for PICRUSt2 where the two
 # methods are compared, elsewhere for a loss or non-answer, and for the NEW chip; the three
 # panels keep the colours of their embedding figure (PANEL_COLORS) -----------------------
 INK = RGBColor(0x10, 0x29, 0x2E)
@@ -185,6 +200,10 @@ def gap_ci_d100(path=None, out="default"):
     return res
 
 
+CONS_JSON = os.path.join(REPO, "presentations", "consensus_constants.json")
+UPD_JSON = os.path.join(REPO, "presentations", "update_constants_2026-12-22.json")
+
+
 def load():
     j = lambda p: json.load(open(p))  # noqa: E731
     return {
@@ -246,6 +265,10 @@ def load():
         "gem": (j(os.path.join(GEM, "summary.json"))
                 if os.path.exists(os.path.join(GEM, "summary.json")) else None),
         "gemplan": j(os.path.join(GEM, "plan.json"))["meta"],
+        # the post-hoc consensus vote (picrust2_matching_review/CONSENSUS_RUN_RULE.md): a
+        # snapshot of its untracked work/ outputs written by consensus/paper_numbers.py;
+        # None skips the vote slides
+        "cons": (j(CONS_JSON) if os.path.exists(CONS_JSON) else None),
         # where the gated models' ATP loops come from (scripts/diag/loop_origin.py)
         "gemloops": (j(os.path.join(GEM, "loop_origin.json"))
                      if os.path.exists(os.path.join(GEM, "loop_origin.json")) else None),
@@ -285,6 +308,10 @@ def load():
         "gapci": gap_ci_d100(),
         "incl_nsel": incl_n_selected(),
         "sel_legacy_abst": sum(1 for v in j(os.path.join(os.path.dirname(CMP_SUMMARY), "prfba_selection_legacy.json")).values() if isinstance(v, dict) and "exclude_0.987" in v and not v["exclude_0.987"]["reps"]),
+        # the slides of 2026-12-22: the snapshot update_constants.py writes, and the
+        # 10,000-genome flux panel's own summary
+        "upd": j(UPD_JSON),
+        "p10k": j(os.path.join(REPO, "gem_flux_validation", "data", "panel10k", "summary.json")),
         # new since the deck of 2026-11-01; see since_1101_inputs()
         **since_1101_inputs(j),
     }
@@ -486,11 +513,19 @@ GTDB_REPS = 143614
 #   EmilyKin: '[upload] done: saved=3755 failed=0', 'GenomeSet
 #     emilykin_synthetic_genomes_prFBA_d100_bvbrc -> 275568/3758/1 (3755 genomes)'
 # The 2026-11-04 GenomeSets still reference the version-1 (mixed-annotation) genomes.
+# Since 2026-12-18 both hold the launched form as version 3 of the same objects (consensus vote,
+# E3 at every selection size; prFBA 7ed8d8d): GenomeSets ..._prFBA_d100_vote, 3225 of 3225 and
+# 3755 of 3755 verified, 0 failed (prFBA-vote deployment_d100/logs/
+# kbase_upload_vote_d100.real_2026-12-18.log, which holds their object references: they are left
+# out of this file and of the slides, because the repository is public).
 KBASE_D100 = {"codif": {"ws": 261948, "n": 3225, "ref": "261948/6468/1", "asvs": 3276,
                         "ref_1104": "261948/6467/1"},
               "emilykin": {"ws": 275568, "n": 3755, "ref": "275568/3758/1", "asvs": 3950,
                            "ref_1104": "275568/3757/1"},
-              "failed": 0, "date": "2026-11-15", "first": "2026-11-04"}
+              "failed": 0, "date": "2026-11-15", "first": "2026-11-04",
+              "date_vote": "2026-12-18"}
+VOTE_DEFAULT = "20 Dec"            # the vote became PrGR's default gene content (558282e)
+VOTE_DEFAULT_ISO = "2026-12-20"
 # the real-ASV best-hit identity bracket (s09c): the two deployments' depth-100 alignment
 # summaries live outside this repository; the counts below are their 'best_identity' column
 # (recounted 2026-11-11), used only if the CSVs are absent. prFBA_paper/prFBA.tex
@@ -582,6 +617,21 @@ DRAFT_LOOPS_PR = 15
 OPEN_ITEMS = [("Seven-reaction fix: PR #15 in review", "Seven-reaction: PR #15"),
               ("GTDB accession map: deferred", "GTDB map: deferred")]
 TEMPLATE_PRS_OPEN = "#11–#13"           # ModelSEED/ModelSEEDTemplates, filed 2026-10-27
+TEMPLATE_PRS_ALL = "#11–#16"            # all six still open (gh, 2026-12-22, 1:30 PM CST)
+# the 10,000-genome flux panel (s18h, s18i, s24, s15): its rebuild with all three gapfill fixes,
+# decided by Andrew on 2026-12-22 (~12:57 PM CST; gem_flux_validation/PANEL10K_DESIGN.md,
+# "Rebuild"). The text says only that it is approved, which holds before and during the run; it
+# gives no start time or progress. Edit here once the rebuilt panel is scored.
+PANEL_REBUILD = ("the rebuild of the panel with all three fixes was approved on 2026-12-22 (53,237 "
+                 "models; the 200-organism comparison follows), and every value stays provisional "
+                 "until the rebuilt panel is scored")
+# the three gapfill fixes and the loop-protection pull requests (gh, 2026-12-22, 1:30 PM CST)
+GAPFILL_FIXES = ("Fix 1 was merged upstream on 2026-12-01 (cshenry/ModelSEEDpy #110), after the "
+                 "pinned version; fixes 2 and 3 have unit tests and were submitted upstream on "
+                 "2026-12-22 (#116, open)")
+LOOP_PRS = ("the loop-protection pull requests were merged on 2026-12-22 into the ModelSEEDpy fork "
+            "(#22, #23) and a branch of the MSCommunity fork (#4), after every run shown here, so "
+            "no result here uses them")
 # the ModelSEEDpy fork's gapfill-reversal fix (s24): branch fix-gapfill-reversals (e1254ba),
 # opened 2026-10-29 as freiburgermsu/ModelSEEDpy PR #19, merged into main 2026-11-17 (e6f94f6)
 REVERSALS_PR = 19
@@ -837,10 +887,12 @@ def integration_sentence(D):
                              "wrapper_equivalence.json)")
         ci = lambda c: f"[{sg(c[0], 3)}, {sg(c[1], 3)}]"                                 # noqa: E731
         return (
-            "E3 and the tuned objective are now in the shipped pipeline (integrated 2026-11-12). "
-            "The synthetic-genome builders default to E3 for selections of two or more genomes, "
-            "where Stage O established the flux gain, and keep k/n (= 1) for single-genome "
-            "selections; --pfunc kn reproduces the earlier builds byte for byte. Production E3 "
+            "E3 and the tuned objective are in the shipped pipeline (integrated 2026-11-12). "
+            "The genome builders first used E3 for selections of two or more genomes, where Stage "
+            "O established the flux gain; since 2026-12-17 (merged 2026-12-18) they price every "
+            "selection size with it, single-genome selections included, and since "
+            f"{VOTE_DEFAULT_ISO} the gene content it prices is the consensus vote's by default. "
+            "--pfunc kn reproduces the earlier builds byte for byte. Production E3 "
             "matches functions by BV-BRC protein family (PGFam); "
             + unresolved_clause(D) + " It keeps one neighbour per species and builds the family prior "
             "from the gene-family cache. Before it became the default it had to beat k/n on the "
@@ -885,13 +937,14 @@ def integration_sentence(D):
 
 
 def unresolved_clause(D):
-    """How many multi-genome features keep k/n because they have no PGFam."""
+    """How many of the union builds' multi-genome features E3 could not price (no PGFam)."""
     d = D.get("e3down")
     if not d:
-        return "features without a family keep k/n."
+        return "a function without a family cannot be voted on or priced by E3."
     u = sorted(d["unresolved"].values())
-    return (f"{100 * u[0]:.0f}-{100 * u[-1]:.0f}% of the multi-genome genomes' features have no "
-            "family and keep k/n.")
+    return (f"{100 * u[0]:.0f}-{100 * u[-1]:.0f}% of the multi-genome genomes' features in the union "
+            "builds have no family, so they can be neither voted on nor priced by E3 and keep the share "
+            "of the selected genomes that carry them.")
 
 
 def downstream_sentence(D):
@@ -909,9 +962,7 @@ def downstream_sentence(D):
         f"EmilyKin's {ap.get('emilykin', 0):,} and codiffusion's {ap.get('codiffusion', 0):,} "
         "multi-genome genomes (deployment_d100/bvbrc_rebuild_summary.json). Both rebuilds are "
         f"in KBase since {KBASE_D100['date']} as version 2 of the same objects, in new GenomeSets "
-        f"{KBASE_D100['codif']['ref']} and {KBASE_D100['emilykin']['ref']} "
-        "(deployment_d100/README.md section 11); the earlier GenomeSets "
-        f"{KBASE_D100['codif']['ref_1104']} and {KBASE_D100['emilykin']['ref_1104']} still point "
+        "(deployment_d100/README.md section 11); the earlier GenomeSets still point "
         "at the mixed-annotation k/n versions. Downstream, no "
         "production decision reads p today: member gapfilling passes no reaction scores and "
         "nothing calls prFBA. In the compartment-aware community-gapfill prototype, E3 changes "
@@ -1018,10 +1069,21 @@ def background(slide, color):
     slide.background.fill.fore_color.rgb = color
 
 
-# Slides whose content is new in this revision (2026-12-09, the GEM flux validation) carry
-# the amber NEW chip; the policy lives here, not in each slide function (main() sets
+# Slides whose content is new in this revision (2026-12-22) carry the amber NEW chip; the policy lives here, not in each slide function (main() sets
 # CURRENT_SLIDE). The previous revisions' sets are kept for the record.
-NEW_SLIDES = {"s18c_gem_design", "s18d_gem_result"}
+NEW_SLIDES = {"s09d_classifiers", "s16j_venues", "s16m_rast_table", "s16k_borrow", "s16l_string_vote",
+              "s18h_panel10k", "s18i_gapfill_screen", "s16h_blend", "s16i_vote_mag_n1",
+              "s18j_fragment_fates", "s18k_rebin", "s18l_rescue_held"}
+NEW_SLIDES_2026_12_16 = {
+              "s18c_gem_design", "s18d_gem_result",
+              # the post-hoc consensus vote (2026-12-11)
+              "s16b_vote_method", "s16c_vote_result", "s16d_vote_tiers",
+              "s16e_vote_calibration", "s16f_vote_extensions", "s16f2_vote_trees",
+              "s16g_vote_flux",
+              # the salterns greedy genomes, production steps 7-9 (2026-12-15)
+              "s18e_greedy_prod", "s18f_greedy_qc",
+              # the clearinghouse against its representatives, GTDB as a complement (2026-12-16)
+              "s18g_clearinghouse"}
 NEW_SLIDES_2026_11_11 = {"s06e_msprob", "s06f_estimators", "s06g_objective", "s09b_tau995",
                          "s09c_bracket", "s17e_draft_loops", "s19b_picrust2_mags"}
 NEW_SLIDES_2026_10_27 = {"s06c_calibration", "s06d_wobj", "s14_depth", "s14b_rule",
@@ -1150,6 +1212,311 @@ def takeaway(slide, text, x, y, w, *, dark=False, size=18, color=None, h=0.6):
     return tf
 
 
+def add_error_bars(series, plus, minus=None, *, color=INK, width_pt=1.25):
+    """Native custom error bars on one chart series (plus and minus per point; None = no bar;
+    minus defaults to plus). python-pptx has no API for them, so the c:errBars element is written
+    into the series, before c:cat as the schema orders it."""
+    from pptx.oxml.ns import qn
+    minus = plus if minus is None else minus
+    ser = series._element
+    eb = ser.makeelement(qn("c:errBars"), {})
+    for tag, val in (("c:errBarType", "both"), ("c:errValType", "cust"), ("c:noEndCap", "0")):
+        eb.append(eb.makeelement(qn(tag), {"val": val}))
+    for side, vals in (("c:plus", plus), ("c:minus", minus)):
+        el = eb.makeelement(qn(side), {})
+        lit = el.makeelement(qn("c:numLit"), {})
+        fc = lit.makeelement(qn("c:formatCode"), {})
+        fc.text = "General"
+        lit.append(fc)
+        lit.append(lit.makeelement(qn("c:ptCount"), {"val": str(len(vals))}))
+        for i, v in enumerate(vals):
+            if v is None:
+                continue
+            pt = lit.makeelement(qn("c:pt"), {"idx": str(i)})
+            vv = pt.makeelement(qn("c:v"), {})
+            vv.text = f"{v:.5f}"
+            pt.append(vv)
+            lit.append(pt)
+        el.append(lit)
+        eb.append(el)
+    sp = eb.makeelement(qn("c:spPr"), {})
+    ln = sp.makeelement(qn("a:ln"), {"w": str(int(width_pt * 12700)), "cap": "rnd"})
+    sf = ln.makeelement(qn("a:solidFill"), {})
+    sf.append(sf.makeelement(qn("a:srgbClr"), {"val": str(color)}))
+    ln.append(sf)
+    sp.append(ln)
+    eb.append(sp)
+    ser.find(qn("c:cat")).addprevious(eb)
+
+
+def pin_plot(chart, x, y, w, h):
+    """Fix the inner plot area, as fractions of the chart's frame, so that threshold_line() meets
+    the right value in every program that renders the slide. Returns the fractions."""
+    from pptx.oxml.ns import qn
+    pa = chart._chartSpace.find(qn("c:chart")).find(qn("c:plotArea"))
+    lay = pa.find(qn("c:layout"))
+    if lay is None:
+        lay = pa.makeelement(qn("c:layout"), {})
+        pa.insert(0, lay)
+    for el in list(lay):
+        lay.remove(el)
+    ml = lay.makeelement(qn("c:manualLayout"), {})
+    for tag, v in (("layoutTarget", "inner"), ("xMode", "edge"), ("yMode", "edge"),
+                   ("x", x), ("y", y), ("w", w), ("h", h)):
+        ml.append(ml.makeelement(qn("c:" + tag), {"val": str(v)}))
+    lay.append(ml)
+    return x, y, w, h
+
+
+def threshold_line(slide, frame, plot, lo, hi, at, text, *, horizontal=False, label_w=1.9,
+                   color=AMBER, text_color=AMBER_TXT, outside=False):
+    """The size of effect that counts, drawn once: one line at the value `at` of a value axis
+    from lo to hi, with its label. frame = the chart's x, y, w, h in inches; plot = pin_plot()'s
+    fractions. The label sits at the top of a vertical line, and above the right end of a
+    horizontal one or, with outside=True, beyond it. Give a dark colour where bars are amber."""
+    from pptx.enum.dml import MSO_LINE_DASH_STYLE
+    from pptx.enum.shapes import MSO_CONNECTOR
+    (fx, fy, fw, fh), (px, py, pw, ph) = frame, plot
+    t = (at - lo) / (hi - lo)
+    if horizontal:
+        x1, x2 = fx + fw * px, fx + fw * (px + pw)
+        y1 = y2 = fy + fh * (py + ph * (1 - t))
+        tx, ty, al = ((x2 + 0.08, y1 - 0.22, PP_ALIGN.LEFT) if outside else
+                      (x2 - label_w, y1 - 0.27, PP_ALIGN.RIGHT))
+    else:
+        x1 = x2 = fx + fw * (px + pw * t)
+        y1, y2 = fy + fh * py, fy + fh * (py + ph)
+        tx, ty, al = x1 - label_w / 2, y1 - 0.25, PP_ALIGN.CENTER
+    ln = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2),
+                                    Inches(y2))
+    ln.name = "Threshold"
+    for st in ln._element.xpath("./p:style"):               # the theme's shadow
+        ln._element.remove(st)
+    ln.line.color.rgb, ln.line.width = color, Pt(2)
+    ln.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+    para(textbox(slide, tx, ty, label_w, 0.24), text, size=12, bold=True, color=text_color, align=al,
+         first=True, space_after=0)
+
+
+def no_labels(series):
+    """Drop the bars' own labels where whiskers would cross them (the values are then in the
+    category names)."""
+    from pptx.oxml.ns import qn
+    for el in series._element.findall(qn("c:dLbls")):
+        series._element.remove(el)
+
+
+def status_chip(slide, text):
+    """Where a result stands when it is not simply adopted (PROVISIONAL, EXPLORATORY, NOT
+    ADOPTED ...): an amber-outlined pill at the right of the subtitle line."""
+    w = 0.3 + 0.083 * len(text)
+    c = rect(slide, W - M - w, TITLE_Y + 0.5, w, 0.28, RGBColor(0xFD, 0xF1, 0xE2), line=AMBER,
+             adj=0.5)
+    c.name = "Status"
+    tf = c.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.word_wrap = False
+    para(tf, text, size=10.5, bold=True, color=AMBER_TXT, align=PP_ALIGN.CENTER, first=True,
+         space_after=0)
+    return c
+
+
+def method_flow(slide, steps, *, y=BODY_TOP - 0.06, h=0.82):
+    """How the result was obtained, as one strip above it: the data, the arms or steps, the
+    score. The full method is in the speaker notes."""
+    flow(slide, M, y, W - 2 * M, h, steps, size=15, sub_size=13, gap=0.36, pad_top=0.04)
+
+
+# ------------------------------------------------------------- evaluation regimes
+# Andrew, 2026-12-17: every result slide names the test its numbers come from, so that a
+# ceiling (the query's own genome in the reference) is never read as a novel-organism
+# figure, nor a real-data count as an accuracy. A chip above the title names the kind and
+# a line beside it says what was removed; the speaker notes open with the same words.
+# Every slide function of every deck must be listed (None = a method or summary slide
+# without a scored result), so a new slide cannot ship unlabelled: regime_tag() stops the
+# build otherwise. The manuscript's tab:regimes defines the same regimes.
+REGIME_KINDS = {
+    "in": "SOURCE IN REFERENCE",       # self-inclusion: the realistic ceiling
+    "out": "SOURCE REMOVED",           # self-exclusion: performance as if the organism were new
+    "genus": "GENUS HELD OUT",         # the controlled shared-reference benchmark
+    "ship": "AS SHIPPED",              # each tool on its own reference (PICRUSt2 comparison)
+    "real": "REAL DATA, NO TRUTH",     # deployments and metagenomes: nothing removed, no truth
+    "mixed": "MIXED TESTS",            # parts of the slide come from different regimes
+    "check": "PIPELINE CHECK",         # code, model-building or mapping checks: no prediction
+    "descr": "DESCRIPTIVE",            # describes data or panels: no prediction is scored
+}
+SE987 = "source genome, its taxon and every hit at ≥ 0.987 16S identity removed, as if new"
+SEANI = "source genome, its taxon and every hit at ≥ 95% ANI removed, as if new"
+GHO = ("a reference per fold, shared by every method scored; the query's genus and its "
+       "≥ 0.987 16S neighbours held out")
+SHIP = ("each tool on its own reference · PrGR: source and hits ≥ 0.987 removed · "
+        "PICRUSt2: source present for 29%")
+CHECK_TPL = "model-building check of the reconstruction templates; no prediction is scored"
+REGIME = {
+    "s01_title": None, "s02_problem": None, "s03_pipeline": None,
+    "s04_alignment": ("check", "alignment speed and bit-exactness; no prediction is scored"),
+    "s05_selection": ("in", "self-inclusion: the query's own genome stays in the reference "
+                            "· 67,466 amplicons whose record holds it"),
+    "s06_synthetic": ("real", "cards: 3,276 real ASVs (codiffusion build), counts only · the "
+                              "drawing is an invented example"),
+    "s06b_weighting": ("mixed", "benchmark bars: controlled benchmark, genus held out · "
+                                "deployment bars: 3,950 real ASVs, no truth"),
+    "s06c_calibration": ("genus", GHO),
+    "s06d_wobj": ("genus", "360 controlled-benchmark amplicons: genus held out of one shared "
+                           "reference; truth = the source genome"),
+    "s06e_msprob": ("check", "code check of MSProbability.prFBA; no prediction is scored"),
+    "s06f_estimators": ("genus", "nested cross-validation on the controlled benchmark: the "
+                                 "query's genus held out of one shared reference"),
+    "s06g_objective": ("genus", "the 360 controlled-benchmark amplicons, genus held out; tuned "
+                                "on one half, tested on the other"),
+    "s07_validation": ("mixed", "source present: self-inclusion, the ceiling · source removed: "
+                                "genome, taxon and hits ≥ 0.987 removed"),
+    "s08_regions": ("mixed", "each bar: self-inclusion minus self-exclusion (source genome, "
+                             "taxon and hits ≥ 0.987 removed)"),
+    "s09_denominators": ("out", SE987),
+    "s09b_tau995": ("out", "source genome, its taxon and every hit ≥ 0.987, or ≥ 0.995, 16S "
+                           "identity removed"),
+    "s09c_bracket": ("real", "real deployment ASVs, nothing removed: top-hit identity against "
+                             "the two self-exclusion cut-offs"),
+    "s10_benchmark_design": ("ship", SHIP),
+    "s11_results": ("ship", SHIP),
+    "s12_novelty": ("ship", SHIP),
+    "s13_ceiling": ("descr", "two annotations of the same 2,719 source genomes compared; no "
+                             "prediction is scored"),
+    "s13b_dialect": ("ship", "sources in both references · PrGR with source removed "
+                             "(≥ 0.987) and present · PICRUSt2 holds the source"),
+    "s15_kfold_design": ("genus", GHO),
+    "s16_kfold_result": ("genus", GHO),
+    "s17_phenotype": ("genus", "1,000 controlled-benchmark genomes, genus held out; truth = "
+                               "the model of the source genome"),
+    "s17b_c12_cause": ("check", CHECK_TPL),
+    "s17c_c12_fix": ("check", CHECK_TPL),
+    "s17d_template_audit": ("check", CHECK_TPL),
+    "s17e_draft_loops": ("check", CHECK_TPL),
+    "s16b_vote_method": ("mixed", "bars: 10,000-genome panel, source and hits ≥ 0.987 removed · "
+                                  "ATP card: 200 benchmark genomes, genus held out"),
+    "s16c_vote_result": ("genus", GHO),
+    "s16d_vote_tiers": ("genus", GHO),
+    "s16e_vote_calibration": ("genus", GHO),
+    "s16f_vote_extensions": ("genus", GHO),
+    "s16f2_vote_trees": ("genus", GHO),
+    "s14_depth": ("out", SE987),
+    "s14b_rule": ("mixed", "source kept: self-inclusion · gap to PICRUSt2: as shipped · "
+                           "folds won: genus held out"),
+    "s19_mag_why": ("mixed", "16S census of GTDB r232 genomes and our synthetic MAGs · cards: "
+                             "one genome's contigs through PICRUSt2"),
+    "s19b_picrust2_mags": ("mixed", "synthetic MAGs · PICRUSt2 on its own reference · PrGR "
+                                    "with the source in, and removed (≥ 95% ANI)"),
+    "s20_mag_build": None,
+    "s16_mag_arm": ("mixed", "bars: source in reference (GTDB subsample) · cards: source "
+                             "genome, taxon and hits ≥ 95% ANI removed"),
+    "s17_crossover": ("out", "paired by organism · MAG: hits ≥ 95% ANI removed · 16S: hits "
+                             "≥ 0.987 identity removed"),
+    "s18_abstain": ("out", SEANI),
+    "s18c_gem_design": ("mixed", "16S arms: source removed (≥ 0.987) and present · MAG arms: "
+                                 "≥ 95% ANI removed · baselines"),
+    "s18d_gem_result": ("out", "16S arms: hits ≥ 0.987 removed · MAG arms: hits ≥ 95% ANI "
+                               "removed · baselines: other genus or phylum"),
+    "s18e_greedy_prod": ("real", "salterns metagenomes; the 27 samples both pipelines ran; "
+                                 "nothing removed, no truth genome"),
+    "s18f_greedy_qc": ("real", "salterns metagenomes, all 39 samples; CheckM2 and GUNC "
+                               "estimates, no truth genome"),
+    # the slides of 2026-12-22
+    "s09d_classifiers": ("mixed", "known: own genome in the reference · novel: every reference "
+                                  "≥ 0.987, same genome or same taxon removed"),
+    "s16j_venues": ("check", "agreement between annotation pipelines on 40 BV-BRC genomes; no "
+                             "prediction is scored"),
+    "s16m_rast_table": ("check", "an existing annotation against BV-BRC's own, on genomes BV-BRC "
+                                 "holds; no prediction is scored"),
+    "s16k_borrow": ("check", "annotation copied between real genomes and compared with "
+                             "BV-BRC's own; no prediction is scored"),
+    "s16l_string_vote": ("genus", "pilot groups only (257 of 2,376): the query's genus held out "
+                                  "of one shared reference"),
+    "s18h_panel10k": ("mixed", "source kept · removed (16S ≥ 0.987, MAG ≥ 95% ANI) · its whole "
+                               "genus, or family, removed as well"),
+    "s18i_gapfill_screen": ("check", "model-building check on the 10,000-genome panel's models; no "
+                                     "prediction is scored"),
+    "s16h_blend": ("genus", "360 controlled-benchmark amplicons: genus held out of one shared "
+                            "reference; truth = the source genome"),
+    "s16i_vote_mag_n1": ("out", "16S: hits ≥ 0.987 removed · synthetic MAGs: hits ≥ 95% ANI "
+                                "removed; truth = the source genome's model"),
+    "s18j_fragment_fates": ("real", "salterns metagenomes, 39 samples; no truth genome · "
+                                    "precision card: MAG read pairs held out"),
+    "s18k_rebin": ("real", "five salterns metagenomes, three judge; CheckM2 and GUNC "
+                           "estimates, no truth genome"),
+    "s18l_rescue_held": ("real", "15 salterns metagenomes; CheckM2 and GUNC estimates, no truth "
+                                 "genome"),
+    "s18g_clearinghouse": ("real", "salterns samples searched against the clearinghouse; "
+                                   "nothing removed, no truth genome"),
+    "s16g_vote_flux": ("mixed", "chart: 360 controlled-benchmark amplicons, genus held out · growth "
+                                "and glucose: 169 organisms, source removed"),
+    "s18b_accession_map": ("check", "accession map of GTDB r226 representatives to BV-BRC; no "
+                                    "prediction is scored"),
+    "s21_random_panel": ("descr", "composition of the three 10,000-organism panels; no "
+                                  "prediction is scored"),
+    "s20_panel_space": ("descr", "where each panel samples the 16S embedding; no prediction "
+                                 "is scored"),
+    "s22_three_panel": ("out", "three panels, each with " + SE987),
+    "s19_two_panel": ("mixed", "bars: source genome, taxon and hits ≥ 0.987 removed · card: "
+                               "self-inclusion, source in its record"),
+    "s23_reversal": ("out", "16S: hits ≥ 0.987 removed · synthetic MAGs against GTDB r226: "
+                            "source species (≥ 95% ANI) removed"),
+    "s24_audit": None, "s15_next": None,
+}
+REGIME_DETAIL_MAX = 112        # one line beside the chip at 10.5 pt
+
+
+def _slide_is_dark(slide):
+    """A solid dark background set by background(); read from the XML, so that asking does
+    not add a background element to a slide that has none."""
+    clr = slide._element.xpath("./p:cSld/p:bg/p:bgPr/a:solidFill/a:srgbClr/@val")
+    return bool(clr) and sum(int(clr[0][i:i + 2], 16) for i in (0, 2, 4)) < 300
+
+
+def regime_tag(slide, name, table=None):
+    """Label one slide with its evaluation regime (see REGIME). `name` is the slide
+    function's name; `table` adds a deck's own entries to REGIME."""
+    table = {**REGIME, **(table or {})}
+    if name not in table:
+        raise SystemExit(f"{name}: no evaluation regime listed; add it to REGIME "
+                         "(None for a method or summary slide)")
+    entry = table[name]
+    if entry is None:
+        return
+    kind, detail = entry
+    word = REGIME_KINDS[kind]
+    if len(detail) > REGIME_DETAIL_MAX:
+        raise SystemExit(f"{name}: regime detail over {REGIME_DETAIL_MAX} characters: "
+                         f"{detail!r}")
+    dark = _slide_is_dark(slide)
+    cw = 0.22 + 0.083 * len(word)
+    chip = rect(slide, M, 0.1, cw, 0.26, WHITE if dark else INK, adj=0.5)
+    chip.name = "Evaluation regime"
+    tf = chip.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.word_wrap = False
+    para(tf, word, size=9.5, bold=True, color=INK if dark else WHITE, align=PP_ALIGN.CENTER,
+         first=True, space_after=0)
+    box = slide.shapes.add_textbox(Inches(M + cw + 0.1), Inches(0.09),
+                                   Inches(W - 2 * M - cw - 0.1), Inches(0.28))
+    box.name = "Evaluation regime detail"
+    tf = box.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.word_wrap = True             # unwrapped, LibreOffice centres the line in the box
+    para(tf, detail, size=10.5, color=MINT if dark else MUTED, first=True, space_after=0)
+    # the notes open with the same words, then a blank line, then the slide's own notes
+    ntf = slide.notes_slide.notes_text_frame
+    first = ntf.paragraphs[0]._p
+    for text in (f"Evaluation regime: {word.lower()} — {detail}.", ""):
+        p = ntf.add_paragraph()
+        p.text = text
+        ntf._txBody.remove(p._p)
+        first.addprevious(p._p)
+
+
 def _bar_chart(slide, kind, x, y, w, h, cats, series, *, colors=None, fmt="0.000",
                vmin=None, vmax=None, label_size=None, cat_size=12, dark=False, legend=None,
                gap=60, axis=False):
@@ -1205,6 +1572,13 @@ def _bar_chart(slide, kind, x, y, w, h, cats, series, *, colors=None, fmt="0.000
     return ch
 
 
+def log_axis(chart):
+    """A base-10 logarithmic value axis (python-pptx has no setter for c:logBase)."""
+    from pptx.oxml.ns import qn
+    sc = chart.value_axis._element.find(qn("c:scaling"))
+    sc.insert(0, sc.makeelement(qn("c:logBase"), {"val": "10"}))
+
+
 def hbar(slide, x, y, w, h, cats, vals, **kw):
     """Horizontal bars in the deck's style; cats/vals listed top to bottom, colors (one
     per bar) likewise. Values print at the bar ends; no legend."""
@@ -1225,35 +1599,29 @@ def objective_bars(slide, x, y, w, h, e3, xw, both, n1, sesoi):
     flux removed (s06g_objective and the condensed deck's c_estobj): E3's p at the shipped
     exchange weight, then exchange weight 1 given E3's p (the two add up to the tuned
     objective, as in the manuscript), the tuned objective, and the one-genome stratum, drawn
-    hollow and marked n.s. when its interval spans 0. A value axis with a dashed gridline
-    per SESOI shows which bars clear it."""
-    import math
-    from pptx.enum.dml import MSO_LINE_DASH_STYLE
+    hollow and marked n.s. when its interval spans 0. One line at the SESOI shows which bars
+    clear it."""
     ns = n1["ci"][0] < 0 < n1["ci"][1]
     bars = [("E3's p alone", e3, SEAFOAM), ("then exchange weight 1", xw, MUTED),
             ("Both: the tuned objective", both, TEAL),
             ("One-genome amplicons" + (" (n.s.)" if ns else ""), n1, AMBER)]
     vals = [-100 * b[1]["mean"] for b in bars]
     unit = 100 * sesoi
+    top = max(1.25 * max(vals), 1.3 * unit)
     ch = hbar(slide, x, y, w, h, [b[0] for b in bars], vals, colors=[b[2] for b in bars],
-              fmt="0.00", vmin=0, vmax=unit * math.ceil(max(vals) / unit + 0.15), gap=60,
-              axis=True)
-    va = ch.value_axis
-    va.major_unit = unit
-    va.tick_labels.number_format, va.tick_labels.number_format_is_linked = "0", False
-    va.has_major_gridlines = True
-    gl = va.major_gridlines.format.line
-    gl.color.rgb, gl.width, gl.dash_style = MUTED, Pt(1), MSO_LINE_DASH_STYLE.DASH
+              fmt="0.00", vmin=0, vmax=top, gap=60)
+    threshold_line(slide, (x, y, w, h), pin_plot(ch, 0.31, 0.19, 0.66, 0.76), 0, top, unit,
+                   f"{unit:.0f} point: what counts")
     if ns:                              # hbar lists bottom-up: point 0 is the last bar
         pt = ch.series[0].points[0]
         pt.format.fill.background()
         pt.format.line.color.rgb, pt.format.line.width = AMBER, Pt(2)
-    chart_title(ch, f"Truth-absent flux removed vs pre-E3 objective, points (dashed: SESOI {unit:.0f})")
+    chart_title(ch, "Flux on reactions the organism lacks: points removed vs the pre-E3 objective")
     return ch
 
 
 def flow(slide, x, y, w, h, steps, *, fill=LIGHT, color=INK, sub_color=MUTED,
-         arrow=TEAL, size=14, gap=0.42, anchor=MSO_ANCHOR.MIDDLE, pad_top=0.06):
+         arrow=TEAL, size=14, gap=0.42, anchor=MSO_ANCHOR.MIDDLE, pad_top=0.06, sub_size=None):
     """A left-to-right process: one rounded box per step, arrows between. A step is a
     short label or a (label, sub-label) pair. anchor=TOP with a pad_top keeps the headings
     level when one of them wraps."""
@@ -1270,7 +1638,7 @@ def flow(slide, x, y, w, h, steps, *, fill=LIGHT, color=INK, sub_color=MUTED,
         para(tf, head, size=size, bold=True, color=color, font=HEAD, align=PP_ALIGN.CENTER,
              first=True, space_after=2 if sub else 0)
         if sub:
-            para(tf, sub, size=size - 3, color=sub_color, align=PP_ALIGN.CENTER,
+            para(tf, sub, size=sub_size or size - 3, color=sub_color, align=PP_ALIGN.CENTER,
                  space_after=0, line=0.95)
         if i < n - 1:
             aw = min(0.22, gap - 0.1)
@@ -1336,13 +1704,14 @@ def s01_title(prs, D):
     background(s, DEEP)
     k2 = D["aln_ms"]["params"]["k2"]
     tf = textbox(s, M, 1.35, W - 2 * M, 2.2)
-    para(tf, "prFBA", size=60, bold=True, color=WHITE, font=HEAD, first=True, space_after=2)
-    para(tf, "Probabilistic flux balance analysis for amplicon-resolved metabolic modeling",
+    para(tf, "PrGR and prFBA", size=60, bold=True, color=WHITE, font=HEAD, first=True,
+         space_after=2)
+    para(tf, "Probabilistic genome reconstruction, and flux simulation on the genomes it builds",
          size=22, color=MINT, font=HEAD, space_after=0)
     # what this update brings, as three chips
-    chips = (f"{k2}-hit records, the new standard" if k2 == 100 else f"{k2}-hit records",
-             "Like for like, PICRUSt2 leads",
-             "A better p, a tuned objective")
+    chips = ("Relatives' vote: now the default",
+             "10,000-genome flux test (provisional)",
+             "Beyond BV-BRC, and more MAGs")
     gap = 0.3
     cw = (W - 2 * M - gap * (len(chips) - 1)) / len(chips)
     for i, t in enumerate(chips):
@@ -1356,46 +1725,36 @@ def s01_title(prs, D):
     tf2 = textbox(s, M, 5.9, W - 2 * M, 0.4)
     para(tf2, "Andrew Freiburger  ·  Tyo & Henry labs  ·  Project update, October–"
          + deck_period_end(D) + " 2026", size=13, color=MINT, first=True, space_after=0)
-    g = D["kg"]
-    gate = ((" Its gapfill phenotype gate (C12), which failed in the pre-registered run, passes "
-             f"under {D['amend_text']} (corrected templates, post hoc and disclosed), so that "
-             "leave-genus-out run is valid; the amendment changes no EC number.")
-            if D["c12_rescored"] and g["headline"].get("valid") else
-            "" if g["headline"].get("valid", True) else (
-        " That leave-genus-out run is formally marked invalid by its gapfill phenotype gate "
-        "(C12) until the template-direction fix is adopted; no EC number depends on that gate."))
-    lead = (f"This update reports every benchmark result at the new standard record depth: "
-            f"each amplicon now keeps its {k2} best hits, from an edlib shortlist of "
-            f"{D['aln_ms']['params']['prefilter_k']} candidates that is rescored in full; the "
-            "previous deck used 20-hit records. Both real-ASV deployment runs (the synthetic-genome "
-            "build and the weighting census) were rebuilt at depth 100; both depth-100 builds "
-            f"are in KBase since {KBASE_D100['first']}, and since {KBASE_D100['date']} as the "
-            "BV-BRC-only rebuilds from the repaired gene-family cache: the codiffusion build "
-            f"beside its 20-hit build in workspace {KBASE_D100['codif']['ws']}, the EmilyKin "
-            f"build in a new narrative, workspace {KBASE_D100['emilykin']['ws']}."
-            if k2 == 100 else
-            f"This build reports the amplicon arm at the earlier record depth of {k2} hits.")
-    notes(s, lead + " The headline has not changed direction: on a "
-             "controlled benchmark, where both methods share one reference set, one answer key "
-             "and leave-genus-out folds, PICRUSt2 predicts EC content more accurately than "
-             "prFBA, beyond the effect size fixed in advance." + gate +
-             " New since the deck of 2026-11-01: self-exclusion re-scored at 0.995 beside "
-             "0.987, with where real ASVs fall between the two; a better per-function weight "
-             "p(function) than k/n (Stage E's E3, which largely answers the previous deck's "
-             "finding that k/n ranks functions but is overconfident) and an objective tuned on "
-             "it (Stage O), both post hoc; the failure points of MSProbability.prFBA and their "
-             "fix branch; the seven-reaction template fix, validated through gapfilling; why "
-             "PICRUSt2 can take a MAG only through its 16S; and the depth-100 builds in KBase. "
-             "From the earlier decks: raising the record depth more than halved the "
-             "self-exclusion abstention rate under the shipped exact-tie rule while leaving "
-             "conditional quality roughly unchanged, so coverage and population figures remain lower bounds. Re-run at "
-             "depth 100 under one selection rule, the three-panel comparison still shows "
-             "conditional quality generalizing across panels while self-exclusion coverage "
-             "does not. Every number here is re-scored (2026-11-16) on the BV-BRC gene-family "
-             "cache as repaired on 2026-11-13, which made more truth genomes scoreable and "
-             "turned most gene-less selections into answers; manuscript_numbers/number_diff.md "
-             "lists what moved, and the phenotype and surviving-uncovered slides say where a "
-             "conclusion changed.")
+    notes(s, (
+        "Two names, used strictly in this deck. PrGR, probabilistic genome reconstruction, is "
+        "everything that turns a sequence into a probabilistic genome: alignment, reference "
+        "selection and abstention, the relatives' vote on gene content, and the probability E3 "
+        "gives each function. Every comparison of gene or EC content, including those against "
+        "PICRUSt2 and the 16S classifiers, is a PrGR result. prFBA, probabilistic flux balance "
+        "analysis, is only the simulation that puts those probabilities in the flux objective. "
+        "Repositories, files, code and KBase objects keep their names. "
+        "The headline has not changed direction: on a controlled benchmark, where both methods "
+        "share one reference set, one answer key and leave-genus-out folds, PICRUSt2 predicts EC "
+        "content more accurately than PrGR over all queries, mostly because PrGR abstains; on "
+        "the queries PrGR answers, its vote comes within the effect size that counts as "
+        "meaningful, slightly below PICRUSt2. "
+        "New in this revision (2026-12-22), marked NEW. The relatives' vote became PrGR's default "
+        f"gene content on {VOTE_DEFAULT_ISO}, passed both launch gates, and both real-ASV "
+        "deployments are rebuilt with it in KBase. Its extension to reactions (the reaction "
+        "blend) was tested on flux and rejected. It carries over to MAGs without harm, and "
+        "pricing single-genome selections with E3 costs a little flux agreement. The models of "
+        "probabilistic genomes were compared with the truth over the whole 10,000-genome panel, "
+        "with the source, its genus and its family removed; those numbers are provisional, "
+        "because the pinned model-building library had a gapfilling fault, which has its own "
+        "slide. PrGR's taxonomy was compared with the leading 16S classifiers. Four pilots ask "
+        "whether genomes that BV-BRC never annotated can be used: annotation by SEED's pipeline, "
+        "an existing RAST annotation of GTDB proteins, genes borrowed from relatives (since decided: "
+        "only a backup to SEED's annotation, for close matches within one species), and a vote "
+        "on function names, which is being completed so that it can replace the vote on gene families. In the salterns samples "
+        "the MAG pipeline has now run on all 39, and a second binning round is proposed. "
+        f"From the earlier decks: every amplicon keeps its {k2} best hits; E3 is a better "
+        "probability than k/n and the objective is tuned on it; all gene-content numbers are "
+        "re-scored (2026-11-16) on the repaired BV-BRC gene-family cache of 2026-11-13."))
     return s
 
 
@@ -1449,13 +1808,13 @@ def s02_problem(prs, D):
     ar.shadow.inherit = False
     atf = ar.text_frame
     atf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    para(atf, "prFBA", size=24, bold=True, color=WHITE, font=HEAD, align=PP_ALIGN.CENTER,
+    para(atf, "PrGR + prFBA", size=24, bold=True, color=WHITE, font=HEAD, align=PP_ALIGN.CENTER,
          first=True, space_after=0)
     tf = textbox(s, ax, top + 1.72, aw, 0.6)
-    para(tf, "ASV → co-optimal reference genomes", size=15, bold=True, color=INK,
+    para(tf, "PrGR: ASV → probabilistic genome", size=15, bold=True, color=INK,
          align=PP_ALIGN.CENTER, first=True, space_after=2)
-    para(tf, "ambiguity kept as probabilities", size=15, color=MUTED, align=PP_ALIGN.CENTER,
-         space_after=0)
+    para(tf, "prFBA: simulates its model, weighted by p", size=15, color=MUTED,
+         align=PP_ALIGN.CENTER, space_after=0)
     # the usual fix, and its costs
     mag = rect(s, ax + 0.35, top + ch - 0.46, aw - 0.7, 0.46, WHITE, line=MUTED, adj=0.5)
     mtf = mag.text_frame
@@ -1469,25 +1828,27 @@ def s02_problem(prs, D):
     for i, (v, lab, col) in enumerate([
             (f"{n_raw / 1e6:.2f}M", "BV-BRC 16S records", TEAL),
             (f"{n_amp:,}", "benchmark amplicons", TEAL),
-            (f"{D100_BUILT:,}", "synthetic genomes (depth 100)", TEAL),
+            (f"{D100_BUILT:,}", "probabilistic genomes (depth 100)", TEAL),
             (f"{len(D['tax']['regions'])}", "16S regions", TEAL)]):
         stat(s, M + i * (sw + sg_), sy, sw, v, lab, color=col, h=1.4)
     notes(s, "Amplicon surveys capture more species per unit of DNA than shotgun sequencing, but "
              "a 16S read carries no genes: 16S tells you who is present, but GEM modeling "
              "needs gene content; MAGs are incomplete, expensive, and biased to "
-             "abundant members; amplicons are cheap but functionally mute. prFBA maps each ASV "
-             "to reference genome(s) via alignment scoring, keeps co-optimal candidates, and "
-             "preserves the ambiguity as probabilities that are sorted out in optimization: the "
-             "uncertainty in mapping an amplicon to a genome is real information, so prFBA "
-             f"represents it instead of discarding it. The reference set is the BV-BRC 16S pull "
+             "abundant members; amplicons are cheap but functionally mute. Two steps bridge the gap. "
+             "PrGR, probabilistic genome reconstruction, aligns each ASV to the reference "
+             "genomes, keeps the best ones, lets the query's relatives vote on which genes it "
+             "carries, and gives every function a probability. prFBA, probabilistic flux balance "
+             "analysis, simulates the metabolic model built from that genome with those "
+             "probabilities in its objective. The uncertainty in mapping an amplicon to a genome "
+             f"is real information, so it is kept instead of discarded. The reference set is the BV-BRC 16S pull "
              f"of {n_raw:,} records, collapsed to {D['aln_ms']['n_unique_refs']:,} unique "
              f"sequences of at least 200 bp. The benchmark behind most of this deck is "
              f"{n_amp:,} in-silico amplicons from {len(D['sel3']['original']):,} genomes, in "
              f"{len(D['tax']['regions'])} regions of the 16S gene, and the depth-100 deployment build "
-             f"made {D100_BUILT:,} synthetic genomes from {D100_ASVS:,} real ASVs, in KBase since "
-             f"{KBASE_D100['first']} and, rebuilt from BV-BRC's own annotation on the repaired "
-             f"cache, as GenomeSet {KBASE_D100['codif']['ref']} since {KBASE_D100['date']}, "
-             f"beside the 20-hit build of {KBASE_BUILT:,} in the same workspace.")
+             f"made {D100_BUILT:,} probabilistic genomes from {D100_ASVS:,} real ASVs, in KBase since "
+             f"{KBASE_D100['first']} and, in the launched form (consensus vote, E3 "
+             f"probabilities), since {KBASE_D100['date_vote']}, beside the 20-hit build of "
+             f"{KBASE_BUILT:,} in the same workspace.")
     return s
 
 
@@ -1500,9 +1861,9 @@ def s03_pipeline(prs, D):
     steps = [("Amplicon", "ASV or in-silico PCR"),
              ("Alignment", f"{pk} → {k2}-hit record"),
              ("Selection", "exact ties, per species"),
-             ("Synthetic genome", "function union, p = k/n"),
-             ("prFBA", "p-weighted objective")]
-    x, y, w, h, gap = M, 2.75, W - 2 * M, 1.6, 0.42
+             ("Probabilistic genome", "relatives vote, E3 prices"),
+             ("prFBA", "p-weighted simulation")]
+    x, y, w, h, gap = M, 2.55, W - 2 * M, 1.6, 0.42
     flow(s, x, y, w, h, steps, size=16, gap=gap)
     bw = (w - gap * (len(steps) - 1)) / len(steps)
     for i in range(len(steps)):
@@ -1513,7 +1874,15 @@ def s03_pipeline(prs, D):
         dtf.vertical_anchor = MSO_ANCHOR.MIDDLE
         para(dtf, str(i + 1), size=16, bold=True, color=WHITE, font=HEAD,
              align=PP_ALIGN.CENTER, first=True, space_after=0)
-    tf = takeaway(s, "Every hit carries its disposition and reason", M, y + h + 0.55, W - 2 * M)
+    # which steps are PrGR (sequence to genome) and which prFBA (simulation)
+    for i0, i1, col, lab in ((1, 3, TEAL, "PrGR: probabilistic genome reconstruction"),
+                             (4, 4, AMBER, "prFBA: simulation")):
+        bx, bwid = x + i0 * (bw + gap), (i1 - i0 + 1) * (bw + gap) - gap
+        rect(s, bx, y + h + 0.22, bwid, 0.07, col, shape=MSO_SHAPE.RECTANGLE)
+        btf = textbox(s, bx, y + h + 0.36, bwid, 0.35)
+        para(btf, lab, size=15, bold=True, color=TEAL if col == TEAL else AMBER_TXT,
+             align=PP_ALIGN.CENTER, first=True, space_after=0)
+    tf = takeaway(s, "Every hit carries its disposition and reason", M, y + h + 1.15, W - 2 * M)
     tf.paragraphs[0].alignment = PP_ALIGN.CENTER
     footer(s, "align_hits.py → select_references.py → build_synthetic_genomes.py → KBase")
     notes(s, "Each amplicon, a real ASV or an in-silico PCR product in the benchmarks, is "
@@ -1521,9 +1890,15 @@ def s03_pipeline(prs, D):
              f"of {D['aln_ms']['n_unique_refs']:,} references, Smith-Waterman scores them, and an "
              f"exact Biopython rescore emits a {k2}-hit record. Selection keeps every reference "
              "tied at the best identity, collapses them to one genome per species, and abstains "
-             "below the family floor of 0.865 identity. The selected genomes are merged by "
-             "function into one synthetic genome whose per-function weight p = k/n feeds the "
-             "prFBA objective. The pipeline is hardware-adaptive: the prefilter runs "
+             "below the family floor of 0.865 identity. The selected references give the query its "
+             "taxonomy and decide whether it is answered at all. Its gene content, since "
+             f"{VOTE_DEFAULT_ISO}, is a weighted vote of its relatives (every gene family that a "
+             "weighted majority of the first 100 qualifying hits carries), and E3 gives each "
+             "function its probability. Until then the genome was the union of the selected "
+             "references; its weight was k/n until E3 replaced it (two or more genomes on "
+             "2026-11-12, one genome on 2026-12-17). Those three steps are PrGR, probabilistic genome "
+             "reconstruction. prFBA is the last step only: flux balance analysis with those "
+             "probabilities in its objective. The pipeline is hardware-adaptive: the prefilter runs "
              "identically everywhere and only the scoring backend changes (the CUDA kernel, or "
              "Biopython on CPU), so outputs are comparable across machines. Every hit carries "
              "its disposition and the reason for it in a JSON audit, so a selection can be "
@@ -1622,7 +1997,7 @@ def s05_selection(prs, D):
     s = blank(prs)
     k2 = D["sr_k2"]                   # the depth of the self-recovery files read below
     title(s, "Selection keeps the ambiguity it finds",
-          sub="Exact ties kept, one genome per species, abstention below family")
+          sub="Exact ties pick the references, the taxonomy and who abstains")
     regions = ["FullLength16S", "V1-V2", "V1-V3", "V3-V4", "V4", "V4-V5", "V4-V5_944R",
                "V7-V9"]
     L, U = D["sr_leg"]["per_region"], D["sr_uni"]["per_region"]
@@ -1630,7 +2005,7 @@ def s05_selection(prs, D):
              W - 2 * M)
     ch = vbar(s, M, BODY_TOP + 0.45, W - 2 * M, 3.5, [REG_LABEL[r] for r in regions],
               [("Legacy (ordered) reducer", [L[r]["selected_given_top20"] for r in regions]),
-               ("Exact-tie union (shipped)", [U[r]["selected_given_top20"] for r in regions])],
+               ("Exact ties (PrGR's selector)", [U[r]["selected_given_top20"] for r in regions])],
               colors=[MUTED, TEAL], fmt="0.0%", vmin=0, vmax=1.12, gap=70)
     ch.value_axis.major_unit = 0.25
     ch.value_axis.tick_labels.number_format = "0%"
@@ -1667,7 +2042,7 @@ def s05_selection(prs, D):
              "Yarza/Stackebrandt bands (species 0.987, genus 0.945, family 0.865); below the "
              "family floor it abstains with a taxonomy-only record, so no false metabolism is "
              "injected, and a reliability gate drops hits with coverage under 0.90 or an "
-             "SW-edlib identity discordance above 0.02. The shipped exact-tie union keeps every "
+             "SW-edlib identity discordance above 0.02. The exact-tie selector keeps every "
              "reference tied at the best identity, then one genome per BV-BRC species (the "
              "highest-identity assembly, the gene-richest on a further tie), so a densely "
              "sequenced species cannot flood the union, and gene count never changes the "
@@ -1680,9 +2055,8 @@ def s05_selection(prs, D):
              f"whose order-dependent stages discarded it {D['sr_leg']['n_failures']:,} times"
              + dedup + ". Keeping ties has a cost with the source present: a "
              f"{k2}-hit record lets the union grow, and V4 gene-capture precision falls to "
-             f"{prec['u']:.3f} against {prec['l']:.3f} for the legacy reducer. The slides "
-             "that follow use the exact-tie union throughout, the rule users run; the legacy "
-             "reducer stays available as an option. Tie sets can "
+             f"{prec['u']:.3f} against {prec['l']:.3f} for the legacy reducer. "
+             + rule_choice_sentence(D) + "Tie sets can "
              f"also outgrow the record: for {TIE_SAT_D100[0]} of {TIE_SAT_D100[1]:,} distinct "
              f"sequences all 100 retained hits are tied at the best score (median "
              f"{TIE_SAT_D100[2]} species), and for {TIE_ALL500} the whole 500-candidate "
@@ -1691,16 +2065,43 @@ def s05_selection(prs, D):
     return s
 
 
+def rule_choice_sentence(D):
+    """Why the exact-tie rule was chosen over the legacy reducer, for s05's notes (the slide of
+    2026-10-27 that argued it, s14b_rule, is retired since 2026-12-22)."""
+    c = D["cmpd"]["d100"]["by_region"]["ec"]["all"]["all"]
+    g = {r: c[k]["population"]["f1"]["value"] - c["picrust2"]["population"]["f1"]["value"]
+         for r, k in (("union", "prfba_exclude"), ("legacy", "prfba_exclude_legacy"))}
+    folds = [f for blk in (D["kg"], D["kf"]) for k, f in blk["nested_cv"].items()
+             if k.startswith("fold_")]
+    wins = sum(f["inner_winner"] == "legacy" for f in folds)
+    marg = [f["inner_f1"]["legacy"] - f["inner_f1"]["exact_tie"] for f in folds]
+    ci = {r: f"{sg(lo, 4)} to {sg(hi, 4)}" for r, (_, lo, hi) in D["gapci"].items()}
+    return (
+        "On 2026-10-27 the exact-tie rule was chosen for the whole paper, because it keeps the "
+        "source when the source is there; the legacy reducer stays a user option. The choice has "
+        "a small cost: in the as-shipped comparison the population EC F1 gap to PICRUSt2 is "
+        f"{sg(g['union'])} under exact ties (95% CI {ci['union']}) and {sg(g['legacy'])} under the "
+        f"legacy reducer ({ci['legacy']}), and on the controlled benchmark legacy won {wins} of "
+        f"{len(folds)} folds, by {rd(min(marg))} to {rd(max(marg))} F1, far below the 0.02 that "
+        f"counts as meaningful. Since {VOTE_DEFAULT_ISO} the selected set no longer decides gene "
+        "content: the relatives' vote does (next slide). Exact ties still choose the references, "
+        "the taxonomy and the abstentions. The benchmark slides that say 'exact-tie union' score "
+        "that union as gene content, the default until then. ")
+
+
 def s06_synthetic(prs, D):
     s = blank(prs)
-    title(s, "Each function is weighted by its share of references",
-          sub="The synthetic genome: the union of the selected genomes' functions")
-    # a worked example: three selected references, four functions
-    has = [(1, 1, 1, 0), (1, 1, 0, 0), (1, 0, 1, 1)]
-    k = [sum(c) for c in zip(*has)]
+    title(s, "Relatives vote in the genes; E3 prices them",
+          sub="An invented example: three relatives of the query, four gene families")
+    # a worked example: weights fall with identity; a family is kept at a weighted share >= 0.5
+    wts = (0.45, 0.35, 0.20)
+    has = [(1, 1, 0, 1), (1, 1, 1, 0), (1, 0, 1, 0)]
+    q = [sum(w * r[c] for w, r in zip(wts, has)) for c in range(4)]
+    keep = [v >= 0.5 for v in q]
+    if keep != [True, True, True, False] or has[0][2] or not has[0][3]:
+        raise SystemExit("s06_synthetic: the worked example no longer shows both directions")
     n = len(has)
-    frac = {1: "1/3", 2: "2/3", 3: "1"}
-    x0, y0, cs, cg, lw = 2.1, 1.95, 0.85, 0.14, 1.35
+    x0, y0, cs, cg, lw = 2.55, 1.95, 0.85, 0.14, 1.8
 
     def cell(x, y, w, fill, text="", col=WHITE, size=15, bold=True):
         c = rect(s, x, y, w, cs, fill, adj=0.14)
@@ -1714,7 +2115,8 @@ def s06_synthetic(prs, D):
 
     for r, row in enumerate(has):
         y = y0 + r * (cs + cg)
-        cell(x0 - lw - 0.15, y, lw, LIGHT, f"genome {r + 1}", col=INK, size=14)
+        cell(x0 - lw - 0.15, y, lw, LIGHT, f"relative {r + 1}: w = {wts[r]:.2f}", col=INK,
+             size=13)
         for c, v in enumerate(row):
             cell(x0 + c * (cs + cg), y, cs, TEAL if v else LIGHT, "ABCD"[c] if v else "")
     yp = y0 + n * (cs + cg) + 0.38
@@ -1724,59 +2126,79 @@ def s06_synthetic(prs, D):
     rule.fill.fore_color.rgb = MUTED
     rule.line.fill.background()
     rule.shadow.inherit = False
-    cell(x0 - lw - 0.15, yp, lw, DEEP, "synthetic", size=14)
-    shade = {3: TEAL, 2: SEAFOAM, 1: MINT}
-    for c, kc in enumerate(k):
-        cell(x0 + c * (cs + cg), yp, cs, shade[kc], f"p = {frac[kc]}", size=14,
-             col=WHITE if kc == n else INK)
-    # the rule, the deposit and where the weight goes
+    cell(x0 - lw - 0.15, yp, lw, DEEP, "share q", size=14)
+    for c, v in enumerate(q):
+        cell(x0 + c * (cs + cg), yp, cs, SEAFOAM if keep[c] else RGBColor(0xFB, 0xE9, 0xD2),
+             f"{v:.2f}" + ("" if keep[c] else " ✗"), size=14, col=INK if keep[c] else AMBER_TXT)
+    # the rule, the deposit and where the probability goes
     rx, rw = 7.0, W - M - 7.0
     fc = rect(s, rx, 1.95, rw, 1.55, DEEP)
     ftf = fc.text_frame
     ftf.margin_left = ftf.margin_right = Inches(0.25)
     ftf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    para(ftf, "p(function) = k / n", size=28, bold=True, color=WHITE, font=HEAD, first=True,
-         space_after=4)
-    para(ftf, "k of the n selected genomes carry it", size=14, color=MINT, space_after=0)
+    para(ftf, "Keep q ≥ 0.5, then price by E3", size=24, bold=True, color=WHITE, font=HEAD,
+         first=True, space_after=4)
+    para(ftf, "q = identity-weighted share of relatives carrying the gene family", size=13,
+         color=MINT, space_after=2)
+    para(ftf, "E3 = that share per function, pulled to its taxonomic family's mean", size=13,
+         color=MINT, space_after=0)
     sw = (rw - 0.3) / 2
-    stat(s, rx, 3.8, sw, f"{D100_BUILT:,}", "synthetic genomes (depth 100)", h=1.45)
+    kb = KBASE_D100["codif"]
+    stat(s, rx, 3.8, sw, f"{kb['n']:,}", "probabilistic genomes, codiffusion build", h=1.45)
     stat(s, rx + sw + 0.3, 3.8, sw, f"{D100_ABSTAIN}", f"of {D100_ASVS:,} ASVs abstained",
          color=AMBER_TXT, h=1.45)
     takeaway(s, "Reaction weight = max over its genes", rx, 5.55, rw)
-    footer(s, f"Depth-100 build · {D100_ASVS:,} real ASVs · in KBase as GenomeSet "
-              f"{KBASE_D100['codif']['ref']}, beside the 20-hit build")
-    notes(s, "For each answered ASV the selected references are merged into one synthetic KBase "
-             "Genome keyed on gene function: the first genome to carry a function creates the "
-             "merged feature and later genomes only add a vote, so p(function) = k/n is the "
-             "share of the n selected genomes that carry it; core functions get 1, accessory "
-             "functions less, and a single reference gives 1 for every function. Each function "
-             "enters the ModelSEED draft as a gene-associated reaction, the reaction takes the "
-             "largest weight among its genes, and prFBA penalizes flux through low-weight "
-             "reactions; the weight never gates or removes a reaction. The weight is an "
-             "annotation prevalence, not a calibrated probability, and the calibration slide "
-             "measures how well it serves as one. Each genome ships with provenance: git commit, "
-             f"input hashes, per-stage parameters, and the abstention reason when no model was "
-             f"built. The depth-100 build made {D100_BUILT:,} synthetic genomes from {D100_ASVS:,} "
-             f"real ASVs, {D100_ABSTAIN} of which abstained rather than guess. It is in KBase "
-             f"workspace {KBASE_WS} since {KBASE_D100['first']}; since {KBASE_D100['date']} its "
-             f"BV-BRC-only rebuild from the repaired cache is GenomeSet "
-             f"{KBASE_D100['codif']['ref']} ({KBASE_D100['codif']['n']:,} genomes, version 2 of the "
-             f"same objects; GenomeSet {KBASE_D100['codif']['ref_1104']} keeps the earlier "
-             f"mixed-annotation version), beside the 20-hit build ({KBASE_BUILT:,} genomes and a "
-             f"GenomeSet, {KBASE_ABSTAIN} abstaining); "
-             f"the {KBASE_D100['emilykin']['asvs']:,}-ASV EmilyKin build "
-             f"({KBASE_D100['emilykin']['n']:,} genomes) is in a new narrative, workspace "
-             f"{KBASE_D100['emilykin']['ws']} (GenomeSet {KBASE_D100['emilykin']['ref']}), and "
-             f"the uploads had {KBASE_D100['failed']} failures. As expected, depth barely moved the "
-             f"built and abstained counts but changed the unions: of the {KBASE_BUILT:,} ASVs "
-             f"answered by both builds, {D100_SET_CHANGES[0]} have a different genome set and "
-             f"{D100_SET_CHANGES[1]} a larger one, {D100_SET_CHANGES[2]} of those where the "
-             "20th hit tied the best. Whole genomes take the same path: a MAG enters "
-             "selection through skani average nucleotide identity instead of 16S identity, with "
-             "thresholds recalibrated for genomes (95 ANI same species, 85 to 95 putatively "
-             "species-distinct) and an aligned-fraction guard, and only BV-BRC matches go on to "
-             "reconstruction; the MAG arm has its own slides later.")
+    footer(s, f"Launched form · {D100_ASVS:,} real ASVs of the codiffusion bioreactor · in KBase "
+              f"since {KBASE_D100['date_vote']}, with the EmilyKin build "
+              f"({KBASE_D100['emilykin']['n']:,} genomes)")
+    notes(s, (
+        "What a probabilistic genome holds. The query's relatives are the first 100 hits that "
+        "pass the reliability gate and the 0.865 family floor, one per species, each weighted by "
+        "exp(−(id₁ − id)/0.02), so a relative 2 points of identity below the best counts about a "
+        "third as much. For every BV-BRC gene family (PGFam), q is the weighted share of "
+        "relatives that carry it, and the family enters the genome when q ≥ 0.5. The example is "
+        "made up to show both directions: family C enters although the closest relative lacks "
+        "it, and family D stays out although only the closest relative has it. Each family then "
+        "brings the function names of its carrier's genes, and functions that the selected "
+        "references carry only on genes without a family are added unvoted. E3 gives every "
+        "function that has a gene family its probability, at every selection size: the identity-weighted share of "
+        "the hit list that carries it, shrunk toward its prevalence in the query's taxonomic "
+        "family. Each function enters the ModelSEED draft as a "
+        "gene-associated reaction, the reaction takes the largest probability among its genes, "
+        "and prFBA penalizes flux through low-probability reactions; the probability never gates "
+        "or removes a reaction. "
+        f"Until {VOTE_DEFAULT_ISO} the genome was instead the union of the selected references' "
+        "functions. Its weight was p = k/n, the share of the n selected genomes that carry a "
+        "function, until E3 replaced it: on 2026-11-12 for two or more selected genomes, on "
+        "2026-12-17 for one. The next slides test k/n and show why it was replaced. "
+        f"The depth-100 codiffusion build made {kb['n']:,} probabilistic genomes from "
+        f"{D100_ASVS:,} real ASVs, and {D100_ABSTAIN} abstained rather than guess. The "
+        f"launched form has been in KBase since {KBASE_D100['date_vote']}, as version 3 of the same "
+        "objects; the earlier GenomeSets keep the union builds, beside the 20-hit build "
+        f"({KBASE_BUILT:,} genomes, {KBASE_ABSTAIN} abstaining). So is the "
+        f"{KBASE_D100['emilykin']['asvs']:,}-ASV EmilyKin build "
+        f"({KBASE_D100['emilykin']['n']:,} genomes); none of the uploads failed "
+        "(deployment_d100/README.md). Each genome ships with provenance: git commit, input hashes, "
+        "per-stage parameters, and the abstention reason when no model was built. Going from 20 "
+        f"to 100 hits barely moved the built and abstained counts but changed the reference "
+        f"sets: of the {KBASE_BUILT:,} ASVs answered by both builds, {D100_SET_CHANGES[0]} have a "
+        f"different set and {D100_SET_CHANGES[1]} a larger one. Whole genomes take the same "
+        "path: a MAG enters selection through skani average nucleotide identity instead of 16S "
+        "identity, with thresholds recalibrated for genomes; the MAG arm has its own slides "
+        "later, and the MAG pipeline's genomes still use the union."))
     return s
+
+
+def panel_content_sentence(D):
+    """What gene content the panel benchmark scores, for its slides' notes."""
+    g = D["upd"]["launch"]
+    o = g["overall"]
+    return (
+        "Gene content on this panel is the exact-tie union's, the default until "
+        f"{VOTE_DEFAULT_ISO}; taxonomy and abstention are the selector's either way. With the "
+        f"consensus vote instead, on the same amplicons with the source removed, gene-family F1 "
+        f"rises from {rd(o['f1_union'])} to {rd(o['f1_vote'])} and recall falls from "
+        f"{rd(o['recall_union'])} to {rd(o['recall_vote'])} (the vote's launch gate, its own slide).")
 
 
 def s07_validation(prs, D):
@@ -1801,7 +2223,7 @@ def s07_validation(prs, D):
     # the grid sits on the flow's columns: labels under step 1, values under steps 2-4
     fg = 0.42
     fb = (W - 2 * M - 3 * fg) / 4
-    y0, rh, gap, lw, cw = BODY_TOP + 1.75, 1.35, 0.2, fb, fb
+    y0, rh, gap, lw, cw = BODY_TOP + 1.7, 1.35, 0.2, fb, fb
     cx = [M + (j + 1) * (fb + fg) for j in range(3)]
     for x, head in zip(cx, ("Genus accuracy", "Gene capture", "Family accuracy")):
         chip = rect(s, x, y0 - 0.5, cw, 0.38, TEAL)
@@ -1829,7 +2251,13 @@ def s07_validation(prs, D):
             card.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
     mc = D["mcn"]["by"]["anchor|Genus|exclude_0.987"]["pairs"]
     ns = [p for p in mc if not p["significant"]]
-    footer(s, f"Anchor predictor · {rule} · {DEPTH}-hit records · gene capture = macro recall")
+    lo = D["upd"]["launch"]["overall"]
+    tf = takeaway(s, f"With the vote, since {VOTE_DEFAULT}: recall {rd(lo['recall_vote'], 2)}, F1 "
+                     f"{rd(lo['f1_vote'], 2)} (union: {rd(lo['recall_union'], 2)}, "
+                     f"{rd(lo['f1_union'], 2)})", M, BODY_TOP + 4.83, W - 2 * M, h=0.45, size=17)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, f"Taxonomy: the top reference's name · gene content: {rule}, until {VOTE_DEFAULT} · "
+              f"{DEPTH}-hit records · gene capture = macro recall")
     fam_gap = [f - g for f, g in zip(acc("exclude_0.987", "Family"), acc("exclude_0.987", "Genus"))]
     hp = [p["p_holm"] for p in ns]
     notes(s, (
@@ -1859,14 +2287,14 @@ def s07_validation(prs, D):
         + (f" (Holm p {rd(min(hp), 2)}–{rd(max(hp), 2)})" if hp else "") + ". "
         f"Every figure uses the {rule} on {DEPTH}-hit records, the basis of the manuscript's "
         "tab:main (taxacc_region_summary.json, gene_capture_by_region.json and "
-        "mcnemar_regions.json)."))
+        "mcnemar_regions.json). " + panel_content_sentence(D)))
     return s
 
 
 def s08_regions(prs, D):
     s = blank(prs)
-    title(s, "Region costs genus accuracy, not gene capture",
-          sub="Points lost when the source organism is removed, by region")
+    title(s, "Region costs genus calls more than gene capture",
+          sub="Loss when the source organism is removed, compared with full-length 16S")
     tax, meta = D["tax"]["regions"], D["tax"]["_meta"]
     cap = D["cap"]["_meta"]["headline_macro_recall_pct"]
     rule = "legacy reducer" if meta["select_mode"] == "legacy" else "exact-tie union"
@@ -1878,34 +2306,47 @@ def s08_regions(prs, D):
         tax[r]["anchor"][m]["all"]["all"]["per_rank"]["Genus"]["correct"])
     g_lost = [100 * (gen(r, "include") - gen(r, "exclude_0.987")) for r in order]
     c_lost = [cap["include"][r] - cap["exclude_0.987"][r] for r in order]
-    series = [("Genus accuracy", g_lost), ("Gene capture", c_lost)]
-    ch = vbar(s, M, BODY_TOP + 0.62, W - 2 * M, 4.5, [REG_LABEL[r] for r in order], series,
-              fmt="0.0", vmin=0, vmax=40, colors=[AMBER, TEAL])
+    # the extra loss of each short region over full-length 16S (order[0]): the spread is the point
+    if order[0] != "FullLength16S":
+        raise SystemExit("s08_regions: full-length 16S is no longer first")
+    sh = v1[1:]                                             # the V1-anchored short regions
+    dg, dc = ([v - lost[0] for v in lost[1:]] for lost in (g_lost, c_lost))
+    fmt = '+0.0;"−"0.0;0.0'
+    series = [("Genus accuracy", dg), ("Gene capture", dc)]
+    ch = vbar(s, M, BODY_TOP + 0.62, W - 2 * M, 4.5, [REG_LABEL[r] for r in order[1:]], series,
+              fmt=fmt, vmin=-4, vmax=6, colors=[AMBER, TEAL])
     # group the regions by where the amplicon starts: the split is V1-anchored vs V3 onward
-    cd = CategoryChartData(number_format="0.0")
-    for grp, rs in (("Full-length + V1-anchored", v1), ("V3 onward", v3)):
+    cd = CategoryChartData(number_format=fmt)
+    for grp, rs in (("V1-anchored", sh), ("V3 onward", v3)):
         c = cd.add_category(grp)
         for r in rs:
             c.add_sub_category(REG_LABEL[r])
     for name, vals in series:
-        cd.add_series(name, vals, number_format="0.0")
+        cd.add_series(name, vals, number_format=fmt)
     ch.replace_data(cd)
+    from pptx.enum.chart import XL_TICK_LABEL_POSITION
+    ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+    for sr in ch.series:
+        sr.invert_if_negative = False
+    chart_title(ch, "Points lost beyond full-length 16S's loss (negative: less)")
     gv1, gv3 = g_lost[:len(v1)], g_lost[len(v1):]
     r0 = lambda v: f"{rd(min(v), 0)}–{rd(max(v), 0)}"                                  # noqa: E731
     prose = lambda r: "full-length 16S" if r == "FullLength16S" else REG_LABEL[r]      # noqa: E731
-    flat = max(c_lost) - min(c_lost) <= 2                    # "flat": within two points
-    takeaway(s, (f"Gene capture flat at ~{rd(sum(c_lost) / len(c_lost), 0)} points" if flat
-                 else f"Gene capture {r0(c_lost)} points")
-                + "; genus loss " + ("jumps from V3 on" if min(gv3) > max(gv1)
-                                     else "varies by region"),
+    g3, c3 = dg[len(sh):], dc[len(sh):]
+    if not (min(gv3) > max(gv1) and min(g3) > max(c3) > min(c3) > 0):
+        raise SystemExit("s08_regions: the takeaway no longer holds")
+    takeaway(s, f"From V3 on, genus loses {r0(g3)} more points, gene capture {r0(c3)}",
              M, BODY_TOP, W - 2 * M, h=0.5)
-    footer(s, f"Anchor predictor · {rule} · {DEPTH}-hit records · loss = source present − "
-              "source removed, among amplicons that answer")
+    footer(s, f"Full-length 16S loses {rd(g_lost[0], 0)} (genus) and {rd(c_lost[0], 0)} (gene "
+              f"capture) points · among amplicons that answer · gene content: {rule}, until "
+              f"{VOTE_DEFAULT}")
     ex = [gen(r, "exclude_0.987") for r in order]
     notes(s, (
-        "Each pair of bars is how much a measure falls when the source organism is removed: "
+        "How much a measure falls when the source organism is removed: "
         "genus accuracy in points (self-inclusion minus self-exclusion, among amplicons that "
-        "answer) and gene capture (macro recall) in percentage points. Gene capture loses "
+        "answer) and gene capture (macro recall) in percentage points. The bars show each short "
+        f"region's loss minus that of full-length 16S, which loses {rd(g_lost[0], 1)} points of "
+        f"genus accuracy and {rd(c_lost[0], 1)} of gene capture. In full, gene capture loses "
         f"{rd(min(c_lost), 1)}–{rd(max(c_lost), 1)} points across the regions, while the genus "
         f"loss is {r0(gv1)} points for full-length 16S and the two V1-anchored regions and "
         f"{r0(gv3)} points for the {len(v3)} regions that start at V3 or later. V1–V2, the "
@@ -1913,9 +2354,11 @@ def s08_regions(prs, D):
         "starts, not by its length. In absolute terms, conditional genus accuracy with the source "
         f"removed runs from {rd(max(ex), 2)} ({prose(order[ex.index(max(ex))])}) down to "
         f"{rd(min(ex), 2)} ({prose(order[ex.index(min(ex))])}). Region therefore costs "
-        "taxonomic resolution more than it costs raw functional recovery. Anchor predictor, "
+        "taxonomic resolution more than it costs raw functional recovery. Taxonomy is read from "
+        "the anchor, the top-ranked selected reference; "
         f"Bacteria and Archaea pooled, {rule}, {DEPTH}-hit records (manuscript fig:leakage); "
-        "source taxacc_region_summary.json and gene_capture_by_region.json."))
+        "source taxacc_region_summary.json and gene_capture_by_region.json. "
+        + panel_content_sentence(D)))
     return s
 
 
@@ -1990,8 +2433,8 @@ def s09_denominators(prs, D):
                            (xs[2], f"{rd(100 * min(unsc), 0)}–{rd(100 * max(unsc), 0)}%",
                             "excluded: no named genus in truth", MUTED)):
         stat(s, x, yb + 0.25, cw, v, lab, color=col, h=1.2)
-    footer(s, f"Anchor predictor · {rule} · {DEPTH}-hit records · accuracy ranges by region; "
-              "columns pooled, drawn to one scale")
+    footer(s, f"Taxonomy: the top reference's name · {rule} · {DEPTH}-hit records · ranges by "
+              "region; columns pooled, drawn to one scale")
     gcap = D["cap"]["_meta"]
     pop_cap = gcap["headline_macro_recall_pct_population"]["exclude_0.987"]
     res_cap = gcap["headline_macro_recall_pct"]["exclude_0.987"]
@@ -2022,25 +2465,25 @@ def s09_denominators(prs, D):
         "own definition, and both are now unit-checked in the scorer. Figures: "
         f"{rule}, {DEPTH}-hit records, from "
         "asv_region_concordance.csv, benchmark_truth.json, taxacc_region_summary.json and "
-        "gene_capture_by_region.json."))
+        "gene_capture_by_region.json. " + panel_content_sentence(D)))
     return s
 
 
 def s10_benchmark_design(prs, D):
     s = blank(prs)
     title(s, "Same amplicons, same truth, one shared projection",
-          sub="PICRUSt2 against prFBA, each querying its own reference database")
+          sub="PICRUSt2 against PrGR, each querying its own reference database")
     m, p2 = D["cmp"]["_meta"], D["cmp"]["_meta"]["picrust2"]
     n = D["cmp"]["by_region"]["ec"]["all"]["all"]["picrust2"]["n"]
     table(s, M, BODY_TOP, W - 2 * M, [
-        ["", f"PICRUSt2 {p2['version']}", "prFBA"],
+        ["", f"PICRUSt2 {p2['version']}", "PrGR"],
         ["Reference", f"{p2['n_reference_genomes']:,} genomes", "~315,000 BV-BRC genomes"],
         ["No close match", "always answers", "abstains below family"],
     ], col_w=[2.75, 4.69, 4.693], size=17, row_h=0.62)
     takeaway(s, "Truth and both predictions pass through one map", M, BODY_TOP + 2.35,
              W - 2 * M, h=0.5)
     flow(s, M, BODY_TOP + 2.95, W - 2 * M, 1.3, [
-        ("Gene family", "prFBA and truth"),
+        ("Gene family", "PrGR and truth"),
         ("Product string", "BV-BRC"),
         ("EC number", f"{m['ec_universe_shared']:,} shared by both"),
         ("ModelSEED reaction", f"{m['rxn_universe_shared']:,} reached")], size=16)
@@ -2058,11 +2501,12 @@ def s10_benchmark_design(prs, D):
         f"PICRUSt2 {p2['version']} places each amplicon in a fixed reference phylogeny with "
         "EPA-ng and gappa after HMMER profile alignment, infers gene content by maximum-parsimony "
         f"ancestral-state reconstruction with castor over {p2['n_reference_genomes']:,} reference "
-        "genomes, and always returns a gene complement. prFBA aligns each amplicon to named "
+        "genomes, and always returns a gene complement. PrGR aligns each amplicon to named "
         "reference genomes, about 315,000 BV-BRC genomes behind 459,301 unique 16S sequences, "
-        "unions the gene content those genomes actually carry, and abstains below the 0.865 "
+        "unions the gene content those genomes actually carry (its gene content until "
+        f"{VOTE_DEFAULT_ISO}; the vote has its own slides), and abstains below the 0.865 "
         f"family floor. Both run on the same {m['n_amplicons']:,} benchmark amplicons and are "
-        "scored against the same truth. prFBA predicts PGFam gene families and PICRUSt2 predicts "
+        "scored against the same truth. PrGR predicts PGFam gene families and PICRUSt2 predicts "
         "EC numbers, so the truth and both predictions pass through one map: a family's BV-BRC "
         "product string yields its EC numbers, and EC numbers yield ModelSEED reactions through "
         f"the ModelSEED Biochemistry aliases; metrics use the {m['ec_universe_shared']:,} ECs both "
@@ -2071,11 +2515,25 @@ def s10_benchmark_design(prs, D):
         f"the same map, that loss cancels. The {m['n_amplicons'] - n:,} amplicons whose source "
         "genome has no gene-family annotation, and so no truth EC set, are unscoreable and "
         "excluded. Two asymmetries are built in rather than controlled: each method queries its "
-        "own database, roughly tenfold apart, and the truth is BV-BRC annotation, prFBA's own "
+        "own database, roughly tenfold apart, and the truth is BV-BRC annotation, PrGR's own "
         "vocabulary; the controlled comparison later removes both. PICRUSt2 was installed "
         "without conda (uv venv, user-space R and castor, epa-ng, gappa and HMMER from source), "
         "and 60 of its 61 tests pass."))
     return s
+
+
+def both_answer_f1(D):
+    """As-shipped comparison, amplicons both methods answer: mean EC F1 of PrGR (source removed)
+    and of PICRUSt2, and their number. Read once per build (s11_results prints the same)."""
+    if "both_f1" not in D:
+        import pandas as pd
+        c = pd.read_csv(os.path.join(os.path.dirname(CMP_SUMMARY), "comparison_cells.csv.gz"),
+                        usecols=["amplicon", "method", "space", "outcome", "f1"])
+        c = c[(c.space == "ec") & (c.outcome == "ok")
+              & c.method.isin(["prfba_exclude", "picrust2"])]
+        w = c.pivot_table(index="amplicon", columns="method", values="f1", aggfunc="first").dropna()
+        D["both_f1"] = (float(w.prfba_exclude.mean()), float(w.picrust2.mean()), len(w))
+    return D["both_f1"]
 
 
 def s11_results(prs, D):
@@ -2083,8 +2541,8 @@ def s11_results(prs, D):
     import gzip
     from pptx.enum.chart import XL_TICK_LABEL_POSITION
     s = blank(prs)
-    title(s, "More precise when it answers, narrowly behind overall",
-          sub="As shipped, scored against BV-BRC truth: prFBA's own annotation")
+    title(s, "Better F1 when it answers, narrowly behind overall",
+          sub="As shipped, scored against BV-BRC truth: PrGR's own annotation")
     cm = D["cmp"]
     ec = cm["by_region"]["ec"]
     regs = [r for r in ec if r != "all"]
@@ -2119,6 +2577,8 @@ def s11_results(prs, D):
     nb = sum(len(v) for v in both.values())
     bf = sum(a for v in both.values() for a, _ in v) / nb
     bp = sum(b for v in both.values() for _, b in v) / nb
+    if max(abs(x - y) for x, y in zip(both_answer_f1(D), (bf, bp, nb))) > 1e-9:
+        raise SystemExit("s11_results: both_answer_f1() disagrees with the cells")
     # outright abstentions: the selection keeps no genome for an EC-scoreable amplicon
     sel = json.load(open(os.path.join(data_dir, "prfba_selection.json")))
     n_abst = sum(1 for a in cells if sel[a]["exclude_0.987"]["n_selected"] == 0)
@@ -2142,8 +2602,8 @@ def s11_results(prs, D):
              if ahead else "Whole population: PICRUSt2 ahead in every region",
              M, BODY_TOP + 1.35, W - 2 * M, h=0.45)
     fmt = '+0.00;"−"0.00;0.00'                 # quoted: Excel allows few bare literals
-    series = [("prFBA − PICRUSt2, both answer", cond),
-              ("prFBA − PICRUSt2, whole population", popd)]
+    series = [("PrGR − PICRUSt2, both answer", cond),
+              ("PrGR − PICRUSt2, whole population", popd)]
     ch = vbar(s, M, BODY_TOP + 1.8, W - 2 * M, 3.45, [REG_LABEL[r] for r in v1 + v3], series,
               fmt=fmt, vmin=-0.08, vmax=0.12, colors=[TEAL, MUTED])
     cd = CategoryChartData(number_format=fmt)
@@ -2155,7 +2615,7 @@ def s11_results(prs, D):
         cd.add_series(name, vals, number_format=fmt)
     ch.replace_data(cd)
     ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW
-    footer(s, f"Shipped {rule} · {DEPTH}-hit records · EC space, n = {pf['n']:,} scoreable "
+    footer(s, f"PrGR's {rule} (its gene content until {VOTE_DEFAULT}) · {DEPTH}-hit records · EC space, n = {pf['n']:,} scoreable "
               "amplicons")
     pt = cm["paired_tests_ec_f1"]
     pc = [pt[f"{r}|prfba_exclude_vs_picrust2|conditional"] for r in regs]
@@ -2170,30 +2630,30 @@ def s11_results(prs, D):
         f"As the two systems ship, scored in the shared EC space against BV-BRC truth "
         f"(n = {pf['n']:,} scoreable amplicons), they trade coverage against precision. "
         f"PICRUSt2 answers all but {p2['n'] - p2['n_called']:,} amplicons, at EC precision "
-        f"{rd(mo[('ec', 'picrust2', 'precision')], 3)}; prFBA, under its shipped {rule} with "
+        f"{rd(mo[('ec', 'picrust2', 'precision')], 3)}; PrGR, under the {rule} with "
         f"the source organism excluded, gives an EC prediction for {rd(100 * pf['coverage'], 1)}% "
         f"at precision {rd(mo[('ec', 'prfba_exclude', 'precision')], 3)}: "
         f"{rd(100 * no_ec, 1)}% get none, {rd(100 * abst, 1)}% because the selection abstains "
         f"outright. On the {nb:,} amplicons both answer, conditional EC F1 is {rd(bf, 3)} against "
-        f"{rd(bp, 3)}, prFBA leads in all {len(regs)} regions (paired Wilcoxon, median ΔF1 "
+        f"{rd(bp, 3)}, PrGR leads in all {len(regs)} regions (paired Wilcoxon, median ΔF1 "
         f"{sg(min(t['median_diff'] for t in pc), 3)} to {sg(max(t['median_diff'] for t in pc), 3)}"
         f", Holm p ≈ 0) and wins {rd(min(wins), 0)} to {rd(max(wins), 0)} amplicons per loss, "
-        "depending on the region. Over the whole population, scoring prFBA's non-answers as "
+        "depending on the region. Over the whole population, scoring PrGR's non-answers as "
         f"zero, PICRUSt2's mean F1 is narrowly higher ({rd(p2['population']['f1']['value'], 3)} "
         f"against {rd(pf['population']['f1']['value'], 3)}, a gap of {sg(gap, 3)}; under the "
-        f"legacy reducer prFBA reaches {rd(sum(pop_leg) / len(pop_leg), 3)}, "
+        f"legacy reducer PrGR reaches {rd(sum(pop_leg) / len(pop_leg), 3)}, "
         + ("within resampling noise" if D["gapci"]["legacy"][1] <= 0 <= D["gapci"]["legacy"][2]
            else "{} PICRUSt2 by {}, a gap whose 95% bootstrap CI ({} to {}; gap_ci_d100.json) {}excludes zero".format(
                "above" if D["gapci"]["legacy"][0] > 0 else "below", sg(D["gapci"]["legacy"][0], 3),
                sg(D["gapci"]["legacy"][1], 4), sg(D["gapci"]["legacy"][2], 4),
                "only just " if min(map(abs, D["gapci"]["legacy"][1:])) < 0.002 else ""))
-        + "), while the median amplicon still favours prFBA. "
-        + (f"By region the population mean favours prFBA in {lead}, and PICRUSt2 elsewhere. "
+        + "), while the median amplicon still favours PrGR. "
+        + (f"By region the population mean favours PrGR in {lead}, and PICRUSt2 elsewhere. "
            if lead else "By region the population mean favours PICRUSt2 in every region. ")
         + "ModelSEED reaction space tracks EC space within 0.01 (conditional F1 "
         f"{rd(mo[('rxn', 'prfba_exclude', 'f1')], 3)} against "
         f"{rd(mo[('rxn', 'picrust2', 'f1')], 3)}). Both built-in asymmetries, a "
-        "tenfold larger reference and a truth in prFBA's own vocabulary, favour prFBA here, so "
+        "tenfold larger reference and a truth in PrGR's own vocabulary, favour PrGR here, so "
         "this measures the systems as shipped rather than the method; the controlled comparison "
         "removes both and the ranking reverses. Source: comparison_summary.json, "
         f"comparison_cells.csv.gz and prfba_selection.json, {DEPTH}-hit records."))
@@ -2205,7 +2665,7 @@ def s12_novelty(prs, D):
     import gzip
     from pptx.enum.chart import XL_MARKER_STYLE
     s = blank(prs)
-    title(s, "Precision collapses for PICRUSt2, bends for prFBA",
+    title(s, "Precision collapses for PICRUSt2, bends for PrGR",
           sub="EC precision across PICRUSt2's own NSTI distance bins")
     cm = D["cmp"]
     rule = cm["_meta"]["prfba_selection"]["default"].split("(")[-1].rstrip(")")
@@ -2234,7 +2694,7 @@ def s12_novelty(prs, D):
     pf = [get(b, "prfba_exclude", "precision") for b in bins]
     cd = CategoryChartData()
     cd.categories = ["< 0.01", "0.01–0.05", "0.05–0.15", "0.15–0.5", "≥ 0.5"]
-    cd.add_series("prFBA", pf, number_format="0.00")
+    cd.add_series("PrGR", pf, number_format="0.00")
     cd.add_series("PICRUSt2", p2, number_format="0.00")
     gf = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(M), Inches(BODY_TOP),
                             Inches(7.85), Inches(5.25), cd)
@@ -2276,35 +2736,35 @@ def s12_novelty(prs, D):
     cov = lambda b: st[b]["prfba_exclude"]["coverage"]                                  # noqa: E731
     x0, w0 = 8.85, W - M - 8.85
     stat(s, x0, BODY_TOP + 0.3, w0, f"{rd(e_pf, 0)} vs {rd(e_p2, 0)}",
-         f"ECs per answer at NSTI ≥ 0.5, prFBA vs PICRUSt2; the truth has {rd(e_tr, 0)}",
+         f"ECs per answer at NSTI ≥ 0.5, PrGR vs PICRUSt2; the truth has {rd(e_tr, 0)}",
          h=1.5)
     stat(s, x0, BODY_TOP + 2.2, w0, f"{rd(100 * cov('>=0.5'), 0)}%",
-         "of NSTI ≥ 0.5 amplicons still answered by prFBA", h=1.5)
-    takeaway(s, "prFBA bends by asserting smaller gene sets", x0, BODY_TOP + 4.1, w0, h=0.9)
-    footer(s, f"Shipped {rule} · {DEPTH}-hit records · NSTI = nearest-sequenced-taxon index, "
-              "PICRUSt2's own distance measure")
+         "of NSTI ≥ 0.5 amplicons still answered by PrGR", h=1.5)
+    takeaway(s, "PrGR bends by asserting smaller gene sets", x0, BODY_TOP + 4.1, w0, h=0.9)
+    footer(s, f"PrGR's {rule} (its gene content until {VOTE_DEFAULT}) · NSTI = "
+              "nearest-sequenced-taxon index, PICRUSt2's own distance measure")
     fl = cm["by_stratum"]["ec"]["ident_bin"]["<0.865"]
     notes(s, (
         f"Across PICRUSt2's own NSTI distance bins, its EC precision falls from {rd(p2[0], 3)} to "
         f"{rd(p2[-1], 3)} while its recall barely moves "
         f"({rd(get(bins[0], 'picrust2', 'recall'), 3)} to "
         f"{rd(get(bins[-1], 'picrust2', 'recall'), 3)}): distant placements keep asserting "
-        "gene content, and most of the extra assertions are wrong. prFBA's precision falls only "
+        "gene content, and most of the extra assertions are wrong. PrGR's precision falls only "
         f"from {rd(pf[0], 3)} to {rd(pf[-1], 3)}, and not because it abstains: at NSTI ≥ 0.5 it "
         f"still answers {rd(100 * cov('>=0.5'), 1)}% of amplicons, against "
         f"{rd(100 * cov('<0.01'), 1)}% in the nearest bin. Instead it asserts far smaller gene "
         f"sets there, about {rd(e_pf, 0)} ECs per answered amplicon against PICRUSt2's "
         f"{rd(e_p2, 0)} on the same {len(ans):,} amplicons, whose truth sets average "
         f"{rd(e_tr, 0)} and on which PICRUSt2's precision is {rd(prec_p2, 3)}. High NSTI partly "
-        f"reflects PICRUSt2's sparser tree: for {near995:,} of the {len(ans):,}, prFBA's database "
+        f"reflects PICRUSt2's sparser tree: for {near995:,} of the {len(ans):,}, PrGR's database "
         "holds a different organism at 0.995 identity or more, which self-exclusion strips before "
-        "selection. Below the 0.865 family floor prFBA declines to answer at all: for the "
+        "selection. Below the 0.865 family floor PrGR declines to answer at all: for the "
         f"{fl['prfba_exclude']['n']:,} amplicons whose nearest different organism sits there, "
         "PICRUSt2 predicts at precision "
         f"{rd(fl['picrust2']['conditional']['precision']['value'], 3)}. "
         "That is the point of the slide: an abstention tells you not to build a model, while a "
         "model built from a confidently wrong genome is a plausible artefact that propagates "
-        f"into every flux prediction. Shipped {rule}, {DEPTH}-hit records; source "
+        f"into every flux prediction. PrGR's {rule}, {DEPTH}-hit records; source "
         "comparison_summary.json (by_stratum) and comparison_cells.csv.gz."))
     return s
 
@@ -2382,7 +2842,7 @@ def s13_ceiling(prs, D):
         f"({rd(inref['recall']['value'], 3)}) is "
         f"{rd(100 * inref['recall']['value'] / sh['recall']['mean'], 0)}% of this level and its "
         f"precision ({rd(inref['precision']['value'], 3)}) essentially at it, so the rest of the "
-        "gap to prFBA under a BV-BRC truth "
+        "gap to PrGR under a BV-BRC truth "
         "comes mostly from the two projects annotating the same genomes differently. That does "
         "not extend to novel or distant amplicons, where PICRUSt2's precision falls well below "
         f"this level ({rd(sum(absent) / len(absent), 3)} when the source is absent from its "
@@ -2404,8 +2864,8 @@ def s13b_dialect(prs, D):
     n = sc["picrust2"]["bvbrc"]["f1"]["n"]
     rule = D["cmp"]["_meta"]["prfba_selection"]["default"].split("(")[-1].rstrip(")")
     arms = (("PICRUSt2", "picrust2", AMBER, AMBER_TXT),
-            ("prFBA, source removed", "prfba_exclude", TEAL, TEAL),
-            ("prFBA, source present", "prfba_include", MUTED, MUTED))
+            ("PrGR, source removed", "prfba_exclude", TEAL, TEAL),
+            ("PrGR, source present", "prfba_include", MUTED, MUTED))
     f1 = lambda k, key: sc[k][key]["f1"]["mean"]                                       # noqa: E731
     cd = CategoryChartData()
     cd.categories = ["BV-BRC's annotation", "PICRUSt2's annotation"]
@@ -2445,32 +2905,32 @@ def s13b_dialect(prs, D):
         atf.size, atf.bold, atf.color.rgb = Pt(12), False, MUTED
     x0, w0 = 8.85, W - M - 8.85
     stat(s, x0, BODY_TOP + 0.3, w0, sg(dm["conditional|truth=bvbrc"], 3),
-         "prFBA (source removed) − PICRUSt2, BV-BRC's key", h=1.5)
+         "PrGR (source removed) − PICRUSt2, BV-BRC's key", h=1.5)
     stat(s, x0, BODY_TOP + 2.2, w0, sg(dm["conditional|truth=picrust2"], 3),
          "same predictions, PICRUSt2's key", h=1.5, color=AMBER_TXT)
     takeaway(s, "Cannot rank the methods", x0, BODY_TOP + 4.1, w0, h=0.9)
-    footer(s, f"Conditional on prFBA answering: n = {n:,} amplicons whose source genome is in "
-              f"both databases · shipped {rule}")
+    footer(s, f"Conditional on PrGR answering: n = {n:,} amplicons whose source genome is in "
+              f"both databases · {rule}")
     home = {"picrust2": "picrust2", "prfba_exclude": "bvbrc", "prfba_include": "bvbrc"}
     away = {"picrust2": "bvbrc", "prfba_exclude": "picrust2", "prfba_include": "picrust2"}
     ratio = [f1(k, away[k]) / f1(k, home[k]) for k in home]
     notes(s, (
         "The same predictions, on the same amplicons and in the same EC vocabulary, are scored "
         "against two answer keys for the same genome: BV-BRC's annotation and PICRUSt2's own. "
-        f"Under our key prFBA leads by {rd(dm['conditional|truth=bvbrc'], 3)} F1; under "
+        f"Under our key PrGR leads by {rd(dm['conditional|truth=bvbrc'], 3)} F1; under "
         f"PICRUSt2's it trails by {rd(-dm['conditional|truth=picrust2'], 3)}, so each method "
         "scores best in its own dialect. The diagonal is near-tautological, since each system is "
         "handed back its own annotation of a genome it already contains, and each off-diagonal "
         f"cell is {rd(min(ratio), 2)}–{rd(max(ratio), 2)} of the home score. So do not claim "
-        "that prFBA predicts function more accurately than PICRUSt2: this benchmark cannot "
+        "that PrGR predicts function more accurately than PICRUSt2: this benchmark cannot "
         "support that in either direction, which is why the controlled comparison was built, "
         "and its result does not favour us. What does survive here is coverage and abstention, a "
         "design difference rather than a measurement; the shape of precision decay with novelty, "
-        "within each method; and prFBA's own validation, whose output is a BV-BRC genome, so "
-        "that truth is the operative one there. A fair cross-method ranking needs a truth "
-        "neither system authors, which is exactly what the shared-reference k-fold benchmark "
-        f"provides. Conditional on prFBA answering: {n:,} of the {dl['_meta']['n_amplicons']:,} "
-        f"amplicons whose source genome is in both databases; shipped {rule}, {DEPTH}-hit "
+        "within each method; and PrGR's own validation, whose output is a BV-BRC genome, so "
+        "that truth is the operative one there. A fair cross-method ranking needs one annotation "
+        "that both methods are built on and scored in, which is what the shared-reference k-fold "
+        f"benchmark provides. Conditional on PrGR answering: {n:,} of the {dl['_meta']['n_amplicons']:,} "
+        f"amplicons whose source genome is in both databases; {rule}, {DEPTH}-hit "
         "records; source annotation_dialect.json."))
     return s
 
@@ -2478,16 +2938,19 @@ def s13b_dialect(prs, D):
 def s14_depth(prs, D):
     """Depth 100 is the standard: what the 20 -> 100 hit record changed, and what it left."""
     s = blank(prs)
-    title(s, "Depth 100 is now the standard",
-          sub="Every record keeps 100 hits, not 20 · chart: self-exclusion, exact-tie union")
     regs = list(REG_LABEL)
-    # abstention decomposition, shipped exact-tie union: (amplicons, abstained, emptied)
+    # abstention decomposition, exact-tie union: (amplicons, abstained, emptied)
     (n20, a20, e20), (n100, a100, e100) = D["absd"]["d20"], D["absd"]["d100"]
+    title(s, f"Keeping 100 hits cuts abstention from {rd(100 * a20 / n20, 0)}% to "
+             f"{rd(100 * a100 / n100, 1)}%",
+          sub="Every record now keeps 100 hits instead of 20")
     # both bars per depth as % of amplicons: the drop in abstention is the drop in emptying
-    vbar(s, M, BODY_TOP, 5.3, 4.95, ["Abstaining", "Record emptied"],
-         [("Depth 20", [100.0 * a20 / n20, 100.0 * e20 / n20]),
-          ("Depth 100", [100.0 * a100 / n100, 100.0 * e100 / n100])],
-         colors=[MUTED, TEAL], fmt='0.0"%"', vmin=0, vmax=30, gap=70)
+    ch = vbar(s, M, BODY_TOP + 0.05, 7.6, 4.7, ["Abstaining", "Every kept hit removed"],
+              [("20 hits kept", [100.0 * a20 / n20, 100.0 * e20 / n20]),
+               ("100 hits kept", [100.0 * a100 / n100, 100.0 * e100 / n100])],
+              colors=[MUTED, TEAL], fmt='0.0"%"', vmin=0, vmax=28, gap=70, cat_size=14,
+              label_size=14)
+    chart_title(ch, "Share of amplicons, source and near relatives removed")
 
     def per_region(tree, key):
         return [D["taxd"][tree]["regions"][r]["anchor"]["exclude_0.987"]["all"]["all"]
@@ -2512,18 +2975,22 @@ def s14_depth(prs, D):
         return sum(1 for x in p if x["significant"]), len(p), p
 
     m20, m100 = pairs("d20"), pairs("L100")
-    table(s, 6.3, BODY_TOP + 0.05, W - M - 6.3, [
-        ["Self-exclusion metric", "Depth 20", "Depth 100"],
-        ["Population genus", genus("d20", "correct_population"),
-         genus("L100", "correct_population")],
-        ["Population gene capture", genes("d20"), genes("L100")],
-        ["Gap to PICRUSt2 (union)", gap("d20"), gap("d100")],
-        ["Region pairs that differ", f"{m20[0]}/{m20[1]}", f"{m100[0]}/{m100[1]}"],
-    ], col_w=[3.03, 1.7, 1.7], size=15, row_h=0.66, emph_col=2)
-    takeaway(s, f"Still emptied at depth 100: {e100:,} amplicons", 6.3, BODY_TOP + 3.75,
-             W - M - 6.3, h=0.5)
-    footer(s, f"Original panel, {n100:,} amplicons, τ = 0.987 · table: legacy reducer, the "
-              "only rule with a depth-20 headline scoring, unless marked")
+    dp = D["upd"]["depth"]
+    if sum(dp["emptied"].values()) != e100 or sum(dp["abstained"].values()) != a100:
+        raise SystemExit("s14_depth: the per-region depth counts disagree with the pooled ones")
+    two = ("FullLength16S", "V4")
+    em2 = sum(dp["emptied"][r] for r in two)
+    left2 = sum(dp["still_empty"]["5000"][r] for r in two)
+    x2 = M + 7.6 + 0.4
+    w2 = W - M - x2
+    arrow_value(stat(s, x2, BODY_TOP + 0.35, w2, f"{gap('d20')} → {gap('d100')}",
+                     "EC F1 gap to PICRUSt2 as shipped (next section)", vsize=28, h=1.6))
+    stat(s, x2, BODY_TOP + 2.35, w2, f"{left2} of {em2:,}",
+         "emptied full-length and V4 records stay empty at 5,000 hits", vsize=28, h=1.6)
+    tf = takeaway(s, "Most abstentions come from a short hit list, not a missing relative", M,
+                  BODY_TOP + 4.85, W - 2 * M, h=0.45)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, f"Original panel, {n100:,} amplicons · source removed at 0.987 · exact-tie selection")
     same = [f"{REG_LABEL[x['region_a']]} with {REG_LABEL[x['region_b']]}"
             for x in m100[2] if not x["significant"]]
     shift = max(abs(a - b) for a, b in zip(per_region("d20", "correct"),
@@ -2534,13 +3001,15 @@ def s14_depth(prs, D):
     notes(s,
           f"Since the depth-100 rerun every amplicon record keeps the best 100 of the 500 "
           f"shortlisted references instead of 20, and the depth-20 trees survive only as the "
-          f"baseline. Under the shipped exact-tie union, self-exclusion abstention fell from "
+          f"baseline. Under the exact-tie union, self-exclusion abstention fell from "
           f"{a20:,} amplicons ({100 * a20 / n20:.1f}%) to {a100:,} ({100 * a100 / n100:.1f}%), "
           f"and the abstentions with surviving hits barely moved ({a20 - e20} against "
           f"{a100 - e100}), so the whole drop is records that exclusion no longer empties; "
           f"their share of the abstentions fell from {100 * e20 / a20:.1f}% to "
           f"{100 * e100 / a100:.1f}% (the chart gives both as shares of all amplicons). "
-          f"Under the legacy reducer that tab:main uses, population "
+          f"The rest of the comparison exists only for the legacy reducer, the one rule scored in "
+          f"full at depth 20 (so its depth-100 values differ from the exact-tie ones on the "
+          f"slides before). Under it, population "
           f"genus accuracy rose from {genus('d20', 'correct_population')} to "
           f"{genus('L100', 'correct_population')} and population gene capture from "
           f"{genes('d20')} to {genes('L100')}, while conditional genus accuracy moved by at "
@@ -2554,7 +3023,7 @@ def s14_depth(prs, D):
                  "lead" if D["gapci"]["legacy"][0] > 0 else "deficit",
                  sg(D["gapci"]["legacy"][1], 4), sg(D["gapci"]["legacy"][2], 4),
                  "only just " if min(map(abs, D["gapci"]["legacy"][1:])) < 0.002 else ""))
-          + " (next slide). The "
+          + ". The "
           f"paired McNemar test now separates {m100[0]} of {m100[1]} region pairs at genus "
           f"under the legacy reducer instead of all {m20[1]}; the ones that no longer differ "
           f"are {', '.join(same[:-1])} and {same[-1]}. What remains: {e100:,} amplicons are "
@@ -2563,7 +3032,16 @@ def s14_depth(prs, D):
           f"the top score, so their tie cluster is wider than the shortlist itself. The depth "
           f"probe that motivated the rerun ({pr['_meta']['n_sampled']} emptied amplicons "
           f"re-aligned at depth 500, {100 * pr['recovery']['rate']:.1f}% recovered) had "
-          f"predicted most of this. Sources: prfba_selection.json, "
+          f"predicted most of this. For two inputs the emptied records were then searched "
+          f"again (2026-12-20) with the same search, keeping 500 hits and, for those still "
+          f"empty, 5,000: of the {dp['emptied']['FullLength16S']} full-length records emptied "
+          f"(of {dp['abstained']['FullLength16S']} abstentions) {dp['still_empty']['500']['FullLength16S']} "
+          f"stay empty at 500 and {dp['still_empty']['5000']['FullLength16S']} at 5,000; of the "
+          f"{dp['emptied']['V4']:,} V4 records (of {dp['abstained']['V4']:,}) "
+          f"{dp['still_empty']['500']['V4']} and {dp['still_empty']['5000']['V4']}. So these "
+          f"abstentions come from record depth, not from a missing relative. The benchmark itself "
+          f"stays at depth 100; the 10,000-genome flux panel uses the deeper records "
+          f"(gem_flux_validation/PANEL10K_DESIGN.md, Outcome). Sources: prfba_selection.json, "
           f"taxacc_region_summary.json, gene_capture_by_region.json, mcnemar_regions.json and "
           f"comparison_summary.json in region_validation and region_validation_d100[_legacy]; "
           f"region_validation_d100/D100_VS_D20.md sections 2 and 5 hold the same comparison "
@@ -2575,106 +3053,102 @@ def s15_next(prs, D):
     s = blank(prs)
     background(s, DEEP)
     title(s, "Where this leaves us", dark=True)
-    # C12 under amendment A-C12: only once controls.json is bound to the rerun's summary
     c12 = D["ctl"]["C12"]
-    cm = c12.get("measured") or {}
-    rescored = D["c12_rescored"]
-    if rescored:
-        c12_item = "C12 amended: " + ("passes" if c12["status"] == "pass" else "still fails")
-        valid = D["kg"]["headline"].get("valid")
-        c12_note = (
-            f"C12 {'passes' if c12['status'] == 'pass' else 'still fails'} on the rerun "
-            f"({cm['n_truth_models_gated']} gated truth rows, {cm['n_models_gated']} of "
-            f"{cm['n_models']:,} rows gated), so the leave-genus-out artefact is "
-            + ("valid under the amendment. " if valid else
-               "still marked invalid; as pre-committed, the failure is reported and nothing "
-               "is tuned. "))
-    else:
-        c12_item = "C12 amendment: rerun under way"
-        c12_note = "the rerun is under way. "
-    n_real = D["accmap"]["coverage"]["mag_selections"]["real_mags_gtdb_r226"]["n_mags"]
-    # Done since the deck of 2026-11-01, and what is open. The first open item is the
-    # integration placeholder the integration pass replaces (see INTEGRATION_STATUS above).
-    integ, integ_pending = integration_status(D)
-    cols = [("Done since Nov 1", MINT, ["E3 + tuned objective shipped",
-                                        "Re-scored; manuscript revised",
-                                        f"ModelSEEDpy PRs #{REVERSALS_PR}, #{MSPROB_PR} merged",
-                                        "BV-BRC builds in KBase"]),
-            ("Open", AMBER, [integ] + [full for full, _ in OPEN_ITEMS])]
+    if not (D["c12_rescored"] and c12["status"] == "pass" and D["kg"]["headline"].get("valid")):
+        raise SystemExit("s15_next: the C12 amendment no longer passes; revise this slide")
+    a = D["cons"]["fp"]["all"]["P2"]
+    if not -0.02 < a["ci95"][0] < 0:
+        raise SystemExit("s15_next: the closing line on the vote no longer holds")
+    takeaway(s, "Where it answers, the vote is within 0.02 of PICRUSt2; flux results await the rebuild",
+             M, 1.13, W - 2 * M, dark=True, size=19, h=0.45)
+    cols = [("Done", MINT, ["Relatives' vote is the default; KBase rebuilt",
+                            "E3 prices every selection size",
+                            "Reaction blend tested: not adopted",
+                            "Gene borrowing: only a backup, within a species",
+                            "MAG pipeline run on all 39 salterns samples",
+                            "Classifier and annotation benchmarks"]),
+            ("Open", AMBER, ["Flux panel: rebuild approved, not yet scored",
+                             "Function-name vote: full comparison to finish",
+                             "How closely outside annotation must match",
+                             "Second binning round for the salterns",
+                             f"Template fixes: PRs {TEMPLATE_PRS_ALL} open",
+                             "GTDB map in the validation benchmark: deferred"])]
+    top, step, bh, off = 1.75, 0.72, 0.6, 0.66
     gap = 0.4
     cw = (W - 2 * M - gap) / 2
     card = RGBColor(0x0A, 0x4A, 0x55)
     for c, (head, accent, items) in enumerate(cols):
         x = M + c * (cw + gap)
-        chip = rect(s, x, BODY_TOP, cw, 0.58, accent)
+        chip = rect(s, x, top, cw, 0.52, accent)
         tf = chip.text_frame
         tf.margin_left = Inches(0.25)
         tf.margin_top = tf.margin_bottom = 0
         tf.vertical_anchor = MSO_ANCHOR.MIDDLE
         para(tf, head, size=18, bold=True, color=INK, font=HEAD, first=True, space_after=0)
         for i, it in enumerate(items):
-            y = BODY_TOP + 0.85 + i * 1.15
-            pending = integ_pending and it == integ
-            box = rect(s, x, y, cw, 0.85, card, line=AMBER if pending else None)
-            if pending:                       # the placeholder, visibly marked
-                from pptx.enum.dml import MSO_LINE_DASH_STYLE
-                box.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-                box.line.width = Pt(2)
+            y = top + off + i * step
+            box = rect(s, x, y, cw, bh, card)
             btf = box.text_frame
-            btf.margin_left = Inches(0.95)
+            btf.margin_left = Inches(0.9)
             btf.margin_right = Inches(0.2)
             btf.margin_top = btf.margin_bottom = 0
             btf.vertical_anchor = MSO_ANCHOR.MIDDLE
-            para(btf, it, size=18, color=WHITE, first=True, space_after=0, italic=pending)
-            dot = rect(s, x + 0.25, y + 0.175, 0.5, 0.5, accent, shape=MSO_SHAPE.OVAL)
+            para(btf, it, size=17, color=WHITE, first=True, space_after=0)
+            dot = rect(s, x + 0.25, y + (bh - 0.42) / 2, 0.42, 0.42, accent, shape=MSO_SHAPE.OVAL)
             dtf = dot.text_frame
             dtf.margin_left = dtf.margin_right = dtf.margin_top = dtf.margin_bottom = 0
             dtf.vertical_anchor = MSO_ANCHOR.MIDDLE
-            para(dtf, str(i + 1), size=15, bold=True, color=INK, font=HEAD,
+            para(dtf, str(i + 1), size=14, bold=True, color=INK, font=HEAD,
                  align=PP_ALIGN.CENTER, first=True, space_after=0)
     footer(s, "github.com/freiburgermsu/prFBA  ·  github.com/freiburgermsu/prFBA_paper",
            dark=True)
     kc, ke = KBASE_D100["codif"], KBASE_D100["emilykin"]
+    n_real = D["accmap"]["coverage"]["mag_selections"]["real_mags_gtdb_r226"]["n_mags"]
     notes(s, (
-        "Done since the deck of 2026-11-01. First, every result downstream of BV-BRC gene "
-        "data is re-scored (2026-11-16) on the repaired gene-family cache of 2026-11-13; "
-        "alignments and 16S work are reused, and every number in this deck is the re-scored "
-        "one. The manuscript is re-numbered on the re-score, with the claims whose meaning it "
-        "changed rewritten, checked by four independent verifications and pushed to the "
-        "prFBA_paper main branch on 2026-11-17 (38706bd). Second, both ModelSEEDpy fixes are "
-        f"merged into freiburgermsu/ModelSEEDpy main (2026-11-17): MSProbability.prFBA's "
-        f"single-model path (pull request #{MSPROB_PR}, 4db2435), which the tuned objective "
-        f"calls, and the gapfill-reversal fix (#{REVERSALS_PR}, e6f94f6). Third, both depth-100 deployment "
-        "builds are in KBase since "
-        f"{KBASE_D100['first']}, and since {KBASE_D100['date']} as the BV-BRC-only rebuilds from "
-        f"the repaired gene-family cache (version 2 of the same objects): the codiffusion build "
-        f"({kc['n']:,} genomes from {kc['asvs']:,} ASVs) as GenomeSet {kc['ref']}, beside the "
-        f"20-hit build in workspace {kc['ws']}, and the EmilyKin build ({ke['n']:,} genomes from "
-        f"{ke['asvs']:,} ASVs) as GenomeSet {ke['ref']} in a new narrative, with "
-        f"{KBASE_D100['failed']} failed uploads (deployment_d100/logs/kbase_upload_bvbrc_d100.log; "
-        f"the {KBASE_D100['first']} GenomeSets {kc['ref_1104']} and {ke['ref_1104']} keep the "
-        "earlier mixed-annotation versions). Fourth, self-exclusion is scored at 0.995 "
-        "beside 0.987, for taxonomy and gene capture, with the real-ASV bracket. Fifth, the "
-        f"collaborators gave permission to use the {n_real} real MAGs. "
-        "Sixth, the Stage E estimator (E3) and the tuned objective (E3's p, linear cost, "
-        "gapfilled reactions at p = 0, exchange weight 1) are integrated. "
-        # PLACEHOLDER (INTEGRATION_STATUS): integration_sentence() is what the integration
-        # pass rewrites.
-        + integration_sentence(D) + " Open. The five-reaction template fix and the two curated direction "
-        "branches are open upstream as ModelSEED/ModelSEEDTemplates pull requests "
-        f"{TEMPLATE_PRS_OPEN} (filed 2026-10-27, awaiting review); the seven-reaction branch "
-        "fix-draft-atp-loops (7fd1ab1, 1f84188, 627ffaa) is open upstream as pull request "
-        f"#{DRAFT_LOOPS_PR} (opened 2026-11-12, stacked on #11). The GTDB accession map stays deferred to "
-        "future work, because wiring it in changes which genomes a GTDB hit selects. Two "
-        "faults from the audit slide also stay open: the legacy reducer's two scoring passes "
-        "disagree on self-exclusion abstentions, and in the k-means and random trees some "
-        "full-length cells' source taxon differs from the truth file's. Standing decisions: the exact-tie union is "
-        "used throughout the paper and the deck, with the legacy reducer a user option; the C12 "
-        "fix was adopted as SPEC amendment A-C12, post hoc and disclosed"
-        + ("; amendment A-C13 reran both phenotype passes on ModelSEEDpy c2e31a0"
-           if D["amend_label"] == "A-C13" else "") + "; " + c12_note +
-        "After that: close the loop to flux by propagating probability-weighted genomes "
-        "through community prFBA and validating against paired metagenomes."))
+        f"The first line: on the queries it answers, the vote's EC F1 differs from PICRUSt2's by "
+        f"{sg(a['est'], 4)} (95% CI {_cons_ci(a, 4)}), inside the 0.02 that counts and slightly "
+        "below; over all queries PICRUSt2 still leads, because PrGR abstains. "
+        "Done. First, the relatives' vote is PrGR's gene content by default since "
+        f"{VOTE_DEFAULT_ISO}, after passing its two launch gates; both depth-100 deployments were "
+        f"rebuilt with it and uploaded to KBase on {KBASE_D100['date_vote']} "
+        f"({kc['n']:,} and {ke['n']:,} genomes; "
+        "none failed). Taxonomy, abstention and the selected references stay with the exact-tie "
+        "selector. Second, E3 gives the probabilities at every selection size since 2026-12-17; "
+        "for a single selected genome the dedicated flux test found a small cost on full-length "
+        "16S. Third, adding the relatives' reaction-level vote to the voted genome (the blend) "
+        "raised flux through reactions the organism lacks, and it is not adopted "
+        "(2026-12-22). Fourth, copying a gene's annotation from a relative is accepted only as a "
+        "backup to SEED's annotation, for close matches within the same species (2026-12-22; being "
+        "implemented). Fifth, the MAG pipeline's steps 7 to 9 have run on all 39 salterns "
+        "samples, with the credit rule of 2026-12-20. Sixth, PrGR's taxonomy was compared with "
+        "the 16S classifiers, and annotation from SEED's pipeline, a local install, an existing "
+        "table and relatives with BV-BRC's own. "
+        "Earlier, since the deck of 2026-11-01: every result downstream of BV-BRC gene data was "
+        "re-scored on the repaired gene-family cache of 2026-11-13; ModelSEEDpy pull requests "
+        f"#{REVERSALS_PR} (gapfill reversals) and #{MSPROB_PR} (the single-model prFBA call) were "
+        f"merged into the fork on 2026-11-17; the collaborators gave permission to use the {n_real} "
+        "real MAGs. " + integration_sentence(D) + " "
+        "Open. The flux panel: its models were built with a gapfiller whose ATP screen was off; "
+        f"{PANEL_REBUILD}. {GAPFILL_FIXES}. "
+        "The vote on function names: names that list several functions are split into single "
+        "functions, and the method is being completed so that it can replace the vote on gene "
+        "families; the family vote stays the default until the full comparison on all groups, with "
+        "models and flux, has been reported. Outside annotation: SEED's full pipeline reproduces "
+        "BV-BRC's names and reactions about as well as BV-BRC reproduces itself, and an existing RAST "
+        "annotation of GTDB proteins gives BV-BRC's names but leaves 3 to 4% blank; how close a "
+        "source outside BV-BRC must come is not decided, so none enters PrGR yet. The second "
+        "binning round adds about 6 genomes per judging sample (5 over all five samples) without "
+        "touching a kept MAG, a third of them new species; adoption, and which reading of the test "
+        "counts, is undecided. Template fixes: ModelSEED/ModelSEEDTemplates pull requests "
+        f"{TEMPLATE_PRS_ALL} are all still open upstream (checked 2026-12-22); {LOOP_PRS}. The "
+        "GTDB map is used by the MAG pipeline; in the validation benchmark it stays deferred, "
+        "because wiring it in changes which genomes a GTDB hit selects. Two faults from the audit "
+        "slide also stay "
+        "open: the legacy reducer's two scoring passes disagree on self-exclusion abstentions, "
+        "and in the k-means and random trees some full-length cells' source taxon differs from "
+        "the truth file's. "
+        "After that: close the loop to flux by propagating probability-weighted genomes through "
+        "community prFBA and validating against paired metagenomes."))
     return s
 
 
@@ -2758,7 +3232,7 @@ def s17_crossover(prs, D):
     rows = D["magx"]
     top, bot = rows[0], rows[-1]
     rule = "exact-tie union" if MAGX_JSON.endswith("_d100.json") else "legacy reducer"
-    title(s, "No completeness at which the amplicon catches up",
+    title(s, "When both answer, the MAG always leads",
           sub=f"Paired within organism, from complete genomes down to "
               f"{bot['completeness']:.0%} drafts")
     cd = CategoryChartData()
@@ -2825,7 +3299,8 @@ def s17_crossover(prs, D):
              f"resolve rate, 100% → {bot['completeness']:.0%}: coverage degrades",
              SEA_TXT),
             (f"{rd(pop['mag'])} vs {rd(pop['amp'])}",
-             "whole-population F1, MAG vs full-length 16S", INK)]):
+             f"over all organisms 16S leads: the MAG arm answers {top['resolve_rate']:.0%}",
+             AMBER_TXT)]):
         c = stat(s, x2, BODY_TOP + 0.05 + i * 1.62, w2, v, lab, color=col, h=1.32)
         if "→" in v:
             arrow_value(c)
@@ -3028,7 +3503,11 @@ def s18c_gem_design(prs, D):
         "core each, on Gurobi. Gapfilling and ATP correction (about 90% of a model's time) have no "
         "GPU path; MSCommunity's batched GPU LP solver was tried on the 329 Biolog growth LPs "
         "and did not converge on these models (growth called wrongly on 83 to 322 of 329, "
-        "slower than Gurobi), so every LP runs on Gurobi."))
+        "slower than Gurobi), so every LP runs on Gurobi. The genome sets are exact-tie union "
+        f"builds, PrGR's gene content before {VOTE_DEFAULT_ISO}. Limit found on 2026-12-21: in "
+        "this ModelSEEDpy version the gapfiller's ATP screen blocks only its own test reaction, "
+        "which cost 31 of the 200 truth models and also affects models that pass (see the slide "
+        "on the gapfill screen)."))
     return s
 
 
@@ -3163,7 +3642,8 @@ def s18d_gem_result(prs, D):
     stat(s, x2, BODY_TOP + 1.55, w2,
          f"{pct0(100 * gr['truth']['pass'] / gr['truth']['built'])}% / "
          f"{pct0(100 * gr['s16_fl_excl']['pass'] / gr['s16_fl_excl']['built'])}%",
-         "truth / full-length 16S models passing the gates", h=1.2)
+         "truth / full-length models pass; the rest fail through a software bug", h=1.2)
+    status_chip(s, "PROVISIONAL: GAPFILL BUG")
     stat(s, x2, BODY_TOP + 3.05, w2, f"{f['n_inf']} of {f['scoreable']}",
          "truth models that grow on any scored Biolog medium", h=1.2)
     rho_ok = all(r["rho"] is not None and r["rho"] >= 0.5 for r in (f["rho"], f["rho_b"]))
@@ -3182,13 +3662,16 @@ def s18d_gem_result(prs, D):
     miss = ("; ".join(f"{short[a]} {'<' if behind(pr(m, a, n)) else '≈'} {ntxt[n]} on {mtxt[m]}"
                       for a, n, m in f["misses"])
             if 0 < len(f["misses"]) <= 2 else "")
+    v4_exch = f["misses"] and all(a == "s16_v4_excl" and n == "null_family"
+                                  and m == "flux_glc_exchange" for a, n, m in f["misses"])
     takeaway(s, ("Gene capture carries through to growth and flux" if beats and rho_ok else
+                 "Gene capture carries through; V4 leads its family baseline only slightly"
+                 if rho_ok and v4_exch else
                  (("Gene capture carries through · " if rho_ok else "") + miss) if miss else
                  "Each arm's model, scored against the truth genome's"),
              M, BODY_TOP + 4.8, W - 2 * M, h=0.45)
-    footer(s, "gem_flux_validation/data/main/summary.json · Biolog over truth-informative "
-              "organisms" + (" · self-included arms ≈ 1" if min(f["incl"].values()) >= 0.95
-                             else ""))
+    footer(s, f"Medians · gene content: exact-tie union, before {VOTE_DEFAULT} · Biolog over "
+              "truth-informative organisms · gem_flux_validation/data/main/summary.json")
     G, meta = f["G"], f["meta"]
 
     def q(m, a, b):
@@ -3231,6 +3714,19 @@ def s18d_gem_result(prs, D):
            "phosphorus or sulfur sources"
            if tp['biolog_npos']['median'] <= 0.1 * meta['n_biolog_scored_media'] else "")
         + "), so Biolog agreement is scored only on the informative organisms. "
+        "Provisional: the gate failures are a software fault, not biology. In ModelSEEDpy "
+        "c2e31a0 the gapfiller's ATP screen blocks only its own test reaction, so energy loops "
+        "enter unscreened; it costs 31 of the 200 truth models, and models that pass are affected "
+        "too. This comparison is to be rebuilt after the 10,000-genome panel, and its absolute "
+        "agreement values will move (see the slides on the "
+        "10,000-genome panel and the gapfill screen). Absolute values also carry solver noise: 40 "
+        "truth models of the 10,000-genome panel re-solved with their reactions in another order "
+        "agree with their own stored fluxes at a mean of 0.94 and a minimum of 0.61. "
+        "MAG against V4 (Amendment 4, 2026-12-11): the MAG model stays significantly ahead down to "
+        "0.2% completeness, the last level with 20 or more pairs, but part of that lead comes from "
+        "the two exclusion rules: for 118 of 169 organisms the complete MAG's pick is a genome that "
+        "V4's rule had removed, and on the other 51 the median differences are 0 (data/lowc/"
+        "RESULTS_lowc.md). "
         "Gates (gapfill succeeds, no biomass or ATP from nothing, growth on glucose, no ATP on "
         f"the empty medium) pass for {gr['truth']['pass']} of {gr['truth']['built']} truth models and "
         f"{gr['s16_fl_excl']['pass']} of {gr['s16_fl_excl']['built']} full-length 16S models; "
@@ -3366,19 +3862,40 @@ def s19_two_panel(prs, D):
 
 def s20_panel_space(prs, D):
     s = blank(prs)
-    title(s, "Stratified over-samples sparse space; random tracks it",
-          sub="Local density in the full 1024-d embedding, not in the projection")
-    # three_panel/plot_space_three.py --slide: drawn at this size, so its type reads at
-    # 11-13 pt (composition only, so independent of record depth)
-    img = os.path.join(REPO, "three_panel", "F_panel_space_three_slide.png")
-    s.shapes.add_picture(img, Inches(M), Inches(1.55), width=Inches(W - 2 * M))
+    title(s, "Stratified over-samples sparse space; random does not",
+          sub="Where each panel's picks fall, from the sparsest tenth of 16S space to the densest")
     d = D["dec3"]
+    cw = 8.6
+    ch = vbar(s, M, BODY_TOP + 0.05, cw, 4.35, [str(i) for i in range(1, 11)],
+              [("All sequences", d["population"]), ("Taxonomy-stratified", d["og"]),
+               ("k-means", d["km"]), ("Uniform random", d["rnd"])],
+              fmt="0%", vmin=0, vmax=0.27, gap=35, axis=True, cat_size=12,
+              colors=[RGBColor(0xA7, 0xB8, 0xBC)] + [PANEL_COLORS[p]
+                                                     for p in ("original", "kmeans", "random")])
+    for sr in ch.series:
+        no_labels(sr)                                       # 40 bars: read against the axis
+    ch.value_axis.major_unit = 0.05
+    ch.value_axis.tick_labels.number_format = "0%"
+    ch.value_axis.tick_labels.number_format_is_linked = False
+    chart_title(ch, "Share of picks by density decile (1 = sparsest)")
+    # three_panel/plot_space_three.py --slide draws four panels; two of its maps, cropped
+    img = os.path.join(REPO, "three_panel", "F_panel_space_three_slide.png")
+    ix, iw, ih = M + cw + 0.45, 1.8, 2.0
+    for i, (left, right, lab, p) in enumerate(((0.0, 0.195, "Stratified picks", "original"),
+                                               (0.4844, 0.6794, "Random picks", "random"))):
+        pic = s.shapes.add_picture(img, Inches(ix), Inches(BODY_TOP + 0.05 + i * 2.35), Inches(iw),
+                                   Inches(ih))
+        pic.crop_left, pic.crop_right = left, 1 - right
+        pic.crop_top, pic.crop_bottom = 0.11, 0.26
+        pic.name = f"Map: {lab}"
+        para(textbox(s, ix + iw + 0.12, BODY_TOP + 0.75 + i * 2.35, 0.95, 0.6), lab, size=13,
+             bold=True, color=PANEL_COLORS[p], first=True, space_after=0)
     sp = lambda k: 100 * sum(d[k][:2])        # noqa: E731  two sparsest deciles
-    takeaway(s, f"Two sparsest deciles: {sp('og'):.1f}% of stratified picks, "
-                f"{sp('rnd'):.1f}% of random, {sp('population'):.1f}% of sequences",
-             M, 5.95, W - 2 * M)
-    footer(s, f"Shares of on-frame picks: {d['n_og']:,} of the stratified panel's 10,000; "
-              f"all {d['n_km']:,} k-means and {d['n_rnd']:,} random picks")
+    takeaway(s, f"Two sparsest deciles: {sp('og'):.0f}% of stratified picks, "
+                f"{sp('rnd'):.0f}% of random, {sp('population'):.0f}% of sequences",
+             M, 6.15, W - 2 * M, h=0.45)
+    footer(s, f"Local density in the full 1024-d embedding, not the map · {d['n_og']:,} of the "
+              f"stratified panel's 10,000 picks are on the map; all k-means and random picks are")
     pop = [100 * v for v in d["population"]]
     notes(s, (
         "Each panel's picks are placed on density deciles of the "
@@ -3389,13 +3906,13 @@ def s20_panel_space(prs, D):
         f"The stratified panel over-weights the sparse space hardest: {sp('og'):.1f}% of its "
         f"on-frame picks come from the two sparsest deciles, which hold "
         f"{sp('population'):.1f}% of sequences, against {sp('km'):.1f}% for k-means. The "
-        f"random panel (C) tracks the population: {sp('rnd'):.1f}% from the two sparsest "
+        f"random panel tracks the population: {sp('rnd'):.1f}% from the two sparsest "
         f"deciles, and {100 * d['rnd'][9]:.1f}% of its picks in the densest decile against "
         f"the population's {100 * d['population'][9]:.1f}% (stratified "
         f"{100 * d['og'][9]:.1f}%, k-means {100 * d['km'][9]:.1f}%). The dense deciles are "
         "where a handful of species carry thousands of near-identical operons, which is "
-        "where self-exclusion empties a record, as the next slides show. The black ticks in "
-        "D are each decile's share of all sequences: the density measure is heavily tied, so "
+        "where self-exclusion empties a record, as the next slides show. The grey bars "
+        "are each decile's share of all sequences: the density measure is heavily tied, so "
         f"the deciles hold {min(pop):.1f}–{max(pop):.1f}% of sequences rather than 10% each. "
         f"Only {d['n_og']:,} of the stratified panel's organisms are on frame (the rest have "
         "short or atypical 16S, or a sequence the index credits to no admissible taxon). The "
@@ -3409,7 +3926,7 @@ def s15_kfold_design(prs, D):
     """The controlled design as one flow: panel, blocked folds, one reference, one key."""
     s = blank(prs)
     title(s, "A controlled test: one reference, one answer key",
-          sub="Neither system authors the truth it is scored against")
+          sub="Both methods are built on, and scored in, BV-BRC's annotation")
     g, f, kp = D["kg"], D["kf"], D["kplan"]
     mg = g["meta"]
     cg = g["contrasts"]["prfba_nestedcv__vs__picrust2"]["ec"]
@@ -3421,12 +3938,12 @@ def s15_kfold_design(prs, D):
         (f"{mg['n_eligible']:,} genomes", "dereplicated panel"),
         (f"{mg['n_folds']} folds", "genera held out"),
         (f"{ref:,} references", "median, shared by both"),
-        ("2 methods", f"+ {n_base} baselines"),
+        ("2 methods", "PICRUSt2 rebuilt on the shared set"),
         ("1 answer key", "BV-BRC ECs")], size=17, gap=0.36)
     for i, (v, lab, col) in enumerate([
             (f"{mg['n_cells_scored']:,}", "scored cells", TEAL),
             (f"{cg['bootstrap_n_groups']:,}", "holdout groups", TEAL),
-            (f"{sesoi}", "pre-registered effect size", AMBER_TXT)]):
+            (f"{sesoi}", "smallest F1 change that counts, set beforehand", AMBER_TXT)]):
         card = stat(s, M + i * 4.144, BODY_TOP + 2.6, 3.845, v, lab, color=col, h=2.0,
                     vsize=40)
         for p in card.text_frame.paragraphs:          # centred, like the flow above
@@ -3455,10 +3972,10 @@ def s15_kfold_design(prs, D):
         "selection chose the "
         + (f"{winners.pop()} reducer in every fold at both ranks"
            if len(winners) == 1 else "mode per fold") +
-        ", so 'prFBA' on the next slide is that rule. "
-        "The baselines are a constant (the most prevalent ECs), nn1 (copy the top-ranked "
+        ", so the arm the next slide calls PrGR, pre-registered, is that rule. "
+        f"The {n_base} baselines are a constant (the most prevalent ECs), nn1 (copy the top-ranked "
         "surviving reference), a family donor (a random same-family genome), random abstain "
-        "(prFBA's forced answers declined at random to its coverage) and clade-max (the best "
+        "(PrGR's forced answers declined at random to its coverage) and clade-max (the best "
         "genome of the nearest surviving clade, chosen against the truth: an oracle bound). "
         f"Panel caveat: an HMM check finds {D['hmm']['n_not_16s']} of "
         f"{D['hmm']['n_records']:,} panel records are not 16S and {D['hmm']['n_low_cover']} "
@@ -3470,16 +3987,17 @@ def s15_kfold_design(prs, D):
 def s16_kfold_result(prs, D):
     """The controlled result: one chart, the gap, and what the design's rule says of it."""
     s = blank(prs)
-    title(s, "Under a neutral answer key, the ranking reverses",
-          sub="Population EC F1 · leave-genus-out · one shared reference")
+    title(s, "On one shared reference, PICRUSt2 leads by "
+             f"{rd(-D['kg']['contrasts']['prfba_nestedcv__vs__picrust2']['ec']['delta_f1_population'], 2)}",
+          sub="EC F1 over all queries · genus held out · both read and are scored in BV-BRC's annotation")
     g, f = D["kg"], D["kf"]
     GREY = RGBColor(0xA7, 0xB8, 0xBC)
     arms = [("base_clade_max", "Clade-max oracle", GREY),
             ("picrust2", "PICRUSt2", AMBER),
-            ("prfba_nestedcv_forced", "prFBA, forced to answer", TEAL),
+            ("prfba_nestedcv_forced", "PrGR, forced to answer", TEAL),
             ("base_nn1", "Copy nearest reference", GREY),
-            ("prfba_nestedcv", "prFBA, pre-registered (legacy)", TEAL),
-            ("prfba_exact_tie", "prFBA, exact-tie (shipped)", TEAL),
+            ("prfba_nestedcv", "PrGR, pre-registered (legacy rule)", TEAL),
+            ("prfba_exact_tie", "PrGR, exact-tie (earlier rule)", TEAL),
             ("base_random_abstain", "Random abstain", GREY),
             ("base_constant", "Constant floor", GREY)]
     pop = lambda blk, k: blk["arms"][k]["ec"]["population"]["f1"]["value"]   # noqa: E731
@@ -3498,66 +4016,58 @@ def s16_kfold_result(prs, D):
     rx = 8.85
     rw = W - M - rx
     stat(s, rx, BODY_TOP, rw, sg(cg["delta_f1_population"]),
-         f"prFBA − PICRUSt2 · 95% CI {sg(cg['ci95'][0])} to {sg(cg['ci95'][1])}",
-         color=AMBER_TXT, h=1.4)
-    stat(s, rx, BODY_TOP + 1.58, rw, sg(fg["delta_f1_population"]),
-         "forced to answer: still behind", color=TEAL, h=1.4)
+         f"PrGR − PICRUSt2, all queries · 95% CI {sg(cg['ci95'][0])} to {sg(cg['ci95'][1])}",
+         color=AMBER_TXT, h=1.5)
+    # where the sign changes: on the queries PrGR answers, the same exact-tie rule on both designs
+    af = D["cons"]["all"]["answered_f1"]
+    ans = af["prfba_exact_tie"] - af["picrust2"]
+    bf, bp, _ = both_answer_f1(D)
+    if not (ans < 0 < bf - bp):
+        raise SystemExit("s16_kfold_result: the answered-query contrast no longer changes sign")
+    stat(s, rx, BODY_TOP + 1.7, rw, sg(ans),
+         f"where PrGR answers, exact-tie rule: as shipped it led by {rd(bf - bp)}",
+         color=AMBER_TXT, h=1.5)
+    stat(s, rx, BODY_TOP + 3.4, rw, sg(fg["delta_f1_population"]),
+         "forced to answer: still behind", color=TEAL, h=1.5)
 
-    # validity: the include-self ceiling control and the phenotype gate
-    hd = g["headline"]
-    c12_failed = "C12" in (hd.get("hard_controls_failed") or [])
-    c2h = D["c2"]["headline"]
-    c2_pass = (D["ctl"]["C2"]["status"] == "pass" and c2h["valid"]
-               and "C2" in c2h["controls_evaluated_this_run"])
-    vy = BODY_TOP + 3.16
-    card = rect(s, rx, vy, rw, 1.98, LIGHT)
-    for i, (ok, head, sub) in enumerate([
-            (c2_pass, "C2 include-self ceiling",
-             f"source recovery {D['ctl']['C2']['measured']['prfba_source_recovery']:.2f}"),
-            (not c12_failed, "C12 gapfill validity",
-             "run marked invalid · EC unchanged" if c12_failed else
-             "amended · EC unchanged" if D["c12_rescored"] else None)]):
-        py = vy + 0.2 + i * 0.86
-        pill = rect(s, rx + 0.2, py + 0.04, 0.78, 0.34, MINT if ok else AMBER, adj=0.3)
-        ptf = pill.text_frame
-        ptf.margin_left = ptf.margin_right = ptf.margin_top = ptf.margin_bottom = 0
-        ptf.vertical_anchor = MSO_ANCHOR.MIDDLE
-        para(ptf, "PASS" if ok else "FAIL", size=11.5, bold=True, color=INK,
-             align=PP_ALIGN.CENTER, first=True)
-        tf = textbox(s, rx + 1.15, py, rw - 1.3, 0.8)
-        para(tf, head, size=14, bold=True, color=INK, font=HEAD, first=True, space_after=1)
-        if sub:
-            para(tf, sub, size=12, color=MUTED, space_after=0)
+    # validity: the include-self ceiling control and the phenotype gate (notes only)
+    c12_failed = "C12" in (g["headline"].get("hard_controls_failed") or [])
     rule = {v["inner_winner"] for v in g["nested_cv"].values() if isinstance(v, dict)}
-    footer(s, f"prFBA = {'/'.join(sorted(rule))} rule, chosen in every fold · cluster "
-              f"bootstrap, {cg['bootstrap_n_groups']:,} groups")
+    footer(s, f"Top and bottom cards: the pre-registered arm · the default since {VOTE_DEFAULT}, the "
+              f"relatives' vote, scores {rd(D['cons']['all']['pop_f1']['CV'])} · "
+              f"cluster bootstrap, {cg['bootstrap_n_groups']:,} groups")
 
     ff = f["contrasts"]["prfba_nestedcv_forced__vs__picrust2"]["ec"]
     c2m = D["ctl"]["C2"]["measured"]
     notes(s, (
         f"Every arm is scored on the same {g['meta']['n_cells_scored']:,} cells against the "
         "same answer key, with abstentions counted as zero. "
-        f"prFBA reaches population EC F1 {rd(pop(g, 'prfba_nestedcv'))} against PICRUSt2's "
+        f"PrGR reaches population EC F1 {rd(pop(g, 'prfba_nestedcv'))} against PICRUSt2's "
         f"{rd(pop(g, 'picrust2'))} ({sg(cg['delta_f1_population'])}, 95% CI "
         f"{sg(cg['ci95'][0])} to {sg(cg['ci95'][1])}); forced to answer it reaches "
         f"{rd(pop(g, 'prfba_nestedcv_forced'))} and still trails by "
         f"{rd(abs(fg['delta_f1_population']))}, so about two thirds of the deficit is "
-        "abstention and the rest is in the answers. "
+        "abstention and the rest is in the answers. What reverses is the comparison on the queries "
+        f"PrGR answers: under the same exact-tie rule it led PICRUSt2 by {rd(bf - bp)} as shipped "
+        f"({rd(bf)} against {rd(bp)}, each on its own reference) and trails by {rd(-ans)} here "
+        f"({rd(af['prfba_exact_tie'])} against {rd(af['picrust2'])}). Over all queries PrGR was "
+        "already narrowly behind as shipped. "
         "The bar the design registered is nn1, copying the single top-ranked surviving "
-        f"reference: forced prFBA only ties it ({rd(pop(g, 'prfba_nestedcv_forced'))} against "
+        f"reference: forced PrGR only ties it ({rd(pop(g, 'prfba_nestedcv_forced'))} against "
         f"{rd(pop(g, 'base_nn1'))}, a margin with no paired test), the abstaining arm falls "
         f"{rd(abs(cnn['delta_f1_population']))} below it, and PICRUSt2 clears it by "
         f"{rd(p2nn['delta_f1_population'])}. "
         f"At leave-family-out the gap widens to {sg(cf['delta_f1_population'])} (forced "
-        f"{sg(ff['delta_f1_population'])}) and prFBA's skill score falls to "
+        f"{sg(ff['delta_f1_population'])}) and PrGR's skill score falls to "
         f"{sg(f['arms']['prfba_nestedcv']['ec']['skill_score'], 2)}, a point estimate whose "
         "interval against the prevalence floor spans zero; clade-max is an oracle chosen "
         "against the truth, a ceiling and not a method to beat. "
         f"These numbers do not depend on the as-shipped record depth: each fold ran its own "
-        f"alignment at k2 = {g['meta']['frozen']['prfba']['k2']}, and 'prFBA' is the "
+        f"alignment at k2 = {g['meta']['frozen']['prfba']['k2']}, and 'PrGR' is the "
         f"{'/'.join(sorted(rule))} rule that leave-one-fold-out selection picked in every fold "
-        f"(the shipped exact-tie rule scores {rd(pop(g, 'prfba_exact_tie'))}). "
-        f"Validity: the include-self ceiling control C2 passes (prFBA source recovery "
+        f"(the exact-tie rule, PrGR's gene content until {VOTE_DEFAULT_ISO}, scores "
+        f"{rd(pop(g, 'prfba_exact_tie'))}; the consensus vote that replaced it has its own slides). "
+        f"Validity: the include-self ceiling control C2 passes (PrGR source recovery "
         f"{c2m['prfba_source_recovery']:.2f}, PICRUSt2 {rd(c2m['picrust2_mean_ec_f1'])} "
         f"against a soft {c2m['picrust2_soft_threshold']} flag; data_c2/summary_incself.json "
         "and data/controls.json), " + (
@@ -3569,8 +4079,629 @@ def s16_kfold_result(prs, D):
             + (" and an updated ModelSEEDpy" if D["amend_label"] == "A-C13" else "") + "), so the "
             "leave-genus-out artefact is valid; rescoring changed no EC number, and the next "
             "three slides show why C12 failed in the pre-registered run and how the fix "
-            "cleared it. ") +
+            "cleared it. C12 was run on complete medium; it does not cover gapfilling on "
+            "glucose (see the slide on the gapfill screen). ") +
         "Sources: shared_reference/data/summary_genus.json and data_family/summary_family.json."))
+    return s
+
+
+def _cons_ci(v, d=3):
+    """'a to b' for a {"est", "ci95"} block, signed."""
+    return f"{sg(v['ci95'][0], d)} to {sg(v['ci95'][1], d)}"
+
+
+def _cons_ci_mag(v, d=3):
+    """'a to b' for a {"est", "ci95"} block whose bounds share a sign, in magnitude form (for
+    sentences that state the size of a gap: "trails by 0.006 (0.003 to 0.011)")."""
+    lo, hi = sorted(abs(x) for x in v["ci95"])
+    return f"{rd(lo, d)} to {rd(hi, d)}"
+
+
+def _card(slide, x, y, w, h, head, body, *, head_color=INK, fill=LIGHT):
+    box = rect(slide, x, y, w, h, fill)
+    tf = box.text_frame
+    tf.margin_left = tf.margin_right = Inches(0.2)
+    tf.margin_top = tf.margin_bottom = Inches(0.12)
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.word_wrap = True
+    para(tf, head, size=17, bold=True, color=head_color, font=HEAD, first=True, space_after=4)
+    para(tf, body, size=15, color=INK, space_after=0)
+    return box
+
+
+def s16b_vote_method(prs, D):
+    """The consensus vote's two launch gates (the rule itself is drawn on s06_synthetic; the notes
+    here hold the full method)."""
+    C = D["cons"]
+    lg = D["upd"]["launch"]
+    lo, c12 = lg["overall"], lg["c12"]
+    if lg["verdict"] != "PASS" or c12["verdict"] != "PASS" or c12["gated"]:
+        raise SystemExit("s16b_vote_method: a launch gate no longer passes")
+    s = blank(prs)
+    title(s, f"The vote lifts gene-family F1 from {rd(lo['f1_union'], 2)} to {rd(lo['f1_vote'], 2)}",
+          sub="Its two launch tests, both set beforehand and passed · same hits, same abstentions as "
+              "the union")
+    ch = vbar(s, M, BODY_TOP + 0.05, 8.3, 4.65, ["F1", "Precision", "Recall"],
+              [(f"Exact-tie union (until {VOTE_DEFAULT})",
+                [lo["f1_union"], lo["precision_union"], lo["recall_union"]]),
+               ("Relatives' vote (the default)",
+                [lo["f1_vote"], lo["precision_vote"], lo["recall_vote"]])],
+              fmt="0.00", vmin=0, vmax=0.95, gap=70, colors=[RGBColor(0xA7, 0xB8, 0xBC), SEAFOAM],
+              cat_size=15, label_size=15)
+    chart_title(ch, f"Gene families against the true genome, {lo['n_amplicons']:,} amplicons")
+    x2 = 9.3
+    stat(s, x2, BODY_TOP + 1.2, W - M - x2, f"{c12['gated']} of {c12['vote_rows']}",
+         "models built from the vote, gapfilled on complete medium, make ATP from nothing",
+         color=SEA_TXT,
+         h=1.9)
+    tf = takeaway(s, "Fewer wrong genes for a little less recall", M, BODY_TOP + 4.85, W - 2 * M,
+                  h=0.45)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, "Launch tests of 17 Dec · 10,000-genome panel, source removed · the vote was designed "
+              "post hoc · picrust2_matching_review/CONSENSUS_RUN_RULE.md")
+    p1 = C["all"]
+    notes(s, (
+        "The consensus vote is PrGR's default gene content: adopted as the official method on "
+        f"2026-12-16, the 16S builder's default since {VOTE_DEFAULT_ISO}. It was designed, and "
+        "first evaluated on the controlled genus-blocked benchmark, after the pre-registered "
+        "comparison there had been read, so its evaluation is post hoc. "
+        "It uses exactly the neighbourhood of the released E3 estimator: the first 100 hits "
+        "of the query's record that pass the reliability gate (coverage ≥ 0.90, |SW − edlib| "
+        "≤ 0.02) and the 0.865 family floor, one per species, each weighted by "
+        "exp(−(id₁ − id)/0.02). For every BV-BRC gene family (PGFam), q is the weighted share "
+        "of those relatives whose genome carries it; the predicted gene content is every family "
+        "with q ≥ 0.5. ECs are the families' ECs (this map reproduces the truth EC set of all "
+        "8,872 panel genomes); reactions are the families' ModelSEED reactions. "
+        "q is E3 without its family prior. E3 only prices functions that are already there; "
+        "the vote uses q to decide which families are there, so "
+        "a family most relatives carry enters although no tied reference carries it, and one "
+        "that only a tied reference carries but most relatives lack is dropped. "
+        f"Abstention is copied from the exact-tie selector ({100 * C['abstained_share']:.1f}% "
+        "of cells), so both answer exactly the same cells. A forced variant, for comparison "
+        "with the forced arms and PICRUSt2 at full coverage, answers the declined cells by "
+        "voting over the hits that pass the reliability gate without the family floor; when "
+        "no hit passes the gate it falls back to the forced legacy selection at equal weights "
+        "(3 cells), and when that is empty too it predicts nothing (32 of 63,871 cells). "
+        "Gene families, not ECs, are the unit, because the probabilistic genome the vote feeds "
+        "must carry genes, with function strings and weights, for the reconstruction and "
+        "prFBA's objective to attach reactions and probabilities to; an EC-unit vote scores "
+        f"{rd(p1['secondary']['CV_ec_minus_CV_answered']['est'], 4)} higher on answered cells "
+        "and is a diagnostic only. "
+        "Launched form: each voted family takes the function strings of all its features from "
+        "the first of its eight highest-weight carriers whose BV-BRC annotation holds it; "
+        "functions that the selected references carry only on features without a family are added "
+        "unvoted; the released E3 estimate sets the probability at every selection size; a query "
+        "whose vote is empty keeps the union genome. The MAG pipeline's own genomes do not use it "
+        "yet. "
+        "Launch gates (2026-12-17, both pre-declared). Gene capture: on the 10,000-genome panel, "
+        f"source removed at 0.987, {lo['n_amplicons']:,} answered and scoreable amplicons, "
+        f"gene-family F1 {rd(lo['f1_union'])} to {rd(lo['f1_vote'])} "
+        f"({sg(lo['delta_f1'])}, 95% CI {rd(lo['delta_f1_ci95'][0])} to "
+        f"{rd(lo['delta_f1_ci95'][1])}; bar: lower bound above −0.005), "
+        f"{sg(lg['n1']['delta_f1'])} for one selected genome and {sg(lg['n2+']['delta_f1'])} for "
+        "two or more, higher in every region; precision "
+        f"{rd(lo['precision_union'])} to {rd(lo['precision_vote'])}, recall "
+        f"{rd(lo['recall_union'])} to {rd(lo['recall_vote'])}. Energy: {c12['gated']} of "
+        f"{c12['vote_rows']} models built from vote content make ATP or biomass from water and "
+        f"protons. These are {c12['genomes']} genomes of the controlled benchmark, not of the "
+        "10,000-genome panel, each with its genus held out and each built through two gapfill "
+        "pipelines, gapfilled on complete medium (control C12; bar: no truth model and at most 10% of "
+        "the models; for glucose, see the slide on the gapfill screen). Rules and results: "
+        "GENECAP_GATE_PREDECLARE.md with genecap_vote_gate.json, and C12_VOTE_PREDECLARE.md with "
+        "C12_VOTE_RESULT.json. Both depth-100 deployments were rebuilt "
+        f"in this form and uploaded to KBase on {KBASE_D100['date_vote']} "
+        f"({KBASE_D100['codif']['n']:,} and {KBASE_D100['emilykin']['n']:,} genomes), none failed. "
+        "History: a 400-genome pilot (2026-12-09, rule written before its predictions) then "
+        "the full run (rule written 2026-12-11 before any prediction outside the pilot); the "
+        "kernel itself (K = 100, τ = 0.02) was tuned on these folds for E3, so nothing here is "
+        "blind. Manuscript: sections 'Gene content by a weighted vote of "
+        "relatives' (Methods) and 'A weighted vote of relatives narrows the controlled gap' "
+        "(Results)."))
+    return s
+
+
+def s16c_vote_result(prs, D):
+    """The vote on the controlled benchmark's population F1 axis, with the two endpoints."""
+    C = D["cons"]
+    g = D["kg"]
+    pop = lambda k: g["arms"][k]["ec"]["population"]["f1"]["value"]   # noqa: E731
+    cp = C["all"]["pop_f1"]
+    if abs(cp["prfba_exact_tie"] - pop("prfba_exact_tie")) > 5e-4 or \
+            abs(cp["picrust2"] - pop("picrust2")) > 5e-4:
+        raise SystemExit("s16c_vote_result: consensus snapshot no longer matches summary_genus")
+    s = blank(prs)
+    title(s, "Voting narrows the gap; abstention keeps the rest",
+          sub="Population EC F1 · leave-genus-out · the same cells as the k-fold result")
+    GREY = RGBColor(0xA7, 0xB8, 0xBC)
+    arms = [("Clade-max oracle", pop("base_clade_max"), GREY),
+            ("PICRUSt2", pop("picrust2"), AMBER),
+            ("Consensus vote, forced", cp["CV_forced"], SEAFOAM),
+            ("Legacy rule, forced", pop("prfba_nestedcv_forced"), TEAL),
+            ("Copy nearest reference", pop("base_nn1"), GREY),
+            ("Consensus vote (default)", cp["CV"], SEAFOAM),
+            ("Legacy rule (pre-registered)", pop("prfba_nestedcv"), TEAL),
+            ("Exact-tie union (earlier rule)", pop("prfba_exact_tie"), TEAL),
+            ("Constant floor", pop("base_constant"), GREY)]
+    arms.sort(key=lambda a: -a[1])
+    ch = hbar(s, M - 0.1, BODY_TOP - 0.05, 8.15, 5.2, [a[0] for a in arms],
+              [a[1] for a in arms], colors=[a[2] for a in arms], fmt="0.000",
+              vmin=0.0, vmax=0.9, gap=45)
+    ch.value_axis.tick_labels.number_format = "0.0"
+    ch.value_axis.tick_labels.number_format_is_linked = False
+    a = C["all"]
+    P1, P2 = a["P1_CV_minus_exact_tie_pop"], a["P2_CV_minus_picrust2_answered"]
+    gp = a["secondary"]["CV_minus_picrust2_pop"]
+    rx = 8.85
+    rw = W - M - rx
+    stat(s, rx, BODY_TOP, rw, sg(P1["est"]),
+         f"vote − exact-tie · same cells · CI {_cons_ci(P1)}", color=SEA_TXT, h=1.45)
+    fp = C["fp"]["all"]
+    stat(s, rx, BODY_TOP + 1.6, rw, sg(fp["P2"]["est"], 4),
+         f"vote − PICRUSt2, cells it answers · CI {_cons_ci(fp['P2'], 4)}", color=AMBER_TXT,
+         h=1.45)
+    stat(s, rx, BODY_TOP + 3.2, rw, sg(gp["est"]),
+         f"vote − PICRUSt2, all cells: the {100 * C['abstained_share']:.1f}% declined",
+         color=AMBER_TXT, h=1.45)
+    footer(s, f"{C['n_cells']:,} cells · cluster bootstrap, {C['n_groups']:,} groups · "
+              "a change of 0.02 counts · declared post hoc")
+    o = C["outside_pilot"]
+    fo = C["fp"]["outside_pilot"]
+    sec = a["secondary"]
+    notes(s, (
+        "Population F1 is the benchmark's primary scale (abstention scores 0), so the vote is "
+        "shown on the k-fold result's axis rather than on answered cells alone. "
+        f"P1: the vote reaches {rd(cp['CV'])} against the exact-tie rule's "
+        f"{rd(cp['prfba_exact_tie'])} at identical coverage, {sg(P1['est'])} (95% CI "
+        f"{_cons_ci(fp['P1'])}), clearing the 0.02 SESOI with its whole interval; outside the "
+        f"pilot's groups {sg(fo['P1']['est'])} ({_cons_ci(fo['P1'])}). Those outside-pilot "
+        "cells are not fresh evidence: E3's thresholded gain over the union, which the EC-unit "
+        "vote reproduces, had been scored on every answered cell before the vote was proposed, "
+        "so P1 was largely predictable. Against the legacy reducer (the pre-registered PrGR "
+        f"arm) the gain is {sg(fp['CV_minus_legacy_pop']['est'])} "
+        f"({_cons_ci(fp['CV_minus_legacy_pop'])}), its lower bound at the threshold. "
+        "Both answer the same cells from the "
+        "same hits, so the gain is all inference: on the "
+        f"{a['n_answered']:,} answered cells the vote scores {rd(a['answered_f1']['CV'])} "
+        f"against {rd(a['answered_f1']['prfba_exact_tie'])} (exact-tie) and "
+        f"{rd(a['answered_f1']['base_nn1'])} (nn1). "
+        f"P2: on those cells it trails PICRUSt2 ({rd(a['answered_f1']['picrust2'])}) by "
+        f"{rd(abs(fp['P2']['est']), 4)} (difference vote − PICRUSt2 {sg(fp['P2']['est'], 4)}, "
+        f"CI {_cons_ci(fp['P2'], 4)}); outside the pilot by {rd(abs(fo['P2']['est']), 4)} "
+        f"(difference {sg(fo['P2']['est'], 4)}, CI {_cons_ci(fo['P2'], 4)}), an interval that "
+        "excludes 0: within the SESOI, slightly below PICRUSt2, not a tie. "
+        f"PICRUSt2 still leads in population F1 by {rd(abs(fp['CV_minus_picrust2_pop']['est']))} "
+        f"({_cons_ci_mag(fp['CV_minus_picrust2_pop'])}) because the vote declines the same "
+        f"{100 * C['abstained_share']:.1f}% of cells as the selector; the abstaining vote is "
+        f"still below nn1 ({rd(cp['CV'])} vs {rd(pop('base_nn1'))}). Forced to answer, the "
+        f"vote reaches {rd(cp['CV_forced'])}, {sg(sec['CV_forced_minus_legacy_forced_pop']['est'])} "
+        "over the forced legacy arm, and trails PICRUSt2 by "
+        f"{rd(abs(fp['CVf_minus_picrust2_pop']['est']))} "
+        f"({_cons_ci_mag(fp['CVf_minus_picrust2_pop'])}), against 0.031 for the forced legacy "
+        "arm (0.033 for the forced exact-tie rule). "
+        "The gain over exact-tie holds in every fold and every region. "
+        "Gene families scored directly (PGFam F1, answered cells): vote "
+        f"{rd(a['pgfam_f1']['CV_answered']['est'])} against "
+        f"{rd(a['pgfam_f1']['exact_tie_reps_answered']['est'])} for the exact-tie union, a "
+        "gain in precision (0.73 vs 0.51) at slightly lower recall (0.48 vs 0.51). "
+        "Sources: consensus_constants.json (snapshot of picrust2_matching_review/consensus/work) "
+        "and shared_reference/data/summary_genus.json."))
+    return s
+
+
+def s16d_vote_tiers(prs, D):
+    """By rank-1 identity: level with PICRUSt2 above the family floor, behind below it."""
+    C = D["cons"]
+    st = C["all"]["strata"]
+    bands = [("tier=<0.865", "< 0.865 (PrGR declines)"), ("tier=0.865-0.945", "0.865–0.945"),
+             ("tier=>=0.945", "≥ 0.945")]
+    s = blank(prs)
+    title(s, "Near PICRUSt2 above the floor, furthest below it",
+          sub="EC F1 by identity of the nearest surviving reference · forced arms")
+    cats = [f"{lab}\n{st[k]['n']:,} cells" for k, lab in bands]
+    vbar(s, M, BODY_TOP, 8.4, 5.1, cats, [
+        ("Consensus vote, forced", [st[k]["CV_forced"] for k, _ in bands]),
+        ("PICRUSt2", [st[k]["picrust2"] for k, _ in bands]),
+        ("Legacy rule, forced", [st[k]["prfba_legacy_forced"] for k, _ in bands]),
+    ], colors=[SEAFOAM, AMBER, TEAL], fmt="0.000", vmin=0.0, vmax=1.0, gap=70)
+    lo, mid, hi = (st[k] for k, _ in bands)
+    rx = 9.3
+    rw = W - M - rx
+    ft = C["fp"]["all"]["tiers"]
+    fm, fl, fh = ft["0.865-0.945"], ft["<0.865"], ft[">=0.945"]
+    fot = C["fp"]["outside_pilot"]["tiers"]
+    stat(s, rx, BODY_TOP + 0.2, rw, sg(fm["forced_minus_picrust2"]["est"], 4),
+         f"forced vote − PICRUSt2 at 0.865–0.945 · CI {_cons_ci(fm['forced_minus_picrust2'], 4)}",
+         color=SEA_TXT, h=1.45)
+    stat(s, rx, BODY_TOP + 1.8, rw, f"{100 * fl['share_of_forced_gap']:.0f}%",
+         "of the forced gap to PICRUSt2 lies below the floor", color=AMBER_TXT, h=1.45)
+    footer(s, "Below 0.865 every cell is declined by PrGR; the forced arms answer it · "
+              "post hoc")
+    notes(s, (
+        "Cells binned by the identity of the nearest surviving reference. At ≥ 0.945 the "
+        f"forced vote is level with PICRUSt2: {rd(hi['CV_forced'])} vs {rd(hi['picrust2'])} "
+        f"({hi['n']:,} cells; difference {sg(fh['forced_minus_picrust2']['est'], 4)}, CI "
+        f"{_cons_ci(fh['forced_minus_picrust2'], 4)}; exact-tie {rd(hi['prfba_exact_tie'])}). At "
+        f"0.865–0.945 it is slightly below: {rd(mid['CV_forced'])} vs {rd(mid['picrust2'])} "
+        f"({mid['n']:,} cells; {sg(fm['forced_minus_picrust2']['est'], 4)}, CI "
+        f"{_cons_ci(fm['forced_minus_picrust2'], 4)}; outside the pilot's groups "
+        f"{sg(fot['0.865-0.945']['forced_minus_picrust2']['est'], 4)}, CI "
+        f"{_cons_ci(fot['0.865-0.945']['forced_minus_picrust2'], 4)}; exact-tie "
+        f"{rd(mid['prfba_exact_tie'])}). The bars use the forced "
+        "vote, which equals the vote except on the few above-floor cells the selector declines "
+        f"({100 * mid['abstained']:.2f}% and {100 * hi['abstained']:.2f}%). "
+        f"Below the floor ({lo['n']:,} cells, all declined by the selector) the forced "
+        f"vote reaches {rd(lo['CV_forced'])}, between forced legacy PrGR "
+        f"({rd(lo['prfba_legacy_forced'])}) and PICRUSt2 ({rd(lo['picrust2'])}). Of the forced "
+        f"vote's population gap to PICRUSt2, {100 * fl['share_of_forced_gap']:.0f}% lies below "
+        f"the floor and {100 * fm['share_of_forced_gap']:.0f}% in the 0.865–0.945 band "
+        f"(outside the pilot's groups {100 * fot['<0.865']['share_of_forced_gap']:.0f}% and "
+        f"{100 * fot['0.865-0.945']['share_of_forced_gap']:.0f}%; the ≥ 0.945 band is slightly "
+        "negative there): most of what is left lies where a vote over the hit record has no "
+        "near relative."))
+    return s
+
+
+def s16e_vote_calibration(prs, D):
+    """Reliability of q in the admitted bins, by identity tier."""
+    C = D["cons"]
+    R = C["reliability_by_tier"]
+    mid, hi = R["0.865-0.945"], R[">=0.945"]
+    keep = ["[0.5,0.7)", "[0.7,0.9)", "[0.9,1.0)"]
+    pick = lambda rows: [next(r for r in rows if r["bin"] == b) for b in keep]   # noqa: E731
+    m, h = pick(mid), pick(hi)
+    cal = C["all"]["calibration"]
+    s = blank(prs)
+    title(s, "q is overconfident when relatives are distant",
+          sub="Families the vote admits (q ≥ 0.5): share present in the truth genome")
+    cats = ["q 0.5–0.7", "q 0.7–0.9", "q 0.9–1.0"]
+    vbar(s, M, BODY_TOP, 8.4, 5.1, cats, [
+        ("Mean q (0.865–0.945)", [r["mean_q"] for r in m]),
+        ("Present, identity 0.865–0.945", [r["obs"] for r in m]),
+        ("Present, identity ≥ 0.945", [r["obs"] for r in h]),
+    ], colors=[RGBColor(0xA7, 0xB8, 0xBC), SEAFOAM, TEAL], fmt="0.00", vmin=0.0, vmax=1.0, gap=70)
+    rx = 9.3
+    rw = W - M - rx
+    stat(s, rx, BODY_TOP + 0.2, rw, f"{100 * m[0]['obs']:.0f}%",
+         f"present at q 0.5–0.7, mid identity (mean q {m[0]['mean_q']:.2f})",
+         color=AMBER_TXT, h=1.45)
+    bs = C["fp"]["brier_sample"]
+    stat(s, rx, BODY_TOP + 1.8, rw, f"{rd(cal['brier_q']['est'])} vs {rd(cal['brier_kn']['est'])}",
+         f"Brier error: q vs tied references' k/n ({rd(bs['kn_isotonic_oof']['est'])} once k/n is "
+         "recalibrated)", color=SEA_TXT, h=1.45)
+    footer(s, "Candidate families per answered cell · weighted to the full candidate set · "
+              "threshold kept at 0.5")
+    a3 = C["part3_a"]["all"]
+    notes(s, (
+        "Reliability of q among the families the vote admits, by rank-1 identity tier "
+        "(pairs weighted to the full candidate population; work/ec/reliability_by_tier.txt). "
+        f"At 0.865–0.945, families admitted at q 0.5–0.7 (mean {m[0]['mean_q']:.2f}) are present "
+        f"{100 * m[0]['obs']:.0f}% of the time, and at q ≥ 0.9 {100 * m[2]['obs']:.0f}%; at "
+        f"≥ 0.945 the same bins are present {100 * h[0]['obs']:.0f}% and "
+        f"{100 * h[2]['obs']:.0f}%. So at mid identity the 0.5 threshold admits a band of "
+        "families (q 0.5–0.7) that are more often absent than present. The threshold stays (it "
+        "defines the vote; Andrew's decision). A logistic calibration of q on (1 − id₁), "
+        "cross-fitted by fold, lowers the Brier score over all candidate families (the "
+        f"100-family sample per cell) from {rd(a3['brier_raw']['est'], 4)} to "
+        f"{rd(a3['brier_cal']['est'], 4)} ({sg(a3['brier_cal_minus_raw']['est'], 4)}, CI "
+        f"{_cons_ci(a3['brier_cal_minus_raw'], 4)}), most of it in the 0.865–0.945 band "
+        f"({rd(a3['by_tier']['0.865-0.945']['brier_raw'], 4)} → "
+        f"{rd(a3['by_tier']['0.865-0.945']['brier_cal'], 4)}); whether it would price prFBA's "
+        "objective better is untested. "
+        f"Against k/n of the tied references, q's Brier is {rd(cal['brier_q']['est'], 4)} vs "
+        f"{rd(cal['brier_kn']['est'], 4)}, over candidate families (q > 0 or k/n > 0; median "
+        "22,620 per cell). Most of that gap is calibration k/n could gain alone: k/n is 0 or 1 "
+        f"for {100 * bs['kn_weight_share_at_0_or_1']:.0f}% of the candidate weight, a family "
+        f"at k/n = 1 is present {100 * bs['kn1_presence_rate']:.0f}% of the time, and k/n "
+        "recalibrated out of fold by isotonic regression (100-family sample per cell, weighted "
+        f"to the full set) reaches {rd(bs['kn_isotonic_oof']['est'], 4)}; q still lowers Brier "
+        f"by {rd(abs(bs['q_minus_kn_isotonic']['est']), 4)} (CI "
+        f"{rd(abs(bs['q_minus_kn_isotonic']['ci95'][1]), 4)} to "
+        f"{rd(abs(bs['q_minus_kn_isotonic']['ci95'][0]), 4)}). These are not comparable with "
+        "the E3 slide's Brier scores, which are over the EC vocabulary."))
+    return s
+
+
+def s16f_vote_extensions(prs, D):
+    """Five refinements; four against the vote, the tree kernel in its own EC vote (its in-vote
+    result on the card), on the SESOI's scale."""
+    C = D["cons"]
+    a = C["all"]
+    bc = C["part3_bc"]
+    pk = bc["picked"]
+    conf = bc["confirm_outside_pilot_delta_vs_CV"]
+    pat = C["patristic"]
+    r1 = a["part2"]
+    trf = C["fp"].get("trees")          # the tree kernel outside the pilot (clarification 14)
+    bars = [("Reaction vote (the blend):\nrejected, see its flux slide",
+             r1["delta_Rrxn_minus_Rfam"]["est"], RGBColor(0xA7, 0xB8, 0xBC))]
+    if not trf:     # once confirmed, the tree kernel has its own slide; its in-vote result is the card
+        bars.append(("Tree kernel vs tuned identity (pilot only)",
+                     pat["delta_patristic_cv_minus_identity_cv"]["est"], MUTED))
+    bars += [("Down-weight near-identical 16S", conf[pk["redundancy"]]["est"], TEAL),
+             ("Flatten dense genera", conf[pk["genus"]]["est"], TEAL)]
+    s = blank(prs)
+    top = max(b[1] for b in bars)
+    title(s, f"Extensions to the vote gain at most {rd(top)} F1" if trf else
+          "Five refinements: real gains, all small",
+          sub="Each changes one thing in the vote · the lower two were set on a pilot, then confirmed "
+              "outside it")
+    box = (M - 0.1, BODY_TOP, 8.4, 4.6)
+    ch = hbar(s, *box, [b[0] for b in bars], [b[1] for b in bars],
+              colors=[b[2] for b in bars], fmt="+0.0000", vmin=0, vmax=0.022, gap=55, cat_size=13)
+    threshold_line(s, box, pin_plot(ch, 0.35, 0.2, 0.62, 0.77), 0, 0.022, 0.02,
+                   "0.02: what counts")
+    chart_title(ch, "Gain in F1 over the vote")
+    rx = 9.3
+    rw = W - M - rx
+    a3 = C["part3_a"]["all"]
+    stat(s, rx, BODY_TOP + 0.2, rw, sg(a3["brier_cal_minus_raw"]["est"], 4),
+         "Brier error, from calibrating q on distance (a fourth, small gain)", color=SEA_TXT, h=1.45)
+    n_out = C["fp"]["outside_pilot"]["distinct_answered_queries"]
+    n_all = C["fp"]["all"]["distinct_answered_queries"]
+    cpuh = 64 * n_out / n_all                    # the pilot's ~64 CPU-h for every answered query
+    if trf:
+        stat(s, rx, BODY_TOP + 1.8, rw, sg(trf["S_minus_CV"]["est"], 4),
+             f"tree weights inside the vote, cells it answers · CI {_cons_ci(trf['S_minus_CV'], 4)}",
+             color=MUTED, h=1.45)
+    else:
+        stat(s, rx, BODY_TOP + 1.8, rw, f"~{round(n_out, -3):,.0f}",
+             f"local trees to test the tree kernel outside the pilot (~{cpuh:.0f} CPU-h)",
+             color=MUTED, h=1.45)
+    tf = takeaway(s, "The blend is rejected; the other extensions are open" if trf else
+                  "All distinguishable from zero; adoption is open", M, BODY_TOP + 4.85,
+                  W - 2 * M, h=0.5)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, "Reaction F1 for the first bar, EC F1 for the others · cluster bootstrap · "
+              "post hoc")
+    def blk(v, d=4):
+        return f"{sg(v['est'], d)} ({_cons_ci(v, d)})"
+    notes(s, (
+        "Each extension changes one thing, but they were not all tested the same way. Genus "
+        "and redundancy had a setting chosen on the pilot's groups and were confirmed outside "
+        "them, paired against the vote. The reaction-level vote and the calibration have "
+        "nothing to choose and are reported on all answered cells, the calibration "
+        "cross-fitted by fold. The tree kernel was tuned on the pilot's cells, against an "
+        "identity kernel re-tuned the same way on the same neighbourhoods, and "
+        + ("then confirmed outside the pilot's groups with both widths fixed (clarification 14; "
+           "next slide). " if trf else "not yet confirmed outside them. ")
+        + f"Reaction-level vote: admits every reaction a weighted majority of relatives can make, "
+        "whichever family provides it; it can only add reactions (every relative carrying a "
+        f"family carries its reactions). It adds {r1['additions_per_cell']:.0f} per answered "
+        f"cell, {100 * r1['addition_truth_rate']:.0f}% of them true (the family vote's own "
+        f"reactions are {100 * r1['Rfam_precision_pooled']:.0f}% precise), and raises reaction "
+        f"F1 from {rd(r1['rxn_f1_Rfam']['est'])} to {rd(r1['rxn_f1_Rrxn']['est'])}, "
+        f"{blk(r1['delta_Rrxn_minus_Rfam'])}. Its gate passed, so it was tested on flux: added to "
+        "the voted genome it raised flux through reactions the organism lacks, and it is not "
+        "adopted (Andrew, 2026-12-22; see the slide on the reaction blend). "
+        "Genus flattening (each genus's total weight replaced by its largest member weight "
+        "times (total/max)^β; β = 0 gives each genus the weight of its nearest member, β = 1 "
+        f"leaves the vote unchanged; β = 0.5 chosen on the pilot's groups): "
+        f"{blk(conf[pk['genus']])} outside the pilot. Redundancy weights (each neighbour's "
+        "weight divided by its kernel-weighted count of near-identical neighbours in the "
+        f"aligned 16S; τr = 0.01 chosen on the pilot's groups): {blk(conf[pk['redundancy']])}. "
+        "Calibration of q on (1 − id₁), cross-fitted: Brier "
+        f"{blk(a3['brier_cal_minus_raw'])}, mostly at 0.865–0.945. "
+        f"Tree kernel: patristic distance on local FastTree trees, pilot's {pat['n_cells']:,} "
+        f"cells only, on the pilot's own neighbourhoods (EC numbers, one hit per genome, the query's "
+        "true domain only, no "
+        f"family floor), τd = 0.08 in all five leave-one-fold-out splits: F1 "
+        f"{rd(pat['f1_cv'], 4)} against {rd(pat['identity_f1_cv'], 4)} for an identity kernel "
+        f"tuned the same way (τ = 0.015), {blk(pat['delta_patristic_cv_minus_identity_cv'])}. "
+        + ((f"Outside the pilot's groups ({trf['T_minus_I']['n']:,} cells, a new local tree per "
+            f"query): {rd(trf['T_minus_I']['a'], 4)} against {rd(trf['T_minus_I']['b'], 4)}, "
+            f"{blk(trf['T_minus_I'])}, on the next slide. Inside the vote itself (its own "
+            "neighbourhood and families, tree weights in place of identity weights, cells it "
+            f"answers) it adds nothing: {blk(trf['S_minus_CV'])}, the card. ")
+           if trf else "")
+        + "Every extension's primary contrast is distinguishable from zero and every F1 gain over "
+        "all cells is below a third of the 0.02 SESOI. The vote was frozen before these were "
+        "tested; none is part of its reported results. The reaction-level vote is rejected; "
+        "whether to adopt any of the others is open."))
+    return s
+
+
+def s16f2_vote_trees(prs, D):
+    """The tree kernel outside the pilot (clarification 14): where it helps, and inside the vote."""
+    C = D["cons"]
+    tr, f = C["trees"], C["fp"]["trees"]
+    pr, sc = tr["primary"], tr["secondary"]
+    bt, ph = f["by_tier"], f["posthoc"]
+    nb = bt["<0.865"]["n"]
+    bars = [(f"Below the family floor, where the\nvote abstains ({nb:,} cells)", bt["<0.865"]["est"], SEAFOAM),
+            (f"Identity 0.865–0.945 ({bt['0.865-0.945']['n']:,})", bt["0.865-0.945"]["est"], TEAL),
+            (f"Identity ≥ 0.945 ({bt['>=0.945']['n']:,})", bt[">=0.945"]["est"], TEAL),
+            (f"Inside the vote, against its\nown weights ({f['S_minus_CV']['n']:,})",
+             f["S_minus_CV"]["est"], MUTED)]
+    s = blank(prs)
+    title(s, "Tree kernel gains mostly where the vote abstains",
+          sub=f"Patristic vs identity kernel · {pr['n_cells']:,} cells outside the pilot · "
+              f"{tr['trees_meta']['built'] - tr['n_ctl_trees']:,} new local trees")
+    box = (M - 0.1, BODY_TOP, 8.4, 4.6)
+    ch = hbar(s, *box, [b[0] for b in bars], [b[1] for b in bars],
+              colors=[b[2] for b in bars], fmt="+0.0000;−0.0000;0.0000", vmin=-0.004, vmax=0.022,
+              gap=55, cat_size=13)
+    from pptx.enum.chart import XL_TICK_LABEL_POSITION
+    ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW   # clear of the negative bar
+    dl = ch.series[0].points[len(bars) - 1].data_label          # the first bar reaches the line:
+    dl.has_text_frame = True                                    # its value goes inside
+    dl.text_frame.text = sg(bars[0][1], 4)
+    fr = dl.text_frame.paragraphs[0].runs[0].font
+    fr.size, fr.bold, fr.name, fr.color.rgb = Pt(14), True, BODY, WHITE
+    dl.position = XL_LABEL_POSITION.INSIDE_END
+    threshold_line(s, box, pin_plot(ch, 0.35, 0.2, 0.62, 0.77), -0.004, 0.022, 0.02,
+                   "0.02: what counts")
+    chart_title(ch, "Change in EC F1: tree weights minus identity weights")
+    rx = 9.3
+    rw = W - M - rx
+    stat(s, rx, BODY_TOP + 0.2, rw, sg(f["T_minus_I"]["est"], 4),
+         f"all cells · CI {_cons_ci(f['T_minus_I'], 4)} · confirms the pilot", color=SEA_TXT,
+         h=1.45)
+    b2, b3 = ph["below_floor_T_minus_picrust2"], ph["below_floor_T_minus_CV_forced"]
+    stat(s, rx, BODY_TOP + 1.8, rw, f"{rd(b2['a'])} vs {rd(b2['b'])}",
+         f"tree vote vs PICRUSt2 below the floor (forced vote {rd(b3['b'])}) · post hoc",
+         color=AMBER_TXT, h=1.45)
+    tf = takeaway(s, "Adds below the floor; nothing inside the vote", M, BODY_TOP + 4.85,
+                  W - 2 * M, h=0.5)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, f"EC F1 · cluster bootstrap, {pr['n_groups']:,} groups · τd = {tr['tau_d']}, "
+              f"τ = {tr['tau_i']} fixed from the pilot · folds 1–4 · clarification 14")
+    def blk(v, d=4):
+        return f"{sg(v['est'], d)} ({_cons_ci(v, d)})"
+    c = tr["controls"]
+    st = pr["status_cells"]
+    ss = sc["status_cells"]
+    notes(s, (
+        "Clarification 14 of the consensus rule, written after Andrew's go-ahead and before any "
+        "tree outside the pilot was built. One local FastTree tree (-nt -gtr -gamma, the pilot's "
+        "binary and alignment) per query outside the pilot's groups, on the pilot's own "
+        "neighbourhoods: EC numbers, the first 100 hits passing the reliability gate (200 when "
+        "fewer than 3 neighbours survive), one per genome, reference genomes of the query's true "
+        "domain only (as PICRUSt2's arm), no family floor. Patristic weights exp(−(d − dmin)/τd) at the pilot's τd = "
+        f"{tr['tau_d']}, against identity weights at the pilot's τ = {tr['tau_i']}; both fixed "
+        "before the run. "
+        f"Primary: {rd(f['T_minus_I']['a'], 4)} against {rd(f['T_minus_I']['b'], 4)}, "
+        f"{blk(f['T_minus_I'])} over {pr['n_cells']:,} cells ({st['tree']:,} with a tree; "
+        f"{st.get('lt3', 0)} cells with fewer than 3 neighbours copy their union under both "
+        f"kernels); against identity at τ = 0.02 {blk(f['T_minus_C'])}. Confirmed. Each kernel's "
+        "grid outside the pilot peaks at the pilot's width. "
+        f"By rank-1 identity: below the family floor {blk(bt['<0.865'])}, 0.865–0.945 "
+        f"{blk(bt['0.865-0.945'])}, ≥ 0.945 {blk(bt['>=0.945'])}. The prediction differs from the "
+        f"identity kernel's on {100 * pr['share_cells_T_differs_I']:.0f}% of cells. "
+        "Secondary (what adoption into the vote would mean): tree weights in place of identity "
+        "weights inside the vote's own neighbourhood and families, τd re-chosen on the pilot's "
+        f"answered cells ({sc['selection_pilot_cells']['pick']}), on the {f['S_minus_CV']['n']:,} "
+        f"answered cells outside the pilot: {blk(f['S_minus_CV'])}, not captured; against an "
+        f"identity kernel re-tuned the same way {blk(f['S_minus_SI'])}. "
+        f"{100 * (ss['tip_missing'] + ss['no_tree']) / f['S_minus_CV']['n']:.0f}% of those cells "
+        "have no local tree or a vote neighbour missing from it and keep the vote's prediction. "
+        "Post hoc, descriptive (chosen after these results were read): below the floor the "
+        f"tree vote scores {rd(b2['a'])} against PICRUSt2's {rd(b2['b'])} ({blk(b2, 3)}) and the "
+        f"forced vote's {rd(b3['b'])} ({blk(b3, 3)}); part of that lead over the forced vote is "
+        "unit and neighbourhood (restricted to the query's true domain, unlike the forced "
+        "vote's), since the identity kernel on the same neighbourhoods already "
+        f"leads it by {blk(ph['below_floor_I_minus_CV_forced'], 3)}. Over all "
+        f"{ph['all_T_minus_picrust2']['n']:,} cells outside the pilot, forced to "
+        f"answer, the tree vote scores {rd(ph['all_T_minus_picrust2']['a'])} against PICRUSt2's "
+        f"{rd(ph['all_T_minus_picrust2']['b'])} on the same cells ({blk(ph['all_T_minus_picrust2'])}), "
+        "within the SESOI; it is an EC-number vote, so it yields no gene-associated genome. On the "
+        f"vote's {ph['answered_I_minus_CV']['n']:,} answered cells outside the pilot, the same "
+        "neighbourhoods at identity weights already score "
+        f"{blk(ph['answered_I_minus_CV'])} above the vote, of which the EC unit is "
+        f"{blk(ph['answered_CV_ec_minus_CV'])}, against "
+        f"{rd(C['all']['secondary']['CV_ec_minus_CV_answered']['est'], 4)} on all "
+        f"{C['n_answered']:,} answered cells. "
+        f"Controls passed: the vote recomputed equals the stored vote ({c['c1_cv_mismatch_outside']} "
+        f"mismatches); pilot neighbourhoods rebuilt {c['c2_pilot_hoods_equal'][0]:,}/"
+        f"{c['c2_pilot_hoods_equal'][1]:,}; {c['control3_rebuilt_pilot_trees']['equal']} of "
+        f"{c['control3_rebuilt_pilot_trees']['n']} rebuilt pilot trees give identical distances; "
+        "distance code equals Bio.Phylo to 3e-16. Compute: FastTree has no GPU path; 12 workers "
+        "on FM's CPU, about 3.5 hours (TF saturated, poplar under the weekend exception). "
+        "Source: consensus/work/trees (summary.json, cells.csv.gz, posthoc_paired.json)."))
+    return s
+
+
+def s16g_vote_flux(prs, D):
+    """The vote's two flux tests: Stage O (truth-absent flux) and the GEM harness."""
+    C = D["cons"]
+    so, gem = C["stage_o"], C["gem"]
+    sof = C["fp"].get("stage_o") or so      # full precision: the summary's 5-dp bounds re-round
+    wu, wc = sof["within"]["union"]["mean_taf_mid"], sof["within"]["cons"]["mean_taf_mid"]
+    s = blank(prs)
+    title(s, "Vote models: less truth-absent flux, no Biolog gain",
+          sub="Two flux tests, both post hoc: 360 amplicons (chart) and 169 organisms (last card)")
+    status_chip(s, "GROWTH AND GLUCOSE: PROVISIONAL")
+    GREY = RGBColor(0xA7, 0xB8, 0xBC)
+    bars = [("Union, genes priced alike", wu["two_tier/lin/G0/X100"]["B"], TEAL),
+            ("Union, E3 prices", wu["est/lin/G0/X1"]["B"], TEAL),
+            ("Union, perfect prices", wu["oracle/lin/G0/X100"]["B"], GREY),
+            ("Vote, genes priced alike", wc["two_tier/lin/G0/X100"]["B"], SEAFOAM),
+            ("Vote, E3 prices", wc["est/lin/G0/X1"]["B"], SEAFOAM)]
+    ch = hbar(s, M - 0.1, BODY_TOP, 8.15, 4.6, [b[0] for b in bars], [b[1] for b in bars],
+              colors=[b[2] for b in bars], fmt="0.000", vmin=0.0, vmax=0.16, gap=50, cat_size=13)
+    chart_title(ch, "Share of flux on reactions the organism lacks (all amplicons)")
+    q1 = sof["Q1_two_tier_taf_mid"]["B"]
+    pr = gem["primary"]
+    n_sig = sum(1 for v in pr.values() if v.get("q_bh") is not None and v["q_bh"] < 0.05)
+    fb = pr["biolog_jaccard|cons_fl-s16_fl_excl"]
+    pf = gem["pgfam_f1"]["v4"]["cons_minus_shipped"]
+    rx = 8.85
+    rw = W - M - rx
+    stat(s, rx, BODY_TOP, rw, sg(q1["est"]),
+         f"vote − union, that flux, genes priced alike · CI {sg(q1['ci95'][0])} to "
+         f"{sg(q1['ci95'][1])}", color=SEA_TXT, h=1.45)
+    stat(s, rx, BODY_TOP + 1.6, rw, sg(pf["mean_diff"]),
+         "gene-family F1, vote − exact-tie union, V4 16S (all 200 organisms)",
+         color=SEA_TXT, h=1.45)
+    stat(s, rx, BODY_TOP + 3.2, rw, f"{n_sig} of {len(pr)}",
+         "growth and glucose-flux contrasts significant (169 organisms)", color=AMBER_TXT,
+         h=1.45)
+    tf = takeaway(s, "Better gene content; no gain in Biolog growth or glucose flux",
+                  M, BODY_TOP + 4.85, W - 2 * M, h=0.5)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, "Chart: a change of 0.01 counts, cluster bootstrap · growth and glucose: paired "
+              "Wilcoxon, corrected over 4 · consensus/work/stage_o, flux_gem")
+    sa, ua = sof["secondary"], sof["within"]
+    rb = so["rebuild_control"]
+    sec = gem["secondary"]
+    fi = pr["flux_glc_internal|cons_fl-s16_fl_excl"]
+    vb, vi = pr["biolog_jaccard|cons_v4-s16_v4_excl"], pr["flux_glc_internal|cons_v4-s16_v4_excl"]
+    vr = sec["rxn_jaccard_final|cons_v4-s16_v4_excl"]
+    vg = sec["gapfill_new|cons_v4-s16_v4_excl"]
+    pc = gem["factorial"]["fl"]["pricing_on_cons"]
+    pv = gem["factorial"]["v4"]["pricing_on_cons"]
+    def ci(v, d=3, k="ci95"):
+        return f"{sg(v[k][0], d)} to {sg(v[k][1], d)}"
+    def cim(v, d=3):
+        return _cons_ci_mag(v, d)
+    QA, QB = sof["Q1_two_tier_taf_mid"]["A"], sof["Q1_two_tier_taf_mid"]["B"]
+    TA, TB = sof["Q2_tuned_taf_mid"]["A"], sof["Q2_tuned_taf_mid"]["B"]
+    notes(s, (
+        "Two flux tests, declared in the vote's rule before any consensus model was built and detailed "
+        "in clarifications written before any of their results were scored. In the chart, 'priced "
+        "alike' is the two-tier objective (every gene-backed reaction at p = 1), 'E3 prices' the tuned "
+        "objective (E3's p, exchange weight 1), and 'perfect prices' the oracle, which charges only "
+        "the reactions the source genome lacks. Stage O: each of the "
+        "objective test's 360 amplicons rebuilt with the vote's EC set in place of the union's, "
+        "everything else unchanged (same harness, pins c2e31a0/21a8084). At matched two-tier pricing, "
+        f"truth-absent flux falls by {rd(abs(QB['est']))} (CI {cim(QB)}) at population weights and by "
+        f"{rd(abs(QA['est']))} in the multi-genome strata (CI {cim(QA)}), four times Stage O's 0.01 "
+        f"SESOI; under the tuned objective by {rd(abs(TB['est']))} (CI {cim(TB)}) and "
+        f"{rd(abs(TA['est']))} (CI {cim(TA)}). Caveat: each model's TAF is divided by its own "
+        "gene-backed flux and charges only reactions the model has that the source lacks, so it credits "
+        "the vote's precision and not its recall: in the multi-genome strata the vote's models hold "
+        f"{abs(sa['n_gene_backed']['A']['est']):.0f} fewer gene-backed reactions at a static precision "
+        f"{sg(sa['static_precision_gb']['A']['est'])} higher, and are gapfilled with "
+        f"{sa['n_gapfilled']['A']['est']:.1f} more; at population weights (single-genome selections "
+        f"carry {so['pooling_weights']['B']['n1']:.3f} of the weight) they hold about as many "
+        f"({sg(sa['n_gene_backed']['B']['est'], 0)}, CI {ci(sa['n_gene_backed']['B'], 0)}), at a "
+        f"static precision {sg(sa['static_precision_gb']['B']['est'])} higher, and are gapfilled with "
+        f"{abs(sa['n_gapfilled']['B']['est']):.1f} fewer. In the multi-genome strata pricing adds less "
+        f"on the vote's content (tuned − two-tier {sg(ua['cons']['tuned_minus_two_tier']['A']['est'])} "
+        f"vs {sg(ua['union']['tuned_minus_two_tier']['A']['est'])} on the union's), and the vote at "
+        f"two-tier pricing ({rd(wc['two_tier/lin/G0/X100']['A'])}) is below the union under oracle "
+        f"pricing ({rd(wu['oracle/lin/G0/X100']['A'])}); at population weights neither difference is "
+        "distinguishable from zero. "
+        f"Rebuild control: {rb['n_match']} of {rb['n']} union models reproduced exactly; the eighth "
+        "found a different gapfill solution of the same size (TAF moved by 0.0005). "
+        "GEM harness: the consensus genomes capture the organism's own gene families better (mean F1 "
+        f"{sg(gem['pgfam_f1']['fl']['cons_minus_shipped']['mean_diff'])} full-length 16S, "
+        f"{sg(pf['mean_diff'])} V4), but none of the four primary contrasts is significant after BH: "
+        f"full-length Biolog {sg(fb['mean_diff'])} (CI {ci(fb, k='mean_diff_ci')}, median 0, "
+        f"q {fb['q_bh']:.3f}), internal flux {sg(fi['mean_diff'])}; V4 {sg(vb['mean_diff'])} and "
+        f"{sg(vi['mean_diff'])}. V4 final reaction sets agree better ({sg(vr['mean_diff'])}, "
+        f"uncorrected) but need {vg['mean_diff']:.1f} more gapfilled reactions. Pricing the vote's "
+        "functions at q instead of 1 lowered the full-length 16S models' prFBA glucose-flux "
+        f"agreement ({sg(pc['mean_diff'])}, CI {ci(pc, k='mean_diff_ci')}; V4 {sg(pv['mean_diff'])}, "
+        f"CI {ci(pv, k='mean_diff_ci')}). Reaction-level vote models: Biolog "
+        f"{sg(gem['refinements']['cons_fl_r1']['biolog_jaccard']['mean_diff'])}, p 0.052, not "
+        "adopted after the flux test on the next slide; gapfill "
+        "scores from q_r: more gapfilled reactions the truth draft carries with a gene, slightly "
+        "worse flux. Controls passed (empty scores reproduced all 20 control organisms, 16 with a "
+        "scoreable truth model; penalty factor exact; stored fluxes reproduced 338/338). "
+        "The GEM half uses the ModelSEEDpy version whose gapfill screen was off: 121 of its 1,020 "
+        "models made ATP from nothing and are excluded, and the models that pass are affected too, "
+        "so its absolute flux values are provisional; the Stage O models, gapfilled on complete "
+        "medium, have no leak."))
     return s
 
 
@@ -3578,7 +4709,7 @@ def s17_phenotype(prs, D):
     """The phenotype readout, dark: media called wrong, the tests, and the two controls."""
     s = blank(prs)
     background(s, DEEP)
-    title(s, "Where prFBA answers, ATP barely registers the gap", dark=True,
+    title(s, "Where PrGR answers, ATP barely registers the gap", dark=True,
           sub=f"Media called wrong per genome · EC F1 gap here only {sg(PHENO_EC_GAP, 3)}")
     pa, pg = D["phatp"], D["phgf"]
     A = {k: v["controlled"] for k, v in pa["arms"].items()}
@@ -3586,11 +4717,11 @@ def s17_phenotype(prs, D):
     cnn = pa["contrasts"]["prfba_exact_tie__vs__base_nn1"]["controlled"]
     mcn_all = c["mcnemar_per_medium"]
     mcn = {m: v for m, v in mcn_all.items() if v.get("q_bh") is not None and v["q_bh"] < 0.05}
-    mcn_pic = sum(1 for v in mcn.values() if v["c"] > v["b"])      # c: PICRUSt2 right, prFBA wrong
+    mcn_pic = sum(1 for v in mcn.values() if v["c"] > v["b"])      # c: PICRUSt2 right, PrGR wrong
     n_tested = sum(1 for v in mcn_all.values() if v.get("p") is not None)
     CARD = RGBColor(0x0A, 0x4A, 0x55)
     GREY = RGBColor(0x6B, 0x87, 0x8D)
-    rows = [("PICRUSt2", "picrust2", AMBER), ("prFBA", "prfba_exact_tie", MINT),
+    rows = [("PICRUSt2", "picrust2", AMBER), ("PrGR", "prfba_exact_tie", MINT),
             ("Copy nearest reference", "base_nn1", GREY), ("Constant floor", "base_constant", GREY)]
     ch = hbar(s, M - 0.1, BODY_TOP - 0.05, 6.9, 3.85, [r[0] for r in rows],
               [A[k]["atp_hamming"]["mean"] for _, k, _ in rows], colors=[r[2] for r in rows],
@@ -3612,37 +4743,26 @@ def s17_phenotype(prs, D):
                     h=1.6, tint=CARD)
         card.text_frame.paragraphs[1].runs[0].font.color.rgb = WHITE
 
-    # the two phenotype controls, then the pointer to the diagnosis
+    # the validity check behind the gapfilled half; its cause and fix have their own slides
     gated = len(D["phgf_gated"])
     truth_rows = pg["meta"]["n_gated_out"].get("truth", 0)
     ident = (pg["meta"].get("identity_control") or {}).get("pass")
     by = BODY_TOP + 3.98
-    cws = [4.0, W - 2 * M - 0.3 - 4.0]                    # the C12 card carries most text
-    for i, (status, head, sub) in enumerate([
-            ("PASS" if ident else "FAIL", "C11 identity", "reproducible builds"),
-            ("FAIL" if gated else "PASS", "C12 gapfill validity",
-             f"{truth_rows} truth rows in {gated} genomes, zero allowed → cause and fix next"
-             if gated else
-             f"0 of {pg['meta']['n_models']:,} rows gated · "
-             f"{sum(D['phgf_pre']['meta']['n_gated_out'].values())} in the pre-registered run")]):
-        x, cw = M + sum(cws[:i]) + 0.3 * i, cws[i]
-        rect(s, x, by, cw, 1.08, CARD)
-        tx = x + 0.2
-        if status:
-            pill = rect(s, x + 0.2, by + 0.33, 0.78, 0.38, MINT if status == "PASS" else AMBER,
-                        adj=0.3)
-            ptf = pill.text_frame
-            ptf.margin_left = ptf.margin_right = ptf.margin_top = ptf.margin_bottom = 0
-            ptf.vertical_anchor = MSO_ANCHOR.MIDDLE
-            para(ptf, status, size=11.5, bold=True, color=INK, align=PP_ALIGN.CENTER, first=True)
-            tx = x + 1.15
-        tf = textbox(s, tx, by + 0.17, x + cw - tx - 0.15, 0.8, anchor=MSO_ANCHOR.MIDDLE)
-        para(tf, head, size=15, bold=True, color=WHITE if status else MINT, font=HEAD,
-             first=True, space_after=1)
-        if sub:
-            para(tf, sub, size=12.5, color=WHITE, space_after=0)
+    rect(s, M, by, W - 2 * M, 1.08, CARD)
+    pill = rect(s, M + 0.2, by + 0.35, 0.85, 0.38, AMBER if gated else MINT, adj=0.3)
+    ptf = pill.text_frame
+    ptf.margin_left = ptf.margin_right = ptf.margin_top = ptf.margin_bottom = 0
+    ptf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    para(ptf, "OPEN" if gated else "FIXED", size=11.5, bold=True, color=INK,
+         align=PP_ALIGN.CENTER, first=True)
+    tf = textbox(s, M + 1.3, by + 0.17, W - 2 * M - 1.5, 0.8, anchor=MSO_ANCHOR.MIDDLE)
+    para(tf, "Some gapfilled models made ATP from nothing", size=15, bold=True, color=WHITE,
+         font=HEAD, first=True, space_after=1)
+    para(tf, f"{truth_rows} truth rows in {gated} genomes, zero allowed" if gated else
+         f"First run: {sum(D['phgf_pre']['meta']['n_gated_out'].values())} rows · now: 0 of "
+         f"{pg['meta']['n_models']:,}, on complete medium", size=13, color=WHITE, space_after=0)
     n_atp = pa["meta"]["n_candidates_eligible"]
-    footer(s, f"{c['n_pairs']} ATP-informative of {n_atp:,} genomes · prFBA = shipped "
+    footer(s, f"{c['n_pairs']} ATP-informative of {n_atp:,} genomes · PrGR = "
               "exact-tie rule · Wilcoxon signed-rank; BH-adjusted McNemar", dark=True)
 
     med = lambda k, m: A[k][m]["median"]                                  # noqa: E731
@@ -3654,9 +4774,9 @@ def s17_phenotype(prs, D):
         "the score is the number of media called wrong against the model built from the truth "
         "genome's own annotation (which, rebuilt, scores "
         f"{A['truth']['atp_hamming']['mean']:.2f}). "
-        f"Over the {c['n_pairs']} ATP-informative genomes (prFBA answers all "
+        f"Over the {c['n_pairs']} ATP-informative genomes (PrGR answers all "
         f"{n_atp:,} assayed), where its EC-F1 gap to PICRUSt2 is "
-        f"only {sg(PHENO_EC_GAP, 3)}, prFBA calls {abs(c['delta_atp_hamming']):.2f} "
+        f"only {sg(PHENO_EC_GAP, 3)}, PrGR calls {abs(c['delta_atp_hamming']):.2f} "
         f"{'more' if c['delta_atp_hamming'] > 0 else 'fewer'} media wrong than PICRUSt2 "
         f"(Wilcoxon p = {c['wilcoxon_p']:.2f}, BH q = {c['q_bh']:.2f}): no detectable mean "
         "difference, a null and not an equivalence. "
@@ -3665,18 +4785,18 @@ def s17_phenotype(prs, D):
         + (f"= {rd(max(v['q_bh'] for v in mcn.values()))}" if len(mcn) == 1 else
            f"{rd(min(v['q_bh'] for v in mcn.values()))} to "
            f"{rd(max(v['q_bh'] for v in mcn.values()))}")
-        + f"){'' if mcn_pic == len(mcn) else f' and prFBA on {len(mcn) - mcn_pic}'}. "
-        + (f"Against copying the nearest reference, the baseline it ties on ECs, prFBA calls "
+        + f"){'' if mcn_pic == len(mcn) else f' and PrGR on {len(mcn) - mcn_pic}'}. "
+        + (f"Against copying the nearest reference, the baseline it ties on ECs, PrGR calls "
            f"{abs(cnn['delta_atp_hamming']):.2f} {more(cnn['delta_atp_hamming'])} media wrong "
            f"(q = {cnn['q_bh']:.3f}). " if nn_sig else
            f"Against copying the nearest reference, the baseline it ties on ECs, the difference "
            f"is {sg(cnn['delta_atp_hamming'], 2)} media (Wilcoxon p = {cnn['wilcoxon_p']:.2f}, "
-           f"BH q = {cnn['q_bh']:.2f}): not significant, so the phenotype does not favour prFBA "
+           f"BH q = {cnn['q_bh']:.2f}): not significant, so the phenotype does not favour PrGR "
            "over that baseline either. ") +
         "PICRUSt2's drafts share more of the truth's reactions (median reaction Jaccard "
         f"{med('picrust2', 'rxn_jaccard_draft'):.3f} against "
         f"{med('prfba_exact_tie', 'rxn_jaccard_draft'):.3f}); on reaction Jaccard, "
-        "essentiality and growth prFBA is indistinguishable from the nearest-reference "
+        "essentiality and growth PrGR is indistinguishable from the nearest-reference "
         "baseline, and those readouts are unpaired medians with no paired test specified. "
         f"The identity control C11 {'passes' if ident else 'FAILS'}: one EC set built twice "
         "gives identical models. "
@@ -3697,8 +4817,12 @@ def s17_phenotype(prs, D):
             f"pre-registered run, {D['phgf_pre']['meta']['n_gated_out'].get('truth', 0)} of "
             "them truth rows), so every genome stays in every arm's gapfilled comparison. "
             + rerun_sentence(D) +
+            " The pass holds for complete medium, on which these models were gapfilled. The "
+            "gapfiller's own ATP screen was off in this run too (re-run on 20 models, it blocked "
+            "only its own test reaction in all 20), and gapfilled on glucose instead, 11 of 30 of "
+            "the same genomes chosen because their panel models leak do leak, and 2 of 30 others."
             " The next two slides show the pre-registered failure's cause and the fix. ")) +
-        f"The phenotype arm uses the shipped exact-tie rule on {n_atp:,} "
+        f"The phenotype arm uses the exact-tie rule on {n_atp:,} "
         f"pre-specified genomes (ATP) and a {pg['meta']['n_candidates_eligible']}-genome "
         "gapfilled subsample; sources: shared_reference/data/phenotype_atp"
         + (f"{D['amend_tag']}/ and phenotype_gf{D['amend_tag']}/")
@@ -3863,40 +4987,38 @@ def s20_mag_build(prs, D):
 # ------------------------------------------- the synthetic-genome step, re-examined
 def s06b_weighting(prs, D):
     s = blank(prs)
-    title(s, "The weight is active on a minority of queries",
-          sub="What the weighting can, and cannot, claim")
-
-    titled = chart_title
-
-    cw = (W - 2 * M - 0.4) / 2
-    titled(hbar(s, M, BODY_TOP + 0.05, cw, 3.9, ["Controlled benchmark", "Deployment run"],
-                [BENCH_N1 / 100, DEPLOY_N1 / 100], colors=[TEAL, MUTED], fmt="0.0%", vmin=0,
-                vmax=1, gap=130),
-           "One genome selected: p = 1 for all")
-    titled(hbar(s, M + cw + 0.4, BODY_TOP + 0.05, cw, 3.9,
-                ["Benchmark ties", "Deploy, 2 genomes", "Deploy, 3+ genomes"],
-                [XPHYLUM_BENCH / 100, XPHYLUM_DEPLOY[0] / 100, XPHYLUM_DEPLOY[1] / 100],
-                colors=[TEAL, MUTED, MUTED], fmt="0.0%", vmin=0, vmax=1, gap=55),
-           "Multi-genome sets that span phyla")
-    tf = takeaway(s, "Where active: little flux moved; shuffled weights break more ties", M,
-                  5.75, W - 2 * M)
+    title(s, "Under k/n, most queries had no weight at all",
+          sub="Union builds, before 17 Dec · why E3 now prices single genomes too")
+    ch = hbar(s, M, BODY_TOP + 0.05, 7.6, 3.9, ["Controlled benchmark", "Deployment run"],
+              [BENCH_N1 / 100, DEPLOY_N1 / 100], colors=[TEAL, MUTED], fmt="0.0%", vmin=0,
+              vmax=1, gap=110, cat_size=14)
+    chart_title(ch, "Answered queries for which one genome is selected")
+    x2 = M + 7.6 + 0.4
+    stat(s, x2, BODY_TOP + 1.05, W - M - x2, "k/n = 1",
+         "for every function of a single selected genome: nothing to grade", color=AMBER_TXT,
+         h=1.9)
+    tf = takeaway(s, "E3 now grades single genomes too", M, 5.75, W - 2 * M)
     tf.paragraphs[0].alignment = PP_ALIGN.CENTER
-    footer(s, f"Benchmark: shipped exact-tie rule · deployment: {DEPLOY_ASVS:,} real ASVs, "
+    footer(s, f"Benchmark: exact-tie rule, k/n weights · deployment: {DEPLOY_ASVS:,} real ASVs, "
               "100-hit records")
-    notes(s, "In practice the selector usually returns a single reference, so p = 1 for every "
-             "function and prFBA reduces to a two-level parsimony objective: that holds for "
-             f"{BENCH_N1}% of answered amplicons on the controlled benchmark under the shipped "
+    notes(s, "These counts describe the k/n weight of the union builds, in use for multi-genome "
+             "selections until 2026-11-12 and for single-genome selections until 2026-12-17. "
+             "Since then E3 grades single-genome selections too, so the weight is "
+             "active on every answered query; this is the problem that change answers. "
+             "The selector usually returns a single reference, and k/n then gave p = 1 for every "
+             "function, so prFBA reduced to a two-level parsimony objective: that held for "
+             f"{BENCH_N1}% of answered amplicons on the controlled benchmark under the "
              f"exact-tie rule, and for {DEPLOY_N1}% of answered ASVs in a {DEPLOY_ASVS:,}-ASV "
              "deployment run at the same 100-hit record depth. "
-             "Where the weight is active its commonest fractional value is 0.5, and the "
+             "Where that weight was active its commonest fractional value was 0.5, and the "
              "selection size tracks database redundancy rather than query confidence: it is "
              "largest where one reference would suffice and falls to one where the query is "
-             "novel, so the hedge is allocated inversely to need. Where several genomes are "
+             "novel, so k/n allocated the hedge inversely to need. Where several genomes are "
              f"merged they are often not a pangenome: {XPHYLUM_BENCH}% of the benchmark's "
              f"multi-genome tie sets span phyla, against {XPHYLUM_DEPLOY[0]}% of two-genome and "
-             f"{XPHYLUM_DEPLOY[1]}% of larger deployment merges. Every validation arm in this "
-             "deck scores the unweighted union of the selected references' content, so no "
-             "accuracy number in them tests the weighting. Two slides do: the next tests p "
+             f"{XPHYLUM_DEPLOY[1]}% of larger deployment merges. The gene-content benchmarks "
+             "in this deck score content without weights (the union or, on its own slides, the "
+             "vote), so no accuracy number in them tests the weighting. Two slides do: the next tests p "
              "itself against the truth genomes, and the one after solves the prFBA objective "
              "on 360 benchmark amplicons in a declared, post-hoc in-silico test. On prior art: attaching a likelihood to each reaction on the "
              "same ModelSEED/KBase stack is likelihood-based gapfilling (Benedict 2014), the "
@@ -3939,19 +5061,19 @@ def s06d_wobj(prs, D):
         if not ok:
             raise SystemExit("s06d_wobj: no longer true: " + claim)
     s = blank(prs)
-    title(s, "The weight breaks ties; so does any gradation",
-          sub="Does p steer flux toward the true organism's functions?")
+    title(s, "The earlier weight broke ties; so did any gradation",
+          sub="The weight before E3, k/n: did it steer flux toward true functions?")
     cw = 7.35
     chart_title(hbar(s, M, BODY_TOP + 0.05, cw, 4.2, [a for a, _ in arms],
                      [x for _, x in arms], colors=[MUTED, MUTED, TEAL, AMBER], fmt="0.0",
                      vmin=0, gap=70),
-                "Gene-backed reactions free to vary on the optimal face")
+                "Gene-backed reactions left free among equally good solutions")
     rx, sw = M + cw + 0.4, (W - 2 * M - cw - 0.4 - 0.3) / 2
     pts = lambda x: sg(100 * x, 2)                                  # noqa: E731
     stat(s, rx, BODY_TOP + 0.35, 2 * sw + 0.3,
          f"{pts(mid['mean_delta_weighted'])} pts",
          f"truth-absent flux, % of gene-backed, real p vs two-tier [{pts(mid['ci_group'][0])}, "
-         f"{pts(mid['ci_group'][1])}]; SESOI 1 pt", h=1.5)
+         f"{pts(mid['ci_group'][1])}]; 1 pt would count", h=1.5)
     stat(s, rx, BODY_TOP + 2.15, 2 * sw + 0.3, f"{rd(100 * head, 0)}%",
          "of what an oracle weighting achieves", h=1.5)
     tf = takeaway(s, "Exchange term dominates: the weights only pick among ties", M, 5.75,
@@ -3965,7 +5087,8 @@ def s06d_wobj(prs, D):
     rsc = pool("real-shuffled", cnt)
     mn = pool("real-two_tier", "taf_face_min")
     exs = chk["exchange_term_rel_spread_ex100"]
-    notes(s, "A declared, post-hoc in-silico test of the prFBA objective (design and results: "
+    notes(s, "The weight tested here is k/n, in use before E3. "
+             "A declared, post-hoc in-silico test of the prFBA objective (design and results: "
              "region_validation/shared_reference/WEIGHTED_OBJECTIVE_TEST.md and "
              "WEIGHTED_OBJECTIVE_RESULTS.md). Each amplicon's union is built into a gapfilled "
              "ModelSEED model, and the objective is solved with real p, with every gene-backed "
@@ -4208,7 +5331,7 @@ def s23_reversal(prs, D):
 def s24_audit(prs, D):
     s = blank(prs)
     title(s, "How the work was checked",
-          sub="Checks behind the Nov 1 deck · each claim re-derived from the primary files")
+          sub="Checks since the Nov 1 deck · each claim re-derived from the primary files")
     ok, n = D100_REPORT_CHECK
     cw, gap = (W - 2 * M - 2 * 0.3) / 3, 0.3
     for i, (v, lab, col) in enumerate([
@@ -4224,12 +5347,13 @@ def s24_audit(prs, D):
     rows = [["Fault caught", "Status"],
             ["ModelSEEDpy fork drops gapfill reversals", f"fixed · fork PR #{REVERSALS_PR} merged"],
             ["ModelSEEDpy builds free demand sources", "rerun on the fix (A-C13)"],
+            ["Gapfiller's ATP screen blocked only its own test", "fix found · panel rebuild approved"],
             [f"Legacy abstentions: {tax:,} vs {sel:,}", "open"],
             ["Source-taxon mismatch, k-means/random", "open"]]
     tbl = table(s, M, BODY_TOP + 1.85, W - 2 * M, rows, col_w=[8.6, W - 2 * M - 8.6],
-                size=16, row_h=0.62, emph_col=1)
+                size=16, row_h=0.54, emph_col=1)
     for i, row in enumerate(rows[1:], 1):
-        if row[1] == "open":
+        if row[1] == "open" or "rebuild approved" in row[1]:
             for r in tbl.cell(i, 1).text_frame.paragraphs[0].runs:
                 r.font.color.rgb = AMBER_TXT
     footer(s, "Report check: region_validation_d100/D100_VS_D20.md section 5 · PR texts: "
@@ -4252,7 +5376,7 @@ def s24_audit(prs, D):
         "blocks the first step of NAD synthesis in organisms without NadB, so the fix became "
         "five reactions with L-aspartate oxidase (rxn08167) restricted forward. Faults "
         "caught on the way: the ModelSEEDpy fork's MSBuilder.build_and_gapfill drops the "
-        "gapfiller's reversals; amendment A-C12 applies them in prFBA's own gapfill step, "
+        "gapfiller's reversals; amendment A-C12 applies them in this project's own gapfill step, "
         "and the fork is fixed on a branch whose own build_and_gapfill now reproduces the "
         "harness's models, while the unfixed builder returned all four test models unable to "
         "grow (PR text: region_validation/shared_reference/PR_ModelSEEDpy_gapfill_reversals.md; "
@@ -4265,6 +5389,11 @@ def s24_audit(prs, D):
         "both passes on them; four manuscript "
         "figures were still the earlier renders under the revised captions and were "
         "re-rendered. "
+        "The latest fault (2026-12-21) is in the same library: the gapfiller's ATP screen, "
+        "meant to keep energy loops out, blocked only its own ATP test reaction in all 84 panel "
+        "models re-run, so 1,840 of 10,000 truth models failed the gate and passing models are "
+        f"affected too. {GAPFILL_FIXES}. {PANEL_REBUILD[0].upper()}{PANEL_REBUILD[1:]} (see the slide on the "
+        "gapfill screen). "
         "Two stay open: the legacy reducer's two scoring passes disagree on self-exclusion "
         f"abstentions ({tax:,} in score_taxacc's estimator path against {sel:,} in the "
         f"gene-capture selection), and in {mm[0]}–{mm[1]} full-length rows per k-means and "
@@ -4294,8 +5423,8 @@ def s06c_calibration(prs, D):
     if not D["calib_ok"]:
         raise SystemExit("calibration/assertions.json: a required check failed; not reporting")
     s = blank(prs)
-    title(s, "p(function) ranks well but is overconfident",
-          sub="Is p a calibrated probability that the function is present?")
+    title(s, "The earlier weight, p = k/n, was overconfident",
+          sub="Why E3 replaced it · where k/n varies: selections of two or more genomes")
     # observed presence at each exact p: multi-genome selections, and n = 1 for contrast
     pts = {}
     with open(os.path.join(SR, "data", "calibration", "reliability.csv")) as fh:
@@ -4398,11 +5527,11 @@ def s06c_calibration(prs, D):
     # three numbers
     sx, sw = 8.3, W - M - 8.3
     for i, (v, lab, col) in enumerate([
-            (rd(slope["est"], 2), "calibration slope (1 = calibrated)", TEAL),
+            (rd(slope["est"], 2), "calibration slope, two or more genomes (1 = calibrated)", TEAL),
             (num(skill["est"], 3), "skill over a constant, 2-way ties: CI spans 0", AMBER_TXT),
-            (sg(dF1["est"], 4), f"macro F1 gain from p ≥ 0.5 (bar: {sesoi})", AMBER_TXT)]):
+            (sg(dF1["est"], 4), f"macro F1 gain from p ≥ 0.5 ({sesoi} would count)", AMBER_TXT)]):
         stat(s, sx, BODY_TOP + 0.05 + i * 1.45, sw, v, lab, color=col, h=1.15)
-    takeaway(s, "Use p to rank, not as a probability", sx, 5.95, sw)
+    takeaway(s, "Presence rose with k/n, but more slowly", sx, 5.95, sw, size=17)
     footer(s, "Controlled genus-blocked benchmark · exact-tie rule, full reference density · EC "
               "level · intervals in the notes")
     pooled = E["all|all=all"]["union"]          # p = 1: agreeing references vs a single one
@@ -4410,15 +5539,20 @@ def s06c_calibration(prs, D):
     three = ", ".join(rd(yv, 3) for _, yv in pts[3])
     big = mu["clusters"]["group"]["largest_share_points"]
     sk3, sk4 = (E[k]["union"]["bss_vs_const"]["est"] for k in ("n3|all=all", "n4+|all=all"))
-    notes(s, "This asks whether p(function) = k/n behaves as a probability that the function is "
+    notes(s, "k/n was the weight of every build until E3 replaced it (multi-genome selections "
+             "on 2026-11-12, every selection on 2026-12-17); the results here are why. "
+             "This asks whether p(function) = k/n behaves as a probability that the function is "
              "present in the organism the amplicon came from, scored against the truth genomes "
-             "of the controlled genus-blocked benchmark (shipped exact-tie selector, full "
+             "of the controlled genus-blocked benchmark (exact-tie selector, full "
              f"reference density, EC level; the {mu['n_cells']:,} multi-genome selections among "
-             f"{E['all|all=all']['n_cells']:,} scored cells). It ranks correctly: within "
-             "selections of two, three and four genomes, observed presence rises strictly with "
+             f"{E['all|all=all']['n_cells']:,} scored cells). Where k/n varies, it ranks correctly: "
+             "within selections of two, three and four genomes, observed presence rises strictly with "
              f"p (for three genomes {three} at p = 1/3, 2/3 and 1). It is overconfident: the "
              f"probability-scale calibration slope is {rd(slope['est'], 2)} "
-             f"[{rd(slope['lo'], 2)}, {rd(slope['hi'], 2)}], a function at p = 1/2 is present "
+             f"[{rd(slope['lo'], 2)}, {rd(slope['hi'], 2)}] "
+             f"({rd(D['pfe']['all']['E0']['union_slope_wls']['est'], 2)} over all cells, one-genome "
+             "cells included, where every p is 1 and k/n cannot rank at all; the slide on the four "
+             "estimates uses all cells), a function at p = 1/2 is present "
              f"only {rd(pts[2][half][1], 3)} of the time, and p = 1 from two or more agreeing "
              f"references is present {rd(p1m['est'], 3)}, against {rd(p1s['est'], 3)} from a "
              "single reference. Over a constant confidence, p adds skill only for ties of "
@@ -4443,9 +5577,8 @@ def s17b_c12_cause(prs, D):
         rows = list(csv.DictReader(fh))
     n_leak, n_genomes = len(rows), len({r["genome"] for r in rows})
     s = blank(prs)
-    title(s, f"Why C12 {'failed' if D['c12_rescored'] else 'fails'}: ATP from nothing in "
-             f"{n_leak} models",
-          sub=("Pre-registered run · " if D["c12_rescored"] else "")
+    title(s, f"ATP from nothing in {n_leak} models, one reaction each",
+          sub=("First run, before the fix · " if D["c12_rescored"] else "")
               + "each a closed loop that one gapfilled reaction completes")
     n_models = D["vts"]["baseline"]["n"]
     rev = [r for r in rows if r["cut_bounds"] == "[-1000.0, 0.0]"]     # added in reverse
@@ -4454,14 +5587,18 @@ def s17b_c12_cause(prs, D):
         k = r["msgapfill_cut"].replace("_c0", "")
         fams.setdefault(k, [0, r["cut_bounds"] == "[-1000.0, 0.0]", r["uphill_step"]])[0] += 1
     order = sorted(fams, key=lambda k: -fams[k][0])
-    label = {k: f"{k} reversed" + (" + NadX" if "NadX" in fams[k][2] else "") if fams[k][1]
-             else f"{k} + catalase" if "rxn00006" in fams[k][2] else k
-             for k in order}
-    hbar(s, M - 0.1, BODY_TOP - 0.05, 7.0, 4.9, [label[k] for k in order],
-         [fams[k][0] for k in order], colors=[TEAL if fams[k][1] else DEEP for k in order],
-         fmt="0", vmin=0, vmax=17, gap=50)
+    # enzyme names: ModelSEED database / the text of ModelSEEDTemplates PR #11
+    enzyme = {"rxn09180": "Protoporphyrinogen oxidase", "rxn10966": "Nitrate reductase",
+              "rxn08167": "Aspartate oxidase", "rxn00381": "Adenylylsulfate hydrolase",
+              "rxn00084": "NADPH–H₂O₂ oxidoreductase"}
+    label = {k: enzyme[k] + (" reversed" if fams[k][1] else " + catalase")
+             + (" + NadX" if "NadX" in fams[k][2] else "") + f"\n{k}" for k in order}
+    ch = hbar(s, M - 0.1, BODY_TOP - 0.05, 7.6, 4.9, [label[k] for k in order],
+              [fams[k][0] for k in order], colors=[TEAL if fams[k][1] else DEEP for k in order],
+              fmt="0", vmin=0, vmax=17, gap=50)
+    chart_title(ch, "Models whose loop ends when this gapfilled reaction is removed")
 
-    rx = 7.85
+    rx = 8.45
     rw = W - M - rx
     stat(s, rx, BODY_TOP, rw, f"{n_leak} / {n_models}",
          f"rebuilt models leak · {n_genomes} genomes", color=AMBER_TXT, h=1.35)
@@ -4477,8 +5614,8 @@ def s17b_c12_cause(prs, D):
         tf = textbox(s, rx + 0.32, y + 0.06, rw - 0.45, 0.75, anchor=MSO_ANCHOR.MIDDLE)
         para(tf, head, size=14.5, bold=True, color=INK, font=HEAD, first=True, space_after=1)
         para(tf, sub, size=12.5, color=MUTED, space_after=0)
-    footer(s, f"Bars: the MSGapfill reaction whose removal ends each loop · {n_models} models, "
-              f"{n_genomes} genomes")
+    footer(s, f"{n_models} gapfilled models of {n_genomes} genomes, rebuilt · teal: added backwards "
+              "· gapfilled on complete medium")
 
     base = D["vts"]["baseline"]
     kcal = next(r["uphill_step"].split(" kcal/mol")[0].split()[-1].lstrip("+") for r in rows
@@ -4487,7 +5624,9 @@ def s17b_c12_cause(prs, D):
     n_rows = sum(D["phgf_pre"]["meta"]["n_gated_out"].values())
     assert n_rows == n_leak + n_truth, "leaking models no longer match C12's gated rows"
     notes(s, (
-        f"C12 fails on gapfilled models only: rebuilding every gapfilled model of the "
+        "The benchmark's validity check on its models (control C12: a gapfilled model must not make "
+        f"ATP or biomass from water and protons) failed in the pre-registered run, on gapfilled "
+        "models only: rebuilding every gapfilled model of the "
         f"{n_genomes} affected genomes ({n_models} models, truth first, exactly as the pipeline "
         f"orders them) reproduces the stored rows, and {n_leak} of them make ATP on water and "
         f"protons alone: these are C12's {n_rows} gated rows, since each of the {n_truth} truth "
@@ -4509,6 +5648,10 @@ def s17b_c12_cause(prs, D):
         "inlined in phenotype_fold.gapfill_block) integrates the gapfiller's new reactions but "
         f"drops its reversals; that causes no leak but left {base['no_growth']} of the "
         f"{n_models} models unable to grow (upstream ModelSEEDpy applies them). "
+        "Later context (2026-12-21): the gapfiller has a screen meant to keep such loops out, "
+        "and in ModelSEEDpy c2e31a0 it was found to block only its own ATP test reaction. That "
+        "was shown for amendment A-C13 and for the 10,000-genome panel; that it was also off in "
+        "this earlier run is an inference from the version dates. "
         "The failure is a reconstruction-pipeline artefact that touches every arm, truth "
         "included, not a property of any method. "
         "Sources: region_validation/shared_reference/EGC_C12_REPORT.md and "
@@ -4522,8 +5665,8 @@ def s17c_c12_fix(prs, D):
     n_fix = {3: "Three", 4: "Four", 5: "Five", 6: "Six"}.get(len(C12_FIX_RXNS),
                                                            str(len(C12_FIX_RXNS)))
     s = blank(prs)
-    title(s, f"{n_fix} template fixes close every gapfilled leak",
-          sub=", ".join(C12_FIX_RXNS) + ": forward only")
+    title(s, f"{n_fix} template fixes clear the complete-medium leaks",
+          sub="Catalase and the four other loop reactions set to their forward direction only")
     V = D["vts"]
     b0, br, fx = V["baseline"], V["base+rev"], V["PR1v2+rev"]
     commit = fx["templates"].rsplit("(", 1)[1].rstrip(")")      # "five-reaction fix (21a8084)"
@@ -4550,11 +5693,12 @@ def s17c_c12_fix(prs, D):
     passed = done and c12["status"] == "pass"
     if done:
         gm = D["phgf"]["meta"]
-        para(tf, "C12 passes" if passed else "C12 still fails", size=28, bold=True,
+        para(tf, "The check passes" if passed else "The check still fails", size=28, bold=True,
              color=MINT if passed else AMBER, font=HEAD, first=True, space_after=6)
         para(tf, "EC numbers unchanged", size=16, color=WHITE, space_after=4)
         para(tf, f"{sum(gm['n_gated_out'].values())} of {gm['n_models']:,} gapfilled rows "
-                 f"gated, all {n_gf} genomes", size=16, color=WHITE, space_after=0)
+                 f"gated, all {n_gf} genomes, on complete medium", size=16, color=WHITE,
+             space_after=0)
     else:
         para(tf, "C12 should pass", size=28, bold=True, color=MINT, font=HEAD, first=True,
              space_after=6)
@@ -4562,16 +5706,19 @@ def s17c_c12_fix(prs, D):
         para(tf, f"{n_gf - n_genomes} gapfilled genomes not yet tested", size=16, color=AMBER,
              space_after=0)
 
-    flow(s, M, BODY_TOP + 3.3, W - 2 * M, 1.4, [
-        ("Amend SPEC", "post hoc, disclosed"),
+    flow(s, M, BODY_TOP + 3.15, W - 2 * M, 1.4, [
+        ("Amend the protocol", "post hoc, disclosed"),
         ("ATP pass", f"{n_atp:,} genomes · " + ("re-run" if done else C12_RUN_HOURS['atp'])),
         ("Gapfilled pass", f"{n_gf} genomes · " + (
             f"{sum(D['phgf']['meta']['n_gated_out'].values())} gated" if done
             else C12_RUN_HOURS['gf'])),
-        ("Rescore", ("C11, C12 pass · valid" if passed else "C11, C12, folds"))],
+        ("Rescore", ("all checks pass · valid" if passed else "controls and folds"))],
         size=17, gap=0.4)
+    tf = takeaway(s, "Gapfilled on glucose, loops came back: see the gapfill-screen slide", M,
+                  BODY_TOP + 4.78, W - 2 * M, color=AMBER_TXT, h=0.45)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
     footer(s, f"ModelSEEDTemplates {commit}, validated first on the {n_genomes} affected "
-              "genomes · " + (("A-C13 2026-10-29; re-run on the re-scored data 2026-11-16"
+              "genomes · " + (("amended run 2026-10-29, re-run on the re-scored data 2026-11-16"
                                if D["amend_label"] == "A-C13" else
                                "run 2026-10-27/28, ModelSEEDpy pinned at the pre-registered commit")
                               if done else "run not started; needs the authors' go-ahead"))
@@ -4630,6 +5777,10 @@ def s17c_c12_fix(prs, D):
         "flip but must be re-checked. "
         f"The risk is the other {n_gf - n_genomes} gapfilled genomes, which were not part of "
         "the validation: a new leak there would leave C12 failing. ")) +
+        "Limit: this holds for gapfilling on complete medium. Gapfilled on glucose, the same "
+        "templates still gave ATP from nothing in 1,840 of the 10,000-genome panel's 9,996 truth "
+        "models (18.4%), because the gapfiller's screen was off (see the slide on the gapfill "
+        "screen). "
         "Sources: region_validation/shared_reference/C12_FIX_PLAN.md, C12_SCOPE.md and data/"
         "template_direction_audit/validation_summary.json (entries baseline, base+rev and "
         "PR1v2+rev)."))
@@ -4864,14 +6015,14 @@ def s18b_accession_map(prs, D):
     am = D["accmap"]
     ov, mt, pcache = am["coverage"]["overall"], am["match_type"], am["chosen_in_pgfam_cache"]
     real = am["coverage"]["mag_selections"]["real_mags_gtdb_r226"]
-    title(s, "A GTDB-to-BV-BRC map would let GTDB predict function",
-          sub="GTDB hits: GCA/GCF only; genes need BV-BRC IDs")
+    title(s, "The GTDB map already feeds the MAG pipeline",
+          sub="A GTDB genome has no BV-BRC gene families until its accession is linked to BV-BRC's copy")
     n, hit = ov["n"], ov["resolved"]
     flow(s, M, BODY_TOP + 0.15, W - 2 * M, 1.4, [
-        ("GTDB hit", "GCA/GCF: classify only"),
-        ("BV-BRC ID", f"new map: {100 * hit / n:.1f}%"),
-        ("PGFams", f"{pcache['nonempty']:,} cached; fetch rest"),
-        ("Model", "gene union → FBA")], size=18)
+        ("GTDB hit", "an assembly accession"),
+        ("BV-BRC genome", f"by the map: {100 * hit / n:.1f}% linked"),
+        ("Gene families", f"{pcache['nonempty']:,} cached; fetch rest"),
+        ("Model", "from the gene content")], size=18)
     other = mt["wildcard_core"] + mt["metadata_gca"] + mt["taxid_length"]
     rows = [["Linked by", "Representatives", "Share"]]
     for lab, k in (("Exact accession", mt["exact"]), ("GCF ↔ GCA swap", mt["prefix_swap"]),
@@ -4883,9 +6034,9 @@ def s18b_accession_map(prs, D):
     x2 = M + 2 * (fb + 0.42)
     w2 = W - M - x2
     stat(s, x2, BODY_TOP + 2.0, w2, f"{real['mags_anchor_mapped']} / {real['n_with_selection']}",
-         "real-MAG GTDB picks already mapped", h=1.4)
-    takeaway(s, "Deferred to future work: it changes GTDB picks", x2, BODY_TOP + 3.62,
-             w2, color=AMBER_TXT, h=0.8)
+         "GTDB picks of the collaborators' real MAGs are linked", h=1.4)
+    takeaway(s, "In use in the MAG pipeline; not yet in the validation benchmark", x2,
+             BODY_TOP + 3.62, w2, color=AMBER_TXT, h=0.8)
     footer(s, f"GTDB r226: {n:,} species representatives  ·  map built "
               f"{am['built_at'][:10]} (reference_maps/gtdb_r226_acc_to_bvbrc.tsv.gz)")
     lo, hi = ov["wilson95"]
@@ -4893,8 +6044,11 @@ def s18b_accession_map(prs, D):
         f"The MAG arm's skani search runs against the GTDB r226 sketch of {n:,} species "
         "representatives as readily as against BV-BRC genomes, but a GTDB hit carries a "
         "GCA/GCF assembly accession, whereas PGFam "
-        "gene content — and with it the synthetic-genome merge and the model — needs a "
-        "BV-BRC genome ID, so a MAG searched against GTDB can today be classified and "
+        "gene content — and with it the probabilistic genome and the model — needs a "
+        "BV-BRC genome ID. The MAG pipeline translates every GTDB hit through this map in its "
+        "first step (mag_pipeline/refs.py, translate_hits), and all 903 MAGs it built in the first "
+        "pass got their genome that way. The validation benchmark does not use the map yet: there, "
+        "a MAG searched against GTDB is classified and "
         "assessed for novelty but not given a predicted metabolism. "
         f"The map built on {am['built_at'][:10]} links {hit:,} of the {n:,} representatives "
         f"({100 * hit / n:.2f}%, Wilson 95% interval {lo:.2f}–{hi:.2f}%) to a BV-BRC "
@@ -4905,13 +6059,13 @@ def s18b_accession_map(prs, D):
         f"BioSample and {ov['deprecated_only']} with only deprecated records. "
         f"Of the {real['n_mags']} real MAGs, all {real['n_with_selection']} that have a GTDB "
         "selection already have their anchor reference mapped. "
-        f"Integration still needs a PGFam fetch: only {pcache['nonempty']:,} of the mapped "
+        f"Adding it to the benchmark still needs a PGFam fetch: only {pcache['nonempty']:,} of the mapped "
         f"genomes have non-empty cached PGFams ({pcache['empty']} are cached empty and "
         f"{pcache['absent']:,} are not cached). "
-        "Wiring it in also changes the reported GTDB selections — numeric BV-BRC IDs "
-        "escape the selector's MAG check, and an unmapped anchor changes the taxonomic call "
-        "— so the integration, and any revision of the manuscript's GTDB results, is the "
-        "authors' decision rather than a silent fix."))
+        "It would also change the benchmark's reported GTDB selections (numeric BV-BRC IDs "
+        "escape the selector's MAG check, and an unmapped anchor changes the taxonomic call), "
+        "so that step, and any revision of the manuscript's GTDB results, is the "
+        "authors' decision rather than a silent fix; it is deferred."))
     return s
 
 
@@ -5187,7 +6341,7 @@ def s06f_estimators(prs, D):
         "two (the carried-forward configuration is the first); E3 used K = 100, τ = 0.02 in all "
         "five. Caveats. About half of the union "
         "gain is recalibration that k/n can have without new information: the out-of-fold "
-        f"isotonic map of k/n alone reaches union Brier {rd(e40, 4)}. Where prFBA usually runs, "
+        f"isotonic map of k/n alone reaches union Brier {rd(e40, 4)}. Where PrGR usually lands, "
         f"one selected genome ({N1['n_cells']:,} of {A['n_cells']:,} cells), k/n gives every EC "
         f"p = 1 and cannot rank (AUROC {rd(est(N1, 'E0', 'union_auroc'), 1)}); E3 ranks them at "
         f"{rd(est(N1, 'E3', 'union_auroc'), 3)}. Thresholding E3 at q ≥ 0.5 raises macro F1 "
@@ -5198,11 +6352,24 @@ def s06f_estimators(prs, D):
         "declared after the calibration study's top-k analysis had been seen. Transfer is the "
         "main open question: the benchmark reference is about 7,000 species-dereplicated "
         "genomes per fold, production searches about 315,000, where the first 100 hits of a "
-        "well-sequenced species can all be that species. Sources: region_validation/"
+        "well-sequenced species can all be that species. E3 is the released probability at "
+        "every selection size since 2026-12-17. Sources: region_validation/"
         "shared_reference/PFUNC_ESTIMATORS_RESULTS.md and data/pfunc_estimators/scores.json "
         "(composites d100, decision_d100_all), independently re-derived in "
         "verification/VERIFICATION.md."))
     return s
+
+
+def n1_sentence(D):
+    """The dedicated n = 1 flux test, for the notes of slides that quote Stage O's stratum."""
+    e = D["upd"]["votemag"]["e3n1"]
+    a, b = (e[f"vote|{k}|internal"] for k in ("s16_fl_excl", "s16_v4_excl"))
+    f = lambda v: (f"{sg(v['mean_diff'])} [{sg(v['mean_ci95'][0])}, {sg(v['mean_ci95'][1])}], "  # noqa: E731
+                   f"n = {v['n']}")
+    return ("A dedicated test on the GEM harness (2026-12-17, after the decision to ship E3 at "
+            f"every n) found slightly lower flux agreement with the truth at n = 1: full-length "
+            f"16S {f(a)}, significant; V4 {f(b)}, inconclusive. See the slide on the vote for "
+            "MAGs and E3 at n = 1. ")
 
 
 def s06g_objective(prs, D):
@@ -5247,24 +6414,24 @@ def s06g_objective(prs, D):
     stat(s, rx, BODY_TOP + 2.15, rw, f"{sg(100 * deg['mean'] / deg['comparator_mean'], 0)}%",
          "free reactions; shuffled p cuts more, so not p's information", color=AMBER_TXT,
          h=1.5)
-    tf = takeaway(s, "Past the SESOI at n ≥ 2, now shipped there; not at n = 1", M, 5.75,
-                  W - 2 * M)
+    tf = takeaway(s, "It counts with two or more genomes, not with one; E3 now prices both", M,
+                  5.75, W - 2 * M)
     tf.paragraphs[0].alignment = PP_ALIGN.CENTER
     footer(s, f"Declared post hoc · confirm half, {C['n_rows']} amplicons held out from selection "
-              "· face midpoint · pooled n ≥ 2 unless marked")
+              "· middle of the range of optimal solutions · two or more genomes unless marked")
     pts = lambda v: sg(100 * v, 2)                                                       # noqa: E731
     ci = lambda d: f"[{pts(d['ci'][0])}, {pts(d['ci'][1])}]"                            # noqa: E731
     tun = O["tune"]["contrast_vs_shipped_tune"]["taf_face_mid"]["A"]
     notes(s, (
         "Stage O tuned the prFBA objective on the weighted-objective test's 360 amplicons, split "
         f"by holdout group into a tune half ({O['tune']['n_rows']}) and a confirm half "
-        f"({C['n_rows']}). Thirty-six configurations crossed the probability source (shipped k/n "
+        f"({C['n_rows']}). Thirty-six configurations crossed the probability source (k/n, shipped then, "
         "or Stage E's E3), the cost shape (linear or normalised log), the p given to gapfilled "
         "reactions (0, the measured 0.084, or 0.2) and the exchange weight (100, 10 or 1). The "
         "tune half selected E3's p, the shipped linear cost, gapfilled reactions at p = 0 and "
         "exchange weight 1. On the held-out confirm half, pooling the n ≥ 2 strata, it lowers "
         "the truth-absent flux at the face midpoint by "
-        f"{pts(A['mean'])} points of the two-tier gene-backed flux {ci(A)} against the shipped "
+        f"{pts(A['mean'])} points of the two-tier gene-backed flux {ci(A)} against the then-shipped "
         f"objective, past the declared SESOI of {100 * sesoi:.0f} point (tune half "
         f"{pts(tun['mean'])}). Exploratory decomposition (chart): E3's p alone, at the shipped "
         f"exchange weight, gives {pts(e3['mean'])} {ci(e3)}; lowering the exchange weight to 1, "
@@ -5283,17 +6450,23 @@ def s06g_objective(prs, D):
         f"({sg(100 * deg['mean'] / deg['comparator_mean'], 0)}%), but shuffled costs leave "
         f"{rd(shf['comparator_mean'], 1)}: any gradation breaks ties, so the degeneracy drop is "
         "not evidence of the probabilities' information. Not established for single-genome "
-        f"selections, where prFBA usually runs: {pts(n1['mean'])} {ci(n1)} on the confirm "
-        f"half's {n1['n']} rows. Caveats: the confirm half was held out from selection, not "
+        f"selections, where PrGR usually lands: {pts(n1['mean'])} {ci(n1)} on the confirm "
+        f"half's {n1['n']} rows. "
+        + n1_sentence(D) + "Caveats: the confirm half was held out from selection, not "
         "from the design (its amplicons were in the weighted-objective test, whose "
         "exchange-weight-1 arm had been seen); one holdout group holds about half of the "
         "confirm rows; uptake composition under exchange weight 1 was not recorded, and the "
-        "lower exchange weight should be tested on measured exchange data before it ships; "
+        "lower exchange weight has not been tested on measured exchange data (it ships as the "
+        "recommended call; ModelSEEDpy's own default stays at 100); "
         "truth is an annotation-level proxy; the benchmark reference is about 7,000 genomes "
         "against about 315,000 in production. Sources: region_validation/shared_reference/"
         "OBJECTIVE_TUNING_RESULTS.md; data/objective_tuning/summary.json, verification/out_c8.json "
         "(decomposition) and per_amplicon.jsonl.gz (log cost, gapfill price); independently "
-        "re-derived in verification/VERIFICATION.md."))
+        "re-derived in verification/VERIFICATION.md. The tuned objective runs through "
+        "MSProbability.prFBA, whose released single-model path failed on every call at c2e31a0; "
+        f"the fix is merged in the fork (pull request #{MSPROB_PR}, 2026-11-17), and upstream "
+        "cshenry pull request #48, which would have carried the earlier version, was closed "
+        "unmerged."))
     return s
 
 
@@ -5334,8 +6507,8 @@ def s06e_msprob(prs, D):
         "ModelSEEDpy c2e31a0 (msprobability.py l.155-201), the pinned base of the "
         "freiburgermsu fork's atp-safe-and-drain-fixes branch, not a ModelSEEDpy release; "
         "upstream cshenry/main lacks two of the failures below (the add_medium call with "
-        "environment=None and the doubled package), which the open cshenry PR #48 would "
-        "carry in. On c2e31a0, on a gapfilled single-genome model it raises on "
+        "environment=None and the doubled package); cshenry PR #48, which would have carried "
+        "them in, was closed unmerged. On c2e31a0, on a gapfilled single-genome model it raises on "
         "a bare model (TypeError: no len()), on a one-element list (AttributeError: the list has "
         "no id), and with environment=None, the default (add_medium(None) raises); with the model "
         "unwrapped it builds ElementUptakePkg twice and raises PackageError on every call, which "
@@ -5367,7 +6540,7 @@ def s17e_draft_loops(prs, D):
     """The seven-reaction direction fix, validated through ATP correction and gapfilling."""
     import math
     t7 = D["tmpl7"]
-    arms = (("truth", "Truth"), ("prfba_exact_tie", "prFBA"), ("picrust2", "PICRUSt2"),
+    arms = (("truth", "Truth"), ("prfba_exact_tie", "PrGR"), ("picrust2", "PICRUSt2"),
             ("base_nn1", "Nearest neighbour"), ("base_family_donor", "Family donor"),
             ("base_constant", "Constant"))
     method = {"prfba_exact_tie", "picrust2", "base_nn1", "base_family_donor"}
@@ -5415,15 +6588,15 @@ def s17e_draft_loops(prs, D):
     rx = M + 7.6 + 0.4
     rw = W - M - rx
     for i, (v, lab, col) in enumerate([
-            (f"{f['gated']} of {f['rows']:,}", "rows gated by C12 (pre-repair sample)", TEAL),
+            (f"{f['gated']} of {f['rows']:,}", "gapfilled rows make ATP from nothing, complete medium", TEAL),
             (f"{f['growing']:,} / {f['gapfilled']:,}", "gapfilled models still grow (pre-repair "
              "sample)", TEAL),
             (f"≤ {move:.3f}", "largest median move, essentiality or growth", TEAL)]):
         stat(s, rx, BODY_TOP + 0.05 + i * 1.45, rw, v, lab, color=col, h=1.15)
-    tf = takeaway(s, f"Safe to adopt; ModelSEEDTemplates PR #{DRAFT_LOOPS_PR} open", M, 5.85,
+    tf = takeaway(s, f"PR #{DRAFT_LOOPS_PR} open · not enough while the gapfill screen is off", M, 5.85,
                   W - 2 * M)
     tf.paragraphs[0].alignment = PP_ALIGN.CENTER
-    footer(s, "200 genomes of the 2026-10-29 sample (before the cache repair) against A-C13 · "
+    footer(s, "200 genomes of the 2026-10-29 sample (before the cache repair), against the amended run · "
               f"{f['leak_after']} drafts still leak, through a long-tail loop family")
     notes(s, (
         "Amendment A-C12's five-reaction fix (21a8084) closes the leaks in the gapfilled models, "
@@ -5437,7 +6610,7 @@ def s17e_draft_loops(prs, D):
         "fix-draft-atp-loops (7fd1ab1, validation 1f84188, results 627ffaa), pushed to the "
         f"fork, the leaking drafts fall from {f['leak_before']:,} to {f['leak_after']:,}"
         + (f" ({trans['stops_leaking']} stop leaking, none starts)" if trans else "")
-        + ". Run through prFBA's own pipeline (ATP correction, then gapfilling on complete "
+        + ". Run through this project's own pipeline (ATP correction, then gapfilling on complete "
         "medium) on all 200 genomes of the gapfilled pass, against amendment A-C13: "
         f"{f['gated']} of {f['rows']:,} rows fail the C12 gate, all {f['gapfilled']:,} gapfilled "
         "models still grow, the ATP vectors are identical in every row, the C11 identity control "
@@ -5451,6 +6624,11 @@ def s17e_draft_loops(prs, D):
         "1,000-genome ATP pass was not rerun (its readouts come from Core-V6, which the edits "
         "leave alone), pipelines that skip ATP correction or gapfill on minimal media, and the "
         f"{f['leak_after']} drafts that still leak through a different, long-tail loop family. "
+        "Later test (2026-12-21, glucose): 24 direction edits, ten of them already in open pull "
+        "requests #14 and #15, were rebuilt into 100 leaky and 60 healthy panel models with the "
+        "gapfiller as it was: 5 of the 100 still leaked and 2 of the 60 began to, because "
+        "gapfilling finds other loops. With the gapfiller's screen repaired, the edits added no "
+        "measurable gain. So template edits alone do not stop gapfilled leaks. "
         "This side study ran on the phenotype sample of 2026-10-29, before the BV-BRC cache "
         "repair, and was not re-run in the 2026-11 re-score: its counts describe that sample "
         "(the re-run A-C13 gapfilled pass, on the re-drawn sample, has "
@@ -5469,7 +6647,7 @@ def s19b_picrust2_mags(prs, D):
            if r["stratum"] == "all"}
     levels = (1.0, 0.5, 0.3, 0.1, 0.01)
     # all three series over the same scoreable genomes (mag_score_summary part_b_panel):
-    # PICRUSt2 answers through the 16S locus the MAG keeps, prFBA selects a reference
+    # PICRUSt2 answers through the 16S locus the MAG keeps, PrGR selects a reference
     p2 = [tab[("picrust2_mag", c)]["coverage"] for c in levels]
     p2all = [ret[c]["usable"] for c in levels]          # usable 16S, all panel genomes
     inc = [tab[("prfba_include", c)]["coverage"] for c in levels]
@@ -5480,7 +6658,7 @@ def s19b_picrust2_mags(prs, D):
     over = (ret[1.0]["usable"] / hi["has_ssu"], ret[1.0]["full"] / hi["has_ssu_ge1200"])
     fd = D["feed"]
     sc = D["magscore"]["part_a_sample"]["clean"]["f1_extracted_vs_fl16s"]
-    # where PICRUSt2's coverage first drops below prFBA's source-removed coverage
+    # where PICRUSt2's coverage first drops below PrGR's source-removed coverage
     both = sorted((c for (m, c) in tab if m == "picrust2_mag" and ("prfba_exclude", c) in tab),
                   reverse=True)
     cross = next(i for i, c in enumerate(both)
@@ -5488,8 +6666,8 @@ def s19b_picrust2_mags(prs, D):
     nlo = min(tab[("picrust2_mag", c)]["n"] for c in levels)
     nhi = max(tab[("picrust2_mag", c)]["n"] for c in levels)
     for ok, claim in ((all(a > b for a, b in zip(p2, p2[1:])), "PICRUSt2 coverage falls"),
-                      (min(inc) > 0.99, "prFBA (source present) answers ~all"),
-                      (p2[-1] < exc[-1], "PICRUSt2 falls below prFBA (source removed)"),
+                      (min(inc) > 0.99, "PrGR (source present) answers ~all"),
+                      (p2[-1] < exc[-1], "PICRUSt2 falls below PrGR (source removed)"),
                       (mag["has_ssu"] < 0.3, "under 30% of real MAGs carry any 16S")):
         if not ok:
             raise SystemExit("s19b_picrust2_mags: no longer true: " + claim)
@@ -5497,8 +6675,8 @@ def s19b_picrust2_mags(prs, D):
     title(s, "PICRUSt2 takes a MAG only through its 16S",
           sub="Coverage by completeness, on the same scoreable synthetic MAGs")
     ch = vbar(s, M, BODY_TOP + 0.05, 7.85, 5.0, [f"{c:.0%}" for c in levels],
-              [("PICRUSt2, via the MAG's 16S", p2), ("prFBA, source in reference", inc),
-               ("prFBA, source removed", exc)],
+              [("PICRUSt2, via the MAG's 16S", p2), ("PrGR, source in reference", inc),
+               ("PrGR, source removed", exc)],
               colors=[AMBER, TEAL, SEAFOAM], fmt="0%", vmin=0, vmax=1.15, gap=55,
               label_size=11, cat_size=13)
     chart_title(ch, "Share of synthetic MAGs each method can answer")
@@ -5514,7 +6692,7 @@ def s19b_picrust2_mags(prs, D):
     takeaway(s, "On real MAGs, PICRUSt2 could answer about one in four", x0, BODY_TOP + 4.05,
              w0, h=0.9)
     footer(s, f"Uncontaminated synthetic MAGs · the {nlo:,}–{nhi:,} scoreable genomes per level · "
-              "PICRUSt2: a prediction for a kept 16S · prFBA: any reference selected")
+              "PICRUSt2: a prediction for a kept 16S · PrGR: any reference selected")
     pc = lambda x, d=0: f"{rd(100 * x, d)}%"                                              # noqa: E731
     notes(s, (
         "Can PICRUSt2 be run on the MAG arm's genomes as a comparator? Not natively: its input "
@@ -5535,7 +6713,7 @@ def s19b_picrust2_mags(prs, D):
         + ", ".join(pc(v, 1) for v in p2all) + "; in "
         f"{D['magscore']['part_b_panel']['notes']['n_partial_proxy']:,} cells the kept 16S was "
         "cut by a fragment boundary and gets the whole locus's prediction, which slightly "
-        "flatters PICRUSt2), while prFBA's MAG arm needs no marker gene: it selects a reference for "
+        "flatters PICRUSt2), while PrGR's MAG arm needs no marker gene: it selects a reference for "
         f"{rd(min(inc), 3)}–{rd(max(inc), 3)} of scoreable MAGs when the source genome is in "
         f"its reference, and about {rd(exc[0], 2)} when it is removed, down to "
         f"{rd(exc[-1], 2)} at 1% (PICRUSt2 drops below that between {both[cross - 1]:.0%} and "
@@ -5558,6 +6736,1368 @@ def s19b_picrust2_mags(prs, D):
     return s
 
 
+# ------------------------- real salterns MAGs: genomes for the unbinned reads (2026-12-15)
+# Interim production results of mag_pipeline steps 7-9 (greedy cover, genus fold, pool QC),
+# written by the taxfold worktree's analysis/cpg_pool scripts; the slides are skipped when the
+# files are absent.
+GREEDY_PROD = os.path.join(os.path.dirname(REPO), "prFBA-taxfold", "mag_pipeline", "analysis",
+                           "cpg_pool", "production")
+
+
+def load_greedy():
+    p, q = (os.path.join(GREEDY_PROD, f) for f in ("summary.json", "large_greedy_match.json"))
+    fig = os.path.join(GREEDY_PROD, "greedy_qc_distribution.png")
+    if not all(os.path.exists(f) for f in (p, q, fig)):
+        return None
+    with open(p) as fh, open(q) as fq:
+        return {"sum": json.load(fh), "match": json.load(fq), "fig": fig}
+
+
+def s18e_greedy_prod(prs, D):
+    """The production greedy stage (steps 8-9): how it works, and against the earlier chain."""
+    g = D["upd"]["greedy"]
+    o = g["old_new"]
+    s = blank(prs)
+    title(s, "The greedy stage: same genomes, half the rounds",
+          sub="Salterns MAG pipeline, steps 8–9: genomes for the fragments no MAG took")
+    flow(s, M, BODY_TOP + 0.1, W - 2 * M, 1.25, [
+        ("Leftover fragments", "what no MAG took"),
+        ("Map to references", "minimap2, all hits kept"),
+        ("Greedy cover", "regroup until < 0.1% move"),
+        ("Check and label", "CheckM2, GUNC · fold label")], size=16, gap=0.38)
+    table(s, M, BODY_TOP + 1.75, 7.9, [
+        [f"{o['n']} samples, both pipelines", "Earlier chain", "Pipeline stage"],
+        ["Rounds, summed", f"{o['rounds'][0]}", f"{o['rounds'][1]}"],
+        ["Genomes", f"{o['genomes'][0]:,}", f"{o['genomes'][1]:,}"],
+        ["Genomes lost", "–", f"{o['lost']}"],
+        ["Pass the MAG filters", f"{o['pooled'][0]}", "the same 6"]],
+        col_w=[3.7, 2.1, 2.1], size=16, row_h=0.6, emph_col=2)
+    x2 = M + 7.9 + 0.4
+    w2 = W - M - x2
+    stat(s, x2, BODY_TOP + 1.75, w2, f"{o['same_build']} of {o['n']}",
+         "samples meet the declared same-build bar", h=1.4)
+    stat(s, x2, BODY_TOP + 3.35, w2, f"{o['stopped_on_tolerance']} of 39",
+         "samples stop on the 0.1% rule; one at 30 rounds", h=1.4)
+    footer(s, "Same build: ≥ 0.99 of hit fragments assigned alike, genome Jaccard ≥ 0.95 · "
+              "cpg_pool/old_vs_new/RESULT.md (taxfold worktree)")
+    f, lm = g["fates"], (D["greedy"] or {}).get("match")
+    notes(s, (
+        "The real-data side of the MAG work: the salterns MAG pipeline (mag_pipeline in this "
+        "repository). After binning, refinement and read recruitment, steps 8 and 9 take the "
+        "read pairs and contigs that no MAG took and hand them to PrGR. Step 8 maps them with "
+        "minimap2 to reference genomes and keeps every hit. A greedy cover then groups them: "
+        "it takes the reference that explains the most fragments not yet covered, again and "
+        "again, merging identical and contained reference sets; then the fragments move to the "
+        "genome that fits them best, round after round. "
+        "Amendment 11 (decided 2026-12-16) stops the loop once a round moves under 0.1% of the "
+        "fragments, or at 30 rounds. A genome whose top reference shares a genus or species with a "
+        "MAG of the sample is a fold candidate. If it then fails quality control or cannot be scored, "
+        f"it is labelled as folding onto that MAG ({g['fold_labels']['labelled']:,} genomes over the 39 "
+        "samples). The label moves nothing: the genome is kept and no read is re-credited. Each "
+        "genome is defined by the set of "
+        "references its fragments hit, from which PrGR is to build a probabilistic genome; those "
+        "objects are not built yet. "
+        "The comparison was pre-declared, with a revised bar: the first one asked for identical "
+        "outputs, and this one was set on 2026-12-16, before any new build existed. "
+        "The earlier script chain and the pipeline's own stage "
+        f"ran on the same {o['n']} samples, same build meaning that at least 0.99 of the fragments "
+        "with a reference hit are assigned alike, for read pairs and for contigs, and the genome "
+        f"sets have a Jaccard index of at least 0.95. {o['same_build']} of {o['n']} pass. The "
+        "exception, R1_A_H2O, agrees on 0.9890 of its contigs, and the declared rule attributes "
+        "it to the stop rule (it stops at round 15; the chain ran to 30). The new builds keep "
+        f"every old genome and add {o['added']}, the ones the old build removed in rounds the "
+        f"stop rule skips; the same 6 genomes pass quality control. With the stop rule off, the "
+        f"stage reproduces the chain exactly in all {o['parity']}. Rounds fall from "
+        f"{o['rounds'][0]} to {o['rounds'][1]}; wall time fell further, but most of that is a "
+        "huge-page memory setting, so rounds are the fair measure. "
+        f"All 39 samples have run (finished 2026-12-19); {o['stopped_on_tolerance']} stop on the "
+        "tolerance after 3 to 26 rounds (median 4), and SF2_C_H2O reached the 30-round limit "
+        "with 0.38% of its fragments still moving; the limit was kept on 2026-12-20. "
+        + (f"Who these genomes are, by name only (the chain's {o['n']} samples, "
+           f"{lm['large_genomes']:,} genomes above 1,000 read pairs): the closest of the 1,054 "
+           "quality-passing MAGs of any sample shares a species for "
+           f"{lm['match_any_sample']['species']['pair_share']:.0%} of their read pairs, a genus "
+           f"for {lm['match_any_sample']['genus']['pair_share']:.0%}, a family for "
+           f"{lm['match_any_sample']['family']['pair_share']:.0%}, not even a family for "
+           f"{lm['match_any_sample']['none_labelled']['pair_share']:.0%}, and "
+           f"{lm['match_any_sample']['none_no_gtdb_family']['pair_share']:.0%} have no GTDB name "
+           "to compare. " if lm else "") +
+        "Every step ran on CPU: minimap2, CheckM2, GUNC and skani have no GPU path in our stack. "
+        "Sources: cpg_pool/old_vs_new/RESULT.md and PREDECLARE.md in the taxfold worktree."))
+    return s
+
+
+def s18f_greedy_qc(prs, D):
+    """Quality of the 39 samples' greedy genomes: they fail on completeness."""
+    g = D["upd"]["greedy"]
+    o = g["outcomes"]
+    pooled = o.get("POOLED_MQ", 0) + o.get("POOLED_HQ", 0)
+    word = {9: "nine"}.get(pooled, str(pooled))
+    s = blank(prs)
+    title(s, f"{g['genomes']:,} leftover genomes, {word} pass MAG QC",
+          sub=f"CheckM2 on each genome's own contigs · {g['scored']:,} scored genomes, 39 samples")
+    cw = 8.3
+    cats = [f"{10 * i}–{10 * (i + 1)}" for i in range(10)]
+    ch = _bar_chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, M, BODY_TOP, cw, 4.75, cats,
+                    [("Genomes", g["hist"])], colors=[MUTED] * 5 + [TEAL] * 5, fmt="#,##0",
+                    vmin=1, vmax=200000, gap=25, label_size=13, cat_size=13)
+    log_axis(ch)
+    chart_title(ch, "Genomes by completeness, % (log scale; teal: ≥ 50%, the MAG filter)")
+    x2 = M + cw + 0.35
+    w2 = W - M - x2
+    for i, (v, lab, col) in enumerate((
+            (f"{g['completeness_ge_50']}", "reach 50% complete", AMBER_TXT),
+            (f"{g['contamination_lt_10'] / g['scored']:.1%}", "below 10% contamination", TEAL),
+            (f"{o['NOT_ASSESSABLE']:,}", "more hold only reads: no score", MUTED))):
+        stat(s, x2, BODY_TOP + 0.1 + i * 1.6, w2, v, lab, color=col, h=1.4)
+    takeaway(s, "Leftover contigs hold little of each organism", M, 6.3, W - 2 * M, h=0.45)
+    footer(s, "MAG filters: CheckM2 ≥ 50% complete, < 10% contamination, GUNC pass · 39 "
+              "pool/cluster_qc.tsv files of the pipeline runs")
+    med = g["median_completeness"]
+    notes(s, (
+        f"The greedy stage defined {g['genomes']:,} genomes over all 39 samples, holding "
+        f"{g['pairs_in_genomes'] / 1e6:.1f} M read pairs. Each genome with member contigs is "
+        "scored as one bin of those contigs with CheckM2 and GUNC and held to the same filters "
+        "as a MAG: at least 50% complete, under 10% contaminated, GUNC pass. "
+        f"{g['scored']:,} have scores; {o['NOT_ASSESSABLE']:,} have only read members and cannot "
+        f"be scored, and {o['FAILED_QC'] + pooled - g['scored']} more got no CheckM2 score and "
+        f"fail. Completeness is the barrier: the median is {rd(med, 1)}% and only "
+        f"{g['completeness_ge_50']} genomes reach 50%, while {g['contamination_lt_10']:,} are "
+        f"below 10% contamination. {pooled} pass all three filters, all of medium quality, "
+        "against 1,054 MAGs that pass in the same samples. The axis is logarithmic: the first "
+        f"bar holds {100 * g['hist'][0] / g['scored']:.0f}% of the scored genomes. "
+        "Low completeness says the sample's leftover contigs hold little of the organism, not "
+        "that the probabilistic genome PrGR is to build from its references would be "
+        f"incomplete. Genome objects are planned only for the {g['large']:,} genomes above "
+        f"1,000 read pairs, which hold {g['large_share']:.1%} of these read pairs. "
+        "Sources: pool/cluster_qc.tsv of the 39 runs, totalled in "
+        "update_constants_2026-12-22.json; manuscript, steps 7–9 in production."))
+    return s
+
+
+CLEARINGHOUSE_PY = os.path.join(REPO, "presentations", "overview_clearinghouse.py")
+
+
+def s18g_clearinghouse(prs, D):
+    """The full clearinghouse against its representatives, and GTDB as a source that complements
+    the novel representatives: the slide the mag_pipeline session wrote for the overview deck
+    (overview_clearinghouse.py, at Andrew's request of 2026-12-16 to update both decks). This
+    deck dates its counts and adds the 39-sample table of 2026-12-21."""
+    import re
+    import sys
+    # overview_clearinghouse imports make_deck; run as a script this module is __main__, so alias
+    # it, or that import would load a second copy with its own _STATS and CURRENT_SLIDE
+    sys.modules.setdefault("make_deck", sys.modules[__name__])
+    from overview_clearinghouse import s_clearinghouse
+    s = s_clearinghouse(prs, D)
+    relabel = (
+        ("built MAGs get their genome via GTDB (step 1, by design)",
+         "MAGs (before refinement) get their genome via GTDB, by design"),
+        ("abstained MAGs change with all 5.8 M genomes vs reps",
+         "abstained MAGs (before refinement) change when all 5.8 M genomes are searched"),
+        ("of credited no-hit contigs hit GTDB only", "of matched no-hit contigs hit GTDB only"),
+        (" clearinghouse genomes (", None))                 # the subtitle: its counts are in the notes
+    done = 0
+    for sh in s.shapes:
+        for r in ([r for p in sh.text_frame.paragraphs for r in p.runs] if sh.has_text_frame else []):
+            for old, new in relabel:
+                if old in r.text:
+                    r.text = (r.text.replace(old, new) if new else
+                              "Two sets of species representatives searched together, four samples")
+                    done += 1
+            if r.text.startswith("of matched no-hit contigs hit GTDB only"):
+                r.text = r.text.rstrip(")") + "; 3 samples)"
+    if done != len(relabel):
+        raise SystemExit("s18g_clearinghouse: the shared slide's wording changed")
+    c = D["upd"]["rebin"]["clearinghouse"]
+    m = c["mags"]
+    tf = s.notes_slide.notes_text_frame
+    shared, n_named = re.subn(r"agrees with \w+'s count of", "agrees with an earlier count of", tf.text)
+    if n_named != 1:
+        raise SystemExit("s18g_clearinghouse: the shared notes' wording changed")
+    tf.text = shared + (
+        " Dating of the counts: 903 built and 491 abstained are the first-pass bins; after "
+        "refinement the 1,394 MAGs are 909 built and 485 abstained. The contig shares come from "
+        "three samples and predate the credit rule of 2026-12-20. "
+        "What wider permissions would add (all 39 samples, 2026-12-21, contigs counted before "
+        "that rule). Method: every no-hit contig was called against the clearinghouse "
+        "representatives and tallied by whether the genome has BV-BRC annotation and whether it "
+        "was built from these same samples, which would be circular evidence. BV-BRC annotation "
+        f"only: {c['bvbrc'][0]:,} contigs, {c['bvbrc'][1]} Mbp. Any annotation, same-sample "
+        f"genomes left out: up to {c['other'][0]:,} contigs, {c['other'][1]} Mbp, of which "
+        f"{c['other_independent'][0]:,} contigs ({c['other_independent'][1]} Mbp) are surely "
+        f"independent. With same-sample genomes: {c['same_samples'][0]:,} contigs, "
+        f"{c['same_samples'][1]} Mbp. Of the {m['abstained']} MAGs that no BV-BRC reference fits, "
+        f"{m['independent']} would gain an independent reference, {m['self']} only one built from "
+        f"these samples, and {m['none']} have none. Both permissions are open decisions "
+        "(rebin_multi/RESULT.md, Clearinghouse).")
+    return s
+
+
+# ================================================================ the slides of 2026-12-22
+# Numbers: update_constants_2026-12-22.json (update_constants.py names each block's source).
+# Each slide opens with how the result was obtained (method_flow), then one chart; the full
+# method, the limits and the sources are in its notes.
+
+def s09d_classifiers(prs, D):
+    """PrGR's taxonomy against the 16S classifiers, on one shared reference."""
+    u = D["upd"]["classifier"]
+    X, amp = u["methods"], u["amplicons"]
+    show = ("PrGR", "VSEARCH top hit", "RDP 0.5", "QIIME 2 region-trained", "SINTAX 0.5")
+    best_known = max(v["known"] for v in X.values())
+    if X["PrGR"]["known"] != best_known or X["PrGR"]["novel"] >= X["RDP 0.5"]["novel"]:
+        raise SystemExit("s09d_classifiers: the title no longer holds")
+    s = blank(prs)
+    title(s, "PrGR ties for best on known genera, trails on novel",
+          sub="Correct genus, share of all queries · mean of the three 10,000-genome panels")
+    method_flow(s, [
+        (f"{sum(amp.values()):,} amplicons", "three panels, 8 regions"),
+        ("8 classifiers + PrGR", "one reference: 459,301 BV-BRC 16S"),
+        ("Known, then novel", "relatives masked per query")])
+    lab = {"RDP 0.5": "RDP\n(conf. 0.5)", "QIIME 2 region-trained": "QIIME 2 Bayes\n(region-trained)",
+           "SINTAX 0.5": "SINTAX\n(0.5)", "VSEARCH top hit": "VSEARCH\ntop hit"}
+    ch = vbar(s, M, BODY_TOP + 0.95, 8.75, 4.35, [lab.get(k, k) for k in show],
+              [("Known organism", [X[k]["known"] for k in show]),
+               ("Novel, all queries", [X[k]["novel"] for k in show]),
+               ("Novel, PrGR keeps a hit", [X[k]["novel_common"] for k in show])],
+              fmt="0%", vmin=0, vmax=1.02, gap=55, label_size=11.5,
+              colors=[TEAL, AMBER, SEAFOAM])
+    x2 = 9.65
+    w2 = W - M - x2
+    em = u["emptied"]
+    stat(s, x2, BODY_TOP + 1.1, w2, f"{100 * min(em):.0f}–{100 * max(em):.0f}%",
+         "of novel queries, by panel, leave PrGR no hit: it abstains", color=AMBER_TXT, h=1.5)
+    stat(s, x2, BODY_TOP + 2.85, w2,
+         f"{100 * X['PrGR']['species_overcall']:.0f}% vs {100 * X['RDP 0.8']['species_overcall']:.0f}%",
+         f"novel queries given a species: PrGR vs RDP at its strict 0.8 "
+         f"({100 * X['RDP 0.5']['species_overcall']:.0f}% at the chart's 0.5)", color=AMBER_TXT,
+         h=1.5)
+    footer(s, "Novel: the reference masked per query at ≥ 0.987 identity, same genome, same taxon · "
+              "PrGR = the exact-tie selector's call")
+    pc = lambda k, m: f"{100 * X[k][m]:.1f}%"                                          # noqa: E731
+    notes(s, (
+        "Does PrGR name an organism as well as the tools built for that? Method. All three "
+        f"depth-100 validation panels ({amp['original']:,} stratified, {amp['kmeans']:,} k-means "
+        f"and {amp['random']:,} random amplicons, 8 regions) went through the leading 16S "
+        "classifiers on one shared reference: the 459,301 BV-BRC 16S sequences of at least 200 bp "
+        "that PrGR itself searches, each labelled with its representative genome's lineage. "
+        "Tools: RDP naive Bayes 2.14 (confidence 0.8 and 0.5); QIIME 2 2026.10 classify-sklearn, "
+        "with its default full-length training and trained on the amplified region, and "
+        "classify-consensus-vsearch; SINTAX and the VSEARCH top hit (vsearch 2.33.0); IDTAXA "
+        "(DECIPHER 3.6.0); Kraken 2 2.17.2; and Emu 3.6.2 on full-length reads. Two tests. "
+        "Known organism: the query's own genome is in the reference. Novel organism: for each "
+        "query, every reference at least 0.987 identical to it, of the same genome or of the "
+        "same taxon is masked. Score: correct genus over all queries whose genome has a defined "
+        "genus, mean over the three panels; paired differences carry a 95% CI from 2,000 "
+        "bootstrap replicates over source genomes. PrGR is the plurality name of its exact-tie "
+        "reference set (the report calls this the prFBA consensus; it is not the gene-content "
+        "vote), which still makes the taxonomic call today. "
+        f"Results. Known: PrGR {pc('PrGR', 'known')}, VSEARCH top hit "
+        f"{pc('VSEARCH top hit', 'known')} (behind PrGR on one panel, ahead on two: −2.9, +1.1 "
+        f"and +1.7 points), RDP at 0.5 {pc('RDP 0.5', 'known')}, region-trained QIIME 2 "
+        f"{pc('QIIME 2 region-trained', 'known')}, SINTAX at 0.5 {pc('SINTAX 0.5', 'known')}; "
+        f"default QIIME 2 {pc('QIIME 2 default', 'known')}. PrGR's lead is widest on V4. Novel, "
+        f"all queries: PrGR {pc('PrGR', 'novel')} against {pc('RDP 0.5', 'novel')} (RDP 0.5), "
+        f"{pc('QIIME 2 region-trained', 'novel')} (region-trained QIIME 2) and "
+        f"{pc('VSEARCH top hit', 'novel')} (VSEARCH). Much of that is how PrGR is tested: it "
+        "filters a fixed 100-hit record after the search, which leaves "
+        f"{100 * em[0]:.1f}%, {100 * em[1]:.1f}% and {100 * em[2]:.1f}% of the queries with "
+        "nothing (stratified, k-means, random), while the classifiers search the whole masked "
+        "reference. On the queries where its record keeps a hit (third series), PrGR scores "
+        f"{pc('PrGR', 'novel_common')}, level with region-trained QIIME 2 "
+        f"({pc('QIIME 2 region-trained', 'novel_common')}) and behind RDP at 0.5 "
+        f"({pc('RDP 0.5', 'novel_common')}). At family rank RDP at 0.5 (7 to 9 points) and "
+        "region-trained QIIME 2 (5 to 6 points) lead even there. When PrGR does name a genus for "
+        f"a novel organism it is right {pc('PrGR', 'novel_called')} of the time, less often than "
+        f"RDP at 0.8 ({pc('RDP 0.8', 'novel_called')}). It over-calls species: for novel "
+        f"organisms it names one although the true species is absent in "
+        f"{pc('PrGR', 'species_overcall')} of queries, against "
+        f"{pc('RDP 0.8', 'species_overcall')} for RDP at its strict confidence of 0.8, "
+        f"{pc('RDP 0.5', 'species_overcall')} for RDP at the 0.5 the chart uses, and "
+        f"{pc('SINTAX 0.8', 'species_overcall')} for SINTAX at 0.8. "
+        "Limits: masked VSEARCH is an emulation that reads 2 to 3 points high; IDTAXA, Kraken 2 "
+        "and Emu ran only the known test. RDP, the QIIME 2 Bayes classifier and SINTAX ran as GPU "
+        "ports checked against the official tools (96.6 to 100% the same genus calls); VSEARCH, "
+        "IDTAXA, Kraken 2 and Emu ran on CPU. Run 2026-12-17 to 12-18. "
+        f"Source: {u['source']}."))
+    return s
+
+
+def s16j_venues(prs, D):
+    """Annotation made outside BV-BRC, gene by gene against BV-BRC's own."""
+    u = D["upd"]["venues"]
+    R = u["routes"]
+    bars = [("SEED, full pipeline from contigs", R["SEED full pipeline"], TEAL),
+            ("SEED, proteins + organism name *", R["SEED proteins, real name"], TEAL),
+            ("Local RASTtk, contigs *", R["Local, contigs"], SEAFOAM),
+            ("Local RASTtk, proteins *", R["Local, proteins"], SEAFOAM),
+            ("SEED, proteins, first setup", R["SEED proteins, as piloted"], AMBER)]
+    miss = [1 - b[1]["exact"] for b in bars]
+    if not miss[0] < miss[1] < 1 - u["self"] < miss[2] < miss[3] < miss[4]:
+        raise SystemExit("s16j_venues: the order of the routes changed")
+    s = blank(prs)
+    title(s, "SEED's pipeline reproduces BV-BRC's annotation",
+          sub="Could genomes that BV-BRC never annotated join the reference?")
+    status_chip(s, "PILOT · PASS BAR NOT SET")
+    method_flow(s, [
+        ("40 BV-BRC genomes", "annotated again by 5 routes"),
+        ("Match genes", "same protein sequence"),
+        ("Compare with BV-BRC", "name, reactions, gene family")])
+    cats = [b[0] for b in bars[:2]] + ["BV-BRC against itself"] + [b[0] for b in bars[2:]]
+    vals = miss[:2] + [1 - u["self"]] + miss[2:]
+    cols = [b[2] for b in bars[:2]] + [MUTED] + [b[2] for b in bars[2:]]
+    ch = hbar(s, M - 0.1, BODY_TOP + 0.95, 8.6, 4.35, cats, vals, colors=cols, fmt="0.0%",
+              vmin=0, vmax=0.055, gap=45, cat_size=13)
+    chart_title(ch, "Genes whose function name differs from BV-BRC's, or is blank")
+    x2 = 9.35
+    w2 = W - M - x2
+    full, prot = R["SEED full pipeline"], R["SEED proteins, real name"]
+    stat(s, x2, BODY_TOP + 1.1, w2, f"{full['rxn_metabolic']:.1%}",
+         "of metabolic genes give the same reactions (SEED, full)", h=1.5)
+    stat(s, x2, BODY_TOP + 2.85, w2, f"{u['pgfam_B1']['same']:.1%}",
+         "same gene family; families still need BV-BRC's server", h=1.5)
+    footer(s, "* run after the pilot's results were known · agreement measures reproducibility, "
+              "not accuracy on novel MAGs")
+    p = lambda v, d=2: f"{rd(round(100 * v, 6), d)}%"                                               # noqa: E731
+    row = lambda k: (f"{p(R[k]['exact'])} identical names, {p(R[k]['other_empty'])} blank, "   # noqa: E731
+                     f"{p(R[k]['rxn_metabolic'])} the same reactions on metabolic genes")
+    notes(s, (
+        "PrGR can only use genomes that carry BV-BRC's annotation: a function name and a gene "
+        "family (PGFam) for each gene. Many MAG-derived reference genomes have none. This pilot "
+        "asks whether annotating them ourselves gives what BV-BRC would have written. "
+        "Method, declared before scoring (2026-12-20): 40 public BV-BRC genomes in four strata "
+        "of 10 (high or low share of genes with a family, times added before 2021 or since 2024; "
+        "seed 20261220) were annotated again and compared gene by gene with BV-BRC's own names, "
+        "EC numbers, template reactions and families. Routes: the genome's contigs through the "
+        "public SEED server's full default pipeline, its genes matched to BV-BRC's by protein "
+        "MD5; BV-BRC's proteins through SEED's fast protein stages; and RASTtk run locally in a "
+        "rootless container on poplar, offline (image kbase/rast_base:1.9.1), from proteins and "
+        "from contigs. The yardstick is BV-BRC against itself: identical proteins in other "
+        f"genomes carry the identical name {p(u['self'])} of the time ({u['self_n']} proteins). "
+        f"Results over {R['SEED proteins, as piloted']['n']:,} named genes (about "
+        f"{full['n']:,} for contig routes). SEED full pipeline: {row('SEED full pipeline')}. "
+        f"SEED proteins with the real organism name: {row('SEED proteins, real name')}. Local "
+        f"from contigs: {row('Local, contigs')}. Local from proteins: {row('Local, proteins')}. "
+        f"SEED proteins as first set up: {row('SEED proteins, as piloted')}. Where a route gives "
+        "a name it is almost always BV-BRC's; the gap is blanks. Most of the first setup's "
+        "blanks came from two gaps on our side: a missing k-mer step (adding it alone gives "
+        f"{p(R['SEED proteins, no name']['exact'])}) and a placeholder organism name, which "
+        "switched off the similarity stage that picks its database by genus. The local install "
+        "lacks those per-genus databases. Time per genome: about 11 s for SEED's protein route "
+        "with the name, about 300 s for the full pipeline. "
+        "Gene families: the full pipeline returns BV-BRC's own family for "
+        f"{p(u['pgfam_B1']['same'])} of genes, a different one for "
+        f"{100 * u['pgfam_B1']['different']:.3f}% and none for {p(u['pgfam_B1']['none'])}, with a "
+        "median of 100% for genomes added since 2024. Families are placed by a k-mer vote on a "
+        "remote BV-BRC server against the 2018-05-31 release; each protein's 8-mers vote for "
+        "families whose function matches exactly, and ties stay unplaced. From the code, KBase's "
+        "RAST apps and the local install return no families, and no public download of the family "
+        "data was found; asking BV-BRC for it is an open request (PGFAM_PLACEMENT_FACTS.md). "
+        "Limits: the 40 genomes are already in BV-BRC, so this measures reproducibility, not "
+        "accuracy on novel MAGs; routes marked * were run after the pilot's results were known; "
+        "the pass bar for sources outside BV-BRC is undecided, so nothing here has entered PrGR. "
+        "Annotation ran on the SEED server and on CPUs; no step has a GPU path. "
+        f"Source: {u['source']}."))
+    return s
+
+
+def s16m_rast_table(prs, D):
+    """An existing RAST annotation of GTDB proteins, read by exact sequence, against BV-BRC's."""
+    u = D["upd"]["rast_table"]
+    A, B = u["pilot"], u["further"]
+    nb, R = u["blanks"], u["routes"]
+    named = {k: v["exact"] + v["other"] for k, v in R.items()}
+    if not (min(A["identical_when_named"], B["identical_when_named"]) > 0.999
+            and 0.03 < B["blank"] < A["blank"] < 0.0449 and named["A1"] == 0
+            and named["A3"] < named["A3n"]):
+        raise SystemExit("s16m_rast_table: the comparison with BV-BRC changed")
+    s = blank(prs)
+    title(s, "An existing annotation matches, but 3–4% is blank",
+          sub="Could we read an existing RAST annotation of GTDB proteins instead of annotating again?")
+    status_chip(s, "NOT ADOPTED · PASS BAR NOT SET")
+    method_flow(s, [
+        (f"{A['genomes']} + {B['genomes']:,} BV-BRC genomes", "pilot genomes + further ones"),
+        ("Look up every protein", "exact sequence only"),
+        ("Compare with BV-BRC", "same name, blank, or another name")])
+    rowsx = [("SEED, first setup:\nthe same as the table", "A1"),
+             ("+ a k-mer step *", "A3"), ("+ the organism's name *", "A3n")]
+    parts = [(lab, R[k]["exact"] / nb, R[k]["other"] / nb, 1 - named[k] / nb) for lab, k in rowsx]
+    cd = CategoryChartData()
+    cd.categories = [p[0] for p in parts][::-1]
+    for i, name in enumerate(("BV-BRC's exact name", "Another name", "Still blank")):
+        cd.add_series(name, [p[i + 1] for p in parts][::-1], number_format='0%;;""')
+    gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(M - 0.1), Inches(BODY_TOP + 0.95),
+                            Inches(8.6), Inches(3.85), cd)
+    ch = gf.chart
+    style_chart(ch, legend=True, size=13)
+    ch.plots[0].gap_width, ch.plots[0].overlap = 50, 100
+    ch.value_axis.visible = False
+    ch.value_axis.has_major_gridlines = False
+    ch.category_axis.tick_labels.font.size = Pt(13)
+    ch.category_axis.tick_labels.font.color.rgb = INK
+    ch.category_axis.format.line.fill.background()
+    for i, (sr, col, txt) in enumerate(zip(ch.series, (TEAL, RGBColor(0x8F, 0xD3, 0xC9), AMBER),
+                                           (WHITE, INK, INK)), 1):
+        series_color(sr, col)
+        for k, p in enumerate(parts[::-1]):
+            if p[i] < 0.03:                     # an absent segment has no label
+                continue
+            dl = sr.points[k].data_label
+            dl.has_text_frame = True
+            dl.text_frame.text = f"{100 * p[i]:.0f}%"
+            fr = dl.text_frame.paragraphs[0].runs[0].font
+            fr.size, fr.bold, fr.name, fr.color.rgb = Pt(14), True, BODY, txt
+            dl.position = XL_LABEL_POSITION.CENTER
+    chart_title(ch, f"What three SEED routes return for the table's {nb:,} blanks (pilot genomes)")
+    x2 = 9.35
+    w2 = W - M - x2
+    p1 = lambda v, d=1: f"{rd(round(100 * v, 6), d)}%"                                             # noqa: E731
+    stat(s, x2, BODY_TOP + 1.05, w2, "> 99.9%",
+         "identical names, letter for letter, where the table and BV-BRC both name the gene", h=1.5)
+    stat(s, x2, BODY_TOP + 2.8, w2, f"{p1(A['blank'])} · {p1(B['blank'])}",
+         "of BV-BRC's named genes are blank in the table (pilot · further genomes)", color=AMBER_TXT,
+         h=1.5)
+    tf = takeaway(s, f"Given the organism's name, SEED fills {100 * named['A3n'] / nb:.0f}% of the "
+                     "blanks", M, BODY_TOP + 4.87, W - 2 * M, h=0.45)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, "* run after the pilot's results were known · agreement measures reproducibility, not "
+              "accuracy · funcvote_rast/VAULT_SAMPLE_RESULT.md")
+    same, held = u["same_as_A1"]
+    far = lambda k: f"{100 * named[k] / nb:.0f}% ({100 * R[k]['exact'] / nb:.0f}% with BV-BRC's exact name)"   # noqa: E731
+    notes(s, (
+        "Many GTDB genomes have no BV-BRC annotation. The previous slide annotates genomes again; "
+        "this one asks whether an annotation that already exists could be read instead. The source "
+        "is an existing RAST annotation of GTDB proteins, not yet published: a table of about 1.48 "
+        "billion proteins, one row per protein, found by the protein's sequence. "
+        "Method, scope written before any lookup (2026-12-22): every protein of the previous "
+        f"slide's {A['genomes']} pilot genomes and of {B['genomes']:,} further BV-BRC genomes "
+        "(fetched for the borrowing test on the next slide; none is a pilot genome) was looked up "
+        "by exact sequence, without alignment. For each gene that BV-BRC names and the table holds, "
+        "the two function names were compared with the pilot's definitions: the identical name, a "
+        "blank, another name, and whether both give the same template reactions. No pass bar was "
+        "set. "
+        f"Coverage: {p1(A['coverage'], 0)} (pilot) and {p1(B['coverage'], 0)} (further genomes) of "
+        "the genes BV-BRC names are in the table. "
+        f"Agreement, over {A['named']:,} and {B['named']:,} of them: identical name "
+        f"{p1(A['exact'])} and {p1(B['exact'])}; blank {p1(A['blank'])} and {p1(B['blank'])}; "
+        f"another name {p1((1 - A['identical_when_named']) * (1 - A['blank']), 2)} and "
+        f"{p1((1 - B['identical_when_named']) * (1 - B['blank']), 2)}. Where both name the gene, "
+        f"the names are identical {p1(A['identical_when_named'], 2)} and "
+        f"{p1(B['identical_when_named'], 2)} of the time. Genes that BV-BRC calls hypothetical are "
+        "not in these counts; the table names none of them in the pilot and "
+        f"{p1(B['hypothetical_named'])} in the further genomes. Metabolic genes give the same reactions "
+        f"in {p1(A['rxn_metabolic'])} and {p1(B['rxn_metabolic'])}. By genome, the median is "
+        f"{p1(A['genome_exact']['median'])} and {p1(B['genome_exact']['median'])} identical, the "
+        f"worst {p1(A['genome_exact']['min'])} and {p1(B['genome_exact']['min'])}; these leave out "
+        f"{A['genomes'] - A['genomes_scored']} genomes in each set with fewer than 50 named genes in "
+        "the table. "
+        "Where the blanks come from: the table is what SEED's protein route returned in our first "
+        f"setup, the same answer for {same:,} of the {held:,} pilot proteins it holds. That route "
+        "lacks one k-mer step and ran without the organism's name. The chart takes the "
+        f"{nb:,} pilot genes that are blank in the table and asks what the other two routes return: "
+        f"with the k-mer step, {far('A3')} get a name; with the organism's name as well, "
+        f"{far('A3n')}. On the genes the table does name, all three routes agree with it, so "
+        "filling the blanks would change nothing else. Eight of the 40 genomes hold "
+        f"{100 * u['blank_share_top8']:.0f}% of the blanks. "
+        "What it means for PrGR: used as it is, the table would lose about 3 to 4% of the named "
+        "genes and about 2% of the metabolic ones. The suggested use is to take its names and send "
+        "only the blank proteins through SEED, with the organism's name. "
+        "Limits: every genome tested is one BV-BRC holds, so this measures reproducibility, not "
+        "accuracy, and genomes found only in GTDB have nothing to compare with. Matching is by exact "
+        "sequence, so a protein called one residue longer or shorter counts as missing. Only "
+        "function names were read, so it could feed the vote on function names (two slides on), not "
+        "the vote on gene families. The routes marked * were run after the pilot's results were "
+        "known. "
+        "Status: not adopted; how closely a source outside BV-BRC must agree is undecided. CPU only: "
+        "one read of the table and string comparisons, which have no GPU path. "
+        f"Sources: {u['source']}."))
+    return s
+
+
+def s16k_borrow(prs, D):
+    """Borrowing a gene's annotation from a relative: how often it is the same gene."""
+    u = D["upd"]["borrow"]
+    A = u["arms"]
+    order = (("species", "Same species"), ("family", "Same family, other genus"),
+             ("genus", "Same genus, other species"))
+    if not (A["species"]["lo"] >= 0.99 and A["all"]["lo"] >= 0.99 and A["genus"]["hi"] < 0.99
+            and A["family"]["hi"] < 0.99):
+        raise SystemExit("s16k_borrow: the 99% verdicts changed")
+    s = blank(prs)
+    title(s, "Borrow genes within a species, not across a genus",
+          sub="Without BV-BRC annotation, a genome could copy it from a relative")
+    status_chip(s, "DECIDED 22 DEC · BACKUP ROUTE ONLY")
+    method_flow(s, [
+        ("Hide the annotation", "60 BV-BRC genomes"),
+        ("Match to relatives", "best hit in both directions"),
+        ("Copy and compare", "cutoffs from 30, read on the other 30")])
+    box = (M - 0.1, BODY_TOP + 0.95, 8.6, 4.35)
+    ch = hbar(s, *box, [f"{lab}: {100 * (1 - A[k]['agree']):.1f}%" for k, lab in order],
+              [100 * (1 - A[k]["agree"]) for k, _ in order],
+              colors=[TEAL, AMBER, AMBER], fmt='0.0"%"', vmin=0, vmax=5.2, gap=70, cat_size=14)
+    threshold_line(s, box, pin_plot(ch, 0.36, 0.2, 0.61, 0.76), 0, 5.2, 1, "1%: the bar",
+                   color=INK, text_color=INK)
+    sr = ch.series[0]
+    est = [100 * (1 - A[k]["agree"]) for k, _ in order][::-1]
+    lo = [100 * (1 - A[k]["hi"]) for k, _ in order][::-1]
+    hi = [100 * (1 - A[k]["lo"]) for k, _ in order][::-1]
+    add_error_bars(sr, [h - e for h, e in zip(hi, est)], [e - b for e, b in zip(est, lo)])
+    no_labels(sr)
+    chart_title(ch, "Borrowed genes whose copied family is wrong or missing")
+    x2 = 9.35
+    w2 = W - M - x2
+    stat(s, x2, BODY_TOP + 1.1, w2, f"{u['draft_jac']:.1%}",
+         "of reactions shared with the genome's own model: short of 99%", color=AMBER_TXT, h=1.5)
+    stat(s, x2, BODY_TOP + 2.85, w2,
+         f"{u['reach']['mag_too_few_relatives']} of {u['reach']['mag_tried']}",
+         "metagenome genomes screened had too few usable relatives", color=AMBER_TXT, h=1.5)
+    footer(s, f"Gate: identity ≥ {u['gate'][0]}%, coverage ≥ {u['gate'][1]}% · {u['genes']:,} "
+              "genes of 30 test genomes · whiskers: 95% CI")
+    f = lambda k: (f"{rd(100 * A[k]['agree'], 2)}% (95% CI {100 * A[k]['lo']:.2f} to "         # noqa: E731
+                   f"{100 * A[k]['hi']:.2f}; {A[k]['den']:,} of the {A[k]['borrowed']:,} genes "
+                   "borrowed)")
+    lost, tot = u["lost_rxn"]
+    notes(s, (
+        "The rule set for borrowing is that it must be the same gene and equally usable. This "
+        "test measures both. Method, frozen before any data were fetched (2026-12-21): take 60 "
+        "genomes that BV-BRC has annotated (30 from metagenomes, 30 isolates, one per genus), "
+        "hide that annotation, call their genes again with pyrodigal 3.7.1, and match each "
+        "protein to the BV-BRC proteins of its relatives: up to 3 genomes of the same species, 3 "
+        "of the same genus and 2 of the same family, never the genome itself or its assembly. "
+        "Matching is Smith-Waterman on the GPU, and a match must be the best hit in both "
+        "directions. The matched gene's family (PGFam) and function name are copied and compared "
+        "with what BV-BRC wrote. The cutoffs were chosen on 30 genomes and read once on the other "
+        f"30: identity at least {u['gate'][0]}% and coverage at least {u['gate'][1]}% of both "
+        "proteins. The bar for 'same gene' is 99% agreement on the family; intervals come from "
+        "2,000 bootstrap draws over genomes. The percentage is taken over the borrowed genes to "
+        "which BV-BRC itself gives a family (the first count below, of all genes borrowed). "
+        f"Same gene. Same species: {f('species')}: proven. All relatives together, where 98% of "
+        f"the borrowed genes come from the same species: {f('all')}: proven. Same genus, other "
+        f"species: {f('genus')}: not "
+        f"proven. Same family, other genera: {f('family')}: not proven. The bars show the "
+        "complement: a different family (0.2% of the borrowed genes for the same species) or none, "
+        "because the relative's gene has none. A stricter count, which also calls it a miss when a "
+        "family is copied to a gene that BV-BRC left blank, gives "
+        f"{rd(100 * A['species']['strict'], 2)}% for the same species and "
+        f"{rd(100 * A['all']['strict'], 2)}% for all relatives, just under the bar; identical "
+        "proteins reach 99.91% on that count. Function names agree in 98.5% of same-species cases. "
+        "Equally usable: not quite. The borrowed genome shares a median of "
+        f"{u['draft_jac']:.1%} of its draft reactions with the genome's own annotation "
+        f"({u['models_ge99'][0]} of {u['models_ge99'][1]} genomes reach the 99% proposed for this "
+        f"part), and {lost} of {tot:,} reactions are lost ({lost / tot:.1%}). Growth on the "
+        "Biolog media is the same in the median genome. What costs is genes that cannot be "
+        "borrowed, 15% of them, not genes borrowed wrongly (0.17% of all genes): 71% of the lost "
+        "reactions are matches rejected on coverage or identity. "
+        f"Reach: of {u['reach']['mag_tried']} metagenome-derived genomes tried, "
+        f"{u['reach']['mag_too_few_relatives']} had too few usable relatives and "
+        f"{u['reach']['mag_too_few_pgfams']} too few families of their own to test. "
+        "Limits: 30 test genomes, all with same-species relatives in BV-BRC, which many genomes "
+        "lack. The vote was also re-run with borrowed genomes and barely moved, but that test is "
+        "weak, because a swapped genome held a median of 0.9% of the vote. The models use "
+        "ModelSEEDpy c2e31a0 on both sides; that version's gapfill screen was off (see the slide on "
+        "the gapfill screen), so the growth comparison is provisional. "
+        "Decision (Andrew, 2026-12-22): borrowing is only a backup to annotation by the SEED server "
+        "(two slides back), which needs no relatives and agrees better, and only for close matches "
+        "within the same species, at the tested gate of 80% identity and 70% coverage; relatives of "
+        "the same genus or family are not used. It is being implemented, so it is not in PrGR yet, "
+        "and how closely SEED's own annotation must agree is still open. "
+        "Protein matching ran on FM's GPU; gene calling, the vote and 180 metabolic models on "
+        f"CPU. Source: {u['source']}."))
+    return s
+
+
+def s16l_string_vote(prs, D):
+    """Voting on function names instead of gene families: the pilot."""
+    u = D["upd"]["string_vote"]
+    A = u["arms"]
+    keys = ("Raw strings", "Normalised strings", "Split strings")
+    lab = {"Raw strings": "Name as written", "Normalised strings": "Normalised name",
+           "Split strings": "Split into single functions\n(chosen 22 Dec)"}
+    if not all(A[k][sp]["minus_CV"][1] > 0 for k in keys for sp in ("ec", "rx")):
+        raise SystemExit("s16l_string_vote: a string vote no longer beats the family vote")
+    s = blank(prs)
+    title(s, "A vote on function names gains 0.01 F1 (pilot)",
+          sub="With names as votes, genomes without gene families could take part")
+    status_chip(s, "BEING COMPLETED · FAMILY VOTE IS DEFAULT")
+    method_flow(s, [
+        (f"{u['cells']:,} pilot cases", "genus held out"),
+        ("Same relatives and weights", "the key: gene family → function name"),
+        ("Score", "EC and reaction F1, paired")])
+    box = (M, BODY_TOP + 0.95, 8.4, 4.35)
+    ch = vbar(s, *box, [lab[k] for k in keys],
+              [("EC F1", [A[k]["ec"]["minus_CV"][0] for k in keys]),
+               ("Reaction F1", [A[k]["rx"]["minus_CV"][0] for k in keys])],
+              fmt="+0.000", vmin=0, vmax=0.022, gap=80, colors=[TEAL, SEAFOAM],
+              label_size=14, cat_size=13)
+    threshold_line(s, box, pin_plot(ch, 0.03, 0.13, 0.94, 0.62), 0, 0.022, 0.02,
+                   "0.02: what counts", horizontal=True)
+    chart_title(ch, "Gain in F1 over the gene-family vote")
+    x2 = 9.35
+    w2 = W - M - x2
+    ot = u["old_truth"]
+    stat(s, x2, BODY_TOP + 1.1, w2, f"{A['PGFam vote']['ec']['mean'][0]:.3f}",
+         f"EC F1 of the default vote on these cases ({rd(D['cons']['all']['pop_f1']['CV'])} over all "
+         "cases, abstentions as 0)", color=TEAL, h=1.5)
+    stat(s, x2, BODY_TOP + 2.85, w2, f"{ot['FV_K1']:.3f} vs {ot['CV']:.3f}",
+         "names still ahead when families define the truth", color=SEA_TXT, h=1.5)
+    footer(s, "Paired, cluster bootstrap over 257 groups already used for pilots · no model "
+              "built · funcvote_rast/FV_PILOT_RESULT.md")
+    def g(k, sp):
+        v = A[k][sp]["minus_CV"]
+        return f"{sg(v[0])} ({rd(v[1])} to {rd(v[2])})"
+    notes(s, (
+        "The relatives' vote counts gene families (PGFams), so a genome without BV-BRC families "
+        "cannot take part. Function names are easier to get (the slides on SEED's pipeline and "
+        "on an existing annotation), so this pilot asks "
+        "what a vote on names would cost. Method: the same "
+        "relatives, identity weights and 0.5 threshold as the shipped vote. Two things change. The "
+        "voting key goes from the "
+        "gene family to the function name as written, the name normalised, or the name split into "
+        "single functions where it lists several. And the functions without a family, which the "
+        "shipped vote adds unvoted from the selected genomes, are left out; with them added back, "
+        f"the vote on names as written still gains {rd(A['Raw strings + unvoted']['ec']['minus_CV'][0])} "
+        f"EC F1 and {rd(A['Raw strings + unvoted']['rx']['minus_CV'][0])} reaction F1. "
+        f"{u['cells']:,} answered controlled-benchmark cases from "
+        f"{u['groups']} holdout groups, all already used by earlier pilots, with the query's genus "
+        "held out; the other cases stay unread for a pre-declared test. Truth: the organism's own "
+        "function names; also checked against the older truth, read from its gene families. "
+        "Intervals: paired cluster bootstrap over groups, 2,000 draws. "
+        f"Results against the family vote (EC F1 {A['PGFam vote']['ec']['mean'][0]:.3f}, reaction "
+        f"F1 {A['PGFam vote']['rx']['mean'][0]:.3f}). As written: {g('Raw strings', 'ec')} EC, "
+        f"{g('Raw strings', 'rx')} reaction. Normalised: {g('Normalised strings', 'ec')} and "
+        f"{g('Normalised strings', 'rx')}. Split: {g('Split strings', 'ec')} and "
+        f"{g('Split strings', 'rx')}. Every version gains, by about half of the 0.02 that counts "
+        "as meaningful. Read from names, the truth favours names; on the family-based truth the "
+        f"names still lead, {ot['FV_K1']:.3f} against {ot['CV']:.3f} ({sg(ot['diff'][0])}, "
+        f"{rd(ot['diff'][1])} to {rd(ot['diff'][2])}). The family vote was reproduced exactly on "
+        "all 28,606 cases whose data had not changed. "
+        "Limits: exploratory by its own note; it uses only groups that had been seen, builds no "
+        "metabolic model and solves no flux, and no case had a relative that only names could "
+        "use, so the main argument, reach beyond BV-BRC, is untested. "
+        "Decision (Andrew, 2026-12-22): a name that lists several functions is split into single "
+        "functions (the third pair of bars), and the vote on names is being completed so that it can "
+        "replace the vote on gene families. The gene-family vote stays the default until the full "
+        "comparison on all groups, with models and flux, has been reported; that comparison is not "
+        f"finished. CPU only. Source: {u['source']}."))
+    return s
+
+
+def s18h_panel10k(prs, D):
+    """Flux agreement over the 10,000-genome panel as relatives are removed (provisional)."""
+    from pptx.enum.dml import MSO_LINE_DASH_STYLE
+    P, A = D["p10k"], D["p10k"]["arms"]
+    u = D["upd"]["atp"]
+    groups = [("Full-length 16S", "s16_fl"), ("V4 16S", "s16_v4"), ("MAG, complete", "mag_c100")]
+    regs = [("Source kept", "incl"), ("Source removed", "excl"), ("Its genus removed", "gmask"),
+            ("Its family removed", "fmask")]
+    met = lambda g, r: (A[f"{g}_{r}"]["metrics"]["flux_glc_internal"]                    # noqa: E731
+                        if f"{g}_{r}" in A else None)
+    val = lambda g, r, k: met(g, r)[k] if met(g, r) else None                          # noqa: E731
+    for g in ("s16_fl", "s16_v4"):
+        m = [val(g, r, "mean") for _, r in regs]
+        if m != sorted(m, reverse=True):
+            raise SystemExit("s18h_panel10k: agreement no longer falls at each step")
+    s = blank(prs)
+    title(s, "Agreement falls as close relatives are removed",
+          sub="Does the genome PrGR builds make a model that behaves like the real one?")
+    status_chip(s, "PROVISIONAL: GAPFILL BUG · REBUILD APPROVED")
+    method_flow(s, [
+        ("10,000 organisms", "own genome = the truth"),
+        ("PrGR genome", "from 16S or MAG, four regimes"),
+        ("Same model build for both", "compare glucose fluxes")])
+    ch = vbar(s, M, BODY_TOP + 0.9, 8.75, 3.98, [lab for lab, _ in groups],
+              [(lab, [val(g, r, "mean") for _, g in groups]) for lab, r in regs],
+              fmt="0.00", vmin=0, vmax=1.1, gap=45, label_size=13, cat_size=13,
+              colors=[WHITE, RGBColor(0xB5, 0xDD, 0xE1), RGBColor(0x6F, 0xBF, 0xC8),
+                      RGBColor(0x2F, 0x9C, 0xA9)])      # light enough for the dark whiskers
+    ch.plots[0].overlap = -6
+    for sr, (_, r) in zip(ch.series, regs):
+        if r == "incl":
+            sr.format.line.color.rgb = TEAL
+            sr.format.line.width = Pt(1.75)
+            sr.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+        dl = sr.data_labels
+        dl.position = XL_LABEL_POSITION.INSIDE_BASE
+        dl.font.color.rgb = INK
+        add_error_bars(sr, [val(g, r, "sd") for _, g in groups])
+    chart_title(ch, "Mean glucose flux agreement, 1 = identical (whiskers: SD across organisms)")
+    x2 = 9.65
+    w2 = W - M - x2
+    so = u["solver"]
+    n_g, n_ok = P["organisms"]["truth_gated"], P["n_scoreable"]
+    stat(s, x2, BODY_TOP + 1.1, w2, f"{100 * n_g / (n_g + n_ok):.1f}%",
+         "of truth models lost to a software fault (next slide)", color=AMBER_TXT, h=1.5)
+    stat(s, x2, BODY_TOP + 2.85, w2, rd(so["mean"], 2),
+         f"agreement when a truth model's reactions are only reordered ({so['n']} models)",
+         color=MUTED, h=1.5)
+    after = [u["headline"][k]["both1"] for k in ("s16_fl_incl", "s16_fl_excl", "s16_v4_excl",
+                                                 "s16_fl_fmask")]
+    if after != sorted(after, reverse=True):
+        raise SystemExit("s18h_panel10k: the four re-checked bars changed order")
+    tf = takeaway(s, "Four of the ten bars re-checked with the fault fixed: same order", M,
+                  BODY_TOP + 4.92, W - 2 * M, h=0.45)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, "Means, relatives' vote (the 200-organism slide: medians, union) · dashed: the ceiling "
+              "· MAG: no genus or family runs · PANEL10K_DESIGN.md")
+    H = u["headline"]
+    real_ab = [sum(v for k, v in A[a]["abstain_reasons"].items()
+                   if k in ("abstained", "depth_exhausted_5000"))
+               for a in ("s16_fl_gmask", "s16_fl_fmask", "s16_v4_gmask", "s16_v4_fmask")]
+    ar = lambda k: f"{100 * A[k]['answer_rate']:.0f}%"                                   # noqa: E731
+    line = lambda g: ", ".join(f"{lab.lower()} {val(g, r, 'mean'):.3f} ± {val(g, r, 'sd'):.2f} "   # noqa: E731
+                               f"(n = {val(g, r, 'n'):,}, answers {ar(f'{g}_{r}')})"
+                               for lab, r in regs if met(g, r))
+    cp = P["common_population"]
+    chg = lambda k: (f"{sg(H[k]['diff'])} ({sg(H[k]['diff_ci'][0])} to "                  # noqa: E731
+                     f"{sg(H[k]['diff_ci'][1])})")
+    notes(s, (
+        "PROVISIONAL: every value here comes from models built with a gapfiller whose ATP screen "
+        "was off (next slide). The order of four bars has been re-checked with the fault fixed; "
+        f"the other six were not. Status: {PANEL_REBUILD}. "
+        "Method. For each of the 10,000 genomes of the validation panel, one ModelSEED model is "
+        "built from the organism's own genome (the truth) and one from the probabilistic genome "
+        "PrGR makes from its full-length 16S, its V4 region or a complete synthetic MAG, by one "
+        "procedure (draft on the true lineage's template, ATP correction, gapfilling to grow on "
+        "glucose), so only gene content differs. Gene content is the relatives' vote. The two "
+        "models' internal glucose fluxes (pFBA) are compared with a signed Ruzicka similarity; 1 "
+        "is identical. Four regimes: the source genome kept in the reference (the ceiling); "
+        "removed with its taxon and every hit at 0.987 16S identity or 95% ANI; then every hit of "
+        "its genus, or of its family, removed as well (16S only: a MAG is placed by whole-genome "
+        "identity, which has nothing left to match). Records that the removal emptied were "
+        "searched again at 500 and 5,000 hits. The solver is reset before each solve, so one "
+        "model always gives one answer. Whiskers are one standard deviation over organisms, so they "
+        "show how much organisms differ; the means themselves are known to within 0.01 (95% CI). "
+        f"Results. Full-length 16S: {line('s16_fl')}. V4: {line('s16_v4')}. MAG: "
+        f"{line('mag_c100')}. The order is the same on the organisms every regime scores "
+        f"(full-length n = {cp['s16_fl']['n']:,}, V4 n = {cp['s16_v4']['n']:,}), for exchange "
+        "fluxes and for Biolog growth calls. Full-length 16S answers fewer organisms because "
+        f"{A['s16_fl_incl']['abstain_reasons']['no_record']:,} of the {n_ok:,} usable organisms have "
+        "no full-length record. Organisms whose genus or family has no name have no defined mask "
+        "and are left out of that bar, which is most of the drop in answers there "
+        f"({A['s16_fl_gmask']['abstain_reasons']['mask_undefined']:,} and "
+        f"{A['s16_fl_fmask']['abstain_reasons']['mask_undefined']:,} for full-length 16S, "
+        f"{A['s16_v4_gmask']['abstain_reasons']['mask_undefined']:,} and "
+        f"{A['s16_v4_fmask']['abstain_reasons']['mask_undefined']:,} for V4); only {min(real_ab)} to "
+        f"{max(real_ab)} organisms per masked bar are real abstentions. With the source removed the MAG arm "
+        "answers only a third, because most panel genomes then have no reference above its ANI "
+        "floor. The MAG's kept bar is the ceiling by construction: with the source kept, "
+        f"{A['mag_c100_incl']['same_model_as_truth']:,} of its "
+        f"{A['mag_c100_incl']['status']['ok']:,} models are the truth model itself. "
+        f"Truth models: {n_ok:,} usable, {n_g:,} ({100 * n_g / (n_g + n_ok):.1f}%) make ATP from "
+        "water and protons after gapfilling and are left out; that is the software fault, not "
+        "biology. Re-check with all three fixes on 150 random organisms (change on the organisms "
+        f"scored both times, 95% CI): full-length kept {chg('s16_fl_incl')}, full-length removed "
+        f"{chg('s16_fl_excl')}, V4 removed {chg('s16_v4_excl')}, full-length family removed "
+        f"{chg('s16_fl_fmask')}; the four bars keep their order. "
+        f"Limit on absolute values: {so['n']} truth models, reloaded with their reactions listed "
+        "in another order and solved again, agree with their own stored fluxes at a mean of "
+        f"{so['mean']:.3f}, a median of {so['median']:.3f} and a minimum of {so['min']:.2f}; "
+        f"{so['below_0.9']} of {so['n']} fall below 0.9. So the pick among equally good solutions "
+        "alone can lower a value; it cannot lower the MAG's kept bar, where most models are the "
+        "truth model, solved the same way. The comparisons between the other bars are fair, and "
+        "their absolute values slightly low. Infeasible "
+        f"internal loops play no part: removing them changed {so['loopless_changed']} of "
+        f"{so['n']} flux vectors. The truth models of the earlier run's 200 organisms, rebuilt here, "
+        "are identical, with identical fluxes (200 of 200). Everything ran on CPU: the LP and MILP steps have "
+        "no GPU path. Source: gem_flux_validation/PANEL10K_DESIGN.md, data/panel10k/summary.json "
+        "and data/pin_check; reports/ATP from nothing in panel models.pdf."))
+    return s
+
+
+def s18i_gapfill_screen(prs, D):
+    """Why 18% of the truth models made ATP from nothing, and what each fix does."""
+    u = D["upd"]["atp"]
+    A, T, L = u["arms"], u["trial"], u["leaks"]
+    f12 = u["report"]["fix1_fix2"]
+    s = blank(prs)
+    title(s, "A blind gapfill screen let ATP loops through",
+          sub="The cause of the lost truth models: a software fault, not biology")
+    status_chip(s, "DIAGNOSED · REBUILD APPROVED")
+    flow(s, M, BODY_TOP - 0.06, W - 2 * M, 0.95, [
+        ("Gapfiller offers reactions", "and the ATP test itself"),
+        ("Screen maximises ATP", "from water and protons only"),
+        ("It blocks the ATP test", "and nothing else"),
+        ("Every later check reads 0", "loops go in")], size=15, sub_size=13, gap=0.36, pad_top=0.04)
+    rowsx = [("Leaky models, as built", 0, 0, 300),
+             ("Template edits only", A["A2:gated"]["usable"],
+              A["A2:gated"]["n"] - A["A2:gated"]["usable"] - A["A2:gated"]["leak"],
+              A["A2:gated"]["leak"]),
+             ("Fix 1: screen repaired", A["A1:gated"]["usable"],
+              A["A1:gated"]["n"] - A["A1:gated"]["usable"] - A["A1:gated"]["leak"],
+              A["A1:gated"]["leak"]),
+             ("Fixes 1 + 2", f12[0], f12[1] - f12[0], 0),
+             ("All three fixes, 150 random organisms", T["trial"]["usable"],
+              T["n"] - T["trial"]["usable"], 0)]
+    cd = CategoryChartData()
+    cd.categories = [f"{r[0]}\n(n = {sum(r[1:])})" for r in rowsx][::-1]
+    for i, name in enumerate(("Grows, no free ATP", "Does not grow", "Still makes free ATP")):
+        cd.add_series(name, [r[i + 1] / sum(r[1:]) for r in rowsx][::-1], number_format='0%;;""')
+    gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(M - 0.1), Inches(BODY_TOP + 1.05),
+                            Inches(8.7), Inches(3.75), cd)
+    ch = gf.chart
+    style_chart(ch, legend=True, size=12)
+    ch.plots[0].gap_width, ch.plots[0].overlap = 40, 100
+    ch.value_axis.visible = False
+    ch.value_axis.has_major_gridlines = False
+    ch.category_axis.tick_labels.font.size = Pt(13)
+    ch.category_axis.tick_labels.font.color.rgb = INK
+    ch.category_axis.format.line.fill.background()
+    for sr, col in zip(ch.series, (TEAL, RGBColor(0xA7, 0xB8, 0xBC), AMBER)):
+        series_color(sr, col)
+    for k, col in ((1, WHITE), (3, INK)):       # label the long segments only
+        sr = ch.series[k - 1]
+        for i in [i for i, r in enumerate(rowsx[::-1]) if r[k] / sum(r[1:]) > 0.5]:
+            dl = sr.points[i].data_label
+            dl.has_text_frame = True
+            r = rowsx[::-1][i]
+            dl.text_frame.text = f"{100 * r[k] / sum(r[1:]):.0f}%"
+            fr = dl.text_frame.paragraphs[0].runs[0].font
+            fr.size, fr.bold, fr.name, fr.color.rgb = Pt(14), True, BODY, col
+            dl.position = XL_LABEL_POSITION.CENTER
+    chart_title(ch, "Panel models rebuilt with each repair")
+    x2 = 9.35
+    w2 = W - M - x2
+    stat(s, x2, BODY_TOP + 1.9, w2, f"{u['replayed']} of {u['replayed']}",
+         "re-run gapfills blocked only the test, healthy models included", color=AMBER_TXT, h=1.9)
+    H = u["headline"]
+    if T["trial"]["usable"] != T["n"]:
+        raise SystemExit("s18i_gapfill_screen: a model rebuilt with all three fixes fails")
+    tf = takeaway(s, "With all three fixes, every rebuilt model grows and none leaks", M,
+                  BODY_TOP + 4.87, W - 2 * M, h=0.45)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    footer(s, "Fix 1 is upstream (cshenry/ModelSEEDpy #110, 1 Dec); fixes 2 and 3 are in review "
+              "(#116, 22 Dec) · reports/ATP from nothing in panel models.pdf")
+    tg = u["report"]["templates_gated"]
+    four = ("s16_fl_incl", "s16_fl_excl", "s16_v4_excl", "s16_fl_fmask")
+    notes(s, (
+        "What went wrong. Gapfilling adds reactions until a model grows on glucose. Some "
+        "combinations form a loop that makes ATP from nothing, so ModelSEEDpy screens the "
+        "candidates: it adds them in order of reliability, maximises ATP hydrolysis on water and "
+        "protons alone, and when ATP appears it blocks the candidate added last. In the pinned "
+        "version (c2e31a0) the list of candidates included ATPM_c0, the reaction that measures "
+        "ATP. It came near the end, after the loop reactions, so the screen blocked that and "
+        "nothing else; with no ATP drain left, every later check read zero and the loops went in. "
+        "Method of the diagnosis: the gapfills of "
+        f"{u['replayed']} panel models (60 leaky, 24 passing) were re-run with every screen call "
+        "recorded, and the smallest loop was found in each leaky truth model. The screen failed "
+        f"in all {u['replayed']}, the passing ones included; the models that leak are those where "
+        "a loop happened to be picked. "
+        f"Scale: {L['truth_leak']:,} of {L['truth']:,} distinct truth models "
+        f"({100 * L['truth_leak'] / L['truth']:.1f}%) and {L['arm_leak']:,} of {L['arm']:,} "
+        f"prediction models ({100 * L['arm_leak'] / L['arm']:.1f}%) leak. Among truth models: "
+        + ", ".join(f"{100 * a / b:.1f}% on the {k} template" for k, (a, b) in tg.items())
+        + ". One reaction running backwards, CMP nucleosidase (rxn00362), is in 55% of the loops. "
+        "Repairs, each tested by rebuilding panel models from their gene content (chart: leaky "
+        "models; the last bar is every distinct model behind 150 random organisms, their truth "
+        "models and four prediction bars). Template edits alone (24 directions, 2 ferredoxin "
+        f"counts): {A['A2:gated']['leak']} of {A['A2:gated']['n']} still leak, and "
+        f"{A['A2:passing']['leak']} of {A['A2:passing']['n']} healthy models begin to. Fix 1, "
+        "never offering test reactions, biomass or drains to the screen: none of 597 built models "
+        f"leaks, but {A['A1:gated']['n'] - A['A1:gated']['usable'] + A['A1:passing']['n'] - A['A1:passing']['usable']} "
+        "of 600 cannot grow or fail to build. Fix 2, checking a second solve that could fail "
+        "silently, recovers all of those. Fix 3, a small tolerance for exact ties, stops rounding "
+        "error from blocking thousands of harmless reactions. With all three, "
+        f"{T['trial']['usable']} of {T['n']} rebuilt models grow without free ATP. Healthy models "
+        "change too: after fix 1 their fluxes agree with their own panel versions at a median of "
+        f"only {A['A1:passing']['ruz']:.2f}. "
+        "Trial: 150 random organisms, their truth models and four of the ten bars of the previous "
+        "slide rebuilt with all three fixes. All 150 can be scored (the panel could score 128), and "
+        "the four bars keep their order (full-length kept, full-length removed, V4 removed, "
+        "full-length family removed). Over all 150: "
+        f"{H['s16_fl_incl']['mean1']:.3f}, {H['s16_fl_excl']['mean1']:.3f}, "
+        f"{H['s16_v4_excl']['mean1']:.3f} and {H['s16_fl_fmask']['mean1']:.3f}. On the "
+        f"{min(H[k]['n_both'] for k in four)} to {max(H[k]['n_both'] for k in four)} organisms "
+        "scored both times: "
+        f"{H['s16_fl_incl']['both1']:.3f}, {H['s16_fl_excl']['both1']:.3f}, "
+        f"{H['s16_v4_excl']['both1']:.3f} and {H['s16_fl_fmask']['both1']:.3f}, against "
+        f"{H['s16_fl_incl']['both0']:.3f}, {H['s16_fl_excl']['both0']:.3f}, "
+        f"{H['s16_v4_excl']['both0']:.3f} and {H['s16_fl_fmask']['both0']:.3f} in the panel. "
+        f"Status. {GAPFILL_FIXES}. {PANEL_REBUILD[0].upper()}{PANEL_REBUILD[1:]}. "
+        "Where else the fault reached: the 200-organism flux comparison (31 of 200 truth models "
+        "lost), the vote's flux check on glucose (121 of 1,020 models leak and are excluded) and "
+        "one of 180 models of a deployment study (EmilyKin ASV 96e917ee, not uploaded). The "
+        "phenotype, Stage O and launch-gate models are clean, but on complete medium, where "
+        "nothing pushes the loop reactions backwards; in the phenotype run the screen was off too "
+        "(20 of 20 re-run). The salterns 2026 models were built with the fix. Separately, "
+        f"{LOOP_PRS}. CPU only (Gurobi). Source: {u['source']}."))
+    return s
+
+
+def s16h_blend(prs, D):
+    """The reaction blend: tested on flux against a size-matched control, and rejected."""
+    u = D["upd"]["blend"]
+    b, c = u["blend"], u["sizectl"]
+    get = lambda arm, w: arm["main"]["diff"][w]                                          # noqa: E731
+    if u["verdict"] != "worse" or get(b, "B")["ci95"][0] <= 0:
+        raise SystemExit("s16h_blend: the verdict changed")
+    s = blank(prs)
+    title(s, "The reaction blend worsens flux: not adopted",
+          sub="Relatives vote on reactions too: do the extra ones help the simulation?")
+    status_chip(s, "TESTED · NOT ADOPTED (22 DEC)")
+    method_flow(s, [
+        ("PrGR's voted genome", "360 amplicons, genus held out"),
+        ("Add voted reactions", "most relatives have them, q ≥ 0.5"),
+        ("Run prFBA with and without", "flux on reactions it lacks")])
+    ser = [("Blend: reactions that won the vote", b, AMBER),
+           ("Control: as many that lost it", c, RGBColor(0xA7, 0xB8, 0xBC))]
+    pops = (("B", "All amplicons"), ("A", "Two or more selected genomes"))
+    bars = [(w, n, get(a, w), col) for w, _ in pops for n, a, col in ser]
+    box = (M, BODY_TOP + 0.95, 8.4, 4.35)
+    ch = vbar(s, *box, [f"{i}" for i in range(4)],
+              [("Change", [100 * v["est"] for _, _, v, _ in bars])], fmt="+0.0", vmin=-1, vmax=5.2,
+              gap=70, colors=[x[3] for x in bars], cat_size=13)
+    cd = CategoryChartData(number_format="+0.0")
+    for w, lab in pops:
+        grp = cd.add_category(lab)
+        for ww, n, v, _ in bars:
+            if ww == w:
+                grp.add_sub_category(f"{n.split(':')[0]}: {sg(100 * v['est'], 1)}")
+    cd.add_series("Change", [100 * v["est"] for _, _, v, _ in bars], number_format="+0.0")
+    ch.replace_data(cd)
+    threshold_line(s, box, pin_plot(ch, 0.02, 0.12, 0.83, 0.7), -1, 5.2, 1, "1 point: what counts",
+                   horizontal=True, outside=True, label_w=1.05, color=INK, text_color=INK)
+    from pptx.enum.chart import XL_TICK_LABEL_POSITION
+    ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+    sr = ch.series[0]
+    sr.invert_if_negative = False
+    add_error_bars(sr, [100 * (v["ci95"][1] - v["est"]) for _, _, v, _ in bars],
+                   [100 * (v["est"] - v["ci95"][0]) for _, _, v, _ in bars])
+    no_labels(sr)
+    chart_title(ch, "Change in flux through reactions the organism lacks, points (95% CI)")
+    x2 = 9.35
+    w2 = W - M - x2
+    mm = b["main"]["means"]
+    arrow_value(stat(s, x2, BODY_TOP + 1.1, w2,
+                     f"{100 * mm['vote']['B']:.1f}% → {100 * mm['blend']['B']:.1f}%",
+                     "of flux on reactions it lacks, without and with the blend", color=AMBER_TXT,
+                     vsize=30, h=1.5))
+    stat(s, x2, BODY_TOP + 2.85, w2, f"{100 * u['add']['share_in_role_truth']:.0f}%",
+         "of added reactions are right; the vote's own: 83%", color=AMBER_TXT, vsize=30, h=1.5)
+    footer(s, "Control (exploratory): as many reactions that lost the vote · cluster bootstrap · "
+              "picrust2_matching_review/BLEND_STAGE_O_RESULT.md")
+    def f(arm, k, w="B"):
+        v = arm[k]["diff"][w]
+        return (f"{sg(100 * v['est'], 1)} points ({sg(100 * v['ci95'][0], 1)} to "
+                f"{sg(100 * v['ci95'][1], 1)})")
+    q = u["amplicons"]
+    notes(s, (
+        "The relatives' vote decides which gene families a genome has. A second vote can decide "
+        "reactions directly; on the benchmark it added reaction F1 of 0.006. The blend keeps the "
+        "voted genome and adds what the second vote finds. "
+        "Construction: every template reaction that a weighted majority of the same relatives can "
+        "catalyse (q_r ≥ 0.5) and that no winning gene family reaches is added in the template's "
+        "own direction, each on its own placeholder gene, before ATP correction and gapfilling. "
+        f"That is a median of {u['add']['pseudo_per_model_median']:.0f} reactions per model. "
+        f"Test: {u['n']} amplicons of the controlled benchmark (Stage O's set), the query's genus "
+        "held out, each modelled twice, with and without the additions, then solved with the "
+        "prFBA objective. Score: the share of gene-backed flux that runs through reactions the "
+        "organism lacks (truth-absent flux), at the middle of the range of equally good "
+        "solutions, with every gene-backed function priced alike, so only content differs. A "
+        "reaction counts as present if it is in the truth genome's EC-based model or among its "
+        "own gene-family reactions. Averages are weighted to the real mix of amplicons (87% with "
+        "one selected genome); intervals are cluster bootstraps over holdout groups, 2,000 draws. "
+        "The rule was fixed before any blended model was built: worse if the change is at least 1 "
+        "point and its interval lies above zero. "
+        f"Result: {100 * mm['vote']['B']:.1f}% to {100 * mm['blend']['B']:.1f}%, "
+        f"{f(b, 'main')}: worse. Tuned objective with E3 prices: {f(b, 'tuned')}; counting "
+        f"gapfilled reactions too: {f(b, 'whole')}; with the EC-only truth: {f(b, 'ec')}. For two "
+        f"or more selected genomes: {f(b, 'main', 'A')}. That gives back about half of the 4.3 "
+        "points the vote had gained over the union. "
+        "Size-matched control: the same number of runner-up reactions, drawn from those that lost "
+        f"the vote (0 < q_r < 0.5): {f(c, 'main')} over all amplicons and {f(c, 'main', 'A')} for "
+        "two or more genomes. The blend cannot be told apart from it, although "
+        f"{100 * u['add']['share_in_role_truth']:.0f}% of its additions are right against "
+        f"{100 * u['add_ctl']['share_in_role_truth']:.0f}% of the control's. This control is "
+        f"exploratory and does not enter the verdict ({u['n_ctl']} of "
+        f"{u['n']} pairs). "
+        "What it does improve: gapfilling adds 3.7 fewer reactions per model. Most models barely "
+        f"move ({q['within_0.01']} of {u['n']} by less than a point; {q['up_gt_0.01']} get worse, "
+        f"{q['down_gt_0.01']} better). "
+        "Decision (Andrew, 2026-12-22): not adopted. "
+        "Limits: the interval starts just above zero, and under the tuned objective it includes "
+        "zero; the score rewards precision and does not credit a restored reaction except through "
+        "gapfilling; the models use ModelSEEDpy c2e31a0 on complete medium, and all of them pass "
+        "the ATP check. The 9.8% here and the 0.099 on the vote's flux slide differ because the "
+        "truths differ. Checks: the vote models reproduced the stored ones 360 of 360; 3 of 360 "
+        f"control models failed the ATP check. CPU only (Gurobi). Source: {u['source']}."))
+    return s
+
+
+def s16i_vote_mag_n1(prs, D):
+    """Two launch choices checked on flux: the vote for MAGs, and E3 for single genomes."""
+    from pptx.enum.chart import XL_TICK_LABEL_POSITION
+    u = D["upd"]["votemag"]
+    P, E = u["primary"], u["e3n1"]
+    a = [P[f"flux_glc_internal|vote_{k}-{k}"] for k in ("mag_c100_excl", "mag_c50_excl")]
+    e = [E[f"vote|{k}|internal"] for k in ("s16_fl_excl", "s16_v4_excl")]
+    if any(v["q_bh"] < 0.05 for v in P.values()) or not (e[0]["q_bh"] < 0.05 < e[1]["q_bh"]):
+        raise SystemExit("s16i_vote_mag_n1: a verdict changed")
+    lab = lambda t, v: f"{t}\n{sg(v)}"                                                   # noqa: E731
+    bars = [(lab("MAG, 100%\ncomplete", a[0]["mean_diff"]), a[0]["mean_diff"], a[0]["mean_diff_ci"], SEAFOAM),
+            (lab("MAG, 50%\ncomplete", a[1]["mean_diff"]), a[1]["mean_diff"], a[1]["mean_diff_ci"], SEAFOAM),
+            (lab("Full-length 16S,\none genome", e[0]["mean_diff"]) + " *", e[0]["mean_diff"], e[0]["mean_ci95"], AMBER),
+            (lab("V4 16S,\none genome", e[1]["mean_diff"]), e[1]["mean_diff"], e[1]["mean_ci95"], AMBER)]
+    s = blank(prs)
+    title(s, "The vote holds for MAGs; E3 at n = 1 costs a little",
+          sub="Two choices already made, checked on the flux harness")
+    status_chip(s, "PROVISIONAL: GAPFILL BUG")
+    method_flow(s, [
+        ("200 organisms", "169 with a usable truth model"),
+        ("One change per model", "MAGs: vote or union · one genome: E3 or 1"),
+        ("Glucose flux vs the truth", "paired, 95% CI")])
+    ch = vbar(s, M, BODY_TOP + 0.95, 8.4, 4.35, [b[0] for b in bars],
+              [("Change", [b[1] for b in bars])], colors=[b[3] for b in bars],
+              fmt="+0.000;−0.000", vmin=-0.03, vmax=0.02, gap=75, axis=True, label_size=14,
+              cat_size=13)
+    va = ch.value_axis
+    va.major_unit = 0.01
+    va.tick_labels.number_format, va.tick_labels.number_format_is_linked = "+0.00;−0.00;0", False
+    ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+    sr = ch.series[0]
+    sr.invert_if_negative = False
+    add_error_bars(sr, [b[2][1] - b[1] for b in bars], [b[1] - b[2][0] for b in bars])
+    no_labels(sr)
+    chart_title(ch, "Change in glucose flux agreement: vote for MAGs (green), E3 at n = 1 (amber)")
+    x2 = 9.35
+    w2 = W - M - x2
+    pg = u["pgfam"]["mag_c100_excl"]["vote"]["results_md_scoreable"]["vote_minus_union"]
+    stat(s, x2, BODY_TOP + 1.1, w2, sg(pg["mean_diff"]),
+         "gene-family F1 for complete MAGs: small but significant", color=SEA_TXT, h=1.5)
+    stat(s, x2, BODY_TOP + 2.85, w2, f"{u['scope'][0]} of {u['scope'][1]}",
+         "salterns MAG genomes the vote could change", color=TEAL, h=1.5)
+    footer(s, "* significant, q < 0.001 · whiskers: 95% CI · both rules fixed before the runs "
+              "(17 Dec) · VOTE_MAG_ARMS_RESULT.md, e3_n1/RESULT.md")
+    pc = lambda k: P[k]                                                                  # noqa: E731
+    def g(k):
+        v = pc(k)
+        return (f"{sg(v['mean_diff'], 4)} ({sg(v['mean_diff_ci'][0], 4)} to "
+                f"{sg(v['mean_diff_ci'][1], 4)}, n = {v['n']}, q {v['q_bh']:.2f})")
+    def h(v):
+        return (f"{sg(v['mean_diff'], 4)} ({sg(v['mean_ci95'][0], 4)} to "
+                f"{sg(v['mean_ci95'][1], 4)}), median {sg(v['median_diff'], 4)}, n = {v['n']}, "
+                + ("q < 0.001" if v["q_bh"] < 1e-3 else f"q {v['q_bh']:.2f}"))
+    pg5 = u["pgfam"]["mag_c50_excl"]["vote"]["results_md_scoreable"]["vote_minus_union"]
+    notes(s, (
+        "Two tests on the harness of the 200-organism flux comparison: the same organisms, model "
+        "build and truth models, with one ingredient changed at a time. "
+        "First, does the vote carry over to MAGs? For each organism's synthetic MAG at 100% and "
+        "at 50% completeness, references at 95% ANI or more removed, the model built from the "
+        "union of the selected references is compared with the model built from the vote, run "
+        "with the MAG selector's own cut-offs (aligned fraction at least 0.15, ANI at least 83%). "
+        "Every function is priced at 1, so only content differs. Harm was defined beforehand as "
+        "any significant loss in Biolog growth calls or internal glucose fluxes (Wilcoxon, "
+        "Benjamini-Hochberg over the four), or a loss in gene-family F1. Results: glucose flux "
+        f"{g('flux_glc_internal|vote_mag_c100_excl-mag_c100_excl')} at 100% and "
+        f"{g('flux_glc_internal|vote_mag_c50_excl-mag_c50_excl')} at 50%; Biolog "
+        f"{g('biolog_jaccard|vote_mag_c100_excl-mag_c100_excl')} and "
+        f"{g('biolog_jaccard|vote_mag_c50_excl-mag_c50_excl')}; gene-family F1 "
+        f"{sg(pg['mean_diff'], 4)} ({rd(pg['mean_diff_ci'][0], 4)} to "
+        f"{rd(pg['mean_diff_ci'][1], 4)}) and {sg(pg5['mean_diff'], 4)} "
+        f"({rd(pg5['mean_diff_ci'][0], 4)} to {rd(pg5['mean_diff_ci'][1], 4)}). No harm, so the "
+        "vote applies to MAGs. For about three quarters of the organisms the vote and the union "
+        "hold the same gene families, so those tie. In the salterns pipeline it could change "
+        f"{u['scope'][0]} of {u['scope'][1]} genomes "
+        f"({100 * u['scope'][0] / u['scope'][1]:.1f}%); it is not ported there yet. "
+        "Second, what does E3 do when only one genome is selected? k/n, the earlier weight, gave "
+        "every function p = 1 there. After the decision to use E3 at every selection size, this test measured its "
+        "effect. The organisms whose self-excluded 16S selection has exactly one genome keep the "
+        "same vote-content model, solved twice with the released prFBA objective (exchange weight "
+        "1, glucose): every gene-backed reaction at p = 1, then at leak-free E3 probabilities. "
+        "Score: Ruzicka similarity of internal fluxes to the truth model's solution at p = 1, "
+        f"with 0.01 as the smallest change that counts. Full-length 16S: {h(e[0])}: E3 agrees "
+        f"slightly less with the truth. V4: {h(e[1])}: inconclusive. 122 of 131 and 70 of 70 "
+        "solutions change. E3 at n = 1 was decided before this test and stays released: it grades "
+        "genes that would otherwise all get p = 1, at that small cost. This is the one prFBA result on the "
+        "slide; the MAG half compares gene content through plain flux balance. "
+        "Limits: ModelSEEDpy c2e31a0, the version whose gapfill screen was off, so absolute "
+        "fluxes are provisional; both arms share it. Controls: 396 of 396 union re-solves and 133 "
+        "of 133 equal-content rebuilds identical; the multi-genome control of the E3 test "
+        f"reproduced exactly. CPU only (Gurobi). Source: {u['source']}."))
+    return s
+
+
+def s18j_fragment_fates(prs, D):
+    """Where the salterns read pairs that no MAG took end up, and the credit rule."""
+    g = D["upd"]["greedy"]
+    F, L, B = g["fates"], g["l3"], g["bar"]
+    if F["pairs"] != (F["searched_further"] + F["credited"] + F["in_genomes"] + F["hit_on_mag"]
+                      + F["unassigned"]) or F["credited"] != L["read_pairs_credited"]:
+        raise SystemExit("s18j_fragment_fates: the fates do not add up")
+    s = blank(prs)
+    title(s, "Leftover fragments: most hit no reference",
+          sub="Salterns, all 39 samples: what happens to the reads no MAG took")
+    method_flow(s, [
+        (f"{F['pairs'] / 1e6:.0f} M read pairs", "outside every MAG"),
+        ("Map to references", "group the hits into genomes"),
+        ("No hit, but near a passing MAG?", "credit it at ≥ 92% identity")])
+    bars = [("No reference hit: searched further", F["searched_further"], MUTED),
+            ("In a leftover genome", F["in_genomes"], TEAL),
+            ("Reference hit, placed on a MAG", F["hit_on_mag"], SEAFOAM),
+            ("No reference hit, credited to a MAG", F["credited"], AMBER),
+            ("Reference hit, not placed", F["unassigned"], RGBColor(0xA7, 0xB8, 0xBC))]
+    ch = hbar(s, M - 0.1, BODY_TOP + 0.95, 8.7, 4.35, [b[0] for b in bars],
+              [b[1] / 1e6 for b in bars], colors=[b[2] for b in bars], fmt="#,##0.0", vmin=0,
+              vmax=680, gap=45, cat_size=13)
+    chart_title(ch, f"Read pairs, millions (of {F['pairs'] / 1e6:.1f})")
+    x2 = 9.35
+    w2 = W - M - x2
+    ratio = F["credited"] / L["old_read_pairs_credited"]
+    stat(s, x2, BODY_TOP + 1.1, w2, f"{ratio:.0f}×",
+         "more pairs credited under the rule of 20 Dec", color=TEAL, h=1.5)
+    pb, pn = 100 * B["chosen"]["precision"], 100 * B["natural_precision"]
+    stat(s, x2, BODY_TOP + 2.85, w2, f"{pn:.0f}–{pb:.0f}%",
+         f"right MAG in a held-out test ({pb:.0f}% balanced, {pn:.0f}% at natural shares): most are "
+         "a relative's reads", color=AMBER_TXT, h=1.6)
+    footer(s, "Credit aims to represent sequence in models, not to find each read's owner · "
+              "greedy_stage/l3 · a1_pair_bar/RESULT.md")
+    P, N = B["population"], B["natural"]
+    notes(s, (
+        f"Step 8's pools hold {F['pairs'] / 1e6:.1f} M read pairs and {F['contigs']:,} contigs "
+        "that no MAG took, over all 39 salterns samples. Method: each is mapped with minimap2 to "
+        "the reference genomes; those that hit are grouped into genomes by the greedy cover or "
+        "placed on a MAG of the sample, and those with no reference hit are checked against the "
+        "sample's own MAGs before going to the wider search. "
+        f"Fates of the read pairs: {F['searched_further']:,} "
+        f"({100 * F['searched_further'] / F['pairs']:.1f}%) hit no reference and are searched "
+        f"further in the clearinghouse; {F['in_genomes']:,} ({100 * F['in_genomes'] / F['pairs']:.1f}%) "
+        f"are in the {g['genomes']:,} leftover genomes; {F['hit_on_mag']:,} hit a reference and "
+        f"fit a MAG best; {F['credited']:,} hit no reference but lie close to a MAG and are "
+        f"credited to it; {F['unassigned']:,} had a hit but were left unplaced. "
+        "The credit rule, decided on 2026-12-20: a no-hit read pair that the build placed on a "
+        "MAG is credited to it at 92% identity or more, at any coverage; a contig needs at least "
+        "500 aligned columns; and only MAGs that pass quality control take credit, so fragments "
+        "on a failing MAG move to the best passing one or stay in the search. The aim is to "
+        "represent as much of the sequence as possible in the models, not to find each read's "
+        "true owner. "
+        "How the identity bar was chosen: read pairs of "
+        f"{P['test_mags']} salterns MAGs in {P['samples']} samples, {P['P']:,} of their own held "
+        f"out and {P['N']:,} from MAGs left out of the database, were aligned as in production "
+        "and F1 was computed over a grid of coverage and identity. The best bar is also a loose "
+        f"one: F1 {B['chosen']['F1']:.2f}, precision {B['chosen']['precision']:.2f} with foreign "
+        f"pairs down-weighted to equal the MAG's own and {pn / 100:.2f} at their natural share in the "
+        "test (7.6 foreign pairs to 1), recall "
+        f"{B['chosen']['recall']:.2f}. So most credited pairs come from relatives that the MAG "
+        "stands in for. The earlier bar (80% coverage, 96% identity) had precision "
+        f"{B['earlier']['precision']:.2f} but recall {B['earlier']['recall']:.3f}. "
+        f"Effect over 39 samples: {L['read_pairs_credited']:,} read pairs credited, from "
+        f"{L['old_read_pairs_credited']:,}, and {L['contigs_credited']:,} contigs "
+        f"({L['contig_bp_credited'] / 1e6:.1f} Mbp), from {L['old_contigs_credited']:,}, because "
+        "failing MAGs no longer take any. All 1,054 passing MAGs take credit, a median of "
+        f"{g['l3_mag']['median_pairs']:.0f} pairs each, but one, "
+        f"{g['l3_mag']['top_mag'].replace('__', ' ')}, holds {100 * g['l3_mag']['top_share']:.1f}%. "
+        f"The {L['contigs_moved']} contigs moved off failing MAGs sit at a median identity of only "
+        "0.81, because the contig bar sets no identity. No genome changed. Every step ran on CPU. "
+        "Sources: greedy/summary.json of the 39 runs, greedy_stage/l3/l3_summary.json, "
+        "a1_pair_bar/RESULT.md and cpg_pool/old_vs_new/RESULT.md (notes of 12-20 and 12-21)."))
+    return s
+
+
+def s18k_rebin(prs, D):
+    """A second binning round: which contigs, and how to choose the bins."""
+    u = D["upd"]["rebin"]
+    A = u["arms"]
+    per = lambda k: sum(v["per_sample"] for v in A[k].values()) / len(A[k])              # noqa: E731
+    lost = lambda p: sorted(int(v["lost"] + v["merged"]) for k, a in A.items()            # noqa: E731
+                            if k.startswith(p + "|") for v in a.values())
+    if any(lost("N") + lost("Q")) or min(lost("A")) != 8 or max(lost("A")) != 12:
+        raise SystemExit("s18k_rebin: the kept-MAG losses changed")
+    pools = (("N", "Contigs in no MAG"), ("Q", "+ contigs of MAGs that\nfailed quality (teal: proposed)"),
+             ("A", "All contigs: rejected, loses or\nmerges 8–12 kept MAGs"))
+    rules = (("D5", "DAS Tool, as today", RGBColor(0xD3, 0xDC, 0xDE)),
+             ("GD", "GUNC filter, then DAS Tool", RGBColor(0xA7, 0xB8, 0xBC)),
+             ("CG", "CheckM2 + GUNC", RGBColor(0x7A, 0x8F, 0x96)))
+    s = blank(prs)
+    title(s, "Re-binning with failed MAGs' contigs could add 5–6",
+          sub="Genomes per sample, from a second binning round after the kept MAGs are set aside")
+    status_chip(s, "PROPOSAL · AMENDED READING")
+    method_flow(s, [
+        ("5 salterns samples", "3 unseen ones judge"),
+        ("Bin three contig pools", "MetaBAT2, MaxBin2, CONCOCT"),
+        ("Pick bins by three rules", "count species no kept MAG has")])
+    ch = vbar(s, M, BODY_TOP + 0.95, 8.7, 4.35, [lab for _, lab in pools],
+              [(lab, [per(f"{p}|{r}") for p, _ in pools]) for r, lab, _ in rules],
+              fmt="0.0", vmin=0, vmax=12, gap=60, colors=[c for _, _, c in rules],
+              label_size=13, cat_size=13)
+    pt = ch.series[1].points[1]                     # the proposed option, in the accent colour
+    pt.format.fill.solid()
+    pt.format.fill.fore_color.rgb = TEAL
+    chart_title(ch, "Genomes gained per judging sample (mean of two seeds)")
+    x2 = 9.35
+    w2 = W - M - x2
+    t = u["today_five"]
+    new = u["new_judging"]
+    g12 = [A["Q|GD"][k]["gains"] for k in "12"]
+    share = (new["1"] + new["2"]) / sum(g12)
+    if not 0.3 < share < 0.37:
+        raise SystemExit("s18k_rebin: new species are no longer about 1 in 3 of the gains")
+    stat(s, x2, BODY_TOP + 1.0, w2, "1 in 3",
+         "gains is a new species; the rest replace MAGs that failed quality",
+         color=TEAL, h=1.35)
+    stat(s, x2, BODY_TOP + 2.5, w2, "0", "kept MAGs touched by the proposed round", color=TEAL,
+         h=1.35)
+    stat(s, x2, BODY_TOP + 4.0, w2, f"+{t['gained']} / −{t['lost'] + t['merged']}",
+         "GUNC filter on today's bins, five samples: even", color=AMBER_TXT, h=1.3)
+    footer(s, "Kept: ≥ 50% complete, < 10% contaminated, GUNC pass · two judging samples missed a "
+              "scoring check by one bin · rebin_multi/RESULT.md")
+    gd = A["Q|GD"]
+    five = u["five_samples"]
+    r = u["reassembly"]
+    notes(s, (
+        "Can the contigs left over after binning give more genomes? Method, rules fixed before "
+        "scoring (2026-12-21, two amendments): five salterns samples, of which three that had not "
+        "been looked at before judge (R2_restored_H2O, R1_A_D1, SF2_A_H2O), two random seeds. "
+        "Contig pools: contigs in no final MAG; those plus the contigs of MAGs that failed "
+        "quality; all contigs; and production's own bins with only the choice of bins changed. "
+        "New bins with MetaBAT2 from 1.5 kb, MaxBin2 and CONCOCT from 1 kb. Ways to choose: DAS "
+        "Tool 1.1.7 at production's score of 0.5; bins that fail GUNC removed first, then DAS "
+        "Tool; CheckM2 1.1.0 and GUNC directly. A gain must pass the keep rule (at least 50% "
+        "complete, under 10% contaminated, GUNC pass) and be a species that no kept MAG of the "
+        "sample represents. "
+        f"Result for the proposed round (second pool, GUNC first): {gd['1']['gains']} and "
+        f"{gd['2']['gains']} genomes in the two seeds, {gd['1']['per_sample']:.1f} and "
+        f"{gd['2']['per_sample']:.1f} per judging sample "
+        f"({(five['1'] + five['2']) / 10:.1f} over all five). Of the {g12[0]} and {g12[1]}, "
+        f"{new['1']} and {new['2']} are species with no MAG in the sample; the others are species "
+        "whose only MAG had failed quality. The gains have a "
+        f"median contamination of {u['median_contamination']}% and completeness of "
+        f"{u['median_completeness']}%, and no kept MAG can change, because their contigs are set "
+        "aside. Adding the failed MAGs' contigs matters most: without them the gain is "
+        f"{per('N|D5'):.1f} to {per('N|GD'):.1f}. Re-binning all contigs loses or merges 8 to 12 "
+        "kept MAGs. Choosing by CheckM2 and GUNC finds more "
+        f"({A['Q|CG']['1']['per_sample']:.1f} and {A['Q|CG']['2']['per_sample']:.1f} per sample), "
+        "less complete (median 70%) and slightly dirtier (4.75% against 4.53% under DAS Tool). "
+        f"GUNC before DAS Tool on today's bins, five samples: {t['gained']} gained, {t['lost']} "
+        f"lost, {t['merged']} merged; all {t['lost']} lost ones are bins that refinement repairs "
+        "later. "
+        f"Re-assembly of one sample (R2_C_D2): MEGAHIT 1.2.9 on the {r['pairs_M']} M read pairs "
+        f"outside final MAGs gave {r['contigs']:,} contigs ({r['mbp']} Mbp), {r['new_mbp']} Mbp "
+        "of it sequence the first assembly lacks, and at most one new organism, in one of two "
+        "seeds. Co-assembly was not tested. "
+        "Limits. The reading is amended, by a rule written before either flagged sample's results "
+        "were read but after the first sample's miss was known: each sample first had to show that the scoring "
+        "reproduces production's, and two of the three judging samples missed that by one bin "
+        "each (0.51 against 0.5 points of contamination; 2.89 against 1.0 of completeness); all "
+        "178 keep decisions agree. Under the strict rule those two are not read and nothing can "
+        "be judged; which reading counts is undecided. R1_A_D1 supplies about two thirds of the "
+        f"gains, and only {u['hq_judging']['1']} and {u['hq_judging']['2']} of them are high "
+        "quality. Five of 39 samples were tested, not chosen at random. Adopting the round means "
+        "rerunning the pipeline, about 5 hours per sample. Nothing is adopted. All on CPU: the "
+        f"binners, DAS Tool, CheckM2, GUNC and MEGAHIT have no GPU path. Source: {u['source']}."))
+    return s
+
+
+def s18l_rescue_held(prs, D):
+    """HELD BACK (HELD_SLIDES, --with-held): genomes among the bins DAS Tool dropped. The refined
+    part is being rerun; confirm every number before this slide joins the deck."""
+    u = D["upd"]["held_predas"]
+    s = blank(prs)
+    title(s, f"Dropped bins hold {u['new']} more genomes",
+          sub="Bins DAS Tool discarded in 15 samples, checked again")
+    status_chip(s, "CONFIRM: RERUN IN PROGRESS, DO NOT SHOW")
+    method_flow(s, [
+        (f"{u['candidates']} dropped bins", "≥ 50% complete by DAS Tool"),
+        ("Remove kept DNA", "then CheckM2 + GUNC"),
+        ("Refine near misses", "production's loop"),
+        ("Remove duplicates", "new to the sample?")])
+    refined = sum(v["n"] for k, v in u["exclusive_bands"].items() if k[0] in "1234")
+    bars = [("Dropped bins", u["candidates"], MUTED), ("Pass as they are", u["exclusive_pass"], TEAL),
+            (f"Pass after refining ({refined} tried) [CONFIRM]",
+             sum(v["refined_pass"] for v in u["exclusive_bands"].values()), AMBER),
+            ("Distinct genomes, new to their sample [CONFIRM]", u["new"], AMBER)]
+    hbar(s, M - 0.1, BODY_TOP + 0.95, 8.7, 4.35, [b[0] for b in bars], [b[1] for b in bars],
+         colors=[b[2] for b in bars], fmt="0", vmin=0, vmax=265, gap=50, cat_size=13)
+    x2 = 9.35
+    w2 = W - M - x2
+    stat(s, x2, BODY_TOP + 1.1, w2, f"{u['new_as_is']} + {u['new_refined']}",
+         "as they are + refined [CONFIRM the second]", color=AMBER_TXT, h=1.5)
+    stat(s, x2, BODY_TOP + 2.85, w2, f"{u['new_hq']}", "high quality", color=AMBER_TXT, h=1.5)
+    footer(s, "HELD: predas_rescue/RESULT.md is under correction since 2026-12-22")
+    notes(s, (
+        "HELD BACK. predas_rescue/RESULT.md was marked under correction on 2026-12-22: the "
+        "refinement ran without the coverage evidence production uses, with contig taxonomy "
+        "mixed between binners, and on two step-1 files newer than production's. The rerun must "
+        "confirm the refined half before this slide is used; the genomes that pass as they are "
+        "do not depend on it. "
+        f"Method: {u['candidates']} bins that DAS Tool dropped in 15 samples (at least 50% "
+        "complete by its own estimate), scored with CheckM2 and GUNC after removing contigs "
+        "already in a kept MAG; near misses (contamination 10 to 50%, or GUNC only) put through "
+        "production's refinement loop; duplicates between binners removed; compared with kept "
+        f"MAGs by skani. As reported before the correction: {u['exclusive_pass']} pass as they "
+        f"are, {u['new']} distinct genomes in all ({u['new_as_is']} as they are, "
+        f"{u['new_refined']} refined), median {u['new_comp_median']:.0f}% complete and "
+        f"{u['new_cont_median']:.0f}% contaminated, {u['new_mbp']:.1f} Mbp, "
+        f"{u['new_species_to_collection']} species new to all 39 samples."))
+    return s
+
+
+HELD_SLIDES = (s18l_rescue_held,)      # drafted, not in the deck until confirmed (--with-held)
+
+# ------------------------------------------------------------------ section openers
+# (tab label, the section's question, its answer in one line, its slides). The first five method
+# slides and s06b-s06g need no opener: s03_pipeline is their map.
+SECTIONS = (
+    ("New organisms", "Does it work on an organism it has never seen?",
+     "Family calls and two thirds of the genes carry over; the genus suffers most",
+     (s07_validation, s08_regions, s09_denominators, s14_depth, s09b_tau995, s09c_bracket,
+      s21_random_panel, s20_panel_space, s22_three_panel, s19_two_panel, s09d_classifiers)),
+    ("PICRUSt2", "How does it compare with PICRUSt2?",
+     "Ahead where it answers with its own reference; behind on a shared one",
+     (s10_benchmark_design, s11_results, s12_novelty, s13_ceiling, s13b_dialect, s15_kfold_design,
+      s16_kfold_result, s17_phenotype, s17b_c12_cause, s17c_c12_fix, s17d_template_audit,
+      s17e_draft_loops)),
+    ("The vote", "Can relatives vote on gene content?",
+     "Yes: it is now the default, and close to PICRUSt2 where it answers",
+     (s16b_vote_method, s16c_vote_result, s16d_vote_tiers, s16e_vote_calibration,
+      s16f_vote_extensions, s16f2_vote_trees)),
+    ("Beyond BV-BRC", "Can genomes without BV-BRC annotation join?",
+     "SEED's own pipeline comes closest; borrowing works only within a species",
+     (s18b_accession_map, s16j_venues, s16m_rast_table, s16k_borrow, s16l_string_vote)),
+    ("MAGs", "What if the input is a genome, not a 16S?",
+     "When both answer, the MAG beats the amplicon; it answers for about a third",
+     (s20_mag_build, s19_mag_why, s19b_picrust2_mags, s16_mag_arm, s17_crossover, s18_abstain,
+      s23_reversal)),
+    ("Flux", "Do the models behave like the real ones?",
+     "Agreement follows gene content; absolute values are still provisional",
+     (s18c_gem_design, s18d_gem_result, s16g_vote_flux, s16h_blend, s16i_vote_mag_n1,
+      s18h_panel10k, s18i_gapfill_screen)),
+    ("Salterns", "What does it add to real samples?",
+     "Most leftover reads hit no reference; a second binning round could add genomes",
+     (s18j_fragment_fates, s18e_greedy_prod, s18f_greedy_qc, s18g_clearinghouse, s18k_rebin)),
+)
+
+
+def _opener(i):
+    """The slide that opens section i: its question, the answer in one line, and where we are."""
+    def f(prs, D):
+        s = blank(prs)
+        background(s, DEEP)
+        lab, question, answer, fns = SECTIONS[i]
+        tf = textbox(s, M, 2.35, W - 2 * M, 2.4)
+        para(tf, question, size=40, bold=True, color=WHITE, font=HEAD, first=True, space_after=10)
+        para(tf, answer, size=22, color=MINT, font=HEAD, space_after=0)
+        gap = 0.16
+        w = (W - 2 * M - gap * (len(SECTIONS) - 1)) / len(SECTIONS)
+        for k, sec in enumerate(SECTIONS):
+            here = k == i
+            c = rect(s, M + k * (w + gap), 6.35, w, 0.42, MINT if here else RGBColor(0x0A, 0x4A, 0x55),
+                     adj=0.3)
+            ctf = c.text_frame
+            ctf.margin_left = ctf.margin_right = ctf.margin_top = ctf.margin_bottom = 0
+            ctf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            para(ctf, sec[0], size=13, bold=here, color=INK if here else MINT, align=PP_ALIGN.CENTER,
+                 first=True, space_after=0)
+        notes(s, f"Section {i + 1} of {len(SECTIONS)}, {len(fns)} slides. {question} In short: "
+                 f"{answer[0].lower() + answer[1:] if not answer.startswith(('SEED', 'Yes')) else answer}. "
+                 "The slides that follow give the tests and their limits.")
+        return s
+    f.__name__ = f"opener_{i + 1}"
+    return f
+
+
+OPENERS = tuple(_opener(i) for i in range(len(SECTIONS)))
+REGIME.update({f.__name__: None for f in OPENERS})      # no result of their own
+
+
 def main():
     global CURRENT_SLIDE
     ap = argparse.ArgumentParser(description=__doc__)
@@ -5572,6 +8112,8 @@ def main():
                     help="--depth 100 only: selection rule of the original-panel and "
                          "three-panel inputs (default union, the exact-tie rule the paper "
                          "uses throughout since 2026-10-27; legacy is the optional reducer)")
+    ap.add_argument("--with-held", action="store_true",
+                    help="also build the drafted slides held back until confirmed (HELD_SLIDES)")
     ap.add_argument("--constants", default=None,
                     help="--depth 100 only: JSON with SELF_TOP20/SELF_SAT/SELF_CRED/EMPTIED")
     args = ap.parse_args()
@@ -5580,36 +8122,50 @@ def main():
         args.out = os.path.join(REPO, "presentations", "prFBA_updates_2026-12.pptx"
                                 if args.depth == 100 else "prFBA_updates_2026-10_d%d.pptx" % args.depth)
     D = load()
+    D["greedy"] = load_greedy()          # the earlier chain's 27 samples (name match, notes only)
     cm = D["ctl"]["C12"].get("measured") or {}
     D["c12_rescored"] = bool(D["c12fix"] and ("phenotype_gf" + D["amend_tag"] + "/") in
                              (cm.get("binding") or {}).get("phenotype_summary", ""))
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(W), Inches(H)
     gem_slides = (s18c_gem_design, s18d_gem_result)
+    vote_slides = (s16b_vote_method, s16c_vote_result, s16d_vote_tiers,
+                   s16e_vote_calibration, s16f_vote_extensions, s16f2_vote_trees)
+    if D["cons"] is None:
+        print("[make_deck] consensus_constants.json absent: consensus-vote slides skipped")
     if D["gem"] is None:
         print("[make_deck] gem_flux_validation summary.json absent: GEM slides skipped")
-    for fn in (s01_title, s02_problem, s03_pipeline, s04_alignment, s05_selection,
-               s06_synthetic, s06b_weighting, s06c_calibration, s06d_wobj, s06e_msprob,
-               s06f_estimators, s06g_objective, s07_validation, s08_regions,
-               s09_denominators, s09b_tau995, s09c_bracket, s10_benchmark_design, s11_results,
-               s12_novelty, s13_ceiling,
-               s13b_dialect, s15_kfold_design, s16_kfold_result, s17_phenotype, s17b_c12_cause,
-               s17c_c12_fix, s17d_template_audit, s17e_draft_loops, s14_depth, s14b_rule,
-               s19_mag_why, s19b_picrust2_mags,
-               s20_mag_build, s16_mag_arm, s17_crossover, s18_abstain, s18c_gem_design,
-               s18d_gem_result, s18b_accession_map,
-               s21_random_panel, s20_panel_space, s22_three_panel, s19_two_panel, s23_reversal,
-               s24_audit, s15_next):
+    order = (s01_title, s02_problem, s03_pipeline, s04_alignment, s05_selection,
+             s06_synthetic, s06b_weighting, s06c_calibration, s06d_wobj,
+             s06f_estimators, s06g_objective)
+    for opener, (*_, fns) in zip(OPENERS, SECTIONS):
+        order += (opener,) + fns
+    order += (s24_audit, s15_next)
+    if args.with_held:
+        i = order.index(s18k_rebin) + 1
+        order = order[:i] + HELD_SLIDES + order[i:]
+    for fn in order:
         if fn in gem_slides and D["gem"] is None:
+            continue
+        if fn is s18g_clearinghouse and not os.path.exists(CLEARINGHOUSE_PY):
+            print("[make_deck] overview_clearinghouse.py absent: clearinghouse slide skipped")
+            continue
+        if fn in vote_slides and D["cons"] is None:
+            continue
+        if fn is s16f2_vote_trees and (D["cons"] is None or not D["cons"].get("trees")):
+            continue
+        if fn is s16g_vote_flux and (D["cons"] is None or not D["cons"].get("gem")
+                                     or not D["cons"].get("stage_o")):
             continue
         CURRENT_SLIDE = fn.__name__
         _STATS.clear()
         fn(prs, D)
+        regime_tag(prs.slides[len(prs.slides) - 1], fn.__name__)
         if _STATS:                      # one value size for all of a slide's stat cards
             size = min(v for _, v in _STATS)
             for run, _ in _STATS:
                 run.font.size = Pt(size)
-    prs.core_properties.title = "prFBA project update"
+    prs.core_properties.title = "PrGR and prFBA project update"
     prs.core_properties.author = "Andrew Freiburger"
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     prs.save(args.out)

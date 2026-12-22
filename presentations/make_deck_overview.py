@@ -67,7 +67,7 @@ CH_GENOMES = 5824533
 CH_REPS_GTDB = 199923                # GTDB r232 species representatives
 CH_REPS_NOVEL = 78132                # novel_all_representatives (SPIRE, MGnify, ATB, BV-BRC)
 # The novel reps dereplicate genomes outside GTDB r220; about 29% now fall inside GTDB r232 species
-# (mag_pipeline session, 12-16: 1,500-rep sample, 95% CI 26.6-31.4; Chris's count 22,718), so the
+# (mag_pipeline session, 12-16: 1,500-rep sample, 95% CI 26.6-31.4; an ANI-only count gives 22,718), so the
 # 278,055 representatives are about 255,000 distinct species (199,923 + ~55,500; an estimate)
 CH_SPECIES_EST = 255000
 # 16S validation, original panel, source genome removed, among answered amplicons

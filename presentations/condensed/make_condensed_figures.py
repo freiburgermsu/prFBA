@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Figures for the condensed prFBA deck (presentations/make_deck_condensed.py).
+"""Figures for the condensed PrGR and prFBA deck (presentations/make_deck_condensed.py).
 
 Every value is read from the pipeline's own files, through make_deck.load() where the full
 deck already reads it, so the two decks cannot disagree. Each figure is drawn at slide size
@@ -148,7 +148,7 @@ def fig_workflow():
     raw = D["bvbrc_raw"] / 1e6
     STEPS = [("1  Align   2  Select",
               f"{raw:.2f}M records → 459,301 unique → 500 → 100 → ties"),
-             ("3  Merge", "function union · p = k / n"),
+             ("3  Merge", "function union; p = k/n (rule until 20 Dec)"),
              ("4  Score", "against the source genome")]
     # A: the 100-hit record, as the selector sees it with the source removed
     ax = fig.add_subplot(gs[1, 0])
@@ -237,7 +237,7 @@ def fig_workflow():
     ax.get_yticklabels()[-1].set_weight("bold")
     ax.set_xticks([])
     ax.tick_params(left=False)
-    ax.set_title(f"B  synthetic genome: {len(union)} ECs the {n} genomes carry", fontsize=13,
+    ax.set_title(f"B  probabilistic genome: {len(union)} ECs of {n} genomes", fontsize=13,
                  pad=4)
     clean(ax, keep=())
     # C: how often an EC at each p is truly in the source
@@ -312,8 +312,8 @@ def fig_arms():
         ("vs PICRUSt2, as shipped", AMBER,
          [("query", "the same amplicons"),
           ("reference", f"each its own: {fmt(p2['n_reference_genomes'])} vs ~315k"),
-          ("held out", "prFBA only (PICRUSt2 cannot)"),
-          ("truth", "BV-BRC ECs: prFBA's vocabulary")]),
+          ("held out", "PrGR only (PICRUSt2 cannot)"),
+          ("truth", "BV-BRC ECs: PrGR's vocabulary")]),
         ("Controlled, shared reference", DEEP,
          [("query", f"{fmt(mg['n_eligible'])} panel genomes' 16S"),
           ("reference", f"one for both: {fmt(g['headline']['reference_density_genomes'])} (median)"),
@@ -356,7 +356,7 @@ def fig_arms():
         elif i == 1:
             ax.barh([1, 0], [p2["n_reference_genomes"], 315000], color=[AMBER, TEAL], height=0.6)
             ax.set_yticks([1, 0])
-            ax.set_yticklabels(["PICRUSt2", "prFBA"], fontsize=10.5)
+            ax.set_yticklabels(["PICRUSt2", "PrGR"], fontsize=10.5)
             ax.set_xlabel("reference genomes", fontsize=10)
             ax.set_xticks([0, 150000, 300000])
             ax.set_xticklabels(["0", "150k", "300k"], fontsize=9)
@@ -560,11 +560,11 @@ def fig_picrust2():
     node(0.17, yA + 0.165, 0.43, 0.12, "PICRUSt2 " + p2["version"],
          f"HMMER align → EPA-ng place → castor {p2['hsp'].upper()} over "
          f"{fmt(p2['n_reference_genomes'])} genomes", AMBER, hs=12.5)
-    node(0.17, yA + 0.015, 0.43, 0.12, "prFBA",
+    node(0.17, yA + 0.015, 0.43, 0.12, "PrGR",
          "align to 459,301 BV-BRC 16S → exact ties → PGFam union", TEAL, hs=12.5)
     node(0.64, yA + 0.08, 0.15, 0.17, "EC map", f"PGFam → product → EC\n{fmt(m['ec_universe_shared'])} shared ECs",
          "white", tc=DEEP, sc=MUTED, hs=12.5)
-    node(0.83, yA + 0.08, 0.16, 0.17, "BV-BRC truth", "prFBA's own\nvocabulary", "white",
+    node(0.83, yA + 0.08, 0.16, 0.17, "BV-BRC truth", "PrGR's own\nvocabulary", "white",
          tc=AMBER_TXT, sc=MUTED, hs=12.5)
     arrow(0.132, yA + 0.2, 0.17, yA + 0.225)
     arrow(0.132, yA + 0.13, 0.17, yA + 0.075)
@@ -581,7 +581,7 @@ def fig_picrust2():
     node(0.54, yB + 0.165, 0.26, 0.12, "PICRUSt2, rebuilt",
          f"FastTree {' '.join(g['meta']['frozen']['fasttree_args'])} · HSP {fz['hsp_method']}",
          AMBER, hs=12.5)
-    node(0.54, yB + 0.015, 0.26, 0.12, "prFBA, same genomes", "nested CV picks the rule", TEAL,
+    node(0.54, yB + 0.015, 0.26, 0.12, "PrGR, same genomes", "nested CV picks the rule", TEAL,
          hs=12.5)
     node(0.83, yB + 0.08, 0.16, 0.17, "One answer key", "held-out genera\n+ ATP, gapfill", "white",
          tc=DEEP, sc=MUTED, hs=12.5)
@@ -719,7 +719,7 @@ def fig_space():
     ax.set_ylim(0, 1)
     ax.yaxis.grid(True, color=GRID, lw=0.7); ax.set_axisbelow(True)
     ax.legend(fontsize=10, loc="upper left", ncol=2, handlelength=2.2)
-    ax.set_title("C  densest space: records empty, prFBA abstains", fontsize=13)
+    ax.set_title("C  densest space: records empty, PrGR abstains", fontsize=13)
     clean(ax)
     # outcome legend under A and B
     hs = [plt.Line2D([], [], marker="o", ls="", color=colmap[k], ms=7) for k in

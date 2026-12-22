@@ -3,6 +3,13 @@
 Written 2026-12-22, 1:36 AM CST, by the taxfold session. Rules fixed before scoring: `DESIGN.md` (9592a6c, 12-21).
 Nothing has been adopted: no MAG set, run or DAS output was changed.
 
+> **UNDER CORRECTION (2026-12-22, 12:40 PM CST). Do not use the refinement numbers below (9 of 111 rescued, 8 of the 17 genomes).** The refinement did not use the evidence production uses:
+> - **no coverage evidence:** the sample's own read library was recorded as a path and never matched, so no contig had a coverage signal. Production has it for every contig;
+> - **mixed GUNC evidence:** bins from different binners shared contigs within one run, and their contig taxonomy overwrote each other's;
+> - **two step-1 files were newer** than production's.
+>
+> The 9 genomes that pass as they are do not depend on refinement. The refinement is being repeated with all three faults fixed (`scripts/refine_fix.py`), after a control in which production's own bins must give production's own results.
+
 ## In short
 
 - **17 genomes come out of the 234 dropped bins:** 9 pass as they are, and 8 pass after refinement.

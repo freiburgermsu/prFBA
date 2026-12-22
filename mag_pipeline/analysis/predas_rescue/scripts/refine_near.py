@@ -5,7 +5,9 @@ usage: refine_near.py plan [--min-comp 50 --max-cont 50]   -> refine_in/<S>/<bin
 import argparse, json, os, subprocess, sys, time
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from versions import O, S, RUNS, read_fa
-SNAP = "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/prod_gate_2026-12-04/prFBA"; PY = "/home/freiburger/Documents/py_venv/bin/python"
+# Production's code. prod_gate_2026-12-04 links build_synthetic_genomes.py and pfunc_estimator.py to the live tree, which changed on 2026-12-20,
+# so the first run (2026-12-21/22) built step 1 with the newer files. The pinned copy has production's: all 21 hashed files equal the 39 run records.
+SNAP = os.environ.get("PREDAS_SNAP", "/home/freiburger/magp_refine_first/code_snapshot_pinned/prFBA"); PY = "/home/freiburger/Documents/py_venv/bin/python"
 
 
 def scores():

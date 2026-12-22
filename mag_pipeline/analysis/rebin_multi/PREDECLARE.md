@@ -213,7 +213,7 @@ At the time of writing, cells B at 0.5 and 0.3 had been run on all five samples.
   |---|---|---|---|---|
   | R2_C_D2 (seen) | 0.70 | 0.31 | 30 = 30 | – |
   | R2_restored_H2O (unseen) | 0.25 | 0.21 | 4 = 4 | 4:31 PM |
-  | R2A_B_H2O (seen) | 0.50 | 0.37 | 11 = 11 | about 7:00 PM |
+  | R2A_B_H2O (seen) | 0.50 | 0.37 | 11 = 11 | 6:31 PM |
 
 - **SF2_A_H2O (unseen) failed gate 2.**
   - Measures: 30 of 30 bins matched, max |Δ completeness| 0.68, max |Δ contamination| 0.51, KEEP equal (11 = 11).

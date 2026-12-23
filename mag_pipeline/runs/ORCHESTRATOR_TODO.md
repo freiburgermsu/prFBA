@@ -1835,3 +1835,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     FM CPU (no GPU path).
   - Still open with Andrew: the re-stamp scope; the 335-MAG forks F1-F4 and the class B scope; the KBase refs in
     tracked files; the DAS/GUNC rerun scope (sized 12-20).
+- 12-23 6:44 AM CST: ended the transient timer magp-gate-status-fix (end-workers rule): all 39 refine.combined_031
+  statuses read DONE, none reads "FAILED gate-state", no refine lane runs. To bring it back: `systemd-run --user
+  --unit magp-gate-status-fix --on-calendar='*:0/15' /usr/bin/bash -c "mag_pipeline/tools/fix_gate_state_status.sh >>
+  mag_pipeline/runs/salterns_all/logs/fix_gate_state_status.log 2>&1"` (absolute paths, from ~/Documents/prFBA).

@@ -439,8 +439,9 @@ def add_cli(sub):
     p.add_argument("--salterns-sample", help="use the local salterns rollout paths for SAMPLE")
     p.add_argument("--sample", help="sample name (with --bins-src)")
     p.add_argument("--bins-src", help="directory of bin FASTAs (with --sample)")
-    p.add_argument("--input", action="append", default=[], metavar="KEY=PATH",
-                   help="extra or overriding input path (assembly, contig2bin, depth_table, ...)")
+    p.add_argument("--input", action="append", default=[], metavar="KEY=VALUE",
+                   help="extra or overriding input (assembly, contig2bin, depth_table, ...): a path, made absolute, "
+                        "except the names sample, own_library and read_platform, kept as given")
     p.add_argument("--force", action="store_true")
     p.add_argument("--reset", action="store_true",
                    help="delete a refine loop's state (refine_state.json, iter<k> for k >= 1, "
@@ -469,8 +470,8 @@ def _cli_init(a):
     for kv in a.input:
         key, sep, val = kv.partition("=")
         if not sep:
-            raise SystemExit(f"--input expects KEY=PATH, got {kv!r}")
-        inputs[key] = os.path.abspath(val)
+            raise SystemExit(f"--input expects KEY=VALUE, got {kv!r}")
+        inputs[key] = val if key in RU.NON_PATH_INPUTS else os.path.abspath(val)
     RU.init_run(a.run_dir, inputs, force=a.force, reset=a.reset)
 
 

@@ -42,6 +42,9 @@ LANE_STEP8_MARK = "step 8 to top hits"
 LANE_RESERVE_MARKS = re.compile(r"step 8 to top hits|waiting for memory")
 #: a line of the lane's .out that fails the run for the greedy stage (taxfold's chain rule: run_chain.sh, run_sample.sh)
 LANE_VERIFY_FAILED = "verify: FAILED"
+#: run.json inputs that are names, not paths: synth's init CLI keeps them as given (every other --input value is made
+#: absolute). own_library made absolute named no depth library, and the audit's coverage evidence came out empty.
+NON_PATH_INPUTS = frozenset({"sample", "own_library", "read_platform"})
 # directory inputs: their other files are stamped too, at most DIR_STAMP_DEPTH levels below
 # the directory and at most DIR_STAMP_MAX_FILES of them (then 'truncated'); sha256 up to
 # DIR_HASH_MAX, size and mtime only above (pilot: 120 files, 0.46 GB hashed in 0.4-0.7 s)
@@ -505,6 +508,22 @@ def _deleted_source(src, doomed):
     return None
 
 
+def check_own_library(inputs):
+    """Refuse (ValueError) an own read library (inputs['own_library'], else inputs['sample']) that has no
+    <lib>.d1000.txt table in inputs['depth_dir'] when that directory holds some: the contig audit would find no depth
+    of the sample's own library, and its coverage evidence (cov_own, cov_z) would be empty for every contig with
+    nothing to say so. A run without depth tables is not refused: no coverage evidence is expected of it."""
+    from . import contig_audit as CA         # lazy: contig_audit is the one reader of the depth tables
+    libs = [os.path.basename(p)[:-len(CA.DEPTH_SUFFIX)] for p in CA.depth_files(inputs.get("depth_dir"))]
+    own = inputs.get("own_library") or inputs["sample"]
+    if libs and own not in libs:
+        shown = ", ".join(libs[:8]) + (f", ... ({len(libs)} in all)" if len(libs) > 8 else "")
+        raise ValueError(
+            f"own_library {own!r} has no {CA.DEPTH_SUFFIX} table in {inputs['depth_dir']} (libraries: {shown}): "
+            "the contig audit's coverage evidence would be empty for every contig; give own_library as one of "
+            "those library names (a name, not a path)")
+
+
 def init_run(run_dir, inputs, *, settings=None, force=False, reset=False):
     """Create run_dir/run.json and iter0 (staged bins + membership). `inputs` is a dict like
     salterns_inputs(); 'sample' and 'bins_src' are required, the rest are optional and only
@@ -520,7 +539,9 @@ def init_run(run_dir, inputs, *, settings=None, force=False, reset=False):
         deletes exactly those leftovers and replaces iter0; it does not imply force (an
         existing run.json still needs it);
       * a bins_src that stage_bins refuses (missing, no FASTAs, two FASTAs of one MAG id) or
-        that lies in what this call deletes (a leftover, or the iter0 it replaces).
+        that lies in what this call deletes (a leftover, or the iter0 it replaces);
+      * an own read library (inputs['own_library'], else the sample) with no depth table in a
+        depth_dir that holds some (check_own_library).
     The new iter0 (bins and membership.tsv) is staged into a temporary sibling, and run.json's
     record built, before anything is deleted: a failure there (a duplicate contig, an I/O
     error, an interrupt) leaves the run dir as it was. Then the leftovers go, refine_state.json
@@ -566,6 +587,7 @@ def init_run(run_dir, inputs, *, settings=None, force=False, reset=False):
             f"`clone-run` (iteration 0 into a new run dir), or {remedy} to delete them first")
     src, sample = inputs["bins_src"], inputs["sample"]
     _bin_fastas(src, sample)
+    check_own_library(inputs)
     it0 = iter_dir(run_dir, 0)
     replace = (force or reset) and os.path.lexists(it0)
     hit = _deleted_source(src, [os.path.join(run_dir, n) for n in left]

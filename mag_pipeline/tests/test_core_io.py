@@ -934,6 +934,46 @@ def test_init_run_layout_and_run_json(tmp_path, stub_provenance):
     assert len(C.read_tsv(str(rd / "iter0" / "membership.tsv"))) == 4
 
 
+def test_init_cli_keeps_name_inputs_as_given(tmp_path, monkeypatch):
+    """--input own_library=S1 stays S1: made absolute it named no depth library and the audit's coverage evidence
+    (cov_own, cov_z) came out empty for every contig. Paths are still made absolute."""
+    from mag_pipeline import synth as SY
+    got = {}
+    monkeypatch.setattr(RU, "init_run", lambda rd, inputs, **kw: got.update(inputs))
+    monkeypatch.chdir(tmp_path)
+    SY._cli_init(types.SimpleNamespace(
+        salterns_sample=None, sample=SAMPLE, bins_src="bins", run_dir=str(tmp_path / "r"), force=False, reset=False,
+        input=["own_library=S1", "read_platform=illumina_pe151", "sample=S1", "assembly=rel/asm.fa"]))
+    assert got["own_library"] == "S1" and got["read_platform"] == "illumina_pe151" and got["sample"] == "S1"
+    assert got["assembly"] == str(tmp_path / "rel" / "asm.fa") and got["bins_src"] == str(tmp_path / "bins")
+    assert RU.NON_PATH_INPUTS == {"sample", "own_library", "read_platform"}
+
+
+@pytest.mark.parametrize("own, tables, ok", [
+    (None, ["S1", "S2"], True),            # the sample itself is the own library
+    ("S2", ["S1", "S2"], True),            # another library, named
+    ("/abs/path/S1", ["S1", "S2"], False),  # a path, as the old CLI made it
+    ("S9", ["S1"], False),                  # a name with no table
+    (None, [], True),                       # no depth tables: no coverage evidence is expected
+])
+def test_init_run_refuses_an_own_library_without_a_depth_table(tmp_path, stub_provenance, own, tables, ok):
+    dd = tmp_path / "depth"
+    dd.mkdir()
+    for lib in tables:
+        _write(dd / f"{lib}.d1000.txt", "contigName\tcontigLen\n")
+    inputs = {"sample": SAMPLE, "bins_src": _src_bins(tmp_path / "src"), "depth_dir": str(dd)}
+    if own:
+        inputs["own_library"] = own
+    rd = tmp_path / "run"
+    if ok:
+        RU.init_run(str(rd), inputs)
+        assert (rd / "run.json").exists()
+    else:
+        with pytest.raises(ValueError, match="own_library .* has no .d1000.txt table"):
+            RU.init_run(str(rd), inputs)
+        assert not (rd / "run.json").exists() and not (rd / "iter0").exists()
+
+
 def test_init_run_refuses_to_overwrite_and_changes_nothing(tmp_path, stub_provenance):
     rd = tmp_path / "run"
     RU.init_run(str(rd), {"sample": SAMPLE, "bins_src": _src_bins(tmp_path / "src")})
@@ -1523,7 +1563,7 @@ def test_init_run_stamps_the_files_of_directory_inputs(tmp_path, stub_provenance
     d = _dir_input(tmp_path / "depth")
     run = RU.init_run(str(tmp_path / "run"), {"sample": SAMPLE,
                                               "bins_src": _src_bins(tmp_path / "src"),
-                                              "depth_dir": str(d)})
+                                              "depth_dir": str(d), "own_library": "R2A_B_H2O"})
     st = run["input_stamps"]["depth_dir"]
     assert st["other_files"]["R2A_B_H2O.d1000.txt"]["sha256"] == _sha256(
         d / "R2A_B_H2O.d1000.txt")

@@ -1,0 +1,416 @@
+#!/usr/bin/env python
+"""
+genome_source.py -- may PrGR use this genome, and under whose rules?
+
+Every reference genome PrGR has used so far is a BV-BRC genome: its id is '<taxon>.<assembly>',
+its features carry a PATRIC id 'fig|<genome id>.peg.N', and its gene content is a set of BV-BRC
+PGFam ids. A genome annotated by the SEED server (function_strings' 'fv1-seed' record) has none
+of those: its id is ours, its gene ids are ours, and its gene content is a set of function
+strings or single functions (roles). The live code's gates read the BV-BRC shape directly, so a
+SEED genome is refused by them -- usually with a message about BV-BRC ids, which is right for
+today's builds and wrong for a function-string build.
+
+This module is the one place that answers the question for both sources, so that the callers do
+not each grow their own test:
+
+  SOURCES = ("bvbrc", "seed")
+  is_bvbrc_id(gid)                    '<digits>.<digits>' (mag_pipeline.refs.NUMERIC_GID's rule)
+  check_id(gid, source)               the id is usable as a record / file name for that source
+  alias_key(source)                   'PATRIC_id' for BV-BRC, 'SEED_id' for SEED
+  feature_prefix(gid, source)         'fig|<gid>.' for BV-BRC, '<gid>.' for SEED
+  is_own_feature_id(fid, gid, source) the feature is that genome's own
+  source_of(gid, store=..., record=...)   which source a genome's annotation record comes from
+  classify(gid, allow=..., ...)       -> Acceptance(genome_id, source, ok, reason)
+  require(gid, allow=..., ...)        -> source, or raises GenomeSourceRefused
+  annotation_stamp(sources)           the manifest _meta['annotation'] text for a mixed build
+  GATES, gates(source=...)            the live BV-BRC-only gates, with file and line, the
+                                      manifest-stamp writers included
+
+The SEED feature-id convention is this module's choice and nothing else's: '<genome id>.peg.N'
+(and '<genome id>.rna.N'), i.e. a PATRIC id without the 'fig|'. function_strings.seed_record
+refuses an id that starts with 'fig|', so a SEED gene can never pass for BV-BRC's, and a gate
+that greps for 'fig|' tells the two apart with no extra data.
+
+Nothing here edits, patches or loosens any gate: GATES is a list of the places that would have
+to learn about source='seed' records, for the report that goes with a function-string build.
+The shipped default stays BV-BRC: allow=('bvbrc',) unless a caller says otherwise.
+
+Interpreter: ~/Documents/py_venv/bin/python
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from typing import NamedTuple, Optional
+
+SOURCES = ("bvbrc", "seed")
+BVBRC_ID = re.compile(r"\d+\.\d+")              # mag_pipeline/refs.py:28 NUMERIC_GID
+RECORD_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*")   # function_strings._GID (a file name)
+ALIAS_KEYS = {"bvbrc": "PATRIC_id", "seed": "SEED_id"}
+FIG = "fig|"
+
+
+class GenomeSourceError(ValueError):
+    """Base class of this module's errors."""
+
+
+class GenomeSourceRefused(GenomeSourceError):
+    """The genome is not from a source the caller accepts (the message names the gate)."""
+
+
+class UnknownGenomeSource(GenomeSourceError):
+    """Which source a genome's annotation comes from could not be decided from what was given."""
+
+
+def check_source(source):
+    if source not in SOURCES:
+        raise GenomeSourceError(f"unknown genome source {source!r}: expected one of {SOURCES}")
+    return source
+
+
+def is_bvbrc_id(gid):
+    """True for a BV-BRC genome id: digits, a dot, digits ('562.1234'). The live pipeline's own
+    test (mag_pipeline/refs.py:28,142,187; fragsearch.py:150; refdb.py:118; novel_db.py:53;
+    select_references.py:145; build_gtdb_bvbrc_map.py:178)."""
+    return bool(BVBRC_ID.fullmatch(str(gid)))
+
+
+def check_id(gid, source):
+    """The genome id, checked for `source`; GenomeSourceError otherwise. A BV-BRC id must be
+    numeric; a SEED id must be a usable record / file name and must NOT be numeric, so that one
+    of ours is never taken for a BV-BRC genome (and never sent to the BV-BRC API)."""
+    check_source(source)
+    gid = str(gid)
+    if source == "bvbrc":
+        if not is_bvbrc_id(gid):
+            raise GenomeSourceError(f"{gid!r} is not a BV-BRC genome id (<digits>.<digits>)")
+        return gid
+    if not RECORD_ID.fullmatch(gid):
+        raise GenomeSourceError(f"{gid!r} cannot name a record (letters, digits and . _ + - only, "
+                                f"not starting with a sign)")
+    if is_bvbrc_id(gid):
+        raise GenomeSourceError(f"{gid!r} has the shape of a BV-BRC genome id, so it must not name "
+                                f"a SEED-annotated genome (every BV-BRC-only gate would accept it)")
+    if gid.startswith(FIG):
+        raise GenomeSourceError(f"{gid!r} starts with {FIG!r}, which is BV-BRC's feature prefix")
+    return gid
+
+
+def alias_key(source):
+    """The KBase feature alias a genome object of this source carries its own gene ids under."""
+    return ALIAS_KEYS[check_source(source)]
+
+
+def feature_prefix(gid, source):
+    """The prefix of every own feature id of a genome: 'fig|<gid>.' (BV-BRC, the prefix
+    pfunc_estimator.patric_id_prefix builds) or '<gid>.' (SEED, this module's convention)."""
+    return (FIG if check_source(source) == "bvbrc" else "") + f"{check_id(gid, source)}."
+
+
+def is_own_feature_id(fid, gid, source):
+    """True when `fid` is a feature id of genome `gid` under that source's convention. For
+    'seed' an id that starts with 'fig|' is never own, whatever follows it."""
+    pre = feature_prefix(gid, source)
+    if not isinstance(fid, str) or not fid.startswith(pre) or len(fid) == len(pre):
+        return False
+    return source == "bvbrc" or not fid.startswith(FIG)
+
+
+def source_of(gid, *, store=None, record=None):
+    """Which source a genome's annotation record comes from, 'bvbrc' or 'seed'.
+
+    record   an fv1 / fv1-seed record dict: its 'source' field decides.
+    store    a function_strings.FunctionStore: its provenance decides (MissingGenome propagates:
+             a genome with no record has no source).
+    With neither, UnknownGenomeSource -- the id's shape says what a genome is NOT (a numeric id
+    cannot be ours), never what its annotation is: a BV-BRC genome may also be annotated again
+    by the SEED server, and only the record says which annotation is in hand."""
+    gid = str(gid)
+    if record is not None:
+        src = record.get("source")
+        if src == "seed":
+            return "seed"
+        if src in ("fetched",) or str(src).startswith("converted:"):
+            return "bvbrc"
+        raise UnknownGenomeSource(f"record of {gid}: source {src!r} is neither BV-BRC's nor SEED's")
+    if store is not None:
+        return check_source(store.provenance(gid)["source"])
+    raise UnknownGenomeSource(f"{gid}: pass the record or a FunctionStore to say where its "
+                              f"annotation comes from")
+
+
+class Acceptance(NamedTuple):
+    """The answer about one genome. `ok` False: `reason` says why, naming the live gate."""
+    genome_id: str
+    source: Optional[str]
+    ok: bool
+    reason: Optional[str]
+
+    def __bool__(self):
+        return self.ok
+
+
+def classify(gid, *, allow=("bvbrc",), store=None, record=None):
+    """Acceptance for one genome id: its source (when it can be decided) and whether a caller
+    that accepts the sources in `allow` may use it.
+
+    With no store and no record, only the id's shape is read: a numeric id is BV-BRC's and is
+    accepted when 'bvbrc' is allowed; any other id cannot be a BV-BRC genome, so it is accepted
+    only when 'seed' is allowed, and its source is then reported as None (unconfirmed) rather
+    than guessed. Pass `record` or `store` to have the source read from the annotation itself."""
+    allow = tuple(allow)
+    for a in allow:
+        check_source(a)
+    gid = str(gid)
+    src = None
+    if record is not None or store is not None:
+        try:
+            src = source_of(gid, store=store, record=record)
+        except GenomeSourceError as exc:
+            return Acceptance(gid, None, False, str(exc))
+    if src is None:
+        src = "bvbrc" if is_bvbrc_id(gid) else None
+    if src is not None and src not in allow:
+        return Acceptance(gid, src, False,
+                          f"{gid} is a {src} genome and this caller accepts {allow}")
+    if src is None:
+        if "seed" not in allow:
+            return Acceptance(gid, None, False,
+                              f"{gid} is not a BV-BRC genome id and this caller accepts {allow}: "
+                              f"the live BV-BRC-only gates ({len(gates('bvbrc'))} places, "
+                              f"genome_source.GATES) would refuse it")
+        try:
+            check_id(gid, "seed")
+        except GenomeSourceError as exc:
+            return Acceptance(gid, None, False, str(exc))
+    return Acceptance(gid, src, True, None)
+
+
+def require(gid, *, allow=("bvbrc",), store=None, record=None):
+    """classify(), raising GenomeSourceRefused instead of returning a refusal. Returns the
+    source ('bvbrc', 'seed', or None when only the id's shape was read)."""
+    a = classify(gid, allow=allow, store=store, record=record)
+    if not a.ok:
+        raise GenomeSourceRefused(a.reason)
+    return a.source
+
+
+ANNOTATION_STAMPS = {
+    # pfunc_estimator.ANNOTATION_STAMP, verbatim: the stamp every shipped build carries
+    "bvbrc": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
+    "seed": ("SEED server (tutorial.theseed.org GenomeAnnotation.run_pipeline, protein route with "
+             "the real organism name)"),
+}
+
+
+def annotation_stamp(sources):
+    """The manifest _meta['annotation'] text for a build whose source genomes come from
+    `sources`. One source gives that source's stamp, so a BV-BRC-only build keeps the exact
+    string pfunc_estimator.is_bvbrc_only_build (pfunc_estimator.py:1199) tests for; a mixed
+    build gets a new stamp, which that test then refuses, as it should until the gates below
+    have learned about SEED records."""
+    got = sorted({check_source(s) for s in sources})
+    if not got:
+        raise GenomeSourceError("a build has at least one source")
+    if len(got) == 1:
+        return ANNOTATION_STAMPS[got[0]]
+    return " + ".join(ANNOTATION_STAMPS[s] for s in got)
+
+
+class Gate(NamedTuple):
+    """One place in the live code that only BV-BRC genomes pass. `needs` says what it would
+    have to do to accept a source='seed' record."""
+    file: str
+    line: int
+    symbol: str
+    source: str              # the source it admits today
+    checks: str
+    needs: str
+
+
+# The gates, read in prFBA b7cdabc (2026-12-22). `line` is the line of the symbol's definition
+# or of the test itself. Nothing here is edited by this module or by seed_annotate.
+GATES = (
+    Gate("mag_pipeline/refs.py", 28, "NUMERIC_GID", "bvbrc",
+         "the regex every reference id in the MAG route must match",
+         "a source-aware id test (genome_source.classify) wherever it gates a genome rather than "
+         "a BV-BRC API call"),
+    Gate("mag_pipeline/refs.py", 142, "ensure_genome", "bvbrc",
+         "raises 'not a BV-BRC genome id' before placing a genome in the pipeline cache",
+         "accept a SEED genome by reading its record / genome dict from the function store "
+         "instead of fetching it from BV-BRC"),
+    Gate("mag_pipeline/refs.py", 187, "ensure_ref_contig", "bvbrc",
+         "raises 'not a BV-BRC genome id' before fetching reference DNA",
+         "take the contigs of a non-BV-BRC reference from the clearinghouse FASTA instead of "
+         "BV-BRC genome_sequence"),
+    Gate("mag_pipeline/refs.py", 48, "translate_record", "bvbrc",
+         "a skani hit survives only if the GTDB accession maps to a numeric BV-BRC id",
+         "keep a hit whose accession has a function record (a SEED-annotated clearinghouse "
+         "genome) and carry the accession as the reference id"),
+    Gate("mag_pipeline/fragments.py", 1025, "genome_key", "bvbrc",
+         "raises 'not BV-BRC genome ids' when a fragment genome key is built",
+         "accept the SEED id shape (genome_source.check_id)"),
+    Gate("mag_pipeline/fragsearch.py", 158, "taxon_of", "bvbrc",
+         "the taxon id of a reference is the integer before the dot of its BV-BRC id",
+         "take the taxon from the reference's lineage record when its id is not numeric"),
+    Gate("mag_pipeline/refdb.py", 218, "_scan", "bvbrc",
+         "REFDB skips a FASTA whose file stem is not a numeric BV-BRC id",
+         "index clearinghouse FASTAs under their accession, with the source recorded"),
+    Gate("mag_pipeline/refdb.py", 723, "lineage", "bvbrc",
+         "a reference's taxon id comes from its numeric id",
+         "as fragsearch.taxon_of"),
+    Gate("mag_pipeline/novel_db.py", 228, "classify_hits", "bvbrc",
+         "a hit resolves to a reference only through the GTDB->BV-BRC map or a numeric id",
+         "resolve a hit to a SEED-annotated genome of the novel database"),
+    Gate("build_synthetic_genomes.py", 160, "is_bvbrc_feature", "bvbrc",
+         "a feature counts only with a ['PATRIC_id', 'fig|<gid>.*'] alias",
+         "accept ['SEED_id', '<gid>.*'] for a genome whose record source is 'seed' "
+         "(genome_source.is_own_feature_id)"),
+    Gate("build_synthetic_genomes.py", 181, "bvbrc_only", "bvbrc",
+         "every source genome dict, cached or fresh, is filtered to its own PATRIC features",
+         "a source-aware own_features() that applies the same rule per source"),
+    Gate("build_synthetic_genomes.py", 298, "fast_build_genome", "bvbrc",
+         "builds each feature's aliases from the BV-BRC row (PATRIC_id, FIGFAM, PGFAM, PLFAM)",
+         "a builder that makes the same dict from a function record's genes (SEED ids, no PGFam "
+         "unless the family stage ran)"),
+    Gate("pfunc_estimator.py", 1204, "patric_id_prefix", "bvbrc",
+         "'fig|<genome id>.', the prefix the feature gates compare against",
+         "genome_source.feature_prefix(gid, source)"),
+    Gate("pfunc_estimator.py", 1199, "is_bvbrc_only_build", "bvbrc",
+         "a build is usable only when its manifest carries the PATRIC-only stamp",
+         "accept the mixed stamp (genome_source.annotation_stamp) once the gates below do"),
+    # The stamp is the gate that protects re-weighting and upload, and EVERY builder writes it
+    # unconditionally: a build whose source genomes were SEED-annotated would carry 'BV-BRC
+    # PATRIC only' and pass. These five are the writers, and each has to stamp what it actually
+    # used (genome_source.annotation_stamp over its source genomes' sources).
+    Gate("build_synthetic_genomes.py", 1489, "main", "bvbrc",
+         "writes _meta['annotation'] = ANNOTATION_STAMP (BV-BRC PATRIC only) on every build",
+         "stamp the sources the build really used"),
+    Gate("build_synthetic_genomes_parallel.py", 315, "main", "bvbrc",
+         "writes the same BV-BRC-only stamp on a parallel build",
+         "stamp the sources the build really used"),
+    Gate("mag_pipeline/synth.py", 390, "run_step1", "bvbrc",
+         "step 1's manifest carries the BV-BRC-only stamp",
+         "stamp the sources the build really used"),
+    Gate("mag_pipeline/fragments.py", 1671, "write_manifest", "bvbrc",
+         "step 7's manifest carries the BV-BRC-only stamp",
+         "stamp the sources the build really used"),
+    Gate("mag_pipeline/cluster.py", 2238, "build_cluster_genomes", "bvbrc",
+         "step 9's manifest carries the BV-BRC-only stamp",
+         "stamp the sources the build really used"),
+    Gate("reweight_build_e3.py", 630, "main", "bvbrc",
+         "the re-weighted build is stamped BV-BRC-only again, whatever it was built from",
+         "carry the source build's stamp through instead of rewriting it"),
+    Gate("pfunc_estimator.py", 1215, "functions_description", "bvbrc",
+         "the provenance text a build's features get names BV-BRC's PATRIC annotation",
+         "name the annotation of each source (upload_kbase_genomes, write_mapping_provenance "
+         "print this text)"),
+    Gate("pfunc_estimator.py", 608, "PGFamStore", "bvbrc",
+         "E3's gene-content store is a set of PGFam ids per genome, fetched from BV-BRC",
+         "the role-keyed counterpart (function_strings.FunctionStore.view('role'), which has "
+         "PGFamStore's reading interface)"),
+    Gate("pfunc_estimator.py", 348, "build_clade_catalogue", "bvbrc",
+         "the clade catalogue (E3's family prior) counts PGFams per clade from the PGFam cache",
+         "a role-keyed catalogue built from the function store"),
+    Gate("pfunc_estimator.py", 873, "resolve_feature_pgfams", "bvbrc",
+         "a built feature is priced only when its PGFam resolves from the source genomes",
+         "resolve a feature's role keys from its function string, which needs no family"),
+    Gate("pfunc_estimator.py", 749, "e3_probabilities", "bvbrc",
+         "E3 prices PGFam ids",
+         "the same estimator over role keys"),
+    Gate("consensus_vote.py", 144, "keep_filter", "bvbrc",
+         "a neighbour with no PGFam set is dropped from the vote",
+         "keep a neighbour that has function strings (the role-keyed vote)"),
+    Gate("consensus_vote.py", 180, "vote", "bvbrc",
+         "q is summed over PGFam sets",
+         "q over role keys"),
+    Gate("consensus_vote.py", 233, "choose_donors", "bvbrc",
+         "the donor of a voted family is the first carrier whose dict has a feature with that "
+         "pgfam_id",
+         "the donor of a voted role is the carrier whose feature carries that role "
+         "(FunctionStore.source(gid, role, 'role'))"),
+    Gate("consensus_vote.py", 403, "atomic_cache_loader", "bvbrc",
+         "donor dicts are BV-BRC PATRIC genome dicts, fetched from BV-BRC when absent",
+         "load a SEED genome's dict from its function record instead of fetching"),
+    Gate("select_references.py", 142, "_is_mag", "bvbrc",
+         "a non-numeric genome id is treated as a MAG",
+         "read the source instead of the id's shape"),
+    Gate("select_references.py", 692, "bvbrc_gene_provider", "bvbrc",
+         "gene-set novelty and the P3 tie-break compare PGFam sets from the BV-BRC cache",
+         "a role-keyed gene provider over the function store (the novelty and tie-break then "
+         "compare single functions)"),
+    Gate("reweight_build_e3.py", 156, "check_annotation", "bvbrc",
+         "refuses to re-weight a build without the PATRIC-only stamp",
+         "accept the mixed stamp"),
+    Gate("upload_kbase_genomes.py", 481, "require_bvbrc_only_build", "bvbrc",
+         "refuses to upload a build without the PATRIC-only stamp",
+         "accept the mixed stamp"),
+    Gate("upload_kbase_genomes.py", 504, "patric_id_violations", "bvbrc",
+         "every feature of an uploaded genome must carry a PATRIC id of one of its source "
+         "genomes",
+         "check each feature against its own genome's prefix for that genome's source "
+         "(genome_source.is_own_feature_id)"),
+    Gate("upload_kbase_genomes.py", 592, "require_own_patric_ids", "bvbrc",
+         "the feature gate over the whole build, before any token or network use",
+         "pass the per-genome source map to the gate"),
+    Gate("upload_kbase_genomes.py", 315, "ws_meta", "bvbrc",
+         "stamps 'function_annotation: BV-BRC PATRIC (RASTtk) only' on a stamped build",
+         "name both annotations"),
+    Gate("mag_pipeline/gene_seqs.py", 137, "patric_id", "bvbrc",
+         "the gene DNA store keys a feature's DNA on its PATRIC_id alias",
+         "key on the alias of the feature's own source (genome_source.alias_key)"),
+    Gate("mag_pipeline/gene_seqs.py", 70, "fetch_genome", "bvbrc",
+         "gene DNA comes from BV-BRC feature_sequence by md5",
+         "take the DNA of a SEED-annotated genome from the contigs its genes were called on"),
+    Gate("prefetch_gene_families.py", 122, "fetch_patric_cds_rows", "bvbrc",
+         "the only source of gene content: BV-BRC's PATRIC CDS rows",
+         "function_strings.FunctionStore, which reads both record schemas"),
+    Gate("prefetch_gene_families.py", 112, "patric_cds_query", "bvbrc",
+         "eq(annotation,PATRIC) on genome_feature: the query itself admits one annotation",
+         "no counterpart: a SEED genome's content comes from its record, not from a query"),
+    Gate("build_gtdb_bvbrc_map.py", 178, "GID_RE", "bvbrc",
+         "the GTDB -> BV-BRC map (which mag_pipeline/refs.translate_record reads) keeps only "
+         "numeric BV-BRC ids, at lines 580, 682 and 1126",
+         "a second map from a GTDB accession to a SEED-annotated clearinghouse genome, or "
+         "accessions carried through unmapped"),
+    Gate("gem_flux_validation/scripts/gf_core.py", 140, "source_genome", "bvbrc",
+         "the flux benchmark builds MSGenomes from BV-BRC PATRIC dicts",
+         "build an MSGenome from a function record's strings (one feature per single function "
+         "under the role key)"),
+)
+
+
+def gates(source="bvbrc"):
+    """The gates that admit `source` only."""
+    return tuple(g for g in GATES if g.source == check_source(source))
+
+
+def main(argv=None):
+    """`genome_source.py gates [--json]` prints the gate list; `genome_source.py check GID...`
+    prints the acceptance of each id by shape alone."""
+    argv = list(sys.argv[1:] if argv is None else argv)
+    cmd = argv[0] if argv else "gates"
+    if cmd == "gates":
+        if "--json" in argv:
+            print(json.dumps([g._asdict() for g in GATES], indent=1))
+            return 0
+        for g in GATES:
+            print(f"{g.file}:{g.line}\t{g.symbol}\t{g.checks}\n\t\tneeds: {g.needs}")
+        print(f"{len(GATES)} gates admit BV-BRC genomes only")
+        return 0
+    if cmd == "check":
+        bad = 0
+        for gid in argv[1:]:
+            for allow in (("bvbrc",), ("bvbrc", "seed")):
+                a = classify(gid, allow=allow)
+                print(f"{gid}\tallow={','.join(allow)}\t{'ok' if a.ok else 'refused'}\t"
+                      f"source={a.source}\t{a.reason or ''}")
+            bad += not classify(gid, allow=("bvbrc", "seed")).ok
+        return 1 if bad else 0
+    print(__doc__.strip().splitlines()[0])
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -105,6 +105,23 @@ ASV with no usable neighbour, an empty vote or an error in the vote keeps the un
 (manifest 'content' applied false). --content vote needs --builder fast. reweight_build_e3.py
 refuses vote builds.
 
+CONTENT KEY (--content-key, default pgfam): what one vote is about. `pgfam` is the shipped rule
+above and the only key any production build has used; `role` votes on the single functions of the
+RAST product text and `string` on the whole string (Andrew, 2026-12-22: function strings are to
+reach the PGFam standard, and multi-function proteins are split, so `role` is the key of the
+function-string path and `string` a comparison arm). A function-string vote reads the annotation
+records of function_strings.FunctionStore (--content-function-dir / --content-function-index, or
+the module's defaults) instead of the PGFam cache, keeps stage 0, the neighbours, the weights and
+the threshold, and has no donor walk and no F2: a function must win the vote to enter the genome.
+Its features are one per voted value, sourced from the value's first occurrence among the built
+reps, else from the highest-weight relative carrying it (that relative's fv1 row becomes the
+feature's aliases; no genome dict is loaded for it), and spelled as the most frequent raw
+spelling among the kept relatives. Every feature's probability is the vote's q: E3 prices PGFam
+features, so --content-key role/string needs --pfunc kn until E3 for function strings lands
+(consensus_vote.vote_strings and ContentContext(price=...) are its hook). The out-dir guard
+refuses a second key, source set, pricing or selection key in a directory, as it refuses mixing
+union and vote: one directory never holds genomes built two ways.
+
 INPUT STAMPS (every --pfunc mode, for reweight_build_e3.py's drift checks; no per-ASV file
 changes): the manifest _meta gains 'selection_stamp' = {sha256, size, mtime_ns} of the
 selection audit as read (--selection) or written (--hits), and 'source_digests' (a record of)
@@ -375,24 +392,29 @@ def build_genome(gid, cache_dir, builder):
 
 
 # --------------------------------------------------------------------------- provenance
-def function_prevalence(source_genomes):
-    """How many of the ASV's source genomes carry each gene function (the merge's key)."""
+def function_prevalence(source_genomes, values=None):
+    """How many of the ASV's source genomes carry each gene function (the merge's key).
+    values: function string -> the key values it holds (a role-keyed vote: consensus_vote
+    .value_keys), to count those instead of the strings."""
     cnt = Counter()
     for g in source_genomes:
         funcs = set()
         for ft in g.get("features", []):
             funcs.update(ft.get("functions") or [])
-        cnt.update(funcs)
+        cnt.update(funcs if values is None else {v for fn in funcs for v in values(fn)})
     return cnt
 
 
-def annotate_and_summarize(genome, prevalence, n_genomes):
+def annotate_and_summarize(genome, prevalence, n_genomes, values=None):
     """Tag each merged feature by pangenome class (function prevalence across the ASV's
     selected genomes): core = in ALL, accessory = unique to one, shared = intermediate.
-    Accessory genes are the gap-fill candidates for the downstream FBA reconstruction."""
+    Accessory genes are the gap-fill candidates for the downstream FBA reconstruction.
+    values: the function given to function_prevalence for this `prevalence`, or None."""
     tags = Counter()
     for f in genome.get("features", []):
         funcs = f.get("functions") or []
+        if values is not None:
+            funcs = [v for fn in funcs for v in values(fn)]
         c = max((prevalence.get(fn, 0) for fn in funcs), default=0)
         if c == 0:
             tag = "unknown"
@@ -761,6 +783,31 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
 # owner's own amendment.
 CONTENT_DEFAULT = "vote"
 CONTENT_MODES = ("union", "vote")
+# The vote's content key (--content-key; consensus_vote.KEYS): 'pgfam' is the shipped default and
+# the only key any production build has used. Andrew, 2026-12-22: function strings are to reach
+# the PGFam standard and multi-function proteins are split, so 'role' is the function-string key
+# and 'string' a comparison arm. The switch exists; it is not flipped.
+CONTENT_KEY_DEFAULT = "pgfam"
+CONTENT_KEYS = ("pgfam", "string", "role")
+# Which annotation sources a function-string vote accepts among its relatives
+# (consensus_vote.SOURCES_DEFAULT / genome_source.SOURCES). BV-BRC only is the shipped set, so a
+# record store that also holds SEED-annotated genomes changes nothing unless --content-sources
+# asks for them; the PGFam key accepts no other source (the PGFam cache holds none).
+CONTENT_SOURCES_DEFAULT = ("bvbrc",)
+CONTENT_SOURCE_SETS = {"bvbrc": ("bvbrc",), "bvbrc+seed": ("bvbrc", "seed")}
+# How a function-string vote's features are priced: 'q' (the vote's q everywhere, the shipped
+# behaviour of the key) or 'e3' (pfunc_strings.reweight_asv, E3 in the function namespace, wired
+# as the ContentContext pricing hook). The PGFam key is priced by --pfunc, as before.
+CONTENT_PRICINGS = ("q", "e3")
+CONTENT_PRICING_DEFAULT = "q"
+# What 'the same gene' means to the SELECTION (--selection-key): 'pgfam' is the shipped rule, the
+# BV-BRC PGFam cache through select_references.bvbrc_gene_provider; 'role' / 'string' read the
+# same function-string records the vote reads (select_references.function_gene_provider), so a
+# genome outside BV-BRC can be selected. The content key and the selection key are independent
+# flags: a run may vote on roles while selecting on PGFams, and the reverse.
+SELECTION_KEY_DEFAULT = "pgfam"
+SELECTION_KEYS = S.FUNCTION_KEYS                 # ('pgfam', 'string', 'role')
+assert SELECTION_KEY_DEFAULT in SELECTION_KEYS and set(SELECTION_KEYS) == set(CONTENT_KEYS)
 
 
 def _cv():
@@ -768,6 +815,12 @@ def _cv():
     snapshots symlink this file but not modules added after the snapshot) never imports it."""
     import consensus_vote
     return consensus_vote
+
+
+def _fs():
+    """function_strings, imported on first use: only a function-string-keyed vote needs it."""
+    import function_strings
+    return function_strings
 
 
 def add_content_args(ap, default=None):
@@ -787,23 +840,136 @@ def add_content_args(ap, default=None):
                    help="(--content vote) never fetch a carrier's genome dict from BV-BRC: a "
                         "carrier missing from the genome cache is skipped in the donor walk "
                         "(PGFam sets follow --pfunc-no-fetch)")
+    g.add_argument("--content-key", choices=list(CONTENT_KEYS), default=CONTENT_KEY_DEFAULT,
+                   help=f"(--content vote) what the vote is about (default "
+                        f"{CONTENT_KEY_DEFAULT}, the shipped rule): pgfam = BV-BRC PGFam ids; "
+                        "role = the single functions of the RAST product text (split_role + "
+                        "normalize_role, EC digits kept), one feature per single function; "
+                        "string = the whole product string (a comparison arm). role/string read "
+                        "the function_strings store, have no donor walk and no F2, and price "
+                        "every feature at the vote's q (--pfunc kn)")
+    g.add_argument("--content-function-dir", action="append", default=None, metavar="DIR",
+                   help="(--content-key role/string, repeatable) a function_strings record "
+                        "directory, in order; default function_strings.DEFAULT_DIRS "
+                        "(env PRGR_FUNCTION_DIRS)")
+    g.add_argument("--content-function-index", default=None, metavar="SQLITE",
+                   help="(--content-key role/string) the function_strings index file; default "
+                        "function_strings.DEFAULT_INDEX (env PRGR_FUNCTION_INDEX)")
+    g.add_argument("--content-sources", choices=sorted(CONTENT_SOURCE_SETS), default="bvbrc",
+                   help="(--content-key role/string) which annotation sources the vote accepts "
+                        "among its relatives (default bvbrc, the shipped set): bvbrc = BV-BRC "
+                        "records only, a SEED record in the store is dropped and counted; "
+                        "bvbrc+seed = also genomes annotated by the SEED server (seed_annotate.py "
+                        "'fv1-seed' records). bvbrc+seed stamps the mixed annotation, which the "
+                        "BV-BRC-only gates (genome_source.GATES) then refuse")
+    g.add_argument("--content-pricing", choices=list(CONTENT_PRICINGS),
+                   default=CONTENT_PRICING_DEFAULT,
+                   help=f"(--content-key role/string) how its features are priced (default "
+                        f"{CONTENT_PRICING_DEFAULT}): q = the vote's q at every selection size; "
+                        "e3 = pfunc_strings.reweight_asv, E3 in the function namespace "
+                        "(identity-weighted neighbours + the clade prior over the same key), a "
+                        "feature it does not price keeps q. --pfunc prices the pgfam key and must "
+                        "be kn for a function-string build")
+    g.add_argument("--content-catalogue", default=None, metavar="JSON",
+                   help="(--content-pricing e3) the function-namespace clade catalogue "
+                        "(pfunc_strings.py build-catalogue); default "
+                        "pfunc_strings.DEFAULT_CATALOGUE (env PRGR_FUNCTION_CATALOGUE)")
     return g
 
 
-def content_outdir_guard(out_dir, mode):
-    """Refuse, before anything is written, to build gene content `mode` into an out_dir whose
-    existing synthetic_genome_manifest.json was written with the other content (the manifest's
-    _meta.content: absent = union, a consensus_vote.RULE_ID string = vote). The builders write into
-    an existing out_dir file by file; without this a run that relies on the default (vote since
-    2026-12-20) would mix vote genomes into an old union build, or the reverse. A missing or
-    unreadable manifest passes (a new or partial directory)."""
+def add_selection_args(ap):
+    """The SELECTION gene-key flags (which gene universe the exact selection's novelty and
+    species-dedup tie-break read), shared by the serial and parallel builders. Default pgfam:
+    the shipped BV-BRC PGFam provider, so a run that passes none of these selects exactly as
+    every released run did."""
+    g = ap.add_argument_group("selection gene key (--selection-key)")
+    g.add_argument("--selection-key", choices=list(SELECTION_KEYS),
+                   default=SELECTION_KEY_DEFAULT,
+                   help=f"what 'the same gene' means to the SELECTION (default "
+                        f"{SELECTION_KEY_DEFAULT}, the shipped rule): pgfam = the BV-BRC PGFam "
+                        "cache (--gene-cache, prefetched); role / string = the function_strings "
+                        "store (select_references.function_gene_provider, same records as "
+                        "--content-key), which needs no PGFam cache and no prefetch. In the "
+                        "shipped exact-tie union the gene key reaches the selection only through "
+                        "the P3 gene-richest-conspecific tie-break; the legacy reducer also uses "
+                        "the gene sets themselves")
+    g.add_argument("--selection-hypothetical", choices=list(S.FUNCTION_HYPOTHETICAL),
+                   default="keep",
+                   help="(--selection-key role/string) hypothetical proteins: keep (default, one "
+                        "shared key per spelling), drop (named functions only), split (one key "
+                        "per hypothetical feature: every hypothetical gene fully novel)")
+    g.add_argument("--selection-no-strict", action="store_true",
+                   help="(--selection-key role/string) do not raise on a candidate genome without "
+                        "a record: count it (provider.report, written into the audit's _meta) and "
+                        "leave its gene count unknown, so the tie-break falls back for that "
+                        "species. Strict by default: a missing record stops the run instead of "
+                        "quietly changing which conspecific is kept")
+    return g
+
+
+def content_pricing_id(key=CONTENT_KEY_DEFAULT, pricing=CONTENT_PRICING_DEFAULT):
+    """The token a function-string build's pricing carries in the rule id and in
+    content_meta['pricing']: 'q' (--content-pricing q: the vote's q at every n) or the pricing
+    hook's own short id (--content-pricing e3: 'E3[role]', function_price_hook). None for the
+    pgfam key, which --pfunc prices and whose stamp names the estimator instead."""
+    if key == CONTENT_KEY_DEFAULT:
+        return None
+    if pricing not in CONTENT_PRICINGS:
+        raise ValueError(f"content pricing must be one of {CONTENT_PRICINGS}, not {pricing!r}")
+    return "q" if pricing == "q" else f"E3[{key}]"
+
+
+def _outdir_manifest_meta(out_dir):
+    """The _meta of an out_dir's existing manifest, or None (a new or partial directory, or a
+    file this code cannot read -- the guards then pass, as they always have)."""
     man = os.path.join(out_dir, "synthetic_genome_manifest.json")
     if not os.path.isfile(man):
         return None
     try:
         with open(man) as fh:
-            meta = (json.load(fh) or {}).get("_meta") or {}
+            return (json.load(fh) or {}).get("_meta") or {}
     except (OSError, ValueError, AttributeError):
+        return None
+
+
+def _outdir_selection_key(meta):
+    """The SELECTION gene key an existing manifest was built with: its 'selection_key' stamp
+    (written only for a non-default key), else read back from the audit word _meta['gene_data']
+    ('bvbrc' = pgfam, 'functions:role' = role). None when the word says nothing about a key
+    ('estimated', 'unknown', or a manifest without one), so the guard does not refuse a build
+    whose key it cannot know."""
+    sk = (meta.get("selection_key") or {}).get("key")
+    if sk:
+        return sk
+    gd = str(meta.get("gene_data") or "")
+    if gd == "bvbrc":
+        return SELECTION_KEY_DEFAULT
+    if gd.startswith("functions:"):
+        return gd[len("functions:"):].split("+")[0]
+    return None
+
+
+def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT_SOURCES_DEFAULT,
+                         pricing=CONTENT_PRICING_DEFAULT, selection_key=SELECTION_KEY_DEFAULT):
+    """Refuse, before anything is written, to build into an out_dir whose existing
+    synthetic_genome_manifest.json was written with other gene-content settings than this run
+    asks for. The builders write into an existing out_dir file by file, so without this a second
+    run would leave one directory holding genomes built two ways -- which no stamp in the
+    per-ASV files distinguishes. Compared, in this order:
+      --content          _meta.content: absent = union, a vote stamp = vote (the default since
+                         2026-12-20);
+      --content-key      the key's token in that stamp (consensus_vote.content_key_of);
+      --content-sources  its 'sources=' field (content_sources_of), the annotation sources the
+                         vote accepted among its relatives;
+      --content-pricing  its 'p=' field (content_pricing_of), 'q' or the pricing hook's id;
+      --selection-key    _meta.selection_key, else the audit word _meta.gene_data.
+    The source and pricing fields exist only for a function-string key, so a pgfam build is
+    compared on the content mode, the key and the selection key alone. A missing or unreadable
+    manifest passes (a new or partial directory). Returns the content mode found."""
+    meta = _outdir_manifest_meta(out_dir)
+    tail = ("Pass the settings that directory was built with to continue that build, or give a "
+            "NEW --out-dir. Nothing was written.")
+    if meta is None:
         return None
     have = "vote" if meta.get("content") else "union"
     if have != mode:
@@ -812,36 +978,141 @@ def content_outdir_guard(out_dir, mode):
                          f"mix in one directory. The default is --content {CONTENT_DEFAULT} since "
                          f"2026-12-20; pass --content {have} to continue that build, or give a NEW "
                          f"--out-dir. Nothing was written.")
+    have_sel = _outdir_selection_key(meta)
+    if have_sel is not None and have_sel != selection_key:
+        raise SystemExit(f"[content] refusing --selection-key {selection_key} into {out_dir}: its "
+                         f"manifest was built on the {have_sel} selection key (_meta.gene_data "
+                         f"{meta.get('gene_data')!r}), whose novelty and species-dedup tie-break "
+                         f"chose other reps, so the directory would hold genomes selected two "
+                         f"ways. {tail}")
+    if have == "vote":
+        CV = _cv()
+        stamp = meta.get("content")
+        have_key = CV.content_key_of(stamp)
+        if have_key != key:
+            raise SystemExit(f"[content] refusing --content-key {key} into {out_dir}: its manifest "
+                             f"is a {have_key}-keyed vote build (_meta.content "
+                             f"{meta.get('content')!r}), and two keys would mix in one directory. "
+                             f"Pass --content-key {have_key} to continue that build, or give a NEW "
+                             f"--out-dir. Nothing was written.")
+        if key != CONTENT_KEY_DEFAULT:
+            have_src = CV.content_sources_of(stamp)
+            want_src = check_sources(sources)
+            if have_src != want_src:
+                raise SystemExit(
+                    f"[content] refusing --content-sources {'+'.join(want_src)} into {out_dir}: "
+                    f"its manifest is a vote over {'+'.join(have_src)} relatives (_meta.content "
+                    f"{stamp!r}), so the two runs vote with different relatives. {tail}")
+            have_pricing = CV.content_pricing_of(stamp)
+            want_pricing = content_pricing_id(key, pricing)
+            if have_pricing != want_pricing:
+                raise SystemExit(
+                    f"[content] refusing --content-pricing {pricing} ({want_pricing}) into "
+                    f"{out_dir}: its manifest prices the vote with {have_pricing} (_meta.content "
+                    f"{stamp!r}), so the directory would hold genomes whose probabilities mean "
+                    f"two different things. {tail}")
     return have
 
 
-def content_preflight(mode, pgfam_cache, builder="fast", log=print):
-    """Check, BEFORE selection, that a vote run can prepare its PGFam store: the PGFam cache
-    exists, and the builder is 'fast' (donor detection reads each feature's pgfam_id, which the
-    fast builder's dicts carry). None for union."""
+def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_KEY_DEFAULT,
+                      pfunc_mode=None, function_dirs=None, function_index=None,
+                      sources=CONTENT_SOURCES_DEFAULT, pricing=CONTENT_PRICING_DEFAULT,
+                      catalogue=None):
+    """Check, BEFORE selection, that a vote run can prepare its store: for the pgfam key the
+    PGFam cache exists, and the builder is 'fast' (donor detection reads each feature's pgfam_id,
+    which the fast builder's dicts carry); for a function-string key every record directory
+    exists, the run is not asking for E3 on the PGFam path (which prices PGFam features;
+    `pfunc_mode` is the run's --pfunc), and, with --content-pricing e3, the function-namespace
+    clade catalogue exists. None for union."""
     if mode not in CONTENT_MODES:
         raise SystemExit(f"[content] --content must be one of {CONTENT_MODES}, not {mode!r}")
+    if key not in CONTENT_KEYS:
+        raise SystemExit(f"[content] --content-key must be one of {CONTENT_KEYS}, not {key!r}")
+    if pricing not in CONTENT_PRICINGS:
+        raise SystemExit(f"[content] --content-pricing must be one of {CONTENT_PRICINGS}, not "
+                         f"{pricing!r}")
+    try:
+        sources = check_sources(sources)
+    except ValueError as exc:
+        raise SystemExit(f"[content] --content-sources: {exc}")
     if mode != "vote":
+        if key != CONTENT_KEY_DEFAULT:
+            raise SystemExit(f"[content] --content-key {key} needs --content vote: a union build "
+                             f"has no vote to key")
+        if sources != tuple(sorted(CONTENT_SOURCES_DEFAULT)) or pricing != CONTENT_PRICING_DEFAULT:
+            raise SystemExit("[content] --content-sources / --content-pricing need --content "
+                             "vote: a union build has no vote to key or to price")
         return None
     if builder != "fast":
         raise SystemExit("[content] --content vote needs --builder fast: the donor rule reads each "
                          "source feature's pgfam_id, which only the fast builder's dicts carry")
-    if not pgfam_cache or not os.path.exists(pgfam_cache):
-        raise SystemExit(f"[content] PGFam cache {pgfam_cache} not found (--pfunc-pgfam-cache); "
-                         f"--content vote cannot run")
+    if key == CONTENT_KEY_DEFAULT:
+        if sources != tuple(sorted(CONTENT_SOURCES_DEFAULT)):
+            raise SystemExit(f"[content] --content-sources {'+'.join(sources)} needs "
+                             f"--content-key role or string: the PGFam vote reads the BV-BRC "
+                             f"PGFam cache, which holds no SEED-annotated genome")
+        if pricing != CONTENT_PRICING_DEFAULT:
+            raise SystemExit(f"[content] --content-pricing {pricing} needs --content-key role or "
+                             f"string: the pgfam key is priced by --pfunc ({pfunc_mode!r} here)")
+        if not pgfam_cache or not os.path.exists(pgfam_cache):
+            raise SystemExit(f"[content] PGFam cache {pgfam_cache} not found (--pfunc-pgfam-cache); "
+                             f"--content vote cannot run")
+        if log:
+            log(f"[content] preflight: consensus vote, PGFam cache {os.path.abspath(pgfam_cache)}")
+        return {"pgfam_cache": os.path.abspath(pgfam_cache)}
+    if pfunc_mode == "e3":
+        raise SystemExit(f"[content] --content-key {key} cannot be priced by the PGFam E3 "
+                         f"(--pfunc e3): it estimates a feature's probability from its PGFam, and "
+                         f"a {key}-keyed genome's features are function strings. Pass --pfunc kn, "
+                         f"and --content-pricing e3 for E3 in the function namespace "
+                         f"(pfunc_strings.py, keyed on the same {key}).")
+    F = _fs()
+    dirs = [os.path.abspath(d) for d in (function_dirs or F.DEFAULT_DIRS)]
+    missing = [d for d in dirs if not os.path.isdir(d)]
+    if missing:
+        raise SystemExit(f"[content] function-record directory not found: {missing} "
+                         f"(--content-function-dir, or env PRGR_FUNCTION_DIRS)")
+    index = os.path.abspath(function_index or F.DEFAULT_INDEX)
+    cat = None
+    if pricing == "e3":
+        import pfunc_strings as PS
+        cat = os.path.abspath(catalogue or PS.DEFAULT_CATALOGUE)
+        if not os.path.exists(cat):
+            raise SystemExit(
+                f"[content] --content-pricing e3 needs the function-namespace clade catalogue "
+                f"{cat} (--content-catalogue, env PRGR_FUNCTION_CATALOGUE), which does not exist. "
+                f"Build it (resumable) with:\n    "
+                f"{PS.catalogue_rebuild_command(cat, dirs, index)}\n"
+                f"[content] or pass --content-pricing q (every feature keeps the vote's q). "
+                f"Nothing was written.")
     if log:
-        log(f"[content] preflight: consensus vote, PGFam cache {os.path.abspath(pgfam_cache)}")
-    return {"pgfam_cache": os.path.abspath(pgfam_cache)}
+        log(f"[content] preflight: consensus vote on the {key} key, records {dirs}, index {index}, "
+            f"sources {'+'.join(sources)}, pricing {pricing}"
+            + (f", catalogue {cat}" if cat else ""))
+    return {"content_key": key, "function_dirs": dirs, "function_index": index,
+            "content_sources": list(sources), "content_pricing": pricing,
+            "content_catalogue": cat}
 
 
-def content_required_genomes(records):
-    """The genome ids a vote run's PGFam store must hold: consensus_vote.required_genomes (the
-    reps_first=False and reps_first=True neighbour lists) of every answered ASV (n >= 1)."""
+def content_required_genomes(records, key=CONTENT_KEY_DEFAULT, catalogue=None, taxdb="auto"):
+    """The genome ids a vote run's store must hold: consensus_vote.required_genomes (the
+    reps_first=False and reps_first=True neighbour lists; for a function-string key the vote's
+    own list alone, since the PGFam E3 does not price it) of every answered ASV (n >= 1).
+
+    catalogue (a function-namespace clade catalogue, --content-pricing e3): also the genomes the
+    pricing hook reads -- E3's own neighbour list (reps_first=True) and the clade members of
+    every rep that could anchor the prior (anchor_candidates, as prepare_pfunc collects them) --
+    so ONE ensure() pass covers the vote and the pricing, before any worker forks."""
     CV = _cv()
     need = set()
     for rec in records.values():
-        if rec.get("selected"):
-            need |= CV.required_genomes(rec)
+        if not rec.get("selected"):
+            continue
+        need |= CV.required_genomes(rec, key=key)
+        if catalogue is not None:
+            import pfunc_strings as PS
+            need |= PS.required_genomes(rec, catalogue, key=key, taxdb=taxdb,
+                                        anchors=anchor_candidates(rec))
     return need
 
 
@@ -870,25 +1141,85 @@ def _side_file_ids(path):
     return frozenset()
 
 
+def check_sources(sources):
+    """The accepted annotation sources of a content build (consensus_vote.check_sources), or
+    ValueError. CONTENT_SOURCES_DEFAULT is the shipped set: BV-BRC genomes only."""
+    return _cv().check_sources(sources)
+
+
+def check_price(price, mode, key):
+    """ValueError for a pricing hook (ContentContext) that would be ignored (a union build or the
+    pgfam key never call it) or would leave no trace in the manifest (no pricing_id, or 'q', the
+    stamp of an unpriced build)."""
+    if price is None:
+        return
+    if mode != "vote" or key == CONTENT_KEY_DEFAULT:
+        raise ValueError(f"a pricing hook needs a vote on a function-string key, not content "
+                         f"{mode!r} with key {key!r} (E3 prices the pgfam key: --pfunc e3)")
+    pid = getattr(price, "pricing_id", None)
+    if not pid or pid == "q":
+        raise ValueError("a pricing hook must name itself in `pricing_id` (a short token without "
+                         "'|', not 'q'): the manifest would say the genome was not priced")
+
+
 class ContentContext:
     """What build_for_asv needs for --content vote (None or mode 'union': the union build,
     unchanged). `store` is the run's PGFamStore (the E3 one in an e3 run), read-only during the
     build (shared with fork-started workers); `fetched` the ids whose PGFam set came from BV-BRC
     for this run (OUT/pfunc/pgfam_fetched.json); fetch_donors: fetch a carrier's genome dict
-    missing from the genome cache (atomic write)."""
+    missing from the genome cache (atomic write).
+
+    key: the content key (CONTENT_KEYS; 'pgfam' is the shipped rule and changes nothing). With
+    'string' or 'role', `store` is a function_strings.FunctionStore and the vote is
+    consensus_vote.vote_strings: no donor walk, no F2, no E3. `price` is that path's pricing
+    hook, the E3-for-function-strings task's entry point:
+
+        price(genome_obj, rec, sources, n_built, *, key, store, sets, weights, built_ids,
+              source_digests) -> (diagnostics dict, {feature id: the probability it replaced})
+
+    called exactly where pfunc.reweight is called for the pgfam key, with the same failure rule
+    (the vote stands at its initial p, counted as 'pricing_error'). The callable must carry
+    `pricing_id`, the name it has in the manifest rule id: a SHORT token without '|' (the stamp's
+    separator; the estimator's full id belongs in _meta.pfunc). Without one the build would be
+    stamped as unpriced, so it is refused, as is a hook given with the pgfam key, which never
+    calls it. price=None (today) leaves every feature at the vote's q.
+
+    pfunc_strings.reweight_asv (the E3-for-function-strings module) is this hook with its
+    arguments reordered:
+
+        price = lambda genome, rec, sources, n, *, key, store, built_ids, source_digests, **kw: \\
+            PS.reweight_asv(genome, rec, sources, store, catalogue, n, key=key,
+                            built_ids=built_ids, digests=source_digests)
+        price.pricing_id = "E3[role]"
+    """
 
     def __init__(self, mode="union", store=None, fetched=frozenset(), fetch_donors=True,
-                 pricing="e3", min_n=P.MIN_N, dedup="species"):
+                 pricing="e3", min_n=P.MIN_N, dedup="species", key=CONTENT_KEY_DEFAULT,
+                 price=None, sources=CONTENT_SOURCES_DEFAULT):
         if mode not in CONTENT_MODES:
             raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
         if mode == "vote" and store is None:
             raise ValueError("content mode 'vote' needs a PGFam store")
-        if pricing not in ("e3", "kn"):
+        if key not in CONTENT_KEYS:
+            raise ValueError(f"content key must be one of {CONTENT_KEYS}, not {key!r}")
+        if key == CONTENT_KEY_DEFAULT and pricing not in ("e3", "kn"):
             raise ValueError(f"content pricing must be 'e3' or 'kn', not {pricing!r}")
+        check_price(price, mode, key)
+        self.sources = check_sources(sources)
+        if self.sources != tuple(sorted(CONTENT_SOURCES_DEFAULT)) and key == CONTENT_KEY_DEFAULT:
+            raise ValueError(f"content sources {self.sources} need a function-string key: the "
+                             f"PGFam vote reads the BV-BRC PGFam cache, which holds no "
+                             f"SEED-annotated genome")
         self.mode, self.store, self.fetched = mode, store, frozenset(fetched or ())
         self.fetch_donors, self.pricing = bool(fetch_donors), pricing
         # the e3 run's --pfunc-min-n / --pfunc-dedup: named in the rule id and pricing rule
         self.min_n, self.dedup = int(min_n), dedup
+        self.key, self.price = key, price
+        # one key of the function store, behind PGFamStore's reading interface (the vote reads
+        # nothing else); the PGFam store is its own view
+        self.sets = store if (key == CONTENT_KEY_DEFAULT or store is None) else store.view(key)
+        if key != CONTENT_KEY_DEFAULT:
+            self.pricing = "q" if price is None else price.pricing_id
 
     @property
     def vote(self):
@@ -896,8 +1227,17 @@ class ContentContext:
 
     @property
     def rule_id(self):
-        return (_cv().rule_id(self.pricing, min_n=self.min_n, dedup=self.dedup)
-                if self.vote else "union")
+        return (_cv().rule_id(self.pricing, min_n=self.min_n, dedup=self.dedup, key=self.key,
+                              sources=self.sources) if self.vote else "union")
+
+    @property
+    def annotation_stamp(self):
+        """The manifest _meta['annotation'] of a build with this context: the shipped BV-BRC-only
+        stamp unless the vote may also read SEED-annotated relatives, when it names both
+        (genome_source.annotation_stamp, which the BV-BRC-only gates then refuse until they have
+        learned about SEED records -- genome_source.GATES lists them)."""
+        import genome_source as GS
+        return GS.annotation_stamp(self.sources if self.vote else CONTENT_SOURCES_DEFAULT)
 
     def apply(self, asv, synth, rec, sources, built_ids, *, genome_cache_dir, builder,
               pfunc=None, digests=None):
@@ -915,23 +1255,51 @@ class ContentContext:
         2026-12-17); only the vote itself failing falls back to the union genome.
         Raises consensus_vote.NoUsableNeighbour (D6) or any error from the vote; the caller then
         keeps the union genome. Returns (diag, extra): extra = {pfunc_diag, probability_initial,
-        donor_genomes, donor_digests}."""
+        donor_genomes, donor_digests}.
+
+        With a function-string key the vote is consensus_vote.vote_strings (no donor walk, no F2,
+        so no donor genome and no donor digest) and the pricing is `self.price`, called with the
+        same failure rule; with no hook every feature keeps the vote's q and `extra` names the
+        relatives that sourced a function ('source_relatives')."""
         CV = _cv()
         n = len(built_ids)
         log = lambda m: print(f"[{asv}] {m}", flush=True)       # noqa: E731
-        load = CV.atomic_cache_loader(genome_cache_dir, builder, self.fetch_donors,
-                                      load_source_genome, fetch_source_genome, log=log)
-        res = CV.vote_content(rec, sources, self.store, load, self.fetched)
-        items = CV.vote_items(sources, res["donor_dicts"], res["donors"], res["weights"])
-        if not items:
-            raise CV.NoUsableNeighbour("the vote produced no feature (no voted family with a "
-                                       "donor, no F2 function)")
-        donor_ids = res["diag"]["donor_genomes"]
-        donor_dicts = [res["donor_dicts"][g] for g in donor_ids]
+        if self.key == CONTENT_KEY_DEFAULT:
+            load = CV.atomic_cache_loader(genome_cache_dir, builder, self.fetch_donors,
+                                          load_source_genome, fetch_source_genome, log=log)
+            res = CV.vote_content(rec, sources, self.store, load, self.fetched)
+            items = CV.vote_items(sources, res["donor_dicts"], res["donors"], res["weights"])
+            if not items:
+                raise CV.NoUsableNeighbour("the vote produced no feature (no voted family with a "
+                                           "donor, no F2 function)")
+            donor_ids = res["diag"]["donor_genomes"]
+            donor_dicts = [res["donor_dicts"][g] for g in donor_ids]
+        else:
+            res = CV.vote_strings(rec, sources, self.sets, self.store, self.key, self.fetched,
+                                  sources=self.sources)
+            items = res["items"]
+            if not items:
+                raise CV.NoUsableNeighbour(f"the vote produced no feature (no {self.key} value "
+                                           f"reached q >= {CV.THR})")
+            donor_ids, donor_dicts = [], []
         CV.rewrite_features(synth, asv, items, res["weights"])
         route = res["route"]
         pf_diag, replaced, pricing_error = None, {}, False
-        if pfunc is not None and pfunc.e3:
+        if self.key != CONTENT_KEY_DEFAULT and self.price is not None:
+            rep_dig = digests if digests is not None else P.source_digests(built_ids, sources)
+            snap = _snapshot_probabilities(synth)
+            try:
+                pf_diag, replaced = self.price(
+                    synth, rec, list(sources), n, key=self.key, store=self.store, sets=self.sets,
+                    weights=res["weights"], built_ids=built_ids, source_digests=rep_dig)
+            except Exception as exc:      # noqa: BLE001  the vote stands, priced at its q
+                _restore_probabilities(snap)
+                replaced, pricing_error = {}, True
+                pf_diag = {"estimator": self.pricing, "n_built": n, "applied": False,
+                           "reason": f"error: {type(exc).__name__}: {str(exc)[:300]}"}
+                log(f"[vote] {self.pricing} pricing failed ({pf_diag['reason']}); the vote genome "
+                    f"keeps the vote's q")
+        elif self.key == CONTENT_KEY_DEFAULT and pfunc is not None and pfunc.e3:
             rep_dig = digests if digests is not None else P.source_digests(built_ids, sources)
             snap = _snapshot_probabilities(synth)
             try:
@@ -950,10 +1318,11 @@ class ContentContext:
                 # this genome keeps the vote's initial p (review 2026-12-17)
                 pf_diag = {**pf_diag, "reason": P.vote_e3_reason(pf_diag.get("reason"))}
         pricing = Counter()
+        priced = "e3" if self.key == CONTENT_KEY_DEFAULT else self.pricing
         fn_of = {f["id"]: f["functions"][0] for f in synth.get("features") or ()}
         for fid, fn in fn_of.items():
             if fid in replaced:
-                pricing["e3"] += 1
+                pricing[priced] += 1
             else:
                 pricing[f"initial_{route[fn].replace('+', '_')}"] += 1
         diag = {**res["diag"], "rule_id": self.rule_id, "applied": True, "reason": None,
@@ -963,12 +1332,30 @@ class ContentContext:
         extra = {"pfunc_diag": pf_diag, "probability_initial": replaced,
                  "donor_genomes": donor_ids,
                  "donor_digests": P.source_digests(donor_ids, donor_dicts)}
+        if self.key != CONTENT_KEY_DEFAULT:
+            # the relatives whose fv1 row sourced a function the built reps do not carry (the
+            # function-string counterpart of the donors)
+            extra["source_relatives"] = res["diag"]["source_relatives"]
         return diag, extra
 
 
-def content_pricing_rule(min_n=P.MIN_N, dedup="species"):
+def content_pricing_rule(min_n=P.MIN_N, dedup="species", key=CONTENT_KEY_DEFAULT,
+                         pricing=None):
     """The manifest content_meta.pricing_rule text, with the e3 run's --pfunc-min-n and
-    --pfunc-dedup (the released 1 and species give CONTENT_PRICING_RULE)."""
+    --pfunc-dedup (the released 1 and species give CONTENT_PRICING_RULE). For a function-string
+    key the text names the vote's q and the pricing hook (`pricing`: ContentContext.pricing, 'q'
+    with no hook)."""
+    if key != CONTENT_KEY_DEFAULT:
+        if pricing in (None, "q"):
+            return (f"n = built reps. Every feature's probability is the vote's q for its {key} "
+                    f"value (the identity-weighted share of the kept relatives carrying it), at "
+                    f"every n. E3 is not applied: it estimates from a feature's PGFam, and these "
+                    f"features are function strings (--pfunc e3 is refused for this key). A "
+                    f"pricing callable (ContentContext(price=...)) is where E3 for function "
+                    f"strings lands; a pricing failure keeps the vote's q ('pricing_error').")
+        return (f"n = built reps. Initial p: the vote's q for the feature's {key} value. "
+                f"{pricing} then prices the genome at every n; a feature it does not price keeps "
+                f"q, and a pricing failure keeps q everywhere ('pricing_error').")
     m = max(1, int(min_n))
     e3_scope = ("every n (n >= 1, a single source genome included) with --pfunc e3" if m == 1 else
                 f"n >= {m} (--pfunc-min-n {int(min_n)}) with --pfunc e3")
@@ -985,20 +1372,228 @@ def content_pricing_rule(min_n=P.MIN_N, dedup="species"):
 CONTENT_PRICING_RULE = content_pricing_rule()
 
 
+def string_vote_gating_rule(key, pricing="q"):
+    """The manifest _meta.pfunc 'gating_rule' sentence of a function-string vote build (it is
+    uploaded as each object's provenance 'feature_probability'): what every feature's probability
+    is. P.KN_VOTE_GATING_RULE's 'the vote's initial p (step 7)' is the PGFam rule's wording."""
+    if pricing in (None, "q"):
+        return (f"no E3 (it prices PGFam features): every feature keeps the consensus vote's q "
+                f"for its {key} value, at every selection size" + P.VOTE_FALLBACK_CLAUSE)
+    return (f"{pricing} prices the consensus vote's {key}-keyed genome at every selection size; a "
+            f"feature it does not price keeps the vote's q" + P.VOTE_FALLBACK_CLAUSE)
+
+
+def function_price_hook(key, catalogue, *, min_n=P.MIN_N, dedup="species", taxdb=None,
+                        strict=False, sources=CONTENT_SOURCES_DEFAULT):
+    """The ContentContext pricing hook for a function-string key: pfunc_strings.reweight_asv (E3
+    in the function namespace, keyed on the same `key`) in the hook's argument order, carrying
+    `pricing_id` (the short token the rule id names: 'E3[role]') and `estimator_id` /
+    `metadata` for the manifest.
+
+    The hook prices the VOTE genome, whose features are function strings, so it needs no PGFam
+    and no source genome: resolve_feature_keys reads each feature's own text. Its clade members
+    must be in the store before the workers fork (content_required_genomes(catalogue=...)); a
+    member without a record is counted by the estimator, not silently dropped.
+
+    `catalogue` is a CladeCatalogue, its JSON dict, or the path of the file (loaded here).
+    `sources` are the build's accepted annotation sources: the hook drops the neighbours and
+    clade members of any other source, so it prices from the relatives the vote voted with."""
+    import pfunc_strings as PS
+    cat = (PS.load_clade_catalogue(catalogue) if isinstance(catalogue, str)
+           else PS._as_catalogue(catalogue))
+    allow = check_sources(sources)
+
+    def price(genome_obj, rec, src_dicts, n_built, *, key=key, store, sets, weights, built_ids,
+              source_digests, **_kw):
+        return PS.reweight_asv(genome_obj, rec, src_dicts, store, cat, n_built, key=key,
+                               mode="e3", min_n=min_n, dedup=dedup, taxdb=taxdb,
+                               built_ids=built_ids, digests=source_digests, strict=strict,
+                               sources_allowed=allow)
+
+    price.pricing_id = content_pricing_id(key, "e3")
+    price.estimator_id = PS.estimator_id(key)
+    price.key, price.catalogue, price.min_n, price.dedup = key, cat, int(min_n), dedup
+    price.sources = allow
+    price.metadata = lambda content=None, store=None: PS.estimator_metadata(
+        key=key, dedup=dedup, mode="e3", min_n=min_n, catalogue=cat, store=store, content=content)
+    return price
+
+
+def _prepare_content_strings(records, key, *, need=None, function_dirs=None, function_index=None,
+                             price=None, code_files=None, log=print,
+                             sources=CONTENT_SOURCES_DEFAULT, pricing=CONTENT_PRICING_DEFAULT,
+                             catalogue=None, min_n=P.MIN_N, dedup="species"):
+    """prepare_content for a function-string key: ONE function_strings.FunctionStore for the run
+    (records read-only, never fetched: a genome without a record is counted here and dropped by
+    the vote's keep filter), the ContentContext holding it, and the manifest stamp. The store is
+    built before any worker forks and is read-only during the build (forked copies open their own
+    connections).
+
+    `pricing` 'e3' builds the pricing hook itself (function_price_hook on the function-namespace
+    clade catalogue) and widens the single ensure() pass to the genomes E3 reads, so the workers
+    fork with every record already in the store. `sources` is the vote's accepted annotation
+    sources (CONTENT_SOURCES_DEFAULT = BV-BRC only, the shipped set)."""
+    CV, F = _cv(), _fs()
+    t0 = time.time()
+    if pricing not in CONTENT_PRICINGS:
+        raise ValueError(f"content pricing must be one of {CONTENT_PRICINGS}, not {pricing!r}")
+    sources = check_sources(sources)
+    cat = None
+    if pricing == "e3":
+        import pfunc_strings as PS
+        if price is not None:
+            raise ValueError("pricing 'e3' builds its own hook (function_price_hook): pass either "
+                             "pricing='e3' or price=..., not both")
+        cat_path = catalogue if catalogue is not None else PS.DEFAULT_CATALOGUE
+        cat = (cat_path if isinstance(cat_path, PS.CladeCatalogue)
+               else PS.load_clade_catalogue(cat_path))
+        price = function_price_hook(key, cat, min_n=min_n, dedup=dedup, taxdb="auto",
+                                    sources=sources)
+    if need is None:
+        need = content_required_genomes(records, key=key, catalogue=cat)
+    dirs = [os.path.abspath(d) for d in (function_dirs or F.DEFAULT_DIRS)]
+    index = os.path.abspath(function_index or F.DEFAULT_INDEX)
+    store = F.FunctionStore(dirs=dirs, index=index, log=log)      # log=None: quiet (FunctionStore)
+    rep = store.ensure(sorted(need)) if need else {}
+    ctx = ContentContext("vote", store=store, fetched=frozenset(), fetch_donors=False,
+                         key=key, price=price, sources=sources)
+    files = list(code_files or PFUNC_PROVENANCE_FILES)
+    mods = [CV, F]
+    if cat is not None:
+        mods.append(sys.modules["pfunc_strings"])
+    if sources != tuple(sorted(CONTENT_SOURCES_DEFAULT)):
+        import genome_source as GS
+        mods.append(GS)
+    for mod in mods:
+        f = os.path.abspath(mod.__file__)
+        if f not in [os.path.abspath(x) for x in files]:
+            files.append(f)
+    absent = list(rep.get("absent") or ())
+    meta = {
+        "rule_id": ctx.rule_id, "mode": "vote", "content_key": key, "reference": CV.REFERENCE,
+        "parameters": {"K": CV.K, "tau": CV.TAU, "hits_used": CV.HITS_USED, "dedup": CV.DEDUP,
+                       "reps_first": CV.REPS_FIRST, "THR": CV.THR,
+                       "unit": ("the whole RAST product string" if key == "string" else
+                                "one single function (function_strings.roles: split_role, then "
+                                "normalize_role as the key, EC digits kept)"),
+                       "donors": "none (a function must win the vote)",
+                       "f2": "none (no unvoted additions; Andrew, 2026-12-22)"},
+        "neighbours": "pfunc_estimator.neighbours_from_decisions(rec, dedup='species', "
+                      "reps_first=False) over the first 100 audit decisions",
+        "keep_filter": f"a relative without a record in the function store, or with no {key} "
+                       f"value, is dropped and counted; q renormalised over the kept ones. No "
+                       f"record is fetched for this run (function_store.genomes_absent)",
+        "source_rule": "a voted value's feature comes from its first occurrence among the built "
+                       "reps (the merge's rule), else from the highest-weight kept relative "
+                       "carrying it (FunctionStore.source: a string with a PGFam first, then the "
+                       "function alone, then the lowest feature number), whose fv1 row becomes "
+                       "the feature's aliases; no genome dict is loaded for a relative",
+        "spelling_rule": ("the string itself" if key == "string" else
+                          "the raw spelling carried by the most kept relatives (one vote per "
+                          "genome; ties by sorted order), FunctionStore.spell"),
+        "pricing_rule": content_pricing_rule(key=key, pricing=ctx.pricing),
+        "pricing": ctx.pricing,
+        "abstention": "the selector's (n_selected == 0), unchanged",
+        "fallback": "an answered ASV with no usable neighbour (no kept relative), a vote with no "
+                    "value above the threshold, or any error in the vote path keeps the union "
+                    "genome (manifest 'content' applied false, with the reason). A PRICING "
+                    "failure is not a fallback: the genome stands at the vote's q "
+                    "('pricing_error')",
+        "taxonomy": "the union merge of the built reps (scientific_name, taxonomy, source_id)",
+        "prevalence_tags": f"selection_provenance / source_genome_count / gene_union count the "
+                           f"built reps carrying each {key} value; values no rep carries are "
+                           f"tagged 'unknown' (source_genome_count 0)",
+        "provenance_keys": "provenance/{asv}.json: genomes = built reps, source_relatives, "
+                           "content (diagnostics); function_prevalence / core_functions / "
+                           "accessory_functions are over the reps' whole function strings",
+        "code_provenance": code_provenance(files),
+        "merge_module": _external_file_provenance(KB.__file__),
+        "function_store": {
+            "dirs": dirs, "index": index, "genomes_needed": len(need),
+            "genomes_available": len(need) - len(absent), "genomes_absent": len(absent),
+            "absent_examples": absent[:20],
+            "ensure": {k: (v if not isinstance(v, (list, dict)) else len(v))
+                       for k, v in rep.items()},
+            "n_empty_records": len(rep.get("empty") or ()),
+            "n_shadowed_records": len(rep.get("shadowed") or ())},
+        "annotation_sources": {
+            "accepted": list(sources),
+            "rule": ("relatives annotated by BV-BRC only (the shipped set): a SEED record in the "
+                     "store is dropped from the vote and counted (content "
+                     "'n_refused_source')" if sources == tuple(sorted(CONTENT_SOURCES_DEFAULT))
+                     else "relatives annotated by " + " or ".join(sources) +
+                          " (genome_source.source_of on each record's provenance); a relative "
+                          "from any other source is dropped and counted ('n_refused_source')"),
+            "annotation_stamp": ctx.annotation_stamp},
+        "n_asvs_in_scope": sum(1 for r in records.values() if r.get("selected")),
+        "seconds_prepare": round(time.time() - t0, 1),
+    }
+    if cat is not None:
+        import pfunc_strings as PS
+        meta["pricing_estimator"] = price.metadata(content=ctx.rule_id, store=store)
+        meta["catalogue"] = {
+            "path": cat.path, "n_genomes": len(cat.genomes),
+            "generated": (cat.meta or {}).get("generated"),
+            "store": (cat.meta or {}).get("store"),
+            "current_vs_record_store": PS.catalogue_is_current(cat, dirs),
+            "anchors_resolved_with_taxopy": cat.n_taxdb_lookups,
+            "stale_rule": "False while the fetch adds records: the catalogue then misses them as "
+                          "clade members and anchors among them resolve through taxopy instead "
+                          "(pfunc_strings.catalogue_is_current). The run is not refused for it: "
+                          "a missing member lowers a prior's n, it does not change a key"}
+        PS._TAXDB = None                # the taxdump is not needed past this point
+    if log:
+        log(f"[content] vote store ({key}): {meta['function_store']['genomes_available']}/"
+            f"{len(need)} genomes for {meta['n_asvs_in_scope']} answered ASVs "
+            f"({len(absent)} without a record) in {time.time() - t0:.0f}s"
+            + (f"; pricing {ctx.pricing} on {meta['catalogue']['path']}" if cat else "")
+            + ("" if sources == tuple(sorted(CONTENT_SOURCES_DEFAULT))
+               else f"; sources {'+'.join(sources)}"))
+    return ctx, meta
+
+
 def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P.DEFAULT_PGFAM_CACHE,
                     fetch=True, fetch_donors=True, fetch_workers=8, need=None, code_files=None,
-                    log=print):
+                    log=print, key=CONTENT_KEY_DEFAULT, function_dirs=None, function_index=None,
+                    price=None, sources=CONTENT_SOURCES_DEFAULT,
+                    pricing=CONTENT_PRICING_DEFAULT, content_catalogue=None):
     """Build the ContentContext for a run, ONCE, before any merge. union -> (ContentContext
     ('union'), None): nothing is read or written. vote -> the PGFam store: the e3 run's store
     (prepare_pfunc already filled it with content_required_genomes through extra_genomes), else
     a new store filled by ONE ensure() pass (side file OUT/pfunc/pgfam_fetched.json, then the
     shared cache, streamed and never written, then BV-BRC when `fetch`) and saved to
     OUT/pfunc/pgfam_store.json. Returns (ContentContext, meta): meta is the manifest
-    _meta['content_meta'] stamp (the caller adds the counts, consensus_vote.counts)."""
+    _meta['content_meta'] stamp (the caller adds the counts, consensus_vote.counts).
+
+    key 'string' or 'role' (--content-key) builds a function_strings store instead
+    (_prepare_content_strings): no PGFam cache, no PGFam E3, nothing written under OUT/pfunc.
+    `sources` are the annotation sources its vote accepts among the relatives (--content-sources;
+    the default is BV-BRC only, the shipped set) and `pricing` how its features are priced
+    (--content-pricing: 'q' = the vote's q, 'e3' = pfunc_strings on `content_catalogue`). Both
+    need a function-string key, and `pricing` 'e3' builds the hook, so `price` stays None."""
     if mode not in CONTENT_MODES:
         raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
+    if key not in CONTENT_KEYS:
+        raise ValueError(f"content key must be one of {CONTENT_KEYS}, not {key!r}")
+    check_price(price, mode, key)
+    sources = check_sources(sources)
+    if key == CONTENT_KEY_DEFAULT and (sources != tuple(sorted(CONTENT_SOURCES_DEFAULT))
+                                       or pricing != CONTENT_PRICING_DEFAULT):
+        raise ValueError(f"content sources {sources} / pricing {pricing!r} need a function-string "
+                         f"key: the pgfam key reads the BV-BRC PGFam cache and is priced by "
+                         f"--pfunc")
     if mode == "union":
+        if key != CONTENT_KEY_DEFAULT:
+            raise ValueError(f"content key {key!r} needs mode 'vote'")
         return ContentContext("union"), None
+    if key != CONTENT_KEY_DEFAULT:
+        if pfunc is not None and pfunc.e3:
+            raise ValueError(f"content key {key!r} cannot be priced by the PGFam E3 (--pfunc kn); "
+                             f"E3 in the function namespace is --content-pricing e3")
+        return _prepare_content_strings(records, key, need=need, function_dirs=function_dirs,
+                                        function_index=function_index, price=price,
+                                        code_files=code_files, log=log, sources=sources,
+                                        pricing=pricing, catalogue=content_catalogue)
     CV = _cv()
     t0 = time.time()
     if need is None:
@@ -1098,10 +1693,37 @@ def content_stamp(man_meta, content, content_meta, entries):
     man_meta["content"] = content.rule_id
     man_meta["content_meta"] = {**(content_meta or {}), **_cv().counts(entries)}
     pf = man_meta.get("pfunc")
-    if isinstance(pf, dict) and pf.get("estimator") == P.ESTIMATOR_NAME:
+    if content.key != CONTENT_KEY_DEFAULT:
+        # a function-string build is never an E3 build (prepare_content refuses it): what every
+        # feature keeps is the vote's q for its key value, not k/n and not 'step 7'
+        if isinstance(pf, dict):
+            pf["gating_rule"] = string_vote_gating_rule(content.key, content.pricing)
+    elif isinstance(pf, dict) and pf.get("estimator") == P.ESTIMATOR_NAME:
         pf["gating_rule"] = P.gating_rule_text(pf.get("min_n", P.MIN_N), man_meta["content"])
     elif isinstance(pf, dict) and pf.get("estimator") == "kn":
         pf["gating_rule"] = P.KN_VOTE_GATING_RULE
+    return man_meta
+
+
+def selection_stamp(man_meta, key=SELECTION_KEY_DEFAULT, provider=None):
+    """Add the SELECTION gene key to a manifest _meta in place, when it is not the shipped one
+    ('pgfam': the audit's own gene_data says 'bvbrc' and nothing is added, so the manifest stays
+    the one this code wrote before --selection-key existed). The entry records the key, the
+    hypothetical rule and the store the novelty was computed from, so a build can be told from
+    a PGFam-selected one without reading the audit."""
+    if key == SELECTION_KEY_DEFAULT:
+        return man_meta
+    rep = provider.report() if provider is not None else {}
+    man_meta["selection_key"] = {
+        "key": key, **{k: v for k, v in rep.items() if not isinstance(v, list)},
+        "unanswered_genomes": {k: len(v) for k, v in rep.items() if isinstance(v, list)},
+        "store": ({"dirs": provider.store.dirs, "index": provider.store.index}
+                  if provider is not None else None),
+        "rule": "select_references.function_gene_provider: the novelty (gene-set Jaccard) and the "
+                "P3 gene-richest-conspecific tie-break read these function-string keys instead of "
+                "the BV-BRC PGFam cache; the tiers, the identity knobs and the abstention rule "
+                "are unchanged",
+    }
     return man_meta
 
 
@@ -1178,6 +1800,18 @@ def _dump_json(obj, path):
         raise
 
 
+def _discard_partial(asv):
+    """Remove what the converter wrote for an ASV whose build is being abandoned (cwd is the
+    output dir): the genome object and the taxonomy. Called before raising, so a refused build
+    leaves no genome behind for a consumer to find."""
+    for rel in (os.path.join("genome_objects", f"{asv}.json"), f"{asv}.json",
+                os.path.join("taxonomies", f"{asv}.json")):
+        try:
+            os.remove(rel)
+        except OSError:
+            pass
+
+
 def _snapshot_probabilities(genome_obj):
     """[(dict, had 'probability', value)] for every feature and CDS, to undo a partial E3."""
     return [(x, "probability" in x, x.get("probability"))
@@ -1231,7 +1865,15 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
     and (E3 pricing) 'probability_initial' / 'pfunc'; the entry a 'content' summary (and the
     'pfunc' one); the donors' digests join `digests`. If the ASV has no usable neighbour, the
     vote has no feature, or the vote raises, the genome is the union build exactly (E3 included)
-    and the entry/provenance record content {'applied': False, 'reason': ...} (D6)."""
+    and the entry/provenance record content {'applied': False, 'reason': ...} (D6).
+
+    A FUNCTION-STRING key (role / string) adds two refusals, because such a build is made of the
+    reps' own function strings: a built rep the function store cannot answer for (no record, or a
+    record with no value of the key) stops the ASV before anything is written
+    (FunctionStore.require), and a build that ends with no feature at all -- the vote found
+    nothing and the union genome it fell back to has none either -- is abandoned too, with what
+    the converter wrote removed (_discard_partial). Both raise, so the caller records the ASV as
+    'failed'; neither can happen quietly as an empty genome."""
     gids = [str(s["genome_id"]) for s in rec["selected"]]
     sources, ok, failed = [], [], []
     for g in gids:
@@ -1243,6 +1885,12 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
     if not sources:
         return {"status": "failed", "tier": rec["tier"], "selected": gids,
                 "failed": failed, "reason": "no source genome could be built"}
+    if content is not None and content.vote and content.key != CONTENT_KEY_DEFAULT:
+        # BEFORE anything is written: a function-keyed build is made of its reps' own function
+        # strings, so a rep the store cannot answer for (no record, or a record with no value of
+        # this key) stops the ASV -- it does not fall back to a genome made of relatives alone,
+        # and nothing of it is left on disk (function_strings.FunctionStore.require)
+        content.store.require(ok, content.key, what=f"{asv} built rep")
     # what the retro tool compares against the genome cache later (the dicts as loaded)
     dig = P.source_digests(ok, sources) if digests is not None else None
 
@@ -1267,6 +1915,17 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
             why = (str(exc) if isinstance(exc, CV.NoUsableNeighbour)
                    else f"error: {type(exc).__name__}: {str(exc)[:300]}")
             ct_diag, ct_extra = {"rule_id": content.rule_id, "applied": False, "reason": why}, None
+            if content.key != CONTENT_KEY_DEFAULT:
+                ct_diag["content_key"] = content.key
+        if content.key != CONTENT_KEY_DEFAULT and not (synth.get("features") or ()):
+            # an empty genome is never a build: the vote found nothing AND the union genome it
+            # fell back to has no feature either. Leave nothing of it behind, and fail the ASV
+            # (the pgfam path keeps its own behaviour, which released runs depend on).
+            _discard_partial(asv)
+            raise RuntimeError(
+                f"{asv}: the {content.key}-keyed build has no feature (vote: "
+                f"{ct_diag.get('reason') or 'applied'}; the union genome of "
+                f"{', '.join(ok)} carries none either), and an empty genome is not built")
     vote_applied = bool(ct_diag and ct_diag.get("applied"))
 
     pf_diag, pf_kn = None, {}
@@ -1293,7 +1952,15 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
             pf_kn = {}
 
     prevalence = function_prevalence(sources)
-    summary = annotate_and_summarize(synth, prevalence, len(ok))
+    if vote_applied and content.key == "role":
+        # the features are single functions: count the reps carrying each one (by its key, inside
+        # whatever string), or a function split from a longer string, or spelled otherwise in the
+        # reps, would be tagged by the wrong count ('unknown' although a rep carries it)
+        values = lambda fn: _cv().value_keys(fn, "role")       # noqa: E731
+        summary = annotate_and_summarize(synth, function_prevalence(sources, values), len(ok),
+                                         values)
+    else:
+        summary = annotate_and_summarize(synth, prevalence, len(ok))
 
     # P2: the 16S-indistinguishable same-species organisms each selected rep stands in for
     # (recorded by select_references; the source organism, in a self-recovery run, appears
@@ -1308,6 +1975,8 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
             "function_prevalence": dict(prevalence)}
     if vote_applied:
         prov["donor_genomes"] = ct_extra["donor_genomes"]
+        if "source_relatives" in ct_extra:    # a function-string key: no donors, see ContentContext
+            prov["source_relatives"] = ct_extra["source_relatives"]
         prov["content"] = ct_diag
         if pf_diag is not None and pf_diag.get("applied"):
             prov["probability_initial"] = ct_extra["probability_initial"]   # {fid: initial p}
@@ -1340,23 +2009,80 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
     return entry
 
 
-def exact_selection(hits, gene_cache, *, workers=12, prefetch=True, knobs=None):
+def exact_selection(hits, gene_cache, *, workers=12, prefetch=True, knobs=None, provider=None):
     """Whole-pipeline exact path: prefetch the candidate genomes' gene sets (cached),
-    then run selection with the exact gene-set novelty provider (no estimator)."""
-    if prefetch:
-        PF.populate_cache(hits, gene_cache, workers=workers)
-    provider = S.bvbrc_gene_provider(gene_cache)  # exact gene-set Jaccard novelty
+    then run selection with the exact gene-set novelty provider (no estimator).
+
+    `provider` (selection_provider: a function-string provider, --selection-key role/string)
+    replaces both: it reads the function-record store, so there is nothing to prefetch and the
+    PGFam cache is not opened. None keeps the shipped PGFam path exactly as it was."""
+    if provider is None:
+        if prefetch:
+            PF.populate_cache(hits, gene_cache, workers=workers)
+        provider = S.bvbrc_gene_provider(gene_cache)  # exact gene-set Jaccard novelty
     # P3: gene-richest-conspecific species-dedup tie-break (fetch-free, from the loaded cache)
     audit, summary = S.build_audit(hits, gene_provider=provider,
                                    gene_count_fn=S.gene_count_from_provider(provider), knobs=knobs)
     return audit, summary
 
 
-def get_selection(args, *, gene_cache, selection_out):
+def selection_provider(key=SELECTION_KEY_DEFAULT, *, function_dirs=None, function_index=None,
+                       hypothetical="keep", strict=True, store=None, log=print):
+    """The SELECTION's gene provider for `key`, or None for the shipped 'pgfam' key (whose
+    provider is built by exact_selection from the PGFam cache, as before).
+
+    'role' / 'string' give select_references.function_gene_provider over the function-record
+    store: a candidate genome without a record raises (strict) instead of being read as
+    gene-less. It carries `.key` (which select_references turns into the audit's gene_data word,
+    'functions:role') and `.report()`, which the builder writes into the audit's _meta."""
+    if key == SELECTION_KEY_DEFAULT:
+        return None
+    if key not in SELECTION_KEYS:
+        raise ValueError(f"selection key must be one of {SELECTION_KEYS}, not {key!r}")
+    return S.function_gene_provider(key, store=store, dirs=function_dirs, index=function_index,
+                                    hypothetical=hypothetical, strict=strict, log=log)
+
+
+def selection_gene_data(key=SELECTION_KEY_DEFAULT, hypothetical="keep"):
+    """The audit _meta['gene_data'] word of an exact selection on `key`: 'bvbrc' for the shipped
+    PGFam provider (what every released audit carries), else select_references' own word for the
+    function provider ('functions:role', plus the hypothetical mode when it is not the default).
+    The per-record gene_data select_references writes is the same word without that suffix."""
+    if key == SELECTION_KEY_DEFAULT:
+        return "bvbrc"
+    return f"functions:{key}" + ("" if hypothetical == "keep" else f"+hypothetical={hypothetical}")
+
+
+def check_selection_gene_data(gd, key=SELECTION_KEY_DEFAULT):
+    """SystemExit when a PREBUILT audit's gene_data does not match --selection-key: a role-keyed
+    run would otherwise build from PGFam-keyed decisions (or the reverse) and stamp the key it
+    was asked for. 'estimated' is handled by its own refusal; 'unknown' (an audit written before
+    the word existed) passes for the pgfam key only."""
+    want = "functions:" if key != SELECTION_KEY_DEFAULT else "bvbrc"
+    ok = (str(gd).startswith("functions:") if key != SELECTION_KEY_DEFAULT
+          else str(gd) in ("bvbrc", "unknown", "estimated"))
+    if not ok:
+        raise SystemExit(
+            f"[build] refusing --selection-key {key} on an audit whose _meta.gene_data is "
+            f"{gd!r} (expected {want!r}): its novelty and species-dedup tie-break were decided "
+            f"on the other gene key, so the build would not be the selection it is stamped with. "
+            f"Pass --hits to redo the selection on this key, or --selection-key "
+            f"{'pgfam' if key != SELECTION_KEY_DEFAULT else 'role'} to build what the audit is. "
+            f"Nothing was written.")
+    return gd
+
+
+def get_selection(args, *, gene_cache, selection_out, provider=None):
     """Return the {asv: record} audit to build from. Exact by default:
     - with --hits: prefetch + exact selection, written to selection_out (authoritative).
     - with --selection: build from a prebuilt audit, but REFUSE an 'estimated' one unless
-      --allow-estimated (so we never silently build from estimate-error decisions)."""
+      --allow-estimated (so we never silently build from estimate-error decisions), or one whose
+      gene_data was decided on another --selection-key.
+
+    `provider` is selection_provider(args.selection_key, ...): None (the default key) keeps the
+    PGFam path, and with it the audit this function has always written."""
+    key = getattr(args, "selection_key", SELECTION_KEY_DEFAULT)
+    hyp = getattr(args, "selection_hypothetical", "keep")
     if args.hits:
         hits = json.load(open(os.path.abspath(args.hits)))
         if args.limit:  # restrict selection+prefetch to the same ASVs we will build
@@ -1366,13 +2092,19 @@ def get_selection(args, *, gene_cache, selection_out):
             audit, summary = S.build_audit(hits)
             gene_data = "estimated"
         else:
-            print("[select] exact gene-set novelty (prefetch + cache)")
+            print("[select] exact gene-set novelty "
+                  + ("(prefetch + cache)" if provider is None else
+                     f"({key} keys, function-record store {provider.store.index})"))
             audit, summary = exact_selection(hits, gene_cache, workers=args.workers,
-                                             prefetch=not args.no_prefetch)
-            gene_data = "bvbrc"
+                                             prefetch=not args.no_prefetch, provider=provider)
+            gene_data = selection_gene_data(key, hyp)
+        meta = {"gene_data": gene_data, "generated_from": os.path.abspath(args.hits),
+                "summary": summary}
+        if provider is not None:
+            meta["gene_provider"] = {**provider.report(), "dirs": provider.store.dirs,
+                                     "index": provider.store.index}
         with open(selection_out, "w") as f:
-            json.dump({"_meta": {"gene_data": gene_data, "generated_from": os.path.abspath(args.hits),
-                                 "summary": summary}, **audit}, f, indent=1)
+            json.dump({"_meta": meta, **audit}, f, indent=1)
         print(f"[select] wrote {selection_out} (gene_data={gene_data}, {len(audit)} ASVs)")
         return audit, gene_data
     data = _load(os.path.abspath(args.selection))
@@ -1382,6 +2114,7 @@ def get_selection(args, *, gene_cache, selection_out):
         raise SystemExit(
             "[build] refusing to build from an ESTIMATED selection (estimate errors). "
             "Pass --hits HITS to (re)generate the exact selection, or --allow-estimated to override.")
+    check_selection_gene_data(gd, key)
     return data, gd
 
 
@@ -1403,6 +2136,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="first N ASVs (smoke test)")
     add_pfunc_args(ap)
     add_content_args(ap)
+    add_selection_args(ap)
     args = ap.parse_args()
     if not args.hits and not args.selection:
         ap.error("provide --hits (exact end-to-end) or --selection (prebuilt audit)")
@@ -1427,34 +2161,64 @@ def main():
               "everywhere (manifest reason 'no feature resolved to a PGFam'); use --builder "
               "fast for E3", flush=True)
 
-    content_outdir_guard(out_dir, args.content)
-    content_pre = content_preflight(args.content, args.pfunc_pgfam_cache, builder=args.builder)
+    content_outdir_guard(out_dir, args.content, key=args.content_key,
+                         sources=CONTENT_SOURCE_SETS[args.content_sources],
+                         pricing=args.content_pricing, selection_key=args.selection_key)
+    content_pre = content_preflight(args.content, args.pfunc_pgfam_cache, builder=args.builder,
+                                   key=args.content_key, pfunc_mode=args.pfunc,
+                                   function_dirs=args.content_function_dir,
+                                   function_index=args.content_function_index,
+                                   sources=CONTENT_SOURCE_SETS[args.content_sources],
+                                   pricing=args.content_pricing,
+                                   catalogue=args.content_catalogue)
 
-    audit, gene_data = get_selection(args, gene_cache=gene_cache, selection_out=selection_out)
+    # the selection's gene key (None for the shipped PGFam provider): one store, shared with the
+    # vote's when both read function strings (the vote opens its own connections after the fork)
+    sel_provider = selection_provider(
+        args.selection_key, function_dirs=args.content_function_dir,
+        function_index=args.content_function_index, hypothetical=args.selection_hypothetical,
+        strict=not args.selection_no_strict)
+    audit, gene_data = get_selection(args, gene_cache=gene_cache, selection_out=selection_out,
+                                     provider=sel_provider)
     sel_src = selection_out if args.hits else os.path.abspath(args.selection)
     sel_stamp = file_stamp(sel_src)        # the audit as read / written now (every mode)
 
     os.makedirs(out_dir, exist_ok=True)
     asvs = list(audit)[:args.limit] if args.limit else list(audit)
     run_recs = {a: audit[a] for a in asvs}
-    content_need = content_required_genomes(run_recs) if content_pre is not None else None
+    # --content-pricing e3 widens the need to the genomes E3 reads, which takes the catalogue:
+    # prepare_content loads it once and collects them itself (ONE ensure() pass, before the fork)
+    content_need = (content_required_genomes(run_recs, key=args.content_key)
+                    if content_pre is not None and args.content_pricing == "q" else None)
     pfunc, pfunc_meta = prepare_pfunc(
         run_recs, out_dir, mode=args.pfunc, min_n=args.pfunc_min_n,
         dedup=args.pfunc_dedup, pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache),
         catalogue=os.path.abspath(args.pfunc_catalogue), fetch=not args.pfunc_no_fetch,
         fetch_workers=args.pfunc_fetch_workers,
         allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight,
-        extra_genomes=content_need)
+        # a function-string vote looks up no PGFam set, so E3's store stays E3's
+        extra_genomes=content_need if args.content_key == CONTENT_KEY_DEFAULT else None)
     content, content_meta = prepare_content(
         run_recs, out_dir, mode=args.content, pfunc=pfunc,
         pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache), fetch=not args.pfunc_no_fetch,
         fetch_donors=not args.content_no_fetch, fetch_workers=args.pfunc_fetch_workers,
-        need=content_need)
+        need=content_need, key=args.content_key, function_dirs=args.content_function_dir,
+        function_index=args.content_function_index,
+        sources=CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
+        content_catalogue=args.content_catalogue)
     os.chdir(out_dir)  # contain the merger's hardcoded relative side-effect dirs here
     for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
         os.makedirs(d, exist_ok=True)
     print(f"[build] {len(asvs)} ASVs | builder={args.builder} | pfunc={args.pfunc} | "
-          f"content={args.content} | out={out_dir}")
+          f"content={args.content}"
+          + (f" | content-key={args.content_key}" if args.content_key != CONTENT_KEY_DEFAULT else "")
+          + (f" | content-pricing={args.content_pricing}"
+             if args.content_pricing != CONTENT_PRICING_DEFAULT else "")
+          + (f" | content-sources={args.content_sources}"
+             if args.content_sources != "bvbrc" else "")
+          + (f" | selection-key={args.selection_key}"
+             if args.selection_key != SELECTION_KEY_DEFAULT else "")
+          + f" | out={out_dir}")
 
     manifest, t0 = {}, time.perf_counter()
     built = abst = failed = 0
@@ -1486,10 +2250,11 @@ def main():
         pfunc_meta.update(pfunc_counts(manifest.values()))
     dig_meta = write_source_digests(out_dir, run_digests, dig_conflicts)
     man_meta = {"selection": sel_src, "selection_stamp": sel_stamp,
-                "gene_data": gene_data, "annotation": ANNOTATION_STAMP,
+                "gene_data": gene_data, "annotation": content.annotation_stamp,
                 "builder": args.builder, "n_asvs": len(asvs), "built": built,
                 "abstain": abst, "failed": failed, "source_digests": dig_meta,
                 "pfunc": pfunc_meta}
+    selection_stamp(man_meta, args.selection_key, sel_provider)
     content_stamp(man_meta, content, content_meta, manifest.values())
     with open("synthetic_genome_manifest.json", "w") as f:
         json.dump({"_meta": man_meta, **manifest}, f, indent=1)

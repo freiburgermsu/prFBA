@@ -50,6 +50,44 @@ create_synthetic_genome builds one (the first occurrence's type and aliases; ids
 i = 1..N in order: the reps' kept functions in merge order, then the donor-only functions).
 Pricing (D1) is done by the builder (build_synthetic_genomes.ContentContext.apply).
 
+CONTENT KEY (Andrew, 2026-12-22: function strings are to reach the PGFam standard, "yes split
+multi-function proteins into their constituent function strings"). The vote is keyed on one of
+function_strings.KEYS, with `--content-key pgfam` the SHIPPED DEFAULT: nothing below runs and
+nothing changes unless another key is asked for.
+
+  pgfam   steps 1-7 above, on BV-BRC PGFam ids (every production build).
+  role    the single functions of the RAST product text (function_strings.roles: split_role,
+          then normalize_role as the key, EC digits kept), one voted feature per single
+          function -- the key Andrew named for the vote, the pricing and the selection.
+  string  the whole raw product string, one vote per string: a comparison arm only.
+
+A string/role vote keeps stage 0, the neighbours, the weights and the threshold of the PGFam
+vote, and differs in exactly what the units force (vote_strings):
+  * keep filter: a relative is kept when the FunctionStore has a record for it with at least one
+    value for the key (a missing record is never a silent drop: it is counted in the diagnostics
+    and in prepare_content's store report);
+  * no donor walk and no unvoted (F2) additions -- a function without a PGFam must WIN the vote
+    to enter the genome (Andrew, 2026-12-22), so a genome's content is exactly the voted values;
+  * source feature of a voted value: its first occurrence among the BUILT reps (the merge's
+    rule), else the highest-weight kept relative carrying it (FunctionStore.source), whose fv1
+    row (feature id, PGFam / FIGFAM / PLFAM, gene) becomes the feature's aliases -- no genome
+    dict is loaded for it, so relatives outside the genome cache (and outside BV-BRC) can source
+    a function;
+  * the function TEXT of a role is the most frequent raw spelling among the kept relatives
+    (FunctionStore.spell: one vote per genome, ties sorted); for 'string' it is the string;
+  * initial probability = the vote's q for every feature. The shipped E3 prices PGFam features,
+    so it is not applied; a pricing callable (ContentContext(price=...), wired to
+    pfunc_strings.reweight_asv by the builder's --content-pricing e3) replaces q where it has an
+    estimate, and the rule id names what priced the genome ('p=q(n>=1)' with no callable).
+
+ANNOTATION SOURCES (`sources`, SOURCES_DEFAULT = ('bvbrc',)). A function-string vote can read a
+relative annotated by the SEED server as well as a BV-BRC one (function_strings' two record
+schemas), since neither the key nor the source rule needs a PGFam. It does so only when the build
+says so: by default a SEED record among the store's relatives is DROPPED AND COUNTED
+(split_by_source; diag n_refused_source, refused_source_counts and the weight share), so a store
+that gains SEED records changes no build. The accepted set appears in the rule id only when it is
+not the default, and diag counts the sources the kept relatives actually came from.
+
 Interpreter: ~/Documents/py_venv/bin/python
 """
 from __future__ import annotations
@@ -79,6 +117,122 @@ RULE_NAME = "VOTE"
 # everywhere. Up to that decision the tails were 'p=E3(n>=2)/1(n=1)' and 'p=initial(n>=2)/1(n=1)'.
 PRICING_IDS = {"e3": "p=E3(n>=1)", "kn": "p=initial(n>=1)"}   # the defaults
 
+# --------------------------------------------------------------------------- the content key
+# What one vote is about (function_strings.KEYS). 'pgfam' is the shipped default and the only key
+# of every production build; 'role' and 'string' are the function-string keys (module docstring,
+# CONTENT KEY). The rule id carries the key's token, so a manifest says which one built it and
+# the builders' out-dir guard can refuse to mix two keys in one directory.
+KEY_DEFAULT = "pgfam"
+KEYS = ("pgfam", "string", "role")
+STRING_KEYS = ("string", "role")
+KEY_TOKENS = {"pgfam": "PGFam", "string": "string", "role": "role"}
+# The initial p of a string/role vote is the vote's q at every n, unless the build gives a pricing
+# callable (pfunc_strings.reweight_asv: E3 in the function namespace); ContentContext.apply calls it.
+Q_PRICING_ID = "p=q(n>=1)"
+# Which annotation sources a function-string vote accepts among its relatives (genome_source.
+# SOURCES). The shipped default is BV-BRC alone, so a store that also holds SEED records
+# ('fv1-seed', seed_annotate.py) changes no build unless the build asks for them; a relative of a
+# refused source is DROPPED AND COUNTED (diag n_refused_source), never silently ignored. The token
+# appears in the rule id only when it is not the default, so every stamp written so far is
+# unchanged.
+SOURCES_DEFAULT = ("bvbrc",)
+_FS = None
+_GS = None
+
+
+def _fs():
+    """function_strings, imported on first use (the pgfam vote needs nothing from it)."""
+    global _FS
+    if _FS is None:
+        import function_strings
+        _FS = function_strings
+    return _FS
+
+
+def _gs():
+    """genome_source, imported on first use (the pgfam vote needs nothing from it)."""
+    global _GS
+    if _GS is None:
+        import genome_source
+        _GS = genome_source
+    return _GS
+
+
+def check_key(key):
+    """The content key, or ValueError (no silent default)."""
+    if key not in KEYS:
+        raise ValueError(f"content key must be one of {KEYS}, not {key!r}")
+    return key
+
+
+def check_sources(sources):
+    """The accepted annotation sources as a sorted tuple, or ValueError. SOURCES_DEFAULT
+    ('bvbrc',) is the shipped set; ('bvbrc', 'seed') also admits SEED-annotated relatives."""
+    got = tuple(sorted({s for s in (sources or ())}))
+    if not got:
+        raise ValueError("a vote accepts at least one annotation source "
+                         f"{_gs().SOURCES}, not {sources!r}")
+    for s in got:
+        _gs().check_source(s)
+    return got
+
+
+def sources_token(sources):
+    """The rule-id token of an accepted-source set: '' for the shipped default (so every stamp
+    written so far is byte-identical), else 'sources=bvbrc+seed'."""
+    got = check_sources(sources)
+    return "" if got == tuple(sorted(SOURCES_DEFAULT)) else "sources=" + "+".join(got)
+
+
+def content_sources_of(content):
+    """The annotation sources a manifest _meta['content'] stamp was built with: SOURCES_DEFAULT
+    for every stamp without a 'sources=' field (each one written so far), else the set it
+    names. None when `content` is not a vote stamp."""
+    if not is_vote_content(content):
+        return None
+    got = [f[len("sources="):] for f in content.split("|") if f.startswith("sources=")]
+    if len(got) > 1:
+        raise ValueError(f"content stamp {content!r} names {len(got)} source sets")
+    return check_sources(got[0].split("+")) if got else tuple(sorted(SOURCES_DEFAULT))
+
+
+def content_pricing_of(content):
+    """The pricing a manifest _meta['content'] stamp names: the token of its 'p=' field, which is
+    'q' for a function-string vote left at the vote's q, a pricing callable's own id ('E3[role]')
+    for one priced by a hook, and the PGFam vote's --pfunc ('E3' with --pfunc e3, 'initial' with
+    --pfunc kn; an e3 run with --pfunc-min-n m > 1 stamps 'p=E3(n>=m)/initial(n<m)' and reads
+    back as 'E3', the estimator that priced it). None when `content` is not a vote stamp."""
+    if not is_vote_content(content):
+        return None
+    got = [f[len("p="):] for f in content.split("|") if f.startswith("p=")]
+    if len(got) != 1:
+        raise ValueError(f"content stamp {content!r} names {len(got)} pricings")
+    return got[0].split("(")[0]
+
+
+def split_by_source(neighbours, store, sources=SOURCES_DEFAULT):
+    """Split a neighbour list by the annotation source of each genome's record:
+    (accepted [(gid, w)], refused [(gid, w, source)]). A genome with NO record is accepted here
+    and counted by keep_filter as missing (one place counts one thing); a record whose source
+    the build does not accept is refused and named. With the shipped SOURCES_DEFAULT and a
+    BV-BRC-only store nothing is ever refused."""
+    allow, F = check_sources(sources), _fs()
+    GS = _gs()
+    ok, refused = [], []
+    for g, w in neighbours:
+        try:
+            src = GS.source_of(str(g), store=store)
+        except (F.MissingGenome, F.BadRecord, GS.GenomeSourceError):
+            # no record (keep_filter counts it) or a record whose source cannot be read: the
+            # latter would raise again in the vote itself, so it is not swallowed here
+            ok.append((g, w))
+            continue
+        if src in allow:
+            ok.append((g, w))
+        else:
+            refused.append((g, w, src))
+    return ok, refused
+
 
 def pricing_id(pricing="e3", min_n=P.MIN_N, dedup="species"):
     """The pricing tail of the rule id, from the run's settings: --pfunc ('e3' or 'kn'), and for
@@ -96,12 +250,43 @@ def pricing_id(pricing="e3", min_n=P.MIN_N, dedup="species"):
     return f"p={e3}(n>={m})/initial(n<{m})"
 
 
-def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species"):
+def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
+            sources=SOURCES_DEFAULT):
     """The manifest _meta.content stamp of a vote build. pricing: the build's --pfunc ('e3', the
     default: E3 on the vote genome at every n; 'kn': the vote's initial p at every n); min_n,
-    dedup: the e3 run's --pfunc-min-n and --pfunc-dedup (pricing_id)."""
-    return (f"{RULE_NAME}|K={K}|tau={TAU}|{DEDUP}|reps_first={REPS_FIRST}|THR=0.5-1e-12|PGFam|"
-            f"TOPC={TOPC}|F2=reps|{pricing_id(pricing, min_n, dedup)}")
+    dedup: the e3 run's --pfunc-min-n and --pfunc-dedup (pricing_id). key: the content key
+    (KEYS) -- 'pgfam' gives the stamp of every build since 2026-12-16, byte for byte; a
+    function-string key names its token, that there is no donor walk and no F2, and what priced
+    the genome (`pricing` is then the pricing callable's id, 'q' with no callable). sources: the
+    annotation sources the vote accepted among its relatives; the shipped default adds no field,
+    so a role build whose relatives are BV-BRC's carries the stamp it carried before this
+    option existed."""
+    head = f"{RULE_NAME}|K={K}|tau={TAU}|{DEDUP}|reps_first={REPS_FIRST}|THR=0.5-1e-12"
+    if check_key(key) == "pgfam":
+        if check_sources(sources) != tuple(sorted(SOURCES_DEFAULT)):
+            raise ValueError(f"the PGFam vote reads BV-BRC PGFam sets only, so it cannot accept "
+                             f"{sources!r}: a SEED-annotated genome has no PGFam cache entry")
+        return f"{head}|PGFam|TOPC={TOPC}|F2=reps|{pricing_id(pricing, min_n, dedup)}"
+    if pricing not in (None, "q") and ("|" in str(pricing) or not str(pricing).strip()):
+        # the stamp's fields are '|'-separated, as is pfunc_strings.estimator_id: a pricing
+        # callable names itself with a short token here and keeps its full id in _meta.pfunc
+        raise ValueError(f"a pricing id must be a short token without '|', not {pricing!r}")
+    tail = Q_PRICING_ID if pricing in (None, "q") else f"p={pricing}(n>=1)"
+    src = sources_token(sources)
+    return (f"{head}|{KEY_TOKENS[key]}|donors=none|F2=none" + (f"|{src}" if src else "")
+            + f"|{tail}")
+
+
+def content_key_of(content):
+    """The content key a manifest _meta['content'] stamp was built with ('pgfam' for every stamp
+    up to 2026-12-22), or None when `content` is not a vote stamp (a union build)."""
+    if not is_vote_content(content):
+        return None
+    tokens = set(content.split("|"))
+    found = [k for k, t in KEY_TOKENS.items() if t in tokens]
+    if len(found) != 1:
+        raise ValueError(f"content stamp {content!r} names {len(found)} content keys")
+    return found[0]
 
 
 RULE_ID = rule_id("e3")
@@ -112,6 +297,21 @@ REFERENCE = ("region_validation/shared_reference/picrust2_matching_review/consen
 
 is_vote_content = P.is_vote_content   # True for a manifest _meta.content stamp 'VOTE|...'
 assert is_vote_content(RULE_ID) and is_vote_content(rule_id("kn"))
+assert content_key_of(RULE_ID) == "pgfam" and content_key_of(None) is None
+assert all(content_key_of(rule_id("q", key=k)) == k for k in STRING_KEYS)
+# a build that accepts only BV-BRC relatives (the default) stamps what it stamped before the
+# option existed, and every stamp -- old or new -- reads back as the source set it was built with
+assert rule_id("q", key="role", sources=("bvbrc",)) == rule_id("q", key="role")
+assert content_sources_of(RULE_ID) == ("bvbrc",) and content_sources_of("union") is None
+assert all(content_sources_of(rule_id("q", key=k, sources=s)) == tuple(sorted(s))
+           for k in STRING_KEYS for s in (("bvbrc",), ("bvbrc", "seed"), ("seed",)))
+assert content_key_of(rule_id("q", key="role", sources=("bvbrc", "seed"))) == "role"
+# every stamp also reads back as the pricing it was built with (the out-dir guard compares it)
+assert content_pricing_of(RULE_ID) == "E3" and content_pricing_of(rule_id("kn")) == "initial"
+assert content_pricing_of(rule_id("e3", min_n=2)) == "E3"
+assert all(content_pricing_of(rule_id("q", key=k)) == "q" for k in STRING_KEYS)
+assert content_pricing_of(rule_id("E3[role]", key="role")) == "E3[role]"
+assert content_pricing_of("union") is None and content_pricing_of(None) is None
 
 
 # =========================================================================== neighbours
@@ -121,15 +321,20 @@ def vote_neighbours(rec, info=None):
                                        info=info, hits_used=HITS_USED)
 
 
-def required_genomes(rec):
+def required_genomes(rec, key=KEY_DEFAULT):
     """Genome ids whose PGFam sets a vote build of this ASV can look up: the vote's neighbours
     (reps_first=False) and E3's neighbours (reps_first=True; the vote genome is priced by E3 at
     every selection size). Both lists are needed: with reps_first=False a conspecific assembly can replace a
     rep's species slot (pfunc_estimator.required_genomes(..., reps_first=False) is the same
-    neighbour set plus clade members). [] for a record without reps."""
+    neighbour set plus clade members). [] for a record without reps.
+
+    A function-string key needs the vote's neighbours alone: E3 does not price it, so the
+    reps_first=True list (E3's) is not looked up."""
     if not rec or not rec.get("selected"):
         return set()
     out = {g for g, _ in vote_neighbours(rec)}
+    if check_key(key) != "pgfam":
+        return out
     out |= {g for g, _ in P.neighbours_from_decisions(rec, dedup=DEDUP, K=K, tau=TAU,
                                                       reps_first=True, hits_used=HITS_USED)}
     return out
@@ -453,7 +658,8 @@ def atomic_cache_loader(cache_dir, builder, fetch, load_source_genome, fetch_sou
 
 # =========================================================================== one ASV
 class NoUsableNeighbour(Exception):
-    """D6: an answered ASV whose neighbours are all absent from the PGFam store or empty."""
+    """D6: an answered ASV whose neighbours are all absent from the PGFam store or empty (for a
+    function-string key: without a record in the function store, or with no value for the key)."""
 
 
 def vote_content(rec, rep_dicts, sets, load, fetched=None):
@@ -501,8 +707,164 @@ def vote_content(rec, rep_dicts, sets, load, fetched=None):
             "donor_dicts": {g: cache[g] for g in donor_ids}, "diag": diag}
 
 
-_SUMMARY_KEYS = ("applied", "reason", "rule_id", "n_built", "n_raw", "n_neighbours", "n_missing", "n_empty",
+# =========================================================================== function-string keys
+def value_keys(fn, key):
+    """The key values one whole function string contributes: ['string'] -> the string itself;
+    ['role'] -> the role keys of its single functions, in order (function_strings.roles:
+    split_role, normalize_role; EC digits stay in the key, so 'X (EC 1.2.3.4)' and 'X' are two
+    values)."""
+    if check_key(key) == "string":
+        return [fn]
+    if key == "pgfam":
+        raise ValueError("a PGFam id is not derived from a function string")
+    return [r.key for r in _fs().roles(fn)]
+
+
+def rep_first_occurrences(rep_dicts, key):
+    """{key value: the first source feature carrying it} over the built reps in order, and the
+    values in first-occurrence order -- the merge's first-occurrence rule, read through `key`.
+    For 'string' this is first_occurrences() itself."""
+    if check_key(key) == "string":
+        return first_occurrences(rep_dicts)
+    first, order = {}, []
+    for gd in rep_dicts:
+        for ft in gd.get("features", []):
+            for fn in ft.get("functions") or ():
+                for v in value_keys(fn, key):
+                    if v not in first:
+                        first[v] = ft
+                        order.append(v)
+    return first, order
+
+
+def relative_sources(values, kept, sets):
+    """{value: gid} -- the highest-weight kept relative carrying each value (weight order, list
+    order breaking ties, as carriers() orders them). A value carried by no kept relative cannot
+    have been voted, so it raises instead of being dropped."""
+    order = sorted(range(len(kept)), key=lambda j: -kept[j][1])
+    left, out = set(values), {}
+    for j in order:
+        if not left:
+            break
+        g = kept[j][0]
+        have = _get(sets, g) or ()
+        for v in [v for v in left if v in have]:
+            out[v] = g
+            left.discard(v)
+    if left:
+        raise RuntimeError(f"{len(left)} voted values are carried by no kept relative, "
+                           f"e.g. {sorted(left)[:3]}")
+    return out
+
+
+def store_feature(sf):
+    """A source feature in the fast builder's shape (fast_build_genome) from a FunctionStore
+    SourceFeature, so _new_feature builds the same fields from a relative that no genome dict was
+    loaded for. The aliases are fv1's row: the feature id (PATRIC_id for a BV-BRC record,
+    feature_id for a SEED one) then FIGFAM / PGFAM / PLFAM when the row has them, the order
+    fast_build_genome writes. No sequences, as in every fast build."""
+    src = "PATRIC_id" if sf.origin == "bvbrc" else "feature_id"
+    aliases = [[src, sf.feature_id]]
+    for value, tag in ((sf.figfam, "FIGFAM"), (sf.pgfam, "PGFAM"), (sf.plfam, "PLFAM")):
+        if value:
+            aliases.append([tag, value])
+    return {"type": "CDS", "functions": [sf.function], "aliases": aliases,
+            "pgfam_id": sf.pgfam, "gene": sf.gene,
+            "dna_sequence": "", "protein_translation": ""}
+
+
+def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES_DEFAULT):
+    """The string/role vote for one answered ASV, up to its features (no genome object, no
+    pricing). Same stage 0, neighbours, weights and threshold as the PGFam vote; a relative is
+    kept when `sets` (a function_strings KeyView) has a non-empty value set for it; no donor walk
+    and no F2 (module docstring, CONTENT KEY).
+
+    rec: the selection-audit record; rep_dicts: the BUILT reps' dicts (build order); sets: the
+    store's view of `key`; store: the FunctionStore itself (spelling and source features); key:
+    'string' or 'role'; fetched: ids whose record came from BV-BRC for this run; sources: the
+    annotation sources accepted among the relatives (SOURCES_DEFAULT = BV-BRC only, the shipped
+    set: a relative whose record is a SEED one is then dropped and counted, never used quietly).
+    Returns {'weights': {function text: q}, 'route': {text: 'vote'}, 'items': [(text, source
+    feature)] in genome order, 'values': {text: key value}, 'relatives': {text: gid} for the
+    texts a relative sourced, 'diag': {...}}. Raises NoUsableNeighbour (D6), or
+    function_strings.MissingGenome / KeyNotCarried for a BUILT REP the store cannot answer for
+    (store.require: never a genome built out of relatives alone)."""
+    if check_key(key) == "pgfam":
+        raise ValueError("vote_strings is for the function-string keys; the PGFam vote is "
+                         "vote_content()")
+    allow = check_sources(sources)
+    F = _fs()
+    # The genomes this content is MADE OF must be answerable: a built rep with no record, or with
+    # a record carrying no value of this key, would leave the genome built from relatives alone
+    # (or from nothing), which no stamp distinguishes from a rep that honestly has these genes.
+    # A relative is a different matter: keep_filter drops one without a record and counts it.
+    store.require([d["id"] for d in rep_dicts or () if (d or {}).get("id")], key,
+                  what="built rep")
+    info = {}
+    nb = vote_neighbours(rec, info=info)
+    nb, refused = split_by_source(nb, store, allow)
+    w_all = sum(float(w) for _g, w in nb) + sum(float(w) for _g, w, _s in refused)
+    kept, kd = keep_filter(nb, sets, fetched)
+    if not kept:
+        raise NoUsableNeighbour(
+            f"no usable neighbour ({kd['n_raw'] + len(refused)} neighbours, {kd['n_missing']} "
+            f"without a {key} record, {kd['n_empty']} with an empty {key} set, {len(refused)} "
+            f"from an annotation source this build does not accept ({', '.join(allow)}))")
+    q, voted = vote(kept, sets)
+    # the function text of each voted value: the most frequent raw spelling among the kept
+    # relatives (FunctionStore.spell; for 'string' the value itself). A voted value is carried by
+    # at least half the kept weight, so every one of them is spelled or spell() raises.
+    text = store.spell(voted, [g for g, _ in kept], key=key)
+    first, order = rep_first_occurrences(rep_dicts, key)
+    vset = set(voted)
+    from_reps = [v for v in order if v in vset]
+    rest = sorted(vset - set(from_reps))
+    relatives = relative_sources(rest, kept, sets)
+    items, values, rel_of_text = [], {}, {}
+    for v in from_reps:
+        items.append((text[v], first[v]))
+        values[text[v]] = v
+    for v in rest:
+        g = relatives[v]
+        items.append((text[v], store_feature(store.source(g, v, key))))
+        values[text[v]] = v
+        rel_of_text[text[v]] = g
+    if len(values) != len(voted):
+        raise RuntimeError(f"{len(voted)} voted {key} values spell as {len(values)} function "
+                           f"texts (two values share a spelling)")
+    weights = {t: q[v] for t, v in values.items()}
+    route = {t: "vote" for t in values}
+    src_of = {g: store.provenance(g)["source"] for g in set(relatives.values())}
+    diag = {"rule_id": None, "content_key": key, "neighbour_build": info, **kd,
+            "neighbours": [[g, w] for g, w in kept],
+            # the source gate (SOURCES_DEFAULT: BV-BRC only), before the keep filter
+            "content_sources": list(allow),
+            "n_raw_before_source_filter": kd["n_raw"] + len(refused),
+            "n_refused_source": len(refused),
+            "refused_source_counts": dict(Counter(s for _g, _w, s in refused)),
+            "refused_source_weight_share": (sum(float(w) for _g, w, _s in refused) / w_all
+                                            if w_all else 0.0),
+            "refused_source_examples": [[g, s] for g, _w, s in refused[:20]],
+            "n_kept_by_source": dict(Counter(store.provenance(g)["source"] for g, _w in kept)),
+            "n_values_seen": len(q), "n_voted_values": len(voted),
+            "n_values_from_reps": len(from_reps), "n_values_from_relatives": len(rest),
+            "source_relatives": sorted(set(relatives.values())),
+            "source_relatives_by_source": dict(Counter(src_of.values())),
+            "n_values_from_seed_relatives": sum(1 for t in rel_of_text
+                                                if src_of.get(rel_of_text[t]) == "seed"),
+            "n_voted_hypothetical_wide": sum(1 for t in values if F.is_hypothetical(t, wide=True)),
+            "n_functions": len(weights),
+            "n_functions_by_route": dict(Counter(route.values()))}
+    return {"weights": weights, "route": route, "items": items, "values": values,
+            "relatives": rel_of_text, "diag": diag}
+
+
+_SUMMARY_KEYS = ("applied", "reason", "rule_id", "content_key", "n_built", "n_raw",
+                 "n_neighbours", "n_missing", "n_empty",
                  "excluded_weight_share", "fetched_weight_share", "n_voted_families",
+                 "n_voted_values", "n_values_from_relatives", "n_voted_hypothetical_wide",
+                 "n_refused_source", "n_kept_by_source", "source_relatives_by_source",
+                 "n_values_from_seed_relatives",
                  "n_no_donor", "n_fallthrough", "n_f2", "n_functions", "n_donor_genomes",
                  "pricing", "pricing_error")
 
@@ -518,9 +880,11 @@ def summary(diag):
 def counts(entries):
     """Run-level counts over manifest entries' 'content' summaries (for _meta['content_run']).
     n_pricing_errors: vote genomes kept at their initial p because E3 raised (the vote itself
-    stands; Andrew, 2026-12-17)."""
+    stands; Andrew, 2026-12-17). A function-string build adds its own three counts (the PGFam
+    keys stay absent there, and a PGFam build's counts are exactly the ones above)."""
     applied, reasons, nd, nf, nfa, npe = 0, Counter(), 0, 0, 0, 0
-    pricing = Counter()
+    pricing, nkeys, nrel, nhyp = Counter(), Counter(), 0, 0
+    by_src, rel_src, nref, nseed = Counter(), Counter(), 0, 0
     for e in entries:
         c = (e or {}).get("content")
         if not c:
@@ -532,11 +896,29 @@ def counts(entries):
             nf += 1 if c.get("n_no_donor") else 0
             npe += 1 if c.get("pricing_error") else 0
             pricing.update(c.get("pricing") or {})
+            nrel += int(c.get("n_values_from_relatives") or 0)
+            nhyp += int(c.get("n_voted_hypothetical_wide") or 0)
+            by_src.update(c.get("n_kept_by_source") or {})
+            rel_src.update(c.get("source_relatives_by_source") or {})
+            nref += int(c.get("n_refused_source") or 0)
+            nseed += int(c.get("n_values_from_seed_relatives") or 0)
         else:
             r = str(c.get("reason"))
             reasons["error" if r.startswith("error:") else
                     ("no usable neighbour" if r.startswith("no usable neighbour") else r)] += 1
-    return {"n_applied": applied, "not_applied_by_reason": dict(reasons),
-            "n_no_donor_families": nd, "n_asvs_with_no_donor_family": nf,
-            "n_donor_fallthroughs": nfa, "n_pricing_errors": npe,
-            "pricing_feature_counts": dict(pricing)}
+        if c.get("content_key"):
+            nkeys[c["content_key"]] += 1
+    out = {"n_applied": applied, "not_applied_by_reason": dict(reasons),
+           "n_no_donor_families": nd, "n_asvs_with_no_donor_family": nf,
+           "n_donor_fallthroughs": nfa, "n_pricing_errors": npe,
+           "pricing_feature_counts": dict(pricing)}
+    if nkeys:
+        out.update({"content_keys": dict(nkeys), "n_values_sourced_from_relatives": nrel,
+                    "n_voted_hypothetical_wide": nhyp,
+                    # the annotation sources the run's relatives actually came from, and what the
+                    # source gate refused (both per (ASV, relative), not per genome)
+                    "kept_relatives_by_source": dict(by_src),
+                    "source_relatives_by_source": dict(rel_src),
+                    "n_relatives_refused_by_source": nref,
+                    "n_values_sourced_from_seed_relatives": nseed})
+    return out

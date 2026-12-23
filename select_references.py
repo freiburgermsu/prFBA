@@ -44,7 +44,10 @@ Legacy strategies (1-4 from the design discussion):
 Gene-level strategies (1 & 3) need each genome's gene set. Provide a `gene_provider`
 (genome_id -> set of orthologous gene ids, e.g. BV-BRC PGFam/PLFam) for exact novelty;
 without one, a taxonomy+identity NOVELTY ESTIMATOR is used and every record is tagged
-`gene_data: "estimated"` so the provenance stays honest. See `bvbrc_gene_provider`.
+`gene_data: "estimated"` so the provenance stays honest. See `bvbrc_gene_provider` (the
+shipped PGFam provider, the default) and `function_gene_provider` (the same selection keyed on
+RAST FUNCTION STRINGS -- key 'role' or 'string' -- so genomes outside BV-BRC can take part;
+opt-in, `--gene-provider functions`).
 
     python select_references.py \
         --hits  /home/freiburger/Documents/EmilyKin/bvbrc_alignment_hits/asv_top20_alignment_hits.json \
@@ -237,7 +240,10 @@ def select_representatives(asv_record, *, knobs=None, gene_provider=None, gene_c
     L = asv_record["asv_len"]
     bi = asv_record["best_identity"] or 0.0   # guard: zero-hit queries emit best_identity=None -> "below" tier (abstain)
     midas = _midas_set(asv_record.get("midas_taxonomy"))
-    gene_data = "bvbrc" if gene_provider else "estimated"
+    # provenance word for the gene key: a function_gene_provider names its key ('functions:role'),
+    # anything else is the BV-BRC PGFam provider, as before (the audits of every shipped run)
+    gene_data = ("estimated" if not gene_provider else
+                 f"functions:{gene_provider.key}" if getattr(gene_provider, "key", None) else "bvbrc")
 
     # base per-hit records (one per top-20 hit; disposition filled as it flows)
     recs = []
@@ -736,11 +742,168 @@ def bvbrc_gene_provider(cache_path="bvbrc_cache/genome_gene_families.json", fami
     return provider
 
 
+# ------------------------------------------------------------------- function-string genes
+# The function-string counterpart of bvbrc_gene_provider: the SAME selection, keyed on the RAST
+# product text instead of BV-BRC PGFam ids, so a genome outside BV-BRC can take part (Andrew,
+# 2026-12-22). It is OFF unless a caller asks for it: the shipped default is still the PGFam
+# provider, and nothing in this module chooses a key on its own.
+#
+# WHERE THE KEY ACTUALLY ENTERS SELECTION
+#   * union mode (DEFAULT_KNOBS, the shipped standard): the gene sets are never consulted;
+#     only gene_count_fn is -- for the P3 species-dedup tie-break (gene-richest conspecific)
+#     and for the reported est_genes / gene_set_empty. So the key can change a selection only
+#     through a species' representative, never through which species are kept.
+#   * legacy reducer (select_all=False): gene_provider gives stage 7 its EXACT novelty and the
+#     'no_gene_set' exclusion, so the key is load-bearing there.
+# HYPOTHETICAL PROTEINS are one key per spelling, so a genome's hypothetical genes collapse to
+# a handful of keys: `hypothetical=` chooses what happens to them (see below).
+FUNCTION_HYPOTHETICAL = ("keep", "drop", "split")
+#: the keys function_gene_provider accepts, a copy of function_strings.KEYS (asserted there, so
+#: this module's CLI can offer them without importing numpy / orjson to do it)
+FUNCTION_KEYS = ("pgfam", "string", "role")
+
+
+def _hyp_key(value, key, wide):
+    """Is this key a hypothetical protein? function_strings.is_hypothetical reads a whole
+    string, and its wide rule ('ends with hypothetical protein') cannot match a ROLE key, whose
+    spaces are gone ('FIG00438003: hypothetical protein' -> 'fig00438003hypotheticalprotein').
+    For role keys the wide rule is therefore applied to the key's own spelling, which also
+    catches 'conserved hypothetical protein.' (a trailing period defeats the string rule)."""
+    import function_strings as _F
+    if _F.is_hypothetical(value, wide=wide):
+        return True
+    return bool(wide and key == "role" and value.endswith("hypotheticalprotein"))
+
+
+def function_gene_provider(key="role", store=None, *, dirs=None, index=None, strict=True,
+                           hypothetical="keep", wide=True, fetch_dir=None, log=None):
+    """Return a ``genome_id -> frozenset(function-string keys)`` gene_provider over the fv1
+    function-string store (``function_strings.FunctionStore``), for selection runs keyed on
+    function strings instead of PGFams.
+
+    key           'role' (THE key: each single function of the string, ModelSEED's split +
+                  normalize_role), 'string' (the whole raw string, a comparison arm) or 'pgfam'
+                  (the store's own PGFam ids -- for a controlled comparison in which all three
+                  arms read ONE source; the shipped PGFam path stays bvbrc_gene_provider).
+    store         an open FunctionStore (shared between providers); else one is opened over
+                  `dirs` / `index` (function_strings' defaults when they are None).
+    strict        True (default): a genome the store cannot answer for stops the run instead of
+                  being read as a gene-less genome -- no record raises MissingGenome, a record
+                  carrying no value of this key raises KeyNotCarried, and a 'pgfam' key the
+                  record cannot answer raises KeyUnavailable. False: all three are counted in
+                  ``provider.report()`` and served as an empty set, while ``provider.count``
+                  returns None for the first and the third, so union mode reports est_genes as
+                  unknown rather than as a gene-less genome (an empty record is a real 0).
+    hypothetical  'keep' (default, the string-vote pilot's rule: hypothetical proteins are
+                  ordinary keys, so a genome's hypothetical genes collapse onto a few shared
+                  keys and add no novelty), 'drop' (named functions only) or 'split' (every
+                  hypothetical FEATURE becomes a key of its own, '<gid>#hyp<i>', the opposite
+                  bound: each hypothetical gene is fully novel). 'split' reads the record's
+                  per-string feature counts, so it is the only mode that opens records; its
+                  '<gid>#hyp<i>' keys are counters for the novelty rule and are not functions,
+                  so they must not be handed to a vote, a spelling or a genome build.
+    wide          with 'drop' / 'split', use the pilot's wider rule (anything ending in
+                  'hypothetical protein', incl. 'FIG00438003: hypothetical protein'); False =
+                  function_maps' exact rule.
+
+    The returned provider carries ``.key``, ``.store``, ``.count`` (genome_id -> len, or None for
+    a genome it could not answer, which gene_count_from_provider picks up), ``.cache``
+    ({gid: frozenset, or None for such a genome}) and ``.report()`` (the keys, the hypothetical
+    mode, how many genomes were answered, and the missing / empty / unavailable genome ids).
+    ``store.ensure(gids)`` before a run indexes a whole batch at once.
+
+    strict=False AND THE LEGACY REDUCER DO NOT MIX. Only ``count`` can say "unknown" (None);
+    the gene SET of an unanswered genome is served as an empty frozenset, which the legacy
+    reducer (select_all=False) cannot tell from a gene-less genome: it excludes the genome at
+    stage 7 with the reason 'no_gene_set' ("no usable CDS set in BV-BRC"), which is wrong --
+    the record was merely absent. The genome is in ``provider.report()['missing']``, so the
+    run is not silent overall, but its own audit blames the wrong thing. Use strict=True (the
+    default) with select_all=False, or ``store.ensure(gids, strict=True)`` before the run.
+    """
+    import function_strings as _F
+
+    assert FUNCTION_KEYS == _F.KEYS, (FUNCTION_KEYS, _F.KEYS)
+    _F._check_key(key)
+    if hypothetical not in FUNCTION_HYPOTHETICAL:
+        raise ValueError(f"hypothetical must be one of {FUNCTION_HYPOTHETICAL}, not {hypothetical!r}")
+    if hypothetical != "keep" and key == "pgfam":
+        raise ValueError("a PGFam id is not a function string: hypothetical= applies to "
+                         "'string' and 'role' only")
+    st = store if store is not None else _F.FunctionStore(
+        dirs if dirs is not None else _F.DEFAULT_DIRS,
+        index if index is not None else _F.DEFAULT_INDEX,
+        fetch_dir=fetch_dir, log=(log if log is not None else (lambda *_a: None)))
+    cache, unknown = {}, {"missing": set(), "empty": set(), "unavailable": set()}
+
+    def _keys(gid):
+        try:
+            ks = st.keys(gid, key)
+        except _F.MissingGenome:
+            unknown["missing"].add(gid)
+            if strict:
+                raise
+            return None
+        except _F.KeyUnavailable:
+            unknown["unavailable"].add(gid)
+            if strict:
+                raise
+            return None
+        if not ks:
+            # a record with no value of this key: 'this genome has no genes' is not what the
+            # data says, so the strict run stops here too (the content paths do the same --
+            # function_strings.FunctionStore.require)
+            unknown["empty"].add(gid)
+            if strict:
+                raise _F.KeyNotCarried(
+                    f"the record of {gid} carries no {key} value, so its gene set cannot be read "
+                    f"as an empty one (strict=False counts it instead)")
+            return frozenset()
+        if hypothetical == "keep":
+            return ks
+        named = frozenset(v for v in ks if not _hyp_key(v, key, wide))
+        if hypothetical == "drop":
+            return named
+        n_hyp = sum(e["n"] for s, e in st.record(gid)["fn"].items()
+                    if _hyp_key(s, "string", wide))
+        return named | frozenset(f"{gid}#hyp{i}" for i in range(n_hyp))
+
+    def provider(gid):
+        gid = str(gid)
+        if gid not in cache:
+            cache[gid] = _keys(gid)
+        return cache[gid] or frozenset()
+
+    def count(gid):
+        gid = str(gid)
+        if gid not in cache:
+            cache[gid] = _keys(gid)
+        v = cache[gid]
+        return None if v is None else len(v)
+
+    def report():
+        return {"key": key, "hypothetical": hypothetical, "wide": bool(wide), "strict": bool(strict),
+                "genomes_answered": sum(1 for v in cache.values() if v is not None),
+                **{k: sorted(v) for k, v in unknown.items()}}
+
+    provider.key = key
+    provider.store = st
+    provider.cache = cache
+    provider.count = count
+    provider.report = report
+    return provider
+
+
 def gene_count_from_provider(provider):
     """Fetch-free ``genome_id -> CDS-family count`` from an already-loaded
     ``bvbrc_gene_provider``'s cache (``None`` when the genome isn't cached, so callers
     fall back). Pass as ``gene_count_fn=`` to make the species-dedup tie-break prefer the
-    gene-richest conspecific (P3) without any network I/O during selection."""
+    gene-richest conspecific (P3) without any network I/O during selection.
+
+    A provider that carries its own ``count`` (function_gene_provider, whose store answers a
+    genome without holding every genome in a dict) is asked through it instead."""
+    own = getattr(provider, "count", None)
+    if callable(own):
+        return own
     cache = getattr(provider, "cache", {}) or {}
 
     def count(gid):
@@ -788,10 +951,28 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--hits", required=True, help="asv_top20_alignment_hits.json (SW hits)")
     ap.add_argument("--out", required=True, help="output audit JSON path")
-    ap.add_argument("--gene-provider", choices=["auto", "estimate", "bvbrc"], default="auto",
+    ap.add_argument("--gene-provider", choices=["auto", "estimate", "bvbrc", "functions"], default="auto",
                     help="auto = exact (bvbrc) if the gene cache exists else estimator; "
-                         "bvbrc = exact (lazily fetches misses); estimate = offline taxonomy estimator")
+                         "bvbrc = exact (lazily fetches misses); estimate = offline taxonomy estimator; "
+                         "functions = the function-string store (--gene-key, --hypothetical)")
     ap.add_argument("--gene-cache", default="bvbrc_cache/genome_gene_families.json")
+    # function-string provider (opt-in; the shipped default stays the PGFam one)
+    ap.add_argument("--gene-key", choices=list(FUNCTION_KEYS), default="role",
+                    help="key of --gene-provider functions: role (single functions, THE key), "
+                         "string (whole raw strings) or pgfam (the store's PGFams, for a "
+                         "controlled comparison). Ignored by the other providers.")
+    ap.add_argument("--hypothetical", choices=list(FUNCTION_HYPOTHETICAL), default="keep",
+                    help="hypothetical proteins under --gene-provider functions: keep (one shared "
+                         "key, the pilot's rule), drop (named functions only), split (one key per "
+                         "hypothetical feature)")
+    ap.add_argument("--function-dirs", default=None,
+                    help="os.pathsep-separated record directories (default: function_strings' own)")
+    ap.add_argument("--function-index", default=None, help="record index (default: function_strings' own)")
+    ap.add_argument("--gene-tiebreak", action="store_true",
+                    help="consult the gene counts in the union's species-dedup tie-break (P3, "
+                         "gene-richest conspecific). OFF by default, as in every shipped CLI run. "
+                         "In union mode this is the ONLY way the gene key reaches the selection; "
+                         "the legacy reducer uses the gene sets themselves.")
     ap.add_argument("--limit", type=int, default=0, help="first N ASVs (smoke test)")
     # selection-mode pathways (default = exact-tie de-duplicated union; see DEFAULT_KNOBS)
     ap.add_argument("--select-mode", choices=["exact-tie", "graduated", "legacy"], default="exact-tie",
@@ -828,20 +1009,42 @@ def main():
 
     t0 = time.perf_counter()
     hits = json.load(open(args.hits))
-    use_exact = args.gene_provider == "bvbrc" or (
-        args.gene_provider == "auto" and os.path.exists(args.gene_cache))
-    gp = bvbrc_gene_provider(args.gene_cache) if use_exact else None
-    if args.gene_provider == "auto":
-        print(f"[selection] gene_data={'bvbrc (exact)' if gp else 'estimated'} "
-              f"(cache {'found' if gp else 'absent'}: {args.gene_cache})")
-    print(f"[selection] mode={args.select_mode}{' +guarded' if args.guarded and args.select_mode=='exact-tie' else ''}")
-    audit, summary = build_audit(hits, gene_provider=gp, knobs=knobs or None, limit=args.limit)
+    gene_data, fn_meta = "estimated", None
+    if args.gene_provider == "functions":
+        gp = function_gene_provider(
+            args.gene_key, hypothetical=args.hypothetical,
+            dirs=(args.function_dirs.split(os.pathsep) if args.function_dirs else None),
+            index=args.function_index, log=print)
+        gene_data = f"functions:{args.gene_key}" + (
+            "" if args.hypothetical == "keep" else f"+hypothetical={args.hypothetical}")
+        print(f"[selection] gene_data={gene_data} (store {gp.store.dirs}, index {gp.store.index})")
+    else:
+        use_exact = args.gene_provider == "bvbrc" or (
+            args.gene_provider == "auto" and os.path.exists(args.gene_cache))
+        gp = bvbrc_gene_provider(args.gene_cache) if use_exact else None
+        if gp:
+            gene_data = "bvbrc"
+        if args.gene_provider == "auto":
+            print(f"[selection] gene_data={'bvbrc (exact)' if gp else 'estimated'} "
+                  f"(cache {'found' if gp else 'absent'}: {args.gene_cache})")
+    gcf = gene_count_from_provider(gp) if (gp and args.gene_tiebreak) else None
+    guarded = " +guarded" if args.guarded and args.select_mode == "exact-tie" else ""
+    print(f"[selection] mode={args.select_mode}{guarded}{' +gene-tiebreak' if gcf else ''}")
+    audit, summary = build_audit(hits, gene_provider=gp, gene_count_fn=gcf,
+                                 knobs=knobs or None, limit=args.limit)
+    if args.gene_provider == "functions":
+        fn_meta = gp.report()
+        brief = {k: (len(v) if isinstance(v, list) else v) for k, v in fn_meta.items()}
+        print(f"[selection] function store: {json.dumps(brief)}")
 
     out = {"_meta": {
         "generated_from": args.hits,
         "scheme": "local SW match+2/mismatch-3/gap_open-5/gap_extend-2",
-        "gene_data": "bvbrc" if gp else "estimated",
+        "gene_data": gene_data,
         "select_mode": args.select_mode,
+        # only the new options add fields, so an existing run's audit is byte-identical
+        **({"gene_tiebreak": True} if gcf else {}),
+        **({"function_store": fn_meta} if fn_meta else {}),
         "knobs": {**DEFAULT_KNOBS, **knobs},
         "summary": summary,
     }, **audit}

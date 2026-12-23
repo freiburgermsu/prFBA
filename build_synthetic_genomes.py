@@ -111,9 +111,11 @@ RAST product text and `string` on the whole string (Andrew, 2026-12-22: function
 reach the PGFam standard, and multi-function proteins are split, so `role` is the key of the
 function-string path and `string` a comparison arm). A function-string vote reads the annotation
 records of function_strings.FunctionStore (--content-function-dir / --content-function-index, or
-the module's defaults) instead of the PGFam cache, keeps stage 0, the neighbours, the weights and
-the threshold, and has no donor walk and no F2: a function must win the vote to enter the genome.
-Its features are one per voted value, sourced from the value's first occurrence among the built
+the module's defaults) instead of the PGFam cache. A record is never fetched unless
+--content-function-fetch asks for it: --content-function-dry-run lists the genomes whose record is
+missing (prepare_function_records.py), and one without a record is dropped from the vote and
+counted. The vote keeps stage 0, the neighbours, the weights and the threshold, and has no donor
+walk and no F2: a function must win the vote to enter the genome. Its features are one per voted value, sourced from the value's first occurrence among the built
 reps, else from the highest-weight relative carrying it (that relative's fv1 row becomes the
 feature's aliases; no genome dict is loaded for it), and spelled as the most frequent raw
 spelling among the kept relatives. Every feature's probability is the vote's q: E3 prices PGFam
@@ -855,13 +857,29 @@ def add_content_args(ap, default=None):
     g.add_argument("--content-function-index", default=None, metavar="SQLITE",
                    help="(--content-key role/string) the function_strings index file; default "
                         "function_strings.DEFAULT_INDEX (env PRGR_FUNCTION_INDEX)")
+    g.add_argument("--content-function-fetch", action="store_true",
+                   help="(--content-key or --selection-key role/string) fetch the function records "
+                        "this run needs and the store lacks from BV-BRC, the tied genomes before "
+                        "the selection and the selected, voting and clade genomes before the build "
+                        "(prepare_function_records.py). Off by default: nothing is fetched, and a "
+                        "genome without a record is dropped from the vote and counted")
+    g.add_argument("--content-function-dry-run", nargs="?", const="", default=None, metavar="FILE",
+                   help="list the function records this run needs and the store lacks, by kind, and "
+                        "stop: nothing is fetched or built. FILE gets their genome ids. Exit code 1 "
+                        "when any is missing")
+    g.add_argument("--content-function-fetch-dir", default=None, metavar="DIR",
+                   help="where fetched records go (default: the record directory, when there is "
+                        "only one); a directory the store does not have yet is read last")
+    g.add_argument("--content-function-fetch-workers", type=int, default=2,
+                   help="BV-BRC requests at once for the function records (default 2, at most 8)")
     g.add_argument("--content-sources", choices=sorted(CONTENT_SOURCE_SETS), default="bvbrc",
                    help="(--content-key role/string) which annotation sources the vote accepts "
                         "among its relatives (default bvbrc, the shipped set): bvbrc = BV-BRC "
                         "records only, a SEED record in the store is dropped and counted; "
                         "bvbrc+seed = also genomes annotated by the SEED server (seed_annotate.py "
-                        "'fv1-seed' records). bvbrc+seed stamps the mixed annotation, which the "
-                        "BV-BRC-only gates (genome_source.GATES) then refuse")
+                        "'fv1-seed' records). bvbrc+seed stamps the mixed annotation, which "
+                        "upload_kbase_genomes.py accepts for such a build and the BV-BRC-only "
+                        "tools (genome_source.GATES) refuse")
     g.add_argument("--content-pricing", choices=list(CONTENT_PRICINGS),
                    default=CONTENT_PRICING_DEFAULT,
                    help=f"(--content-key role/string) how its features are priced (default "
@@ -875,6 +893,57 @@ def add_content_args(ap, default=None):
                         "(pfunc_strings.py build-catalogue); default "
                         "pfunc_strings.DEFAULT_CATALOGUE (env PRGR_FUNCTION_CATALOGUE)")
     return g
+
+
+def function_record_prep(args):
+    """prepare_function_records.RecordPrep for a run with --content-function-fetch or
+    --content-function-dry-run (which wins: with both, nothing is fetched), else None: the run
+    then fetches no function record, as before the options existed. A fetch directory the store
+    does not have yet is added to args.content_function_dir, so that the build reads it."""
+    dry = args.content_function_dry_run is not None
+    if not (args.content_function_fetch or dry):
+        if args.content_function_fetch_dir is not None:
+            raise SystemExit("[records] --content-function-fetch-dir does nothing without "
+                             "--content-function-fetch")
+        return None
+    import prepare_function_records as FR
+    prep = FR.RecordPrep(
+        dirs=args.content_function_dir, index=args.content_function_index,
+        catalogue=args.content_catalogue, key=args.content_key, selection_key=args.selection_key,
+        pricing=args.content_pricing, fetch=args.content_function_fetch and not dry,
+        fetch_dir=args.content_function_fetch_dir, workers=args.content_function_fetch_workers,
+        strict_ties=not args.selection_no_strict)
+    if len(prep.dirs) > len(args.content_function_dir or prep.dirs[:1]):
+        args.content_function_dir = prep.dirs
+    return prep
+
+
+def function_records_dry_run(args, prep, *, gene_cache, gene_tiebreak=True):
+    """--content-function-dry-run: the exit code of prepare_function_records.dry_run on this run's
+    inputs. A --hits run is selected in memory, on the records and the PGFam cache as they are (no
+    prefetch, no audit written)."""
+    import prepare_function_records as FR
+    out = {"listing": args.content_function_dry_run or None,
+           "genome_cache_dir": os.path.abspath(args.genome_cache_dir)}
+    if not args.hits:
+        audit, _gene_data = get_selection(args, gene_cache=gene_cache, selection_out=None)
+        if args.limit:
+            audit = {a: audit[a] for a in list(audit)[:args.limit]}
+        return FR.dry_run(prep, audit=audit, **out)
+    if getattr(args, "estimated", False):
+        raise SystemExit("[records] --content-function-dry-run needs the exact selection, not "
+                         "--estimated")
+    provider = (S.bvbrc_gene_provider(gene_cache) if args.selection_key == SELECTION_KEY_DEFAULT
+                else selection_provider(args.selection_key, store=prep.store, strict=False,
+                                        hypothetical=args.selection_hypothetical))
+    return FR.dry_run(prep, hits=limited_hits(args), provider=provider, tiebreak=gene_tiebreak, **out)
+
+
+def limited_hits(args):
+    """The --hits records, the first --limit ASVs only when it is set."""
+    with open(os.path.abspath(args.hits)) as fh:
+        hits = json.load(fh)
+    return {a: hits[a] for a in list(hits)[:args.limit]} if args.limit else hits
 
 
 def add_selection_args(ap):
@@ -1067,16 +1136,16 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
                          f"and --content-pricing e3 for E3 in the function namespace "
                          f"(pfunc_strings.py, keyed on the same {key}).")
     F = _fs()
-    dirs = [os.path.abspath(d) for d in (function_dirs or F.DEFAULT_DIRS)]
+    dirs = [os.path.abspath(d) for d in F.or_default(function_dirs, "records")]
     missing = [d for d in dirs if not os.path.isdir(d)]
     if missing:
         raise SystemExit(f"[content] function-record directory not found: {missing} "
                          f"(--content-function-dir, or env PRGR_FUNCTION_DIRS)")
-    index = os.path.abspath(function_index or F.DEFAULT_INDEX)
+    index = os.path.abspath(F.or_default(function_index, "index"))
     cat = None
     if pricing == "e3":
         import pfunc_strings as PS
-        cat = os.path.abspath(catalogue or PS.DEFAULT_CATALOGUE)
+        cat = os.path.abspath(F.or_default(catalogue, "catalogue"))
         if not os.path.exists(cat):
             raise SystemExit(
                 f"[content] --content-pricing e3 needs the function-namespace clade catalogue "
@@ -1234,8 +1303,9 @@ class ContentContext:
     def annotation_stamp(self):
         """The manifest _meta['annotation'] of a build with this context: the shipped BV-BRC-only
         stamp unless the vote may also read SEED-annotated relatives, when it names both
-        (genome_source.annotation_stamp, which the BV-BRC-only gates then refuse until they have
-        learned about SEED records -- genome_source.GATES lists them)."""
+        (genome_source.annotation_stamp). upload_kbase_genomes.py accepts that stamp when the
+        content stamp declares the same sources; the other BV-BRC-only gates refuse it
+        (genome_source.GATES lists them)."""
         import genome_source as GS
         return GS.annotation_stamp(self.sources if self.vote else CONTENT_SOURCES_DEFAULT)
 
@@ -1422,12 +1492,13 @@ def function_price_hook(key, catalogue, *, min_n=P.MIN_N, dedup="species", taxdb
 def _prepare_content_strings(records, key, *, need=None, function_dirs=None, function_index=None,
                              price=None, code_files=None, log=print,
                              sources=CONTENT_SOURCES_DEFAULT, pricing=CONTENT_PRICING_DEFAULT,
-                             catalogue=None, min_n=P.MIN_N, dedup="species"):
+                             catalogue=None, min_n=P.MIN_N, dedup="species", records_fetched=False):
     """prepare_content for a function-string key: ONE function_strings.FunctionStore for the run
-    (records read-only, never fetched: a genome without a record is counted here and dropped by
+    (records read-only, never fetched here: a genome without a record is counted and dropped by
     the vote's keep filter), the ContentContext holding it, and the manifest stamp. The store is
     built before any worker forks and is read-only during the build (forked copies open their own
-    connections).
+    connections). records_fetched: the run fetched the missing records before this
+    (--content-function-fetch, _meta.function_records), which the stamp's keep_filter text says.
 
     `pricing` 'e3' builds the pricing hook itself (function_price_hook on the function-namespace
     clade catalogue) and widens the single ensure() pass to the genomes E3 reads, so the workers
@@ -1444,15 +1515,15 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         if price is not None:
             raise ValueError("pricing 'e3' builds its own hook (function_price_hook): pass either "
                              "pricing='e3' or price=..., not both")
-        cat_path = catalogue if catalogue is not None else PS.DEFAULT_CATALOGUE
+        cat_path = catalogue if catalogue is not None else F.or_default(None, "catalogue")
         cat = (cat_path if isinstance(cat_path, PS.CladeCatalogue)
                else PS.load_clade_catalogue(cat_path))
         price = function_price_hook(key, cat, min_n=min_n, dedup=dedup, taxdb="auto",
                                     sources=sources)
     if need is None:
         need = content_required_genomes(records, key=key, catalogue=cat)
-    dirs = [os.path.abspath(d) for d in (function_dirs or F.DEFAULT_DIRS)]
-    index = os.path.abspath(function_index or F.DEFAULT_INDEX)
+    dirs = [os.path.abspath(d) for d in F.or_default(function_dirs, "records")]
+    index = os.path.abspath(F.or_default(function_index, "index"))
     store = F.FunctionStore(dirs=dirs, index=index, log=log)      # log=None: quiet (FunctionStore)
     rep = store.ensure(sorted(need)) if need else {}
     ctx = ContentContext("vote", store=store, fetched=frozenset(), fetch_donors=False,
@@ -1481,8 +1552,11 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         "neighbours": "pfunc_estimator.neighbours_from_decisions(rec, dedup='species', "
                       "reps_first=False) over the first 100 audit decisions",
         "keep_filter": f"a relative without a record in the function store, or with no {key} "
-                       f"value, is dropped and counted; q renormalised over the kept ones. No "
-                       f"record is fetched for this run (function_store.genomes_absent)",
+                       f"value, is dropped and counted; q renormalised over the kept ones. "
+                       + ("The records BV-BRC has were fetched before the build "
+                          "(_meta.function_records)" if records_fetched else
+                          "No record is fetched for this run")
+                       + " (function_store.genomes_absent)",
         "source_rule": "a voted value's feature comes from its first occurrence among the built "
                        "reps (the merge's rule), else from the highest-weight kept relative "
                        "carrying it (FunctionStore.source: a string with a PGFam first, then the "
@@ -1556,7 +1630,7 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
                     fetch=True, fetch_donors=True, fetch_workers=8, need=None, code_files=None,
                     log=print, key=CONTENT_KEY_DEFAULT, function_dirs=None, function_index=None,
                     price=None, sources=CONTENT_SOURCES_DEFAULT,
-                    pricing=CONTENT_PRICING_DEFAULT, content_catalogue=None):
+                    pricing=CONTENT_PRICING_DEFAULT, content_catalogue=None, records_fetched=False):
     """Build the ContentContext for a run, ONCE, before any merge. union -> (ContentContext
     ('union'), None): nothing is read or written. vote -> the PGFam store: the e3 run's store
     (prepare_pfunc already filled it with content_required_genomes through extra_genomes), else
@@ -1570,7 +1644,9 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
     `sources` are the annotation sources its vote accepts among the relatives (--content-sources;
     the default is BV-BRC only, the shipped set) and `pricing` how its features are priced
     (--content-pricing: 'q' = the vote's q, 'e3' = pfunc_strings on `content_catalogue`). Both
-    need a function-string key, and `pricing` 'e3' builds the hook, so `price` stays None."""
+    need a function-string key, and `pricing` 'e3' builds the hook, so `price` stays None.
+    content_catalogue: a path, or the loaded catalogue. records_fetched: see
+    _prepare_content_strings."""
     if mode not in CONTENT_MODES:
         raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
     if key not in CONTENT_KEYS:
@@ -1593,7 +1669,8 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
         return _prepare_content_strings(records, key, need=need, function_dirs=function_dirs,
                                         function_index=function_index, price=price,
                                         code_files=code_files, log=log, sources=sources,
-                                        pricing=pricing, catalogue=content_catalogue)
+                                        pricing=pricing, catalogue=content_catalogue,
+                                        records_fetched=records_fetched)
     CV = _cv()
     t0 = time.time()
     if need is None:
@@ -2164,6 +2241,7 @@ def main():
     content_outdir_guard(out_dir, args.content, key=args.content_key,
                          sources=CONTENT_SOURCE_SETS[args.content_sources],
                          pricing=args.content_pricing, selection_key=args.selection_key)
+    prep = function_record_prep(args)            # None without --content-function-fetch / -dry-run
     content_pre = content_preflight(args.content, args.pfunc_pgfam_cache, builder=args.builder,
                                    key=args.content_key, pfunc_mode=args.pfunc,
                                    function_dirs=args.content_function_dir,
@@ -2171,6 +2249,10 @@ def main():
                                    sources=CONTENT_SOURCE_SETS[args.content_sources],
                                    pricing=args.content_pricing,
                                    catalogue=args.content_catalogue)
+    if args.content_function_dry_run is not None:
+        raise SystemExit(function_records_dry_run(args, prep, gene_cache=gene_cache))
+    if prep is not None and args.hits and not args.estimated:
+        prep.before_selection(limited_hits(args))
 
     # the selection's gene key (None for the shipped PGFam provider): one store, shared with the
     # vote's when both read function strings (the vote opens its own connections after the fork)
@@ -2186,6 +2268,8 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     asvs = list(audit)[:args.limit] if args.limit else list(audit)
     run_recs = {a: audit[a] for a in asvs}
+    if prep is not None:
+        prep.after_selection(run_recs)
     # --content-pricing e3 widens the need to the genomes E3 reads, which takes the catalogue:
     # prepare_content loads it once and collects them itself (ONE ensure() pass, before the fork)
     content_need = (content_required_genomes(run_recs, key=args.content_key)
@@ -2205,7 +2289,8 @@ def main():
         need=content_need, key=args.content_key, function_dirs=args.content_function_dir,
         function_index=args.content_function_index,
         sources=CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
-        content_catalogue=args.content_catalogue)
+        content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
+        records_fetched=prep is not None)
     os.chdir(out_dir)  # contain the merger's hardcoded relative side-effect dirs here
     for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
         os.makedirs(d, exist_ok=True)
@@ -2256,6 +2341,8 @@ def main():
                 "pfunc": pfunc_meta}
     selection_stamp(man_meta, args.selection_key, sel_provider)
     content_stamp(man_meta, content, content_meta, manifest.values())
+    if prep is not None:
+        man_meta["function_records"] = prep.report()
     with open("synthetic_genome_manifest.json", "w") as f:
         json.dump({"_meta": man_meta, **manifest}, f, indent=1)
     print(f"[build] done: built={built} abstain={abst} failed={failed} "

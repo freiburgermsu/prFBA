@@ -275,6 +275,18 @@ def test_build_catalogue_resumes_from_a_partial_file(store, tmp_path, monkeypatc
     assert meta_f["n_resolved_this_run"] == 6
 
 
+def test_the_pgfam_catalogue_is_refused_as_a_function_one(tmp_path):
+    """The PGFam catalogue (pfunc_estimator's: species, family, order) read with this module's
+    four fields would take a genome's order for its family, so loading it raises."""
+    pg = tmp_path / "pgfam_catalogue.json"
+    pg.write_text(json.dumps({"_meta": {}, "genomes": {"100.1": [100, "FamA", "OrdX"]}, "taxa": {}}))
+    with pytest.raises(ValueError, match="not a function-namespace clade catalogue"):
+        PS.load_clade_catalogue(str(pg))
+    fn = tmp_path / "fn_catalogue.json"
+    fn.write_text(json.dumps({"_meta": {}, "genomes": {"100.1": [100, "GenA", "FamA", "OrdX"]}}))
+    assert PS.load_clade_catalogue(str(fn)).genomes == {"100.1": (100, "GenA", "FamA", "OrdX")}
+
+
 def test_rebuild_command_is_one_systemd_run_command():
     cmd = PS.catalogue_rebuild_command("/tmp/x.json")
     assert cmd.startswith("systemd-run --user --unit=prgr-fvb-catalogue") and "build-catalogue" in cmd

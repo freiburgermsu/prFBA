@@ -19,26 +19,34 @@ not each grow their own test:
   alias_key(source)                   'PATRIC_id' for BV-BRC, 'SEED_id' for SEED
   feature_prefix(gid, source)         'fig|<gid>.' for BV-BRC, '<gid>.' for SEED
   is_own_feature_id(fid, gid, source) the feature is that genome's own
+  gene_owner(fid, source)             the genome a gene id belongs to, or None
+  gene_ids(feature)                   [(source, gene id)] of a built feature's gene-id aliases
   source_of(gid, store=..., record=...)   which source a genome's annotation record comes from
   classify(gid, allow=..., ...)       -> Acceptance(genome_id, source, ok, reason)
   require(gid, allow=..., ...)        -> source, or raises GenomeSourceRefused
   annotation_stamp(sources)           the manifest _meta['annotation'] text for a mixed build
+  sources_of_stamp(stamp)             the sources such a text names, or None for any other text
   GATES, gates(source=...)            the live BV-BRC-only gates, with file and line, the
                                       manifest-stamp writers included
 
 The SEED feature-id convention is this module's choice and nothing else's: '<genome id>.peg.N'
 (and '<genome id>.rna.N'), i.e. a PATRIC id without the 'fig|'. function_strings.seed_record
 refuses an id that starts with 'fig|', so a SEED gene can never pass for BV-BRC's, and a gate
-that greps for 'fig|' tells the two apart with no extra data.
+that greps for 'fig|' tells the two apart with no extra data. That also holds for a genome
+BV-BRC has and the SEED server annotated again (seed_annotate.check_record_id allows it): both
+annotations are filed under the same numeric id, and only the 'fig|' tells their genes apart.
 
-Nothing here edits, patches or loosens any gate: GATES is a list of the places that would have
-to learn about source='seed' records, for the report that goes with a function-string build.
-The shipped default stays BV-BRC: allow=('bvbrc',) unless a caller says otherwise.
+GATES lists the places that admitted BV-BRC genomes only in prFBA b7cdabc and what each needs
+to accept a source='seed' record. One of them reads this module: upload_kbase_genomes.py, whose
+two gates accept the sources a function-string build declares and refuse every other id. The
+rest still refuse a SEED genome. The shipped default stays BV-BRC: allow=('bvbrc',) unless a
+caller says otherwise.
 
 Interpreter: ~/Documents/py_venv/bin/python
 """
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import sys
@@ -48,7 +56,12 @@ SOURCES = ("bvbrc", "seed")
 BVBRC_ID = re.compile(r"\d+\.\d+")              # mag_pipeline/refs.py:28 NUMERIC_GID
 RECORD_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*")   # function_strings._GID (a file name)
 ALIAS_KEYS = {"bvbrc": "PATRIC_id", "seed": "SEED_id"}
+# Feature alias name -> the source whose gene id it holds, for READING a built genome (gene_ids).
+# 'feature_id' is the name consensus_vote.store_feature writes for a SEED gene; 'SEED_id' is
+# alias_key's. BV-BRC's own dicts carry neither.
+GENE_ID_ALIASES = {"PATRIC_id": "bvbrc", "SEED_id": "seed", "feature_id": "seed"}
 FIG = "fig|"
+SEED_GENE = re.compile(r"[A-Za-z_]+\.\d+")       # what follows '<genome id>.': 'peg.12', 'rna.3'
 
 
 class GenomeSourceError(ValueError):
@@ -104,17 +117,43 @@ def alias_key(source):
 
 def feature_prefix(gid, source):
     """The prefix of every own feature id of a genome: 'fig|<gid>.' (BV-BRC, the prefix
-    pfunc_estimator.patric_id_prefix builds) or '<gid>.' (SEED, this module's convention)."""
-    return (FIG if check_source(source) == "bvbrc" else "") + f"{check_id(gid, source)}."
+    pfunc_estimator.patric_id_prefix builds) or '<gid>.' (SEED, this module's convention). A
+    BV-BRC genome the SEED server annotated again keeps its numeric id (check_id refuses to NAME
+    one of ours that way, which is a different question), so its SEED genes are '<gid>.peg.N'."""
+    if check_source(source) == "seed" and is_bvbrc_id(gid):
+        return f"{gid}."
+    return (FIG if source == "bvbrc" else "") + f"{check_id(gid, source)}."
 
 
 def is_own_feature_id(fid, gid, source):
     """True when `fid` is a feature id of genome `gid` under that source's convention. For
-    'seed' an id that starts with 'fig|' is never own, whatever follows it."""
+    'seed' an id that starts with 'fig|' is never own, whatever follows it, and the prefix must be
+    followed by '<type>.<number>' and nothing else: our ids hold dots, so 'bin.27.peg.1' is a
+    gene of 'bin.27' and not of a genome called 'bin'."""
     pre = feature_prefix(gid, source)
     if not isinstance(fid, str) or not fid.startswith(pre) or len(fid) == len(pre):
         return False
-    return source == "bvbrc" or not fid.startswith(FIG)
+    return source == "bvbrc" or bool(SEED_GENE.fullmatch(fid[len(pre):]))
+
+
+def gene_owner(fid, source):
+    """The genome a gene id belongs to under that source's convention: the one `gid` for which
+    is_own_feature_id(fid, gid, source) holds, or None when the id has not that shape."""
+    if check_source(source) == "bvbrc":
+        parts = fid[len(FIG):].split(".", 2) if isinstance(fid, str) and fid.startswith(FIG) else ()
+        gid = ".".join(parts[:2])
+        return gid if len(parts) == 3 and parts[2] and is_bvbrc_id(gid) else None
+    parts = fid.rsplit(".", 2) if isinstance(fid, str) else ()
+    ok = len(parts) == 3 and RECORD_ID.fullmatch(parts[0]) and SEED_GENE.fullmatch(".".join(parts[1:]))
+    return parts[0] if ok else None
+
+
+def gene_ids(feature):
+    """[(source, gene id)] of a built genome feature: one entry per alias that names a gene of a
+    source genome (GENE_ID_ALIASES), in alias order; [] when the feature names none. The ids are
+    returned as they stand, an empty one or a non-string included, for the caller to judge."""
+    return [(GENE_ID_ALIASES[a[0]], a[1]) for a in (feature.get("aliases") or ())
+            if isinstance(a, (list, tuple)) and len(a) >= 2 and a[0] in GENE_ID_ALIASES]
 
 
 def source_of(gid, *, store=None, record=None):
@@ -218,6 +257,16 @@ def annotation_stamp(sources):
     return " + ".join(ANNOTATION_STAMPS[s] for s in got)
 
 
+def sources_of_stamp(stamp):
+    """annotation_stamp read backwards: the sorted tuple of sources whose stamp `stamp` is, or
+    None for any other text (no stamp, or one this module did not write) -- never a guess."""
+    for n in range(1, len(SOURCES) + 1):
+        for got in itertools.combinations(sorted(SOURCES), n):
+            if stamp == annotation_stamp(got):
+                return got
+    return None
+
+
 class Gate(NamedTuple):
     """One place in the live code that only BV-BRC genomes pass. `needs` says what it would
     have to do to accept a source='seed' record."""
@@ -280,25 +329,32 @@ GATES = (
     Gate("pfunc_estimator.py", 1199, "is_bvbrc_only_build", "bvbrc",
          "a build is usable only when its manifest carries the PATRIC-only stamp",
          "accept the mixed stamp (genome_source.annotation_stamp) once the gates below do"),
-    # The stamp is the gate that protects re-weighting and upload, and EVERY builder writes it
-    # unconditionally: a build whose source genomes were SEED-annotated would carry 'BV-BRC
-    # PATRIC only' and pass. These five are the writers, and each has to stamp what it actually
-    # used (genome_source.annotation_stamp over its source genomes' sources).
+    # The stamp is the gate that protects re-weighting and upload, and in b7cdabc EVERY builder
+    # wrote it unconditionally: a build whose source genomes were SEED-annotated would have
+    # carried 'BV-BRC PATRIC only' and passed. These are the six writers. The two ASV builders
+    # now stamp the sources their vote accepted. The three MAG steps and the re-weighter still
+    # write the constant, and it is true of them (checked 2026-12-23): the MAG steps hand
+    # build_for_asv no gene-content argument, so their genomes are unions of load_source_genome
+    # dicts, and the re-weighter refuses a source build without the same stamp.
+    # tests/test_upload_strings.py fails when either stops holding.
     Gate("build_synthetic_genomes.py", 1489, "main", "bvbrc",
          "writes _meta['annotation'] = ANNOTATION_STAMP (BV-BRC PATRIC only) on every build",
-         "stamp the sources the build really used"),
+         "done after b7cdabc: ContentContext.annotation_stamp"),
     Gate("build_synthetic_genomes_parallel.py", 315, "main", "bvbrc",
          "writes the same BV-BRC-only stamp on a parallel build",
-         "stamp the sources the build really used"),
+         "done after b7cdabc: ContentContext.annotation_stamp"),
     Gate("mag_pipeline/synth.py", 390, "run_step1", "bvbrc",
          "step 1's manifest carries the BV-BRC-only stamp",
-         "stamp the sources the build really used"),
+         "true while its genomes are unions of BV-BRC dicts; stamp the sources the build really "
+         "used as soon as they can be anything else"),
     Gate("mag_pipeline/fragments.py", 1671, "write_manifest", "bvbrc",
          "step 7's manifest carries the BV-BRC-only stamp",
-         "stamp the sources the build really used"),
+         "true while its genomes are unions of BV-BRC dicts; stamp the sources the build really "
+         "used as soon as they can be anything else"),
     Gate("mag_pipeline/cluster.py", 2238, "build_cluster_genomes", "bvbrc",
          "step 9's manifest carries the BV-BRC-only stamp",
-         "stamp the sources the build really used"),
+         "true while its genomes are unions of BV-BRC dicts; stamp the sources the build really "
+         "used as soon as they can be anything else"),
     Gate("reweight_build_e3.py", 630, "main", "bvbrc",
          "the re-weighted build is stamped BV-BRC-only again, whatever it was built from",
          "carry the source build's stamp through instead of rewriting it"),
@@ -345,18 +401,20 @@ GATES = (
          "accept the mixed stamp"),
     Gate("upload_kbase_genomes.py", 481, "require_bvbrc_only_build", "bvbrc",
          "refuses to upload a build without the PATRIC-only stamp",
-         "accept the mixed stamp"),
+         "done after b7cdabc (require_declared_sources): the mixed stamp passes for a "
+         "function-string build whose content stamp declares the same sources"),
     Gate("upload_kbase_genomes.py", 504, "patric_id_violations", "bvbrc",
          "every feature of an uploaded genome must carry a PATRIC id of one of its source "
          "genomes",
-         "check each feature against its own genome's prefix for that genome's source "
-         "(genome_source.is_own_feature_id)"),
+         "done after b7cdabc (gene_id_violations): a function-string build's features are checked "
+         "with gene_ids and gene_owner against its genomes and source_relatives"),
     Gate("upload_kbase_genomes.py", 592, "require_own_patric_ids", "bvbrc",
          "the feature gate over the whole build, before any token or network use",
-         "pass the per-genome source map to the gate"),
+         "done after b7cdabc: it returns {relative: source} per genome, read from the gene ids "
+         "and compared with the manifest's counts"),
     Gate("upload_kbase_genomes.py", 315, "ws_meta", "bvbrc",
          "stamps 'function_annotation: BV-BRC PATRIC (RASTtk) only' on a stamped build",
-         "name both annotations"),
+         "done after b7cdabc (function_annotation_text): a mixed build names both annotations"),
     Gate("mag_pipeline/gene_seqs.py", 137, "patric_id", "bvbrc",
          "the gene DNA store keys a feature's DNA on its PATRIC_id alias",
          "key on the alias of the feature's own source (genome_source.alias_key)"),
@@ -397,7 +455,8 @@ def main(argv=None):
             return 0
         for g in GATES:
             print(f"{g.file}:{g.line}\t{g.symbol}\t{g.checks}\n\t\tneeds: {g.needs}")
-        print(f"{len(GATES)} gates admit BV-BRC genomes only")
+        done = sum(g.needs.startswith("done") for g in GATES)
+        print(f"{len(GATES)} places admitted BV-BRC genomes only in b7cdabc; {done} have changed since")
         return 0
     if cmd == "check":
         bad = 0

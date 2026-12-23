@@ -149,8 +149,9 @@ OUTLIER_K = 5.0               # flagged when the share is over median + K * MAD 
 MIN_MAD = 0.01                # floor of the MAD, so a batch of near-equal shares still has a limit
 MIN_JUDGED = 50               # an all-blank call of at least this many proteins is a failed one
 MIN_PROTEIN_AA = 1
-#: the BV-BRC record store; a SEED record never goes into it
-BVBRC_RECORDS = os.path.expanduser("~/prfba_funcvote/function_cache/fv1/records")
+#: the BV-BRC record stores, this repository's and the scratch one (function_strings: WHERE THE
+#: STORE IS); a SEED record goes into neither
+BVBRC_STORES = (F.store_paths(F.STORE_HOME)["records"], F.SCRATCH_PATHS["records"])
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 CALL_META = ("genome_id", "route", "stages", "url", "called_at", "seconds", "n_sent", "attempts",
              "organism_name", "domain", "genetic_code", "chunk", "n_chunks")
@@ -1222,7 +1223,7 @@ def annotate(genome_id, *, client, records_dir, proteins=None, contigs=None, org
     Raises EmptyAnnotation when no gene has a function (nothing is written)."""
     genome_id = check_record_id(genome_id)
     if (not allow_bvbrc_dir and os.path.realpath(os.path.expanduser(records_dir))
-            == os.path.realpath(BVBRC_RECORDS)):
+            in {os.path.realpath(d) for d in BVBRC_STORES}):
         raise ValueError(f"{records_dir} is the BV-BRC record store: a SEED record belongs in its "
                          f"own directory (pass allow_bvbrc_dir=True to override)")
     if (proteins is None) == (contigs is None):

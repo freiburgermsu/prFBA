@@ -60,7 +60,8 @@ Public API
   estimator_id(key) ; estimator_metadata(key=..., dedup=..., mode=..., min_n=..., content=...)
   neighbours_from_decisions / neighbours_from_hits / stage0_hits / prior_anchor  (PE's own)
   store_digest(dirs, gids=None) ; build_clade_catalogue(...) ; load_clade_catalogue(path)
-  catalogue_meta(path) ; catalogue_is_current(cat_or_meta, dirs) ; catalogue_rebuild_command(...)
+  catalogue_meta(path) ; catalogue_is_current(cat_or_meta, dirs) ; catalogue_drift(cat, dirs)
+  catalogue_rebuild_command(...)
   CladeCatalogue ; clade_members(anchor, catalogue, ...)
   key_sets(store, key) ; e3_probabilities(feature_keys, neighbours, members, keys, ...)
   resolve_feature_keys(genome_obj, key=...) ; source_digest(src) ; source_digests(gids, sources)
@@ -111,8 +112,8 @@ prior_anchor = P.prior_anchor
 apply_to_genome = P.apply_to_genome
 species_key = P.species_key
 
-DEFAULT_CATALOGUE = os.environ.get("PRGR_FUNCTION_CATALOGUE") or os.path.join(
-    os.path.expanduser("~/prfba_funcvote"), "function_cache", "e3_clade_catalogue_fv.json")
+DEFAULT_CATALOGUE = F.DEFAULT_CATALOGUE     # beside the records and their index (function_strings:
+#                                             WHERE THE STORE IS; env PRGR_FUNCTION_CATALOGUE)
 
 ALL_ZERO_REASON = "every estimate was 0 (the base probability is kept)"
 NO_KEY_REASON = "no feature carries a function string"
@@ -333,6 +334,7 @@ def build_clade_catalogue(store=None, dirs=None, index=F.DEFAULT_INDEX, out_path
     counted), 'taxa' every prefix taxid seen, for anchors outside the store.
     """
     t0 = time.time()
+    _note_default(out_path)
     st = store or F.FunctionStore(dirs or F.DEFAULT_DIRS, index, log=log)
     ids = sorted({str(g) for g in gids} if gids is not None else st.available())
     part_path = out_path + ".partial.json"
@@ -431,9 +433,23 @@ def _atomic_json(obj, path):
     os.replace(tmp, path)
 
 
+def _note_default(path):
+    """Say once that the default catalogue is the scratch one (function_strings.note_scratch)."""
+    if path is DEFAULT_CATALOGUE:
+        F.note_scratch("catalogue")
+
+
 def load_clade_catalogue(path=DEFAULT_CATALOGUE) -> CladeCatalogue:
+    """The function-namespace catalogue at `path`. ValueError for any other file: the PGFam
+    catalogue (pfunc_estimator's: species, family, order) read with this module's fields would
+    take a genome's order for its family."""
+    _note_default(path)
     with open(path) as fh:
         obj = json.load(fh)
+    genomes = obj.get("genomes") if isinstance(obj, dict) else None
+    if not isinstance(genomes, dict) or any(len(v) != len(CLADE_FIELDS) for v in genomes.values()):
+        raise ValueError(f"{path} is not a function-namespace clade catalogue (genomes with "
+                         f"{', '.join(CLADE_FIELDS)}; the PGFam one has no genus)")
     cat = CladeCatalogue(obj["genomes"], obj.get("taxa"), obj.get("_meta"))
     cat.path = os.path.abspath(path)
     return cat
@@ -442,6 +458,7 @@ def load_clade_catalogue(path=DEFAULT_CATALOGUE) -> CladeCatalogue:
 def catalogue_meta(path=DEFAULT_CATALOGUE):
     """The catalogue's _meta only (streamed with ijson: it is written first). {} when absent."""
     import ijson
+    _note_default(path)
     if not os.path.exists(path):
         return {}
     with open(path, "rb") as fh:
@@ -465,6 +482,21 @@ def catalogue_is_current(cat_or_meta, dirs=None, gids=None):
     except OSError:
         return False
     return bool(old.get("sha256")) and old["sha256"] == now["sha256"]
+
+
+def catalogue_drift(cat, dirs):
+    """How the record files in `dirs` differ from those a loaded catalogue was built from:
+    {current (catalogue_is_current), n_records_then, n_records_now, n_added (records of genomes the
+    catalogue does not know, so never clade members), n_removed (members whose record is gone),
+    added, removed (up to 20 ids)}. current False with n_added = n_removed = 0: records were
+    rewritten. A record without a function string that the catalogue excluded and does not name (it
+    names 1,000 at most) counts as added."""
+    known = set(cat.genomes) | set(cat.meta.get("records_without_function_string") or ())
+    now = {f[:-8] for d in dirs for f in os.listdir(d) if f.endswith(".json.gz")}
+    added, removed = sorted(now - known), sorted(set(cat.genomes) - now)
+    return {"current": catalogue_is_current(cat, dirs),
+            "n_records_then": (cat.meta.get("store") or {}).get("n_records"), "n_records_now": len(now),
+            "n_added": len(added), "n_removed": len(removed), "added": added[:20], "removed": removed[:20]}
 
 
 def catalogue_rebuild_command(out_path=DEFAULT_CATALOGUE, dirs=None, index=F.DEFAULT_INDEX):

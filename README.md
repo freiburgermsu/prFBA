@@ -597,6 +597,43 @@ the other. `build_for_asv` without a content argument (the MAG pipeline) stays t
 deployments are rebuilt with it into new directories — `deployment_d100/README.md` section 12 has the
 scripts, the private genome-cache overlay, the resource numbers and the upload.
 
+## Function-string records: where they are, and getting them ready (opt-in, since 2026-12-23)
+
+`--content-key role` / `string` and `--selection-key role` / `string` read one record per genome (its
+BV-BRC function strings, `function_strings.py`) instead of the PGFam cache. The default key is still
+`pgfam`, which reads none of this.
+
+**Where.** `bvbrc_cache/function_strings/` (untracked): `records/`, the index `fv_index.sqlite`, and the E3
+clade catalogue `e3_clade_catalogue_fv.json`. `PRGR_FUNCTION_DIRS`, `PRGR_FUNCTION_INDEX`,
+`PRGR_FUNCTION_CATALOGUE` and the builder options override them. While `records/` is not there, the
+defaults are the scratch store the records were first fetched into, and a notice on stderr says so.
+
+**Install** the scratch store there, once, from the checkout that will build (`--to DIR` for another place):
+```bash
+python prepare_function_records.py install                    # --mode copy, hardlink or symlink
+python prepare_function_records.py status                     # where it is; is the catalogue current?
+```
+- Space, on 2026-12-23 (168,367 records): 16.5 GB, of which records 11.7 GB and index 4.9 GB; a new
+  record adds about 0.1 MB in all. The full copy took about 2 minutes on one NVMe drive.
+- `hardlink` needs only the index's 4.9 GB, and works on one file system only. `symlink` needs nothing,
+  and the files stay in scratch. Where `bvbrc_cache` is a mount of another drive, use `copy`.
+- Sizes and modification times are kept, so the index is not rebuilt and the catalogue stays valid.
+- `status` exits 0 only when the catalogue was built from exactly the records now in the store; otherwise it
+  prints what changed and the command that rebuilds it (40 s for 2,100 new records).
+
+**Before a deployment-scale build.** A genome without a record is dropped from the vote and counted, and a
+tied genome without one stops the selection. Nothing is fetched unless it is asked for:
+```bash
+python build_synthetic_genomes_parallel.py ... --content-function-dry-run missing.txt   # exit 1: some are
+python function_strings.py index --ids missing.txt --fetch    # BV-BRC, read-only, 2 requests at once
+python prepare_function_records.py status                     # then run the rebuild command it prints
+python build_synthetic_genomes_parallel.py ... --content-function-fetch
+```
+- The dry run counts the tied, selected, voting and clade genomes, and writes nothing but the list.
+- `--content-function-fetch` fetches whatever is still missing, the tied genomes before the selection and
+  the others after it. A failed request stops the run before the build, and the same command goes on from
+  there; a genome BV-BRC has no annotation for is counted. `_meta.function_records` has the numbers.
+
 ## Quick start
 
 ```bash

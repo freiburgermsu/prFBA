@@ -505,10 +505,11 @@ def test_a_batch_of_similar_shares_still_has_a_limit():
     assert SA.check_quality("g", 100, 5, events(), NAME, batch_shares=batch).ok
 
 
-def test_the_record_is_not_written_into_the_bvbrc_store(tmp_path):
+@pytest.mark.parametrize("store", range(2))
+def test_the_record_is_not_written_into_the_bvbrc_store(tmp_path, store):
     srv = FakeServer()
     with pytest.raises(ValueError) as ei:
-        SA.annotate("mag_bin.1", client=client(tmp_path, srv), records_dir=SA.BVBRC_RECORDS,
+        SA.annotate("mag_bin.1", client=client(tmp_path, srv), records_dir=SA.BVBRC_STORES[store],
                     proteins=AA, organism_name=NAME, domain="Bacteria", genetic_code=11,
                     log=lambda *a: None)
     assert "BV-BRC record store" in str(ei.value) and srv.calls == []

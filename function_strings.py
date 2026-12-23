@@ -43,6 +43,17 @@ through a compact SQLite index, so a record is parsed once, not once per run. Th
 derived key (roles are split at load time), is checked against each file's size and mtime, and can
 be deleted at any time.
 
+WHERE THE STORE IS (STORE_HOME = <repository>/bvbrc_cache/function_strings, untracked)
+  records/                     the 'fv1' records (DEFAULT_DIRS)
+  fv_index.sqlite              their index (DEFAULT_INDEX)
+  e3_clade_catalogue_fv.json   the E3 clade catalogue over them (DEFAULT_CATALOGUE; pfunc_strings)
+PRGR_FUNCTION_DIRS (os.pathsep-separated, in order), PRGR_FUNCTION_INDEX and
+PRGR_FUNCTION_CATALOGUE override them one by one, and an explicit argument or option overrides
+those. While STORE_HOME/records does not exist, the defaults are the scratch store the records were
+first fetched into (SCRATCH_PATHS), and a notice on stderr says so the first time a process uses
+one. prepare_function_records.py installs the store in STORE_HOME, says where it is now and
+whether the catalogue is current, and fetches what a build needs.
+
 NOTHING FALLS BACK SILENTLY
   - keys(), ids(), source() ... raise MissingGenome for a genome with no record.
   - A view (store.view(key), a stand-in for pfunc_estimator.PGFamStore) returns None for it, as
@@ -67,11 +78,12 @@ API
     .pgfam_share(gid, of='rows'|'strings')        .provenance(gid) -> dict
     .record(gid) -> the raw JSON record           .available() -> {genome ids on disk}
     .report() -> dict
+  store_paths(home) -> {records, index, catalogue} ; or_default(value, kind)
   seed_genes(features, proteins) ; seed_record(...) ; write_record(record, directory)
   fetch_record(gid, snapshot=None)
 CLI
   function_strings.py index [--dir D ...] [--index I] [--ids F] [--parse-workers N]
-                            [--fetch --fetch-dir D --workers N]
+                            [--fetch [--fetch-dir D] --workers N]
   function_strings.py show GID [--dir D ...] [--index I]
 
 Interpreter: ~/Documents/py_venv/bin/python
@@ -108,13 +120,68 @@ SCHEMA_BVBRC = "fv1"
 SCHEMA_SEED = "fv1-seed"
 FAMILY_STAGE = "annotate_families_patric"     # the SEED / BV-BRC stage that assigns PGFams
 
-# The record store and the index are caches outside the repository. PRGR_FUNCTION_DIRS
-# (os.pathsep-separated, in order) and PRGR_FUNCTION_INDEX override the defaults.
-_BASE = os.path.expanduser("~/prfba_funcvote")
-DEFAULT_DIRS = tuple(p for p in os.environ.get("PRGR_FUNCTION_DIRS", "").split(os.pathsep) if p) or (
-    os.path.join(_BASE, "function_cache", "fv1", "records"),)
-DEFAULT_INDEX = os.environ.get("PRGR_FUNCTION_INDEX") or os.path.join(
-    _BASE, "fvbuild", "core", "fv_index.sqlite")
+# ---- where the store is (module docstring). Decided once, at import.
+def store_paths(home):
+    """The three parts of a function-string store in directory `home`."""
+    return {"records": os.path.join(home, "records"),
+            "index": os.path.join(home, "fv_index.sqlite"),
+            "catalogue": os.path.join(home, "e3_clade_catalogue_fv.json")}
+
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+STORE_HOME = os.path.join(ROOT, "bvbrc_cache", "function_strings")
+_SCRATCH = os.path.expanduser("~/prfba_funcvote")
+SCRATCH_PATHS = {"records": os.path.join(_SCRATCH, "function_cache", "fv1", "records"),
+                 "index": os.path.join(_SCRATCH, "fvbuild", "core", "fv_index.sqlite"),
+                 "catalogue": os.path.join(_SCRATCH, "function_cache", "e3_clade_catalogue_fv.json")}
+
+
+def default_paths(env=None, home=STORE_HOME, scratch=SCRATCH_PATHS):
+    """({records: (directory, ...), index, catalogue}, {kind: 'environment' | 'repository' |
+    'scratch'}): the default locations and where each comes from. The three parts follow the
+    RECORDS: an index or catalogue of the other place would describe other files, so with records
+    in `home` a part that is not there yet is named there (and built there), never looked for in
+    the scratch store. With records in neither place the defaults are `home`'s."""
+    env = os.environ if env is None else env
+    use, origin = store_paths(home), "repository"
+    if not os.path.isdir(use["records"]) and os.path.isdir(scratch["records"]):
+        use, origin = scratch, "scratch"
+    dirs = tuple(p for p in env.get("PRGR_FUNCTION_DIRS", "").split(os.pathsep) if p)
+    got = {"records": dirs, "index": env.get("PRGR_FUNCTION_INDEX"),
+           "catalogue": env.get("PRGR_FUNCTION_CATALOGUE")}
+    paths = {"records": got["records"] or (use["records"],),
+             "index": got["index"] or use["index"], "catalogue": got["catalogue"] or use["catalogue"]}
+    return paths, {k: "environment" if v else origin for k, v in got.items()}
+
+
+DEFAULT_PATHS, DEFAULT_ORIGIN = default_paths()
+DEFAULT_DIRS = DEFAULT_PATHS["records"]
+DEFAULT_INDEX = DEFAULT_PATHS["index"]
+DEFAULT_CATALOGUE = DEFAULT_PATHS["catalogue"]
+_noted = False                  # this process has printed the scratch notice
+
+
+def note_scratch(*kinds):
+    """Print (stderr) that the default location of `kinds` in use is the scratch one: once per
+    process, every scratch part in one notice. Nothing when they come from the repository's store
+    or the environment."""
+    global _noted
+    use = [k for k in DEFAULT_ORIGIN if DEFAULT_ORIGIN[k] == "scratch"]
+    if not _noted and set(kinds) & set(use):
+        _noted = True
+        at = {k: DEFAULT_PATHS[k][0] if k == "records" else DEFAULT_PATHS[k] for k in use}
+        print(f"[functions] NOTICE: no record store at {store_paths(STORE_HOME)['records']}; using "
+              f"the scratch store: " + ", ".join(f"{k} {p}" for k, p in at.items())
+              + ". Install it with: prepare_function_records.py install", file=sys.stderr, flush=True)
+
+
+def or_default(value, kind):
+    """`value`, or for None (or no directory) the default of `kind` ('records': a tuple of
+    directories, 'index', 'catalogue'), with the notice when that is the scratch one."""
+    if value:
+        return value
+    note_scratch(kind)
+    return DEFAULT_PATHS[kind]
 
 
 class FunctionStoreError(RuntimeError):
@@ -139,6 +206,20 @@ class BadRecord(FunctionStoreError, ValueError):
 
 class IncompleteFetch(FunctionStoreError):
     """A BV-BRC fetch whose rows cannot be shown to be complete, or are none. Nothing is stored."""
+
+
+class NoUsableRows(IncompleteFetch):
+    """BV-BRC answered completely, with no row that gives the genome a function string: an unknown,
+    withdrawn or unannotated id. Asking again does not help, unlike after any other failure."""
+
+
+NOT_SENT = "not a BV-BRC genome id: not sent"          # fetch_failed's reason for such an id
+
+
+def no_record_to_fetch(reason):
+    """True when a fetch_failed reason says BV-BRC has no record for the genome (its answer, or an
+    id that is not BV-BRC's), False when the fetch itself failed and can be tried again."""
+    return reason == NOT_SENT or reason.startswith(NoUsableRows.__name__)
 
 
 def now_ct():
@@ -535,9 +616,9 @@ def _bvbrc_record(gid, rows, snapshot):
 
 def fetch_record(gid, snapshot=None):
     """Fetch one genome from BV-BRC and return its 'fv1' record (not written). Raises
-    IncompleteFetch when the rows are not provably complete, or when none of them carries a
-    function string: BV-BRC answers a query for an unknown or withdrawn id with zero rows, so
-    'empty' cannot be told from 'gone' and is never stored."""
+    IncompleteFetch when the rows are not provably complete, and its subclass NoUsableRows when
+    none of them carries a function string: BV-BRC answers a query for an unknown or withdrawn id
+    with zero rows, so 'empty' cannot be told from 'gone' and is never stored."""
     gid = str(gid)
     if not _BVBRC_GID.fullmatch(gid):
         raise ValueError(f"{gid!r} is not a BV-BRC genome id; it is not sent to BV-BRC")
@@ -545,8 +626,8 @@ def fetch_record(gid, snapshot=None):
     rows, pages, nbytes = _fetch_rows(gid)
     rec = _bvbrc_record(gid, rows, snapshot or now_ct()[:10])
     if not rec["fn"]:
-        raise IncompleteFetch(f"{gid}: {len(rows)} PATRIC CDS rows, {rec['n_rows_not_own']} not its "
-                              f"own, no function string (unknown, withdrawn or unannotated id)")
+        raise NoUsableRows(f"{gid}: {len(rows)} PATRIC CDS rows, {rec['n_rows_not_own']} not its "
+                           f"own, no function string (unknown, withdrawn or unannotated id)")
     rec.update(n_pages=pages, raw_bytes=nbytes, seconds=round(time.time() - t, 3))
     return rec
 
@@ -788,6 +869,8 @@ class FunctionStore:
 
     def __init__(self, dirs=DEFAULT_DIRS, index=DEFAULT_INDEX, fetch_dir=None, log=print,
                  set_cache=1024, source_cache=128):
+        note_scratch(*(k for k, v, d in (("records", dirs, DEFAULT_DIRS), ("index", index, DEFAULT_INDEX))
+                       if v is d))
         dirs = [dirs] if isinstance(dirs, (str, os.PathLike)) else list(dirs)
         self.dirs = [os.path.realpath(d) for d in dirs]
         for d in self.dirs:
@@ -1022,7 +1105,7 @@ class FunctionStore:
     def _fetch(self, gids, workers, snapshot):
         """Fetch genomes into fetch_dir: ([gids stored], {gid: reason}). Stops asking after
         GIVE_UP_AFTER consecutive failures; the rest are then reported as not attempted."""
-        failed = {g: "not a BV-BRC genome id: not sent" for g in gids if not _BVBRC_GID.fullmatch(g)}
+        failed = {g: NOT_SENT for g in gids if not _BVBRC_GID.fullmatch(g)}
         todo = [g for g in gids if g not in failed]
         got, streak, lock = [], [0], threading.Lock()
 
@@ -1299,10 +1382,16 @@ def main(argv=None):
         p.add_argument("--ids", help="file of genome ids (default: every record on disk)")
         p.add_argument("--parse-workers", type=int, default=1)
         p.add_argument("--fetch", action="store_true", help="fetch genomes without a record from BV-BRC")
-        p.add_argument("--fetch-dir", help="where fetched records go (needed by --fetch)")
+        p.add_argument("--fetch-dir", help="where fetched records go (default: the record directory, "
+                                           "when there is only one)")
         p.add_argument("--workers", type=int, default=2, help="BV-BRC requests at once (at most 8)")
     a = ap.parse_args(argv)
-    st = FunctionStore(a.dir or DEFAULT_DIRS, a.index, getattr(a, "fetch_dir", None))
+    dirs, fetch_dir = a.dir or DEFAULT_DIRS, getattr(a, "fetch_dir", None)
+    if getattr(a, "fetch", False) and fetch_dir is None:
+        if len(dirs) > 1:
+            ap.error(f"--fetch with {len(dirs)} record directories needs --fetch-dir")
+        fetch_dir = dirs[0]
+    st = FunctionStore(dirs, a.index, fetch_dir)
     if a.cmd == "show":
         p = st.provenance(a.gid)
         p["keys"] = {k: len(st.keys(a.gid, k)) for k in KEYS if k != "pgfam" or p["pgfams_available"]}

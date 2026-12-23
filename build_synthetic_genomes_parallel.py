@@ -59,7 +59,9 @@ byte-identical (tests/test_consensus_vote.py).
 function strings instead of PGFam ids: the parent builds ONE function_strings store (records,
 read-only) before the pool forks, and because that vote has no donor walk the warm step is the
 plain one (the selected genomes). Serial and parallel builds are byte-identical for these keys
-too (tests/test_consensus_vote_strings.py).
+too (tests/test_consensus_vote_strings.py). Before a deployment-scale run,
+--content-function-dry-run lists the records the store lacks, and --content-function-fetch fetches
+them (prepare_function_records.py); without it none is fetched.
 
     python build_synthetic_genomes_parallel.py \
         --hits    /home/freiburger/Documents/EmilyKin/bvbrc_alignment_hits/asv_top20_alignment_hits.json \
@@ -208,6 +210,7 @@ def main():
     BSG.content_outdir_guard(out_dir, args.content, key=args.content_key,
                              sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                              pricing=args.content_pricing, selection_key=args.selection_key)
+    prep = BSG.function_record_prep(args)        # None without --content-function-fetch / -dry-run
     content_pre = BSG.content_preflight(args.content, args.pfunc_pgfam_cache, builder="fast",
                                         key=args.content_key, pfunc_mode=args.pfunc,
                                         function_dirs=args.content_function_dir,
@@ -215,6 +218,9 @@ def main():
                                         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                                         pricing=args.content_pricing,
                                         catalogue=args.content_catalogue)
+    if args.content_function_dry_run is not None:
+        return BSG.function_records_dry_run(args, prep, gene_cache=gene_cache,
+                                            gene_tiebreak=not args.no_gene_tiebreak)
     # the selection's gene key: None for the shipped PGFam provider (--selection-key pgfam)
     sel_provider = BSG.selection_provider(
         args.selection_key, function_dirs=args.content_function_dir,
@@ -245,6 +251,8 @@ def main():
         sel_stamp = None      # set once the audit is written (a --limit run writes none)
 
     # ---- 1. exact selection ----
+    if prep is not None and not args.selection and not args.no_gene_tiebreak:
+        prep.before_selection(hits)              # the tied genomes' records (their gene counts)
     if not args.selection:
         audit, summary = exact_select(hits, gene_cache, gene_tiebreak=not args.no_gene_tiebreak,
                                       provider=sel_provider)
@@ -275,6 +283,8 @@ def main():
     abstains = {a: {"status": "abstain", "tier": audit[a]["tier"], "flags": audit[a]["flags"],
                     "midas_taxonomy": audit[a].get("midas_taxonomy")}
                 for a in audit if audit[a]["n_selected"] == 0}
+    if prep is not None:                         # the selected, voting and clade genomes' records
+        prep.after_selection(dict(tasks))
     code_files = BSG.PFUNC_PROVENANCE_FILES + [os.path.abspath(__file__)]
     if content_pre is None or args.content_key != BSG.CONTENT_KEY_DEFAULT:
         # ---- 2. warm the genome cache for every selected genome (threaded) ----
@@ -305,7 +315,8 @@ def main():
         need=content_need, code_files=code_files, key=args.content_key,
         function_dirs=args.content_function_dir, function_index=args.content_function_index,
         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
-        content_catalogue=args.content_catalogue)
+        content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
+        records_fetched=prep is not None)
     if content.vote and content.key == BSG.CONTENT_KEY_DEFAULT:
         # ---- 2'. --content vote: store -> vote/donors -> warm (reps + expected donors) ----
         # the expected donor of a voted family is its rank-0 carrier (the benchmark fetched only
@@ -367,6 +378,8 @@ def main():
                 "source_digests": dig_meta, "pfunc": pfunc_meta}
     BSG.selection_stamp(man_meta, args.selection_key, sel_provider)
     BSG.content_stamp(man_meta, content, content_meta, manifest.values())
+    if prep is not None:
+        man_meta["function_records"] = prep.report()
     with open(man_path, "w") as f:
         json.dump({"_meta": man_meta, **manifest}, f, indent=1)
     dt = time.perf_counter() - t0

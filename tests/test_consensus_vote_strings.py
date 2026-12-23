@@ -142,7 +142,9 @@ CATALOGUE = {**{g: [int(g.split(".")[0]), "Fam", "Ord"] for g in ("1.1", "2.1", 
 
 def make_world(tmp_path, feats=FEATS, audit=AUDIT, name="w"):
     """A genome cache, function-string records + index, PGFam cache, clade catalogue and
-    selection audit under tmp_path/<name>."""
+    selection audit under tmp_path/<name>. The audit is a copy: a test that adds an ASV to its
+    world does not add it to the next one."""
+    audit = copy.deepcopy(audit)
     base = tmp_path / name
     cache, recs = base / "genome_cache", base / "records"
     cache.mkdir(parents=True)

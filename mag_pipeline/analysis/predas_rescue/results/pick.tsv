@@ -1,22 +1,21 @@
 mag	sample	how	Q	bp	overlap	accepted	overlaps_with
-R2_C_D1__metabat2.bin.022	R2_C_D1	refined	62.16	3210381	0.0	True	
+R2_C_D1__metabat2.bin.022	R2_C_D1	refined	62.16	3215220	0.0	True	
 R2_A_H2O__maxbin2.Bin.054	R2_A_H2O	as is	57.54	483370	0.0	True	
 R2_C_D2__maxbin2.Bin.004	R2_C_D2	as is	53.23	1436771	0.0	True	
 R2A_A_D1__metabat2.bin.010	R2A_A_D1	as is	51.85	1494606	0.0	True	
 R2A_A_D1__maxbin2.Bin.034	R2A_A_D1	as is	47.8	2445017	0.5313	False	R2A_A_D1__metabat2.bin.010
-R2A_C_D2__metabat2.bin.016	R2A_C_D2	refined	46.93	1671479	0.0	True	
+R2A_C_D2__metabat2.bin.016	R2A_C_D2	refined	46.87	1650278	0.0	True	
 R2_B_D1__metabat2.bin.043	R2_B_D1	as is	46.57	1953582	0.0	True	
 R2_restored_C_black__maxbin2.Bin.046	R2_restored_C_black	as is	44.47	3967709	0.0	True	
-R2_B_D1__maxbin2.Bin.003	R2_B_D1	refined	41.0	1640879	0.0	True	
-R2_B_D1__maxbin2.Bin.032	R2_B_D1	refined	39.86	2315534	0.6184	False	R2_B_D1__metabat2.bin.043
+R2_B_D1__maxbin2.Bin.003	R2_B_D1	refined	41.0	1637045	0.0	True	
+R2_B_D1__maxbin2.Bin.032	R2_B_D1	refined	40.07	2311071	0.6196	False	R2_B_D1__metabat2.bin.043
 R2_B_D1__concoct.bin.081	R2_B_D1	as is	37.68	422626	0.0	True	
-R2A_C_D1__metabat2.bin.037	R2A_C_D1	refined	37.39	1822107	0.0	True	
-R2A_B_H2O__maxbin2.Bin.071	R2A_B_H2O	refined	32.98	1158347	0.0	True	
-R2A_A_D1__maxbin2.Bin.027	R2A_A_D1	refined	30.73	1806482	0.0	True	
+R2A_C_D1__metabat2.bin.037	R2A_C_D1	refined	37.59	1818830	0.0	True	
+R2A_B_H2O__maxbin2.Bin.071	R2A_B_H2O	refined	34.65	1147520	0.0	True	
+R2A_A_D1__maxbin2.Bin.027	R2A_A_D1	refined	30.73	1807411	0.0	True	
 R2_B_D1__maxbin2.Bin.056	R2_B_D1	refined	29.72	1995075	0.0	True	
 R2A_A_D1__concoct.bin.021	R2A_A_D1	as is	28.93	1385580	0.7225	False	R2A_A_D1__maxbin2.Bin.027
 R2A_C_D2__metabat2.bin.005	R2A_C_D2	as is	27.89	3040314	0.0	True	
-R2_C_D2__maxbin2.Bin.035	R2_C_D2	refined	27.39	2933641	0.0	True	
 R2A_C_D2__maxbin2.Bin.099	R2A_C_D2	as is	25.09	2757212	0.0	True	
 R2A_B_H2O__maxbin2.Bin.076	R2A_B_H2O	as is	17.36	2531789	0.0	True	
 R2A_C_D2__concoct.bin.109	R2A_C_D2	as is	16.78	1751564	0.7299	False	R2A_C_D2__metabat2.bin.016

@@ -7,15 +7,13 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from versions import O, S, RUNS, read_fa, write, add
 from refine_near import scores, band
-OUT = f"{O}/out"; SKANI = "/home/freiburger/Documents/prFBA/bin/skani"; os.makedirs(OUT, exist_ok=True)
+OUT = f"{O}/out_fix"; SUF = ".b"   # corrected refinement (fix/); the first run used out/ and .a
+SKANI = "/home/freiburger/Documents/prFBA/bin/skani"; os.makedirs(OUT, exist_ok=True)
 
 
-def refined(out="refine"):
-    L = []
-    for s in sorted(os.listdir(f"{O}/{out}")) if os.path.isdir(f"{O}/{out}") else []:
-        p = f"{O}/{out}/{s}/final/refine_summary.tsv"
-        if os.path.exists(p): d = pd.read_csv(p, sep="\t"); d["sample"] = s; L.append(d)
-    return pd.concat(L, ignore_index=True) if L else pd.DataFrame()
+def refined():
+    """The corrected near-miss refinement (refine_fix.py collect), one row per bin."""
+    return pd.read_csv(f"{O}/fix/refine_in_summary.tsv", sep="\t")
 
 
 def table():
@@ -25,7 +23,7 @@ def table():
         for c in ("comp", "cont", "css", "gunc", "keep", "band", "bp"): t[f"{n}_{c}"] = y[c]
     if len(r):
         r = r.set_index("mag"); t["r_status"] = r.status; t["r_comp"], t["r_cont"] = r.checkm2_completeness_final, r.checkm2_contamination_final
-        t["r_gunc"] = r.gunc_pass_final.astype(float) == 1; t["r_keep"] = r.keep_final.astype(float) == 1; t["r_bp"], t["r_bp_removed"] = r.bp_final, r.bp_removed; t["r_iter"], t["r_ref"] = r.iterations, r.ref_final
+        t["r_gunc"] = r.gunc_pass_final.astype(float) == 1; t["r_keep"] = r.keep_final.astype(float) == 1; t["r_bp"], t["r_bp_removed"] = r.bp_final, r.bp_removed; t["r_iter"], t["r_ref"], t["r_dir"] = r.iterations, r.ref_final, r.bins_dir
     return t.reset_index()
 
 
@@ -33,19 +31,19 @@ def pick():
     t = table(); c = []
     for r in t.itertuples():
         if r.x_keep is True or r.x_keep == True: c.append((r.x_comp - 5 * r.x_cont, r.mag, r.sample, "as is", f"{S}/bins/fa/{r.mag}.x.fa"))
-        elif getattr(r, "r_keep", False) == True: c.append((r.r_comp - 5 * r.r_cont, r.mag, r.sample, "refined", f"{O}/refine/{r.sample}/final/bins/{r.mag}.fa"))
+        elif getattr(r, "r_keep", False) == True: c.append((r.r_comp - 5 * r.r_cont, r.mag, r.sample, "refined", f"{r.r_dir}/{r.mag}.fa"))
     taken, rows, log = {}, [], []
     for q, m, s, how, p in sorted(c, reverse=True):
         f = {k.split("|", 1)[1]: v for k, v in read_fa(p).items()}; used = taken.setdefault(s, {}); bp = sum(map(len, f.values())); ov = sum(len(v) for k, v in f.items() if k in used)
         a = ov <= 0.10 * bp; log.append(dict(mag=m, sample=s, how=how, Q=round(q, 2), bp=bp, overlap=round(ov / bp, 4), accepted=a, overlaps_with=max(((used[k], len(v)) for k, v in f.items() if k in used), key=lambda z: z[1], default=("", 0))[0]))
         if not a: continue
-        keep = {k: v for k, v in f.items() if k not in used}; used.update({k: m for k in keep}); write(m + ".a", {f"{s}|{k}": v for k, v in keep.items()})
-        rows.append(dict(hash=m + ".a", mag=m, version="accepted", sample=s, n_contigs=len(keep), bp=sum(map(len, keep.values())), bp_in_kept=0))
+        keep = {k: v for k, v in f.items() if k not in used}; used.update({k: m for k in keep}); write(m + SUF, {f"{s}|{k}": v for k, v in keep.items()})
+        rows.append(dict(hash=m + SUF, mag=m, version="accepted_fix", sample=s, n_contigs=len(keep), bp=sum(map(len, keep.values())), bp_in_kept=0))
     pd.DataFrame(log).to_csv(f"{OUT}/pick.tsv", sep="\t", index=False); print("passing", len(c), "accepted", len(rows), "index/todo", add(rows) if rows else None)
 
 
 def report():
-    t = table(); t.to_csv(f"{OUT}/candidates.tsv", sep="\t", index=False); d = scores(); a = d[(d.version == "accepted")].copy(); pk = pd.read_csv(f"{OUT}/pick.tsv", sep="\t").set_index("mag"); a["how"] = a.mag.map(pk.how); a["pass_final"] = a.keep
+    t = table(); t.to_csv(f"{OUT}/candidates.tsv", sep="\t", index=False); d = scores(); a = d[(d.version == "accepted_fix")].copy(); pk = pd.read_csv(f"{OUT}/pick.tsv", sep="\t").set_index("mag"); a["how"] = a.mag.map(pk.how); a["pass_final"] = a.keep
     kept, samp = {}, {}
     for f in sorted(os.listdir(RUNS)):
         if not f.endswith(".combined_031"): continue

@@ -34,7 +34,7 @@
   },
   "2 cont 10-20": {
    "n": 54,
-   "refined_pass": 5
+   "refined_pass": 4
   },
   "3 cont 20-30": {
    "n": 30,
@@ -61,8 +61,8 @@
    "refined_pass": 0
   }
  },
- "passing": 21,
- "accepted": 17,
+ "passing": 20,
+ "accepted": 16,
  "classes": [
   [
    "as is",
@@ -72,18 +72,18 @@
   [
    "refined",
    "new",
-   8
+   7
   ]
  ],
- "new": 17,
+ "new": 16,
  "new_as_is": 9,
- "new_refined": 8,
+ "new_refined": 7,
  "new_species_to_collection": 8,
  "new_replacing_failed_mag": 0,
  "new_hq": 0,
- "new_comp_median": 60.23,
- "new_cont_median": 5.06,
- "new_mbp": 34.33,
+ "new_comp_median": 60.055,
+ "new_cont_median": 4.66,
+ "new_mbp": 31.36,
  "new_by_sample": {
   "R2A_A_D1": 2,
   "R2A_B_H2O": 2,
@@ -92,7 +92,7 @@
   "R2_A_H2O": 1,
   "R2_B_D1": 4,
   "R2_C_D1": 1,
-  "R2_C_D2": 2,
+  "R2_C_D2": 1,
   "R2_restored_C_black": 1
  }
 }

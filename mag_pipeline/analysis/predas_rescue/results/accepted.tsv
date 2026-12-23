@@ -1,18 +1,17 @@
 hash	mag	version	sample	n_contigs	bp	bp_in_kept	comp	cont	css	gunc	Q	keep	how	pass_final	dup_kept_same_sample	dup_kept_anywhere	dup_failed_same_sample	cls	new_species_to_collection	hq
-R2_C_D1__metabat2.bin.022.a	R2_C_D1__metabat2.bin.022	accepted	R2_C_D1	547	3210381	0	83.62	4.27	0.33	True	62.27000000000001	True	refined	True				new	True	False
-R2_A_H2O__maxbin2.Bin.054.a	R2_A_H2O__maxbin2.Bin.054	accepted	R2_A_H2O	39	483370	0	62.19	0.93	0.12	True	57.54	True	as is	True		R2_C_H2O__maxbin2.Bin.048		new	False	False
-R2_C_D2__maxbin2.Bin.004.a	R2_C_D2__maxbin2.Bin.004	accepted	R2_C_D2	749	1436771	0	62.28	1.81	0.3	True	53.230000000000004	True	as is	True		R2_B_D2__metabat2.bin.102		new	False	False
-R2A_A_D1__metabat2.bin.010.a	R2A_A_D1__metabat2.bin.010	accepted	R2A_A_D1	375	1494606	0	58.25	1.28	0.26	True	51.85	True	as is	True				new	True	False
-R2A_C_D2__metabat2.bin.016.a	R2A_C_D2__metabat2.bin.016	accepted	R2A_C_D2	375	1671479	0	52.53	1.12	0.2	True	46.93	True	refined	True				new	True	False
-R2_B_D1__metabat2.bin.043.a	R2_B_D1__metabat2.bin.043	accepted	R2_B_D1	432	1953582	0	63.57	3.4	0.17	True	46.57	True	as is	True		R2_B_D2__maxbin2.Bin.065		new	False	False
-R2_restored_C_black__maxbin2.Bin.046.a	R2_restored_C_black__maxbin2.Bin.046	accepted	R2_restored_C_black	1695	3967709	0	71.22	5.35	0.18	True	44.47	True	as is	True		R2_C_D1__metabat2.bin.062		new	False	False
-R2_B_D1__maxbin2.Bin.003.a	R2_B_D1__maxbin2.Bin.003	accepted	R2_B_D1	772	1640879	0	67.75	5.35	0.43	True	41.0	True	refined	True		R1_C_H2O__metabat2.bin.010		new	False	False
-R2_B_D1__concoct.bin.081.a	R2_B_D1__concoct.bin.081	accepted	R2_B_D1	111	422626	0	51.28	2.72	0.28	True	37.68	True	as is	True				new	True	False
-R2A_C_D1__metabat2.bin.037.a	R2A_C_D1__metabat2.bin.037	accepted	R2A_C_D1	494	1822107	0	52.24	2.97	0.25	True	37.39	True	refined	True				new	True	False
-R2A_B_H2O__maxbin2.Bin.071.a	R2A_B_H2O__maxbin2.Bin.071	accepted	R2A_B_H2O	269	1158347	0	60.23	5.45	0.0	True	32.98	True	refined	True		SF2_A_H2O__maxbin2.Bin.102_sub		new	False	False
-R2A_A_D1__maxbin2.Bin.027.a	R2A_A_D1__maxbin2.Bin.027	accepted	R2A_A_D1	740	1806482	0	68.43	7.54	0.4	True	30.730000000000004	True	refined	True		SF2_B_D2__metabat2.bin.010_sub		new	False	False
-R2_B_D1__maxbin2.Bin.056.a	R2_B_D1__maxbin2.Bin.056	accepted	R2_B_D1	1033	1995075	0	54.33	6.74	0.35	True	20.629999999999995	True	refined	True		R1_B_H2O__maxbin2.Bin.022_sub		new	False	False
-R2A_C_D2__metabat2.bin.005.a	R2A_C_D2__metabat2.bin.005	accepted	R2A_C_D2	745	3040314	0	54.09	5.24	0.36	True	27.89	True	as is	True				new	True	False
-R2_C_D2__maxbin2.Bin.035.a	R2_C_D2__maxbin2.Bin.035	accepted	R2_C_D2	1272	2933641	0	77.09	9.94	0.26	True	27.390000000000008	True	refined	True		R1_C_D1__concoct.bin.043_sub		new	False	False
-R2A_C_D2__maxbin2.Bin.099.a	R2A_C_D2__maxbin2.Bin.099	accepted	R2A_C_D2	1387	2757212	0	50.39	5.06	0.23	True	25.090000000000003	True	as is	True				new	True	False
-R2A_B_H2O__maxbin2.Bin.076.a	R2A_B_H2O__maxbin2.Bin.076	accepted	R2A_B_H2O	234	2531789	0	60.21	8.57	0.42	True	17.36	True	as is	True				new	True	False
+R2_C_D1__metabat2.bin.022.b	R2_C_D1__metabat2.bin.022	accepted_fix	R2_C_D1	548	3215220	0	83.64	4.27	0.33	True	62.290000000000006	True	refined	True				new	True	False
+R2_A_H2O__maxbin2.Bin.054.b	R2_A_H2O__maxbin2.Bin.054	accepted_fix	R2_A_H2O	39	483370	0	62.19	0.93	0.12	True	57.54	True	as is	True		R2_C_H2O__maxbin2.Bin.048		new	False	False
+R2_C_D2__maxbin2.Bin.004.b	R2_C_D2__maxbin2.Bin.004	accepted_fix	R2_C_D2	749	1436771	0	62.28	1.81	0.3	True	53.230000000000004	True	as is	True		R2_B_D2__metabat2.bin.102		new	False	False
+R2A_A_D1__metabat2.bin.010.b	R2A_A_D1__metabat2.bin.010	accepted_fix	R2A_A_D1	375	1494606	0	58.25	1.28	0.26	True	51.85	True	as is	True				new	True	False
+R2A_C_D2__metabat2.bin.016.b	R2A_C_D2__metabat2.bin.016	accepted_fix	R2A_C_D2	371	1650278	0	52.47	1.12	0.19	True	46.87	True	refined	True				new	True	False
+R2_B_D1__metabat2.bin.043.b	R2_B_D1__metabat2.bin.043	accepted_fix	R2_B_D1	432	1953582	0	63.57	3.4	0.17	True	46.57	True	as is	True		R2_B_D2__maxbin2.Bin.065		new	False	False
+R2_restored_C_black__maxbin2.Bin.046.b	R2_restored_C_black__maxbin2.Bin.046	accepted_fix	R2_restored_C_black	1695	3967709	0	71.22	5.35	0.18	True	44.47	True	as is	True		R2_C_D1__metabat2.bin.062		new	False	False
+R2_B_D1__maxbin2.Bin.003.b	R2_B_D1__maxbin2.Bin.003	accepted_fix	R2_B_D1	770	1637045	0	67.75	5.35	0.42	True	41.0	True	refined	True		R1_C_H2O__metabat2.bin.010		new	False	False
+R2_B_D1__concoct.bin.081.b	R2_B_D1__concoct.bin.081	accepted_fix	R2_B_D1	111	422626	0	51.28	2.72	0.28	True	37.68	True	as is	True				new	True	False
+R2A_C_D1__metabat2.bin.037.b	R2A_C_D1__metabat2.bin.037	accepted_fix	R2A_C_D1	493	1818830	0	52.24	2.93	0.24	True	37.59	True	refined	True				new	True	False
+R2A_B_H2O__maxbin2.Bin.071.b	R2A_B_H2O__maxbin2.Bin.071	accepted_fix	R2A_B_H2O	263	1147520	0	59.9	5.05	0.0	True	34.65	True	refined	True		SF2_A_H2O__maxbin2.Bin.102_sub		new	False	False
+R2A_A_D1__maxbin2.Bin.027.b	R2A_A_D1__maxbin2.Bin.027	accepted_fix	R2A_A_D1	740	1807411	0	68.43	7.54	0.4	True	30.730000000000004	True	refined	True		SF2_B_D2__metabat2.bin.010_sub		new	False	False
+R2_B_D1__maxbin2.Bin.056.b	R2_B_D1__maxbin2.Bin.056	accepted_fix	R2_B_D1	1033	1995075	0	54.33	6.74	0.35	True	20.629999999999995	True	refined	True		R1_B_H2O__maxbin2.Bin.022_sub		new	False	False
+R2A_C_D2__metabat2.bin.005.b	R2A_C_D2__metabat2.bin.005	accepted_fix	R2A_C_D2	745	3040314	0	54.09	5.24	0.36	True	27.89	True	as is	True				new	True	False
+R2A_C_D2__maxbin2.Bin.099.b	R2A_C_D2__maxbin2.Bin.099	accepted_fix	R2A_C_D2	1387	2757212	0	50.39	5.06	0.23	True	25.090000000000003	True	as is	True				new	True	False
+R2A_B_H2O__maxbin2.Bin.076.b	R2A_B_H2O__maxbin2.Bin.076	accepted_fix	R2A_B_H2O	234	2531789	0	60.21	8.57	0.42	True	17.36	True	as is	True				new	True	False

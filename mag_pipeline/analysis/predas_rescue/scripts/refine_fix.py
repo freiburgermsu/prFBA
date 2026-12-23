@@ -70,7 +70,7 @@ def run(a):
     i, n = map(int, a.lane.split("/")); jobs = []
     for s in sorted(os.listdir(f"{O}/{a.src}")):
         by = {}
-        for p in sorted(glob.glob(f"{O}/{a.src}/{s}/*.fa")): by.setdefault(os.path.basename(p).split(".")[0], []).append(p)
+        for p in sorted(glob.glob(f"{O}/{a.src}/{s}/*.fa")): by.setdefault(os.path.basename(p)[:-3].replace("+", "_").replace(".", "-") if a.per_bin else os.path.basename(p).split(".")[0], []).append(p)
         jobs += [(s, b, v) for b, v in sorted(by.items())]
     for s, b, v in jobs[i::n]:
         tag = f"{s}.{b}"; rd, src = f"{F}/{a.src}/{tag}", f"{F}/{a.src}_in/{tag}"
@@ -100,6 +100,6 @@ def collect(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); q = p.add_subparsers(dest="what", required=True)
     c = q.add_parser("control"); c.add_argument("samples", nargs="+"); c.add_argument("--threads", type=int, default=8)
-    r = q.add_parser("run"); r.add_argument("--src", default="refine_in"); r.add_argument("--lane", default="0/1"); r.add_argument("--threads", type=int, default=8); r.add_argument("--no-context", action="store_true")
+    r = q.add_parser("run"); r.add_argument("--src", default="refine_in"); r.add_argument("--lane", default="0/1"); r.add_argument("--threads", type=int, default=8); r.add_argument("--no-context", action="store_true"); r.add_argument("--per-bin", action="store_true", help="one run per bin (merged bins overlap)")
     k = q.add_parser("collect"); k.add_argument("--src", default="refine_in")
     a = p.parse_args(); globals()[a.what](a)

@@ -309,6 +309,24 @@ codiffusion `400fe0a1…` (n = 10) is still the largest at 26.4% (26.7% before).
 **n = 1 controls (10).** Identical drafts and identical p. Every metric under both configurations
 is identical.
 
+**One model repaired on 2026-12-22.** The saved gapfilled model of EmilyKin `96e917ee…` (n = 61) made
+ATP from water and protons alone (125 mmol/gDW/h on an empty medium): ATP synthase (rxn08173), a
+Cl⁻/H⁺ antiporter (rxn08233) and a free Cl⁻ channel (rxn08234) that the gapfiller had added.
+* **The repair** closes rxn08234 and re-gapfills nothing. ATP on the empty medium falls to 0. Maximum
+  growth on the complete medium falls from 3.185 to 3.011 (−5.5%), and in the prFBA solves from
+  3.026 to 2.860.
+* **Files.** `models_bvbrc/part3/emilykin/gapfilled/96e917ee….kn.xml` is now the repaired model, with the
+  old one beside it as `.kn.leaky_original.xml`. The new record and every pooled value that moves are
+  in `results_bvbrc/part3_repaired/`. The committed record, `flux.json` and the tables above are
+  unchanged and still describe the leaky model.
+* **Effect on the tables above, pooled n ≥ 2.** No conclusion changes: k/n and E3 growth stay equal in 80/80
+  and the median re-routed shares stay at 0.0172 and 0.0080.
+  * Pooled re-routed share: 0.0395 -> 0.0398 (tuned), 0.0247 -> 0.0252 (released).
+  * Genomes with an exchange-flux change (tuned): 56 -> 57.
+  * Gene-backed flux, sum (k/n, tuned): 62,916.6 -> 62,321.6.
+* Script: `../../gem_flux_validation/atp_loops/repair_96e9.py`. Its `--control` mode reproduces the
+  committed record from the unedited model.
+
 ### 4. What dropping the RefSeq features does to the models (`vocab.py` -> `results_bvbrc/vocab.json`, `results_bvbrc/part4/`)
 
 **Question.** The same genome is built from the shipped (mixed) k/n genome object and from the

@@ -109,10 +109,11 @@ Contigs of all 39 samples that could be credited to a clearinghouse genome (basi
 
 | | Without genomes built from these same samples | With them |
 |---|---|---|
-| **BV-BRC annotation only** | 5,389 contigs / 7.3 Mbp | 5,389 / 7.3 Mbp (none of them is in BV-BRC) |
+| **BV-BRC annotation only** (corrected 12-23) | 12,341 contigs / 20.2 Mbp | 41,743 / 75.7 Mbp |
 | **Other annotation allowed** | up to 19,132 / 32.6 Mbp (7,079 / 12.9 Mbp surely independent; the rest of unknown origin) | 68,271 / 145.3 Mbp |
 
-- **MAGs that no BV-BRC reference fits (485):** 150 would gain an independent reference if other annotation is allowed, and 258 more if genomes from these samples count too. 77 have none either way.
+- **Correction, 2026-12-23, 11:31 AM CST:** the first version gave 5,389 contigs (7.3 Mbp) for BV-BRC alone, because it matched genomes by accession only. BV-BRC often holds the same assembly under another ID. Matching also by BioSample and genome length (within 5%, as in `funcvote_rast/F3_clearinghouse_rast_coverage.md`) gives the numbers above. The error was found by the manuscript session and recounted here from the raw tables.
+- **MAGs that the pipeline found no BV-BRC reference for (485):** 150 have an independent reference in the clearinghouse. **For 67 of them (52 kept, 23 high quality) such a reference is already annotated in BV-BRC,** so they need no outside annotation. Another 258 have only references built from these samples, and 77 have none.
 - **Reads (27 samples):** the clearinghouse search detected 20.7 M of 373.0 M no-hit pairs (5.55%). 21.8% of those are on BV-BRC genomes, and 54.7% on genomes built from these samples.
 - **Annotation outside BV-BRC is now practical:** the public SEED pipeline reproduces BV-BRC's function strings at 99.6% and its PGFams at 98.9% (`funcvote_rast/VENUE_VALIDATION_RESULT.md`). The pass bar for such sources is still Andrew's to set.
 - **Genomes built from the same samples add most of the sequence, but they are circular evidence:** they were assembled from the reads being credited.

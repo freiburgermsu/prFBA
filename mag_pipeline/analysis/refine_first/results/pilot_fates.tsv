@@ -1,0 +1,361 @@
+sample	arm	mag	origin	bp	comp	cont	hq	species_in_arm	fate	change	best_share	jaccard_bp	counterpart	d_comp	d_cont	new_comp	new_cont	outside_bp	merged_with	lost_at
+R1_A_D1	R1n_das	R1_A_D1__concoct.bin.056_sub	passed from the start	3167868	69.95	8.24	False	False	lost		0.032									no candidate holds it
+R1_A_D1	R1n_das	R1_A_D1__concoct.bin.074_sub	rescued by refinement	2585245	84.07	4.3	False	False	lost		0.038									candidate fails
+R1_A_D1	R1n_das	R1_A_D1__concoct.bin.108_sub	passed from the start	1502543	50.68	1.4	False	True	altered	similar	0.998	0.888	concoct.bin.108_sub	0.6	-0.19	51.28	1.21	186722.0		
+R1_A_D1	R1n_das	R1_A_D1__maxbin2.Bin.020_sub	passed from the start	3894086	99.86	0.14	True	True	altered	worse	0.971	0.888	concoct.bin.042	0.04	1.17	99.9	1.31	362864.0		
+R1_A_D1	R1n_das	R1_A_D1__maxbin2.Bin.023_sub	rescued by refinement	3546569	89.51	5.36	False	True	altered	mixed	0.853	0.818	metabat2.bin.097_sub	-4.46	-4.18	85.05	1.18	151448.0		
+R1_A_D1	R1n_das	R1_A_D1__maxbin2.Bin.048_sub	passed from the start	2927654	80.73	5.76	False	True	altered	mixed	0.827	0.724	metabat2.bin.065_sub	-6.16	-4.17	74.57	1.59	417953.0		
+R1_A_D1	R1n_das	R1_A_D1__maxbin2.Bin.069	rescued by refinement	700218	77.02	2.05	False	True	improved	better	0.695	0.578	concoct.bin.022	-1.27	-1.22	75.75	0.83	142292.0		
+R1_A_D1	R1n_das	R1_A_D1__metabat2.bin.018_sub	passed from the start	1225645	76.61	2.11	False	True	altered	similar	1.0	0.849	metabat2.bin.018	1.24	0.86	77.85	2.97	217161.0		
+R1_A_D1	R1n_das	R1_A_D1__metabat2.bin.082_sub	passed from the start	3435939	96.93	6.62	False	True	altered	worse	0.989	0.927	maxbin2.Bin.035	-5.03	0.11	91.9	6.73	229945.0		
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.034	passed from the start	3096577	99.92	2.43	True	True	altered	similar	0.956	0.901	maxbin2.Bin.041	0.05	-0.55	99.97	1.88	188550.0		
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.054	passed from the start	3309209	92.64	5.03	False	True	improved	better	0.953	0.915	metabat2.bin.011	6.53	-0.31	99.17	4.72	138270.0		
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.056_sub	passed from the start	3167868	69.95	8.24	False	False	lost		0.057									no candidate holds it
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.057_sub	passed from the start	3538262	99.97	1.77	True	True	altered	similar	0.996	0.919	metabat2.bin.060	0.01	-0.12	99.98	1.65	299784.0		
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.068	passed from the start	4111560	97.4	3.24	True	True	altered	similar	0.939	0.931	maxbin2.Bin.026	-0.65	-0.16	96.75	3.08	34596.0		
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.074_sub	rescued by refinement	2585245	84.07	4.3	False	False	lost		0.038									candidate fails
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.095	passed from the start	3599853	95.05	4.71	True	True	improved	better	0.959	0.933	metabat2.bin.019	4.95	-0.45	100.0	4.26	100403.0		
+R1_A_D1	R1n_cg	R1_A_D1__concoct.bin.108_sub	passed from the start	1502543	50.68	1.4	False	True	altered	similar	0.995	0.885	concoct.bin.108_sub	0.6	-0.18	51.28	1.22	186722.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.002	passed from the start	3227170	97.14	0.46	True	True	altered	similar	0.969	0.9	concoct.bin.098	0.11	-0.08	97.25	0.38	246034.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.006	passed from the start	4442676	97.66	5.79	False	True	improved	better	0.901	0.873	concoct.bin.107_sub	0.41	-4.35	98.07	1.44	142750.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.008	passed from the start	2590007	98.53	1.95	True	True	improved	better	0.825	0.825	metabat2.bin.096	-1.45	-1.86	97.08	0.09	0.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.018	passed from the start	3294018	97.74	2.04	True	True	altered	similar	0.998	0.922	metabat2.bin.037	0.0	-0.37	97.74	1.67	270095.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.019	passed from the start	3355680	85.71	6.23	False	True	improved	better	0.896	0.824	metabat2.bin.013	1.3	-3.09	87.01	3.14	292408.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.020_sub	passed from the start	3894086	99.86	0.14	True	True	altered	worse	0.971	0.888	concoct.bin.042	0.04	1.17	99.9	1.31	362864.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.023_sub	rescued by refinement	3546569	89.51	5.36	False	True	altered	mixed	0.853	0.798	metabat2.bin.097	-3.23	-4.26	86.28	1.1	246711.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.048_sub	passed from the start	2927654	80.73	5.76	False	True	altered	mixed	0.827	0.726	metabat2.bin.065_sub	-6.17	-4.22	74.56	1.54	410430.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.049	passed from the start	3502347	94.28	6.14	False	True	altered	mixed	0.904	0.893	metabat2.bin.058	-6.41	-4.04	87.87	2.1	45598.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.051	passed from the start	2915819	94.32	5.33	False	True	altered	mixed	0.931	0.887	concoct.bin.028_sub	-4.13	-1.39	90.19	3.94	144623.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.061	passed from the start	3221766	86.06	5.02	False	True	altered	mixed	0.755	0.749	metabat2.bin.017	-9.44	-2.76	76.62	2.26	22652.0		
+R1_A_D1	R1n_cg	R1_A_D1__maxbin2.Bin.069	rescued by refinement	700218	77.02	2.05	False	True	improved	better	0.681	0.612	metabat2.bin.020	-1.77	-1.48	75.25	0.57	79243.0		
+R1_A_D1	R1n_cg	R1_A_D1__metabat2.bin.018_sub	passed from the start	1225645	76.61	2.11	False	True	altered	similar	1.0	0.849	metabat2.bin.018	1.24	0.86	77.85	2.97	217161.0		
+R1_A_D1	R1n_cg	R1_A_D1__metabat2.bin.042	passed from the start	2163951	70.77	0.3	False	True	improved	better	0.97	0.89	concoct.bin.116	3.65	0.0	74.42	0.3	194379.0		
+R1_A_D1	R1n_cg	R1_A_D1__metabat2.bin.074	passed from the start	4068254	96.4	3.78	True	True	altered	similar	0.933	0.912	concoct.bin.117	0.5	0.25	96.9	4.03	95074.0		
+R1_A_D1	R1n_cg	R1_A_D1__metabat2.bin.082_sub	passed from the start	3435939	96.93	6.62	False	True	improved	better	0.969	0.936	concoct.bin.049	-1.54	-1.42	95.39	5.2	120371.0		
+R1_A_D1	R1n_cg	R1_A_D1__metabat2.bin.098	passed from the start	2493747	98.11	0.85	True	True	altered	similar	0.903	0.87	maxbin2.Bin.003_sub	0.16	-0.03	98.27	0.82	93779.0		
+R1_A_D1	R1n_cg	R1_A_D1__metabat2.bin.101	passed from the start	3602847	92.9	1.28	True	True	altered	similar	0.933	0.911	maxbin2.Bin.011	1.8	-0.43	94.7	0.85	90832.0		
+R1_A_D1	R1_das	R1_A_D1__concoct.bin.054	passed from the start	3309209	92.64	5.03	False	True	improved	better	0.945	0.888	maxbin2.Bin.045	4.58	0.55	97.22	5.58	213394.0		
+R1_A_D1	R1_das	R1_A_D1__concoct.bin.056_sub	passed from the start	3167868	69.95	8.24	False	False	lost		0.032									no candidate holds it
+R1_A_D1	R1_das	R1_A_D1__concoct.bin.074_sub	rescued by refinement	2585245	84.07	4.3	False	False	lost		0.0									candidate passes, not picked or trimmed too far
+R1_A_D1	R1_das	R1_A_D1__maxbin2.Bin.002	passed from the start	3227170	97.14	0.46	True	True	altered	similar	0.969	0.906	concoct.bin.098	0.11	-0.08	97.25	0.38	221614.0		
+R1_A_D1	R1_das	R1_A_D1__maxbin2.Bin.020_sub	passed from the start	3894086	99.86	0.14	True	True	altered	similar	0.971	0.944	concoct.bin.042	0.02	-0.01	99.88	0.13	110587.0		
+R1_A_D1	R1_das	R1_A_D1__maxbin2.Bin.023_sub	rescued by refinement	3546569	89.51	5.36	False	True	altered	mixed	0.853	0.818	metabat2.bin.097_sub	-4.46	-4.18	85.05	1.18	151448.0		
+R1_A_D1	R1_das	R1_A_D1__maxbin2.Bin.048_sub	passed from the start	2927654	80.73	5.76	False	True	altered	mixed	0.827	0.738	metabat2.bin.065	-6.45	-4.13	74.28	1.63	356197.0		
+R1_A_D1	R1_cg	R1_A_D1__concoct.bin.034	passed from the start	3096577	99.92	2.43	True	True	altered	similar	0.956	0.913	maxbin2.Bin.041	0.05	-0.56	99.97	1.87	147336.0		
+R1_A_D1	R1_cg	R1_A_D1__concoct.bin.054	passed from the start	3309209	92.64	5.03	False	True	improved	better	0.952	0.918	metabat2.bin.011	6.35	-0.09	98.99	4.94	125106.0		
+R1_A_D1	R1_cg	R1_A_D1__concoct.bin.056_sub	passed from the start	3167868	69.95	8.24	False	False	lost		0.062									no candidate holds it
+R1_A_D1	R1_cg	R1_A_D1__concoct.bin.057_sub	passed from the start	3538262	99.97	1.77	True	True	altered	similar	0.996	0.934	metabat2.bin.060	0.02	-0.18	99.99	1.59	235677.0		
+R1_A_D1	R1_cg	R1_A_D1__concoct.bin.068	passed from the start	4111560	97.4	3.24	True	True	altered	similar	0.939	0.931	maxbin2.Bin.026	-0.65	-0.16	96.75	3.08	34596.0		
+R1_A_D1	R1_cg	R1_A_D1__concoct.bin.074_sub	rescued by refinement	2585245	84.07	4.3	False	True	improved	better	0.779	0.713	metabat2.bin.056	-1.18	-2.84	82.89	1.46	236826.0		
+R1_A_D1	R1_cg	R1_A_D1__concoct.bin.095	passed from the start	3599853	95.05	4.71	True	True	improved	better	0.959	0.933	metabat2.bin.019	4.95	-0.45	100.0	4.26	100403.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.002	passed from the start	3227170	97.14	0.46	True	True	altered	similar	0.969	0.906	concoct.bin.098	0.11	-0.08	97.25	0.38	221614.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.006	passed from the start	4442676	97.66	5.79	False	True	improved	better	0.901	0.877	concoct.bin.107_sub	0.49	-4.29	98.15	1.5	122839.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.007	passed from the start	1690344	51.39	4.27	False	False	lost		0.078									candidate passes, not picked or trimmed too far
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.008	passed from the start	2590007	98.53	1.95	True	True	improved	better	0.802	0.802	metabat2.bin.096	-1.04	-1.86	97.49	0.09	0.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.018	passed from the start	3294018	97.74	2.04	True	True	altered	similar	0.998	0.922	metabat2.bin.037	0.0	-0.37	97.74	1.67	270095.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.019	passed from the start	3355680	85.71	6.23	False	True	improved	better	0.896	0.825	metabat2.bin.013	1.4	-3.12	87.11	3.11	286037.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.020_sub	passed from the start	3894086	99.86	0.14	True	True	altered	similar	0.971	0.944	concoct.bin.042	0.02	-0.01	99.88	0.13	110587.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.023_sub	rescued by refinement	3546569	89.51	5.36	False	True	altered	mixed	0.853	0.798	metabat2.bin.097	-3.23	-4.26	86.28	1.1	246711.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.048_sub	passed from the start	2927654	80.73	5.76	False	True	altered	mixed	0.827	0.738	metabat2.bin.065	-6.45	-4.13	74.28	1.63	356197.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.049	passed from the start	3502347	94.28	6.14	False	True	altered	mixed	0.903	0.892	metabat2.bin.058	-6.43	-4.04	87.85	2.1	45598.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.051	passed from the start	2915819	94.32	5.33	False	True	altered	mixed	0.931	0.894	concoct.bin.028_sub	-4.44	-1.36	89.88	3.97	119408.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.061	passed from the start	3221766	86.06	5.02	False	True	altered	mixed	0.755	0.753	metabat2.bin.017	-9.44	-2.77	76.62	2.25	4704.0		
+R1_A_D1	R1_cg	R1_A_D1__maxbin2.Bin.069	rescued by refinement	700218	77.02	2.05	False	True	improved	better	0.681	0.612	metabat2.bin.020	-1.77	-1.48	75.25	0.57	79243.0		
+R1_A_D1	R1_cg	R1_A_D1__metabat2.bin.042	passed from the start	2163951	70.77	0.3	False	True	improved	better	0.97	0.891	concoct.bin.116	3.65	0.0	74.42	0.3	191491.0		
+R1_A_D1	R1_cg	R1_A_D1__metabat2.bin.049	passed from the start	1868059	80.82	1.08	False	True	altered	similar	0.988	0.949	concoct.bin.003	1.23	0.0	82.05	1.08	75215.0		
+R1_A_D1	R1_cg	R1_A_D1__metabat2.bin.098	passed from the start	2493747	98.11	0.85	True	True	altered	similar	0.901	0.884	maxbin2.Bin.003_sub	0.16	0.04	98.27	0.89	48562.0		
+R1_A_D1	R1_cg	R1_A_D1__metabat2.bin.101	passed from the start	3602847	92.9	1.28	True	True	altered	similar	0.933	0.911	maxbin2.Bin.011	1.74	-0.41	94.64	0.87	87753.0		
+R1_A_D1	R2_das	R1_A_D1__concoct.bin.054	passed from the start	3309209	92.64	5.03	False	True	improved	better	0.945	0.888	maxbin2.Bin.045	4.58	0.55	97.22	5.58	213394.0		
+R1_A_D1	R2_das	R1_A_D1__concoct.bin.056_sub	passed from the start	3167868	69.95	8.24	False	False	lost		0.032									no candidate holds it
+R1_A_D1	R2_das	R1_A_D1__concoct.bin.074_sub	rescued by refinement	2585245	84.07	4.3	False	False	lost		0.0									candidate passes, not picked or trimmed too far
+R1_A_D1	R2_das	R1_A_D1__maxbin2.Bin.002	passed from the start	3227170	97.14	0.46	True	True	altered	similar	0.969	0.906	concoct.bin.098	0.11	-0.08	97.25	0.38	221614.0		
+R1_A_D1	R2_das	R1_A_D1__maxbin2.Bin.020_sub	passed from the start	3894086	99.86	0.14	True	True	altered	similar	0.971	0.944	concoct.bin.042	0.02	-0.01	99.88	0.13	110587.0		
+R1_A_D1	R2_das	R1_A_D1__maxbin2.Bin.023_sub	rescued by refinement	3546569	89.51	5.36	False	True	altered	mixed	0.853	0.818	metabat2.bin.097_sub	-4.46	-4.18	85.05	1.18	151448.0		
+R1_A_D1	R2_das	R1_A_D1__maxbin2.Bin.048_sub	passed from the start	2927654	80.73	5.76	False	True	altered	mixed	0.827	0.738	metabat2.bin.065	-6.45	-4.13	74.28	1.63	356197.0		
+R1_A_D1	R2_cg	R1_A_D1__concoct.bin.034	passed from the start	3096577	99.92	2.43	True	True	altered	similar	0.956	0.913	maxbin2.Bin.041	0.05	-0.56	99.97	1.87	147336.0		
+R1_A_D1	R2_cg	R1_A_D1__concoct.bin.054	passed from the start	3309209	92.64	5.03	False	True	improved	better	0.952	0.918	metabat2.bin.011	6.35	-0.09	98.99	4.94	125106.0		
+R1_A_D1	R2_cg	R1_A_D1__concoct.bin.056_sub	passed from the start	3167868	69.95	8.24	False	False	lost		0.062									no candidate holds it
+R1_A_D1	R2_cg	R1_A_D1__concoct.bin.057_sub	passed from the start	3538262	99.97	1.77	True	True	altered	similar	0.996	0.934	metabat2.bin.060	0.02	-0.18	99.99	1.59	235677.0		
+R1_A_D1	R2_cg	R1_A_D1__concoct.bin.068	passed from the start	4111560	97.4	3.24	True	True	altered	similar	0.939	0.931	maxbin2.Bin.026	-0.65	-0.16	96.75	3.08	34596.0		
+R1_A_D1	R2_cg	R1_A_D1__concoct.bin.074_sub	rescued by refinement	2585245	84.07	4.3	False	True	improved	better	0.779	0.713	metabat2.bin.056	-1.18	-2.84	82.89	1.46	236826.0		
+R1_A_D1	R2_cg	R1_A_D1__concoct.bin.095	passed from the start	3599853	95.05	4.71	True	True	improved	better	0.959	0.933	metabat2.bin.019	4.95	-0.45	100.0	4.26	100403.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.002	passed from the start	3227170	97.14	0.46	True	True	altered	similar	0.969	0.906	concoct.bin.098	0.11	-0.08	97.25	0.38	221614.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.006	passed from the start	4442676	97.66	5.79	False	True	improved	better	0.901	0.877	concoct.bin.107_sub	0.49	-4.29	98.15	1.5	122839.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.007	passed from the start	1690344	51.39	4.27	False	False	lost		0.078									candidate passes, not picked or trimmed too far
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.008	passed from the start	2590007	98.53	1.95	True	True	improved	better	0.802	0.802	metabat2.bin.096	-1.04	-1.86	97.49	0.09	0.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.018	passed from the start	3294018	97.74	2.04	True	True	altered	similar	0.998	0.922	metabat2.bin.037	0.0	-0.37	97.74	1.67	270095.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.019	passed from the start	3355680	85.71	6.23	False	True	improved	better	0.896	0.825	metabat2.bin.013	1.4	-3.12	87.11	3.11	286037.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.020_sub	passed from the start	3894086	99.86	0.14	True	True	altered	similar	0.971	0.944	concoct.bin.042	0.02	-0.01	99.88	0.13	110587.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.023_sub	rescued by refinement	3546569	89.51	5.36	False	True	altered	mixed	0.853	0.798	metabat2.bin.097	-3.23	-4.26	86.28	1.1	246711.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.048_sub	passed from the start	2927654	80.73	5.76	False	True	altered	mixed	0.827	0.738	metabat2.bin.065	-6.45	-4.13	74.28	1.63	356197.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.049	passed from the start	3502347	94.28	6.14	False	True	altered	mixed	0.903	0.892	metabat2.bin.058	-6.43	-4.04	87.85	2.1	45598.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.051	passed from the start	2915819	94.32	5.33	False	True	altered	mixed	0.931	0.894	concoct.bin.028_sub	-4.44	-1.36	89.88	3.97	119408.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.061	passed from the start	3221766	86.06	5.02	False	True	altered	mixed	0.755	0.753	metabat2.bin.017	-9.44	-2.77	76.62	2.25	4704.0		
+R1_A_D1	R2_cg	R1_A_D1__maxbin2.Bin.069	rescued by refinement	700218	77.02	2.05	False	True	improved	better	0.681	0.612	metabat2.bin.020	-1.77	-1.48	75.25	0.57	79243.0		
+R1_A_D1	R2_cg	R1_A_D1__metabat2.bin.042	passed from the start	2163951	70.77	0.3	False	True	improved	better	0.97	0.891	concoct.bin.116	3.65	0.0	74.42	0.3	191491.0		
+R1_A_D1	R2_cg	R1_A_D1__metabat2.bin.049	passed from the start	1868059	80.82	1.08	False	True	altered	similar	0.988	0.949	concoct.bin.003	1.23	0.0	82.05	1.08	75215.0		
+R1_A_D1	R2_cg	R1_A_D1__metabat2.bin.098	passed from the start	2493747	98.11	0.85	True	True	altered	similar	0.901	0.884	maxbin2.Bin.003_sub	0.16	0.04	98.27	0.89	48562.0		
+R1_A_D1	R2_cg	R1_A_D1__metabat2.bin.101	passed from the start	3602847	92.9	1.28	True	True	altered	similar	0.933	0.911	maxbin2.Bin.011	1.74	-0.41	94.64	0.87	87753.0		
+R1_C_H2O	R1n_das	R1_C_H2O__concoct.bin.014_sub	rescued by refinement	2932382	90.7	5.53	False	True	altered	worse	0.975	0.875	metabat2.bin.048	0.22	2.58	90.92	8.11	337327.0		
+R1_C_H2O	R1n_das	R1_C_H2O__concoct.bin.023_sub	passed from the start	2631746	75.93	4.45	False	True	altered	mixed	1.0	0.873	concoct.bin.023	5.19	5.39	81.12	9.84	384043.0		
+R1_C_H2O	R1n_das	R1_C_H2O__concoct.bin.032_sub	rescued by refinement	1907343	54.76	4.3	False	False	lost		0.0									candidate fails
+R1_C_H2O	R1n_das	R1_C_H2O__concoct.bin.067_sub	rescued by refinement	1421599	73.37	0.84	False	True	altered	mixed	0.895	0.644	maxbin2.Bin.032_sub	5.94	2.11	79.31	2.95	553031.0		
+R1_C_H2O	R1n_das	R1_C_H2O__maxbin2.Bin.043	rescued by refinement	2390700	84.3	0.04	False	True	altered	mixed	0.947	0.758	concoct.bin.040	15.69	3.27	99.99	3.31	596490.0		
+R1_C_H2O	R1n_das	R1_C_H2O__metabat2.bin.007_sub	rescued by refinement	1779503	85.94	7.87	False	False	lost		0.0									no candidate holds it
+R1_C_H2O	R1n_das	R1_C_H2O__metabat2.bin.014_sub	rescued by refinement	1755807	52.31	1.95	False	False	lost		0.0									candidate fails
+R1_C_H2O	R1n_cg	R1_C_H2O__concoct.bin.014_sub	rescued by refinement	2932382	90.7	5.53	False	True	altered	worse	0.975	0.876	metabat2.bin.048_sub	0.22	2.49	90.92	8.02	332181.0		
+R1_C_H2O	R1n_cg	R1_C_H2O__concoct.bin.023_sub	passed from the start	2631746	75.93	4.45	False	True	altered	mixed	0.854	0.787	metabat2.bin.035	-3.26	-2.26	72.67	2.19	224070.0		
+R1_C_H2O	R1n_cg	R1_C_H2O__concoct.bin.032_sub	rescued by refinement	1907343	54.76	4.3	False	False	lost		0.0									candidate fails
+R1_C_H2O	R1n_cg	R1_C_H2O__concoct.bin.067_sub	rescued by refinement	1421599	73.37	0.84	False	True	altered	mixed	0.895	0.641	maxbin2.Bin.032	5.94	2.15	79.31	2.99	561732.0		
+R1_C_H2O	R1n_cg	R1_C_H2O__maxbin2.Bin.002_sub	passed from the start	2934933	94.55	4.49	True	True	altered	mixed	0.589	0.568	metabat2.bin.045	-23.29	-4.44	71.26	0.05	110948.0		
+R1_C_H2O	R1n_cg	R1_C_H2O__maxbin2.Bin.043	rescued by refinement	2390700	84.3	0.04	False	True	altered	mixed	0.947	0.758	concoct.bin.040	15.69	3.27	99.99	3.31	596490.0		
+R1_C_H2O	R1n_cg	R1_C_H2O__maxbin2.Bin.066_sub	passed from the start	1698503	92.24	3.1	True	True	altered	mixed	0.928	0.822	metabat2.bin.040	2.67	2.99	94.91	6.09	220826.0		
+R1_C_H2O	R1n_cg	R1_C_H2O__metabat2.bin.007_sub	rescued by refinement	1779503	85.94	7.87	False	False	lost		0.0									no candidate holds it
+R1_C_H2O	R1n_cg	R1_C_H2O__metabat2.bin.010	passed from the start	2168047	95.04	0.16	True	True	altered	similar	0.97	0.9	maxbin2.Bin.001	0.79	0.07	95.83	0.23	166299.0		
+R1_C_H2O	R1n_cg	R1_C_H2O__metabat2.bin.014_sub	rescued by refinement	1755807	52.31	1.95	False	False	lost		0.002									candidate fails
+R1_C_H2O	R1n_cg	R1_C_H2O__metabat2.bin.056	passed from the start	1735832	78.26	2.33	False	True	altered	similar	0.979	0.945	concoct.bin.058	0.76	-0.17	79.02	2.16	62056.0		
+R1_C_H2O	R1_das	R1_C_H2O__concoct.bin.023_sub	passed from the start	2631746	75.93	4.45	False	True	altered	mixed	0.827	0.769	metabat2.bin.035	-3.62	-2.75	72.31	1.7	199648.0		
+R1_C_H2O	R1_das	R1_C_H2O__concoct.bin.056	passed from the start	2419990	97.13	0.64	True	True	altered	similar	0.948	0.948	metabat2.bin.046	-1.66	-0.56	95.47	0.08	0.0		
+R1_C_H2O	R1_das	R1_C_H2O__metabat2.bin.007_sub	rescued by refinement	1779503	85.94	7.87	False	False	lost		0.0									no candidate holds it
+R1_C_H2O	R1_das	R1_C_H2O__metabat2.bin.043	passed from the start	1800889	99.68	0.7	True	True	altered	worse	0.906	0.863	maxbin2.Bin.063	-15.64	0.25	84.04	0.95	88905.0		
+R1_C_H2O	R1_cg	R1_C_H2O__concoct.bin.023_sub	passed from the start	2631746	75.93	4.45	False	True	altered	mixed	0.827	0.769	metabat2.bin.035	-3.62	-2.75	72.31	1.7	199648.0		
+R1_C_H2O	R1_cg	R1_C_H2O__concoct.bin.056	passed from the start	2419990	97.13	0.64	True	True	altered	similar	0.948	0.948	metabat2.bin.046	-1.66	-0.56	95.47	0.08	0.0		
+R1_C_H2O	R1_cg	R1_C_H2O__concoct.bin.067_sub	rescued by refinement	1421599	73.37	0.84	False	True	altered	mixed	0.895	0.655	maxbin2.Bin.032	5.84	2.06	79.21	2.9	521623.0		
+R1_C_H2O	R1_cg	R1_C_H2O__metabat2.bin.007_sub	rescued by refinement	1779503	85.94	7.87	False	False	lost		0.0									no candidate holds it
+R1_C_H2O	R1_cg	R1_C_H2O__metabat2.bin.010	passed from the start	2168047	95.04	0.16	True	True	altered	similar	0.97	0.924	maxbin2.Bin.001	0.79	0.13	95.83	0.29	107315.0		
+R1_C_H2O	R1_cg	R1_C_H2O__metabat2.bin.056	passed from the start	1735832	78.26	2.33	False	True	altered	similar	0.979	0.95	concoct.bin.058	0.76	-0.17	79.02	2.16	52790.0		
+R1_C_H2O	R2_das	R1_C_H2O__concoct.bin.023_sub	passed from the start	2631746	75.93	4.45	False	True	altered	mixed	0.827	0.769	metabat2.bin.035	-3.62	-2.75	72.31	1.7	199648.0		
+R1_C_H2O	R2_das	R1_C_H2O__concoct.bin.056	passed from the start	2419990	97.13	0.64	True	True	altered	similar	0.948	0.948	metabat2.bin.046	-1.66	-0.56	95.47	0.08	0.0		
+R1_C_H2O	R2_das	R1_C_H2O__metabat2.bin.007_sub	rescued by refinement	1779503	85.94	7.87	False	False	lost		0.0									no candidate holds it
+R1_C_H2O	R2_das	R1_C_H2O__metabat2.bin.043	passed from the start	1800889	99.68	0.7	True	True	altered	worse	0.906	0.863	maxbin2.Bin.063	-15.64	0.25	84.04	0.95	88905.0		
+R1_C_H2O	R2_cg	R1_C_H2O__concoct.bin.023_sub	passed from the start	2631746	75.93	4.45	False	True	altered	mixed	0.827	0.769	metabat2.bin.035	-3.62	-2.75	72.31	1.7	199648.0		
+R1_C_H2O	R2_cg	R1_C_H2O__concoct.bin.056	passed from the start	2419990	97.13	0.64	True	True	altered	similar	0.948	0.948	metabat2.bin.046	-1.66	-0.56	95.47	0.08	0.0		
+R1_C_H2O	R2_cg	R1_C_H2O__concoct.bin.067_sub	rescued by refinement	1421599	73.37	0.84	False	True	altered	mixed	0.895	0.655	maxbin2.Bin.032	5.84	2.06	79.21	2.9	521623.0		
+R1_C_H2O	R2_cg	R1_C_H2O__metabat2.bin.007_sub	rescued by refinement	1779503	85.94	7.87	False	False	lost		0.0									no candidate holds it
+R1_C_H2O	R2_cg	R1_C_H2O__metabat2.bin.010	passed from the start	2168047	95.04	0.16	True	True	altered	similar	0.97	0.924	maxbin2.Bin.001	0.79	0.13	95.83	0.29	107315.0		
+R1_C_H2O	R2_cg	R1_C_H2O__metabat2.bin.056	passed from the start	1735832	78.26	2.33	False	True	altered	similar	0.979	0.95	concoct.bin.058	0.76	-0.17	79.02	2.16	52790.0		
+R2A_A_D2	R1n_das	R2A_A_D2__metabat2.bin.007_sub	passed from the start	1637939	89.95	0.58	False	False	lost		0.0									candidate fails
+R2A_A_D2	R1n_cg	R2A_A_D2__maxbin2.Bin.041	passed from the start	4485586	97.41	1.38	True	True	altered	worse	0.938	0.928	metabat2.bin.020	-4.25	-0.93	93.16	0.45	49222.0		
+R2A_A_D2	R1n_cg	R2A_A_D2__metabat2.bin.007_sub	passed from the start	1637939	89.95	0.58	False	False	lost		0.0									candidate fails
+R2A_A_D2	R1n_cg	R2A_A_D2__metabat2.bin.014	passed from the start	3608737	74.73	4.36	False	True	improved	better	0.877	0.83	concoct.bin.055	-1.92	-1.98	72.81	2.38	201854.0		
+R2A_A_D2	R1n_cg	R2A_A_D2__metabat2.bin.022	passed from the start	3903436	81.44	5.72	False	True	altered	similar	0.814	0.652	maxbin2.Bin.005	-0.37	-0.43	81.07	5.29	968700.0		
+R2A_A_D2	R1_das	R2A_A_D2__concoct.bin.037	passed from the start	2413392	76.43	0.95	False	True	altered	mixed	0.862	0.515	maxbin2.Bin.010	7.82	6.7	84.25	7.65	1626077.0		
+R2A_A_D2	R1_das	R2A_A_D2__metabat2.bin.007_sub	passed from the start	1637939	89.95	0.58	False	False	lost		0.0									candidate fails
+R2A_A_D2	R1_cg	R2A_A_D2__maxbin2.Bin.041	passed from the start	4485586	97.41	1.38	True	True	altered	worse	0.938	0.933	metabat2.bin.020	-4.17	-0.93	93.24	0.45	26776.0		
+R2A_A_D2	R1_cg	R2A_A_D2__metabat2.bin.007_sub	passed from the start	1637939	89.95	0.58	False	False	lost		0.0									candidate fails
+R2A_A_D2	R1_cg	R2A_A_D2__metabat2.bin.014	passed from the start	3608737	74.73	4.36	False	True	altered	mixed	0.876	0.83	concoct.bin.055	-2.02	-2.0	72.71	2.36	199332.0		
+R2A_A_D2	R1_cg	R2A_A_D2__metabat2.bin.022	passed from the start	3903436	81.44	5.72	False	True	altered	similar	0.814	0.653	maxbin2.Bin.005	-0.37	-0.43	81.07	5.29	965080.0		
+R2A_A_D2	R2_das	R2A_A_D2__concoct.bin.037	passed from the start	2413392	76.43	0.95	False	True	altered	mixed	0.862	0.515	maxbin2.Bin.010	7.82	6.7	84.25	7.65	1626077.0		
+R2A_A_D2	R2_das	R2A_A_D2__metabat2.bin.007_sub	passed from the start	1637939	89.95	0.58	False	False	lost		0.0									candidate fails
+R2A_A_D2	R2_cg	R2A_A_D2__maxbin2.Bin.041	passed from the start	4485586	97.41	1.38	True	True	altered	worse	0.938	0.933	metabat2.bin.020	-4.17	-0.93	93.24	0.45	26776.0		
+R2A_A_D2	R2_cg	R2A_A_D2__metabat2.bin.007_sub	passed from the start	1637939	89.95	0.58	False	False	lost		0.0									candidate fails
+R2A_A_D2	R2_cg	R2A_A_D2__metabat2.bin.014	passed from the start	3608737	74.73	4.36	False	True	altered	mixed	0.876	0.83	concoct.bin.055	-2.02	-2.0	72.71	2.36	199332.0		
+R2A_A_D2	R2_cg	R2A_A_D2__metabat2.bin.022	passed from the start	3903436	81.44	5.72	False	True	altered	similar	0.814	0.653	maxbin2.Bin.005	-0.37	-0.43	81.07	5.29	965080.0		
+R2A_B_H2O	R1n_das	R2A_B_H2O__maxbin2.Bin.005	rescued by refinement	114574	51.39	0.0	False	False	lost		0.0									no candidate holds it
+R2A_B_H2O	R1n_das	R2A_B_H2O__maxbin2.Bin.017	passed from the start	1123766	93.03	1.96	True	True	altered	worse	1.0	0.889	maxbin2.Bin.017	0.9	4.12	93.93	6.08	140258.0		
+R2A_B_H2O	R1n_das	R2A_B_H2O__maxbin2.Bin.019	rescued by refinement	2502933	64.07	1.3	False	False	lost		0.0									candidate fails
+R2A_B_H2O	R1n_das	R2A_B_H2O__maxbin2.Bin.054_sub	rescued by refinement	1132631	91.95	0.02	True	False	lost		0.0									candidate fails
+R2A_B_H2O	R1n_cg	R2A_B_H2O__maxbin2.Bin.005	rescued by refinement	114574	51.39	0.0	False	False	lost		0.0									no candidate holds it
+R2A_B_H2O	R1n_cg	R2A_B_H2O__maxbin2.Bin.017	passed from the start	1123766	93.03	1.96	True	True	altered	worse	1.0	0.889	maxbin2.Bin.017	0.9	4.12	93.93	6.08	140258.0		
+R2A_B_H2O	R1n_cg	R2A_B_H2O__maxbin2.Bin.019	rescued by refinement	2502933	64.07	1.3	False	False	lost		0.0									candidate fails
+R2A_B_H2O	R1n_cg	R2A_B_H2O__maxbin2.Bin.054_sub	rescued by refinement	1132631	91.95	0.02	True	False	lost		0.0									candidate fails
+R2A_B_H2O	R1n_cg	R2A_B_H2O__metabat2.bin.028	passed from the start	1828599	98.59	0.02	True	True	altered	similar	1.0	0.925	concoct.bin.066	-0.02	-0.01	98.57	0.01	147246.0		
+R2A_B_H2O	R1_das	R2A_B_H2O__maxbin2.Bin.005	rescued by refinement	114574	51.39	0.0	False	False	lost		0.0									no candidate holds it
+R2A_B_H2O	R1_cg	R2A_B_H2O__maxbin2.Bin.005	rescued by refinement	114574	51.39	0.0	False	False	lost		0.0									no candidate holds it
+R2A_B_H2O	R1_cg	R2A_B_H2O__maxbin2.Bin.019	rescued by refinement	2502933	64.07	1.3	False	True	improved	better	0.516	0.431	metabat2.bin.029	20.12	-0.09	84.19	1.21	497615.0		
+R2A_B_H2O	R1_cg	R2A_B_H2O__metabat2.bin.028	passed from the start	1828599	98.59	0.02	True	True	altered	similar	1.0	0.827	maxbin2.Bin.004	1.41	0.07	100.0	0.09	382773.0		
+R2A_B_H2O	R2_das	R2A_B_H2O__maxbin2.Bin.005	rescued by refinement	114574	51.39	0.0	False	False	lost		0.0									no candidate holds it
+R2A_B_H2O	R2_cg	R2A_B_H2O__maxbin2.Bin.005	rescued by refinement	114574	51.39	0.0	False	False	lost		0.0									no candidate holds it
+R2A_B_H2O	R2_cg	R2A_B_H2O__maxbin2.Bin.019	rescued by refinement	2502933	64.07	1.3	False	True	improved	better	0.516	0.431	metabat2.bin.029	20.12	-0.09	84.19	1.21	497615.0		
+R2A_B_H2O	R2_cg	R2A_B_H2O__metabat2.bin.028	passed from the start	1828599	98.59	0.02	True	True	altered	similar	1.0	0.827	maxbin2.Bin.004	1.41	0.07	100.0	0.09	382773.0		
+R2_B_D1	R1n_das	R2_B_D1__concoct.bin.095_sub	passed from the start	2834923	69.53	6.88	False	False	lost		0.0									candidate fails
+R2_B_D1	R1n_das	R2_B_D1__maxbin2.Bin.018	rescued by refinement	1824137	81.29	6.19	False	True	lost		0.494									candidate fails
+R2_B_D1	R1n_das	R2_B_D1__maxbin2.Bin.023	passed from the start	1511217	54.72	3.6	False	True	altered	similar	1.0	0.946	maxbin2.Bin.023	1.24	0.16	55.96	3.76	86550.0		
+R2_B_D1	R1n_das	R2_B_D1__maxbin2.Bin.050	rescued by refinement	4697491	59.91	2.65	False	False	lost		0.0									candidate fails
+R2_B_D1	R1n_das	R2_B_D1__maxbin2.Bin.055_sub	rescued by refinement	3155714	91.2	3.15	True	False	lost		0.001									candidate fails
+R2_B_D1	R1n_das	R2_B_D1__maxbin2.Bin.082_sub	rescued by refinement	2591673	79.82	4.13	False	False	lost		0.0									candidate passes, not picked or trimmed too far
+R2_B_D1	R1n_cg	R2_B_D1__concoct.bin.095_sub	passed from the start	2834923	69.53	6.88	False	False	lost		0.0									candidate fails
+R2_B_D1	R1n_cg	R2_B_D1__maxbin2.Bin.016_sub	passed from the start	864574	54.12	1.69	False	True	improved	better	0.639	0.302	metabat2.bin.011	10.42	-1.36	64.54	0.33	963063.0		
+R2_B_D1	R1n_cg	R2_B_D1__maxbin2.Bin.018	rescued by refinement	1824137	81.29	6.19	False	True	lost		0.499									candidate fails
+R2_B_D1	R1n_cg	R2_B_D1__maxbin2.Bin.023	passed from the start	1511217	54.72	3.6	False	True	altered	mixed	0.851	0.81	metabat2.bin.044	-4.33	-1.11	50.39	2.49	75688.0		
+R2_B_D1	R1n_cg	R2_B_D1__maxbin2.Bin.050	rescued by refinement	4697491	59.91	2.65	False	False	lost		0.0									candidate fails
+R2_B_D1	R1n_cg	R2_B_D1__maxbin2.Bin.055_sub	rescued by refinement	3155714	91.2	3.15	True	False	lost		0.001									candidate fails
+R2_B_D1	R1n_cg	R2_B_D1__maxbin2.Bin.082_sub	rescued by refinement	2591673	79.82	4.13	False	True	altered	mixed	0.634	0.626	metabat2.bin.039	-25.0	-2.74	54.82	1.39	33057.0		
+R2_B_D1	R1n_cg	R2_B_D1__metabat2.bin.015	passed from the start	3402668	81.51	4.35	False	True	improved	better	0.912	0.803	maxbin2.Bin.009_sub	5.67	0.3	87.18	4.65	464578.0		
+R2_B_D1	R1n_cg	R2_B_D1__metabat2.bin.042	passed from the start	3681861	96.16	2.35	True	True	altered	similar	0.946	0.912	concoct.bin.000	-1.66	0.15	94.5	2.5	140193.0		
+R2_B_D1	R1n_cg	R2_B_D1__metabat2.bin.055	passed from the start	2917095	94.08	4.0	True	True	altered	similar	0.988	0.911	maxbin2.Bin.002_sub	-1.22	0.45	92.86	4.45	247140.0		
+R2_B_D1	R1n_cg	R2_B_D1__metabat2.bin.058	passed from the start	3545377	95.22	2.82	True	True	altered	similar	0.965	0.921	maxbin2.Bin.001	1.06	-0.63	96.28	2.19	170401.0		
+R2_B_D1	R1_das	R2_B_D1__concoct.bin.023_sub	passed from the start	2622840	75.05	6.22	False	True	altered	mixed	0.972	0.806	metabat2.bin.048	15.62	2.38	90.67	8.6	539485.0		
+R2_B_D1	R1_das	R2_B_D1__concoct.bin.056	passed from the start	1000701	85.01	1.54	False	True	altered	similar	0.827	0.807	metabat2.bin.016	0.31	-0.53	85.32	1.01	24701.0		
+R2_B_D1	R1_das	R2_B_D1__concoct.bin.095_sub	passed from the start	2834923	69.53	6.88	False	False	lost		0.0									candidate fails
+R2_B_D1	R1_cg	R2_B_D1__concoct.bin.023_sub	passed from the start	2622840	75.05	6.22	False	True	altered	mixed	0.972	0.808	metabat2.bin.048_sub	15.62	2.39	90.67	8.61	532224.0		
+R2_B_D1	R1_cg	R2_B_D1__concoct.bin.042	passed from the start	4444324	92.32	2.55	True	True	improved	better	0.966	0.908	maxbin2.Bin.062	3.17	-0.9	95.49	1.65	284410.0		
+R2_B_D1	R1_cg	R2_B_D1__concoct.bin.056	passed from the start	1000701	85.01	1.54	False	True	altered	similar	0.827	0.807	metabat2.bin.016	0.31	-0.53	85.32	1.01	24701.0		
+R2_B_D1	R1_cg	R2_B_D1__concoct.bin.095_sub	passed from the start	2834923	69.53	6.88	False	False	lost		0.0									candidate fails
+R2_B_D1	R1_cg	R2_B_D1__concoct.bin.098	passed from the start	2975851	92.45	0.32	True	True	improved	better	0.972	0.864	maxbin2.Bin.083	4.03	0.23	96.48	0.55	371943.0		
+R2_B_D1	R1_cg	R2_B_D1__maxbin2.Bin.016_sub	passed from the start	864574	54.12	1.69	False	True	improved	better	0.636	0.301	metabat2.bin.011	10.45	-1.37	64.57	0.32	959995.0		
+R2_B_D1	R1_cg	R2_B_D1__metabat2.bin.015	passed from the start	3402668	81.51	4.35	False	True	improved	better	0.91	0.829	maxbin2.Bin.009_sub	5.57	0.93	87.08	5.28	335128.0		
+R2_B_D1	R1_cg	R2_B_D1__metabat2.bin.042	passed from the start	3681861	96.16	2.35	True	True	altered	similar	0.946	0.927	concoct.bin.000	-1.8	-0.56	94.36	1.79	75475.0		
+R2_B_D1	R1_cg	R2_B_D1__metabat2.bin.058	passed from the start	3545377	95.22	2.82	True	True	altered	similar	0.965	0.948	maxbin2.Bin.001	-0.75	-0.25	94.47	2.57	64823.0		
+R2_B_D1	R2_das	R2_B_D1__concoct.bin.023_sub	passed from the start	2622840	75.05	6.22	False	True	altered	mixed	0.972	0.806	metabat2.bin.048	15.62	2.38	90.67	8.6	539485.0		
+R2_B_D1	R2_das	R2_B_D1__concoct.bin.056	passed from the start	1000701	85.01	1.54	False	True	altered	similar	0.827	0.807	metabat2.bin.016	0.31	-0.53	85.32	1.01	24701.0		
+R2_B_D1	R2_das	R2_B_D1__concoct.bin.095_sub	passed from the start	2834923	69.53	6.88	False	False	lost		0.0									candidate fails
+R2_B_D1	R2_cg	R2_B_D1__concoct.bin.023_sub	passed from the start	2622840	75.05	6.22	False	True	altered	mixed	0.972	0.808	metabat2.bin.048_sub	15.62	2.39	90.67	8.61	532224.0		
+R2_B_D1	R2_cg	R2_B_D1__concoct.bin.042	passed from the start	4444324	92.32	2.55	True	True	improved	better	0.966	0.908	maxbin2.Bin.062	3.17	-0.9	95.49	1.65	284410.0		
+R2_B_D1	R2_cg	R2_B_D1__concoct.bin.056	passed from the start	1000701	85.01	1.54	False	True	altered	similar	0.827	0.807	metabat2.bin.016	0.31	-0.53	85.32	1.01	24701.0		
+R2_B_D1	R2_cg	R2_B_D1__concoct.bin.095_sub	passed from the start	2834923	69.53	6.88	False	False	lost		0.0									candidate fails
+R2_B_D1	R2_cg	R2_B_D1__concoct.bin.098	passed from the start	2975851	92.45	0.32	True	True	improved	better	0.972	0.864	maxbin2.Bin.083	4.03	0.23	96.48	0.55	371943.0		
+R2_B_D1	R2_cg	R2_B_D1__maxbin2.Bin.016_sub	passed from the start	864574	54.12	1.69	False	True	improved	better	0.636	0.301	metabat2.bin.011	10.45	-1.37	64.57	0.32	959995.0		
+R2_B_D1	R2_cg	R2_B_D1__metabat2.bin.015	passed from the start	3402668	81.51	4.35	False	True	improved	better	0.91	0.829	maxbin2.Bin.009_sub	5.57	0.93	87.08	5.28	335128.0		
+R2_B_D1	R2_cg	R2_B_D1__metabat2.bin.042	passed from the start	3681861	96.16	2.35	True	True	altered	similar	0.946	0.927	concoct.bin.000	-1.8	-0.56	94.36	1.79	75475.0		
+R2_B_D1	R2_cg	R2_B_D1__metabat2.bin.058	passed from the start	3545377	95.22	2.82	True	True	altered	similar	0.965	0.948	maxbin2.Bin.001	-0.75	-0.25	94.47	2.57	64823.0		
+R2_C_D2	R1n_das	R2_C_D2__maxbin2.Bin.017	passed from the start	3036719	78.49	4.7	False	True	altered	mixed	1.0	0.845	maxbin2.Bin.017	4.49	2.22	82.98	6.92	558728.0		
+R2_C_D2	R1n_das	R2_C_D2__maxbin2.Bin.023	rescued by refinement	2007317	82.27	2.79	False	True	altered	mixed	0.603	0.564	concoct.bin.041_sub	-30.59	-1.09	51.68	1.7	138250.0		
+R2_C_D2	R1n_das	R2_C_D2__maxbin2.Bin.025	rescued by refinement	2244648	66.39	4.78	False	False	lost		0.0									candidate fails
+R2_C_D2	R1n_das	R2_C_D2__metabat2.bin.040_sub	rescued by refinement	1102409	59.28	1.98	False	False	lost		0.007									candidate fails
+R2_C_D2	R1n_cg	R2_C_D2__concoct.bin.003	passed from the start	2467221	99.85	0.82	True	True	altered	similar	1.0	0.934	metabat2.bin.035	0.15	0.11	100.0	0.93	173637.0		
+R2_C_D2	R1n_cg	R2_C_D2__concoct.bin.063	passed from the start	4000915	100.0	0.06	True	True	altered	similar	0.941	0.94	metabat2.bin.033	0.0	-0.05	100.0	0.01	6167.0		
+R2_C_D2	R1n_cg	R2_C_D2__maxbin2.Bin.002	passed from the start	3473315	98.29	0.76	True	True	altered	similar	0.985	0.929	metabat2.bin.018	1.51	0.56	99.8	1.32	211133.0		
+R2_C_D2	R1n_cg	R2_C_D2__maxbin2.Bin.017	passed from the start	3036719	78.49	4.7	False	True	altered	similar	0.83	0.716	metabat2.bin.062_sub	-1.31	-0.08	77.18	4.62	483535.0		
+R2_C_D2	R1n_cg	R2_C_D2__maxbin2.Bin.019_sub	passed from the start	3056552	71.35	7.02	False	True	improved	better	0.779	0.668	metabat2.bin.063_sub	-1.39	-2.02	69.96	5.0	507426.0		
+R2_C_D2	R1n_cg	R2_C_D2__maxbin2.Bin.023	rescued by refinement	2007317	82.27	2.79	False	True	altered	mixed	0.603	0.566	concoct.bin.041_sub	-30.61	-1.09	51.66	1.7	130864.0		
+R2_C_D2	R1n_cg	R2_C_D2__maxbin2.Bin.025	rescued by refinement	2244648	66.39	4.78	False	False	lost		0.0									candidate fails
+R2_C_D2	R1n_cg	R2_C_D2__maxbin2.Bin.040	passed from the start	3493988	93.54	1.48	True	True	altered	similar	0.943	0.887	metabat2.bin.069	-1.15	-0.29	92.39	1.19	220308.0		
+R2_C_D2	R1n_cg	R2_C_D2__metabat2.bin.034	passed from the start	2956120	92.82	2.9	True	True	altered	worse	0.968	0.875	maxbin2.Bin.003	-5.19	-0.23	87.63	2.67	315617.0		
+R2_C_D2	R1n_cg	R2_C_D2__metabat2.bin.040_sub	rescued by refinement	1102409	59.28	1.98	False	False	lost		0.007									candidate fails
+R2_C_D2	R1n_cg	R2_C_D2__metabat2.bin.046	passed from the start	3817446	92.03	4.89	True	True	altered	mixed	0.917	0.826	maxbin2.Bin.007	-3.31	-1.57	88.72	3.32	423529.0		
+R2_C_D2	R1_das	R2_C_D2__maxbin2.Bin.017	passed from the start	3036719	78.49	4.7	False	True	altered	similar	0.83	0.716	metabat2.bin.062_sub	-1.31	-0.08	77.18	4.62	483535.0		
+R2_C_D2	R1_cg	R2_C_D2__concoct.bin.063	passed from the start	4000915	100.0	0.06	True	True	altered	similar	0.939	0.939	metabat2.bin.033	0.0	-0.05	100.0	0.01	2982.0		
+R2_C_D2	R1_cg	R2_C_D2__maxbin2.Bin.019_sub	passed from the start	3056552	71.35	7.02	False	True	improved	better	0.779	0.668	metabat2.bin.063_sub	-1.39	-2.02	69.96	5.0	507426.0		
+R2_C_D2	R1_cg	R2_C_D2__maxbin2.Bin.040	passed from the start	3493988	93.54	1.48	True	True	altered	similar	0.943	0.888	metabat2.bin.069	-1.15	-0.29	92.39	1.19	214562.0		
+R2_C_D2	R1_cg	R2_C_D2__metabat2.bin.046	passed from the start	3817446	92.03	4.89	True	True	altered	mixed	0.917	0.831	maxbin2.Bin.007	-3.31	-1.64	88.72	3.25	398292.0		
+R2_C_D2	R2_das	R2_C_D2__maxbin2.Bin.017	passed from the start	3036719	78.49	4.7	False	True	altered	similar	0.83	0.716	metabat2.bin.062_sub	-1.31	-0.08	77.18	4.62	483535.0		
+R2_C_D2	R2_cg	R2_C_D2__concoct.bin.063	passed from the start	4000915	100.0	0.06	True	True	altered	similar	0.939	0.939	metabat2.bin.033	0.0	-0.05	100.0	0.01	2982.0		
+R2_C_D2	R2_cg	R2_C_D2__maxbin2.Bin.019_sub	passed from the start	3056552	71.35	7.02	False	True	improved	better	0.779	0.668	metabat2.bin.063_sub	-1.39	-2.02	69.96	5.0	507426.0		
+R2_C_D2	R2_cg	R2_C_D2__maxbin2.Bin.040	passed from the start	3493988	93.54	1.48	True	True	altered	similar	0.943	0.888	metabat2.bin.069	-1.15	-0.29	92.39	1.19	214562.0		
+R2_C_D2	R2_cg	R2_C_D2__metabat2.bin.046	passed from the start	3817446	92.03	4.89	True	True	altered	mixed	0.917	0.831	maxbin2.Bin.007	-3.31	-1.64	88.72	3.25	398292.0		
+R2_restored_C_black	R1n_das	R2_restored_C_black__metabat2.bin.011_sub	passed from the start	2934608	80.77	6.38	False	True	improved	better	1.0	0.922	metabat2.bin.011_sub	3.02	0.69	83.79	7.07	248560.0		
+R2_restored_C_black	R1n_das	R2_restored_C_black__metabat2.bin.073_sub	rescued by refinement	3431539	81.72	4.94	False	False	lost		0.001									candidate fails
+R2_restored_C_black	R1n_das	R2_restored_C_black__metabat2.bin.075_sub	rescued by refinement	2743150	72.24	4.36	False	True	altered	mixed	0.828	0.801	concoct.bin.007	-3.38	-2.03	68.86	2.33	90145.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__concoct.bin.101	passed from the start	3689301	84.14	0.43	False	True	altered	mixed	0.997	0.754	metabat2.bin.074	14.96	2.86	99.1	3.29	1185935.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__concoct.bin.104	passed from the start	7418414	97.34	0.8	True	True	improved	better	0.997	0.933	metabat2.bin.076	2.66	-0.02	100.0	0.78	507531.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__maxbin2.Bin.001	passed from the start	3507479	94.48	0.1	True	True	improved	better	0.981	0.906	concoct.bin.009	5.2	0.42	99.68	0.52	290838.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__maxbin2.Bin.023_sub	passed from the start	2548098	80.55	4.52	False	True	altered	mixed	0.872	0.773	metabat2.bin.033_sub	-2.99	-2.14	77.56	2.38	327500.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__maxbin2.Bin.033	passed from the start	3983860	99.33	0.4	True	True	altered	similar	0.976	0.92	metabat2.bin.050	0.06	-0.18	99.39	0.22	243071.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__maxbin2.Bin.041	passed from the start	4986408	99.88	3.35	True	True	improved	better	0.975	0.931	concoct.bin.036	0.04	-1.46	99.92	1.89	237958.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__maxbin2.Bin.045	passed from the start	3134619	99.38	1.79	True	True	altered	similar	0.937	0.884	concoct.bin.093	-1.67	-0.85	97.71	0.94	188064.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__maxbin2.Bin.059_sub	passed from the start	3639031	97.36	7.02	False	True	altered	mixed	0.86	0.822	concoct.bin.000	-9.48	-3.1	87.88	3.92	169050.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__maxbin2.Bin.078	passed from the start	3544948	61.54	6.4	False	True	lost		0.472									candidate passes, not picked or trimmed too far
+R2_restored_C_black	R1n_cg	R2_restored_C_black__metabat2.bin.011_sub	passed from the start	2934608	80.77	6.38	False	True	improved	better	1.0	0.922	metabat2.bin.011_sub	3.02	0.69	83.79	7.07	248560.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__metabat2.bin.057	passed from the start	2013854	50.55	3.18	False	True	altered	mixed	0.816	0.505	maxbin2.Bin.093	9.58	2.24	60.13	5.42	1243375.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__metabat2.bin.063_sub	passed from the start	4113756	89.65	7.19	False	True	altered	mixed	0.784	0.758	concoct.bin.105_sub	-5.62	-4.17	84.03	3.02	139872.0		
+R2_restored_C_black	R1n_cg	R2_restored_C_black__metabat2.bin.073_sub	rescued by refinement	3431539	81.72	4.94	False	False	lost		0.001									candidate fails
+R2_restored_C_black	R1n_cg	R2_restored_C_black__metabat2.bin.075_sub	rescued by refinement	2743150	72.24	4.36	False	True	altered	mixed	0.828	0.801	concoct.bin.007	-3.38	-2.03	68.86	2.33	90145.0		
+R2_restored_C_black	R1_das	R2_restored_C_black__concoct.bin.031_sub	passed from the start	2866192	99.22	1.62	True	True	altered	worse	0.948	0.887	maxbin2.Bin.019	0.78	3.75	100.0	5.37	196235.0		
+R2_restored_C_black	R1_das	R2_restored_C_black__metabat2.bin.011_sub	passed from the start	2934608	80.77	6.38	False	True	improved	better	1.0	0.922	metabat2.bin.011_sub	3.02	0.69	83.79	7.07	248560.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__concoct.bin.017	passed from the start	3359909	92.97	1.23	True	True	improved	better	0.928	0.787	maxbin2.Bin.053	7.02	0.2	99.99	1.43	601767.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__concoct.bin.034_sub	passed from the start	3437760	87.01	3.92	False	True	improved	better	0.911	0.829	maxbin2.Bin.003_sub	7.17	0.58	94.18	4.5	338598.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__concoct.bin.061_sub	passed from the start	2186447	54.96	1.05	False	True	improved	better	0.992	0.793	metabat2.bin.005	5.29	-0.04	60.25	1.01	550464.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__concoct.bin.101	passed from the start	3689301	84.14	0.43	False	True	altered	mixed	0.997	0.757	metabat2.bin.074	14.96	2.98	99.1	3.41	1168860.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__concoct.bin.104	passed from the start	7418414	97.34	0.8	True	True	improved	better	0.997	0.937	metabat2.bin.076	2.66	0.05	100.0	0.85	475160.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__maxbin2.Bin.001	passed from the start	3507479	94.48	0.1	True	True	improved	better	0.981	0.906	concoct.bin.009	5.2	0.42	99.68	0.52	290838.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__maxbin2.Bin.023_sub	passed from the start	2548098	80.55	4.52	False	True	altered	mixed	0.869	0.792	concoct.bin.037	-4.25	-3.41	76.3	1.11	247134.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__maxbin2.Bin.033	passed from the start	3983860	99.33	0.4	True	True	altered	similar	0.976	0.92	metabat2.bin.050	0.06	-0.18	99.39	0.22	243071.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__maxbin2.Bin.041	passed from the start	4986408	99.88	3.35	True	True	improved	better	0.975	0.934	concoct.bin.036	0.04	-1.44	99.92	1.91	222113.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__maxbin2.Bin.045	passed from the start	3134619	99.38	1.79	True	True	altered	similar	0.937	0.885	concoct.bin.093	-1.67	-0.85	97.71	0.94	184636.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__maxbin2.Bin.059_sub	passed from the start	3639031	97.36	7.02	False	True	altered	mixed	0.86	0.824	concoct.bin.000	-9.48	-3.1	87.88	3.92	157870.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__maxbin2.Bin.078	passed from the start	3544948	61.54	6.4	False	True	lost		0.449									candidate passes, not picked or trimmed too far
+R2_restored_C_black	R1_cg	R2_restored_C_black__metabat2.bin.011_sub	passed from the start	2934608	80.77	6.38	False	True	improved	better	0.992	0.91	metabat2.bin.011_sub	3.8	0.44	84.57	6.82	266845.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__metabat2.bin.063_sub	passed from the start	4113756	89.65	7.19	False	True	altered	mixed	0.744	0.727	concoct.bin.105_sub	-8.51	-5.63	81.14	1.56	97697.0		
+R2_restored_C_black	R1_cg	R2_restored_C_black__metabat2.bin.075_sub	rescued by refinement	2743150	72.24	4.36	False	True	altered	mixed	0.828	0.808	concoct.bin.007_sub	-3.63	-1.88	68.61	2.48	68327.0		
+R2_restored_C_black	R2_das	R2_restored_C_black__concoct.bin.031_sub	passed from the start	2866192	99.22	1.62	True	True	altered	worse	0.948	0.887	maxbin2.Bin.019	0.78	3.75	100.0	5.37	196235.0		
+R2_restored_C_black	R2_das	R2_restored_C_black__metabat2.bin.011_sub	passed from the start	2934608	80.77	6.38	False	True	improved	better	1.0	0.922	metabat2.bin.011_sub	3.02	0.69	83.79	7.07	248560.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__concoct.bin.017	passed from the start	3359909	92.97	1.23	True	True	improved	better	0.928	0.787	maxbin2.Bin.053	7.02	0.2	99.99	1.43	601767.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__concoct.bin.034_sub	passed from the start	3437760	87.01	3.92	False	True	improved	better	0.911	0.829	maxbin2.Bin.003_sub	7.17	0.58	94.18	4.5	338598.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__concoct.bin.061_sub	passed from the start	2186447	54.96	1.05	False	True	improved	better	0.992	0.793	metabat2.bin.005	5.29	-0.04	60.25	1.01	550464.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__concoct.bin.101	passed from the start	3689301	84.14	0.43	False	True	altered	mixed	0.997	0.757	metabat2.bin.074	14.96	2.98	99.1	3.41	1168860.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__concoct.bin.104	passed from the start	7418414	97.34	0.8	True	True	improved	better	0.997	0.937	metabat2.bin.076	2.66	0.05	100.0	0.85	475160.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__maxbin2.Bin.001	passed from the start	3507479	94.48	0.1	True	True	improved	better	0.981	0.906	concoct.bin.009	5.2	0.42	99.68	0.52	290838.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__maxbin2.Bin.023_sub	passed from the start	2548098	80.55	4.52	False	True	altered	mixed	0.869	0.792	concoct.bin.037	-4.25	-3.41	76.3	1.11	247134.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__maxbin2.Bin.033	passed from the start	3983860	99.33	0.4	True	True	altered	similar	0.976	0.92	metabat2.bin.050	0.06	-0.18	99.39	0.22	243071.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__maxbin2.Bin.041	passed from the start	4986408	99.88	3.35	True	True	improved	better	0.975	0.934	concoct.bin.036	0.04	-1.44	99.92	1.91	222113.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__maxbin2.Bin.045	passed from the start	3134619	99.38	1.79	True	True	altered	similar	0.937	0.885	concoct.bin.093	-1.67	-0.85	97.71	0.94	184636.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__maxbin2.Bin.059_sub	passed from the start	3639031	97.36	7.02	False	True	altered	mixed	0.86	0.824	concoct.bin.000	-9.48	-3.1	87.88	3.92	157870.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__maxbin2.Bin.078	passed from the start	3544948	61.54	6.4	False	True	lost		0.449									candidate passes, not picked or trimmed too far
+R2_restored_C_black	R2_cg	R2_restored_C_black__metabat2.bin.011_sub	passed from the start	2934608	80.77	6.38	False	True	improved	better	0.992	0.91	metabat2.bin.011_sub	3.8	0.44	84.57	6.82	266845.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__metabat2.bin.063_sub	passed from the start	4113756	89.65	7.19	False	True	altered	mixed	0.744	0.727	concoct.bin.105_sub	-8.51	-5.63	81.14	1.56	97697.0		
+R2_restored_C_black	R2_cg	R2_restored_C_black__metabat2.bin.075_sub	rescued by refinement	2743150	72.24	4.36	False	True	altered	mixed	0.828	0.808	concoct.bin.007_sub	-3.63	-1.88	68.61	2.48	68327.0		
+R2_restored_H2O	R1n_cg	R2_restored_H2O__metabat2.bin.031	passed from the start	2913259	83.96	2.27	False	True	improved	better	0.909	0.784	maxbin2.Bin.021	15.84	-1.1	99.8	1.17	466267.0		
+R2_restored_H2O	R1_cg	R2_restored_H2O__metabat2.bin.031	passed from the start	2913259	83.96	2.27	False	True	improved	better	0.909	0.784	maxbin2.Bin.021	15.84	-1.1	99.8	1.17	466267.0		
+R2_restored_H2O	R2_cg	R2_restored_H2O__metabat2.bin.031	passed from the start	2913259	83.96	2.27	False	True	improved	better	0.909	0.784	maxbin2.Bin.021	15.84	-1.1	99.8	1.17	466267.0		
+SF2_A_H2O	R1n_das	SF2_A_H2O__concoct.bin.066_sub	passed from the start	1068400	92.15	0.99	True	False	lost		0.0									candidate passes, not picked or trimmed too far
+SF2_A_H2O	R1n_das	SF2_A_H2O__concoct.bin.088_sub	passed from the start	2053091	74.24	0.81	False	True	altered	similar	0.917	0.876	metabat2.bin.047	-0.93	0.42	73.31	1.23	96830.0		
+SF2_A_H2O	R1n_das	SF2_A_H2O__maxbin2.Bin.006_sub	rescued by refinement	3090744	77.47	2.9	False	False	lost		0.005									candidate fails
+SF2_A_H2O	R1n_das	SF2_A_H2O__maxbin2.Bin.085_sub	rescued by refinement	1130686	88.22	9.92	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1n_das	SF2_A_H2O__maxbin2.Bin.089_sub	rescued by refinement	1778310	94.27	4.06	True	False	lost		0.0									candidate passes, not picked or trimmed too far
+SF2_A_H2O	R1n_das	SF2_A_H2O__maxbin2.Bin.102_sub	rescued by refinement	1486429	89.84	6.01	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1n_das	SF2_A_H2O__metabat2.bin.006_sub	rescued by refinement	1094367	82.98	6.73	False	False	lost		0.0									no candidate holds it
+SF2_A_H2O	R1n_das	SF2_A_H2O__metabat2.bin.011_sub	rescued by refinement	1060003	70.88	9.72	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1n_cg	SF2_A_H2O__concoct.bin.030	passed from the start	2674829	88.15	5.8	False	True	improved	better	0.951	0.942	metabat2.bin.005	11.85	-1.35	100.0	4.45	24377.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__concoct.bin.066_sub	passed from the start	1068400	92.15	0.99	True	True	altered	worse	0.869	0.594	metabat2.bin.031	1.52	6.59	93.67	7.58	495416.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__concoct.bin.088_sub	passed from the start	2053091	74.24	0.81	False	True	altered	similar	0.917	0.876	metabat2.bin.047	-0.93	0.42	73.31	1.23	96830.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__maxbin2.Bin.006_sub	rescued by refinement	3090744	77.47	2.9	False	False	lost		0.013									candidate fails
+SF2_A_H2O	R1n_cg	SF2_A_H2O__maxbin2.Bin.007_sub	passed from the start	3328750	78.8	3.9	False	True	altered	mixed	0.741	0.68	metabat2.bin.058	-10.86	-2.8	67.94	1.1	298569.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__maxbin2.Bin.085_sub	rescued by refinement	1130686	88.22	9.92	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1n_cg	SF2_A_H2O__maxbin2.Bin.089_sub	rescued by refinement	1778310	94.27	4.06	True	True	altered	mixed	0.72	0.682	metabat2.bin.013	-18.76	-2.38	75.51	1.68	99371.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__maxbin2.Bin.092	passed from the start	2009521	96.91	4.82	True	True	altered	mixed	0.721	0.721	metabat2.bin.023	-18.34	-4.21	78.57	0.61	0.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__maxbin2.Bin.102_sub	rescued by refinement	1486429	89.84	6.01	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1n_cg	SF2_A_H2O__maxbin2.Bin.107	passed from the start	2062683	99.95	0.15	True	True	altered	similar	0.977	0.942	concoct.bin.002	0.04	-0.02	99.99	0.13	76995.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__metabat2.bin.006_sub	rescued by refinement	1094367	82.98	6.73	False	False	lost		0.0									no candidate holds it
+SF2_A_H2O	R1n_cg	SF2_A_H2O__metabat2.bin.011_sub	rescued by refinement	1060003	70.88	9.72	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1n_cg	SF2_A_H2O__metabat2.bin.038_sub	passed from the start	1529708	59.03	0.5	False	True	altered	similar	1.0	0.948	metabat2.bin.038	1.36	0.58	60.39	1.08	83075.0		
+SF2_A_H2O	R1n_cg	SF2_A_H2O__metabat2.bin.052	passed from the start	1904414	99.07	0.3	True	True	altered	similar	0.959	0.816	maxbin2.Bin.080	0.93	0.14	100.0	0.44	332149.0		
+SF2_A_H2O	R1_das	SF2_A_H2O__concoct.bin.066_sub	passed from the start	1068400	92.15	0.99	True	False	lost		0.0									candidate passes, not picked or trimmed too far
+SF2_A_H2O	R1_das	SF2_A_H2O__concoct.bin.088_sub	passed from the start	2053091	74.24	0.81	False	True	altered	similar	0.908	0.906	metabat2.bin.047_sub	-0.86	0.19	73.38	1.0	2684.0		
+SF2_A_H2O	R1_das	SF2_A_H2O__maxbin2.Bin.085_sub	rescued by refinement	1130686	88.22	9.92	False	True	altered	mixed	0.532	0.521	metabat2.bin.049	-30.13	-9.29	58.09	0.63	22787.0		
+SF2_A_H2O	R1_das	SF2_A_H2O__metabat2.bin.006_sub	rescued by refinement	1094367	82.98	6.73	False	False	lost		0.0									no candidate holds it
+SF2_A_H2O	R1_das	SF2_A_H2O__metabat2.bin.011_sub	rescued by refinement	1060003	70.88	9.72	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1_das	SF2_A_H2O__metabat2.bin.052	passed from the start	1904414	99.07	0.3	True	True	altered	similar	0.959	0.841	maxbin2.Bin.080	0.84	0.04	99.91	0.34	267429.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__concoct.bin.030	passed from the start	2674829	88.15	5.8	False	True	improved	better	0.938	0.937	metabat2.bin.005	11.85	-2.36	100.0	3.44	3041.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__concoct.bin.066_sub	passed from the start	1068400	92.15	0.99	True	True	altered	worse	0.856	0.627	metabat2.bin.031_sub	-1.52	2.89	90.63	3.88	391693.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__concoct.bin.088_sub	passed from the start	2053091	74.24	0.81	False	True	altered	worse	0.906	0.905	metabat2.bin.047_sub	-6.89	0.24	67.35	1.05	2684.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__maxbin2.Bin.007_sub	passed from the start	3328750	78.8	3.9	False	True	altered	mixed	0.741	0.698	metabat2.bin.058	-11.15	-3.68	67.65	0.22	206931.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__maxbin2.Bin.085_sub	rescued by refinement	1130686	88.22	9.92	False	True	altered	mixed	0.532	0.521	metabat2.bin.049	-30.13	-9.29	58.09	0.63	22787.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__maxbin2.Bin.092	passed from the start	2009521	96.91	4.82	True	True	altered	mixed	0.721	0.721	metabat2.bin.023	-18.34	-4.21	78.57	0.61	0.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__metabat2.bin.006_sub	rescued by refinement	1094367	82.98	6.73	False	False	lost		0.0									no candidate holds it
+SF2_A_H2O	R1_cg	SF2_A_H2O__metabat2.bin.011_sub	rescued by refinement	1060003	70.88	9.72	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R1_cg	SF2_A_H2O__metabat2.bin.022	passed from the start	2955269	93.82	1.26	True	True	improved	better	0.827	0.786	maxbin2.Bin.001	5.28	0.92	99.1	2.18	156034.0		
+SF2_A_H2O	R1_cg	SF2_A_H2O__metabat2.bin.052	passed from the start	1904414	99.07	0.3	True	True	altered	similar	0.959	0.841	maxbin2.Bin.080	0.84	0.04	99.91	0.34	267429.0		
+SF2_A_H2O	R2_das	SF2_A_H2O__concoct.bin.066_sub	passed from the start	1068400	92.15	0.99	True	False	lost		0.0									candidate passes, not picked or trimmed too far
+SF2_A_H2O	R2_das	SF2_A_H2O__concoct.bin.088_sub	passed from the start	2053091	74.24	0.81	False	True	altered	similar	0.908	0.906	metabat2.bin.047_sub	-0.86	0.19	73.38	1.0	2684.0		
+SF2_A_H2O	R2_das	SF2_A_H2O__maxbin2.Bin.085_sub	rescued by refinement	1130686	88.22	9.92	False	True	altered	mixed	0.532	0.521	metabat2.bin.049	-30.13	-9.29	58.09	0.63	22787.0		
+SF2_A_H2O	R2_das	SF2_A_H2O__metabat2.bin.006_sub	rescued by refinement	1094367	82.98	6.73	False	False	lost		0.0									no candidate holds it
+SF2_A_H2O	R2_das	SF2_A_H2O__metabat2.bin.011_sub	rescued by refinement	1060003	70.88	9.72	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R2_das	SF2_A_H2O__metabat2.bin.052	passed from the start	1904414	99.07	0.3	True	True	altered	similar	0.959	0.841	maxbin2.Bin.080	0.84	0.04	99.91	0.34	267429.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__concoct.bin.030	passed from the start	2674829	88.15	5.8	False	True	improved	better	0.938	0.937	metabat2.bin.005	11.85	-2.36	100.0	3.44	3041.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__concoct.bin.066_sub	passed from the start	1068400	92.15	0.99	True	True	altered	worse	0.856	0.627	metabat2.bin.031_sub	-1.52	2.89	90.63	3.88	391693.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__concoct.bin.088_sub	passed from the start	2053091	74.24	0.81	False	True	altered	worse	0.906	0.905	metabat2.bin.047_sub	-6.89	0.24	67.35	1.05	2684.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__maxbin2.Bin.007_sub	passed from the start	3328750	78.8	3.9	False	True	altered	mixed	0.741	0.698	metabat2.bin.058	-11.15	-3.68	67.65	0.22	206931.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__maxbin2.Bin.085_sub	rescued by refinement	1130686	88.22	9.92	False	True	altered	mixed	0.532	0.521	metabat2.bin.049	-30.13	-9.29	58.09	0.63	22787.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__maxbin2.Bin.092	passed from the start	2009521	96.91	4.82	True	True	altered	mixed	0.721	0.721	metabat2.bin.023	-18.34	-4.21	78.57	0.61	0.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__metabat2.bin.006_sub	rescued by refinement	1094367	82.98	6.73	False	False	lost		0.0									no candidate holds it
+SF2_A_H2O	R2_cg	SF2_A_H2O__metabat2.bin.011_sub	rescued by refinement	1060003	70.88	9.72	False	False	lost		0.0									candidate fails
+SF2_A_H2O	R2_cg	SF2_A_H2O__metabat2.bin.022	passed from the start	2955269	93.82	1.26	True	True	improved	better	0.827	0.786	maxbin2.Bin.001	5.28	0.92	99.1	2.18	156034.0		
+SF2_A_H2O	R2_cg	SF2_A_H2O__metabat2.bin.052	passed from the start	1904414	99.07	0.3	True	True	altered	similar	0.959	0.841	maxbin2.Bin.080	0.84	0.04	99.91	0.34	267429.0		
+SF2_C_H2O	R1n_das	SF2_C_H2O__maxbin2.Bin.096	rescued by refinement	1003009	71.2	1.47	False	False	lost		0.0									candidate fails
+SF2_C_H2O	R1n_das	SF2_C_H2O__metabat2.bin.025	passed from the start	1623467	72.77	0.98	False	True	altered	mixed	1.0	0.921	metabat2.bin.025	5.05	6.93	77.82	7.91	138675.0		
+SF2_C_H2O	R1n_das	SF2_C_H2O__metabat2.bin.028_sub	passed from the start	932170	92.46	0.85	True	True	altered	worse	1.0	0.891	metabat2.bin.028_sub	0.61	2.63	93.07	3.48	114375.0		
+SF2_C_H2O	R1n_das	SF2_C_H2O__metabat2.bin.046	passed from the start	1434138	71.31	2.67	False	True	altered	similar	1.0	0.946	metabat2.bin.046	-0.03	0.07	71.28	2.74	81931.0		
+SF2_C_H2O	R1n_das	SF2_C_H2O__metabat2.bin.049_sub	passed from the start	1812296	81.33	3.25	False	False	lost		0.0									candidate passes, not picked or trimmed too far
+SF2_C_H2O	R1n_das	SF2_C_H2O__metabat2.bin.061	rescued by refinement	2692303	95.22	2.12	True	False	lost		0.0									candidate fails
+SF2_C_H2O	R1n_cg	SF2_C_H2O__maxbin2.Bin.061	passed from the start	2221668	99.41	0.09	True	True	altered	similar	0.85	0.774	concoct.bin.120	-0.94	0.12	98.47	0.21	217675.0		
+SF2_C_H2O	R1n_cg	SF2_C_H2O__maxbin2.Bin.096	rescued by refinement	1003009	71.2	1.47	False	False	lost		0.0									candidate fails
+SF2_C_H2O	R1n_cg	SF2_C_H2O__maxbin2.Bin.097	passed from the start	1758129	89.19	3.14	False	True	altered	mixed	0.745	0.726	metabat2.bin.047	-8.91	-2.35	80.28	0.79	44778.0		
+SF2_C_H2O	R1n_cg	SF2_C_H2O__metabat2.bin.025	passed from the start	1623467	72.77	0.98	False	True	altered	mixed	1.0	0.921	metabat2.bin.025	5.05	6.93	77.82	7.91	138675.0		
+SF2_C_H2O	R1n_cg	SF2_C_H2O__metabat2.bin.028_sub	passed from the start	932170	92.46	0.85	True	True	altered	worse	1.0	0.883	metabat2.bin.028	0.61	2.63	93.07	3.48	122944.0		
+SF2_C_H2O	R1n_cg	SF2_C_H2O__metabat2.bin.046	passed from the start	1434138	71.31	2.67	False	True	altered	similar	1.0	0.946	metabat2.bin.046	-0.03	0.07	71.28	2.74	81931.0		
+SF2_C_H2O	R1n_cg	SF2_C_H2O__metabat2.bin.061	rescued by refinement	2692303	95.22	2.12	True	False	lost		0.0									candidate fails
+SF2_C_H2O	R1_das	SF2_C_H2O__maxbin2.Bin.101	passed from the start	748743	72.43	0.0	False	True	altered	mixed	1.0	0.574	metabat2.bin.007	15.0	4.78	87.43	4.78	555672.0		
+SF2_C_H2O	R1_cg	SF2_C_H2O__maxbin2.Bin.097	passed from the start	1758129	89.19	3.14	False	True	altered	mixed	0.745	0.74	metabat2.bin.047	-14.39	-3.05	74.8	0.09	10001.0		
+SF2_C_H2O	R2_das	SF2_C_H2O__maxbin2.Bin.101	passed from the start	748743	72.43	0.0	False	True	altered	mixed	1.0	0.574	metabat2.bin.007	15.0	4.78	87.43	4.78	555672.0		
+SF2_C_H2O	R2_cg	SF2_C_H2O__maxbin2.Bin.097	passed from the start	1758129	89.19	3.14	False	True	altered	mixed	0.745	0.74	metabat2.bin.047	-14.39	-3.05	74.8	0.09	10001.0		

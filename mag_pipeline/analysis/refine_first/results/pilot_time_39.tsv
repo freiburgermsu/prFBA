@@ -1,0 +1,6 @@
+option	parts	fresh_samples	hours_per_sample_mean	hours_per_sample_min	hours_per_sample_max	mean_min_binning	mean_min_score_Q	mean_min_F0	scale_factor	lane_hours_39	days_39_three_samples_at_once	mean_min_score_prod	mean_min_F1	mean_min_R1	mean_min_R2	mean_min_self
+F0	binning+score_Q+F0	5	3.24	1.79	4.14	154.5	25.4	14.4	7.34	119.0	1.6					
+F1	binning+score_prod+score_Q+F1	5	4.99	3.4	6.52	154.5	25.4		7.34	183.0	2.5	62.8	56.6			
+R1	score_prod+R1	5	1.61	0.98	2.33				7.34	59.0	0.8	62.8		34.0		
+R2 (both second rounds)	binning+score_prod+score_Q+R1+R2	5	5.89	3.92	7.8	154.5	25.4		7.34	216.0	3.0	62.8		34.0	76.7	
+self (cache filled by production's bins)	self	5	0.37	0.23	0.56				7.34	13.0	0.2					22.0

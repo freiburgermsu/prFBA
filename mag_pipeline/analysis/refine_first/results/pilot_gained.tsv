@@ -1,0 +1,966 @@
+sample	arm	bin	hash	source	n_contigs	bp	comp	cont	css	hq	cls	holds_production	species_across
+R1_A_D1	F0_pre	cc1000_Q.cc.109_sub	d029a909f4722b53	second round	1029	1633038	53.01	4.97	0.42	False	new		247
+R1_A_D1	F0_pre	cc1000_Q.cc.114	6955749296721797	second round	1087	1949864	71.77	1.37	0.0	False	new		187
+R1_A_D1	F0_pre	cc1000_Q.cc.117	1203468349e3957d	second round	1114	2481030	79.04	2.83	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	F0_pre	cc1000_Q.cc.143_sub	0d839d3830a269b2	second round	1498	2980595	60.73	5.02	0.41	False	new		233
+R1_A_D1	F0_pre	cc1000_Q.cc.149	23c23322506d9f33	second round	575	1440705	80.99	2.11	0.21	False	rescued	R1_A_D1__maxbin2.Bin.074:0.89	182
+R1_A_D1	F0_pre	cc1000_Q.cc.23	0ffff083a310ece4	second round	118	948254	93.49	0.98	0.24	True	rescued		173
+R1_A_D1	F0_pre	cc1000_Q.cc.43	a2476f1cc9d8d860	second round	969	2310322	81.11	4.48	0.41	False	rescued	R1_A_D1__maxbin2.Bin.088_sub:0.64	188
+R1_A_D1	F0_pre	cc1000_Q.cc.59	267f300db1fef52d	second round	325	1509659	92.32	7.48	0.39	False	rescued	R1_A_D1__maxbin2.Bin.070:0.83	183
+R1_A_D1	F0_pre	cc1000_Q.cc.6	966757afdaa0ee36	second round	684	2843487	84.27	3.77	0.17	False	rescued	R1_A_D1__concoct.bin.058_sub:0.59	185
+R1_A_D1	F0_pre	cc1000_Q.cc.93	348973f67b1f79b2	second round	404	917435	57.57	3.11	0.33	False	new		229
+R1_A_D1	F0_pre	cc1000_Q.cc.94	676fa22666919d32	second round	632	3580989	93.95	0.29	0.43	True	rescued	R1_A_D1__maxbin2.Bin.057:0.96	59
+R1_A_D1	F0_pre	mb1500_Q.bin.2_sub	0a9f3773931c9702	second round	869	3563019	94.42	9.57	0.45	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.80	190
+R1_A_D1	F0_pre	mb1500_Q.bin.40	0427104ffd6082fb	second round	361	3611157	94.82	7.56	0.0	False	new		106
+R1_A_D1	F0	cc1000_Q.cc.114	a1b64a63b3856dc1	second round	1084	1944431	71.77	1.37	0.0	False	new		187
+R1_A_D1	F0	cc1000_Q.cc.117	5c181b0f5af121d8	second round	1110	2474829	79.67	2.8	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	F0	cc1000_Q.cc.143_sub	7df5bba7cda9cc0c	second round	1282	2574709	59.75	3.87	0.44	False	new		233
+R1_A_D1	F0	cc1000_Q.cc.149	e90545ef66e715ee	second round	572	1433801	81.12	2.12	0.21	False	rescued	R1_A_D1__maxbin2.Bin.074:0.89	182
+R1_A_D1	F0	cc1000_Q.cc.23	0ffff083a310ece4	second round	118	948254	93.49	0.98	0.24	True	rescued		173
+R1_A_D1	F0	cc1000_Q.cc.43	abae6b4a8f060558	second round	966	2305559	81.71	4.72	0.41	False	rescued	R1_A_D1__maxbin2.Bin.088_sub:0.64	188
+R1_A_D1	F0	cc1000_Q.cc.59	d62b593c3f63f266	second round	319	1485995	92.32	7.47	0.38	False	rescued	R1_A_D1__maxbin2.Bin.070:0.83	183
+R1_A_D1	F0	cc1000_Q.cc.6	d5e6462e692c3056	second round	678	2825511	84.27	3.55	0.1	False	rescued	R1_A_D1__concoct.bin.058_sub:0.59	185
+R1_A_D1	F0	cc1000_Q.cc.93	2cb16178b25eadb7	second round	400	906177	57.57	3.11	0.33	False	new		229
+R1_A_D1	F0	cc1000_Q.cc.94	19a1cecaf159658e	second round	590	3460636	93.2	0.2	0.43	True	rescued	R1_A_D1__maxbin2.Bin.057:0.96	59
+R1_A_D1	F0	mb1500_Q.bin.2_sub	95ae7f0999f57775	second round	868	3561518	94.42	9.68	0.45	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.80	190
+R1_A_D1	F0	mb1500_Q.bin.40	b2c0ed7c460eb600	second round	329	3367150	85.54	4.83	0.0	False	new		106
+R1_A_D1	F1n_das	cc1000_Q.cc.109_sub	d029a909f4722b53	second round	1029	1633038	53.01	4.97	0.42	False	new		247
+R1_A_D1	F1n_das	cc1000_Q.cc.114	6955749296721797	second round	1087	1949864	71.77	1.37	0.0	False	new		187
+R1_A_D1	F1n_das	cc1000_Q.cc.117	1203468349e3957d	second round	1114	2481030	79.04	2.83	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	F1n_das	cc1000_Q.cc.143_sub	a67877038e8a7b1a	second round	1524	3043508	63.72	5.08	0.42	False	new		233
+R1_A_D1	F1n_das	cc1000_Q.cc.149	23c23322506d9f33	second round	575	1440705	80.99	2.11	0.21	False	rescued	R1_A_D1__maxbin2.Bin.074:0.89	182
+R1_A_D1	F1n_das	cc1000_Q.cc.23	0ffff083a310ece4	second round	118	948254	93.49	0.98	0.24	True	rescued		173
+R1_A_D1	F1n_das	cc1000_Q.cc.43	a2476f1cc9d8d860	second round	969	2310322	81.11	4.48	0.41	False	rescued	R1_A_D1__maxbin2.Bin.088_sub:0.64	188
+R1_A_D1	F1n_das	cc1000_Q.cc.59	267f300db1fef52d	second round	325	1509659	92.32	7.48	0.39	False	rescued	R1_A_D1__maxbin2.Bin.070:0.83	183
+R1_A_D1	F1n_das	cc1000_Q.cc.6	966757afdaa0ee36	second round	684	2843487	84.27	3.77	0.17	False	rescued	R1_A_D1__concoct.bin.058_sub:0.59	185
+R1_A_D1	F1n_das	cc1000_Q.cc.93	348973f67b1f79b2	second round	404	917435	57.57	3.11	0.33	False	new		229
+R1_A_D1	F1n_das	cc1000_Q.cc.94	676fa22666919d32	second round	632	3580989	93.95	0.29	0.43	True	rescued	R1_A_D1__maxbin2.Bin.057:0.96	59
+R1_A_D1	F1n_das	concoct.bin.040_sub	cf6e016f76fd525f	second round	482	1942430	61.3	1.0	0.17	False	rescued		195
+R1_A_D1	F1n_das	mb1500_Q.bin.2_sub	0a9f3773931c9702	second round	869	3563019	94.42	9.57	0.45	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.80	190
+R1_A_D1	F1n_das	mb1500_Q.bin.40	0427104ffd6082fb	second round	361	3611157	94.82	7.56	0.0	False	new		106
+R1_A_D1	F1n_cg	cc1000_Q.cc.94	676fa22666919d32	second round	632	3580989	93.95	0.29	0.43	True	rescued	R1_A_D1__maxbin2.Bin.057:0.96	59
+R1_A_D1	F1n_cg	cc1000_Q.cc.23	0ffff083a310ece4	second round	118	948254	93.49	0.98	0.24	True	rescued		173
+R1_A_D1	F1n_cg	cc1000_Q.cc.149	23c23322506d9f33	second round	575	1440705	80.99	2.11	0.21	False	rescued	R1_A_D1__maxbin2.Bin.074:0.89	182
+R1_A_D1	F1n_cg	mb1500_Q.bin.74	1694d90e217f4cde	second round	235	867446	83.42	2.84	0.35	False	rescued	R1_A_D1__maxbin2.Bin.070:0.80	183
+R1_A_D1	F1n_cg	cc1000_Q.cc.6	966757afdaa0ee36	second round	684	2843487	84.27	3.77	0.17	False	rescued	R1_A_D1__concoct.bin.058_sub:0.59	185
+R1_A_D1	F1n_cg	cc1000_Q.cc.114	6955749296721797	second round	1087	1949864	71.77	1.37	0.0	False	new		187
+R1_A_D1	F1n_cg	cc1000_Q.cc.117	1203468349e3957d	second round	1114	2481030	79.04	2.83	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	F1n_cg	metabat2.bin.090_sub	11dcb951c0b739ce	second round	355	3681228	92.02	6.31	0.0	False	new		106
+R1_A_D1	F1n_cg	cc1000_Q.cc.43	a2476f1cc9d8d860	second round	969	2310322	81.11	4.48	0.41	False	rescued	R1_A_D1__maxbin2.Bin.088_sub:0.64	188
+R1_A_D1	F1n_cg	concoct.bin.040	3cbd8d172bb3c696	second round	483	1945478	61.3	1.0	0.16	False	rescued		195
+R1_A_D1	F1n_cg	metabat2.bin.071_sub	4d669e08770b2b06	second round	470	2731087	78.82	4.93	0.31	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.70	190
+R1_A_D1	F1n_cg	mx1000_Q.Bin.013	d81f94bd0fcbc602	second round	83	764791	60.34	2.78	0.0	False	new		220
+R1_A_D1	F1n_cg	cc1000_Q.cc.93_sub	d296e0b08e49cd43	second round	403	915563	57.57	3.07	0.33	False	new		229
+R1_A_D1	F1n_cg	cc1000_Q.cc.143_sub	7a7602909a10e667	second round	1526	3048200	63.72	5.13	0.42	False	new		233
+R1_A_D1	F1n_cg	maxbin2.Bin.028	6187918a01c8c3e9	second round	318	2160074	67.75	7.11	0.15	False	new		43
+R1_A_D1	F1n_cg	cc1000_Q.cc.109	d14ac41376aee9a8	second round	1030	1634676	53.01	5.22	0.42	False	new		247
+R1_A_D1	F1n_cg	cc1000_Q.cc.85_sub	b9f20c4b00e20e81	second round	140	762138	53.55	5.71	0.0	False	new		252
+R1_A_D1	F1n_cg	cc1000_Q.cc.113	19ecf3a2c6f1bee9	second round	317	563727	54.25	6.59	0.07	False	new		256
+R1_A_D1	F1n_cg	mx1000_Q.Bin.009	1284b19151593b33	second round	99	796463	50.44	7.28	0.1	False	new		271
+R1_A_D1	F1_das	cc1000_Q.cc.100	e824861dc8f1f8a7	second round	788	1481149	64.43	1.39	0.45	False	new		192
+R1_A_D1	F1_das	cc1000_Q.cc.114	002e8d4c14266b29	second round	1083	1942327	71.77	1.37	0.0	False	new		187
+R1_A_D1	F1_das	cc1000_Q.cc.117	5c181b0f5af121d8	second round	1110	2474829	79.67	2.8	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	F1_das	cc1000_Q.cc.143_sub	c6c1e24b1b52e50d	second round	1304	2633886	59.69	3.99	0.45	False	new		233
+R1_A_D1	F1_das	cc1000_Q.cc.149	c4450b0328fc4209	second round	571	1432061	81.12	2.12	0.21	False	rescued	R1_A_D1__maxbin2.Bin.074:0.89	182
+R1_A_D1	F1_das	cc1000_Q.cc.16	9f9614e4784e7c9f	second round	948	1608335	53.87	2.15	0.44	False	new		227
+R1_A_D1	F1_das	cc1000_Q.cc.23	0ffff083a310ece4	second round	118	948254	93.49	0.98	0.24	True	rescued		173
+R1_A_D1	F1_das	cc1000_Q.cc.29_sub	db29769c68d27401	second round	761	1352615	53.21	2.08	0.0	False	new		225
+R1_A_D1	F1_das	cc1000_Q.cc.43	abae6b4a8f060558	second round	966	2305559	81.71	4.72	0.41	False	rescued	R1_A_D1__maxbin2.Bin.088_sub:0.64	188
+R1_A_D1	F1_das	cc1000_Q.cc.59	d62b593c3f63f266	second round	319	1485995	92.32	7.47	0.38	False	rescued	R1_A_D1__maxbin2.Bin.070:0.83	183
+R1_A_D1	F1_das	cc1000_Q.cc.6	d8c20ffbaffc24c6	second round	679	2828728	84.27	3.55	0.1	False	rescued	R1_A_D1__concoct.bin.058_sub:0.59	185
+R1_A_D1	F1_das	cc1000_Q.cc.93	408e980ea4fcc22f	second round	399	904467	57.57	3.11	0.32	False	new		229
+R1_A_D1	F1_das	cc1000_Q.cc.94	19a1cecaf159658e	second round	590	3460636	93.2	0.2	0.43	True	rescued	R1_A_D1__maxbin2.Bin.057:0.96	59
+R1_A_D1	F1_das	concoct.bin.040	69ec67b52d92f69a	second round	481	1939271	61.3	1.0	0.16	False	rescued		195
+R1_A_D1	F1_das	maxbin2.Bin.075_sub	4f9812e133d5ccc3	second round	921	3027711	84.02	9.07	0.45	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.99	190
+R1_A_D1	F1_das	mb1500_Q.bin.19_sub	0ef361e6a1312928	second round	705	1801077	62.65	6.68	0.41	False	new		244
+R1_A_D1	F1_das	mb1500_Q.bin.40	a0040d4c0fb3c905	second round	327	3348716	84.94	4.98	0.0	False	new		106
+R1_A_D1	F1_cg	cc1000_Q.cc.94	19a1cecaf159658e	second round	590	3460636	93.2	0.2	0.43	True	rescued	R1_A_D1__maxbin2.Bin.057:0.96	59
+R1_A_D1	F1_cg	cc1000_Q.cc.23	0ffff083a310ece4	second round	118	948254	93.49	0.98	0.24	True	rescued		173
+R1_A_D1	F1_cg	cc1000_Q.cc.149	c4450b0328fc4209	second round	571	1432061	81.12	2.12	0.21	False	rescued	R1_A_D1__maxbin2.Bin.074:0.89	182
+R1_A_D1	F1_cg	mb1500_Q.bin.74	003fa456582bf2cf	second round	233	862752	83.42	2.83	0.32	False	rescued	R1_A_D1__maxbin2.Bin.070:0.80	183
+R1_A_D1	F1_cg	cc1000_Q.cc.6	d8c20ffbaffc24c6	second round	679	2828728	84.27	3.55	0.1	False	rescued	R1_A_D1__concoct.bin.058_sub:0.59	185
+R1_A_D1	F1_cg	cc1000_Q.cc.117	5c181b0f5af121d8	second round	1110	2474829	79.67	2.8	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	F1_cg	cc1000_Q.cc.114	002e8d4c14266b29	second round	1083	1942327	71.77	1.37	0.0	False	new		187
+R1_A_D1	F1_cg	mb1500_Q.bin.73_sub	b8dc9d51645f1b71	second round	668	1921845	72.1	1.86	0.37	False	rescued	R1_A_D1__maxbin2.Bin.088_sub:0.53	188
+R1_A_D1	F1_cg	metabat2.bin.090_sub	11dcb951c0b739ce	second round	355	3681228	92.02	6.31	0.0	False	new		106
+R1_A_D1	F1_cg	cc1000_Q.cc.100	e824861dc8f1f8a7	second round	788	1481149	64.43	1.39	0.45	False	new		192
+R1_A_D1	F1_cg	concoct.bin.031	8e8321895ff92998	second round	521	2822344	78.22	4.15	0.37	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.69	190
+R1_A_D1	F1_cg	concoct.bin.040	69ec67b52d92f69a	second round	481	1939271	61.3	1.0	0.16	False	rescued		195
+R1_A_D1	F1_cg	mx1000_Q.Bin.013	d81f94bd0fcbc602	second round	83	764791	60.34	2.78	0.0	False	new		220
+R1_A_D1	F1_cg	cc1000_Q.cc.29	85543546a35ed3b9	second round	771	1367220	53.41	2.05	0.0	False	new		225
+R1_A_D1	F1_cg	cc1000_Q.cc.16	9f9614e4784e7c9f	second round	948	1608335	53.87	2.15	0.44	False	new		227
+R1_A_D1	F1_cg	cc1000_Q.cc.143_sub	0d3aef5e4f94b3ed	second round	1310	2640936	59.83	3.99	0.45	False	new		233
+R1_A_D1	F1_cg	cc1000_Q.cc.93_sub	aff318ffd8f00c28	second round	396	896712	57.32	3.07	0.32	False	new		229
+R1_A_D1	F1_cg	maxbin2.Bin.028	6187918a01c8c3e9	second round	318	2160074	67.75	7.11	0.15	False	new		43
+R1_A_D1	F1_cg	mb1500_Q.bin.19_sub	0ef361e6a1312928	second round	705	1801077	62.65	6.68	0.41	False	new		244
+R1_A_D1	F1_cg	cc1000_Q.cc.85_sub	b9f20c4b00e20e81	second round	140	762138	53.55	5.71	0.0	False	new		252
+R1_A_D1	F1_cg	cc1000_Q.cc.113	19ecf3a2c6f1bee9	second round	317	563727	54.25	6.59	0.07	False	new		256
+R1_A_D1	F1_cg	mx1000_Q.Bin.009	a6ec713547e178c4	second round	97	790861	50.44	7.23	0.15	False	new		271
+R1_A_D1	R1n_das	concoct.bin.009	9017a0b6da08d774	first round	88	912909	87.32	0.58	0.26	False	rescued		173
+R1_A_D1	R1n_das	concoct.bin.040	3cbd8d172bb3c696	first round	483	1945478	61.3	1.0	0.16	False	rescued		195
+R1_A_D1	R1n_das	concoct.bin.080_sub	f60e6e843d6acd59	first round	204	825655	55.19	0.55	0.2	False	rescued	R1_A_D1__maxbin2.Bin.074:0.53	182
+R1_A_D1	R1n_das	maxbin2.Bin.059	4bc2cbe0d4674ae7	first round	541	2136394	60.2	1.76	0.11	False	rescued		185
+R1_A_D1	R1n_das	metabat2.bin.071_sub	17d1a87244f9db18	first round	488	2828574	82.72	4.66	0.29	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.70	190
+R1_A_D1	R1n_das	metabat2.bin.090	301f90fe24a758da	first round	356	3684144	92.04	6.31	0.0	False	new		106
+R1_A_D1	R1n_das	metabat2.bin.104_sub	d3529ccbddc23020	first round	430	3089800	88.07	0.12	0.39	False	rescued	R1_A_D1__maxbin2.Bin.057:0.87	59
+R1_A_D1	R1n_das	metabat2.bin.105	da1c556860379ce7	first round	139	662800	68.27	1.91	0.18	False	rescued	R1_A_D1__maxbin2.Bin.070:0.64	183
+R1_A_D1	R1n_cg	metabat2.bin.104_sub	d3529ccbddc23020	first round	430	3089800	88.07	0.12	0.39	False	rescued	R1_A_D1__maxbin2.Bin.057:0.87	59
+R1_A_D1	R1n_cg	concoct.bin.009	9017a0b6da08d774	first round	88	912909	87.32	0.58	0.26	False	rescued		173
+R1_A_D1	R1n_cg	metabat2.bin.090	301f90fe24a758da	first round	356	3684144	92.04	6.31	0.0	False	new		106
+R1_A_D1	R1n_cg	concoct.bin.101	2d694126c4b74c65	first round	138	657275	69.86	1.9	0.16	False	rescued	R1_A_D1__maxbin2.Bin.070:0.63	183
+R1_A_D1	R1n_cg	metabat2.bin.071	99f6fcce98d01796	first round	489	2833777	82.72	4.66	0.29	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.70	190
+R1_A_D1	R1n_cg	concoct.bin.040_sub	e99b0fda13b6586f	first round	482	1940275	61.3	0.88	0.16	False	rescued		195
+R1_A_D1	R1n_cg	concoct.bin.080	aed0924938cf8255	first round	206	836203	55.22	0.51	0.2	False	rescued	R1_A_D1__maxbin2.Bin.074:0.53	182
+R1_A_D1	R1n_cg	maxbin2.Bin.059	4bc2cbe0d4674ae7	first round	541	2136394	60.2	1.76	0.11	False	rescued		185
+R1_A_D1	R1n_cg	concoct.bin.111_sub	2ad346dcbdaf568f	first round	154	879494	63.42	4.52	0.0	False	new		232
+R1_A_D1	R1n_cg	maxbin2.Bin.028_sub	16483ade6df76e19	first round	320	2187569	67.75	7.38	0.15	False	new		43
+R1_A_D1	R1_das	concoct.bin.013	b96d05425542409f	first round	320	1261181	56.92	0.54	0.39	False	rescued		188
+R1_A_D1	R1_das	concoct.bin.040	69ec67b52d92f69a	first round	481	1939271	61.3	1.0	0.16	False	rescued		195
+R1_A_D1	R1_das	concoct.bin.080	b4b8f8876f9b23ce	first round	204	830499	55.81	0.51	0.19	False	rescued	R1_A_D1__maxbin2.Bin.074:0.52	182
+R1_A_D1	R1_das	maxbin2.Bin.059	d58a8c55fdb8298d	first round	527	2108070	60.2	1.28	0.11	False	rescued		185
+R1_A_D1	R1_das	maxbin2.Bin.075_sub	a9a8201d7005da0c	first round	923	3030857	84.02	9.07	0.45	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:1.00	190
+R1_A_D1	R1_das	metabat2.bin.036	805ecc0fb9c35234	first round	78	868396	83.57	0.47	0.32	False	rescued		173
+R1_A_D1	R1_das	metabat2.bin.090	301f90fe24a758da	first round	356	3684144	92.04	6.31	0.0	False	new		106
+R1_A_D1	R1_das	metabat2.bin.104	a188ee7c2a50da36	first round	404	2992638	87.73	0.05	0.38	False	rescued	R1_A_D1__maxbin2.Bin.057:0.87	59
+R1_A_D1	R1_das	metabat2.bin.105	c95fa556d40c3a5c	first round	137	653318	73.67	1.89	0.17	False	rescued	R1_A_D1__maxbin2.Bin.070:0.63	183
+R1_A_D1	R1_cg	metabat2.bin.104	a188ee7c2a50da36	first round	404	2992638	87.73	0.05	0.38	False	rescued	R1_A_D1__maxbin2.Bin.057:0.87	59
+R1_A_D1	R1_cg	concoct.bin.009	68db3bd9e36dd5c4	first round	86	905046	87.18	0.59	0.24	False	rescued		173
+R1_A_D1	R1_cg	metabat2.bin.105	c95fa556d40c3a5c	first round	137	653318	73.67	1.89	0.17	False	rescued	R1_A_D1__maxbin2.Bin.070:0.63	183
+R1_A_D1	R1_cg	metabat2.bin.090	301f90fe24a758da	first round	356	3684144	92.04	6.31	0.0	False	new		106
+R1_A_D1	R1_cg	metabat2.bin.071	99f6fcce98d01796	first round	489	2833777	82.72	4.66	0.29	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.70	190
+R1_A_D1	R1_cg	concoct.bin.040_sub	f08979c736bbf323	first round	480	1934068	61.3	0.88	0.16	False	rescued		195
+R1_A_D1	R1_cg	concoct.bin.013	b96d05425542409f	first round	320	1261181	56.92	0.54	0.39	False	rescued		188
+R1_A_D1	R1_cg	maxbin2.Bin.059	d58a8c55fdb8298d	first round	527	2108070	60.2	1.28	0.11	False	rescued		185
+R1_A_D1	R1_cg	concoct.bin.080	b4b8f8876f9b23ce	first round	204	830499	55.81	0.51	0.19	False	rescued	R1_A_D1__maxbin2.Bin.074:0.52	182
+R1_A_D1	R1_cg	metabat2.bin.032	f43c47f7a54c69d4	first round	166	1545163	51.96	0.8	0.21	False	rescued	R1_A_D1__maxbin2.Bin.009:0.90	162
+R1_A_D1	R1_cg	concoct.bin.111_sub	e63d11991d7a400c	first round	157	895301	64.5	5.68	0.0	False	new		232
+R1_A_D1	R1_cg	maxbin2.Bin.028_sub	80df14493ae3c7b5	first round	297	2090737	65.57	7.05	0.15	False	new		240
+R1_A_D1	R2_das	concoct.bin.013	b96d05425542409f	first round	320	1261181	56.92	0.54	0.39	False	rescued		188
+R1_A_D1	R2_das	concoct.bin.040	69ec67b52d92f69a	first round	481	1939271	61.3	1.0	0.16	False	rescued		195
+R1_A_D1	R2_das	concoct.bin.080	b4b8f8876f9b23ce	first round	204	830499	55.81	0.51	0.19	False	rescued	R1_A_D1__maxbin2.Bin.074:0.52	182
+R1_A_D1	R2_das	maxbin2.Bin.059	d58a8c55fdb8298d	first round	527	2108070	60.2	1.28	0.11	False	rescued		185
+R1_A_D1	R2_das	maxbin2.Bin.075_sub	a9a8201d7005da0c	first round	923	3030857	84.02	9.07	0.45	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:1.00	190
+R1_A_D1	R2_das	metabat2.bin.036	805ecc0fb9c35234	first round	78	868396	83.57	0.47	0.32	False	rescued		173
+R1_A_D1	R2_das	metabat2.bin.090	301f90fe24a758da	first round	356	3684144	92.04	6.31	0.0	False	new		106
+R1_A_D1	R2_das	metabat2.bin.104	a188ee7c2a50da36	first round	404	2992638	87.73	0.05	0.38	False	rescued	R1_A_D1__maxbin2.Bin.057:0.87	59
+R1_A_D1	R2_das	metabat2.bin.105	c95fa556d40c3a5c	first round	137	653318	73.67	1.89	0.17	False	rescued	R1_A_D1__maxbin2.Bin.070:0.63	183
+R1_A_D1	R2_das	cc1000_Q.cc.100	e824861dc8f1f8a7	second round	788	1481149	64.43	1.39	0.45	False	new		192
+R1_A_D1	R2_das	cc1000_Q.cc.114	ff3c168eeeaaaeb5	second round	1081	1937968	71.77	1.37	0.0	False	new		187
+R1_A_D1	R2_das	cc1000_Q.cc.117	5c181b0f5af121d8	second round	1110	2474829	79.67	2.8	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	R2_das	cc1000_Q.cc.143	46fbbab7067c92f5	second round	1304	2632035	59.69	4.04	0.45	False	new		233
+R1_A_D1	R2_das	cc1000_Q.cc.16	5b7bc3c0ea42a506	second round	947	1599956	53.36	2.23	0.44	False	new		227
+R1_A_D1	R2_das	cc1000_Q.cc.29	db29769c68d27401	second round	761	1352615	53.21	2.08	0.0	False	new		225
+R1_A_D1	R2_das	cc1000_Q.cc.93	408e980ea4fcc22f	second round	399	904467	57.57	3.11	0.32	False	new		229
+R1_A_D1	R2_das	mb1500_Q.bin.19_sub	0ef361e6a1312928	second round	705	1801077	62.65	6.68	0.41	False	new		244
+R1_A_D1	R2_cg	metabat2.bin.104	a188ee7c2a50da36	first round	404	2992638	87.73	0.05	0.38	False	rescued	R1_A_D1__maxbin2.Bin.057:0.87	59
+R1_A_D1	R2_cg	concoct.bin.009	68db3bd9e36dd5c4	first round	86	905046	87.18	0.59	0.24	False	rescued		173
+R1_A_D1	R2_cg	metabat2.bin.105	c95fa556d40c3a5c	first round	137	653318	73.67	1.89	0.17	False	rescued	R1_A_D1__maxbin2.Bin.070:0.63	183
+R1_A_D1	R2_cg	metabat2.bin.090	301f90fe24a758da	first round	356	3684144	92.04	6.31	0.0	False	new		106
+R1_A_D1	R2_cg	metabat2.bin.071	99f6fcce98d01796	first round	489	2833777	82.72	4.66	0.29	False	rescued	R1_A_D1__maxbin2.Bin.075_sub:0.70	190
+R1_A_D1	R2_cg	concoct.bin.040_sub	f08979c736bbf323	first round	480	1934068	61.3	0.88	0.16	False	rescued		195
+R1_A_D1	R2_cg	concoct.bin.013	b96d05425542409f	first round	320	1261181	56.92	0.54	0.39	False	rescued		188
+R1_A_D1	R2_cg	maxbin2.Bin.059	d58a8c55fdb8298d	first round	527	2108070	60.2	1.28	0.11	False	rescued		185
+R1_A_D1	R2_cg	concoct.bin.080	b4b8f8876f9b23ce	first round	204	830499	55.81	0.51	0.19	False	rescued	R1_A_D1__maxbin2.Bin.074:0.52	182
+R1_A_D1	R2_cg	metabat2.bin.032	f43c47f7a54c69d4	first round	166	1545163	51.96	0.8	0.21	False	rescued	R1_A_D1__maxbin2.Bin.009:0.90	162
+R1_A_D1	R2_cg	concoct.bin.111_sub	e63d11991d7a400c	first round	157	895301	64.5	5.68	0.0	False	new		232
+R1_A_D1	R2_cg	maxbin2.Bin.028_sub	80df14493ae3c7b5	first round	297	2090737	65.57	7.05	0.15	False	new		240
+R1_A_D1	R2_cg	cc1000_Q.cc.117	52eb668a86945959	second round	1109	2470802	79.04	2.79	0.2	False	rescued	R1_A_D1__maxbin2.Bin.081_sub:0.92	49
+R1_A_D1	R2_cg	cc1000_Q.cc.114	77e4edc6af53f10e	second round	1082	1939411	71.77	1.37	0.0	False	new		187
+R1_A_D1	R2_cg	cc1000_Q.cc.100	e824861dc8f1f8a7	second round	788	1481149	64.43	1.39	0.45	False	new		192
+R1_A_D1	R2_cg	cc1000_Q.cc.29	85543546a35ed3b9	second round	771	1367220	53.41	2.05	0.0	False	new		225
+R1_A_D1	R2_cg	cc1000_Q.cc.16	e80b55f8957ae947	second round	941	1583716	53.36	2.25	0.45	False	new		227
+R1_A_D1	R2_cg	cc1000_Q.cc.93	5ea22bbfa2bda72a	second round	397	898584	57.57	3.11	0.32	False	new		229
+R1_A_D1	R2_cg	cc1000_Q.cc.143	c8b5ef7bab05f33a	second round	1309	2635934	59.83	4.0	0.45	False	new		233
+R1_A_D1	R2_cg	mb1500_Q.bin.19_sub	0ef361e6a1312928	second round	705	1801077	62.65	6.68	0.41	False	new		244
+R1_A_D1	R2_cg	cc1000_Q.cc.85	5320e72555b679ce	second round	141	764717	53.55	5.71	0.0	False	new		252
+R1_A_D1	R2_cg	cc1000_Q.cc.113	19ecf3a2c6f1bee9	second round	317	563727	54.25	6.59	0.07	False	new		256
+R1_A_D1	R2_cg	mx1000_Q.Bin.009	a6ec713547e178c4	second round	97	790861	50.44	7.23	0.15	False	new		271
+R1_C_H2O	F0_pre	cc1000_Q.cc.121	30c9027993fed15e	second round	1261	2999849	75.41	4.62	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.83	204
+R1_C_H2O	F0_pre	cc1000_Q.cc.25	e3bc117cc3cc9e35	second round	225	562957	82.05	0.33	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.019_sub:0.76	132
+R1_C_H2O	F0_pre	cc1000_Q.cc.29	70deb6ba9031caf7	second round	940	3285005	89.02	3.81	0.26	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.96	112
+R1_C_H2O	F0_pre	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	F0_pre	mb1500_Q.bin.34	2d6c53d44c85d53f	second round	535	2016954	71.87	0.68	0.27	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.77	175
+R1_C_H2O	F0_pre	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	F0_pre	mb1500_Q.bin.43	ab17b62899043ef6	second round	628	3827301	93.17	7.93	0.16	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.87	107
+R1_C_H2O	F0_pre	mb1500_Q.bin.50	21cc78fd1179271a	second round	779	2319517	69.24	1.89	0.26	False	rescued	R1_C_H2O__maxbin2.Bin.052_sub:0.73	189
+R1_C_H2O	F0_pre	mx1000_Q.Bin.046	d8760b732b795a58	second round	167	1359103	96.62	3.65	0.29	True	rescued	R1_C_H2O__maxbin2.Bin.060:0.96	174
+R1_C_H2O	F0	cc1000_Q.cc.121	30c9027993fed15e	second round	1261	2999849	75.41	4.62	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.83	204
+R1_C_H2O	F0	cc1000_Q.cc.25	fbe257baac9b72c9	second round	223	558789	82.05	0.32	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.019_sub:0.76	132
+R1_C_H2O	F0	cc1000_Q.cc.29	a4cf6c7e4b7fef44	second round	928	3246560	89.02	3.46	0.23	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.96	112
+R1_C_H2O	F0	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	F0	mb1500_Q.bin.34	2d6c53d44c85d53f	second round	535	2016954	71.87	0.68	0.27	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.77	175
+R1_C_H2O	F0	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	F0	mb1500_Q.bin.43	82663f5a1c576d9c	second round	623	3813724	92.95	7.94	0.16	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.87	107
+R1_C_H2O	F0	mb1500_Q.bin.50	45b1f2ee625e6a46	second round	761	2272461	67.86	1.72	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.052_sub:0.73	189
+R1_C_H2O	F0	mx1000_Q.Bin.046	45c99d93114061b1	second round	150	1271045	92.94	2.48	0.31	True	rescued	R1_C_H2O__maxbin2.Bin.060:0.90	174
+R1_C_H2O	F1n_das	cc1000_Q.cc.121	30c9027993fed15e	second round	1261	2999849	75.41	4.62	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.83	204
+R1_C_H2O	F1n_das	cc1000_Q.cc.25	e3bc117cc3cc9e35	second round	225	562957	82.05	0.33	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.019_sub:0.76	132
+R1_C_H2O	F1n_das	cc1000_Q.cc.29	70deb6ba9031caf7	second round	940	3285005	89.02	3.81	0.26	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.96	112
+R1_C_H2O	F1n_das	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	F1n_das	mb1500_Q.bin.34	2d6c53d44c85d53f	second round	535	2016954	71.87	0.68	0.27	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.77	175
+R1_C_H2O	F1n_das	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	F1n_das	mb1500_Q.bin.43	ab17b62899043ef6	second round	628	3827301	93.17	7.93	0.16	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.87	107
+R1_C_H2O	F1n_das	mb1500_Q.bin.50	21cc78fd1179271a	second round	779	2319517	69.24	1.89	0.26	False	rescued	R1_C_H2O__maxbin2.Bin.052_sub:0.73	189
+R1_C_H2O	F1n_das	mx1000_Q.Bin.046	d8760b732b795a58	second round	167	1359103	96.62	3.65	0.29	True	rescued	R1_C_H2O__maxbin2.Bin.060:0.96	174
+R1_C_H2O	F1n_das	mx1000_Q.Bin.050	526b24f784b24a60	second round	134	1338868	70.78	4.9	0.43	False	rescued	R1_C_H2O__maxbin2.Bin.070_sub:0.68	208
+R1_C_H2O	F1n_cg	metabat2.bin.021	e62968184ba4c768	second round	103	1186413	87.28	0.91	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.85	174
+R1_C_H2O	F1n_cg	cc1000_Q.cc.25	e3bc117cc3cc9e35	second round	225	562957	82.05	0.33	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.019_sub:0.76	132
+R1_C_H2O	F1n_cg	cc1000_Q.cc.80	796b7e193e4da8bf	second round	763	2390951	84.24	0.81	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.89	175
+R1_C_H2O	F1n_cg	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	F1n_cg	concoct.bin.013	048f382da3bc3168	second round	504	2558087	78.66	1.43	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	F1n_cg	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	F1n_cg	mb1500_Q.bin.50	21cc78fd1179271a	second round	779	2319517	69.24	1.89	0.26	False	rescued	R1_C_H2O__maxbin2.Bin.052_sub:0.73	189
+R1_C_H2O	F1n_cg	cc1000_Q.cc.64	ffeee192d57a80bc	second round	380	3163339	79.77	4.52	0.16	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.78	107
+R1_C_H2O	F1n_cg	mb1500_Q.bin.33_sub	bee33517b5f8e842	second round	884	2595542	60.78	1.6	0.32	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.71	204
+R1_C_H2O	F1n_cg	mx1000_Q.Bin.050	526b24f784b24a60	second round	134	1338868	70.78	4.9	0.43	False	rescued	R1_C_H2O__maxbin2.Bin.070_sub:0.68	208
+R1_C_H2O	F1n_cg	mx1000_Q.Bin.015_sub	d6bb25c094a8fb30	second round	955	2180586	50.78	6.76	0.34	False	new		265
+R1_C_H2O	F1_das	cc1000_Q.cc.121	30c9027993fed15e	second round	1261	2999849	75.41	4.62	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.83	204
+R1_C_H2O	F1_das	cc1000_Q.cc.25	fbe257baac9b72c9	second round	223	558789	82.05	0.32	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.019_sub:0.76	132
+R1_C_H2O	F1_das	cc1000_Q.cc.29	a4cf6c7e4b7fef44	second round	928	3246560	89.02	3.46	0.23	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.96	112
+R1_C_H2O	F1_das	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	F1_das	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	F1_das	mb1500_Q.bin.43	82663f5a1c576d9c	second round	623	3813724	92.95	7.94	0.16	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.87	107
+R1_C_H2O	F1_das	mb1500_Q.bin.50	45b1f2ee625e6a46	second round	761	2272461	67.86	1.72	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.052_sub:0.73	189
+R1_C_H2O	F1_das	mx1000_Q.Bin.046	45c99d93114061b1	second round	150	1271045	92.94	2.48	0.31	True	rescued	R1_C_H2O__maxbin2.Bin.060:0.90	174
+R1_C_H2O	F1_das	mx1000_Q.Bin.050	136c32362d14d264	second round	120	1246882	69.14	3.54	0.42	False	rescued	R1_C_H2O__maxbin2.Bin.070_sub:0.67	208
+R1_C_H2O	F1_das	mx1000_Q.Bin.053	f27f551fa75e35b8	second round	773	2368512	85.46	0.84	0.39	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.90	175
+R1_C_H2O	F1_cg	metabat2.bin.021	e62968184ba4c768	second round	103	1186413	87.28	0.91	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.85	174
+R1_C_H2O	F1_cg	mx1000_Q.Bin.053	f27f551fa75e35b8	second round	773	2368512	85.46	0.84	0.39	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.90	175
+R1_C_H2O	F1_cg	cc1000_Q.cc.25	fbe257baac9b72c9	second round	223	558789	82.05	0.32	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.019_sub:0.76	132
+R1_C_H2O	F1_cg	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	F1_cg	concoct.bin.013	7a1f605f1c330896	second round	496	2525880	78.66	1.17	0.17	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	F1_cg	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	F1_cg	mb1500_Q.bin.50	45b1f2ee625e6a46	second round	761	2272461	67.86	1.72	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.052_sub:0.73	189
+R1_C_H2O	F1_cg	cc1000_Q.cc.64	8c75dbee15fa565f	second round	378	3154633	79.75	4.49	0.16	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.78	107
+R1_C_H2O	F1_cg	metabat2.bin.019	9317e827ed9bea86	second round	143	1764988	80.59	4.7	0.38	False	rescued	R1_C_H2O__maxbin2.Bin.061_sub:0.59	194
+R1_C_H2O	F1_cg	mb1500_Q.bin.33_sub	a39577176c9c822d	second round	878	2552201	60.81	1.47	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.71	204
+R1_C_H2O	F1_cg	mx1000_Q.Bin.050	136c32362d14d264	second round	120	1246882	69.14	3.54	0.42	False	rescued	R1_C_H2O__maxbin2.Bin.070_sub:0.67	208
+R1_C_H2O	F1_cg	mx1000_Q.Bin.015_sub	d6bb25c094a8fb30	second round	955	2180586	50.78	6.76	0.34	False	new		265
+R1_C_H2O	R1n_das	concoct.bin.013	048f382da3bc3168	first round	504	2558087	78.66	1.43	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	R1n_das	concoct.bin.057	2ab9bdae7bbe73d6	first round	124	1392961	90.96	8.11	0.13	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.88	174
+R1_C_H2O	R1n_das	metabat2.bin.025_sub	151ddfd53c6dafee	first round	510	3633789	87.37	7.03	0.17	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.89	107
+R1_C_H2O	R1n_das	metabat2.bin.052	889b209ee2cc7889	first round	335	1596066	59.4	0.06	0.3	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.61	175
+R1_C_H2O	R1n_cg	metabat2.bin.021	e62968184ba4c768	first round	103	1186413	87.28	0.91	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.85	174
+R1_C_H2O	R1n_cg	concoct.bin.013	048f382da3bc3168	first round	504	2558087	78.66	1.43	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	R1n_cg	concoct.bin.015	f341d9f64cfe0129	first round	371	1757495	61.99	0.06	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.65	175
+R1_C_H2O	R1n_cg	maxbin2.Bin.003	89be39ec530e21ec	first round	556	3459126	82.24	5.52	0.22	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.78	107
+R1_C_H2O	R1n_cg	concoct.bin.006	c0789eec5c64c1cd	first round	418	1755078	53.98	0.48	0.26	False	rescued		189
+R1_C_H2O	R1n_cg	concoct.bin.060	9a992edb013cb71a	first round	80	326549	50.12	0.46	0.11	False	rescued		132
+R1_C_H2O	R1_das	concoct.bin.013	7a1f605f1c330896	first round	496	2525880	78.66	1.17	0.17	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	R1_das	metabat2.bin.021	e62968184ba4c768	first round	103	1186413	87.28	0.91	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.85	174
+R1_C_H2O	R1_das	metabat2.bin.025_sub	bccc7ca89e69c321	first round	499	3594300	87.24	7.01	0.17	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.89	107
+R1_C_H2O	R1_das	metabat2.bin.052	889b209ee2cc7889	first round	335	1596066	59.4	0.06	0.3	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.61	175
+R1_C_H2O	R1_cg	metabat2.bin.021	e62968184ba4c768	first round	103	1186413	87.28	0.91	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.85	174
+R1_C_H2O	R1_cg	concoct.bin.013	7a1f605f1c330896	first round	496	2525880	78.66	1.17	0.17	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	R1_cg	concoct.bin.015	3ce18d5250bec57e	first round	370	1754892	61.98	0.06	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.65	175
+R1_C_H2O	R1_cg	metabat2.bin.019	e4ebde9972d9577c	first round	143	1763496	80.36	4.64	0.4	False	rescued	R1_C_H2O__maxbin2.Bin.061_sub:0.59	194
+R1_C_H2O	R1_cg	maxbin2.Bin.003	4d434daad8017391	first round	537	3402073	82.2	5.47	0.41	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.78	107
+R1_C_H2O	R1_cg	concoct.bin.006	7c3b14868120f78f	first round	403	1662275	52.91	0.21	0.25	False	rescued		189
+R1_C_H2O	R1_cg	concoct.bin.060	1daddad51f9ec9e5	first round	78	317218	50.12	0.46	0.08	False	rescued		132
+R1_C_H2O	R2_das	concoct.bin.013	7a1f605f1c330896	first round	496	2525880	78.66	1.17	0.17	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	R2_das	metabat2.bin.021	e62968184ba4c768	first round	103	1186413	87.28	0.91	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.85	174
+R1_C_H2O	R2_das	metabat2.bin.025_sub	bccc7ca89e69c321	first round	499	3594300	87.24	7.01	0.17	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.89	107
+R1_C_H2O	R2_das	metabat2.bin.052	889b209ee2cc7889	first round	335	1596066	59.4	0.06	0.3	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.61	175
+R1_C_H2O	R2_das	cc1000_Q.cc.121	30c9027993fed15e	second round	1261	2999849	75.41	4.62	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.83	204
+R1_C_H2O	R2_das	cc1000_Q.cc.25	fbe257baac9b72c9	second round	223	558789	82.05	0.32	0.2	False	rescued	R1_C_H2O__maxbin2.Bin.019_sub:0.76	132
+R1_C_H2O	R2_das	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	R2_das	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	R2_das	mb1500_Q.bin.50	45b1f2ee625e6a46	second round	761	2272461	67.86	1.72	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.052_sub:0.73	189
+R1_C_H2O	R2_das	mx1000_Q.Bin.050	136c32362d14d264	second round	120	1246882	69.14	3.54	0.42	False	rescued	R1_C_H2O__maxbin2.Bin.070_sub:0.67	208
+R1_C_H2O	R2_cg	metabat2.bin.021	e62968184ba4c768	first round	103	1186413	87.28	0.91	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.060:0.85	174
+R1_C_H2O	R2_cg	concoct.bin.013	7a1f605f1c330896	first round	496	2525880	78.66	1.17	0.17	False	rescued	R1_C_H2O__maxbin2.Bin.018:0.75	112
+R1_C_H2O	R2_cg	concoct.bin.015	3ce18d5250bec57e	first round	370	1754892	61.98	0.06	0.31	False	rescued	R1_C_H2O__maxbin2.Bin.068:0.65	175
+R1_C_H2O	R2_cg	metabat2.bin.019	e4ebde9972d9577c	first round	143	1763496	80.36	4.64	0.4	False	rescued	R1_C_H2O__maxbin2.Bin.061_sub:0.59	194
+R1_C_H2O	R2_cg	maxbin2.Bin.003	4d434daad8017391	first round	537	3402073	82.2	5.47	0.41	False	rescued	R1_C_H2O__concoct.bin.062_sub:0.78	107
+R1_C_H2O	R2_cg	concoct.bin.006	7c3b14868120f78f	first round	403	1662275	52.91	0.21	0.25	False	rescued		189
+R1_C_H2O	R2_cg	concoct.bin.060	1daddad51f9ec9e5	first round	78	317218	50.12	0.46	0.08	False	rescued		132
+R1_C_H2O	R2_cg	mb1500_Q.bin.36	ff5373b7cc1a0f46	second round	63	1312911	77.44	0.0	0.04	False	rescued	R1_C_H2O__maxbin2.Bin.056:0.83	176
+R1_C_H2O	R2_cg	cc1000_Q.cc.50	822f26ba624822e3	second round	828	1600897	72.08	0.14	0.41	False	rescued	R1_C_H2O__maxbin2.Bin.030_sub:0.71	181
+R1_C_H2O	R2_cg	mb1500_Q.bin.33_sub	a39577176c9c822d	second round	878	2552201	60.81	1.47	0.29	False	rescued	R1_C_H2O__maxbin2.Bin.040_sub:0.71	204
+R1_C_H2O	R2_cg	mx1000_Q.Bin.050	136c32362d14d264	second round	120	1246882	69.14	3.54	0.42	False	rescued	R1_C_H2O__maxbin2.Bin.070_sub:0.67	208
+R1_C_H2O	R2_cg	mx1000_Q.Bin.015_sub	d6bb25c094a8fb30	second round	955	2180586	50.78	6.76	0.34	False	new		265
+R2A_A_D2	F0_pre	cc1000_Q.cc.86	0bf507c837594621	second round	1601	2522966	53.32	6.03	0.36	False	new		254
+R2A_A_D2	F0	cc1000_Q.cc.86	0bf507c837594621	second round	1601	2522966	53.32	6.03	0.36	False	new		254
+R2A_A_D2	F1n_das	cc1000_Q.cc.86	0bf507c837594621	second round	1601	2522966	53.32	6.03	0.36	False	new		254
+R2A_A_D2	F1n_cg	cc1000_Q.cc.86	0bf507c837594621	second round	1601	2522966	53.32	6.03	0.36	False	new		254
+R2A_A_D2	F1n_cg	mx1000_Q.Bin.005_sub	d139a2113fe0853c	second round	1756	2837875	51.78	6.63	0.37	False	new		259
+R2A_A_D2	F1n_cg	maxbin2.Bin.039	b65a8166c4a59ab1	second round	1673	3129220	51.69	7.73	0.14	False	new		272
+R2A_A_D2	F1n_cg	maxbin2.Bin.024_sub	9713ee98aa82fced	second round	1610	3037370	59.8	9.92	0.28	False	new		276
+R2A_A_D2	F1_das	cc1000_Q.cc.12	29f2ac45280fc6ec	second round	645	1502891	72.02	4.23	0.3	False	new		210
+R2A_A_D2	F1_das	cc1000_Q.cc.77	5e21a2eebdb2ee46	second round	1014	1804075	68.59	3.67	0.35	False	new		211
+R2A_A_D2	F1_das	cc1000_Q.cc.86	0bf507c837594621	second round	1601	2522966	53.32	6.03	0.36	False	new		254
+R2A_A_D2	F1_cg	cc1000_Q.cc.12	29f2ac45280fc6ec	second round	645	1502891	72.02	4.23	0.3	False	new		210
+R2A_A_D2	F1_cg	cc1000_Q.cc.77	5e21a2eebdb2ee46	second round	1014	1804075	68.59	3.67	0.35	False	new		211
+R2A_A_D2	F1_cg	cc1000_Q.cc.86	0bf507c837594621	second round	1601	2522966	53.32	6.03	0.36	False	new		254
+R2A_A_D2	F1_cg	mx1000_Q.Bin.005_sub	36b16f0040d051f0	second round	1754	2831002	51.78	6.63	0.37	False	new		259
+R2A_A_D2	F1_cg	maxbin2.Bin.039	cb9f409a4d6f37b6	second round	1672	3126456	51.69	7.73	0.14	False	new		272
+R2A_A_D2	F1_cg	maxbin2.Bin.024_sub	9713ee98aa82fced	second round	1610	3037370	59.8	9.92	0.28	False	new		276
+R2A_A_D2	R1n_cg	maxbin2.Bin.024	846ab02866a0d1c8	first round	1613	3043162	59.69	9.97	0.27	False	new		276
+R2A_A_D2	R1_cg	maxbin2.Bin.024	846ab02866a0d1c8	first round	1613	3043162	59.69	9.97	0.27	False	new		276
+R2A_A_D2	R2_das	cc1000_Q.cc.12	898ed684fb7acba1	second round	642	1498208	72.25	4.26	0.31	False	new		210
+R2A_A_D2	R2_das	cc1000_Q.cc.77	305816f76e97c48f	second round	1008	1795438	68.49	3.67	0.35	False	new		211
+R2A_A_D2	R2_das	cc1000_Q.cc.86	0bf507c837594621	second round	1601	2522966	53.32	6.03	0.36	False	new		254
+R2A_A_D2	R2_cg	maxbin2.Bin.024	846ab02866a0d1c8	first round	1613	3043162	59.69	9.97	0.27	False	new		276
+R2A_A_D2	R2_cg	cc1000_Q.cc.12	98eb2640b9fec038	second round	644	1500381	72.02	4.23	0.3	False	new		210
+R2A_A_D2	R2_cg	cc1000_Q.cc.77	5e21a2eebdb2ee46	second round	1014	1804075	68.59	3.67	0.35	False	new		211
+R2A_A_D2	R2_cg	cc1000_Q.cc.86	b592209be2703060	second round	1599	2520622	53.32	6.03	0.36	False	new		254
+R2A_A_D2	R2_cg	mx1000_Q.Bin.036	04aa1a287cf6b5a4	second round	1728	3194477	51.4	8.05	0.14	False	new		272
+R2A_B_H2O	F0_pre	mx1000_Q.Bin.019	3592543025dc886f	second round	105	570642	55.17	0.41	0.0	False	rescued	R2A_B_H2O__maxbin2.Bin.025:1.00	140
+R2A_B_H2O	F0	mb1500_Q.bin.4_sub	9c2bf582198bcbe6	second round	220	1059503	78.11	0.43	0.43	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.67	177
+R2A_B_H2O	F0	mx1000_Q.Bin.019	83fb4995a8eb85e8	second round	103	566448	56.12	0.36	0.0	False	rescued	R2A_B_H2O__maxbin2.Bin.025:1.00	140
+R2A_B_H2O	F1n_das	mb1500_Q.bin.4	39caa543e68e3a43	second round	228	1089950	78.58	0.4	0.44	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.68	177
+R2A_B_H2O	F1n_das	mx1000_Q.Bin.019	3592543025dc886f	second round	105	570642	55.17	0.41	0.0	False	rescued	R2A_B_H2O__maxbin2.Bin.025:1.00	140
+R2A_B_H2O	F1n_cg	mb1500_Q.bin.4	39caa543e68e3a43	second round	228	1089950	78.58	0.4	0.44	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.68	177
+R2A_B_H2O	F1n_cg	cc1000_Q.cc.86	2fa93b95481f8252	second round	824	1934395	67.51	2.83	0.15	False	rescued	R2A_B_H2O__maxbin2.Bin.060:0.89	193
+R2A_B_H2O	F1n_cg	mx1000_Q.Bin.019	3592543025dc886f	second round	105	570642	55.17	0.41	0.0	False	rescued	R2A_B_H2O__maxbin2.Bin.025:1.00	140
+R2A_B_H2O	F1n_cg	metabat2.bin.025	f7a0efcd8da59851	second round	46	1417153	66.41	3.36	0.02	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.56	89
+R2A_B_H2O	F1n_cg	cc1000_Q.cc.17	4a1d46753130e6ff	second round	598	975021	54.46	1.34	0.08	False	new		205
+R2A_B_H2O	F1n_cg	maxbin2.Bin.040	593cac81e4c87558	second round	209	1164804	54.36	5.33	0.12	False	new		248
+R2A_B_H2O	F1n_cg	maxbin2.Bin.077_sub	f9e7cf7ab5d4e116	second round	795	2028707	55.91	7.7	0.21	False	new		262
+R2A_B_H2O	F1n_cg	maxbin2.Bin.076	7584b917c75d6478	second round	234	2531789	60.21	8.54	0.42	False	new		263
+R2A_B_H2O	F1n_cg	maxbin2.Bin.043	71c8e8666cd2b2b7	second round	923	1758839	54.93	7.66	0.2	False	new		266
+R2A_B_H2O	F1_das	cc1000_Q.cc.132	f64d5c54fdc2621e	second round	642	997211	55.4	4.71	0.32	False	new		235
+R2A_B_H2O	F1_das	cc1000_Q.cc.86	4f6c1bb385702988	second round	813	1912912	67.5	2.02	0.09	False	rescued	R2A_B_H2O__maxbin2.Bin.060:0.89	193
+R2A_B_H2O	F1_das	maxbin2.Bin.072	9c8ec88c8a40114a	second round	74	1674010	73.98	4.39	0.28	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.91	89
+R2A_B_H2O	F1_das	mb1500_Q.bin.23	e4fb954763fd5523	second round	524	1497659	70.94	4.93	0.43	False	new		101
+R2A_B_H2O	F1_das	mb1500_Q.bin.3	6c38d162a3e48bd6	second round	43	1123262	81.99	7.77	0.08	False	new		144
+R2A_B_H2O	F1_das	mb1500_Q.bin.4	2c864fe896169fd5	second round	224	1075770	77.95	0.41	0.43	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.68	177
+R2A_B_H2O	F1_das	metabat2.bin.022	e9680ba4b815771e	second round	335	2127606	82.43	1.93	0.39	False	rescued	R2A_B_H2O__maxbin2.Bin.030:0.81	66
+R2A_B_H2O	F1_das	mx1000_Q.Bin.019	83fb4995a8eb85e8	second round	103	566448	56.12	0.36	0.0	False	rescued	R2A_B_H2O__maxbin2.Bin.025:1.00	140
+R2A_B_H2O	F1_cg	mb1500_Q.bin.4	2c864fe896169fd5	second round	224	1075770	77.95	0.41	0.43	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.68	177
+R2A_B_H2O	F1_cg	metabat2.bin.022	e9680ba4b815771e	second round	335	2127606	82.43	1.93	0.39	False	rescued	R2A_B_H2O__maxbin2.Bin.030:0.81	66
+R2A_B_H2O	F1_cg	cc1000_Q.cc.86	4f6c1bb385702988	second round	813	1912912	67.5	2.02	0.09	False	rescued	R2A_B_H2O__maxbin2.Bin.060:0.89	193
+R2A_B_H2O	F1_cg	mx1000_Q.Bin.019	83fb4995a8eb85e8	second round	103	566448	56.12	0.36	0.0	False	rescued	R2A_B_H2O__maxbin2.Bin.025:1.00	140
+R2A_B_H2O	F1_cg	cc1000_Q.cc.17	165781fc63ea7dca	second round	564	932395	54.25	0.36	0.03	False	new		205
+R2A_B_H2O	F1_cg	maxbin2.Bin.072	9c8ec88c8a40114a	second round	74	1674010	73.98	4.39	0.28	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.91	89
+R2A_B_H2O	F1_cg	mb1500_Q.bin.23	e4fb954763fd5523	second round	524	1497659	70.94	4.93	0.43	False	new		101
+R2A_B_H2O	F1_cg	mx1000_Q.Bin.060_sub	1aeac49fc06b4a94	second round	759	1586269	64.37	3.76	0.0	False	new		131
+R2A_B_H2O	F1_cg	mb1500_Q.bin.3	6c38d162a3e48bd6	second round	43	1123262	81.99	7.77	0.08	False	new		144
+R2A_B_H2O	F1_cg	mx1000_Q.Bin.045	5695277c2325ac57	second round	42	745523	56.54	3.37	0.14	False	new		161
+R2A_B_H2O	F1_cg	cc1000_Q.cc.132_sub	1834260635d80e50	second round	639	993734	55.5	5.02	0.32	False	new		235
+R2A_B_H2O	F1_cg	mx1000_Q.Bin.008	54221445591c2014	second round	145	865623	62.4	6.17	0.18	False	rescued		169
+R2A_B_H2O	F1_cg	maxbin2.Bin.040	7fbb99ff090f8ffd	second round	208	1160528	54.36	5.33	0.12	False	new		248
+R2A_B_H2O	F1_cg	maxbin2.Bin.076	532e3a723b6872b2	second round	230	2522000	60.21	8.54	0.42	False	new		263
+R2A_B_H2O	F1_cg	maxbin2.Bin.043	ca9d31fc1360a1d7	second round	916	1744310	54.93	7.66	0.19	False	new		266
+R2A_B_H2O	R1n_das	metabat2.bin.012	be1311b2211df6c9	first round	162	935745	65.57	0.43	0.41	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.59	177
+R2A_B_H2O	R1n_cg	metabat2.bin.012	be1311b2211df6c9	first round	162	935745	65.57	0.43	0.41	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.59	177
+R2A_B_H2O	R1n_cg	metabat2.bin.025	f7a0efcd8da59851	first round	46	1417153	66.41	3.36	0.02	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.56	89
+R2A_B_H2O	R1n_cg	maxbin2.Bin.040	593cac81e4c87558	first round	209	1164804	54.36	5.33	0.12	False	new		248
+R2A_B_H2O	R1n_cg	maxbin2.Bin.077	323fc0fd677465c5	first round	802	2036803	55.95	7.5	0.21	False	new		262
+R2A_B_H2O	R1n_cg	maxbin2.Bin.076	7584b917c75d6478	first round	234	2531789	60.21	8.54	0.42	False	new		263
+R2A_B_H2O	R1n_cg	maxbin2.Bin.043	71c8e8666cd2b2b7	first round	923	1758839	54.93	7.66	0.2	False	new		266
+R2A_B_H2O	R1_das	maxbin2.Bin.072_sub	f8b3fba74cabfe74	first round	72	1660837	73.87	4.39	0.28	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.90	89
+R2A_B_H2O	R1_das	metabat2.bin.012	31bebbabf27f4c41	first round	161	932416	65.26	0.43	0.41	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.59	177
+R2A_B_H2O	R1_das	metabat2.bin.022	e9680ba4b815771e	first round	335	2127606	82.43	1.93	0.39	False	rescued	R2A_B_H2O__maxbin2.Bin.030:0.81	66
+R2A_B_H2O	R1_cg	metabat2.bin.022	e9680ba4b815771e	first round	335	2127606	82.43	1.93	0.39	False	rescued	R2A_B_H2O__maxbin2.Bin.030:0.81	66
+R2A_B_H2O	R1_cg	metabat2.bin.012	31bebbabf27f4c41	first round	161	932416	65.26	0.43	0.41	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.59	177
+R2A_B_H2O	R1_cg	maxbin2.Bin.072_sub	f8b3fba74cabfe74	first round	72	1660837	73.87	4.39	0.28	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.90	89
+R2A_B_H2O	R1_cg	maxbin2.Bin.060	8d1f8566bdb87140	first round	806	1758596	60.13	2.55	0.16	False	rescued	R2A_B_H2O__maxbin2.Bin.060:0.98	193
+R2A_B_H2O	R1_cg	maxbin2.Bin.071	ec8cf8744ee9e9b8	first round	268	1161206	59.9	5.27	0.0	False	new		124
+R2A_B_H2O	R1_cg	maxbin2.Bin.040	7fbb99ff090f8ffd	first round	208	1160528	54.36	5.33	0.12	False	new		248
+R2A_B_H2O	R1_cg	maxbin2.Bin.077	323fc0fd677465c5	first round	802	2036803	55.95	7.5	0.21	False	new		262
+R2A_B_H2O	R1_cg	maxbin2.Bin.076	532e3a723b6872b2	first round	230	2522000	60.21	8.54	0.42	False	new		263
+R2A_B_H2O	R1_cg	maxbin2.Bin.043	a14aea1820b494a6	first round	914	1741125	54.93	7.66	0.19	False	new		266
+R2A_B_H2O	R1_cg	maxbin2.Bin.008	7ef0b47b14725e40	first round	166	783529	53.68	8.57	0.21	False	new		275
+R2A_B_H2O	R2_das	maxbin2.Bin.072_sub	f8b3fba74cabfe74	first round	72	1660837	73.87	4.39	0.28	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.90	89
+R2A_B_H2O	R2_das	metabat2.bin.012	31bebbabf27f4c41	first round	161	932416	65.26	0.43	0.41	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.59	177
+R2A_B_H2O	R2_das	metabat2.bin.022	e9680ba4b815771e	first round	335	2127606	82.43	1.93	0.39	False	rescued	R2A_B_H2O__maxbin2.Bin.030:0.81	66
+R2A_B_H2O	R2_das	cc1000_Q.cc.132	f64d5c54fdc2621e	second round	642	997211	55.4	4.71	0.32	False	new		235
+R2A_B_H2O	R2_das	cc1000_Q.cc.86	4f6c1bb385702988	second round	813	1912912	67.5	2.02	0.09	False	rescued	R2A_B_H2O__maxbin2.Bin.060:0.89	193
+R2A_B_H2O	R2_das	mb1500_Q.bin.23	e4fb954763fd5523	second round	524	1497659	70.94	4.93	0.43	False	new		101
+R2A_B_H2O	R2_das	mb1500_Q.bin.3	6c38d162a3e48bd6	second round	43	1123262	81.99	7.77	0.08	False	new		144
+R2A_B_H2O	R2_das	mx1000_Q.Bin.019	83fb4995a8eb85e8	second round	103	566448	56.12	0.36	0.0	False	rescued	R2A_B_H2O__maxbin2.Bin.025:1.00	140
+R2A_B_H2O	R2_cg	metabat2.bin.022	e9680ba4b815771e	first round	335	2127606	82.43	1.93	0.39	False	rescued	R2A_B_H2O__maxbin2.Bin.030:0.81	66
+R2A_B_H2O	R2_cg	metabat2.bin.012	31bebbabf27f4c41	first round	161	932416	65.26	0.43	0.41	False	rescued	R2A_B_H2O__maxbin2.Bin.020:0.59	177
+R2A_B_H2O	R2_cg	maxbin2.Bin.072_sub	f8b3fba74cabfe74	first round	72	1660837	73.87	4.39	0.28	False	rescued	R2A_B_H2O__maxbin2.Bin.072_sub:0.90	89
+R2A_B_H2O	R2_cg	maxbin2.Bin.060	8d1f8566bdb87140	first round	806	1758596	60.13	2.55	0.16	False	rescued	R2A_B_H2O__maxbin2.Bin.060:0.98	193
+R2A_B_H2O	R2_cg	maxbin2.Bin.071	ec8cf8744ee9e9b8	first round	268	1161206	59.9	5.27	0.0	False	new		124
+R2A_B_H2O	R2_cg	maxbin2.Bin.040	7fbb99ff090f8ffd	first round	208	1160528	54.36	5.33	0.12	False	new		248
+R2A_B_H2O	R2_cg	maxbin2.Bin.077	323fc0fd677465c5	first round	802	2036803	55.95	7.5	0.21	False	new		262
+R2A_B_H2O	R2_cg	maxbin2.Bin.076	532e3a723b6872b2	first round	230	2522000	60.21	8.54	0.42	False	new		263
+R2A_B_H2O	R2_cg	maxbin2.Bin.043	a14aea1820b494a6	first round	914	1741125	54.93	7.66	0.19	False	new		266
+R2A_B_H2O	R2_cg	maxbin2.Bin.008	7ef0b47b14725e40	first round	166	783529	53.68	8.57	0.21	False	new		275
+R2A_B_H2O	R2_cg	mx1000_Q.Bin.060	9bcb42689f1d9a53	second round	580	1240496	57.96	1.99	0.0	False	new		131
+R2A_B_H2O	R2_cg	mb1500_Q.bin.23	e4fb954763fd5523	second round	524	1497659	70.94	4.93	0.43	False	new		101
+R2A_B_H2O	R2_cg	mb1500_Q.bin.3	2d9ecb4be9956bc7	second round	42	1121660	81.99	7.77	0.08	False	new		144
+R2A_B_H2O	R2_cg	cc1000_Q.cc.132_sub	80d426257e5155ca	second round	608	957936	53.16	3.73	0.31	False	new		235
+R2A_B_H2O	R2_cg	mx1000_Q.Bin.045	8b708dc9a59d8302	second round	88	941103	63.14	8.79	0.12	False	new		161
+R2_B_D1	F0_pre	cc1000_Q.cc.110_sub	d4b9f8c2298bdf7b	second round	1186	2061917	53.61	1.82	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	F0_pre	cc1000_Q.cc.126	f277a750d078a00d	second round	397	991642	75.25	6.6	0.14	False	rescued	R2_B_D1__maxbin2.Bin.030:0.87	223
+R2_B_D1	F0_pre	cc1000_Q.cc.138	4cc9a3e8d9f5d5ed	second round	1831	3057948	59.1	5.37	0.34	False	new		136
+R2_B_D1	F0_pre	cc1000_Q.cc.150	cb8e68ad36c57ffb	second round	1147	2214151	68.38	2.42	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	F0_pre	cc1000_Q.cc.18	d37f9294b09c0330	second round	1281	3282289	80.91	4.1	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.99	74
+R2_B_D1	F0_pre	cc1000_Q.cc.57	79d5298e15fcca75	second round	857	3149031	88.43	3.62	0.18	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.81	180
+R2_B_D1	F0	cc1000_Q.cc.110_sub	4e6615a29c316c2f	second round	1177	2047694	53.61	1.65	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	F0	cc1000_Q.cc.126	f277a750d078a00d	second round	397	991642	75.25	6.6	0.14	False	rescued	R2_B_D1__maxbin2.Bin.030:0.87	223
+R2_B_D1	F0	cc1000_Q.cc.138	4cc9a3e8d9f5d5ed	second round	1831	3057948	59.1	5.37	0.34	False	new		136
+R2_B_D1	F0	cc1000_Q.cc.141	122fbe3835c96eb2	second round	1168	2216700	64.47	9.83	0.22	False	new		257
+R2_B_D1	F0	cc1000_Q.cc.150	48cbb91714e0d4db	second round	1140	2203237	67.94	2.29	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	F0	cc1000_Q.cc.18	023ea4a4d326c814	second round	1235	3191329	72.83	2.33	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.99	74
+R2_B_D1	F0	cc1000_Q.cc.57	6a5e09b181851e7e	second round	845	3113063	88.06	3.86	0.16	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.81	180
+R2_B_D1	F1n_das	cc1000_Q.cc.110	c32e01b1e2a48008	second round	1187	2065135	53.99	1.85	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	F1n_das	cc1000_Q.cc.126	f277a750d078a00d	second round	397	991642	75.25	6.6	0.14	False	rescued	R2_B_D1__maxbin2.Bin.030:0.87	223
+R2_B_D1	F1n_das	cc1000_Q.cc.138_sub	cf7805b55b8e660e	second round	1824	3035525	59.03	5.35	0.34	False	new		136
+R2_B_D1	F1n_das	cc1000_Q.cc.150	cb8e68ad36c57ffb	second round	1147	2214151	68.38	2.42	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	F1n_das	cc1000_Q.cc.18	d37f9294b09c0330	second round	1281	3282289	80.91	4.1	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.99	74
+R2_B_D1	F1n_das	cc1000_Q.cc.57	79d5298e15fcca75	second round	857	3149031	88.43	3.62	0.18	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.81	180
+R2_B_D1	F1n_das	mb1500_Q.bin.48_sub	b8b1bf31ef7428ba	second round	674	1498765	58.97	7.71	0.0	False	new		258
+R2_B_D1	F1n_das	metabat2.bin.059	eab8ad8b23997185	second round	451	2278370	66.87	1.27	0.45	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	F1n_cg	metabat2.bin.032	31e47dbc7468677d	second round	132	3137435	82.91	0.1	0.27	False	rescued	R2_B_D1__maxbin2.Bin.015_sub:0.69	121
+R2_B_D1	F1n_cg	mb1500_Q.bin.70	67de2ca064a4ccf8	second round	885	3178700	87.17	2.93	0.15	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.83	180
+R2_B_D1	F1n_cg	mb1500_Q.bin.58_sub	b6a21afd6a31e4c2	second round	576	2943070	76.15	1.92	0.44	False	new		134
+R2_B_D1	F1n_cg	metabat2.bin.059	eab8ad8b23997185	second round	451	2278370	66.87	1.27	0.45	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	F1n_cg	cc1000_Q.cc.18	d37f9294b09c0330	second round	1281	3282289	80.91	4.1	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.99	74
+R2_B_D1	F1n_cg	cc1000_Q.cc.150	cb8e68ad36c57ffb	second round	1147	2214151	68.38	2.42	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	F1n_cg	cc1000_Q.cc.147	a9249598442178b1	second round	567	1522120	51.52	0.16	0.23	False	new		28
+R2_B_D1	F1n_cg	concoct.bin.060_sub	bb466a952ab53f00	second round	337	1572996	56.99	1.8	0.11	False	new		73
+R2_B_D1	F1n_cg	cc1000_Q.cc.17	3e47e4bc6297755e	second round	665	1159891	52.06	1.09	0.18	False	new		110
+R2_B_D1	F1n_cg	mb1500_Q.bin.69_sub	680e9321ab997b41	second round	486	1250590	54.42	1.53	0.34	False	new		34
+R2_B_D1	F1n_cg	cc1000_Q.cc.110	c32e01b1e2a48008	second round	1187	2065135	53.99	1.85	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	F1n_cg	mb1500_Q.bin.20	84b02876c1438b7f	second round	291	862618	60.23	3.19	0.23	False	rescued	R2_B_D1__maxbin2.Bin.030:0.74	223
+R2_B_D1	F1n_cg	mb1500_Q.bin.59_sub	c9e6b1cad07ed7fa	second round	215	582427	67.76	3.26	0.39	False	new		207
+R2_B_D1	F1n_cg	metabat2.bin.030_sub	411299fcbc03c304	second round	465	2014011	56.32	3.21	0.18	False	new		15
+R2_B_D1	F1n_cg	mb1500_Q.bin.35_sub	d8ae98540865d6b7	second round	696	1921597	55.03	3.05	0.35	False	new		21
+R2_B_D1	F1n_cg	cc1000_Q.cc.138_sub	a0f79536363a79e0	second round	1823	3033074	59.03	5.35	0.34	False	new		136
+R2_B_D1	F1n_cg	mx1000_Q.Bin.047	7c72e8637c44d538	second round	1947	3009051	55.62	5.06	0.35	False	new		199
+R2_B_D1	F1n_cg	cc1000_Q.cc.100_sub	20a610cdf01ab335	second round	1436	2470060	55.14	6.59	0.37	False	new		14
+R2_B_D1	F1n_cg	mb1500_Q.bin.48_sub	622b9e091cfa7d50	second round	673	1497251	58.97	7.71	0.0	False	new		258
+R2_B_D1	F1_das	cc1000_Q.cc.110	306cb7073a9b557e	second round	1178	2050912	53.99	1.68	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	F1_das	cc1000_Q.cc.126	f277a750d078a00d	second round	397	991642	75.25	6.6	0.14	False	rescued	R2_B_D1__maxbin2.Bin.030:0.87	223
+R2_B_D1	F1_das	cc1000_Q.cc.138	4cc9a3e8d9f5d5ed	second round	1831	3057948	59.1	5.37	0.34	False	new		136
+R2_B_D1	F1_das	cc1000_Q.cc.141	c035d54f79c0ea73	second round	1150	2176261	63.9	9.76	0.2	False	new		257
+R2_B_D1	F1_das	cc1000_Q.cc.150	48cbb91714e0d4db	second round	1140	2203237	67.94	2.29	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	F1_das	cc1000_Q.cc.153	4a8adb39454bdf60	second round	841	2999982	84.78	4.64	0.43	False	rescued	R2_B_D1__maxbin2.Bin.072:0.95	59
+R2_B_D1	F1_das	cc1000_Q.cc.57	6a5e09b181851e7e	second round	845	3113063	88.06	3.86	0.16	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.81	180
+R2_B_D1	F1_das	maxbin2.Bin.032	db68a6df4a8b0b95	second round	784	2325253	72.59	6.24	0.23	False	new		73
+R2_B_D1	F1_das	maxbin2.Bin.044	b77682f6a96e9895	second round	1259	3247121	80.36	3.75	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.99	74
+R2_B_D1	F1_das	mb1500_Q.bin.37_sub	f2cefa69d466f3d7	second round	812	2097502	59.31	3.45	0.34	False	rescued	R2_B_D1__maxbin2.Bin.038_sub:0.61	230
+R2_B_D1	F1_das	mb1500_Q.bin.48	e7aa2dbc57b8e1bb	second round	663	1478479	58.66	7.76	0.0	False	new		258
+R2_B_D1	F1_cg	metabat2.bin.032	31e47dbc7468677d	second round	132	3137435	82.91	0.1	0.27	False	rescued	R2_B_D1__maxbin2.Bin.015_sub:0.69	121
+R2_B_D1	F1_cg	mb1500_Q.bin.70	cf819b96d6d853a3	second round	876	3154228	87.17	3.13	0.14	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.83	180
+R2_B_D1	F1_cg	mb1500_Q.bin.58_sub	3cc1ebcdf6c83924	second round	562	2899481	75.75	1.99	0.44	False	new		134
+R2_B_D1	F1_cg	maxbin2.Bin.044	b77682f6a96e9895	second round	1259	3247121	80.36	3.75	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.99	74
+R2_B_D1	F1_cg	cc1000_Q.cc.153	4a8adb39454bdf60	second round	841	2999982	84.78	4.64	0.43	False	rescued	R2_B_D1__maxbin2.Bin.072:0.95	59
+R2_B_D1	F1_cg	cc1000_Q.cc.150	48cbb91714e0d4db	second round	1140	2203237	67.94	2.29	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	F1_cg	cc1000_Q.cc.68	4954b687b946fa53	second round	776	2542144	79.69	5.72	0.22	False	new		73
+R2_B_D1	F1_cg	cc1000_Q.cc.147	a9249598442178b1	second round	567	1522120	51.52	0.16	0.23	False	new		28
+R2_B_D1	F1_cg	metabat2.bin.030_sub	b1c185ca872639b7	second round	407	1756627	57.95	0.9	0.14	False	new		15
+R2_B_D1	F1_cg	mb1500_Q.bin.59	4ad87f59adb1b162	second round	208	550635	68.35	4.21	0.3	False	new		207
+R2_B_D1	F1_cg	cc1000_Q.cc.17_sub	1cbb21016f696600	second round	655	1143966	52.06	1.01	0.18	False	new		110
+R2_B_D1	F1_cg	mb1500_Q.bin.69_sub	cba1b949a7181685	second round	472	1216929	54.36	1.47	0.34	False	new		34
+R2_B_D1	F1_cg	cc1000_Q.cc.110	306cb7073a9b557e	second round	1178	2050912	53.99	1.68	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	F1_cg	mb1500_Q.bin.20	84b02876c1438b7f	second round	291	862618	60.23	3.19	0.23	False	rescued	R2_B_D1__maxbin2.Bin.030:0.74	223
+R2_B_D1	F1_cg	mb1500_Q.bin.37	5476257ec098ecbc	second round	815	2103501	59.31	3.45	0.35	False	rescued	R2_B_D1__maxbin2.Bin.038_sub:0.61	230
+R2_B_D1	F1_cg	mb1500_Q.bin.35_sub	39e5d4b954afe2c8	second round	686	1897705	54.97	3.09	0.31	False	new		21
+R2_B_D1	F1_cg	cc1000_Q.cc.138_sub	a0049b23944e73a2	second round	1830	3055497	59.1	5.37	0.34	False	new		136
+R2_B_D1	F1_cg	mx1000_Q.Bin.047	7c72e8637c44d538	second round	1947	3009051	55.62	5.06	0.35	False	new		199
+R2_B_D1	F1_cg	cc1000_Q.cc.100_sub	20a610cdf01ab335	second round	1436	2470060	55.14	6.59	0.37	False	new		14
+R2_B_D1	F1_cg	maxbin2.Bin.056	89116f76eb47ece0	second round	1033	1995075	54.33	6.74	0.35	False	new		257
+R2_B_D1	F1_cg	mb1500_Q.bin.48	e7aa2dbc57b8e1bb	second round	663	1478479	58.66	7.76	0.0	False	new		258
+R2_B_D1	R1n_das	concoct.bin.093_sub	84f6d7bee1e4e9db	first round	565	2594515	70.23	0.8	0.13	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.68	180
+R2_B_D1	R1n_das	metabat2.bin.059_sub	271996a7b101ec97	first round	452	2281361	66.88	1.27	0.45	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	R1n_cg	metabat2.bin.032	31e47dbc7468677d	first round	132	3137435	82.91	0.1	0.27	False	rescued	R2_B_D1__maxbin2.Bin.015_sub:0.69	121
+R2_B_D1	R1n_cg	concoct.bin.093	ba485add442c6e67	first round	570	2612784	70.5	0.78	0.14	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.68	180
+R2_B_D1	R1n_cg	metabat2.bin.062_sub	2a345320b2e05e6a	first round	370	2416594	67.52	1.48	0.23	False	new		134
+R2_B_D1	R1n_cg	metabat2.bin.059_sub	271996a7b101ec97	first round	452	2281361	66.88	1.27	0.45	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	R1n_cg	concoct.bin.060_sub	5a352053eb81b5f7	first round	337	1572304	54.69	1.81	0.11	False	new		73
+R2_B_D1	R1n_cg	metabat2.bin.030_sub	c9a0fad665a842be	first round	466	2016528	56.32	3.24	0.18	False	new		15
+R2_B_D1	R1n_cg	concoct.bin.081	713711c873cd9c10	first round	111	422626	51.53	2.72	0.28	False	new		207
+R2_B_D1	R1n_cg	maxbin2.Bin.081_sub	96d1435fcc732027	first round	1511	2412747	51.65	7.42	0.41	False	new		136
+R2_B_D1	R1_das	maxbin2.Bin.022_sub	78b864fec70a7f48	first round	1236	3544322	92.58	9.54	0.17	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.99	180
+R2_B_D1	R1_das	maxbin2.Bin.044	c25b5091909d5bf3	first round	1253	3224990	80.16	2.22	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.98	74
+R2_B_D1	R1_das	maxbin2.Bin.056	89116f76eb47ece0	first round	1033	1995075	54.33	6.74	0.35	False	new		257
+R2_B_D1	R1_das	metabat2.bin.059	5732e3fecacad8ca	first round	444	2255540	66.33	1.17	0.44	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	R1_cg	metabat2.bin.032	31e47dbc7468677d	first round	132	3137435	82.91	0.1	0.27	False	rescued	R2_B_D1__maxbin2.Bin.015_sub:0.69	121
+R2_B_D1	R1_cg	maxbin2.Bin.044	c25b5091909d5bf3	first round	1253	3224990	80.16	2.22	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.98	74
+R2_B_D1	R1_cg	concoct.bin.093	5e605303a7e67165	first round	560	2578663	70.36	0.87	0.15	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.68	180
+R2_B_D1	R1_cg	metabat2.bin.059_sub	b7318baf46d886a0	first round	443	2252549	66.32	1.17	0.44	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	R1_cg	metabat2.bin.062	6c8cd6386de5a491	first round	369	2415748	67.44	1.6	0.24	False	new		134
+R2_B_D1	R1_cg	metabat2.bin.030	20e2f884d2530956	first round	410	1768111	58.54	1.67	0.14	False	new		15
+R2_B_D1	R1_cg	metabat2.bin.043_sub	0c527016df6f4be3	first round	424	1930227	64.03	3.55	0.17	False	new		73
+R2_B_D1	R1_cg	maxbin2.Bin.003	166de7e1b4edca26	first round	770	1637045	67.75	5.36	0.42	False	new		34
+R2_B_D1	R1_cg	concoct.bin.081	e6623c902c1bed23	first round	109	410309	51.53	2.69	0.15	False	new		207
+R2_B_D1	R1_cg	maxbin2.Bin.056	89116f76eb47ece0	first round	1033	1995075	54.33	6.74	0.35	False	new		257
+R2_B_D1	R1_cg	maxbin2.Bin.081_sub	e1e3ab676b5b08f2	first round	1513	2419663	52.07	7.41	0.41	False	new		136
+R2_B_D1	R2_das	maxbin2.Bin.022_sub	78b864fec70a7f48	first round	1236	3544322	92.58	9.54	0.17	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.99	180
+R2_B_D1	R2_das	maxbin2.Bin.044	c25b5091909d5bf3	first round	1253	3224990	80.16	2.22	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.98	74
+R2_B_D1	R2_das	maxbin2.Bin.056	89116f76eb47ece0	first round	1033	1995075	54.33	6.74	0.35	False	new		257
+R2_B_D1	R2_das	metabat2.bin.059	5732e3fecacad8ca	first round	444	2255540	66.33	1.17	0.44	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	R2_das	cc1000_Q.cc.110	306cb7073a9b557e	second round	1178	2050912	53.99	1.68	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	R2_das	cc1000_Q.cc.126	aa3a89ae13d4bab4	second round	396	989890	75.25	6.6	0.14	False	rescued	R2_B_D1__maxbin2.Bin.030:0.87	223
+R2_B_D1	R2_das	cc1000_Q.cc.138	e4b2262d4a463399	second round	1825	3038158	59.03	5.35	0.34	False	new		136
+R2_B_D1	R2_das	cc1000_Q.cc.150	48cbb91714e0d4db	second round	1140	2203237	67.94	2.29	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	R2_das	mb1500_Q.bin.37_sub	841aecadf23e658a	second round	813	2099867	59.31	3.45	0.35	False	rescued	R2_B_D1__maxbin2.Bin.038_sub:0.61	230
+R2_B_D1	R2_das	mb1500_Q.bin.48	e7aa2dbc57b8e1bb	second round	663	1478479	58.66	7.76	0.0	False	new		258
+R2_B_D1	R2_cg	metabat2.bin.032	31e47dbc7468677d	first round	132	3137435	82.91	0.1	0.27	False	rescued	R2_B_D1__maxbin2.Bin.015_sub:0.69	121
+R2_B_D1	R2_cg	maxbin2.Bin.044	c25b5091909d5bf3	first round	1253	3224990	80.16	2.22	0.0	False	rescued	R2_B_D1__concoct.bin.085_sub:0.98	74
+R2_B_D1	R2_cg	concoct.bin.093	5e605303a7e67165	first round	560	2578663	70.36	0.87	0.15	False	rescued	R2_B_D1__maxbin2.Bin.022_sub:0.68	180
+R2_B_D1	R2_cg	metabat2.bin.059_sub	b7318baf46d886a0	first round	443	2252549	66.32	1.17	0.44	False	rescued	R2_B_D1__maxbin2.Bin.072:0.77	59
+R2_B_D1	R2_cg	metabat2.bin.062	6c8cd6386de5a491	first round	369	2415748	67.44	1.6	0.24	False	new		134
+R2_B_D1	R2_cg	metabat2.bin.030	20e2f884d2530956	first round	410	1768111	58.54	1.67	0.14	False	new		15
+R2_B_D1	R2_cg	metabat2.bin.043_sub	0c527016df6f4be3	first round	424	1930227	64.03	3.55	0.17	False	new		73
+R2_B_D1	R2_cg	maxbin2.Bin.003	166de7e1b4edca26	first round	770	1637045	67.75	5.36	0.42	False	new		34
+R2_B_D1	R2_cg	concoct.bin.081	e6623c902c1bed23	first round	109	410309	51.53	2.69	0.15	False	new		207
+R2_B_D1	R2_cg	maxbin2.Bin.056	89116f76eb47ece0	first round	1033	1995075	54.33	6.74	0.35	False	new		257
+R2_B_D1	R2_cg	maxbin2.Bin.081_sub	e1e3ab676b5b08f2	first round	1513	2419663	52.07	7.41	0.41	False	new		136
+R2_B_D1	R2_cg	cc1000_Q.cc.150	48cbb91714e0d4db	second round	1140	2203237	67.94	2.29	0.0	False	rescued	R2_B_D1__maxbin2.Bin.051_sub:0.90	198
+R2_B_D1	R2_cg	cc1000_Q.cc.110	780da2616dbcd343	second round	1175	2045898	53.99	1.76	0.38	False	rescued	R2_B_D1__maxbin2.Bin.101:0.94	152
+R2_B_D1	R2_cg	mb1500_Q.bin.20	a02eb8aab31d78ac	second round	286	849173	57.11	2.93	0.22	False	rescued	R2_B_D1__maxbin2.Bin.030:0.74	223
+R2_B_D1	R2_cg	mb1500_Q.bin.37	ca3c98b4749e59b8	second round	815	2102040	59.31	3.45	0.36	False	rescued	R2_B_D1__maxbin2.Bin.038_sub:0.61	230
+R2_B_D1	R2_cg	mb1500_Q.bin.35	39e5d4b954afe2c8	second round	686	1897705	54.97	3.09	0.31	False	new		21
+R2_B_D1	R2_cg	cc1000_Q.cc.86	0058122f810284e7	second round	2138	3228468	55.13	5.23	0.22	False	new		245
+R2_B_D1	R2_cg	cc1000_Q.cc.100	d72030550fe0726c	second round	1529	2621624	58.39	6.23	0.4	False	new		14
+R2_B_D1	R2_cg	mb1500_Q.bin.48	dc34fd6c41bd9862	second round	664	1479993	58.66	7.76	0.0	False	new		258
+R2_C_D2	F0_pre	cc1000_Q.cc.40	9b8e0aab03cfe4c4	second round	2358	5511551	69.33	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	F0_pre	cc1000_Q.cc.60	2f3eed37a2fe3076	second round	981	1684260	58.51	1.46	0.35	False	new		209
+R2_C_D2	F0_pre	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	F0_pre	cc1000_Q.cc.78	e0b18319ddb7f352	second round	1056	1731759	58.65	0.74	0.44	False	new		201
+R2_C_D2	F0_pre	cc1000_Q.cc.92	4031134f64c6805e	second round	167	300187	64.58	6.74	0.03	False	new		239
+R2_C_D2	F0_pre	mb1500_Q.bin.35_sub	b742557b5d1179dc	second round	625	2828208	61.16	4.01	0.24	False	new		63
+R2_C_D2	F0	cc1000_Q.cc.40	e9816625fe5259b5	second round	2357	5510208	69.33	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	F0	cc1000_Q.cc.60	ee65283763d834de	second round	980	1683222	58.51	1.46	0.35	False	new		209
+R2_C_D2	F0	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	F0	cc1000_Q.cc.78	3d8a2c4f20b523dc	second round	1055	1730379	58.65	0.74	0.44	False	new		201
+R2_C_D2	F0	cc1000_Q.cc.92	22bd5d985f075156	second round	165	292263	64.58	6.74	0.04	False	new		239
+R2_C_D2	F0	mb1500_Q.bin.35_sub	0d9ac543f04ce0a8	second round	617	2803450	60.1	4.02	0.24	False	new		63
+R2_C_D2	F0	mx1000_Q.Bin.003_sub	c7cb1d2d6fe875c7	second round	895	3410242	85.81	9.49	0.0	False	rescued	R2_C_D2__metabat2.bin.029_sub:0.68	106
+R2_C_D2	F1n_das	cc1000_Q.cc.40	9b8e0aab03cfe4c4	second round	2358	5511551	69.33	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	F1n_das	cc1000_Q.cc.60	2f3eed37a2fe3076	second round	981	1684260	58.51	1.46	0.35	False	new		209
+R2_C_D2	F1n_das	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	F1n_das	cc1000_Q.cc.78	e0b18319ddb7f352	second round	1056	1731759	58.65	0.74	0.44	False	new		201
+R2_C_D2	F1n_das	cc1000_Q.cc.92	4031134f64c6805e	second round	167	300187	64.58	6.74	0.03	False	new		239
+R2_C_D2	F1n_das	maxbin2.Bin.016	d2c7f9565850078c	second round	365	3132420	74.29	5.34	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	F1n_das	mb1500_Q.bin.35	c3b1d8c7dec33a82	second round	627	2835482	61.27	4.09	0.24	False	new		63
+R2_C_D2	F1n_das	metabat2.bin.026	0a6ac4fc0ea4886c	second round	652	3858774	71.35	7.22	0.39	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	F1n_cg	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	F1n_cg	cc1000_Q.cc.78	e0b18319ddb7f352	second round	1056	1731759	58.65	0.74	0.44	False	new		201
+R2_C_D2	F1n_cg	mb1500_Q.bin.56	1094fed103fe69b8	second round	656	2248418	59.31	0.94	0.29	False	new		202
+R2_C_D2	F1n_cg	mb1500_Q.bin.1	a0a03d34c0113099	second round	461	1087112	54.83	0.21	0.35	False	new		34
+R2_C_D2	F1n_cg	cc1000_Q.cc.60	2f3eed37a2fe3076	second round	981	1684260	58.51	1.46	0.35	False	new		209
+R2_C_D2	F1n_cg	concoct.bin.035	f28485b89a4a6d7e	second round	307	2502521	57.94	1.72	0.36	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.51	65
+R2_C_D2	F1n_cg	cc1000_Q.cc.105	820f0de67fd0b154	second round	311	523977	50.54	0.37	0.13	False	new		213
+R2_C_D2	F1n_cg	maxbin2.Bin.016	d2c7f9565850078c	second round	365	3132420	74.29	5.34	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	F1n_cg	mb1500_Q.bin.10	710f4a67fa8f058e	second round	146	376391	56.33	2.17	0.45	False	new		222
+R2_C_D2	F1n_cg	cc1000_Q.cc.40	9b8e0aab03cfe4c4	second round	2358	5511551	69.33	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	F1n_cg	mb1500_Q.bin.35	c3b1d8c7dec33a82	second round	627	2835482	61.27	4.09	0.24	False	new		63
+R2_C_D2	F1n_cg	mb1500_Q.bin.17_sub	2347b30392b673f0	second round	795	2128184	56.15	3.98	0.26	False	new		73
+R2_C_D2	F1n_cg	mb1500_Q.bin.42	11154b137c41b615	second round	716	2093881	56.67	4.8	0.41	False	new		134
+R2_C_D2	F1n_cg	cc1000_Q.cc.92_sub	0092bedf68fa1816	second round	164	292795	55.68	6.08	0.04	False	new		239
+R2_C_D2	F1n_cg	cc1000_Q.cc.87_sub	5a10a2a6914573aa	second round	1482	2580233	55.02	5.15	0.14	False	new		243
+R2_C_D2	F1_das	cc1000_Q.cc.114_sub	8f6fa009b388c3fb	second round	1065	2378850	77.84	4.76	0.12	False	new		73
+R2_C_D2	F1_das	cc1000_Q.cc.40_sub	c21bc51868b4e82c	second round	2350	5496341	69.43	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	F1_das	cc1000_Q.cc.60	ee65283763d834de	second round	980	1683222	58.51	1.46	0.35	False	new		209
+R2_C_D2	F1_das	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	F1_das	cc1000_Q.cc.78	b0416622792dd16f	second round	1054	1729373	58.65	0.74	0.43	False	new		201
+R2_C_D2	F1_das	cc1000_Q.cc.92	22bd5d985f075156	second round	165	292263	64.58	6.74	0.04	False	new		239
+R2_C_D2	F1_das	maxbin2.Bin.016	828d3fce43e138cb	second round	354	3082112	72.5	5.11	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	F1_das	mb1500_Q.bin.35_sub	99f2f317fc08cdfb	second round	618	2806039	60.11	4.11	0.24	False	new		63
+R2_C_D2	F1_das	metabat2.bin.026	60f9e15fb7753e9d	second round	640	3808492	70.3	6.97	0.38	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	F1_das	mx1000_Q.Bin.003	400b21dbabec073c	second round	896	3405200	85.81	9.5	0.0	False	rescued	R2_C_D2__metabat2.bin.029_sub:0.68	106
+R2_C_D2	F1_cg	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	F1_cg	cc1000_Q.cc.78	b0416622792dd16f	second round	1054	1729373	58.65	0.74	0.43	False	new		201
+R2_C_D2	F1_cg	cc1000_Q.cc.114	2d4ec6950b746c1b	second round	1069	2384798	78.48	4.86	0.12	False	new		73
+R2_C_D2	F1_cg	mb1500_Q.bin.1	303fe769f2bd195d	second round	444	1053585	54.83	0.3	0.34	False	new		34
+R2_C_D2	F1_cg	mb1500_Q.bin.56	f91e260e05dbf8de	second round	640	2163240	57.5	1.04	0.24	False	new		202
+R2_C_D2	F1_cg	concoct.bin.035	dd06446be0d4e017	second round	297	2463373	57.94	1.15	0.35	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.51	65
+R2_C_D2	F1_cg	cc1000_Q.cc.60	ee65283763d834de	second round	980	1683222	58.51	1.46	0.35	False	new		209
+R2_C_D2	F1_cg	cc1000_Q.cc.105	820f0de67fd0b154	second round	311	523977	50.54	0.37	0.13	False	new		213
+R2_C_D2	F1_cg	maxbin2.Bin.016	828d3fce43e138cb	second round	354	3082112	72.5	5.11	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	F1_cg	mb1500_Q.bin.10	1fe908602c55fe3f	second round	144	362927	55.49	2.14	0.42	False	new		222
+R2_C_D2	F1_cg	cc1000_Q.cc.40	a6be32708689fcd7	second round	2354	5504244	69.33	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	F1_cg	mb1500_Q.bin.42	0ba992a7d584a7cd	second round	679	1996969	51.8	2.3	0.32	False	new		134
+R2_C_D2	F1_cg	mb1500_Q.bin.35	205858d2933b8852	second round	619	2810724	60.09	4.11	0.24	False	new		63
+R2_C_D2	F1_cg	mx1000_Q.Bin.003_sub	e616d4259d1b7fbc	second round	886	3385124	85.81	9.1	0.0	False	rescued	R2_C_D2__metabat2.bin.029_sub:0.68	106
+R2_C_D2	F1_cg	cc1000_Q.cc.92_sub	cc7137682b3378a2	second round	162	284871	55.68	6.08	0.03	False	new		239
+R2_C_D2	F1_cg	cc1000_Q.cc.87	dedc16e740a5cb0a	second round	1483	2583426	54.8	5.15	0.14	False	new		243
+R2_C_D2	F1_cg	mb1500_Q.bin.38	ba8f13e14bfdd128	second round	679	1555132	50.15	6.32	0.0	False	new		260
+R2_C_D2	F1_cg	mx1000_Q.Bin.020_sub	2ba57dfeceb1dde2	second round	1244	2358116	51.08	9.97	0.4	False	new		278
+R2_C_D2	R1n_das	maxbin2.Bin.016	d2c7f9565850078c	first round	365	3132420	74.29	5.34	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	R1n_das	metabat2.bin.026_sub	9407812b7f82a6c3	first round	647	3841414	71.35	7.22	0.39	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	R1n_cg	maxbin2.Bin.004	46d5a5c6aa2833ac	first round	752	1446715	62.29	1.8	0.3	False	new		34
+R2_C_D2	R1n_cg	maxbin2.Bin.016	d2c7f9565850078c	first round	365	3132420	74.29	5.34	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	R1n_cg	metabat2.bin.064_sub	312c8e8cb598df19	first round	404	2274625	50.42	2.15	0.29	False	new		63
+R2_C_D2	R1n_cg	metabat2.bin.026_sub	9407812b7f82a6c3	first round	647	3841414	71.35	7.22	0.39	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	R1_das	maxbin2.Bin.009	8d7a044fc11284ce	first round	851	3220292	78.71	8.58	0.0	False	rescued	R2_C_D2__metabat2.bin.029_sub:0.65	106
+R2_C_D2	R1_das	maxbin2.Bin.016	828d3fce43e138cb	first round	354	3082112	72.5	5.11	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	R1_das	metabat2.bin.026_sub	72d56ca0e523755b	first round	638	3802207	70.3	6.97	0.38	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	R1_cg	maxbin2.Bin.004_sub	979bc87e383f397e	first round	727	1398288	62.28	2.02	0.28	False	new		34
+R2_C_D2	R1_cg	maxbin2.Bin.016	828d3fce43e138cb	first round	354	3082112	72.5	5.11	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	R1_cg	metabat2.bin.064_sub	09650a4a41b9cd60	first round	399	2255784	50.22	2.15	0.29	False	new		63
+R2_C_D2	R1_cg	maxbin2.Bin.009	8d7a044fc11284ce	first round	851	3220292	78.71	8.58	0.0	False	rescued	R2_C_D2__metabat2.bin.029_sub:0.65	106
+R2_C_D2	R1_cg	metabat2.bin.026_sub	72d56ca0e523755b	first round	638	3802207	70.3	6.97	0.38	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	R2_das	maxbin2.Bin.009	8d7a044fc11284ce	first round	851	3220292	78.71	8.58	0.0	False	rescued	R2_C_D2__metabat2.bin.029_sub:0.65	106
+R2_C_D2	R2_das	maxbin2.Bin.016	828d3fce43e138cb	first round	354	3082112	72.5	5.11	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	R2_das	metabat2.bin.026_sub	72d56ca0e523755b	first round	638	3802207	70.3	6.97	0.38	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	R2_das	cc1000_Q.cc.114	25cd25a4285f8f45	second round	1068	2382346	77.84	4.76	0.12	False	new		73
+R2_C_D2	R2_das	cc1000_Q.cc.40	053396898feaad7d	second round	2352	5500310	69.33	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	R2_das	cc1000_Q.cc.60	ee65283763d834de	second round	980	1683222	58.51	1.46	0.35	False	new		209
+R2_C_D2	R2_das	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	R2_das	cc1000_Q.cc.78	b0416622792dd16f	second round	1054	1729373	58.65	0.74	0.43	False	new		201
+R2_C_D2	R2_das	cc1000_Q.cc.92	22bd5d985f075156	second round	165	292263	64.58	6.74	0.04	False	new		239
+R2_C_D2	R2_das	mb1500_Q.bin.35	205858d2933b8852	second round	619	2810724	60.09	4.11	0.24	False	new		63
+R2_C_D2	R2_cg	maxbin2.Bin.004_sub	979bc87e383f397e	first round	727	1398288	62.28	2.02	0.28	False	new		34
+R2_C_D2	R2_cg	maxbin2.Bin.016	828d3fce43e138cb	first round	354	3082112	72.5	5.11	0.24	False	rescued	R2_C_D2__concoct.bin.059_sub:0.70	215
+R2_C_D2	R2_cg	metabat2.bin.064_sub	09650a4a41b9cd60	first round	399	2255784	50.22	2.15	0.29	False	new		63
+R2_C_D2	R2_cg	maxbin2.Bin.009	8d7a044fc11284ce	first round	851	3220292	78.71	8.58	0.0	False	rescued	R2_C_D2__metabat2.bin.029_sub:0.65	106
+R2_C_D2	R2_cg	metabat2.bin.026_sub	72d56ca0e523755b	first round	638	3802207	70.3	6.97	0.38	False	rescued	R2_C_D2__maxbin2.Bin.029_sub:0.78	65
+R2_C_D2	R2_cg	cc1000_Q.cc.64	8722fb18eb5af5fa	second round	331	637290	63.44	1.35	0.03	False	rescued		197
+R2_C_D2	R2_cg	cc1000_Q.cc.78	b0416622792dd16f	second round	1054	1729373	58.65	0.74	0.43	False	new		201
+R2_C_D2	R2_cg	cc1000_Q.cc.114	25cd25a4285f8f45	second round	1068	2382346	77.84	4.76	0.12	False	new		73
+R2_C_D2	R2_cg	mb1500_Q.bin.56	f91e260e05dbf8de	second round	640	2163240	57.5	1.04	0.24	False	new		202
+R2_C_D2	R2_cg	cc1000_Q.cc.60	ee65283763d834de	second round	980	1683222	58.51	1.46	0.35	False	new		209
+R2_C_D2	R2_cg	cc1000_Q.cc.105	820f0de67fd0b154	second round	311	523977	50.54	0.37	0.13	False	new		213
+R2_C_D2	R2_cg	mb1500_Q.bin.10	1fe908602c55fe3f	second round	144	362927	55.49	2.14	0.42	False	new		222
+R2_C_D2	R2_cg	cc1000_Q.cc.40	053396898feaad7d	second round	2352	5500310	69.33	5.24	0.23	False	rescued	R2_C_D2__maxbin2.Bin.067_sub:0.76	148
+R2_C_D2	R2_cg	mb1500_Q.bin.42	eb8b6cc14cbf8326	second round	676	1985458	51.97	2.52	0.32	False	new		134
+R2_C_D2	R2_cg	cc1000_Q.cc.92_sub	cc7137682b3378a2	second round	162	284871	55.68	6.08	0.03	False	new		239
+R2_C_D2	R2_cg	cc1000_Q.cc.87	dedc16e740a5cb0a	second round	1483	2583426	54.8	5.15	0.14	False	new		243
+R2_C_D2	R2_cg	mb1500_Q.bin.38	5e322569418d0673	second round	677	1548262	50.15	6.37	0.0	False	new		260
+R2_C_D2	R2_cg	mx1000_Q.Bin.020_sub	152794acaa9c2fa4	second round	1242	2354164	52.04	9.91	0.4	False	new		278
+R2_restored_C_black	F0_pre	cc1000_Q.cc.88	4e4ef272bdc34359	second round	1523	2802739	68.23	4.95	0.38	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.92	224
+R2_restored_C_black	F0_pre	cc1000_Q.cc.90	7ce1bc0feb48c9f6	second round	635	1409907	59.01	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	F0_pre	cc1000_Q.cc.98	47ee2f2702d0dae2	second round	856	3434262	78.41	0.93	0.24	False	new		179
+R2_restored_C_black	F0_pre	mb1500_Q.bin.27	2f08585272d07a1c	second round	1412	4778536	75.12	5.96	0.45	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.79	221
+R2_restored_C_black	F0_pre	mb1500_Q.bin.48_sub	d1ad008bd324f690	second round	958	2428409	69.26	7.79	0.35	False	new		118
+R2_restored_C_black	F0_pre	mb1500_Q.bin.5	17d23359d2a06971	second round	1198	3417085	68.9	3.86	0.19	False	new		199
+R2_restored_C_black	F0_pre	mb1500_Q.bin.86_sub	c765180981398304	second round	966	3076821	74.1	7.72	0.43	False	rescued	R2_restored_C_black__maxbin2.Bin.038_sub:0.64	80
+R2_restored_C_black	F0_pre	mb1500_Q.bin.9_sub	f496b0217efffe2a	second round	1000	3007115	67.56	4.42	0.33	False	new		217
+R2_restored_C_black	F0_pre	mx1000_Q.Bin.022_sub	a05a071b5b7d080c	second round	1218	2883588	61.93	3.53	0.37	False	new		219
+R2_restored_C_black	F0	cc1000_Q.cc.88	2e9f611630b7429b	second round	1355	2501746	66.72	5.05	0.36	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.79	224
+R2_restored_C_black	F0	cc1000_Q.cc.90	7ce1bc0feb48c9f6	second round	635	1409907	59.01	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	F0	cc1000_Q.cc.98	826f2f525e168213	second round	855	3430789	78.41	0.88	0.24	False	new		179
+R2_restored_C_black	F0	mb1500_Q.bin.27	1a833d0dc66b0073	second round	1410	4774351	75.12	5.89	0.45	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.79	221
+R2_restored_C_black	F0	mb1500_Q.bin.48_sub	45cd0f537ec8fb59	second round	927	2361647	68.6	6.11	0.34	False	new		118
+R2_restored_C_black	F0	mb1500_Q.bin.5	0b1c02dc94b40cb6	second round	1179	3363296	67.59	3.68	0.19	False	new		199
+R2_restored_C_black	F0	mb1500_Q.bin.86_sub	992986b6589fd3fc	second round	949	3013408	73.88	7.84	0.43	False	rescued	R2_restored_C_black__maxbin2.Bin.038_sub:0.64	80
+R2_restored_C_black	F0	mb1500_Q.bin.9_sub	6deef09f444b0739	second round	999	3004599	67.56	4.42	0.33	False	new		217
+R2_restored_C_black	F0	mx1000_Q.Bin.022_sub	e6d59f5ab3b09a64	second round	1211	2869131	61.93	3.01	0.36	False	new		219
+R2_restored_C_black	F1n_das	cc1000_Q.cc.88	4e4ef272bdc34359	second round	1523	2802739	68.23	4.95	0.38	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.92	224
+R2_restored_C_black	F1n_das	cc1000_Q.cc.90	7ce1bc0feb48c9f6	second round	635	1409907	59.01	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	F1n_das	cc1000_Q.cc.98	47ee2f2702d0dae2	second round	856	3434262	78.41	0.93	0.24	False	new		179
+R2_restored_C_black	F1n_das	mb1500_Q.bin.27	2f08585272d07a1c	second round	1412	4778536	75.12	5.96	0.45	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.79	221
+R2_restored_C_black	F1n_das	mb1500_Q.bin.48_sub	d1ad008bd324f690	second round	958	2428409	69.26	7.79	0.35	False	new		118
+R2_restored_C_black	F1n_das	mb1500_Q.bin.5	17d23359d2a06971	second round	1198	3417085	68.9	3.86	0.19	False	new		199
+R2_restored_C_black	F1n_das	mb1500_Q.bin.86_sub	c765180981398304	second round	966	3076821	74.1	7.72	0.43	False	rescued	R2_restored_C_black__maxbin2.Bin.038_sub:0.64	80
+R2_restored_C_black	F1n_das	mb1500_Q.bin.9_sub	f496b0217efffe2a	second round	1000	3007115	67.56	4.42	0.33	False	new		217
+R2_restored_C_black	F1n_das	mx1000_Q.Bin.005	fa2e8999f2439969	second round	240	1670413	50.78	2.74	0.19	False	rescued	R2_restored_C_black__maxbin2.Bin.010:0.99	162
+R2_restored_C_black	F1n_das	mx1000_Q.Bin.022_sub	a05a071b5b7d080c	second round	1218	2883588	61.93	3.53	0.37	False	new		219
+R2_restored_C_black	F1n_cg	metabat2.bin.079	5a668dc0dea218ec	second round	130	3369768	87.31	2.42	0.19	False	rescued	R2_restored_C_black__maxbin2.Bin.005_sub:0.80	121
+R2_restored_C_black	F1n_cg	cc1000_Q.cc.98	47ee2f2702d0dae2	second round	856	3434262	78.41	0.93	0.24	False	new		179
+R2_restored_C_black	F1n_cg	cc1000_Q.cc.75	6e1e15de6dded823	second round	1279	2666807	67.71	2.2	0.43	False	new		196
+R2_restored_C_black	F1n_cg	cc1000_Q.cc.90	7ce1bc0feb48c9f6	second round	635	1409907	59.01	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	F1n_cg	mb1500_Q.bin.33	c5eb7bd267cfde46	second round	812	2018987	58.26	1.3	0.16	False	new		206
+R2_restored_C_black	F1n_cg	metabat2.bin.032	fa4ae5f3d5ce15f1	second round	465	2002006	59.95	1.64	0.36	False	rescued		80
+R2_restored_C_black	F1n_cg	mb1500_Q.bin.5	17d23359d2a06971	second round	1198	3417085	68.9	3.86	0.19	False	new		199
+R2_restored_C_black	F1n_cg	metabat2.bin.007	886fb935df92c0af	second round	387	1932890	53.93	1.11	0.43	False	new		134
+R2_restored_C_black	F1n_cg	cc1000_Q.cc.85	0613b408753f1058	second round	972	2300600	60.64	2.51	0.38	False	new		214
+R2_restored_C_black	F1n_cg	mx1000_Q.Bin.062	97bf1aaa7053a24b	second round	626	1717220	52.13	0.99	0.28	False	new		217
+R2_restored_C_black	F1n_cg	metabat2.bin.021_sub	78ba64260c164933	second round	544	2086794	53.7	1.52	0.23	False	new		219
+R2_restored_C_black	F1n_cg	metabat2.bin.030	40cca55a3e5c7b27	second round	746	3282070	59.6	2.82	0.34	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	F1n_cg	cc1000_Q.cc.88	4e4ef272bdc34359	second round	1523	2802739	68.23	4.95	0.38	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.92	224
+R2_restored_C_black	F1n_cg	cc1000_Q.cc.119_sub	5aae352979c38615	second round	876	2085641	50.17	1.83	0.13	False	new		231
+R2_restored_C_black	F1n_cg	mx1000_Q.Bin.006	2c52ff8889203f24	second round	209	1847177	56.61	3.21	0.42	False	new		135
+R2_restored_C_black	F1n_cg	mx1000_Q.Bin.005	fa2e8999f2439969	second round	240	1670413	50.78	2.74	0.19	False	rescued	R2_restored_C_black__maxbin2.Bin.010:0.99	162
+R2_restored_C_black	F1n_cg	mb1500_Q.bin.48_sub	9d80038ea854a79e	second round	924	2341973	67.28	5.78	0.35	False	new		118
+R2_restored_C_black	F1n_cg	mb1500_Q.bin.30	f05843471637c3e7	second round	1317	2991763	58.01	8.02	0.26	False	new		261
+R2_restored_C_black	F1n_cg	mb1500_Q.bin.88_sub	ec07a81ae03c8c28	second round	1089	2840085	56.85	8.1	0.26	False	new		267
+R2_restored_C_black	F1n_cg	cc1000_Q.cc.113_sub	e4491d9985f4e2c8	second round	1654	2452756	53.93	9.21	0.29	False	new		277
+R2_restored_C_black	F1_das	cc1000_Q.cc.119	3b88c082a0259fc6	second round	872	2078844	51.21	1.86	0.12	False	new		231
+R2_restored_C_black	F1_das	cc1000_Q.cc.23_sub	e66155517d94346e	second round	1338	2406210	57.42	7.29	0.36	False	new		253
+R2_restored_C_black	F1_das	cc1000_Q.cc.31	4fdf28e1f5d62c57	second round	1667	3959713	75.71	5.43	0.18	False	new		199
+R2_restored_C_black	F1_das	cc1000_Q.cc.54	d6d0ffbd292aba11	second round	1102	2461947	69.32	7.0	0.4	False	new		118
+R2_restored_C_black	F1_das	cc1000_Q.cc.88	2e9f611630b7429b	second round	1355	2501746	66.72	5.05	0.36	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.79	224
+R2_restored_C_black	F1_das	cc1000_Q.cc.90	652639a2296e998a	second round	634	1408848	59.06	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	F1_das	cc1000_Q.cc.98	826f2f525e168213	second round	855	3430789	78.41	0.88	0.24	False	new		179
+R2_restored_C_black	F1_das	mb1500_Q.bin.27	1a833d0dc66b0073	second round	1410	4774351	75.12	5.89	0.45	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.79	221
+R2_restored_C_black	F1_das	mb1500_Q.bin.86_sub	6034813f90e46d76	second round	951	3016874	73.88	7.84	0.43	False	rescued	R2_restored_C_black__maxbin2.Bin.038_sub:0.64	80
+R2_restored_C_black	F1_das	mb1500_Q.bin.9_sub	6deef09f444b0739	second round	999	3004599	67.56	4.42	0.33	False	new		217
+R2_restored_C_black	F1_das	mx1000_Q.Bin.022_sub	fe31cc5fa82cbdb1	second round	1210	2868117	62.01	3.01	0.36	False	new		219
+R2_restored_C_black	F1_cg	metabat2.bin.079	2f7b3218e7c9b2f2	second round	109	3076477	82.17	0.88	0.17	False	rescued	R2_restored_C_black__maxbin2.Bin.005_sub:0.73	121
+R2_restored_C_black	F1_cg	cc1000_Q.cc.98	826f2f525e168213	second round	855	3430789	78.41	0.88	0.24	False	new		179
+R2_restored_C_black	F1_cg	mb1500_Q.bin.21_sub	c42736a990809e8b	second round	686	2580328	67.14	1.82	0.43	False	new		134
+R2_restored_C_black	F1_cg	cc1000_Q.cc.75	6e1e15de6dded823	second round	1279	2666807	67.71	2.2	0.43	False	new		196
+R2_restored_C_black	F1_cg	mx1000_Q.Bin.021	8ac55e043fa8f1bd	second round	1673	3914854	82.59	5.24	0.19	False	new		199
+R2_restored_C_black	F1_cg	cc1000_Q.cc.90	652639a2296e998a	second round	634	1408848	59.06	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	F1_cg	mb1500_Q.bin.33	c5eb7bd267cfde46	second round	812	2018987	58.26	1.3	0.16	False	new		206
+R2_restored_C_black	F1_cg	metabat2.bin.032	deca2fe5ba3a2415	second round	464	1999462	59.95	1.64	0.36	False	rescued		80
+R2_restored_C_black	F1_cg	cc1000_Q.cc.85	0613b408753f1058	second round	972	2300600	60.64	2.51	0.38	False	new		214
+R2_restored_C_black	F1_cg	mx1000_Q.Bin.062	f626a5b094164f3b	second round	624	1711950	52.13	1.0	0.28	False	new		217
+R2_restored_C_black	F1_cg	mb1500_Q.bin.24	fabd6eb26e3ebe4e	second round	929	2417401	50.76	0.75	0.24	False	rescued	R2_restored_C_black__maxbin2.Bin.109:0.66	218
+R2_restored_C_black	F1_cg	mx1000_Q.Bin.022_sub	b216720fa63767c7	second round	1205	2855227	61.93	3.0	0.36	False	new		219
+R2_restored_C_black	F1_cg	metabat2.bin.030	119986c660a7e44f	second round	740	3260771	59.81	2.78	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	F1_cg	cc1000_Q.cc.119_sub	26ca8bd7b9c3be7e	second round	869	2073944	50.31	1.86	0.12	False	new		231
+R2_restored_C_black	F1_cg	cc1000_Q.cc.88_sub	27b9d2f5295b4443	second round	1353	2499347	66.72	5.05	0.36	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.79	224
+R2_restored_C_black	F1_cg	mx1000_Q.Bin.006	217ab0bdfdc60ad2	second round	202	1815087	57.01	3.26	0.42	False	new		135
+R2_restored_C_black	F1_cg	mb1500_Q.bin.48_sub	4fb5986f4f4877d6	second round	899	2290193	67.06	5.48	0.34	False	new		118
+R2_restored_C_black	F1_cg	maxbin2.Bin.022_sub	9a2cdcbc8f77a3d5	second round	668	2518986	58.87	5.34	0.35	False	new		237
+R2_restored_C_black	F1_cg	cc1000_Q.cc.23_sub	227749a7140d80ac	second round	1335	2401164	57.45	7.18	0.36	False	new		253
+R2_restored_C_black	F1_cg	mb1500_Q.bin.30_sub	d6cc51bbd7237608	second round	1300	2958416	57.73	7.84	0.26	False	new		261
+R2_restored_C_black	F1_cg	cc1000_Q.cc.113_sub	18b9ece4fd6ff4ed	second round	1651	2447998	53.93	9.21	0.29	False	new		277
+R2_restored_C_black	R1n_das	metabat2.bin.030_sub	40cca55a3e5c7b27	first round	746	3282070	59.6	2.82	0.34	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	R1n_das	metabat2.bin.032_sub	fa4ae5f3d5ce15f1	first round	465	2002006	59.95	1.64	0.36	False	rescued		80
+R2_restored_C_black	R1n_cg	metabat2.bin.079	589e6895277e3c90	first round	131	3380464	87.38	2.42	0.19	False	rescued	R2_restored_C_black__maxbin2.Bin.005_sub:0.80	121
+R2_restored_C_black	R1n_cg	metabat2.bin.041	513c84726e9886ff	first round	606	2900402	62.11	0.58	0.24	False	new		179
+R2_restored_C_black	R1n_cg	metabat2.bin.032	78bca7c524e4140c	first round	466	2005125	59.95	1.64	0.37	False	rescued		80
+R2_restored_C_black	R1n_cg	metabat2.bin.007	886fb935df92c0af	first round	387	1932890	53.93	1.11	0.43	False	new		134
+R2_restored_C_black	R1n_cg	metabat2.bin.021	c484430ea6252a73	first round	545	2089980	53.7	1.52	0.23	False	new		219
+R2_restored_C_black	R1n_cg	maxbin2.Bin.046_sub	8bd22263e273efc4	first round	1695	3967709	71.2	5.35	0.18	False	new		199
+R2_restored_C_black	R1n_cg	maxbin2.Bin.049	194cbf5633163766	first round	1191	2379754	62.71	3.82	0.19	False	new		206
+R2_restored_C_black	R1n_cg	metabat2.bin.030	63b11351b45fec15	first round	748	3289894	60.06	3.95	0.34	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	R1_das	metabat2.bin.030_sub	119986c660a7e44f	first round	740	3260771	59.81	2.78	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	R1_das	metabat2.bin.032_sub	deca2fe5ba3a2415	first round	464	1999462	59.95	1.64	0.36	False	rescued		80
+R2_restored_C_black	R1_cg	metabat2.bin.079	2f7b3218e7c9b2f2	first round	109	3076477	82.17	0.88	0.17	False	rescued	R2_restored_C_black__maxbin2.Bin.005_sub:0.73	121
+R2_restored_C_black	R1_cg	metabat2.bin.041	0e9e166d35059b6f	first round	602	2888879	62.11	0.52	0.24	False	new		179
+R2_restored_C_black	R1_cg	metabat2.bin.032	0c8728341c8bdf04	first round	465	2002581	59.95	1.64	0.37	False	rescued		80
+R2_restored_C_black	R1_cg	maxbin2.Bin.046	214f4661e1ecc9db	first round	1676	3939125	75.78	5.33	0.19	False	new		199
+R2_restored_C_black	R1_cg	metabat2.bin.007	3d41d5a5aabe410d	first round	384	1912942	52.8	1.11	0.42	False	new		134
+R2_restored_C_black	R1_cg	metabat2.bin.021	3d6c81de7151b7d2	first round	538	2069681	53.7	1.43	0.23	False	new		219
+R2_restored_C_black	R1_cg	maxbin2.Bin.049	194cbf5633163766	first round	1191	2379754	62.71	3.82	0.19	False	new		206
+R2_restored_C_black	R1_cg	metabat2.bin.030	c4e56f032893ed1f	first round	742	3268595	60.28	3.91	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	R1_cg	maxbin2.Bin.022_sub	a5614c450ecd101b	first round	678	2528382	59.58	5.45	0.36	False	new		237
+R2_restored_C_black	R1_cg	maxbin2.Bin.068	f587cebbe82f7195	first round	1910	3303201	58.55	7.76	0.45	False	new		231
+R2_restored_C_black	R2_das	metabat2.bin.030_sub	119986c660a7e44f	first round	740	3260771	59.81	2.78	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	R2_das	metabat2.bin.032_sub	deca2fe5ba3a2415	first round	464	1999462	59.95	1.64	0.36	False	rescued		80
+R2_restored_C_black	R2_das	cc1000_Q.cc.119	3b88c082a0259fc6	second round	872	2078844	51.21	1.86	0.12	False	new		231
+R2_restored_C_black	R2_das	cc1000_Q.cc.23_sub	4f461b3d5a7ce20f	second round	1336	2397393	56.18	6.59	0.36	False	new		253
+R2_restored_C_black	R2_das	cc1000_Q.cc.31	4fdf28e1f5d62c57	second round	1667	3959713	75.71	5.43	0.18	False	new		199
+R2_restored_C_black	R2_das	cc1000_Q.cc.54	d6d0ffbd292aba11	second round	1102	2461947	69.32	7.0	0.4	False	new		118
+R2_restored_C_black	R2_das	cc1000_Q.cc.88	2e9f611630b7429b	second round	1355	2501746	66.72	5.05	0.36	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.79	224
+R2_restored_C_black	R2_das	cc1000_Q.cc.90	652639a2296e998a	second round	634	1408848	59.06	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	R2_das	cc1000_Q.cc.98	826f2f525e168213	second round	855	3430789	78.41	0.88	0.24	False	new		179
+R2_restored_C_black	R2_das	mb1500_Q.bin.9_sub	6deef09f444b0739	second round	999	3004599	67.56	4.42	0.33	False	new		217
+R2_restored_C_black	R2_das	mx1000_Q.Bin.022_sub	6b82aee172f962fa	second round	1209	2865600	62.01	3.01	0.36	False	new		219
+R2_restored_C_black	R2_cg	metabat2.bin.079	2f7b3218e7c9b2f2	first round	109	3076477	82.17	0.88	0.17	False	rescued	R2_restored_C_black__maxbin2.Bin.005_sub:0.73	121
+R2_restored_C_black	R2_cg	metabat2.bin.041	0e9e166d35059b6f	first round	602	2888879	62.11	0.52	0.24	False	new		179
+R2_restored_C_black	R2_cg	metabat2.bin.032	0c8728341c8bdf04	first round	465	2002581	59.95	1.64	0.37	False	rescued		80
+R2_restored_C_black	R2_cg	maxbin2.Bin.046	214f4661e1ecc9db	first round	1676	3939125	75.78	5.33	0.19	False	new		199
+R2_restored_C_black	R2_cg	metabat2.bin.007	3d41d5a5aabe410d	first round	384	1912942	52.8	1.11	0.42	False	new		134
+R2_restored_C_black	R2_cg	metabat2.bin.021	3d6c81de7151b7d2	first round	538	2069681	53.7	1.43	0.23	False	new		219
+R2_restored_C_black	R2_cg	maxbin2.Bin.049	194cbf5633163766	first round	1191	2379754	62.71	3.82	0.19	False	new		206
+R2_restored_C_black	R2_cg	metabat2.bin.030	c4e56f032893ed1f	first round	742	3268595	60.28	3.91	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.095_sub:0.58	221
+R2_restored_C_black	R2_cg	maxbin2.Bin.022_sub	a5614c450ecd101b	first round	678	2528382	59.58	5.45	0.36	False	new		237
+R2_restored_C_black	R2_cg	maxbin2.Bin.068	f587cebbe82f7195	first round	1910	3303201	58.55	7.76	0.45	False	new		231
+R2_restored_C_black	R2_cg	cc1000_Q.cc.75	ade21c58faf0fc39	second round	1277	2663560	66.9	2.2	0.43	False	new		196
+R2_restored_C_black	R2_cg	cc1000_Q.cc.90	652639a2296e998a	second round	634	1408848	59.06	1.08	0.21	False	rescued	R2_restored_C_black__maxbin2.Bin.062:0.70	16
+R2_restored_C_black	R2_cg	cc1000_Q.cc.85	90db885321f55aee	second round	971	2297093	60.64	2.51	0.38	False	new		214
+R2_restored_C_black	R2_cg	mx1000_Q.Bin.062	f626a5b094164f3b	second round	624	1711950	52.13	1.0	0.28	False	new		217
+R2_restored_C_black	R2_cg	mb1500_Q.bin.24	fabd6eb26e3ebe4e	second round	929	2417401	50.76	0.75	0.24	False	rescued	R2_restored_C_black__maxbin2.Bin.109:0.66	218
+R2_restored_C_black	R2_cg	cc1000_Q.cc.88	885a288bf865810d	second round	1342	2487051	66.03	4.39	0.36	False	rescued	R2_restored_C_black__concoct.bin.021_sub:0.79	224
+R2_restored_C_black	R2_cg	mx1000_Q.Bin.006	2323e749a859df34	second round	202	1810201	57.01	3.27	0.43	False	new		135
+R2_restored_C_black	R2_cg	mx1000_Q.Bin.005	fa2e8999f2439969	second round	240	1670413	50.78	2.74	0.19	False	rescued	R2_restored_C_black__maxbin2.Bin.010:0.99	162
+R2_restored_C_black	R2_cg	cc1000_Q.cc.54	5642bb3f7d2dc122	second round	1099	2457530	69.32	6.69	0.4	False	new		118
+R2_restored_C_black	R2_cg	cc1000_Q.cc.23_sub	7087794c3f1da061	second round	1346	2407107	56.18	6.97	0.37	False	new		253
+R2_restored_C_black	R2_cg	mb1500_Q.bin.30	903af18e5c6e62c7	second round	1294	2944995	57.73	7.88	0.26	False	new		261
+R2_restored_C_black	R2_cg	cc1000_Q.cc.113	fba88754822ae1da	second round	1645	2432239	53.96	9.19	0.28	False	new		277
+R2_restored_H2O	F0_pre	cc1000_Q.cc.85_sub	fc90f725e27253d8	second round	612	2263310	73.66	9.57	0.28	False	rescued		251
+R2_restored_H2O	F0_pre	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+R2_restored_H2O	F0	cc1000_Q.cc.85_sub	8df13b148e1c70de	second round	611	2258502	73.66	9.57	0.28	False	rescued		251
+R2_restored_H2O	F0	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+R2_restored_H2O	F1n_das	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+R2_restored_H2O	F1n_das	mb1500_Q.bin.25	129c1b487fa05f2a	second round	510	2174786	64.5	4.74	0.35	False	rescued		226
+R2_restored_H2O	F1n_cg	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+R2_restored_H2O	F1n_cg	metabat2.bin.038	ca9cb0d4aefd25f8	second round	162	2567804	91.9	8.94	0.19	False	rescued		216
+R2_restored_H2O	F1n_cg	metabat2.bin.036	c8aa6e00a14cf420	second round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	F1n_cg	concoct.bin.045	3f1adf273d388cbc	second round	93	794542	59.94	5.18	0.0	False	new		236
+R2_restored_H2O	F1n_cg	metabat2.bin.014	c52c99a72884dd20	second round	382	1970839	65.32	7.8	0.33	False	new		250
+R2_restored_H2O	F1_das	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+R2_restored_H2O	F1_das	mb1500_Q.bin.25	3d1427a3e7eed649	second round	508	2171476	64.5	4.74	0.35	False	rescued		226
+R2_restored_H2O	F1_cg	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+R2_restored_H2O	F1_cg	metabat2.bin.038	ed7e98f12d277193	second round	159	2549432	91.9	8.87	0.19	False	rescued		216
+R2_restored_H2O	F1_cg	metabat2.bin.036	c8aa6e00a14cf420	second round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	F1_cg	concoct.bin.045	3f1adf273d388cbc	second round	93	794542	59.94	5.18	0.0	False	new		236
+R2_restored_H2O	F1_cg	metabat2.bin.014	c52c99a72884dd20	second round	382	1970839	65.32	7.8	0.33	False	new		250
+R2_restored_H2O	R1n_das	metabat2.bin.036	c8aa6e00a14cf420	first round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	R1n_cg	metabat2.bin.038	ca9cb0d4aefd25f8	first round	162	2567804	91.9	8.94	0.19	False	rescued		216
+R2_restored_H2O	R1n_cg	metabat2.bin.036	c8aa6e00a14cf420	first round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	R1n_cg	concoct.bin.045	3f1adf273d388cbc	first round	93	794542	59.94	5.18	0.0	False	new		236
+R2_restored_H2O	R1n_cg	metabat2.bin.014	c52c99a72884dd20	first round	382	1970839	65.32	7.8	0.33	False	new		250
+R2_restored_H2O	R1_das	metabat2.bin.036	c8aa6e00a14cf420	first round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	R1_cg	metabat2.bin.038	ed7e98f12d277193	first round	159	2549432	91.9	8.87	0.19	False	rescued		216
+R2_restored_H2O	R1_cg	metabat2.bin.036	c8aa6e00a14cf420	first round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	R1_cg	concoct.bin.045	3f1adf273d388cbc	first round	93	794542	59.94	5.18	0.0	False	new		236
+R2_restored_H2O	R1_cg	metabat2.bin.014	c52c99a72884dd20	first round	382	1970839	65.32	7.8	0.33	False	new		250
+R2_restored_H2O	R2_das	metabat2.bin.036	c8aa6e00a14cf420	first round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	R2_das	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+R2_restored_H2O	R2_cg	metabat2.bin.038	ed7e98f12d277193	first round	159	2549432	91.9	8.87	0.19	False	rescued		216
+R2_restored_H2O	R2_cg	metabat2.bin.036	c8aa6e00a14cf420	first round	257	1580078	57.04	2.78	0.19	False	rescued		226
+R2_restored_H2O	R2_cg	concoct.bin.045	3f1adf273d388cbc	first round	93	794542	59.94	5.18	0.0	False	new		236
+R2_restored_H2O	R2_cg	metabat2.bin.014	c52c99a72884dd20	first round	382	1970839	65.32	7.8	0.33	False	new		250
+R2_restored_H2O	R2_cg	mb1500_Q.bin.23	5145ce2c53da63d9	second round	218	2285848	80.82	5.05	0.22	False	rescued	R2_restored_H2O__concoct.bin.028_sub:0.60	200
+SF2_A_H2O	F0_pre	cc1000_Q.cc.50	527f752ec08416ed	second round	1391	3117126	67.42	3.44	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	F0_pre	cc1000_Q.cc.60	298ccf24dadd4163	second round	833	2510743	87.1	2.9	0.23	False	new		178
+SF2_A_H2O	F0_pre	mb1500_Q.bin.10	bde09573ce0d0ab3	second round	280	863525	72.3	4.6	0.0	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	F0_pre	mb1500_Q.bin.23	d4bf4046659832e4	second round	84	927976	84.02	6.53	0.11	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.76	184
+SF2_A_H2O	F0	cc1000_Q.cc.50	931e05fefac80d5e	second round	1380	3098596	67.11	3.45	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	F0	cc1000_Q.cc.60	9f255ef387ab7b43	second round	828	2499102	87.1	2.74	0.24	False	new		178
+SF2_A_H2O	F0	mb1500_Q.bin.10	d9c4bfe3c20ad1e1	second round	255	794917	65.15	2.23	0.01	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	F0	mb1500_Q.bin.23	b5c89ca1e0694cf3	second round	67	808085	75.18	1.23	0.09	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.62	184
+SF2_A_H2O	F1n_das	cc1000_Q.cc.50	527f752ec08416ed	second round	1391	3117126	67.42	3.44	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	F1n_das	cc1000_Q.cc.60	298ccf24dadd4163	second round	833	2510743	87.1	2.9	0.23	False	new		178
+SF2_A_H2O	F1n_das	mb1500_Q.bin.10	bde09573ce0d0ab3	second round	280	863525	72.3	4.6	0.0	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	F1n_das	mb1500_Q.bin.23	d4bf4046659832e4	second round	84	927976	84.02	6.53	0.11	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.76	184
+SF2_A_H2O	F1n_cg	cc1000_Q.cc.60	298ccf24dadd4163	second round	833	2510743	87.1	2.9	0.23	False	new		178
+SF2_A_H2O	F1n_cg	maxbin2.Bin.109	d276da6011865c1b	second round	61	1086717	71.13	1.09	0.0	False	new		88
+SF2_A_H2O	F1n_cg	mb1500_Q.bin.23	d4bf4046659832e4	second round	84	927976	84.02	6.53	0.11	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.76	184
+SF2_A_H2O	F1n_cg	cc1000_Q.cc.50	527f752ec08416ed	second round	1391	3117126	67.42	3.44	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	F1n_cg	mb1500_Q.bin.10	bde09573ce0d0ab3	second round	280	863525	72.3	4.6	0.0	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	F1n_cg	maxbin2.Bin.046	4a105e2b31c297a6	second round	1120	1820624	64.5	6.89	0.25	False	new		242
+SF2_A_H2O	F1n_cg	maxbin2.Bin.041	4b9116a35e9d0308	second round	485	1545512	53.38	7.02	0.22	False	new		255
+SF2_A_H2O	F1n_cg	maxbin2.Bin.026	a762b174eeb9d01f	second round	158	1219406	57.95	8.18	0.13	False	new		241
+SF2_A_H2O	F1n_cg	mx1000_Q.Bin.044	1461ccb6bd7ef256	second round	446	891548	56.55	8.28	0.3	False	new		269
+SF2_A_H2O	F1_das	cc1000_Q.cc.50	9b948cf9b238c498	second round	1379	3095154	67.11	3.45	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	F1_das	cc1000_Q.cc.60	5eed78a650de83d5	second round	827	2496953	87.1	2.37	0.24	False	new		178
+SF2_A_H2O	F1_das	mb1500_Q.bin.10	bde09573ce0d0ab3	second round	280	863525	72.3	4.6	0.0	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	F1_das	mb1500_Q.bin.23	b5c89ca1e0694cf3	second round	67	808085	75.18	1.23	0.09	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.62	184
+SF2_A_H2O	F1_das	mb1500_Q.bin.26	a82934f5b9311fa4	second round	295	1885768	82.95	6.1	0.4	False	new		75
+SF2_A_H2O	F1_das	mb1500_Q.bin.40	339a98f7eba0d7f7	second round	272	2156793	96.21	5.19	0.04	False	rescued	SF2_A_H2O__maxbin2.Bin.086_sub:0.86	172
+SF2_A_H2O	F1_cg	metabat2.bin.032	3cf3a66fd35621f6	second round	180	1918793	95.4	1.36	0.04	True	rescued	SF2_A_H2O__maxbin2.Bin.086_sub:0.80	172
+SF2_A_H2O	F1_cg	maxbin2.Bin.076	857134957e96ac25	second round	238	1703505	80.85	0.99	0.38	False	new		75
+SF2_A_H2O	F1_cg	cc1000_Q.cc.60	5eed78a650de83d5	second round	827	2496953	87.1	2.37	0.24	False	new		178
+SF2_A_H2O	F1_cg	mb1500_Q.bin.23	b5c89ca1e0694cf3	second round	67	808085	75.18	1.23	0.09	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.62	184
+SF2_A_H2O	F1_cg	concoct.bin.014	6ae44ec2c401e172	second round	47	985522	68.55	0.45	0.0	False	new		88
+SF2_A_H2O	F1_cg	cc1000_Q.cc.50	9b948cf9b238c498	second round	1379	3095154	67.11	3.45	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	F1_cg	mb1500_Q.bin.10	bde09573ce0d0ab3	second round	280	863525	72.3	4.6	0.0	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	F1_cg	mb1500_Q.bin.29	f7e0f79b7db4d80b	second round	439	1261935	56.25	1.78	0.44	False	rescued	SF2_A_H2O__maxbin2.Bin.110:0.69	66
+SF2_A_H2O	F1_cg	maxbin2.Bin.046	74bb5fecbda40fba	second round	1111	1804730	64.5	6.89	0.25	False	new		242
+SF2_A_H2O	F1_cg	maxbin2.Bin.041	126e905476a0ef5b	second round	480	1534703	56.88	7.07	0.22	False	new		255
+SF2_A_H2O	F1_cg	mx1000_Q.Bin.044	09f52ba723851a8a	second round	443	886762	55.78	8.27	0.3	False	new		269
+SF2_A_H2O	F1_cg	maxbin2.Bin.026	f081934c7d223369	second round	157	1214331	58.24	9.09	0.13	False	new		241
+SF2_A_H2O	R1n_das	concoct.bin.035	95814ccbb80d047e	first round	425	1847390	62.1	1.55	0.21	False	new		178
+SF2_A_H2O	R1n_cg	maxbin2.Bin.109	d276da6011865c1b	first round	61	1086717	71.13	1.09	0.0	False	new		88
+SF2_A_H2O	R1n_cg	metabat2.bin.009	8be408132a2df4d8	first round	299	1366926	58.35	0.08	0.21	False	new		178
+SF2_A_H2O	R1n_cg	maxbin2.Bin.046	4a105e2b31c297a6	first round	1120	1820624	64.5	6.89	0.25	False	new		242
+SF2_A_H2O	R1n_cg	maxbin2.Bin.041_sub	9e28d5ce4a8f18e4	first round	484	1541531	53.38	7.02	0.22	False	new		255
+SF2_A_H2O	R1n_cg	maxbin2.Bin.026_sub	ff0c17b213975dec	first round	156	1168378	59.86	5.95	0.12	False	new		241
+SF2_A_H2O	R1_das	concoct.bin.035_sub	9d09581d1ace2c36	first round	419	1827288	62.04	1.52	0.21	False	new		178
+SF2_A_H2O	R1_das	metabat2.bin.014	2bfc0860f3e3e816	first round	229	1828911	85.18	5.11	0.39	False	new		75
+SF2_A_H2O	R1_das	metabat2.bin.032	2169eab3148c9c86	first round	182	1935315	95.48	1.36	0.04	True	rescued	SF2_A_H2O__maxbin2.Bin.086_sub:0.80	172
+SF2_A_H2O	R1_cg	metabat2.bin.032	2169eab3148c9c86	first round	182	1935315	95.48	1.36	0.04	True	rescued	SF2_A_H2O__maxbin2.Bin.086_sub:0.80	172
+SF2_A_H2O	R1_cg	maxbin2.Bin.076	45a77f306e1d2949	first round	240	1708616	80.9	1.33	0.39	False	new		75
+SF2_A_H2O	R1_cg	maxbin2.Bin.109	edcff6e243fa5fb4	first round	60	1085680	71.13	1.11	0.0	False	new		88
+SF2_A_H2O	R1_cg	metabat2.bin.009	8be408132a2df4d8	first round	299	1366926	58.35	0.08	0.21	False	new		178
+SF2_A_H2O	R1_cg	maxbin2.Bin.046	74bb5fecbda40fba	first round	1111	1804730	64.5	6.89	0.25	False	new		242
+SF2_A_H2O	R1_cg	maxbin2.Bin.041_sub	0f88d9c1e9243c27	first round	479	1530722	56.88	7.07	0.22	False	new		255
+SF2_A_H2O	R1_cg	maxbin2.Bin.026_sub	c67b1db882c71567	first round	155	1163303	60.54	6.61	0.12	False	new		241
+SF2_A_H2O	R2_das	concoct.bin.035_sub	9d09581d1ace2c36	first round	419	1827288	62.04	1.52	0.21	False	new		178
+SF2_A_H2O	R2_das	metabat2.bin.014	2bfc0860f3e3e816	first round	229	1828911	85.18	5.11	0.39	False	new		75
+SF2_A_H2O	R2_das	metabat2.bin.032	2169eab3148c9c86	first round	182	1935315	95.48	1.36	0.04	True	rescued	SF2_A_H2O__maxbin2.Bin.086_sub:0.80	172
+SF2_A_H2O	R2_das	cc1000_Q.cc.50	9b948cf9b238c498	second round	1379	3095154	67.11	3.45	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	R2_das	mb1500_Q.bin.10	bde09573ce0d0ab3	second round	280	863525	72.3	4.6	0.0	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	R2_das	mb1500_Q.bin.23	969f3a87a713bb23	second round	72	843660	75.04	1.69	0.09	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.62	184
+SF2_A_H2O	R2_das	mb1500_Q.bin.26	6481b9deaabe6204	second round	433	1356355	68.07	4.03	0.4	False	new		101
+SF2_A_H2O	R2_cg	metabat2.bin.032	2169eab3148c9c86	first round	182	1935315	95.48	1.36	0.04	True	rescued	SF2_A_H2O__maxbin2.Bin.086_sub:0.80	172
+SF2_A_H2O	R2_cg	maxbin2.Bin.076	45a77f306e1d2949	first round	240	1708616	80.9	1.33	0.39	False	new		75
+SF2_A_H2O	R2_cg	maxbin2.Bin.109	edcff6e243fa5fb4	first round	60	1085680	71.13	1.11	0.0	False	new		88
+SF2_A_H2O	R2_cg	metabat2.bin.009	8be408132a2df4d8	first round	299	1366926	58.35	0.08	0.21	False	new		178
+SF2_A_H2O	R2_cg	maxbin2.Bin.046	74bb5fecbda40fba	first round	1111	1804730	64.5	6.89	0.25	False	new		242
+SF2_A_H2O	R2_cg	maxbin2.Bin.041_sub	0f88d9c1e9243c27	first round	479	1530722	56.88	7.07	0.22	False	new		255
+SF2_A_H2O	R2_cg	maxbin2.Bin.026_sub	c67b1db882c71567	first round	155	1163303	60.54	6.61	0.12	False	new		241
+SF2_A_H2O	R2_cg	mb1500_Q.bin.23	969f3a87a713bb23	second round	72	843660	75.04	1.69	0.09	False	rescued	SF2_A_H2O__maxbin2.Bin.087:0.62	184
+SF2_A_H2O	R2_cg	cc1000_Q.cc.50	9b948cf9b238c498	second round	1379	3095154	67.11	3.45	0.41	False	rescued	SF2_A_H2O__maxbin2.Bin.016:0.67	212
+SF2_A_H2O	R2_cg	mb1500_Q.bin.10	bde09573ce0d0ab3	second round	280	863525	72.3	4.6	0.0	False	rescued	SF2_A_H2O__concoct.bin.091_sub:0.97	203
+SF2_A_H2O	R2_cg	mb1500_Q.bin.29	f7e0f79b7db4d80b	second round	439	1261935	56.25	1.78	0.44	False	rescued	SF2_A_H2O__maxbin2.Bin.110:0.69	66
+SF2_A_H2O	R2_cg	mb1500_Q.bin.26	5736961473a408ee	second round	448	1410072	70.01	5.14	0.41	False	new		101
+SF2_A_H2O	R2_cg	mx1000_Q.Bin.044	09f52ba723851a8a	second round	443	886762	55.78	8.27	0.3	False	new		269
+SF2_C_H2O	F0_pre	mb1500_Q.bin.21_sub	9cc343bd61e553c3	second round	124	902573	74.81	6.63	0.24	False	rescued	SF2_C_H2O__metabat2.bin.023_sub:0.50	184
+SF2_C_H2O	F0_pre	mb1500_Q.bin.34	0ba19f0b60267418	second round	536	1787452	69.64	4.53	0.28	False	new		193
+SF2_C_H2O	F0_pre	mx1000_Q.Bin.083	b1fbcafdf0baa1fb	second round	149	2535179	93.02	2.37	0.09	True	rescued	SF2_C_H2O__concoct.bin.012:0.86	72
+SF2_C_H2O	F0	cc1000_Q.cc.99	e15c9ee353a83d9c	second round	717	1374644	69.18	3.72	0.06	False	new		191
+SF2_C_H2O	F0	mb1500_Q.bin.21_sub	9cc343bd61e553c3	second round	124	902573	74.81	6.63	0.24	False	rescued	SF2_C_H2O__metabat2.bin.023_sub:0.50	184
+SF2_C_H2O	F0	mb1500_Q.bin.34	a66bd90b97795030	second round	525	1765747	69.37	4.18	0.17	False	new		193
+SF2_C_H2O	F0	mx1000_Q.Bin.071	7e96898461ac72b1	second round	57	1141549	87.93	9.0	0.06	False	rescued	SF2_C_H2O__maxbin2.Bin.074_sub:0.98	144
+SF2_C_H2O	F0	mx1000_Q.Bin.083	b1fbcafdf0baa1fb	second round	149	2535179	93.02	2.37	0.09	True	rescued	SF2_C_H2O__concoct.bin.012:0.86	72
+SF2_C_H2O	F1n_das	mb1500_Q.bin.34	0ba19f0b60267418	second round	536	1787452	69.64	4.53	0.28	False	new		193
+SF2_C_H2O	F1n_das	metabat2.bin.012	2f4f544d4bc76bb9	second round	193	1058675	77.03	6.35	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	F1n_das	mx1000_Q.Bin.083	b1fbcafdf0baa1fb	second round	149	2535179	93.02	2.37	0.09	True	rescued	SF2_C_H2O__concoct.bin.012:0.86	72
+SF2_C_H2O	F1n_cg	mx1000_Q.Bin.083	b1fbcafdf0baa1fb	second round	149	2535179	93.02	2.37	0.09	True	rescued	SF2_C_H2O__concoct.bin.012:0.86	72
+SF2_C_H2O	F1n_cg	mb1500_Q.bin.50	ecee8090499d913d	second round	246	914158	75.55	0.58	0.42	False	rescued		177
+SF2_C_H2O	F1n_cg	mb1500_Q.bin.34	0ba19f0b60267418	second round	536	1787452	69.64	4.53	0.28	False	new		193
+SF2_C_H2O	F1n_cg	metabat2.bin.012	2f4f544d4bc76bb9	second round	193	1058675	77.03	6.35	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	F1n_cg	concoct.bin.060	e06fcbc646a93f9a	second round	325	1279923	57.07	5.68	0.0	False	new		246
+SF2_C_H2O	F1n_cg	maxbin2.Bin.038	f01bf3dc5ba29b99	second round	1156	2249222	68.08	8.24	0.15	False	new		249
+SF2_C_H2O	F1n_cg	mb1500_Q.bin.35	57d1b4a982faea9d	second round	480	1174237	63.94	7.59	0.16	False	new		191
+SF2_C_H2O	F1n_cg	concoct.bin.138_sub	19b7cb5dffab84e8	second round	275	1618135	54.95	7.51	0.12	False	new		264
+SF2_C_H2O	F1n_cg	mx1000_Q.Bin.036_sub	cdb62474f487d72a	second round	1366	2725826	57.41	8.3	0.27	False	new		268
+SF2_C_H2O	F1n_cg	cc1000_Q.cc.106_sub	0fc49ead0325aca1	second round	86	1141271	57.52	8.64	0.0	False	new		270
+SF2_C_H2O	F1_das	cc1000_Q.cc.169	5fbd9ff338eb3d76	second round	668	1112631	54.71	3.42	0.19	False	new		234
+SF2_C_H2O	F1_das	cc1000_Q.cc.74	0282d80f6e88559d	second round	1243	3138083	63.74	4.2	0.43	False	new		228
+SF2_C_H2O	F1_das	cc1000_Q.cc.99	e15c9ee353a83d9c	second round	717	1374644	69.18	3.72	0.06	False	new		191
+SF2_C_H2O	F1_das	concoct.bin.033_sub	82e88cb5f538188b	second round	246	2438534	85.73	4.09	0.0	False	new		131
+SF2_C_H2O	F1_das	mb1500_Q.bin.34_sub	febf01574e5db3f0	second round	523	1760101	69.18	3.7	0.06	False	new		193
+SF2_C_H2O	F1_das	mb1500_Q.bin.53	0323bf871900c1b5	second round	74	1137155	87.69	0.02	0.06	False	new		42
+SF2_C_H2O	F1_das	metabat2.bin.012	8f96dc2c73c185d9	second round	177	989781	70.37	4.05	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	F1_das	mx1000_Q.Bin.071	17df57fb6ca26f20	second round	57	1142610	87.93	9.42	0.05	False	rescued	SF2_C_H2O__maxbin2.Bin.074_sub:0.98	144
+SF2_C_H2O	F1_das	mx1000_Q.Bin.083	b1fbcafdf0baa1fb	second round	149	2535179	93.02	2.37	0.09	True	rescued	SF2_C_H2O__concoct.bin.012:0.86	72
+SF2_C_H2O	F1_cg	mb1500_Q.bin.53	0323bf871900c1b5	second round	74	1137155	87.69	0.02	0.06	False	new		42
+SF2_C_H2O	F1_cg	mx1000_Q.Bin.083	b1fbcafdf0baa1fb	second round	149	2535179	93.02	2.37	0.09	True	rescued	SF2_C_H2O__concoct.bin.012:0.86	72
+SF2_C_H2O	F1_cg	metabat2.bin.038	aa0863f0d89672ca	second round	287	1478751	87.24	4.28	0.2	False	rescued	SF2_C_H2O__maxbin2.Bin.085:0.63	186
+SF2_C_H2O	F1_cg	concoct.bin.033_sub	82e88cb5f538188b	second round	246	2438534	85.73	4.09	0.0	False	new		131
+SF2_C_H2O	F1_cg	mb1500_Q.bin.50	0c29ae99942e0448	second round	238	893339	62.4	0.45	0.37	False	rescued		177
+SF2_C_H2O	F1_cg	mb1500_Q.bin.35	4b9910080eae57f9	second round	354	892198	59.31	0.22	0.06	False	new		191
+SF2_C_H2O	F1_cg	metabat2.bin.012	8f96dc2c73c185d9	second round	177	989781	70.37	4.05	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	F1_cg	mb1500_Q.bin.34_sub	febf01574e5db3f0	second round	523	1760101	69.18	3.7	0.06	False	new		193
+SF2_C_H2O	F1_cg	mx1000_Q.Bin.075	058061ed4de41a0e	second round	44	861811	68.54	4.9	0.0	False	new		161
+SF2_C_H2O	F1_cg	cc1000_Q.cc.74_sub	2d3ea295bfd6e980	second round	1241	3130493	63.74	4.4	0.43	False	new		228
+SF2_C_H2O	F1_cg	mx1000_Q.Bin.071	17df57fb6ca26f20	second round	57	1142610	87.93	9.42	0.05	False	rescued	SF2_C_H2O__maxbin2.Bin.074_sub:0.98	144
+SF2_C_H2O	F1_cg	mx1000_Q.Bin.098	a0c23bc671aae44a	second round	656	1096315	52.87	3.02	0.24	False	new		234
+SF2_C_H2O	F1_cg	concoct.bin.060	19e3ba7759150d29	second round	323	1274037	57.07	5.68	0.0	False	new		246
+SF2_C_H2O	F1_cg	maxbin2.Bin.038	4be3616adcfec9b5	second round	1153	2242930	68.08	8.24	0.15	False	new		249
+SF2_C_H2O	F1_cg	concoct.bin.138_sub	19b7cb5dffab84e8	second round	275	1618135	54.95	7.51	0.12	False	new		264
+SF2_C_H2O	F1_cg	mx1000_Q.Bin.036_sub	2c87c8d2308304a5	second round	1332	2658755	57.23	8.24	0.26	False	new		268
+SF2_C_H2O	F1_cg	cc1000_Q.cc.106_sub	0fc49ead0325aca1	second round	86	1141271	57.52	8.64	0.0	False	new		270
+SF2_C_H2O	R1n_das	metabat2.bin.009	93bcb6021f4c26df	first round	127	2431651	84.38	1.87	0.03	False	rescued	SF2_C_H2O__concoct.bin.012:0.83	72
+SF2_C_H2O	R1n_das	metabat2.bin.012	2f4f544d4bc76bb9	first round	193	1058675	77.03	6.35	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	R1n_cg	metabat2.bin.009	93bcb6021f4c26df	first round	127	2431651	84.38	1.87	0.03	False	rescued	SF2_C_H2O__concoct.bin.012:0.83	72
+SF2_C_H2O	R1n_cg	metabat2.bin.012	2f4f544d4bc76bb9	first round	193	1058675	77.03	6.35	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	R1n_cg	metabat2.bin.015	e7da176fe39e6b50	first round	290	1282196	51.68	1.53	0.07	False	new		193
+SF2_C_H2O	R1n_cg	concoct.bin.060_sub	954bd2db814d7760	first round	320	1276327	57.07	5.68	0.0	False	new		246
+SF2_C_H2O	R1n_cg	maxbin2.Bin.038	f01bf3dc5ba29b99	first round	1156	2249222	68.08	8.24	0.15	False	new		249
+SF2_C_H2O	R1n_cg	concoct.bin.138_sub	19b7cb5dffab84e8	first round	275	1618135	54.95	7.51	0.12	False	new		264
+SF2_C_H2O	R1n_cg	maxbin2.Bin.034_sub	89b3e6290b9b6f32	first round	1181	2748623	57.13	8.98	0.28	False	new		273
+SF2_C_H2O	R1n_cg	maxbin2.Bin.050_sub	ac20a45d965ab040	first round	887	1769115	50.64	7.92	0.31	False	new		274
+SF2_C_H2O	R1_das	concoct.bin.033	a63ac0056bd4cf87	first round	247	2441322	85.82	4.75	0.0	False	new		131
+SF2_C_H2O	R1_das	metabat2.bin.009_sub	b48e0e4907f378d9	first round	126	2428863	83.4	1.87	0.03	False	rescued	SF2_C_H2O__concoct.bin.012:0.83	72
+SF2_C_H2O	R1_das	metabat2.bin.012	8f96dc2c73c185d9	first round	177	989781	70.37	4.05	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	R1_cg	metabat2.bin.033	cfbb0d9ffa5c10bf	first round	62	1086551	83.8	0.05	0.08	False	new		42
+SF2_C_H2O	R1_cg	metabat2.bin.009	93bcb6021f4c26df	first round	127	2431651	84.38	1.87	0.03	False	rescued	SF2_C_H2O__concoct.bin.012:0.83	72
+SF2_C_H2O	R1_cg	metabat2.bin.038	aa0863f0d89672ca	first round	287	1478751	87.24	4.28	0.2	False	rescued	SF2_C_H2O__maxbin2.Bin.085:0.63	186
+SF2_C_H2O	R1_cg	concoct.bin.033_sub	82e88cb5f538188b	first round	246	2438534	85.73	4.09	0.0	False	new		131
+SF2_C_H2O	R1_cg	metabat2.bin.019	333326659c4e2c36	first round	130	628359	56.99	0.52	0.38	False	rescued		177
+SF2_C_H2O	R1_cg	metabat2.bin.012	8f96dc2c73c185d9	first round	177	989781	70.37	4.05	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	R1_cg	metabat2.bin.015_sub	668613f4aba239ba	first round	288	1276742	51.66	1.33	0.02	False	new		193
+SF2_C_H2O	R1_cg	maxbin2.Bin.115	6acda1c90e5fdd5d	first round	644	1076781	51.44	2.77	0.22	False	new		234
+SF2_C_H2O	R1_cg	concoct.bin.060_sub	a74b6cd3ae3aedba	first round	326	1287873	57.07	5.66	0.0	False	new		246
+SF2_C_H2O	R1_cg	maxbin2.Bin.038	b20fc98d5ea31c28	first round	1154	2246089	68.08	8.24	0.15	False	new		249
+SF2_C_H2O	R1_cg	concoct.bin.138_sub	19b7cb5dffab84e8	first round	275	1618135	54.95	7.51	0.12	False	new		264
+SF2_C_H2O	R1_cg	maxbin2.Bin.076_sub	b78f8650c46ce11c	first round	77	837444	64.46	9.79	0.28	False	new		161
+SF2_C_H2O	R1_cg	maxbin2.Bin.034_sub	57085a785efe0aa9	first round	1160	2709650	55.79	8.93	0.27	False	new		273
+SF2_C_H2O	R1_cg	maxbin2.Bin.050_sub	331af72ed3583a0d	first round	866	1738297	50.97	8.21	0.12	False	new		274
+SF2_C_H2O	R2_das	concoct.bin.033	a63ac0056bd4cf87	first round	247	2441322	85.82	4.75	0.0	False	new		131
+SF2_C_H2O	R2_das	metabat2.bin.009_sub	b48e0e4907f378d9	first round	126	2428863	83.4	1.87	0.03	False	rescued	SF2_C_H2O__concoct.bin.012:0.83	72
+SF2_C_H2O	R2_das	metabat2.bin.012	8f96dc2c73c185d9	first round	177	989781	70.37	4.05	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	R2_das	cc1000_Q.cc.169	6aa70bf209295a86	second round	665	1108713	54.75	3.38	0.19	False	new		234
+SF2_C_H2O	R2_das	cc1000_Q.cc.74	6422f7686bf2e279	second round	1241	3132708	63.36	4.21	0.43	False	new		228
+SF2_C_H2O	R2_das	cc1000_Q.cc.99	e15c9ee353a83d9c	second round	717	1374644	69.18	3.72	0.06	False	new		191
+SF2_C_H2O	R2_das	mb1500_Q.bin.34	d785d570f9715828	second round	525	1763894	69.45	3.83	0.11	False	new		193
+SF2_C_H2O	R2_das	mb1500_Q.bin.53	0323bf871900c1b5	second round	74	1137155	87.69	0.02	0.06	False	new		42
+SF2_C_H2O	R2_das	mx1000_Q.Bin.071	17df57fb6ca26f20	second round	57	1142610	87.93	9.42	0.05	False	rescued	SF2_C_H2O__maxbin2.Bin.074_sub:0.98	144
+SF2_C_H2O	R2_cg	metabat2.bin.033	cfbb0d9ffa5c10bf	first round	62	1086551	83.8	0.05	0.08	False	new		42
+SF2_C_H2O	R2_cg	metabat2.bin.009	93bcb6021f4c26df	first round	127	2431651	84.38	1.87	0.03	False	rescued	SF2_C_H2O__concoct.bin.012:0.83	72
+SF2_C_H2O	R2_cg	metabat2.bin.038	aa0863f0d89672ca	first round	287	1478751	87.24	4.28	0.2	False	rescued	SF2_C_H2O__maxbin2.Bin.085:0.63	186
+SF2_C_H2O	R2_cg	concoct.bin.033_sub	82e88cb5f538188b	first round	246	2438534	85.73	4.09	0.0	False	new		131
+SF2_C_H2O	R2_cg	metabat2.bin.019	333326659c4e2c36	first round	130	628359	56.99	0.52	0.38	False	rescued		177
+SF2_C_H2O	R2_cg	metabat2.bin.012	8f96dc2c73c185d9	first round	177	989781	70.37	4.05	0.0	False	rescued	SF2_C_H2O__maxbin2.Bin.070:0.71	203
+SF2_C_H2O	R2_cg	metabat2.bin.015_sub	668613f4aba239ba	first round	288	1276742	51.66	1.33	0.02	False	new		193
+SF2_C_H2O	R2_cg	maxbin2.Bin.115	6acda1c90e5fdd5d	first round	644	1076781	51.44	2.77	0.22	False	new		234
+SF2_C_H2O	R2_cg	concoct.bin.060_sub	a74b6cd3ae3aedba	first round	326	1287873	57.07	5.66	0.0	False	new		246
+SF2_C_H2O	R2_cg	maxbin2.Bin.038	b20fc98d5ea31c28	first round	1154	2246089	68.08	8.24	0.15	False	new		249
+SF2_C_H2O	R2_cg	concoct.bin.138_sub	19b7cb5dffab84e8	first round	275	1618135	54.95	7.51	0.12	False	new		264
+SF2_C_H2O	R2_cg	maxbin2.Bin.076_sub	b78f8650c46ce11c	first round	77	837444	64.46	9.79	0.28	False	new		161
+SF2_C_H2O	R2_cg	maxbin2.Bin.034_sub	57085a785efe0aa9	first round	1160	2709650	55.79	8.93	0.27	False	new		273
+SF2_C_H2O	R2_cg	maxbin2.Bin.050_sub	331af72ed3583a0d	first round	866	1738297	50.97	8.21	0.12	False	new		274
+SF2_C_H2O	R2_cg	mb1500_Q.bin.35	4b9910080eae57f9	second round	354	892198	59.31	0.22	0.06	False	new		191
+SF2_C_H2O	R2_cg	cc1000_Q.cc.74	b12d5e6f3dd6cbda	second round	1237	3120941	63.36	4.4	0.43	False	new		228
+SF2_C_H2O	R2_cg	mx1000_Q.Bin.071	17df57fb6ca26f20	second round	57	1142610	87.93	9.42	0.05	False	rescued	SF2_C_H2O__maxbin2.Bin.074_sub:0.98	144
+SF2_C_H2O	R2_cg	mx1000_Q.Bin.018	fc857e480a93ee9b	second round	309	1533942	55.95	4.84	0.17	False	new		238
+SF2_C_H2O	R2_cg	cc1000_Q.cc.106_sub	7756b9afd73d2aa7	second round	85	1130495	57.46	8.64	0.0	False	new		270

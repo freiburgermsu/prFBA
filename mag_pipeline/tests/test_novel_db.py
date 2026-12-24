@@ -56,7 +56,7 @@ def test_build_genome(tmp_path):
     rast = {N.md5("MAAA"): "Function one", N.md5("MGGG"): "Function two / Function three"}
     g, info = N.build_genome({"sha256": sha, "mag": "S__b"}, out, rast,
                              "d__Archaea;p__Halobacteriota;c__;o__;f__;g__;s__")
-    assert info == {"genome_id": "nmag_" + sha[:16], "n_features": 3, "n_with_function": 2}
+    assert info == {"genome_id": "nmag_" + sha[:16], "n_features": 3, "n_with_function": 2, "n_function_kmer_v1": 0}
     f1, f2, f3 = g["features"]
     assert f1["location"] == [["S__b|c1", 1, "+", 90]] and f1["functions"] == ["Function one"]
     assert f2["location"] == [["S__b|c1", 180, "-", 81]] and f2["functions"] == [] and f2["ontology_terms"] == {}
@@ -65,6 +65,55 @@ def test_build_genome(tmp_path):
     assert g["dna_size"] == 420 and g["num_contigs"] == 2 and len(g["cdss"]) == 3
     assert g["source"] == N.SOURCE and g["source_id"] == "S__b"
     assert not any("fig|" in str(a) for f in g["features"] for a in f["aliases"])
+    assert all(f["warnings"] == [] for f in g["features"] + g["cdss"]) and len(g["warnings"]) == 1
+    # Andrew 2026-12-24: the local RASTtk names are used, those of the weaker kmer_v1 step marked
+    stages = {N.md5("MAAA"): "kmer_v2", N.md5("MGGG"): "kmer_v1", N.md5("MKKK"): "kmer_v1"}   # MKKK: no name
+    g, info = N.build_genome({"sha256": sha, "mag": "S__b"}, out, rast, "", stages)
+    assert info["n_with_function"] == 2 and info["n_function_kmer_v1"] == 1
+    f1, f2, f3 = g["features"]
+    assert f3["functions"] == ["Function two / Function three"]          # used, not dropped
+    assert f3["warnings"] == [N.WEAK_FUNCTION_WARNING] and g["cdss"][2]["warnings"] == [N.WEAK_FUNCTION_WARNING]
+    assert f1["warnings"] == [] and f2["warnings"] == []                 # a blank feature is not marked
+    assert g["features"][2]["warnings"] is not g["cdss"][2]["warnings"]  # separate lists
+    assert "1 of the 2 named features" in g["warnings"][1]
+
+
+def test_read_rast_stages(tmp_path):
+    p = tmp_path / N.RAST_STAGE_TSV
+    p.write_text("protein_md5\tstage\tsource\naa\tkmer_v1\tlocal\nbb\t\tSEED server\n")
+    assert N.read_rast_stages(str(p)) == {"aa": "kmer_v1", "bb": ""}
+    assert N.read_rast_stages(str(tmp_path / "missing.tsv")) == {}
+
+
+def test_annotate_refuses_the_public_server_and_keeps_the_record(tmp_path, monkeypatch):
+    """Proteins missing from rast_functions.tsv are not sent to SEED's public server unless asked, and a run with
+    nothing to send leaves rast_service.json (the local RASTtk record) as it is."""
+    out, sha = str(tmp_path), "cd" * 32
+    os.makedirs(os.path.join(out, "final"))
+    with open(os.path.join(out, "final", "classes.tsv"), "w") as fh:
+        fh.write("sha256\tclass\tmag\n" + f"{sha}\tC\tS__c\n")
+    monkeypatch.setattr(N, "_prodigal", lambda fa, d: None)
+    os.makedirs(os.path.join(out, "annot", sha))
+    with open(os.path.join(out, "annot", sha, "genes.faa"), "w") as fh:
+        fh.write(">S__c|c1_1 # 1 # 90\nMAAA*\n")
+    record = os.path.join(out, "rast_service.json")
+    with open(record, "w") as fh:
+        fh.write('{"method": "local RASTtk"}')
+    sent = []
+
+    class Spy:
+        def __init__(self):
+            sent.append("client made")
+    import modelseedpy.core.rast_client as RC
+    monkeypatch.setattr(RC, "RastClient", Spy)
+    import pytest
+    with pytest.raises(RuntimeError, match="public server"):
+        N.annotate("final", out, threads=1)
+    assert sent == [] and open(record).read() == '{"method": "local RASTtk"}'
+    with open(os.path.join(out, "rast_functions.tsv"), "w") as fh:
+        fh.write(f"protein_md5\tfunction\n{N.md5('MAAA')}\tFunction one\n")
+    assert N.annotate("final", out, threads=1) == 0                     # all named: nothing sent, record kept
+    assert sent == [] and open(record).read() == '{"method": "local RASTtk"}'
 
 
 def test_b_self_and_both_readings():

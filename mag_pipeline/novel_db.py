@@ -7,7 +7,8 @@ many of these such MAGs exist"). The rule was declared before any hit: analysis/
   python -m mag_pipeline novel-db search   --stage S --db gtdb_r232[=PATH] [--db novel_reps[=PATH]]
   python -m mag_pipeline novel-db provenance --stage S         # are the hit genomes our own reads?
   python -m mag_pipeline novel-db classify --stage S
-  python -m mag_pipeline novel-db annotate --stage S          # C and B-self: Prodigal + RAST service
+  python -m mag_pipeline novel-db annotate --stage S          # C and B-self: Prodigal; proteins missing from
+                                                              # rast_functions.tsv need --allow-public-server
   python -m mag_pipeline novel-db build    --stage S          # genomes, skani DB, species clusters
 
 collect: step 1's abstained MAGs of each sample (iteration 0, or each <S>.<tag> run's final
@@ -51,7 +52,20 @@ PRODIGAL = os.environ.get("MAGP_PRODIGAL", os.path.join(C.ROLLOUT_LOCAL, "envs",
 #: GTDB-Tk row names is hit by our maxbin2.Bin.027 instead; checked 2026-12-07).
 GTDBTK_SUBDIR = "gtdbtk"
 NUMERIC_GID = re.compile(r"^\d+\.\d+$")
-SOURCE = "MAG self-annotation (RAST service)"
+SOURCE = "MAG self-annotation (RASTtk)"
+#: which RASTtk step named each protein (protein_md5, stage, source), written with the local RASTtk names of
+#: 2026-12-24 (Andrew, 12-24 2:55 PM CST: "yes, definitely use the new names for the MAGs"; the question was to replace
+#: the old names with those of the weaker k-mer step marked). rast_service.json says how the table was made.
+RAST_STAGE_TSV = "rast_functions_stage.tsv"
+#: RASTtk's older k-mer set (annotate_proteins_kmer_v1, FIGfam k-mers): it only fills proteins the kmer_v2 step left
+#: blank, the weakest step that names any of these proteins. Its names are used, and every feature named by it carries
+#: WEAK_FUNCTION_WARNING, so an analysis can leave them out.
+WEAK_STAGES = frozenset({"kmer_v1"})
+WEAK_FUNCTION_WARNING = ("function_stage:kmer_v1: named only by RASTtk's older k-mer set (annotate_proteins_kmer_v1), "
+                         "the weaker step; leave it out to use the stronger names only")
+#: annotate sends every protein missing from rast_functions.tsv to SEED's public server: unpublished MAG proteins
+#: (2026-12-22: 87,974 of them had gone there). It refuses unless asked; name new proteins with the local RASTtk.
+PUBLIC_RAST_URL = "https://tutorial.theseed.org/services/genome_annotation"
 
 Q_COLS = ("stage", "sample", "mag", "run_dir", "iteration", "fasta", "sha256", "bp", "n_contigs",
           "keep", "hq", "checkm2_completeness", "checkm2_contamination")
@@ -657,10 +671,21 @@ def read_rast_cache(path):
     return {r["protein_md5"]: r["function"] for r in C.read_tsv(path)}
 
 
-def annotate(stage, out=OUT, threads=8, chunk=5000, client=None):
+def read_rast_stages(path):
+    """{protein_md5: stage} of RAST_STAGE_TSV ('' = no stage recorded); {} when the file is missing."""
+    if not os.path.exists(path):
+        return {}
+    return {r["protein_md5"]: r.get("stage") or "" for r in C.read_tsv(path)}
+
+
+def annotate(stage, out=OUT, threads=8, chunk=5000, client=None, allow_public_server=False):
     """Prodigal on each class-C and class-B-self query (annot/<sha>/), then RAST functions for every
     protein md5 not in rast_functions.tsv (the service sees md5 ids and sequences only). B-self is
-    annotated too (Amendment 2), so either reading can be built."""
+    annotated too (Amendment 2), so either reading can be built.
+
+    Proteins missing from the table would go to SEED's public server (PUBLIC_RAST_URL): refused (RuntimeError, before
+    anything is sent) unless allow_public_server; name them with the local RASTtk instead. rast_service.json is
+    rewritten only when something was annotated here, so a run with nothing to send keeps the table's record."""
     rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] in ("C", "B-self")]
     shas = sorted({r["sha256"] for r in rows})
     qdir = _p(out, "query_fasta")
@@ -675,29 +700,35 @@ def annotate(stage, out=OUT, threads=8, chunk=5000, client=None):
             if h not in cache:
                 need[h] = seq
     C.log(f"{len(shas)} class-C/B-self genomes; {len(need)} protein md5s to annotate ({len(cache)} cached)", STAGE)
-    if need:
-        if client is None:
-            from modelseedpy.core.rast_client import RastClient
-            client = RastClient()
-        items = sorted(need.items())
-        for i in range(0, len(items), chunk):
-            part = dict(items[i:i + chunk])
-            for k in range(4):
-                try:
-                    res = client.annotate_protein_batch(part)
-                    break
-                except Exception as exc:  # noqa: BLE001
-                    C.log(f"RAST chunk {i // chunk}: retry {k}: {type(exc).__name__}: {str(exc)[:160]}", STAGE)
-                    import time
-                    time.sleep(20 * (k + 1))
-            else:
-                raise RuntimeError("RAST service failed 4 times")
-            cache.update({h: res.get(h, "") for h in part})
-            C.write_tsv(cache_p, ({"protein_md5": h, "function": f} for h, f in sorted(cache.items())),
-                        ("protein_md5", "function"))
-            C.log(f"RAST: {min(i + chunk, len(items))}/{len(items)}", STAGE)
+    if need and client is None and not allow_public_server:
+        raise RuntimeError(
+            f"annotate: {len(need)} proteins are missing from {cache_p}; they would go to SEED's public server "
+            f"({PUBLIC_RAST_URL}), which is refused: name them with the local RASTtk and add them to the table, or "
+            "pass --allow-public-server")
+    if not need:
+        return 0              # nothing sent: rast_service.json keeps the table's record
+    if client is None:
+        from modelseedpy.core.rast_client import RastClient
+        client = RastClient()
+    items = sorted(need.items())
+    for i in range(0, len(items), chunk):
+        part = dict(items[i:i + chunk])
+        for k in range(4):
+            try:
+                res = client.annotate_protein_batch(part)
+                break
+            except Exception as exc:  # noqa: BLE001
+                C.log(f"RAST chunk {i // chunk}: retry {k}: {type(exc).__name__}: {str(exc)[:160]}", STAGE)
+                import time
+                time.sleep(20 * (k + 1))
+        else:
+            raise RuntimeError("RAST service failed 4 times")
+        cache.update({h: res.get(h, "") for h in part})
+        C.write_tsv(cache_p, ({"protein_md5": h, "function": f} for h, f in sorted(cache.items())),
+                    ("protein_md5", "function"))
+        C.log(f"RAST: {min(i + chunk, len(items))}/{len(items)}", STAGE)
     C.write_json(_p(out, "rast_service.json"),
-                 dict(url="https://tutorial.theseed.org/services/genome_annotation", method="GenomeAnnotation.run_pipeline",
+                 dict(url=PUBLIC_RAST_URL, method="GenomeAnnotation.run_pipeline",
                       stages=getattr(client, "stages", None) if client is not None else _client_stages(),
                       client="modelseedpy.core.rast_client.RastClient", ids="protein md5", updated=C.now_ct(),
                       n_proteins=len(cache)))
@@ -743,26 +774,31 @@ def genome_id(sha):
     return f"nmag_{sha[:16]}"
 
 
-def build_genome(row, out, rast, taxonomy=""):
-    """One class-C MAG -> its genome in the step-1 genome schema (one feature per called gene)."""
+def build_genome(row, out, rast, taxonomy="", stages=None):
+    """One class-C MAG -> its genome in the step-1 genome schema (one feature per called gene). stages
+    {protein_md5: stage} (read_rast_stages): a named feature whose stage is in WEAK_STAGES carries
+    WEAK_FUNCTION_WARNING in its warnings (feature and CDS) and counts in n_function_kmer_v1."""
+    stages = stages or {}
     sha, gid = row["sha256"], genome_id(row["sha256"])
     contigs = {n: s for n, _, s in C.read_fasta(_p(out, "query_fasta", f"{sha}.fa"))}
     genes = _gff_genes(_p(out, "annot", sha, "genes.gff"))
-    feats, cdss, n_fun = [], [], 0
+    feats, cdss, n_fun, n_weak = [], [], 0, 0
     for i, (pid, seq) in enumerate(proteins(_p(out, "annot", sha, "genes.faa")), 1):
         ctg, a, b, strand = genes[pid]
         fn = rast.get(md5(seq), "")
         n_fun += bool(fn)
+        weak = bool(fn) and stages.get(md5(seq)) in WEAK_STAGES
+        n_weak += weak
         fid = f"{gid}_{i}"
         loc = [[ctg, a if strand == "+" else b, strand, b - a + 1]]
         common = dict(type="CDS", aliases=[["prodigal_id", pid]], functions=[fn] if fn else [],
                       dna_sequence="", dna_sequence_length=b - a + 1, location=loc, md5="",
                       ontology_terms={"RAST": [fn]} if fn else {}, protein_md5=md5(seq),
-                      protein_translation=seq, protein_translation_length=len(seq), warnings=[],
-                      probability=1.0)
-        feats.append(dict(id=fid, cdss=[f"{fid}.CDS"], **common, selection_provenance="self_annotation",
-                          source_genome_count=0))
-        cdss.append(dict(id=f"{fid}.CDS", parent_gene=fid, **common))
+                      protein_translation=seq, protein_translation_length=len(seq), probability=1.0)
+        warn = [WEAK_FUNCTION_WARNING] if weak else []
+        feats.append(dict(id=fid, cdss=[f"{fid}.CDS"], **common, warnings=list(warn),
+                          selection_provenance="self_annotation", source_genome_count=0))
+        cdss.append(dict(id=f"{fid}.CDS", parent_gene=fid, **common, warnings=list(warn)))
     gc = sum(s.count("G") + s.count("C") for s in contigs.values())
     bp = sum(len(s) for s in contigs.values())
     lin = [t.split("__", 1)[-1] for t in taxonomy.split(";") if t.split("__", 1)[-1]]
@@ -776,9 +812,11 @@ def build_genome(row, out, rast, taxonomy=""):
                                                   "protein_encoding_gene": len(feats), "non_coding_features": 0},
              publications=[], genome_tiers=["User"], taxon_ref="",
              warnings=["MAG self-annotation: the bins' observed gene content (Prodigal 2.6.3 -p meta -g 11, "
-                       "RAST service functions), not a completed genome; every feature has probability 1.0 "
-                       "and no reference genome stands behind it (n_references 0)"])
-    return g, dict(genome_id=gid, n_features=len(feats), n_with_function=n_fun)
+                       "RASTtk functions; how they were made: rast_service.json), not a completed genome; every "
+                       "feature has probability 1.0 and no reference genome stands behind it (n_references 0)"]
+             + ([f"{n_weak} of the {n_fun} named features are named only by RASTtk's older k-mer set (kmer_v1); "
+                 f"each carries the feature warning '{WEAK_FUNCTION_WARNING.split(':')[0]}:...'"] if n_weak else []))
+    return g, dict(genome_id=gid, n_features=len(feats), n_with_function=n_fun, n_function_kmer_v1=n_weak)
 
 
 def _species_clusters(members, out, threads):
@@ -812,6 +850,7 @@ def build(stage, out=OUT, threads=8, include_b_self=False):
     keep = ("C", "B-self") if include_b_self else ("C",)
     rows = [r for r in C.read_tsv(_p(out, stage, "classes.tsv")) if r["class"] in keep]
     rast = read_rast_cache(_p(out, "rast_functions.tsv"))
+    stages = read_rast_stages(_p(out, RAST_STAGE_TSV))
     tax = _gtdbtk_taxonomy(out)
     by_sha = {}
     for r in rows:
@@ -821,7 +860,7 @@ def build(stage, out=OUT, threads=8, include_b_self=False):
         gid = genome_id(sha)
         gp = _p(out, "db", "genomes", f"{gid}.json")
         fna = _p(out, "db", "fna", f"{gid}.fna")
-        g, info = build_genome(r, out, rast, tax.get(gid, ""))
+        g, info = build_genome(r, out, rast, tax.get(gid, ""), stages)
         if info["n_features"]:                  # rewritten each build: taxonomy may arrive later
             C.write_json(gp, g, indent=None)
         if not os.path.exists(fna):
@@ -836,8 +875,8 @@ def build(stage, out=OUT, threads=8, include_b_self=False):
         m["species_cluster"] = of[m["genome_id"]]
         m["is_representative"] = of[m["genome_id"]] == m["genome_id"]
     cols = ("genome_id", "mag", "sample", "sha256", "keep", "hq", "checkm2_completeness", "checkm2_contamination",
-            "bp", "n_features", "n_with_function", "gtdbtk_r232", "species_cluster", "is_representative",
-            "genome_path", "fna")
+            "bp", "n_features", "n_with_function", "n_function_kmer_v1", "gtdbtk_r232", "species_cluster",
+            "is_representative", "genome_path", "fna")
     C.write_tsv(_p(out, "db", "manifest.tsv"), members, cols)
     sk = _p(out, "db", "skani")
     if os.path.exists(sk):
@@ -850,6 +889,9 @@ def build(stage, out=OUT, threads=8, include_b_self=False):
              hq=sum(str(m["hq"]) == "1" for m in members),
              features_median=sorted(m["n_features"] for m in members)[len(members) // 2] if members else 0,
              with_function_frac_median=sorted(m["n_with_function"] / max(1, m["n_features"]) for m in members)[len(members) // 2] if members else 0,
+             n_with_function=sum(m["n_with_function"] for m in members),
+             n_function_kmer_v1=sum(m["n_function_kmer_v1"] for m in members),
+             function_stages=bool(stages),
              gtdbtk_matched=sum(bool(m["gtdbtk_r232"]) for m in members))
     C.write_json(_p(out, "db", f"build.{stage}.json"), s)
     C.log(f"database: {s}", STAGE)
@@ -907,7 +949,10 @@ def add_cli(sub):
     k.set_defaults(fn=lambda a: print(json.dumps(classify(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))
     n = common(sp.add_parser("annotate"))
     n.add_argument("--threads", type=int, default=8)
-    n.set_defaults(fn=lambda a: annotate(a.stage, a.out, a.threads))
+    n.add_argument("--allow-public-server", action="store_true",
+                   help="send proteins missing from rast_functions.tsv to SEED's public server (unpublished MAG "
+                        "proteins leave our machines); refused without it")
+    n.set_defaults(fn=lambda a: annotate(a.stage, a.out, a.threads, allow_public_server=a.allow_public_server))
     b = common(sp.add_parser("build"))
     b.add_argument("--threads", type=int, default=8)
     b.add_argument("--include-b-self", action="store_true",

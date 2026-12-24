@@ -118,3 +118,14 @@ The full search started on poplar at 12:31 PM CST (`/scratch1/afreiburger/cleari
    2. Genome totals by source are reported. The grand total should be about 5.7 M.
    3. Every qualifying forward gtdb_r232 hit of the 491 abstained MAGs must reappear among the full-search rows whose genome carries the same accession. It must have the same ANI within 0.5 points and the same MAG aligned fraction within 2 points. Misses are listed. They mean the archives lack that representative, or the turned-around search lost the hit.
    4. The positive control: the four `kbasemag.Salterns` archives must give hits.
+
+## Amendment 3 (2026-12-24, 4:05 PM CST: function names of the self-annotated genomes)
+
+Andrew, 2026-12-24 2:55 PM CST, answering "Replace the old names of the 335 MAGs?" (recommended with the names of the weaker k-mer step marked): "yes, definitely use the new names for the MAGs."
+
+1. **Functions** (replaces the source in item 2 of the self-annotated database): RASTtk run locally in a rootless container on poplar, with no network (`annotate_proteins_kmer_v2`, then `annotate_proteins_kmer_v1` on the proteins kmer_v2 left blank; no similarity step), for the 761,546 proteins of the final bins. The 155,050 proteins of earlier bins keep their SEED-server names of 2026-12-06. `rast_service.json` records this, and `rast_functions_stage.tsv` names the step for each protein.
+2. **Marked names:** a feature named only by `kmer_v1` (36,030 genes, 29,869 proteins) carries the warning `function_stage:kmer_v1` (feature and CDS), and the manifest counts them in `n_function_kmer_v1`. They are used like any other name; an analysis can leave them out by that warning.
+3. **`source`** is now 'MAG self-annotation (RASTtk)'.
+4. **`annotate`** no longer sends proteins missing from the table to SEED's public server unless asked (`--allow-public-server`). It also leaves `rast_service.json` alone when it has nothing to send.
+5. **Effect** (`build --stage final --include-b-self`, 4:04 PM CST): the median share of named genes per genome rises from 0.6387 to 0.6736, and the named genes from 593,646 to 629,676. No gene lost its name, and 64 genes changed name (kmer_v2). Species clusters (210), KEEP (261) and HQ (120) are unchanged. The old table and database are kept in `runs/novel_mag_db/pre_localrasttk_2026-12-24/`.
+6. **Not changed:** the 5,151 genes called with the wrong genetic code. The 15 KBDL archives staged for Chris hold the FASTA files only, so they are unaffected.

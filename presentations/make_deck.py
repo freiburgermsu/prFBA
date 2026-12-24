@@ -630,12 +630,13 @@ TEMPLATE_PRS_ALL = "#11–#16, #22"       # all seven still open (gh, 2026-12-23
 # ("Rebuilding the panel"; gem_flux_validation/PANEL10K_DESIGN.md, "Rebuild"). It gives no
 # progress of the arm models. Edit here once the rebuilt panel is scored.
 PANEL_REBUILD = ("the whole panel is being rebuilt with the three gapfiller repairs, with names that "
-                 "list several functions split, and with gene content from a vote on function strings "
-                 "that counts whole strings beside their parts, a variant the full comparison did not "
-                 "score; its truth models were finished on 2026-12-23 (9,999 of the 10,000 organisms have a "
-                 "usable one, against 8,160 before, and none makes ATP from nothing), no prediction "
-                 "bar has been scored against them yet, and every agreement value stays provisional "
-                 "until it is")
+                 "list several functions split, with corrected reaction templates (decided 2026-12-23: many "
+                 "reactions that cells run one way only can no longer run backwards), and with gene content "
+                 "from a vote on function strings that counts whole strings beside their parts, a variant the "
+                 "full comparison did not score; its truth models were finished on 2026-12-24 (9,999 of the 10,000 "
+                 "organisms can be scored, against 8,160 before; an earlier pass on the old templates, finished on "
+                 "2026-12-23, gave the same number and is not used), no prediction bar has been scored against "
+                 "them yet, and every agreement value stays provisional until it is")
 # the second fault, on every slide whose models were built from annotation strings before the
 # rebuild (s18m_split_strings; manuscript, "Annotations that name several functions")
 WHOLE_STRINGS = ("These models were also built from whole function names, so most reactions of genes "
@@ -3148,8 +3149,8 @@ def s15_next(prs, D):
         "depending on the readout and the truth, bring models slightly closer to the organism's own on "
         "average, and leave flux through reactions it lacks unchanged within its uncertainty. Third, "
         "two faults in the model-building library were found, a blind gapfill screen and names with "
-        "several functions looked up as one; with both repaired, 9,999 of the panel's 10,000 truth "
-        "models are usable. Fourth, adding the relatives' reaction-level vote to the voted genome (the "
+        "several functions looked up as one; with both repaired, 9,999 of the panel's "
+        "10,000 organisms have a usable truth model. Fourth, adding the relatives' reaction-level vote to the voted genome (the "
         "blend) raised flux through reactions the organism lacks, and it is not adopted "
         "(2026-12-22); copying a gene's annotation from a relative is accepted only as a "
         "backup to SEED's annotation, for close matches within the same species (2026-12-22; being "

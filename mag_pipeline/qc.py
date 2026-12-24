@@ -356,6 +356,33 @@ def qc_rows(k, bins, qc_dir, mags=None, checkm1_extra=None):
     return rows
 
 
+#: Andrew, 2026-12-24 1:09 AM CST ("the mild rule sounds fine to keep"): a kept MAG must also be at least 30% complete
+#: by CheckM1, on top of keep's CheckM2 and GUNC limits (qc_rows). CheckM2 alone let fragments and probable phage DNA
+#: through (refine-first pilot: 14 genomes at 53-68% by CheckM2 with almost no marker genes). It is applied where a
+#: MAG's CheckM1 is known: refine's summary (keep_0, keep_final, hq_0, hq_final in final/refine_summary.tsv, through
+#: checkm1_floor), which A1's credit, cluster_pool, novel_db and the holdout read. The iteration QC rows (qc.tsv,
+#: mostly without CheckM1), recruit's keep_before/keep_after and the pooled greedy genomes keep the CheckM2 + GUNC
+#: rule. None turns the floor off. (The strict option, 50% complete and under 10% contaminated by CheckM1, was not
+#: chosen.)
+KEEP_MIN_CHECKM1_COMPLETENESS = 30.0
+
+
+def checkm1_floor(keep, hq, checkm1_completeness, floor=KEEP_MIN_CHECKM1_COMPLETENESS):
+    """(keep, hq) of a MAG under the CheckM1 floor (KEEP_MIN_CHECKM1_COMPLETENESS). keep and hq are the CheckM2 +
+    GUNC flags of qc_rows; a MAG that keep already fails, or floor None, is returned as is. A MAG that keep passes
+    needs CheckM1 completeness >= floor: below it, (False, False). With no CheckM1 value (or NaN) keep is None,
+    undecided, and so is a True hq: refine's summary before checkm1-final has run. Every reader of keep_final counts
+    only '1'/'True' as kept, so an undecided MAG is not credited."""
+    if keep is not True or floor is None:
+        return keep, hq
+    c = _num(checkm1_completeness)
+    if c is None or c != c:
+        return None, (None if hq else hq)
+    if c < floor:
+        return False, False
+    return keep, hq
+
+
 # ------------------------------------------------------- QC output stamps (review item 48)
 QC_TOOLS = ("checkm2", "gunc", "checkm1")
 QC_STAMP = "qc_input_stamp.json"   # qc/<tool>/QC_STAMP: the staging a finished run was made from

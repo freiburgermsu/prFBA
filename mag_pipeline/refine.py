@@ -458,6 +458,8 @@ def finalize(run_dir, st=None):
         "_meta": {"stage": "mag_pipeline refine final", "created": C.now_ct(),
                   "settings": st["settings"], "iterations": last_k + 1,
                   "stop_reason": st["stop_reason"],
+                  # which keep rule wrote refine_summary.tsv (a record only: nothing reruns on it)
+                  "keep_rule": {"checkm1_min_completeness": Q.KEEP_MIN_CHECKM1_COMPLETENESS},
                   "note": "each entry points into the iteration that built the genome; "
                           "accepted_iteration is the iteration of the MAG's accepted FASTA",
                   "code": C.code_provenance()},          # the code that wrote final/ (DESIGN 2)
@@ -513,7 +515,7 @@ def finalize(run_dir, st=None):
     for r in applied:
         rm_by[r["mag"]][0] += 1
         rm_by[r["mag"]][1] += int(_num(r["length"]) or 0)
-    rows = []
+    rows, undecided, floored = [], [], []
     for m in mags:
         j = acc[m]
         q0, qf = qc0.get(m, {}), cache.qc(j).get(m, {})
@@ -521,6 +523,11 @@ def finalize(run_dir, st=None):
         n0, bp0 = _fasta_stats(os.path.join(RU.bins_dir(run_dir, 0), f"{m}.fa"))
         nf, bpf = _fasta_stats(os.path.join(fbins, f"{m}.fa"))
         s0 = cache.json(0, "selection.json").get(m, {})
+        # the keep rule: qc_rows' CheckM2 + GUNC flags, then the CheckM1 floor (qc.checkm1_floor; Andrew 2026-12-24)
+        c1_0 = _num(q0.get("checkm1_completeness"))
+        c1_f = c1f[m]["completeness"] if m in c1f else _num(qf.get("checkm1_completeness"))
+        keep_0, hq_0 = Q.checkm1_floor(_bool(q0.get("keep")), _bool(q0.get("hq")), c1_0)
+        keep_f, hq_f = Q.checkm1_floor(_bool(qf.get("keep")), _bool(qf.get("hq")), c1_f)
         rows.append({
             "mag": m, "status": st["status"].get(m, ""), "iterations": st["rounds"].get(m, 0),
             "n_contigs_0": n0, "bp_0": bp0, "n_contigs_final": nf, "bp_final": bpf,
@@ -534,16 +541,21 @@ def finalize(run_dir, st=None):
             "checkm2_contamination_final": _num(qf.get("checkm2_contamination")),
             "gunc_pass_0": _bool(q0.get("gunc_pass")), "gunc_pass_final": _bool(qf.get("gunc_pass")),
             "gunc_css_0": _num(q0.get("gunc_css")), "gunc_css_final": _num(qf.get("gunc_css")),
-            "checkm1_completeness_0": _num(q0.get("checkm1_completeness")),
+            "checkm1_completeness_0": c1_0,
             "checkm1_contamination_0": _num(q0.get("checkm1_contamination")),
-            "checkm1_completeness_final": (c1f[m]["completeness"] if m in c1f
-                                           else _num(qf.get("checkm1_completeness"))),
+            "checkm1_completeness_final": c1_f,
             "checkm1_contamination_final": (c1f[m]["contamination"] if m in c1f
                                             else _num(qf.get("checkm1_contamination"))),
-            "keep_0": _bool(q0.get("keep")), "keep_final": _bool(qf.get("keep")),
-            "hq_0": _bool(q0.get("hq")), "hq_final": _bool(qf.get("hq")),
+            "keep_0": keep_0, "keep_final": keep_f, "hq_0": hq_0, "hq_final": hq_f,
         })
+        if _bool(qf.get("keep")) is True and keep_f is not True:
+            (undecided if keep_f is None else floored).append(m)
     C.write_tsv(os.path.join(fin, "refine_summary.tsv"), rows, SUMMARY_COLUMNS)
+    if undecided:
+        C.log(f"keep_final undecided (empty) for {len(undecided)} MAGs that pass CheckM2 + GUNC but have no CheckM1 "
+              f"completeness (the CheckM1 floor, {Q.KEEP_MIN_CHECKM1_COMPLETENESS:g}%): run `refine checkm1-final "
+              f"--run-dir {run_dir}`; until then they are not kept ({', '.join(undecided[:5])}"
+              f"{', ...' if len(undecided) > 5 else ''})", "refine")
 
     traj = _trajectory(run_dir, st, mags, cache, last_k)
     C.write_tsv(os.path.join(fin, "trajectory.tsv"), traj, TRAJECTORY_COLUMNS)
@@ -557,7 +569,7 @@ def finalize(run_dir, st=None):
         fq = os.path.join(fin, "qc", "checkm1_fixed", name, "qa.tsv")
         if os.path.exists(fq):
             fixed[name] = Q.parse_checkm1(fq)
-    report = _report(run_dir, st, rows, traj, per_iter, c1f=c1f, sh=sh, fixed=fixed,
+    report = _report(run_dir, st, rows, traj, per_iter, c1f=c1f, sh=sh, fixed=fixed, floored=floored, undecided=undecided,
                      applied=applied, unapplied=unapplied,
                      lineages=lineages)
     with C.atomic_open(os.path.join(fin, "REPORT.md")) as fh:
@@ -815,7 +827,8 @@ def _fixed_section(ch, fixed, lineages):
 
 
 def _report(run_dir, st, rows, traj, per_iter, c1f=None, sh=None, fixed=None,
-            lineages=None, applied=None, unapplied=None):
+            lineages=None, applied=None, unapplied=None, floored=(), undecided=()):
+    from . import qc as Q
     run = RU.load_run(run_dir)
     s = st["settings"]
     lines = [f"# MAG refinement report: {run.get('sample', os.path.basename(run_dir))}", ""]
@@ -857,10 +870,18 @@ def _report(run_dir, st, rows, traj, per_iter, c1f=None, sh=None, fixed=None,
     k0, kf, kg, kl = cross("keep")
     h0, hf, hg, hl = cross("hq")
     lines += ["## KEEP / HQ", "",
-              "KEEP = CheckM2 completeness ≥ 50, contamination < 10 and GUNC pass; HQ = KEEP with "
+              "KEEP = CheckM2 completeness ≥ 50, contamination < 10, GUNC pass and CheckM1 completeness ≥ "
+              f"{Q.KEEP_MIN_CHECKM1_COMPLETENESS:g} (the CheckM1 floor, from 2026-12-24); HQ = KEEP with CheckM2 "
               "completeness ≥ 90 and contamination < 5.", "",
               f"* KEEP: {k0} → {kf} (gained {kg}, lost {kl})",
-              f"* HQ: {h0} → {hf} (gained {hg}, lost {hl})", ""]
+              f"* HQ: {h0} → {hf} (gained {hg}, lost {hl})"]
+    if floored:
+        lines += [f"* KEEP lost to the CheckM1 floor (CheckM2 + GUNC pass, CheckM1 completeness < "
+                  f"{Q.KEEP_MIN_CHECKM1_COMPLETENESS:g}), final: {len(floored)} ({', '.join(floored)})"]
+    if undecided:
+        lines += [f"* KEEP undecided for {len(undecided)} MAGs: CheckM2 + GUNC pass, no CheckM1 completeness yet "
+                  "(run `checkm1-final`)."]
+    lines += [""]
     # deltas over changed MAGs
     ch = [r for r in rows if r["n_removed"] and r["checkm2_completeness_final"] is not None
           and r["checkm2_completeness_0"] is not None]

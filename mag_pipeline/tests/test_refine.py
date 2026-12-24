@@ -253,6 +253,42 @@ def test_checkm1_section(run, fakes):
     assert "D (-1.00/+0.50)" in report
 
 
+def test_checkm1_floor_in_the_summary(run, fakes):
+    """Andrew 2026-12-24: keep_final (and hq_final) also need CheckM1 completeness >= 30. Below it the MAG is not kept
+    and REPORT.md names it; with no CheckM1 value keep_final is undecided (empty in the TSV, so no reader counts it as
+    kept) until checkm1-final; final/manifest.json records the floor."""
+    RF.refine(run, max_iter=2, threads=2)
+    m = {b: _mag(b) for b in BINS}
+    before = {r["mag"]: r for r in C.read_tsv(os.path.join(run, "final", "refine_summary.tsv"))}
+    assert all(before[m[b]]["keep_final"] == "1" for b in "ABDE") and before[m["F"]]["keep_final"] == "0"
+    acc = RF.load_state(run)["accepted"]
+    for k in {0, acc[m["D"]]}:                  # D: no CheckM1 at iteration 0 or in its accepted iteration
+        q = os.path.join(RU.iter_dir(run, k), "qc", "qc.tsv")
+        rows = C.read_tsv(q)
+        for r in rows:
+            if r["mag"] == m["D"]:
+                r["checkm1_completeness"] = r["checkm1_contamination"] = ""
+        C.write_tsv(q, rows, Q.QC_COLUMNS)
+    _write_qa(os.path.join(run, "final", "qc", "checkm1", "qa.tsv"),
+              {m["A"]: (94.0, 1.0, 0.0), m["B"]: (29.99, 1.0, 0.0), m["E"]: (30.0, 1.0, 0.0),
+               m["F"]: (10.0, 1.0, 0.0)})
+    rows = {r["mag"]: r for r in RF.finalize(run)}
+    assert (rows[m["A"]]["keep_final"], rows[m["E"]]["keep_final"]) == (True, True)    # 30 is kept
+    assert (rows[m["B"]]["keep_final"], rows[m["B"]]["hq_final"]) == (False, False)    # 29.99 is not
+    assert rows[m["B"]]["keep_0"] is True        # iteration 0's CheckM1 (from qc.tsv) is above the floor
+    assert (rows[m["D"]]["keep_final"], rows[m["D"]]["hq_final"], rows[m["D"]]["keep_0"]) == (None, None, None)
+    assert rows[m["F"]]["keep_final"] is False   # failed CheckM2 + GUNC already
+    tsv = {r["mag"]: r for r in C.read_tsv(os.path.join(run, "final", "refine_summary.tsv"))}
+    assert (tsv[m["B"]]["keep_final"], tsv[m["D"]]["keep_final"], tsv[m["E"]]["keep_final"]) == ("0", "", "1")
+    report = open(os.path.join(run, "final", "REPORT.md")).read()
+    assert "CheckM1 completeness ≥ 30 (the CheckM1 floor, from 2026-12-24)" in report
+    assert f"KEEP lost to the CheckM1 floor (CheckM2 + GUNC pass, CheckM1 completeness < 30), final: 1 ({m['B']})" \
+        in report
+    assert "KEEP undecided for 1 MAGs" in report
+    meta = C.read_json(os.path.join(run, "final", "manifest.json"))["_meta"]
+    assert meta["keep_rule"] == {"checkm1_min_completeness": 30.0}
+
+
 def test_checkm1_section_absent(run, fakes):
     RF.refine(run, max_iter=2, threads=2)
     report = open(os.path.join(run, "final", "REPORT.md")).read()

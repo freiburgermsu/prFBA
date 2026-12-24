@@ -502,6 +502,25 @@ QC_CASES = {
 }
 
 
+@pytest.mark.parametrize("keep, hq, c1, want", [
+    (True, True, 30.0, (True, True)),         # at the floor: kept
+    (True, True, "30", (True, True)),         # TSV strings are read as numbers
+    (True, False, 29.99, (False, False)),     # below it: not kept
+    (True, True, 16.3, (False, False)),       # R2A_B_H2O maxbin2.Bin.005 (production, 2026-12-24)
+    (True, True, None, (None, None)),         # no CheckM1 yet: undecided
+    (True, False, "", (None, False)),         # undecided keep, a known non-HQ stays False
+    (True, True, float("nan"), (None, None)),
+    (False, False, 90.0, (False, False)),     # CheckM2 + GUNC fail: as is
+    (False, False, 5.0, (False, False)),
+    (None, None, 5.0, (None, None)),          # no QC row: as is
+])
+def test_checkm1_floor(keep, hq, c1, want):
+    """Andrew 2026-12-24: a kept MAG must also be >= 30% complete by CheckM1 (qc.KEEP_MIN_CHECKM1_COMPLETENESS)."""
+    assert Q.KEEP_MIN_CHECKM1_COMPLETENESS == 30.0
+    assert Q.checkm1_floor(keep, hq, c1) == want
+    assert Q.checkm1_floor(keep, hq, c1, floor=None) == (keep, hq)       # the floor off: the CheckM2 + GUNC flags
+
+
 def test_qc_rows_keep_and_hq_rules(tmp_path):
     """DESIGN 5.3: keep = completeness >= 50 and contamination < 10 and GUNC pass; hq = keep and
     completeness >= 90 and contamination < 5, with the completeness of the model CheckM2 chose."""

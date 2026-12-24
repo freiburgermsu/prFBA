@@ -644,6 +644,24 @@ chosen for the accepted version v on both sides, and the one contamination value
 rolib.py); `hq` = keep and completeness ≥ 90 and contamination < 5. CheckM2 runs with
 `CUDA_VISIBLE_DEVICES=-1` and a short `TMPDIR=/tmp/ro_<hash>`.
 
+*CheckM1 floor (Andrew, 2026-12-24 1:09 AM CST: "the mild rule sounds fine to keep"):* a kept MAG
+must also be at least 30% complete by CheckM1 (`qc.KEEP_MIN_CHECKM1_COMPLETENESS`). CheckM2 alone let
+fragments and probable phage DNA through: in the refine-first pilot, 14 genomes passed CheckM2 at
+53-68% with almost no marker genes. The floor is applied where a MAG's CheckM1 is known, in refine's
+summary (`qc.checkm1_floor` on `keep_0`/`hq_0` and `keep_final`/`hq_final` of
+`final/refine_summary.tsv`, the table that A1's credit, `cluster_pool`, `novel_db` and the holdout
+read). A MAG that passes CheckM2 + GUNC but has no CheckM1 value yet (the first `finalize()`, before
+`checkm1-final`) gets an empty, undecided `keep_final`, which no reader counts as kept; the log and
+REPORT.md say so, and REPORT.md names the MAGs the floor took out. Measured on the final bins, before
+recruitment, like the CheckM2 limits. Not applied to: the iteration QC tables (`qc.tsv`, mostly without
+CheckM1), recruit's `keep_before`/`keep_after`, and the pooled greedy genomes (9.1), which keep the
+CheckM2 + GUNC rule. The strict option (50% complete and under 10% contaminated by CheckM1) was not
+chosen. `final/manifest.json` `_meta.keep_rule` records the floor of the summary beside it. Summaries
+written before 2026-12-24 have no `keep_rule` and do not apply the floor: on the 39 salterns runs it
+takes out 3 of 1,054 kept MAGs (R2A_B_H2O maxbin2.Bin.005, SF2_B_H2O maxbin2.Bin.006, SF2_C_H2O
+metabat2.bin.058; 15-19% by CheckM1). Their re-finalize waits on Andrew (it changes final/ and the
+later steps of those samples).
+
 *Reuse of QC outputs (2026-12-03; `qc.run_qc`):*
 * `qc/input` is compared with `iter<k>/bins` by content (contig ids and sequences, in order),
   not only by names. Only the files that differ are restaged.
@@ -1730,7 +1748,7 @@ on their coverage and internal likeness".
 * **`cluster-pool`** (`cluster_pool.py`; Andrew's decision 8). Every built cluster genome is QC'd
   like a MAG on its member contigs (one bin per cluster; `qc.run_checkm2`, `qc.run_gunc`,
   `qc.qc_rows`, so the thresholds are the MAGs': KEEP = completeness ≥ 50, contamination < 10,
-  GUNC pass; HQ ≥ 90 / < 5). Outcomes: POOLED_HQ, POOLED_MQ, FAILED_QC, NOT_ASSESSABLE (reads
+  GUNC pass; HQ ≥ 90 / < 5; the MAGs' CheckM1 floor of 2026-12-24 is not applied here). Outcomes: POOLED_HQ, POOLED_MQ, FAILED_QC, NOT_ASSESSABLE (reads
   only). Flags on every row: `on_mag_reference:<mag>` (a top-hit reference credits that MAG in
   step 6) and `same_references_as:<mag>` (built from exactly the MAG's reference set). Flagged
   clusters are pooled when they pass, and so are unflagged ones (Andrew confirmed both on

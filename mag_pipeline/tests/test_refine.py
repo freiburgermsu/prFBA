@@ -256,7 +256,8 @@ def test_checkm1_section(run, fakes):
 def test_checkm1_floor_in_the_summary(run, fakes):
     """Andrew 2026-12-24: keep_final (and hq_final) also need CheckM1 completeness >= 30. Below it the MAG is not kept
     and REPORT.md names it; with no CheckM1 value keep_final is undecided (empty in the TSV, so no reader counts it as
-    kept) until checkm1-final; final/manifest.json records the floor."""
+    kept) until checkm1-final, and keep_0 (which nothing fills later) is the CheckM2 + GUNC flag, reported;
+    final/manifest.json records the floor."""
     RF.refine(run, max_iter=2, threads=2)
     m = {b: _mag(b) for b in BINS}
     before = {r["mag"]: r for r in C.read_tsv(os.path.join(run, "final", "refine_summary.tsv"))}
@@ -276,7 +277,8 @@ def test_checkm1_floor_in_the_summary(run, fakes):
     assert (rows[m["A"]]["keep_final"], rows[m["E"]]["keep_final"]) == (True, True)    # 30 is kept
     assert (rows[m["B"]]["keep_final"], rows[m["B"]]["hq_final"]) == (False, False)    # 29.99 is not
     assert rows[m["B"]]["keep_0"] is True        # iteration 0's CheckM1 (from qc.tsv) is above the floor
-    assert (rows[m["D"]]["keep_final"], rows[m["D"]]["hq_final"], rows[m["D"]]["keep_0"]) == (None, None, None)
+    assert (rows[m["D"]]["keep_final"], rows[m["D"]]["hq_final"]) == (None, None)
+    assert (rows[m["D"]]["keep_0"], rows[m["D"]]["hq_0"]) == (True, True)   # no iteration-0 CheckM1: CheckM2 + GUNC
     assert rows[m["F"]]["keep_final"] is False   # failed CheckM2 + GUNC already
     tsv = {r["mag"]: r for r in C.read_tsv(os.path.join(run, "final", "refine_summary.tsv"))}
     assert (tsv[m["B"]]["keep_final"], tsv[m["D"]]["keep_final"], tsv[m["E"]]["keep_final"]) == ("0", "", "1")
@@ -285,6 +287,7 @@ def test_checkm1_floor_in_the_summary(run, fakes):
     assert f"KEEP lost to the CheckM1 floor (CheckM2 + GUNC pass, CheckM1 completeness < 30), final: 1 ({m['B']})" \
         in report
     assert "KEEP undecided for 1 MAGs" in report
+    assert "KEEP at iteration 0 without the CheckM1 floor for 1 MAGs" in report
     meta = C.read_json(os.path.join(run, "final", "manifest.json"))["_meta"]
     assert meta["keep_rule"] == {"checkm1_min_completeness": 30.0}
 

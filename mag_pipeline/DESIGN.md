@@ -652,7 +652,9 @@ summary (`qc.checkm1_floor` on `keep_0`/`hq_0` and `keep_final`/`hq_final` of
 `final/refine_summary.tsv`, the table that A1's credit, `cluster_pool`, `novel_db` and the holdout
 read). A MAG that passes CheckM2 + GUNC but has no CheckM1 value yet (the first `finalize()`, before
 `checkm1-final`) gets an empty, undecided `keep_final`, which no reader counts as kept; the log and
-REPORT.md say so, and REPORT.md names the MAGs the floor took out. Measured on the final bins, before
+REPORT.md say so, and REPORT.md names the MAGs the floor took out. `keep_0` with no iteration-0
+CheckM1 (nothing fills it later) stays the CheckM2 + GUNC flag, and REPORT.md counts those MAGs, so
+the KEEP crossings from iteration 0 to final stay comparable. Measured on the final bins, before
 recruitment, like the CheckM2 limits. Not applied to: the iteration QC tables (`qc.tsv`, mostly without
 CheckM1), recruit's `keep_before`/`keep_after`, and the pooled greedy genomes (9.1), which keep the
 CheckM2 + GUNC rule. The strict option (50% complete and under 10% contaminated by CheckM1) was not

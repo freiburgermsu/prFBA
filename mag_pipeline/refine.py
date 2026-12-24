@@ -515,7 +515,7 @@ def finalize(run_dir, st=None):
     for r in applied:
         rm_by[r["mag"]][0] += 1
         rm_by[r["mag"]][1] += int(_num(r["length"]) or 0)
-    rows, undecided, floored = [], [], []
+    rows, undecided, floored, unfloored_0 = [], [], [], []
     for m in mags:
         j = acc[m]
         q0, qf = qc0.get(m, {}), cache.qc(j).get(m, {})
@@ -527,6 +527,11 @@ def finalize(run_dir, st=None):
         c1_0 = _num(q0.get("checkm1_completeness"))
         c1_f = c1f[m]["completeness"] if m in c1f else _num(qf.get("checkm1_completeness"))
         keep_0, hq_0 = Q.checkm1_floor(_bool(q0.get("keep")), _bool(q0.get("hq")), c1_0)
+        if keep_0 is None and _bool(q0.get("keep")) is True:
+            # no iteration-0 CheckM1 (nothing fills it later): the CheckM2 + GUNC flags, reported, so the KEEP
+            # crossings 0 -> final stay comparable
+            keep_0, hq_0 = True, _bool(q0.get("hq"))
+            unfloored_0.append(m)
         keep_f, hq_f = Q.checkm1_floor(_bool(qf.get("keep")), _bool(qf.get("hq")), c1_f)
         rows.append({
             "mag": m, "status": st["status"].get(m, ""), "iterations": st["rounds"].get(m, 0),
@@ -569,7 +574,7 @@ def finalize(run_dir, st=None):
         fq = os.path.join(fin, "qc", "checkm1_fixed", name, "qa.tsv")
         if os.path.exists(fq):
             fixed[name] = Q.parse_checkm1(fq)
-    report = _report(run_dir, st, rows, traj, per_iter, c1f=c1f, sh=sh, fixed=fixed, floored=floored, undecided=undecided,
+    report = _report(run_dir, st, rows, traj, per_iter, c1f=c1f, sh=sh, fixed=fixed, floored=floored, undecided=undecided, unfloored_0=unfloored_0,
                      applied=applied, unapplied=unapplied,
                      lineages=lineages)
     with C.atomic_open(os.path.join(fin, "REPORT.md")) as fh:
@@ -827,7 +832,7 @@ def _fixed_section(ch, fixed, lineages):
 
 
 def _report(run_dir, st, rows, traj, per_iter, c1f=None, sh=None, fixed=None,
-            lineages=None, applied=None, unapplied=None, floored=(), undecided=()):
+            lineages=None, applied=None, unapplied=None, floored=(), undecided=(), unfloored_0=()):
     from . import qc as Q
     run = RU.load_run(run_dir)
     s = st["settings"]
@@ -881,6 +886,9 @@ def _report(run_dir, st, rows, traj, per_iter, c1f=None, sh=None, fixed=None,
     if undecided:
         lines += [f"* KEEP undecided for {len(undecided)} MAGs: CheckM2 + GUNC pass, no CheckM1 completeness yet "
                   "(run `checkm1-final`)."]
+    if unfloored_0:
+        lines += [f"* KEEP at iteration 0 without the CheckM1 floor for {len(unfloored_0)} MAGs: no iteration-0 "
+                  "CheckM1 completeness (their keep_0 is the CheckM2 + GUNC flag)."]
     lines += [""]
     # deltas over changed MAGs
     ch = [r for r in rows if r["n_removed"] and r["checkm2_completeness_final"] is not None

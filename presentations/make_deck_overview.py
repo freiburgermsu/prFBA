@@ -1170,8 +1170,9 @@ def s3_results(prs, D):
              "and two related ones fixed, 150 random organisms all give usable models, and the "
              "four bars rebuilt keep their order; on the same organisms they move by +0.006 "
              "(full-length 16S, source kept), -0.005 (source removed), -0.031 (family masked) and "
-             "-0.027 (V4, source removed). The other six bars were not rebuilt, and every value "
-             "will change if the panel is rebuilt. Values as run: "
+             "-0.027 (V4, source removed). The other six bars were not rebuilt in that test; the "
+             "whole panel is now being rebuilt with the fixes and with corrected templates (next "
+             "slide), so every value will change. Values as run: "
              + arm_line("s16_fl", "Full-length 16S") + " " + arm_line("s16_v4", "V4 16S") + " "
              + arm_line("mag_c100", "Complete MAG") + " "
              "Full-length 16S answers for fewer organisms because 2,119 panel genomes have no "
@@ -1214,6 +1215,89 @@ def s3_results(prs, D):
              "PANEL10K_DESIGN.md; deployment_d100/README.md; region_validation_d100 "
              "gene_capture_by_region.json; mag_pipeline/REPORT_2026-12-03.md; "
              "shared_reference/data/summary_genus.json and the consensus benchmark.")
+    return s
+
+
+RULE = RGBColor(0xD9, 0xE2, 0xE3)          # hairline between the rows of s_template_fixes
+
+
+def s_template_fixes(prs, D):
+    """Why nine reactions were made one-way in the panel's templates (Andrew, 2026-12-23: justify them in the slides)."""
+    p = os.path.join(MD.REPO, "gem_flux_validation", "data", "tpl_review", "nine_evidence.json")
+    E = json.load(open(p))
+    g, allm = E["groups_pilot260"], E["groups_present_all"]
+    n = E["pilot260_prs"]["n"]
+    s = blank(prs)
+    title(s, check_title("Nine reactions made one-way before the rebuild"),
+          sub=f"Run backwards, each lets a model skip a cost cells must pay · {n} test models built from real genomes")
+    rows = [("trehalose", "Free sugars → UDP-glucose", "rxn00606", "Could hold 7 nM UDP-glucose; E. coli holds 2.5 mM"),
+            ("sulfur", "Sulfate → tetrathionate, thiosulfate", "rxn48586 · rxn48583", "720 and 380 kJ/mol uphill with cytochrome c"),
+            ("glutamate", "Glutamate → proline precursor, no ATP", "rxn09487", "Rat enzyme: reverse, if any, 1/15,000 of forward"),
+            ("sulfatases", "Sulfate activated without ATP", "rxn06798 · 02798 · 02444 · 00925", "About 90 kJ/mol uphill; cells spend two ATP"),
+            ("lactate", "Pyruvate → lactate from cytochrome c", "rxn00145", "85 kJ/mol uphill; closed as a precaution")]
+    x1, x2, x3 = M, M + 4.35, M + 7.55
+    y0, rh = BODY_TOP + 0.42, 0.78
+    for x, w, t in ((x1, 4.2, "Shortcut"), (x2, 3.1, f"Models using it, of {n}: before → after"),
+                    (x3, W - M - x3, "Why cells do not run it")):
+        label(s, x, BODY_TOP + 0.02, w, 0.32, t, size=12.5, color=MUTED, bold=True, align=PP_ALIGN.LEFT)
+    top = max(v["pull_requests"] for v in g.values())
+    for i, (k, what, ids, why) in enumerate(rows):
+        y = y0 + i * rh
+        if i:
+            rect(s, M, y - 0.055, W - 2 * M, 0.012, RULE, adj=0).shadow.inherit = False
+        label(s, x1, y, 4.2, 0.36, what, size=15, color=INK, bold=True, align=PP_ALIGN.LEFT)
+        label(s, x1, y + 0.34, 4.2, 0.28, ids, size=11, color=MUTED, align=PP_ALIGN.LEFT)
+        v = g[k]["pull_requests"]
+        assert g[k]["curated"] == 0, k
+        w = max(0.05, 1.75 * v / top)
+        rect(s, x2, y + 0.13, w, 0.36, AMBER, adj=0.08).shadow.inherit = False
+        label(s, x2 + w + 0.08, y + 0.11, 1.2, 0.4, f"{v} → 0", size=15, color=INK, bold=True, align=PP_ALIGN.LEFT)
+        label(s, x3, y + 0.05, W - M - x3, 0.52, why, size=13.5, color=INK, align=PP_ALIGN.LEFT)
+    nt = E["distinct_pilot_models"]
+    takeaway(s, f"With the limits in place, all {nt} test models grow and none makes ATP from nothing", M, 6.22, W - 2 * M)
+    footer(s, "gem_flux_validation/data/tpl_review/nine_evidence.json; PANEL10K_DESIGN.md; paper, table on reaction directions")
+    b = E["biolog"]
+    gr, gn = E["growth_ratio_pilot"], E["growth_nine_only"]
+    pa = E["present_all"]
+    notes(s, "Why the panel is being rebuilt with corrected templates, and why nine reactions were made one-way in them. "
+             "ModelSEED's templates let many reactions run both ways that cells run one way only, and gapfilling, which looks "
+             "for the cheapest route to growth, finds them. Thirteen of our correction proposals are open at the ModelSEED "
+             "templates. With all of them in place, plus nine relatives of those reactions that we had tested earlier, "
+             f"{E['pilot260_prs']['any_nine']} of {n} test models still ran at least one more reaction backwards. The bars "
+             "count those models by group. After the limits the count is 0 by construction, because a one-way reaction cannot "
+             f"run backwards; what the rebuilt models test is that all {nt} still grow on glucose and that none makes ATP from "
+             f"nothing. Among the {pa['n']:,} true-genome models built with the earlier templates, the same groups were run "
+             f"backwards by {allm['trehalose']['backwards']:,} (trehalose-6-phosphate), {allm['sulfur']['backwards']:,} (sulfate "
+             f"to tetrathionate or thiosulfate), {allm['glutamate']['backwards']:,} (glutamate), {allm['lactate']['backwards']} "
+             f"(lactate) and {allm['sulfatases']['backwards']} (sulfatases) models. "
+             "The case for each. (1) Trehalose-6-phosphate hydrolase is a degrading enzyme (Rimmele and Boos 1994); run "
+             "backwards with a reversed synthase it makes UDP-glucose without UTP, about 20 kJ/mol uphill by eQuilibrator, "
+             "which at 10 mM glucose and the 1.8 mM UDP measured in E. coli allows about 7 nM, against 2.5 mM measured "
+             "(Bennett 2009). (2) Sulfate to tetrathionate is about 720 kJ/mol uphill and sulfate to thiosulfate about 380, "
+             "by our calculation from published potentials for a cytochrome c near +0.25 V (He 2025, Wikstrom 2018). A "
+             "literature search found no bacterium or archaeon that runs either with that cytochrome; sulfate reducers do "
+             "form thiosulfate, but from sulfite and with the low-potential cytochrome c3. The two are closed together: with "
+             "only the first closed, 81 of 100 models moved to the second. (3) Glutamate to its semialdehyde is about 51 "
+             "kJ/mol uphill and skips glutamate 5-kinase's ATP; aldehyde dehydrogenases reduce only activated acids (Heider "
+             "and Hege 2025). The rat liver enzyme runs the reverse, if at all, at 1/15,000 of its forward rate (Small and "
+             "Jones 1990); we found no assay on a bacterial enzyme. (4) The sulfatases, run backwards with a reversed "
+             "sulfotransferase, activate sulfate to PAPS without ATP, a detour about 90 kJ/mol uphill by eQuilibrator; cells "
+             "spend two ATP on it. The four are closed as a group: with rxn06798 closed, all 5 models that used it moved to "
+             "rxn02798 or rxn02444. No model has used rxn00925, which is closed on the same chemistry. (5) Pyruvate to lactate "
+             "with cytochrome c is about 85 kJ/mol uphill (Keller and Wall 2011); closing it is a precaution, because it could "
+             "close an ATP loop that no rebuilt model shows. "
+             f"What it changes: on the {n} models the limits, together with three proposed edits that we changed or left out, "
+             f"leave median growth on glucose the same; it changes by more than 1% in {gn['over1pct']}. All corrections "
+             f"together change it by more than 20% in {gr['over20pct']} of {gr['n']}. A cost: growth on thiosulfate as the "
+             f"only sulfur source falls from {b['pull_requests']['thiosulfate']} to {b['curated']['thiosulfate']} models, and "
+             "12 of the 17 lost carry a gene for using it, so some losses are probably wrong; growth on tetrathionate falls "
+             f"from {b['pull_requests']['tetrathionate']} to {b['curated']['tetrathionate']}. Two other backwards reactions "
+             "were left alone because their energies allow it (rxn01780, ornithine aminomutase; rxn09188, proline "
+             "dehydrogenase), and 837 more stay reversible against the database's direction, which is not reliable enough to "
+             "apply unseen. 301 of the test models have the first six limits, and none of them runs one of the last three "
+             "backwards; the other 128 have all nine. The test models are built from the genomes' own annotation, so nothing "
+             "predicted is scored here. The nine limits are in our panel's templates only and have not been proposed to "
+             "ModelSEED.")
     return s
 
 
@@ -1461,6 +1545,7 @@ REGIME_OVERVIEW = {
                                "genome: counts only"),
     "s3_results": ("mixed", "source kept (dashed) / removed (16S ≥ 0.987, MAG ≥ 95% ANI) / "
                             "genus or family masked · cards name their test"),
+    "s_template_fixes": ("check", "models built from the genomes' own annotation; no prediction is scored"),
     "s4_salterns": ("real", "24 real sediment metagenomes; nothing removed, no truth genome"),
     "s_clearinghouse": ("real", "real salterns samples against the clearinghouse; nothing "
                                 "removed, no truth genome"),
@@ -1482,7 +1567,7 @@ def main():
     sankeys = [f for fn in SANKEY_SLIDES
                for f in ((s_mag_loop, fn) if fn.__name__ == "s_sankey_mags" else (fn,))]
     for fn in (s1_title, s2_what, s2b_method, s2c_selection, *sankeys, s3_results,
-               s4_salterns, s5_users, s6_infra, s_clearinghouse):
+               s_template_fixes, s4_salterns, s5_users, s6_infra, s_clearinghouse):
         MD._STATS.clear()
         fn(prs, D)
         MD.regime_tag(prs.slides[len(prs.slides) - 1], fn.__name__, REGIME_OVERVIEW)

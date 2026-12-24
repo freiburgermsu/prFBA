@@ -1839,3 +1839,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   statuses read DONE, none reads "FAILED gate-state", no refine lane runs. To bring it back: `systemd-run --user
   --unit magp-gate-status-fix --on-calendar='*:0/15' /usr/bin/bash -c "mag_pipeline/tools/fix_gate_state_status.sh >>
   mag_pipeline/runs/salterns_all/logs/fix_gate_state_status.log 2>&1"` (absolute paths, from ~/Documents/prFBA).
+- 12-24 1:50 AM CST: CheckM1 keep floor LANDED (63fbe40): a kept MAG must also be >= 30% complete by CheckM1 (Andrew
+  1:09 AM CST in the taxfold session, "the mild rule sounds fine to keep"; verified in its transcript). Applied in
+  refine.finalize to keep_0/keep_final of final/refine_summary.tsv (qc.checkm1_floor); scope in DESIGN.md. Replay of
+  finalize() on copies of all 39 runs (analysis/keep_floor/: floor off = production byte for byte; on = 1,054 -> 1,051,
+  R2A_B_H2O maxbin2.Bin.005, SF2_B_H2O maxbin2.Bin.006, SF2_C_H2O metabat2.bin.058). The production runs are NOT
+  re-finalized: that rewrites final/ and the later steps of those 3 samples (greedy key includes refine_summary.tsv),
+  so it waits on Andrew, ideally bundled with the refine-first adoption (taxfold's suggestion). Redo then: `refine
+  finalize` (or re-run checkm1-final) for the 3, then greedy --redo format + export + joint sylph for them.

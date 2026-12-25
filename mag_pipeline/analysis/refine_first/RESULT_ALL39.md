@@ -1,6 +1,6 @@
 # Refining bins before choosing them: all 39 salterns samples
 
-Written 2026-12-25, 5:21 AM CST, by the taxfold session. **Nothing has been added to production.**
+Written 2026-12-25, 5:25 AM CST, by the taxfold session. **Nothing has been added to production.**
 This extends the ten-sample pilot (`RESULT.md`) to all 39 samples.
 
 ## In short
@@ -50,12 +50,14 @@ Five other chosen genomes also have a version that looks better by CheckM2. Thos
 
 ## What adding them involves
 
-1. **A merge step has to be written and tested.** The pipeline stops at a MAG that has no refinement record from its own run.
-2. **194 failing bins have to be withdrawn or trimmed first.** They share DNA with 197 of the 265, and the pipeline still assigns reads and contigs to them.
-3. **The pipeline then runs again on 38 samples** from recruitment on. When these steps last ran on all 39 samples they took about 160 hours together, so roughly 2 to 3 days with three samples at once, plus a contig search on poplar.
-4. **Disk space:** the present working files take about 600 GB on `/mnt/hot`, which has 200 GB free. Old outputs have to move first.
+1. **A merge step has to be written and tested,** about a day of work. The pipeline stops at a MAG that has no refinement record from its own run.
+2. **194 failing bins have to be withdrawn first.** They share DNA with 197 of the 265, and the pipeline still assigns reads and contigs to them. Their leftover contigs go back into the pool.
+3. **The pipeline then runs again on 38 samples** from recruitment on, about 140 hours of run time. FM's memory allows about two samples at once, so that takes roughly 2.5 to 3.5 days, plus a contig search on poplar.
+4. **Disk space:** the rerun needs about 570 GB. `/mnt/hot` has 200 GB free, so old outputs have to be archived or deleted first. Andrew decides which.
 5. **Changes that should go in at the same time:** taking out the three MAGs under the CheckM1 limit, and the corrected calls of 5,151 genes in the database of self-annotated MAGs.
 6. New genomes without any reference need their own gene annotation. The paper and the slides quote today's numbers and change afterwards.
+
+The MAG pipeline session checked this list against its code and run records on 12-25. It also sees a way to reuse the reference search for everything that doesn't change, which could save much of the longest step. That isn't built or tested.
 
 ## Checks
 

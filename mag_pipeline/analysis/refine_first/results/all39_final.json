@@ -1,0 +1,43 @@
+{
+ "scope": "all 39",
+ "production": 1051,
+ "added": 265,
+ "total": 1316,
+ "hq_production": 505,
+ "hq_added": 8,
+ "species_production": 406,
+ "species_total": 490,
+ "new_species": 84,
+ "mbp_production": 2971.8,
+ "mbp_added": 586.0,
+ "organism_failed_before": 135,
+ "production_below_floor": [
+  [
+   "SF2_C_H2O",
+   "SF2_C_H2O__metabat2.bin.058",
+   15.44
+  ],
+  [
+   "R2A_B_H2O",
+   "R2A_B_H2O__maxbin2.Bin.005",
+   16.3
+  ],
+  [
+   "SF2_B_H2O",
+   "SF2_B_H2O__maxbin2.Bin.006",
+   18.58
+  ]
+ ],
+ "added_removed": [
+  [
+   "R2_A_D2",
+   "mb1500_Q.bin.24",
+   "CheckM1 completeness below 30"
+  ],
+  [
+   "SF2_A_D1",
+   "mb1500_Q.bin.1_sub",
+   "GUNC at block size 2.0"
+  ]
+ ]
+}

@@ -1,0 +1,10 @@
+import os,json,glob,numpy as np,pandas as pd
+pd.set_option('display.width',260,'display.max_columns',60,'display.max_rows',200)
+H=os.path.expanduser('~'); B=f'{H}/magp_refine_first'; R0,AD,CA=[pd.read_csv(f'{n}.tsv',sep='\t') for n in ('r0','picks','cands')]; A=AD[AD.keep].copy(); N=pd.read_csv('noise_pairs.tsv',sep='\t')
+print('== CheckM1 values stored by production for the 795 kept MAGs of the 29 samples:',R0.c1_it0.notna().sum(),'at iteration 0,',R0.c1.notna().sum(),'at the accepted one'); print(R0[(R0.c1_it0<30)|(R0.c1<30)][['sample','bin','comp','cont','css','bp','c1_it0','c1','c1x']].to_string())
+print('== pass to fail'); g=CA[CA.keep0&~CA.keep].copy(); g['why']=[('C' if a<50 else '')+('X' if b>=10 else '')+('G' if int(c)!=1 else '') for a,b,c in zip(g.comp,g.cont,g.g)]; g['switch']=g.mod0!=g['mod']; print(g[['sample','bin','bp0','bp','mod0','mod','comp0','comp','gen0','gen','spe0','spe','cont0','cont','css0','css','why','status']].to_string())
+sm=np.where(CA.mod0=='specific',CA.spe,CA.gen); CA['keep_same_model']=(sm>=50)&(CA.cont<10)&(CA.g.astype(int)==1); sw=CA[CA.mod0!=CA['mod']]; print('== model switch between round 0 and the final one:',len(sw),'of',len(CA),'; fail because of it:',(sw.keep_same_model&~sw.keep).sum(),'; pass because of it:',(~sw.keep_same_model&sw.keep).sum()); print(sw[sw.keep_same_model!=sw.keep][['sample','set','bin','bp','mod0','mod','comp0','comp','gen','spe','cont','css','keep0','keep','keep_same_model']].to_string())
+print('== added genomes: comp by model; chosen model specific/general', A.groupby(A.model.str.contains('pecific')).size().to_dict()); print('added whose other model gives < 50:',((A.gen<50)|(A.spe<50)).sum())
+print('== 5-round limit',CA[CA.status=='MAX_ITER'][['sample','bin','comp','cont','css','keep0','keep','bp']].to_string())
+z=CA[CA['sample']=='SF2_C_D1']; print('== SF2_C_D1',len(z),'keep0',z.keep0.sum(),'keep',z.keep.sum()); print(z.sort_values('comp',ascending=False)[['set','bin','bp','comp0','comp','cont0','cont','css0','css','g','ref','status']].to_string())
+print('== small added'); print(A[A.bp<600000][['sample','bin','bp','comp','cont','css','model']].to_string())

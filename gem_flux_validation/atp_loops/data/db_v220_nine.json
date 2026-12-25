@@ -1,0 +1,47 @@
+{
+ "rxn05554": {
+  "reversibility": "=",
+  "name": "Fructose-6-phosphate transport via phosphate antiport",
+  "definition": "(2) Phosphate[0] + (1) D-fructose-6-phosphate[1] <=> (2) Phosphate[1] + (1) D-fructose-6-phosphate[0]"
+ },
+ "rxn05562": {
+  "reversibility": "=",
+  "name": "Glucose-1-phosphate transport via phosphate antiport",
+  "definition": "(2) Phosphate[0] + (1) Glucose-1-phosphate[1] <=> (2) Phosphate[1] + (1) Glucose-1-phosphate[0]"
+ },
+ "rxn08879": {
+  "reversibility": "=",
+  "name": "Mannose-6-phosphate transport via phosphate antiport (periplasm)",
+  "definition": "(2) Phosphate[0] + (1) D-mannose-6-phosphate[1] <=> (2) Phosphate[1] + (1) D-mannose-6-phosphate[0]"
+ },
+ "rxn08167": {
+  "reversibility": ">",
+  "name": "L-aspartate oxidase",
+  "definition": "(1) L-Aspartate[0] + (1) Menaquinone 8[0] => (1) Iminoaspartate[0] + (1) Menaquinol 8[0]"
+ },
+ "rxn13760": {
+  "reversibility": "?",
+  "name": "L-aspartate oxidase",
+  "definition": "(1) L-Aspartate[0] + (1) Menaquinone 7[0] <=> (1) Iminoaspartate[0] + (1) mql7[0]"
+ },
+ "rxn13761": {
+  "reversibility": "?",
+  "name": "L-aspartate oxidase",
+  "definition": "(1) L-Aspartate[0] + (1) methylmenaquinone 7[0] <=> (1) Iminoaspartate[0] + (1) methymenaquinol 7[0]"
+ },
+ "rxn08168": {
+  "reversibility": "?",
+  "name": "L-aspartate : fumarate oxidoreductase (deaminating)",
+  "definition": "(1) L-Aspartate[0] + (1) Fumarate[0] <=> (1) Succinate[0] + (1) Iminoaspartate[0]"
+ },
+ "rxn05227": {
+  "reversibility": "?",
+  "name": "Aspartate oxidase",
+  "definition": "(1) FAD[0] + (1) L-Aspartate[0] <=> (1) FADH2[0] + (1) Iminoaspartate[0]"
+ },
+ "rxn00146": {
+  "reversibility": "?",
+  "name": "(R)-Lactate:ferricytochrome-c 2-oxidoreductase",
+  "definition": "(2) Cytochrome c3+[0] + (1) D-Lactate[0] <=> (1) Pyruvate[0] + (2) Cytochrome c2+[0]"
+ }
+}

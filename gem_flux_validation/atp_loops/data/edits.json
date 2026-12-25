@@ -1,0 +1,391 @@
+{
+ "edits": [
+  {
+   "rxn": "rxn00362",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "CMP nucleosidase (3.2.2.10): reverse makes CMP from cytosine + ribose-5-P without PRPP",
+   "name": "Cytidine-5'-monophosphate phosphoribohydrolase",
+   "loops": 1017,
+   "single": 988,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 2.3,
+   "rev": "=",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn00131",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "AMP nucleosidase (3.2.2.4): same chemistry on AMP; database '>'",
+   "name": "AMP phosphoribohydrolase",
+   "loops": 0,
+   "single": 0,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": null,
+   "rev": null,
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn00940",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "NMN nucleosidase (3.2.2.14); database '>'",
+   "name": "Nicotinamide D-ribonucleotide phosphoribohydrolase",
+   "loops": 14,
+   "single": 4,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 6.8,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn00797",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "uridine nucleosidase (3.2.2.3); database '>'",
+   "name": "Uridine ribohydrolase",
+   "loops": 20,
+   "single": 11,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 2.9,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn02154",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "deamido-NAD pyrophosphatase (3.6.1.22); database '>'",
+   "name": "Deamino-NAD+ nucleotidohydrolase",
+   "loops": 258,
+   "single": 212,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 3.5,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn00697",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "ADP-glucose pyrophosphatase (3.6.1.21); database '>'",
+   "name": "ADP-glucose Glucose-1-phosphohydrolase",
+   "loops": 24,
+   "single": 18,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 6.7,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn01375",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "ADP-sugar pyrophosphatase (3.6.1.21); database '>'",
+   "name": "R01885",
+   "loops": 11,
+   "single": 10,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 3.7,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn00232",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "acetyl-adenylate hydrolase (3.6.1.20); database '>'",
+   "name": "5'-acetylphosphoadenosine acetylhydrolase",
+   "loops": 10,
+   "single": 7,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 286.4,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn00007",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "trehalase (3.2.1.28); database '>'",
+   "name": "alpha,alpha-trehalose glucohydrolase",
+   "loops": 20,
+   "single": 20,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 2.7,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn05746",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "maltodextrin glucosidase, maltotriose (as ModelSEEDTemplates#15)",
+   "name": "Maltodextrin glucosidase (maltotriose)",
+   "loops": 0,
+   "single": 0,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": null,
+   "rev": null,
+   "pr": "#15"
+  },
+  {
+   "rxn": "rxn08933",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "maltodextrin glucosidase, maltotetraose (#15); database '>'",
+   "name": "Maltodextrin glucosidase (maltotetraose)",
+   "loops": 16,
+   "single": 2,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 2.7,
+   "rev": ">",
+   "pr": "#15"
+  },
+  {
+   "rxn": "rxn08934",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "maltodextrin glucosidase, maltopentaose (#15); database '>'",
+   "name": "Maltodextrin glucosidase (maltopentaose)",
+   "loops": 20,
+   "single": 0,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 2.7,
+   "rev": ">",
+   "pr": "#15"
+  },
+  {
+   "rxn": "rxn08935",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "maltodextrin glucosidase, maltohexaose (#15); database '>'",
+   "name": "Maltodextrin glucosidase (maltohexaose)",
+   "loops": 25,
+   "single": 2,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 2.7,
+   "rev": ">",
+   "pr": "#15"
+  },
+  {
+   "rxn": "rxn08936",
+   "allow": ">",
+   "cls": "hydrolase",
+   "why": "maltodextrin glucosidase, maltoheptaose (#15)",
+   "name": "Maltodextrin glucosidase (maltoheptaose)",
+   "loops": 0,
+   "single": 0,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": null,
+   "rev": null,
+   "pr": "#15"
+  },
+  {
+   "rxn": "rxn23850",
+   "allow": ">",
+   "cls": "redox",
+   "why": "non-phosphorylating GAPDH, GAPN (#15); database '>', -9.8 kcal/mol",
+   "name": "RXN-3443.c",
+   "loops": 59,
+   "single": 48,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 9.8,
+   "rev": ">",
+   "pr": "#15"
+  },
+  {
+   "rxn": "rxn00749",
+   "allow": ">",
+   "cls": "redox",
+   "why": "acetaldehyde:PQQ oxidoreductase; database '>', -22.5 kcal/mol",
+   "name": "acetaldehyde:pyrroloquinoline-quinone oxidoreductase",
+   "loops": 73,
+   "single": 64,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 22.5,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn08166",
+   "allow": ">",
+   "cls": "redox",
+   "why": "L-aspartate oxidase, ubiquinone; database '>', -20.4 kcal/mol (menaquinone twin fixed in 21a8084)",
+   "name": "L-aspartate oxidase",
+   "loops": 21,
+   "single": 17,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 20.4,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn13647",
+   "allow": ">",
+   "cls": "redox",
+   "why": "nitrite reductase, ubiquinol: reverse oxidises ammonia with ubiquinone",
+   "name": "nitrite Reductase (Ubiquinole-8, periplasm)",
+   "loops": 39,
+   "single": 38,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": -8.9,
+   "rev": "=",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn13648",
+   "allow": ">",
+   "cls": "redox",
+   "why": "nitrite reductase, menaquinol; database '>'",
+   "name": "nitrite Reductase (Menaquinole-8, periplasm)",
+   "loops": 19,
+   "single": 18,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 90.1,
+   "rev": ">",
+   "pr": "none"
+  },
+  {
+   "rxn": "rxn00427",
+   "allow": ">",
+   "cls": "redox",
+   "why": "methanol peroxidase: reverse makes H2O2 from water; database '>' (#14)",
+   "name": "methanol:hydrogen-peroxide oxidoreductase",
+   "loops": 16,
+   "single": 13,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": 68.7,
+   "rev": ">",
+   "pr": "#14"
+  },
+  {
+   "rxn": "rxn00014",
+   "allow": ">",
+   "cls": "redox",
+   "why": "cytochrome c peroxidase: reverse makes H2O2 from water (#15)",
+   "name": "ferrocytochrome-c:hydrogen-peroxide oxidoreductase",
+   "loops": 10,
+   "single": 10,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": null,
+   "rev": "?",
+   "pr": "#14, #15"
+  },
+  {
+   "rxn": "rxn45223",
+   "allow": "<",
+   "cls": "redox",
+   "why": "divinyl protochlorophyllide reductase: only with ATP hydrolysis (#14)",
+   "name": "",
+   "loops": 14,
+   "single": 14,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": null,
+   "rev": "?",
+   "pr": "#14"
+  },
+  {
+   "rxn": "rxn39679",
+   "allow": "<",
+   "cls": "redox",
+   "why": "protochlorophyllide reductase: only with ATP hydrolysis (#14)",
+   "name": "ATP-dependent ferredoxin:protochlorophyllide-a 7,8-oxidoreductase",
+   "loops": 1,
+   "single": 1,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": null,
+   "rev": "?",
+   "pr": "#14"
+  },
+  {
+   "rxn": "rxn05563",
+   "allow": ">",
+   "cls": "transport",
+   "why": "glucose-6-P : 2 phosphate antiport (UhpT): sugar phosphate import only",
+   "name": "Glucose-6-phosphate transport via phosphate antiport",
+   "loops": 92,
+   "single": 89,
+   "base": [
+    "=",
+    "="
+   ],
+   "dg_wrong": null,
+   "rev": "=",
+   "pr": "none"
+  }
+ ],
+ "ferredoxin_loops": 55,
+ "covered_by_directions": 1745,
+ "n": 1840
+}

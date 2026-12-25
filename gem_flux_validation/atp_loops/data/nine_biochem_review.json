@@ -1,0 +1,1757 @@
+[
+ {
+  "group": "antiport",
+  "research": {
+   "reactions": [
+    {
+     "id": "rxn05554",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "medium",
+     "basis": "The carrier is UhpT (Hpt in Listeria), whose documented job is fructose-6-phosphate (F6P) uptake in exchange for internal phosphate; uhpT is induced by external glucose-6-phosphate (G6P). The direct test in E. coli, forced uhpT expression without external sugar phosphate, gave no sugar-phosphate efflux unless a protonophore was added. Live E. coli, B. licheniformis and C. glutamicum do release micromolar F6P, but the route is unidentified. Two of these species have no KEGG UhpT ortholog, and phosphorylated compounds not listed as UhpT substrates (FBP, PEP, 3-phosphoglycerate) appear too, so I infer a general leak rather than this antiporter. No case was found of a cell taking up phosphate by exporting F6P, nor of an archaeal UhpT.",
+     "strongest_counterevidence": "(1) Wild-type cells do put F6P in the medium: maxima of 29.29 uM (E. coli), 19.25 uM (B. licheniformis) and 3.84 uM (C. glutamicum); the authors attribute this mostly to live cells but name no transporter. If this is the template's only F6P transport reaction, forward-only also stops the model from showing that small loss. (2) UhpT is mechanistically reversible: uncoupled E. coli DF214, which cannot catabolise G6P, exported G6P through UhpT with at least 80% conversion of glucose, but only with CCCP or valinomycin. (3) A patent family reports F6P in the medium of a pgi pfkA pfkB triple mutant grown on sucrose; I saw this only in a search summary and could not read the patent. (4) A UhpC-type carrier is proposed to have exported hexose phosphate from the ancestral plastid; this is a hypothesis about an organelle ancestor and concerns G6P. Limits: the search tool refused one query on chlamydial Hpt and one article (PMC179662), so coverage of intracellular pathogens is incomplete.",
+     "delta_g": "No redox step. Standard transformed energy is 0 kJ/mol for this electroneutral exchange (2 monovalent phosphate for 1 divalent sugar phosphate) because the same species are on both sides. My estimate: dG = RT ln{([F6P]in/[F6P]out) x ([Pi]out/[Pi]in)^2} at 37 C, using total concentrations with no pH-gradient or ionisation correction. Inputs: F6P in 2.9 mM (assumed, one third of the 8.8 mM hexose-P pool in Bennett 2009) and Pi in 20 mM (the value Bennett 2009 assumed). Forward dG: -3.6 kJ/mol at F6P out 29 uM and Pi out 1 mM; +5.1 at F6P out 1 uM and Pi out 1 mM; +16.6 at F6P out 29 uM and Pi out 50 mM. So export is thermodynamically allowed in phosphate-rich medium, and the case for forward-only is physiological, not thermodynamic. Under phosphate starvation (Pi out 1 uM, Pi in 5 mM, F6P out 1 uM) forward is -23.4, so gaining phosphate by exporting F6P is strongly uphill.",
+     "sources": [
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P0AGC0.txt",
+       "quote": "Mediates the exchange of external hexose 6-phosphate and internal inorganic phosphate. Can transport glucose-6-phosphate, fructose-6-phosphate and mannose-6-phosphate.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/7557306/",
+       "quote": "efflux of sugar phosphates from the cells did not take place under these conditions, unless protonophoric uncouplers were added.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8969452/",
+       "quote": "The efflux of glucose 6-phosphate was dependent on the presence of UhpT, the hexose-phosphate transporter, plus the presence of the uncoupler carbonyl cyanide m-chlorophenylhydrazone or the ionophore valinomycin.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3526501",
+       "quote": "Hence the majority of intermediates in the culture medium must stem from live and metabolically active cells and is transported via active or passive transport reactions through the cell membrane.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9837961/",
+       "quote": "We found no significant differences in the behavior of UhpT in its different orientations, indicating that the transporter possesses an overall functional symmetry.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/24126104/",
+       "quote": "we propose that a hexose phosphate transporter of chlamydial origin was the first transporter responsible for exporting photosynthate out of the cyanobiont.",
+       "opened": true
+      },
+      {
+       "url": "https://bigg.ucsd.edu/api/v2/models/iML1515/reactions/F6Pt6_2pp",
+       "quote": "\"lower_bound\": 0.0, \"subsystem\": \"Transport, Inner Membrane\", \"upper_bound\": 1000.0",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754216",
+       "quote": "hexose-P denotes the combined pools of fructose-6-phosphate (110), glucose-6-phosphate (111) and glucose-1-phosphate (112)",
+       "opened": true
+      },
+      {
+       "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9701992",
+       "quote": "Contents not cited: the file is scanned images and could not be read.",
+       "opened": false
+      }
+     ],
+     "template_reaction_real": "Yes. UhpT (E. coli b3666, P0AGC0) takes up F6P in exchange for phosphate; Listeria Hpt supports F6P use, and a phosphate:hexose-6-phosphate antiporter in Streptococcus (Lactococcus) lactis 7962 accepts F6P. The 2:1 ratio was measured in S. lactis at pH 7 and above. The curated E. coli model iML1515 holds this reaction forward-only. AfuABC, a separate ATP-driven importer in several genera, also takes up F6P."
+    },
+    {
+     "id": "rxn05562",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "medium",
+     "basis": "No wild-type bacterium or archaeon was found that exports alpha-glucose-1-phosphate (G1P) through a phosphate antiporter. The forward direction has genetic support: E. coli strains expressing uhpT constitutively grow on external G1P without the periplasmic phosphatase Agp, and Listeria needs Hpt to use G1P. Wild-type E. coli in high-phosphate medium normally relies on Agp to use G1P, so UhpT is a secondary route there, and Agrobacterium uses a separate, energy-dependent, G1P-specific system. The one clear G1P export case is a Lactococcus deletion mutant, not a normal physiology.",
+     "strongest_counterevidence": "A growing Lactococcus lactis beta-phosphoglucomutase deletion mutant on maltose left about a tenth of the maltose as beta-G1P in the medium (about 5 mM by the fetch tool's reading). The authors suggest a UhpT-like antiporter could export it and write that UhpT 'can also work in the opposite direction'. This is the best argument for reversibility, but it is an engineered mutant, the beta anomer, and the transporter was not tested; the wild type excreted essentially none (yield below 0.005 Cmol/Cmol, same reading). Forward-only would stop a model from reproducing that mutant if this reaction were its only G1P export route. The exometabolome survey of E. coli, B. licheniformis and C. glutamicum does not list G1P. Limits: the search tool refused a query on chlamydial Hpt and G1P and one article on this topic (PMC179662), so whether chlamydial Hpt carries G1P is not settled here.",
+     "delta_g": "No redox step. Standard transformed energy is 0 kJ/mol for the electroneutral 2:1 exchange, because the same species are on both sides. Actual dG = RT ln{([G1P]in/[G1P]out) x ([Pi]out/[Pi]in)^2}. No separate intracellular G1P concentration was found (Bennett 2009 reports only a combined hexose-P pool of 8.8 mM), so no specific value is given. As for F6P, export is allowed in phosphate-rich medium without external G1P, and strongly uphill under phosphate starvation. The 2:1 ratio was not found measured for G1P itself.",
+     "sources": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/1648777/",
+       "quote": "This phosphate-starvation-induced bypass of G-1-Pase by UhpT + Pgm systems shows that agp is essential for G-1-P assimilation as a carbon source only in a high-phosphate medium",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/2197272/",
+       "quote": "2-deoxyglucose 6-phosphate = glucose 6-phosphate greater than galactose 6-phosphate = glucose 1-phosphate much greater than glucose 6-sulfate",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC117577/",
+       "quote": "responsible for the PrfA-dependent utilization of HP",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/5438042/",
+       "quote": "the transport system had a high specificity for glucose-1-phosphate with a high affinity, K(m) value of 4.5 x 10(-6)m at pH 8.2.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/11571154/",
+       "quote": "approximately 1/10 of the maltose was found as beta-glucose 1-phosphate in the medium.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC93201",
+       "quote": "Although the primary function of UhpT is thought to be the uptake of sugar phosphates, it can also work in the opposite direction",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4546632/",
+       "quote": "AfuA did not bind other sugar-phosphates such as glucose-1-phosphate and ribose-5-phosphate.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/4324342/",
+       "quote": "Studies on the uptake of hexose phosphates. 3. Mechanism of uptake of glucose 1-phosphate in Escherichia coli. (title only; PubMed has no abstract and the full text was not opened)",
+       "opened": false
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC179662",
+       "quote": "Contents not cited: the fetch tool refused this page.",
+       "opened": false
+      }
+     ],
+     "template_reaction_real": "Partly. UhpT binds G1P more weakly than G6P, and genetics show UhpT-dependent growth on G1P; Listeria Hpt is required for G1P use. A direct flux measurement of 2 phosphate per G1P was not found. UniProt's substrate list for E. coli UhpT omits G1P, and BiGG has no reaction under the matching ID (G1Pt6_2pp); other IDs were not checked. Agrobacterium's G1P system is energy-dependent with a binding factor, so it is not this antiporter."
+    },
+    {
+     "id": "rxn08879",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "high",
+     "basis": "Mannose-6-phosphate (M6P) is an established uptake substrate of E. coli UhpT, enters glycolysis directly after uptake, and is also used through Listeria Hpt. No report was found of any bacterium or archaeon releasing M6P, making it as a product, or exporting it to obtain phosphate. The general test of the carrier applies here: energised E. coli with forced uhpT expression did not leak sugar phosphates. The curated E. coli model iML1515 already holds this reaction, cross-referenced to rxn08879, as forward-only.",
+     "strongest_counterevidence": "Nothing specific to M6P was found. By analogy, UhpT behaves the same in both membrane orientations and exports G6P from uncoupled E. coli, so M6P export is mechanistically possible in de-energised cells. Bifidobacterium supernatants contain 'G6P or a structurally related hexose phosphate' made during growth, so hexose-phosphate release by a normal bacterium is real; however, the compound was identified by enzyme sensitivity, no exporter was named, and the four B. longum genomes checked in KEGG have no UhpT ortholog. Limits: this is absence of evidence from a limited search, and the search tool refused one query and one article on intracellular pathogens.",
+     "delta_g": "No redox step. Standard transformed energy is 0 kJ/mol for the electroneutral 2:1 exchange, because the same species are on both sides. Actual dG = RT ln{([M6P]in/[M6P]out) x ([Pi]out/[Pi]in)^2}. No intracellular M6P concentration was found, so no specific value is given. Export is allowed in principle in phosphate-rich medium without external M6P, and strongly uphill under phosphate starvation.",
+     "sources": [
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P0AGC0.txt",
+       "quote": "Can transport glucose-6-phosphate, fructose-6-phosphate and mannose-6-phosphate.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/1479338/",
+       "quote": "Exposure to glucose-6-phosphate, fructose-6-phosphate or mannose-6-phosphate, which enter directly into the glycolytic pathway, resulted in cessation of growth and substantial loss of viability.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/7557306/",
+       "quote": "efflux of sugar phosphates from the cells did not take place under these conditions, unless protonophoric uncouplers were added.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/6436237/",
+       "quote": "this unequal stoichiometry indicated the electroneutral exchange of two monovalent phosphates for a single divalent sugar phosphate.",
+       "opened": true
+      },
+      {
+       "url": "https://bigg.ucsd.edu/api/v2/models/iML1515/reactions/MAN6Pt6_2pp",
+       "quote": "\"lower_bound\": 0.0, \"subsystem\": \"Transport, Inner Membrane\", \"upper_bound\": 1000.0",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13507172",
+       "quote": "G6P secretion is a consistent byproduct of bifidobacterial metabolism occurring during growth on diverse human milk oligosaccharide (HMO) constituents, including galactose.",
+       "opened": true
+      }
+     ],
+     "template_reaction_real": "Yes. UhpT (E. coli b3666, P0AGC0) takes up M6P in exchange for phosphate, Listeria Hpt supports M6P use, and the S. lactis 7962 antiporter prefers G6P, 2-deoxyglucose-6-phosphate and M6P. The 2:1 ratio was measured in S. lactis with 2-deoxyglucose-6-phosphate, not with M6P. AfuABC binds M6P only weakly."
+    }
+   ]
+  },
+  "reverse": {
+   "checks": [
+    {
+     "id": "rxn05554",
+     "verdict_holds": "yes",
+     "why": "I found no bacterium or archaeon that needs this antiporter to run outwards, and three lines of evidence the researcher did not use support the verdict. (1) Taking up phosphate through reversed UhpT does not sustain life: E. coli lacking Pit and Pst cannot grow on phosphate even though GlpT and UhpT accept it weakly. (2) Reversed UhpT was tested in E. coli under sugar-phosphate stress (sgrS pitA uhpT mutant), and UhpT was not the exporter of alpha-methylglucoside-6-phosphate. (3) E. coli does not transcribe uhpT detectably in its own conditioned medium, so the micromolar F6P it leaks is unlikely to leave through UhpT. The clearest wild-type hexose-phosphate secretor, Bifidobacterium (glucose-6-phosphate or a close relative; the paper does not identify F6P), cannot be using this family: UniProt lists no member (InterPro IPR051337) for B. longum or B. pseudocatenulatum. For intracellular bacteria, Chlamydia UhpC is described only as importing glucose-6-phosphate. For trypanosomatid symbionts, the one relevant paper has the bacterium acquiring sugar phosphates from its host. Limits: one search (mycobacteria, corynebacteria, streptomycetes) was refused by the search tool, so those groups are not covered. This is absence of evidence from a finite search.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC95376",
+       "quote_found": "yes",
+       "note": "New. Opened through the fetch tool, which returned the sentence in pieces: 'Another two transporters accept Pi as a low-affinity analogue for either glycerol-3-phosphate (glpT)' ... 'or glucose-6-phosphate (uhpT)' ... 'but in the absence of Pit and Pst activity, these latter two systems cannot support cell growth when supplied with Pi'."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3347205",
+       "quote_found": "yes",
+       "note": "New. 'This result suggests that the UhpT transporter is not responsible for pumping out \u03b1MG-6-phosphate'. It also says UhpT 'can work in the opposite direction' but 'it cannot support growth of a pst pitA mutant when grown on Pi'. The authors mark the mutant data as not shown."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13507172/",
+       "quote_found": "yes",
+       "note": "New use. 'whereas no signal was observed in the control medium (ABCM) or Escherichia coli conditioned medium (ECCM)' (uhpT Northern blot). No exporter is named for Bifidobacterium."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/7557306/",
+       "quote_found": "yes",
+       "note": "The researcher's key quote is exact (read through the NCBI abstract service)."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8969452/",
+       "quote_found": "yes",
+       "note": "The quote is exact: efflux needed both UhpT and an uncoupler or valinomycin."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3526501",
+       "quote_found": "yes",
+       "note": "The quote and the F6P maxima are correct. The authors also write that cell lysis 'cannot be fully excluded'."
+      },
+      {
+       "url": "https://repository.tudelft.nl/file/File_9c6156ac-1104-4a42-a81d-35bc29c3ea7b",
+       "quote_found": "yes",
+       "note": "New. Taymaz-Nikerel thesis, 2010, Table 4.3 (E. coli glucose-limited chemostat, D = 0.1 h-1): F6P in the filtrate was 1.12 uM, 21.9% of the broth total. A later experiment in the thesis found none in the filtrate, and the thesis reports 'significant cell lysis (10 - 25 %)' in its chemostats."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/search?query=(taxonomy_id:2157)%20AND%20(xref:interpro-IPR051337)",
+       "quote_found": "yes",
+       "note": "Database count, not a quotation. 90 archaeal entries belong to the organophosphate:phosphate antiporter family and none is reviewed. No archaeal entry is named as a hexose phosphate transporter."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8406214/",
+       "quote_found": "yes",
+       "note": "New. Novymonas endosymbiont: 'The bacterium acquires sugar phosphates from the host cell via HMP.' This is import. No transporter is named."
+      },
+      {
+       "url": "https://bigg.ucsd.edu/api/v2/models/iML1515/reactions/F6Pt6_2pp",
+       "quote_found": "yes",
+       "note": "Bounds are 0 to 1000, gene b3666 (uhpT)."
+      }
+     ],
+     "correction": "The verdict stands; make three changes to the basis. (1) Add that reversed UhpT cannot support growth on phosphate (PMC95376, PMC3347205); this answers the phosphate-uptake question directly. (2) The free-energy figures leave out the pH gradient, which makes export easier. My estimate for pH 7.6 inside and 7.0 outside (pKa 6.8 for phosphate and 6.1 for the sugar phosphate, assumed, not sourced) adds about +5.6 kJ/mol to the forward direction. The first case then changes sign, from -3.6 to about +2.0, and the starvation case goes from -23.4 to about -17.8. Phosphate starvation still blocks export, but outside starvation the case for forward-only rests on physiology alone. (3) The worry that this may be the template's only F6P transport can be dropped: the local v6 bacterial and archaeal templates also hold a reversible F6P/proton symport (rxn12537), so a model can still show the small loss."
+    },
+    {
+     "id": "rxn05562",
+     "verdict_holds": "yes",
+     "why": "No source shows glucose-1-phosphate (G1P) leaving a normal cell through a phosphate antiporter, but the statement that the only clear export case is a Lactococcus mutant is probably incomplete. Wild-type Fibrobacter succinogenes makes G1P and glucose-6-phosphate, and it does release a related compound, maltodextrin-1-phosphate, including during growth. The abstract I could open does not say whether G1P itself was inside or outside the cells. Search excerpts from the full papers point to the outside, but those pages refused access, so this is a lead and not a confirmed fact. It would not overturn the verdict: UniProt has 5,989 Fibrobacter entries and none belongs to the UhpT family (the same query finds UhpT, GlpT and UhpC in E. coli), so any release uses another route. The forward direction is better supported than the researcher stated. When phosphate is scarce, E. coli raises UhpT activity and uses it to take up G1P as its only phosphate source, the opposite of exporting G1P to gain phosphate.",
+     "sources_checked": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/11453983/",
+       "quote_found": "yes",
+       "note": "New (read through the NCBI abstract service). Resting F. succinogenes S85, analysed 'in both extracellular and cellular media. Besides the expected glycogen, succinate, acetate, glucose-1-P and glucose-6-P, maltodextrins and cellodextrins were detected.' It does not say in which medium G1P was found."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/19184595/",
+       "quote_found": "yes",
+       "note": "New. Growing wild-type cells: 'Maltodextrins and maltodextrin-1P were identified in the culture medium of glucose, cellobiose and cellulose grown cells.' This is a related compound, not G1P."
+      },
+      {
+       "url": "https://febs.onlinelibrary.wiley.com/doi/full/10.1046/j.1432-1327.2001.02300.x",
+       "quote_found": "could not open",
+       "note": "403 error. The full text would settle whether G1P was extracellular. Contents not cited."
+      },
+      {
+       "url": "https://febs.onlinelibrary.wiley.com/doi/10.1111/j.1742-4658.2005.04662.x",
+       "quote_found": "could not open",
+       "note": "403 error. Only the PubMed abstract was read; it does not mention G1P."
+      },
+      {
+       "url": "https://www.tandfonline.com/doi/full/10.1080/08910600802106517",
+       "quote_found": "could not open",
+       "note": "403 error. Review of Fibrobacter carbohydrate metabolism. Contents not cited."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/search?query=(taxonomy_id:832)%20AND%20(xref:interpro-IPR051337)",
+       "quote_found": "yes",
+       "note": "Database count, not a quotation: 0 antiporter-family entries for the genus Fibrobacter. The E. coli K-12 control returned uhpT, glpT, uhpC and yihN."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4829429",
+       "quote_found": "yes",
+       "note": "New; closes a gap the researcher left open. 'We could clearly demonstrate that Chlamydiae are not able to take up Glc nor Glc1P, but exclusively Glc6P.'"
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/1648777/",
+       "quote_found": "yes",
+       "note": "The researcher's quote is exact. The same abstract says bacteria lacking both phosphatases 'could utilize G-1-P as the sole source of phosphate' and that 'the activity of uhpT was greatly stimulated by inorganic phosphate depletion'."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/11571154/",
+       "quote_found": "yes",
+       "note": "The quote is exact; it describes the beta-phosphoglucomutase mutant on maltose."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC93201",
+       "quote_found": "yes",
+       "note": "'it can also work in the opposite direction' is in the discussion. Wild-type yield was below 0.005 Cmol/Cmol (fetch tool's reading of the tables)."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/2197272/",
+       "quote_found": "yes",
+       "note": "The substrate ranking is exact. It measures protection of the solubilised protein, not transport of G1P."
+      }
+     ],
+     "correction": "The verdict stands; change the basis as follows. (1) Replace 'The one clear G1P export case is a Lactococcus deletion mutant' with: 'The one confirmed case is a Lactococcus deletion mutant. Wild-type Fibrobacter succinogenes releases maltodextrin-1-phosphate and may release G1P (full text not opened), but its genus has no UhpT-family protein in UniProt.' (2) The question left open on Chlamydia is settled: its hexose phosphate transporter does not carry G1P. (3) Add that phosphate starvation raises UhpT activity in the uptake direction. (4) Forward-only would not leave a model without G1P export: the local v6 templates also hold a reversible G1P/proton symport (rxn12582). Keep confidence at medium."
+    },
+    {
+     "id": "rxn08879",
+     "verdict_holds": "yes",
+     "why": "No bacterium or archaeon was found that needs to export mannose-6-phosphate (M6P) through this antiporter. However, the statement that no report exists of any bacterium releasing M6P is wrong. A chemostat study of E. coli K-12 measured M6P outside the cells at 0.12 uM, 2.2% of the total in the broth. That does not show export: the same thesis reports 10 to 25% cell lysis in its chemostats, and a later experiment in it found no M6P in the filtrate. The general evidence on UhpT also applies here: no efflux from energised cells even with forced expression, no detectable uhpT transcript without an external inducer, and no growth on phosphate through UhpT. No archaeal member of the family has been reviewed in UniProt. Limits: one search on mycobacteria, corynebacteria and streptomycetes was refused by the search tool, and direct evidence on M6P remains sparse.",
+     "sources_checked": [
+      {
+       "url": "https://repository.tudelft.nl/file/File_9c6156ac-1104-4a42-a81d-35bc29c3ea7b",
+       "quote_found": "yes",
+       "note": "New counter-evidence. Table 4.3 row: M6P, filtrate 0.12 uM, 0.011 \u00b1 0.003 umol/gDW, broth 0.49 \u00b1 0.01, 2.2% in the filtrate. Against it: the Table 7.2 footnote 'In the filtrate G6P, F6P, M6P, 6PG, FBP, pyruvate was not detected (Exp 1)', and 'significant cell lysis (10 - 25 %) occurred'."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P0AGC0.txt",
+       "quote_found": "yes",
+       "note": "M6P is listed as a substrate. The entry also says UhpT 'catalyzes the neutral exchange of internal and external phosphate'."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/7557306/",
+       "quote_found": "yes",
+       "note": "Exact. The abstract speaks of 'sugar phosphates' in general and does not name M6P."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/1479338/",
+       "quote_found": "yes",
+       "note": "Exact. M6P enters glycolysis directly after uptake."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/6436237/",
+       "quote_found": "yes",
+       "note": "Exact. The 2:1 ratio was measured with 2-deoxyglucose 6-phosphate; M6P is among the preferred substrates (about 20 uM)."
+      },
+      {
+       "url": "https://bigg.ucsd.edu/api/v2/models/iML1515/reactions/MAN6Pt6_2pp",
+       "quote_found": "yes",
+       "note": "Bounds are 0 to 1000. Cross-referenced to rxn08879 and rxn10187."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3526501",
+       "quote_found": "yes",
+       "note": "The fetch tool found no mention of M6P in this survey, so it neither supports nor excludes M6P release."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13507172",
+       "quote_found": "yes",
+       "note": "The Bifidobacterium quote is present. It concerns glucose-6-phosphate 'or a structurally related hexose phosphate'; M6P is not mentioned."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC95376",
+       "quote_found": "yes",
+       "note": "New. GlpT and UhpT 'cannot support cell growth when supplied with Pi' without Pit and Pst, so exporting M6P to gain phosphate is not a viable route in E. coli."
+      }
+     ],
+     "correction": "The verdict stands. Replace 'No report was found of any bacterium or archaeon releasing M6P' with: 'Traces of M6P (0.12 uM, 2.2% of the broth total) were measured outside E. coli in one chemostat study, but that study reports substantial lysis and a later experiment in it found none.' Lower the confidence from high to medium-high, because direct evidence on M6P is sparse and one of the stated grounds was wrong. A model can still release M6P through the reversible M6P/proton symport (rxn05676) in the local v6 templates."
+    }
+   ]
+  },
+  "sources": {
+   "checks": [
+    {
+     "id": "rxn05554",
+     "verdict_holds": "yes",
+     "why": "I could not refute it. I found no bacterium or archaeon shown to export fructose-6-phosphate (F6P) through a phosphate antiporter, or to gain phosphate that way. All quoted sentences exist and support the claims, apart from the wording errors listed under correction.\n\nEvidence the first researcher missed (it mostly strengthens the verdict):\n(a) In E. coli a named route other than UhpT is proposed for sugar-phosphate exit: 'G6P is transported from the cytoplasm to the periplasm by the glucose transporter protein EIICBGlc' (PMID 35257866; abstract only; G6P, not F6P).\n(b) G6P leaks before UhpT is induced: glucose and F6P induce the system 'only if the extracellular concentration of G6P became appreciable in the medium as a consequence of the leakage of intracellular G6P' (PMID 4905309). The lowest inducing level given there is 10(-4) M. The exometabolome maximum for G6P in E. coli was 17.65 uM, so UhpT was probably not induced in that culture (my inference).\n(c) All 69 BiGG model entries for this reaction are forward-only: 67 of F6Pt6_2pp and 2 of F6Pt6_2.\n\nFree energy recomputed at 37 C from the stated inputs: -3.6, +5.1, +16.6 and -23.4 kJ/mol. All four values and signs are right for those inputs. They hold only when pH is equal inside and outside, because the carrier takes monovalent phosphate. With assumed pH 7.6 inside and 7.0 outside, and pKa values of 6.8-7.2 for phosphate and 6.0 for F6P, each value moves 4 to 6 kJ/mol toward export. The -3.6 case then becomes about +0.6 to +2.0, so its sign flips. The starvation case stays strongly forward (about -18 to -19).\n\nThe E. coli medium in the exometabolome study contained about 137 mM phosphate (11.6 g/l K2HPO4 + 9.63 g/l KH2PO4). There the forward dG is about +21.8 kJ/mol at 29 uM F6P outside, so export was strongly allowed and import was not. Thermodynamics therefore cannot rule out UhpT as the leak route; only the physiological evidence argues against it.",
+     "sources_checked": [
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P0AGC0.txt",
+       "quote_found": "yes",
+       "note": "Exact. The record also says UhpT 'catalyzes the neutral exchange of internal and external phosphate'."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/7557306/",
+       "quote_found": "yes",
+       "note": "Read as PubMed abstract text through NCBI E-utilities (the web page itself asked for cookies). Exact. The same abstract says growth was progressively inhibited, and fully at 1 mM inducer; the verdict omits this. 'Energised' is the researcher's word, not the paper's."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8969452/",
+       "quote_found": "yes",
+       "note": "Exact. The >=80% conversion applies 'At low glucose concentrations (e.g. 2.5 mM)'."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3526501",
+       "quote_found": "yes",
+       "note": "Quote and the values 29.29, 19.25 and 3.84 uM are exact. But C. glutamicum DM1800 is described as 'the L-lysine producer', separately from the wild types. The authors suggest 'a certain active or passive transport mechanism' and 'extended' overflow metabolism, not a general leak."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9837961/",
+       "quote_found": "yes",
+       "note": "Exact. F6P was tested only as an inhibitor of G6P transport."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/24126104/",
+       "quote_found": "yes",
+       "note": "Exact. It is an opinion article and says 'hexose phosphate', not G6P specifically."
+      },
+      {
+       "url": "https://bigg.ucsd.edu/api/v2/models/iML1515/reactions/F6Pt6_2pp",
+       "quote_found": "yes",
+       "note": "Exact; gene b3666 (uhpT)."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754216",
+       "quote_found": "yes",
+       "note": "Exact; pool 8.8 x 10^-3 M. The 20 mM phosphate is supported: 'All calculations assume a concentration of 20 mM inorganic phosphate'."
+      },
+      {
+       "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9701992",
+       "quote_found": "could not open",
+       "note": "The PDF downloads, but I did not read its page images. I read the same patent as text on Google Patents (next entry)."
+      },
+      {
+       "url": "https://patents.google.com/patent/US9701992B2/en",
+       "quote_found": "yes",
+       "note": "Added by me. 'Only the \u0394pgi\u0394pfkA\u0394pfkB mutant strain accumulated fructose-6-phosphate in the medium when grown on sucrose, the other strains did not indicate any F6P accumulation.' Growth rate 0.24 per h. No transporter was named in the passages I read."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/3001731/",
+       "quote_found": "yes",
+       "note": "Added by me. Source for the uncited '2:1 at pH 7 and above': 'At pH 7.0 and above, 2 mol of phosphate moved per mol of sugar phosphate; at pH 6.1 the ratio was 1.5:1, while at pH 5.2 the overall stoichiometry fell to 1.1:1.'"
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/35257866/",
+       "quote_found": "yes",
+       "note": "Added by me; abstract only. 'Our results indicate that G6P is transported from the cytoplasm to the periplasm by the glucose transporter protein EIICBGlc'."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/4905309/",
+       "quote_found": "yes",
+       "note": "Added by me; abstract only. 'as a consequence of the leakage of intracellular G6P formed from the glucose or F6P'."
+      },
+      {
+       "url": "https://rest.kegg.jp/link/genes/ko:K07784",
+       "quote_found": "yes",
+       "note": "Added by me to test the uncited KEGG claim. The UhpT ortholog list includes E. coli b3666, S. aureus and L. monocytogenes lmo0838. It has no entry for B. licheniformis (bli, bld), C. glutamicum (cgl, cgb) or B. subtilis (bsu)."
+      }
+     ],
+     "correction": "Keep 'no', medium confidence. Fix these points:\n1. 'Wild-type cells ... 3.84 uM (C. glutamicum)' is wrong. Strain DM1800 is an L-lysine producer, not a wild type. Say 'growing E. coli, B. licheniformis and an L-lysine-producing C. glutamicum strain'.\n2. 'General leak' is the researcher's inference. The authors propose active or passive transport as part of overflow metabolism. Add the EIICBGlc route reported for G6P in E. coli.\n3. The patent is readable as text on Google Patents. A growing engineered E. coli pgi pfkA pfkB mutant put F6P in the medium; I saw no transporter named.\n4. 'Standard transformed energy is 0' holds only at equal pH on both sides. With a normal pH gradient the values shift 4 to 6 kJ/mol toward export, and the -3.6 case changes sign.\n5. The 2:1 ratio holds at pH 7 and above only, falling to 1.1:1 at pH 5.2. Cite PMID 3001731.\n6. 'No archaeal UhpT' should read 'no characterised archaeal UhpT found'. UniProt lists 63 archaeal proteins that match the same family signature as UhpT (PIRSF002808), and I found no functional data for them."
+    },
+    {
+     "id": "rxn05562",
+     "verdict_holds": "partly",
+     "why": "The answer 'no' stands for natural physiology: I found no wild-type bacterium or archaeon shown to export glucose-1-phosphate (G1P) through a phosphate antiporter. Two supporting statements are wrong, and one relevant counterexample was missed.\n\n1. 'The one clear G1P export case is a Lactococcus deletion mutant' is wrong. The patent the researcher could not read describes engineered E. coli (pgm lacZ glgC deleted, plus a sucrose phosphorylase) making alpha-G1P, the same anomer as in this reaction. It formed 0.74 mol per mol sucrose during a batch phase with a growth rate of 0.552 per h, G1P 'accumulates in the medium', and about 57 g/l was reached. I saw no transporter named. This is product secretion by growing cells, but in an engineered strain.\n\n2. 'BiGG has no reaction under the matching ID (G1Pt6_2pp)' is true only of that string. The ModelSEED reaction comes from BiGG G1Pt6_2 in the B. subtilis model iYO844. BiGG holds it forward-only (bounds 0 to 999999) with no gene assigned. This supports the proposal, and it also shows that the template reaction came from a species with no KEGG UhpT ortholog.\n\n3. The chlamydial question left open can be mostly settled. Purified C. trachomatis elementary bodies took up only G6P, not G1P.\n\nA possible wild-type case was also missed. Resting Fibrobacter succinogenes S85 releases maltodextrin-1-phosphate and 'a phosphorylated glucose derivative' into the medium. The abstract does not identify the compound as G1P, and the full text returned a 403 error.\n\nThe free energy formula is right for equal pH on both sides. The same pH-gradient caveat applies as for rxn05554.",
+     "sources_checked": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/1648777/",
+       "quote_found": "yes",
+       "note": "Exact, read through NCBI E-utilities. The abstract adds that UhpT activity 'was greatly stimulated by inorganic phosphate depletion': the cell then imports G1P to obtain phosphate, the opposite of export."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/2197272/",
+       "quote_found": "yes",
+       "note": "Exact. It ranks protection of solubilised UhpT by each substrate, i.e. binding, not transport."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC117577/",
+       "quote_found": "yes",
+       "note": "Full sentence: 'the product of the hpt gene is responsible for the PrfA-dependent utilization of HP by L. monocytogenes'. Hpt loss 'totally prevented the utilization of G1P, G6P, F6P, and M6P'. This is growth evidence, not a transport measurement."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/5438042/",
+       "quote_found": "yes",
+       "note": "Exact. Agrobacterium tumefaciens; energy-dependent, with a binding factor."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/11571154/",
+       "quote_found": "yes",
+       "note": "Exact. The mutant grew at 0.05 per h on maltose against 0.5 per h for the wild type."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC93201",
+       "quote_found": "yes",
+       "note": "Read through the fetch tool. The quoted UhpT sentence is there. It also gives 'a final concentration of 5 mM', 9% of the consumed maltose, and yields of 0.087 (mutant) and <0.005 (wild type). The transporter was not tested."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4546632/",
+       "quote_found": "yes",
+       "note": "Found, but the sentence continues after 'ribose-5-phosphate' with ', demonstrating a high level of selectivity for ligands'; the citation closes it with a full stop."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/4324342/",
+       "quote_found": "yes",
+       "note": "Title confirmed; PubMed has no abstract. I did not open the full text."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC179662",
+       "quote_found": "yes",
+       "note": "No quote was cited. I opened the abstract through NCBI E-utilities. It is about Listeria, not Chlamydia: 'Glucose-1-phosphate utilization by Listeria monocytogenes is PrfA dependent'. It concerns uptake and use only."
+      },
+      {
+       "url": "https://patents.google.com/patent/US9701992B2/en",
+       "quote_found": "yes",
+       "note": "Added by me. 'During the batch phase per mole of sucrose that is degraded 0.74 mole of glucose-1-phosphate is generated'; 'which is again converted to glucose-1-phosphate and which accumulates in the medium'; 'A maximum \u03b1glucose-1-phosphate concentration of about 57 g/L was achieved.' The text does not say whether the 57 g/l was measured in the medium."
+      },
+      {
+       "url": "https://bigg.ucsd.edu/api/v2/models/iYO844/reactions/G1Pt6_2",
+       "quote_found": "yes",
+       "note": "Added by me. Lower bound 0.0, upper bound 999999.0, empty gene rule. iYO844 is the only BiGG model with this reaction."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4829429",
+       "quote_found": "yes",
+       "note": "Added by me. 'Only [C14]-Glc6P was taken up by bacteria, and only Glc6P could compete it out'."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/15885092/",
+       "quote_found": "yes",
+       "note": "Added by me; abstract only. 'a new metabolite, corresponding to a phosphorylated glucose derivative, was produced in the extracellular medium when cells were incubated with cellulose'."
+      },
+      {
+       "url": "https://febs.onlinelibrary.wiley.com/doi/full/10.1111/j.1742-4658.2005.04662.x",
+       "quote_found": "could not open",
+       "note": "HTTP 403. Contents not cited."
+      }
+     ],
+     "correction": "Keep 'no' for natural physiology, medium confidence. Rewrite the basis:\n1. Replace 'The one clear G1P export case is a Lactococcus deletion mutant' with: 'Export of G1P by growing cells is reported in two engineered or mutant strains: a Lactococcus lactis beta-phosphoglucomutase mutant (beta-G1P, about 5 mM) and an E. coli pgm lacZ glgC mutant with sucrose phosphorylase (alpha-G1P, 0.74 mol per mol sucrose). The transporter was not tested in L. lactis, and none was named in the patent passages read for E. coli.'\n2. State the cost: if this is the template's only G1P transport reaction, forward-only stops a model from reproducing those strains.\n3. Replace the BiGG statement with: 'The reaction comes from BiGG G1Pt6_2 in the B. subtilis model iYO844, which is forward-only and has no gene assigned.'\n4. Replace the open chlamydial limit with the C. trachomatis result (G6P taken up, G1P not).\n5. PMC179662 concerns Listeria G1P uptake; it is not a gap about chlamydiae.\n6. Mention Fibrobacter succinogenes as an unresolved wild-type case (compound not identified in the abstract)."
+    },
+    {
+     "id": "rxn08879",
+     "verdict_holds": "yes",
+     "why": "I could not refute it. My own searches also found no bacterium or archaeon that releases mannose-6-phosphate (M6P), makes it as a product, or exports it to obtain phosphate. All quoted sentences exist. All 70 BiGG model entries for this reaction are forward-only (68 of MAN6Pt6_2pp and 2 of MAN6Pt6_2), which is stronger support than the single model cited.\n\nThe 'high' confidence is overstated. There is no M6P-specific test of export. The argument rests on absence of evidence plus one general E. coli leak test, of which only the abstract was read, and that abstract does not say which sugar phosphates were measured. The same evidence earned 'medium' for the other two reactions.\n\nThe Bifidobacterium case is weaker counterevidence for M6P than stated. The signal was destroyed by G6P dehydrogenase and detected through the Uhp sensor, which the paper describes as strictly requiring glucose-type features. That points to G6P rather than M6P.\n\nThe free energy statement (0 for the standard exchange) is right only for equal pH on both sides. With a normal pH gradient it shifts about 4 to 6 kJ/mol toward export, using the same assumed pH and pKa values as for rxn05554. The conclusion does not change.",
+     "sources_checked": [
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P0AGC0.txt",
+       "quote_found": "yes",
+       "note": "Exact."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/1479338/",
+       "quote_found": "yes",
+       "note": "Exact, read through NCBI E-utilities. The strains carried uhpT on a multicopy plasmid; the abstract concerns uptake toxicity."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/7557306/",
+       "quote_found": "yes",
+       "note": "Exact. The abstract says 'sugar phosphates' in general and does not name M6P. Growth was inhibited under these conditions."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/6436237/",
+       "quote_found": "yes",
+       "note": "Exact. The ratio is '2:1 at pH 7', measured with 2-deoxyglucose-6-phosphate; M6P appears only as an inhibitor (about 20 uM). The abstract says Streptococcus lactis but not strain 7962."
+      },
+      {
+       "url": "https://bigg.ucsd.edu/api/v2/models/iML1515/reactions/MAN6Pt6_2pp",
+       "quote_found": "yes",
+       "note": "Exact. Cross-referenced to both rxn08879 and rxn10187."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13507172",
+       "quote_found": "yes",
+       "note": "Exact (abstract). The body says 'G6P or a structurally related hexose phosphate that serves as a specific substrate for Zwf'. No exporter is named."
+      },
+      {
+       "url": "https://rest.kegg.jp/link/genes/ko:K07784",
+       "quote_found": "yes",
+       "note": "Added by me to test the uncited KEGG claim. No B. longum entry (blo, blj, bln, blon) in the UhpT ortholog list."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4546632/",
+       "quote_found": "yes",
+       "note": "Added by me to test 'AfuABC binds M6P only weakly'. The paper gives affinities for F6P, S7P and M6P of '8, 57 and 960 nM respectively'."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/3001731/",
+       "quote_found": "yes",
+       "note": "Added by me. The 2:1 ratio falls to 1.5:1 at pH 6.1 and 1.1:1 at pH 5.2."
+      }
+     ],
+     "correction": "Keep 'no', but lower the confidence from high to medium: it is absence of evidence plus a general test of the carrier, with nothing specific to M6P. Other wording fixes:\n1. 'Energised E. coli ... did not leak' should read 'E. coli without added uncoupler did not release sugar phosphates'; the abstract does not mention M6P or the energy state.\n2. 'AfuABC binds M6P only weakly' should read 'about 120-fold less tightly than F6P (960 nM against 8 nM)'; 960 nM is still sub-micromolar.\n3. Add that all 70 BiGG model entries for this reaction are forward-only.\n4. Say that the 2:1 ratio applies at pH 7 and above only, and that the zero standard energy assumes equal pH on both sides.\n5. Cite the KEGG ortholog list for the B. longum statement, which had no source."
+    }
+   ]
+  }
+ },
+ {
+  "group": "aspox",
+  "research": {
+   "reactions": [
+    {
+     "id": "rxn08167",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "high",
+     "basis": "No bacterium or archaeon was found that makes aspartate from iminoaspartate with menaquinol-8 through NadB. The direction rests on PHYSIOLOGY, not on standard thermodynamics: forward to free iminoaspartate is probably uphill with menaquinone (about +18 kJ/mol, error about 14), and is pulled by quinolinate synthase, by hydrolysis of iminoaspartate, and by low iminoaspartate. The best in-vivo evidence is genetic: E. coli has nadB and MK-8, yet needs external aspartate once its aminotransferases are gone, so NadB run backwards does not supply it (those tests were presumably aerobic; anaerobic, quinol-rich growth was not tested in anything I opened). Reduction of iminoaspartate to aspartate in cells is known only with NADH (iminosuccinate reductase, EC 1.4.1.29; possibly aspartate dehydrogenase, EC 1.4.1.21), which are separate reactions.",
+     "strongest_counterevidence": "Thermodynamics does not forbid the reverse. eQuilibrator puts forward at +18.9 +/- 15.3 kJ/mol (pH 7.5), so menaquinol could in principle reduce iminoaspartate if it accumulated, and our local copy of the ModelSEED database labels rxn08167 '<' (backwards). The homologous E. coli fumarate reductase does run in both directions with menaquinone in cells ('succinate can back-reduce fumarate reductase'). No paper was found that tests NadB for menaquinol-dependent iminoaspartate reduction, so the negative is partly absence of evidence.",
+     "delta_g": "Potentials used at pH 7: menaquinone -74 mV (task value; PMC6195509 gives -75, PMC11707229 about -80). Iminoaspartate/aspartate +18 +/- 72 mV, and (oxaloacetate + NH3)/aspartate -123 +/- 12 mV: eQuilibrator half-reactions of -12 and -153 mV at pH 7.5, which I shifted by +30 mV for 2 H+ per 2 e-. dG'0 = -2F(E_acceptor - E_donor). To free iminoaspartate: +17.7 kJ/mol (+/- about 14; UPHILL). To oxaloacetate + NH3: -9.5 kJ/mol (downhill). Reverse electron flow from menaquinol to the enzyme FAD (-216 mV) is +27.4 kJ/mol. Pull by quinolinate synthase (iminoaspartate + DHAP -> quinolinate + Pi + 2 H2O): -241.7 +/- 21.0 kJ/mol (eQuilibrator, pH 7.5).",
+     "template_reaction_real": "Partly. E. coli L-aspartate oxidase (NadB) has an L-aspartate:quinone oxidoreductase activity in vitro, shown in the abstract with menadione and 2,3-dimethoxy-5-methyl-p-benzoquinone, not menaquinone-8. Rhea lists the MK-8 reaction (RHEA:29191) with 0 UniProt enzymes. Curated E. coli models iAF1260 and iML1515 carry it (ASPO4, gene b2574 nadB) as forward-only, lower bound 0. In E. coli the acceptor supported in vivo is fumarate (anaerobic) or O2 (aerobic).",
+     "sources": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote": "A new L-aspartate:quinone oxidoreductase activity is described in the presence and in the absence of phospholipids, and its possible physiological relevance is discussed.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote": "A value of -216 mV was calculated for the midpoint potential of the couple FAD/FADH2 bound to the enzyme. This result perfectly explains why L-aspartate oxidase may be considered as a very particular fumarate reductase unable to use succinate as the electron donor.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/15983/",
+       "quote": "Two new mutations are described which, together, eliminate essentially all the aminotransferase activity required for de novo biosynthesis of tyrosine, phenylalanine, and aspartic acid in a K-12 strain of Escherichia coli.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote": "A further control is exerted through product inhibition: iminosuccinate binds tightly to the enzyme active site (Mortarino et al., 1996) and does not allow further turnover until it is consumed by NadA.",
+       "opened": true
+      },
+      {
+       "url": "http://bigg.ucsd.edu/api/v2/models/iML1515/reactions/ASPO4",
+       "quote": "\"lower_bound\": 0.0, \"subsystem\": \"Cofactor and Prosthetic Group Biosynthesis\", \"upper_bound\": 1000.0",
+       "opened": true
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+menaquinone+%3C%3D%3E+iminoaspartate+%2B+menaquinol",
+       "quote": "18.9 \u00b1 15.3 [kJ/mol]",
+       "opened": true
+      },
+      {
+       "url": "https://enzyme.expasy.org/EC/1.4.1.29.txt",
+       "quote": "The enzyme, characterized from the bacterium Paracoccus denitrificans, participates in the the beta-hydroxyaspartate cycle of glyoxylate assimilation.",
+       "opened": true
+      },
+      {
+       "url": "https://biocyc.org/reaction?orgid=ECOLI&id=RXN-9772",
+       "quote": "Could not be opened (browser security check); contents not cited.",
+       "opened": false
+      }
+     ]
+    },
+    {
+     "id": "rxn13760",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "high",
+     "basis": "This is the best-tested case, because Bacillus subtilis has menaquinone-7 and a characterised NadB. Its aspB (aspartate transaminase) mutant is auxotrophic for aspartate, so NadB with menaquinol-7 does not make aspartate in the cell. When suppressor mutants regained growth without aspartate, the reported route was the aspartase AnsB, not NadB. As with MK-8, the forward direction rests on physiology (NAD synthesis, pull by quinolinate synthase), since standard thermodynamics to free iminoaspartate is probably uphill.",
+     "strongest_counterevidence": "Standard thermodynamics leans the other way (forward about +18 kJ/mol, error about 14). The B. subtilis auxotrophy comes from ordinary growth experiments, and I found no test under strictly anaerobic, menaquinol-rich conditions. No direct assay of menaquinol-7-dependent iminoaspartate reduction by NadB was found.",
+     "delta_g": "Same as rxn08167, assuming tail length does not change the potential. Menaquinone -74 mV; iminoaspartate/aspartate +18 +/- 72 mV; (oxaloacetate + NH3)/aspartate -123 +/- 12 mV (eQuilibrator, shifted by me to pH 7). Forward dG'0: +17.7 kJ/mol to free iminoaspartate (UPHILL, +/- about 14), -9.5 kJ/mol to oxaloacetate + NH3. Menaquinol to enzyme FAD (-216 mV): +27.4 kJ/mol.",
+     "template_reaction_real": "Not demonstrated as written. B. subtilis NadB is curated in UniProt (P38032) with O2 and fumarate as acceptors, not menaquinone. Quinone reductase activity is shown only in vitro for E. coli NadB with short quinone analogues. No Rhea entry for the MK-7 form was found.",
+     "sources": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29995990/",
+       "quote": "An aspB mutant is auxotrophic for aspartate (Asp) and asparagine (Asn) and lyses when grown in Difco sporulation medium (DSM), but not in LB medium.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938345/",
+       "quote": "Here, we show that the glutamate and aspartate auxotrophies of B. subtilis mutants lacking the GOGAT and aspartate transaminase AspB, respectively, are relieved by ansR and citG mutations that open an alternative entry point for ammonium via the reaction that is catalysed by the L\u2010aspartase AnsB.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13386864/",
+       "quote": "Bacillus subtilis has MK7",
+       "opened": true
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P38032.txt",
+       "quote": "Reaction=fumarate + L-aspartate = iminosuccinate + succinate;",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote": "L-Aspartate oxidase binds menadione and 2, 3-dimethoxy-5-methyl-p-benzoquinone with Kd values of 11.5 and 2.4 microM, respectively.",
+       "opened": true
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+menaquinone+%3C%3D%3E+iminoaspartate+%2B+menaquinol",
+       "quote": "18.9 \u00b1 15.3 [kJ/mol]",
+       "opened": true
+      }
+     ]
+    },
+    {
+     "id": "rxn13761",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "medium",
+     "basis": "No organism was found that uses methylmenaquinol to reduce iminoaspartate, and no NadB assay with methylmenaquinone was found in either direction. The direction rests entirely on physiology: methylmenaquinone has the lowest potential of these quinones (about -150 mV), so forward is uphill in the standard state whether the product is counted as iminoaspartate or as oxaloacetate + NH3. It runs forward only because NadA and hydrolysis keep iminoaspartate low. Confidence is medium because, unlike MK-7 and MK-8, I found no genetic test in a methylmenaquinone-containing organism.",
+     "strongest_counterevidence": "Of the three quinones this is the one whose quinol could most easily drive the reverse: reverse is about -32 kJ/mol from free iminoaspartate and about -5 kJ/mol from oxaloacetate + NH3 in the standard state, and the step from methylmenaquinol to the enzyme FAD is only +12.7 kJ/mol uphill. Methylmenaquinol does drive fumarate reduction in Campylobacter jejuni through a related flavoprotein (MfrABE), but that is a different enzyme and substrate.",
+     "delta_g": "Methylmenaquinone -150 mV (review value, PMC11707229); iminoaspartate/aspartate +18 +/- 72 mV; (oxaloacetate + NH3)/aspartate -123 +/- 12 mV (eQuilibrator, shifted by me to pH 7). Forward dG'0: +32.3 kJ/mol to free iminoaspartate (UPHILL, +/- about 14), +5.1 kJ/mol to oxaloacetate + NH3 (slightly uphill). With assumed cell levels (4 mM aspartate, 1 uM oxaloacetate, 1 mM ammonium, equal quinone and quinol; my illustration) the second becomes about -33 kJ/mol. Methylmenaquinol to enzyme FAD (-216 mV): +12.7 kJ/mol.",
+     "template_reaction_real": "Not found. No enzyme is shown to catalyse it with methylmenaquinone. In our local ModelSEED database it traces to a Shewanella model reaction (iSO783, ASPO9); BiGG's web service returned 404 for that ID, so the original bounds could not be checked. It looks like a modelling extrapolation of NadB's quinone activity.",
+     "sources": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11707229/",
+       "quote": "and even a methylated form of MK (methylmenaquinone, \u2212150 mV) found only in a few members of Shewanellaceae, Ferrimonadaceae, or Sutterellaceae",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/28164386/",
+       "quote": "a methylated form of MK, designated methylmenaquinone (MMK), which is anticipated to serve specifically in low-potential electron transport chains involved in anaerobic respiration",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195509/",
+       "quote": "There are two fumarate reductases present in C. jejuni, a menaquinol:fumarate reductase (FrdABC complex) and a methylmenaquinol:fumarate reductase (MfrABE complex)",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote": "A value of -216 mV was calculated for the midpoint potential of the couple FAD/FADH2 bound to the enzyme.",
+       "opened": true
+      },
+      {
+       "url": "http://bigg.ucsd.edu/api/v2/universal/reactions/ASPO9",
+       "quote": "404: No Reaction found with BiGG ID ASPO9",
+       "opened": true
+      }
+     ]
+    },
+    {
+     "id": "rxn08168",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "high",
+     "basis": "The enzyme itself has been studied on this point: E. coli NadB reduces fumarate but is reported to be unable to use succinate as an electron donor, which is what the backward reaction needs. The stated reason is its low-potential FAD (-216 mV against about +30 mV for fumarate/succinate). UniProt marks the reaction left-to-right as its physiological direction, for both E. coli and B. subtilis. The direction therefore rests on enzyme energetics plus physiology; the overall reaction to free iminoaspartate is near equilibrium, but it is clearly downhill once iminoaspartate hydrolyses or is used by NadA.",
+     "strongest_counterevidence": "The overall standard free energy is close to zero (eQuilibrator +5.0 +/- 14.6 kJ/mol), so equilibrium alone does not rule out the reverse. The homologous E. coli fumarate reductase can run as a succinate dehydrogenase in cells, though it passes electrons to quinones through iron-sulfur clusters that NadB lacks. NadB does bind succinate (Kd 0.24 mM), but as a competitive ligand. BRENDA leaves reversibility unspecified ('?').",
+     "delta_g": "Fumarate/succinate +30 mV; iminoaspartate/aspartate +18 +/- 72 mV; (oxaloacetate + NH3)/aspartate -123 +/- 12 mV (eQuilibrator, shifted by me to pH 7). Forward dG'0: -2.4 kJ/mol to free iminoaspartate (+/- about 14, near equilibrium; eQuilibrator directly gives +5.0 +/- 14.6 at pH 7.5), -29.6 kJ/mol to oxaloacetate + NH3 (eQuilibrator -22.2 +/- 5.2 at pH 7.5). Succinate to enzyme FAD (-216 mV), required for the reverse: +47.5 kJ/mol.",
+     "template_reaction_real": "Yes. L-aspartate oxidase NadB (EC 1.4.3.16, L-aspartate:fumarate oxidoreductase; RHEA:30043), shown for E. coli, B. subtilis and Synechocystis; the archaeal enzyme of Thermococcus litoralis also uses fumarate.",
+     "sources": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote": "This result perfectly explains why L-aspartate oxidase may be considered as a very particular fumarate reductase unable to use succinate as the electron donor.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8706750/",
+       "quote": "Finally, succinate was identified as the product of the L-aspartate:fumarate oxidoreductase activity using radiolabeled fumarate under anaerobic conditions.",
+       "opened": true
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P10902.txt",
+       "quote": "PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:30044;",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote": "In contrast, when intracellular fumarate levels are high\u2014in anaerobic or fumarate-supplemented cells\u2014fumarate, rather than oxygen, is the electron acceptor.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote": "This result indicates that upon aeration, succinate can back-reduce fumarate reductase, which in this circumstance acts as a succinate dehydrogenase.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/42742094/",
+       "quote": "Using purified SynLaspo, we show that in addition to L-aspartate oxidation, the enzyme exhibits L-aspartate-fumarate oxidoreductase activity, generating succinate.",
+       "opened": true
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+fumarate+%3C%3D%3E+iminoaspartate+%2B+succinate",
+       "quote": "5.0 \u00b1 14.6 [kJ/mol]",
+       "opened": true
+      }
+     ]
+    },
+    {
+     "id": "rxn05227",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "medium",
+     "basis": "No organism was found that makes aspartate by reducing iminoaspartate with FADH2, and the aspartate auxotrophy of aminotransferase mutants in E. coli and B. subtilis argues that it does not happen in those cells. The direction rests ONLY on physiology and enzyme mechanism: standard thermodynamics clearly favours the reverse. As written this is just the first half of NadB's cycle, since the FAD stays bound to the enzyme and is re-oxidised there by fumarate, O2 or (in vitro) quinones; a free FADH2 pool feeding it backwards is a model artefact. Confidence is medium because no direct test of the reverse half-reaction was found.",
+     "strongest_counterevidence": "Forward is strongly uphill (about +45 to +50 kJ/mol to free iminoaspartate), so an equilibrium estimate points backwards, and our local copy of the ModelSEED database labels the reaction '<'. In principle reduced NadB could reduce bound iminoaspartate back to aspartate, because the product binds tightly (Kd 1.4 uM); I found no report of this being measured. Forward-only therefore keeps a reaction that is itself unfavourable as a free-FAD reaction; rxn00338, rxn08167 and rxn08168 already cover the real chemistry, so disabling it is an alternative.",
+     "delta_g": "Enzyme-bound FAD/FADH2 -216 mV (E. coli NadB, PubMed 9405056); iminoaspartate/aspartate +18 +/- 72 mV; (oxaloacetate + NH3)/aspartate -123 +/- 12 mV (eQuilibrator, shifted by me to pH 7). Forward dG'0: +45.1 kJ/mol to free iminoaspartate (+/- about 14, UPHILL), +17.9 kJ/mol to oxaloacetate + NH3 (still uphill). eQuilibrator with free FAD: +49.8 +/- 15.2 kJ/mol at pH 7.5. Re-oxidation of the enzyme FADH2 supplies the drive: -47.5 kJ/mol with fumarate, -27.4 with menaquinone, -12.7 with methylmenaquinone.",
+     "template_reaction_real": "Only as a half-reaction. NadB (EC 1.4.3.16) transfers a hydride from aspartate to its own non-covalently bound FAD, and that FAD is a cofactor, not a released co-substrate. The local ModelSEED entry has no EC number and no KEGG, MetaCyc or Rhea link, and no Rhea entry with free FAD as acceptor was found.",
+     "sources": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5839506/",
+       "quote": "In the reductive half-reaction, L-aspartate binds to the FAD-bound NadB to form a Michaelis complex, followed by a the transfer of a hydride ion from aspartate to FAD, resulting in the formation and release of iminoaspartate and the reduced flavin (FADH2).",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5839506/",
+       "quote": "the first irreversible step, in this case the dissociation of iminoaspartate",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8706749/",
+       "quote": "L-Aspartate oxidase was subjected to product inhibition since iminoaspartate, which results from the oxidation of L-aspartate, binds to the enzyme with a dissociation constant (Kd) equal to 1.4 microM.",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote": "A value of -216 mV was calculated for the midpoint potential of the couple FAD/FADH2 bound to the enzyme.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote": "Desaturation reactions require a high-potential electron acceptor, and so NadB employs a flavin (E\u00b0\u2019 ~ \u22120.22 V). It follows that the electrons must next be transferred to good oxidants like fumarate (+ 0.033 V) rather than NAD (\u22120.320 V).",
+       "opened": true
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29995990/",
+       "quote": "An aspB mutant is auxotrophic for aspartate (Asp) and asparagine (Asn) and lyses when grown in Difco sporulation medium (DSM), but not in LB medium.",
+       "opened": true
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+FAD+%3C%3D%3E+iminoaspartate+%2B+FADH2",
+       "quote": "49.8 \u00b1 15.2 [kJ/mol]",
+       "opened": true
+      }
+     ]
+    }
+   ]
+  },
+  "reverse": {
+   "checks": [
+    {
+     "id": "rxn08167",
+     "verdict_holds": "yes",
+     "why": "I found no bacterium or archaeon that makes aspartate from iminoaspartate with menaquinol-8. Europe PMC full-text searches for NadB with menaquinol or menaquinone, and for phrases such as 'reduction of iminosuccinate', returned no report of it. Rhea lists the MK-8 reaction (RHEA:29191) with 0 enzymes. I checked every BiGG model that carries it: all 62 entries (61 as ASPO4, 1 as ASPO4_1) have lower bound 0. The only reversible aspartate-to-iminoaspartate entries in BiGG are the NAD and NADP versions in one model (iCN718).\n\nGenetics agrees: an E. coli aspC tyrB double mutant, which still has nadB and MK-8, cannot grow in minimal medium without aspartate.\n\nRemaining gap: I found no aspC tyrB double mutant tested under anaerobic, quinol-rich conditions. Two anaerobic leads do not settle it, because tyrB is not reported deleted in either. A Salmonella aspC single mutant grew poorly without aspartate under nitrate respiration but normally on glucose. E. coli strain KJ122 (aspC deleted) ferments glucose in mineral salts.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857468/",
+       "quote_found": "yes",
+       "note": "New source, clearer than the 1977 abstract: 'We first constructed \u0394aspC \u0394tyrB strain that is auxotrophic for aspartate, meaning that it cannot synthesize aspartate de novo and cannot grow in minimal medium without the addition of aspartate.' Its anaerobic experiments used pcm and iadA mutants, not this double mutant."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163203/",
+       "quote_found": "yes",
+       "note": "New source, anaerobic growth on glycerol plus nitrate: 'S. Tm \u0394aspC demonstrated growth defects when growing under aspartate-limiting conditions (0 or 0.1 mM aspartate).' No defect on glucose. Single mutant, so suggestive only."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/18781696/",
+       "quote_found": "yes",
+       "note": "New source. KJ122 (aspC and sfcA deleted, among others) 'produced near theoretical yields of succinate during simple, anaerobic, batch fermentations using mineral salts medium'. tyrB is not among the listed deletions, so this is not evidence for NadB running backwards. Read through NCBI E-utilities."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "Both quotes are in the abstract (read through NCBI E-utilities). Quinone activity is in vitro, with menadione and a benzoquinone, not MK-8."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/15983/",
+       "quote_found": "yes",
+       "note": "Quote is exact, but that sentence does not itself state an aspartate requirement. PMC10857468 does."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote_found": "yes",
+       "note": "Product-inhibition quote is present. The paper describes only the forward direction for NadB."
+      },
+      {
+       "url": "http://bigg.ucsd.edu/api/v2/models/iML1515/reactions/ASPO4",
+       "quote_found": "yes",
+       "note": "Lower bound 0.0, upper bound 1000.0, gene b2574 (nadB). I repeated the check over every BiGG model listed for ASPO1-ASPO6 and their variants."
+      },
+      {
+       "url": "https://www.rhea-db.org/rhea?query=iminosuccinate",
+       "quote_found": "yes",
+       "note": "RHEA:29191 'menaquinone-8 + L-aspartate = iminosuccinate + menaquinol-8', 0 enzymes."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+menaquinone+%3C%3D%3E+iminoaspartate+%2B+menaquinol",
+       "quote_found": "yes",
+       "note": "18.9 \u00b1 15.3 kJ/mol confirmed."
+      },
+      {
+       "url": "https://enzyme.expasy.org/EC/1.4.1.29.txt",
+       "quote_found": "yes",
+       "note": "NADH-linked iminosuccinate reductase, a separate reaction."
+      },
+      {
+       "url": "https://biocyc.org/META/NEW-IMAGE?type=REACTION&object=RXN-9772",
+       "quote_found": "could not open",
+       "note": "HTTP 403; contents not cited."
+      },
+      {
+       "url": "https://journals.asm.org/doi/full/10.1128/ecosalplus.3.6.1.3",
+       "quote_found": "could not open",
+       "note": "HTTP 403. A search summary said it calls transamination the only aspartate route in E. coli, but I could not read it, so I do not rely on it."
+      }
+     ],
+     "correction": "The verdict stands. For the E. coli auxotrophy, cite PMC10857468 rather than only the 1977 abstract. Add that all 62 BiGG entries for this reaction are forward-only, not just iAF1260 and iML1515. Keep the caveat that no anaerobic aspC tyrB double-mutant test was found; the Salmonella aspC result under nitrate respiration points the same way but is not decisive."
+    },
+    {
+     "id": "rxn13760",
+     "verdict_holds": "yes",
+     "why": "I found no evidence of menaquinol-7-dependent iminoaspartate reduction in B. subtilis or any other MK-7 organism. The central argument checks out: the aspB mutant is an aspartate auxotroph although it has NadB and MK-7. Suppressor mutants regained growth through the aspartase AnsB, not NadB. UniProt marks the B. subtilis NadB reactions (O2 and fumarate) left-to-right, and lists no quinone acceptor. The B. subtilis model in BiGG (iYO844) carries only the O2 version of the reaction, forward-only.\n\nLimits: I found no strictly anaerobic test of the aspB mutant. Failure to grow shows that any backward flux is too small to support growth, not that it is zero.",
+     "sources_checked": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29995990/",
+       "quote_found": "yes",
+       "note": "Exact; read through NCBI E-utilities."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938345/",
+       "quote_found": "yes",
+       "note": "Exact. The paper also says 'the de-repression of the ansAB genes is sufficient to restore aspartate prototrophy of an aspB aspartate transaminase mutant'. My text search found no mention of NadB."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13386864/",
+       "quote_found": "yes",
+       "note": "'Bacillus subtilis has MK7', with 7 as a subscript."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P38032.txt",
+       "quote_found": "yes",
+       "note": "The fumarate reaction is present with PhysiologicalDirection=left-to-right; no quinone acceptor is listed."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "The Kd values are for E. coli NadB, not B. subtilis."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+menaquinone+%3C%3D%3E+iminoaspartate+%2B+menaquinol",
+       "quote_found": "yes",
+       "note": "18.9 \u00b1 15.3 kJ/mol confirmed."
+      },
+      {
+       "url": "http://bigg.ucsd.edu/api/v2/universal/reactions/ASPO1",
+       "quote_found": "yes",
+       "note": "iYO844 carries this O2 version with lower bound 0. I did not find an MK-7 version among the BiGG aspartate oxidase entries I checked."
+      }
+     ],
+     "correction": "None to the verdict. Word the genetic argument as 'too little backward flux to support growth in the conditions tested' rather than proof that no backward flux occurs."
+    },
+    {
+     "id": "rxn13761",
+     "verdict_holds": "yes",
+     "why": "I found no organism that reduces iminoaspartate with methylmenaquinol. Europe PMC returned zero papers combining methylmenaquinone with aspartate oxidase or nadB. I also found no aspartate-auxotroph test in a methylmenaquinone organism, so medium confidence is right.\n\nThe potential used in the analysis needs correcting. The researcher took -150 mV from a review, but the measured value for a methylmenaquinone-6 analogue is -124 mV, and PMC6195509, which the researcher also cites, gives -125 mV. With -125 mV the reverse pull is weaker than reported. The direction still rests on physiology, not on thermodynamics.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195509/",
+       "quote_found": "yes",
+       "note": "The fumarate reductase quote is exact. The same paper also says 'C. jejuni also synthesises methylmenaquinone (MMK) with an Em of \u2212125 mV for the MMK/MMKH2 couple', which the researcher did not report."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2680327/",
+       "quote_found": "yes",
+       "note": "New source. Its table lists '8-MMKH2-6 analogue \u2212124' (mV); the text puts it about 50 mV below the menaquinol analogue, and the paper shows a cyclic voltammogram of the MMK analogue."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11707229/",
+       "quote_found": "yes",
+       "note": "'methylmenaquinone, \u2212150 mV' is present. The sentence is about Pseudomonadota only; Campylobacterota such as C. jejuni and W. succinogenes also have methylmenaquinone."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/28164386/",
+       "quote_found": "yes",
+       "note": "Exact; read through NCBI E-utilities."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "-216 mV for the enzyme-bound FAD confirmed."
+      },
+      {
+       "url": "http://bigg.ucsd.edu/api/v2/universal/reactions/ASPO9",
+       "quote_found": "yes",
+       "note": "404 confirmed."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/19525346/",
+       "quote_found": "yes",
+       "note": "New source. The C. jejuni protein annotated SdhA (Cj0437) is not a succinate dehydrogenase: 'the protein annotated as a succinate dehydrogenase has been misannotated'. UniProt Q0PB73 (Cj0437) is nevertheless labelled L-aspartate oxidase, EC 1.4.3.16."
+      }
+     ],
+     "correction": "Use about -125 mV for methylmenaquinone. Recomputed forward dG'0, with the researcher's other potentials: about +27.6 kJ/mol to free iminoaspartate (was +32.3) and about +0.4 kJ/mol to oxaloacetate + NH3 (was +5.1), so the second is near equilibrium. Methylmenaquinol to enzyme FAD becomes about +17.6 kJ/mol uphill (was +12.7). Practical note: a UniProt entry labels the C. jejuni methylmenaquinol:fumarate reductase flavoprotein as L-aspartate oxidase, so this reaction could enter epsilonproteobacterial models through misannotation."
+    },
+    {
+     "id": "rxn08168",
+     "verdict_holds": "yes",
+     "why": "I found one published claim of the backward direction that the researcher missed, but it is a modelling inference, not evidence. The 2008 Clostridium acetobutylicum genome-scale model paper lists 'oxaloacetate to L-aspartate (NadB, EC 1.4.3.16, CAC1024)' as a step towards ornithine. It names no electron donor and reports no experiment. The same paper writes the fumarate reaction forward and calls its reverse infeasible. UniProt also lists an aspartate aminotransferase (CA_C0221) in that genome, so NadB is not the only candidate.\n\nNew evidence supports the verdict. In E. coli, NadB runs forward in living cells strongly enough to be a sole source of succinate for growth. In the archaeon Thermococcus kodakarensis, which has a NadB homologue (TK0297) and was grown strictly anaerobically, deleting one aminotransferase abolished growth without aspartate even with oxaloacetate and glutamate supplied. NadB run backwards did not rescue it. All 68 BiGG entries for the fumarate version (ASPO5 and ASPO5_1) have lower bound 0.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760220/",
+       "quote_found": "yes",
+       "note": "New source and the strongest counterclaim: '(ii) oxaloacetate to l-aspartate (NadB, EC 1.4.3.16, CAC1024)'. Same paper: 'Utilization of succinate through the reverse reaction of Equation (5) is infeasible since iminoaspartate is consumed by NAD biosynthesis.'"
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4393350/",
+       "quote_found": "yes",
+       "note": "New source, forward flux in cells: 'Malate is dehydrated to fumarate which is utilized by aspartate oxidase (NadB) to oxidize aspartate concomitant with reduction of fumarate to succinate.' Also: 'Any one of the three enzymes provided sufficient succinate for growth.'"
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11921379/",
+       "quote_found": "yes",
+       "note": "New source: 'the \u0394TK2268 strain did not display any growth in this medium for at least 5 d'. Cultures were grown 'under strictly anaerobic conditions at 85\u00b0C'. The paper does not discuss NadB, and I could not confirm the ammonium level in the medium."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/Q5JFX8.txt",
+       "quote_found": "yes",
+       "note": "TK0297 is annotated as L-aspartate oxidase by automatic annotation, not by experiment."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "'unable to use succinate as the electron donor' confirmed."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8706750/",
+       "quote_found": "yes",
+       "note": "Exact; the succinate Kd of 0.24 mM is also confirmed."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P10902.txt",
+       "quote_found": "yes",
+       "note": "PhysiologicalDirection=left-to-right for RHEA:30044 confirmed."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote_found": "yes",
+       "note": "The sentence on succinate back-reducing fumarate reductase is present; it concerns fumarate reductase, not NadB."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/42742094/",
+       "quote_found": "yes",
+       "note": "Exact; read through NCBI E-utilities."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+fumarate+%3C%3D%3E+iminoaspartate+%2B+succinate",
+       "quote_found": "yes",
+       "note": "5.0 \u00b1 14.6 kJ/mol confirmed."
+      },
+      {
+       "url": "https://www.brenda-enzymes.org/enzyme.php?ecno=1.4.3.16",
+       "quote_found": "yes",
+       "note": "Reversibility is '?' for every entry in the part I read (first 100,000 of about 182,000 characters)."
+      }
+     ],
+     "correction": "The verdict stands. Add the C. acetobutylicum model paper as the one published statement of NadB making aspartate, and say why it does not count: no donor named, no experiment, and the authors reject the reverse fumarate reaction themselves. Add the E. coli succinate-source genetics and the T. kodakarensis result as in-vivo support."
+    },
+    {
+     "id": "rxn05227",
+     "verdict_holds": "yes",
+     "why": "I found no organism that makes aspartate from iminoaspartate with FADH2, free or enzyme-bound. Rhea has no entry with free FAD as the acceptor. The researcher is right that the direction rests on mechanism and physiology, not on the standard free energy, which favours the reverse.\n\nThe anaerobic Thermococcus kodakarensis result also applies here: a cell with a NadB homologue, given oxaloacetate and glutamate, still could not grow without aspartate once its main aspartate aminotransferase was gone. Direct kinetics exist for a related case: in beef kidney D-aspartate oxidase, a flavoenzyme acting on D-aspartate, the reductive half-reaction was measured as 'essentially irreversible'. That enzyme is eukaryotic and from a different flavoenzyme family, so it is an analogy only.\n\nFor NadB itself, no measurement of the reverse half-reaction was found. The anaerobic stopped-flow study followed only aspartate reducing the FAD.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5839506/",
+       "quote_found": "yes",
+       "note": "The phrase 'the first irreversible step, in this case the dissociation of iminoaspartate' is present. It places irreversibility at product release, so it does not rule out reversal of hydride transfer while the product is still bound. Stopped-flow covered the forward direction only."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/2901415/",
+       "quote_found": "yes",
+       "note": "New source, beef kidney D-aspartate oxidase: 'the reductive half reaction is essentially irreversible with a maximum rate of reduction of 180 s-1'. Analogy only."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11921379/",
+       "quote_found": "yes",
+       "note": "New source: strictly anaerobic, no growth of the \u0394TK2268 strain without aspartate even with oxaloacetate and glutamate."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8706749/",
+       "quote_found": "yes",
+       "note": "Iminoaspartate Kd of 1.4 microM confirmed; FAD is noncovalently bound, with Kd 0.67 microM."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "-216 mV confirmed."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote_found": "yes",
+       "note": "Flavin potential of about -0.22 V and fumarate at +0.033 V confirmed."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29995990/",
+       "quote_found": "yes",
+       "note": "Exact; read through NCBI E-utilities."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+FAD+%3C%3D%3E+iminoaspartate+%2B+FADH2",
+       "quote_found": "yes",
+       "note": "49.8 \u00b1 15.2 kJ/mol confirmed."
+      },
+      {
+       "url": "https://www.rhea-db.org/rhea?query=iminosuccinate",
+       "quote_found": "yes",
+       "note": "Nine reactions involve iminosuccinate; none uses free FAD."
+      }
+     ],
+     "correction": "The verdict stands at medium confidence. State that the 'irreversible step' quoted from the kinetics paper is product release, not hydride transfer, so it supports the direction only indirectly. The researcher's alternative of disabling this reaction is reasonable, because free FAD is not a real co-substrate of NadB."
+    }
+   ]
+  },
+  "sources": {
+   "checks": [
+    {
+     "id": "rxn08167",
+     "verdict_holds": "yes",
+     "why": "I could not refute it. PubMed, Europe PMC and web searches found no bacterium or archaeon that makes aspartate from iminoaspartate with menaquinol through NadB. Every quote marked as opened is in its source.\n\nThe free energies recompute with the right signs (dG'0 = -2F(E_acceptor - E_donor), F = 96.485):\n- Menaquinone -74 mV against iminoaspartate/aspartate +18 mV: +17.8 kJ/mol, uphill.\n- Against (oxaloacetate + NH3)/aspartate -123 mV: -9.5 kJ/mol.\n- Menaquinol to enzyme FAD (-216 mV): +27.4 kJ/mol.\n\nI reran eQuilibrator at pH 7.0 instead of shifting by hand. It gives +17 +/- 72 mV and -123 +/- 12 mV, so the +30 mV shift was right. It gives the whole reaction as +18.9 +/- 15.3 kJ/mol to iminoaspartate and -8.1 +/- 6.8 kJ/mol to oxaloacetate + NH3. The quinolinate synthase value (-241.7 +/- 21.0) also reproduces.\n\niML1515 and iAF1260 both hold ASPO4 (b2574) with lower bound 0. Rhea lists RHEA:29191 with 0 enzymes.\n\nThe weak part is the genetic argument, which is overstated (see correction).",
+     "sources_checked": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "Both quotes are in the abstract. For menadione and 2,3-dimethoxy-5-methyl-p-benzoquinone the abstract gives binding (Kd). It reports the quinone oxidoreductase activity without naming the quinone used. Full text not opened."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/15983/",
+       "quote_found": "yes",
+       "note": "The quoted sentence reports loss of aminotransferase activity, not an aspartate requirement. The requirement is implied by a later sentence: 'the presence of either the tyrosine-repressible aminotransferase or the aspartate aminotransferase is sufficient for growth in the absence of exogenous tyrosine, phenylalanine, or aspartate'."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote_found": "yes",
+       "note": "The product inhibition quote is in the Discussion. The fumarate reductase back-reduction result came from an sdh mutant growing aerobically on succinate with frd expressed from a plasmid. It needed both menA and ubiCA, so menaquinone involvement is supported, but in an engineered strain."
+      },
+      {
+       "url": "http://bigg.ucsd.edu/api/v2/models/iML1515/reactions/ASPO4",
+       "quote_found": "yes",
+       "note": "lower_bound 0.0, upper_bound 1000.0, gene b2574. iAF1260, iJO1366 and iYL1228 also have lower bound 0."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+menaquinone+%3C%3D%3E+iminoaspartate+%2B+menaquinol",
+       "quote_found": "yes",
+       "note": "'18.9 \u00b1 15.3 [kJ/mol]' at pH 7.5, and the same at pH 7.0. eQuilibrator's own menaquinone potential is -81 +/- 33 mV at pH 7."
+      },
+      {
+       "url": "https://enzyme.expasy.org/EC/1.4.1.29.txt",
+       "quote_found": "yes",
+       "note": "The same record says EC 1.4.1.21 'acts in the opposite direction', so the hedge 'possibly aspartate dehydrogenase' is right."
+      },
+      {
+       "url": "https://www.rhea-db.org/rhea/29191",
+       "quote_found": "yes",
+       "note": "The Rhea search table lists 'menaquinone-8 + L-aspartate = iminosuccinate + menaquinol-8' with 0 enzymes. The entry page itself was blocked by a browser check. This claim had no URL in the original source list."
+      },
+      {
+       "url": "https://biocyc.org/reaction?orgid=ECOLI&id=RXN-9772",
+       "quote_found": "could not open",
+       "note": "HTTP 403 here too."
+      }
+     ],
+     "correction": "Keep 'no reverse need', but tone down the genetics. The aminotransferase mutants show only that reverse NadB does not meet the cell's aspartate demand. They do not show that the step never runs:\n- These strains have no known supply of iminoaspartate, except uphill formation from oxaloacetate + NH3 (+27.1 +/- 13.9 kJ/mol at pH 7.5, eQuilibrator).\n- An auxotrophy can also come from lack of expression, as the ansR suppressors of the B. subtilis aspB mutant show.\n\nReplace 'needs external aspartate once its aminotransferases are gone, so NadB run backwards does not supply it' with 'reverse NadB does not supply enough aspartate for growth'. The quote from 15983 should be the sentence about growth without exogenous aspartate. 'High' confidence is fair for 'no evidence of physiological need', not for 'shown not to occur'.\n\nRelated reaction not covered: rxn08166 (the same reaction with ubiquinone-8) is also held reversible in the local bacterial, archaeal and fungal templates I read. The argument is stronger there, because ubiquinone has a higher potential."
+    },
+    {
+     "id": "rxn13760",
+     "verdict_holds": "yes",
+     "why": "I found no organism that runs it backwards. All quotes marked as opened are present. The energies are the same as for rxn08167 and recompute correctly.\n\nThe B. subtilis evidence is somewhat stronger than reported: the same paper states that a strain lacking aspB and both ansA and ansB gave no suppressors ('The fact that the strain BP395 (aspB ansAB) did not form suppressors on CGXII plates suggests that the AspB reaction can only be bypassed by AnsB (data not shown)'). So even under selection, no NadB bypass appeared.\n\nIt still does not test the enzyme directly, so 'NadB with menaquinol-7 does not make aspartate in the cell' is too strong.",
+     "sources_checked": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29995990/",
+       "quote_found": "yes",
+       "note": "In the abstract. The full text (PMC6185803) says 'an aspB null mutant is an Asp/Asn auxotroph'."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938345/",
+       "quote_found": "yes",
+       "note": "Exact. The same paper contains the aspB ansAB no-suppressor result, which was not cited."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13386864/",
+       "quote_found": "yes",
+       "note": "'Bacillus subtilis has MK7' is part of a longer sentence on tail lengths."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P38032.txt",
+       "quote_found": "yes",
+       "note": "The curated acceptors are O2 and fumarate only. Both reactions are marked left-to-right. Repressed by nicotinic acid."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "The Kd sentence is exact. It reports binding, not turnover."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+menaquinone+%3C%3D%3E+iminoaspartate+%2B+menaquinol",
+       "quote_found": "yes",
+       "note": "18.9 \u00b1 15.3 kJ/mol. Generic menaquinone, not MK-7 specifically."
+      }
+     ],
+     "correction": "Replace 'NadB with menaquinol-7 does not make aspartate in the cell' with 'does not make enough aspartate for growth, even under selection'. Add the aspB ansAB no-suppressor result as the strongest support, noting that it is 'data not shown' in the paper. Call this the best-supported case, not the best-tested one, since no one tested the reverse step itself.\n\nOmitted detail: the local ModelSEED database labels rxn13760 '?' (not '<') and flags it as mass-imbalanced ('MI:C:-25/H:-42'). The cause is the formula stored there for the menaquinol-7 compound (cpd11451, C21H24O2). The two template files I checked for this carry the right formula (C46H66O2), so the template reaction is not affected."
+    },
+    {
+     "id": "rxn13761",
+     "verdict_holds": "partly",
+     "why": "The verdict itself (no need for the reverse in living cells) stands. I found no organism or enzyme assay for methylmenaquinol-driven iminoaspartate reduction.\n\nThe thermodynamic basis is overstated. The analysis uses -150 mV for methylmenaquinone from one review sentence, but PMC6195509, which it cites for menaquinone and for the Campylobacter enzyme, gives a different value that was not reported: 'C. jejuni also synthesises methylmenaquinone (MMK) with an Em of \u2212125 mV for the MMK/MMKH2 couple'.\n\nRecomputed forward dG'0:\n- At -150 mV: +32.4 kJ/mol to iminoaspartate and +5.2 kJ/mol to oxaloacetate + NH3.\n- At -125 mV: +27.6 kJ/mol to iminoaspartate and +0.4 kJ/mol to oxaloacetate + NH3. With the +/- 2.3 kJ/mol error of the aspartate couple alone, that is zero.\n\nSo 'uphill in the standard state whether the product is counted as iminoaspartate or as oxaloacetate + NH3' is not secure for the second case. The arithmetic at -150 mV and the sign convention are correct, and the illustration at assumed cell levels (about -33 kJ/mol) reproduces.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11707229/",
+       "quote_found": "yes",
+       "note": "Exact, but the sentence is about the phylum Pseudomonadota only. The value is stated in passing, not measured there."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/28164386/",
+       "quote_found": "yes",
+       "note": "Exact. The abstract also places the methylmenaquinone-making enzymes outside that phylum (e.g., Adlercreutzia equolifaciens and some archaea), so the 'only a few members' quote must not be read as covering all bacteria."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195509/",
+       "quote_found": "yes",
+       "note": "The quote on two fumarate reductases is exact. The paper also gives -125 mV for methylmenaquinone, which conflicts with the -150 mV used and was not mentioned."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8805022/",
+       "quote_found": "yes",
+       "note": "Extra source I checked. It gives 'MMK (\u2013150 kJ mol\u22121)', apparently a unit slip for mV, so -150 has a second mention. I found no primary measurement in any source I could open."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "FAD -216 mV."
+      },
+      {
+       "url": "http://bigg.ucsd.edu/api/v2/universal/reactions/ASPO9",
+       "quote_found": "yes",
+       "note": "Returns 404 as stated."
+      }
+     ],
+     "correction": "Give the methylmenaquinone potential as a range, -125 to -150 mV (PMC6195509; PMC11707229). Forward dG'0 is then +27.6 to +32.4 kJ/mol to free iminoaspartate (uphill) and +0.4 to +5.2 kJ/mol to oxaloacetate + NH3 (about zero to slightly uphill). The reverse is -27.6 to -32.4 and -0.4 to -5.2 kJ/mol. Methylmenaquinol to enzyme FAD is +12.7 to +17.6 kJ/mol.\n\nReplace 'uphill ... whether the product is counted as iminoaspartate or as oxaloacetate + NH3' with 'uphill to iminoaspartate, near equilibrium to oxaloacetate + NH3'.\n\nMedium confidence is right. This is the weakest case for a thermodynamic argument, so the forward-only setting should be described as resting on physiology and on absence of evidence for the reverse."
+    },
+    {
+     "id": "rxn08168",
+     "verdict_holds": "yes",
+     "why": "This is the best-supported verdict. The abstract of the E. coli study says NadB is 'unable to use succinate as the electron donor', which is what the reverse needs.\n\nRecomputed values:\n- Forward: -2.3 kJ/mol to iminoaspartate and -29.5 kJ/mol to oxaloacetate + NH3.\n- Succinate to enzyme FAD: +47.5 kJ/mol.\n- eQuilibrator: +5.0 +/- 14.6 (pH 7.5), +4.9 +/- 14.6 (pH 7.0), and -22.2 +/- 5.2 kJ/mol with hydrolysis (pH 7.5).\n\nThe 7 kJ/mol gap between the two forward figures has a simple cause that was not explained: eQuilibrator's fumarate/succinate potential is -8 +/- 24 mV at pH 7, not +30 mV.\n\nForward evidence in living cells was missed. In E. coli blocked in its other succinate sources, NadB supplies the succinate needed for growth, so this reaction runs forward in vivo even in aerobic cells. Forward-only keeps that capability.",
+     "sources_checked": [
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "Exact. The inability is stated as something the potential explains. The experiment behind it is not in the abstract, and the full text was not opened."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8706750/",
+       "quote_found": "yes",
+       "note": "Exact. The abstract also gives succinate Kd 0.24 mM and competitive behaviour."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/P10902.txt",
+       "quote_found": "yes",
+       "note": "Left-to-right for RHEA:30044, evidence PubMed:8706750. P38032 has the same direction."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote_found": "yes",
+       "note": "Both quotes are exact. The back-reduction result is from an engineered strain with frd on a plasmid, and it concerns fumarate reductase, not NadB."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/42742094/",
+       "quote_found": "yes",
+       "note": "Exact; purified enzyme only."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+fumarate+%3C%3D%3E+iminoaspartate+%2B+succinate",
+       "quote_found": "yes",
+       "note": "5.0 \u00b1 14.6 kJ/mol."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29143132/",
+       "quote_found": "yes",
+       "note": "Source for the Thermococcus litoralis claim, which had no URL in the original: 'Tl-LASPO utilized fumaric acid, 2,6-dichlorophenolindophenol, and ferricyanide in addition to FAD as a cofactor under anaerobic conditions.'"
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4393350/",
+       "quote_found": "yes",
+       "note": "New evidence: 'Any one of the three enzymes provided sufficient succinate for growth. NadB was the unexpected member of this troika.' The demand is tiny (half-maximal growth at 250 nM succinate)."
+      },
+      {
+       "url": "https://www.brenda-enzymes.org/enzyme.php?ecno=1.4.3.16",
+       "quote_found": "yes",
+       "note": "The fumarate entries show '?' (= not specified), as stated. It had no URL in the original."
+      }
+     ],
+     "correction": "The verdict needs no change. Three wording or citation fixes:\n- Add the in-vivo forward evidence (PMC4393350).\n- Say that 'unable to use succinate' comes from the abstract, and that its experimental basis was not checked.\n- Explain that -2.4 and +5.0 kJ/mol differ mainly because eQuilibrator uses a lower fumarate/succinate potential (-8 mV at pH 7) than the +30 mV used here.\n\nBoth figures mean near equilibrium to free iminoaspartate. The direction therefore rests on the enzyme and on removal of iminoaspartate, not on the overall standard free energy."
+    },
+    {
+     "id": "rxn05227",
+     "verdict_holds": "yes",
+     "why": "I found no organism that makes aspartate from iminoaspartate with FADH2.\n\nThe numbers recompute:\n- Enzyme FAD (-216 mV): +45.2 kJ/mol to iminoaspartate and +17.9 kJ/mol to oxaloacetate + NH3.\n- eQuilibrator with free FAD: +49.8 +/- 15.2 kJ/mol. Its free-FAD potential is -226 +/- 32 mV at pH 7.\n- Re-oxidation of the enzyme FADH2: -47.5 kJ/mol (fumarate) and -27.4 (menaquinone). The -12.7 for methylmenaquinone holds at -150 mV; at -125 mV it is -17.6.\n\nThe analysis says plainly that thermodynamics favours the reverse, and that is correct.\n\nOne quote is used out of context. 'The first irreversible step, in this case the dissociation of iminoaspartate' comes from a passage defining which rate constants enter V/K in initial-rate assays, where no product is present. It is not evidence that the reaction is irreversible in a cell. If product release is the first irreversible step, the hydride transfer before it is formally reversible, which leans towards the counter-argument.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5839506/",
+       "quote_found": "yes",
+       "note": "Both quotes are present. The second is cut from: 'In a Ping-Pong bi-bi kinetic mechanism, the expression for V/KAsp includes rate constants from the binding of asparate, k1, to the first irreversible step, in this case the dissociation of iminoaspartate, k3.' It does not support a claim about direction in cells."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/8706749/",
+       "quote_found": "yes",
+       "note": "Exact; Kd 1.4 microM, FAD noncovalently bound."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9405056/",
+       "quote_found": "yes",
+       "note": "FAD/FADH2 bound to the enzyme, -216 mV."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049997/",
+       "quote_found": "yes",
+       "note": "Exact, in the Discussion."
+      },
+      {
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29995990/",
+       "quote_found": "yes",
+       "note": "Exact, but it is only indirect evidence for this half-reaction."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-aspartate+%2B+FAD+%3C%3D%3E+iminoaspartate+%2B+FADH2",
+       "quote_found": "yes",
+       "note": "49.8 \u00b1 15.2 kJ/mol at pH 7.5."
+      }
+     ],
+     "correction": "Drop the 'first irreversible step' quote as support for the direction, or list it under counter-evidence with its context. Give re-oxidation by methylmenaquinone as -12.7 to -17.6 kJ/mol.\n\nState the main point more directly: forward-only is safe here because the reverse is not a known capability, not because forward is favourable. As a reaction with free FAD it is about +50 kJ/mol uphill, no enzyme is known to release FADH2 from it, and in the local templates it is a gapfilling-only reaction with no gene complexes. Removing it, or never offering it in gapfilling, is at least as well supported as forward-only. If it stays forward-only, any model that uses it gets FADH2 from a step that is unfavourable by itself.\n\nMedium confidence is right."
+    }
+   ]
+  }
+ },
+ {
+  "group": "lactate",
+  "research": {
+   "reactions": [
+    {
+     "id": "rxn00146",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "medium",
+     "basis": "With cytochrome c as the electron carrier, no organism was found that runs this backwards, and cytochrome c (+0.254 V) is about 0.44 V too positive to reduce pyruvate. The only c-type cytochrome shown to accept electrons from a bacterial D-lactate dehydrogenase is the monoheme c-553 of Desulfovibrio vulgaris (+20 to +62 mV); that enzyme could not reduce the low-potential cytochrome c3. IMPORTANT CAVEAT: the respiratory D-lactate dehydrogenase of Shewanella oneidensis (Dld, also called Dld-II) does reduce pyruvate to D-lactate in surviving cells, but later papers call it quinone-dependent, so that capability belongs to a quinone-linked reaction, not this one. In the local templates checked (GramNeg/GramPos V7, Archaea V6), D-lactate can still be made through the reversible NAD reaction rxn00500 and the reversible menaquinone reaction rxn13717 (gapfilling only, no genes); the gene-linked quinone reaction rxn08783 is ubiquinone-8 and already forward-only.",
+     "strongest_counterevidence": "Shewanella oneidensis MR-1, two studies. (1) Pyruvate fermentation, which keeps cells alive without growth: Dld-II reduces pyruvate to D-lactate with electrons from formate, possibly conserving energy as proton motive force. Deleting dld-II halved the lactate rate; deleting ldhA did not impair it. That paper does not name the carrier (quinone or cytochrome), and the group's 2009 paper guessed 'most likely cytochromes' as acceptors of these enzymes, without testing it. (2) A cathode at -0.36 V raised D-lactate production from pyruvate in a mutant lacking formate dehydrogenase, with Dld (quinone-dependent) and LdhA (NADH-dependent) contributing almost equally. Extracellular electron uptake in Shewanella is generally described as passing through multiheme c-type cytochromes, but the last donor to pyruvate was reported as quinone or NADH. Light-driven reduction of pyruvate to lactate by Shewanella with methyl viologen also works (93% yield), in an artificial system. Not checked: whether genome annotation gives Shewanella dld-II the role 'D-Lactate dehydrogenase, cytochrome c-dependent (EC 1.1.2.4)', which is tied to rxn00146 in the templates. If it does, forward-only would block the reverse of the gene's assigned reaction, and the better repair would be a reversible, gene-linked menaquinone reaction. A Desulfovibrio vulgaris poster also lists 'pyruvate to lactate' as a minor electron sink in pyruvate fermentation, without naming enzyme, carrier or stereoisomer.",
+     "delta_g": "As written (forward), standard transformed free energy = -2F(E_acceptor - E_pyruvate/lactate), computed here at pH 7 with pyruvate/lactate = -0.190 V (Keller and Wall 2011; Karp table gives -0.185 V). Cytochrome c +0.254 V (Karp table via HyperPhysics): -85.7 kJ/mol, K about 10^15. With +0.22 V: -79 kJ/mol. Desulfovibrio c-553 at +0.062 V: -48.6 kJ/mol; at +0.020 V: -40.5 kJ/mol (these two potentials are from search-result abstracts, not opened). For comparison, menaquinone at -0.074 V (search result, not opened): -22 kJ/mol forward, so the Shewanella reverse needs a high pyruvate/lactate ratio, a very reduced quinone pool or proton motive force. Only a carrier below about -0.19 V would favour the reverse: at -0.20 V the forward value is about +2 kJ/mol, at -0.30 V +21, at -0.40 V +41. CymA hemes are at -110 to -265 mV, but no direct electron transfer from CymA or cytochrome c3 to a lactate dehydrogenase making lactate was found. The template cytochrome c pool (cpd00109/cpd00110) is one shared pool that also feeds cytochrome c oxidases, so it behaves as a high-potential carrier. eQuilibrator was not consulted.",
+     "template_reaction_real": "Partly. EC 1.1.2.4 is a real class, but all six Swiss-Prot entries on the ExPASy page are eukaryotic (yeasts and Arabidopsis). The closest well-characterised bacterial enzyme is the Desulfovibrio vulgaris Miyazaki D-lactate:ferricytochrome c-553 oxidoreductase (EC 1.1.2.5). The Pseudomonas putida KT2440 Fe-S D-lactate dehydrogenase can use cytochrome c in vitro but prefers quinone. The archaeal Archaeoglobus fulgidus Dld did not reduce horse heart cytochrome c; its natural acceptor is unknown.",
+     "sources": [
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21965410&rettype=abstract&retmode=text",
+       "quote": "Pyruvate reduction to lactate at the expense of formate oxidation is catalyzed by a recently described new type of oxidative NAD(P)H-independent d-lactate dehydrogenase (Dld-II).",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233039",
+       "quote": "Surprisingly, the deletion of ldhA did not impair lactate production in S. oneidensis MR-1",
+       "opened": true
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40619280&rettype=abstract&retmode=text",
+       "quote": "two d-lactate dehydrogenases (D-LDHs) in MR-1, Dld (a quinone-dependent inner membrane D-LDH) and LdhA (an NADH-dependent D-LDH), contributed almost equally to cathode-dependent d-lactate production.",
+       "opened": true
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7275946&rettype=abstract&retmode=text",
+       "quote": "Among natural electron carriers, only cytochrome c-553 isolated from the same organism can be reduced by the enzyme.",
+       "opened": true
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7275946&rettype=abstract&retmode=text",
+       "quote": "NAD+, NADP+, FAD, FMN, cytochrome c3, high-molecular-weight cytochrome, eucaryotic cytochromes c (yeast and horse) and O2 could not be reduced.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6344623",
+       "quote": "LdhA (an NADH-dependent d-LDH) works in concert with Dld (a quinone-dependent d-LDH) to transfer electrons from NADH to quinones during sugar catabolism in S. oneidensis MR-1.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636740",
+       "quote": "it is plausible to suggest that they may contribute to the interaction with electron acceptors, most likely cytochromes",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5648861",
+       "quote": "These results suggest that Fe-S d-iLDH would be most likely to utilize quinone as the natural electron acceptor.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC94217",
+       "quote": "rDld did not transfer electrons to horse heart cytochrome c",
+       "opened": true
+      },
+      {
+       "url": "https://eprints.whiterose.ac.uk/id/eprint/124371/1/acscatal.7b02736.pdf",
+       "quote": "lactate dehydrogenases39,40 are membrane associated and exchange electrons primarily with the Q-pool",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3129016",
+       "quote": "the E0\u2032 (mV) of the pyruvate/lactate couple is -190 mV",
+       "opened": true
+      },
+      {
+       "url": "https://hyperphysics.gsu.edu/hbase/Chemical/redoxp.html",
+       "quote": "2 cytochrome c(ox) +2e- \u2194 2 cytochrome c(red), E'0 = +0.254 V (table row, transcribed)",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3340143",
+       "quote": "the four reduction potentials determined spectroelectrochemically (\u2212110, \u2212190, \u2212240, and \u2212265 mV",
+       "opened": true
+      },
+      {
+       "url": "https://escholarship.org/content/qt53b3d7v2/qt53b3d7v2.pdf?t=p0jvft",
+       "quote": "Other biochemical steps that generated compounds acting as alternative electron sinks were pyruvate to malate, fumarate to succinate, and pyruvate to lactate or ethanol .",
+       "opened": true
+      },
+      {
+       "url": "https://enzyme.expasy.org/EC/1.1.2.4",
+       "quote": "(R)-lactate + 2 Fe(III)-[cytochrome c] = 2 Fe(II)-[cytochrome c] + pyruvate + 2 H(+)",
+       "opened": true
+      }
+     ]
+    },
+    {
+     "id": "rxn00145",
+     "needs_reverse_in_living_cells": "no",
+     "confidence": "high",
+     "basis": "No bacterium or archaeon was found that makes L-lactate from pyruvate with electrons from any c-type cytochrome, in fermentation, on a cathode or otherwise. The reverse is about 86 kJ/mol uphill with ordinary cytochrome c. In Shewanella oneidensis, which does run its D-lactate enzyme backwards while fermenting pyruvate, a mutant lacking the L-lactate enzyme (lldF) made lactate at the same rate as the wild type. Fermentative L-lactate is normally made by the NAD-dependent enzyme (rxn00499), which is still reversible in the templates checked, so forward-only here removes no known product.",
+     "strongest_counterevidence": "All of it is indirect. A review-type statement says some NAD-independent lactate dehydrogenases reduce pyruvate in vitro, but that they are generally considered to work only in the oxidising direction in vivo. A Desulfovibrio vulgaris poster lists 'pyruvate to lactate' as a minor electron sink during pyruvate fermentation, without naming the enzyme, carrier or stereoisomer, so an L-specific respiratory enzyme is not excluded there. Desulfovibrio lactate dehydrogenases are described as delivering electrons to menaquinone, not to cytochrome c. Searches for Geobacter found only lactate oxidation, with nothing on lactate production at a cathode. Absence is based on web searches, not a systematic review.",
+     "delta_g": "As written (forward), standard transformed free energy = -2F(0.254 - (-0.190)) = -85.7 kJ/mol at pH 7, K about 10^15, computed here from pyruvate/lactate -0.190 V (Keller and Wall 2011) and cytochrome c +0.254 V (Karp table via HyperPhysics). With -0.185 V for pyruvate/lactate: -84.7 kJ/mol; with cytochrome c at +0.22 V: -79 kJ/mol. The potentials are the same for both lactate isomers. Only a cytochrome below about -0.19 V would favour the reverse, and no L-lactate dehydrogenase was found using one that way. eQuilibrator was not consulted.",
+     "template_reaction_real": "Doubtful as a bacterial or archaeal reaction. The type enzyme is flavocytochrome b2 (EC 1.1.2.3); all three Swiss-Prot entries on the ExPASy page are fungal by their entry codes (CYB2_YEAST, CYB2_WICAO, CYB2_TALSN). Bacterial L-lactate oxidation uses LldD (FMN, membrane-bound) or LldEFG/LutABC. No purified bacterial L-lactate dehydrogenase with cytochrome c as its proven natural acceptor was found.",
+     "sources": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233039",
+       "quote": "In contrast, the \u0394lldF strain produced lactate and other products at the same rate as that for the wild type",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636740",
+       "quote": "dld-II and lldEFG encode fully functional d-and l-LDH enzymes, which catalyze the oxidation of the respective lactate stereoisomers to pyruvate.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC516598",
+       "quote": "these are generally considered enzymes that catalyze only the oxidation of lactate to pyruvate in vivo.",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3129016",
+       "quote": "It is clear that the lactate dehydrogenases are membrane-bound flavoproteins capable of delivering electrons directly to the menaquinone pool in the membrane",
+       "opened": true
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3129016",
+       "quote": "the E0\u2032 (mV) of the pyruvate/lactate couple is -190 mV",
+       "opened": true
+      },
+      {
+       "url": "https://hyperphysics.gsu.edu/hbase/Chemical/redoxp.html",
+       "quote": "2 cytochrome c(ox) +2e- \u2194 2 cytochrome c(red), E'0 = +0.254 V (table row, transcribed)",
+       "opened": true
+      },
+      {
+       "url": "https://enzyme.expasy.org/EC/1.1.2.3",
+       "quote": "(S)-lactate + 2 Fe(III)-[cytochrome c] = 2 Fe(II)-[cytochrome c] + pyruvate + 2 H(+)",
+       "opened": true
+      },
+      {
+       "url": "https://escholarship.org/content/qt53b3d7v2/qt53b3d7v2.pdf?t=p0jvft",
+       "quote": "Other biochemical steps that generated compounds acting as alternative electron sinks were pyruvate to malate, fumarate to succinate, and pyruvate to lactate or ethanol .",
+       "opened": true
+      }
+     ]
+    }
+   ]
+  },
+  "reverse": {
+   "checks": [
+    {
+     "id": "rxn00146",
+     "verdict_holds": "yes",
+     "why": "I could not refute the verdict: I found no bacterium or archaeon that makes D-lactate from pyruvate with electrons from a c-type cytochrome. Two supporting statements are wrong or incomplete (see correction). The strongest new counterevidence, which the researcher missed, is in purple bacteria. (1) Rhodopseudomonas palustris No. 7 has a purified soluble FAD D-lactate dehydrogenase that rapidly reduces its own cytochrome c2, so a real bacterial version of this reaction exists. (2) A 1976 study reports that R. palustris (another strain, ATCC 17001) and four other purple species form lactate when fermenting pyruvate in the dark, with little or no growth. (3) Of the lactate dehydrogenase orthologs I checked in KEGG, the only one found in R. palustris CGA009 is the cytochrome type (K00102, EC 1.1.2.4), and BV-BRC gives gene RPA3503 the exact role tied to rxn00146. This does not show reversal: the 1976 abstract names no enzyme, isomer or amount, and the authors of the enzyme paper describe it only as passing D-lactate electrons through cytochrome c2 to the photosystem. The genome also has other possible lactate sources (glyoxalase genes, and genes labelled L-lactate dehydrogenase and Malate/L-lactate dehydrogenase-like protein). Energetics are against reversal: with cytochrome c2 at +150 to +380 mV (a general range seen only in a search result, not opened), the reaction as written is about -66 to -110 kJ/mol. In the templates the role 'L-lactate dehydrogenase' (RPA4320) also carries the reversible NAD reaction rxn00499, so an R. palustris model can still make lactate from pyruvate, as the L isomer. The researcher's unchecked point is now settled: BV-BRC gives Shewanella oneidensis Dld-II (SO_1521) the role 'Predicted D-lactate dehydrogenase, Fe-S protein, FAD/FMN-containing', which belongs to no complex in the GramNeg V7 template. No BV-BRC genome named Shewanella, Geobacter, Desulfovibrio or Helicobacter carries either EC 1.1.2.4 role. Forward-only rxn00146 therefore blocks no gene-linked reaction in Shewanella, and its NADH enzyme LdhA (SO_0968) still maps to reversible rxn00500. Searches for sulfate reducers, Geobacter, archaea and cathode-grown bacteria gave no case of this reversal. Absence rests on web and abstract searches, not a systematic review.",
+     "sources_checked": [
+      {
+       "url": "https://www.jstage.jst.go.jp/article/bbb/68/3/68_3_516/_pdf",
+       "quote_found": "yes",
+       "note": "New source, full text opened (Horikiri 2004): 'These results show that electrons from D-lactate are transferred to cytochrome c2 through FAD of D-LDH.' Also: 'electrons acquired from D-lactate by D-LDH are supplied to the photosystem through cytochrome c2 in R. palustris No. 7' (line-break hyphen restored). Forward direction only; no reverse assay found in the passages searched."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12621&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "New source, abstract only (1976, article in German): 'R. gelatinosa, R. palustris, R. capsulata, R. sphaeroides, and C. vinosum additionally form lactate.' Also: 'Under fermentative conditions cell protein and dry weight increased only slightly, if at all.' No enzyme or isomer named."
+      },
+      {
+       "url": "https://rest.kegg.jp/get/rpa:TX73_018150",
+       "quote_found": "yes",
+       "note": "New source: 'K00102  D-lactate dehydrogenase (cytochrome) [EC:1.1.2.4]'. Links for K00016, K03778, K00101, K03777, K18930 and K18928 returned nothing for this genome."
+      },
+      {
+       "url": "https://www.bv-brc.org/api/genome_feature/",
+       "quote_found": "yes",
+       "note": "New source, API queries (PATRIC annotation). SO_1521: 'Predicted D-lactate dehydrogenase, Fe-S protein, FAD/FMN-containing'. SO_0968: 'D-lactate dehydrogenase (EC 1.1.1.28)'. RPA3503: 'D-Lactate dehydrogenase, cytochrome c-dependent (EC 1.1.2.4)'. Control query for Shewanella with the EC 1.1.1.28 role returned 1,351 genes, so the zero counts are not a query failure."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/Q8EGS3.txt",
+       "quote_found": "yes",
+       "note": "New source: UniProt's unreviewed SO_1521 entry does carry the cytochrome number: 'Respiratory FAD-dependent D-lactate dehydrogenase Dld' with 'EC=1.1.2.4'. A pipeline that maps UniProt EC numbers to reactions, unlike the RAST roles, would assign rxn00146 to it."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21965410&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Researcher's quote confirmed. Abstract adds that pyruvate fermentation 'does not support growth but provides energy for cell survival'."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233039",
+       "quote_found": "yes",
+       "note": "Researcher's ldhA quote confirmed. Read through a summarising fetch, which found no mention of cytochromes, quinones or CymA, and returned the phrase 'the localization of Dld-II in the cytoplasm suggests'."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40619280&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Researcher's quote confirmed. The abstract attributes the cathode effect to 'both inner membrane quinone-mediated and NADH-mediated redox reactions'. Abstract only."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7275946&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Both researcher quotes confirmed (c-553 is reduced; cytochrome c3 is not)."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6344623",
+       "quote_found": "yes",
+       "note": "The abstract phrase 'Dld (a respiratory quinone-dependent d-LDH)' was returned; the researcher's exact sentence was not separately checked. According to the summarising fetch, the paper has no direct assay of Dld with quinone, cytochrome c or CymA, so quinone dependence is stated as background and inferred from knockouts."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4859590/",
+       "quote_found": "yes",
+       "note": "New source (2016 Shewanella formate study): 'MR-1 contains lactate dehydrogenases capable of pyruvate reduction.' With pyruvate and no electron acceptor, lactate was not detected in wild type and was 0.1 mM in the formate dehydrogenase mutant, so lactate formation there is condition-dependent."
+      },
+      {
+       "url": "https://www.brenda-enzymes.org/enzyme.php?ecno=1.1.2.4",
+       "quote_found": "yes",
+       "note": "New source: Megasphaera elsdenii, D-2-hydroxybutyrate + cytochrome c, 'reversible under anaerobic conditions'. In vitro, different substrate, original full text not opened. That enzyme's natural partner is an electron-transferring flavoprotein (search result). No pyruvate + ferrocytochrome c entry was seen."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8174562&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Confirms the c-553 potential the researcher had not opened: 'The midpoint potential at pH 7.0 and 25 degrees C was found to be 62 mV versus the normal hydrogen electrode.' The +20 mV value is confirmed in PubMed 12093290."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=(R)-Lactate+%2B+2+Ferricytochrome+c+%3C%3D%3E+Pyruvate+%2B+2+Ferrocytochrome+c",
+       "quote_found": "yes",
+       "note": "Queried: 'the uncertainty is too high' to estimate, so eQuilibrator gives no value. The potential-based figures stand; I recomputed -85.7, -48.6 and -40.5 kJ/mol."
+      },
+      {
+       "url": "https://www.microbiologyresearch.org/content/journal/micro/10.1099/00221287-12-3-429",
+       "quote_found": "could not open",
+       "note": "1955 Desulfovibrio study. A search summary says detergent-treated cells formed lactate in malate/fumarate metabolism; I could not verify the enzyme, donor or isomer. Remaining loose end."
+      }
+     ],
+     "correction": "Keep needs_reverse = no and forward-only. Change these supporting statements. (1) Delete the claim that Desulfovibrio c-553 is the only c-type cytochrome shown to accept electrons from a bacterial D-lactate dehydrogenase: R. palustris No. 7 cytochrome c2 does too. (2) template_reaction_real should say the reaction is real in bacteria (R. palustris, with cytochrome c2), not only in yeasts and plants. (3) Add the purple-bacteria pyruvate fermentation to the counterevidence, noting that the enzyme is unidentified. (4) Replace the unchecked annotation caveat: under BV-BRC/RAST roles, Shewanella Dld-II is not tied to rxn00146, or to any other reaction in the GramNeg V7 template. UniProt does label it EC 1.1.2.4. Separate gap, not caused by this change: the enzyme that really runs backwards in Shewanella (Dld-II, reported as quinone-linked) has no gene-linked reaction in that template."
+    },
+    {
+     "id": "rxn00145",
+     "verdict_holds": "yes",
+     "why": "I could not refute it: I found no bacterium or archaeon that makes L-lactate from pyruvate with electrons from a c-type cytochrome. New evidence the researcher missed does not change the direction. (1) A bacterial enzyme of this type has been purified: L-lactate:cytochrome c oxidoreductase from the purple bacterium Rhodovulum steppense, listed in BRENDA under EC 1.1.2.3 in the oxidising direction only. (2) A mixed culture on a -100 mV cathode made much more L-lactate, with pyruvate-to-L-lactate conversion up 77.9%; the abstract names no enzyme or electron carrier, so it is not evidence for this reaction. (3) Lactiplantibacillus plantarum takes up cathode electrons with pyruvate as an acceptor, but it has no c-type cytochrome genes, and the authors report lactate being consumed, not made. (4) Helicobacter pylori makes lactate from pyruvate, and the authors suggest its LldEFG-type proteins (HP0137-0139) might contribute, but they say this is unproven and name no cytochrome acceptor. (5) BRENDA marks the yeast enzymes (Saccharomyces cerevisiae, Wickerhamomyces anomalus) as reversible, and lists one pyruvate + ferrocytochrome c entry for the plant Arabidopsis; neither is a bacterium or archaeon. For Geobacter I found only lactate oxidation. In the three V7-folder templates checked, the generic role 'L-lactate dehydrogenase' that carries rxn00145 also carries the reversible NAD reaction rxn00499. A gene with only the role 'L-lactate dehydrogenase (EC 1.1.2.3)' carries rxn00145 alone, and nothing found shows such genes making lactate. Absence rests on web and abstract searches, not a systematic review.",
+     "sources_checked": [
+      {
+       "url": "https://www.brenda-enzymes.org/enzyme.php?ecno=1.1.2.3",
+       "quote_found": "yes",
+       "note": "New source: '(S)-lactate + 2 ferricytochrome c pyruvate + 2 ferrocytochrome c + 2 H+ Rhodovulum steppense', reversibility '?' (not specified). Reference listed: Eprintsev et al., Appl. Biochem. Microbiol. 54, 370-374 (2018), 'Purification and investigation of physicochemical and regulatory properties of homogeneous L-lactate cytochrom c oxidoreductase obtained from the nonsulfur purple bacterium Rhodovulum steppense'."
+      },
+      {
+       "url": "https://journals.rcsi.science/0003-6838/article/view/152525",
+       "quote_found": "could not open",
+       "note": "Abstract page of the Rhodovulum paper (HTTP 403). I could not check whether the authors tested the reverse reaction or proved the natural acceptor."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29253664&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "New source, abstract only: 'the optimal voltage at -100 mV promoted the conversion of pyruvate to l-lactate by 77.9% compared to the Blank'. Mixed culture; no enzyme or carrier identified."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10701730/",
+       "quote_found": "yes",
+       "note": "New source (L. plantarum on a cathode): 'does not possess genes encoding these proteins', said of c-type cytochromes. Read through a summarising fetch."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4117512/",
+       "quote_found": "yes",
+       "note": "New source (H. pylori): 'this bacterium is capable of producing lactate as one of the end products of glucose and pyruvate metabolism' and 'it is possible that HP0137\u20130139 also contributes to the production of lactate', which the authors say remains to be proven."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233039",
+       "quote_found": "yes",
+       "note": "Researcher's lldF quote confirmed: 'the \u0394lldF strain produced lactate and other products at the same rate as that for the wild type'."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/search?query=(ec:1.1.2.3)%20AND%20(reviewed:true)&format=tsv&fields=accession,id,protein_name,organism_name,ec",
+       "quote_found": "yes",
+       "note": "Confirms that all three reviewed EC 1.1.2.3 entries are fungal: CYB2_YEAST, CYB2_TALSN, CYB2_WICAO. Unreviewed bacterial entries with this EC number: 1,294."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24447568&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "New source, Desulfovibrio alaskensis G20 pyruvate fermentation: 'accumulation of H\u2082and formate resulted in greater succinate production'. The abstract names fumarate reduction, not lactate, as the electron sink."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=Lactate+%2B+2+cytochrome+c(ox)+%3C%3D%3E+Pyruvate+%2B+2+cytochrome+c(red)",
+       "quote_found": "yes",
+       "note": "Queried: no estimate is given because 'the uncertainty is too high'. I recomputed the researcher's -85.7 kJ/mol from the same potentials."
+      }
+     ],
+     "correction": "Keep needs_reverse = no and forward-only. In template_reaction_real, drop 'Doubtful as a bacterial or archaeal reaction' and the statement that no purified bacterial L-lactate dehydrogenase with cytochrome c was found. Rhodovulum steppense has a purified L-lactate:cytochrome c oxidoreductase (BRENDA EC 1.1.2.3; Eprintsev et al. 2018), known here from the BRENDA entry only, because the paper could not be opened. Whether cytochrome c is its proven natural acceptor was not verified. Add the -100 mV mixed-culture cathode result to the counterevidence as unattributed. The statement about Geobacter stands."
+    }
+   ]
+  },
+  "sources": {
+   "checks": [
+    {
+     "id": "rxn00146",
+     "verdict_holds": "partly",
+     "why": "The conclusion survives. I found no bacterium or archaeon that makes D-lactate from pyruvate with electrons taken directly from a c-type cytochrome, and medium confidence is about right. Every cited quote is in its source, and every free energy recomputes with the right sign. Several supporting statements do not survive.\n\n(1) FALSE: 'The only c-type cytochrome shown to accept electrons from a bacterial D-lactate dehydrogenase is the monoheme c-553 of Desulfovibrio vulgaris'. A purified FAD D-lactate dehydrogenase from Rhodopseudomonas palustris No. 7 reduces that strain's own purified cytochrome c2 (PMID 15056881). The verdict also contradicts itself, because it says the Pseudomonas putida enzyme can use cytochrome c in vitro. This extra evidence is all in the lactate-oxidising direction, so it supports forward-only.\n\n(2) OMITTED, and the strongest counterevidence I found: the paper that purified c-553 from the same strain as the lactate enzyme (Miyazaki) gives 'its standard redox potential is -0.26 V at pH 7.0' (PMID 226135). At -0.26 V the forward value is +13.5 kJ/mol, so the reverse would be favoured. Later measurements on D. vulgaris c-553 give +20 mV (PMID 12093290) and +62 mV (Hildenborough strain, PMID 8174562), so -0.26 V is probably superseded. A Miyazaki value of +26 mV appeared only in a search summary (page returned 403). The conflict should be stated. The same 1979 abstract says formate dehydrogenase reduces c-553, so a formate -> c-553 -> lactate dehydrogenase -> pyruvate chain is conceivable in that organism. I found no report that it runs.\n\n(3) WEAK LOGIC: that lactate could not reduce cytochrome c3 through the enzyme does not show that c3 cannot donate to it. The c3 hemes lie between about -220 and -360 mV (PMID 2543574), so lactate at -190 mV is not expected to reduce them. That test says nothing about the reverse.\n\n(4) OVERSTATED: 'Only a carrier below about -0.19 V would favour the reverse' holds only at standard state. With pyruvate/lactate = 10, the reverse needs a reduced/oxidised ratio of about 10^3.8 for c-553 at +62 mV and about 10^7.0 for cytochrome c at +254 mV. A pool held reduced by H2 or formate could reach the first; a pool that also feeds oxidases could not plausibly reach the second. H2 + pyruvate -> lactate is itself -43 kJ/mol (from -414 and -190 mV). For Desulfovibrio the 'no' therefore rests on absence of evidence, not on thermodynamics.\n\n(5) The Shewanella carrier stays unproven in the fermentation paper, which names neither a quinone nor a cytochrome. The 'quinone-dependent' label comes from later papers. Only about half of the lactate rate depended on Dld-II (173.5 vs 76.6 umol/g/h), the source of the rest was not identified, and the paper does not say which lactate isomer it measured.\n\n(6) The item left 'not checked' is now resolved. BV-BRC (RAST) annotates SO_1521 as 'Predicted D-lactate dehydrogenase, Fe-S protein, FAD/FMN-containing'. That role is in the templates (ftr03591) but is linked to no reaction, so with RAST annotation forward-only on rxn00146 blocks no Shewanella gene. UniProt's unreviewed entry Q8EGS3 does label the same protein EC 1.1.2.4, so a pipeline that maps by EC number would assign it to rxn00146.\n\neQuilibrator gives no estimate for the cytochrome reaction ('uncertainty is too high'). It gives E'0 = -0.219 +/- 0.010 V for pyruvate/D-lactate at pH 7.5, about -0.189 V at pH 7, which supports the -0.190 V used.",
+     "sources_checked": [
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21965410&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Supports formate-driven pyruvate reduction by Dld-II in cells that survive without growing. No carrier is named."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233039",
+       "quote_found": "yes",
+       "note": "Read through a page-reading tool, not raw text. ldhA quote present; dld-II mutant 'produced lactate at a rate 2-fold lower than that of wild-type cultures' (76.6 vs 173.5 umol/g/h). The words quinone, menaquinone and cytochrome were reported absent, and the isomer is not stated."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40619280&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Cathode at -0.36 V, formate dehydrogenase mutant, Dld and LdhA contributing almost equally. Supports the claim. Abstract only."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7275946&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Both quotes present. They describe which natural carriers this one enzyme can reduce, not all bacterial enzymes, and the assay runs only in the lactate-oxidising direction."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6344623",
+       "quote_found": "yes",
+       "note": "Dld is called quinone-dependent and is described as oxidising D-lactate, i.e. running forward, in sugar-grown cells."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636740",
+       "quote_found": "yes",
+       "note": "Read through a page-reading tool. 'They' refers to the 4Fe-4S cluster binding domains of the lactate dehydrogenases, not to the whole enzymes. The gist is kept, but the subject was dropped."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5648861",
+       "quote_found": "yes",
+       "note": "Quinone preferred. The isolated FAD domain works better with cytochrome c. No pyruvate reduction was reported in the part read (the last fifth or so was not read)."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC94217",
+       "quote_found": "yes",
+       "note": "The sentence continues 'it may transfer electrons to a cytochrome from Archaeoglobus', which the verdict leaves out."
+      },
+      {
+       "url": "https://eprints.whiterose.ac.uk/id/eprint/124371/1/acscatal.7b02736.pdf",
+       "quote_found": "yes",
+       "note": "Quote present. The 93% lactate yield (about 9100 nmol from about 9800 nmol pyruvate) is also confirmed."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3129016",
+       "quote_found": "yes",
+       "note": "-190 mV for pyruvate/lactate and -414 mV for H+/H2 both present."
+      },
+      {
+       "url": "https://hyperphysics.gsu.edu/hbase/Chemical/redoxp.html",
+       "quote_found": "yes",
+       "note": "+0.254 V for cytochrome c and -0.185 V for pyruvate/lactate, credited to Karp Table 5.1."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3340143",
+       "quote_found": "yes",
+       "note": "CymA -110, -190, -240 and -265 mV versus SHE."
+      },
+      {
+       "url": "https://escholarship.org/content/qt53b3d7v2/qt53b3d7v2.pdf?t=p0jvft",
+       "quote_found": "yes",
+       "note": "The poster says 'alternative electron sinks', with H2 the 'major' one; 'minor' is the verdict's word. It also lists a mutant in ldh (DVU0600, 'Putative L-lactate dehydrogenase') as not impaired in pyruvate fermentation."
+      },
+      {
+       "url": "https://enzyme.expasy.org/EC/1.1.2.4",
+       "quote_found": "yes",
+       "note": "Six Swiss-Prot entries, all eukaryotic, confirmed. UniProt also holds 715 bacterial and 30 archaeal entries with this EC number, but no reviewed bacterial or archaeal one."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15056881&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "New source, contradicts 'the only c-type cytochrome'. Quote: 'Cytochrome c(2) was reduced by incubating with D-LDH and D-lactate.' Rhodopseudomonas palustris No. 7."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=226135&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "New source, conflicts with the +20 to +62 mV range. Quote: 'its standard redox potential is -0.26 V at pH 7.0' (Miyazaki). Also: 'Cytochrome c-553 can be reduced by formate dehydrogenase of this bacterium in the presence of formate, but not by hydrogenase under H2.'"
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8174562&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Opens the source behind +62 mV: 'The midpoint potential at pH 7.0 and 25 degrees C was found to be 62 mV versus the normal hydrogen electrode.' Hildenborough strain, not Miyazaki."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12093290&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "Opens the source behind +20 mV: 'an increase from +20 +/- 5 mV for the wt'. The abstract does not name the strain."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2561345&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "New source. Suggests rubredoxin with membranous quinone serves the cytoplasmic lactate dehydrogenase, 'whereas cytochrome c-553 plays the same role for periplasmic lactate dehydrogenase'. Forward direction only."
+      },
+      {
+       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2543574&rettype=abstract&retmode=text",
+       "quote_found": "yes",
+       "note": "New source. D. vulgaris Miyazaki cytochrome c3 hemes fall between about -220 and -360 mV."
+      },
+      {
+       "url": "https://www.brenda-enzymes.org/enzyme.php?ecno=1.1.2.4",
+       "quote_found": "yes",
+       "note": "New source, only partly read. Bacteria listed: Megasphaera elsdenii, D. vulgaris, R. palustris, Stutzerimonas stutzeri. For M. elsdenii with D-2-hydroxybutyrate and cytochrome c it notes 'reversible under anaerobic conditions': an in-vitro property on another substrate, not evidence of need."
+      },
+      {
+       "url": "https://rest.uniprot.org/uniprotkb/Q8EGS3.txt",
+       "quote_found": "yes",
+       "note": "New source. SO_1521 is 'Respiratory FAD-dependent D-lactate dehydrogenase Dld', EC=1.1.2.4, unreviewed, 'Inferred from homology'."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=D-lactate+%2B+2+ferricytochrome+c+%3D+pyruvate+%2B+2+ferrocytochrome+c",
+       "quote_found": "yes",
+       "note": "New source. 'Cannot estimate ... because the uncertainty is too high'. The pyruvate/D-lactate half-reaction gives E'0 = -0.219 +/- 0.010 V at pH 7.5."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC373236",
+       "quote_found": "could not open",
+       "note": "1980 review of bacterial lactate dehydrogenases, available only as scanned images. A search summary said it found no evidence of a reverse reaction for NAD-independent enzymes. Not verified, so do not cite it."
+      }
+     ],
+     "correction": "Keep 'no' at medium confidence, with these changes.\n\n(a) Replace the 'only c-type cytochrome' sentence with: 'Two purified bacterial D-lactate dehydrogenases are known to reduce their own organism's c-type cytochrome (c-553 in Desulfovibrio vulgaris Miyazaki, c2 in Rhodopseudomonas palustris No. 7), both shown only in the lactate-oxidising direction.'\n\n(b) Report the c-553 potential as disputed: -0.26 V (Yagi 1979, Miyazaki) against +20 and +62 mV later. The forward value is +13.5 kJ/mol at -0.26 V and -40.5 to -48.6 kJ/mol at the later values.\n\n(c) Drop the failure to reduce cytochrome c3 as evidence against the reverse. It is expected from the potentials.\n\n(d) Say that the thermodynamic argument is decisive for cytochrome c near +0.25 V, which is how the template pool behaves, but not for Desulfovibrio c-553, where the case rests on finding no report.\n\n(e) Say that Dld-II accounts for about half of the Shewanella lactate rate, that the paper names neither the carrier nor the isomer, and that later papers call the enzyme quinone-dependent.\n\n(f) Replace 'Not checked' with the SO_1521 result: RAST role ftr03591, linked to no template reaction; EC 1.1.2.4 in UniProt.\n\n(g) Template details: rxn08783 has direction '>' but GapfillDirection '=', so 'already forward-only' is only half true. rxn00146 has '=' in both fields, so both need changing. The other D-lactate routes are more than the two named: rxn10900 (menaquinone-6), rxn13718 (methylmenaquinone-7) and the gene-linked lactate racemase rxn01057 are also reversible. rxn12893, the same cytochrome reaction written with unspecified 'Lactate' (gapfilling only), stays reversible unless it is changed too."
+    },
+    {
+     "id": "rxn00145",
+     "verdict_holds": "yes",
+     "why": "I could not refute it. I found no bacterium or archaeon that makes L-lactate from pyruvate with electrons from a c-type cytochrome. Every cited quote is in its source, and the free energies recompute correctly: -85.7, -84.7 and -79.1 kJ/mol. With pyruvate/lactate = 10, the reverse against cytochrome c at +0.254 V would need a reduced/oxidised ratio of about 10^7. The NAD route (rxn00499) is reversible and gene-linked in the three templates checked, so L-lactate production is kept.\n\nCorrections to wording, none of which changes the answer:\n\n(1) 'Doubtful as a bacterial or archaeal reaction' is too strong, and the evidence behind it is incomplete. BRENDA lists three bacteria under EC 1.1.2.3 (Pseudomonas aeruginosa, Rhodovulum steppense, Stutzerimonas stutzeri). It also cites a 2018 paper on a homogeneous 'L-lactate cytochrome c oxidoreductase' from the purple bacterium Rhodovulum steppense A-20s. I could not open that paper (403), so whether cytochrome c was shown to be its natural acceptor is unverified. This supports the forward direction only.\n\n(2) The Shewanella lldF result is weaker than it sounds. LldEFG is not known to be cytochrome-linked, so its lack of effect shows only that this L-lactate enzyme is not needed for lactate formation. It does not test EC 1.1.2.3.\n\n(3) The 'review-type statement' is an introductory sentence in a research paper on Lactobacillus plantarum, not a review.\n\n(4) The Desulfovibrio poster does list an L-lactate dehydrogenase: a mutant in ldh (DVU0600, 'Putative L-lactate dehydrogenase') is among the strains 'Not Impaired in Pyruvate Fermentation'. Another paper says DVU0600 has roughly 40% sequence identity with fermentative lactate dehydrogenases. So the lactate in that poster may come from an NAD-type enzyme; that is my inference.\n\n(5) Template fact that strengthens the case: the generic role 'L-lactate dehydrogenase', without an EC number, is linked to rxn00145 as well as to rxn00499, rxn08792 and rxn08793. A genome whose ordinary fermentative enzyme carries that bare name therefore receives the reversible cytochrome reaction by name alone.\n\nHigh confidence is reasonable because the reverse is so far uphill. The absence claim itself still rests on web and PubMed searches, not a systematic review.",
+     "sources_checked": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233039",
+       "quote_found": "yes",
+       "note": "Read through a page-reading tool. lldF quote present. The dld-II and dld-II/lldF mutants had identical fermentation profiles, which agrees. The paper does not say which lactate isomer was measured."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636740",
+       "quote_found": "yes",
+       "note": "Read through a page-reading tool. Quote present; it establishes oxidation only."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC516598",
+       "quote_found": "yes",
+       "note": "Read through a page-reading tool. Quote present, preceded by 'Although the in vitro reduction of pyruvate to lactate was reported for some iLDHs'. It is a Lactobacillus plantarum research paper, not a review."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3129016",
+       "quote_found": "yes",
+       "note": "Both quotes present. The menaquinone statement is cited there to earlier work, not measured in this paper."
+      },
+      {
+       "url": "https://hyperphysics.gsu.edu/hbase/Chemical/redoxp.html",
+       "quote_found": "yes",
+       "note": "+0.254 V and -0.185 V confirmed."
+      },
+      {
+       "url": "https://enzyme.expasy.org/EC/1.1.2.3",
+       "quote_found": "yes",
+       "note": "Three fungal Swiss-Prot entries confirmed. UniProt also holds 1,294 bacterial entries and 1 archaeal entry with this EC number, but no reviewed bacterial or archaeal one."
+      },
+      {
+       "url": "https://escholarship.org/content/qt53b3d7v2/qt53b3d7v2.pdf?t=p0jvft",
+       "quote_found": "yes",
+       "note": "Quote present. 'Minor' is the verdict's word. The poster does name an ldh mutant (DVU0600), though it does not link that gene to the lactate formed."
+      },
+      {
+       "url": "https://www.brenda-enzymes.org/enzyme.php?ecno=1.1.2.3",
+       "quote_found": "yes",
+       "note": "New source, only partly read. Bacteria listed: Pseudomonas aeruginosa, Rhodovulum steppense, Stutzerimonas stutzeri. No statement of a bacterial reverse reaction in the part read."
+      },
+      {
+       "url": "https://www.brenda-enzymes.org/literature.php?r=762626",
+       "quote_found": "yes",
+       "note": "New source. Entry for the 2018 Rhodovulum steppense enzyme: '(S)-lactate + 2 ferricytochrome c' as natural substrate, reversibility marked '?'."
+      },
+      {
+       "url": "https://journals.rcsi.science/0003-6838/article/view/152525",
+       "quote_found": "could not open",
+       "note": "The 2018 Rhodovulum paper itself (403). Its contents are not relied on here beyond the BRENDA entry."
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4481167/",
+       "quote_found": "yes",
+       "note": "New source, read through a page-reading tool. DVU0600 and DVU1412 'exhibit approximately 40 and 50% sequence identity with fermentative LDHs'. The abstract assigns the functional L-lactate enzyme to DVU3032-33."
+      },
+      {
+       "url": "https://equilibrator.weizmann.ac.il/search?query=L-lactate+%2B+2+ferricytochrome+c+%3D+pyruvate+%2B+2+ferrocytochrome+c",
+       "quote_found": "yes",
+       "note": "New source. eQuilibrator returns no estimate: 'Cannot estimate ... because the uncertainty is too high'."
+      }
+     ],
+     "correction": "Keep 'no' at high confidence.\n\n(a) Replace 'Doubtful as a bacterial or archaeal reaction' with: 'No reviewed bacterial or archaeal UniProt entry carries EC 1.1.2.3, but BRENDA lists three bacteria, including a homogeneous L-lactate cytochrome c oxidoreductase from Rhodovulum steppense (2018 paper, not opened). Any such activity is documented only as lactate oxidation.'\n\n(b) Describe the PMC516598 sentence as an introductory statement in a Lactobacillus plantarum research paper.\n\n(c) Say that the lldF result concerns LldEFG, which is not known to use cytochrome c, so it is indirect support.\n\n(d) Add that the bare role 'L-lactate dehydrogenase' brings rxn00145 into models through its name alone, and that rxn00145 has '=' in both direction and GapfillDirection, so both fields need changing."
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,134 @@
+{
+ "numbers": {
+  "checked": [
+   "Test table, all 7 rows, recomputed from the raw JSON of the listed units only: n 97/40/60/67/30/100/60, every build ok on both sides; leaks 0->0 (five corrected rows), 19->15 and 2->1, no new leaks; glucose growth 100% on both sides; medians and ranges match after rounding (e.g. dependent glucose -0.01% [-33.6, +17.3], complete -3.54% [-32.9, +18.0]; slower complete -0.57% [-42.2, +21.1]; leaky glucose 0.0% [-57.8, 0.0]). OK",
+   "Leaky/healthy split of the 160 against loop_census.jsonl (1,840 units): 100/60. OK",
+   "294 rebuilds with the corrected gapfiller all grow on glucose and complete medium, 0 leak. They are 289 distinct genomes (5 are in two groups). OK as 'rebuilds'",
+   "Biolog: 329 media; first three groups lost 16+2+1 = 19, gained 16+1+0 = 17, in 197 models. OK",
+   "Census against the raw models_split records: 9,995 units, 0 mismatches in reaction content and stored flux; max empty-medium ATP 0.0; all grow on glucose. OK",
+   "'Corrected models with it' 1,065 / 0 / 0 / 33 / 2 / 0 / 0 / 1,186 / 55 and 'run it backwards' 129 / 0 / 0 / 0 / 0 / 0 / 0 / 9 / 0. OK",
+   "Closing the nine in place, re-solved with my own Gurobi LP for all 460 models with an open reverse direction, 331 media each: 97 lose growth on at least one medium (91 glucose, 47 complete), the same units and the same lost media as the census; 189 more only grow slower. 27 baselines reproduced within 5e-7. OK",
+   "ATP loops column from loop_census.jsonl (1,840 loops): rxn00146 20, the other eight 0. OK",
+   "rxn00146 closes the loop in 5 of the 21 models still leaking after #22 (a9_loops.jsonl). OK",
+   "16 models still leak with the original gapfiller: 15 loops contain a reaction that #14 or #15 changes (rxn08933/34/35 and rxn23850 in #15; rxn00427 and the rxn05939 stoichiometry in #14, checked in the PR branches), 1 runs through rxn00145 (gramneg_05c574f54a082794, which used rxn00146 before). OK",
+   "Own LPs on the three v7.0 templates: each of the nine makes ATP when re-opened (125-1000) and 0 when forward-only, in all three; rxn00145 also closes the loop. OK",
+   "Template files: the relatives branch differs from #22 in exactly the nine reactions and the four fields (= to >, -1000 to 0, 1000.0 to 0.0) in all nine files; Core files hold none; the --check run reports 23 of 23. OK",
+   "Tested template sets: loops23 minus loops14 is 8 reactions (rxn08167 already closed by #11); loops14 is #22 plus #11. #11 changes rxn08167 in v7.0 only. OK",
+   "Equations and orientation of the nine in the templates. OK",
+   "Database directions downloaded from the ModelSEEDDatabase v2.2.0 tag: = for the three antiporters, > for rxn08167, ? for the other five. OK",
+   "BiGG counts for the IDs that were queried: 2/2 and 1/1, 2/2 and 67/67, 1/1, 2/2 and 68/68, 61/61, 67/67. OK for those IDs, but the search missed others (see problems)",
+   "Cytochrome c routes, own count on the 97 models, glucose: 96 before including rxn00146 (90 models); 31 before without it; 30 after (rxn48586 26, rxn00023 22). The number 96 is right but misleading (see problems)",
+   "Complete-medium growth falling because the sink is gone: median change -9.7% where rxn00146 was used and no other sink remains (34 models), -3.3% where one remains (46), 0.0% where it was not used (17). Supported",
+   "PubMed quotes 7557306 and 9405056 are exact; 29995990 (aspB mutant needs aspartate) and 11571154 (glucose-1-phosphate in the medium of a mutant) support the sentences. OK",
+   "eQuilibrator for free FAD in the review file: +49.8 +/- 15.2 kJ/mol. OK as 'about 50'",
+   "RAST roles: Shewanella SO_1521 (BV-BRC) is 'Predicted D-lactate dehydrogenase, Fe-S protein, FAD/FMN-containing', linked to no reaction in the v7.0 templates; rxn00500 is reversible there. OK",
+   "README.md against FOLLOW_UP.md: README still says that no open PR changes rxn00146 and that the eight relatives stay reversible, but its new header says it describes the state before the follow-up, so there is no unresolved contradiction there"
+  ],
+  "problems": [
+   {
+    "where": "FOLLOW_UP.md, 'Weaker points', last bullet",
+    "text": "Six of the nine never ran backwards in the corrected models, and four of those are in none of them.",
+    "what_is_true": "Seven of the nine never ran backwards, on glucose or on the complete medium: rxn05554, rxn05562, rxn08879, rxn08167, rxn13760, rxn13761 and rxn05227. The table above the sentence also shows seven zeros. Only rxn00146 (129) and rxn08168 (9) do. 'Four in none of them' is right. If rxn08167 was left out because #11 had already closed it, the text has to say so.",
+    "severity": "wrong"
+   },
+   {
+    "where": "Both documents, table row rxn05227, column 'BiGG models' (also evidence_follow_up.tsv)",
+    "text": "L-aspartate oxidase (FAD) ... none found",
+    "what_is_true": "BiGG has this reaction. ASPOcm in iMM904 is asp__L_c + fad_m -> h_c + iasp_c + fadh2_m, and ASPOcm_1 in iND750 is the same without the proton. Both have bounds 0 to 999999, so the entry should read 'ASPOcm 1/1, ASPOcm_1 1/1' (yeast, with mitochondrial FAD). This supports the edit. The generator only tried guessed IDs (ASPO1, ASPO2, ASPOX, ASPO6).",
+    "severity": "wrong"
+   },
+   {
+    "where": "Both documents, 'BiGG models' note and the rows for rxn00146, rxn08167 and rxn08168",
+    "text": "models in which the reaction's lower bound is 0, out of all that have it ... the D-lactate entries are yeast mitochondrial",
+    "what_is_true": "The counts do not cover all models that have the reaction. For rxn00146, BiGG also has D_LACDHm in iRC1080 (Chlamydomonas) and HMR_3859 in Recon3D (human), both 0 to 1000, so the entries are not only from yeast. For rxn08167 and rxn08168, iJR904 has ASPO4_1 and ASPO5_1 (the same reactions without the proton), both 0 to 999999. All of them are forward-only, so the conclusion gets stronger; the counts and the yeast sentence need correcting.",
+    "severity": "wrong"
+   },
+   {
+    "where": "FOLLOW_UP.md, 'What this change does not do', last bullet",
+    "text": "Other reactions still act as electron sinks for cytochrome c. Of the 97 models that depended on the nine, 96 had such a backwards route on glucose before the edit and 30 after it",
+    "what_is_true": "The 96 includes rxn00146 itself, which ran backwards in 90 of the 97 models. Counting only other reactions, 31 models had such a route before the edit and 30 after it (29 are the same models). As written, it reads as if the edit had removed the other sinks in 66 models, when it left them practically unchanged. Suggested: '96 had a backwards route before the edit, 90 of them through rxn00146; 31 used another reaction before and 30 do after'.",
+    "severity": "misleading"
+   },
+   {
+    "where": "FOLLOW_UP.md, 'Why these nine' (rxn00146 bullet), the table note 'Corrected models with it', and the bullet 'Models that depended on the nine'; PR body, 'Problem', the table note and the paragraph under the tests",
+    "text": "It closed the ATP loop in five of the 21 models that still leaked after #22 ... Of 9,995 models built with the corrected gapfiller, 129 still run it backwards on glucose",
+    "what_is_true": "The 9,995 models were built on the v7.0 templates with #11 but without #22 (templates 21a8084). Neither document says so, and 'still', right after 'after #22', suggests that #22 was applied. The same models are behind the counts 1,065 / 129 / 1,186 / 9 and the 97 of 9,995. The effect is probably small: in the 97 dependent models, rxn00146 runs backwards in 91 without #22 and 90 with it. The basis should be stated.",
+    "severity": "misleading"
+   },
+   {
+    "where": "Both documents, test table, rows 'grew slower without them' (n = 40) and 'random' (n = 60)",
+    "text": "Corrected gapfiller: grew slower without them | 40",
+    "what_is_true": "These 40 are a random sample of the 189 models that only grew slower when the nine were closed in place. Next to 'every model that depended on the nine | 97', the row reads as if it were all of them. State '40 random of 189'. The 60 are a random draw from the models not already picked.",
+    "severity": "misleading"
+   },
+   {
+    "where": "FOLLOW_UP.md, 'Weaker points', rxn00146 bullet",
+    "text": "some Desulfovibrio cytochromes have a much lower potential ... Shewanella does reduce pyruvate to D-lactate ... Its RAST role is not linked to rxn00146.",
+    "what_is_true": "The bullet leaves out the counter-evidence that the project's own review (nine_biochem_review.json) calls the strongest it missed and asks to add. Rhodopseudomonas palustris has a purified D-lactate dehydrogenase that reduces its own cytochrome c2 (PubMed 15056881). Strain CGA009 carries the exact RAST role linked to rxn00146 (RPA3503, 'D-Lactate dehydrogenase, cytochrome c-dependent (EC 1.1.2.4)'). R. palustris ATCC 17001 forms lactate when fermenting pyruvate in the dark (PubMed 12621); enzyme and isomer are not named. This does not show a reversal, but naming only Shewanella with an unlinked role suggests that no linked organism has the physiology.",
+    "severity": "misleading"
+   },
+   {
+    "where": "FOLLOW_UP.md, 'Tests', bullet 'Corrected gapfiller'",
+    "text": "ModelSEEDpy with cshenry/ModelSEEDpy#110 and the two fixes of cshenry/ModelSEEDpy#116",
+    "what_is_true": "This holds for the first three rows (ModelSEEDpy-p10kfix, which has those commits). The rows 'bacteria of #22' and 'archaea of #22' (arms A10/A12) used prototypes of the two fixes (resolve_patch.py), as README.md says for the same models. The two files now describe the same builds differently.",
+    "severity": "wording"
+   },
+   {
+    "where": "FOLLOW_UP.md, 'Why forward only', rxn00146 bullet; the same number in the PR body",
+    "text": "about 86 kJ/mol uphill at pH 7 (pyruvate/lactate -0.19 V, cytochrome c +0.25 V)",
+    "what_is_true": "The two potentials shown give 2 x 96.485 x 0.44 = 84.9, about 85 kJ/mol. The 86 comes from +0.254 V (85.7). Write +0.254 V or 'about 85'.",
+    "severity": "wording"
+   },
+   {
+    "where": "FOLLOW_UP.md, 'Why forward only', antiporter bullet",
+    "text": "Sugar-phosphate:phosphate antiporters (rxn05554, rxn05562, rxn08879). UhpT imports hexose phosphates in exchange for internal phosphate (UniProt P0AGC0).",
+    "what_is_true": "UniProt P0AGC0 names glucose-6-phosphate, fructose-6-phosphate and mannose-6-phosphate, not glucose-1-phosphate. The source therefore does not cover rxn05562, whose only BiGG entry is in the B. subtilis model iYO844. It needs its own source or a short note.",
+    "severity": "wording"
+   }
+  ],
+  "summary": "Both documents rest on correct test numbers. The seven rows of the test table, the 9,995-model census, the 97 dependent models (re-solved with my own LP), the loop counts, the template edits, the database directions and the quotes all match the raw data.\n\nThree statements are wrong:\n- \"Six of the nine never ran backwards\" should be seven.\n- BiGG does have the FAD aspartate oxidase (ASPOcm in iMM904, ASPOcm_1 in iND750), so \"none found\" for rxn05227 is wrong.\n- The other BiGG counts miss forward-only entries: D_LACDHm in iRC1080, HMR_3859 in Recon3D, and ASPO4_1 and ASPO5_1 in iJR904. The D-lactate entries are therefore not only from yeast.\n\nAll the missed BiGG entries are forward-only and support the edits.\n\nFour statements mislead:\n- \"96 before, 30 after\" counts rxn00146 itself. Through other reactions it is 31 before and 30 after, so the edit did not reduce the other sinks.\n- Neither document says that the 9,995 models were built without #22.\n- The \"grew slower\" row is a random 40 of 189 models.\n- The rxn00146 caveats leave out Rhodopseudomonas palustris, the main counter-evidence in the project's own review.\n\nThree smaller wording points are listed. README.md does not contradict FOLLOW_UP.md on the scope of the edits, because its new header covers its older statements. The two files do describe the corrected gapfiller differently for the #22 models. I changed no project files; my scripts are in the scratchpad."
+ },
+ "diff": {
+  "checked": [
+   "Template edit, with my own code against `git show 3402094`: in each of the nine files (Archaea, GramNeg, GramPos in v5.0, v6.0, v7.0) exactly the nine claimed reactions differ. Each changes direction '=' to '>', GapfillDirection '=' to '>', lower_bound -1000 to 0, maxrevflux 1000.0 to 0.0, and no other key changes.",
+   "Bytes: replacing only those four values in the old text of the nine reaction objects reproduces every current file byte for byte. Key order, formatting and the missing trailing newline are kept, and there is no file-mode change. The three Core templates, the biomass files and legacy/ are identical to 3402094.",
+   "rxn08167 at 3402094 in v7.0 is '=' in all three files, as claimed.",
+   "apply script --check: exit 0 on the worktree (23 of 23 in all nine files, 0 in the three Core files) and exit 1 on a copy of 3402094 (14 of 23).",
+   "apply script, writing: run on a copy of 3402094 it reproduces the worktree templates exactly. A second run changes no bytes and no modification times.",
+   "apply script, refusals: eight bad inputs were each placed in one template of a scratch copy (flipped orientation, backward-only, half-edited, upper_bound 0, missing reaction, duplicate reaction, extra trailing newline, one of the nine added to Core). All exit 1 and leave every file unchanged.",
+   "apply script docstring: the count (23), files, enzyme names, edited fields, serialization and check behaviour are right. One sentence is not right for rxn00146 (see problems).",
+   "evidence_follow_up.tsv against the FOLLOW_UP.md table: all 9 rows match in every shared column. The TSV has one extra column (gene-backed models).",
+   "Table values against the source files: the BiGG counts, ATP loops (20 for rxn00146, 0 for the others, of 1,840), models with each reaction and models running it backwards on glucose (129 for rxn00146, 9 for rxn08168) all match. The database directions match ModelSEEDDatabase tag v2.2.0.",
+   "Equations: reactants, products, coefficients and sides match all nine template files. In the three antiporters the sugar phosphate on the left and the 2 phosphate on the right are extracellular, so forward is sugar-phosphate import. The other six are entirely cytosolic. No equation differs between versions.",
+   "Loop claim, with my own small linear programs on all nine files (v5.0 and v6.0 too): at 3402094 each of the nine closes an ATP loop by itself, and with the edit none does. The changelog wording 'each can close an ATP-generating loop' is therefore true for v5, v6 and v7.",
+   "CHANGELOG.md, GramNegative_CHANGELOG.md and GramPositive_CHANGELOG.md: the new lines are true (IDs, versions, '=' to '>').",
+   "Tests section of FOLLOW_UP.md: all seven rows, the 19 lost and 17 gained growth calls in 197 models, 97 dependent models, 96 to 30 cytochrome c routes, 21 to 16 leaks, five rxn00146 loops and one switch to rxn00145 match the result files.",
+   "Not checked: the literature and UniProt citations, and the energy values.",
+   "Merge after #22 (simulated in a scratch clone): clean if #22 lands as a merge commit. If #22 is squash-merged, 10 files conflict: the three change logs, the five single-line templates, the script and the README. The repository allows merge, squash and rebase; its earlier PRs (#1-#3, #5-#7) landed as merge commits.",
+   "Open PR #11: textual conflicts in v7.0 GramNeg and GramPos only, because those files are single-line JSON. Archaea v7.0 merges cleanly and Core is untouched here. #22 alone already has the same two conflicts. There is no conflict in content: #11 sets rxn08167 to exactly the same four values.",
+   "Resolving the #11 conflict by keeping #11's two files and rerunning the script works: it edits the remaining 22 reactions, --check passes, and the result is exactly the union of both edits.",
+   "Other open PRs (#9, #12 to #21): this branch conflicts with each in exactly the same files as #22 alone does. The script accepts every one of their template versions."
+  ],
+  "problems": [
+   {
+    "where": "validation/gapfill_loop_directions/FOLLOW_UP.md, line 58 ('Weaker points', last bullet)",
+    "text": "**Six of the nine never ran backwards** in the corrected models, and four of those are in none of them.",
+    "what_is_true": "Seven never ran backwards: rxn05554, rxn05562, rxn08879, rxn08167, rxn13760, rxn13761 and rxn05227. The file's own table shows this: only rxn00146 (129) and rxn08168 (9) are above 0, and the complete-medium counts agree. rxn08167 could not run backwards, because #11 had already closed it in those models; the file says that only for the 1,840 leaky models. 'Four of those are in none' is right. The generator (atp_loops/nine_text.py, saved 12:52 PM CST) already has the corrected sentence, but FOLLOW_UP.md (12:49 PM CST) was not regenerated.",
+    "severity": "wrong"
+   },
+   {
+    "where": "validation/apply_gapfill_loop_directions.py, docstring",
+    "text": "Nine more, which close the same loops once those 14 are forward-only:",
+    "what_is_true": "This does not hold for rxn00146. Its loop is a different one (rxn00146 backwards with rxn00500, rxn08173, rxn10122 and rxn13689) and does not depend on the 14 being closed: it was the ATP loop in 20 of the 1,840 leaky models while all 14 were still reversible, and none of those 20 loops runs any of the 14 backwards. Only the other eight are relatives that resemble rxn05563 and rxn08166, as FOLLOW_UP.md says. A correct wording would be: 'Nine more: eight relatives of rxn05563 and rxn08166 that can close the same loops, and rxn00146, which closes one of its own'.",
+    "severity": "misleading"
+   },
+   {
+    "where": "validation/gapfill_loop_directions/FOLLOW_UP.md, paragraph below the table (the draft PR text atp_loops/data/nine_pr_body.md says the same: 'v5.0 and v6.0 still need it')",
+    "text": "#11 already makes rxn08167 forward-only in v7.0. It is listed here because v5.0 and v6.0 still have it reversible.",
+    "what_is_true": "#11 is still open. On main and at 3402094, v7.0 has rxn08167 as '=' too, and this change edits it in all three v7.0 files as well, with the same values as #11. As written, a reader would expect no rxn08167 edit in the v7.0 diff.",
+    "severity": "misleading"
+   }
+  ],
+  "summary": "The template edit is exactly as claimed: nine files, nine reactions, four fields, and no other byte changed. The script checks, refuses bad input and is idempotent. The evidence table, equations (including which side is extracellular) and changelog lines are correct.\n\nThere are three text problems, and none affects the templates:\n- FOLLOW_UP.md says six of the nine never ran backwards; it is seven. The generator script is already fixed, but the file was not regenerated.\n- The script docstring says all nine close the same loops as the 14. rxn00146 closes a different one.\n- FOLLOW_UP.md reads as if v7.0 already has rxn08167 fixed. #11 is still open, and this branch edits v7.0 too.\n\nMerging after #22 is clean if #22 lands as a merge commit; a squash merge of #22 would cause conflicts in 10 files. Against #11 there are textual conflicts only in v7.0 GramNeg and GramPos (single-line JSON), the same two that #22 already has. Keeping #11's versions of those two files and rerunning the script resolves them correctly. The draft PR text (atp_loops/data/nine_pr_body.md) mentions neither point; #22's text covers only the conflicts and the rerun."
+ }
+}

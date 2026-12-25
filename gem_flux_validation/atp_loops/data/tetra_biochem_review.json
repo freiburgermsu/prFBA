@@ -1,0 +1,204 @@
+{
+ "review": {
+  "verdict": "reverse never physiological",
+  "recommended_fix": "Make rxn48586 forward-only AND correct it to 14 cytochrome c. Do not only flip the direction, and removal is not needed.\n\n1. Direction: set direction, GapfillDirection and lower_bound to forward. This is not a new opinion about the reaction. The curator's original entry (jrxn14439, Jan 2021) was written with '=>'. The arrow became '<=>' with reversibility '?' in ModelSEEDDatabase and then '=' in the templates. No source I opened gives a reason for it to be reversible.\n\n2. Stoichiometry: 14 cpd00109 -> 14 cpd00110, not 7. The curator's entry also had 14. The 7 came from a 2021-03-11 edit that halved the coefficient because ModelSEEDDatabase's pseudo-cytochrome pair (cpd18072 charge 0 / cpd18074 charge -2) carries 2 electrons. The templates then swapped in the one-electron pair cpd00109/cpd00110 (charges 5/4) without doubling the coefficient back.\n\n3. Fix the sibling rxn48583 in the same change (thiosulfate oxidase: 1 thiosulfate -> 2 sulfate, 4 cytochrome c, needs 8, charge +4, also '='). Otherwise the problem only moves. In the T25 rebuild that was running while I worked (rxn48586 forward-only), 18 of the 24 finished models now run rxn48583 backwards instead, from sulfate to thiosulfate. That reverse is about +385 kJ/mol uphill at pH 7. rxn48585 (1 cytochrome c, needs 2; it duplicates rxn00023) and rxn48579 (3, needs 6) have the same halving error. All four balance to charge 0 in the three v7.0 templates once the coefficient is doubled.\n\n4. Gene rule: the template complex tcpx01013 is thiosulfate dehydrogenase EC 1.8.2.2 (TsdA). That enzyme makes tetrathionate from thiosulfate (or the reverse). It does not oxidise tetrathionate to sulfate, so the gene association should be dropped.\n\nWhy not remove it: some bacteria do convert tetrathionate to sulfate overall (Advenella kashmirensis, Acidithiobacillus), so a forward lumped reaction is defensible. A cleaner long-term replacement is the real first step, tetrathionate hydrolase (rxn21157 / MetaCyc RXN-10852 / Rhea 13541), which is in ModelSEEDDatabase but not in the v7.0 templates.\n\nConsequence to expect: closing the reverse in already gapfilled models stops their growth on glucose, because they use it as their sulfur-assimilation route. They must be gapfilled again, not only re-bounded.",
+  "evidence": [
+   {
+    "claim": "The original curated entry was irreversible (=>) and had 14 cytochrome c. The current reversible, 7-cytochrome form is a later artefact.",
+    "source": "/home/freiburger/Documents/ModelSEEDDatabase/Biochemistry/Curation/history/janakagithub/CentralMetabolism_InorganicMetabolism.tsv, line 12 (jrxn14439 = rxn48586); first committed ac16f17e, 2021-01-26",
+    "quote": "(10) H20 + Tetrathionate +  (14) Cytochromes-C-Ox => (4) Sulfate + (20) H+  +  (14) Cytochromes-C-Red",
+    "opened": true
+   },
+   {
+    "claim": "The coefficient was halved from 14 to 7 on 2021-03-11.",
+    "source": "/home/freiburger/Documents/ModelSEEDDatabase/Biochemistry/Curation/history/all_updates.log, line 45",
+    "quote": "2021-03-11\tjanakagithub\trxn48586\tcpd18072\tcoefficient\t-14\t-7",
+    "opened": true
+   },
+   {
+    "claim": "The halving goes with a two-electron pseudo-cytochrome pair, so 7 x 2 = 14 electrons in the database. The templates use the one-electron pair cpd00109 (charge 5) / cpd00110 (charge 4) and kept 7.",
+    "source": "/home/freiburger/Documents/ModelSEEDDatabase/Biochemistry/Curation/history/janakagithub/cytochrome_cpdsandcharge.txt; template charges read from templates/v7.0/GramNegModelTemplateV7.json",
+    "quote": "cpd18072\tCytochrome-C-ox\t0\tC42H42FeN8O8R4S2 / cpd18074\tCytochrome-C-red\t-2\tC42H42FeN8O8R4S2",
+    "opened": true
+   },
+   {
+    "claim": "ModelSEEDDatabase today: reversibility '?' (unknown), status OK, no deltaG, no EC number, source 'User' (not KEGG or MetaCyc), only alias jrxn14439 (janakagithub). Direction and status are the same in both local copies.",
+    "source": "/home/freiburger/Documents/ModelSEEDDatabase/Biochemistry/reaction_48.tsv, line 572, and ModelSEEDDatabase-ac619c6e/Biochemistry/reaction_48.tsv, line 572",
+    "quote": "(10) H2O[0] + (1) Tetrathionate[0] + (7) Cytochrome-C-ox[0] <=> (4) Sulfate[0] + (20) H+[1] + (7) Cytochrome-C-red[0]\t?",
+    "opened": true
+   },
+   {
+    "claim": "eQuilibrator gives no energy for this reaction in ModelSEEDDatabase, so its direction was never checked against thermodynamics there.",
+    "source": "/home/freiburger/Documents/ModelSEEDDatabase/Biochemistry/Thermodynamics/eQuilibrator/ModelSEED_Reaction_Energies.tsv, line 43760",
+    "quote": "compound not in cache: seed:cpd18072",
+    "opened": true
+   },
+   {
+    "claim": "Independent confirmation of 14 electrons: the full oxidation with O2 uses 3.5 O2 (3.5 x 4 = 14 electrons).",
+    "source": "PMC5562728 (Balci et al. 2017, Front Microbiol), reaction 7",
+    "quote": "S4O62\u2212+3.5O2+3H2O\u21924SO42\u2212+6H+",
+    "opened": true
+   },
+   {
+    "claim": "Even in tetrathionate oxidisers the lumped reaction is not one step: it runs through several enzymes and is incomplete.",
+    "source": "PMC5562728 (Balci et al. 2017)",
+    "quote": "This is supported by the fact that when A. thiooxidans grew on tetrathionate, there is less acidity generated and less sulfate produced, confirming that complete oxidation of tetrathionate to sulfate (reaction 7) does not occur (Figure 7).",
+    "opened": true
+   },
+   {
+    "claim": "Bacteria do oxidise tetrathionate to sulfate overall, so the forward direction stands for a real net process.",
+    "source": "PubMed 29669166 (Pyne et al. 2018, Mol Microbiol), abstract",
+    "quote": "Advenella kashmirensis, which oxidizes tetrathionate to sulfate, besides forming it as an intermediate during thiosulfate oxidation, possesses a soxCDYZAXOB operon.",
+    "opened": true
+   },
+   {
+    "claim": "The canonical Sox pathway does not explain tetrathionate oxidation.",
+    "source": "PubMed 29669166 (Pyne et al. 2018), abstract",
+    "quote": "The SoxXAYZB(CD)2 -mediated pathway of bacterial sulfur-chemolithotrophy explains the oxidation of thiosulfate, sulfide, sulfur and sulfite but not tetrathionate.",
+    "opened": true
+   },
+   {
+    "claim": "In the S4I pathway tetrathionate is consumed by a hydrolase, not by a cytochrome c oxidoreductase.",
+    "source": "PMC10859504 (Kanao 2024, Front Microbiol)",
+    "quote": "This enzyme catalyzes the hydrolysis of tetrathionate to thiosulfate, elemental sulfur, and sulfate.",
+    "opened": true
+   },
+   {
+    "claim": "The enzyme the template attaches to rxn48586 (complex tcpx01013, role ftr30956 'thiosulfate dehydrogenase (EC 1.8.2.2)') catalyses a different, two-electron reaction.",
+    "source": "KEGG 1.8.2.2 / R00029 (rest.kegg.jp)",
+    "quote": "2 thiosulfate + 2 ferricytochrome c = tetrathionate + 2 ferrocytochrome c [RN:R00029]",
+    "opened": true
+   },
+   {
+    "claim": "KEGG has five reactions with tetrathionate (R00029, R07177, R10150, R13400, R13686). None takes tetrathionate to 4 sulfate or uses cytochrome c with sulfate.",
+    "source": "KEGG C02084 (rest.kegg.jp)",
+    "quote": "REACTION    R00029 R07177 R10150 R13400 R13686",
+    "opened": true
+   },
+   {
+    "claim": "Tetrathionate reductase (Ttr) is a different reaction: tetrathionate to thiosulfate, two electrons.",
+    "source": "KEGG R10150 (comment 'tetrathionate reductase')",
+    "quote": "Tetrathionate + 2 e- <=> 2 Thiosulfate",
+    "opened": true
+   },
+   {
+    "claim": "Ttr takes its electrons from quinol, on the periplasmic side, not from sulfate or cytochrome c.",
+    "source": "PubMed 10231485 (Hensel et al. 1999, Mol Microbiol), abstract",
+    "quote": "TtrC is an integral membrane protein containing a quinol oxidation site.",
+    "opened": true
+   },
+   {
+    "claim": "Rhea has no tetrathionate + cytochrome c -> sulfate reaction. The hits with tetrathionate are 10936, 13541, 20549 and 87287.",
+    "source": "Rhea 13541 (rhea-db.org search 'tetrathionate')",
+    "quote": "tetrathionate + H2O = sulfur + thiosulfate + sulfate + H(+)",
+    "opened": true
+   },
+   {
+    "claim": "BiGG has no equivalent. Its tetrathionate reactions are TETDHpp1/2/3 (quinol to thiosulfate), TETtex and EX_tet_e, and no BiGG reaction contains both tet and so4.",
+    "source": "https://bigg.ucsd.edu/static/namespace/bigg_models_reactions.txt (TETDHpp1; iYS1720, STM_v1_0)",
+    "quote": "mql8_c + tet_p <-> mqn8_c + 2.0 h_p + 2.0 tsul_p",
+    "opened": true
+   },
+   {
+    "claim": "The tetrathionate/thiosulfate potential is +198 mV, much higher than the +24/25 mV in older tables. It is the more recent, directly measured value.",
+    "source": "PubMed 26437022 (Kurth, Dahl, Butt 2015, J Am Chem Soc), abstract",
+    "quote": "resolved the tetrathionate/thiosulfate reduction potential as +198 \u00b1 4 mV versus SHE",
+    "opened": true
+   },
+   {
+    "claim": "Potentials used: 2SO4(2-)/S2O3(2-) -245 mV and S4O6(2-)/2 S2O3(2-) +25 mV.",
+    "source": "BioNumbers 104566 (Brune, Sulfur Compounds as Photosynthetic Electron Donors, Table 1), read from the page image",
+    "quote": "2SO4 2-/S2O3 2-  -245 ... S4O6 2-/2S2O3 2-  +25",
+    "opened": true
+   },
+   {
+    "claim": "Cytochrome c potential used: +0.254 V.",
+    "source": "BioNumbers 104546 (Lehninger 4th ed., Table 13-7), read from the page image",
+    "quote": "Cytochrome c (Fe3+) + e- -> cytochrome c (Fe2+)  0.254",
+    "opened": true
+   },
+   {
+    "claim": "Independent formation energies: tetrathionate -248,700 cal/mol, sulfate -177,930 cal/mol.",
+    "source": "CHNOSZ OBIGT inorganic_aq.csv (github.com/jedick/CHNOSZ), refs SSWS97 / SH88",
+    "quote": "S4O6-2,S4O6-2,S4O6-2,aq,SSWS97,SH88.1,1997-11-13,HKF,cal,-248700",
+    "opened": true
+   },
+   {
+    "claim": "Counter-evidence: sulfate-reducing bacteria can make traces of tetrathionate while reducing sulfate or sulfite. This is a minor by-product, not the cytochrome c reaction.",
+    "source": "doi:10.1007/BF00276302 (Sass et al. 1992, Arch Microbiol 158:418-421). Publisher page blocked; quote is from a search-engine extract of the abstract.",
+    "quote": "Tetrathionate was observed in lower concentrations of up to 30 mgrM.",
+    "opened": false
+   },
+   {
+    "claim": "In vitro, a sulfite reductase preparation from Desulfovibrio gigas could give tetrathionate from sulfite, with a very low-potential artificial donor (reduced methyl viologen).",
+    "source": "PubMed 235295 (Jones and Skyring 1975, Biochim Biophys Acta), abstract",
+    "quote": "Trithionate, thiosulfate, tetrathionate and sulfide were identified as possible end products.",
+    "opened": true
+   },
+   {
+    "claim": "Where tetrathionate arises in the gut, it comes from oxidation of sulfide and thiosulfate, not from sulfate.",
+    "source": "PubMed 21969563 (Thiennimitr et al. 2011, PNAS), abstract",
+    "quote": "The gut normally converts ambient hydrogen sulfide to thiosulfate, which it then oxidizes further to tetrathionate during inflammation.",
+    "opened": true
+   },
+   {
+    "claim": "In the models, the reverse is the sulfur-assimilation route first and an electron sink only sometimes. All 2,068 affected models are gene-free for this reaction, and all 2,068 lose growth on glucose when the reverse is closed.",
+    "source": "/home/freiburger/Documents/prFBA/gem_flux_validation/atp_loops/data/tetra_census.jsonl (first record shown; counts are mine over the file)",
+    "quote": "{'unit': 'archaea_19b09dff6fe6ba13', 'genes': 0, 'before': {'glucose': 0.204125, 'complete': 6.941752}, 'after': {'glucose': 0.0, 'complete': 6.941752}}",
+    "opened": true
+   },
+   {
+    "claim": "Forward-only on rxn48586 alone moves the flux to rxn48583 backwards: 18 of the 24 finished T25 rebuilds, against 0 of 28 finished T23 rebuilds.",
+    "source": "/home/freiburger/Documents/prFBA/gem_flux_validation/atp_loops/data/arms_split/T25 and T23 (my count, 2026-12-23 about 1 PM CST; run not finished)",
+    "quote": "T25 24 ok 24 grow glucose 24 {'rxn48583-': 18, ...}",
+    "opened": true
+   }
+  ],
+  "thermo": "ELECTRONS. S4O6(2-) + 10 H2O -> 4 SO4(2-) + 20 H+ + n e-. Charge: -2 = -8 + 20 - n, so n = 14. Sulfur goes from mean +2.5 to +6: 4 x 3.5 = 14. The published equation with 3.5 O2 agrees.\n\nBALANCE AS WRITTEN. Elements balance, charge does not: left -2 + 7x5 = +33, right -8 + 20 + 7x4 = +40, so +7. Only 7 of the 14 electrons are carried. With 14 cytochrome c both sides are +68. In reverse, each turn accepts 7 electrons for a 14-electron reduction, so 7 electrons' worth of reduction is free.\n\nPOTENTIAL OF 4 SO4(2-)/S4O6(2-) AT pH 7. I found no published value, so I derived it three ways:\n- From Brune's table (2SO4/S2O3 -0.245 V; S4O6/2S2O3 +0.025 V): (16 x -0.245 - 2 x 0.025)/14 = -0.284 V.\n- Same, with the measured +0.198 V for S4O6/S2O3 (Kurth 2015): -0.308 V.\n- From SUPCRT/OBIGT formation energies (S4O6 -248.70, SO4 -177.93 kcal/mol; H2O -56.688 kcal/mol from memory, a standard value; H+ at pH 7): -0.270 V.\n\nSTANDARD TRANSFORMED GIBBS ENERGY, cytochrome c +0.254 V, 14 electrons:\n- Forward: -708 (OBIGT), -726 (Brune), -760 (Brune + Kurth) kJ per mol tetrathionate, about -51 to -54 kJ per electron.\n- Reverse: +708 to +760 kJ/mol.\nThe 7-cytochrome version has no defined Gibbs energy, because it is not charge-balanced.\n\nCAN CONCENTRATIONS OR PMF REVERSE IT? No.\n- Cell-like (10 mM sulfate, 1 uM tetrathionate, cytochrome c half reduced): +719 to +771 kJ/mol.\n- Extreme (28 mM sulfate, 1 nM tetrathionate, cytochrome c 99.9% reduced): +452 to +504 kJ/mol.\n- Extreme, and also crediting all 20 extracellular protons entering at a 200 mV proton motive force, as the template's compartments would allow: still +66 to +118 kJ/mol.\n\nSIBLINGS, reverse with cytochrome c: rxn48583 (2 sulfate -> thiosulfate, 8 e-) about +385 kJ/mol.\n\nBy contrast, tetrathionate <-> thiosulfate with cytochrome c (rxn00023, TsdA) is near equilibrium (+0.198 against +0.254 V), so its reversibility is reasonable.",
+  "weak_points": [
+   "'Never physiological' is an argument from thermodynamics plus absence of evidence. I found no organism, enzyme or database reaction that reduces sulfate to tetrathionate with cytochrome c, but absence cannot be proved.",
+   "Net sulfate-to-tetrathionate conversion is not strictly zero in nature: sulfate reducers reportedly form traces (up to about 30 micromolar, Sass et al. 1992). I could not open that abstract (publisher, Semantic Scholar, ADS and the Cardiff and Konstanz repositories were blocked or empty), so the number and unit come from a search extract. That these cells use ATP-activated sulfate and low-potential donors rather than cytochrome c is general knowledge, not a quote.",
+   "The 4SO4/S4O6 potential is my derivation from other couples. The three source sets differ by about 40 mV (52 kJ/mol), which does not affect the sign.",
+   "MetaCyc pages were behind a bot check, so I did not open them. The statement that MetaCyc has no such reaction rests on the MetaCyc-derived rows in ModelSEEDDatabase (RXN-8358, RXN-8362, RXN-10852, THIOSULFATE-DEHYDROGENASE-RXN, 1.8.5.2-RXN).",
+   "Kelly 1999 (thermodynamics of sulfur chemolithotrophs) and Thauer 1977 were not read in full. The Kelly Table 5 I opened does not list tetrathionate.",
+   "Cytochrome c +0.254 V is the textbook (mitochondrial) value; bacterial c-type cytochromes vary widely. The reverse only becomes feasible near -0.3 V, which is the range of low-potential multihaem cytochromes such as c3, not of the cytochrome c that oxidases use in these models.",
+   "Even corrected to 14 cytochrome c, the reaction releases 20 protons outside while taking water and tetrathionate from the cytoplasm, so it credits an unearned proton motive force when run forward. The real enzymes work outside the cytoplasm. Moving the protons to the cytoplasm would remove this; I did not test it.",
+   "Model checks were small: 12 random models tested directly (all 12 stop growing when the reverse is closed, 8 of 12 grow again when given H2S) and 60 saved solutions inspected (all pass the tetrathionate on to thiosulfate). The T25 rebuild was still running (24 finished models) when I counted.",
+   "In a closed-network test on 8 affected models the reaction made neither ATP nor free electrons from nothing, so I found no evidence that it is an ATP-from-nothing loop. The case against the reverse is direction and balance."
+  ],
+  "summary": "The reverse of rxn48586 is an error, and forward-only is right but not sufficient.\n\n- Biology: I found no bacterium, archaeon or enzyme that reduces sulfate to tetrathionate with cytochrome c. KEGG, Rhea and BiGG have no such reaction. The nearest counter-evidence is trace tetrathionate made by sulfate reducers during sulfate reduction (I saw this only in a search extract). The forward direction is a lumped version of a real multi-enzyme process in, for example, Advenella and Acidithiobacillus.\n- Thermodynamics: 14 electrons are needed, not 7. Forward is about -710 to -760 kJ/mol at pH 7 with cytochrome c at +0.254 V, so the reverse is uphill by the same amount. No realistic concentrations or proton motive force overcome that.\n- Origin: it is a user-curated ModelSEED reaction (jrxn14439), not from KEGG or MetaCyc. The curator wrote it irreversible with 14 cytochrome c. The arrow was lost later. The coefficient was halved for a two-electron pseudo-cytochrome, and the templates then replaced that with one-electron cytochrome c. As written in the templates, the reaction is off by +7 charge.\n- Gene rule: the template ties it to thiosulfate dehydrogenase (EC 1.8.2.2), which does a different reaction.\n\nTwo findings change the picture you gave me:\n1. It is not mainly an electron sink. The models use it to get reduced sulfur: sulfate -> tetrathionate -> thiosulfate, without paying ATP. In the 60 saved solutions I inspected, every one passes the tetrathionate on to thiosulfate. All 2,068 affected models have no gene for it, and all 2,068 stop growing on glucose when the reverse is closed. In 1 of the 12 models I ran it was also a large electron sink.\n2. Forward-only on this reaction alone moves the problem. In the forward-only rebuild now running, 18 of 24 finished models run the sibling rxn48583 backwards (sulfate -> thiosulfate, about +385 kJ/mol), which has the same halved-cytochrome error.\n\nRecommendation: make rxn48586 and rxn48583 forward-only, restore 14 and 8 cytochrome c, double rxn48585 and rxn48579 to 2 and 6, drop the EC 1.8.2.2 gene link from rxn48586, and gapfill the affected models again. Removal is not needed."
+ },
+ "refuter": {
+  "refuted": false,
+  "recalculation": "ELECTRONS AND CHARGE (redone by hand and in code)\n- S4O6(2-) + 10 H2O -> 4 SO4(2-) + 20 H+ + n e-. Charge: -2 = -8 + 20 - n, so n = 14. Sulfur goes from +2.5 to +6: 4 x 3.5 = 14.\n- As shipped, with 7 cpd00109/cpd00110 (charges 5/4), the net charge is +7. This is the same in all nine non-core templates (v5, v6, v7).\n- Siblings: rxn48583 is off by +4, rxn48585 by +1, rxn48579 by -3. Doubling the cytochrome coefficient brings all four to 0.\n\nPOTENTIAL AT pH 7 (from the CHNOSZ/OBIGT table I downloaded, H2O -56.688 kcal/mol)\n- 4SO4/S4O6: -0.270 V (OBIGT), -0.284 V (Brune values), -0.308 V (Brune plus Kurth's +0.198 V).\n- OBIGT itself implies +0.024 V for S4O6/2 S2O3. It therefore agrees with the older tables and is not an independent check on that couple.\n\nGIBBS ENERGY WITH 14 CYTOCHROME c AT +0.254 V\n- Forward: -708 / -726 / -760 kJ/mol (OBIGT / Brune / Kurth). Reverse is the same size, uphill.\n- Reverse at 10 mM sulfate, 1 uM tetrathionate: +719 to +771.\n- Reverse at 28 mM sulfate, 1 nM tetrathionate, cytochrome c 99.9% reduced: +452 to +504.\n- Same, crediting 20 protons at 200 mV: +66 to +118.\nAll of the reviewer's numbers reproduce.\n\nOTHER DONORS (reverse, kJ/mol)\n- Ubiquinol (+0.045 V): +425 to +477. Menaquinol (-0.074 V): +265 to +316.\n- Low-potential cytochrome c3 at -0.30 V: -41 to +11; at -0.35 V: -108 to -56. Ferredoxin or H2 (-0.41 V): -189 to -137.\nSo the uphill result depends on the donor. The reverse is ruled out for the cytochrome c the templates use, not for every carrier.\n\nSULFITE INSTEAD OF SULFATE\n- 4 SO3(2-) + 12 H+ + 6 e- -> S4O6(2-) + 6 H2O has a potential of +0.065 V. That is +109 kJ/mol with cytochrome c and -81 kJ/mol with menaquinol.\n- The barrier is the sulfate-to-sulfite step (-0.52 V), which cells pay for with ATP.\n\nSIBLINGS\n- rxn48583 in reverse: +376 to +385 kJ/mol.\n- rxn48579 forward (sulfite to sulfide) with +0.254 V cytochrome c: about +214 kJ/mol uphill. Doubling its coefficient fixes the balance but not the donor.\n\nELECTRONS FROM NOTHING (new, from the template stoichiometry)\n- rxn48586 forward + rxn00023 forward + 2 x rxn48583 reverse cancels to: ferricytochrome c -> ferrocytochrome c, with nothing consumed.\n- rxn00023 forward + rxn48585 reverse gives the same result.\n- With 14, 8 and 2 cytochromes both cycles cancel to zero.\n- I added each cycle in memory to 16 saved models given only O2, water and protons. As shipped, 5 of 16 made ATP (up to 5.0) with either cycle, even with rxn48586 forward-only. With corrected coefficients 0 of 16 did, and 0 of 16 as saved.",
+  "bad_evidence": [
+   "'The arrow became <=> with reversibility ? in ModelSEEDDatabase and then = in the templates' is in the wrong order. Git shows '=' from the import commit 9a9f630a (2021-01-26). '?' appears only in 6a381387 (2026-05-28), long after the templates copied '='. The better argument was missed: all 14 reactions imported in that batch (rxn48576 to rxn48589) were set to '=', although the curator had written '=>' for 10 of them (nitrogenase included). So '=' is an import default, not a judgement.",
+   "The 'curator wrote it irreversible' argument does not carry over to the sibling rxn48583, and the reviewer did not say so. The curator wrote '<=>' for rxn48583 (jrxn14436) and in the equation for rxn48585 (jrxn14438). Forward-only on rxn48583 has to rest on the Gibbs energy (+376 to +385 kJ/mol in reverse), not on the curator.",
+   "'Never physiological' is slightly too strong as a statement about chemistry. With a cytochrome c3 donor at -0.30 to -0.35 V the overall reaction is near equilibrium or downhill, and the curator's pseudo-cytochrome pair cpd18072/cpd18074 is also used for c3 in that file (jrxn14431 to jrxn14433). What holds is: no known enzyme or organism does it with cytochrome c, and the cytochrome c in the templates cannot drive it.",
+   "'I found no evidence that it is an ATP-from-nothing loop' is true only for the saved models. In the template, the 7-cytochrome form gives a free-electron cycle with rxn00023 and rxn48583, and it stays open when rxn48586 is made forward-only. The stoichiometry correction is therefore required, not an extra.",
+   "'Otherwise the problem only moves' is right, but fixing rxn48583 does not end it. Other reversible entries also skip the ATP cost: rxn00359 backwards (PAPS from sulfate, no ATP) runs in 3,509 of 9,995 saved glucose solutions, rxn00378 backwards (sulfate + cytochrome c -> sulfite, about +149 kJ/mol) in 100. rxn48579 forward uses the wrong donor in 335. The reviewer names none of these except rxn48579's coefficient.",
+   "Doubling rxn48585 to 2 makes it an exact duplicate of rxn00023, both reversible. The cleaner fix is to move its gene rule (tcpx01013, EC 1.8.2.2) to rxn00023, which has no complex although KEGG assigns R00029 to that enzyme, and then drop rxn48585.",
+   "The loss was understated. The same census file shows 42 of the 2,068 models also stop growing on the complete medium when the reverse is closed. Only the glucose loss was reported.",
+   "The OBIGT energies were called independent. For the tetrathionate/thiosulfate couple they give +0.024 V, the same as the older tables that Kurth 2015 corrects, so the three derivations are not three independent measurements.",
+   "The Sass et al. 1992 quote (tetrathionate up to about 30 uM) is still unopened: the publisher, Cardiff, CORE and Semantic Scholar were blocked for me too. Two search extracts repeat the number. A third says uncoupler-treated Desulfovibrio cells gave tetrathionate only occasionally, probably by chemical oxidation of thiosulfate. That is also unopened.",
+   "BioNumbers 104566 and 104546 show their tables only as linked images. I confirmed the pages and references, but did not re-read the values (-245, +25 and +254 mV) from the images."
+  ],
+  "good_evidence": [
+   "Curator's entry: opened. jrxn14439 reads '(10) H20 + Tetrathionate + (14) Cytochromes-C-Ox => (4) Sulfate + (20) H+ + (14) Cytochromes-C-Red'. First commit ac16f17e, 2021-01-26.",
+   "Halving to 7: opened. all_updates.log lines 45 and 46 (2021-03-11) change -14 to -7 and 14 to 7. The same edit halved rxn48585, rxn48584, rxn48583 and rxn48579. cytochrome_cpdsandcharge.txt gives charges 0 and -2, a two-electron pair.",
+   "ModelSEEDDatabase today: reversibility '?', no deltaG, source 'User' in both local copies. eQuilibrator line 43760 says 'compound not in cache: seed:cpd18072'.",
+   "Templates: rxn48586 is '=' with bounds -1000/1000, 7 cpd00109, and complex tcpx01013, whose only role is 'thiosulfate dehydrogenase (EC 1.8.2.2)', in every v5, v6 and v7 bacterial and archaeal template.",
+   "KEGG: C02084 lists R00029, R07177, R10150, R13400 and R13686. None makes tetrathionate from sulfate. EC 1.8.2.2 is thiosulfate + cytochrome c.",
+   "Rhea: the tetrathionate reactions are 10936, 13541, 20549 and 87287. None makes tetrathionate from sulfate.",
+   "BiGG: none of its reactions contains both tet and so4. TETDHpp1 to 3 are quinol to thiosulfate.",
+   "Papers: the quotes from Balci 2017 (reaction 7, 3.5 O2, and that complete oxidation does not occur), Kanao 2024, Pyne 2018, Hensel 1999, Kurth 2015 (+198 mV), Jones and Skyring 1975 and Thiennimitr 2011 are all present and support the claims.",
+   "My own search for counter-examples (Europe PMC, PubMed, web) found no organism or enzyme that turns sulfate into tetrathionate with cytochrome c. The nearest are desulfoviridin making some tetrathionate from sulfite with reduced methyl viologen in vitro (Jones and Skyring 1975), and SoeABC of Aquifex, whose reverse is the reduction of tetrathionate, not of sulfate (PubMed 32735861).",
+   "Census: confirmed. 2,068 of 2,068 affected models have no gene for the reaction, and all stop growing on glucose when the reverse is closed. All 2,068 saved solutions send the tetrathionate on to thiosulfate.",
+   "'Mainly a sulfur route, only sometimes a large electron sink' holds. Median reverse flux is 0.107 mmol per gram of biomass. Only 128 of 2,068 models (6%) exceed 0.5.",
+   "The problem moves to rxn48583: confirmed on more models. In the T25 rebuild 57 of 72 finished models now run rxn48583 backwards, against 0 of 77 in T23.",
+   "In a random 2,500 of the 9,995 truth models, 511 hold rxn48586, all in reverse only: none with the forward direction open and none with a gene. In this panel, closing the reverse costs no forward function, so forward-only and removal act the same."
+  ],
+  "best_fix": "Forward-only AND corrected stoichiometry, together, with rxn48583 in the same pull request.\n\nIN THE PULL REQUEST\n1. rxn48586: direction '>', GapfillDirection '>', lower_bound 0, cytochrome c 7 -> 14.\n2. rxn48583: the same treatment, 4 -> 8. Justify the direction by the Gibbs energy, because the curator wrote '<=>' for this one.\n3. rxn48585: move tcpx01013 to rxn00023 and drop rxn48585. If it is kept, correct it to 2.\n4. rxn48586: remove the EC 1.8.2.2 gene link.\n5. Apply the change to all non-core templates (v5, v6, v7). They carry the same error.\n\nWHY NOT THE OTHER OPTIONS\n- Forward-only alone: the 7-cytochrome form still allows electrons, and so ATP, from nothing together with rxn00023 and rxn48583. The flux also moves to rxn48583.\n- Stoichiometry alone: it does not stop the reverse. With 14 cytochromes and still reversible, 59 of 60 random models kept growing on glucose, at a median 0.999 of the original rate.\n- Remove: safe for this panel, because no model has the forward direction open. It would delete a defensible lumped oxidation (Advenella, Acidithiobacillus), so it is the fallback if reviewers object to a lumped, gene-free reaction.\n- Leave: not defensible. The charge is off by 7 and the reverse is at least 700 kJ/mol uphill.\n\nLEAVE FOR A SEPARATE ISSUE\n- rxn48579 (needs 6 cytochromes and a low-potential donor).\n- rxn00359, rxn00378 and similar reversible sulfate entries. rxn00359 affects more models than rxn48586 does.\n\nWHAT EXISTING MODELS LOSE\n- Closing the reverse in place breaks growth on glucose in all 2,068 models, and on the complete medium in 42.\n- In those 42 the reaction does more than supply reduced sulfur: 35 also need a way to dispose of internal sulfate, and 7 need a cytochrome c sink.\n- Adding the normal assimilation route (ATP sulfurylase, APS kinase, PAPS reductase, NADPH sulfite reductase) restored glucose growth in 35 of 60 random models, but in none of the 42.\n- So models must be gapfilled again, not re-bounded. Regapfilling works: in 69 pairs rebuilt with and without the forward-only change, all grew, with a median ratio of 1.0005 (range 0.90 to 1.40). That test used forward-only at 7 cytochromes. The full fix has not been rebuilt yet and should be, before the pull request.",
+  "summary": "I could not refute the main conclusion. The reverse of rxn48586 has no known enzyme or organism, and with the templates' cytochrome c it is about 710 to 760 kJ/mol uphill. My own electron count (14), charge check (+7 as shipped) and Gibbs energies match the reviewer's. The quotes I could open are real and support the claims. The Sass 1992 abstract and the BioNumbers table images remain unchecked.\n\nCorrections to the review:\n- **History:** '=' was set at import in January 2021 for all 14 reactions of that batch, 10 of which the curator had written as '=>'. The '?' came only in May 2026. This is stronger support for forward-only than the reviewer gave.\n- **Donor:** the reverse is ruled out for cytochrome c, not for every carrier. With a low-potential cytochrome c3 it would be near equilibrium or downhill.\n- **Stoichiometry is required:** with 7 cytochromes, rxn48586 forward, rxn00023 and rxn48583 backwards together make electrons from nothing. In 5 of 16 test models this gave ATP from only O2, water and protons. With 14 and 8 cytochromes it disappears.\n- **The siblings matter:** 57 of 72 finished forward-only rebuilds now run rxn48583 backwards. Fixing that still leaves other ATP-free sulfate entries, above all rxn00359 backwards, which 3,509 of 9,995 models already use.\n- **Losses:** closing the reverse stops all 2,068 models on glucose, and 42 on the complete medium too, which the review did not mention. Rebuilt models grow normally.\n\nMost defensible pull request: forward-only plus 14 cytochrome c for rxn48586, and forward-only plus 8 for rxn48583. Move the EC 1.8.2.2 gene rule to rxn00023, and gapfill affected models again. Removal would be harmless for this panel but is not needed. The full combination has not yet been tested in a rebuild.\n\nAll tests were in-memory, on CPU with at most 4 processes. Nothing in the project was changed."
+ }
+}

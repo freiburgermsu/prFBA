@@ -1,0 +1,10 @@
+{
+ "features": 3000,
+ "distinct_proteins": 2736,
+ "with_a_BVBRC_name": 2418,
+ "BVBRC_names": {
+  "Pyrophosphate-energized proton pump (EC 3.6.1.1)": 2026,
+  "K(+)-stimulated pyrophosphate-energized sodium pump": 381,
+  "hypothetical protein": 11
+ }
+}

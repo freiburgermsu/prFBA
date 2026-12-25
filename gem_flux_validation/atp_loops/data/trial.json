@@ -1,0 +1,58 @@
+{
+ "n": 685,
+ "panel_built": 616,
+ "trial": {
+  "usable": 685
+ },
+ "panel": {
+  "usable": 568,
+  "leak": 48
+ },
+ "bad": {},
+ "blocked_median": 391,
+ "blocked_over_2000": 0,
+ "blocked_max": 886,
+ "t_gapfill": 244.52,
+ "t_total_mean": 286.5577810218978,
+ "outcome": {
+  "kept, soft cap exceeded": 24,
+  "passed": 661
+ },
+ "soft": {
+  "Pyr.SO3": 20,
+  "Pyr.O2": 4,
+  "Dlac.O2": 1,
+  "Pyr.NO3": 1
+ },
+ "soft_ratio": [
+  2.68,
+  2.74,
+  2.95,
+  3.28,
+  3.35,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  5.0,
+  6.15
+ ],
+ "f12_blocked_over_2000": 199,
+ "f12_n": 685,
+ "f12_t_gapfill": 231.84
+}

@@ -1,0 +1,258 @@
+{
+ "glucose|none": {
+  "models_with_such_a_route": 96,
+  "routes": [
+   [
+    "rxn00146",
+    91
+   ],
+   [
+    "rxn48586",
+    27
+   ],
+   [
+    "rxn00023",
+    24
+   ],
+   [
+    "rxn00267",
+    2
+   ],
+   [
+    "rxn00145",
+    2
+   ],
+   [
+    "rxn48583",
+    1
+   ],
+   [
+    "rxn48585",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 95
+ },
+ "glucose|14": {
+  "models_with_such_a_route": 96,
+  "routes": [
+   [
+    "rxn00146",
+    90
+   ],
+   [
+    "rxn48586",
+    27
+   ],
+   [
+    "rxn00023",
+    24
+   ],
+   [
+    "rxn00145",
+    3
+   ],
+   [
+    "rxn48583",
+    2
+   ],
+   [
+    "rxn48585",
+    2
+   ],
+   [
+    "rxn00267",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 94
+ },
+ "glucose|23": {
+  "models_with_such_a_route": 30,
+  "routes": [
+   [
+    "rxn48586",
+    26
+   ],
+   [
+    "rxn00023",
+    22
+   ],
+   [
+    "rxn00145",
+    5
+   ],
+   [
+    "rxn00267",
+    2
+   ],
+   [
+    "rxn48583",
+    1
+   ],
+   [
+    "rxn48585",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 0
+ },
+ "glucose|23+rxn00145": {
+  "models_with_such_a_route": 30,
+  "routes": [
+   [
+    "rxn48586",
+    25
+   ],
+   [
+    "rxn00023",
+    23
+   ],
+   [
+    "rxn00267",
+    3
+   ],
+   [
+    "rxn48583",
+    2
+   ],
+   [
+    "rxn00378",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 0
+ },
+ "complete|none": {
+  "models_with_such_a_route": 91,
+  "routes": [
+   [
+    "rxn00146",
+    82
+   ],
+   [
+    "rxn14428",
+    43
+   ],
+   [
+    "rxn00023",
+    13
+   ],
+   [
+    "rxn48586",
+    7
+   ],
+   [
+    "rxn00267",
+    2
+   ],
+   [
+    "rxn00145",
+    2
+   ],
+   [
+    "rxn48585",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 86
+ },
+ "complete|14": {
+  "models_with_such_a_route": 89,
+  "routes": [
+   [
+    "rxn00146",
+    80
+   ],
+   [
+    "rxn14428",
+    43
+   ],
+   [
+    "rxn00023",
+    13
+   ],
+   [
+    "rxn48586",
+    4
+   ],
+   [
+    "rxn00145",
+    2
+   ],
+   [
+    "rxn48585",
+    2
+   ],
+   [
+    "rxn48583",
+    1
+   ],
+   [
+    "rxn00267",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 83
+ },
+ "complete|23": {
+  "models_with_such_a_route": 57,
+  "routes": [
+   [
+    "rxn14428",
+    43
+   ],
+   [
+    "rxn00023",
+    13
+   ],
+   [
+    "rxn00145",
+    4
+   ],
+   [
+    "rxn48586",
+    4
+   ],
+   [
+    "rxn00267",
+    2
+   ],
+   [
+    "rxn48585",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 0
+ },
+ "complete|23+rxn00145": {
+  "models_with_such_a_route": 57,
+  "routes": [
+   [
+    "rxn14428",
+    43
+   ],
+   [
+    "rxn00023",
+    14
+   ],
+   [
+    "rxn00267",
+    3
+   ],
+   [
+    "rxn48586",
+    2
+   ],
+   [
+    "rxn48583",
+    1
+   ],
+   [
+    "rxn00378",
+    1
+   ]
+  ],
+  "any_of_23_backwards": 0
+ }
+}

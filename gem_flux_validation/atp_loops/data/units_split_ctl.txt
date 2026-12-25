@@ -1,0 +1,6 @@
+archaea_c543782b20fe8814
+archaea_d35ce645267a191b
+grampos_96745a20613486e4
+archaea_1ce32c1fdab636eb
+gramneg_35a839e30fc97902
+grampos_d5a63dc9b031eccd

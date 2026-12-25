@@ -1,0 +1,449 @@
+[
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn05554",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn05554",
+   "rxn12537"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn05562",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn05562",
+   "rxn12582"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn08879",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn08879",
+   "rxn05676"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn08167",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn08167",
+   "rxn10123"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn13760",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn13760",
+   "rxn13727"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn13761",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn13761",
+   "rxn13729"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn08168",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn08168",
+   "rxn10123",
+   "rxn08527"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn05227",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn05227",
+   "rxn10123",
+   "rxn08527",
+   "rxn00288"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn00146",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn00146",
+   "rxn00500"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn00145",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn00145",
+   "rxn00499"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "ArchaeaTemplateV6",
+  "reaction": "rxn12893 (not edited)",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn12893",
+   "rxn00500"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": -0.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn05554",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn05554",
+   "rxn12537"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn05562",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn05562",
+   "rxn12582"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn08879",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn08879",
+   "rxn05676"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn08167",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn08167",
+   "rxn10123"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn13760",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn13760",
+   "rxn13727"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn13761",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn13761",
+   "rxn13729"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn08168",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn08168",
+   "rxn10123",
+   "rxn08527"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn05227",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn05227",
+   "rxn10123",
+   "rxn08527",
+   "rxn00288"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn00146",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn00146",
+   "rxn00500"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn00145",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn00145",
+   "rxn00499"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "reaction": "rxn12893 (not edited)",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn12893",
+   "rxn00500"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": -0.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn05554",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn05554",
+   "rxn12537"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn05562",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn05562",
+   "rxn12582"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn08879",
+  "loop": [
+   "rxn05312",
+   "rxn08173",
+   "rxn08879",
+   "rxn05676"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 125.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn08167",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn08167",
+   "rxn10123"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn13760",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn13760",
+   "rxn13727"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn13761",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn13761",
+   "rxn13729"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn08168",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn08168",
+   "rxn10123",
+   "rxn08527"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn05227",
+  "loop": [
+   "rxn05119",
+   "rxn08173",
+   "rxn05227",
+   "rxn10123",
+   "rxn08527",
+   "rxn00288"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 500.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn00146",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn00146",
+   "rxn00500"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn00145",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn00145",
+   "rxn00499"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": 1000.0
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "reaction": "rxn12893 (not edited)",
+  "loop": [
+   "rxn08173",
+   "rxn10122",
+   "rxn13689",
+   "rxn12893",
+   "rxn00500"
+  ],
+  "missing": [],
+  "atp_closed": -0.0,
+  "atp_reopened": -0.0
+ }
+]

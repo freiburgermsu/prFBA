@@ -1,0 +1,17 @@
+{
+ "rxn00145": {
+  "reversibility": "?",
+  "name": "(S)-Lactate:ferricytochrome-c 2-oxidoreductase",
+  "definition": "(2) Cytochrome c3+[0] + (1) L-Lactate[0] <=> (1) Pyruvate[0] + (2) Cytochrome c2+[0]"
+ },
+ "rxn48583": {
+  "reversibility": "?",
+  "name": "Thiosulfate oxidase, electron transfer to cytochrome c",
+  "definition": "(5) H2O[0] + (1) H2S2O3[0] + (4) Cytochrome-C-ox[0] <=> (2) Sulfate[0] + (1) H+[0] + (10) H+[1] + (4) Cytochrome-C-red[0]"
+ },
+ "rxn48586": {
+  "reversibility": "?",
+  "name": "Tetrathionate oxidase, cytochrome-c reducing ",
+  "definition": "(10) H2O[0] + (1) Tetrathionate[0] + (7) Cytochrome-C-ox[0] <=> (4) Sulfate[0] + (20) H+[1] + (7) Cytochrome-C-red[0]"
+ }
+}

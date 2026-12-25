@@ -1,0 +1,12 @@
+| rxn00146 | D-lactate dehydrogenase (cytochrome c) | 2 Cytochrome c3+ + D-Lactate -> Pyruvate + 2 H+ + 2 Cytochrome c2+ | `?` | D_LACDm 2/2, D_LACDcm 1/1, D_LACDHm 1/1, HMR_3859 1/1 | 20 | 1,065 | 129 |
+| rxn00145 | L-lactate dehydrogenase (cytochrome c) | 2 Cytochrome c3+ + L-Lactate -> Pyruvate + 2 H+ + 2 Cytochrome c2+ | `?` | L_LACDcm 3/3, L_LACD 2/2, L_LACDm 1/1, L_LACD2cm 1/1, LLDH_ferr_m 1/1, LLDH_ferr_x 1/1 | 14 | 1,953 | 80 |
+| rxn48583 | thiosulfate oxidation (cytochrome c) | 5 H2O + H2S2O3 + 4 Cytochrome c3+ -> 2 Sulfate + H+ + 10 H+[e] + 4 Cytochrome c2+ | `?` | none found | 1 | 594 | 301 |
+| rxn48586 | tetrathionate oxidation (cytochrome c) | 10 H2O + Tetrathionate + 7 Cytochrome c3+ -> 4 Sulfate + 20 H+[e] + 7 Cytochrome c2+ | `?` | none found | 0 | 2,068 | 2,068 |
+| rxn05554 | fructose-6-phosphate:phosphate antiport | 2 phosphate + D-fructose-6-phosphate[e] -> 2 phosphate[e] + D-fructose-6-phosphate | `=` | F6Pt6_2 2/2, F6Pt6_2pp 67/67 | 0 | 0 | 0 |
+| rxn05562 | glucose-1-phosphate:phosphate antiport | 2 phosphate + Glucose-1-phosphate[e] -> 2 phosphate[e] + Glucose-1-phosphate | `=` | G1Pt6_2 1/1 | 0 | 0 | 0 |
+| rxn08879 | mannose-6-phosphate:phosphate antiport | 2 phosphate + D-mannose-6-phosphate[e] -> 2 phosphate[e] + D-mannose-6-phosphate | `=` | MAN6Pt6_2 2/2, MAN6Pt6_2pp 68/68 | 0 | 33 | 0 |
+| rxn08167 | L-aspartate oxidase (menaquinone-8) | L-Aspartate + Menaquinone 8 -> H+ + Iminoaspartate + Menaquinol 8 | `>` | ASPO4 61/61, ASPO4_1 1/1 | 0 | 2 | 0 |
+| rxn13760 | L-aspartate oxidase (menaquinone-7) | L-Aspartate + Menaquinone 7 -> H+ + Iminoaspartate + Menaquinol 7 | `?` | none found | 0 | 0 | 0 |
+| rxn13761 | L-aspartate oxidase (methylmenaquinone-7) | L-Aspartate + methylmenaquinone 7 -> H+ + Iminoaspartate + methymenaquinol 7 | `?` | none found | 0 | 0 | 0 |
+| rxn08168 | L-aspartate oxidase (fumarate) | L-Aspartate + Fumarate -> Succinate + H+ + Iminoaspartate | `?` | ASPO5 67/67, ASPO5_1 1/1 | 0 | 1,186 | 9 |
+| rxn05227 | L-aspartate oxidase (FAD) | FAD + L-Aspartate -> FADH2 + Iminoaspartate | `?` | ASPOcm 1/1, ASPOcm_1 1/1 | 0 | 55 | 0 |

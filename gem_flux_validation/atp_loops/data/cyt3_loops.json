@@ -1,0 +1,201 @@
+[
+ {
+  "template": "ArchaeaTemplateV6",
+  "loop": [
+   "rxn00006",
+   "rxn00014",
+   "rxn00083",
+   "rxn00085",
+   "rxn00097",
+   "rxn00379",
+   "rxn00625",
+   "rxn05093",
+   "rxn09176",
+   "rxn10122",
+   "rxn12822",
+   "rxn13689",
+   "rxn14415",
+   "rxn14426",
+   "rxn16341",
+   "rxn48583",
+   "rxnCYTCBB3",
+   "sul00002"
+  ],
+  "not_in_template": [],
+  "sulfur_reactions": [
+   "rxn00006",
+   "rxn00014",
+   "rxn00023",
+   "rxn00083",
+   "rxn00085",
+   "rxn00097",
+   "rxn00379",
+   "rxn00625",
+   "rxn05093",
+   "rxn09176",
+   "rxn10122",
+   "rxn12822",
+   "rxn13689",
+   "rxn14415",
+   "rxn14426",
+   "rxn16341",
+   "rxn48583",
+   "rxn48586",
+   "rxnCYTCBB3",
+   "sul00002"
+  ],
+  "sulfur": {
+   "closed": 0.0,
+   "rxn48583_open": 326.531,
+   "rxn48586_open": 326.531
+  },
+  "rxn14414": {
+   "main_counts": {
+    "rxn00145_open": 0.0,
+    "rxn00145_forward": 0.0
+   },
+   "pr14": {
+    "rxn00145_open": 500.0,
+    "rxn00145_forward": 0.0
+   }
+  },
+  "electron": {
+   "today": 1000.0,
+   "pr14": 0.0
+  }
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "loop": [
+   "rxn00006",
+   "rxn00014",
+   "rxn00083",
+   "rxn00085",
+   "rxn00097",
+   "rxn00379",
+   "rxn00625",
+   "rxn05093",
+   "rxn09176",
+   "rxn10122",
+   "rxn12822",
+   "rxn13689",
+   "rxn14415",
+   "rxn14426",
+   "rxn16341",
+   "rxn48583",
+   "rxnCYTCBB3",
+   "sul00002"
+  ],
+  "not_in_template": [
+   "rxnCYTCBB3"
+  ],
+  "sulfur_reactions": [
+   "rxn00006",
+   "rxn00014",
+   "rxn00023",
+   "rxn00083",
+   "rxn00085",
+   "rxn00097",
+   "rxn00379",
+   "rxn00625",
+   "rxn05093",
+   "rxn09176",
+   "rxn10122",
+   "rxn12822",
+   "rxn13689",
+   "rxn14415",
+   "rxn14426",
+   "rxn16341",
+   "rxn48583",
+   "rxn48586",
+   "rxn60859",
+   "sul00002"
+  ],
+  "sulfur": {
+   "closed": 0.0,
+   "rxn48583_open": 326.531,
+   "rxn48586_open": 326.531
+  },
+  "rxn14414": {
+   "main_counts": {
+    "rxn00145_open": 0.0,
+    "rxn00145_forward": 0.0
+   },
+   "pr14": {
+    "rxn00145_open": 500.0,
+    "rxn00145_forward": 0.0
+   }
+  },
+  "electron": {
+   "today": 1000.0,
+   "pr14": 0.0
+  }
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "loop": [
+   "rxn00006",
+   "rxn00014",
+   "rxn00083",
+   "rxn00085",
+   "rxn00097",
+   "rxn00379",
+   "rxn00625",
+   "rxn05093",
+   "rxn09176",
+   "rxn10122",
+   "rxn12822",
+   "rxn13689",
+   "rxn14415",
+   "rxn14426",
+   "rxn16341",
+   "rxn48583",
+   "rxnCYTCBB3",
+   "sul00002"
+  ],
+  "not_in_template": [
+   "rxnCYTCBB3"
+  ],
+  "sulfur_reactions": [
+   "rxn00006",
+   "rxn00014",
+   "rxn00023",
+   "rxn00083",
+   "rxn00085",
+   "rxn00097",
+   "rxn00379",
+   "rxn00625",
+   "rxn05093",
+   "rxn09176",
+   "rxn10122",
+   "rxn12822",
+   "rxn13689",
+   "rxn14415",
+   "rxn14426",
+   "rxn16341",
+   "rxn48583",
+   "rxn48586",
+   "rxn60859",
+   "sul00002"
+  ],
+  "sulfur": {
+   "closed": 0.0,
+   "rxn48583_open": 326.531,
+   "rxn48586_open": 326.531
+  },
+  "rxn14414": {
+   "main_counts": {
+    "rxn00145_open": 0.0,
+    "rxn00145_forward": 0.0
+   },
+   "pr14": {
+    "rxn00145_open": 500.0,
+    "rxn00145_forward": 0.0
+   }
+  },
+  "electron": {
+   "today": 1000.0,
+   "pr14": 0.0
+  }
+ }
+]

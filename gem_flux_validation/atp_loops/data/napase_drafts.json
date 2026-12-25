@@ -1,0 +1,110 @@
+[
+ {
+  "genome": "3034171.47",
+  "member": "Polyangia.9",
+  "annotation": "PATRIC",
+  "features": 7064,
+  "names": [
+   "K(+)-stimulated pyrophosphate-energized sodium pump"
+  ],
+  "main": [],
+  "main_reactions": 826,
+  "old": [],
+  "old_reactions": 826,
+  "new": [
+   "rxn54366_c0"
+  ],
+  "new_reactions": 827
+ },
+ {
+  "genome": "3034171.47",
+  "member": "Polyangia.9",
+  "annotation": "RefSeq",
+  "features": 6614,
+  "names": [
+   "sodium-translocating pyrophosphatase"
+  ],
+  "main": [],
+  "main_reactions": 76,
+  "old": [
+   "rxn54366_c0"
+  ],
+  "old_reactions": 77,
+  "new": [
+   "rxn54366_c0"
+  ],
+  "new_reactions": 77
+ },
+ {
+  "genome": "2026735.822",
+  "member": "Bdellovibrio.13",
+  "annotation": "PATRIC",
+  "features": 3567,
+  "names": [
+   "K(+)-stimulated pyrophosphate-energized sodium pump"
+  ],
+  "main": [],
+  "main_reactions": 712,
+  "old": [],
+  "old_reactions": 712,
+  "new": [
+   "rxn54366_c0"
+  ],
+  "new_reactions": 714
+ },
+ {
+  "genome": "2026735.822",
+  "member": "Bdellovibrio.13",
+  "annotation": "RefSeq",
+  "features": 3350,
+  "names": [
+   "sodium-translocating pyrophosphatase"
+  ],
+  "main": [],
+  "main_reactions": 75,
+  "old": [
+   "rxn54366_c0"
+  ],
+  "old_reactions": 76,
+  "new": [
+   "rxn54366_c0"
+  ],
+  "new_reactions": 76
+ },
+ {
+  "genome": "2651163.91",
+  "member": "Ignavibacteriales.13",
+  "annotation": "PATRIC",
+  "features": 3265,
+  "names": [
+   "K(+)-stimulated pyrophosphate-energized sodium pump"
+  ],
+  "main": [],
+  "main_reactions": 824,
+  "old": [],
+  "old_reactions": 824,
+  "new": [
+   "rxn54366_c0"
+  ],
+  "new_reactions": 825
+ },
+ {
+  "genome": "2651163.91",
+  "member": "Ignavibacteriales.13",
+  "annotation": "RefSeq",
+  "features": 3102,
+  "names": [
+   "sodium-translocating pyrophosphatase"
+  ],
+  "main": [],
+  "main_reactions": 85,
+  "old": [
+   "rxn54366_c0"
+  ],
+  "old_reactions": 86,
+  "new": [
+   "rxn54366_c0"
+  ],
+  "new_reactions": 86
+ }
+]

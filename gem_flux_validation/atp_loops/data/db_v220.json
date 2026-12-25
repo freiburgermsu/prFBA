@@ -1,0 +1,646 @@
+{
+ "source": "ModelSEED/ModelSEEDDatabase release v2.2.0",
+ "reactions": {
+  "rxn00007": {
+   "name": "alpha,alpha-trehalose glucohydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.2.1.28"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -3.11,
+     8.64,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -3.37,
+     1.55,
+     "?"
+    ],
+    "eQuilibrator": [
+     -2.67,
+     0.28,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) TRHL[0] => (2) D-Glucose[0]"
+  },
+  "rxn00014": {
+   "name": "ferrocytochrome-c:hydrogen-peroxide oxidoreductase",
+   "reversibility": "?",
+   "ec_numbers": [
+    "1.11.1.5"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     10000000.0,
+     10000000.0,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ]
+   },
+   "definition": "(1) H2O2[0] + (2) Cytochrome c2+[0] <=> (2) H2O[0] + (2) Cytochrome c3+[0]"
+  },
+  "rxn00131": {
+   "name": "AMP phosphoribohydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.2.2.4"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -0.73,
+     8.58,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -4.2,
+     1.6,
+     ">"
+    ],
+    "eQuilibrator": [
+     -3.94,
+     0.39,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) AMP[0] => (1) ribose-5-phosphate[0] + (1) Adenine[0]"
+  },
+  "rxn00232": {
+   "name": "5'-acetylphosphoadenosine acetylhydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.6.1.20"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -31.85,
+     8.68,
+     ">"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -24.19,
+     16.57,
+     ">"
+    ],
+    "eQuilibrator": [
+     -287.06,
+     23901.39,
+     "?"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Acetyl adenylate[0] => (1) AMP[0] + (1) Acetate[0] + (2) H+[0]"
+  },
+  "rxn00362": {
+   "name": "Cytidine-5'-monophosphate phosphoribohydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.2.2.10"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -0.73,
+     5.41,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -22.02,
+     33.33,
+     "?"
+    ],
+    "eQuilibrator": [
+     -4.03,
+     0.76,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) CMP[0] => (1) ribose-5-phosphate[0] + (1) Cytosine[0]"
+  },
+  "rxn00427": {
+   "name": "methanol:hydrogen-peroxide oxidoreductase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "1.11.1.21",
+    "1.11.1.6",
+    "1.11.1.7"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -70.62,
+     1.41,
+     ">"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -46.07,
+     2.7,
+     ">"
+    ],
+    "eQuilibrator": [
+     -68.44,
+     1.21,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O2[0] + (1) Methanol[0] => (2) H2O[0] + (1) Formaldehyde[0]"
+  },
+  "rxn00697": {
+   "name": "ADP-glucose Glucose-1-phosphohydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.6.1.21"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -9.31,
+     10.37,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -7.61,
+     1.63,
+     ">"
+    ],
+    "eQuilibrator": [
+     -6.7,
+     0.35,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) ADPglucose[0] => (1) AMP[0] + (2) H+[0] + (1) Glucose-1-phosphate[0]"
+  },
+  "rxn00749": {
+   "name": "acetaldehyde:pyrroloquinoline-quinone oxidoreductase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "1.2.99.3"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -55.68,
+     10.42,
+     ">"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     23.45,
+     55.53,
+     "?"
+    ],
+    "eQuilibrator": [
+     -26.9,
+     2.7,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Acetaldehyde[0] + (1) Pyrroloquinoline-quinone[0] => (1) Acetate[0] + (1) H+[0] + (1) PQQH2[0]"
+  },
+  "rxn00797": {
+   "name": "Uridine ribohydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.2.2.3",
+    "3.2.2.8"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -0.73,
+     5.58,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -5.38,
+     1.74,
+     ">"
+    ],
+    "eQuilibrator": [
+     -3.83,
+     0.58,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Uridine[0] => (1) Uracil[0] + (1) D-Ribose[0]"
+  },
+  "rxn00940": {
+   "name": "Nicotinamide D-ribonucleotide phosphoribohydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.2.2.14",
+    "3.2.2.6"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -3.64,
+     5.67,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     19.91,
+     33.38,
+     "?"
+    ],
+    "eQuilibrator": [
+     -6.8,
+     1.29,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Nicotinamide ribonucleotide[0] => (1) H+[0] + (1) ribose-5-phosphate[0] + (1) Nicotinamide[0]"
+  },
+  "rxn02154": {
+   "name": "Deamino-NAD+ nucleotidohydrolase",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.6.1.22",
+    "3.6.1.9"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -9.31,
+     11.23,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -10.18,
+     8.83,
+     "?"
+    ],
+    "eQuilibrator": [
+     -5.41,
+     1.21,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Deamido-NAD[0] => (1) AMP[0] + (2) H+[0] + (1) Nicotinate ribonucleotide[0]"
+  },
+  "rxn39679": {
+   "name": "ATP-dependent ferredoxin:protochlorophyllide-a 7,8-oxidoreductase",
+   "reversibility": "?",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "LLMs": [
+     "",
+     "",
+     "<"
+    ]
+   },
+   "definition": "(2) ADP[0] + (2) Phosphate[0] + (1) Chlorophyllide[0] + (1) Oxidizedferredoxin[0] <=> (2) H2O[0] + (2) ATP[0] + (1) Protochlorophyllide[0] + (1) Reducedferredoxin[0]"
+  },
+  "rxn13647": {
+   "name": "nitrite Reductase (Ubiquinole-8, periplasm)",
+   "reversibility": "=",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     -39.34,
+     39.15,
+     ">"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -48.33,
+     166.93,
+     "?"
+    ],
+    "eQuilibrator": [
+     3.43,
+     4.5,
+     "="
+    ]
+   },
+   "definition": "(1) H+[0] + (1) Nitrite[0] + (3) Ubiquinol-8[0] <=> (2) H2O[0] + (1) NH3[0] + (3) Ubiquinone-8[0]"
+  },
+  "rxn13648": {
+   "name": "nitrite Reductase (Menaquinole-8, periplasm)",
+   "reversibility": ">",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     -27.07,
+     38.99,
+     ">"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     23.98,
+     145.69,
+     "?"
+    ],
+    "eQuilibrator": [
+     -82.84,
+     3.71,
+     ">"
+    ]
+   },
+   "definition": "(1) H+[0] + (1) Nitrite[0] + (3) Menaquinol 8[0] => (2) H2O[0] + (1) NH3[0] + (3) Menaquinone 8[0]"
+  },
+  "rxn45223": {
+   "name": "",
+   "reversibility": "?",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     10000000.0,
+     10000000.0,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     "<"
+    ]
+   },
+   "definition": "(2) ADP[0] + (2) Phosphate[0] + (1) Divinyl chlorophyllide a[0] + (2) Oxidized-ferredoxins[0] <=> (2) H2O[0] + (2) ATP[0] + (1) Divinylprotochlorophyllide[0] + (2) Reduced-ferredoxins[0]"
+  },
+  "rxn08166": {
+   "name": "L-aspartate oxidase",
+   "reversibility": ">",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     -37.84,
+     13.5,
+     ">"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -8.66,
+     57.55,
+     "?"
+    ],
+    "eQuilibrator": [
+     -3.49,
+     12483.52,
+     "?"
+    ]
+   },
+   "definition": "(1) L-Aspartate[0] + (1) Ubiquinone-8[0] => (1) Iminoaspartate[0] + (1) Ubiquinol-8[0]"
+  },
+  "rxn08933": {
+   "name": "Maltodextrin glucosidase (maltotetraose)",
+   "reversibility": ">",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     -3.11,
+     15.4,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -4.49,
+     1.67,
+     ">"
+    ],
+    "eQuilibrator": [
+     -3.23,
+     0.44,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Maltotetraose[0] => (1) D-Glucose[0] + (1) Amylotriose[0]"
+  },
+  "rxn08934": {
+   "name": "Maltodextrin glucosidase (maltopentaose)",
+   "reversibility": ">",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     -3.11,
+     19.57,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -4.49,
+     1.67,
+     ">"
+    ],
+    "eQuilibrator": [
+     -3.23,
+     0.44,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Maltopentaose[0] => (1) D-Glucose[0] + (1) Maltotetraose[0]"
+  },
+  "rxn08935": {
+   "name": "Maltodextrin glucosidase (maltohexaose)",
+   "reversibility": ">",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     -3.11,
+     23.78,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -4.49,
+     1.67,
+     ">"
+    ],
+    "eQuilibrator": [
+     -3.23,
+     0.44,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Maltohexaose[0] => (1) D-Glucose[0] + (1) Maltopentaose[0]"
+  },
+  "rxn08936": {
+   "name": "Maltodextrin glucosidase (maltoheptaose)",
+   "reversibility": "?",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Maltoheptaose[0] <=> (1) D-Glucose[0] + (1) Maltohexaose[0]"
+  },
+  "rxn05563": {
+   "name": "Glucose-6-phosphate transport via phosphate antiport",
+   "reversibility": "=",
+   "ec_numbers": null,
+   "thermodynamics": {
+    "Group contribution": [
+     0.0,
+     5.11,
+     "="
+    ]
+   },
+   "definition": "(2) Phosphate[0] + (1) D-glucose-6-phosphate[1] <=> (2) Phosphate[1] + (1) D-glucose-6-phosphate[0]"
+  },
+  "rxn05746": {
+   "name": "Maltodextrin glucosidase (maltotriose)",
+   "reversibility": ">",
+   "ec_numbers": [
+    "2.4.1.8",
+    "3.2.1.20"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -3.11,
+     11.31,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -4.49,
+     1.67,
+     ">"
+    ],
+    "eQuilibrator": [
+     -3.36,
+     1.08,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) Amylotriose[0] => (1) D-Glucose[0] + (1) Maltose[0]"
+  },
+  "rxn01375": {
+   "name": "R01885",
+   "reversibility": ">",
+   "ec_numbers": [
+    "3.6.1.21"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -9.31,
+     10.07,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -7.17,
+     8.84,
+     "?"
+    ],
+    "eQuilibrator": [
+     -3.93,
+     0.99,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) ADPribose[0] => (1) AMP[0] + (2) H+[0] + (1) Ribose 1-phosphate[0]"
+  },
+  "rxn23850": {
+   "name": "RXN-3443.c",
+   "reversibility": ">",
+   "ec_numbers": [
+    "1.2.1.3"
+   ],
+   "thermodynamics": {
+    "Group contribution": [
+     -9.74,
+     12.23,
+     "?"
+    ],
+    "LLMs": [
+     "",
+     "",
+     ">"
+    ],
+    "dGPredictor": [
+     -11.68,
+     1.5,
+     ">"
+    ],
+    "eQuilibrator": [
+     -9.74,
+     0.12,
+     ">"
+    ]
+   },
+   "definition": "(1) H2O[0] + (1) NAD[0] + (1) Glyceraldehyde3-phosphate[0] => (1) NADH[0] + (2) H+[0] + (1) 3-Phosphoglycerate[0]"
+  }
+ }
+}

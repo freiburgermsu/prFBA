@@ -1,0 +1,66 @@
+{
+ "families": {
+  "Nucleotide remade from its base and ribose-5-P (rxn00362 reversed)": 1017,
+  "NAD precursor remade from AMP (rxn02154 reversed)": 258,
+  "Glucose-6-P antiport against proton symport (rxn05563 reversed)": 92,
+  "Acetate reduced by PQQH2 (rxn00749 reversed)": 73,
+  "Non-phosphorylating GAPDH reversed (rxn23850)": 59,
+  "Ammonia oxidised by quinones (rxn13647 / rxn13648 reversed)": 58,
+  "One-ferredoxin copy of 2-oxoglutarate synthase (rxn05939)": 54,
+  "Sugar hydrolases reversed (trehalase, ADP-glucose, maltodextrin, uridine)": 105,
+  "Aspartate oxidase reversed (rxn08166)": 21,
+  "Other": 103
+ },
+ "by_template": {
+  "Acetate reduced by PQQH2 (rxn00749 reversed)": {
+   "archaea": 22,
+   "gramneg": 34,
+   "grampos": 17
+  },
+  "Nucleotide remade from its base and ribose-5-P (rxn00362 reversed)": {
+   "archaea": 10,
+   "gramneg": 160,
+   "grampos": 847
+  },
+  "Glucose-6-P antiport against proton symport (rxn05563 reversed)": {
+   "archaea": 47,
+   "gramneg": 41,
+   "grampos": 4
+  },
+  "Sugar hydrolases reversed (trehalase, ADP-glucose, maltodextrin, uridine)": {
+   "archaea": 5,
+   "gramneg": 55,
+   "grampos": 45
+  },
+  "NAD precursor remade from AMP (rxn02154 reversed)": {
+   "archaea": 44,
+   "gramneg": 140,
+   "grampos": 74
+  },
+  "Other": {
+   "archaea": 39,
+   "gramneg": 52,
+   "grampos": 12
+  },
+  "Aspartate oxidase reversed (rxn08166)": {
+   "archaea": 20,
+   "gramneg": 1
+  },
+  "One-ferredoxin copy of 2-oxoglutarate synthase (rxn05939)": {
+   "archaea": 29,
+   "gramneg": 16,
+   "grampos": 9
+  },
+  "Ammonia oxidised by quinones (rxn13647 / rxn13648 reversed)": {
+   "archaea": 24,
+   "gramneg": 27,
+   "grampos": 7
+  },
+  "Non-phosphorylating GAPDH reversed (rxn23850)": {
+   "archaea": 16,
+   "gramneg": 27,
+   "grampos": 16
+  }
+ },
+ "n": 1840
+}

@@ -1,0 +1,66 @@
+{
+ "overlap": 3,
+ "users_lost": {
+  "Sulfate:Sulfate-Tetrathionate": 25,
+  "Sulfate:Sulfate-Thiosulfate": 20,
+  "Nitrogen:Nitrogen-Nitrite": 1,
+  "Phosphate:Phosphate-D-L-a-Glycerol-Phosphate": 1,
+  "Carbon:Carbon-L-Lactic-Acid": 1
+ },
+ "users_gained": {
+  "Carbon:Carbon-Glycerol": 2,
+  "Nitrogen:Nitrogen-D-Alanine": 1
+ },
+ "sample_lost": {
+  "Sulfate:Sulfate-Tetrathionate": 22,
+  "Sulfate:Sulfate-Thiosulfate": 17,
+  "Carbon:Carbon-Pyruvic-Acid": 2,
+  "Carbon:Carbon-Glycerol": 2,
+  "Carbon:Carbon-Acetic-Acid": 1,
+  "Carbon:Carbon-Succinic-Acid": 1,
+  "Carbon:Carbon-Formic-Acid": 1,
+  "Nitrogen:Nitrogen-Nitrite": 1,
+  "Nitrogen:Nitrogen-L-Cysteine": 1,
+  "Nitrogen:Nitrogen-Gly-Glu": 1,
+  "Nitrogen:Nitrogen-Ala-Thr": 1,
+  "Carbon:Carbon-L-Glutamic-Acid": 1,
+  "Carbon:Carbon-L-Proline": 1,
+  "Carbon:Carbon-a-Keto-Glutaric-Acid": 1,
+  "Nitrogen:Nitrogen-Xanthine": 1,
+  "Nitrogen:Nitrogen-Allantoin": 1
+ },
+ "sample_gained": {
+  "Carbon:Carbon-Adenosine": 2,
+  "Sulfate:Sulfate-Thiosulfate": 2,
+  "Carbon:Carbon-Glycyl-L-Proline": 1,
+  "Nitrogen:Nitrogen-Adenosine": 1,
+  "Carbon:Carbon-L-Alanyl-Glycine": 1,
+  "Carbon:Carbon-L-Serine": 1,
+  "Carbon:Carbon-Glycyl-L-Aspartic-Acid": 1,
+  "Carbon:Carbon-Pyruvic-Acid": 1
+ },
+ "thiosulfate_lost": {
+  "n": 20,
+  "with_gene_for_rxn05733": 14
+ },
+ "tetrathionate_lost": {
+  "n": 25,
+  "with_gene_for_any_tetrathionate_reaction": 0
+ },
+ "sample_glucose_change": {
+  "used_the_route": {
+   "n": 32,
+   "min": -0.7206003635596453,
+   "max": 0.11143791566979067,
+   "down_1pct": 4,
+   "down_5pct": 3
+  },
+  "did_not": {
+   "n": 228,
+   "min": -0.03433564215631113,
+   "max": 0.20770728541294825,
+   "down_1pct": 1,
+   "down_5pct": 0
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "models": 9995,
+ "per_reaction": {
+  "rxn00145": {
+   "models_with_it": 1953,
+   "gene_backed": 1776,
+   "glucose_fwd_rev": [
+    525,
+    80
+   ],
+   "complete_fwd_rev": [
+    411,
+    88
+   ],
+   "glucose_rev_gene_backed": 57
+  },
+  "rxn48583": {
+   "models_with_it": 594,
+   "gene_backed": 586,
+   "glucose_fwd_rev": [
+    0,
+    301
+   ],
+   "complete_fwd_rev": [
+    191,
+    167
+   ],
+   "glucose_rev_gene_backed": 293
+  },
+  "rxn48586": {
+   "models_with_it": 2068,
+   "gene_backed": 0,
+   "glucose_fwd_rev": [
+    0,
+    2068
+   ],
+   "complete_fwd_rev": [
+    0,
+    1061
+   ],
+   "glucose_rev_gene_backed": 0
+  }
+ },
+ "any_of_the_three_backwards": {
+  "glucose": 2432,
+  "complete": 1304
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "models": 9995,
+ "errors": [],
+ "leaky": 0,
+ "control_models": 300,
+ "control_max_abs_diff": 0.0,
+ "per_reaction": {
+  "rxn05554": {
+   "models_with_it": 0,
+   "gene_backed": 0,
+   "gapfilled": 0,
+   "reverse_open": 0,
+   "reverse_open_gapfilled": 0,
+   "pfba_glucose_fwd_rev": [
+    0,
+    0
+   ],
+   "pfba_complete_fwd_rev": [
+    0,
+    0
+   ],
+   "alone_loses_growth": 0,
+   "alone_lowers_growth": 0
+  },
+  "rxn05562": {
+   "models_with_it": 0,
+   "gene_backed": 0,
+   "gapfilled": 0,
+   "reverse_open": 0,
+   "reverse_open_gapfilled": 0,
+   "pfba_glucose_fwd_rev": [
+    0,
+    0
+   ],
+   "pfba_complete_fwd_rev": [
+    0,
+    0
+   ],
+   "alone_loses_growth": 0,
+   "alone_lowers_growth": 0
+  },
+  "rxn08879": {
+   "models_with_it": 33,
+   "gene_backed": 33,
+   "gapfilled": 0,
+   "reverse_open": 33,
+   "reverse_open_gapfilled": 0,
+   "pfba_glucose_fwd_rev": [
+    0,
+    0
+   ],
+   "pfba_complete_fwd_rev": [
+    32,
+    0
+   ],
+   "alone_loses_growth": 0,
+   "alone_lowers_growth": 0
+  },
+  "rxn08167": {
+   "models_with_it": 2,
+   "gene_backed": 0,
+   "gapfilled": 2,
+   "reverse_open": 0,
+   "reverse_open_gapfilled": 0,
+   "pfba_glucose_fwd_rev": [
+    2,
+    0
+   ],
+   "pfba_complete_fwd_rev": [
+    2,
+    0
+   ],
+   "alone_loses_growth": 0,
+   "alone_lowers_growth": 0
+  },
+  "rxn13760": {
+   "models_with_it": 0,
+   "gene_backed": 0,
+   "gapfilled": 0,
+   "reverse_open": 0,
+   "reverse_open_gapfilled": 0,
+   "pfba_glucose_fwd_rev": [
+    0,
+    0
+   ],
+   "pfba_complete_fwd_rev": [
+    0,
+    0
+   ],
+   "alone_loses_growth": 0,
+   "alone_lowers_growth": 0
+  },
+  "rxn13761": {
+   "models_with_it": 0,
+   "gene_backed": 0,
+   "gapfilled": 0,
+   "reverse_open": 0,
+   "reverse_open_gapfilled": 0,
+   "pfba_glucose_fwd_rev": [
+    0,
+    0
+   ],
+   "pfba_complete_fwd_rev": [
+    0,
+    0
+   ],
+   "alone_loses_growth": 0,
+   "alone_lowers_growth": 0
+  },
+  "rxn08168": {
+   "models_with_it": 1186,
+   "gene_backed": 0,
+   "gapfilled": 1186,
+   "reverse_open": 10,
+   "reverse_open_gapfilled": 10,
+   "pfba_glucose_fwd_rev": [
+    1163,
+    9
+   ],
+   "pfba_complete_fwd_rev": [
+    1151,
+    8
+   ],
+   "alone_loses_growth": 3,
+   "alone_lowers_growth": 8
+  },
+  "rxn05227": {
+   "models_with_it": 55,
+   "gene_backed": 0,
+   "gapfilled": 55,
+   "reverse_open": 0,
+   "reverse_open_gapfilled": 0,
+   "pfba_glucose_fwd_rev": [
+    54,
+    0
+   ],
+   "pfba_complete_fwd_rev": [
+    52,
+    0
+   ],
+   "alone_loses_growth": 0,
+   "alone_lowers_growth": 0
+  },
+  "rxn00146": {
+   "models_with_it": 1065,
+   "gene_backed": 812,
+   "gapfilled": 253,
+   "reverse_open": 418,
+   "reverse_open_gapfilled": 28,
+   "pfba_glucose_fwd_rev": [
+    300,
+    129
+   ],
+   "pfba_complete_fwd_rev": [
+    199,
+    203
+   ],
+   "alone_loses_growth": 94,
+   "alone_lowers_growth": 220
+  }
+ },
+ "nine": {
+  "models_with_an_open_reverse": 460,
+  "lose_growth_on_any_medium": 97,
+  "lose_glucose": 91,
+  "lose_complete": 47,
+  "media_lost": [
+   [
+    "Carbon-D-Glucose-Palsson",
+    91
+   ],
+   [
+    "Carbon-a-D-Glucose",
+    91
+   ],
+   [
+    "Nitrogen-Ammonia",
+    91
+   ],
+   [
+    "Phosphate-Phosphate",
+    91
+   ],
+   [
+    "Sulfate-Sulfate",
+    91
+   ],
+   [
+    "glucose",
+    91
+   ],
+   [
+    "Sulfate-Thiosulfate",
+    88
+   ],
+   [
+    "Carbon-Pyruvic-Acid",
+    75
+   ]
+  ],
+  "slower_on_any_medium": 227,
+  "slower_1pct_glucose": 18,
+  "slower_1pct_complete": 139,
+  "worst_glucose": -0.4275,
+  "no_change": 174,
+  "gained_or_higher": 0
+ },
+ "pr22": {
+  "models_with_an_open_reverse": 5019,
+  "lose_growth_on_any_medium": 2165,
+  "lose_glucose": 2104,
+  "lose_complete": 1931,
+  "media_lost": [
+   [
+    "Carbon-D-Glucose-Palsson",
+    2104
+   ],
+   [
+    "Carbon-a-D-Glucose",
+    2104
+   ],
+   [
+    "Nitrogen-Ammonia",
+    2104
+   ],
+   [
+    "Phosphate-Phosphate",
+    2104
+   ],
+   [
+    "Sulfate-Sulfate",
+    2104
+   ],
+   [
+    "glucose",
+    2104
+   ],
+   [
+    "complete",
+    1931
+   ],
+   [
+    "Nitrogen-Nitrite",
+    663
+   ]
+  ],
+  "slower_on_any_medium": 1436,
+  "slower_1pct_glucose": 205,
+  "slower_1pct_complete": 408,
+  "worst_glucose": -0.94366,
+  "no_change": 1556,
+  "gained_or_higher": 0
+ }
+}

@@ -1,0 +1,4365 @@
+[
+ {
+  "rxn": "rxn00362",
+  "dir": "<",
+  "loops": 1017,
+  "new": 1016,
+  "draft": 1,
+  "single_cut": 988,
+  "dg0": 2.3,
+  "err": 0.78,
+  "dgm": 6.4,
+  "rev": "=",
+  "ec": [
+   "3.2.2.10"
+  ],
+  "name": "Cytidine-5'-monophosphate phosphoribohydrolase",
+  "definition": "(1) H2O[0] + (1) CMP[0] + (1) H+[0] <=> (1) ribose-5-phosphate[0] + (1) Cytosine[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00778",
+  "dir": ">",
+  "loops": 1004,
+  "new": 81,
+  "draft": 923,
+  "single_cut": 978,
+  "dg0": -2.6,
+  "err": 0.39,
+  "dgm": -2.6,
+  "rev": "?",
+  "ec": [
+   "5.4.2.2",
+   "5.4.2.7"
+  ],
+  "name": "D-Ribose 1,5-phosphomutase",
+  "definition": "(1) Ribose 1-phosphate[0] <=> (1) ribose-5-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01648",
+  "dir": ">",
+  "loops": 983,
+  "new": 58,
+  "draft": 925,
+  "single_cut": 861,
+  "dg0": 4.3,
+  "err": 0.69,
+  "dgm": 4.3,
+  "rev": "=",
+  "ec": [
+   "2.4.2.2"
+  ],
+  "name": "Cytidine:orthophosphate alpha-D-ribosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) H+[0] + (1) Cytidine[0] <=> (1) Cytosine[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01128",
+  "dir": "<",
+  "loops": 414,
+  "new": 33,
+  "draft": 381,
+  "single_cut": 24,
+  "dg0": 3.2,
+  "err": 0.79,
+  "dgm": 3.2,
+  "rev": "=",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "dATP:cytidine 5'-phosphotransferase",
+  "definition": "(1) dATP[0] + (1) Cytidine[0] <=> (1) CMP[0] + (1) H+[0] + (1) dADP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01510",
+  "dir": "<",
+  "loops": 369,
+  "new": 21,
+  "draft": 348,
+  "single_cut": 11,
+  "dg0": 5.1,
+  "err": 0.91,
+  "dgm": 5.1,
+  "rev": "=",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "dGTP:cytidine 5'-phosphotransferase",
+  "definition": "(1) dGTP[0] + (1) Cytidine[0] <=> (1) CMP[0] + (1) H+[0] + (1) dGDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00239",
+  "dir": "<",
+  "loops": 296,
+  "new": 0,
+  "draft": 296,
+  "single_cut": 61,
+  "dg0": 0.1,
+  "err": 0.31,
+  "dgm": 0.1,
+  "rev": "=",
+  "ec": [
+   "2.7.4.8"
+  ],
+  "name": "ATP:GMP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) GMP[0] <=> (1) ADP[0] + (1) GDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn09562",
+  "dir": ">",
+  "loops": 296,
+  "new": 0,
+  "draft": 296,
+  "single_cut": 61,
+  "dg0": -1.0,
+  "err": 0.62,
+  "dgm": -1.0,
+  "rev": "=",
+  "ec": null,
+  "name": "Guanylate kinase",
+  "definition": "(1) dATP[0] + (1) GMP[0] <=> (1) GDP[0] + (1) dADP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08173",
+  "dir": ">",
+  "loops": 287,
+  "new": 0,
+  "draft": 287,
+  "single_cut": 284,
+  "dg0": 6.3,
+  "err": 0.08,
+  "dgm": 10.4,
+  "rev": "=",
+  "ec": [
+   "3.6.3.14",
+   "7.1.2.2"
+  ],
+  "name": "F(1)-ATPase",
+  "definition": "(1) ADP[0] + (1) Phosphate[0] + (4) H+[1] <=> (1) H2O[0] + (1) ATP[0] + (3) H+[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn01353",
+  "dir": "<",
+  "loops": 277,
+  "new": 0,
+  "draft": 277,
+  "single_cut": 8,
+  "dg0": -2.8,
+  "err": 0.78,
+  "dgm": -2.8,
+  "rev": "=",
+  "ec": [
+   "2.7.4.6"
+  ],
+  "name": "ATP:dGDP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) dGDP[0] <=> (1) ADP[0] + (1) dGTP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00148",
+  "dir": "<",
+  "loops": 262,
+  "new": 0,
+  "draft": 262,
+  "single_cut": 11,
+  "dg0": -6.5,
+  "err": 0.11,
+  "dgm": -6.5,
+  "rev": "?",
+  "ec": [
+   "2.7.1.40"
+  ],
+  "name": "ATP:pyruvate 2-O-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) Pyruvate[0] <=> (1) ADP[0] + (1) Phosphoenolpyruvate[0] + (1) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02154",
+  "dir": "<",
+  "loops": 258,
+  "new": 258,
+  "draft": 0,
+  "single_cut": 212,
+  "dg0": 3.5,
+  "err": 1.21,
+  "dgm": 7.6,
+  "rev": ">",
+  "ec": [
+   "3.6.1.22",
+   "3.6.1.9"
+  ],
+  "name": "Deamino-NAD+ nucleotidohydrolase",
+  "definition": "(1) H2O[0] + (1) Deamido-NAD[0] => (1) AMP[0] + (2) H+[0] + (1) Nicotinate ribonucleotide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02155",
+  "dir": "<",
+  "loops": 258,
+  "new": 64,
+  "draft": 194,
+  "single_cut": 212,
+  "dg0": 5.0,
+  "err": 1.21,
+  "dgm": 5.0,
+  "rev": "=",
+  "ec": [
+   "2.7.7.1",
+   "2.7.7.18"
+  ],
+  "name": "ATP:nicotinamide-nucleotide adenylyltransferase",
+  "definition": "(1) ATP[0] + (1) H+[0] + (1) Nicotinate ribonucleotide[0] <=> (1) PPi[0] + (1) Deamido-NAD[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00707",
+  "dir": "<",
+  "loops": 132,
+  "new": 15,
+  "draft": 117,
+  "single_cut": 12,
+  "dg0": 1.5,
+  "err": 0.82,
+  "dgm": 1.5,
+  "rev": "=",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "ITP:cytidine 5'-phosphotransferase",
+  "definition": "(1) ITP[0] + (1) Cytidine[0] <=> (1) CMP[0] + (1) H+[0] + (1) IDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00151",
+  "dir": ">",
+  "loops": 123,
+  "new": 2,
+  "draft": 121,
+  "single_cut": 49,
+  "dg0": 4.2,
+  "err": 0.13,
+  "dgm": 4.2,
+  "rev": "?",
+  "ec": [
+   "2.7.9.1"
+  ],
+  "name": "ATP:pyruvate,phosphate phosphotransferase",
+  "definition": "(1) ATP[0] + (1) Phosphate[0] + (1) Pyruvate[0] <=> (1) PPi[0] + (1) AMP[0] + (1) Phosphoenolpyruvate[0] + (1) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02314",
+  "dir": "<",
+  "loops": 100,
+  "new": 0,
+  "draft": 100,
+  "single_cut": 10,
+  "dg0": 4.1,
+  "err": 0.35,
+  "dgm": 4.1,
+  "rev": "=",
+  "ec": [
+   "2.7.1.11",
+   "2.7.1.144",
+   "2.7.1.56"
+  ],
+  "name": "ATP:D-tagatose-6-phosphate 1-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) D-Tagatose 6-phosphate[0] <=> (1) ADP[0] + (1) H+[0] + (1) D-Tagatose 1,6-biphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02317",
+  "dir": ">",
+  "loops": 100,
+  "new": 0,
+  "draft": 100,
+  "single_cut": 10,
+  "dg0": -3.4,
+  "err": 0.52,
+  "dgm": -3.4,
+  "rev": "=",
+  "ec": [
+   "2.7.1.11"
+  ],
+  "name": "ITP:D-Tagatose 6-phosphate 1-phosphotransferase",
+  "definition": "(1) ITP[0] + (1) D-Tagatose 6-phosphate[0] <=> (1) H+[0] + (1) IDP[0] + (1) D-Tagatose 1,6-biphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn13689",
+  "dir": ">",
+  "loops": 99,
+  "new": 0,
+  "draft": 99,
+  "single_cut": 20,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.10.2.2"
+  ],
+  "name": "cytochrome-c reductase (ubiquinol8: 4 protons translocated)",
+  "definition": "(2) H+[0] + (2) Cytochrome c3+[0] + (1) Ubiquinol-8[0] <=> (4) H+[1] + (2) Cytochrome c2+[0] + (1) Ubiquinone-8[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn00173",
+  "dir": ">",
+  "loops": 96,
+  "new": 3,
+  "draft": 93,
+  "single_cut": 62,
+  "dg0": 2.3,
+  "err": 0.16,
+  "dgm": 2.3,
+  "rev": "?",
+  "ec": [
+   "2.3.1.8"
+  ],
+  "name": "acetyl-CoA:phosphate acetyltransferase",
+  "definition": "(1) Phosphate[0] + (1) Acetyl-CoA[0] <=> (1) CoA[0] + (1) Acetylphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00225",
+  "dir": "<",
+  "loops": 96,
+  "new": 3,
+  "draft": 93,
+  "single_cut": 62,
+  "dg0": -3.1,
+  "err": 0.14,
+  "dgm": -3.1,
+  "rev": "?",
+  "ec": [
+   "2.7.2.1",
+   "2.7.2.15"
+  ],
+  "name": "ATP:acetate phosphotransferase",
+  "definition": "(1) ATP[0] + (1) Acetate[0] <=> (1) ADP[0] + (1) Acetylphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01354",
+  "dir": ">",
+  "loops": 95,
+  "new": 0,
+  "draft": 95,
+  "single_cut": 2,
+  "dg0": 3.6,
+  "err": 0.78,
+  "dgm": 3.6,
+  "rev": "=",
+  "ec": [
+   "2.7.1.40"
+  ],
+  "name": "dGTP:pyruvate 2-O-phosphotransferase",
+  "definition": "(1) Pyruvate[0] + (1) dGTP[0] <=> (1) Phosphoenolpyruvate[0] + (1) H+[0] + (1) dGDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05312",
+  "dir": "<",
+  "loops": 92,
+  "new": 0,
+  "draft": 92,
+  "single_cut": 89,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "=",
+  "ec": [
+   "2.A.20.-.-"
+  ],
+  "name": "Inorganic phosphate transporter",
+  "definition": "(1) Phosphate[1] + (1) H+[1] <=> (1) Phosphate[0] + (1) H+[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn05563",
+  "dir": "<",
+  "loops": 92,
+  "new": 92,
+  "draft": 0,
+  "single_cut": 89,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "=",
+  "ec": null,
+  "name": "Glucose-6-phosphate transport via phosphate antiport",
+  "definition": "(2) Phosphate[0] + (1) D-glucose-6-phosphate[1] <=> (2) Phosphate[1] + (1) D-glucose-6-phosphate[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn12575",
+  "dir": ">",
+  "loops": 92,
+  "new": 92,
+  "draft": 0,
+  "single_cut": 89,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "=",
+  "ec": null,
+  "name": "D-Glucose 6-phosphate transport via proton symport",
+  "definition": "(1) H+[1] + (1) D-glucose-6-phosphate[1] <=> (1) H+[0] + (1) D-glucose-6-phosphate[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn00175",
+  "dir": ">",
+  "loops": 92,
+  "new": 0,
+  "draft": 92,
+  "single_cut": 21,
+  "dg0": -1.4,
+  "err": 0.1,
+  "dgm": -1.4,
+  "rev": "=",
+  "ec": [
+   "6.2.1.1"
+  ],
+  "name": "Acetate:CoA ligase (AMP-forming)",
+  "definition": "(1) ATP[0] + (1) CoA[0] + (1) Acetate[0] <=> (1) PPi[0] + (1) AMP[0] + (1) Acetyl-CoA[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00172",
+  "dir": "<",
+  "loops": 86,
+  "new": 0,
+  "draft": 86,
+  "single_cut": 38,
+  "dg0": -0.9,
+  "err": 0.1,
+  "dgm": -0.9,
+  "rev": "=",
+  "ec": [
+   "6.2.1.13"
+  ],
+  "name": "Acetate:CoA ligase (ADP-forming)",
+  "definition": "(1) ATP[0] + (1) CoA[0] + (1) Acetate[0] <=> (1) ADP[0] + (1) Phosphate[0] + (1) Acetyl-CoA[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00216",
+  "dir": "<",
+  "loops": 82,
+  "new": 0,
+  "draft": 82,
+  "single_cut": 72,
+  "dg0": 4.1,
+  "err": 0.11,
+  "dgm": 4.1,
+  "rev": "?",
+  "ec": [
+   "2.7.1.1",
+   "2.7.1.2"
+  ],
+  "name": "ATP:D-glucose 6-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) D-Glucose[0] <=> (1) ADP[0] + (1) H+[0] + (1) D-glucose-6-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00704",
+  "dir": ">",
+  "loops": 81,
+  "new": 62,
+  "draft": 19,
+  "single_cut": 72,
+  "dg0": -1.8,
+  "err": 0.2,
+  "dgm": -1.8,
+  "rev": "=",
+  "ec": [
+   "5.4.2.2",
+   "5.4.2.5"
+  ],
+  "name": "alpha-D-Glucose 1-phosphate 1,6-phosphomutase",
+  "definition": "(1) Glucose-1-phosphate[0] <=> (1) D-glucose-6-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn10122",
+  "dir": ">",
+  "loops": 80,
+  "new": 0,
+  "draft": 80,
+  "single_cut": 27,
+  "dg0": -33.7,
+  "err": 1.42,
+  "dgm": -33.7,
+  "rev": ">",
+  "ec": [
+   "1.6.5.3"
+  ],
+  "name": "NADH dehydrogenase (ubiquinone-8 & 3.5 protons)",
+  "definition": "(1) NADH[0] + (5.5) H+[0] + (1) Ubiquinone-8[0] => (1) NAD[0] + (3.5) H+[1] + (1) Ubiquinol-8[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn00171",
+  "dir": ">",
+  "loops": 78,
+  "new": 0,
+  "draft": 78,
+  "single_cut": 67,
+  "dg0": -4.0,
+  "err": 0.32,
+  "dgm": 0.1,
+  "rev": "=",
+  "ec": [
+   "1.2.1.10"
+  ],
+  "name": "acetaldehyde:NAD+ oxidoreductase (CoA-acetylating)",
+  "definition": "(1) NAD[0] + (1) CoA[0] + (1) Acetaldehyde[0] <=> (1) NADH[0] + (1) Acetyl-CoA[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00749",
+  "dir": "<",
+  "loops": 73,
+  "new": 73,
+  "draft": 0,
+  "single_cut": 64,
+  "dg0": 22.5,
+  "err": 1.34,
+  "dgm": 22.5,
+  "rev": ">",
+  "ec": [
+   "1.2.99.3"
+  ],
+  "name": "acetaldehyde:pyrroloquinoline-quinone oxidoreductase",
+  "definition": "(1) H2O[0] + (1) Acetaldehyde[0] + (1) Pyrroloquinoline-quinone[0] => (1) Acetate[0] + (1) H+[0] + (1) PQQH2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00839",
+  "dir": "<",
+  "loops": 64,
+  "new": 3,
+  "draft": 61,
+  "single_cut": 8,
+  "dg0": -0.9,
+  "err": 0.54,
+  "dgm": -0.9,
+  "rev": "=",
+  "ec": [
+   "2.7.4.6"
+  ],
+  "name": "ATP:dADP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) dADP[0] <=> (1) ADP[0] + (1) dATP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00840",
+  "dir": ">",
+  "loops": 63,
+  "new": 0,
+  "draft": 63,
+  "single_cut": 2,
+  "dg0": 5.6,
+  "err": 0.55,
+  "dgm": 5.6,
+  "rev": "=",
+  "ec": [
+   "2.7.1.40"
+  ],
+  "name": "dATP:pyruvate 2-O-phosphotransferase",
+  "definition": "(1) Pyruvate[0] + (1) dATP[0] <=> (1) Phosphoenolpyruvate[0] + (1) H+[0] + (1) dADP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00781",
+  "dir": ">",
+  "loops": 59,
+  "new": 29,
+  "draft": 30,
+  "single_cut": 48,
+  "dg0": 1.1,
+  "err": 0.1,
+  "dgm": 5.2,
+  "rev": "<",
+  "ec": [
+   "1.2.1.12",
+   "1.2.1.59"
+  ],
+  "name": "D-glyceraldehyde-3-phosphate:NAD+ oxidoreductase (phosphorylating)",
+  "definition": "(1) NAD[0] + (1) Phosphate[0] + (1) Glyceraldehyde3-phosphate[0] <= (1) NADH[0] + (2) H+[0] + (1) 1,3-Bisphospho-D-glycerate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01100",
+  "dir": "<",
+  "loops": 59,
+  "new": 45,
+  "draft": 14,
+  "single_cut": 48,
+  "dg0": -4.6,
+  "err": 0.11,
+  "dgm": -4.6,
+  "rev": "?",
+  "ec": [
+   "2.7.2.3"
+  ],
+  "name": "ATP:3-phospho-D-glycerate 1-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) 3-Phosphoglycerate[0] <=> (1) ADP[0] + (1) 1,3-Bisphospho-D-glycerate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn23850",
+  "dir": "<",
+  "loops": 59,
+  "new": 0,
+  "draft": 59,
+  "single_cut": 48,
+  "dg0": 9.8,
+  "err": 0.12,
+  "dgm": 9.8,
+  "rev": ">",
+  "ec": [
+   "1.2.1.3"
+  ],
+  "name": "RXN-3443.c",
+  "definition": "(1) H2O[0] + (1) NAD[0] + (1) Glyceraldehyde3-phosphate[0] => (1) NADH[0] + (3) H+[0] + (1) 3-Phosphoglycerate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00097",
+  "dir": "<",
+  "loops": 59,
+  "new": 1,
+  "draft": 58,
+  "single_cut": 34,
+  "dg0": 0.0,
+  "err": 0.04,
+  "dgm": 0.0,
+  "rev": "=",
+  "ec": [
+   "2.7.4.3"
+  ],
+  "name": "ATP:AMP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) AMP[0] <=> (2) ADP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn03978",
+  "dir": "<",
+  "loops": 56,
+  "new": 56,
+  "draft": 0,
+  "single_cut": 54,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.7.2.2"
+  ],
+  "name": "ammonia:ferricytochrome-c oxidoreductase",
+  "definition": "(2) H2O[0] + (1) NH3[0] + (6) Cytochrome c3+[0] <=> (7) H+[0] + (1) Nitrite[0] + (6) Cytochrome c2+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01673",
+  "dir": "<",
+  "loops": 56,
+  "new": 2,
+  "draft": 54,
+  "single_cut": 12,
+  "dg0": -3.3,
+  "err": 0.78,
+  "dgm": -3.3,
+  "rev": "=",
+  "ec": [
+   "2.7.4.6"
+  ],
+  "name": "ATP:dCDP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) dCDP[0] <=> (1) ADP[0] + (1) dCTP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01705",
+  "dir": "<",
+  "loops": 56,
+  "new": 12,
+  "draft": 44,
+  "single_cut": 11,
+  "dg0": 5.5,
+  "err": 0.91,
+  "dgm": 5.5,
+  "rev": "=",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "dCTP:cytidine 5'-phosphotransferase",
+  "definition": "(1) dCTP[0] + (1) Cytidine[0] <=> (1) CMP[0] + (1) H+[0] + (1) dCDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05939",
+  "dir": ">",
+  "loops": 54,
+  "new": 54,
+  "draft": 0,
+  "single_cut": 54,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.2.7.3"
+  ],
+  "name": "2-oxoglutarate synthase (rev)",
+  "definition": "(1) CO2[0] + (1) H+[0] + (1) Succinyl-CoA[0] + (1) Reducedferredoxin[0] <=> (1) CoA[0] + (1) 2-Oxoglutarate[0] + (1) Oxidizedferredoxin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn14048",
+  "dir": "<",
+  "loops": 54,
+  "new": 0,
+  "draft": 54,
+  "single_cut": 54,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.2.7.3"
+  ],
+  "name": "2-oxoglutarate:ferredoxin oxidoreductase (decarboxylating)",
+  "definition": "(1) CO2[0] + (1) H+[0] + (1) Succinyl-CoA[0] + (1) Reducedferredoxin[0] <=> (1) CoA[0] + (1) 2-Oxoglutarate[0] + (1) Oxidizedferredoxin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08691",
+  "dir": ">",
+  "loops": 51,
+  "new": 0,
+  "draft": 51,
+  "single_cut": 51,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "=",
+  "ec": null,
+  "name": "hydrogen transport via diffusion (extracellular to periplasm)",
+  "definition": "(1) H2[0] <=> (1) H2[1]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn01678",
+  "dir": "<",
+  "loops": 47,
+  "new": 0,
+  "draft": 47,
+  "single_cut": 9,
+  "dg0": -422.3,
+  "err": 23901.19,
+  "dgm": -422.3,
+  "rev": "=",
+  "ec": [
+   "2.7.4.6"
+  ],
+  "name": "ATP:dUDP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) dUDP[0] <=> (1) ADP[0] + (1) dUTP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01706",
+  "dir": "<",
+  "loops": 46,
+  "new": 9,
+  "draft": 37,
+  "single_cut": 9,
+  "dg0": 424.6,
+  "err": 23901.58,
+  "dgm": 424.6,
+  "rev": "?",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "dUTP:cytidine 5'-phosphotransferase",
+  "definition": "(1) dUTP[0] + (1) Cytidine[0] <=> (1) CMP[0] + (1) H+[0] + (1) dUDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05740",
+  "dir": ">",
+  "loops": 44,
+  "new": 0,
+  "draft": 44,
+  "single_cut": 33,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "1,4-alpha-glucan-branching enzyme",
+  "definition": "(1) Phosphate[0] + (1) Glycogen[0] <=> (1) Glucose-1-phosphate[0] + (1) glycogen(n-1)[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08615",
+  "dir": ">",
+  "loops": 44,
+  "new": 0,
+  "draft": 44,
+  "single_cut": 33,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "2.4.1.21"
+  ],
+  "name": "glycogen synthase (ADPGlc)",
+  "definition": "(1) ADPglucose[0] + (1) glycogen(n-1)[0] <=> (1) ADP[0] + (1) Glycogen[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn13647",
+  "dir": "<",
+  "loops": 39,
+  "new": 39,
+  "draft": 0,
+  "single_cut": 38,
+  "dg0": -8.9,
+  "err": 4.34,
+  "dgm": -8.9,
+  "rev": "=",
+  "ec": null,
+  "name": "nitrite Reductase (Ubiquinole-8, periplasm)",
+  "definition": "(1) H+[0] + (1) Nitrite[0] + (3) Ubiquinol-8[0] <=> (2) H2O[0] + (1) NH3[0] + (3) Ubiquinone-8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05759",
+  "dir": ">",
+  "loops": 38,
+  "new": 0,
+  "draft": 38,
+  "single_cut": 38,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.12.7.2",
+   "1.12.99.-"
+  ],
+  "name": "hydrogen:ferredoxin oxidoreductase",
+  "definition": "(2) H+[0] + (2) Reducedferredoxin[0] <=> (2) Oxidizedferredoxin[0] + (1) H2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00515",
+  "dir": "<",
+  "loops": 36,
+  "new": 0,
+  "draft": 36,
+  "single_cut": 8,
+  "dg0": 0.7,
+  "err": 0.38,
+  "dgm": 0.7,
+  "rev": "=",
+  "ec": [
+   "2.7.4.6"
+  ],
+  "name": "ATP:IDP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) IDP[0] <=> (1) ADP[0] + (1) ITP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01541",
+  "dir": ">",
+  "loops": 34,
+  "new": 5,
+  "draft": 29,
+  "single_cut": 32,
+  "dg0": 0.5,
+  "err": 0.75,
+  "dgm": -3.6,
+  "rev": "=",
+  "ec": [
+   "3.2.2.3",
+   "3.2.2.8"
+  ],
+  "name": "Cytidine ribohydrolase",
+  "definition": "(1) H2O[0] + (1) H+[0] + (1) Cytidine[0] <=> (1) D-Ribose[0] + (1) Cytosine[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00543",
+  "dir": "<",
+  "loops": 32,
+  "new": 0,
+  "draft": 32,
+  "single_cut": 27,
+  "dg0": -5.0,
+  "err": 0.08,
+  "dgm": -5.0,
+  "rev": "?",
+  "ec": [
+   "1.1.1.1",
+   "1.1.1.71"
+  ],
+  "name": "ethanol:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) Ethanol[0] <=> (1) NADH[0] + (2) H+[0] + (1) Acetaldehyde[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn03517",
+  "dir": ">",
+  "loops": 32,
+  "new": 32,
+  "draft": 0,
+  "single_cut": 27,
+  "dg0": -6.3,
+  "err": 1.31,
+  "dgm": -6.3,
+  "rev": "=",
+  "ec": [
+   "1.1.2.8"
+  ],
+  "name": "ethanol:cytochrome c oxidoreductase",
+  "definition": "(1) Pyrroloquinoline-quinone[0] + (1) Ethanol[0] <=> (1) Acetaldehyde[0] + (1) PQQH2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08941",
+  "dir": ">",
+  "loops": 32,
+  "new": 0,
+  "draft": 32,
+  "single_cut": 0,
+  "dg0": 1.3,
+  "err": 0.46,
+  "dgm": 1.3,
+  "rev": "=",
+  "ec": null,
+  "name": "Maltodextrin phosphorylase (maltopentaose)",
+  "definition": "(1) Phosphate[0] + (1) Maltopentaose[0] <=> (1) Glucose-1-phosphate[0] + (1) Maltotetraose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00988",
+  "dir": ">",
+  "loops": 27,
+  "new": 0,
+  "draft": 27,
+  "single_cut": 20,
+  "dg0": 0.6,
+  "err": 0.37,
+  "dgm": 0.6,
+  "rev": "=",
+  "ec": [
+   "6.2.1.16"
+  ],
+  "name": "Acetoacetate:CoA ligase (AMP-forming)",
+  "definition": "(1) ATP[0] + (1) CoA[0] + (1) Acetoacetate[0] <=> (1) PPi[0] + (1) AMP[0] + (1) Acetoacetyl-CoA[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08942",
+  "dir": ">",
+  "loops": 27,
+  "new": 0,
+  "draft": 27,
+  "single_cut": 1,
+  "dg0": 1.3,
+  "err": 0.46,
+  "dgm": 1.3,
+  "rev": "=",
+  "ec": null,
+  "name": "Maltodextrin phosphorylase (maltohexaose)",
+  "definition": "(1) Phosphate[0] + (1) Maltohexaose[0] <=> (1) Glucose-1-phosphate[0] + (1) Maltopentaose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08935",
+  "dir": "<",
+  "loops": 25,
+  "new": 2,
+  "draft": 23,
+  "single_cut": 2,
+  "dg0": 2.7,
+  "err": 0.43,
+  "dgm": 6.8,
+  "rev": ">",
+  "ec": null,
+  "name": "Maltodextrin glucosidase (maltohexaose)",
+  "definition": "(1) H2O[0] + (1) Maltohexaose[0] => (1) D-Glucose[0] + (1) Maltopentaose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00697",
+  "dir": "<",
+  "loops": 24,
+  "new": 24,
+  "draft": 0,
+  "single_cut": 18,
+  "dg0": 6.7,
+  "err": 0.35,
+  "dgm": 10.8,
+  "rev": ">",
+  "ec": [
+   "3.6.1.21"
+  ],
+  "name": "ADP-glucose Glucose-1-phosphohydrolase",
+  "definition": "(1) H2O[0] + (1) ADPglucose[0] => (1) AMP[0] + (2) H+[0] + (1) Glucose-1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn26127",
+  "dir": ">",
+  "loops": 22,
+  "new": 0,
+  "draft": 22,
+  "single_cut": 2,
+  "dg0": 1.3,
+  "err": 0.46,
+  "dgm": 1.3,
+  "rev": "=",
+  "ec": [
+   "2.4.1.1"
+  ],
+  "name": "maltodextrin phosphorylase",
+  "definition": "(1) Phosphate[0] + (1) Maltotetraose[0] <=> (1) Glucose-1-phosphate[0] + (1) Amylotriose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08527",
+  "dir": ">",
+  "loops": 22,
+  "new": 0,
+  "draft": 22,
+  "single_cut": 22,
+  "dg0": -14.7,
+  "err": 1.3,
+  "dgm": -14.7,
+  "rev": ">",
+  "ec": [
+   "1.3.99.1"
+  ],
+  "name": "fumarate reductase",
+  "definition": "(1) Fumarate[0] + (1) Menaquinol 8[0] => (1) Succinate[0] + (1) Menaquinone 8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01366",
+  "dir": ">",
+  "loops": 22,
+  "new": 1,
+  "draft": 21,
+  "single_cut": 14,
+  "dg0": 0.9,
+  "err": 0.34,
+  "dgm": 0.9,
+  "rev": "=",
+  "ec": [
+   "2.4.2.2",
+   "2.4.2.3"
+  ],
+  "name": "Uridine:phosphate alpha-D-ribosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) H+[0] + (1) Uridine[0] <=> (1) Uracil[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08166",
+  "dir": "<",
+  "loops": 21,
+  "new": 21,
+  "draft": 0,
+  "single_cut": 17,
+  "dg0": 20.4,
+  "err": 1.5,
+  "dgm": 20.4,
+  "rev": ">",
+  "ec": null,
+  "name": "L-aspartate oxidase",
+  "definition": "(1) L-Aspartate[0] + (1) Ubiquinone-8[0] => (1) Iminoaspartate[0] + (1) Ubiquinol-8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00500",
+  "dir": ">",
+  "loops": 21,
+  "new": 1,
+  "draft": 20,
+  "single_cut": 11,
+  "dg0": 5.7,
+  "err": 0.54,
+  "dgm": 5.7,
+  "rev": "?",
+  "ec": [
+   "1.1.1.28"
+  ],
+  "name": "(R)-Lactate:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) D-Lactate[0] <=> (1) NADH[0] + (1) Pyruvate[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00290",
+  "dir": "<",
+  "loops": 21,
+  "new": 20,
+  "draft": 1,
+  "single_cut": 17,
+  "dg0": -3.0,
+  "err": 0.17,
+  "dgm": -3.0,
+  "rev": "?",
+  "ec": [
+   "2.8.3.5"
+  ],
+  "name": "succinyl-CoA:acetoacetate CoA-transferase",
+  "definition": "(1) Succinyl-CoA[0] + (1) Acetoacetate[0] <=> (1) Succinate[0] + (1) Acetoacetyl-CoA[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00847",
+  "dir": ">",
+  "loops": 21,
+  "new": 20,
+  "draft": 1,
+  "single_cut": 18,
+  "dg0": -3.6,
+  "err": 1.54,
+  "dgm": -3.6,
+  "rev": "=",
+  "ec": [
+   "1.1.99.8"
+  ],
+  "name": "rxn00847",
+  "definition": "(1) Pyrroloquinoline-quinone[0] + (1) Methanol[0] <=> (1) Formaldehyde[0] + (1) PQQH2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05119",
+  "dir": ">",
+  "loops": 20,
+  "new": 1,
+  "draft": 19,
+  "single_cut": 3,
+  "dg0": 13.3,
+  "err": 0.61,
+  "dgm": 13.3,
+  "rev": "<",
+  "ec": [
+   "1.4.1.21"
+  ],
+  "name": "L-aspartate:NAD+ oxidoreductase (deaminating)",
+  "definition": "(1) NAD[0] + (1) L-Aspartate[0] <= (1) NADH[0] + (2) H+[0] + (1) Iminoaspartate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00146",
+  "dir": "<",
+  "loops": 20,
+  "new": 18,
+  "draft": 2,
+  "single_cut": 13,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.1.2.4"
+  ],
+  "name": "(R)-Lactate:ferricytochrome-c 2-oxidoreductase",
+  "definition": "(2) Cytochrome c3+[0] + (1) D-Lactate[0] <=> (1) Pyruvate[0] + (2) H+[0] + (2) Cytochrome c2+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08934",
+  "dir": "<",
+  "loops": 20,
+  "new": 0,
+  "draft": 20,
+  "single_cut": 0,
+  "dg0": 2.7,
+  "err": 0.43,
+  "dgm": 6.8,
+  "rev": ">",
+  "ec": null,
+  "name": "Maltodextrin glucosidase (maltopentaose)",
+  "definition": "(1) H2O[0] + (1) Maltopentaose[0] => (1) D-Glucose[0] + (1) Maltotetraose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn17445",
+  "dir": ">",
+  "loops": 20,
+  "new": 0,
+  "draft": 20,
+  "single_cut": 18,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "2.3.1.101"
+  ],
+  "name": "formylmethanofuran-tetrahydromethanopterin formyltransferase",
+  "definition": "(1) H+[0] + (1) H4MPT[0] + (1) Formyl-methanofurans[0] <=> (1) 5-Formyl-H4MPT[0] + (1) Methanofurans[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn46184",
+  "dir": "<",
+  "loops": 20,
+  "new": 0,
+  "draft": 20,
+  "single_cut": 18,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.2.7.12"
+  ],
+  "name": "",
+  "definition": "(1) H2O[0] + (1) Formyl-methanofurans[0] + (2) Oxidized-ferredoxins[0] <=> (1) CO2[0] + (1) H+[0] + (1) Methanofurans[0] + (2) Reduced-ferredoxins[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00430",
+  "dir": "<",
+  "loops": 20,
+  "new": 20,
+  "draft": 0,
+  "single_cut": 17,
+  "dg0": -7.8,
+  "err": 0.85,
+  "dgm": -7.8,
+  "rev": "=",
+  "ec": [
+   "1.1.1.244"
+  ],
+  "name": "methanol:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) Methanol[0] <=> (1) NADH[0] + (1) Formaldehyde[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00695",
+  "dir": ">",
+  "loops": 20,
+  "new": 0,
+  "draft": 20,
+  "single_cut": 13,
+  "dg0": -1.8,
+  "err": 0.35,
+  "dgm": -1.8,
+  "rev": "=",
+  "ec": [
+   "2.7.7.27"
+  ],
+  "name": "ATP:alpha-D-glucose-1-phosphate adenylyltransferase",
+  "definition": "(1) ATP[0] + (1) H+[0] + (1) Glucose-1-phosphate[0] <=> (1) PPi[0] + (1) ADPglucose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00007",
+  "dir": "<",
+  "loops": 20,
+  "new": 20,
+  "draft": 0,
+  "single_cut": 20,
+  "dg0": 2.7,
+  "err": 0.28,
+  "dgm": 6.8,
+  "rev": ">",
+  "ec": [
+   "3.2.1.28"
+  ],
+  "name": "alpha,alpha-trehalose glucohydrolase",
+  "definition": "(1) H2O[0] + (1) TRHL[0] => (2) D-Glucose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01134",
+  "dir": "<",
+  "loops": 20,
+  "new": 0,
+  "draft": 20,
+  "single_cut": 20,
+  "dg0": 0.6,
+  "err": 0.47,
+  "dgm": 0.6,
+  "rev": "=",
+  "ec": [
+   "5.4.99.16"
+  ],
+  "name": "Maltose alpha-D-glucosylmutase",
+  "definition": "(1) Maltose[0] <=> (1) TRHL[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00797",
+  "dir": "<",
+  "loops": 20,
+  "new": 0,
+  "draft": 20,
+  "single_cut": 11,
+  "dg0": 2.9,
+  "err": 0.58,
+  "dgm": 7.0,
+  "rev": ">",
+  "ec": [
+   "3.2.2.3",
+   "3.2.2.8"
+  ],
+  "name": "Uridine ribohydrolase",
+  "definition": "(1) H2O[0] + (1) H+[0] + (1) Uridine[0] => (1) Uracil[0] + (1) D-Ribose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn13648",
+  "dir": "<",
+  "loops": 19,
+  "new": 19,
+  "draft": 0,
+  "single_cut": 18,
+  "dg0": 90.1,
+  "err": 3.69,
+  "dgm": 90.1,
+  "rev": ">",
+  "ec": null,
+  "name": "nitrite Reductase (Menaquinole-8, periplasm)",
+  "definition": "(1) H+[0] + (1) Nitrite[0] + (3) Menaquinol 8[0] => (2) H2O[0] + (1) NH3[0] + (3) Menaquinone 8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02431",
+  "dir": "<",
+  "loops": 19,
+  "new": 1,
+  "draft": 18,
+  "single_cut": 18,
+  "dg0": -6.3,
+  "err": 1.98,
+  "dgm": -6.3,
+  "rev": "?",
+  "ec": [
+   "2.3.1.101"
+  ],
+  "name": "Formylmethanofuran:5,6,7,8-tetrahydromethanopterin 5-formyltransferase",
+  "definition": "(2) H+[0] + (1) Formylmethanofuran[0] + (1) H4MPT[0] <=> (1) Methanofuran[0] + (1) 5-Formyl-H4MPT[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn11938",
+  "dir": ">",
+  "loops": 19,
+  "new": 0,
+  "draft": 19,
+  "single_cut": 14,
+  "dg0": -8.4,
+  "err": 1.57,
+  "dgm": -12.5,
+  "rev": ">",
+  "ec": [
+   "1.2.99.5"
+  ],
+  "name": "Formylmethanofuran:(NAD) oxidoreductase",
+  "definition": "(1) H2O[0] + (1) NAD[0] + (1) Formylmethanofuran[0] => (1) NADH[0] + (1) CO2[0] + (1) Methanofuran[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00770",
+  "dir": "<",
+  "loops": 18,
+  "new": 0,
+  "draft": 18,
+  "single_cut": 8,
+  "dg0": 0.0,
+  "err": 0.38,
+  "dgm": 0.0,
+  "rev": "?",
+  "ec": [
+   "2.7.6.1"
+  ],
+  "name": "ATP:D-ribose-5-phosphate diphosphotransferase",
+  "definition": "(1) ATP[0] + (1) ribose-5-phosphate[0] <=> (1) AMP[0] + (1) H+[0] + (1) PRPP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00941",
+  "dir": ">",
+  "loops": 18,
+  "new": 1,
+  "draft": 17,
+  "single_cut": 8,
+  "dg0": 1.7,
+  "err": 1.32,
+  "dgm": 1.7,
+  "rev": "=",
+  "ec": [
+   "2.4.2.12"
+  ],
+  "name": "nicotinamide-D-ribonucleotide:diphosphate phospho-alpha-D-ribosyltransferase",
+  "definition": "(1) PPi[0] + (1) Nicotinamide ribonucleotide[0] <=> (1) PRPP[0] + (1) Nicotinamide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn03079",
+  "dir": ">",
+  "loops": 18,
+  "new": 1,
+  "draft": 17,
+  "single_cut": 15,
+  "dg0": 0.7,
+  "err": 2.68,
+  "dgm": 0.7,
+  "rev": "=",
+  "ec": [
+   "1.12.98.2",
+   "1.5.98.1",
+   "1.5.99.9"
+  ],
+  "name": "5,10-Methylenetetrahydromethanopterin:coenzyme-F420 oxidoreductase",
+  "definition": "(1) H+[0] + (1) Coenzyme F420[0] + (1) 5,10-Methylenetetrahydromethanopterin[0] <=> (1) Reduced coenzyme F420[0] + (1) 5,10-Methenyltetrahydromethanopterin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn07848",
+  "dir": "<",
+  "loops": 18,
+  "new": 18,
+  "draft": 0,
+  "single_cut": 15,
+  "dg0": -2.0,
+  "err": 0.96,
+  "dgm": -2.0,
+  "rev": "=",
+  "ec": [
+   "1.5.1.-"
+  ],
+  "name": "R08059",
+  "definition": "(1) NADP[0] + (1) 5,10-Methylenetetrahydromethanopterin[0] <=> (1) NADPH[0] + (2) H+[0] + (1) 5,10-Methenyltetrahydromethanopterin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00285",
+  "dir": "<",
+  "loops": 18,
+  "new": 0,
+  "draft": 18,
+  "single_cut": 14,
+  "dg0": 0.2,
+  "err": 0.34,
+  "dgm": 0.2,
+  "rev": "=",
+  "ec": [
+   "6.2.1.5"
+  ],
+  "name": "Succinate:CoA ligase (ADP-forming)",
+  "definition": "(1) ATP[0] + (1) CoA[0] + (1) Succinate[0] <=> (1) ADP[0] + (1) Phosphate[0] + (1) Succinyl-CoA[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01301",
+  "dir": "<",
+  "loops": 18,
+  "new": 0,
+  "draft": 18,
+  "single_cut": 0,
+  "dg0": -5.4,
+  "err": 0.44,
+  "dgm": -5.4,
+  "rev": "?",
+  "ec": [
+   "1.1.1.3"
+  ],
+  "name": "L-Homoserine:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) L-Homoserine[0] <=> (1) NADH[0] + (2) H+[0] + (1) L-Aspartate4-semialdehyde[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01302",
+  "dir": ">",
+  "loops": 18,
+  "new": 0,
+  "draft": 18,
+  "single_cut": 0,
+  "dg0": 5.4,
+  "err": 0.44,
+  "dgm": 5.4,
+  "rev": "?",
+  "ec": [
+   "1.1.1.3"
+  ],
+  "name": "L-homoserine:NADP+ oxidoreductase",
+  "definition": "(1) NADP[0] + (1) L-Homoserine[0] <=> (1) NADPH[0] + (2) H+[0] + (1) L-Aspartate4-semialdehyde[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08933",
+  "dir": "<",
+  "loops": 16,
+  "new": 0,
+  "draft": 16,
+  "single_cut": 2,
+  "dg0": 2.7,
+  "err": 0.43,
+  "dgm": 6.8,
+  "rev": ">",
+  "ec": null,
+  "name": "Maltodextrin glucosidase (maltotetraose)",
+  "definition": "(1) H2O[0] + (1) Maltotetraose[0] => (1) D-Glucose[0] + (1) Amylotriose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn12822",
+  "dir": "<",
+  "loops": 16,
+  "new": 0,
+  "draft": 16,
+  "single_cut": 10,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.4.7.1"
+  ],
+  "name": "L-glutamate:ferredoxin oxidoreductase (transaminating)",
+  "definition": "(2) L-Glutamate[0] + (2) Oxidizedferredoxin[0] <=> (1) 2-Oxoglutarate[0] + (1) L-Glutamine[0] + (3) H+[0] + (2) Reducedferredoxin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn06299",
+  "dir": "<",
+  "loops": 16,
+  "new": 0,
+  "draft": 16,
+  "single_cut": 15,
+  "dg0": 10.2,
+  "err": 2.64,
+  "dgm": 6.1,
+  "rev": "?",
+  "ec": [
+   "1.12.98.1"
+  ],
+  "name": "Hydrogen:Coenzyme F420 oxidoreductase",
+  "definition": "(1) H+[0] + (1) Coenzyme F420[0] + (1) H2[0] <=> (1) Reduced coenzyme F420[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00006",
+  "dir": ">",
+  "loops": 16,
+  "new": 9,
+  "draft": 7,
+  "single_cut": 15,
+  "dg0": -45.2,
+  "err": 1.74,
+  "dgm": -41.1,
+  "rev": ">",
+  "ec": [
+   "1.11.1.21",
+   "1.11.1.6"
+  ],
+  "name": "hydrogen-peroxide:hydrogen-peroxide oxidoreductase",
+  "definition": "(2) H2O2[0] => (2) H2O[0] + (1) O2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00427",
+  "dir": "<",
+  "loops": 16,
+  "new": 16,
+  "draft": 0,
+  "single_cut": 13,
+  "dg0": 68.7,
+  "err": 1.21,
+  "dgm": 64.6,
+  "rev": ">",
+  "ec": [
+   "1.11.1.21",
+   "1.11.1.6",
+   "1.11.1.7"
+  ],
+  "name": "methanol:hydrogen-peroxide oxidoreductase",
+  "definition": "(1) H2O2[0] + (1) Methanol[0] => (2) H2O[0] + (1) Formaldehyde[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn09272",
+  "dir": ">",
+  "loops": 15,
+  "new": 0,
+  "draft": 15,
+  "single_cut": 1,
+  "dg0": -18.4,
+  "err": 1.51,
+  "dgm": -18.4,
+  "rev": ">",
+  "ec": [
+   "1.3.5.1",
+   "1.3.99.1"
+  ],
+  "name": "fumarate reductase complex (i.e. FRD, involved in anaerobic respiration, repressed in aerobic respiration)",
+  "definition": "(1) Succinate[0] + (1) Ubiquinone-8[0] => (1) Fumarate[0] + (1) Ubiquinol-8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00430",
+  "dir": ">",
+  "loops": 15,
+  "new": 15,
+  "draft": 0,
+  "single_cut": 10,
+  "dg0": 7.8,
+  "err": 0.85,
+  "dgm": 7.8,
+  "rev": "=",
+  "ec": [
+   "1.1.1.244"
+  ],
+  "name": "methanol:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) Methanol[0] <=> (1) NADH[0] + (1) Formaldehyde[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01363",
+  "dir": "<",
+  "loops": 15,
+  "new": 0,
+  "draft": 15,
+  "single_cut": 0,
+  "dg0": -3.9,
+  "err": 0.76,
+  "dgm": -3.9,
+  "rev": "?",
+  "ec": [
+   "1.1.1.24",
+   "1.1.1.282"
+  ],
+  "name": "L-quinate:NAD+ 3-oxidoreductase",
+  "definition": "(1) NAD[0] + (1) Quinate[0] <=> (1) NADH[0] + (2) H+[0] + (1) 5-Dehydroquinate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01364",
+  "dir": ">",
+  "loops": 15,
+  "new": 15,
+  "draft": 0,
+  "single_cut": 15,
+  "dg0": -7.5,
+  "err": 1.51,
+  "dgm": -7.5,
+  "rev": "?",
+  "ec": [
+   "1.1.5.8",
+   "1.1.99.25"
+  ],
+  "name": "Quinate:pyrroloquinoline-quinone 3-oxidoreductase",
+  "definition": "(1) Pyrroloquinoline-quinone[0] + (1) Quinate[0] <=> (1) 5-Dehydroquinate[0] + (1) PQQH2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00940",
+  "dir": "<",
+  "loops": 14,
+  "new": 14,
+  "draft": 0,
+  "single_cut": 4,
+  "dg0": 6.8,
+  "err": 1.3,
+  "dgm": 10.9,
+  "rev": ">",
+  "ec": [
+   "3.2.2.14",
+   "3.2.2.6"
+  ],
+  "name": "Nicotinamide D-ribonucleotide phosphoribohydrolase",
+  "definition": "(1) H2O[0] + (1) Nicotinamide ribonucleotide[0] => (1) ribose-5-phosphate[0] + (1) Nicotinamide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn45223",
+  "dir": ">",
+  "loops": 14,
+  "new": 0,
+  "draft": 14,
+  "single_cut": 14,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "",
+  "definition": "(2) ADP[0] + (2) Phosphate[0] + (1) Divinyl chlorophyllide a[0] + (2) Oxidized-ferredoxins[0] <=> (2) H2O[0] + (2) ATP[0] + (1) Divinylprotochlorophyllide[0] + (2) Reduced-ferredoxins[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00145",
+  "dir": "<",
+  "loops": 14,
+  "new": 6,
+  "draft": 8,
+  "single_cut": 10,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.1.2.3"
+  ],
+  "name": "(S)-Lactate:ferricytochrome-c 2-oxidoreductase",
+  "definition": "(2) Cytochrome c3+[0] + (1) L-Lactate[0] <=> (1) Pyruvate[0] + (2) H+[0] + (2) Cytochrome c2+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn04162",
+  "dir": "<",
+  "loops": 13,
+  "new": 7,
+  "draft": 6,
+  "single_cut": 13,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.3.1.33"
+  ],
+  "name": "chlorophyllide-a:NADP+ 7,8-oxidoreductase",
+  "definition": "(1) NADP[0] + (1) Divinyl chlorophyllide a[0] <=> (1) NADPH[0] + (2) H+[0] + (1) Divinylprotochlorophyllide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn09176",
+  "dir": ">",
+  "loops": 12,
+  "new": 0,
+  "draft": 12,
+  "single_cut": 5,
+  "dg0": -2.3,
+  "err": 0.08,
+  "dgm": -2.3,
+  "rev": "=",
+  "ec": [
+   "2.7.4.1"
+  ],
+  "name": "polyphosphate kinase",
+  "definition": "(1) ATP[0] + (1) Phosphate[0] <=> (1) ADP[0] + (1) PPi[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08127",
+  "dir": ">",
+  "loops": 12,
+  "new": 0,
+  "draft": 12,
+  "single_cut": 0,
+  "dg0": -0.6,
+  "err": 0.56,
+  "dgm": -0.6,
+  "rev": "=",
+  "ec": [
+   "2.4.1.25",
+   "2.4.1.8",
+   "3.2.1.20",
+   "4.2.1.131"
+  ],
+  "name": "Amylomaltase (maltotetraose)",
+  "definition": "(1) Maltose[0] + (1) Maltotetraose[0] <=> (1) D-Glucose[0] + (1) Maltopentaose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00775",
+  "dir": ">",
+  "loops": 11,
+  "new": 0,
+  "draft": 11,
+  "single_cut": 10,
+  "dg0": -6.3,
+  "err": 0.95,
+  "dgm": -10.4,
+  "rev": ">",
+  "ec": [
+   "3.6.1.-",
+   "3.6.1.13",
+   "3.6.1.21",
+   "3.6.1.53"
+  ],
+  "name": "ADP-ribose ribophosphohydrolase",
+  "definition": "(1) H2O[0] + (1) ADPribose[0] => (1) AMP[0] + (2) H+[0] + (1) ribose-5-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01375",
+  "dir": "<",
+  "loops": 11,
+  "new": 11,
+  "draft": 0,
+  "single_cut": 10,
+  "dg0": 3.7,
+  "err": 0.98,
+  "dgm": 7.8,
+  "rev": ">",
+  "ec": [
+   "3.6.1.21"
+  ],
+  "name": "R01885",
+  "definition": "(1) H2O[0] + (1) ADPribose[0] => (1) AMP[0] + (2) H+[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00085",
+  "dir": ">",
+  "loops": 10,
+  "new": 0,
+  "draft": 10,
+  "single_cut": 0,
+  "dg0": 12.0,
+  "err": 0.24,
+  "dgm": 12.0,
+  "rev": "=",
+  "ec": [
+   "1.4.1.13"
+  ],
+  "name": "L-Glutamate:NADP+ oxidoreductase (transaminating)",
+  "definition": "(1) NADP[0] + (2) L-Glutamate[0] <=> (1) NADPH[0] + (1) 2-Oxoglutarate[0] + (1) L-Glutamine[0] + (3) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00176",
+  "dir": ">",
+  "loops": 10,
+  "new": 10,
+  "draft": 0,
+  "single_cut": 7,
+  "dg0": -279.2,
+  "err": 23901.38,
+  "dgm": -279.2,
+  "rev": "?",
+  "ec": [
+   "6.2.1.1"
+  ],
+  "name": "acetyl adenylate:CoA acetyltransferase",
+  "definition": "(1) CoA[0] + (1) Acetyl adenylate[0] <=> (1) AMP[0] + (1) Acetyl-CoA[0] + (1) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00232",
+  "dir": "<",
+  "loops": 10,
+  "new": 10,
+  "draft": 0,
+  "single_cut": 7,
+  "dg0": 286.4,
+  "err": 23901.39,
+  "dgm": 290.5,
+  "rev": ">",
+  "ec": [
+   "3.6.1.20"
+  ],
+  "name": "5'-acetylphosphoadenosine acetylhydrolase",
+  "definition": "(1) H2O[0] + (1) Acetyl adenylate[0] => (1) AMP[0] + (1) Acetate[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00014",
+  "dir": "<",
+  "loops": 10,
+  "new": 0,
+  "draft": 10,
+  "single_cut": 10,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.11.1.5"
+  ],
+  "name": "ferrocytochrome-c:hydrogen-peroxide oxidoreductase",
+  "definition": "(1) H2O2[0] + (2) H+[0] + (2) Cytochrome c2+[0] <=> (2) H2O[0] + (2) Cytochrome c3+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn14426",
+  "dir": ">",
+  "loops": 10,
+  "new": 0,
+  "draft": 10,
+  "single_cut": 9,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome oxidase cbb3 (Ubiquinol-8: 2 protons)",
+  "definition": "(0.5) O2[0] + (4) H+[0] + (1) Cytochrome-cbb-red[0] <=> (1) H2O[0] + (2) H+[1] + (1) Cytochrome-cbb-ox[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn00288",
+  "dir": ">",
+  "loops": 9,
+  "new": 0,
+  "draft": 9,
+  "single_cut": 0,
+  "dg0": 20.3,
+  "err": 1.87,
+  "dgm": 20.3,
+  "rev": "<",
+  "ec": [
+   "1.3.99.1"
+  ],
+  "name": "Succinate:(acceptor) oxidoreductase",
+  "definition": "(1) FAD[0] + (1) Succinate[0] + (1) H+[0] <= (1) Fumarate[0] + (1) FADH2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn14418",
+  "dir": ">",
+  "loops": 8,
+  "new": 0,
+  "draft": 8,
+  "single_cut": 5,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome-bd reductase (ubiquinol: 2 protons)",
+  "definition": "(1) Ubiquinol-8[0] + (1) Cytochrome-bd-ox[0] <=> (2) H+[1] + (1) Ubiquinone-8[0] + (1) Cytochrome-bd-red[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn14419",
+  "dir": ">",
+  "loops": 8,
+  "new": 0,
+  "draft": 8,
+  "single_cut": 7,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome-bd oxidase (2 protons translocated)",
+  "definition": "(0.5) O2[0] + (4) H+[0] + (1) Cytochrome-bd-red[0] <=> (1) H2O[0] + (2) H+[1] + (1) Cytochrome-bd-ox[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn00840",
+  "dir": "<",
+  "loops": 8,
+  "new": 8,
+  "draft": 0,
+  "single_cut": 3,
+  "dg0": -5.6,
+  "err": 0.55,
+  "dgm": -5.6,
+  "rev": "=",
+  "ec": [
+   "2.7.1.40"
+  ],
+  "name": "dATP:pyruvate 2-O-phosphotransferase",
+  "definition": "(1) Pyruvate[0] + (1) dATP[0] <=> (1) Phosphoenolpyruvate[0] + (1) H+[0] + (1) dADP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00499",
+  "dir": ">",
+  "loops": 8,
+  "new": 0,
+  "draft": 8,
+  "single_cut": 2,
+  "dg0": 6.4,
+  "err": 0.12,
+  "dgm": 6.4,
+  "rev": "?",
+  "ec": [
+   "1.1.1.27"
+  ],
+  "name": "(S)-Lactate:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) L-Lactate[0] <=> (1) NADH[0] + (1) Pyruvate[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn60859",
+  "dir": ">",
+  "loops": 7,
+  "new": 0,
+  "draft": 7,
+  "single_cut": 5,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "Cytc bb3",
+  "definition": "(2) Cytochrome c2+[0] + (1) Cytochrome-cbb-ox[0] <=> (2) Cytochrome c3+[0] + (1) Cytochrome-cbb-red[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01226",
+  "dir": "<",
+  "loops": 7,
+  "new": 0,
+  "draft": 7,
+  "single_cut": 0,
+  "dg0": 1.0,
+  "err": 0.71,
+  "dgm": 5.1,
+  "rev": "=",
+  "ec": [
+   "3.2.2.1",
+   "3.2.2.8"
+  ],
+  "name": "Guanosine ribohydrolase",
+  "definition": "(1) H2O[0] + (1) Guanosine[0] <=> (1) D-Ribose[0] + (1) Guanine[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01548",
+  "dir": ">",
+  "loops": 7,
+  "new": 0,
+  "draft": 7,
+  "single_cut": 0,
+  "dg0": 2.8,
+  "err": 0.54,
+  "dgm": 2.8,
+  "rev": "<",
+  "ec": [
+   "2.4.2.1",
+   "2.4.2.15"
+  ],
+  "name": "guanosine:phosphate alpha-D-ribosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) Guanosine[0] <= (1) Guanine[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00378",
+  "dir": "<",
+  "loops": 6,
+  "new": 6,
+  "draft": 0,
+  "single_cut": 6,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.8.2.1"
+  ],
+  "name": "Sulfite:ferricytochrome-c oxidoreductase",
+  "definition": "(1) H2O[0] + (1) Sulfite[0] + (2) Cytochrome c3+[0] <=> (1) Sulfate[0] + (3) H+[0] + (2) Cytochrome c2+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn20627",
+  "dir": "<",
+  "loops": 6,
+  "new": 0,
+  "draft": 6,
+  "single_cut": 6,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.3.3.4"
+  ],
+  "name": "protoporphyrinogen oxidase",
+  "definition": "(3) O2[0] + (1) ProtoporphyrinogenIX[0] <=> (3) H2O2[0] + (1) Protoporphyrin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08126",
+  "dir": ">",
+  "loops": 6,
+  "new": 0,
+  "draft": 6,
+  "single_cut": 0,
+  "dg0": -0.6,
+  "err": 0.56,
+  "dgm": -0.6,
+  "rev": "=",
+  "ec": [
+   "2.4.1.25",
+   "2.4.1.8",
+   "3.2.1.20",
+   "4.2.1.131"
+  ],
+  "name": "Amylomaltase (maltotriose)",
+  "definition": "(1) Maltose[0] + (1) Amylotriose[0] <=> (1) D-Glucose[0] + (1) Maltotetraose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00102",
+  "dir": ">",
+  "loops": 6,
+  "new": 5,
+  "draft": 1,
+  "single_cut": 6,
+  "dg0": 0.0,
+  "err": 0.82,
+  "dgm": 0.0,
+  "rev": "=",
+  "ec": [
+   "4.2.1.1"
+  ],
+  "name": "carbonate hydro-lyase (carbon-dioxide-forming)",
+  "definition": "(1) H+[0] + (1) H2CO3[0] <=> (1) H2O[0] + (1) CO2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00250",
+  "dir": "<",
+  "loops": 6,
+  "new": 0,
+  "draft": 6,
+  "single_cut": 6,
+  "dg0": 3.3,
+  "err": 0.19,
+  "dgm": 3.3,
+  "rev": "=",
+  "ec": [
+   "6.4.1.1"
+  ],
+  "name": "Pyruvate:carbon-dioxide ligase (ADP-forming)",
+  "definition": "(1) ATP[0] + (1) Pyruvate[0] + (1) H2CO3[0] <=> (1) ADP[0] + (1) Phosphate[0] + (1) Oxaloacetate[0] + (1) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00251",
+  "dir": "<",
+  "loops": 6,
+  "new": 6,
+  "draft": 0,
+  "single_cut": 6,
+  "dg0": -9.8,
+  "err": 0.84,
+  "dgm": -9.8,
+  "rev": "<",
+  "ec": [
+   "4.1.1.31"
+  ],
+  "name": "phosphate:oxaloacetate carboxy-lyase (adding phosphate;phosphoenolpyruvate-forming)",
+  "definition": "(1) Phosphate[0] + (1) Oxaloacetate[0] + (1) H+[0] <= (1) H2O[0] + (1) CO2[0] + (1) Phosphoenolpyruvate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01740",
+  "dir": "<",
+  "loops": 5,
+  "new": 0,
+  "draft": 5,
+  "single_cut": 4,
+  "dg0": -2.3,
+  "err": 0.34,
+  "dgm": -2.3,
+  "rev": "=",
+  "ec": [
+   "1.1.1.25",
+   "1.1.1.282"
+  ],
+  "name": "Shikimate:NADP+ 3-oxidoreductase",
+  "definition": "(1) NADP[0] + (1) Shikimate[0] <=> (1) NADPH[0] + (2) H+[0] + (1) 3-Dehydroshikimate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01742",
+  "dir": ">",
+  "loops": 5,
+  "new": 4,
+  "draft": 1,
+  "single_cut": 4,
+  "dg0": -9.1,
+  "err": 1.35,
+  "dgm": -9.1,
+  "rev": "?",
+  "ec": [
+   "1.1.5.8",
+   "1.1.99.25"
+  ],
+  "name": "Shikimate:pyrroloquinoline-quinone 3-oxidoreductase",
+  "definition": "(1) Pyrroloquinoline-quinone[0] + (1) Shikimate[0] <=> (1) PQQH2[0] + (1) 3-Dehydroshikimate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00154",
+  "dir": "<",
+  "loops": 5,
+  "new": 0,
+  "draft": 5,
+  "single_cut": 5,
+  "dg0": 8.9,
+  "err": 0.85,
+  "dgm": 8.9,
+  "rev": "=",
+  "ec": [
+   "1.2.1.-",
+   "1.2.1.M10",
+   "1.2.4.1",
+   "1.8.1.4",
+   "2.3.1.12"
+  ],
+  "name": "pyruvate:NAD+ 2-oxidoreductase (CoA-acetylating)",
+  "definition": "(1) NAD[0] + (1) CoA[0] + (1) Pyruvate[0] <=> (1) NADH[0] + (1) CO2[0] + (1) Acetyl-CoA[0] + (1) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00542",
+  "dir": ">",
+  "loops": 5,
+  "new": 5,
+  "draft": 0,
+  "single_cut": 5,
+  "dg0": 6.0,
+  "err": 0.48,
+  "dgm": 1.9,
+  "rev": "=",
+  "ec": [
+   "4.1.2.36"
+  ],
+  "name": "(S)-lactate acetaldehyde-lyase (formate-forming)",
+  "definition": "(1) L-Lactate[0] <=> (1) Formate[0] + (1) Acetaldehyde[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00990",
+  "dir": ">",
+  "loops": 5,
+  "new": 4,
+  "draft": 1,
+  "single_cut": 2,
+  "dg0": -2.0,
+  "err": 0.36,
+  "dgm": -2.0,
+  "rev": "=",
+  "ec": [
+   "2.8.3.-",
+   "2.8.3.8"
+  ],
+  "name": "Acetoacetyl-CoA:acetate CoA-transferase",
+  "definition": "(1) Acetate[0] + (1) Acetoacetyl-CoA[0] <=> (1) Acetyl-CoA[0] + (1) Acetoacetate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn44357",
+  "dir": ">",
+  "loops": 5,
+  "new": 0,
+  "draft": 5,
+  "single_cut": 5,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.8.5.6"
+  ],
+  "name": "",
+  "definition": "(1) H2O[0] + (1) Sulfite[0] + (1) Menaquinones[0] <=> (1) Sulfate[0] + (1) H+[0] + (1) Menaquinols[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00069",
+  "dir": ">",
+  "loops": 5,
+  "new": 5,
+  "draft": 0,
+  "single_cut": 5,
+  "dg0": 12.0,
+  "err": 0.23,
+  "dgm": 12.0,
+  "rev": "=",
+  "ec": [
+   "1.4.1.14"
+  ],
+  "name": "L-glutamate:NAD+ oxidoreductase (transaminating)",
+  "definition": "(1) NAD[0] + (2) L-Glutamate[0] <=> (1) NADH[0] + (1) 2-Oxoglutarate[0] + (1) L-Glutamine[0] + (3) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00014",
+  "dir": ">",
+  "loops": 5,
+  "new": 0,
+  "draft": 5,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.11.1.5"
+  ],
+  "name": "ferrocytochrome-c:hydrogen-peroxide oxidoreductase",
+  "definition": "(1) H2O2[0] + (2) H+[0] + (2) Cytochrome c2+[0] <=> (2) H2O[0] + (2) Cytochrome c3+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01354",
+  "dir": "<",
+  "loops": 5,
+  "new": 5,
+  "draft": 0,
+  "single_cut": 3,
+  "dg0": -3.6,
+  "err": 0.78,
+  "dgm": -3.6,
+  "rev": "=",
+  "ec": [
+   "2.7.1.40"
+  ],
+  "name": "dGTP:pyruvate 2-O-phosphotransferase",
+  "definition": "(1) Pyruvate[0] + (1) dGTP[0] <=> (1) Phosphoenolpyruvate[0] + (1) H+[0] + (1) dGDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00929",
+  "dir": ">",
+  "loops": 4,
+  "new": 0,
+  "draft": 4,
+  "single_cut": 0,
+  "dg0": 12.0,
+  "err": 0.76,
+  "dgm": 12.0,
+  "rev": "<",
+  "ec": [
+   "1.5.1.2"
+  ],
+  "name": "L-Proline:NAD+ 5-oxidoreductase",
+  "definition": "(1) NAD[0] + (1) L-Proline[0] <= (1) NADH[0] + (3) H+[0] + (1) 1-Pyrroline-5-carboxylate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn09188",
+  "dir": "<",
+  "loops": 4,
+  "new": 0,
+  "draft": 4,
+  "single_cut": 0,
+  "dg0": -17.0,
+  "err": 1.96,
+  "dgm": -17.0,
+  "rev": "<",
+  "ec": [
+   "1.5.99.8"
+  ],
+  "name": "Proline dehydrogenase",
+  "definition": "(1) FAD[0] + (1) L-Proline[0] <= (1) FADH2[0] + (1) 1-Pyrroline-5-carboxylate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00929",
+  "dir": "<",
+  "loops": 4,
+  "new": 0,
+  "draft": 4,
+  "single_cut": 0,
+  "dg0": -12.0,
+  "err": 0.76,
+  "dgm": -12.0,
+  "rev": "<",
+  "ec": [
+   "1.5.1.2"
+  ],
+  "name": "L-Proline:NAD+ 5-oxidoreductase",
+  "definition": "(1) NAD[0] + (1) L-Proline[0] <= (1) NADH[0] + (3) H+[0] + (1) 1-Pyrroline-5-carboxylate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00931",
+  "dir": ">",
+  "loops": 4,
+  "new": 0,
+  "draft": 4,
+  "single_cut": 0,
+  "dg0": 12.0,
+  "err": 0.76,
+  "dgm": 12.0,
+  "rev": "?",
+  "ec": [
+   "1.5.1.2"
+  ],
+  "name": "L-Proline:NADP+ 5-oxidoreductase",
+  "definition": "(1) NADP[0] + (1) L-Proline[0] <=> (1) NADPH[0] + (3) H+[0] + (1) 1-Pyrroline-5-carboxylate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02304",
+  "dir": ">",
+  "loops": 4,
+  "new": 0,
+  "draft": 4,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.3.3.4"
+  ],
+  "name": "protoporphyrinogen-IX:oxygen oxidoreductase",
+  "definition": "(3) O2[0] + (2) ProtoporphyrinogenIX[0] <=> (6) H2O[0] + (2) Protoporphyrin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn13648",
+  "dir": ">",
+  "loops": 4,
+  "new": 4,
+  "draft": 0,
+  "single_cut": 3,
+  "dg0": -90.1,
+  "err": 3.69,
+  "dgm": -90.1,
+  "rev": ">",
+  "ec": null,
+  "name": "nitrite Reductase (Menaquinole-8, periplasm)",
+  "definition": "(1) H+[0] + (1) Nitrite[0] + (3) Menaquinol 8[0] => (2) H2O[0] + (1) NH3[0] + (3) Menaquinone 8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01646",
+  "dir": "<",
+  "loops": 4,
+  "new": 0,
+  "draft": 4,
+  "single_cut": 4,
+  "dg0": 3.6,
+  "err": 0.76,
+  "dgm": 3.6,
+  "rev": "?",
+  "ec": [
+   "2.4.2.1"
+  ],
+  "name": "N-Ribosylnicotinamide:orthophosphate ribosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) N-Ribosylnicotinamide[0] <=> (1) Nicotinamide[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01671",
+  "dir": ">",
+  "loops": 4,
+  "new": 4,
+  "draft": 0,
+  "single_cut": 4,
+  "dg0": -5.7,
+  "err": 1.29,
+  "dgm": -5.7,
+  "rev": "=",
+  "ec": [
+   "2.7.1.22"
+  ],
+  "name": "ATP:N-ribosylnicotinamide 5'-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) N-Ribosylnicotinamide[0] <=> (1) ADP[0] + (1) H+[0] + (1) Nicotinamide ribonucleotide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02480",
+  "dir": "<",
+  "loops": 3,
+  "new": 1,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": -4.0,
+  "err": 2.33,
+  "dgm": -4.0,
+  "rev": "?",
+  "ec": [
+   "3.5.4.27"
+  ],
+  "name": "5,10-Methenyltetrahydromethanopterin 10-hydrolase (decyclizing)",
+  "definition": "(1) H2O[0] + (1) 5,10-Methenyltetrahydromethanopterin[0] <=> (1) H+[0] + (1) 5-Formyl-H4MPT[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn03085",
+  "dir": ">",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": -0.3,
+  "err": 1.96,
+  "dgm": -0.3,
+  "rev": "=",
+  "ec": [
+   "1.5.98.2",
+   "1.5.99.11"
+  ],
+  "name": "5,10-Methylenetetrahydromethanopterin:coenzyme-F420 oxidoreductase",
+  "definition": "(1) Reduced coenzyme F420[0] + (1) 5,10-Methylenetetrahydromethanopterin[0] <=> (1) H+[0] + (1) Coenzyme F420[0] + (1) 5-Methyl-H4MPT[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05319",
+  "dir": "<",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "=",
+  "ec": null,
+  "name": "TRANS-RXNBWI-115401.ce.maizeexp.OH_OH",
+  "definition": "(1) H2O[1] <=> (1) H2O[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn07589",
+  "dir": ">",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": ">",
+  "ec": [
+   "2.1.1.196"
+  ],
+  "name": "S-adenosyl-L-methionine:precorrin-7 C15-methyltransferase (C-12-decarboxylating)",
+  "definition": "(1) S-Adenosyl-L-methionine[0] + (1) Cobalt-precorrin 7[0] => (1) CO2[0] + (1) S-Adenosyl-homocysteine[0] + (1) Cobalt-precorrin 8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn39860",
+  "dir": "<",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "<",
+  "ec": [
+   "2.1.1.289"
+  ],
+  "name": "S-adenosyl-L-methionine:cobalt-precorrin-7 C5-methyltransferase",
+  "definition": "(1) S-Adenosyl-L-methionine[0] + (1) Cobalt-precorrin 7[0] <= (1) S-Adenosyl-homocysteine[0] + (1) Cobalt-precorrin 8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00520",
+  "dir": "<",
+  "loops": 3,
+  "new": 3,
+  "draft": 0,
+  "single_cut": 3,
+  "dg0": -0.6,
+  "err": 0.51,
+  "dgm": -0.6,
+  "rev": "=",
+  "ec": [
+   "6.2.1.4"
+  ],
+  "name": "Succinate:CoA ligase (IDP-forming)",
+  "definition": "(1) CoA[0] + (1) Succinate[0] + (1) ITP[0] <=> (1) Phosphate[0] + (1) Succinyl-CoA[0] + (1) IDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05902",
+  "dir": ">",
+  "loops": 3,
+  "new": 3,
+  "draft": 0,
+  "single_cut": 2,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.8.7.1"
+  ],
+  "name": "sulphite reductase",
+  "definition": "(3) H2O[0] + (1) H2S[0] + (3) Oxidizedferredoxin[0] <=> (6) H+[0] + (1) Sulfite[0] + (3) Reducedferredoxin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn48579",
+  "dir": ">",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 2,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "Sulfite reductase, cytochrome c3 type ",
+  "definition": "(6) H+[0] + (1) Sulfite[0] + (3) Cytochrome-C-red[0] <=> (3) H2O[0] + (1) H2S[0] + (3) Cytochrome-C-ox[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn39451",
+  "dir": "<",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 1,
+  "dg0": -12.2,
+  "err": 0.36,
+  "dgm": -12.2,
+  "rev": "<",
+  "ec": [
+   "1.17.1.8"
+  ],
+  "name": "2,3,4,5-tetrahydrodipicolinate:NAD+ 4-oxidoreductase",
+  "definition": "(1) H2O[0] + (1) NAD[0] + (1) tetrahydrodipicolinate[0] <= (1) NADH[0] + (2) H+[0] + (1) (2S,4S)-4-Hydroxy-2,3,4,5-tetrahydrodipicolinate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn39452",
+  "dir": ">",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 1,
+  "dg0": 12.2,
+  "err": 0.36,
+  "dgm": 12.2,
+  "rev": "<",
+  "ec": null,
+  "name": "2,3,4,5-tetrahydrodipicolinate:NADP+ 4-oxidoreductase",
+  "definition": "(1) H2O[0] + (1) NADP[0] + (1) tetrahydrodipicolinate[0] <= (1) NADPH[0] + (2) H+[0] + (1) (2S,4S)-4-Hydroxy-2,3,4,5-tetrahydrodipicolinate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00248",
+  "dir": ">",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": 4.1,
+  "err": 0.08,
+  "dgm": 4.1,
+  "rev": "?",
+  "ec": [
+   "1.1.1.299",
+   "1.1.1.37"
+  ],
+  "name": "(S)-malate:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) L-Malate[0] <=> (1) NADH[0] + (1) Oxaloacetate[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00935",
+  "dir": "<",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": -9.1,
+  "err": 1.81,
+  "dgm": -9.1,
+  "rev": "?",
+  "ec": [
+   "1.1.5.4"
+  ],
+  "name": "(S)-Malate:(acceptor) oxidoreductase",
+  "definition": "(1) FAD[0] + (1) H+[0] + (1) L-Malate[0] <=> (1) Oxaloacetate[0] + (1) FADH2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn03978",
+  "dir": ">",
+  "loops": 3,
+  "new": 3,
+  "draft": 0,
+  "single_cut": 2,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.7.2.2"
+  ],
+  "name": "ammonia:ferricytochrome-c oxidoreductase",
+  "definition": "(2) H2O[0] + (1) NH3[0] + (6) Cytochrome c3+[0] <=> (7) H+[0] + (1) Nitrite[0] + (6) Cytochrome c2+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08173",
+  "dir": "<",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 3,
+  "dg0": -6.3,
+  "err": 0.08,
+  "dgm": -10.4,
+  "rev": "=",
+  "ec": [
+   "3.6.3.14",
+   "7.1.2.2"
+  ],
+  "name": "F(1)-ATPase",
+  "definition": "(1) ADP[0] + (1) Phosphate[0] + (4) H+[1] <=> (1) H2O[0] + (1) ATP[0] + (3) H+[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn10122",
+  "dir": "<",
+  "loops": 3,
+  "new": 1,
+  "draft": 2,
+  "single_cut": 3,
+  "dg0": 33.7,
+  "err": 1.42,
+  "dgm": 33.7,
+  "rev": ">",
+  "ec": [
+   "1.6.5.3"
+  ],
+  "name": "NADH dehydrogenase (ubiquinone-8 & 3.5 protons)",
+  "definition": "(1) NADH[0] + (5.5) H+[0] + (1) Ubiquinone-8[0] => (1) NAD[0] + (3.5) H+[1] + (1) Ubiquinol-8[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "sul00010",
+  "dir": ">",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 3
+ },
+ {
+  "rxn": "rxn01545",
+  "dir": "<",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": 1.1,
+  "err": 0.89,
+  "dgm": 5.2,
+  "rev": "=",
+  "ec": [
+   "3.2.2.1",
+   "3.2.2.8"
+  ],
+  "name": "Xanthosine ribohydrolase",
+  "definition": "(1) H2O[0] + (1) Xanthosine[0] <=> (1) D-Ribose[0] + (1) XAN[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01649",
+  "dir": ">",
+  "loops": 3,
+  "new": 0,
+  "draft": 3,
+  "single_cut": 0,
+  "dg0": 2.7,
+  "err": 0.76,
+  "dgm": 2.7,
+  "rev": "<",
+  "ec": [
+   "2.4.2.-",
+   "2.4.2.1"
+  ],
+  "name": "Xanthosine:orthophosphate ribosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) Xanthosine[0] <= (1) XAN[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05488",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "=",
+  "ec": [
+   "2.A.1.13.-"
+  ],
+  "name": "acetate reversible transport via proton symport",
+  "definition": "(1) Acetate[1] + (1) H+[1] <=> (1) Acetate[0] + (1) H+[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn15962",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.2.7.4",
+   "1.2.99.2",
+   "2.1.1.-",
+   "2.3.1.-",
+   "2.3.1.169"
+  ],
+  "name": "carbon monoxide dehydrogenase/acetyl-CoA synthase (CODH/ACS)",
+  "definition": "(1) Acetyl-CoA[0] + (2) H+[0] + (1) H4MPT[0] <=> (1) CoA[0] + (1) CO[0] + (1) 5-Methyl-H4MPT[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn40505",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.2.7.4"
+  ],
+  "name": "",
+  "definition": "(1) H2O[0] + (1) CO[0] + (2) Oxidized-ferredoxins[0] <=> (1) CO2[0] + (3) H+[0] + (2) Reduced-ferredoxins[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00910",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": -0.4,
+  "err": 1.77,
+  "dgm": -0.4,
+  "rev": "=",
+  "ec": [
+   "1.5.1.20"
+  ],
+  "name": "5-methyltetrahydrofolate:NADP+ oxidoreductase",
+  "definition": "(1) NADP[0] + (1) 5-Methyltetrahydrofolate[0] <=> (1) NADPH[0] + (2) H+[0] + (1) 5-10-Methylenetetrahydrofolate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn04954",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": 0.4,
+  "err": 1.77,
+  "dgm": 0.4,
+  "rev": "=",
+  "ec": [
+   "1.5.1.20"
+  ],
+  "name": "5-methyltetrahydrofolate:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) 5-Methyltetrahydrofolate[0] <=> (1) NADH[0] + (2) H+[0] + (1) 5-10-Methylenetetrahydrofolate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00083",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": 0.0,
+  "err": 0.09,
+  "dgm": 0.0,
+  "rev": "=",
+  "ec": [
+   "1.6.1.1",
+   "1.6.1.2",
+   "1.6.1.3"
+  ],
+  "name": "NADPH:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) NADPH[0] <=> (1) NADH[0] + (1) NADP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00379",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 2,
+  "dg0": -11.0,
+  "err": 0.3,
+  "dgm": -11.0,
+  "rev": "<",
+  "ec": [
+   "2.7.7.4"
+  ],
+  "name": "ATP:sulfate adenylyltransferase",
+  "definition": "(1) ATP[0] + (1) Sulfate[0] + (1) H+[0] <= (1) PPi[0] + (1) APS[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn14415",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome-c oxidase (2 protons translocated)",
+  "definition": "(0.5) O2[0] + (4) H+[0] + (3) Cytochrome-C-red[0] <=> (1) H2O[0] + (2) H+[1] + (3) Cytochrome-C-ox[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "sul00002",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 2
+ },
+ {
+  "rxn": "rxn00371",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 2,
+  "dg0": -4.5,
+  "err": 0.87,
+  "dgm": -4.5,
+  "rev": "=",
+  "ec": [
+   "1.17.1.9",
+   "1.2.1.2"
+  ],
+  "name": "Formate:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) Formate[0] <=> (1) NADH[0] + (1) CO2[0] + (1) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00611",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": 6.1,
+  "err": 0.19,
+  "dgm": 6.1,
+  "rev": "?",
+  "ec": [
+   "1.1.1.8",
+   "1.1.1.94"
+  ],
+  "name": "sn-Glycerol-3-phosphate:NAD+ 2-oxidoreductase",
+  "definition": "(1) NAD[0] + (1) Glycerol-3-phosphate[0] <=> (1) NADH[0] + (2) H+[0] + (1) Glycerone-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00616",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": -11.1,
+  "err": 1.82,
+  "dgm": -11.1,
+  "rev": "<",
+  "ec": [
+   "1.1.5.3",
+   "1.1.99.5"
+  ],
+  "name": "sn-Glycerol-3-phosphate:(acceptor) 2-oxidoreductase",
+  "definition": "(1) FAD[0] + (1) H+[0] + (1) Glycerol-3-phosphate[0] <= (1) Glycerone-phosphate[0] + (1) FADH2[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00711",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 2,
+  "dg0": -3.5,
+  "err": 1.21,
+  "dgm": -3.5,
+  "rev": "=",
+  "ec": [
+   "2.4.2.9"
+  ],
+  "name": "UMP:diphosphate phospho-alpha-D-ribosyltransferase",
+  "definition": "(1) PPi[0] + (1) H+[0] + (1) UMP[0] <=> (1) Uracil[0] + (1) PRPP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00770",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 2,
+  "dg0": -0.0,
+  "err": 0.38,
+  "dgm": -0.0,
+  "rev": "?",
+  "ec": [
+   "2.7.6.1"
+  ],
+  "name": "ATP:D-ribose-5-phosphate diphosphotransferase",
+  "definition": "(1) ATP[0] + (1) ribose-5-phosphate[0] <=> (1) AMP[0] + (1) H+[0] + (1) PRPP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00615",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 1,
+  "dg0": -3.1,
+  "err": 0.54,
+  "dgm": -3.1,
+  "rev": "=",
+  "ec": [
+   "2.7.1.30"
+  ],
+  "name": "ATP:glycerol 3-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) Glycerol[0] <=> (1) ADP[0] + (1) H+[0] + (1) Glycerol-3-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00767",
+  "dir": "<",
+  "loops": 2,
+  "new": 2,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": 0.9,
+  "err": 0.54,
+  "dgm": 0.9,
+  "rev": "=",
+  "ec": [
+   "2.7.1.79"
+  ],
+  "name": "diphosphate:glycerol 1-phosphotransferase",
+  "definition": "(1) PPi[0] + (1) Glycerol[0] <=> (1) Phosphate[0] + (1) H+[0] + (1) Glycerol-3-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn14425",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome oxidase cbb3 (Ubiquinol-8: 2 protons)",
+  "definition": "(1) Ubiquinol-8[0] + (1) Cytochrome-cbb-ox[0] <=> (2) H+[1] + (1) Ubiquinone-8[0] + (1) Cytochrome-cbb-red[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn08128",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": -0.6,
+  "err": 0.56,
+  "dgm": -0.6,
+  "rev": "=",
+  "ec": [
+   "2.4.1.25",
+   "2.4.1.8",
+   "3.2.1.20",
+   "4.2.1.131"
+  ],
+  "name": "Amylomaltase (maltopentaose)",
+  "definition": "(1) Maltose[0] + (1) Maltopentaose[0] <=> (1) D-Glucose[0] + (1) Maltohexaose[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn09180",
+  "dir": ">",
+  "loops": 2,
+  "new": 2,
+  "draft": 0,
+  "single_cut": 2,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.3.3.4"
+  ],
+  "name": "protoporphyrinogen oxidase (anaerobic)",
+  "definition": "(3) Fumarate[0] + (1) ProtoporphyrinogenIX[0] <=> (3) Succinate[0] + (1) Protoporphyrin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00927",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": 1.6,
+  "err": 0.47,
+  "dgm": 5.7,
+  "rev": ">",
+  "ec": [
+   "3.2.2.1",
+   "3.2.2.7",
+   "3.2.2.8"
+  ],
+  "name": "Adenosine ribohydrolase",
+  "definition": "(1) H2O[0] + (1) Adenosine[0] => (1) H+[0] + (1) D-Ribose[0] + (1) Adenine[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01138",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": 2.2,
+  "err": 0.34,
+  "dgm": 2.2,
+  "rev": "=",
+  "ec": [
+   "2.4.2.1"
+  ],
+  "name": "Adenosine:phosphate alpha-D-ribosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) Adenosine[0] <=> (1) H+[0] + (1) Adenine[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn13689",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 2,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.10.2.2"
+  ],
+  "name": "cytochrome-c reductase (ubiquinol8: 4 protons translocated)",
+  "definition": "(2) H+[0] + (2) Cytochrome c3+[0] + (1) Ubiquinol-8[0] <=> (4) H+[1] + (2) Cytochrome c2+[0] + (1) Ubiquinone-8[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn09176",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 2,
+  "dg0": 2.3,
+  "err": 0.08,
+  "dgm": 2.3,
+  "rev": "=",
+  "ec": [
+   "2.7.4.1"
+  ],
+  "name": "polyphosphate kinase",
+  "definition": "(1) ATP[0] + (1) Phosphate[0] <=> (1) ADP[0] + (1) PPi[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01299",
+  "dir": "<",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": 1.7,
+  "err": 0.47,
+  "dgm": 5.8,
+  "rev": ">",
+  "ec": [
+   "3.2.2.1",
+   "3.2.2.2",
+   "3.2.2.8"
+  ],
+  "name": "Inosine ribohydrolase",
+  "definition": "(1) H2O[0] + (1) Inosine[0] => (1) D-Ribose[0] + (1) HYXN[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01358",
+  "dir": ">",
+  "loops": 2,
+  "new": 0,
+  "draft": 2,
+  "single_cut": 0,
+  "dg0": 2.1,
+  "err": 0.28,
+  "dgm": 2.1,
+  "rev": "<",
+  "ec": [
+   "2.4.2.1",
+   "2.4.2.15"
+  ],
+  "name": "inosine:phosphate alpha-D-ribosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) Inosine[0] <= (1) HYXN[0] + (1) Ribose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn13647",
+  "dir": ">",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": 8.9,
+  "err": 4.34,
+  "dgm": 8.9,
+  "rev": "=",
+  "ec": null,
+  "name": "nitrite Reductase (Ubiquinole-8, periplasm)",
+  "definition": "(1) H+[0] + (1) Nitrite[0] + (3) Ubiquinol-8[0] <=> (2) H2O[0] + (1) NH3[0] + (3) Ubiquinone-8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00625",
+  "dir": "<",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": 55.5,
+  "err": 16901.58,
+  "dgm": 51.4,
+  "rev": "<",
+  "ec": null,
+  "name": "R00864",
+  "definition": "(1) S[0] + (1) Sulfite[0] <= (1) H2S2O3[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05093",
+  "dir": ">",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": -59.3,
+  "err": 2.46,
+  "dgm": -55.2,
+  "rev": ">",
+  "ec": [
+   "1.13.11.55"
+  ],
+  "name": "sulfur:oxygen oxidoreductase (hydrogen-sulfide- and sulfite-forming)",
+  "definition": "(4) H2O[0] + (1) O2[0] + (4) S[0] => (4) H+[0] + (2) Sulfite[0] + (2) H2S[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn16341",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.8.2.3"
+  ],
+  "name": "hydrogen-sulfide:flavocytochrome c oxidoreductase",
+  "definition": "(2) Cytochrome c3+[0] + (1) H2S[0] <=> (1) H+[0] + (1) S[0] + (2) Cytochrome c2+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn48583",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "Thiosulfate oxidase, electron transfer to cytochrome c",
+  "definition": "(5) H2O[0] + (1) H2S2O3[0] + (4) Cytochrome-C-ox[0] <=> (2) Sulfate[0] + (1) H+[0] + (10) H+[1] + (4) Cytochrome-C-red[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxnCYTCBB3",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0
+ },
+ {
+  "rxn": "rxn03020",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -8.4,
+  "err": 1.78,
+  "dgm": -8.4,
+  "rev": "?",
+  "ec": [
+   "2.1.1.86"
+  ],
+  "name": "5-Methyl-5,6,7,8-tetrahydromethanopterin:2-mercaptoethanesulfonate 2-methyltransferas",
+  "definition": "(1) CoM[0] + (1) 5-Methyl-H4MPT[0] <=> (1) H+[0] + (1) H4MPT[0] + (1) Methyl CoM[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn03126",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -8.1,
+  "err": 2.02,
+  "dgm": -12.2,
+  "rev": "?",
+  "ec": [
+   "1.8.98.1"
+  ],
+  "name": "Coenzyme B:coenzyme M:methanophenazine oxidoreductase",
+  "definition": "(1) CoM-S-S-CoB[0] + (1) Dihydromethanophenazine[0] <=> (1) CoM[0] + (1) HTP[0] + (1) Methanophenazine[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn03127",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -6.2,
+  "err": 1.05,
+  "dgm": -6.2,
+  "rev": "=",
+  "ec": [
+   "2.8.4.1"
+  ],
+  "name": "2-(Methylthio)ethanesulfonate:N-(7-thioheptanoyl)-3-O-phosphothreonine S-(2-sulfoethyl)thiotransferase",
+  "definition": "(1) Methyl CoM[0] + (1) HTP[0] <=> (1) Methane[0] + (1) CoM-S-S-CoB[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05209",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "TRANS-RXNBWI-115525.ce.maizeexp.NA+_NA+",
+  "definition": "(1) H+[0] + (1) Na+[1] <=> (1) H+[1] + (1) Na+[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn10471",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "=",
+  "ec": null,
+  "name": "Methane Transport",
+  "definition": "(1) Methane[1] <=> (1) Methane[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn15961",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -3.5,
+  "err": 2.12,
+  "dgm": 0.6,
+  "rev": "=",
+  "ec": [
+   "1.12.2.-",
+   "1.12.98.3"
+  ],
+  "name": "hydrogen:2-(2,3-dihydropentaprenyloxy)phenazine oxidoreductase",
+  "definition": "(1) Methanophenazine[0] + (1) H2[0] <=> (1) Dihydromethanophenazine[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08734",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -42.6,
+  "err": 1.6,
+  "dgm": -38.5,
+  "rev": ">",
+  "ec": [
+   "1.18.99.1"
+  ],
+  "name": "hydrogenase (ubiquinone-8: 2 protons) (periplasm)",
+  "definition": "(2) H+[0] + (1) H2[0] + (1) Ubiquinone-8[0] => (2) H+[1] + (1) Ubiquinol-8[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn04159",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.3.1.75"
+  ],
+  "name": "chlorophyllide-a:NADP+ oxidoreductase",
+  "definition": "(1) NADPH[0] + (2) H+[0] + (1) Divinyl chlorophyllide a[0] <=> (1) NADP[0] + (1) Chlorophyllide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn04705",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.3.1.75"
+  ],
+  "name": "chlorophyllide-a:NADP+ oxidoreductase",
+  "definition": "(1) NADPH[0] + (2) H+[0] + (1) Divinylprotochlorophyllide[0] <=> (1) NADP[0] + (1) Protochlorophyllide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08971",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -0.7,
+  "err": 1.2,
+  "dgm": -0.7,
+  "rev": "=",
+  "ec": [
+   "1.6.5.3"
+  ],
+  "name": "NADH dehydrogenase (menaquinone-8 & 0 protons)",
+  "definition": "(1) NADH[0] + (2) H+[0] + (1) Menaquinone 8[0] <=> (1) NAD[0] + (1) Menaquinol 8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn39679",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "ATP-dependent ferredoxin:protochlorophyllide-a 7,8-oxidoreductase",
+  "definition": "(2) ADP[0] + (2) Phosphate[0] + (1) Chlorophyllide[0] + (1) Oxidizedferredoxin[0] <=> (2) H2O[0] + (2) ATP[0] + (1) Protochlorophyllide[0] + (1) Reducedferredoxin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01679",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": 425.3,
+  "err": 23902.08,
+  "dgm": 425.3,
+  "rev": "?",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "dUTP:uridine 5'-phosphotransferase",
+  "definition": "(1) Uridine[0] + (1) dUTP[0] <=> (1) H+[0] + (1) UMP[0] + (1) dUDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00338",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -18.0,
+  "err": 1.22,
+  "dgm": -18.0,
+  "rev": ">",
+  "ec": [
+   "1.4.3.16"
+  ],
+  "name": "L-aspartate:oxygen oxidoreductase",
+  "definition": "(1) O2[0] + (1) L-Aspartate[0] => (1) H2O2[0] + (1) Iminoaspartate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00545",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -3.2,
+  "err": 0.18,
+  "dgm": -3.2,
+  "rev": "?",
+  "ec": [
+   "2.7.1.11"
+  ],
+  "name": "ATP:D-fructose-6-phosphate 1-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) D-fructose-6-phosphate[0] <=> (1) ADP[0] + (1) H+[0] + (1) D-fructose-1,6-bisphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00551",
+  "dir": "<",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": 0.9,
+  "err": 0.18,
+  "dgm": 0.9,
+  "rev": "?",
+  "ec": [
+   "2.7.1.90"
+  ],
+  "name": "diphosphate:D-fructose-6-phosphate 1-phosphotransferase",
+  "definition": "(1) PPi[0] + (1) D-fructose-6-phosphate[0] <=> (1) Phosphate[0] + (1) H+[0] + (1) D-fructose-1,6-bisphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00187",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -3.0,
+  "err": 0.21,
+  "dgm": -3.0,
+  "rev": ">",
+  "ec": [
+   "6.3.1.2"
+  ],
+  "name": "L-Glutamate:ammonia ligase (ADP-forming)",
+  "definition": "(1) ATP[0] + (1) NH3[0] + (1) L-Glutamate[0] => (1) ADP[0] + (1) Phosphate[0] + (1) L-Glutamine[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00260",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 2.5,
+  "err": 0.14,
+  "dgm": 2.5,
+  "rev": "=",
+  "ec": [
+   "2.6.1.1"
+  ],
+  "name": "L-Aspartate:2-oxoglutarate aminotransferase",
+  "definition": "(1) 2-Oxoglutarate[0] + (1) L-Aspartate[0] <=> (1) L-Glutamate[0] + (1) Oxaloacetate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00262",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -25.0,
+  "err": 1.09,
+  "dgm": -29.1,
+  "rev": ">",
+  "ec": [
+   "1.4.3.16",
+   "1.4.3.2"
+  ],
+  "name": "L-Aspartic acid:oxygen oxidoreductase (deaminating)",
+  "definition": "(1) H2O[0] + (1) O2[0] + (1) L-Aspartate[0] => (1) NH3[0] + (1) H2O2[0] + (1) Oxaloacetate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00165",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -6.7,
+  "err": 0.24,
+  "dgm": -10.8,
+  "rev": ">",
+  "ec": [
+   "4.2.1.13",
+   "4.3.1.17",
+   "4.3.1.19"
+  ],
+  "name": "L-serine ammonia-lyase",
+  "definition": "(1) L-Serine[0] => (1) NH3[0] + (1) Pyruvate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00237",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -0.4,
+  "err": 0.34,
+  "dgm": -0.4,
+  "rev": "=",
+  "ec": [
+   "2.7.4.6"
+  ],
+  "name": "ATP:GDP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) GDP[0] + (1) H+[0] <=> (1) ADP[0] + (1) GTP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00248",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -4.1,
+  "err": 0.08,
+  "dgm": -4.1,
+  "rev": "?",
+  "ec": [
+   "1.1.1.299",
+   "1.1.1.37"
+  ],
+  "name": "(S)-malate:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) L-Malate[0] <=> (1) NADH[0] + (1) Oxaloacetate[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00260",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -2.5,
+  "err": 0.14,
+  "dgm": -2.5,
+  "rev": "=",
+  "ec": [
+   "2.6.1.1"
+  ],
+  "name": "L-Aspartate:2-oxoglutarate aminotransferase",
+  "definition": "(1) 2-Oxoglutarate[0] + (1) L-Aspartate[0] <=> (1) L-Glutamate[0] + (1) Oxaloacetate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00304",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": 6.9,
+  "err": 0.36,
+  "dgm": 6.9,
+  "rev": "=",
+  "ec": [
+   "2.7.1.40"
+  ],
+  "name": "GTP:pyruvate 2-O-phosphotransferase",
+  "definition": "(1) Pyruvate[0] + (1) GTP[0] <=> (1) GDP[0] + (1) Phosphoenolpyruvate[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00347",
+  "dir": "<",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": -3.0,
+  "err": 0.12,
+  "dgm": 1.1,
+  "rev": "=",
+  "ec": [
+   "3.5.1.38",
+   "4.3.1.1"
+  ],
+  "name": "L-Aspartate ammonia-lyase",
+  "definition": "(1) L-Aspartate[0] <=> (1) NH3[0] + (1) Fumarate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00421",
+  "dir": "<",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": 1.5,
+  "err": 0.09,
+  "dgm": 1.5,
+  "rev": "?",
+  "ec": [
+   "2.7.1.80"
+  ],
+  "name": "diphosphate:L-serine O-phosphotransferase",
+  "definition": "(1) PPi[0] + (1) L-Serine[0] <=> (1) Phosphate[0] + (1) H+[0] + (1) phosphoserine[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00459",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 0.9,
+  "err": 0.08,
+  "dgm": 0.9,
+  "rev": "=",
+  "ec": [
+   "4.2.1.11"
+  ],
+  "name": "2-phospho-D-glycerate hydro-lyase (phosphoenolpyruvate-forming)",
+  "definition": "(1) 2-Phospho-D-glycerate[0] <=> (1) H2O[0] + (1) Phosphoenolpyruvate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00799",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 0.9,
+  "err": 0.07,
+  "dgm": 0.9,
+  "rev": "=",
+  "ec": [
+   "4.2.1.2"
+  ],
+  "name": "(S)-malate hydro-lyase (fumarate-forming)",
+  "definition": "(1) L-Malate[0] <=> (1) H2O[0] + (1) Fumarate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01101",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 8.1,
+  "err": 0.14,
+  "dgm": 8.1,
+  "rev": "?",
+  "ec": [
+   "1.1.1.95"
+  ],
+  "name": "3-Phospho-D-glycerate:NAD+ 2-oxidoreductase",
+  "definition": "(1) NAD[0] + (1) 3-Phosphoglycerate[0] <=> (1) NADH[0] + (2) H+[0] + (1) 3-Phosphonooxypyruvate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01106",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -1.1,
+  "err": 0.09,
+  "dgm": -1.1,
+  "rev": "=",
+  "ec": [
+   "5.4.2.1",
+   "5.4.2.11",
+   "5.4.2.12"
+  ],
+  "name": "2-Phospho-D-glycerate 2,3-phosphomutase",
+  "definition": "(1) 2-Phospho-D-glycerate[0] <=> (1) 3-Phosphoglycerate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02914",
+  "dir": "<",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": -2.6,
+  "err": 0.1,
+  "dgm": -2.6,
+  "rev": "?",
+  "ec": [
+   "2.6.1.52"
+  ],
+  "name": "3-Phosphoserine:2-oxoglutarate aminotransferase",
+  "definition": "(1) 2-Oxoglutarate[0] + (1) phosphoserine[0] <=> (1) L-Glutamate[0] + (1) 3-Phosphonooxypyruvate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01351",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -12.5,
+  "err": 0.79,
+  "dgm": -16.6,
+  "rev": ">",
+  "ec": [
+   "3.6.1.-",
+   "3.6.1.19"
+  ],
+  "name": "2'-Deoxyguanosine 5'-triphosphate diphosphohydrolase",
+  "definition": "(1) H2O[0] + (1) dGTP[0] => (1) PPi[0] + (2) H+[0] + (1) dGMP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01509",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 1.1,
+  "err": 0.76,
+  "dgm": 1.1,
+  "rev": "=",
+  "ec": [
+   "2.7.4.12",
+   "2.7.4.8"
+  ],
+  "name": "ATP:dGMP phosphotransferase",
+  "definition": "(1) ATP[0] + (1) H+[0] + (1) dGMP[0] <=> (1) ADP[0] + (1) dGDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn02716",
+  "dir": "<",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.3.1.33"
+  ],
+  "name": "Chlorophyllide-a:NADP+ 7,8-oxidoreductase",
+  "definition": "(1) NADP[0] + (1) Chlorophyllide[0] <=> (1) NADPH[0] + (2) H+[0] + (1) Protochlorophyllide[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn05937",
+  "dir": ">",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": [
+   "1.18.1.2"
+  ],
+  "name": "Ferredoxin:NADP+ oxidoreductase",
+  "definition": "(1) NADP[0] + (1) Reducedferredoxin[0] <=> (1) NADPH[0] + (1) Oxidizedferredoxin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn39679",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "ATP-dependent ferredoxin:protochlorophyllide-a 7,8-oxidoreductase",
+  "definition": "(2) ADP[0] + (2) Phosphate[0] + (1) Chlorophyllide[0] + (1) Oxidizedferredoxin[0] <=> (2) H2O[0] + (2) ATP[0] + (1) Protochlorophyllide[0] + (1) Reducedferredoxin[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn10123",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -0.7,
+  "err": 1.2,
+  "dgm": -0.7,
+  "rev": "=",
+  "ec": [
+   "1.6.5.3"
+  ],
+  "name": "NADH dehydrogenase (menaquinone-8 & 2 protons)",
+  "definition": "(1) NADH[0] + (4) H+[0] + (1) Menaquinone 8[0] <=> (1) NAD[0] + (2) H+[1] + (1) Menaquinol 8[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn01057",
+  "dir": ">",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 0,
+  "dg0": 0.8,
+  "err": 0.55,
+  "dgm": 0.8,
+  "rev": "=",
+  "ec": [
+   "5.1.2.1"
+  ],
+  "name": "lactate racemase",
+  "definition": "(1) L-Lactate[0] <=> (1) D-Lactate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn10113",
+  "dir": ">",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": -20.2,
+  "err": 1.48,
+  "dgm": -18.1,
+  "rev": ">",
+  "ec": null,
+  "name": "cytochrome oxidase bo3 (ubiquinol-8: 2.5 protons)",
+  "definition": "(0.5) O2[0] + (2.5) H+[0] + (1) Ubiquinol-8[0] => (1) H2O[0] + (2.5) H+[1] + (1) Ubiquinone-8[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn00715",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": 2.3,
+  "err": 1.22,
+  "dgm": 2.3,
+  "rev": "=",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "ITP:uridine 5'-phosphotransferase",
+  "definition": "(1) ITP[0] + (1) Uridine[0] <=> (1) H+[0] + (1) IDP[0] + (1) UMP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00499",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -6.4,
+  "err": 0.12,
+  "dgm": -6.4,
+  "rev": "?",
+  "ec": [
+   "1.1.1.27"
+  ],
+  "name": "(S)-Lactate:NAD+ oxidoreductase",
+  "definition": "(1) NAD[0] + (1) L-Lactate[0] <=> (1) NADH[0] + (1) Pyruvate[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08792",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -27.2,
+  "err": 1.42,
+  "dgm": -27.2,
+  "rev": ">",
+  "ec": [
+   "1.1.2.3"
+  ],
+  "name": "lactate oxidation",
+  "definition": "(1) L-Lactate[0] + (1) Ubiquinone-8[0] => (1) Pyruvate[0] + (1) Ubiquinol-8[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn09388",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 6.3,
+  "err": 0.08,
+  "dgm": 10.4,
+  "rev": ">",
+  "ec": [
+   "3.6.3.5",
+   "7.2.2.j"
+  ],
+  "name": "Zn2+-exporting ATPase",
+  "definition": "(1) H2O[0] + (1) ATP[0] + (1) Zn2+[0] => (1) ADP[0] + (1) Phosphate[0] + (1) Zn2+[1] + (1) H+[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn43657",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "Zn2+:proton symport",
+  "definition": "(1) Zn2+[1] + (1) H+[1] <=> (1) Zn2+[0] + (1) H+[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn14421",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome-bo reductase (ubiquinol: 2 protons)",
+  "definition": "(1) Ubiquinol-8[0] + (1) Cytochrome-bo-ox[0] <=> (2) H+[1] + (1) Ubiquinone-8[0] + (1) Cytochrome-bo-red[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn14422",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome-bd oxidase (2 protons translocated)",
+  "definition": "(0.5) O2[0] + (4) H+[0] + (1) Cytochrome-bo-red[0] <=> (1) H2O[0] + (2) H+[1] + (1) Cytochrome-bo-ox[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn00871",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 6.3,
+  "err": 0.46,
+  "dgm": 6.3,
+  "rev": "=",
+  "ec": [
+   "2.3.1.19"
+  ],
+  "name": "butanoyl-CoA:phosphate butanoyltransferase",
+  "definition": "(1) Phosphate[0] + (1) Butyryl-CoA[0] <=> (1) CoA[0] + (1) Butanoylphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00994",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -2.0,
+  "err": 0.87,
+  "dgm": -2.0,
+  "rev": "=",
+  "ec": [
+   "2.8.3.9"
+  ],
+  "name": "Butanoyl-CoA:acetoacetate CoA-transferase",
+  "definition": "(1) Butyryl-CoA[0] + (1) Acetoacetate[0] <=> (1) Butyrate[0] + (1) Acetoacetyl-CoA[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01236",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -7.2,
+  "err": 0.87,
+  "dgm": -7.2,
+  "rev": "=",
+  "ec": [
+   "2.7.2.7"
+  ],
+  "name": "ATP:butanoate 1-phosphotransferase",
+  "definition": "(1) ATP[0] + (1) Butyrate[0] <=> (1) ADP[0] + (1) Butanoylphosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn07200",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -8.9,
+  "err": 0.77,
+  "dgm": -4.8,
+  "rev": "<",
+  "ec": [
+   "1.12.1.3"
+  ],
+  "name": "hydrogen:NADP+ oxidoreductase",
+  "definition": "(1) NADP[0] + (1) H2[0] <= (1) NADPH[0] + (2) H+[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn00606",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 2.2,
+  "err": 0.5,
+  "dgm": 6.3,
+  "rev": "=",
+  "ec": [
+   "3.2.1.122",
+   "3.2.1.93"
+  ],
+  "name": "alpha,alpha-Trehalose-6-phosphate phosphoglucohydrolase",
+  "definition": "(1) H2O[0] + (1) Trehalose 6-phosphate[0] <=> (1) D-Glucose[0] + (1) D-glucose-6-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01967",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": -1.7,
+  "err": 0.42,
+  "dgm": -1.7,
+  "rev": "=",
+  "ec": [
+   "5.4.2.6"
+  ],
+  "name": "beta-D-Glucose 1-phosphate 1,6-phosphomutase",
+  "definition": "(1) beta-D-Glucose 1-phosphate[0] <=> (1) beta-D-Glucose 6-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01977",
+  "dir": "<",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": -1.6,
+  "err": 0.51,
+  "dgm": -1.6,
+  "rev": "=",
+  "ec": [
+   "5.1.3.15",
+   "5.3.1.9"
+  ],
+  "name": "alpha-D-Glucose 6-phosphate ketol-isomerase",
+  "definition": "(1) D-glucose-6-phosphate[0] <=> (1) beta-D-Glucose 6-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn04020",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": 3.2,
+  "err": 0.6,
+  "dgm": 3.2,
+  "rev": "=",
+  "ec": [
+   "2.4.1.216"
+  ],
+  "name": "trehalose 6-phosphate:phosphate b-D-glucosyltransferase",
+  "definition": "(1) Phosphate[0] + (1) Trehalose 6-phosphate[0] <=> (1) D-glucose-6-phosphate[0] + (1) beta-D-Glucose 1-phosphate[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn14415",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "cytochrome-c oxidase (2 protons translocated)",
+  "definition": "(0.5) O2[0] + (4) H+[0] + (3) Cytochrome-C-red[0] <=> (1) H2O[0] + (2) H+[1] + (3) Cytochrome-C-ox[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn01129",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": 3.9,
+  "err": 0.98,
+  "dgm": 3.9,
+  "rev": "=",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "dATP:uridine 5'-phosphotransferase",
+  "definition": "(1) dATP[0] + (1) Uridine[0] <=> (1) H+[0] + (1) UMP[0] + (1) dADP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn01370",
+  "dir": ">",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 0,
+  "dg0": -5.8,
+  "err": 1.02,
+  "dgm": -5.8,
+  "rev": "=",
+  "ec": [
+   "2.7.1.48"
+  ],
+  "name": "dGTP:uridine 5'-phosphotransferase",
+  "definition": "(1) dGTP[0] + (1) Uridine[0] <=> (1) H+[0] + (1) UMP[0] + (1) dGDP[0]",
+  "transport": 0
+ },
+ {
+  "rxn": "rxn08233",
+  "dir": ">",
+  "loops": 1,
+  "new": 1,
+  "draft": 0,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "Chloride/proton antiport",
+  "definition": "(1) H+[0] + (2) Cl-[1] <=> (1) H+[1] + (2) Cl-[0]",
+  "transport": 1
+ },
+ {
+  "rxn": "rxn08234",
+  "dir": "<",
+  "loops": 1,
+  "new": 0,
+  "draft": 1,
+  "single_cut": 1,
+  "dg0": null,
+  "err": null,
+  "dgm": null,
+  "rev": "?",
+  "ec": null,
+  "name": "chloride (Cl-1) transport via diffusion (extracellular to periplasm)",
+  "definition": "(1) Cl-[0] <=> (1) Cl-[1]",
+  "transport": 1
+ }
+]

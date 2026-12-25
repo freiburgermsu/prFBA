@@ -1,0 +1,375 @@
+{
+ "control_FM_vs_TF": {
+  "n": 12,
+  "missing": 0,
+  "failed_builds": [],
+  "leak": [
+   0,
+   0
+  ],
+  "new_leaks": [],
+  "cured": [],
+  "still": [],
+  "glucose": {
+   "grow": [
+    12,
+    12
+   ],
+   "median": 0.0,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "up_1pct": 0,
+   "down_1pct": 0
+  },
+  "complete": {
+   "grow": [
+    12,
+    12
+   ],
+   "median": 0.0,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "up_1pct": 0,
+   "down_1pct": 0
+  },
+  "identical_model": 12,
+  "biolog_calls_lost_gained": [
+   0,
+   0
+  ],
+  "models_losing_a_biolog_medium": 0,
+  "gapfilled": [
+   1681,
+   1681
+  ]
+ },
+ "users": {
+  "all_vs_all+3": {
+   "n": 100,
+   "missing": 0,
+   "failed_builds": [],
+   "leak": [
+    0,
+    0
+   ],
+   "new_leaks": [],
+   "cured": [],
+   "still": [],
+   "glucose": {
+    "grow": [
+     100,
+     100
+    ],
+    "median": 0.0,
+    "range": [
+     -0.2688868107509005,
+     0.4622864624026015
+    ],
+    "up_1pct": 6,
+    "down_1pct": 5
+   },
+   "complete": {
+    "grow": [
+     100,
+     100
+    ],
+    "median": 0.0,
+    "range": [
+     -0.749520920892958,
+     0.46297715534085626
+    ],
+    "up_1pct": 11,
+    "down_1pct": 17
+   },
+   "identical_model": 3,
+   "biolog_calls_lost_gained": [
+    48,
+    3
+   ],
+   "models_losing_a_biolog_medium": 28,
+   "gapfilled": [
+    15222,
+    15143
+   ]
+  },
+  "saved_vs_all": {
+   "n": 100,
+   "missing": 0,
+   "failed_builds": [],
+   "leak": [
+    0,
+    0
+   ],
+   "new_leaks": [],
+   "cured": [],
+   "still": [],
+   "glucose": {
+    "grow": [
+     100,
+     100
+    ],
+    "median": -0.0021282887417529888,
+    "range": [
+     -0.4582015901784651,
+     0.7743723552394985
+    ],
+    "up_1pct": 27,
+    "down_1pct": 29
+   },
+   "complete": {
+    "grow": [
+     100,
+     100
+    ],
+    "median": -0.04205634713945705,
+    "range": [
+     -0.5276833708629958,
+     1.1701434874861103
+    ],
+    "up_1pct": 27,
+    "down_1pct": 59
+   },
+   "identical_model": 0,
+   "biolog_calls_lost_gained": [
+    118,
+    27
+   ],
+   "models_losing_a_biolog_medium": 58,
+   "gapfilled": [
+    15295,
+    15222
+   ]
+  },
+  "back": {
+   "saved": {
+    "glucose": {
+     "n": 100,
+     "any_of_the_three": 100,
+     "any_cytc_sink": 100,
+     "rxn00023": 86,
+     "rxn48586": 100,
+     "rxn48585": 1,
+     "rxn00359": 2,
+     "rxn00146": 2
+    },
+    "complete": {
+     "n": 100,
+     "any_of_the_three": 54,
+     "any_cytc_sink": 80,
+     "rxn00023": 50,
+     "rxn48586": 54,
+     "rxn48585": 1,
+     "rxn00359": 2,
+     "rxn00146": 1
+    }
+   },
+   "all": {
+    "glucose": {
+     "n": 100,
+     "any_of_the_three": 33,
+     "any_cytc_sink": 35,
+     "rxn00023": 22,
+     "rxn48586": 32,
+     "rxn00145": 1,
+     "rxn48579": 1,
+     "rxn48585": 6
+    },
+    "complete": {
+     "n": 100,
+     "any_of_the_three": 7,
+     "any_cytc_sink": 23,
+     "rxn00023": 12,
+     "rxn48579": 1,
+     "rxn48586": 7,
+     "rxn48585": 3
+    }
+   },
+   "all+3": {
+    "glucose": {
+     "n": 100,
+     "any_of_the_three": 0,
+     "any_cytc_sink": 4,
+     "rxn48579": 1
+    },
+    "complete": {
+     "n": 100,
+     "any_of_the_three": 0,
+     "any_cytc_sink": 4,
+     "rxn48579": 1
+    }
+   }
+  }
+ },
+ "sample": {
+  "all_vs_all+3": {
+   "n": 260,
+   "missing": 0,
+   "failed_builds": [],
+   "leak": [
+    0,
+    0
+   ],
+   "new_leaks": [],
+   "cured": [],
+   "still": [],
+   "glucose": {
+    "grow": [
+     260,
+     260
+    ],
+    "median": 0.0,
+    "range": [
+     -0.7206003635596453,
+     0.20770728541294825
+    ],
+    "up_1pct": 6,
+    "down_1pct": 5
+   },
+   "complete": {
+    "grow": [
+     260,
+     260
+    ],
+    "median": 0.0,
+    "range": [
+     -0.8026748661507113,
+     0.14500972936257198
+    ],
+    "up_1pct": 13,
+    "down_1pct": 22
+   },
+   "identical_model": 21,
+   "biolog_calls_lost_gained": [
+    55,
+    10
+   ],
+   "models_losing_a_biolog_medium": 27,
+   "gapfilled": [
+    31209,
+    31108
+   ]
+  },
+  "saved_vs_all": {
+   "n": 260,
+   "missing": 0,
+   "failed_builds": [],
+   "leak": [
+    0,
+    0
+   ],
+   "new_leaks": [],
+   "cured": [],
+   "still": [],
+   "glucose": {
+    "grow": [
+     260,
+     260
+    ],
+    "median": -0.006201300075640681,
+    "range": [
+     -0.8652377503531655,
+     1.46068774740156
+    ],
+    "up_1pct": 40,
+    "down_1pct": 111
+   },
+   "complete": {
+    "grow": [
+     260,
+     260
+    ],
+    "median": -0.071335257891009,
+    "range": [
+     -0.7965434919324957,
+     3.0368751773065936
+    ],
+    "up_1pct": 46,
+    "down_1pct": 184
+   },
+   "identical_model": 0,
+   "biolog_calls_lost_gained": [
+    116,
+    63
+   ],
+   "models_losing_a_biolog_medium": 66,
+   "gapfilled": [
+    31349,
+    31209
+   ]
+  },
+  "back": {
+   "saved": {
+    "glucose": {
+     "n": 260,
+     "any_of_the_three": 54,
+     "any_cytc_sink": 71,
+     "rxn48585": 1,
+     "rxn48586": 49,
+     "rxn00359": 97,
+     "rxn00023": 43,
+     "rxn00146": 9,
+     "rxn48583": 5,
+     "rxn00378": 3,
+     "rxn00145": 1,
+     "rxn48579": 1
+    },
+    "complete": {
+     "n": 260,
+     "any_of_the_three": 30,
+     "any_cytc_sink": 82,
+     "rxn48585": 1,
+     "rxn48586": 25,
+     "rxn00359": 70,
+     "rxn00023": 24,
+     "rxn00146": 11,
+     "rxn48583": 4,
+     "rxn00378": 3,
+     "rxn00145": 2,
+     "rxn48579": 3
+    }
+   },
+   "all": {
+    "glucose": {
+     "n": 260,
+     "any_of_the_three": 32,
+     "any_cytc_sink": 33,
+     "rxn00145": 2,
+     "rxn48583": 4,
+     "rxn00023": 17,
+     "rxn48586": 26,
+     "rxn48585": 2,
+     "rxn48579": 1
+    },
+    "complete": {
+     "n": 260,
+     "any_of_the_three": 16,
+     "any_cytc_sink": 38,
+     "rxn00145": 3,
+     "rxn48583": 2,
+     "rxn00023": 7,
+     "rxn48586": 11,
+     "rxn48585": 2,
+     "rxn48579": 2
+    }
+   },
+   "all+3": {
+    "glucose": {
+     "n": 260,
+     "any_of_the_three": 0,
+     "any_cytc_sink": 3,
+     "rxn48579": 1
+    },
+    "complete": {
+     "n": 260,
+     "any_of_the_three": 0,
+     "any_cytc_sink": 19,
+     "rxn48579": 2
+    }
+   }
+  }
+ }
+}

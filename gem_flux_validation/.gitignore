@@ -7,3 +7,7 @@ data/*/models/
 data/*/weights/
 logs/
 __pycache__/
+# ATP-loop study: rebuilt models (~600 MB) and one large record file (yield_census.py)
+atp_loops/data/arms/
+atp_loops/data/arms_split/
+atp_loops/data/yield_records.json

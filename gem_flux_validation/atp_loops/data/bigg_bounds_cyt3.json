@@ -1,0 +1,92 @@
+{
+ "L_LACDcm": {
+  "rxn": "rxn00145",
+  "string": "lac__L_c + 2.0 ficytC_m &#8652; 2.0 h_c + pyr_c + 2.0 focytC_m",
+  "bounds": {
+   "iMM1415": [
+    [
+     0.0,
+     100000.0
+    ]
+   ],
+   "RECON1": [
+    [
+     0.0,
+     999999.0
+    ]
+   ],
+   "Recon3D": [
+    [
+     0.0,
+     1000.0
+    ]
+   ]
+  }
+ },
+ "LLDH_ferr_m": {
+  "rxn": "rxn00145",
+  "string": "2.0 ficytc_m + lac__L_m &#8652; 2.0 focytc_m + 2.0 h_m + pyr_m",
+  "bounds": {
+   "iRC1080": [
+    [
+     0.0,
+     1000.0
+    ]
+   ]
+  }
+ },
+ "LLDH_ferr_x": {
+  "rxn": "rxn00145",
+  "string": "2.0 ficytc_x + lac__L_x &#8652; 2.0 h_x + pyr_x + 2.0 focytc_x",
+  "bounds": {
+   "iRC1080": [
+    [
+     0.0,
+     1000.0
+    ]
+   ]
+  }
+ },
+ "L_LACD2cm": {
+  "rxn": "rxn00145",
+  "string": "lac__L_c + 2.0 ficytc_m &#8652; pyr_c + 2.0 focytc_m",
+  "bounds": {
+   "iMM904": [
+    [
+     0.0,
+     999999.0
+    ]
+   ]
+  }
+ },
+ "L_LACDm": {
+  "rxn": "rxn00145",
+  "string": "2.0 ficytc_m + lac__L_m &#8652; 2.0 focytc_m + pyr_m",
+  "bounds": {
+   "iND750": [
+    [
+     0.0,
+     999999.0
+    ]
+   ]
+  }
+ },
+ "L_LACD": {
+  "rxn": "rxn00145",
+  "string": "lac__L_c + 2.0 ficytc_c &#8652; pyr_c + 2.0 focytc_c",
+  "bounds": {
+   "iEK1008": [
+    [
+     0.0,
+     1000.0
+    ]
+   ],
+   "iNJ661": [
+    [
+     0.0,
+     999999.0
+    ]
+   ]
+  }
+ }
+}

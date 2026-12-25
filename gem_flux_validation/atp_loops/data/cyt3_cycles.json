@@ -1,0 +1,335 @@
+[
+ {
+  "template": "ArchaeaTemplateV6",
+  "lactate_atp": {
+   "reversible": 1000.0,
+   "forward": 0.0
+  },
+  "electrons": {
+   "sulfate_cycle|today|reversible": [
+    500.0,
+    {
+     "rxn48586": 500.0,
+     "rxn48583": -1000.0,
+     "rxn00023": 500.0
+    }
+   ],
+   "sulfate_cycle|today|rxn48586_only": [
+    500.0,
+    {
+     "rxn48586": 500.0,
+     "rxn48583": -1000.0,
+     "rxn00023": 500.0
+    }
+   ],
+   "sulfate_cycle|today|forward": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|forward": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|today|reversible": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|today|rxn48586_only": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|today|forward": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|counts14|forward": [
+    0.0,
+    {}
+   ],
+   "all_four|today|reversible": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48583": -1000.0,
+     "rxn48585": -500.0,
+     "rxn48586": 500.0
+    }
+   ],
+   "all_four|today|rxn48586_only": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48583": -1000.0,
+     "rxn48585": -500.0,
+     "rxn48586": 500.0
+    }
+   ],
+   "all_four|today|forward": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48585": -1000.0
+    }
+   ],
+   "all_four|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "all_four|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "all_four|counts14|forward": [
+    0.0,
+    {}
+   ]
+  }
+ },
+ {
+  "template": "GramNegModelTemplateV7",
+  "lactate_atp": {
+   "reversible": 1000.0,
+   "forward": 0.0
+  },
+  "electrons": {
+   "sulfate_cycle|today|reversible": [
+    500.0,
+    {
+     "rxn48586": 500.0,
+     "rxn48583": -1000.0,
+     "rxn00023": 500.0
+    }
+   ],
+   "sulfate_cycle|today|rxn48586_only": [
+    500.0,
+    {
+     "rxn48586": 500.0,
+     "rxn48583": -1000.0,
+     "rxn00023": 500.0
+    }
+   ],
+   "sulfate_cycle|today|forward": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|forward": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|today|reversible": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|today|rxn48586_only": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|today|forward": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|counts14|forward": [
+    0.0,
+    {}
+   ],
+   "all_four|today|reversible": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48583": -1000.0,
+     "rxn48585": -500.0,
+     "rxn48586": 500.0
+    }
+   ],
+   "all_four|today|rxn48586_only": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48583": -1000.0,
+     "rxn48585": -500.0,
+     "rxn48586": 500.0
+    }
+   ],
+   "all_four|today|forward": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48585": -1000.0
+    }
+   ],
+   "all_four|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "all_four|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "all_four|counts14|forward": [
+    0.0,
+    {}
+   ]
+  }
+ },
+ {
+  "template": "GramPosModelTemplateV7",
+  "lactate_atp": {
+   "reversible": 1000.0,
+   "forward": 0.0
+  },
+  "electrons": {
+   "sulfate_cycle|today|reversible": [
+    500.0,
+    {
+     "rxn48586": 500.0,
+     "rxn48583": -1000.0,
+     "rxn00023": 500.0
+    }
+   ],
+   "sulfate_cycle|today|rxn48586_only": [
+    500.0,
+    {
+     "rxn48586": 500.0,
+     "rxn48583": -1000.0,
+     "rxn00023": 500.0
+    }
+   ],
+   "sulfate_cycle|today|forward": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "sulfate_cycle|counts14|forward": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|today|reversible": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|today|rxn48586_only": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|today|forward": [
+    1000.0,
+    {
+     "rxn48585": -1000.0,
+     "rxn00023": 1000.0
+    }
+   ],
+   "rxn48585_pair|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "rxn48585_pair|counts14|forward": [
+    0.0,
+    {}
+   ],
+   "all_four|today|reversible": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48583": -1000.0,
+     "rxn48585": -500.0,
+     "rxn48586": 500.0
+    }
+   ],
+   "all_four|today|rxn48586_only": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48583": -1000.0,
+     "rxn48585": -500.0,
+     "rxn48586": 500.0
+    }
+   ],
+   "all_four|today|forward": [
+    1000.0,
+    {
+     "rxn00023": 1000.0,
+     "rxn48585": -1000.0
+    }
+   ],
+   "all_four|counts14|reversible": [
+    0.0,
+    {}
+   ],
+   "all_four|counts14|rxn48586_only": [
+    0.0,
+    {}
+   ],
+   "all_four|counts14|forward": [
+    0.0,
+    {}
+   ]
+  }
+ }
+]

@@ -634,6 +634,91 @@ python build_synthetic_genomes_parallel.py ... --content-function-fetch
   the others after it. A failed request stops the run before the build, and the same command goes on from
   there; a genome BV-BRC has no annotation for is counted. `_meta.function_records` has the numbers.
 
+## Domain filter of the hit lists (`--domain-filter species`, opt-in, since 2026-12-24)
+
+Some references carry a 16S gene of the wrong domain: a bacterial genome whose assembly holds an
+archaeal 16S, or the reverse. An ASV then hits genomes of both domains, and a genome of the wrong domain
+can be selected, vote and be priced. The filter removes those hits before anything else reads them.
+Andrew approved the rule on 2026-12-24.
+
+**Rule** (`select_references.DomainFilter`). For each ASV, count the distinct NCBI species among its
+bacterial hits and among its archaeal hits. Each count is unweighted and comes from the genome's taxid
+in the NCBI taxdump. The domain with more species wins, and the other domain's hits are dropped. That
+happens before the selection, the vote's neighbours, E3's neighbours, the tie lists and the abstention
+rule, so a dropped hit is used nowhere. Nothing is dropped when:
+- the counts are equal (`tie`), 1 against 1 included;
+- the ASV has no bacterial or archaeal hit (`unresolved`), or no hits at all (`no_hits`);
+- all its hits are of one domain (`sole_domain`).
+
+A hit of a third domain, of no domain, or with a taxid the dump does not hold, is counted on neither
+side and never dropped. The audit counts the last two together as `hits_unknown_taxid`. The taxdump is
+the one every PrGR lineage uses: `nodes.dmp` and `names.dmp`, without `merged.dmp`.
+
+On the two depth-100 deployments, 2,731 and 3,702 hits have such a taxid (0.8% and 0.9% of all hits).
+Across both, 629 of these 630 taxids are ones NCBI merged into others. The remaining one is
+"metagenome" (256318), which the dump holds under no domain.
+
+Reading `merged.dmp` would change none of the filter's decisions on either deployment (measured
+2026-12-24). It would catch one more genome of the dropped domain: a selected genome in one codiffusion
+ASV, holding 0.003% of that deployment's summed abundance. It would also remove 17 codiffusion and 25 EmilyKin vote-neighbour
+entries.
+
+A dump that cannot be loaded stops the run. It is not read as "unknown taxid".
+
+**Where.** `--domain-filter {none,species}` on `build_synthetic_genomes.py`,
+`build_synthetic_genomes_parallel.py` and `deployment_d100/build_d100.py`. The default is `none`, which
+touches no hit list and writes nothing new. Two more options:
+- `--domain-map JSON`: a cache of taxid → (domain, species). The dumps take about 30 s and 2.7 GB to
+  load, and with the cache they load only for taxids it lacks. The cache carries the dump's size and
+  mtime, and a different dump is refused.
+- `--domain-taxdump DIR`: another directory holding the dumps.
+
+The filter works on hit lists, so it needs `--hits`. `--selection` with `species` is refused. An audit
+made with the filter keeps its stamp when it is built from later.
+
+With the PGFam selection key, the parallel builder first fills the PGFam cache for the candidates of the
+filtered hits. Without the filter it only reads a cache warmed beforehand. The serial builder already
+did this, so the two builders now select alike. The filter can make other genomes tie, for example the
+next hits once a contaminant at rank 1 is gone.
+
+`build_d100.py --tieset` (the union route of `d100_pipeline.sh`) does not work with the filter. The tie
+set is made from the unfiltered hits, so its guard stops the run. Build filtered deployments with
+`--content vote` or a function-string key, which take no tie set.
+
+**What it writes.**
+- Every record of a filtered audit gets a `domain_filter` entry: the decision, the winning and dropped
+  domains, both species counts, the hits in and dropped, the dropped hits themselves, and
+  `best_identity_before`.
+- `best_identity` and `best_align_score` are re-read from the first kept hit in rank order, as the
+  aligners define them. If the dropped hit was the best one, the tier floor sees the next one.
+- A record that abstains after losing hits to the filter gets the flag `abstain_after_domain_filter`,
+  beside the rule that abstained. Some of these ASVs would have abstained without the filter as well.
+  The new abstentions are the difference in abstain counts: 2 for codiffusion and 3 for EmilyKin. On
+  codiffusion, 32 ASVs carry the flag, and on EmilyKin 75.
+- `_meta.domain_filter` holds the rule, the counts and the taxdump stamp.
+- The manifest records the mode, and `write_mapping_provenance.py` and `upload_kbase_genomes.py` name the
+  filter in their texts. In the provenance, a filtered record's best identity, top hit and abstention
+  reason are those of the hits the filter kept, and the text gives the best identity before the filter
+  when a dropped hit was closer.
+- `write_mapping_provenance.py` also now describes function-string builds, with or without the filter.
+  Their selection reads function-record gene sets, not prefetched PGFam sets. Their vote, sources and
+  pricing get the uploader's texts. Before this change, their provenance described the PGFam path.
+- A builder refuses to write a filtered build into an unfiltered output folder, and the reverse, and
+  refuses an audit whose records disagree with its `_meta`.
+
+**Effect at depth 100** (accept run, 2026-12-24):
+
+| | codiffusion | EmilyKin |
+|---|---|---|
+| ASVs that lose hits of the other domain | 886 of 3,276 | 828 of 3,950 |
+| hits dropped | 2,403 | 1,645 |
+| PGFam-keyed selections that change | 51 | 35 |
+| … that lose all their selected genomes | 16 | 13 |
+| ASVs that newly abstain | 2 | 3 |
+
+Equal counts, unresolved ASVs and ASVs without hits: none. With the filter off, the code reproduces both
+shipped selections record for record. Tests: `tests/test_domain_filter.py`.
+
 ## Quick start
 
 ```bash

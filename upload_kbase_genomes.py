@@ -116,6 +116,7 @@ import requests
 import consensus_vote as CV   # what a _meta.content stamp says: its key, sources and pricing
 import genome_source as GS    # which annotation a gene id and an annotation stamp belong to
 import pfunc_estimator as P   # probability_description: what Feature.probability means
+import select_references as S  # domain_filter_text: the selection's domain-filter clause
 
 WS_URL = "https://kbase.us/services/ws"
 TOKEN_FILE = os.path.expanduser("~/.kbase/token")
@@ -539,7 +540,8 @@ def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None, con
     m = {
         "asv": asv, "prFBA_commit": commit[:12],
         "selection": f"exact-tie dedup union + P3 gene tie-break{selection_key_text(gene_data)} "
-                     "(select_references.DEFAULT_KNOBS)",
+                     "(select_references.DEFAULT_KNOBS)"
+                     + (" + species-count domain filter" if sel.get("domain_filter") else ""),
         "tier": str(sel.get("tier")), "best_identity": str(sel.get("best_identity")),
         "asv_len": str(sel.get("asv_len")), "rel_abundance": str(rel_ab),
         "n_source_genomes": str(len(selected)),
@@ -553,6 +555,12 @@ def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None, con
         "midas_taxonomy": (json.dumps(sel.get("midas_taxonomy")) if not isinstance(sel.get("midas_taxonomy"), str)
                            else sel.get("midas_taxonomy"))[:800],
     }
+    dom = sel.get("domain_filter")
+    if dom:                               # domain-filtered selections only
+        m["domain_filter"] = (f"{dom.get('decision')}: domain {dom.get('domain')}, "
+                              f"{dom.get('species_bacteria')} bacterial / "
+                              f"{dom.get('species_archaea')} archaeal species, "
+                              f"{dom.get('hits_dropped')} of {dom.get('hits_in')} hits dropped")[:800]
     strings = is_string_build(content)
     if strings:                           # function-string builds only
         check_pricing(content, pfunc_meta)
@@ -648,6 +656,15 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
                    "per_asv_provenance": os.path.join(gdir, "provenance", f"{asv}.json"),
                    "genome_json": os.path.join(gdir, f"{asv}.json")},
     }]
+    dom = sel.get("domain_filter")
+    if dom:                     # domain-filtered selections only: other provenance unchanged
+        out[0]["method"] = out[0]["method"].replace(
+            "select_references (exact-tie dedup union + P3)",
+            "select_references --domain-filter species (exact-tie dedup union + P3)")
+        out[0]["method_params"][0]["domain_filter"] = {
+            **{k: v for k, v in dom.items() if k != "dropped_hits"},
+            "dropped_genome_ids": [str(h.get("genome_id")) for h in dom.get("dropped_hits") or []],
+            "rule": S.DOMAIN_FILTER_RULE}
     if strings:
         check_pricing(content, pfunc_meta)
         out[0]["method_params"][0]["feature_probability"] = (
@@ -1297,7 +1314,7 @@ def genomeset_description(man_meta, n_genomes, commit, gdir):
             f"V4-V5 ASVs: {n_genomes} of "
             f"{man_meta.get('n_asvs')} ASVs ({man_meta.get('abstain')} abstained: no BV-BRC reference passed the selection "
             f"gates). prFBA commit {commit}; selection = exact-tie de-duplicated union + P3 gene tie-break"
-            f"{selection_key_text(gene_data)}; "
+            f"{selection_key_text(gene_data)}{S.domain_filter_text(S.domain_filter_mode(man_meta))}; "
             + (f"gene content = {gene_content_text(content)}; " if is_vote_build(content) else "")
             + "functions = "
             + (string_functions_text(content) if strings else P.functions_description(man_meta))

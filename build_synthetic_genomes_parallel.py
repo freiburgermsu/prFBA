@@ -210,6 +210,9 @@ def main():
     BSG.content_outdir_guard(out_dir, args.content, key=args.content_key,
                              sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                              pricing=args.content_pricing, selection_key=args.selection_key)
+    dom = S.domain_filter_from_args(args)        # None without --domain-filter species
+    if not args.selection:                       # (a --selection audit's mode is checked once read)
+        BSG.domain_outdir_guard(out_dir, args.domain_filter)
     prep = BSG.function_record_prep(args)        # None without --content-function-fetch / -dry-run
     content_pre = BSG.content_preflight(args.content, args.pfunc_pgfam_cache, builder="fast",
                                         key=args.content_key, pfunc_mode=args.pfunc,
@@ -218,9 +221,12 @@ def main():
                                         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                                         pricing=args.content_pricing,
                                         catalogue=args.content_catalogue)
+    # the hit records, read (and domain-filtered) ONCE: the dry run, the tied-genome records and
+    # the selection all read these
+    hits = BSG.selection_hits(args, dom) if args.hits else None
     if args.content_function_dry_run is not None:
         return BSG.function_records_dry_run(args, prep, gene_cache=gene_cache,
-                                            gene_tiebreak=not args.no_gene_tiebreak)
+                                            gene_tiebreak=not args.no_gene_tiebreak, hits=hits)
     # the selection's gene key: None for the shipped PGFam provider (--selection-key pgfam)
     sel_provider = BSG.selection_provider(
         args.selection_key, function_dirs=args.content_function_dir,
@@ -237,14 +243,13 @@ def main():
             raise SystemExit("[build] refusing to build from an ESTIMATED selection audit "
                              "(pass --hits for the exact pipeline, or --allow-estimated)")
         BSG.check_selection_gene_data(gene_data, args.selection_key)
+        BSG.check_audit_domain_filter(sel_meta, audit, source=selection_out)
+        BSG.domain_outdir_guard(out_dir, S.domain_filter_mode(sel_meta))
         if args.limit:
             audit = {a: audit[a] for a in list(audit)[:args.limit]}
         print(f"[select] prebuilt audit {selection_out} (gene_data={gene_data}, "
               f"{len(audit)} ASVs)", flush=True)
     else:
-        hits = json.load(open(os.path.abspath(args.hits)))
-        if args.limit:
-            hits = {a: hits[a] for a in list(hits)[:args.limit]}
         selection_out = os.path.abspath(args.selection_out) if args.selection_out else (
             os.path.join(os.path.dirname(os.path.abspath(args.hits)), "asv_reference_selection.json"))
         gene_data = BSG.selection_gene_data(args.selection_key, args.selection_hypothetical)
@@ -253,6 +258,14 @@ def main():
     # ---- 1. exact selection ----
     if prep is not None and not args.selection and not args.no_gene_tiebreak:
         prep.before_selection(hits)              # the tied genomes' records (their gene counts)
+    if not args.selection and dom is not None and sel_provider is None:
+        # The PGFam cache this builder reads was warmed by prefetch_gene_families.py on the
+        # UNFILTERED hits; the filter can make other genomes tie (the next hits, once a
+        # contaminant at rank 1 is gone), and the P3 tie-break reads counts from the cache
+        # without fetching. Cover the filtered candidates first, as the serial builder's
+        # exact_selection does, so the two builders select alike. Only the missing ones are fetched.
+        import prefetch_gene_families as PF
+        PF.populate_cache(hits, gene_cache, workers=args.io_workers)
     if not args.selection:
         audit, summary = exact_select(hits, gene_cache, gene_tiebreak=not args.no_gene_tiebreak,
                                       provider=sel_provider)
@@ -273,6 +286,8 @@ def main():
             sel_file_meta["gene_provider"] = {**sel_provider.report(),
                                               "dirs": sel_provider.store.dirs,
                                               "index": sel_provider.store.index}
+        if dom is not None:
+            sel_file_meta["domain_filter"] = dom.report()
         with open(selection_out, "w") as f:
             json.dump({"_meta": sel_file_meta, **audit}, f, indent=1)
         sel_stamp = BSG.file_stamp(selection_out)      # the audit as written
@@ -377,6 +392,8 @@ def main():
                 "abstain": len(abstains), "failed": failed,
                 "source_digests": dig_meta, "pfunc": pfunc_meta}
     BSG.selection_stamp(man_meta, args.selection_key, sel_provider)
+    BSG.domain_stamp(man_meta, sel_meta.get("domain_filter") if args.selection
+                     else (dom.report() if dom is not None else None))
     BSG.content_stamp(man_meta, content, content_meta, manifest.values())
     if prep is not None:
         man_meta["function_records"] = prep.report()

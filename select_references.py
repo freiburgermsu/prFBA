@@ -222,6 +222,395 @@ def _estimate_novelty(rec, selected, k) -> float:
     return (1.0 - best_overlap) * max(0.0, 1.0 - k["accum_decay"] * len(selected))
 
 
+# ----------------------------------------------------------------- domain filter (2026-12-24)
+# Some BV-BRC genomes carry a contaminating 16S gene of another organism, so ONE wrong
+# genome with a near-perfect match can outweigh dozens of true relatives: it becomes the
+# best-identity tie and, in the union, the anchor -- and the whole metabolic draft is then
+# built from the wrong domain (the codiffusion donor audit found archaeal references and
+# donors under bacterial members, and the reverse). The rule Andrew adopted on 2026-12-24:
+#
+#   For each query take its hit list, count the DISTINCT SPECIES of its bacterial hits and
+#   of its archaeal hits (one count per species, unweighted -- however many genomes or 16S
+#   copies that species contributes), take the domain with MORE species as the query's
+#   domain, and drop the hits of the OTHER domain BEFORE selection, vote, pricing and
+#   abstention.
+#
+# The domain and the species of a hit come from the NCBI taxdump by the genome's taxid (the
+# hit's `taxon_id`, which is its genome_id's prefix) -- the same nodes.dmp/names.dmp without
+# merged.dmp that every other PrGR lineage comes from (pfunc_estimator.load_taxdb).
+#
+# The four cases the majority rule does not decide, each explicit, counted in `report()` and
+# stamped in the audit and the manifest (never a silent fallback):
+#   tie            equal species counts (1 vs 1 included): no domain is better supported, so
+#                  NOTHING is dropped and the query is counted as `decision_tie`. A single
+#                  cross-domain hit can only be dropped by a strict majority of species.
+#   unresolved     no bacterial and no archaeal hit at all (every hit of a third domain, or
+#                  no taxid the dump knows): nothing is dropped (`decision_unresolved`).
+#   no_hits        the query came in with an empty hit list: nothing to filter, no domain
+#                  (`decision_no_hits`); the selection abstains as it always did.
+#   other domain   a hit whose domain is neither Bacteria nor Archaea (Eukaryota, Viruses), whose
+#                  taxid the dump holds outside every domain ('metagenome', 256318) or whose taxid
+#                  the dump does not hold (a taxid NCBI merged into another: merged.dmp is not
+#                  read) is counted in NEITHER species count and
+#                  is NEVER dropped (it is not "the other domain" of the rule, and dropping it
+#                  would be a second, undecided rule); counted as hits_other_domain /
+#                  hits_unknown_taxid.
+# "Very few species" is not a special case: a 2-vs-1 list is a majority and filters, a 1-vs-1
+# list is a tie and does not. There is no minimum species count and no margin, because the
+# contamination the rule targets is exactly the one-genome minority.
+DOMAIN_FILTERS = ("none", "species")
+DOMAIN_FILTER_DEFAULT = "none"
+TARGET_DOMAINS = ("Bacteria", "Archaea")
+# fallback when a taxon carries no 'domain' / 'superkingdom' rank: its lineage's domain root
+_DOMAIN_ROOTS = ((2, "Bacteria"), (2157, "Archaea"), (2759, "Eukaryota"), (10239, "Viruses"))
+DOMAIN_FILTER_RULE = (
+    "select_references.DomainFilter (mode 'species'): per query, the distinct NCBI species of "
+    "its bacterial hits vs of its archaeal hits (unweighted, from the genome taxid in the NCBI "
+    "taxdump); the domain with more species wins and the other domain's hits are dropped before "
+    "selection, vote, pricing and abstention. Equal counts (tie), no bacterial/archaeal hit "
+    "(unresolved) and an empty hit list (no_hits) drop nothing; a hit of a third domain, of no "
+    "domain (a taxid the dump holds outside every domain, e.g. 'metagenome') or with a taxid the "
+    "dump does not hold (both counted as hits_unknown_taxid) is counted in neither side and never "
+    "dropped")
+
+
+def taxid_of_hit(h):
+    """The NCBI taxid of a hit's genome: its `taxon_id`, else the genome_id's prefix (the
+    convention of edlib_biopython_hits.py and pfunc_estimator._taxid_of). None when neither
+    is an integer."""
+    t = h.get("taxon_id")
+    if t is None:
+        t = str(h.get("genome_id", "")).split(".")[0]
+    try:
+        return int(t)
+    except (TypeError, ValueError):
+        return None
+
+
+class TaxdumpDomains:
+    """``taxid -> (domain name or None, species key or None)`` from the NCBI taxdump.
+
+    The species key is the taxid's SPECIES-rank taxid; a taxon with no species rank (a
+    genus-level or unranked assembly taxid) counts as its own species, key ``'taxid:<id>'``.
+    A taxid the dump does not hold resolves to ``(None, None)``, one it holds outside every domain
+    to ``(None, species key)``; both are counted in neither domain (as hits_unknown_taxid).
+
+    The dumps cost about 30 s and 2.7 GB to load, so they are loaded LAZILY (never when
+    `cache` already answers every taxid) and each taxid is resolved once. `cache` is a JSON
+    map written by `save()`: a cache of the dump, carrying the dump's size/mtime stamp, which
+    is compared with the dumps on load -- a mismatch raises instead of quietly resolving
+    against a different taxonomy. When the dumps are not on this machine the cache is still
+    used and the stamp records `taxdump_present: false`, so the audit says so.
+    """
+
+    def __init__(self, nodes=None, names=None, cache=None, log=print):
+        self.nodes, self.names = nodes, names
+        self.cache_path = cache
+        self.log = log or (lambda *a, **k: None)
+        self._db = None
+        self._map = {}
+        self.n_from_cache = 0
+        self.n_resolved = 0
+        self.n_unknown_taxid = 0
+        self.taxdump_present = None
+        self._cache_meta = None
+        if cache and os.path.exists(cache):
+            self._load_cache(cache)
+
+    # -- the dumps ---------------------------------------------------------
+    def _paths(self):
+        if self.nodes and self.names:
+            return self.nodes, self.names
+        import pfunc_strings as FS
+        self.nodes, self.names = FS.taxdump_paths()
+        return self.nodes, self.names
+
+    @staticmethod
+    def _dump_stamp(path):
+        st = os.stat(path)
+        return {"path": path, "size": st.st_size, "mtime_ns": st.st_mtime_ns}
+
+    @staticmethod
+    def _same_dump(a, b):
+        """Whether two dump stamps name the same file content: size and mtime (of the file a
+        symlink points to, as os.stat gives them). The path is where the dump was read, not
+        what it is: d100_pipeline.sh links the dumps into a worktree's root, and that link is
+        the same dump as the live tree's file."""
+        return (a or {}).get("size") == (b or {}).get("size") and \
+            (a or {}).get("mtime_ns") == (b or {}).get("mtime_ns")
+
+    def _taxdump_stamp(self):
+        try:
+            n, m = self._paths()
+        except FileNotFoundError:
+            self.taxdump_present = False
+            return None
+        self.taxdump_present = True
+        return {"nodes": self._dump_stamp(n), "names": self._dump_stamp(m), "merged": None}
+
+    def _taxdb(self):
+        if self._db is None:
+            n, m = self._paths()
+            self.log(f"[domain] loading the NCBI taxdump {n} (~30 s, ~2.7 GB) ...")
+            import pfunc_estimator as PE
+            self._db = PE.load_taxdb(n, m)
+        return self._db
+
+    # -- the cache ---------------------------------------------------------
+    def _load_cache(self, path):
+        with open(path) as fh:
+            data = json.load(fh)
+        self._cache_meta = data.get("_meta") or {}
+        have = self._taxdump_stamp()
+        was = self._cache_meta.get("taxdump")
+        if have is not None and was is not None and not (
+                self._same_dump(have["nodes"], was.get("nodes"))
+                and self._same_dump(have["names"], was.get("names"))):
+            raise SystemExit(
+                f"[domain] refusing the domain map {path}: it was built from another NCBI "
+                f"taxdump ({was.get('nodes')} / {was.get('names')}) than the one on this "
+                f"machine ({have['nodes']} / {have['names']}), so its domains and species are "
+                f"not this taxonomy's. Delete the map to rebuild it, or point "
+                f"--domain-taxdump at the dump it was built from. Nothing was written.")
+        self._map = {str(k): list(v) for k, v in (data.get("taxids") or {}).items()}
+        self.n_from_cache = len(self._map)
+        self.log(f"[domain] {self.n_from_cache} taxids from the domain map {path}")
+
+    def save(self, path=None):
+        """Write the taxid -> (domain, species) map (atomically). Returns the path."""
+        path = path or self.cache_path
+        if not path:
+            return None
+        out = {"_meta": {"rule": DOMAIN_FILTER_RULE,
+                         "taxdump": self._taxdump_stamp() or (self._cache_meta or {}).get("taxdump"),
+                         "n_taxids": len(self._map)},
+               "taxids": {k: self._map[k] for k in sorted(self._map, key=int)}}
+        tmp = f"{path}.tmp.{os.getpid()}"
+        os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+        with open(tmp, "w") as fh:
+            json.dump(out, fh)
+        os.replace(tmp, path)
+        return path
+
+    # -- resolution --------------------------------------------------------
+    def __call__(self, taxid):
+        if taxid is None:
+            self.n_unknown_taxid += 1
+            return (None, None)
+        key = str(int(taxid))
+        got = self._map.get(key)
+        if got is None:
+            got = self._resolve(int(taxid))
+            self._map[key] = got
+            self.n_resolved += 1
+        if got[0] is None:
+            self.n_unknown_taxid += 1
+        return (got[0], got[1])
+
+    def _resolve(self, taxid):
+        """A taxid the map lacks, from the dump. Only a taxid the dump does not hold is 'unknown';
+        a dump that cannot be loaded (absent, truncated, out of memory) stops the run, because
+        reading it as 'unknown' would count every such hit on neither side, drop nothing under a
+        'species' stamp, and save those entries into the map for every later run."""
+        import taxopy
+        from taxopy.exceptions import TaxidError
+        try:
+            db = self._taxdb()
+        except Exception as exc:
+            raise SystemExit(
+                f"[domain] taxid {taxid} is not in the domain map and the NCBI taxdump cannot be "
+                f"loaded ({type(exc).__name__}: {exc}), so the filter cannot tell its domain. "
+                f"Give --domain-taxdump DIR (or PRGR_TAXDUMP_DIR), or a --domain-map that holds "
+                f"it. Nothing was written.") from exc
+        try:
+            t = taxopy.Taxon(int(taxid), db)
+        except TaxidError:
+            return [None, None]
+        rn = t.rank_name_dictionary
+        dom = rn.get("domain") or rn.get("superkingdom")
+        if not dom:   # a dump that ranks neither: take the lineage's domain root
+            lin = set(t.taxid_lineage)
+            dom = next((name for tid, name in _DOMAIN_ROOTS if tid in lin), None)
+        sp = t.rank_taxid_dictionary.get("species")
+        return [dom or None, int(sp) if sp is not None else f"taxid:{taxid}"]
+
+    def stamp(self):
+        return {"source": "NCBI taxdump nodes.dmp/names.dmp (no merged.dmp), via taxopy — the "
+                          "same source and settings as the hit lineage",
+                "taxdump": self._taxdump_stamp() or (self._cache_meta or {}).get("taxdump"),
+                "taxdump_present": self.taxdump_present,
+                "taxdump_loaded": self._db is not None,
+                "map_file": self.cache_path,
+                "n_taxids": len(self._map), "n_from_map": self.n_from_cache,
+                "n_resolved_now": self.n_resolved}
+
+
+class DomainFilter:
+    """The majority-species domain filter (see the block comment above).
+
+    It runs ONCE, on the hit records, before anything else reads them: `filter_hits(hits)`
+    returns the same {asv: record} with, in every record, the other domain's hits taken out of
+    `top20`, `best_identity` / `best_align_score` recomputed over what is left, and a
+    `domain_filter` entry (decision, domain, species counts, the dropped hits). The selection
+    copies that entry into its audit record and does NOT list the dropped hits in `decisions`:
+    the vote and the pricing read their neighbours from `decisions`, so a hit that is not there
+    cannot vote, price, or keep an ASV from abstaining. The input is not modified.
+    """
+
+    def __init__(self, resolver=None, log=print):
+        self.log = log or (lambda *a, **k: None)
+        self.resolver = resolver if resolver is not None else TaxdumpDomains(log=log)
+        self.counts = Counter()
+
+    def filter_hits(self, hits):
+        """{asv: record} -> {asv: filtered record}; the counts of `report()` are this call's."""
+        self.counts = Counter()
+        out = {a: self.apply(r) for a, r in hits.items()}
+        c = self.counts
+        self.log(f"[domain] {c['queries']} queries: {c['queries_filtered']} lose "
+                 f"{c['hits_dropped']} hits of the other domain; ties {c['decision_tie']}, "
+                 f"unresolved {c['decision_unresolved']}, without hits {c['decision_no_hits']}; "
+                 f"hits of a third domain {c['hits_other_domain']}, of no domain or an unknown taxid "
+                 f"{c['hits_unknown_taxid']}")
+        return out
+
+    def apply(self, asv_record):
+        """One filtered hit record (a new dict; hits are shared, not copied)."""
+        if "domain_filter" in asv_record:
+            raise ValueError("this hit record has been through the domain filter already")
+        hits = asv_record.get("top20") or []
+        doms, species = [], {d: set() for d in TARGET_DOMAINS}
+        n_other = n_unknown = 0
+        for h in hits:
+            dom, sp = self.resolver(taxid_of_hit(h))
+            doms.append(dom)
+            if dom in species:
+                species[dom].add(sp)
+            elif dom is None:
+                n_unknown += 1
+            else:
+                n_other += 1
+        nb, na = len(species["Bacteria"]), len(species["Archaea"])
+        domain = loser = None
+        if not hits:
+            decision = "no_hits"
+        elif nb == 0 and na == 0:
+            decision = "unresolved"
+        elif nb == na:
+            decision = "tie"
+        else:
+            domain, loser = TARGET_DOMAINS if nb > na else TARGET_DOMAINS[::-1]
+            decision = "filtered" if loser in doms else "sole_domain"
+        out, dropped = dict(asv_record), []
+        if decision == "filtered":
+            kept = [h for h, d in zip(hits, doms) if d != loser]
+            dropped = [h for h, d in zip(hits, doms) if d == loser]
+            out["top20"] = kept
+            # best_* as the aligner writes them for this hit list: the FIRST hit in rank order
+            # (its top alignment score; edlib_biopython_hits and gpu_align take top[0]), not the
+            # highest identity -- the two differ in about 5% of the depth-100 records, and the
+            # tier floor reads best_identity
+            best = min(enumerate(kept), key=lambda ih: (
+                ih[1].get("rank") if ih[1].get("rank") is not None else ih[0], ih[0]))[1]
+            for field, key in (("best_identity", "identity"), ("best_align_score", "align_score")):
+                if field in out:
+                    out[field] = best.get(key)
+        out["domain_filter"] = dict(
+            decision=decision, domain=domain, dropped_domain=loser if dropped else None,
+            species_bacteria=nb, species_archaea=na, hits_in=len(hits), hits_dropped=len(dropped),
+            hits_other_domain=n_other, hits_unknown_taxid=n_unknown,
+            best_identity_before=asv_record.get("best_identity"),
+            dropped_hits=[{"rank": h.get("rank"), "genome_id": h.get("genome_id"),
+                           "taxon_id": h.get("taxon_id"), "organism": h.get("organism"),
+                           "identity": round(float(h["identity"]), 4)} for h in dropped])
+        c = self.counts
+        c["queries"] += 1
+        c[f"decision_{decision}"] += 1
+        c[f"domain_{domain or 'undecided'}"] += 1
+        c["queries_filtered"] += bool(dropped)
+        c["hits_in"] += len(hits)
+        c["hits_dropped"] += len(dropped)
+        c["hits_other_domain"] += n_other
+        c["hits_unknown_taxid"] += n_unknown
+        return out
+
+    def report(self):
+        """What the filter did over a run: the audit's and the manifest's _meta.domain_filter."""
+        return {"mode": "species", "rule": DOMAIN_FILTER_RULE, "counts": dict(sorted(self.counts.items())),
+                "taxonomy": self.resolver.stamp() if hasattr(self.resolver, "stamp") else None}
+
+
+def domain_filter_mode(meta):
+    """The domain-filter mode an audit's or a manifest's _meta records: its
+    `domain_filter.mode`, else 'none' (every audit and manifest written without the filter)."""
+    return ((meta or {}).get("domain_filter") or {}).get("mode") or DOMAIN_FILTER_DEFAULT
+
+
+def domain_filter_text(mode):
+    """The clause the provenance and upload texts add to their selection method for a
+    domain-filter mode: '' for 'none' (or None), so every text written before the filter stays
+    as it was."""
+    if mode in (None, DOMAIN_FILTER_DEFAULT):
+        return ""
+    return (" after the species-count domain filter (each ASV's hits of the domain, Bacteria or "
+            "Archaea, with fewer distinct NCBI species among its hits are dropped before "
+            "selection, vote and pricing; equal counts drop nothing)")
+
+
+def domain_filter_flags(info, handful):
+    """The audit flags of one query's `domain_filter` entry."""
+    out = []
+    if info["decision"] in ("tie", "unresolved"):
+        out.append(f"domain_filter_{info['decision']}")
+    if info["hits_dropped"]:
+        out.append(f"domain_filter_dropped:{info['hits_dropped']}")
+        if not handful:
+            out.append("abstain_after_domain_filter")
+    return out
+
+
+def add_domain_filter_args(ap):
+    """The domain-filter flags, shared by select_references.py, both builders (through
+    build_synthetic_genomes.add_selection_args) and build_d100.py, which forwards them."""
+    g = ap.add_argument_group("domain filter (--domain-filter)")
+    g.add_argument("--domain-filter", choices=list(DOMAIN_FILTERS), default=DOMAIN_FILTER_DEFAULT,
+                   help=f"drop a query's hits of the minority domain before selection (default "
+                        f"{DOMAIN_FILTER_DEFAULT}, i.e. the hit list as it always was): species = "
+                        "the majority-species rule (2026-12-24) — count the distinct NCBI species "
+                        "of the bacterial and of the archaeal hits, keep the domain with more "
+                        "species and drop the other domain's hits; a tie, no bacterial/archaeal "
+                        "hit and an empty hit list drop nothing")
+    g.add_argument("--domain-map", default=None, metavar="JSON",
+                   help="(--domain-filter species) cache of the taxid -> (domain, species) map: "
+                        "read when it exists (then the taxdump is not loaded), written/extended "
+                        "after the run. It carries the taxdump's stamp and is refused against "
+                        "another dump")
+    g.add_argument("--domain-taxdump", default=None, metavar="DIR",
+                   help="(--domain-filter species) directory holding nodes.dmp and names.dmp "
+                        "(default: pfunc_strings.taxdump_paths(), i.e. PRGR_TAXDUMP_DIR, this "
+                        "tree, then the live prFBA checkout)")
+    return g
+
+
+def domain_filter_from_args(args, log=print):
+    """The DomainFilter for a parsed argv, or None with --domain-filter none (then no hit list
+    is touched and no audit or manifest field is added)."""
+    if args.domain_filter == "none":
+        for opt in ("domain_map", "domain_taxdump"):
+            if getattr(args, opt, None):
+                raise SystemExit(f"[domain] --{opt.replace('_', '-')} does nothing without "
+                                 f"--domain-filter species")
+        return None
+    if getattr(args, "selection", None):
+        raise SystemExit("[domain] --domain-filter species filters hit lists, and --selection is a "
+                         "selection already made: pass --hits. An audit made with the filter keeps "
+                         "its stamp without the option.")
+    d = args.domain_taxdump
+    return DomainFilter(TaxdumpDomains(nodes=os.path.join(d, "nodes.dmp") if d else None,
+                                       names=os.path.join(d, "names.dmp") if d else None,
+                                       cache=args.domain_map, log=log), log=log)
+
+
 # --------------------------------------------------------------------------- core
 def select_representatives(asv_record, *, knobs=None, gene_provider=None, gene_count_fn=None):
     """Reduce one ASV's top-20 hits to a representative handful, tracking every decision.
@@ -234,9 +623,14 @@ def select_representatives(asv_record, *, knobs=None, gene_provider=None, gene_c
                     the gene union are computed exactly (strategies 1 & 3). Else estimated.
     gene_count_fn : optional genome_id -> int CDS count (e.g. BV-BRC num_cdss); else default.
 
+    A record that went through DomainFilter carries a `domain_filter` entry, which is copied into
+    the result, with its flags; the hits it lists as dropped are in neither the hit list nor
+    `decisions`.
+
     Returns a dict: handful + per-hit decisions + provenance + flags (see module docstring).
     """
     k = {**DEFAULT_KNOBS, **(knobs or {})}
+    dom_info = asv_record.get("domain_filter")       # set by DomainFilter, before any selection
     L = asv_record["asv_len"]
     bi = asv_record["best_identity"] or 0.0   # guard: zero-hit queries emit best_identity=None -> "below" tier (abstain)
     midas = _midas_set(asv_record.get("midas_taxonomy"))
@@ -283,12 +677,15 @@ def select_representatives(asv_record, *, knobs=None, gene_provider=None, gene_c
             flags.append("uncultured_only")
         if tier == "family" and handful:
             flags.append("family_level_draft")
+        if dom_info is not None:
+            flags.extend(domain_filter_flags(dom_info, handful))
         prov = _provenance(handful, cons, gene_data)
         return dict(
             asv_len=L, best_identity=round(bi, 4),
             midas_taxonomy=asv_record.get("midas_taxonomy"),
             rel_ab=asv_record.get("rel_ab"),
             tier=tier, consensus_family=cons, n_selected=len(handful), flags=flags,
+            **({"domain_filter": dom_info} if dom_info is not None else {}),
             selected=[_clean_selected(r) for r in handful],
             provenance=prov,
             decisions=[_clean_decision(r) for r in recs],
@@ -988,6 +1385,7 @@ def main():
     ap.add_argument("--knobs-json", default=None,
                     help="JSON file of knob overrides applied LAST (e.g. the ANI-recalibrated "
                          "tiers for whole-genome skani hits — see mag_skani_hits.ANI_KNOBS)")
+    add_domain_filter_args(ap)
     args = ap.parse_args()
 
     # assemble knobs for the chosen pathway (DEFAULT_KNOBS already = exact-tie dedup union)
@@ -1008,7 +1406,13 @@ def main():
         knobs.update(json.load(open(args.knobs_json)))
 
     t0 = time.perf_counter()
+    dom = domain_filter_from_args(args)
     hits = json.load(open(args.hits))
+    if args.limit:
+        hits = {a: hits[a] for a in list(hits)[:args.limit]}
+    if dom is not None:
+        hits = dom.filter_hits(hits)
+        dom.resolver.save()
     gene_data, fn_meta = "estimated", None
     if args.gene_provider == "functions":
         gp = function_gene_provider(
@@ -1045,6 +1449,7 @@ def main():
         # only the new options add fields, so an existing run's audit is byte-identical
         **({"gene_tiebreak": True} if gcf else {}),
         **({"function_store": fn_meta} if fn_meta else {}),
+        **({"domain_filter": dom.report()} if dom is not None else {}),
         "knobs": {**DEFAULT_KNOBS, **knobs},
         "summary": summary,
     }, **audit}

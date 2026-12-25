@@ -918,10 +918,12 @@ def function_record_prep(args):
     return prep
 
 
-def function_records_dry_run(args, prep, *, gene_cache, gene_tiebreak=True):
+def function_records_dry_run(args, prep, *, gene_cache, gene_tiebreak=True, hits=None):
     """--content-function-dry-run: the exit code of prepare_function_records.dry_run on this run's
     inputs. A --hits run is selected in memory, on the records and the PGFam cache as they are (no
-    prefetch, no audit written)."""
+    prefetch, no audit written). `hits`: the run's hit records as its selection reads them
+    (selection_hits: limited and, with --domain-filter species, filtered); default
+    limited_hits(args)."""
     import prepare_function_records as FR
     out = {"listing": args.content_function_dry_run or None,
            "genome_cache_dir": os.path.abspath(args.genome_cache_dir)}
@@ -936,7 +938,8 @@ def function_records_dry_run(args, prep, *, gene_cache, gene_tiebreak=True):
     provider = (S.bvbrc_gene_provider(gene_cache) if args.selection_key == SELECTION_KEY_DEFAULT
                 else selection_provider(args.selection_key, store=prep.store, strict=False,
                                         hypothetical=args.selection_hypothetical))
-    return FR.dry_run(prep, hits=limited_hits(args), provider=provider, tiebreak=gene_tiebreak, **out)
+    return FR.dry_run(prep, hits=hits if hits is not None else limited_hits(args), provider=provider,
+                      tiebreak=gene_tiebreak, **out)
 
 
 def limited_hits(args):
@@ -944,6 +947,61 @@ def limited_hits(args):
     with open(os.path.abspath(args.hits)) as fh:
         hits = json.load(fh)
     return {a: hits[a] for a in list(hits)[:args.limit]} if args.limit else hits
+
+
+def selection_hits(args, domain_filter=None):
+    """The hit records this run's selection reads: limited_hits(args) and, with --domain-filter
+    species, those records through `domain_filter` (select_references.DomainFilter). A builder
+    calls this ONCE and hands the result to the record preparation, the dry run and the
+    selection, so all three see the same hit lists. The domain map is saved after the filter."""
+    hits = limited_hits(args)
+    if domain_filter is not None:
+        hits = domain_filter.filter_hits(hits)
+        domain_filter.resolver.save()
+    return hits
+
+
+def check_audit_domain_filter(meta, audit, source="the audit"):
+    """The domain-filter mode of a PREBUILT audit (select_references.domain_filter_mode of its
+    _meta), after checking that its records agree with it: every record of a filtered audit
+    carries its `domain_filter` entry and no record of an unfiltered one does. A mismatch (an
+    audit merged from two runs) raises, because the build would be stamped with one mode while
+    built from both."""
+    mode = S.domain_filter_mode(meta)
+    have = sum(1 for r in audit.values() if isinstance(r, dict) and "domain_filter" in r)
+    want = len(audit) if mode != S.DOMAIN_FILTER_DEFAULT else 0
+    if have != want:
+        raise SystemExit(f"[domain] refusing {source}: its _meta records domain filter {mode!r}, "
+                         f"but {have} of its {len(audit)} records carry a domain_filter entry "
+                         f"(expected {want}). Nothing was written.")
+    return mode
+
+
+def domain_outdir_guard(out_dir, mode):
+    """Refuse, before anything is written, to build into an out_dir whose existing manifest was
+    made from a selection with another domain-filter mode (no `domain_filter` stamp = 'none'):
+    the directory would otherwise hold genomes selected from two different hit lists. A missing
+    or unreadable manifest passes (a new or partial directory)."""
+    meta = _outdir_manifest_meta(out_dir)
+    if meta is None:
+        return None
+    have = S.domain_filter_mode(meta)
+    if have != mode:
+        raise SystemExit(f"[domain] refusing a selection with domain filter {mode!r} into {out_dir}: "
+                         f"its manifest was built with domain filter {have!r}, so the directory "
+                         f"would hold genomes selected from two different hit lists. Pass the "
+                         f"setting that directory was built with, or give a NEW --out-dir. "
+                         f"Nothing was written.")
+    return have
+
+
+def domain_stamp(man_meta, report):
+    """Add the selection's domain-filter report (select_references.DomainFilter.report, as the
+    audit's _meta carries it) to a manifest _meta in place. Nothing is added for an unfiltered
+    selection, so such a manifest is the one this code wrote before the filter existed."""
+    if report:
+        man_meta["domain_filter"] = report
+    return man_meta
 
 
 def add_selection_args(ap):
@@ -973,6 +1031,7 @@ def add_selection_args(ap):
                         "leave its gene count unknown, so the tie-break falls back for that "
                         "species. Strict by default: a missing record stops the run instead of "
                         "quietly changing which conspecific is kept")
+    S.add_domain_filter_args(ap)                 # --domain-filter, --domain-map, --domain-taxdump
     return g
 
 
@@ -2149,7 +2208,8 @@ def check_selection_gene_data(gd, key=SELECTION_KEY_DEFAULT):
     return gd
 
 
-def get_selection(args, *, gene_cache, selection_out, provider=None):
+def get_selection(args, *, gene_cache, selection_out, provider=None, hits=None,
+                  domain_report=None, meta_out=None):
     """Return the {asv: record} audit to build from. Exact by default:
     - with --hits: prefetch + exact selection, written to selection_out (authoritative).
     - with --selection: build from a prebuilt audit, but REFUSE an 'estimated' one unless
@@ -2157,13 +2217,18 @@ def get_selection(args, *, gene_cache, selection_out, provider=None):
       gene_data was decided on another --selection-key.
 
     `provider` is selection_provider(args.selection_key, ...): None (the default key) keeps the
-    PGFam path, and with it the audit this function has always written."""
+    PGFam path, and with it the audit this function has always written.
+    `hits` (with --hits): the records to select on, as selection_hits gives them (limited, and
+    filtered with --domain-filter species); None reads them here, limited. `domain_report` (the
+    DomainFilter's report) goes into the written audit's _meta. `meta_out` (a dict) receives the
+    audit's _meta, written or read."""
     key = getattr(args, "selection_key", SELECTION_KEY_DEFAULT)
     hyp = getattr(args, "selection_hypothetical", "keep")
     if args.hits:
-        hits = json.load(open(os.path.abspath(args.hits)))
-        if args.limit:  # restrict selection+prefetch to the same ASVs we will build
-            hits = {a: hits[a] for a in list(hits)[:args.limit]}
+        if hits is None:
+            hits = json.load(open(os.path.abspath(args.hits)))
+            if args.limit:  # restrict selection+prefetch to the same ASVs we will build
+                hits = {a: hits[a] for a in list(hits)[:args.limit]}
         if args.estimated:
             print("[select] ESTIMATOR mode (not exact) — testing only")
             audit, summary = S.build_audit(hits)
@@ -2180,9 +2245,13 @@ def get_selection(args, *, gene_cache, selection_out, provider=None):
         if provider is not None:
             meta["gene_provider"] = {**provider.report(), "dirs": provider.store.dirs,
                                      "index": provider.store.index}
+        if domain_report:
+            meta["domain_filter"] = domain_report
         with open(selection_out, "w") as f:
             json.dump({"_meta": meta, **audit}, f, indent=1)
         print(f"[select] wrote {selection_out} (gene_data={gene_data}, {len(audit)} ASVs)")
+        if meta_out is not None:
+            meta_out.update(meta)
         return audit, gene_data
     data = _load(os.path.abspath(args.selection))
     meta = data.pop("_meta", {}) or {}
@@ -2192,6 +2261,9 @@ def get_selection(args, *, gene_cache, selection_out, provider=None):
             "[build] refusing to build from an ESTIMATED selection (estimate errors). "
             "Pass --hits HITS to (re)generate the exact selection, or --allow-estimated to override.")
     check_selection_gene_data(gd, key)
+    check_audit_domain_filter(meta, data, source=os.path.abspath(args.selection))
+    if meta_out is not None:
+        meta_out.update(meta)
     return data, gd
 
 
@@ -2241,6 +2313,9 @@ def main():
     content_outdir_guard(out_dir, args.content, key=args.content_key,
                          sources=CONTENT_SOURCE_SETS[args.content_sources],
                          pricing=args.content_pricing, selection_key=args.selection_key)
+    dom = S.domain_filter_from_args(args)        # None without --domain-filter species
+    if args.hits:                                # (a --selection audit's mode is checked once read)
+        domain_outdir_guard(out_dir, args.domain_filter)
     prep = function_record_prep(args)            # None without --content-function-fetch / -dry-run
     content_pre = content_preflight(args.content, args.pfunc_pgfam_cache, builder=args.builder,
                                    key=args.content_key, pfunc_mode=args.pfunc,
@@ -2249,10 +2324,13 @@ def main():
                                    sources=CONTENT_SOURCE_SETS[args.content_sources],
                                    pricing=args.content_pricing,
                                    catalogue=args.content_catalogue)
+    # the hit records, read (and domain-filtered) ONCE: the dry run, the tied-genome records and
+    # the selection all read these
+    hits = selection_hits(args, dom) if args.hits else None
     if args.content_function_dry_run is not None:
-        raise SystemExit(function_records_dry_run(args, prep, gene_cache=gene_cache))
+        raise SystemExit(function_records_dry_run(args, prep, gene_cache=gene_cache, hits=hits))
     if prep is not None and args.hits and not args.estimated:
-        prep.before_selection(limited_hits(args))
+        prep.before_selection(hits)
 
     # the selection's gene key (None for the shipped PGFam provider): one store, shared with the
     # vote's when both read function strings (the vote opens its own connections after the fork)
@@ -2260,8 +2338,13 @@ def main():
         args.selection_key, function_dirs=args.content_function_dir,
         function_index=args.content_function_index, hypothetical=args.selection_hypothetical,
         strict=not args.selection_no_strict)
+    sel_meta = {}
     audit, gene_data = get_selection(args, gene_cache=gene_cache, selection_out=selection_out,
-                                     provider=sel_provider)
+                                     provider=sel_provider, hits=hits,
+                                     domain_report=dom.report() if dom is not None else None,
+                                     meta_out=sel_meta)
+    if not args.hits:
+        domain_outdir_guard(out_dir, S.domain_filter_mode(sel_meta))
     sel_src = selection_out if args.hits else os.path.abspath(args.selection)
     sel_stamp = file_stamp(sel_src)        # the audit as read / written now (every mode)
 
@@ -2340,6 +2423,7 @@ def main():
                 "abstain": abst, "failed": failed, "source_digests": dig_meta,
                 "pfunc": pfunc_meta}
     selection_stamp(man_meta, args.selection_key, sel_provider)
+    domain_stamp(man_meta, sel_meta.get("domain_filter"))
     content_stamp(man_meta, content, content_meta, manifest.values())
     if prep is not None:
         man_meta["function_records"] = prep.report()

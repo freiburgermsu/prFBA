@@ -1910,3 +1910,7 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Nothing else starts before Andrew answers. Removable after his decision: rf_control (24.4 GB hot + 1.5 /),
     rf_control_pinned (23.1 + 1.5), rf_control_e1pinned (0.45), headerC (5 MB). Gate merged run is redone with
     the chosen REFDB.
+  - 11:40 AM CST: reuse + pin tested (rf_pinned_reuse: merged step 6 copied, step 7 --reuse-from production
+    + --refdb-gids 12,844): 1,270/1,279 linked, 9 built, 0.61 GB new, 20 min; 83/83,084 routing rows differ from
+    the unpinned merged run (40 genome changes). Report updated (free space re-measured 11:15 AM: / 306, hot 153,
+    cold 229 GB; shared-cache question added as decision 4).

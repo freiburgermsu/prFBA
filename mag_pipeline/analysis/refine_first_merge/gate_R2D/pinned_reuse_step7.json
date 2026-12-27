@@ -1,0 +1,12 @@
+{
+ "arm": "salterns_rf/R2_restored_D_shore.rf_pinned_reuse",
+ "what": "merged run's step-6 outputs (copied), step 7 with --reuse-from production (4 build modules accepted) and --refdb-gids production's 12,844",
+ "recorded": "2026-12-27 11:40 CST",
+ "step7_wall_s": 1205.74, "step7_maxrss_kb": 37813832,
+ "genomes": {"n_keys": 1279, "reused_linked": 1270, "built": 9,
+             "not_reused": {"new key": 2, "record differs": 6, "source gene DNA written since the build": 1}},
+ "disk_kb": {"new_vs_production": 612088, "apparent": 16881618},
+ "routing_vs_unpinned_merged": {"rows": 83084, "differ": 83, "genome_changes": 40, "route_changes": 16,
+                                 "reason_text_only": 43, "merged_row_names_1914406.3": 33},
+ "lineages_tsv_rewritten": false
+}

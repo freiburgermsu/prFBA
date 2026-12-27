@@ -1,0 +1,165 @@
+{
+ "voters": {
+  "Genus": {
+   "n": 76655,
+   "unnamed": 0.311
+  },
+  "Family": {
+   "n": 76655,
+   "unnamed": 0.2333
+  }
+ },
+ "weight_unnamed": {
+  "s16_fl_gmask": {
+   "mean": 0.3251,
+   "arms_with_any": 0.8637
+  },
+  "s16_v4_gmask": {
+   "mean": 0.3006,
+   "arms_with_any": 0.9019
+  },
+  "s16_fl_fmask": {
+   "mean": 0.3469,
+   "arms_with_any": 0.7743
+  },
+  "s16_v4_fmask": {
+   "mean": 0.2966,
+   "arms_with_any": 0.8335
+  }
+ },
+ "all_voters_named": {
+  "s16_fl_gmask - family": [
+   713,
+   0.0143,
+   -0.0055,
+   0.0337
+  ],
+  "s16_fl_gmask mean, named / other": [
+   0.5402,
+   0.5703
+  ],
+  "s16_v4_gmask - family": [
+   635,
+   -0.0044,
+   -0.0245,
+   0.0165
+  ],
+  "s16_v4_gmask mean, named / other": [
+   0.5048,
+   0.5407
+  ],
+  "s16_fl_fmask - phylum": [
+   1342,
+   0.0812,
+   0.067,
+   0.0956
+  ],
+  "s16_fl_fmask mean, named / other": [
+   0.4492,
+   0.5083
+  ],
+  "s16_v4_fmask - phylum": [
+   1269,
+   0.0592,
+   0.0444,
+   0.0739
+  ],
+  "s16_v4_fmask mean, named / other": [
+   0.4255,
+   0.4897
+  ]
+ },
+ "by_family": {
+  "mag_c100_excl - genus": {
+   "n": 2780,
+   "organisms": [
+    0.0939,
+    0.0845,
+    0.1031
+   ],
+   "families": [
+    0.0939,
+    0.0776,
+    0.1107
+   ]
+  },
+  "s16_fl_excl - genus": {
+   "n": 4623,
+   "organisms": [
+    0.0365,
+    0.0291,
+    0.0439
+   ],
+   "families": [
+    0.0365,
+    0.0235,
+    0.0491
+   ]
+  },
+  "s16_v4_excl - genus": {
+   "n": 5965,
+   "organisms": [
+    -0.0152,
+    -0.0217,
+    -0.0084
+   ],
+   "families": [
+    -0.0152,
+    -0.0299,
+    -0.0013
+   ]
+  },
+  "s16_fl_gmask - family": {
+   "n": 4640,
+   "organisms": [
+    0.0391,
+    0.0318,
+    0.0464
+   ],
+   "families": [
+    0.0391,
+    0.0209,
+    0.0565
+   ]
+  },
+  "s16_v4_gmask - family": {
+   "n": 5980,
+   "organisms": [
+    0.017,
+    0.0107,
+    0.0232
+   ],
+   "families": [
+    0.017,
+    -0.0004,
+    0.0325
+   ]
+  },
+  "s16_fl_fmask - phylum": {
+   "n": 5890,
+   "organisms": [
+    0.1059,
+    0.0988,
+    0.1128
+   ],
+   "families": [
+    0.1059,
+    0.0814,
+    0.13
+   ]
+  },
+  "s16_v4_fmask - phylum": {
+   "n": 7537,
+   "organisms": [
+    0.0908,
+    0.0846,
+    0.0967
+   ],
+   "families": [
+    0.0908,
+    0.0689,
+    0.112
+   ]
+  }
+ }
+}

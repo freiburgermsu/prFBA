@@ -447,3 +447,26 @@ amendment replaces them with built models.
       (`scripts/diag/v4ani95_picks.py`, `data/lowc/v4ani95_picks.json`). 472 of its 724
       distinct picks lie outside the MAG's 9,997-genome skani panel, so their ANI to the
       source must be computed before such an arm is fair.
+
+### Post-hoc addition (2026-12-20, ~5:40 PM CST, after every result): the MAG arm's self-inclusion counterpart
+
+Asked by Andrew on 12-20 for the overview deck's glucose-flux figure ("do the missing self-inclusion tests so that
+all of the dashed bars are included in the figure"). The figure draws a source-kept (self-included) bar behind each
+16S arm; the MAG arm had none. **Not blind, and degenerate by construction**, as the checks show.
+- **Arm `mag_c100_incl`:** the main run's 100%-complete, 0%-contaminated draft (`c100_x0`) with its panel skani
+  hits as returned, i.e. `mag_validation`'s `include` regime: no `score_mag.exclude_hits`. Selection, weights (k/n)
+  and scoring are the main run's.
+- **Script:** `scripts/mag_incl.py`, output `data/mag_incl/` (`plan.json`, `cells.csv`, `summary.json`). Nothing is
+  synthesized, searched or built: every function set it needs is already built in the main run.
+- **Checks (all passed):**
+  - the recomputed picks equal `mag_validation/out/mag_cells_all.csv`'s include rows (anchor and count), 200/200;
+  - every pick is the source genome alone, 200/200 (a complete draft finds its own genome at skani ANI 99.98 to 100);
+  - so the arm's function set is the truth's (equal `fn_digest`), 200/200, and its model is the truth model;
+  - the scorer reproduces the main run's `s16_fl_incl` cells whose model is the truth's (495 of 495 values).
+- **Result:** 169 organisms with a scoreable truth; internal and exchange glucose flux Ruzicka 1.00 for all 169,
+  Biolog Jaccard 1.00 for all 153 with an informative truth. These are the ceiling, not a measurement: the arm
+  cannot score below 1. The 16S self-included arms are close to that: `s16_fl_incl` is the truth's own model for
+  196 of 200 organisms (165 of its 169 scored cells; internal flux median 1.00, mean 0.995), `s16_v4_incl` for 60
+  of 200 (52 of 168; median 0.92, mean 0.78). Of the three self-included bars, only V4's sits clearly below 1.
+- **No counterpart for the two baselines.** `null_family` and `null_template` are other organisms' genomes by
+  design, so "source kept" does not exist for them.

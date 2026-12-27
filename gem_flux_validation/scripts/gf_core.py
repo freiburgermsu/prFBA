@@ -33,13 +33,15 @@ import re
 import sys
 import time
 
-REPO = "/home/freiburger/Documents/prFBA"
+# GF_DOCS relocates the tree (another host's copy of ~/Documents: prFBA, the three pins); unset on FM
+DOCS = os.environ.get("GF_DOCS", "/home/freiburger/Documents")
+REPO = os.path.join(DOCS, "prFBA")
 PINS = {
-    "modelseedpy": "/home/freiburger/Documents/ModelSEEDpy-c2e31a0",
+    "modelseedpy": os.path.join(DOCS, "ModelSEEDpy-c2e31a0"),
     "modelseedpy_commit": "c2e31a0",
-    "templates": "/home/freiburger/Documents/ModelSEEDTemplates-c12run/templates/v7.0/",
+    "templates": os.path.join(DOCS, "ModelSEEDTemplates-c12run", "templates", "v7.0") + "/",
     "templates_commit": "21a8084",
-    "msd": "/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e",
+    "msd": os.path.join(DOCS, "ModelSEEDDatabase-e8446e3e"),
     "msd_commit": "e8446e3e",
 }
 GENOME_CACHE = os.path.join(REPO, "bvbrc_cache", "kbase_genome_cache")

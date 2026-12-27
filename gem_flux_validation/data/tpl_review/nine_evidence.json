@@ -1,0 +1,296 @@
+{
+ "present_all": {
+  "n": 9995,
+  "pr_only_forbidden": 9265,
+  "any_forbidden": 9740,
+  "share_median": 0.0010276297287889384,
+  "share_max": 0.21038870171935492,
+  "nine_backwards": {
+   "rxn00606": 1966,
+   "rxn09487": 735,
+   "rxn48586": 2068,
+   "rxn48583": 301,
+   "rxn00145": 80,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "with_gene": {
+   "rxn00606": 304,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 293,
+   "rxn00145": 57,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "any_nine": 4224
+ },
+ "pilot260_present": {
+  "n": 260,
+  "any_forbidden": 255,
+  "nine_backwards": {
+   "rxn00606": 74,
+   "rxn09487": 19,
+   "rxn48586": 49,
+   "rxn48583": 5,
+   "rxn00145": 1,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "any_nine": 112,
+  "with_gene": {
+   "rxn00606": 7,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 4,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "growth_median": 0.3359085
+ },
+ "pilot260_prs": {
+  "n": 260,
+  "any_forbidden": 120,
+  "nine_backwards": {
+   "rxn00606": 85,
+   "rxn09487": 23,
+   "rxn48586": 26,
+   "rxn48583": 4,
+   "rxn00145": 2,
+   "rxn06798": 5,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "any_nine": 118,
+  "with_gene": {
+   "rxn00606": 10,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 3,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "growth_median": 0.3223395
+ },
+ "pilot260_final": {
+  "n": 260,
+  "any_forbidden": 5,
+  "nine_backwards": {
+   "rxn00606": 0,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 0,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 4,
+   "rxn02444": 1,
+   "rxn00925": 0
+  },
+  "any_nine": 5,
+  "with_gene": {
+   "rxn00606": 0,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 0,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "growth_median": 0.321978
+ },
+ "pilot46_final": {
+  "n": 46,
+  "any_forbidden": 0,
+  "nine_backwards": {
+   "rxn00606": 0,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 0,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "any_nine": 0,
+  "with_gene": {
+   "rxn00606": 0,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 0,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "growth_median": 0.37397400000000003
+ },
+ "pilot128_present": {
+  "n": 128,
+  "any_forbidden": 127,
+  "nine_backwards": {
+   "rxn00606": 21,
+   "rxn09487": 13,
+   "rxn48586": 25,
+   "rxn48583": 6,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "any_nine": 51,
+  "with_gene": {
+   "rxn00606": 4,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 6,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "growth_median": 0.33397350000000003
+ },
+ "pilot128_curated": {
+  "n": 128,
+  "any_forbidden": 0,
+  "nine_backwards": {
+   "rxn00606": 0,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 0,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "any_nine": 0,
+  "with_gene": {
+   "rxn00606": 0,
+   "rxn09487": 0,
+   "rxn48586": 0,
+   "rxn48583": 0,
+   "rxn00145": 0,
+   "rxn06798": 0,
+   "rxn02798": 0,
+   "rxn02444": 0,
+   "rxn00925": 0
+  },
+  "growth_median": 0.31580050000000004
+ },
+ "distinct_pilot_models": 429,
+ "growth_ratio_pilot": {
+  "median": 0.9934573244121706,
+  "q05": 0.7842990574304828,
+  "q95": 1.1587742761977966,
+  "over20pct": 45,
+  "over1pct": 256,
+  "n": 429
+ },
+ "groups_pilot260": {
+  "trehalose": {
+   "present": 74,
+   "pull_requests": 85,
+   "curated": 0
+  },
+  "glutamate": {
+   "present": 19,
+   "pull_requests": 23,
+   "curated": 0
+  },
+  "sulfur": {
+   "present": 54,
+   "pull_requests": 30,
+   "curated": 0
+  },
+  "lactate": {
+   "present": 1,
+   "pull_requests": 2,
+   "curated": 0
+  },
+  "sulfatases": {
+   "present": 0,
+   "pull_requests": 5,
+   "curated": 0
+  }
+ },
+ "growth_nine_only": {
+  "median": 1.0,
+  "q05": 0.9922512675395692,
+  "q95": 1.0084373695694668,
+  "over1pct": 24,
+  "over5pct": 11,
+  "over20pct": 8
+ },
+ "flux_nine_only": {
+  "mean": 0.9137449210008743,
+  "median": 0.9581521170601386
+ },
+ "flux_all_edits": {
+  "mean": 0.7709986296968442,
+  "median": 0.8424020419436964
+ },
+ "biolog": {
+  "present": {
+   "mean_media": 13.807692307692308,
+   "tetrathionate": 35,
+   "thiosulfate": 109
+  },
+  "pull_requests": {
+   "mean_media": 13.603846153846154,
+   "tetrathionate": 22,
+   "thiosulfate": 97
+  },
+  "curated": {
+   "mean_media": 13.626923076923077,
+   "tetrathionate": 0,
+   "thiosulfate": 80
+  }
+ },
+ "groups_present_all": {
+  "trehalose": {
+   "n": 9995,
+   "backwards": 1966,
+   "with_gene": 304
+  },
+  "glutamate": {
+   "n": 9995,
+   "backwards": 735,
+   "with_gene": 0
+  },
+  "sulfur": {
+   "n": 9995,
+   "backwards": 2369,
+   "with_gene": 293
+  },
+  "lactate": {
+   "n": 9995,
+   "backwards": 80,
+   "with_gene": 57
+  },
+  "sulfatases": {
+   "n": 9995,
+   "backwards": 0,
+   "with_gene": 0
+  }
+ }
+}

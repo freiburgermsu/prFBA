@@ -11,3 +11,11 @@ __pycache__/
 atp_loops/data/arms/
 atp_loops/data/arms_split/
 atp_loops/data/yield_records.json
+# Panel-10k: working folders (models, function sets, search records, logs; ~25 GB). What is needed to regenerate them is in
+# data/panel10k_release/ (README.md there).
+data/panel10k/
+data/panel10k_fix/
+data/panel10k_mm/
+data/main_curated/*.log
+# paths of our own machines (p10k_watch.py)
+hosts.local.json

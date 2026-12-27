@@ -1,0 +1,691 @@
+{
+ "meta": {
+  "org_status": {
+   "ok": 169,
+   "truth_gated:sanity_gate": 31
+  },
+  "checks": {
+   "n": 200,
+   "match_stored": 200,
+   "picks_are_source_only": 200,
+   "same_model_as_truth": 200
+  },
+  "check_vs_main_s16_fl_incl_same_model": {
+   "n": 495,
+   "equal": 495
+  },
+  "boot": 2000,
+  "seed": 1729
+ },
+ "arms": {
+  "mag_c100_incl": {
+   "n_cells": 169,
+   "n_ok": 169,
+   "n_abstained": 0,
+   "n_gated": 0,
+   "n_same_model_as_truth": 169,
+   "metrics": {
+    "pgfam_f1": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "pgfam_recall": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "pgfam_precision": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "truth_biolog_npos": {
+     "n": 169,
+     "median": 8,
+     "mean": 9.650887573964496,
+     "median_ci": [
+      6,
+      10
+     ],
+     "mean_ci": [
+      8.390532544378699,
+      10.940828402366863
+     ],
+     "q1": 2.0,
+     "q3": 14.0
+    },
+    "pred_biolog_npos": {
+     "n": 169,
+     "median": 8,
+     "mean": 9.650887573964496,
+     "median_ci": [
+      6,
+      10
+     ],
+     "mean_ci": [
+      8.390532544378699,
+      10.940828402366863
+     ],
+     "q1": 2.0,
+     "q3": 14.0
+    },
+    "biolog_jaccard": {
+     "n": 153,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_jaccard_329": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_hamming": {
+     "n": 153,
+     "median": 0,
+     "mean": 0,
+     "median_ci": [
+      0,
+      0
+     ],
+     "mean_ci": [
+      0,
+      0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "biolog_sensitivity": {
+     "n": 153,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_precision": {
+     "n": 153,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_mcc": {
+     "n": 153,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_gained": {
+     "n": 153,
+     "median": 0,
+     "mean": 0,
+     "median_ci": [
+      0,
+      0
+     ],
+     "mean_ci": [
+      0,
+      0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "biolog_lost": {
+     "n": 153,
+     "median": 0,
+     "mean": 0,
+     "median_ci": [
+      0,
+      0
+     ],
+     "mean_ci": [
+      0,
+      0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "biolog_rate_spearman": {
+     "n": 125,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_carbon_jaccard": {
+     "n": 123,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_nitrogen_jaccard": {
+     "n": 125,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_phosphate_jaccard": {
+     "n": 70,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "biolog_sulfate_jaccard": {
+     "n": 24,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "atp_core_truth_npos": {
+     "n": 169,
+     "median": 10,
+     "mean": 8.337278106508876,
+     "median_ci": [
+      9,
+      11
+     ],
+     "mean_ci": [
+      7.390532544378698,
+      9.36094674556213
+     ],
+     "q1": 1.5,
+     "q3": 13.0
+    },
+    "atp_core_pred_npos": {
+     "n": 169,
+     "median": 10,
+     "mean": 8.337278106508876,
+     "median_ci": [
+      9,
+      11
+     ],
+     "mean_ci": [
+      7.390532544378698,
+      9.36094674556213
+     ],
+     "q1": 1.5,
+     "q3": 13.0
+    },
+    "atp_core_jaccard": {
+     "n": 138,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "atp_core_hamming": {
+     "n": 138,
+     "median": 0.0,
+     "mean": 0,
+     "median_ci": [
+      0.0,
+      0.0
+     ],
+     "mean_ci": [
+      0,
+      0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "atp_core_spearman": {
+     "n": 103,
+     "median": 1.0,
+     "mean": 0.9999999999999999,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      0.9999999999999999,
+      1.0
+     ],
+     "q1": 0.9999999999999999,
+     "q3": 1.0
+    },
+    "atp_gs_truth_npos": {
+     "n": 169,
+     "median": 16,
+     "mean": 16.236686390532544,
+     "median_ci": [
+      15,
+      17
+     ],
+     "mean_ci": [
+      15.47337278106509,
+      16.994082840236686
+     ],
+     "q1": 13.0,
+     "q3": 20.0
+    },
+    "atp_gs_pred_npos": {
+     "n": 169,
+     "median": 16,
+     "mean": 16.236686390532544,
+     "median_ci": [
+      15,
+      17
+     ],
+     "mean_ci": [
+      15.47337278106509,
+      16.994082840236686
+     ],
+     "q1": 13.0,
+     "q3": 20.0
+    },
+    "atp_gs_jaccard": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "atp_gs_hamming": {
+     "n": 169,
+     "median": 0,
+     "mean": 0,
+     "median_ci": [
+      0,
+      0
+     ],
+     "mean_ci": [
+      0,
+      0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "n_media_both_grow": {
+     "n": 169,
+     "median": 15,
+     "mean": 16.650887573964496,
+     "median_ci": [
+      13,
+      17
+     ],
+     "mean_ci": [
+      15.390532544378699,
+      17.940828402366865
+     ],
+     "q1": 9.0,
+     "q3": 21.0
+    },
+    "flux_glc_internal": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "flux_glc_exchange": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "growth_glc_log2": {
+     "n": 169,
+     "median": 0.0,
+     "mean": 0.0,
+     "median_ci": [
+      0.0,
+      0.0
+     ],
+     "mean_ci": [
+      0.0,
+      0.0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "flux_complete_internal": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "growth_complete_log2": {
+     "n": 169,
+     "median": 0.0,
+     "mean": 0.0,
+     "median_ci": [
+      0.0,
+      0.0
+     ],
+     "mean_ci": [
+      0.0,
+      0.0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "n_biolog_both_grow": {
+     "n": 169,
+     "median": 8,
+     "mean": 9.650887573964496,
+     "median_ci": [
+      6,
+      10
+     ],
+     "mean_ci": [
+      8.390532544378699,
+      10.940828402366863
+     ],
+     "q1": 2.0,
+     "q3": 14.0
+    },
+    "flux_biolog_internal_mean": {
+     "n": 153,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "flux_biolog_exchange_mean": {
+     "n": 153,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "growth_biolog_abslog2_mean": {
+     "n": 153,
+     "median": 0.0,
+     "mean": 0.0,
+     "median_ci": [
+      0.0,
+      0.0
+     ],
+     "mean_ci": [
+      0.0,
+      0.0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "growth_biolog_log2_mean": {
+     "n": 153,
+     "median": 0.0,
+     "mean": 0.0,
+     "median_ci": [
+      0.0,
+      0.0
+     ],
+     "mean_ci": [
+      0.0,
+      0.0
+     ],
+     "q1": 0.0,
+     "q3": 0.0
+    },
+    "fva_required_jaccard": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "rxn_jaccard_draft": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "rxn_jaccard_gene": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "rxn_jaccard_final": {
+     "n": 169,
+     "median": 1.0,
+     "mean": 1.0,
+     "median_ci": [
+      1.0,
+      1.0
+     ],
+     "mean_ci": [
+      1.0,
+      1.0
+     ],
+     "q1": 1.0,
+     "q3": 1.0
+    },
+    "gapfill_new": {
+     "n": 169,
+     "median": 116,
+     "mean": 129.30769230769232,
+     "median_ci": [
+      108,
+      128
+     ],
+     "mean_ci": [
+      122.09467455621302,
+      137.49704142011834
+     ],
+     "q1": 95.5,
+     "q3": 148.5
+    },
+    "gapfill_new_truth": {
+     "n": 169,
+     "median": 116,
+     "mean": 129.30769230769232,
+     "median_ci": [
+      108,
+      128
+     ],
+     "mean_ci": [
+      122.09467455621302,
+      137.49704142011834
+     ],
+     "q1": 95.5,
+     "q3": 148.5
+    }
+   }
+  }
+ }
+}

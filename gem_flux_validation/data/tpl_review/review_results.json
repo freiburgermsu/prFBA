@@ -1,0 +1,1855 @@
+{
+ "review:PR14-directions": {
+  "group": "PR #14 only: 30 reactions with kind direction or removed (not in #22 or the nine), plus sul00002, 31 in all",
+  "items": [
+   {
+    "id": "rxn00359",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "PAPS + H2O -> PAP + sulfate releases about 21.6 kcal/mol (eQuilibrator in the ModelSEED database), so the forbidden way activates sulfate without ATP. All 3,509 models that use it have it from gapfilling, never from a gene, and 395 of 400 sampled feed PAPS reductase with it. It won because its negative reverse penalty made it cheaper (2.9) than ATP sulfurylase plus APS kinase (2 + 2), and that real route is in all three genome-scale templates.",
+    "reverse_needed_by": "none found; organisms make PAPS from ATP through ATP sulfurylase and APS kinase",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3734648",
+     "ModelSEEDDatabase rxn00359 thermodynamics (eQuilibrator -21.56 +/- 1.52 kcal/mol)",
+     "data/panel10k_fix/models_split (truth models)"
+    ]
+   },
+   {
+    "id": "rxn00288",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "This is succinate + free FAD <=> fumarate + FADH2; the template treats FADH2 as a pool shared by all flavin dehydrogenases, and free FAD (-219 mV) is far below succinate/fumarate (+30 mV), so succinate oxidation is uphill (eQuilibrator +12.1 kcal/mol). 1,781 of the 1,863 users run quinol fumarate reductase at the same time, lifting quinol electrons to FADH2 for free, mostly to run proline and glycerol-3-phosphate dehydrogenase backwards. All four templates keep rxn09272 (ubiquinone-8, '>') and rxn08527/rxn08528 (menaquinone-8 and demethylmenaquinone-8, '=') on the same SDH genes: all 2,877 models with rxn00288 by gene also have these, and 1,862 of the 1,863 users have a quinone-linked route.",
+    "reverse_needed_by": "Succinate oxidation itself is physiological in aerobes, but to quinone through enzyme-bound FAD (about -50 to -100 mV); none found with free FAD as the product pool",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4731035",
+     "ModelSEEDDatabase rxn00288 thermodynamics (eQuilibrator +12.14 +/- 0.92 kcal/mol)",
+     "~/Documents/ModelSEEDTemplates-panel-all/templates/v7.0"
+    ]
+   },
+   {
+    "id": "rxn20627",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "HemY (EC 1.3.3.4) is defined as protoporphyrinogen IX + 3 O2 -> protoporphyrin IX + 3 H2O2. The backward use is a false catalase: 325 of the 361 users pair it with the other HemY reaction, rxn02304, so that H2O2 becomes O2 and water. 328 of the 361 already have a gene-linked catalase or peroxidase reaction, so real H2O2 sinks are available.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/3/4.html",
+     "data/panel10k_fix/models_split"
+    ]
+   },
+   {
+    "id": "rxn14415",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Backwards it makes O2 from water with cytochrome c (about +0.25 V against +0.82 V for O2/H2O). The four other cytochrome c oxidase reactions in the template are already forward only. The present 3-cytochrome form is also electron-unbalanced (database status CI:4), and the edit corrects it to 2.",
+    "reverse_needed_by": "none found; the literature search returned only partial reversal of catalytic intermediates in energised mitochondria, not O2 release from water",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC319723",
+     "ModelSEEDDatabase rxn14415 (CI:4), rxn13688",
+     "PR #14 commit ed9b4ab"
+    ]
+   },
+   {
+    "id": "sul00002",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Apr-Qmo runs APS -> sulfite in sulfate reducers and sulfite -> APS in some sulfur oxidizers; APS/sulfite (-65 mV) is close to menaquinone (-74 mV), so neither single direction is general. In 225 truth models with Apr and Qmo genes, rebuilt approximately from their reaction lists, '=' made no ATP from nothing. The electron donors (ferredoxin plus the general cytochrome c pool) and the proton pumping are modelling choices, not measured facts.",
+    "reverse_needed_by": "Both directions are physiological: sulfate reducers including Archaeoglobus-type archaea (APS reduction), and sulfur oxidizers such as Chlorobaculum tepidum (sulfite oxidation)",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3333476",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5776465",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504309"
+    ]
+   },
+   {
+    "id": "rxn13150",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The present '>' splits water to O2 (+90.6 kcal/mol, eQuilibrator), so closing it is right. The equation is not a real reaction, though: it is a mis-written 5-formyl-THF cyclo-ligase, whose correct form, rxn01653, is already gene-linked. The '<' that the edit opens makes ATP from ADP, phosphate and O2 without a respiratory chain, so removing the reaction is better than flipping it.",
+    "reverse_needed_by": "none found; neither direction exists in nature",
+    "sources": [
+     "ModelSEEDDatabase rxn13150, rxn01653",
+     "PR #14 commit 5f53c0a"
+    ]
+   },
+   {
+    "id": "rxn00427",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Methanol peroxidation by H2O2 releases about 68 kcal/mol, so the reverse makes H2O2 from water. 172 models use it backwards, always from gapfilling. Methanol dehydrogenase rxn00430 still covers formaldehyde to methanol.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00427 (eQuilibrator -68.44 +/- 1.21 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn00444",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Ascorbate peroxidase run backwards oxidises water to H2O2 (group contribution -74.7 kcal/mol for the forward reaction). It has no gene rule; all 140 backward uses come from gapfilling.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00444"
+    ]
+   },
+   {
+    "id": "rxn09942",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Methionine oxidation by H2O2 is strongly downhill (sulfoxide couple about +0.16 V by analogy with DMSO, H2O2/H2O about +1.35 V), so the reverse makes H2O2 from water. Real sulfoxide repair uses thioredoxin through MsrA/MsrB (rxn06077), which stays. All 92 copies are gapfilled.",
+    "reverse_needed_by": "none found; sulfoxide reduction is physiological only with thioredoxin or another thiol donor",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3766491",
+     "ModelSEEDDatabase rxn09942"
+    ]
+   },
+   {
+    "id": "rxn08912",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same chemistry as rxn09942 (spontaneous methionine oxidation by H2O2); the reverse would make H2O2 from water. No truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn08912"
+    ]
+   },
+   {
+    "id": "rxn08913",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same chemistry as rxn08912 for the R-sulfoxide; no truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn08913"
+    ]
+   },
+   {
+    "id": "rxn09941",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same chemistry as rxn09942 for the R-oxide; no truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn09941"
+    ]
+   },
+   {
+    "id": "rxn00014",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Cytochrome c peroxidase reduces H2O2; the reverse would oxidise water to H2O2 with cytochrome c at about +0.25 V. 1,557 models have it by gene, 291 run it forward and 79 backward, so the edit keeps the real function.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00014 (EC 1.11.1.5)",
+     "PR #14 commit 5f53c0a"
+    ]
+   },
+   {
+    "id": "rxn00206",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The present template lets superoxide dismutase only make superoxide, which is backwards for all 6,619 models that have the gene. Dismutation is strongly downhill (group contribution -22.9 kcal/mol) and is the enzyme's defined function. Opening '>' added no ATP loop in 221 clean test models.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00206 (direction '>')",
+     "PR #12 commit 5516611"
+    ]
+   },
+   {
+    "id": "rxn00380",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "ADP + sulfate -> APS + phosphate costs +12.0 kcal/mol, and the present '>' lets 31 models activate sulfate from ADP. The described use in sulfur oxidizers is APS + phosphate -> ADP + sulfate, although in vivo proof is thin. ATP sulfurylase rxn00379 remains for assimilation.",
+    "reverse_needed_by": "none found for net sulfate activation from ADP",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC2/7/7/5.html",
+     "https://brenda-enzymes.org/literature.php?r=643459",
+     "ModelSEEDDatabase rxn00380 (eQuilibrator +12.02 +/- 0.38 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn00571",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Nitrite + NAD+ -> nitrate + NADH costs +34.8 kcal/mol; only 2 models use it, with tiny flux. The fix is incomplete: the NADP twin rxn00572 has the same energy and database direction '<' but stays '='.",
+    "reverse_needed_by": "Nitrite oxidizers (Nitrobacter, Nitrospira, Nitrospina) make NADH from nitrite only by proton-driven reverse electron flow through the respiratory chain, not by this soluble reaction; rxn14173 (cytochrome c) stays '=' for them",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6606698",
+     "https://www.frontiersin.org/articles/10.3389/fmicb.2013.00027/full",
+     "ModelSEEDDatabase rxn00571, rxn00572"
+    ]
+   },
+   {
+    "id": "rxn05902",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Oxidising sulfide to sulfite with ferredoxin (about -400 mV) as acceptor is far uphill; sulfite reduction is the only sensible direction. With 6 ferredoxin it is now a gene-less duplicate of rxn14057. No truth model has it by gene.",
+    "reverse_needed_by": "Sulfur oxidizers run Dsr in reverse (Allochromatium vinosum, Chlorobaculum tepidum), but through DsrL with NAD+ as probable acceptor, not ferredoxin; rxn48579 stays '=' for the Dsr genes",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7596348",
+     "PR #14 commit ed9b4ab"
+    ]
+   },
+   {
+    "id": "rxn09566",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The present '>' makes H2O2 from O2 and water at +89.9 kcal/mol, so closing it is right. The equation is wrong either way (a real pyridoxamine oxidase uses O2 and releases H2O2), so the allowed '<' acts as an artificial H2O2 sink. It has no gene rule and only 16 models carry it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn09566 (eQuilibrator +89.86 +/- 1.83 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn10795",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "NO + superoxide -> nitrate is spontaneous (dGPredictor -46.8 kcal/mol); the reverse makes superoxide, and then O2, from nitrate. No truth model uses the reverse.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn10795"
+    ]
+   },
+   {
+    "id": "rxn13251",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Class 1A dihydroorotate dehydrogenase (EC 1.3.98.1) uses fumarate as electron acceptor; the reaction releases 13.0 kcal/mol. 190 models use the kept direction and none the forbidden one.",
+    "reverse_needed_by": "none found with succinate as donor; I did not search orotate reduction in orotate fermenters, which would need a different donor",
+    "sources": [
+     "ModelSEEDDatabase rxn13251 (eQuilibrator -13.03 +/- 0.62 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn16828",
+    "verdict": "include",
+    "confidence": "low",
+    "why": "The edit is better than the present '<', which creates an oxygen atom from nothing, but the reaction stays unbalanced (database MI: O -1, H -1) and its GapfillDirection was left '='. Later work found RutC to be a 3-aminoacrylate deaminase that is not essential for the pathway, so the reaction itself is doubtful. 41 models have it by gene and none carries flux.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113886",
+     "ModelSEEDDatabase rxn16828 status MI:H:-1/O:-1|CI:-1"
+    ]
+   },
+   {
+    "id": "rxn22017",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Multicopper Mn oxidase (CotA) oxidises Mn(II) with O2; the reverse would make O2 from water. The database energy (-70.6 kcal/mol, dGPredictor) is doubtful because free Mn(3+) is a very strong oxidant (about +1.5 V), but backward O2 release is not a known function of this enzyme. 181 models have it by gene and none carries flux.",
+    "reverse_needed_by": "none found for this enzyme (photosystem II is a separate reaction)",
+    "sources": [
+     "ModelSEEDDatabase rxn22017"
+    ]
+   },
+   {
+    "id": "rxn02022",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Iodide peroxidase forward releases about 54 kcal/mol (dGPredictor); the reverse makes H2O2 from water. No truth model uses the reverse.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn02022"
+    ]
+   },
+   {
+    "id": "rxn02295",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Thyroid-type peroxidase step, about -58 to -77 kcal/mol forward; the reverse makes H2O2 from water. No truth model uses the reverse; the step is animal biochemistry.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn02295"
+    ]
+   },
+   {
+    "id": "rxn02779",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same as rxn02295 for T3: about -65 to -77 kcal/mol forward, and no truth model uses the reverse.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn02779"
+    ]
+   },
+   {
+    "id": "rxn11608",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Lignin peroxidase cleavage releases 61.2 kcal/mol; the reverse makes H2O2 from water. No truth model uses the reverse.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn11608 (eQuilibrator -61.15 +/- 0.81 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn39679",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Light-independent protochlorophyllide reductase reduces with ferredoxin and spends ATP; the reverse makes ATP. The 6 models using the forbidden way carry a median flux of 7, which is an energy artefact. The same edit set also doubles the ferredoxin to 2.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/7.html",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2708849"
+    ]
+   },
+   {
+    "id": "rxn45223",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same enzyme and logic as rxn39679, for the divinyl substrate. 34 gram-negative models make ATP by running it backwards, with fluxes up to 23.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/7.html",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2708849"
+    ]
+   },
+   {
+    "id": "rxn48588",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Ammonia monooxygenase inserts O2 into ammonia; the reverse would release O2 from water and hydroxylamine (group contribution -68.3 kcal/mol forward). All 26 models that use it run it forward.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn48588"
+    ]
+   },
+   {
+    "id": "rxn10600",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Removal is right: the equation is short two charges (database CI:2), because the template's 'cobalt-precorrin 2' has the oxidised cobalt-sirohydrochlorin formula and no electron acceptor is written. The balanced route rxn02774 then rxn04045 is in all three genome-scale templates. No truth model carries rxn10600, so the panel does not change.",
+    "reverse_needed_by": "none found; ExPASy lists CbiK of Salmonella enterica inserting Co2+ into precorrin-2, which a balanced reaction with a reduced product could represent",
+    "sources": [
+     "https://enzyme.expasy.org/EC/4.99.1.3",
+     "https://iubmb.qmul.ac.uk/enzyme/EC4/99/1/3.html",
+     "ModelSEEDDatabase rxn10600 (CI:2)"
+    ]
+   },
+   {
+    "id": "rxn39860",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Under the template formulas it is short one carbon and two oxygens, and with rxn07589 (same CbiE role) it makes CO2 from nothing. 2,339 models have the pair by gene, and in 92 it runs as this carbon pump. rxn07588 and rxn07589 keep the cobalamin route complete.",
+    "reverse_needed_by": "none found; methylation by SAM is not reversed in this pathway",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC2/1/1/196.html",
+     "PR #9",
+     "~/Documents/ModelSEEDTemplates-c12run/templates/v7.0 compound formulas"
+    ]
+   }
+  ],
+  "cross_effects": "No pathway in this group loses its only route: succinate to fumarate, sulfate activation, cobalamin, 5-formyl-THF, nitrite oxidation at cytochrome c level and Dsr in reverse all keep a reaction in Archaea, GramNeg and GramPos (Core keeps the succinate route).\n\nNewly opened directions. I rebuilt sampled truth models approximately from their recorded reaction lists and tested them with everything closed. No clean model gained ATP from nothing with rxn00288 '<' (207), rxn00206 '>' (221), rxn00380 '<' (27), sul00002 '=' (225) or rxn13150 '<' (413). Two directions do change energy yield without being loops:\n- rxn13150 '<' gives ATP from O2 without a respiratory chain. ATP on glucose + O2 rose in 70 of 413 test models, 36 of them models that otherwise gain nothing from O2 (one went from 25 to 120 ATP per 10 glucose). Its gapfill cost also falls from 16.7 to 6. Remove it instead.\n- sul00002 '=' raised ATP on glucose + sulfate without O2 in 39 of 225 models (median 59 to 134 per 10 glucose, which is probably too high) and on glucose + sulfate + O2 in 4 of 225. The aerobic glucose panel is therefore little affected.\n\nBypasses left open, where gapfilling can move to a twin of the closed step:\n1. rxn00359 (most important): arylsulfatase rxn02798 ('=') run backwards plus sulfotransferase rxn01690 ('=') still activates sulfate without ATP. For 304 of the 3,509 affected models, which have the arylsulfatase gene but neither ATP sulfurylase nor APS kinase, this costs 4, the same as the real two-step route. Setting rxn02798, rxn02444, rxn00925 and rxn06798 to '>' (and the gapfill direction of rxn00756) would close it. For other models the real route is cheaper.\n2. rxn00571: rxn00572 (NADP) stays '=' and rxn05894 (ferredoxin) stays '='.\n3. rxn05902: rxn14057 keeps GapfillDirection '=', though its 1,000 penalty makes that use unlikely; rxn42669 (F420) stays '='.\n4. rxn00288: quinol to FADH2 is still possible through rxn05749 (22 truth models already do this), rxn12212, rxn10981 and rxn09522, all '='.\n5. H2O2 or O2 from water: closed in draft directions, but rxn00066, rxn00205 and rxn09296 keep GapfillDirection '='. No truth model uses them backwards today.\n\nrxn14415, rxn20627, rxn00014, rxn00427, rxn00444, rxn09942 and rxn13150 should be applied together, because each is a separate source of O2 or H2O2 from water. In Core, rxn00288 '<' lowers ATP on succinate + O2 by 4% (226 to 218 per 10 succinate) and leaves the glucose, acetate and lactate yields with O2 unchanged.",
+  "problems": [
+   "rxn13150 should be removed, not flipped: '<' opens a non-existent ATP-making reaction, and the correct cyclo-ligase rxn01653 is already gene-linked. In the template trial, count the models that gapfill it.",
+   "rxn16828 is still unbalanced and keeps GapfillDirection '='; set that to '>' or remove the reaction.",
+   "rxn00572 needs the same '<' as rxn00571: the energy (+34.8 kcal/mol) and the database direction are identical.",
+   "PR #14 calls rxn00288 +20.3 kcal/mol and uphill at any concentration. The database now gives +12.1 (eQuilibrator), about the most that 1 uM to 20 mM concentrations can offset (11.7), so that wording is too strong. The direction is still right for a free FADH2 pool.",
+   "The panel records keep only reaction ids that start with 'rxn', so sul00002 use is not recorded and its forbidden-direction count is empty. 254 truth genomes have both Apr and Qmo roles.",
+   "Not tested: whether the affected models still grow after re-gapfilling. My model tests are approximations (gapfilled directions taken from the flux signs, inputs given inside the cell). The trial of 260 truth models with the 'all' templates is the real check.",
+   "Evidence is thin for rxn16828, rxn09566, rxn22017 and the in vivo direction of rxn00380. I found no published statement that DPOR or cytochrome c oxidase never reverses; those verdicts rest on energetics and the enzyme definitions. Several literature points come from search summaries rather than full papers.",
+   "The template caps DPOR (rxn39679, rxn45223) at 2 ATP per reduction, as in the IUBMB equation; I could not confirm the measured value. rxn04160, for the same enzyme, uses 1 ATP. This does not affect the direction."
+  ]
+ },
+ "review:stoichiometry-and-penalties": {
+  "group": "Group with no direction edits: the 98 equation edits of PR #14 and the reverse_penalty edits of PRs #13 and #14",
+  "items": [
+   {
+    "id": "equation class A: electron counts of cytochrome c and ferredoxin reactions (34 of the 98, plus the 4 reactions listed under 'direction' whose equation also changes: rxn14415, rxn05902, rxn39679, sul00002)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "All 38 were charge-imbalanced before and balance in elements and charge after, and every edited or unedited reaction of these carriers then moves one electron per ferredoxin or cytochrome c. The present templates mix conventions (rxn05937 takes 1 ferredoxin per NADPH, rxn14159 takes 2), and in 4,193 of 9,995 present truth models the glucose pFBA creates (2,940) or destroys (1,253) electrons through these reactions, by more than 5% of the glucose electrons in 895. EC records give 2 ferredoxin per NADPH and per pyruvate, and 4 for PcyA.",
+    "reverse_needed_by": "none found (no direction is set by this class)",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/18/1/2.html",
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/2/7/1.html",
+     "https://enzyme.expasy.org/EC/1.3.7.5.txt",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10859504",
+     "ModelSEEDTemplates commit a1a0986",
+     "balance and conservation LPs run in this review"
+    ]
+   },
+   {
+    "id": "equation class B: rxn04158 (8-vinyl reductase, lost NADPH/NADP restored)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Written without a donor, it turned 2 H+ into 2 H atoms, so it made electrons from protons. The edit restores NADPH + H+ and balances. 60 truth models carry it, and none uses it on glucose.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDTemplates commit a1a0986",
+     "balance check run in this review"
+    ]
+   },
+   {
+    "id": "equation class C: H+ coefficients of 60 acyl-ACP reactions",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "All 60 go from unbalanced to balanced, and the new coefficients are right chemically: enoyl-ACP reduction takes 1 H+ (not 2), and thioester hydrolysis releases 1 H+ (Rhea 41932). In 450 random truth models with the equations swapped in memory, this class changed neither growth nor maximum ATP (0 of 450 above 1e-5), because the acyl-ACPs are internal intermediates and the net H+ of each pathway is unchanged.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://api.rhea-db.org/rhea/41933",
+     "https://biggr.org/models/RECON1/reactions/FA160ACPHi",
+     "ModelSEEDTemplates commit 6fe204e",
+     "in-memory test on 450 stored models in this review"
+    ]
+   },
+   {
+    "id": "equation class D: H+ of three pigment/generic-acceptor reactions (rxn11667, rxn14254, rxn11737)",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The three balance after the edit, and the H+ follows from the new Mg-tetrapyrrole and A/AH2 labels. They hardly matter to the panel: among the 9,995 truth models, only rxn11667 carries glucose flux, in one. The pigment charges are a convention, not measured values.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDTemplates commit 6fe204e",
+     "balance check run in this review"
+    ]
+   },
+   {
+    "id": "compound relabels that go with the equations (129 compounds per genome-scale template, 1 in Core)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "FBA does not read them, and I found no build step they affect: the reliability score reads only the charge of extracellular compounds, and none of those changes. They must go in together with the H+ edits: with them 146 more reactions per genome-scale template balance (3 in Core) and none gets worse. Without them the H+ edits would look like imbalances.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDpy-p10kfix modelseedpy/core/msmodelutl.py lines 1070-1165",
+     "balance check run in this review"
+    ]
+   },
+   {
+    "id": "reverse_penalty class: sign flip on 1,234 reactions per genome-scale template and 22 in Core (1,221 of them 'penalty only'), PRs #13 and #14",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The gapfiller costs a direction as (2 - gene score) x |base_cost + penalty|, so a negative value made the reverse cheaper than the forward direction. Only 220 edited reactions per template can still be added in reverse: the reverse was cheaper in 214 before the edit and in 0 after (median cost 3.69 to 5.09, forward 4.0). At least 2 of the 3 ModelSEED energy estimates favour forward for 209 of the 220, and the database's normal sign for such reactions is positive (87% of positive values are forward-favoured).",
+    "reverse_needed_by": "none forbidden: the reverse stays available, only at a higher cost. For 10 of the 220 most energy estimates favour the reverse (rxn03832, rxn11754, rxn04816, rxn04817, rxn04818, rxn04819, rxn03928, rxn11767, rxn02610, rxn07521); the change is at most 6 cost units and I would not split the edit for it",
+    "sources": [
+     "ModelSEEDpy-p10kfix modelseedpy/fbapkg/gapfillingpkg.py lines 174-248 and 463-489",
+     "ModelSEEDpy-p10kfix modelseedpy/core/msgapfill.py lines 385-411",
+     "https://github.com/ModelSEED/ModelSEEDTemplates/pull/13",
+     "ModelSEEDDatabase reaction thermodynamics"
+    ]
+   },
+   {
+    "id": "#13 against #14 (reverse_penalty)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The two PRs make identical penalty changes: the same 1,234 reactions per genome-scale template and the same 22 in Core, same values, nothing left out or added. The counts 1,231 and 1,224 come from how the edits table labels its sources: 1,224 rows list only #13 and #14, 1,231 list #13 without #11, and 1,234 list #13 at all. It does not matter which PR is merged.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "git show 09f6bab and b6fe86b compared with 2294299, templates/v7.0"
+    ]
+   },
+   {
+    "id": "rxn14414 (menaquinol:cytochrome c reductase, 1 to 2 cytochrome c)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The new count is right (a quinol carries 2 electrons). It also completes a loop the old error had hidden: rxn14414 + rxn08793 + rxn00145 backwards + ATP synthase makes ATP from nothing in 6 of the 573 truth models that carry rxn14414, even with all direction edits applied. Include it, and set rxn00145 to '>' with it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "loop scan run in this review",
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/1/2/3.html",
+     "https://apps.dtic.mil/sti/pdfs/AD0839375.pdf"
+    ]
+   },
+   {
+    "id": "rxn14427 (cytochrome c nitrate reductase, 1 to 2 cytochrome c, 3 to 2 periplasmic H+)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Nitrate + 2 e- + 2 H+ gives nitrite + water; the old form was short of one electron and of hydrogen. It changes ATP yield on nitrate, correctly: with the edit, quinol to nitrate by this route conserves no net proton gradient, which fits the periplasmic enzyme (Nap), described as not being a coupling site.",
+    "reverse_needed_by": "none found (already '>' in the present templates)",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC94119",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC134854",
+     "balance check run in this review"
+    ]
+   },
+   {
+    "id": "rxn48586 (tetrathionate:cytochrome c, 7 to 14 cytochrome c)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Four sulfurs going from +2.5 to +6 release 14 electrons, so 14 one-electron cytochromes is right (my arithmetic; the search found no source stating it). This is the edit with the widest effect on the panel: 2,068 of 9,995 truth models gapfilled this reaction, none had it from annotation, and all run it backwards on glucose (sulfate to tetrathionate) with half the electrons for free. The edit removes the free electrons but leaves the backward direction open.",
+    "reverse_needed_by": "not forbidden by this edit; I did not search for organisms that reduce sulfate to tetrathionate with cytochrome c",
+    "sources": [
+     "count over the 9,995 stored truth models in this review",
+     "balance check run in this review"
+    ]
+   },
+   {
+    "id": "rxn04160 (ATP-dependent protochlorophyllide reductase, 2 ferredoxin added)",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Before the edit it reduced its substrate with no electron donor; now it has 2 ferredoxins and balances. It still spends 1 ATP where EC 1.3.7.7 gives 2 (rxn39679 has 2), an older error the edit does not touch. 8 truth models carry it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/7.html"
+    ]
+   },
+   {
+    "id": "rxn15923 and rxn15930 (chlorophyllide a reductase, 1 to 2 ferredoxin)",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The electron count is now right. Both reactions still lack the ATP that KEGG and EC 1.3.7.15 give for this enzyme, an older omission, and rxn15923's third H+ comes from the compound labels. 133 truth models carry them; none uses them on glucose.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://www.kegg.jp/entry/R09053",
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/15.html"
+    ]
+   }
+  ],
+  "cross_effects": "No reaction in this group should be excluded. The effects below are between edits.\n\n1. The equation edits are needed for conservation. I maximised electron, H+ and ATP production in the whole GramNeg and Archaea templates with every exchange closed, leaving out the 89 reactions that are unbalanced in both sets and the two that the merged set removes. The present templates make electrons and H+ from nothing. With the equation edits alone, both are exactly zero. With every edit except the equations, the leak is as large as in the present templates.\n\n2. The equation edits must not go in without the direction edits. Swapped in memory into 1,273 stored truth models (all 573 with rxn14414 and 700 random others from the models carrying these reactions), the equations alone opened an ATP-from-nothing loop in 10 models; none had one before. Four ran through rxn00014 and rxn20627 backwards with rxn14415, and the direction edits in the merged set close those.\n\n3. The other six stay open in the full merged set: rxn00145 (L-lactate:cytochrome c) backwards + rxn08793 (menaquinone lactate dehydrogenase) + rxn14414 (now 2 cytochrome c) + ATP synthase. Setting rxn00145 to '>' closed all six. No open PR does this. Its D-lactate twin rxn00146 is already limited in the merged set, and the project tested the rxn00145 limit earlier (arm T24) but did not propose it. 1,953 truth models carry rxn00145, and 80 run it backwards on glucose. The gapfiller's ATP screen may block such loops during a rebuild, possibly at the wrong reaction.\n\n4. ATP yield. The acyl-ACP, pigment and rxn04158 edits change nothing (0 of 450 models). The cytochrome c and ferredoxin edits do:\n- glucose with the medium's O2 limit: maximum ATP changes in 77 of 450 models (median ratio 0.86);\n- glucose with up to 100 O2: 46 of 450 (median 1.14), because the old oxidase took 3 cytochromes per half O2;\n- glucose with nitrate instead of O2: 74 of 450 (median 1.19);\n- growth on glucose: 146 of 450 change (median ratio 0.998), and one model stops growing until it is gapfilled again.\nIn Core, 3 of the 54 ATP media change: For.NO3 2.88 to 2.71, Pyr.NO3 5.21 to 5.96, Ac.NO3 3.88 to 4.63.\n\n5. For the reviewers of sul00002. With the whole merged set, Core makes 2.08 ATP per H2 from H2 + sulfate (0 in the present set). By my own estimate from standard energies, not looked up, that is above what the reaction can support (about 38 kJ per mol H2). It comes from opening sul00002 to '=', not from its new equation, which lowers the figure from 2.32. This is the union of all Core reactions, so a real model may never reach it.\n\n6. Penalties. 2,450 of 9,995 truth models have a gapfilled reaction that ran backwards while its reverse was priced below its forward direction, mostly rxn08491 (Fe(III) reduction, 1,071 models) and rxn01742 (shikimate:PQQ, 1,042). The edit raises the reverse cost of these two from 2.4 to 9.6 and from 0.7 to 7.3, but both stay reversible. PR #13 reports that 203 of 218 gapfill solutions changed, mostly between equal-cost alternatives. Truth and predicted models must therefore be built with the same template set.",
+  "problems": [
+   "The equation tests swapped stoichiometry in memory in already gapfilled models. Nothing was rebuilt, so they show which loops and yields become possible, not what a rebuild on the merged set will contain. In the same test the direction edits stopped growth in 284 of 450 models; that is expected without new gapfilling, but it was not checked here.",
+   "Three unedited reactions still create electrons or H+ in the merged GramNeg template because they are unbalanced: rxn20684, rxn08808 and rxn09156. rxn08808 (lysophospholipase L1) matters most: 3,810 truth models carry it and 1,003 use it on glucose, each turn removing 2 H+ too many. No open PR corrects them.",
+   "89 reactions per genome-scale template are unbalanced in both the present and the merged set (mostly mycolic-acid and polymer reactions). None got worse with the edits.",
+   "After the edit, 171 reactions per genome-scale template still have a negative reverse_penalty that makes the reverse cheaper. PR #13 left these on purpose: the database favours the reverse or has no energy estimate.",
+   "Most edited equations now differ from ModelSEEDDatabase, which counts 2 electrons per ferredoxin and has other acyl-ACP labels. The gapfiller's reliability score reads the database status, so many of the corrected acyl-ACP reactions are still scored as charge-imbalanced (800 points).",
+   "The free-electron count covers only reactions with 'rxn' ids, because the stored fluxes omit the sul0000x reactions; the true count may be slightly higher.",
+   "I found no source for the 14-electron tetrathionate stoichiometry or for the electron capacity of clostridial two-cluster ferredoxins. The first is my own oxidation-state arithmetic; the second does not affect the result, because the template counts ferredoxin per electron throughout. Web evidence was read from search summaries of the cited pages, not from the full papers.",
+   "The ferredoxin and rxn00145 evidence is not archaea-specific. I checked archaeal models only through the balance, conservation and in-memory tests (150 archaeal truth models in the yield test)."
+  ]
+ },
+ "review:PR21": {
+  "group": "PR #21: eight direction limits (rxn00503, rxn00504, rxn00929, rxn00931, rxn00284, rxn13251, rxn00453, rxn00251)",
+  "items": [
+   {
+    "id": "rxn00503_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "P5C + NAD -> glutamate is downhill by about 55 kJ/mol (eQuilibrator -13.2 kcal/mol in the local database). The one contrary estimate, dGPredictor +31 kcal/mol, is an outlier, because the same tool gives -13 for the equivalent glutamate-semialdehyde reaction rxn00183. B. subtilis proBA mutants need proline, so the glutamate kinase route is the real one. In all 2,773 present models that run it backwards on glucose it is gene-less and gapfilled; the gain is one ATP saved per proline (closing it costs a median 0.19% of growth).",
+    "reverse_needed_by": "none found. I found no paper that measured the reverse of a bacterial P5C dehydrogenase; the case rests on thermodynamics and on the proline auxotrophs.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC95331/",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00503 and rxn00183 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00504_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same reaction with NADP, and the same thermodynamics (-13.25 kcal/mol). 4,005 present models run it backwards on glucose, 4,004 of them on their own proline-degradation gene, so the genes of a degrading enzyme are making proline without ATP. Of 77 sampled users, 71 still grow with it closed (median loss 0.12%, max 1.4%), and most switch to glutamate 5-kinase.",
+    "reverse_needed_by": "none found (same evidence gap as rxn00503)",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC95331/",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00504 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00929_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "At pH 7.5 the P5C/proline couple is at -123 mV and NAD/NADH at -335 mV, so proline oxidation by NAD is about 41 kJ/mol uphill. The reverse is seen only at pH 8 or above, and proline is oxidised in vivo by proline dehydrogenase. The 339 present users gain no growth from it: they use it as a free electron shuttle, moving FADH2 or NADPH electrons to NADH.",
+    "reverse_needed_by": "none confirmed. In vitro only, at pH 8 or above. From memory, a 1978 paper on Clostridium sporogenes identified its proline dehydrogenase with P5C reductase; the search for it was blocked, so this is unverified.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7642206",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12899673"
+    ]
+   },
+   {
+    "id": "rxn00931_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same enzyme with NADP. For E. coli ProC the reverse reaction was not observable between pH 6.5 and 8, and the authors call P5C reduction essentially irreversible. Of 1,650 present users, 1,218 pair it with rxn00929 as a free NADH-to-NADPH exchange, and others use it to turn FADH2 into NADPH. Closing it cost at most 0.04% of growth in 37 sampled users.",
+    "reverse_needed_by": "none confirmed (same unverified Clostridium sporogenes lead as rxn00929). Archaeal proline dehydrogenases are dye-linked enzymes; I found no source showing NAD(P) as their acceptor for proline.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12899673",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7642206",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC92756"
+    ]
+   },
+   {
+    "id": "rxn00284_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Succinate + NAD -> fumarate + NADH is about 64 kJ/mol uphill (eQuilibrator 15.3 kcal/mol). Syntrophic bacteria need a membrane potential for succinate oxidation even through membrane-bound succinate dehydrogenase. Only 6 present models use it on glucose, all gene-less and gapfilled; it gives them an exit for succinate, mostly from the glyoxylate shunt. Three of the 6 still grow with it closed, and the other 3 are repaired by 1 to 4 template reactions.",
+    "reverse_needed_by": "none found. KEGG draws the reaction as reversible, but I found no organism that uses it to oxidise succinate.",
+    "sources": [
+     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10308238/",
+     "https://www.kegg.jp/entry/R00402",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00284 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn13251_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Dihydroorotate + fumarate -> orotate + succinate is downhill by about 54 kJ/mol (eQuilibrator -13.0 kcal/mol), and fumarate is the natural acceptor of class 1A enzymes. No present model uses the forbidden direction, and all 190 that use the reaction on glucose already run it forwards, so the edit has no effect on present fluxes. The merged file also carries the penalty change from PRs #13 and #14.",
+    "reverse_needed_by": "none found. No source I found tests orotate reduction by succinate.",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/98/1.html",
+     "https://enzyme.expasy.org/EC/1.3.98.1",
+     "ModelSEEDDatabase/Biochemistry reaction rxn13251 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00453_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Methionine + acetate -> O-acetylhomoserine + methanethiol is about 55 kJ/mol uphill (eQuilibrator 13.0 kcal/mol). The 139 present users are all gene-less and gapfilled; they use it to make methanethiol or O-acetylhomoserine from methionine. Of 12 users checked, 7 still grow with it closed and the other 5 are repaired by one or two normal homoserine steps (rxn01301, rxn01303, rxn01304).",
+    "reverse_needed_by": "none found. Enzyme databases write it with a double arrow, but I found no measured equilibrium or physiological reverse use, so this rests on calculated thermodynamics.",
+    "sources": [
+     "https://enzyme.expasy.org/EC/2.5.1.49",
+     "https://iubmb.qmul.ac.uk/enzyme/EC2/5/1/49.html",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00453 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00251_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "A review of this node calls PEP carboxylase 'highly exergonic, and essentially irreversible'. E. coli lacking both PEP carboxykinase and PEP synthase cannot grow on C4 acids although it has PEP carboxylase, so the enzyme does not run backwards in the cell. 560 present models run it backwards on glucose (510 gene-backed) and 2,263 on complete medium, making PEP without ATP. Closing it costs almost nothing on glucose (max 3.9%, 1 of 14 stops growing), but a median 3.5% and up to 24% on complete medium (60 models).",
+    "reverse_needed_by": "none found. Organisms that make PEP from oxaloacetate use PEP carboxykinase, or malic enzyme plus PEP synthase; both routes remain in the merged templates.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100219",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC93706",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00251 (local copy)"
+    ]
+   }
+  ],
+  "cross_effects": "All eight are right in general, but the glutamate-kinase bypass stays open unless rxn09487_c is closed too.\n\nMAIN GAP: rxn09487_c\n- It is gene-less, gapfilling type, and '=' in all three merged templates. Backwards it makes glutamate semialdehyde from glutamate + NADPH without ATP. That is the same error as rxn00503/504: about 51 kJ/mol uphill, and the database direction is '>'.\n- 735 present models already use it, 724 of them to feed ornithine.\n- In a linear gapfill test on 60 models that run P5C dehydrogenase backwards, it was used in 6 with the present templates, 10 with PR #21 alone and 13 with the merged set. With it closed as well, all 60 could still be gapfilled, mostly through glutamate kinase or ornithine.\n- Recommendation: set rxn09487_c to '>' before the build. rxn09948_c, the succinyl version of rxn00453, has the same fault, but only one present model uses it.\n\nROUTES IN THE MERGED TEMPLATES (small LP per pathway; GramNeg, GramPos and Archaea gave the same result)\n- Proline synthesis: complete through rxn00179, rxn02373, rxn02374 and rxn00931 or rxn00929; also from ornithine through rxn00471, or rxn00467 then P5C reductase. The ornithine route matters for archaea: 517 of 1,288 have an ornithine cyclodeaminase gene but not both kinase-route genes, and Methanocaldococcus jannaschii makes proline from ornithine (https://pmc.ncbi.nlm.nih.gov/articles/PMC95398). 410 archaea have neither set of genes and need gapfilling.\n- Proline degradation: complete through rxn13741 or rxn09188, then rxn00504 (gene-backed) or rxn00503.\n- Anaplerosis: PEP carboxylase, pyruvate carboxylase, PEP synthase and the glyoxylate shunt all work. PEP carboxykinase works only from oxaloacetate to PEP, in both the present and merged sets, so CO2-fixing carboxykinase (succinate producers) is missing. PR #21 did not cause that.\n- Methionine synthesis: complete through O-acetyl- or O-succinylhomoserine, homocysteine and methionine synthase, and forwards through rxn00453.\n- Succinate oxidation: still possible through rxn09272 and rxn08527, although another PR reverses rxn00288. Orotate synthesis is intact with quinone, NAD or fumarate.\n\nWHAT THE MODELS GAIN (150 random users of a forbidden direction; all eight closed, no new gapfilling)\n- 129 still grow, with a median loss of 0.14% and a maximum of 3.9%. Maximum ATP yield changed in only 2 of 150, by at most 3.8%.\n- 21 stop growing. Each is repaired by 1 to 4 reactions of the merged template, mostly ornithine aminotransferase or cyclodeaminase.\n- The gains are therefore one ATP per proline, free cofactor exchange, and PEP made without ATP.\n\nPHENOTYPES THAT WILL CHANGE\n- Proline as carbon source: 72 present models grow on it without a proline dehydrogenase gene. All 60 sampled lose that growth; 60 of 60 sampled models with the gene keep it. This is a correction.\n- Succinate and malate, models with PEP carboxylase but no PEP carboxykinase gene: 6 of 40 and 10 of 34 stop growing with rxn00251 closed. With the gene, 0 of 40 did in each case. Gapfilling on glucose would not necessarily restore this.\n\nSIMILAR SHORTCUTS THAT STAY OPEN (not caused by PR #21)\n- rxn00250, pyruvate carboxylase, is '='. 1,369 present models run it backwards on glucose and gain ATP from oxaloacetate, and one model I examined switched to it when rxn00251 was closed.\n- rxn00304, rxn00411 and rxn00460 let pyruvate kinase make PEP from pyruvate for a single GTP, CTP or UTP; 391, 294 and 249 models use them.\n- rxn00252, PPi-dependent carboxykinase, is the cheapest gapfill (base cost 1) for making PEP from oxaloacetate.\n- Free electron shuttles remain through rxn00935 with malate dehydrogenase, through the hydroxyproline reactions rxn02356, rxn02358 and rxn02359, and through several NAD/NADP reaction pairs.\n\nLOOPS AND ORDER\n- The eight edits only remove directions, so they cannot open a loop themselves. rxn00503 with rxn00504, and rxn00929 with rxn00931, must be applied as pairs, because either one alone leaves the bypass open.",
+  "problems": [
+   "rxn09487_c is not covered by any PR or by the nine follow-up limits, and it keeps the ATP-free route from glutamate to proline and ornithine open in the merged templates. This is the one change I would add before the build.",
+   "My LP tests used the stored present models with my own HiGHS solver, which reproduced the stored glucose growth to within 0.002%. The gapfill tests are a linear approximation without ModelSEEDpy's ATP tests, so treat their counts as indicative. I found no models built with the merged set to check against.",
+   "One web search, for a 1978 paper on Clostridium sporogenes proline dehydrogenase and P5C reductase, was refused by a content filter. I did not retry it. It is the only lead I have for a physiological reverse of rxn00929/rxn00931, and it is unverified.",
+   "Direct literature evidence is missing for the reverse of P5C dehydrogenase, fumarate-dependent dihydroorotate dehydrogenase and O-acetylhomoserine sulfhydrylase. Those verdicts rest on calculated thermodynamics, plus proline auxotrophy for P5C dehydrogenase. That E. coli has PEP carboxylase is general knowledge, not stated in the source I cite.",
+   "The PR text differs from the local database copy. It says rxn13251 is not in the database, but it is there with direction '>'. Its energies also differ by up to about 11 kJ/mol (for example +39 against +50 for proline oxidation by NAD). No direction changes as a result.",
+   "The merged templates map P5C dehydrogenase genes to the NADP reaction (rxn00504) and to glutamate semialdehyde (rxn00183), while the NAD reaction on P5C (rxn00503) has no genes. Proline degraders therefore yield NADPH instead of NADH at that step. This was already so before PR #21.",
+   "Scratch scripts and results are in a scratch folder. No project, template or ModelSEEDpy files were changed."
+  ]
+ },
+ "review:gene-rules-and-merge": {
+  "group": "Gene-rule additions (PRs #17, #19, #20) and code review of p10k_templates.py / ModelSEEDTemplates-panel-all",
+  "items": [
+   {
+    "id": "rxn42569_c (PR #17: H+-pumping pyrophosphatase, complex tcpx01431 on existing role ftr05360)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The role 'Pyrophosphate-energized proton pump (EC 3.6.1.1)' is exactly what BV-BRC writes: 3,617 of the 9,996 panel truth genomes carry it, and in 1,279 of them it is the only template-recognised pyrophosphatase, so the present templates give those genomes no gene-backed PPi hydrolysis. The equation is balanced (elements and charge 0), matches the database (EC 7.1.3.1, '>', 1 H+ per PPi; the review reports 1-2). It opened no ATP loop (see the loop item), was gapfilled without a gene in 0 of 137 rebuilt trial models, and raised glucose growth by at most 1.5% over the soluble enzyme.",
+    "reverse_needed_by": "Rhodospirillum rubrum chromatophores make PPi in the light (in vitro), but the mutant study explains the in vivo role by PPi hydrolysis at low light. No organism found that needs the reverse on aerobic glucose.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC516592/",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3557053/",
+     "ModelSEEDDatabase reaction rxn42569",
+     "panel10k_fix/truth_sets (9,996 genomes)"
+    ]
+   },
+   {
+    "id": "rxn54366_c (PR #20: Na+-pumping pyrophosphatase, new role 'sodium-translocating pyrophosphatase')",
+    "verdict": "exclude",
+    "confidence": "high",
+    "why": "Exclude as written: the reaction and its direction are right, but the role name matches 0 of 9,996 truth genomes and 0 of 1,500 sampled predicted function sets, so the PR's statement that RAST writes it this way is wrong for BV-BRC annotation. BV-BRC writes 'K(+)-stimulated pyrophosphate-energized sodium pump' (KEGG K15987, EC 7.2.3.1): 1,272 genomes, 332 of them with no other template-recognised pyrophosphatase. In the panel the reaction therefore acts only as a gene-less gapfill candidate at the same cost (3) as the soluble enzyme, and it was already gapfilled in 2 of 137 rebuilt trial models (both archaea with their own pyrophosphatase genes), where it only exports the Na+ brought in by the sulfate/Na+ symporter rxn12811. Include it once the role carries the BV-BRC name, preferably with a higher gapfill cost than rxn00001.",
+    "reverse_needed_by": "none found (the database lists '=', but reviews describe these enzymes as primary Na+ pumps driven by PPi, with transport away from the cytoplasm)",
+    "sources": [
+     "https://www.kegg.jp/entry/K15987",
+     "https://enzyme-database.org/query.php?ec=7.2.3.1",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3557053/",
+     "trial models archaea_667e7c657a8d6d7a and archaea_bee15776b6c8cc06 (TF, trial_split_tpl-all)"
+    ]
+   },
+   {
+    "id": "rxn00001_c (PR #20: extra complex for role ftr33579 'inorganic diphosphatase (EC 3.6.1.1)')",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The reaction is right for the role and only a gene rule changes. It has no effect in this panel: 0 of 9,996 truth genomes carry the string with the EC number, and the 4 that carry 'inorganic diphosphatase' without it do not match, because role matching keeps the EC digits.",
+    "reverse_needed_by": "none found; the direction is not changed by this edit ('>' before and after)",
+    "sources": [
+     "ModelSEEDpy-p10kfix msgenome.normalize_role / msbuilder._aSearch",
+     "panel10k_fix/truth_sets"
+    ]
+   },
+   {
+    "id": "rxn00097_c (PR #19: archaeal-type adenylate kinase, role and complex, Archaea template only)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "'Adenylate kinase, archaeal type (EC 2.7.4.3)' is the exact BV-BRC string in 345 archaeal truth genomes; for 311 of them it is the only recognised adenylate kinase. 298 of those 311 present truth models have no adenylate kinase at all and the other 13 got it by gapfilling, so this repairs a real gap. It is a separate single-role complex, so existing gene rules do not change; only 4 gram-negative genomes carry the string, so leaving the bacterial templates out costs almost nothing.",
+    "reverse_needed_by": "not applicable: stays reversible, and both directions are physiological",
+    "sources": [
+     "https://github.com/ModelSEED/ModelSEEDTemplates/pull/19",
+     "panel10k_fix/truth_sets and models_split records"
+    ]
+   },
+   {
+    "id": "rxn00786_c in Archaea, GramNeg, GramPos (PR #19: fructose-bisphosphate aldolase from the bifunctional aldolase/phosphatase, tcpx00462)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The role string is exact (839 truth genomes, 275 of them bacterial) and the enzyme has the aldolase activity. It is the only recognised aldolase in 512 genomes (403 archaea, 85 gram-negative, 24 gram-positive), where 432 present models already hold the reaction by gapfilling, so the edit mostly replaces a gapfill with a gene. Caveat: the enzyme is described as making gluconeogenesis unidirectional, while the reaction stays '='; on glucose 428 of those 432 models run it in the FBP-cleaving direction, so the gene link must not be read as evidence for glycolytic aldolase.",
+    "reverse_needed_by": "not applicable: stays reversible. The bifunctional enzyme itself works towards FBP and F6P; ordinary aldolases on the same reaction need both directions.",
+    "sources": [
+     "https://ideas.repec.org/a/nat/nature/v464y2010i7291d10.1038_nature08884.html",
+     "https://ideas.repec.org/a/nat/nature/v478y2011i7370d10.1038_nature10458.html",
+     "panel10k_fix/models_split records"
+    ]
+   },
+   {
+    "id": "rxn00786_c in Core-V6 (PR #19: complex tcpx00463)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Correct and consistent with the genome-scale templates. It has no effect on the panel, because ATP correction reads only reactions, bounds and costs from the Core template, never its gene rules.",
+    "reverse_needed_by": "not applicable",
+    "sources": [
+     "ModelSEEDpy-p10kfix modelseedpy/core/msatpcorrection.py"
+    ]
+   },
+   {
+    "id": "rxn40405_c (PR #19: thiol:fumarate reductase TfrAB, Archaea template only)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Both subunit strings are exact (TfrA in 164 and TfrB in 162 archaeal genomes; 169 have at least one, 157 both), and 163 of the 169 also carry methyl-CoM reductase, so the reaction lands in methanogens. The balanced equation matches EC 1.3.4.1 plus one H+, and forward is strongly favoured: about -34 kJ/mol from E0' +33 mV and -143 mV. The 12 genomes with one subunit also get it, because incomplete complexes are allowed. It carried no flux on glucose in the 5 trial models that have it.",
+    "reverse_needed_by": "none found: the enzyme is described as anabolic, used to make succinate. I could not read Heim et al. 1998 in full, so absence of succinate oxidation is not directly confirmed.",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/4/1.html",
+     "https://www.kegg.jp/entry/K18210",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC179429",
+     "https://zendy.io/title/10.1002/cbic.200390053",
+     "https://www.pubmed.gov/37815851/"
+    ]
+   },
+   {
+    "id": "FINDING: do the two pyrophosphatase pumps or Tfr open an ATP-making loop?",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "No loop found in three tests. (a) Whole merged Archaea and GramNeg templates with all exchanges closed: after blocking one direction in every loop that already existed (456 and 447 directions), adding the pumps and Tfr singly or together opened none. (b) 225 present models, with and without the merged directions, plus either or both pumps: 0 made ATP. (c) 137 models rebuilt with the merged templates on TF: 0 made ATP, 53 of them with rxn42569. Confidence is medium because test (a) depends on which directions were blocked first; the whole merged template by itself still makes ATP from nothing, as the present one does.",
+    "reverse_needed_by": "not applicable",
+    "sources": [
+     "own LPs on ModelSEEDTemplates-panel-all and models_split",
+     "TF trial_split_tpl-all"
+    ]
+   },
+   {
+    "id": "REVIEW: union of all pull requests, recomputed independently",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "I flattened every template into facts, compared complexes by role name rather than id, and applied each source's additions and removals to main 2294299. In all four files 0 facts are missing, 0 are extra and 0 single-value fields conflict, so every edit of the 13 open PRs and of the follow-up set is present and nothing else changed. The commit hashes in the script equal the PR heads on GitHub, the written sha256 values match, TF holds identical files, reaction order is kept, and edits_table.json agrees with the files for all 1,394 reactions.",
+    "reverse_needed_by": "not applicable",
+    "sources": [
+     "git show of 2294299 and the 13 PR heads",
+     "ModelSEEDTemplates-panel-all/edits.json"
+    ]
+   },
+   {
+    "id": "REVIEW: id collision between PRs #19 and #20",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Resolved without changing meaning. In the Archaea file tftr01203, tcpx01432 and tcpx01433 keep #19's meaning, and #20's become tftr01206, tcpx01434 and tcpx01435, with every reference following. In GramNeg and GramPos #20 keeps its own ids, so the same three ids mean different things in different files. That is harmless here because each template is read alone and Core already has file-specific ids, but the PRs need common ids before they are merged upstream.",
+    "reverse_needed_by": "not applicable",
+    "sources": [
+     "ModelSEEDTemplates-panel-all/templates/v7.0",
+     "edits.json 'renamed'"
+    ]
+   },
+   {
+    "id": "REVIEW: Core-V6 content",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Core carries the edits of #11-#15, #19 and #21 (29 reactions differ from the present Core). For every reaction shared with a genome-scale template, equations and reverse penalties now agree. Only rxn00178 and rxn00379 differ in direction ('>' in Core, '=' elsewhere), exactly as in main. The closed Core template makes no ATP.",
+    "reverse_needed_by": "not applicable",
+    "sources": [
+     "ModelSEEDTemplates-panel-all Core-V6.json compared with the other three files"
+    ]
+   },
+   {
+    "id": "REVIEW: does ModelSEEDpy-p10kfix read templates or directions from anywhere else?",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "No. An audit of every file opened during worker start-up, draft building and ATP-correction set-up shows only the four panel-all templates; the bundled template_core.json is loaded only when no Core template is passed, and gf_core passes one. In 137 rebuilt trial models no reaction has a direction open that panel-all forbids. The biochemistry database (e8446e3e) is used only to rank which candidate direction to block first. The ATP media come from the c2e31a0 clone, but that file is byte-identical to p10kfix's.",
+    "reverse_needed_by": "not applicable",
+    "sources": [
+     "ModelSEEDpy-p10kfix helpers.py, msatpcorrection.py, msmodelutl.py, gapfillingpkg.py",
+     "gem_flux_validation/scripts/gf_core.py"
+    ]
+   },
+   {
+    "id": "REVIEW: weaknesses in p10k_templates.py that did not affect this output",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "A field deleted by a PR would be written as null instead of removed; no PR deletes one. The 'nine' source is an unversioned folder (ModelSEEDTemplates-loops23) that also contains #11 and #22, so it adds only 8 new reactions (rxn08167 is already in #11), and the 'nine' label in edits.json and edits_table.json also appears on reactions that come from those PRs. Its content is correct today, but nothing pins it.",
+    "reverse_needed_by": "not applicable",
+    "sources": [
+     "scripts/p10k_templates.py",
+     "atp_loops/arm_build.py"
+    ]
+   }
+  ],
+  "cross_effects": "1) If rxn54366 stays with its present role name, it enters models only by gapfilling. rxn12811 (sulfate/Na+ symport, reversible) brings Na+ in, and the pump becomes a cheap Na+ exporter; in one archaeon it replaced the Na+-ATPase rxn05622. Dropping rxn54366 leaves no pathway without a route: rxn00001, rxn42569 and rxn05622 remain.\n2) If rxn54366 is dropped or renamed, tftr01206 and tcpx01434 (Archaea) and tftr01203 and tcpx01432 (GramNeg, GramPos) change with it. PR #20's other edit (rxn00001) is independent.\n3) No loop was found from rxn42569 and rxn54366 together, alone, or with rxn40405 and the ATP synthase and Na+/H+ exchange reactions of the templates.\n4) In the 137 trial models rebuilt so far with all edits, none lost growth on glucose. The median growth ratio to the present models is 0.99, with a range of 0.13 to 1.92. The largest drop is grampos_57a3170eb9f73b2b (0.139 to 0.019), which I did not trace; the pumps cannot explain such changes, since they shift growth by at most 1.5%. On the complete medium the median ratio is 0.94.\n5) Applying the merged directions to finished archaeal models without gapfilling again stops their growth on glucose (all 30 I tried), so the edits need a full rebuild and cannot be patched into existing models.\n6) Truth and predicted models must use the same template set. The arm models now being built use the present templates and cannot be mixed with panel-all truth models.",
+  "problems": [
+   "PR #20's text says the Na+-pump role is 'named exactly as RAST writes the function'. That is false for BV-BRC's own annotation in this panel (0 of 9,996). The PR should use, or also add, 'K(+)-stimulated pyrophosphate-energized sodium pump'. The name it uses is EC 7.2.3.1 / NCBI-style wording; I did not confirm where the EmilyKin genomes got it.",
+   "The build launchers (p10k_fm_arms.sh, p10k_tf_rebuild.sh, p10k_arms_watch.py, p10k_handover.sh) write to models_split and do not set P10K_TEMPLATES. Switching to panel-all needs P10K_TEMPLATES=all and an output folder ending in _tpl-all in each, and the truth models rebuilt as well. p10k_rebuild.py refuses a mismatch between the two settings.",
+   "Not covered by any PR, in all four v7.0 files: rxn00148 (pyruvate kinase), rxn00172 and rxn00157 have direction '<' but GapfillDirection '>', so gapfilling can never add them. PR #12 fixes the fourth such case, rxn11937.",
+   "Not covered by any PR: Core-V6 has rxn60857, rxn60858 and rxn60859, which the Archaea template lacks. ATP correction still puts rxn60859 (cytochrome bb3) into archaeal models (3 of 29 in the trial, before and after the edits).",
+   "Only 220 of the 1,234 changed reverse penalties per genome-scale template (3 of 22 in Core) are on a reaction whose reverse direction can be gapfilled; the others cannot change a model. The gapfiller also takes the absolute value of a negative cost, so the 16 present reactions with a negative total cost were cheap in reverse, not rewarded.",
+   "The trial counts come from an unfinished run (137 of 260 models, copied from TF at about 1:05 PM CST), so the rate of gene-less rxn54366 gapfills (2 of 137, both among 29 archaea) is a rough estimate.",
+   "Evidence gaps: I did not read the full texts of Heim et al. 1998 (Tfr) or Say and Fuchs 2010 (bifunctional aldolase/phosphatase), only abstracts and database entries. The heterodisulfide potential of -143 mV comes from a citation in a later paper that reassessed it; the newer value, as I read it, makes fumarate reduction even more favourable."
+  ]
+ },
+ "review:PR9-12-15-16-18": {
+  "group": "PR 9, 12, 15, 16 and 18: rxn39860 (removed), rxn00380, rxn09566, rxn00206, rxn16828, rxn00014, rxn08933-rxn08936, rxn05746, rxn23850, rxn00598, rxn09388",
+  "items": [
+   {
+    "id": "rxn39860",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Under the templates' formula for Co-precorrin-7 (C45), rxn39860 is short one CO2 (C -1, O -2), while rxn07588 and rxn07589 balance. All 92 truth models that carry flux on it run it backward at exactly the flux of rxn07589, so they make CO2 from nothing (up to 7.3 on glucose; complete medium: 9 models, up to 226). Removal loses no gene function, because the same role (EC 2.1.1.289) stays on rxn07589. Cobyrinate is still makeable on the whole edited GramNeg, GramPos and Archaea templates at the same maximum. The biomass drain returns cobinamide, so growth never needs corrin-ring synthesis; rxn07588 carries no flux in any truth model.",
+    "reverse_needed_by": "none found. The CbiE methylation itself is real in bacteria and archaea, and rxn07589 keeps it (in the older convention, which is mass-consistent in these templates).",
+    "sources": [
+     "PR 9 text",
+     "https://iubmb.qmul.ac.uk/enzyme/EC2/1/1/196.html (CbiT: C15 methylation plus decarboxylation; modified 2013)",
+     "https://iubmb.qmul.ac.uk/enzyme/EC2/1/1/289.html (CbiE; read as a search summary)",
+     "own check: element balance, truth-model fluxes and whole-template LPs"
+    ]
+   },
+   {
+    "id": "rxn00380",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The template allows only ADP + sulfate -> APS + Pi, which is uphill by about 12 kcal/mol (eQuilibrator value in the ModelSEED database). The enzyme purified from Thiobacillus denitrificans releases sulfate from APS during sulfite oxidation, and its authors call its function unidirectional and reject the name ADP-sulfurylase. In 20 of the 31 models that use it, it runs in a loop with reversed ATP sulfurylase (rxn00379), net ADP + PPi -> ATP + Pi. In the other 11 it replaces ATP sulfurylase for free sulfate activation. All 29 genomes that carry it by annotation also carry ATP sulfurylase, so sulfate assimilation keeps its real route.",
+    "reverse_needed_by": "none found; sulfate activation uses ATP sulfurylase (rxn00379), which stays available",
+    "sources": [
+     "Bruser, Selmer, Dahl 2000, J Biol Chem 275:1691-1698 (abstract read through a search summary only: https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/68872365)",
+     "https://enzyme.expasy.org/EC/2.7.7.5",
+     "ModelSEEDDatabase reaction record rxn00380"
+    ]
+   },
+   {
+    "id": "rxn09566",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The present direction makes pyridoxamine and 2 H2O2 from pyridoxal, NH3, water and O2, uphill by about 90 kcal/mol (eQuilibrator value in the database). It has no genes and enters only by gapfilling. All 16 models that use it run it that way; in the four I traced, pyridoxamine transaminases then turn NH3 into amino acids without a reductant while the H2O2 oxidises NADH or thioredoxin. The known oxidase reaction (EC 1.4.3.5, on the phosphate) consumes O2 and releases NH3 and H2O2. The stoichiometry stays wrong after the edit (2 H2O2 consumed, 0.5 O2 released), but in the new direction it equals the real oxidation plus 1.5 catalase turnovers, so it is downhill and harmless.",
+    "reverse_needed_by": "none found; pyridoxamine is made by transamination (rxn01253, rxn01254, rxn04071), not by this reaction",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/4/3/5.html (read as a search summary)",
+     "ModelSEEDDatabase reaction record rxn09566",
+     "PR 12 text",
+     "own check: truth-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn00206",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The template allows only O2 + H2O2 -> 2 superoxide, the reverse of superoxide dismutase, although 6,619 genomes carry the enzyme. So the enzyme cannot do its job in any model. All 9 models with flux use it backward; in the four I traced, the superoxide feeds NO + superoxide -> nitrate. Dismutation is downhill in all database estimates (-8 to -23 kcal/mol).",
+    "reverse_needed_by": "none found; anaerobes and many archaea use superoxide reductase, not reversed dismutase",
+    "sources": [
+     "ModelSEEDDatabase reaction record rxn00206 (group contribution -22.9, dGPredictor -8.4 kcal/mol)",
+     "PR 12 text",
+     "own check: truth-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn16828",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Peracid -> aminoacrylate is the proposed direction of the RutC step, and the template drafts allow only the opposite. No truth model carries flux on it (41 genomes have it), so the choice does not change the panel. The reaction itself is doubtful: it loses one O and has no reductant, and RutC of E. coli has since been shown to be a 3-aminoacrylate deaminase. GapfillDirection stays '=', which leaves the reverse open to gapfilling at a cost of about 1,000; setting it to '>' would be cleaner.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113886/ (Buckner et al. 2021; read as a search summary)",
+     "PR 12 text",
+     "ModelSEEDDatabase reaction record rxn16828"
+    ]
+   },
+   {
+    "id": "rxn00014",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Reversed, this peroxidase oxidises water to H2O2 with ferric cytochrome c, uphill by about 212 kJ/mol (PR 15's calculation from standard potentials). 79 truth models do this, 16 of them at a flux above 1 and up to 99; catalase then makes O2 from the H2O2, and the reduced cytochrome c feeds respiration. Bacterial diheme peroxidases reduce H2O2 to water. The forward direction, used by 291 models, is unaffected.",
+    "reverse_needed_by": "none found; water oxidation occurs only in photosystem II, which is a different reaction",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3724352 and https://pmc.ncbi.nlm.nih.gov/articles/PMC6903397 (function of bacterial peroxidases; read as search summaries)",
+     "PR 15 text",
+     "own check: truth-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn08933",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Hydrolysis of an alpha-1,4 glucosidic bond is strongly favoured: K = 551 for maltose. Reversed with maltodextrin phosphorylase (rxn26127), it turns glucose + Pi into glucose-1-phosphate + H2O without ATP; 442 truth models run it backward on glucose. Neither glycogen nor any maltodextrin is in the GramNeg, GramPos or Archaea biomass.",
+    "reverse_needed_by": "none found as net condensation. MalZ makes transglycosylation products in vitro, which is glucosyl transfer, not this reaction.",
+    "sources": [
+     "Tewari, Lang, Decker, Goldberg 2008, J Chem Thermodyn 40(10): https://www.nist.gov/node/600281 (read as a search summary)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3133173 (MalZ; read as a search summary)",
+     "own check: template biomass and truth-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn08934",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltopentaose; the database gives -3.2 kcal/mol and '>'. 418 truth models run it backward on glucose, paired with maltodextrin phosphorylase (rxn08941), some at the full glucose uptake of 5. MalZ hydrolyses maltodextrins from the reducing end.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "https://www.nist.gov/node/600281 (search summary)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC98911 (Boos and Shuman review; search summary)",
+     "ModelSEEDDatabase reaction record rxn08934"
+    ]
+   },
+   {
+    "id": "rxn08935",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltohexaose; database '>', -3.2 kcal/mol. 504 truth models run it backward on glucose with phosphorylase rxn08942, the most of the five. Five models use it forward and keep it.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "https://www.nist.gov/node/600281 (search summary)",
+     "ModelSEEDDatabase reaction record rxn08935"
+    ]
+   },
+   {
+    "id": "rxn08936",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltoheptaose. The database has no direction only because it has no energy estimate for this chain length; the chemistry is the same. 7 truth models run it backward on glucose, and leaving it open would keep the loop alive through rxn08943.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "https://www.nist.gov/node/600281 (search summary)",
+     "ModelSEEDDatabase reaction record rxn08936"
+    ]
+   },
+   {
+    "id": "rxn05746",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltotriose, which is MalZ's smallest substrate; database '>'. No truth model runs it backward, and 477 use it forward on complete medium, which the edit keeps. Closing it stops the loop from moving to this chain length.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "https://www.nist.gov/node/600281 (search summary)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC98911 (search summary)",
+     "ModelSEEDDatabase reaction record rxn05746"
+    ]
+   },
+   {
+    "id": "rxn23850",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Non-phosphorylating GAP dehydrogenase is downhill by 9.7 kcal/mol, and the literature describes it as irreversible in both Thermoproteus tenax (archaea) and Streptococcus mutans (bacteria). Reversed with GAPDH and phosphoglycerate kinase, it makes ATP from ADP and Pi. 176 truth models use it forward on glucose and only 1 backward (9 on complete medium). Gluconeogenesis keeps GAPDH plus phosphoglycerate kinase.",
+    "reverse_needed_by": "none found; archaeal gluconeogenesis does not run through this enzyme backward",
+    "sources": [
+     "https://link.springer.com/doi/10.1007/s00792-007-0082-1 (search summary)",
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/2/1/90.html (search summary)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597818 (search summary)",
+     "ModelSEEDDatabase reaction record rxn23850"
+    ]
+   },
+   {
+    "id": "rxn00598",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Degradation: PcaF and PaaJ cleave 3-oxoadipyl-CoA to succinyl-CoA + acetyl-CoA, which the present '>' blocks for all 593 carriers (498 of them also have the CoA-transferase step rxn02143), so '<' is clearly better than now. Synthesis: condensation is uphill by about 7.6 kcal/mol; it occurs in the reverse adipate pathway of Thermobifida fusca and in engineered strains. These templates have no adipate exit (adipyl-CoA -> adipate is closed, with no thioesterase and no adipate transport), so '<' loses nothing they can represent. '=' would also be defensible and matches the database, hence medium confidence on '<' over '='; no truth model uses the reaction on glucose or complete medium.",
+    "reverse_needed_by": "Thermobifida fusca B6 (reverse adipate degradation, using a different ketothiolase, Tfu_0875; wild-type lysate made only traces of adipate) and engineered E. coli or Corynebacterium glutamicum. No archaeon in the panel carries the reaction.",
+    "sources": [
+     "PR 16 text (cites Harwood 1994 and Teufel 2010; not opened by me)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8336102/ (enzyme reversibility, adipate in C. glutamicum)",
+     "Deng and Mao 2015, abstract: https://agris.fao.org/search/en/records/65df908c4c5aef494fe34224 (search summary)",
+     "ModelSEEDDatabase reaction record rxn00598 (eQuilibrator +7.6 +/- 0.7 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn09388",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "All 409 truth models that carry this Zn2+-exporting ATPase run it backward, on both media, and none runs it forward. In 17 it is a large ATP source (flux above 1, up to 62): in the four largest, phosphate is taken up, PPi is exported and ATP synthase carries no flux. In 387 it is also the only Zn2+ import used, although most of them have ZnuABC or a ZIP transporter. The database gives '>' (-6.3 kcal/mol, gold). I found no evidence that such a pump makes ATP in cells; reversal is reported for the Na+/K+-ATPase under imposed gradients.",
+    "reverse_needed_by": "none found. The nearest case, HmtA of Pseudomonas aeruginosa, imports Zn2+ and Cu2+ but is described as a P-type ATPase importer, so it would need a separate ATP-consuming import reaction.",
+    "sources": [
+     "PR 18 text",
+     "Lewinson, Lee, Rees 2009 PNAS, abstract: https://authors.library.caltech.edu/14441 (search summary)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4259247 (ZntA mechanism; search summary)",
+     "own check: truth-model fluxes"
+    ]
+   }
+  ],
+  "cross_effects": "1. The same free phosphorylation stays open through trehalose-6-phosphate hydrolase (rxn00606), which no source edits. 1,966 truth models run it backward on glucose (1,664 models gained it by gapfilling), and in 1,947 of them reversed T6P synthase (rxn00605) consumes the product: net glucose + UDP -> UDP-glucose + H2O. That is the same defect as the maltodextrin glucosidases, which 1,371 models use; together the two routes touch 3,323 models. Trehalase (rxn00007) is already closed in 'all', so rxn00606 is the gap. I suggest '>' for rxn00606, after the same evidence check; at minimum, count reversed rxn00606 in the 'all' trial models, because closing the glucosidases may push gapfilling toward it.\n\n2. Other hydrolase + phosphorylase pairs still allow glucose + Pi -> glucose-1-phosphate + H2O on the whole edited template: rxn10533 + rxn05740 (glycogen), rxn06094 + rxn06096 (starch), and, only if gapfilling reverses the hydrolase (GapfillDirection '='), rxn00575 + rxn00577 (sucrose), rxn00222 + rxn00698 (cellobiose) and rxn00022 + rxn11139 (maltose). No truth model reverses any of these hydrolases on glucose today.\n\n3. Glycogen and maltodextrins are not in any biomass, and glycogen, maltotetraose and maltoheptaose are still makeable on the edited GramPos and Archaea templates. The real dependency is glucose-1-phosphate: 653 of the 1,371 glucosidase users have no phosphoglucomutase (rxn00704), so the rebuild must gapfill it or another route.\n\n4. No pathway in my group is left without a route at template level. The biomass of one real model per template has the same maximum growth on the present and edited templates in gapfill directions (GramNeg 12.518, GramPos 13.840, Archaea 10.721). Individual finished models do depend on the wrong directions. Closing them without new gapfilling removed all growth in 7 of 8 tested models for rxn09566, 3 of 3 for rxn00206, 10 of 16 for rxn00014, 36 of 48 for the glucosidases, 9 of 24 for rxn39860, 2 of 10 for rxn00380 and 2 of 17 for rxn09388. So the edits need a full rebuild with gapfilling, not a bound patch on finished models. 18 of the 409 Zn-pump models have no other Zn2+ route and need one gapfilled.\n\n5. After rxn39860 is removed, rxn04656 (LysX, L-2-aminoadipate -> N2-acetyl-L-aminoadipate, C +2) is the only mass-imbalanced reaction that still makes carbon (CO2 or acetate) from nothing in the edited GramNeg and Archaea templates (GramPos not scanned). 23 truth models carry it and none uses it on glucose or complete medium; 'all' changes only its penalty.\n\n6. rxn00380 '<' with reversible rxn00379 allows ATP + Pi -> ADP + PPi. This costs ATP, so it opens no energy source.\n\n7. The whole edited template with every reaction open still makes ATP from water and protons through routes outside my group (for example rxn02260 + rxn02261, rxn01209 + rxn01211 + rxn01652, and sulfite/thiosulfate/tetrathionate cycles with rxn48579 and rxn48586). Opening my group's reactions one at a time therefore showed no difference there. This is a whole-template result, not a count of leaking models.",
+  "problems": [
+   "Most literature evidence was read as search summaries or abstracts, not full papers. The pages I opened were IUBMB 2.1.1.196 and PMC8336102; the PubMed page for Bruser 2000 and the acnpsearch index page did not load.",
+   "The no-regapfill growth test covers only a subset. I rebuilt each model from its reaction list and kept those whose growth matched the recorded value within 2%, which excluded most of them because ATP-correction limits are not stored in the records. The kept models may not be representative, and rxn23850's single user could not be tested.",
+   "I did not look at trial models built with the 'all' set; I saw no such results in the local data folder. The effect after gapfilling still has to come from that trial.",
+   "Mapping defect: rxn00380 is triggered by sulfur-carrier-protein roles 'clustered with sulfate adenylyltransferase'. None of its 29 genomes has a function annotated as EC 2.7.7.5, so the reaction is probably absent from all of them.",
+   "Mapping defect: rxn08933, rxn08936 and rxn09989 are assigned to oligo-1,6-glucosidase (EC 3.2.1.10), which acts on alpha-1,6 bonds, while the reactions cleave alpha-1,4 bonds.",
+   "Mapping defect: rxn23850 is assigned to generic aldehyde dehydrogenase (EC 1.2.1.3) in 5,749 genomes, far more than are likely to have the non-phosphorylating GAP dehydrogenase (EC 1.2.1.90).",
+   "Mapping defect: the rxn00598 complex also lists diaminobutyrate acetyltransferase (EctA, EC 2.3.1.178); 2 of its 593 genomes have EctA but no annotated thiolase.",
+   "Charge error: 3-oxoadipyl-CoA (cpd01507) has formula C27H42 and charge -4 in the templates, which puts 5 H+ in rxn00598. The other reactions that make it (rxn02143, rxn04750, rxn12773) carry the same offset, so pathways through it cancel and I see no proton leak, but the compound should be corrected.",
+   "The stoichiometry errors in rxn09566 (H2O2 and O2) and rxn16828 (missing O and reductant) remain after the edits.",
+   "I did not test the effect of rxn00598 '<' on Biolog growth predictions; aromatic carbon sources are where it could change the truth models."
+  ]
+ },
+ "challenge:PR21": {
+  "group": "PR #21: eight direction limits (rxn00503, rxn00504, rxn00929, rxn00931, rxn00284, rxn13251, rxn00453, rxn00251)",
+  "items": [
+   {
+    "id": "rxn00503_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. P5C oxidation to glutamate is downhill by 55 kJ/mol (eQuilibrator -13.24 kcal/mol, recomputed), and a second opened source, a 2013 proline review, describes P5C dehydrogenase only in the degrading direction. All 2,773 present models that run it backwards on glucose do so without a gene. In my fresh sample of 41 users, 29 still grew with it closed (median loss 0.17%, max 0.26%).",
+    "reverse_needed_by": "none found. No opened source measured the reverse, so the case rests on thermodynamics and on B. subtilis proBA mutants needing proline.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC95331/",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3763223",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00503 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00504_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted: same chemistry with NADP (-13.25 kcal/mol). I reproduced 4,005 backward users, 4,004 of them gene-backed; 2,822 of them also carry both glutamate-kinase-route genes, so their own proline route is being bypassed. Of 49 sampled users, 45 still grew with it closed (median loss 0.07%, max 0.38%).",
+    "reverse_needed_by": "none found (same evidence gap as rxn00503)",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC95331/",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3763223",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00504 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00929_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. The cited potentials (-123 mV against -335 mV at pH 7.5) make proline oxidation by NAD about 41 kJ/mol uphill. I tested the alkaliphile objection with the paper's pH slopes: at pH 9 it is still about 24 kJ/mol uphill, and it turns favourable only near pH 10.5. High proline and high NAD/NADH do not close the gap at neutral pH either. All 6 users in my sample lost no growth.",
+    "reverse_needed_by": "none confirmed. In vitro only, at pH 8 to 10.5. The Clostridium sporogenes lead stays unverified because the search was refused again by a content filter.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7642206",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12899673"
+    ]
+   },
+   {
+    "id": "rxn00931_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. The E. coli ProC paper says the reverse was not observable between pH 6.5 and 8, and saw NADPH build up only at pH 9 to 10. For archaea the evidence is stronger than my colleague reported: the Thermococcus profundus proline dehydrogenase paper states that NAD and NADP were inert as acceptors. 1,218 of the 1,650 present users pair it with rxn00929 as a free NADH-to-NADPH exchange, and closing it cost no growth in 24 of 25 sampled users.",
+    "reverse_needed_by": "none confirmed (same unverified Clostridium sporogenes lead as rxn00929)",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12899673",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC92756",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7642206"
+    ]
+   },
+   {
+    "id": "rxn00284_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. Succinate oxidation by NAD is 64 kJ/mol uphill (15.33 kcal/mol). In Pelotomaculum the soluble fraction reduces fumarate with NADH, while succinate oxidation needs the membrane enzyme and a membrane potential. A 2015 abstract adds that soluble fumarate reductases with non-covalent FAD cannot oxidise succinate. Only 6 present models use the forbidden direction on glucose, all without a gene.",
+    "reverse_needed_by": "none found. Nomenclature pages write the reaction both ways, but that is convention, not evidence.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308238/",
+     "https://pubmed.ncbi.nlm.nih.gov/25569225/",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00284 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn13251_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. Dihydroorotate + fumarate -> orotate + succinate is downhill by 54 kJ/mol (-13.03 kcal/mol). No present model uses the forbidden direction and 190 use the kept one on glucose. NAD-linked dihydroorotate dehydrogenase (rxn01361) stays reversible, so organisms that reduce orotate with NADH keep their route.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/98/1.html",
+     "ModelSEEDDatabase/Biochemistry reactions rxn13251 and rxn01361 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00453_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. The forbidden direction is about 55 kJ/mol uphill (13.04 kcal/mol), and the reaction has no gene mapping in any of the three templates, so all 139 present users are gapfilled. Methionine and homocysteine can still be made at the same maximum yield in all three merged templates.",
+    "reverse_needed_by": "none found. No measured equilibrium was found, so this rests on calculated thermodynamics.",
+    "sources": [
+     "https://enzyme.expasy.org/EC/2.5.1.49",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00453 (local copy)"
+    ]
+   },
+   {
+    "id": "rxn00251_c",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. Two independent papers call PEP carboxylase essentially irreversible, and the reverse is about 40 kJ/mol uphill (9.59 kcal/mol). I reproduced 560 users on glucose (510 gene-backed) and 2,263 on complete medium. Limiting it left maximum ATP yield unchanged in the core template for the 8 carbon sources that could be tested, with and without oxygen. The cost on complete medium is real: in the 40 models that reproduced stored growth, the median loss is 4.1% and the maximum 25%.",
+    "reverse_needed_by": "none found. Organisms that make PEP from oxaloacetate use PEP carboxykinase, or malic enzyme plus PEP synthase, and those reactions remain in the merged templates.",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100219",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2777959",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC93706",
+     "ModelSEEDDatabase/Biochemistry reaction rxn00251 (local copy)"
+    ]
+   }
+  ],
+  "cross_effects": "All eight limits hold, and I found no pathway left without a route. The colleague's main recommendation is confirmed: also set rxn09487_c to '>' before the build.\n\nROUTES (whole merged templates on glucose medium, separate code from the colleague's small pathway tests)\n- Proline, ornithine, arginine, glutamate, methionine, homocysteine, orotate, UMP and PEP are all still made in GramNeg, GramPos and Archaea, at the same maximum yield as with the present templates.\n- The eight limits alone changed no maximum. Oxaloacetate and fumarate maxima fall in the merged set (730 to 330 and 757 to 412), so that comes from other PRs. The amounts were so large that they looked like artefacts of unlimited carbon in the present set; I did not trace them.\n\nrxn09487_c, CONFIRMED\n- With both glutamate kinases and all ornithine and acetyl routes closed, the merged templates still make proline. Closing rxn09487_c backwards stops it in all three templates, so it is the only other leak from glutamate.\n- It has no gene, it is in none of the 1,394 edits, and 735 present models use it backwards (724 of them to make ornithine).\n- Of 40 users with the eight limits and rxn09487_c closed, 5 still grew and all other 35 could be gapfilled, 33 of them with glutamate kinase plus glutamyl phosphate reductase. That is the correct route.\n- rxn00183_c, the NAD version, is not a leak. Its GapfillDirection is '=', but the gapfiller takes the template lower bound of 0, and no model uses it backwards.\n\nTWO SHORTCUTS THE COLLEAGUE DID NOT LIST (neither caused by PR #21)\n- rxn01780_c (D-ornithine 4,5-aminomutase, '=', no genes): 713 present models run clostridial ornithine fermentation backwards and build ornithine from acetyl-CoA and alanine without ATP, through rxn00281_c or rxn14242_c. The thiolase step is about 35 kJ/mol uphill, although the sequence as a whole is only mildly uphill by the stored energies. It stays open in the merged set, and gapfilling could turn to it. I would review it, but it is weaker evidence than rxn09487_c and no reason to hold the build.\n- rxn09188_c (proline dehydrogenase with free FAD, '='): 1,600 present models, 1,582 on their own gene, run it backwards to make proline from FADH2. 1,519 of them also run P5C dehydrogenase backwards, so the whole degradation pathway is reversed. PR #21 closes the P5C dehydrogenase half; this half stays open.\n\nEFFECT ON MODELS (100 fresh random users, all eight closed, no new gapfilling; stored growth reproduced to within 0.0005%)\n- 82 still grow, with a median loss of 0.08% and a maximum of 2.6%.\n- 18 stop growing. All 18 were repaired from the merged template, mostly with ornithine aminotransferase or cyclodeaminase: 1 to 4 reactions, or 1 to 6 with rxn09487_c also closed.\n\nPHENOTYPES\n- Proline as carbon source: 72 models grow on it without a proline dehydrogenase gene, and all 72 lose that growth. None of 40 sampled models with the gene did.\n- Succinate, with only rxn00251 closed: 13 of 60 models without a PEP carboxykinase gene stop growing. Models with the gene are not fully safe either: 4 of 150 stopped.\n\nORDER\n- Apply rxn00503 with rxn00504, and rxn00929 with rxn00931, as pairs. Removing directions cannot open a loop.",
+  "problems": [
+   "DISAGREEMENT, small: the colleague says no model with a PEP carboxykinase gene stops growing on succinate when rxn00251 is closed (0 of 40). In a larger sample I found 4 of 150: gramneg_a80fa374969d5360, grampos_761db6adab3f51ca, grampos_0c74357ce79e106a and gramneg_c6df0fe91b0f8e12. They grow very slowly on succinate already (0.003 to 0.04). I did not trace why they stop. The verdict does not change.",
+   "OMISSION: the colleague's list of similar shortcuts misses rxn01780_c run backwards (713 present models, no genes) and rxn09188_c run backwards (1,600 present models). Both stay open in the merged templates.",
+   "UNDERSTATED EVIDENCE: the colleague wrote that no source shows NAD(P) as acceptor for archaeal proline dehydrogenase. The cited paper (PMC92756) says outright that NAD and NADP were inert, which supports rxn00929 and rxn00931 for archaea.",
+   "SOURCE WORDING: three citations say slightly less than implied. The IUBMB page for EC 1.3.98.1 does not mention class 1A enzymes and says oxygen can replace fumarate in vitro. The ExPASy page for EC 2.5.1.49 shows '=', not a double arrow. PMC93706 only mentions the E. coli double mutant in its introduction, citing Goldie and Sanwal 1980, and does not discuss PEP carboxylase there. No verdict depends on these.",
+   "CONFIRMED FACTS: every user and gene count I rechecked for the eight reactions, rxn09487, rxn09948 and rxn00250 matched on all 9,995 models, including the total of 7,474 models. The archaeal gene counts (517 and 410) and the 72 proline growers matched too, as did the energy conversions.",
+   "The search for a 1978 paper on Clostridium sporogenes proline dehydrogenase and P5C reductase was refused by a content filter for me as well. I did not reword it or look for the paper another way. It remains the only lead for a physiological reverse of rxn00929 and rxn00931, and it is unverified.",
+   "Direct measurements of the reverse are still missing for P5C dehydrogenase, fumarate-dependent dihydroorotate dehydrogenase and O-acetylhomoserine sulfhydrylase. Those verdicts rest mainly on calculated thermodynamics.",
+   "My gapfill tests are linear approximations without ModelSEEDpy's ATP tests, and they add merged-template reactions to stored present models. My complete-medium set-up reproduced stored growth within 0.1% for 40 of 60 models (one more stopped growing), so I quote the loss from those 40; it agrees with the colleague's 3.5%. Malate could not be tested in the core template because the exchange is missing there.",
+   "In the merged core template the maximum ATP from succinate is lower than now (22.62 to 21.75 with oxygen, 1.33 to 0.46 without). The rxn00251 limit does not cause this, so it belongs to another PR's review.",
+   "Scratch scripts and results are in a scratch folder. I changed no project, template or ModelSEEDpy files."
+  ]
+ },
+ "challenge:PR14-directions": {
+  "group": "PR14-directions: 30 reactions with kind direction or removed that come from PR #14 and not from #22 or the nine, plus sul00002 (31 in all). Second review, meant to refute the first.",
+  "items": [
+   {
+    "id": "rxn00359",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Hydrolysis of PAPS releases about 21.6 kcal/mol, so the forbidden way activates sulfate for free. All 3,509 users have it by gapfilling, and 3,416 of them feed rxn05239. In 244 finished trial models it fell from 88 to 1 and ATP sulfurylase rxn00379 took over (gapfilled in 91, up from 10), but 5 models moved to an ATP-free bypass (rxn06798 with rxn06558) that needs its own fix.",
+    "reverse_needed_by": "none found; PAPS is made from ATP by ATP sulfurylase and APS kinase",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3734648",
+     "ModelSEEDDatabase rxn00359 (eQuilibrator -21.56 +/- 1.52 kcal/mol)",
+     "TF trial_split_tpl-all, 244 records"
+    ]
+   },
+   {
+    "id": "rxn00288",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The flavin inside succinate dehydrogenase is covalent (-55 to -100 mV); with non-covalent FAD (about -185 mV) succinate cannot reduce it and only fumarate reduction survives, which is the edited direction. 1,862 of the 1,863 users keep a quinone-linked route, and no compound becomes unreachable. It is also the necessary partner of sul00002 '='. New side effect: gapfilling now adds it without a gene in 35 of 244 trial models (1 before), as a downhill FADH2 outlet.",
+    "reverse_needed_by": "none found with free FAD; aerobes oxidise succinate to quinone, and rxn09272, rxn08527 and rxn08528 keep that in all four templates",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4731035",
+     "ModelSEEDDatabase rxn00288 (eQuilibrator +12.14 +/- 0.92 kcal/mol)",
+     "models_split and trial records"
+    ]
+   },
+   {
+    "id": "rxn20627",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "IUBMB defines the enzyme as protoporphyrinogen IX + 3 O2 -> protoporphyrin IX + 3 H2O2. 325 of the 361 backward users pair it with rxn02304, so together they act as a false catalase. In the trial the backward use is gone and forward use stays.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/3/4.html",
+     "models_split and trial records"
+    ]
+   },
+   {
+    "id": "rxn14415",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The backward use takes O2 from water with cytochrome c (about +0.25 V against +0.82 V). The one known reversal, in ATP-energised mitochondria, stops at enzyme-bound intermediates according to the abstract. The present 3-cytochrome form is off by one charge in the template; the edited form balances. In the trial, forward use rises from 30 to 44 of 244.",
+    "reverse_needed_by": "none found for net O2 release",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC319723 (abstract through a search summary only; the full text was blocked)",
+     "ModelSEEDDatabase rxn14415 (CI:4), rxn13688"
+    ]
+   },
+   {
+    "id": "sul00002",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Both directions are physiological, so the present '<' is wrong for sulfate reducers and for the 497 truth genomes that have Apr but no Qmo or Dsr (Blautia, Veillonella, Fibrobacter and others; 352 also have CysD/CysN, which points to sulfate assimilation). It must be applied only together with rxn00288 '<': alone it opened an ATP-from-nothing loop in 17 of the 813 truth models that carry it, and rxn00288 closed all 17. Even with every edit, '=' raises maximum ATP on the panel's own glucose medium by more than 1% in 128 of the 813 (more than 10% in 77), because the equation pumps protons and takes electrons from cytochrome c.",
+    "reverse_needed_by": "APS to sulfite: sulfate reducers, and probably Apr-type assimilation in Firmicutes and others (my inference from gene content). Sulfite to APS: sulfur oxidizers such as Chlorobaculum tepidum",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3333476",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3119408 (search summary only)",
+     "My LP tests on the recorded truth models (.json.gz); the present growth was reproduced for all 813"
+    ]
+   },
+   {
+    "id": "rxn13150",
+    "verdict": "exclude",
+    "confidence": "high",
+    "why": "Do not ship '<'; delete the reaction. The present '>' splits water and is wrong, but '<' turns 5-methyl-THF, O2, ADP and phosphate into ATP, which no enzyme does, and its gapfill cost falls from 16.7 to 6. In the trial it went from 1 to 10 of 244 models (9 use it) with fluxes up to 2.8 on 5 glucose, against at most 0.05 for the present artefact. rxn01653 by gene, plus rxn01211, rxn00910 and rxn04954, keep the folate routes.",
+    "reverse_needed_by": "none found; neither direction exists in nature",
+    "sources": [
+     "ModelSEEDDatabase rxn13150 (eQuilibrator +90.57 kcal/mol for '>'), rxn01653",
+     "TF trial_split_tpl-all, 244 records"
+    ]
+   },
+   {
+    "id": "rxn00427",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Methanol peroxidation releases about 68 kcal/mol; the reverse makes H2O2 from water. All 172 backward uses are gapfilled, and the merged template keeps many other formaldehyde sinks (rxn00429, rxn00430, rxn03643 and others).",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00427 (eQuilibrator -68.44 +/- 1.21 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn00444",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Run backwards, ascorbate peroxidase oxidises water to H2O2 (group contribution -74.7 kcal/mol forward). It has no gene in any truth model and all 140 backward uses are gapfilled.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00444"
+    ]
+   },
+   {
+    "id": "rxn09942",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The reverse makes H2O2 from water. All 92 copies are gapfilled, 83 of them used backwards. In the trial it drops from 3 models to none and all still grow. The database has only a weak energy estimate (dGPredictor -20 +/- 11.5 kcal/mol), but the redox argument is clear.",
+    "reverse_needed_by": "none found; sulfoxide repair uses thioredoxin (rxn06077), not water",
+    "sources": [
+     "ModelSEEDDatabase rxn09942"
+    ]
+   },
+   {
+    "id": "rxn08912",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same chemistry as rxn09942. No truth model carries it. The database has no energy value, so this rests on the redox argument.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn08912"
+    ]
+   },
+   {
+    "id": "rxn08913",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same as rxn08912, for the R-sulfoxide; no truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn08913"
+    ]
+   },
+   {
+    "id": "rxn09941",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same as rxn08912, for the R-oxide; no truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn09941"
+    ]
+   },
+   {
+    "id": "rxn00014",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Cytochrome c peroxidase only reduces H2O2. I confirmed 1,557 models with it by gene, 291 running it forward and 79 backward. One backward flux reaches 98.9, an obvious artefact.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00014 (EC 1.11.1.5)"
+    ]
+   },
+   {
+    "id": "rxn00206",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The present '<' lets superoxide dismutase only make superoxide, in all 6,619 models with the gene. With '>' it only removes it. The merged templates left superoxide without a gene-linked source, which is harmless because nothing needs it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn00206 (direction '>', group contribution -22.9 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn00380",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Making APS from ADP and sulfate costs +12.0 kcal/mol, so '>' is wrong; none of the 33 truth models that carry it makes ATP from nothing under the merged edits. The opened '<' forms ADP from APS and phosphate, and gapfilling added it without a gene in 2 of 244 trial models (0 before). I found no source that measures this direction in vivo.",
+    "reverse_needed_by": "none found for sulfate activation from ADP",
+    "sources": [
+     "ModelSEEDDatabase rxn00380 (eQuilibrator +12.02 +/- 0.38 kcal/mol)",
+     "https://iubmb.qmul.ac.uk/enzyme/EC2/7/7/5.html (gives only the equation, no direction)"
+    ]
+   },
+   {
+    "id": "rxn00571",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Nitrite to nitrate with NAD+ costs +34.8 kcal/mol. Only 5 truth models carry it, 2 in the forbidden way. The NADP twin rxn00572 has the same energy and stays '='.",
+    "reverse_needed_by": "none with NAD+ directly; nitrite oxidizers use cytochrome c, and rxn14173 stays '='",
+    "sources": [
+     "ModelSEEDDatabase rxn00571, rxn00572"
+    ]
+   },
+   {
+    "id": "rxn05902",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Ferredoxin is far too reducing to accept electrons from sulfide. All 77 forbidden uses are gapfilled in genomes with neither a Dsr nor a ferredoxin sulfite reductase gene reaction. The edited 6-ferredoxin form is charge-balanced; the present one is not.",
+    "reverse_needed_by": "Sulfur oxidizers run Dsr in reverse, probably to NAD+ through DsrL (Allochromatium vinosum), not to ferredoxin; rxn48579 stays '=' for them. The methanogen F420 sulfite reductase is reported to run only towards sulfide",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7596348",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295563 (search summary only)"
+    ]
+   },
+   {
+    "id": "rxn09566",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The present '>' makes H2O2 at +89.9 kcal/mol, so closing it is right. The '<' equals pyridoxamine oxidase plus catalase, so it is feasible but not one enzyme. It has no gene in the 16 truth models that carry it, and no trial model picked it up.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn09566 (eQuilibrator +89.86 +/- 1.83 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn10795",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "NO and superoxide combine spontaneously (dGPredictor -46.8 kcal/mol). All 13 models that carry it use the kept direction.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn10795"
+    ]
+   },
+   {
+    "id": "rxn13251",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Fumarate is the electron acceptor of the class 1A enzyme, and 190 of the 191 carriers use the kept direction, none the other. The Trypanosoma cruzi enzyme described as a soluble fumarate reductase works in this same direction.",
+    "reverse_needed_by": "none with succinate as donor; for orotate reduction the NAD-linked rxn01361 (gene-linked) stays '='",
+    "sources": [
+     "ModelSEEDDatabase rxn13251 (eQuilibrator -13.03 +/- 0.62 kcal/mol)",
+     "https://enzyme.expasy.org/EC/1.3.98.1 (search summary only)"
+    ]
+   },
+   {
+    "id": "rxn16828",
+    "verdict": "include",
+    "confidence": "low",
+    "why": "The edit is better than '<', but the equation is one oxygen atom short in the template in either direction, and RutC was later shown to be a 3-aminoacrylate deaminase. Removing it would be cleaner: rxn16826 and rxn16829 already carry the pathway. 41 models have it by gene and none uses it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113886",
+     "My element balance of the merged template (O -1)"
+    ]
+   },
+   {
+    "id": "rxn22017",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The edit closes O2 release from water by a Mn oxidase. It is incomplete: the sister step rxn22016, carried by the same number of truth models (181, all by gene), stays '=' and is the last reaction in the merged GramNeg template that can still make O2 when none is supplied.",
+    "reverse_needed_by": "none found for this enzyme",
+    "sources": [
+     "ModelSEEDDatabase rxn22017, rxn22016",
+     "My LP search on the merged GramNeg template"
+    ]
+   },
+   {
+    "id": "rxn02022",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The reverse makes H2O2 from water (dGPredictor -54 kcal/mol forward). No truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn02022"
+    ]
+   },
+   {
+    "id": "rxn02295",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Animal thyroid chemistry, strongly downhill forward; the reverse makes H2O2 from water. No truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn02295"
+    ]
+   },
+   {
+    "id": "rxn02779",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same as rxn02295, for T3; no truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn02779"
+    ]
+   },
+   {
+    "id": "rxn11608",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Lignin peroxidase cleavage releases 61.2 kcal/mol; no truth model carries it.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn11608 (eQuilibrator -61.15 +/- 0.81 kcal/mol)"
+    ]
+   },
+   {
+    "id": "rxn39679",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The enzyme spends ATP to reduce protochlorophyllide; the reverse makes ATP. All 6 users of the forbidden way are gram-negative models with fluxes up to 18.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/7.html",
+     "https://www.jstage.jst.go.jp/article/jspp/2010/0/2010_0_0738/_article/-char/en (search summary: at least 4 ATP per 2 electrons)"
+    ]
+   },
+   {
+    "id": "rxn45223",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same enzyme on the divinyl substrate. 34 models make ATP with it backwards, with fluxes up to 23; 4 use the kept direction.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/7.html",
+     "models_split"
+    ]
+   },
+   {
+    "id": "rxn48588",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Ammonia monooxygenase consumes O2. All 26 models that use it (25 archaea) run it in the kept direction.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase rxn48588"
+    ]
+   },
+   {
+    "id": "rxn10600",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "I confirmed it is two charges short in the template, so run backwards it makes electrons. No truth model carries it. rxn02774 and rxn04045 make the same cobalt-precorrin 2, and rxn04045 already lists the CbiK, CbiX and general chelatase roles.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "My charge balance of the present template (+2)",
+     "~/Documents/ModelSEEDTemplates-panel-all/templates/v7.0"
+    ]
+   },
+   {
+    "id": "rxn39860",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "I confirmed it is one carbon and two oxygens short under the template formulas. It is backward in 92 truth models, exactly the 92 that run rxn07589 forward, so the pair makes CO2 from nothing. rxn07588 and rxn07589 keep the route.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "My element balance of the present template (C -1, O -2)",
+     "PR #9",
+     "models_split"
+    ]
+   }
+  ],
+  "cross_effects": "Method: I read the 244 trial models finished so far on TF (merged set 'all'; 76 of them archaea), and ran LPs on the recorded truth models (.json.gz) with the merged edits applied. All 244 trial models grow and pass their gates.\n\nNo route is lost. In the whole Archaea, GramNeg and GramPos templates, this group's edits leave every compound reachable on glucose minimal medium, with or without O2. With gene-linked reactions only and O2 present, only superoxide loses its source.\n\nLoops and pairs:\n1. sul00002 '=' needs rxn00288 '<'. With sul00002 alone, 17 of 813 truth models make ATP from nothing. In a traced example, sulfite went back to sulfate through rxn44357 and quinol electrons were lifted through rxn00288 '>' and proline dehydrogenase. Adding rxn00288 '<' closes all 17.\n2. PR #14's equation fix of rxn14414 (1 to 2 cytochrome c, itself correct) opens an ATP-from-nothing loop with rxn00145, the cytochrome c lactate dehydrogenase that stays '=', and rxn08793. It appears in 6 of the 108 truth models that have rxn14414 and rxn00145, all without it at present: grampos_dde574833b5f1fd4, grampos_1aabede293f248c4, grampos_80eaf9292ab4dd10, grampos_7bc221c9b2aa8ea7, gramneg_38dcbb445ed61213, grampos_45472ee44ed3bca6. None of the six is in the finished trial set. Setting rxn00145 to '>' should close it; I traced the loop in one model and did not test the fix. In a random 450 truth models, 1 had a loop, and it is one of these six.\n3. rxn13150 '<' and the sulfatide bypass (rxn06798 with rxn06558) occur together: all 5 trial models that use the bypass also use rxn13150 '<'. Both save ATP, so energy-poor models pick both.\n\nBypasses the trial really uses:\n- rxn06798 '=' backwards (sulfate + cerebroside -> sulfatide) with rxn06558: 5 of 244 models, none among the 9,995 present ones. It needs '>'.\n- rxn12212 '=' backwards (quinol to FADH2): 3 of 244, against 2 of 9,995 now.\n- In GramNeg, the ATP-free ways left to put sulfate on PAPS are exactly rxn02798, rxn02444, rxn00925 and rxn06798; setting them to '>' closes all of them.\n- With no O2 supplied, the merged GramNeg template can still make O2 through one reaction only, rxn22016 '=' backwards from MnO2. The database direction there is '<', so it needs a decision.\n\nOutside this group: PR #15 alone makes glycogen unreachable from glucose in GramNeg, and with the full set 16 glycogen, starch and maltodextrin pools become unreachable in all three templates. The reviewers of that group should check it.",
+  "problems": [
+   "DISAGREEMENT, rxn13150: the first review said include while advising removal. I say exclude the flip and delete the reaction. The trial shows the harm: 10 of 244 models gapfill the ATP-making '<' (1 had the reaction before), 9 use it, with fluxes up to 2.8 on 5 glucose. Reading 'exclude' as 'keep the present >' would also be wrong.",
+   "DISAGREEMENT, sul00002: the first review said the aerobic glucose panel is little affected (4 of 225). The panel medium allows only 10 O2 for 5 glucose and gives plenty of sulfate, so sulfate respiration adds ATP. With all edits, maximum ATP rises by more than 1% in 128 of 813 models. With sul00002 alone on the present templates, growth rises by more than 1% in 104 of 813, more than 10% in 53 and more than 50% in 10.",
+   "DISAGREEMENT, sul00002 scope: the first review tested genomes with both Apr and Qmo (254). The gene rule is Apr OR Qmo, so 813 truth models carry the reaction, and 559 of them lack one of the two. The proton pump is not justified without Qmo. The rule should require both, with a separate non-pumping APS reduction for Apr-only genomes.",
+   "MISSED, sul00002: it opens an ATP-from-nothing loop in 17 truth models if applied without rxn00288 '<'. The two must be applied together.",
+   "sul00002 equation: the cited paper proposes menaquinol plus a low-potential donor and calls it untested; the template uses cytochrome c instead of menaquinol. On glucose and sulfate without O2, 97 of 813 models (80 with the present entry) exceed 9 ATP per glucose, about the thermodynamic limit by my own estimate.",
+   "WRONG POINT, gapfill direction: the first review treated GapfillDirection '=' on rxn16828, rxn14057, rxn00066, rxn00205, rxn09296 and rxn00756 as a leftover opening. In ModelSEEDpy-p10kfix the bounds also apply, and in GramNeg these six already have a zero bound on that side, so nothing can be gapfilled that way. No change is needed for them.",
+   "PREDICTED BYPASS NOT SEEN: the first review expected rxn02798 with rxn01690 to replace rxn00359 in 304 models (I confirm the 304). No trial model does so; rxn06798 with rxn06558 is what appears. Closing rxn06798 matters most.",
+   "MISSED: rxn22016, the sister step of rxn22017, stays '=' and is the only remaining O2 source without O2 supply in the merged GramNeg template. No truth model uses it today.",
+   "MISSED: PR #14's equation change of rxn14414 opens a loop with reversible rxn00145 in 6 truth models (see cross_effects).",
+   "MISSED: the gene-less gapfilling of rxn00288 '<' in 35 of 244 trial models. It is thermodynamically allowed, so I do not count it against the edit.",
+   "SMALL COUNT DIFFERENCE, rxn00288: I count 1,843 of 1,863 users running quinol fumarate reductase at the same time, not 1,781; I counted rxn08527 or rxn08528.",
+   "DPOR (rxn39679, rxn45223): the first review could not confirm the ATP cost. A Rhodobacter capsulatus abstract, seen through a search summary, gives a minimum of 4 ATP per two electrons; the template has 2 and rxn04160 has 1. The direction is not affected.",
+   "I agree that rxn00572 needs '<' like rxn00571. No trial model carries it.",
+   "Outside this group but the same fault: rxn00378 stays '=', and 100 present truth models run it backwards (sulfate to sulfite with cytochrome c, far uphill). No trial model does so yet.",
+   "Limits: the trial was still running (244 of 260 models) and over-represents archaea. My LP tests keep the present reaction lists without new gapfilling. The O2 and PAPS searches were run on GramNeg only. PMC319723, PMC5776465, PMC10504309, PMC3119408 and PMC2832978 were blocked by a browser check, so I could not verify what the first review cites from the first three."
+  ]
+ },
+ "challenge:PR9-12-15-16-18": {
+  "group": "PR 9, 12, 15, 16 and 18: rxn39860 (removed), rxn00380, rxn09566, rxn00206, rxn16828, rxn00014, rxn08933-rxn08936, rxn05746, rxn23850, rxn00598, rxn09388. Second review (attempt to refute)",
+  "items": [
+   {
+    "id": "rxn39860",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "I could not refute it. My element balance gives C -1 and O -2 in all three genome-scale templates, while rxn07588 and rxn07589 balance. All 92 models that use it on glucose run it backward at exactly the flux of rxn07589, so they make CO2 from nothing. On the whole edited templates cobalt-precorrin 8 and cobyrinate are still makeable. The only loss is that these two compounds can no longer be consumed, which is not a known pathway. In the finished trial, the 75 of 260 models that carried it all still grow without it.",
+    "reverse_needed_by": "none found; the CbiE methylation stays as rxn07589 with the same gene role",
+    "sources": [
+     "PR 9 text",
+     "own check: element balance, 9,995 truth models, whole-template LP scan",
+     "own check: 260 trial models built with 'all' on TF (complete at 1:25 PM CST, 2026-12-23)"
+    ]
+   },
+   {
+    "id": "rxn00380",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The present direction (ADP + sulfate -> APS + Pi) is uphill by 12.0 +/- 0.4 kcal/mol, and the enzyme from Thiobacillus denitrificans releases sulfate from APS. The counts hold: 31 users on glucose, 20 of them in a loop with reversed ATP sulfurylase, and all 29 gene carriers also have ATP sulfurylase. After the edit, 2 of 260 trial models gapfill it. Both run it with rxn03983 as AMP-dependent sulfite oxidation (AMP + Pi -> ADP), which is the enzyme's real role but with glutathione disulfide as an unusual electron acceptor. It is not an energy source from nothing.",
+    "reverse_needed_by": "none found; sulfate is activated by ATP sulfurylase (rxn00379)",
+    "sources": [
+     "Bruser et al. 2000, J Biol Chem 275:1691-1698 (abstract through a search summary; the index page did not load for me): https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/68872365",
+     "ModelSEEDDatabase records rxn00380 and rxn03983",
+     "own check: truth-model and trial-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn09566",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Three database estimates put the present direction uphill by 80 to 94 kcal/mol. It has no genes, and all 16 models that carry it got it by gapfilling and run it the wrong way. I rechecked the arithmetic: in the new direction it equals the real oxidase plus 1.5 catalase turnovers. The one trial unit that used it is rebuilt without it and still grows (0.121 before, 0.136 after).",
+    "reverse_needed_by": "none found; pyridoxamine is made by transamination",
+    "sources": [
+     "ModelSEEDDatabase record rxn09566",
+     "PR 12 text",
+     "own check: stoichiometry, truth-model and trial-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn00206",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The present entry lets superoxide dismutase run only backward in the 6,619 genomes that carry it. All 9 users on glucose feed the superoxide into NO + superoxide -> nitrate (rxn10795) at exactly twice the flux. In the edited GramNeg template no reaction can make superoxide from water or nitrate, because rxn10795 is also closed to forward only. The forward dismutase therefore opens no oxygen or energy source there.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase record rxn00206",
+     "own check: all superoxide reactions in the edited GramNeg template, 9 of 9 users traced"
+    ]
+   },
+   {
+    "id": "rxn16828",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The new direction is the proposed peracid reduction; the present draft allows only the reverse. No truth or trial model carries flux on it. The entry itself is wrong: it is one O short, so the reverse makes oxygen atoms from nothing. RutC has since been shown to be a 3-aminoacrylate deaminase. GapfillDirection '=' still offers that oxygen-creating reverse to gapfilling, so '>' in that field too would be better.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://pubmed.ncbi.nlm.nih.gov/33839153/ (Buckner et al. 2021; search summary)",
+     "ModelSEEDDatabase record rxn16828 (status MI:H:-1/O:-1)",
+     "own check: element balance"
+    ]
+   },
+   {
+    "id": "rxn00014",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "I recomputed the uphill reverse as 212 kJ/mol (2F x 1.10 V). The counts hold: 79 models run it backward on glucose, 16 of them above 1 and up to 98.9; on complete medium one reaches the 1,000 bound. 291 models use it forward and keep that. In the trial the backward use disappears and the forward use stays (6 models before, 7 after).",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "PR 15 text",
+     "own check: truth-model and trial-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn08933",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Hydrolysis is strongly favoured (K = 551 +/- 34 for maltose), and 442 truth models run it backward on glucose. Neither glycogen nor any maltodextrin is in the three biomasses. Closing the glucosidases does remove every draft-direction route from glucose to glycogen and maltodextrins, but that route was the wrong one (see cross effects).",
+    "reverse_needed_by": "none found as net condensation; reported reverse activities are glucosyl transfers",
+    "sources": [
+     "Tewari et al. 2008: https://www.nist.gov/node/600281 (search summary)",
+     "ModelSEEDDatabase record rxn08933",
+     "own check: biomass lists, whole-template LPs, truth-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn08934",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltopentaose, -3.2 +/- 0.4 kcal/mol in the database. 418 truth models run it backward on glucose, some at the full uptake of 5. All 27 trial models known to have used the glucosidases backward (of 186 checked for growth) still grow, at a median of 0.98 of the present growth.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "ModelSEEDDatabase record rxn08934",
+     "own check: truth-model and trial-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn08935",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltohexaose, database '>'. 504 truth models run it backward on glucose and 5 forward; the forward use is kept.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "ModelSEEDDatabase record rxn08935",
+     "own check: truth-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn08936",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltoheptaose; the database only lacks an energy estimate. 7 truth models run it backward on glucose, and 77 use it forward on complete medium and keep that. Leaving it open would keep one chain length of the loop.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "ModelSEEDDatabase record rxn08936",
+     "own check: truth-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn05746",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Same hydrolysis on maltotriose. No truth model runs it backward and 477 use it forward on complete medium. Reversed, it is the first step of the wrong route to longer glucans, so it must close with the others.",
+    "reverse_needed_by": "none found (see rxn08933)",
+    "sources": [
+     "ModelSEEDDatabase record rxn05746",
+     "own check: truth-model fluxes and the LP route on the present template"
+    ]
+   },
+   {
+    "id": "rxn23850",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Downhill by 9.7 +/- 0.1 kcal/mol, and described as irreversible for Thermoproteus tenax. In Methanococcus maripaludis, the archaeal case I read, only the phosphorylating GAPDH works in the gluconeogenic direction and this enzyme's activity is absent. 176 truth models use it forward on glucose, 1 backward.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2168465 (read through a page extract)",
+     "https://link.springer.com/doi/10.1007/s00792-007-0082-1 (search summary; the page redirected to a login)",
+     "ModelSEEDDatabase record rxn23850"
+    ]
+   },
+   {
+    "id": "rxn00598",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "I raise the confidence. On whole templates in draft directions, the group's edits make about 50 more compounds usable, among them 3-oxoadipate, 3-oxoadipyl-CoA, hydroxyquinol, maleylacetate and chlorocatechols; these all drain through this thiolase. '=' gives the same makeable and usable compounds as '<', because adipate can only be activated, not released. The natural case for the reverse is weaker than reported: wild-type T. fusca made no adipate, and its lysate made traces only when Tfu_1647 protein was added. '=' remains a defensible alternative with no practical difference here.",
+    "reverse_needed_by": "Engineered producers only: T. fusca B6 with added Tfu_1647, E. coli, and C. glutamicum. No archaeal truth model carries the reaction, though two archaeal trial models gapfill it.",
+    "sources": [
+     "Deng and Mao 2015 abstract: https://agris.fao.org/search/en/records/65df908c4c5aef494fe34224",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8336102/ (page extract)",
+     "PR 16 text",
+     "own check: LP scans with '<' and '=', and trial-model fluxes"
+    ]
+   },
+   {
+    "id": "rxn09388",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "All 409 carriers run it backward on both media and none forward; 17 exceed a flux of 1, up to 62. The five largest take up phosphate, export PPi and have no ATP synthase flux. The second candidate importer I looked for, ZosA of Bacillus subtilis, is now known as the Fe(II) exporter PfeT, so it does not count. The 4 trial models that used the pump backward all have the Zn2+ ABC importer and still grow, at 0.96 to 0.99 of the present growth.",
+    "reverse_needed_by": "none for ATP synthesis. HmtA of Pseudomonas aeruginosa imports Zn2+ and Cu2+, but as a P-type ATPase it would need its own ATP-consuming import reaction.",
+    "sources": [
+     "PR 18 text",
+     "https://authors.library.caltech.edu/14441 (Lewinson et al. 2009, page extract)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4648274 (PfeT, formerly ZosA; search summary)",
+     "own check: truth-model and trial-model fluxes"
+    ]
+   }
+  ],
+  "cross_effects": "1. Trehalose-6-phosphate hydrolase (rxn00606) is the main gap, and the finished trial confirms it. Reversed hydrolases on glucose fall only from 104 to 85 of 260 models, and all 85 now run rxn00606 backward (74 before). Of the 29 trial models that ran a glucosidase backward, 10 now use rxn00606 and 19 use none; all 3 that ran trehalase backward now use rxn00606. In the truth models 1,966 run it backward, 1,947 of them with reversed T6P synthase. The hydrolysis is favoured (-2.2 +/- 0.5 kcal/mol in the database). Setting rxn00606 to '>' would close the same defect as the glucosidase edits; no source edits it. This is my recommendation, but it should get its own evidence check and trial.\n\n2. Glycogen, starch and all maltodextrins lose their only draft-direction route from glucose in all three templates. The route that remains on the edited templates needs gapfilling to reverse other hydrolases (rxn09989, rxn06094). Glycogen synthase (rxn08615) needs an existing glycogen(n-1) primer, and the templates have no priming step. No biomass contains glycogen or maltodextrins, so this panel is unaffected. Anyone who adds glycogen to a biomass needs a priming reaction.\n\n3. The rxn00598 edit opens the end of the beta-ketoadipate pathway to gapfilling. 6 of 260 trial models gapfill it and 5 use it on glucose (0.008 to 0.74), mostly through gene-less aromatic steps from 3-dehydroshikimate or 4-hydroxybenzoate. The largest case (grampos_4ea7d0276e2b5d6a) grows 11% faster than its present model. The chemistry and direction are right, and '=' would allow the same, so this is a point to watch and not a reason to exclude.\n\n4. The rxn00380 edit is used in 2 of 260 trial models for AMP-dependent sulfite oxidation. In gramneg_ec255cb3adf7488b the sulfite traces back to the Sox reaction rxn48583 running backward (sulfate + reduced cytochrome c -> thiosulfate). That is the real defect: 301 truth models do it on glucose, and 'all' changes only its equation, not its direction.\n\n5. No loop opens in the trial. All 260 models with 'all' (92 archaea) were built, pass the sealed ATP/biomass gate and the yield gate, and grow on glucose. None uses a direction that this group forbids. Growth relative to the present model has a median of 0.986 in the 40 affected units and 0.995 in the rest.\n\n6. No compound that this group's edits touch becomes unmakeable in gapfill directions or on open medium.",
+  "problems": [
+   "I agree with all 14 'include' verdicts. The points below are corrections, not changes of verdict, except that I raise rxn00598 from medium to high confidence.",
+   "Correction (glycogen): the colleague says glycogen, maltotetraose and maltoheptaose are 'still makeable' on the edited GramPos and Archaea templates. That holds only in gapfill directions and through reversed hydrolases. In draft directions none of them is makeable from glucose on any of the three edited templates.",
+   "Correction (trial): the colleague saw no trial with 'all'. It is on TF (data/panel10k_fix/trial_split_tpl-all) and was complete, 260 of 260, at 1:25 PM CST. I copied the records to scratch and used them.",
+   "Correction (T. fusca): 'wild-type lysate made only traces of adipate' leaves out that Tfu_1647 protein had been added. The abstract says the wild type did not produce any adipic acid.",
+   "Correction (Zn2+): in all 409 models, not 387, the reversed pump is the only Zn2+ import in use. In the other 22, a second Zn2+ reaction carries flux, but in the export direction.",
+   "Small correction (rxn00606): 1,664 is the number of models that gained it by gapfilling; 1,662 of those run it backward.",
+   "PR 16 gives +4.53 kcal/mol for rxn00598, while the local database record has +7.63 +/- 0.69 (eQuilibrator). Both say the condensation is uphill, so the verdict does not depend on it.",
+   "Confirmed as reported: the mapping defects for rxn00380 (0 of 29 carriers have EC 2.7.7.5), for EctA in the rxn00598 complex (2 of 593 carriers without a thiolase), and for rxn23850 (5,749 genomes through EC 1.2.1.3). Also confirmed: the 3-oxoadipyl-CoA charge error, which is the same (-4) in all four reactions of that compound and so cancels.",
+   "Not rechecked: the colleague's growth losses when directions are closed without new gapfilling, the biomass maxima (12.518, 13.840, 10.721), and the claim that the whole template makes ATP from water and protons.",
+   "The glucosidase growth ratio (27 models, median 0.98, range 0.84 to 1.34) was computed on the first 186 finished trial records, not on all 260.",
+   "Literature limits: I read page extracts for PMC8336102, PMC2168465, the Caltech record and the T. fusca abstract. The other papers were search summaries. I found no primary measurement of the reverse reaction for GAPN, and none that tests whether ZntA-type pumps can make ATP."
+  ]
+ },
+ "challenge:stoichiometry-and-penalties": {
+  "group": "Group with no direction edits: the 98 equation edits of PR #14 (102 with the 4 listed under 'direction') and the reverse_penalty edits of PRs #13 and #14. Second review.",
+  "items": [
+   {
+    "id": "equation class A: electron counts of cytochrome c and ferredoxin reactions (34 of the 98, plus the 4 reactions listed under 'direction' whose equation also changes: rxn14415, rxn05902, rxn39679, sul00002)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Not refuted. All 38 are unbalanced before and balanced after, and every ferredoxin or cytochrome c reaction then moves one electron per carrier (116 carrier reactions in GramNeg, 118 in Archaea; the only unbalanced one, rxn43837, has correct charge). I count free or destroyed electrons in 4,244 of 9,995 truth models on glucose (2,965 made, 1,279 lost; over 5% of the glucose electrons in 897), which matches the first review. The curators' log shows how the error arose: in March 2021 the cytochrome counts of rxn14414, rxn48579, rxn48583, rxn48585 and rxn48586 were halved for a two-electron pair (cpd18072/cpd18074), which the v7.0 templates later replaced one-for-one with the one-electron pair.",
+    "reverse_needed_by": "none found (this class sets no direction)",
+    "sources": [
+     "ModelSEEDDatabase/Biochemistry/Curation/history/all_updates.log lines 36-54",
+     "https://www.rhea-db.org/rhea/20125",
+     "https://www.rhea-db.org/rhea/12765",
+     "https://enzyme.expasy.org/EC/1.3.7.5.txt",
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/18/1/2.html",
+     "balance check and count over the 9,995 stored models, this review"
+    ]
+   },
+   {
+    "id": "equation class B: rxn04158 (8-vinyl reductase, lost NADPH/NADP restored)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "It balances after the edit. The bare '+ 2 H+' form comes from KEGG R06271, which KEGG itself marks 'unclear reaction'. After the edit it is an exact duplicate of rxn04705, which 31 truth models also carry; 60 models carry rxn04158 and none uses it on glucose.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://rest.kegg.jp/get/R06271",
+     "balance and duplicate check, this review"
+    ]
+   },
+   {
+    "id": "equation class C: H+ coefficients of 60 acyl-ACP reactions",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "All 60 balance after the edit. I can replace the 450-model test with a general result: one H+ offset per internal, non-biomass compound explains all 60 changes exactly in the GramNeg and Archaea templates, so no steady-state growth or ATP yield can change. The one exception is rxn05637, which imports an acyl-ACP from outside and which no truth model carries. In 200 other models the change was 0 of 200. One correction: 11 acyl transfers (rxn05451-rxn05456, rxn08088, rxn08548, rxn08549, rxn08550, rxn08552) still use one H+ that the chemistry does not need, because unedited product labels are off; this has no net effect.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://www.rhea-db.org/rhea/41932",
+     "offset calculation and 200-model test, this review"
+    ]
+   },
+   {
+    "id": "equation class D: H+ of three pigment/generic-acceptor reactions (rxn11667, rxn14254, rxn11737)",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "The three balance after the edit. Among the 9,995 truth models they are carried by 135, 400 and 1, and only rxn11667 has glucose flux, in one model. The pigment charges are a convention. For rxn11667 and rxn11737 the H+ change is not fully absorbed by the relabelled compounds, so it is a real, tiny change where they run.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "balance check, offset calculation and model count, this review"
+    ]
+   },
+   {
+    "id": "compound relabels that go with the equations (129 compounds per genome-scale template, 1 in Core)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Confirmed: 129 compounds change per genome-scale template and 1 in Core (cpd11620), none is in biomass, 146 reactions become balanced and none gets worse. One relabelled compound does exist outside the cell (cpd11573_e, octodecanoyl-ACP), but only its formula changes, not its charge, so the reliability score is not affected.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDpy-p10kfix modelseedpy/core/msmodelutl.py lines 1070-1165",
+     "balance check, this review"
+    ]
+   },
+   {
+    "id": "reverse_penalty class: sign flip on 1,234 reactions per genome-scale template and 22 in Core (1,221 of them 'penalty only'), PRs #13 and #14",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The code reading holds, and I get the same figures: 220 edited reactions can still be added in reverse, the reverse was cheaper in 214 before and 0 after, and the median reverse cost goes from 3.69 to 5.09 against 4.0 forward. Most available energy estimates favour forward for 209 of the 220 (206 have at least two forward estimates) and for 1,220 of the 1,232 flipped reactions with a majority. I see no real exception among the 10 reactions said to favour the reverse: eight of them (six arene oxides, dopachrome and a dihydrodiol) convert or dehydrate to an aromatic product, and the eQuilibrator values of +31 to +114 kcal/mol look wrong.",
+    "reverse_needed_by": "none forbidden: the reverse stays available at a higher cost. I would treat none of the 10 listed reactions as an exception",
+    "sources": [
+     "ModelSEEDpy-p10kfix modelseedpy/fbapkg/gapfillingpkg.py lines 174-248, 425-489 and 532-565",
+     "https://github.com/ModelSEED/ModelSEEDTemplates/pull/13",
+     "ModelSEEDDatabase/Biochemistry reaction thermodynamics",
+     "https://www.kegg.jp/entry/R07010"
+    ]
+   },
+   {
+    "id": "#13 against #14 (reverse_penalty)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "Confirmed: both PRs give the same value for the same 1,234 reactions per genome-scale template and the same 22 in Core. The counts 1,224, 1,231 and 1,234 come only from how the table labels sources; 13 of the 1,234 are listed as 'direction' because another PR also limits them.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDTemplates-panel-all/edits.json",
+     "edits_table.json recount, this review"
+    ]
+   },
+   {
+    "id": "rxn14414 (menaquinol:cytochrome c reductase, 1 to 2 cytochrome c)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The count is right; the curators' log shows it was 2 until 2021-03-09. The loop is confirmed with the stored bounds: the merged edits give ATP from nothing in 6 of the 573 truth models with rxn14414, all through rxn00145 backwards, rxn08793 and ATP synthase, and rxn00145 '>' closes all six. In 93 of the 99 models that have rxn00145 by gene together with rxn08793 and rxn14414, rxn00145 is already forward-only as built, so a rebuild may close the rest too, but the template should not depend on that.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "ModelSEEDDatabase/Biochemistry/Curation/history/all_updates.log lines 36-42",
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/1/2/3.html",
+     "loop scan with stored bounds, this review"
+    ]
+   },
+   {
+    "id": "rxn14427 (cytochrome c nitrate reductase, 1 to 2 cytochrome c, 3 to 2 periplasmic H+)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "The equation is right: nitrate + 2 e- + 2 H+ gives nitrite + water. The first review's energy argument is only partly right. Quinol to nitrate conserves nothing through rxn14414 or rxn14412, but it conserves 2 H+ through rxn13689 (4 H+ per quinol), which 2,844 truth models carry. The reaction's gene rule is also not only Nap: it lists the respiratory nitrate reductase alpha to delta chains.",
+    "reverse_needed_by": "none found (already '>' in the present templates)",
+    "sources": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC94119",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC134854",
+     "template gene rules and balance check, this review"
+    ]
+   },
+   {
+    "id": "rxn48586 (tetrathionate:cytochrome c, 7 to 14 cytochrome c)",
+    "verdict": "include",
+    "confidence": "high",
+    "why": "A source for 14 exists, contrary to the first review: the curator's original entry (jrxn14439) has 14 cytochrome c and an irreversible arrow, and the published overall reaction uses 3.5 O2, which is 14 electrons. All 2,068 truth models that carry it gapfilled it without a gene and run it backwards on glucose. The edit removes the free electrons but leaves that uphill direction open in the merged set, so it should also be set to '>', together with rxn48583.",
+    "reverse_needed_by": "not forbidden by this edit. An earlier project review found no organism or enzyme that reduces sulfate to tetrathionate with cytochrome c; I did not repeat that search",
+    "sources": [
+     "ModelSEEDDatabase/Biochemistry/Curation/history/janakagithub/CentralMetabolism_InorganicMetabolism.tsv (jrxn14439)",
+     "ModelSEEDDatabase/Biochemistry/Curation/history/all_updates.log lines 45-46",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5562728/",
+     "gem_flux_validation/atp_loops/data/tetra_biochem_review.json"
+    ]
+   },
+   {
+    "id": "rxn04160 (ATP-dependent protochlorophyllide reductase, 2 ferredoxin added)",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Confirmed: the donor was missing and the reaction now balances. It still spends 1 ATP where EC 1.3.7.7 and KEGG R06282 give 2, so rxn39679 is the better version. EC 1.3.7.7 writes one ferredoxin because it counts a two-electron 2[4Fe-4S] ferredoxin, which equals two in the template's convention. Eight truth models carry it and one uses it on glucose.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/7.html",
+     "https://www.rhea-db.org/rhea/28202",
+     "https://rest.kegg.jp/get/R06282"
+    ]
+   },
+   {
+    "id": "rxn15923 and rxn15930 (chlorophyllide a reductase, 1 to 2 ferredoxin)",
+    "verdict": "include",
+    "confidence": "medium",
+    "why": "Two ferredoxins are right according to KEGG R09053 and EC 1.3.7.15. Both reactions still lack the ATP that these sources give, and rxn15923 has 3 H+ where KEGG has 2 because of the compound label. 133 truth models carry them; none uses them on glucose and 8 use them on complete medium.",
+    "reverse_needed_by": "none found",
+    "sources": [
+     "https://rest.kegg.jp/get/R09053",
+     "https://iubmb.qmul.ac.uk/enzyme/EC1/3/7/15.html"
+    ]
+   }
+  ],
+  "cross_effects": "I agree that nothing in this group should be excluded. The equation edits need companions, and one other edit in the merged set causes a problem.\n\n1. **Conservation: confirmed.** With all exchanges closed and the 89 unbalanced reactions left out, the present GramNeg and Archaea templates make electrons and H+ from nothing. With the equation edits both are exactly zero, and every other edit without the equations still leaks. The equations are required.\n\n2. **ATP loops: confirmed on a larger set.** I used the stored bounds of 7,044 truth models: all 573 with rxn14414 and 6,471 of the 7,779 others that carry an edited carrier reaction.\n- The equations alone open an ATP-from-nothing loop in 14 models. Seven of the 14 are outside the rxn14414 group and run through rxn00014 with rxn14415.\n- With the merged directions, 6 remain, all through rxn00145 backwards. None of the 6,471 others remains.\n- rxn00145 '>' closes the six. It should go in with rxn14414.\n\n3. **rxn48586 and rxn48583 stay reversible in the merged set.** On glucose, 2,068 truth models run rxn48586 backwards and 301 run rxn48583 backwards (sulfate to thiosulfate). The project's own test (atp_loops, T25) reports that closing only rxn48586 moves the flux to rxn48583, so both need '>'. While I was working, the builder script gained a test set 'plus' that sets rxn00145, rxn48583 and rxn48586 to '>'. I did not test that set.\n\n4. **sul00002 '=' inflates ATP from sulfate, and this affects the panel.** The cause is the direction, not the equation (the new equation lowers the yield slightly).\n- **Core, ATP media as shipped:** maximum ATP goes from 1.67 to 10.39 for Pyr.SO4, from 1.0 to 11.47 for LLac.SO4, and from 0.33 to 2.08 for For.SO4. For H2.SO4 it goes from 0 to the solver limit, because H2 is not limiting there; with 1 H2 it is 2.08.\n- **Truth models:** 831 carry sul00002 and 297 carry the whole Dsr route. In those 297, opening sul00002 raises growth on the O2-limited glucose medium by more than 1% in 36 (median 0.28 to 0.38) and maximum ATP on it in 72. With H2 + sulfate the median of the 50 affected models is 1.08 ATP per H2, about 4.3 per sulfate. The literature gives about 0.7 to 1 ATP per sulfate.\n- **Likely reason:** sul00002 and sul00004 take electrons from cytochrome c, so complex I and the cytochrome bc1 step both pump first. The direction (APS to sulfite) is needed by sulfate reducers, so the fix is the electron donor, not closing it again. The reviewers of sul00002 should decide this before the set is used.\n\n5. **Twelve new exact duplicates.** After the edits these pairs have identical equations: rxn07191/rxn17211, rxn05938/rxn13974, rxn14415/rxn13688, rxn05940/rxn14178, rxn05760/rxn12822, rxn04158/rxn04705, rxn07189/rxn40505, rxn06451/rxn11991, rxn05902/rxn14057, rxn05939/rxn14048, rxn48585/rxn00023 and rxn05937/rxn14159. They cannot create mass or energy, but flux can fall on either twin, so truth and predicted fluxes should be summed over each pair before they are compared. 141 present truth models carry both twins of a pair.\n\n6. **ATP and growth: confirmed.** In 200 other truth models (equations only, glucose with 10 O2), growth changed in 51 (median ratio 0.996, range 0.77 to 1.10) and maximum ATP in 29 (median 0.85). None lost growth. The acyl-ACP class changed none.\n\n7. **Penalties.** The edit reaches only part of the backwards gapfilling. 4,995 truth models have a gapfilled reaction from the flipped set that ran backwards while its reverse was cheaper. 3,509 models do so with rxn00359, which the merged set also limits to '>'. Over all reactions the count is 9,097, led by unflipped ones such as rxn00738 (4,483, mixed energy estimates) and rxn00068 (2,774, where the database favours the reverse).",
+  "problems": [
+   "Disagreement, Core ATP media: the first review gives Pyr.NO3 5.21 to 5.96 and Ac.NO3 3.88 to 4.63. Those values hold only if nitrate is limited to 1. The ATP media file gives nitrate at 1000, and stored models reach 11.4 on Pyr.NO3. With the real file all three media fall: For.NO3 2.88 to 2.71, Pyr.NO3 14.38 to 13.54, Ac.NO3 10.50 to 9.83.",
+   "Disagreement, rxn48586: the first review found no source for 14 electrons. The curator's original entry and Balci et al. 2017 (3.5 O2) both give it.",
+   "Omission, rxn48583: the first review does not mention that this edited reaction also runs backwards on glucose, in 301 truth models, all of them uphill sulfate reduction with cytochrome c.",
+   "Disagreement, acyl-ACP: 'the new coefficients are right chemically' is too strong. 11 of the 60 still consume one H+ that the chemistry does not need, because of unedited acyl-CoA and lysophosphatidate labels. There is no net effect.",
+   "Disagreement, rxn14427: 'no net proton gradient' is true only through rxn14414 or rxn14412, not through rxn13689, and the gene rule includes the respiratory NarGHI chains, not only Nap.",
+   "Disagreement, sul00002: the first review treats the high H2 + sulfate yield as a possible artefact of the union of all Core reactions. It also appears in real truth models and changes growth on the panel's glucose medium in 36 of the 297 models with the full Dsr route.",
+   "Disagreement, reverse penalties: the 10 reactions said to favour the reverse should not be treated as exceptions. For eight of them this is my chemical judgement plus a KEGG note that naphthalene oxide to naphthol is spontaneous. I found no measured energies.",
+   "Small number differences: 4,244 models with free or lost electrons (first review 4,193); 206 of 220 with at least two forward estimates (209 is the count by majority of available estimates); 85% of positive penalties forward-favoured, or 80% among reversible reactions (87%); 2,448 models (2,450). The differences look like thresholds and orientation rules and change no verdict.",
+   "The 2,450 figure leaves out reactions that the merged set also limits in direction, mainly rxn00359. Counted over all flipped reactions it is 4,995.",
+   "Not refuted: rxn08808, rxn09156 and rxn20684 are the only unbalanced GramNeg reactions that still make free electrons in the merged template. 1,003 truth models use rxn08808 on glucose, 31 carry rxn09156, and none carries rxn20684. The merged set does not correct any of them.",
+   "Unedited issue seen on the way: rxn09001 and rxn09003, the quinol nitrate reductases that carry the NarGHI genes, take 1 H+ from outside and release 1 inside. NarGHI therefore costs proton gradient in the templates instead of conserving it.",
+   "Limits: the tests swapped equations and directions in already built models and rebuilt nothing. The present templates were checked for loops only in the 20 models that opened one with the edits. 1,308 of the 7,779 other carrier models were not scanned because of a time limit. The sulfate test opened sul00002 fully in both directions. I did not re-check the first review's figures for O2 up to 100 or for nitrate in place of O2.",
+   "The T25 result and the search for organisms that reduce sulfate to tetrathionate come from the project's earlier review file. I checked its curator and Balci sources myself, but not the rest."
+  ]
+ },
+ "refute:rxn00606": {
+  "id": "rxn00606",
+  "equation_checked": "Template (all three files): H2O[c] + trehalose 6-phosphate[c] = D-glucose[c] + D-glucose 6-phosphate[c], cpd00001 + cpd00523 = cpd00027 + cpd00079, coefficients all 1. It balances: H2O + C12H21O14P(2-) = C6H12O6 + C6H11O9P(2-), so C12 H23 O15 P, charge -2 on both sides. Panel-all has it as '=' in direction and GapfillDirection (lower bound -1000). Panel-plus has '>' in both, lower bound 0, maxrevflux 0. The claim's direction is right: the reverse is glucose + G6P -> T6P + H2O. I reproduced its counts: 1,966 of 9,995 present models and 85 of 260 trial models run it backwards on glucose. In 1,947 of the 1,966 rxn00605 also runs backwards. Of the other 19, 18 use rxn12303 (the same synthase written with beta-G6P) and 1 uses rxn04020 (T6P phosphorylase). So 1,965 of 1,966 end in UDP-glucose, as claimed.",
+  "verdict": "close reverse",
+  "confidence": "high",
+  "energetics": "Standard, hydrolysis direction. ModelSEEDDatabase rxn00606: eQuilibrator -2.153 +/- 0.497 kcal/mol (-9.0 kJ/mol, K about 38 M), dGPredictor -3.38 +/- 1.56, group contribution -3.11 +/- 7.37. The database labels it '=' only because the standard value is small. The unphosphorylated analogue, trehalose + H2O -> 2 glucose, is measured: openTECR in the database gives -11.85 kJ/mol (5 measurements, -11.4 to -12.2, K about 119 M). A cross-check from T6P phosphorylase (measured K 0.0078 in Taguchi-type reverse phosphorolysis work at Hokkaido, or the openTECR mean +9.1 kJ/mol) plus eQuilibrator values for beta-G1P hydrolysis gives -3.9 to -7.0 kJ/mol, so K is at least about 5 M in the least favourable case.\n\nPhysiological range used: glucose and G6P 1 to 10 mM each. The upper end is generous: E. coli's whole hexose-phosphate pool is 8.8 mM (Bennett 2009, Table 1). With K = 38 M the reverse needs T6P below 26 nM (1 mM each) or 2.6 uM (10 mM each); with the most lenient K (5 M), below 0.2 uM or 21 uM. I found no measured T6P concentration for the relevant bacteria. TreC's Km for T6P is 6 mM. So the single step could only creep backwards at trace T6P, not carry main flux.\n\nCoupled route in the models: glucose + UDP -> UDP-glucose + H2O is +4.67 kcal/mol (+19.6 kJ/mol) from the database's eQuilibrator values. With UDP 1.8 mM and glucose 10 mM, UDP-glucose could reach only about 7 nM, against 2.5 mM measured in E. coli (UDP and UDP-glucose from Bennett 2009). At measured UDP-glucose the route is +32 kJ/mol uphill, and still about +26 kJ/mol with 100 mM glucose. Even with the most lenient K it falls short by more than 10,000-fold. The energetics do not allow it.",
+  "reverse_in_nature": "None found. Where I looked: web searches on TreC/TreA reverse reaction, condensation and transglucosylation, on archaeal trehalose pathways and on glycosidase reverse hydrolysis; the PMC page of Rimmele and Boos 1994 (abstract only); IUBMB; UniProt; BiGG; and the text of a Hokkaido paper on enzymatic T6P synthesis.\n- Rimmele and Boos describe TreC only as a hydrolase of T6P, Km 6 mM.\n- UniProt's two reviewed entries (E. coli P28904, B. subtilis P39795) give the hydrolysis; neither has a physiological-direction tag.\n- All 11 BiGG models I queried have TRE6PH at lower bound 0: iML1515, iJR904, iYO844, iSB619, iYS854, iNF517, iCN900, iCN718, iPC815, STM_v1_0, iYL1228.\n- The T6P synthesis paper uses T6P phosphorylase in reverse and lists yeast fermentation and organic synthesis as the earlier methods; it cites the hydrolase only for degradation. The known biological route to T6P is the UDP-glucose synthase, plus trehalose PTS uptake.\n- Glycosidases in general can be pushed backwards at molar sugar and low water activity. That is a preparative condition, and I found no report of it for this enzyme.\n\nGaps: the search tool's usage filter refused one query, on early purification work including the Bacillus popilliae enzyme (Bhumiratana 1974). I did not reword it, so that literature is unchecked. I could not open the full texts of Rimmele and Boos 1994, Gotsche and Dahl 1995 or the B. licheniformis TreA structure paper. A BRENDA extract seen in a search summary marks reversibility '?', i.e. not recorded. Absence of evidence is therefore moderate, not exhaustive; the energetics carry the verdict.",
+  "route_left": "Products of the reverse are T6P and water. Routes to T6P that remain in all three templates with the reverse closed: rxn00605 and rxn12303 (T6P synthase, UDP-glucose), rxn01561 (GDP-glucose), rxn04020 backwards (T6P phosphorylase), rxn02005 (trehalose PTS) and rxn11965 (trehalose phosphorylation by phospho-HPr). UDP-glucose itself comes from rxn00213 (UTP + G1P) fed by phosphoglucomutase rxn00704.\n\nBiomass test: an LP on each full panel-all template (template plus gapfill directions, KBase glucose minimal, one component at a time, demand capped at 10) with the reverse open and then closed. No biomass component of the GramNeg (69 entries), GramPos (79) or Archaea (58) template was lost or reduced. T6P, UDP-glucose, trehalose, G1P and beta-G1P also stay makeable. This is a can-it-be-made test with loose directions, not a yield test.\n\nSaved models, important for how the edit is applied: closing the reverse in an already gapfilled model usually stops growth. I rebuilt 300 reverse-using models as LPs; 100 reproduced the recorded growth within 2%, and 78 of those lost glucose growth when only this reverse was closed. The cause is a gap the reverse was hiding: adding phosphoglucomutase and UGPase restores at least 95% of growth in 77 of the 78. Only 253 of the 1,966 reverse users contain rxn00704, against 5,094 of the other 8,029 models. This supports the edit, but models must be re-gapfilled with the new template, not patched afterwards. I did not run a rebuild with panel-plus, so which route the gapfiller picks instead is untested. rxn00605, rxn12303 and rxn04020 stay reversible, and in 1 of the 10 models where I could test it, rxn04020 + rxn01967 + rxn00605 backwards also restored growth, so check that detour after a rebuild.",
+  "gene_backed": "1,128 of 9,995 present truth models have rxn00606 gene-backed: 969 of 4,031 gram-positive, 127 of 4,676 gram-negative, 32 of 1,288 archaea. The only template role is 'Trehalose-6-phosphate hydrolase (EC 3.2.1.93)' (treC / treA). 911 of the 1,128 also have the trehalose PTS reaction rxn02005 gene-backed, which is the catabolic, forward context; 62 also have T6P synthase gene-backed. Of the 1,966 models that run it backwards, only 304 have the hydrolase gene, 31 have both the hydrolase and synthase genes, and 1,151 have neither. In 1,662 of 1,966 the reaction is a gapfilling artefact with no gene. By template the reverse users are 1,210 gram-positive, 725 archaea and 31 gram-negative. I did not check the 32 archaeal annotations individually.",
+  "sources": [
+   "Local: ~/Documents/ModelSEEDTemplates-panel-plus and -panel-all, templates/v7.0 (GramNegModelTemplateV7.json, GramPosModelTemplateV7.json, ArchaeaTemplateV6.json); read directly",
+   "Local: ~/Documents/ModelSEEDDatabase/Biochemistry/reaction_*.json and Biochemistry/Thermodynamics/SourceGrading/opentecr_comparison.csv (rxn00605, rxn00007, rxn04020) and eQuilibrator/ModelSEED_Reaction_Energies.tsv; read directly",
+   "Local: /home/freiburger/Documents/prFBA/gem_flux_validation/data/panel10k_fix/models_split and trial_split_tpl-all; counted directly. Scratch scripts in /tmp/refute_rxn00606 (count.py, lp.py, ml4.py, org.py)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC196768 (Rimmele and Boos 1994, TreC of E. coli): abstract only, read through a page summary",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754216 (Bennett et al. 2009, E. coli metabolite concentrations): Table 1 values read through a page summary, not the page itself",
+   "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/83985/191218_Mans-1.pdf (one-pot synthesis of trehalose 6-phosphate with GH65 enzymes, Hokkaido University): I read the introduction, part of the methods and results section 3.1 in the extracted text, including Keq 0.0078; author names not checked, so 'Taguchi-type' in the energetics field is not a verified attribution",
+   "Tewari and Goldberg 1991, Biophys Chem 40 (trehalose hydrolysis K 119 +/- 10 at 298 K): value from a web-search summary of the abstract, not read; it agrees with the openTECR rows in the local database",
+   "http://bigg.ucsd.edu/api/v2/models/<model>/reactions/TRE6PH for the 11 models named: bounds read directly from the API",
+   "https://rest.uniprot.org (EC 3.2.1.93, reviewed: P28904 and P39795): read through a page summary",
+   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/93.html: read through a page summary",
+   "BRENDA EC 3.2.1.93 and archaeal trehalose metabolism (including PMC7688234): web-search summaries only, pages not opened",
+   "Not obtained: one search refused by the search tool's usage filter (early phosphotrehalase purification literature); ASM full text and Rhea returned HTTP 403; PubMed 26894535 showed no abstract"
+  ]
+ },
+ "refute:rxn06798": {
+  "id": "rxn06798",
+  "equation_checked": "rxn06798_c: H2O (cpd00001) + Sulfatide (cpd12830, C25H45NO11RS, charge -1) -> Sulfate (cpd00048, O4S, -2) + H+ (cpd00067) + Cerebroside (cpd01743, C25H46NO8R, 0). It balances: C25H47NO12RS and charge -1 on each side. It is identical in all three templates. panel-all has direction '=' (-1000..1000); panel-plus has '>' (0..1000). It is type 'conditional' and has no complexes. It corresponds to KEGG R04856/R06280, EC 3.1.6.8 / 3.1.6.1. Partner reaction rxn06558_c is '=' with no complexes: PAPS + Cerebroside <=> PAP + H+ + Sulfatide. Running both backwards nets sulfate + PAP + 2 H+ -> PAPS + H2O with no ATP, which is exactly rxn00359 reversed. The mechanism in the claim is correct.",
+  "verdict": "close reverse",
+  "confidence": "high",
+  "energetics": "NOT REFUTED; the energetics support the edit.\nDatabase: there is no usable number for rxn06798. Group contribution is the 1e7 placeholder, there is no eQuilibrator or dGPredictor value, and the only directional label is an LLM '>'. The template's reverse_penalty is -0.6313, which would favour the reverse if anything, but I found no measured value behind it.\nBest measured analog: methyl sulfate hydrolysis, dG'(pH 7) = -8.9 kcal/mol (about -37 kJ/mol). Wolfenden & Yuan measured the equilibrium at 100-150 C and pH 2 (K formation 0.027 M^-1), assumed the same K at 25 C, and corrected to pH 7. They write that the value 'may be typical of sulfate monoesters' and that one ATP 'would not suffice to drive the formation of methyl sulfate' to completion. Using it for sulfatide, a secondary-alcohol sulfate ester, is my extrapolation.\nPhysiological range (my calculation from their K): Keq for hydrolysis is about 3.6e6 M at pH 7 and 3.6e4 M at pH 5.\n- pH 7, 10 mM sulfate, sulfatide = cerebroside: dG' about -49 kJ/mol.\n- pH 7, 10 mM sulfate, cerebroside 1000x sulfatide: about -32 kJ/mol.\n- pH 5, 300 mM sulfate, cerebroside 1000x sulfatide: still about -12 kJ/mol.\n- The reverse needs a sulfatide/cerebroside ratio below about 3e-9 at pH 7 and 10 mM sulfate, or below about 8e-6 even at pH 5 and 300 mM sulfate. Alkaline pH makes it worse.\nWhole loop (sulfate + PAP -> PAPS): eQuilibrator in the database gives -21.6 +/- 1.5 kcal/mol for rxn00359 forward, and Wolfenden & Yuan cite about 18 kcal/mol for PAPS. The loop therefore skips roughly 75-90 kJ/mol that cells pay for with two ATP.",
+  "reverse_in_nature": "None found.\n- UniProt: the 3 reviewed EC 3.1.6.8 entries (human P15289, mouse P50428, bovine Q08DD1) all state the physiological direction as left-to-right, i.e. hydrolysis. There are 72 bacterial and 1 archaeal (Haloarcula marismortui Q5V3R3) EC 3.1.6.8 entries, all unreviewed and named as sulfatases; nearly all are inferred from homology or predicted. I did not check what each one does.\n- Bacterial or archaeal sulfatide synthesis: UniProt has no bacterial or archaeal entry for the sulfotransferase EC 2.8.2.11. Web searches and a PubMed title search found no bacterium shown to make sulfatide. Known prokaryotic sulfation found in the searches uses activated donors: Bacteroides thetaiotaomicron BT_0416 makes cholesterol sulfate from PAPS. Haloarchaeal sulfated glycolipids are real, but I found no enzyme making them from free sulfate; their biosynthetic enzymes were not identified in what I found.\n- Nearest counterexamples, neither shown to use free sulfate: E. coli aryl sulfotransferase (ASST) is PAPS-independent but takes the sulfuryl group from another sulfate ester (ping-pong via His-436). Aspergillus oryzae arylsulfatase II transfers sulfuryl from phenyl sulfate to p-cresol. These show sulfatase chemistry can transfer between esters, not that it can make esters from inorganic sulfate.\n- PubMed: a search for sulfatase plus reverse reaction/reversal/reversibility gave 16 titles, none about sulfatase-driven synthesis from sulfate.\n- Gaps: I could not open Roy's 1960 review or Baum & Dodgson 1958 (Nature 181:115). A search-tool summary of the latter says mammalian arylsulfatases are unlikely to make arylsulfates. I did not search BRENDA directly.\nKEGG writes the reaction '<=>', and search summaries say Rhea lists the related arylsulfatase reaction as bidirectional; that is notation, not evidence of reversal.",
+  "route_left": "Direct routes: with rxn06798 closed, sulfatide can still be made from cerebroside by rxn06558 forward (PAPS + cerebroside), present and '=' in GramNeg, GramPos and Archaea. No other reaction in any of the three templates touches sulfatide. Neither sulfatide nor cerebroside is in any biomass reaction.\nTemplate-wide LP on glucose minimal medium (every template reaction available, each biomass component maximised alone; 68 GramNeg, 78 GramPos, 57 Archaea components): no component is lost between panel-all (reverse open) and panel-plus (closed, together with its 7 other edits). The only zero in both is cpd11416, the biomass pseudo-compound.\nNet sulfatide and net cerebroside production are zero in all three templates EVEN WITH THE REVERSE OPEN. On glucose the reverse can therefore never supply sulfatide; it can only turn over a cerebroside pool, which is the PAPS loop.\nSulfate assimilation keeps its proper ATP-paid route in all three templates: rxn00379 ('=', 1 complex) or rxn09240 ('>', 1), then rxn00361 ('>', 2) and rxn05239 ('>', 3). PAPS, H2S, cysteine and methionine all remain producible, also when the three look-alike loops below are closed too.\nCAVEAT, not a refutation: the edit is not sufficient on its own. The same free-PAPS loop stays open in all three panel-plus templates through three other reversible sulfatase + sulfotransferase pairs:\n- rxn00925 + rxn05946 (aryl sulfate/phenol)\n- rxn02444 + rxn02445 (DHEA sulfate)\n- rxn02798 + rxn01690 (estrone sulfate; rxn02798 has a complex, so it can be gene-backed)\nNone carries glucose flux in the 260 trial models, but gapfilling could switch to one once rxn06798 is closed, as it switched to rxn06798 when rxn00359 was closed. Ten more sulfate-releasing entries are also open in reverse (rxn00846, rxn02301, rxn02511, rxn02512, rxn01170, rxn00384, rxn01441, rxn01415, rxn01055, rxn01866). I did not re-gapfill the 5 affected organisms, so their replacement route is untested.",
+  "gene_backed": "0 of 9,995 usable present truth models (9,996 units, one with status 'error'). rxn06798 is in no draft, no gene_rxns list, no gapfill list and no glucose flux there. It has no complexes in any template, so it cannot be gene-backed through these templates, even in organisms with real sulfatases. rxn06558 is likewise in none.\nTrial set (trial_split_tpl-all): 5 of 260 models gapfilled both rxn06798 and rxn06558, and all 5 run both backwards on glucose at equal rates (-0.043 to -0.152). They are gramneg_8bead7b45b0dac61, archaea_ffd9d396282453f9, gramneg_a160c548aa0c0be6, gramneg_85218f3576e11389 and gramneg_9b77e7897cd64ee1. This confirms the claim's counts. None of the 5 has gene support for the loop or for any of the sulfate-activation and PAPS/APS-reduction reactions I checked. In the present set, 4 of the 5 gapfilled rxn00359 instead, so the loop is the gapfiller's substitute for reversed rxn00359, not annotated biology.",
+  "sources": [
+   "Wolfenden & Yuan, PNAS (published online Dec 2006; 104:83-86), https://pmc.ncbi.nlm.nih.gov/articles/PMC1765482/ - read the abstract and the equilibrium and discussion passages directly from the page text, not the whole paper",
+   "UniProt REST query, reviewed EC 3.1.6.8 (P15289, P50428, Q08DD1; physiological direction left-to-right) - read through WebFetch's extraction",
+   "UniProt REST query, EC 3.1.6.8 in Bacteria (72) and Archaea (1) - table read directly; EC 2.8.2.11 in Bacteria/Archaea - empty result, via WebFetch",
+   "KEGG REST entries R04856, R06280, R04017 - read through WebFetch's extraction",
+   "Rhea RHEA:21300 (EC 3.1.6.8 equation) - REST output read directly",
+   "PNAS 2008, PAPS-independent sulfuryl transfer by aryl sulfotransferase from uropathogenic E. coli, https://pmc.ncbi.nlm.nih.gov/articles/PMC2614742/ - WebFetch extraction with quotes, not the full paper",
+   "Chai, Loughlin & Lowe 1992, Biochem J 287:805-812, https://pmc.ncbi.nlm.nih.gov/articles/PMC1133079/ - abstract only, via WebFetch",
+   "Le et al. 2022, Nature Microbiology 7:1390-1403, https://pmc.ncbi.nlm.nih.gov/articles/PMC9417993/ - WebFetch extraction of the first 100,000 characters, not the full paper",
+   "Baum & Dodgson 1958, Nature 181:115, Arylsulphate Synthesis and the Arylsulphatases - NOT read (login wall); only a search-tool summary and the Crossref record",
+   "PubMed title searches (sulfatase reversal, 16 hits; sulfatide + bacteria in title, 0 hits) - titles only",
+   "Local files: ModelSEEDTemplates-panel-plus and -panel-all v7.0 templates; ModelSEEDDatabase/Biochemistry reaction_*.json (rxn06798, rxn06558, rxn00359); ModelSEEDDatabase-e8446e3e/Media/media_list_with_meta.txt (Carbon-D-Glucose); panel10k_fix/models_split, trial_split_tpl-all and units_rebuild.json; scan and LP scripts in /tmp/rxn06798_check"
+  ]
+ },
+ "refute:rxn09487": {
+  "id": "rxn09487",
+  "verdict": "close reverse",
+  "confidence": "high",
+  "equation_checked": "L-glutamate 5-semialdehyde (C5H9NO3, 0) + NADP (-3) + H2O -> L-glutamate (-1) + NADPH (-4) + 2 H+. It balances: C, N, O, P, 36 H and charge -3 on both sides, using the database formulas; database status is OK.\nThe equation is identical in the GramNeg, GramPos and Archaea templates. The type is \"gapfilling\" with no complexes and base cost 6. direction and GapfillDirection are \"=\" in panel-all and \">\" in panel-plus. The leftover reverse_penalty of 0.0197 has no effect.\nIts only database aliases are the yeast mitochondrial PUT2 / PYR5CDm. The database marks it \">\". The two yeast source models I checked in BiGG, iMM904 and iND750, run it forward only (lower bound 0). So the template's \"=\" does not come from its source.",
+  "energetics": "STANDARD (ModelSEED database, kcal/mol, written direction):\n- eQuilibrator -12.12 +/- 0.54\n- dGPredictor -12.95 +/- 2.32\n- group contribution -9.74 +/- 12.21 (uninformative)\nThe NAD twin rxn00183 is -12.11. The P5C form rxn00504 is -13.25 +/- 1.33, but dGPredictor disputes it (+31).\nIndependent check: a 2025 aldehyde dehydrogenase review gives -51.4 kJ/mol (about -12.3 kcal/mol) for acetaldehyde + NAD and calls such reactions irreversible under physiological conditions.\n\nPHYSIOLOGICAL (my calculation, 25 C, no pH correction), using E. coli on glucose (Bennett 2009): glutamate 96 mM, NADPH 0.12 mM, NADP 2.1 uM, ratio 57. The reverse runs only while free glutamate semialdehyde is below about 7 nM.\n- With eQuilibrator 2 sigma weaker: about 44 nM.\n- With 0.5 M glutamate and ratio 100: about 65 nM.\n- With 20 mM glutamate and ratio 1: about 0.03 nM.\n- At 1 uM semialdehyde the reverse is still +2.9 kcal/mol.\n\nCAVEAT: this is not an absolute thermodynamic ban on the whole route.\n- P5C reductase is about -12 kcal/mol, so glutamate + 2 NADPH -> proline is only about +1.3 kcal/mol standard and turns favourable at cell ratios if the intermediate stays that low.\n- NMR work puts the semialdehyde at only 0.05% of the P5C pool, which would allow roughly 14 uM total P5C. That is still about 10 times below the E. coli P5C reductase Km of 0.15 mM.\nThe case for closing therefore also rests on the enzyme and genetic evidence.",
+  "reverse_in_nature": "None found in any bacterium, archaeon or purified enzyme.\n\nEVIDENCE AGAINST THE REVERSE\n- Direct assay (rat liver enzyme, 1990): glutamate + NADH to P5C, \"if the reverse reaction occurs\", runs at 1/15,000 of the forward rate. This is a mammalian enzyme with NADH. I found no published reverse assay on a bacterial or archaeal enzyme.\n- Thermus thermophilus enzyme (2006): described as irreversible, but as a statement, not a measurement.\n- Aldehyde dehydrogenase review (2025): aldehyde dehydrogenases reduce only activated acids (acyl phosphates or thioesters). It places P5C dehydrogenase among the free-acid oxidisers and ProA among the reducers of activated acids.\n- Genetics: Salmonella proA and proAB deletions need proline, and all 11 suppressors mapped to the arginine pathway. A proline-pathway block in E. coli was rescued by glutamine synthetase mutations that leak a phosphorylated intermediate. A Listeria proBA deletion is also a proline auxotroph. None was reported as a reversed P5C dehydrogenase. Limit: I did not confirm putA status or expression in these strains.\n\nNEAREST EXCEPTION\nTungsten aldehyde oxidoreductases (e.g. Aromatoleum) do reduce non-activated acids. They need low-potential donors or H2, are described as the only known enzymes that do this, and are a different reaction. I found no report with glutamate or NADPH.\n\nORGANISMS WITHOUT PROB/PROA\nDocumented alternatives go through ornithine: ornithine aminotransferase in Thermococcus kodakarensis, and ornithine cyclodeaminase in methanogens. The 2015 proline-biosynthesis review abstract and GapMind's proline pathway file list no direct glutamate reduction.\n\nCURATED MODELS\nAll 10 prokaryote BiGG models I retrieved with P5C dehydrogenase (P5CD) have lower bound 0, including iML1515, iYO844, iJN1463, iEK1008, iIT341 and iJN678.\n\nWHERE I LOOKED\nPubMed, PMC, Europe PMC, BiGG, GapMind and web search. I could not get Strecker's 1960 paper on this enzyme or the Csonka and Leisinger proline chapter.",
+  "route_left": "No glucose-minimal biomass component loses its only route in any of the three templates.\n\nTEST\nLinear programs on the panel-plus templates, with glucose minimal medium (Carbon-D-Glucose), elementally balanced reactions only, and rxn09487 reverse closed versus open. Maximum yields per 5 glucose are identical: proline 6, ornithine 6, arginine 5, putrescine 7.5, spermidine 4.29, P5C 6, glutamate semialdehyde 6. A few components have no route in this balanced-only test either way (such as acyl carrier protein, calomide and the peptidoglycan polymer), so the edit does not affect them.\n\nPROLINE ROUTES LEFT (same set in GramNeg, GramPos and Archaea)\n- Glutamate 5-kinase + ProA: rxn00179 + rxn02373 (gene-associated).\n- Gene-less variants of the ProA step: rxn09412, rxn13071, rxn13072.\n- Ornithine aminotransferase rxn00467, then spontaneous rxn02374, then P5C reductase rxn00929/rxn00931.\n- Ornithine cyclodeaminase rxn00471.\n- N-acetylglutamate semialdehyde deacylation rxn08968.\n- P2C reductase rxn00928/rxn00930.\n\nORNITHINE ROUTES LEFT\nAcetylated pathway (rxn01636), arginase rxn00394, amidinotransferases rxn00404/rxn01461, rxn02325, and rxn00467 in reverse.\n\nSIDE FINDING, NOT A REASON TO KEEP THE REVERSE\nrxn00183 is the NAD twin of this reaction. In panel-plus it still has GapfillDirection \"=\" with direction \">\", at base cost 2, cheaper than rxn09487. In the ModelSEEDpy-p10kfix code the bounds come from \"direction\", so the reverse is not reachable, and it runs in reverse in 0 of 9,995 present and 0 of 260 trial models. A gapfiller that reads GapfillDirection alone could reopen the same bypass, so it should be set to \">\" as well.",
+  "gene_backed": "0 of 9,995 present truth models and 0 of 260 trial models. The template entry has no complexes, so it can never be gene-backed; every occurrence was added by gapfilling (737 present, 25 trial).\n\nThe claim's counts reproduce:\n- Present models: 735 of 9,995 run it backwards on glucose (402 GramNeg, 241 Archaea, 92 GramPos), 733 on complete medium, and none run it forwards.\n- Trial models: 23 of 260 (15 Archaea, 7 GramNeg, 1 GramPos), none forwards.\n\nAmong the 735 present users, 671 have no glutamate 5-kinase reaction in the model at all, so this entry replaces that step. Another 47 have gene-backed rxn00179 and rxn02373; the 10 of these I inspected carry zero flux through glutamate 5-kinase, so the entry bypasses it. In 591 the entry runs backwards together with rxn00503 or rxn00504 backwards; that pairing is gone in the trial models.\n\nThe real P5C dehydrogenase genes (EC 1.5.1.12 / 1.2.1.88) are attached to rxn00183 (4,049 present models) and rxn00504 (4,033), not to this entry.",
+  "sources": [
+   "Local: ModelSEEDTemplates-panel-all and -panel-plus templates/v7.0 (GramNeg V7, GramPos V7, Archaea V6); ModelSEEDDatabase reaction_*.json and compound_*.json; panel10k_fix/models_split (9,996 truth units, 9,995 ok) and trial_split_tpl-all (260); ModelSEEDpy-p10kfix gapfillingpkg.py, mstemplate.py, msmodel.py",
+   "Small & Jones 1990 J Biol Chem 265:18668, PMID 2211729, rat liver P5C dehydrogenase, reverse at 1/15,000 of forward (abstract read)",
+   "Heider & Hege 2025 Appl Microbiol Biotechnol 109:106, PMC12041015, aldehyde dehydrogenase superfamilies (open full text; read the introduction and P5CDH/PutA/ProA sections)",
+   "Inagaki et al. 2006 J Mol Biol 362:490, PMID 16934832, Thermus thermophilus P5C dehydrogenase (abstract read)",
+   "Kuo & Stocker 1969 J Bacteriol 98:593, PMID 4891261, suppression of Salmonella proA/proAB deletions (abstract read)",
+   "Medina-Carmona et al. 2022 bioRxiv 10.1101/2022.05.20.492833, proline-pathway block rescued by glutamine synthetase mutations (abstract read; full text returned HTTP 429)",
+   "Sleator et al. 2001 Appl Environ Microbiol 67:2571, PMC92909, Listeria proBA deletion is a proline auxotroph (abstract read)",
+   "Winiarska et al. 2022 ACS Catal 12:8707, PMID 35874620, tungsten aldehyde oxidoreductase acid reduction (abstract read)",
+   "Zheng et al. 2018 J Biol Chem 293:3625, PMC5846162, Thermococcus kodakarensis ornithine aminotransferase (abstract read; article page read through a fetch summary)",
+   "Fichman et al. 2015 Biol Rev 90:1065, PMID 25367752, evolution of proline biosynthesis (abstract read)",
+   "GapMind pro.steps, github.com/morgannprice/PaperBLAST gaps/aa/pro.steps (file read)",
+   "Bearne & Wolfenden 1995 Biochemistry 34:11515, PMID 7547881, glutamate semialdehyde is 0.05% of the P5C pool (abstract read)",
+   "Rossi et al. 1977 J Bacteriol 129:108, PMID 12133, E. coli P5C reductase Km 0.15 mM (abstract read)",
+   "Bennett et al. 2009 Nat Chem Biol, PMC2754216, E. coli metabolite concentrations (full text fetched; concentration table values read)",
+   "BiGG API: P5CD in iML1515, iJN746, iYO844, iNJ661, iIT341, iEK1008, iYS854, iJN1463, iSB619, iJN678; PYR5CDm in iMM904 and iND750 (records read)",
+   "Not obtained: Strecker 1960 on P5C dehydrogenase; Csonka & Leisinger EcoSal Plus proline chapter"
+  ]
+ }
+}

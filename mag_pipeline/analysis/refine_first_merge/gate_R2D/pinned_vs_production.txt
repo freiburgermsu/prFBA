@@ -1,0 +1,23 @@
+equal    recruit/contig_assignments.pregate.tsv  A 85,008 B 85,008 only A 0 only B 0
+equal    recruit/contig_assignments.tsv  A 85,008 B 85,008 only A 0 only B 0
+equal    recruit/membership_gated.tsv  A 17,384 B 17,384 only A 0 only B 0
+equal    recruit/call_evidence.tsv  A 12,425 B 12,425 only A 0 only B 0
+equal    recruit/read_assignments.parquet  A 14,095,767 B 14,095,767 only A 0 only B 0
+equal    fragments/pool.tsv  A 84,007 B 84,007 only A 0 only B 0
+equal    fragments/e1/hits.paf.gz  A 1,583,367 B 1,583,367 only A 0 only B 0
+equal    fragments/e2/hits.tsv.gz  A 10,025 B 10,025 only A 0 only B 0
+equal    fragments/routing.tsv  A 84,007 B 84,007 only A 0 only B 0
+equal    clusters/work/contigs.paf.gz  A 1,555,973 B 1,555,973 only A 0 only B 0
+equal    clusters/work/targets.tsv  A 12,844 B 12,844 only A 0 only B 0
+equal    greedy/mag_credit.tsv  A 38 B 38 only A 0 only B 0
+equal    greedy/clusters.tsv  A 6,840 B 6,840 only A 0 only B 0
+equal    greedy/greedy_map.tsv  A 6,840 B 6,840 only A 0 only B 0
+equal    greedy/fragment_clusters.parquet  A 13,985,618 B 13,985,618 only A 0 only B 0
+equal    greedy/a1_fragments.parquet  A 95,990 B 95,990 only A 0 only B 0
+equal    greedy/b1_fragments.parquet  A 381 B 381 only A 0 only B 0
+equal    pool/cluster_qc.tsv  A 6,840 B 6,840 only A 0 only B 0
+equal    pool/greedy_fold.tsv  A 6,840 B 6,840 only A 0 only B 0
+equal    clearinghouse/contig_calls.tsv  A 44,024 B 44,024 only A 0 only B 0
+equal    clusters/work/reads.paf.gz  A 48,824,037 B 48,824,037 only A 0 only B 0
+differ   fragments/synth genomes  A 1281 B 1281 both 1281 equal 0 linked files 0 B reused 0
+         of the 1281 keys whose files differ: masked equal 1281, content differs 0 {}; domain changes {'Bacteria -> Archaea': 409}; scientific_name changed 1179, taxonomy changed 1281, taxonomies copy differs 1280

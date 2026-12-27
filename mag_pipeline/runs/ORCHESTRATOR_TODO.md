@@ -1848,3 +1848,65 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   so it waits on Andrew, ideally bundled with the refine-first adoption (taxfold's suggestion). Redo then: `python -m
   mag_pipeline refine --run-dir <run> --report-only` (rewrites final/ from the finished loop; CheckM1 is already
   there) for the 3, then greedy --redo format + export + joint sylph for them.
+- 12-26 11:45 PM CST: REFINE-FIRST MERGE, gate sample R2_restored_D_shore running. Andrew 12-26 10:44 PM CST in the
+  taxfold session (verified in its transcript): "yes to the 3 questions": add the 265 refine-first genomes and swap
+  R2_restored_D_shore mb1500_Q.bin.11_sub for mx1000_Q.Bin.046; taxfold asked for "only what changes computed
+  again", a gate sample first, its time and disk before the other 38, delete nothing. refdb.py taxonomy (merged.dmp)
+  stays OUT of this rebuild (taxfold: Andrew decides).
+  - Code 48f7ef1 (pushed): rfmerge.py (rf-merge plan|prep|build), fragments.py --reuse-from, tools/rf_lane.sh,
+    analysis/refine_first_merge/compare_runs.py. Snapshot runs/code_snapshots/rf_2026-12-26 (COMMIT file).
+  - Runs (all new dirs under runs/salterns_rf/, heavy outputs on /mnt/hot/magp_rf/<run>/):
+    - R2_restored_D_shore.plan: 5 added (rf.<bin>), withdraw maxbin2.Bin.053_sub + metabat2.bin.018 (added
+      genomes hold >= 0.5 of their bp), trim concoct.bin.056_sub, maxbin2.Bin.046_sub, metabat2.bin.012_sub,
+      metabat2.bin.052 (all six keep_final 0; no kept MAG is touched in any of the 38 samples).
+    - .rfprep (refine --max-iter 0 + checkm1-final, 1,060 + 324 s): CheckM1 of the 5 equals taxfold's table
+      exactly; CheckM2/GUNC within 1.5 points (DIAMOND batch effect: same contigs, same order); all 5 keep,
+      the swap is HQ (90.48/1.28, GUNC 0.10, CheckM1 84.75/1.19). checkm1-fixed failed by design (no
+      iteration-0 CheckM1, nothing changed); rf-merge now runs --until checkm1-final and checks both.
+    - .rf_control (merges nothing, live code): lane magp-rf-control-R2D, measures code drift vs production.
+    - .rf (merged): lane magp-rf-merged-R2D from the snapshot, REUSE_FROM production (step 7 links unchanged
+      genomes; hits are searched again: E1 is ~75 s of index per 4-Gbp part whatever the queries).
+  - Step 8 is recomputed in full (reusing it needs a cluster.py edit, Andrew's call). The clearinghouse contig
+    search: production's saved tables when the queries are the same set, else poplar (~5 min).
+  - Next: compare control vs production and merged vs control (compare_runs.py), a step-7 full arm of the merged
+    run vs the reuse arm, then the time/disk report to taxfold; the 38 wait for the go.
+- 12-27 12:35 AM CST: GATE LANES RELAUNCHED (0c1eabb + 7ac7fb2, pushed; snapshot runs/code_snapshots/rf_2026-12-27).
+  - Both lanes had stopped at step 1 (23:42 / 00:01): rfmerge wrote log None into the merged stage records and
+    pipeline.write_report needs a path. Fixed in rfmerge.build (log = merge.json) + test; both runs' pipeline.json
+    patched (originals kept as pipeline.json.bak_lognone); recruit + recruit-qc themselves had finished rc 0.
+  - FOUND: the converter (codiffusion bvbrc_to_kbase_genome.py) changed after production's step-7 builds: all 39
+    used 066f41f1 (codiffusion d822b7f) with build_synthetic_genomes 4324ff41, pfunc_estimator 87d9bcdc, synth
+    48a6df3e; now f6740bc0 (d4a2463/849e0c8/d1d167c, 12-16: rank-based taxonomy, scientific_name = deepest
+    consensus rank, domain from the domain rank, mixed domains -> Unknown), 2bbe8130, 8af4333b, 1cc34370.
+    Production's GREEDY genomes (12-20/21) already used f6740bc0, so production is mixed today (step 7 old headers,
+    greedy new). Step 7 builds with content=None, pfunc=None, so the vote/E3 changes should not reach them;
+    the converter changes taxonomy/scientific_name/domain (+ warnings, taxonomies/<key>.json) of every genome.
+    No stage reads those fields (contig_audit/recruit/refs read GTDB lineages). source_digest unchanged (25/25).
+  - fragments --reuse-from now refuses when build code differs (BUILD_CODE + converter) unless each module is
+    named with --reuse-accept-code; recorded in manifest/summary reuse.code. The merged lane accepts synth.py,
+    build_synthetic_genomes.py, pfunc_estimator.py, bvbrc_to_kbase_genome (gate only: the choice is Andrew's).
+  - rf_lane.sh pins the converter and the top-level prFBA modules (rc 6 on change); GPU read step holds
+    /mnt/hot/magp_rf/.gpu.lock and waits for 5 GB free (CommScores held ~14 of 16 GB at 00:25).
+  - compare_runs.py: masked mode (header fields masked; content differs = the real test of the code drift).
+  - Options for Andrew after the gate: (A) link step-7 genomes (old headers on unchanged keys, as production has
+    today) or (B) rebuild step 7 in full with today's converter (uniform headers = the still-open header repair of
+    step-7 objects; ~17 GB per sample before compression). Pinning the old converter would regress greedy headers.
+    The control lane (full rebuild of production's set) gives option B's time and disk.
+- 12-27 11:30 AM CST: GATE DONE (R2_restored_D_shore). Report mag_pipeline/analysis/refine_first_merge/GATE_R2D_REPORT.md
+  + .pdf; records gate_R2D/. Lanes: merged DONE 3:02 AM, control DONE 3:10 AM; pinned arm (control + production's
+  12,844 REFDB, rf_control_pinned) DONE 10:56 AM (step 8 resumed with --allow-partial-step7: a --refdb-gids step 7
+  records itself as a pilot).
+  - Pinned arm = production in EVERY table step 6 -> clearinghouse (contigs.paf 1,555,973, reads.paf 48,824,037,
+    greedy, pool, clearinghouse 44,024; saved ch tables accepted); step-7 genomes equal once headers are masked.
+    The control's differences (E1 1,685 queries, 12% of step-8 contig hits, 10/38 credit rows) all come from
+    1914406.3 (fetched 12-26 23:30 by the rfprep) via the split index.
+  - Merged: 1,263 linked + 13 rebuilt; the 11 shared rebuilt keys byte-equal to the control's genome files.
+  - Time: gate 160 min (merged) vs 171 (control); 37 samples (SF2_C_D1 not rerun: no added genome, no floor MAG)
+    ~154 lane-hours A / 158 B, ~2.2 days at 3 FM lanes; step 8 + later = 113 h.
+  - Disk (37): A hot 186 / cold 232 / root 80 GB vs free 168 / 219 / 285; B hot 430 / cold 554. rf_lane.sh now
+    deletes reads_route/db after the import check (-68 GB); A still leaves 13 / 24 GB: space must be freed (Andrew).
+  - Sent to taxfold for Andrew: header option (A / B / C-write / C-table / C-in-place), disk source, REFDB (i) pin
+    production 12,844 (my lean) vs (ii) union, withdraw/trim rule; step-8 reuse needs cluster.py edit + (i).
+  - Nothing else starts before Andrew answers. Removable after his decision: rf_control (24.4 GB hot + 1.5 /),
+    rf_control_pinned (23.1 + 1.5), rf_control_e1pinned (0.45), headerC (5 MB). Gate merged run is redone with
+    the chosen REFDB.

@@ -1,0 +1,162 @@
+# Refine-first merge: gate sample R2_restored_D_shore
+
+2026-12-27, MAG pipeline session.
+Andrew approved adding the 265 refine-first genomes and the swap in R2_restored_D_shore on 2026-12-26 at 10:44 PM CST (via taxfold).
+He asked that only what changes be computed again.
+This report gives the gate sample's measured time and disk, checks its results, and projects the other samples.
+No other sample has started.
+
+## In short
+
+- **The merge works on the gate sample.**
+  The merged run keeps 32 production MAGs unchanged, trims 4, withdraws 2 and adds 5 (38 -> 41 MAGs).
+  It links 1,263 of 1,276 step-7 genomes from production and rebuilds 13.
+- **Today's code reproduces production exactly.**
+  Given production's reference set (12,844 genomes), every table from step 6 to the clearinghouse is identical, including the step-8 read map (48.8 million lines).
+  The only difference is in the step-7 genomes' header fields (taxonomy, scientific name, domain), which the converter has written differently since its 12-16 fix.
+  Without that pin, the one reference genome fetched for an added MAG changes 12% of the step-8 contig hits.
+- **Reuse saves disk, not time.**
+  Each sample still takes about 2.5 to 7 hours, because steps 8 to the clearinghouse are recomputed in full.
+  For the 37 samples that change (SF2_C_D1 gains nothing), that is about 154 lane-hours: about 2.2 days at 3 lanes on FM.
+  Step-7 reuse saves about 4 lane-hours in total, but 16 GB of disk per sample.
+- **Disk is the limit.**
+  Even with reuse, the 37 samples need about 420 GB on /mnt/hot and /mnt/cold together, and 387 GB are free.
+  Without reuse they need about 980 GB.
+- **Four decisions for Andrew** (end of this report): the genome headers, where the disk comes from, the reference set, and the withdraw/trim rule.
+
+## What ran
+
+| Run | What it is | Reference set | Code |
+|---|---|---|---|
+| production (`salterns_all/R2_restored_D_shore.combined_031`) | today's production, 38 MAGs | 12,844 genomes | step 7 of 12-15, greedy of 12-20 |
+| control (`salterns_rf/R2_restored_D_shore.rf_control`) | production's MAGs, everything recomputed (option B) | 12,845 | snapshot rf_2026-12-27b |
+| merged (`salterns_rf/R2_restored_D_shore.rf`) | the merge, step-7 genomes linked from production (option A) | 12,845 | rf_2026-12-27b |
+| pinned arm (`salterns_rf/R2_restored_D_shore.rf_control_pinned`) | the control again, with production's reference set from step 7 on | 12,844 | rf_2026-12-27b |
+
+The control and the merged run searched one genome more than production: 1914406.3 (4.6 Mbp).
+The refine step for one of the added MAGs fetched it into the shared reference cache at 12-26 11:30 PM CST.
+The reference set (REFDB) is every genome in that cache, so it grows whenever a refine run fetches one.
+
+## Verification
+
+| Check | Result |
+|---|---|
+| Control vs production, step 6 (contig calls, gate, 14,095,767 read calls, today's read classifier) | identical |
+| Control vs production, step 7 | E1 differs for 1,685 of the queries (1,300 of them hit 1914406.3; the rest change because one more genome shifts the split index); 86 of 84,007 routing rows differ (83 involve 1914406.3) |
+| Pinned arm vs production, step 7 | E1 (1,583,367 lines), E2, pool and routing identical; all 1,281 genomes identical once the header fields are masked |
+| Pinned arm vs production, steps 8 to clearinghouse | identical: step-8 contig map (1,555,973 lines) and read map (48,824,037), greedy (6,840 clusters, 38 MAG credit rows, 13,985,618 fragment rows), pool QC, clearinghouse calls (44,024); production's saved contig-search tables accepted for its queries |
+| Control vs production, steps 8 to clearinghouse | 12% of step-8 contig hits, 10 of 38 MAG credit rows and 17 of 44,024 clearinghouse calls differ; the control and the pinned arm run the same code, so the extra reference genome causes all of it |
+| Merged vs control, step 7 | 1,274 shared genomes, all identical once the header fields are masked; the 11 it rebuilt are byte-identical to the control's (their provenance records differ only in key order) |
+| Header rewrite (option C) on production's genomes vs the control's rebuild | 1,278 of 1,278 byte-identical |
+| Merged run's MAGs | contig sets disjoint; 923 contigs move from the unbinned pool into the added MAGs |
+
+**The header fields.**
+Production's step-7 genomes were built with the converter of before 12-16 (bvbrc_to_kbase_genome 066f41f1).
+Today's (f6740bc0) takes the domain and ranks from the NCBI taxonomy.
+In this sample it changes the domain of 409 of 1,281 step-7 genomes from Bacteria to Archaea, the scientific name of 1,176 (a family name becomes a species name), and the taxonomy string of all of them.
+Feature content and probabilities are unchanged in every genome.
+Production's greedy stage (12-20) already ran with today's converter, but it defers its genome objects to the export, so the step-7 genomes are the only written genome objects that carry the old headers.
+No pipeline stage reads these fields; the genome objects carry them to KBase, where the domain can choose a genome's model template.
+This is the repair left open after the 12-16 converter fix.
+
+## Time
+
+Gate sample, minutes per stage. FM's load was 2 to 14 (of 64 threads) from step 7 on, and about 40 to 50 during step 6.
+
+| Stage | Production | Control (B) | Merged (A) | Peak RAM |
+|---|---|---|---|---|
+| recruit + recruit-qc (step 6, contigs) | 20.8 | 24.2 | 17.3 | 9.5 GB |
+| reads on FM's GPU (map + import) | - | 4.7 | 4.6 | 7.3 GB |
+| step 7 (fragments) | 34.3 | 27.9 | 21.4 | 37 GB |
+| step 8 (cluster: contig and read maps) | 63 | 65.8 | 64.7 | 54 GB |
+| greedy | - | 14.8 | 14.3 | 8.1 GB |
+| cluster-pool | - | 20.1 | 19.2 | 8.9 GB |
+| clearinghouse (local) | - | 8.7 | 8.8 | 11 GB |
+| clearinghouse contig search on poplar | - | 4.1 | 8.8 | - |
+| **total** | | **171** | **160** | |
+
+- Step 6 is recomputed under every option because the MAG sets change; the difference between the control and the merged run there follows FM's load at the time, not the merge.
+- In step 7 the E1 search takes 16 min in both runs; the merged run saves only the genome builds (3 min instead of 9.5).
+- Production's records for step 8 and later are not compute times (step 8 was adopted from an earlier run; greedy and later are a 12-20 rerun over saved tables). Its step-8 time comes from its file times.
+- Production's saved clearinghouse tables do not apply to new queries, so each sample needs the contig search on poplar again (4 to 9 min, 8 threads).
+
+**The other samples.**
+Each sample is scaled from its own production run (its step-7 and step-8 times and the size of its read map), not from 38 copies of this one, which is one of the smallest.
+
+| Lane-hours, 37 samples | A (link) | B (rebuild) |
+|---|---|---|
+| step 6 (recruit, reads on GPU) | 22.3 | 22.3 |
+| step 7 | 14.5 | 18.9 |
+| step 8 | 67.0 | 67.0 |
+| greedy, cluster-pool, clearinghouse | 46.0 | 46.0 |
+| contig search on poplar | 4.0 | 4.0 |
+| **total** | **154** | **158** |
+
+- Per sample: 2.3 to 6.9 hours (median 4.2). The longest are SF2_A_H2O and R1_A_H2O.
+- Wall time: about 2.2 days at 3 lanes on FM. Step 8 peaks at 54 GB, so 3 lanes fit beside FM's 20 GB floor. A fourth lane would need step 8 on TF (91 GB RAM), with the reference genomes (45 GB) copied there.
+- The option C variants add about 4 minutes per sample to A.
+- SF2_C_D1 gains no genome and holds none of the three MAGs under the CheckM1 floor, so it keeps its production outputs; under B or C only its headers would be redone.
+
+## Disk
+
+Gate sample, GB of new blocks on disk (du; a hard-linked file counts once, with production).
+
+| Output | Control (B) | Merged (A) |
+|---|---|---|
+| run folder on / (step 6) | 1.5 | 1.6 |
+| step 7 | 16.9 | 0.7 (16.8 apparent; the rest is linked) |
+| step 8 | 3.5 | 3.5 |
+| greedy, pool, clearinghouse | 2.6 | 2.6 |
+| step-6 read work (`reads_route`: a copy of the recruit database + the read calls) | 1.3 | 1.4 |
+| **total** | **25.9** | **9.8** |
+
+The other 37 samples, projected the same way (new outputs go to the disk of the sample's production step 7, which hard links need: 17 samples on /mnt/hot, 20 on /mnt/cold):
+
+| GB | free now | A (link) | B (rebuild) |
+|---|---|---|---|
+| / | 285 | 80 | 80 |
+| /mnt/hot | 168 | 186 | 430 |
+| /mnt/cold | 219 | 232 | 554 |
+
+- **A does not fit as it stands**, and B needs about 600 GB more than is free.
+- The copy of the recruit database in `reads_route` (about 68 GB over the 37 samples) is only needed until the reads are imported. The lane will delete it after the import check: it is our own working copy, and the database stays in the run folder.
+  With that, A needs 155 of 168 GB on /mnt/hot and 195 of 219 GB on /mnt/cold. That leaves 13 GB and 24 GB, too little for disks other sessions also write to.
+- Compressing outputs frees little here: step 8 and later are already gzip, parquet or npz. The large uncompressed files are the step-7 genome JSONs (573 GB in production; zstd -6 cuts them to 32%), but under A they are shared with the new runs.
+
+## Decisions for Andrew
+
+1. **Genome headers of step 7.**
+   - (A) Link production's genomes: their headers stay as production's are today (pre-12-16 converter).
+   - (B) Rebuild step 7: uniform new headers, +17 GB per sample. Does not fit on disk.
+   - (C) Link the genomes and redo only the header fields; tested on the gate sample (equal to a rebuild, 4 min per sample). Three ways to store it:
+     - write corrected copies: the same disk as B;
+     - a table of corrected headers that the export applies: no disk, but every other reader of the files sees the old headers, so I advise against it;
+     - rewrite the header fields in place in the shared files, keeping the old headers in a table: no extra disk, and production's own step-7 genomes (all 39 samples) get the corrected headers too. This changes production's files, reversibly. Not built yet; it must write one file at a time so that a crash cannot leave a file half written.
+   - My suggestion: C in place if changing production's header fields is acceptable; otherwise A now and the header repair as its own decision later.
+2. **Disk.**
+   Every option needs space freed on /mnt/hot and /mnt/cold first, about 50 GB or more beyond what the lane frees itself.
+   Candidates, all for Andrew to choose:
+   - each sample's superseded production outputs (step 6, step 8 and later: about 10 GB per sample; for the 37, 138 GB on /mnt/hot, 173 GB on /mnt/cold and 73 GB on /), deleted or moved off FM once its new run is verified;
+   - my verification runs (control, pinned arm and the E1-only arm: about 48 GB on /mnt/hot, 3 GB on /), once he has decided;
+   - moving data to TF's main disk (414 GB free; not the 8 TB drive) or to poplar scratch.
+3. **Reference set for the 37 samples.**
+   - (i) Production's 12,844 genomes: the gate shows this reproduces production exactly, so every difference in the new runs comes from the merge itself. It leaves out the references fetched for the added genomes. That does not touch the added MAGs' own contigs; only unbinned fragments of related organisms are then placed against other references.
+   - (ii) One fixed list for all samples: production's plus every reference the 37 preps fetch. This is production's own rule (every genome in the cache), so the added genomes' references are searched too. About 12% of step-8 contig hits then shift in every sample, as in the control, because the split index changes.
+   - Either way the list is fixed before the 37 runs start (all preps first), and the gate sample's merged run is redone with it (2.7 h). The preps add references to the shared cache, as refine runs always have; any other run that does not pin the reference set then sees a larger one.
+   - I lean to (i): what the 265 genomes change can then be read directly, and it is the setting the gate verified. Growing the reference set can come later as its own step (for example with the novel-database rebuild).
+4. **Withdraw or trim** a failing production bin that shares contigs with added genomes.
+   Proposed rule: withdraw it when the added genomes hold at least half of its bp, otherwise trim the shared contigs. In this sample: 2 withdrawn, 4 trimmed.
+
+Also possible, not built: reusing step-8 hits of unchanged queries, which taxfold asked for.
+Step 8 and later are 113 of the 154 lane-hours.
+Reuse needs an edit to cluster.py (Andrew's approval) and works only with reference set (i), since a changed set shifts the split index.
+The saving is not measured; perhaps 20 to 30 lane-hours.
+
+## Notes
+
+- Step-6 scores of the added genomes: CheckM1 equals taxfold's table; CheckM2 and GUNC differ by up to 1.5 points (a DIAMOND batch effect). checkm1-fixed was not needed (no MAG's contigs changed between the first and last iteration).
+- Running from a code snapshot rewrote the shared lineage table cache/refdb/lineages.tsv once (12-27 1:03 AM CST, 12,845 rows), because its stamp records file paths. The content is deterministic; the pinned arm, from the same snapshot, did not rewrite it.
+- The merged runs hard-link production's step-7 genomes, so the two stay coupled: deleting or compressing one copy frees nothing while the other exists.
+- A pinned step 7 (`--refdb-gids`) records itself as a pilot, and step 8 refuses a pilot unless `--allow-partial-step7` is given (recorded). Choice 3(i) would use this for every sample.
+- The pinned arm took the same time as the control (step 7 27.5 min, step 8 64.8, greedy 14.6, cluster-pool 19.7, clearinghouse 8.7) and needed no poplar search.
+- Records: `gate_R2D/` (comparisons, among them `pinned_vs_production.json`; `gate_numbers.json`, `project_38.json`); scripts `compare_runs.py`, `gate_numbers.py`, `project_38.py`, `header_redo.py`; lane `mag_pipeline/tools/rf_lane.sh`.

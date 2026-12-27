@@ -133,8 +133,11 @@ ok = be == "gpu" and n == job["unbinned_pairs"] and now == dbh
 print(f"verify: backend {be}, classified {n} vs job {job['unbinned_pairs']}, db hash same {now == dbh}: {'OK' if ok else 'BAD'}")
 sys.exit(0 if ok else 3)
 PY
+  # the read job's inputs and its copy of the recruit database (rsync above; the run keeps recruit/db, which the
+  # check above hashed) are not needed once the calls are imported: ~1.2 GB per sample
   rm -f "$W/out/unbinned_1.fq.gz" "$W/out/unbinned_2.fq.gz"
-  log "reads imported and verified"
+  rm -rf "$W/db"
+  log "reads imported and verified (removed the job's copy of the recruit database)"
 fi
 
 # 3. heavy outputs on $HOT

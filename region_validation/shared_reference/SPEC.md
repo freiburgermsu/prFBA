@@ -1612,6 +1612,10 @@ pipeline, made with knowledge of that failure.
      which drops them. Upstream `MSGapfill.integrate_gapfill_solution` applies them.
    - Each gapfilled row now records `reversed_proposed` and `reversed_applied`.
 
+*Note, 2026-12-22: both are now the defaults. `phenotype_arm.MST` is the detached `21a8084`
+checkout and `--integrate-reversals` is on. To reproduce the pre-registered run, pass
+`--templates` with a checkout of `2294299` and `--no-integrate-reversals`.*
+
 **What does not change.**
 - the genome selection: same seed, the same 1,000 and 200 genomes;
 - the arms, pipelines, readouts, ladders and media;

@@ -217,6 +217,27 @@ def _gapfill(B, draft, cls):
                  "n_tests": len(tests)}
 
 
+class GatedModel(Exception):
+    """The gapfilled model makes ATP or biomass from water and protons alone."""
+
+
+def _energy_gate(model):
+    """phenotype_arm.sanity_gate, on a copy so the model's own solver is not used: maximum
+    biomass and ATP hydrolysis with only water and protons exchanged. Both must be 0; a model
+    without a solution there does not pass either (sanity_gate counts that as 0)."""
+    m = model.copy()
+    for r in m.boundary:
+        if r.id.startswith("EX_"):
+            r.bounds = (-100.0, 100.0) if r.id in ("EX_cpd00001_e0", "EX_cpd00067_e0") else (0.0, 100.0)
+    out = {}
+    for key, rid in (("empty_biomass", "bio1"), ("empty_atp", "ATPM_c0")):
+        m.objective = rid
+        v = m.slim_optimize()
+        out[key] = None if v != v else float(v)
+    out["pass"] = all(v is not None and v < 1e-6 for v in out.values())
+    return out
+
+
 def _max_growth(model):
     from modelseedpy.core.msmodelutl import MSModelUtil
     from modelseedpy.fbapkg.elementuptakepkg import ElementUptakePkg
@@ -329,6 +350,9 @@ def run_one(job):
         dk.id = asv
         gfm, gfrec = _gapfill(B, dk, rec["template"])
         rec["gapfill"] = gfrec
+        rec["energy_gate"] = _energy_gate(gfm)
+        if not rec["energy_gate"]["pass"]:
+            raise GatedModel(str(rec["energy_gate"]))
         rec["timing"]["gapfill"] = round(time.time() - t, 1)
         fp = {arm: PO.feature_probabilities_from_genome(f"{C.BUILDS[dep][arm]}/genome_objects/{asv}.json")
               for arm in ("kn", "e3")}
@@ -389,7 +413,7 @@ def run_one(job):
             rec["write_warning"] = str(exc)[:200]
     except Exception as exc:  # noqa: BLE001
         import traceback
-        rec["status"] = "error"
+        rec["status"] = "gated" if isinstance(exc, GatedModel) else "error"
         rec["error"] = f"{type(exc).__name__}: {str(exc)[:400]}"
         rec["traceback"] = traceback.format_exc()[-2000:]
     rec["timing"]["total"] = round(time.time() - t0, 1)
@@ -578,7 +602,7 @@ def main():
             C.dump({"_meta": {"note": "downstream_e3 part 3 sample"}, **sets}, B.SETS_PATH)
             B.stage_templates()
         todo = [j for j in jobs if not (os.path.exists(f"{RES}/{j['dep']}/{j['asv']}.json") and
-                                        json.load(open(f"{RES}/{j['dep']}/{j['asv']}.json")).get("status") == "ok")]
+                                        json.load(open(f"{RES}/{j['dep']}/{j['asv']}.json")).get("status") in ("ok", "gated"))]
         if a.limit is not None:
             todo = todo[:a.limit]
         C.log(f"part 3: {len(jobs)} genomes in the sample, {len(todo)} to run, {a.workers} workers")

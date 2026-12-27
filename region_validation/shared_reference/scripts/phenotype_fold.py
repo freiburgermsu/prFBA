@@ -547,14 +547,15 @@ def donor_pick(rng, ref_genomes, panel_g, gid, rank, exclude_rank=None):
 
 
 # ----------------------------------------------------------- worker: model construction
-_WORKER = {"ready": False, "integrate_reversals": False}
+_WORKER = {"ready": False, "integrate_reversals": True}
 
 
 def use_templates(template_dir):
     """Read every ModelSEED template from `template_dir` (a checkout of
     ModelSEEDTemplates' templates/v7.0/) instead of phenotype_arm.MST. SPEC amendment
     A-C12 (2026-10-27) runs both phenotype passes on commit 21a8084, the five-reaction
-    fix; with no --templates the harness reads phenotype_arm.MST exactly as before."""
+    fix, which is also phenotype_arm.MST, the default, since 2026-12-22. The
+    pre-registered run read main 2294299: pass a checkout of it to reproduce that run."""
     m = pa()
     if template_dir:
         m.MST = os.path.abspath(template_dir).rstrip("/") + "/"
@@ -562,7 +563,7 @@ def use_templates(template_dir):
     return m.MST
 
 
-def worker_init(msd_path, quiet=True, template_dir=None, integrate_reversals=False):
+def worker_init(msd_path, quiet=True, template_dir=None, integrate_reversals=True):
     import logging
     if quiet:
         for name in ("modelseedpy", "cobra", "optlang"):
@@ -1603,11 +1604,13 @@ def parse_args(argv=None):
     ap.add_argument("--force", action="store_true", help="ignore and overwrite existing rows")
     ap.add_argument("--templates", default=None, metavar="DIR",
                     help="read the ModelSEED templates from DIR (a ModelSEEDTemplates "
-                         "templates/v7.0/ checkout) instead of phenotype_arm.MST; SPEC "
-                         "amendment A-C12 uses commit 21a8084")
-    ap.add_argument("--integrate-reversals", action="store_true",
+                         "templates/v7.0/ checkout) instead of phenotype_arm.MST, which is "
+                         "commit 21a8084 (SPEC amendment A-C12); the pre-registered run "
+                         "read main 2294299")
+    ap.add_argument("--integrate-reversals", action=argparse.BooleanOptionalAction, default=True,
                     help="apply the gapfiller's reversed reactions as well as its new ones "
-                         "(SPEC amendment A-C12; off reproduces the pre-registered runs)")
+                         "(SPEC amendment A-C12; on by default since 2026-12-22, and "
+                         "--no-integrate-reversals reproduces the pre-registered runs)")
     ap.add_argument("--only-genomes", default=None, metavar="ID,ID",
                     help="after the usual stratified selection of --n-genomes, build only "
                          "these genome ids (targeted reruns and checks; the selection and "

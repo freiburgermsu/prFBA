@@ -45,7 +45,10 @@ from modelseedpy.core.msmedia import MSMedia
 from modelseedpy.core.mstemplate import MSTemplateBuilder
 
 MSD = "/home/freiburger/Documents/ModelSEEDDatabase"
-MST = "/home/freiburger/Documents/ModelSEEDTemplates/templates/v7.0/"
+# Commit 21a8084, five reactions restricted to their forward direction (the ATP-from-nothing fix);
+# a detached checkout, because other sessions move the shared ModelSEEDTemplates tree. Until
+# 2026-12-22 the default was that shared tree, without the fix.
+MST = "/home/freiburger/Documents/ModelSEEDTemplates-c12run/templates/v7.0/"
 TEMPLATE_FILES = {"gramneg": "GramNegModelTemplateV7.json",
                   "grampos": "GramPosModelTemplateV7.json",
                   "archaea": "ArchaeaTemplateV6.json",

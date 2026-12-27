@@ -122,6 +122,23 @@ from the sizes recorded at build time, or do not end like JSON, is built again; 
 in the pipeline cache that does not parse (build_genome trusts any existing file) is moved
 aside (<gid>.json.corrupt.<time>.<pid>, when last written >= 2 min ago) and fetched again.
 
+Reuse (--reuse-from OLD_RUN, 2026-12-26; taxfold relaying Andrew, 12-26 10:44 PM CST: recompute
+only what changes). The hits are always searched again (E1's cost is its index, ~75 s per 4-Gbp
+part whatever the number of queries; E2's is loading the database), so reuse covers only the
+genomes. A key is linked from OLD_RUN's synth/ instead of built when every check holds: OLD_RUN's
+build used the same knobs, VERSION and gene-DNA setting (its progress key is recomputed from its
+map.json / search.json keys and the current knobs); the key's canonical record from OLD_RUN's
+selection equals the new one; the old entry is a complete build (_entry_problem) whose files
+still have the sha256 recorded at build time; every source genome's pfunc_estimator.source_digest
+in the genome cache equals the one OLD_RUN recorded and its cache file was not written after the
+old genome file; the gene-DNA store is the same and no source's store file is newer than the old
+genome file. The key's files (KEY_FILES: genome, provenance, genome_objects and taxonomies copies)
+are hard links to OLD_RUN's (same filesystem only: across filesystems the run refuses, it never
+copies), and the entry records reused_from with its paths rewritten to this run. The builder
+writes in place, so before any build every file of the key that is a hard link or a symbolic
+link is unlinked first (whether or not --reuse-from is given): a rebuild never writes into
+another run's file. Linked runs share those files: nothing may edit one of them in place.
+
 Run: ~/Documents/py_venv/bin/python -m mag_pipeline fragments --run-dir RUN [--min-len-e1 N
 --min-len-e2 N] [--threads 4]; full-scale runs through `fragments-launcher` (a systemd-run
 unit with the estimates in its header). Resources (measured in the 2026-12-03 pilot, RATES):
@@ -1157,6 +1174,157 @@ def _entry_problem(synth, e, want):
     return _outputs_problem(synth, e)
 
 
+#: the files one key's build writes under synth/ (build_for_asv runs with cwd == synth: the genome
+#: and its provenance, named by the entry, and the converter's genome_objects and taxonomies
+#: copies); _output_files stamps the first three
+KEY_FILES = ("{genome_file}", "{provenance_file}", "genome_objects/{key}.json",
+             "taxonomies/{key}.json")
+
+
+def _key_files(key, e):
+    """KEY_FILES of one key as paths relative to synth/ (the entry's names when it has them)."""
+    e = e or {}
+    vals = {"key": key, "genome_file": e.get("genome_file") or f"{key}.json",
+            "provenance_file": e.get("provenance_file") or os.path.join("provenance",
+                                                                        f"{key}.json")}
+    return list(dict.fromkeys(os.path.normpath(t.format(**vals)) for t in KEY_FILES))
+
+
+def _unlink_shared(synth, key, e):
+    """Unlink every file of the key that is a hard link (st_nlink > 1) or a symbolic link, so the
+    builder, which writes in place, makes new files instead of writing into another run's
+    (module docstring, Reuse). Returns the paths unlinked."""
+    out = []
+    for rel in _key_files(key, e):
+        p = os.path.join(synth, rel)
+        if os.path.islink(p) or (os.path.isfile(p) and os.stat(p).st_nlink > 1):
+            C.check_writable(p)
+            os.unlink(p)
+            out.append(rel)
+    if out:
+        for d in sorted({os.path.dirname(os.path.join(synth, r)) for r in out}):
+            _fsync_dir(d)
+        C.log(f"{key}: unlinked {len(out)} shared file(s) before building", "fragments")
+    return out
+
+
+def _source_digest(gid):
+    """pfunc_estimator.source_digest of the genome cache's dict for gid as build_for_asv loads
+    it (build_synthetic_genomes.load_source_genome); None when the cache has no file."""
+    import build_synthetic_genomes as BSG
+    import pfunc_estimator as PE
+    p = os.path.join(C.GENOME_CACHE, f"{gid}.json")
+    if not os.path.isfile(p):
+        return None
+    return PE.source_digest(BSG.load_source_genome(p))
+
+
+def load_reuse(old_run, *, sample, kn, new_synth):
+    """OLD_RUN's step-7 genomes for --reuse-from (module docstring, Reuse): {run_dir, synth,
+    sel, groups, entries, digests, conflicts, build_key}. Refuses (ValueError / StaleStage /
+    OSError EXDEV) when OLD_RUN is another sample, its build is not compacted, its build used
+    other knobs, VERSION or gene-DNA setting, or its synth/ is on another filesystem."""
+    import errno
+    old_run = os.path.abspath(old_run)
+    O = paths(old_run)
+    for k in ("pool_json", "e1_json", "e2_json", "selection", "progress"):
+        if not os.path.isfile(O[k]):
+            raise FileNotFoundError(f"--reuse-from {old_run}: no {O[k]}")
+    if os.path.exists(O["progress_log"]):
+        raise StaleStage(f"--reuse-from {old_run}: {O['progress_log']} exists (its build did not "
+                         "finish): finish it there first")
+    pool = C.read_json(O["pool_json"])
+    if pool.get("sample") != sample:
+        raise ValueError(f"--reuse-from {old_run}: sample {pool.get('sample')}, not {sample}")
+    bk = _key({"e1": C.read_json(O["e1_json"])["key"], "e2": C.read_json(O["e2_json"])["key"],
+               "knobs": kn, "v": VERSION, **({"gene_dna": 1} if C.GENE_SEQS_STORE else {})})
+    prog = C.read_json(O["progress"])
+    if prog.get("key") != bk:
+        raise StaleStage(f"--reuse-from {old_run}: its genomes were built with other knobs, "
+                         "fragments VERSION or gene-DNA setting (progress key "
+                         f"{prog.get('key')} != {bk})")
+    sel = C.read_json(O["selection"])
+    meta = sel.pop("_meta", {}) or {}
+    if meta.get("knobs") != kn:
+        raise StaleStage(f"--reuse-from {old_run}: its selection used other knobs")
+    if os.stat(O["synth"]).st_dev != os.stat(new_synth).st_dev:
+        raise OSError(errno.EXDEV, f"--reuse-from {old_run}: {O['synth']} is on another "
+                      f"filesystem than {new_synth}; hard links need the same one (put this "
+                      "run's fragments/ there; files are never copied)")
+    return {"run_dir": old_run, "synth": O["synth"], "sel": sel,
+            "groups": group_by_key(sel, sample), "entries": dict(prog.get("entries") or {}),
+            "digests": dict(prog.get("digests") or {}),
+            "conflicts": set(prog.get("conflicts") or []), "build_key": bk}
+
+
+def _canon(obj):
+    return json.dumps(obj, sort_keys=True, default=str)
+
+
+def _try_reuse(R, key, rec, want, synth, memo):
+    """(entry, digests, '') when key can be linked from R (load_reuse) instead of built, else
+    (None, None, reason). memo caches the per-source checks."""
+    om = R["groups"].get(key)
+    if not om:
+        return None, None, "new key"
+    if _canon(canonical_record(om, R["sel"])) != _canon(rec):
+        return None, None, "record differs"
+    oe = R["entries"].get(key)
+    why = _entry_problem(R["synth"], oe, want)
+    if why:
+        return None, None, f"old build: {why}"
+    files = oe.get("files") or {}
+    if "genome" not in files:
+        return None, None, "old build has no file stamps"
+    for role, st in sorted(files.items()):
+        if C.sha256_file(os.path.join(R["synth"], st["path"])) != st["sha256"]:
+            return None, None, f"old {role} file changed since its build"
+    built = os.stat(os.path.join(R["synth"], files["genome"]["path"])).st_mtime_ns
+    gd = oe.get("gene_dna") or {}
+    store = C.GENE_SEQS_STORE or None
+    if (gd.get("store") or None) != store:
+        return None, None, "gene-DNA store differs"
+    for g in want:
+        if g in R["conflicts"] or not R["digests"].get(g):
+            return None, None, "source digest not recorded"
+        p = os.path.join(C.GENOME_CACHE, f"{g}.json")
+        if not os.path.isfile(p) or os.stat(p).st_mtime_ns > built:
+            return None, None, "source cache file written since the build"
+        if store:
+            sp = os.path.join(store, f"{g}.json.gz")
+            if os.path.exists(sp) and os.stat(sp).st_mtime_ns > built:
+                return None, None, "source gene DNA written since the build"
+        if g not in memo:
+            memo[g] = _source_digest(g)
+        if memo[g] != R["digests"][g]:
+            return None, None, "source genome changed"
+    linked = []
+    for rel in _key_files(key, oe):
+        src = os.path.join(R["synth"], rel)
+        if not os.path.isfile(src):
+            continue
+        dst = os.path.join(synth, rel)
+        C.check_writable(dst)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if os.path.lexists(dst):
+            if os.path.isfile(dst) and os.path.samefile(src, dst):
+                linked.append(rel)
+                continue
+            os.unlink(dst)
+        os.link(src, dst)
+        linked.append(rel)
+    for d in sorted({os.path.dirname(os.path.join(synth, r)) for r in linked}):
+        _fsync_dir(d)
+    e = dict(oe)
+    e["genome_path"] = os.path.join(synth, e["genome_file"])
+    e["provenance_path"] = os.path.join(synth, e["provenance_file"])
+    e["genome_object_path"] = os.path.join(synth, "genome_objects", f"{key}.json")
+    e["reused_from"] = {"run_dir": R["run_dir"], "build_key": R["build_key"],
+                        "attempted": oe.get("attempted"), "linked": linked,
+                        "checked": C.now_ct()}
+    return e, {g: R["digests"][g] for g in want}, ""
+
+
 def _quarantine_unreadable(gids, min_age_s=None):
     """Move the pipeline genome-cache files of `gids` that exist but do not parse
     (<gid>.json.corrupt.<time>.<pid>) so the next build places them again (build_genomes
@@ -1289,7 +1457,7 @@ def _append_progress(P, fh, line):
     return fh
 
 
-def build_genomes(run_dir, groups, sel, build_key, *, builder=None):
+def build_genomes(run_dir, groups, sel, build_key, *, builder=None, reuse=None, stats=None):
     """Build every genome key that is not a complete, intact build yet, one key at a time.
 
     Complete = status 'built' from exactly the selected references (build_for_asv calls a
@@ -1303,7 +1471,10 @@ def build_genomes(run_dir, groups, sel, build_key, *, builder=None):
     the stage starts after a crash and when it ends, so a killed build resumes and the cost
     per key does not grow with the number of keys.
     builder(selection, synth_dir, keys) -> (entries, digests, conflicts); default synth.build.
-    Returns ({key: entry}, digests, conflicts, n_built_now)."""
+    reuse: load_reuse's dict (--reuse-from): a key that passes _try_reuse is linked instead of
+    built (one progress line, like a build); stats (a dict) receives {'reused', 'built',
+    'not_reused': {reason: n}}. Before any build the key's linked files are unlinked
+    (_unlink_shared). Returns ({key: entry}, digests, conflicts, n_built_now)."""
     import build_synthetic_genomes as BSG
     P = paths(run_dir)
     _mkdir(P["synth"])
@@ -1314,6 +1485,7 @@ def build_genomes(run_dir, groups, sel, build_key, *, builder=None):
     if n_log or not os.path.isfile(P["progress"]):
         _compact_progress(P, build_key, entries, digests, conflicts)
     n_new, dirty, fh = 0, False, None
+    n_reused, not_reused, memo = 0, collections.Counter(), {}
     try:
         for key in sorted(groups):
             rec = canonical_record(groups[key], sel)
@@ -1329,8 +1501,21 @@ def build_genomes(run_dir, groups, sel, build_key, *, builder=None):
                                                   "entry": e, "digests": {}, "conflicts": []})
                     dirty = True
                 continue
+            if reuse is not None:
+                got, dig, reason = _try_reuse(reuse, key, rec, want, P["synth"], memo)
+                if got is not None:
+                    entries[key] = got
+                    BSG.merge_source_digests(digests, dig, conflicts)
+                    fh = _append_progress(P, fh, {"key": build_key, "genome_key": key,
+                                                  "entry": got, "digests": dig,
+                                                  "conflicts": []})
+                    n_reused += 1
+                    dirty = True
+                    continue
+                not_reused[reason] += 1
             if e:
                 C.log(f"{key}: building again ({why})", "fragments")
+            _unlink_shared(P["synth"], key, e)
             e, dig, conf = _try_build(builder, key, rec, P["synth"])
             missing = [g for g in want if g not in set(_built_gids(e))]
             moved = _quarantine_unreadable(missing) if missing else []
@@ -1360,7 +1545,11 @@ def build_genomes(run_dir, groups, sel, build_key, *, builder=None):
             fh.close()
     if dirty:
         _compact_progress(P, build_key, entries, digests, conflicts)
-    C.log(f"genomes: {len(groups)} keys, {n_new} built now", "fragments")
+    if stats is not None:
+        stats.update(reused=n_reused, built=n_new, not_reused=dict(sorted(not_reused.items())))
+    C.log(f"genomes: {len(groups)} keys, {n_new} built now"
+          + (f", {n_reused} linked from {reuse['run_dir']} (not linked: "
+             f"{dict(not_reused)})" if reuse is not None else ""), "fragments")
     return entries, digests, conflicts, n_new
 
 
@@ -1412,9 +1601,11 @@ def settings_knobs(overrides=None):
 
 def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads=4,
         split_index="4G", refdb_gids=None, max_fragments=None, knobs=None, skip_reads=False,
-        redo_all=False, redo_from=None, until=None, mem_guard=True, e2_db=None, builder=None):
+        redo_all=False, redo_from=None, until=None, mem_guard=True, e2_db=None, builder=None,
+        reuse_from=None):
     """Step 7 for one run (module docstring). Returns summary.json's dict, or None when
-    stopped early by `until` ('pool', 'e1', 'e2', 'select')."""
+    stopped early by `until` ('pool', 'e1', 'e2', 'select'). reuse_from: an earlier run of the
+    same sample whose genomes may be linked (module docstring, Reuse)."""
     run_dir = os.path.abspath(run_dir)
     P = paths(run_dir)
     C.check_writable(P["summary"])
@@ -1532,18 +1723,29 @@ def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads
     build_key = _key({"e1": e1_key, "e2": e2_key, "knobs": kn, "v": VERSION,
                       **({"gene_dna": 1} if C.GENE_SEQS_STORE else {})})
     entries, digests, conflicts = {}, {}, set()
+    reuse_info = None
     if groups:
+        reuse, rstats = None, {}
+        if reuse_from:
+            _mkdir(P["synth"])
+            reuse = load_reuse(reuse_from, sample=pool["sample"], kn=kn, new_synth=P["synth"])
         entries, digests, conflicts, n_new = build_genomes(run_dir, groups, sel, build_key,
-                                                           builder=builder)
+                                                           builder=builder, reuse=reuse,
+                                                           stats=rstats)
         if n_new:
             ran.append("build")
+        if reuse is not None:
+            reuse_info = {"from": reuse["run_dir"], "old_build_key": reuse["build_key"],
+                          "now": rstats,
+                          "linked_keys": sum(1 for k in groups
+                                             if (entries.get(k) or {}).get("reused_from"))}
     routing = finalize_routing(lengths, band, sel, groups, entries, floors)
     _durable(C.write_tsv, P["routing"], routing, ROUTING_COLUMNS)
     if groups:
         write_manifest(run_dir, groups, sel, entries, digests, conflicts, floors, kn,
-                       knobs or {}, pool, gids_sub, e2_db)
+                       knobs or {}, pool, gids_sub, e2_db, reuse=reuse_info)
     summary = _summary(run_dir, pool, floors, kn, knobs or {}, reads, sel, groups, entries,
-                       routing, gids_sub, max_fragments, ran)
+                       routing, gids_sub, max_fragments, ran, reuse=reuse_info)
     _durable(C.write_json, P["summary"], summary)
     C.log(f"routing: {summary['routing']['by_route']}; genomes {summary['genomes']['n_keys']} "
           f"keys ({summary['genomes']['built']} built); stages run now: {ran or 'none'}",
@@ -1638,7 +1840,7 @@ def finalize_routing(lengths, band, sel, groups, entries, floors):
 
 
 def write_manifest(run_dir, groups, sel, entries, digests, conflicts, floors, kn, overrides,
-                   pool, gids_sub, e2_db):
+                   pool, gids_sub, e2_db, reuse=None):
     """synth/manifest.json: _meta provenance + one entry per genome key."""
     import build_synthetic_genomes as BSG
     from . import refdb as RD
@@ -1694,11 +1896,13 @@ def write_manifest(run_dir, groups, sel, entries, digests, conflicts, floors, kn
                            if digests else None),
         "code": C.code_provenance(),
     }
+    if reuse:
+        meta["reuse"] = reuse
     _durable(C.write_json, P["manifest"], {"_meta": meta, **man})
 
 
 def _summary(run_dir, pool, floors, kn, overrides, reads, sel, groups, entries, routing,
-             gids_sub, max_fragments, ran):
+             gids_sub, max_fragments, ran, reuse=None):
     P = paths(run_dir)
     by_eng = collections.defaultdict(collections.Counter)
     for r in routing:
@@ -1777,7 +1981,8 @@ def _summary(run_dir, pool, floors, kn, overrides, reads, sel, groups, entries, 
                     "quarantined": quarantined,
                     "members_per_key": {str(k): v for k, v in sorted(sizes.items())},
                     "bp_own_genome": sum(r["length"] for r in routing
-                                         if r["route"] == "own_genome")},
+                                         if r["route"] == "own_genome"),
+                    **({"reuse": reuse} if reuse else {})},
         "e2_translation": {
             "n_fragments_with_hits": sum(1 for s in e2_sel if s.get("n_accessions")),
             "n_accession_hits": sum(s.get("n_accessions", 0) for s in e2_sel),
@@ -2041,6 +2246,10 @@ def add_cli(sub):
     p.add_argument("--redo-from", choices=STAGES)
     p.add_argument("--until", choices=("pool", "e1", "e2", "select"))
     p.add_argument("--no-mem-guard", action="store_true")
+    p.add_argument("--reuse-from", metavar="OLD_RUN",
+                   help="link the genomes of an earlier run of the same sample whose record, "
+                        "files and sources are unchanged instead of building them (same "
+                        "filesystem; module docstring, Reuse)")
     p.add_argument("--check", action="store_true",
                    help="pre-flight only (floors, reads gate, inputs; writes nothing): print "
                         "the result as JSON, exit non-zero on a refusal")
@@ -2077,7 +2286,8 @@ def _cli_fragments(a):
         study_report=a.study_report, threads=a.threads, split_index=a.split_index,
         refdb_gids=_read_ids(a.refdb_gids), max_fragments=a.max_fragments,
         knobs=dict(parse_knob(x) for x in a.knob), skip_reads=a.skip_reads,
-        redo_all=a.redo, redo_from=a.redo_from, until=a.until, mem_guard=not a.no_mem_guard)
+        redo_all=a.redo, redo_from=a.redo_from, until=a.until, mem_guard=not a.no_mem_guard,
+        reuse_from=a.reuse_from)
 
 
 def _cli_launcher(a):

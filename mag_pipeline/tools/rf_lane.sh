@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# One merged refine-first run (mag_pipeline.rfmerge.build) from step 6 to the clearinghouse, with today's code
+# (prFBA mag_pipeline, 2026-12-26). Andrew 2026-12-26 10:44 PM CST via taxfold: add the 265 refine-first genomes,
+# computing again only what changes.
+#   [REUSE_FROM=<production run>] [CODE=<code snapshot>/prFBA] rf_lane.sh <merged run dir>
+#   (CODE: the prFBA tree the stages import, default the live one; tools/code_snapshot.sh makes a frozen one)
+#   1. pipeline run --until recruit-qc --no-reads: step 6's contig stage and recruit-qc (gate must read 'applied');
+#   2. step 6's reads on FM's GPU, as production (/mnt/hot/magp_reads_gpu_fm/fm_route.sh): recruit-reads-job,
+#      tools/reads_job_remote.py --backend gpu with the read classifier of snapshot reads_route_2026-12-05 (the code
+#      production's reads were classified with), recruit-import-reads (today's recruit: credit tiers), then the
+#      gate and the same verification (backend gpu, pairs = the job's unbinned pairs, recruit DB hash unchanged);
+#   3. fragments/ and clusters/ placed on $HOT/<run>/ (symlinks, as production's); greedy/, pool/ and
+#      clearinghouse/ follow clusters/ (runs.place_beside_clusters). With REUSE_FROM, $HOT defaults to
+#      <the filesystem of REUSE_FROM's fragments>/magp_rf, so step 7 can hard-link its unchanged genomes;
+#   4. pipeline run --until clearinghouse (cluster maps the reads too); with REUSE_FROM, step 7 runs with
+#      --reuse-from REUSE_FROM (fragments.py, Reuse: hits searched again, unchanged genomes linked);
+#   5. the clearinghouse contig search: production's saved tables (SAVED/<sample>) when this run's queries are the
+#      same set (clearinghouse import-hits' checks), else the export's contigs/run_skani.sh on poplar (~5 min,
+#      8 threads, nice 10), imported with the same checks; then summarize.
+# Every step's wall time, peak RSS and FM's load average at its start and end go to <run>/logs/rf_lane.timing.tsv;
+# disk use at the end to rf_lane.du.tsv (new_kb: blocks not shared with REUSE_FROM's files, du counting each
+# hard-linked inode once). Touch <run>/STOP to stop before the next step. Exit 0 only when every step finished.
+set -uo pipefail
+RUN=$(realpath "$1")
+NAME=$(basename "$RUN")
+THREADS=${THREADS:-8}
+REUSE_FROM=${REUSE_FROM:-}
+[ -n "$REUSE_FROM" ] && REUSE_FROM=$(realpath "$REUSE_FROM")
+if [ -z "${HOT:-}" ]; then
+  if [ -n "$REUSE_FROM" ]; then HOT=$(df --output=target "$(readlink -f "$REUSE_FROM/fragments")" | tail -1)/magp_rf
+  else HOT=/mnt/hot/magp_rf; fi
+fi
+SAVED=${SAVED:-/mnt/hot/magp_greedyB/hits_saved}
+PRFBA=$HOME/Documents/prFBA
+CODE=${CODE:-$PRFBA}
+SNAP_READS=$PRFBA/mag_pipeline/runs/code_snapshots/reads_route_2026-12-05/prFBA
+PY=$HOME/Documents/py_venv/bin/python
+MM2=$HOME/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2
+export MAGP_GTDB_SKANI_DB=$PRFBA/skani_db/skani_gtdb_r226-v0.3 GIT_OPTIONAL_LOCKS=0
+L=$RUN/logs; W=$HOT/$NAME/reads_route
+mkdir -p "$L" "$W"
+TIMING=$L/rf_lane.timing.tsv
+[ -e "$TIMING" ] || printf 'step\tstart\tend\twall_s\tmaxrss_kb\trc\tload_start\tload_end\n' > "$TIMING"
+log() { echo "[rf_lane $NAME $(date '+%F %T %Z')] $*" | tee -a "$L/rf_lane.log"; }
+load() { cut -d' ' -f1-3 /proc/loadavg | tr ' ' '/'; }
+step() {   # step <name> cmd...
+  local name=$1; shift
+  [ -e "$RUN/STOP" ] && { log "STOP file: stopping before $name"; exit 4; }
+  log "$name: $*"
+  local s0 l0; s0=$(date '+%F %T %Z'); l0=$(load)
+  /usr/bin/time -o "$L/.time.$name" -f "%e\t%M" "$@" >> "$L/rf_lane.$name.log" 2>&1
+  local rc=$?
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$s0" "$(date '+%F %T %Z')" "$(tail -1 "$L/.time.$name")" "$rc" \
+    "$l0" "$(load)" >> "$TIMING"
+  [ $rc -eq 0 ] || { log "FAILED $name rc=$rc (see $L/rf_lane.$name.log)"; exit $rc; }
+}
+gate() { $PY -m mag_pipeline pipeline gate-check --run-dir "$RUN" > "$L/gate_$1.log" 2>&1 || return 1
+  awk '/"state": *"/ && !f {f=1; print}' "$L/gate_$1.log" | grep -Eq '"state": *"applied"'; }
+cd "$CODE" || exit 1
+log "code $CODE; HOT $HOT; REUSE_FROM ${REUSE_FROM:-none}"
+
+# 1. step 6 contigs + recruit-qc
+step recruit_contigs $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
+  --until recruit-qc --no-reads
+gate before || { log "FAILED: gate not applied after recruit-qc"; exit 1; }
+
+# 2. step 6 reads on the GPU
+if ! grep -q '"backend": "gpu"' "$RUN/recruit/summary.json" 2>/dev/null; then
+  DBH=$($PY -c "import json,sys; print(json.load(open(sys.argv[1]))['hash'])" "$RUN/recruit/db/build_key.json")
+  step reads_job $PY -m mag_pipeline recruit-reads-job --run-dir "$RUN"
+  rsync -a --exclude '*.mmi' "$RUN/recruit/db/" "$W/db/"
+  step reads_gpu env OMP_NUM_THREADS=2 nice -n 10 $PY "$SNAP_READS/mag_pipeline/tools/reads_job_remote.py" \
+    --job "$RUN/recruit/reads/job" --db "$W/db" --out "$W/out" --code "$SNAP_READS" --minimap2 "$MM2" \
+    --backend gpu --threads 2 --python "$PY"
+  step reads_import $PY -m mag_pipeline recruit-import-reads --run-dir "$RUN" --calls "$W/out/reads_all"
+  gate after || { log "FAILED: gate not applied after the read import"; exit 1; }
+  $PY - "$RUN" "$DBH" <<'PY' >> "$L/rf_lane.log" 2>&1 || { log "FAILED: read import verification"; exit 3; }
+import json, sys
+run, dbh = sys.argv[1], sys.argv[2]
+r = json.load(open(run + "/recruit/summary.json"))["reads"]
+job = json.load(open(run + "/recruit/reads/job/job.json"))
+now = json.load(open(run + "/recruit/db/build_key.json"))["hash"]
+be, n = (r.get("classify") or {}).get("backend"), r.get("classified_pairs")
+ok = be == "gpu" and n == job["unbinned_pairs"] and now == dbh
+print(f"verify: backend {be}, classified {n} vs job {job['unbinned_pairs']}, db hash same {now == dbh}: {'OK' if ok else 'BAD'}")
+sys.exit(0 if ok else 3)
+PY
+  rm -f "$W/out/unbinned_1.fq.gz" "$W/out/unbinned_2.fq.gz"
+  log "reads imported and verified"
+fi
+
+# 3. heavy outputs on $HOT
+for d in fragments clusters; do
+  if [ ! -e "$RUN/$d" ]; then mkdir -p "$HOT/$NAME/$d" && ln -s "$HOT/$NAME/$d" "$RUN/$d"; fi
+done
+
+# 4. steps 7 to the clearinghouse
+FARGS=()
+[ -n "$REUSE_FROM" ] && FARGS=(--args "fragments=--reuse-from $REUSE_FROM")
+step steps7_ch $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
+  --until clearinghouse "${FARGS[@]}"
+
+# 5. the clearinghouse contig search
+SAMPLE=$($PY -c "import json,sys; print(json.load(open(sys.argv[1]))['sample'])" "$RUN/run.json")
+CH=$RUN/clearinghouse
+if $PY -m mag_pipeline clearinghouse import-hits --run-dir "$RUN" --from "$SAVED/$SAMPLE" \
+     >> "$L/rf_lane.ch_import_saved.log" 2>&1; then
+  log "clearinghouse: production's saved tables qualify for this run's queries (imported from $SAVED/$SAMPLE)"
+else
+  log "clearinghouse: production's saved tables do not qualify ($(tail -1 "$L/rf_lane.ch_import_saved.log")): poplar"
+  PD=/scratch1/afreiburger/magp_rf/$NAME/contigs
+  log "poplar: $(ssh poplar 'uptime' 2>&1)"
+  ssh poplar "mkdir -p $PD && rm -f $PD/run.log $PD/hits_*" || { log "FAILED: poplar mkdir"; exit 5; }
+  rsync -a "$CH/export.json" "$CH/contigs/queries.fa" "$CH/contigs/run_skani.sh" "poplar:$PD/" \
+    || { log "FAILED: rsync to poplar"; exit 5; }
+  s0=$(date '+%F %T %Z'); l0=$(load); t0=$(date +%s)
+  ssh poplar "cd $PD && setsid nohup bash run_skani.sh > run.out 2>&1 < /dev/null &" || { log "FAILED: poplar start"; exit 5; }
+  until ssh poplar "grep -q 'all done' $PD/run.log" 2>/dev/null; do
+    [ $(( $(date +%s) - t0 )) -gt 7200 ] && { log "FAILED: poplar skani not done after 2 h ($PD)"; exit 5; }
+    sleep 30
+  done
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' ch_poplar_skani "$s0" "$(date '+%F %T %Z')" "$(( $(date +%s) - t0 ))" \
+    "" 0 "$l0" "$(load)" >> "$TIMING"
+  mkdir -p "$HOT/$NAME/ch_search"
+  rsync -a "poplar:$PD/" "$HOT/$NAME/ch_search/" || { log "FAILED: rsync from poplar"; exit 5; }
+  step ch_import $PY -m mag_pipeline clearinghouse import-hits --run-dir "$RUN" --from "$HOT/$NAME/ch_search"
+fi
+step ch_summarize $PY -m mag_pipeline clearinghouse summarize --run-dir "$RUN"
+
+# disk: apparent bytes, and the blocks not shared with REUSE_FROM's files (du counts a hard-linked inode once per
+# call, so the second line of `du -sk <production's> <ours>` is what this run adds)
+{ printf 'what\tbytes\tnew_kb\n'
+  printf '%s\t%s\t%s\n' "$RUN" "$(du -sb "$RUN" 2>/dev/null | cut -f1)" "$(du -sk "$RUN" 2>/dev/null | cut -f1)"
+  for d in "$HOT/$NAME"/*; do
+    b=$(du -sb "$d" 2>/dev/null | cut -f1); k=$(du -sk "$d" 2>/dev/null | cut -f1)
+    p=$([ -n "$REUSE_FROM" ] && readlink -f "$REUSE_FROM/$(basename "$d")" 2>/dev/null)
+    [ -n "$p" ] && [ -d "$p" ] && k=$(du -sk "$p" "$d" 2>/dev/null | sed -n 2p | cut -f1)
+    printf '%s\t%s\t%s\n' "$d" "$b" "$k"
+  done; } > "$L/rf_lane.du.tsv"
+log "DONE"

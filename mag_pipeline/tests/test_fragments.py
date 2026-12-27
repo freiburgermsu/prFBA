@@ -1381,3 +1381,150 @@ def test_run_with_fragments_dir_symlinked_to_another_disk(toy, fakes, tmp_path):
     retried = [str(c) for c in fakes["calls"]["build"][n_build:]]
     assert retried and all("200.1" in c for c in retried)          # resumed: only the failed key again
     assert _routes(P) and summ["routing"]["by_route"] == again["routing"]["by_route"] == {"own_genome": 3, "pool": 4}
+
+
+# ------------------------------------------------------------------------------ reuse
+def _reuse_setup(toy, fakes, monkeypatch, digest="digest"):
+    """Run A built in full (every reference loadable; the builder also writes the converter's
+    genome_objects and taxonomies copies), then run B: the same sample's inputs copied, no
+    fragments/ yet. Source digests come from _source_digest (patched: `digest`, which the fake
+    builder records for every source)."""
+    monkeypatch.setattr(C, "GENE_SEQS_STORE", "")
+    fakes["calls"]["unloadable"] = set()
+    for g in ("100.1", "200.1"):
+        with open(os.path.join(C.GENOME_CACHE, f"{g}.json"), "w") as fh:
+            json.dump({"id": g}, fh)
+    base = fakes["builder"]
+
+    def builder(selection, synth_dir, keys):
+        out = base(selection, synth_dir, keys)
+        for k in keys:
+            for d in ("genome_objects", "taxonomies"):
+                os.makedirs(os.path.join(synth_dir, d), exist_ok=True)
+                with open(os.path.join(synth_dir, d, f"{k}.json"), "w") as fh:
+                    json.dump({"id": k, "d": d}, fh)
+        return out
+
+    monkeypatch.setattr(Fr, "_source_digest", lambda g: digest)
+    a = toy["rd"]
+    sa = Fr.run(a, builder=builder, **KW)
+    b = str(toy["tmp"] / "run_b")
+    shutil.copytree(a, b, ignore=shutil.ignore_patterns("fragments"))
+    return a, b, sa, builder
+
+
+def _bytes(synth):
+    out = {}
+    for dp, _, fs in os.walk(synth):
+        for f in fs:
+            p = os.path.join(dp, f)
+            if f.endswith(".json") and not f.startswith(("progress", "manifest")) \
+                    and "pfunc" not in dp:
+                out[os.path.relpath(p, synth)] = open(p, "rb").read()
+    return out
+
+
+def test_reuse_links_unchanged_genomes_and_writes_the_same_routing(toy, fakes, monkeypatch):
+    """--reuse-from: every key whose record, files and sources are unchanged is linked (all four
+    KEY_FILES, same inode), nothing is built, the entries name this run's paths and where they
+    came from, and routing equals the old run's."""
+    a, b, sa, builder = _reuse_setup(toy, fakes, monkeypatch)
+    n0 = len(fakes["calls"]["build"])
+    sb = Fr.run(b, builder=builder, reuse_from=a, **KW)
+    assert len(fakes["calls"]["build"]) == n0                 # nothing built
+    PA, PB = Fr.paths(a), Fr.paths(b)
+    keys = sorted(k for k in C.read_json(PA["manifest"]) if k != "_meta")
+    assert keys and sb["genomes"]["reuse"]["linked_keys"] == len(keys)
+    assert sb["genomes"]["reuse"]["now"] == {"reused": len(keys), "built": 0, "not_reused": {}}
+    man = C.read_json(PB["manifest"])
+    assert man["_meta"]["reuse"]["from"] == os.path.abspath(a)
+    for k in keys:
+        for rel in Fr._key_files(k, man[k]):
+            assert os.path.samefile(os.path.join(PA["synth"], rel), os.path.join(PB["synth"], rel))
+        assert man[k]["genome_path"].startswith(PB["synth"])
+        prog = C.read_json(PB["progress"])["entries"][k]
+        assert prog["genome_path"].startswith(PB["synth"])
+        assert prog["reused_from"]["run_dir"] == os.path.abspath(a)
+        assert len(prog["reused_from"]["linked"]) == 4
+    assert open(PA["routing"], "rb").read() == open(PB["routing"], "rb").read()
+    assert sa["routing"] == sb["routing"]
+    # resumed: the linked entries are complete builds, nothing is linked or built again
+    again = Fr.run(b, builder=builder, reuse_from=a, **KW)
+    assert len(fakes["calls"]["build"]) == n0 and again["genomes"]["reuse"]["now"]["reused"] == 0
+
+
+def test_reuse_builds_keys_whose_source_changed_and_never_writes_into_the_old_run(
+        toy, fakes, monkeypatch):
+    """A source genome whose digest differs from the one the old run recorded: its keys are
+    built, into new files; the old run's bytes are unchanged."""
+    a, b, sa, builder = _reuse_setup(toy, fakes, monkeypatch)
+    before = _bytes(Fr.paths(a)["synth"])
+    monkeypatch.setattr(Fr, "_source_digest", lambda g: "other" if g == "200.1" else "digest")
+    n0 = len(fakes["calls"]["build"])
+    sb = Fr.run(b, builder=builder, reuse_from=a, **KW)
+    rebuilt = [k for k, _ in fakes["calls"]["build"][n0:]]
+    assert rebuilt and all("200.1" in k for k in rebuilt)
+    r = sb["genomes"]["reuse"]["now"]
+    assert r["built"] == len(rebuilt) and r["not_reused"] == {"source genome changed":
+                                                              len(rebuilt)}
+    PA, PB = Fr.paths(a), Fr.paths(b)
+    for k in rebuilt:
+        assert not os.path.samefile(os.path.join(PA["synth"], f"{k}.json"),
+                                    os.path.join(PB["synth"], f"{k}.json"))
+    assert _bytes(PA["synth"]) == before
+
+
+def test_a_rebuild_of_a_linked_key_unlinks_first(toy, fakes, monkeypatch):
+    """The builder writes in place: when a linked key is built again (here its entry is marked
+    failed), its linked files are unlinked first, so the old run keeps its bytes and inodes,
+    with or without --reuse-from."""
+    a, b, sa, builder = _reuse_setup(toy, fakes, monkeypatch)
+    Fr.run(b, builder=builder, reuse_from=a, **KW)
+    PA, PB = Fr.paths(a), Fr.paths(b)
+    before = _bytes(PA["synth"])
+    prog = C.read_json(PB["progress"])
+    k = sorted(prog["entries"])[0]
+    prog["entries"][k]["status"] = "failed"
+    C.write_json(PB["progress"], prog)
+
+    def writer(selection, synth_dir, keys):          # writes different bytes in place
+        out = builder(selection, synth_dir, keys)
+        for rel in Fr._key_files(keys[0], out[0][keys[0]]):
+            with open(os.path.join(synth_dir, rel), "w") as fh:
+                json.dump({"rebuilt": True}, fh)
+        return out
+
+    n0 = len(fakes["calls"]["build"])
+    Fr.run(b, builder=writer, **KW)
+    assert [x for x, _ in fakes["calls"]["build"][n0:]] == [k]
+    assert _bytes(PA["synth"]) == before
+    for rel in Fr._key_files(k, prog["entries"][k]):
+        pb = os.path.join(PB["synth"], rel)
+        assert os.stat(pb).st_nlink == 1 and json.load(open(pb)) == {"rebuilt": True}
+
+
+def test_reuse_refuses_other_knobs_another_sample_and_another_filesystem(toy, fakes,
+                                                                         monkeypatch):
+    a, b, sa, builder = _reuse_setup(toy, fakes, monkeypatch)
+    with pytest.raises(Fr.StaleStage, match="other knobs"):
+        Fr.run(b, builder=builder, reuse_from=a, knobs={"cov_min": 0.6}, **KW)
+    shutil.rmtree(os.path.join(b, "fragments"))
+    real_stat = os.stat
+    old_synth = Fr.paths(a)["synth"]
+
+    class _St:
+        def __init__(self, st):
+            self._st = st
+
+        def __getattr__(self, n):
+            return 12345 if n == "st_dev" else getattr(self._st, n)
+
+    monkeypatch.setattr(Fr.os, "stat", lambda p, *x, **kw: _St(real_stat(p, *x, **kw))
+                        if os.path.abspath(p) == old_synth else real_stat(p, *x, **kw))
+    with pytest.raises(OSError, match="another filesystem"):
+        Fr.run(b, builder=builder, reuse_from=a, **KW)
+    monkeypatch.setattr(Fr.os, "stat", real_stat)
+    pool = C.read_json(Fr.paths(a)["pool_json"])
+    C.write_json(Fr.paths(a)["pool_json"], dict(pool, sample="S2"))
+    with pytest.raises(ValueError, match="sample S2"):
+        Fr.run(b, builder=builder, reuse_from=a, **KW)

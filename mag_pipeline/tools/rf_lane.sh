@@ -14,9 +14,14 @@
 #   2. step 6's reads on FM's GPU, as production (/mnt/hot/magp_reads_gpu_fm/fm_route.sh), one read job on the card
 #      at a time ($HOT/.gpu.lock) and only once it has GPU_FREE_MB free (default 5000; waits up to GPU_WAIT_S,
 #      default 6 h, logged as step gpu_wait): recruit-reads-job,
-#      tools/reads_job_remote.py --backend gpu with the read classifier of snapshot reads_route_2026-12-05 (the code
-#      production's reads were classified with), recruit-import-reads (today's recruit: credit tiers), then the
-#      gate and the same verification (backend gpu, pairs = the job's unbinned pairs, recruit DB hash unchanged);
+#      tools/reads_job_remote.py --backend gpu with CODE's read classifier (mag_read_lca.py; READS_CODE overrides),
+#      recruit-import-reads (today's recruit: credit tiers), then the
+#      gate and the same verification (backend gpu, pairs = the job's unbinned pairs, recruit DB hash unchanged).
+#      The classifier must be the one recruit-reads-job hashed into job.json (reads_job_remote refuses another), and
+#      that is CODE's: production's step 6 (12-08) ran with mag_read_lca 8b914955 (snapshot reads_route_2026-12-05
+#      holds it), today's tree with 93f3067b, so the control's read calls test whether today's classifier
+#      reproduces production's (first attempt 2026-12-27 00:38 refused: job made by CODE, classifier from the 12-05
+#      snapshot);
 #   3. fragments/ and clusters/ placed on $HOT/<run>/ (symlinks, as production's); greedy/, pool/ and
 #      clearinghouse/ follow clusters/ (runs.place_beside_clusters). With REUSE_FROM, $HOT defaults to
 #      <the filesystem of REUSE_FROM's fragments>/magp_rf, so step 7 can hard-link its unchanged genomes;
@@ -43,7 +48,7 @@ fi
 SAVED=${SAVED:-/mnt/hot/magp_greedyB/hits_saved}
 PRFBA=$HOME/Documents/prFBA
 CODE=${CODE:-$PRFBA}
-SNAP_READS=$PRFBA/mag_pipeline/runs/code_snapshots/reads_route_2026-12-05/prFBA
+SNAP_READS=${READS_CODE:-$CODE}
 PY=$HOME/Documents/py_venv/bin/python
 MM2=$HOME/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2
 export MAGP_GTDB_SKANI_DB=$PRFBA/skani_db/skani_gtdb_r226-v0.3 GIT_OPTIONAL_LOCKS=0

@@ -1,0 +1,502 @@
+{
+ "production": {
+  "stages": {
+   "recruit": {
+    "status": "done",
+    "wall_s": 42.4,
+    "max_rss_gb": 4.25,
+    "started": "2026-12-08 07:33:24 CST"
+   },
+   "recruit-qc": {
+    "status": "done",
+    "wall_s": 1206.6,
+    "max_rss_gb": 9.42,
+    "started": "2026-12-08 07:34:06 CST"
+   },
+   "fragments": {
+    "status": "done",
+    "wall_s": 2060.6,
+    "max_rss_gb": 36.54,
+    "started": "2026-12-15 13:28:34 CST"
+   },
+   "cluster": {
+    "status": "done",
+    "wall_s": null,
+    "max_rss_gb": null,
+    "started": null
+   },
+   "greedy": {
+    "status": "done",
+    "wall_s": 31.2,
+    "max_rss_gb": 3.85,
+    "started": "2026-12-20 23:29:19 CST"
+   },
+   "cluster-pool": {
+    "status": "done",
+    "wall_s": 38.6,
+    "max_rss_gb": 4.69,
+    "started": "2026-12-20 23:29:51 CST"
+   },
+   "clearinghouse": {
+    "status": "done",
+    "wall_s": 576.9,
+    "max_rss_gb": 11.05,
+    "started": "2026-12-20 23:30:29 CST"
+   }
+  },
+  "disk": {
+   "recruit": [
+    1403611,
+    1404344
+   ],
+   "fragments": [
+    16923158,
+    16935540
+   ],
+   "clusters": [
+    3516999,
+    3517048
+   ],
+   "greedy": [
+    1077011,
+    1077096
+   ],
+   "pool": [
+    135573,
+    186284
+   ],
+   "clearinghouse": [
+    1346778,
+    1346852
+   ]
+  }
+ },
+ "control": {
+  "stages": {
+   "recruit": {
+    "status": "done",
+    "wall_s": 53.6,
+    "max_rss_gb": 4.23,
+    "started": "2026-12-26 23:17:56 CST"
+   },
+   "recruit-qc": {
+    "status": "done",
+    "wall_s": 1395.8,
+    "max_rss_gb": 9.5,
+    "started": "2026-12-26 23:18:50 CST"
+   },
+   "fragments": {
+    "status": "done",
+    "wall_s": 1673.5,
+    "max_rss_gb": 37.06,
+    "started": "2026-12-27 00:48:30 CST"
+   },
+   "cluster": {
+    "status": "done",
+    "wall_s": 3949.2,
+    "max_rss_gb": 53.67,
+    "started": "2026-12-27 01:16:23 CST"
+   },
+   "greedy": {
+    "status": "done",
+    "wall_s": 888.8,
+    "max_rss_gb": 8.12,
+    "started": "2026-12-27 02:22:13 CST"
+   },
+   "cluster-pool": {
+    "status": "done",
+    "wall_s": 1208.3,
+    "max_rss_gb": 8.91,
+    "started": "2026-12-27 02:37:02 CST"
+   },
+   "clearinghouse": {
+    "status": "done",
+    "wall_s": 522.6,
+    "max_rss_gb": 11.05,
+    "started": "2026-12-27 02:57:10 CST"
+   }
+  },
+  "lane": [
+   {
+    "step": "recruit_contigs",
+    "start": "2026-12-26 23:17:55 CST",
+    "end": "2026-12-26 23:42:05 CST",
+    "wall_s": "1450.54",
+    "maxrss_kb": "9959948",
+    "rc": "1",
+    "load_start": "",
+    "load_end": ""
+   },
+   {
+    "step": "recruit_contigs",
+    "start": "2026-12-27 00:31:15 CST",
+    "end": "2026-12-27 00:31:16 CST",
+    "wall_s": "0.52",
+    "maxrss_kb": "47272",
+    "rc": "0",
+    "load_start": "10.55/13.94/20.49",
+    "load_end": "10.55/13.94/20.49"
+   },
+   {
+    "step": "reads_job",
+    "start": "2026-12-27 00:31:16 CST",
+    "end": "2026-12-27 00:31:19 CST",
+    "wall_s": "2.80",
+    "maxrss_kb": "398160",
+    "rc": "0",
+    "load_start": "10.55/13.94/20.49",
+    "load_end": "10.59/13.89/20.44"
+   },
+   {
+    "step": "gpu_wait",
+    "start": "2026-12-27 00:31:20 CST",
+    "end": "2026-12-27 00:38:20 CST",
+    "wall_s": "420",
+    "maxrss_kb": "",
+    "rc": "0",
+    "load_start": "10.59/13.89/20.44",
+    "load_end": "7.38/10.41/16.49"
+   },
+   {
+    "step": "reads_gpu",
+    "start": "2026-12-27 00:38:20 CST",
+    "end": "2026-12-27 00:38:20 CST",
+    "wall_s": "0.18",
+    "maxrss_kb": "78804",
+    "rc": "2",
+    "load_start": "7.38/10.41/16.49",
+    "load_end": "7.38/10.41/16.49"
+   },
+   {
+    "step": "recruit_contigs",
+    "start": "2026-12-27 00:39:54 CST",
+    "end": "2026-12-27 00:39:54 CST",
+    "wall_s": "0.51",
+    "maxrss_kb": "48084",
+    "rc": "0",
+    "load_start": "6.97/9.46/15.55",
+    "load_end": "6.97/9.46/15.55"
+   },
+   {
+    "step": "reads_job",
+    "start": "2026-12-27 00:39:54 CST",
+    "end": "2026-12-27 00:39:57 CST",
+    "wall_s": "2.77",
+    "maxrss_kb": "399348",
+    "rc": "0",
+    "load_start": "6.97/9.46/15.55",
+    "load_end": "6.97/9.46/15.55"
+   },
+   {
+    "step": "gpu_wait",
+    "start": "2026-12-27 00:39:57 CST",
+    "end": "2026-12-27 00:43:50 CST",
+    "wall_s": "233",
+    "maxrss_kb": "",
+    "rc": "0",
+    "load_start": "6.97/9.46/15.55",
+    "load_end": "3.71/6.04/12.77"
+   },
+   {
+    "step": "reads_gpu",
+    "start": "2026-12-27 00:43:50 CST",
+    "end": "2026-12-27 00:47:48 CST",
+    "wall_s": "238.15",
+    "maxrss_kb": "7353316",
+    "rc": "0",
+    "load_start": "3.71/6.04/12.77",
+    "load_end": "7.32/6.40/11.33"
+   },
+   {
+    "step": "reads_import",
+    "start": "2026-12-27 00:47:48 CST",
+    "end": "2026-12-27 00:48:29 CST",
+    "wall_s": "40.36",
+    "maxrss_kb": "398976",
+    "rc": "0",
+    "load_start": "7.32/6.40/11.33",
+    "load_end": "6.24/6.23/11.06"
+   },
+   {
+    "step": "steps7_ch",
+    "start": "2026-12-27 00:48:29 CST",
+    "end": "2026-12-27 03:05:53 CST",
+    "wall_s": "8243.71",
+    "maxrss_kb": "56276780",
+    "rc": "0",
+    "load_start": "6.24/6.23/11.06",
+    "load_end": "3.37/4.00/7.25"
+   },
+   {
+    "step": "ch_poplar_skani",
+    "start": "2026-12-27 03:05:54 CST",
+    "end": "2026-12-27 03:09:59 CST",
+    "wall_s": "245",
+    "maxrss_kb": "",
+    "rc": "0",
+    "load_start": "3.37/4.00/7.25",
+    "load_end": "1.78/2.82/6.01"
+   },
+   {
+    "step": "ch_import",
+    "start": "2026-12-27 03:10:00 CST",
+    "end": "2026-12-27 03:10:52 CST",
+    "wall_s": "52.54",
+    "maxrss_kb": "6484696",
+    "rc": "0",
+    "load_start": "1.96/2.84/5.99",
+    "load_end": "2.10/2.75/5.80"
+   },
+   {
+    "step": "ch_summarize",
+    "start": "2026-12-27 03:10:53 CST",
+    "end": "2026-12-27 03:10:55 CST",
+    "wall_s": "2.16",
+    "maxrss_kb": "391084",
+    "rc": "0",
+    "load_start": "2.10/2.75/5.80",
+    "load_end": "2.10/2.75/5.80"
+   }
+  ],
+  "disk": {
+   "recruit": [
+    1403615,
+    1404356
+   ],
+   "fragments": [
+    16878317,
+    16888432
+   ],
+   "clusters": [
+    3517385,
+    3517428
+   ],
+   "greedy": [
+    1077415,
+    1077488
+   ],
+   "pool": [
+    138676,
+    189408
+   ],
+   "clearinghouse": [
+    1346102,
+    1346176
+   ]
+  }
+ },
+ "merged": {
+  "stages": {
+   "recruit": {
+    "status": "done",
+    "wall_s": 37.8,
+    "max_rss_gb": 3.82,
+    "started": "2026-12-26 23:44:17 CST"
+   },
+   "recruit-qc": {
+    "status": "done",
+    "wall_s": 1003.2,
+    "max_rss_gb": 9.45,
+    "started": "2026-12-26 23:44:55 CST"
+   },
+   "fragments": {
+    "status": "done",
+    "wall_s": 1286.1,
+    "max_rss_gb": 36.79,
+    "started": "2026-12-27 00:44:31 CST"
+   },
+   "cluster": {
+    "status": "done",
+    "wall_s": 3882.5,
+    "max_rss_gb": 53.93,
+    "started": "2026-12-27 01:05:57 CST"
+   },
+   "greedy": {
+    "status": "done",
+    "wall_s": 860.0,
+    "max_rss_gb": 8.07,
+    "started": "2026-12-27 02:10:40 CST"
+   },
+   "cluster-pool": {
+    "status": "done",
+    "wall_s": 1153.3,
+    "max_rss_gb": 8.82,
+    "started": "2026-12-27 02:25:00 CST"
+   },
+   "clearinghouse": {
+    "status": "done",
+    "wall_s": 528.0,
+    "max_rss_gb": 11.05,
+    "started": "2026-12-27 02:44:14 CST"
+   }
+  },
+  "lane": [
+   {
+    "step": "recruit_contigs",
+    "start": "2026-12-26 23:44:17 CST",
+    "end": "2026-12-27 00:01:38 CST",
+    "wall_s": "1041.70",
+    "maxrss_kb": "9908316",
+    "rc": "1",
+    "load_start": "39.88/46.02/51.17",
+    "load_end": "14.36/20.37/33.84"
+   },
+   {
+    "step": "recruit_contigs",
+    "start": "2026-12-27 00:31:15 CST",
+    "end": "2026-12-27 00:31:16 CST",
+    "wall_s": "0.50",
+    "maxrss_kb": "48448",
+    "rc": "0",
+    "load_start": "10.55/13.94/20.49",
+    "load_end": "10.55/13.94/20.49"
+   },
+   {
+    "step": "reads_job",
+    "start": "2026-12-27 00:31:16 CST",
+    "end": "2026-12-27 00:31:19 CST",
+    "wall_s": "2.83",
+    "maxrss_kb": "427984",
+    "rc": "0",
+    "load_start": "10.55/13.94/20.49",
+    "load_end": "10.59/13.89/20.44"
+   },
+   {
+    "step": "gpu_wait",
+    "start": "2026-12-27 00:31:20 CST",
+    "end": "2026-12-27 00:38:20 CST",
+    "wall_s": "420",
+    "maxrss_kb": "",
+    "rc": "0",
+    "load_start": "10.59/13.89/20.44",
+    "load_end": "7.38/10.41/16.49"
+   },
+   {
+    "step": "reads_gpu",
+    "start": "2026-12-27 00:38:20 CST",
+    "end": "2026-12-27 00:38:20 CST",
+    "wall_s": "0.11",
+    "maxrss_kb": "78540",
+    "rc": "2",
+    "load_start": "7.38/10.41/16.49",
+    "load_end": "7.38/10.41/16.49"
+   },
+   {
+    "step": "recruit_contigs",
+    "start": "2026-12-27 00:39:54 CST",
+    "end": "2026-12-27 00:39:54 CST",
+    "wall_s": "0.50",
+    "maxrss_kb": "48536",
+    "rc": "0",
+    "load_start": "6.97/9.46/15.55",
+    "load_end": "6.97/9.46/15.55"
+   },
+   {
+    "step": "reads_job",
+    "start": "2026-12-27 00:39:54 CST",
+    "end": "2026-12-27 00:39:57 CST",
+    "wall_s": "2.73",
+    "maxrss_kb": "426588",
+    "rc": "0",
+    "load_start": "6.97/9.46/15.55",
+    "load_end": "6.97/9.46/15.55"
+   },
+   {
+    "step": "gpu_wait",
+    "start": "2026-12-27 00:39:57 CST",
+    "end": "2026-12-27 00:39:57 CST",
+    "wall_s": "0",
+    "maxrss_kb": "",
+    "rc": "0",
+    "load_start": "6.97/9.46/15.55",
+    "load_end": "6.97/9.46/15.55"
+   },
+   {
+    "step": "reads_gpu",
+    "start": "2026-12-27 00:39:57 CST",
+    "end": "2026-12-27 00:43:50 CST",
+    "wall_s": "232.80",
+    "maxrss_kb": "7319792",
+    "rc": "0",
+    "load_start": "6.97/9.46/15.55",
+    "load_end": "3.71/6.04/12.77"
+   },
+   {
+    "step": "reads_import",
+    "start": "2026-12-27 00:43:50 CST",
+    "end": "2026-12-27 00:44:30 CST",
+    "wall_s": "39.73",
+    "maxrss_kb": "491196",
+    "rc": "0",
+    "load_start": "3.71/6.04/12.77",
+    "load_end": "3.94/5.83/12.41"
+   },
+   {
+    "step": "steps7_ch",
+    "start": "2026-12-27 00:44:30 CST",
+    "end": "2026-12-27 02:53:02 CST",
+    "wall_s": "7711.47",
+    "maxrss_kb": "56549988",
+    "rc": "0",
+    "load_start": "3.94/5.83/12.41",
+    "load_end": "11.46/11.20/11.83"
+   },
+   {
+    "step": "ch_poplar_skani",
+    "start": "2026-12-27 02:53:03 CST",
+    "end": "2026-12-27 03:01:48 CST",
+    "wall_s": "525",
+    "maxrss_kb": "",
+    "rc": "0",
+    "load_start": "11.46/11.20/11.83",
+    "load_end": "2.83/4.89/8.46"
+   },
+   {
+    "step": "ch_import",
+    "start": "2026-12-27 03:01:49 CST",
+    "end": "2026-12-27 03:02:40 CST",
+    "wall_s": "51.08",
+    "maxrss_kb": "6343636",
+    "rc": "0",
+    "load_start": "2.83/4.89/8.46",
+    "load_end": "3.56/4.73/8.20"
+   },
+   {
+    "step": "ch_summarize",
+    "start": "2026-12-27 03:02:40 CST",
+    "end": "2026-12-27 03:02:43 CST",
+    "wall_s": "2.18",
+    "maxrss_kb": "388296",
+    "rc": "0",
+    "load_start": "3.56/4.73/8.20",
+    "load_end": "3.56/4.73/8.20"
+   }
+  ],
+  "disk": {
+   "recruit": [
+    1472961,
+    1473736
+   ],
+   "fragments": [
+    16822214,
+    687884
+   ],
+   "clusters": [
+    3459309,
+    3459364
+   ],
+   "greedy": [
+    1077580,
+    1077644
+   ],
+   "pool": [
+    126307,
+    176816
+   ],
+   "clearinghouse": [
+    1320574,
+    1320640
+   ]
+  }
+ }
+}

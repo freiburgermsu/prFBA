@@ -1,0 +1,338 @@
+{
+ "a": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031",
+ "b": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+ "results": [
+  {
+   "table": "recruit/contig_assignments.pregate.tsv",
+   "status": "equal",
+   "n_a": 85008,
+   "n_b": 85008,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/contig_assignments.tsv",
+   "status": "equal",
+   "n_a": 85008,
+   "n_b": 85008,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/membership_gated.tsv",
+   "status": "equal",
+   "n_a": 17384,
+   "n_b": 17384,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/call_evidence.tsv",
+   "status": "equal",
+   "n_a": 12425,
+   "n_b": 12425,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/read_assignments.parquet",
+   "status": "equal",
+   "n_a": 14095767,
+   "n_b": 14095767,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/pool.tsv",
+   "status": "equal",
+   "n_a": 84007,
+   "n_b": 84007,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/e1/hits.paf.gz",
+   "status": "differ",
+   "n_a": 1583367,
+   "n_b": 1583333,
+   "only_a": 6326,
+   "only_b": 6292,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__unbinned|NODE_100000_length_1009_cov_0.616780\t1009\t144\t1009\t-\t2182432.10|CP086615\t4172350\t871772\t872643\t678\t880\t60\tAS:i:540\tNM:i:202\tcm:i:10\tde:f:0.2207\tms:i:550\tnn:i:0\trl:i:0\ts1:i:84\ts2:i:60\ttp:A:P",
+    "R2_restored_D_shore__unbinned|NODE_100010_length_1009_cov_0.564626\t1009\t169\t1009\t-\t2282885.3|QQTO01000035\t142095\t131238\t132111\t656\t911\t0\tAS:i:298\tNM:i:255\tcm:i:5\tde:f:0.2327\tms:i:360\tnn:i:0\trl:i:0\ts1:i:50\ttp:A:S",
+    "R2_restored_D_shore__unbinned|NODE_100010_length_1009_cov_0.564626\t1009\t21\t950\t+\t2203891.3|QPLK01000020\t86854\t49253\t50188\t708\t976\t0\tAS:i:312\tNM:i:268\tcm:i:5\tde:f:0.2468\tms:i:350\tnn:i:0\trl:i:0\ts1:i:59\ttp:A:S"
+   ],
+   "examples_only_b": [
+    "R2_restored_D_shore__unbinned|NODE_100000_length_1009_cov_0.616780\t1009\t139\t1009\t-\t1914406.3|JACDUA010000114\t8183\t6766\t7639\t703\t879\t60\tAS:i:688\tNM:i:176\tcm:i:9\tde:f:0.1966\tms:i:691\tnn:i:0\trl:i:0\ts1:i:87\ts2:i:84\ttp:A:P",
+    "R2_restored_D_shore__unbinned|NODE_100000_length_1009_cov_0.616780\t1009\t144\t1009\t-\t2182432.10|CP086615\t4172350\t871772\t872643\t678\t880\t0\tAS:i:540\tNM:i:202\tcm:i:10\tde:f:0.2207\tms:i:550\tnn:i:0\trl:i:0\ts1:i:84\ttp:A:S",
+    "R2_restored_D_shore__unbinned|NODE_100010_length_1009_cov_0.564626\t1009\t169\t1009\t-\t2282885.3|QQTO01000035\t142095\t131238\t132111\t656\t911\t0\tAS:i:298\tNM:i:255\tcm:i:4\tde:f:0.2327\tms:i:360\tnn:i:0\trl:i:0\ts1:i:48\ttp:A:S"
+   ]
+  },
+  {
+   "table": "fragments/e2/hits.tsv.gz",
+   "status": "equal",
+   "n_a": 10025,
+   "n_b": 10025,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/routing.tsv",
+   "status": "differ",
+   "n_a": 84007,
+   "n_b": 84007,
+   "only_a": 86,
+   "only_b": 86,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__unbinned|NODE_100000_length_1009_cov_0.616780\t1009\te1\t0\tbelow\t0\t\tpool\te1_low_identity: identity 0.7921 of the best-scoring covering hit(s) < t_family 0.8; best covering identity 0.8263 at a lower score; floor_source=panel_length_study; min_len_e1=150; min_len_e2=2000",
+    "R2_restored_D_shore__unbinned|NODE_100177_length_1008_cov_0.535755\t1008\te1\t0\tbelow\t0\t\tpool\te1_low_coverage: no hit covers >= 0.5 of the fragment (best 0.3006); floor_source=panel_length_study; min_len_e1=150; min_len_e2=2000",
+    "R2_restored_D_shore__unbinned|NODE_100708_length_1004_cov_1.216648\t1004\te1\t1\tfamily\t1\tR2_restored_D_shore__frag.1913989.4449\town_genome\te1_resolved: family, 1 ref(s), identity 0.8233; floor_source=panel_length_study; min_len_e1=150; min_len_e2=2000"
+   ],
+   "examples_only_b": [
+    "R2_restored_D_shore__unbinned|NODE_100000_length_1009_cov_0.616780\t1009\te1\t1\tfamily\t1\tR2_restored_D_shore__frag.1914406.3\town_genome\te1_resolved: family, 1 ref(s), identity 0.8137; floor_source=panel_length_study; min_len_e1=150; min_len_e2=2000",
+    "R2_restored_D_shore__unbinned|NODE_100177_length_1008_cov_0.535755\t1008\te1\t0\tbelow\t0\t\tpool\te1_low_coverage: no hit covers >= 0.5 of the fragment (best 0.3046); floor_source=panel_length_study; min_len_e1=150; min_len_e2=2000",
+    "R2_restored_D_shore__unbinned|NODE_100708_length_1004_cov_1.216648\t1004\te1\t1\tfamily\t1\tR2_restored_D_shore__frag.1914406.3\town_genome\te1_resolved: family, 1 ref(s), identity 0.8330; floor_source=panel_length_study; min_len_e1=150; min_len_e2=2000"
+   ]
+  },
+  {
+   "table": "clusters/work/contigs.paf.gz",
+   "status": "differ",
+   "n_a": 1555973,
+   "n_b": 1541094,
+   "only_a": 193076,
+   "only_b": 178197,
+   "header_equal": true,
+   "examples_only_a": [
+    "c0\t198080\t107206\t123092\t+\t1913989.4560|DASQZM010000009\t48381\t25091\t39432\t11360\t16380\t60\tAS:i:7238\tNM:i:5020\tcm:i:148\tde:f:0.2075\tms:i:9383\tnn:i:0\trl:i:0\ts1:i:1249\ts2:i:798\ttp:A:P",
+    "c0\t198080\t107234\t119580\t+\t1930532.3|CP019947\t5040792\t4026022\t4036192\t7775\t12647\t0\tAS:i:2010\tNM:i:4872\tcm:i:70\tde:f:0.2424\tms:i:4441\tnn:i:0\trl:i:0\ts1:i:430\ttp:A:S\tzd:i:1",
+    "c0\t198080\t107253\t120906\t-\t489703.3|FOFS01000002\t346286\t111076\t122255\t8430\t14101\t0\tAS:i:1057\tNM:i:5671\tcm:i:66\tde:f:0.2515\tms:i:3956\tnn:i:0\trl:i:0\ts1:i:329\ttp:A:S"
+   ],
+   "examples_only_b": [
+    "c0\t198080\t101212\t123128\t+\t1914406.3|JACDUA010000068\t25749\t4147\t25686\t17212\t22510\t60\tAS:i:13947\tNM:i:5298\tcm:i:249\tde:f:0.2027\tms:i:15000\tnn:i:0\trl:i:0\ts1:i:2268\ts2:i:1249\ttp:A:P\tzd:i:2",
+    "c0\t198080\t123630\t141833\t-\t1914406.3|JACDUA010000052\t32497\t8074\t32287\t14617\t24725\t60\tAS:i:6848\tNM:i:10108\tcm:i:230\tde:f:0.1944\tms:i:13577\tnn:i:0\trl:i:0\ts1:i:1352\ts2:i:220\ttp:A:P",
+    "c0\t198080\t107206\t123092\t+\t1913989.4560|DASQZM010000009\t48381\t25091\t39432\t11360\t16380\t0\tAS:i:7238\tNM:i:5020\tcm:i:148\tde:f:0.2075\tms:i:9383\tnn:i:0\trl:i:0\ts1:i:1249\ttp:A:S"
+   ]
+  },
+  {
+   "table": "clusters/work/targets.tsv",
+   "status": "differ",
+   "n_a": 12844,
+   "n_b": 12845,
+   "only_a": 0,
+   "only_b": 1,
+   "header_equal": true,
+   "examples_only_a": [],
+   "examples_only_b": [
+    "1914406.3\t4678478"
+   ]
+  },
+  {
+   "table": "greedy/mag_credit.tsv",
+   "status": "differ",
+   "n_a": 38,
+   "n_b": 38,
+   "only_a": 10,
+   "only_b": 10,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__concoct.bin.011_sub\ta1_placed_nohit\t30\t81145\t31422\t2758\t816149\t50\t619\t0\t0\t0\t0\t0\t64\t1\t0\t0\t0\t0\t3\t7\t0\t0\t500\t\t0\t0.0\t0.92\t1\t1",
+    "R2_restored_D_shore__concoct.bin.015_sub\ta1_placed_nohit\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t84\t3025\t56\t1729\t0\t0\t0\t22\t500\t\t0\t0.0\t0.92\t1\t1",
+    "R2_restored_D_shore__maxbin2.Bin.044_sub\ta1_placed_nohit\t106\t246326\t147566\t14476\t4245028\t52\t734\t0\t0\t0\t0\t0\t98\t1\t0\t0\t0\t0\t0\t90\t0\t0\t500\t\t0\t0.0\t0.92\t1\t1"
+   ],
+   "examples_only_b": [
+    "R2_restored_D_shore__concoct.bin.011_sub\ta1_placed_nohit\t30\t81145\t31422\t2626\t776904\t50\t603\t0\t0\t0\t0\t0\t64\t1\t0\t0\t0\t0\t3\t7\t0\t0\t500\t\t0\t0.0\t0.92\t1\t1",
+    "R2_restored_D_shore__concoct.bin.015_sub\ta1_placed_nohit\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t84\t3024\t56\t1729\t0\t0\t0\t22\t500\t\t0\t0.0\t0.92\t1\t1",
+    "R2_restored_D_shore__maxbin2.Bin.044_sub\ta1_placed_nohit\t106\t246326\t147566\t14472\t4243865\t52\t732\t0\t0\t0\t0\t0\t98\t1\t0\t0\t0\t0\t0\t90\t0\t0\t500\t\t0\t0.0\t0.92\t1\t1"
+   ]
+  },
+  {
+   "table": "greedy/clusters.tsv",
+   "status": "differ",
+   "n_a": 6840,
+   "n_b": 6836,
+   "only_a": 6217,
+   "only_b": 6213,
+   "header_equal": true,
+   "examples_only_a": [
+    "0\t28781\t8831074\t\t\t1913989.4561\t\tspecies\t1\tR2_restored_D_shore__greedy.0000\tbuilt",
+    "1\t16017\t5021723\t\t\t1913989.4417\t\tspecies\t1\tR2_restored_D_shore__greedy.0001\tbuilt",
+    "2\t13521\t4023983\t\t\t2448046.18\t\tspecies\t1\tR2_restored_D_shore__greedy.0002\tbuilt"
+   ],
+   "examples_only_b": [
+    "0\t28747\t8811443\t\t\t1913989.4561\t\tspecies\t1\tR2_restored_D_shore__greedy.0000\tbuilt",
+    "1\t16002\t5007559\t\t\t1913989.4417\t\tspecies\t1\tR2_restored_D_shore__greedy.0001\tbuilt",
+    "2\t13519\t4023392\t\t\t2448046.18\t\tspecies\t1\tR2_restored_D_shore__greedy.0002\tbuilt"
+   ]
+  },
+  {
+   "table": "greedy/greedy_map.tsv",
+   "status": "differ",
+   "n_a": 6840,
+   "n_b": 6836,
+   "only_a": 6215,
+   "only_b": 6211,
+   "header_equal": true,
+   "examples_only_a": [
+    "0\tR2_restored_D_shore__greedy.0000\tseed.1913989.4561\t1913989.4561\t139\t28642\t0\tfold\tspecies\tR2_restored_D_shore__concoct.bin.012_sub\t1\t0",
+    "1\tR2_restored_D_shore__greedy.0001\tseed.1913989.4417\t1913989.4417\t80\t15937\t0\tkept_separate:family_only\t\t\t0\t0",
+    "2\tR2_restored_D_shore__greedy.0002\tseed.2448046.18\t2448046.18\t4\t13517\t1\tno_match\t\t\t0\t0"
+   ],
+   "examples_only_b": [
+    "0\tR2_restored_D_shore__greedy.0000\tseed.1913989.4561\t1913989.4561\t136\t28611\t0\tfold\tspecies\tR2_restored_D_shore__concoct.bin.012_sub\t1\t0",
+    "1\tR2_restored_D_shore__greedy.0001\tseed.1913989.4417\t1913989.4417\t78\t15924\t0\tkept_separate:family_only\t\t\t0\t0",
+    "2\tR2_restored_D_shore__greedy.0002\tseed.2448046.18\t2448046.18\t4\t13515\t1\tno_match\t\t\t0\t0"
+   ]
+  },
+  {
+   "table": "greedy/fragment_clusters.parquet",
+   "status": "differ",
+   "n_a": 13985618,
+   "n_b": 13985616,
+   "only_a": 1376203,
+   "only_b": 1376201,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__unbinned|NODE_28_length_198080_cov_6.213147\tcontig\t198080\tnan\t1\t1913989.4560\t0.811207\tunclustered\tnan",
+    "R2_restored_D_shore__unbinned|NODE_39_length_178037_cov_6.933129\tcontig\t178037\t101.0\t1\t3067280.14\t0.760988\tclustered\tnan",
+    "R2_restored_D_shore__unbinned|NODE_46_length_164171_cov_7.951428\tcontig\t164171\t101.0\t2\t3067280.14\t0.759721\tclustered\tnan"
+   ],
+   "examples_only_b": [
+    "R2_restored_D_shore__unbinned|NODE_28_length_198080_cov_6.213147\tcontig\t198080\t9.0\t1\t1914406.3\t0.815425\tclustered\tnan",
+    "R2_restored_D_shore__unbinned|NODE_39_length_178037_cov_6.933129\tcontig\t178037\t102.0\t1\t3067280.14\t0.760988\tclustered\tnan",
+    "R2_restored_D_shore__unbinned|NODE_46_length_164171_cov_7.951428\tcontig\t164171\t102.0\t2\t3067280.14\t0.759721\tclustered\tnan"
+   ]
+  },
+  {
+   "table": "greedy/a1_fragments.parquet",
+   "status": "differ",
+   "n_a": 95990,
+   "n_b": 95798,
+   "only_a": 192,
+   "only_b": 0,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__unbinned|NODE_4934_length_7521_cov_3.710306\tcontig\t7521\tR2_restored_D_shore__metabat2.bin.031_sub\t1.0\tFalse\t886\t1223\t0.724448\t0.162611\tFalse\tFalse\tR2_restored_D_shore__maxbin2.Bin.051\t754.0\t884.0\tTrue\tFalse\tTrue\ta1_credited",
+    "R2_restored_D_shore__unbinned|NODE_26510_length_2314_cov_1.859168\tcontig\t2314\tR2_restored_D_shore__metabat2.bin.022\t1.0\tFalse\t1191\t1524\t0.781496\t0.6586\tFalse\tTrue\tR2_restored_D_shore__metabat2.bin.022\t1191.0\t1524.0\tFalse\tFalse\tTrue\ta1_credited",
+    "R2_restored_D_shore__unbinned|NODE_33723_length_1986_cov_2.270038\tcontig\t1986\tR2_restored_D_shore__maxbin2.Bin.062\t1.0\tFalse\t127\t127\t1.0\t0.063948\tFalse\tTrue\tnan\tnan\tnan\tFalse\tFalse\tFalse\tresidual_mag_below_bar"
+   ],
+   "examples_only_b": []
+  },
+  {
+   "table": "greedy/b1_fragments.parquet",
+   "status": "differ",
+   "n_a": 381,
+   "n_b": 383,
+   "only_a": 335,
+   "only_b": 337,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__unbinned|NODE_204_length_83590_cov_3.491451\tcontig\t83590\tseed.2607806.3\tR2_restored_D_shore__greedy.3955\t1.0\tFalse\t2607806.3\t525\t701\t0.74893\t0.008386\tFalse\tresidual_from_greedy",
+    "R2_restored_D_shore__unbinned|NODE_453_length_47867_cov_3.796942\tcontig\t47867\tseed.1763509.6\tR2_restored_D_shore__greedy.4089\t1.0\tFalse\t1763509.6\t685\t949\t0.721812\t0.019826\tFalse\tresidual_from_greedy",
+    "R2_restored_D_shore__unbinned|NODE_1050_length_27299_cov_2.718534\tcontig\t27299\tseed.392018.4\tR2_restored_D_shore__greedy.6564\t1.0\tFalse\t392018.4\t452\t587\t0.770017\t0.021503\tFalse\tresidual_from_greedy"
+   ],
+   "examples_only_b": [
+    "R2_restored_D_shore__unbinned|NODE_204_length_83590_cov_3.491451\tcontig\t83590\tseed.2607806.3\tR2_restored_D_shore__greedy.3956\t1.0\tFalse\t2607806.3\t525\t701\t0.74893\t0.008386\tFalse\tresidual_from_greedy",
+    "R2_restored_D_shore__unbinned|NODE_453_length_47867_cov_3.796942\tcontig\t47867\tseed.1763509.6\tR2_restored_D_shore__greedy.4086\t1.0\tFalse\t1763509.6\t685\t949\t0.721812\t0.019826\tFalse\tresidual_from_greedy",
+    "R2_restored_D_shore__unbinned|NODE_1050_length_27299_cov_2.718534\tcontig\t27299\tseed.392018.4\tR2_restored_D_shore__greedy.6562\t1.0\tFalse\t392018.4\t452\t587\t0.770017\t0.021503\tFalse\tresidual_from_greedy"
+   ]
+  },
+  {
+   "table": "pool/cluster_qc.tsv",
+   "status": "differ",
+   "n_a": 6840,
+   "n_b": 6836,
+   "only_a": 6215,
+   "only_b": 6211,
+   "header_equal": true,
+   "examples_only_a": [
+    "0\tR2_restored_D_shore__greedy.0000\tspecies\t28781\t139\t391035\t28642\tFAILED_QC\tcluster_genome;tier:species;same_references_as:R2_restored_D_shore__concoct.bin.012_sub\t\tR2_restored_D_shore__concoct.bin.012_sub\t1913989.4561\tspecific\t7.89\t0.05\t1\t0.21\t0\t0\t2537",
+    "1\tR2_restored_D_shore__greedy.0001\tspecies\t16017\t80\t292747\t15937\tFAILED_QC\tcluster_genome;tier:species\t\t\t1913989.4417\tspecific\t7.97\t0.0\t1\t0.44\t0\t0\t5620",
+    "2\tR2_restored_D_shore__greedy.0002\tspecies\t13521\t4\t10269\t13517\tFAILED_QC\tcluster_genome;tier:species\t\t\t2448046.18\tgeneral\t6.66\t0.0\t1\t0.23\t0\t0\t5205"
+   ],
+   "examples_only_b": [
+    "0\tR2_restored_D_shore__greedy.0000\tspecies\t28747\t136\t380658\t28611\tFAILED_QC\tcluster_genome;tier:species;same_references_as:R2_restored_D_shore__concoct.bin.012_sub\t\tR2_restored_D_shore__concoct.bin.012_sub\t1913989.4561\tspecific\t7.79\t0.04\t1\t0.19\t0\t0\t2481",
+    "1\tR2_restored_D_shore__greedy.0001\tspecies\t16002\t78\t282477\t15924\tFAILED_QC\tcluster_genome;tier:species\t\t\t1913989.4417\tspecific\t7.9\t0.0\t0\t0.46\t0\t0\t5251",
+    "2\tR2_restored_D_shore__greedy.0002\tspecies\t13519\t4\t10269\t13515\tFAILED_QC\tcluster_genome;tier:species\t\t\t2448046.18\tgeneral\t6.66\t0.0\t1\t0.23\t0\t0\t5205"
+   ]
+  },
+  {
+   "table": "pool/greedy_fold.tsv",
+   "status": "differ",
+   "n_a": 6840,
+   "n_b": 6836,
+   "only_a": 6215,
+   "only_b": 6211,
+   "header_equal": true,
+   "examples_only_a": [
+    "0\tR2_restored_D_shore__greedy.0000\tseed.1913989.4561\t1913989.4561\t139\t28642\tfold\tspecies\tR2_restored_D_shore__concoct.bin.012_sub\tnone\tFAILED_QC\t1\t1\t1\tfolds:no_pooled_target",
+    "1\tR2_restored_D_shore__greedy.0001\tseed.1913989.4417\t1913989.4417\t80\t15937\tkept_separate:family_only\t\t\t\tFAILED_QC\t0\t0\t0\tnot_candidate",
+    "2\tR2_restored_D_shore__greedy.0002\tseed.2448046.18\t2448046.18\t4\t13517\tno_match\t\t\t\tFAILED_QC\t0\t0\t0\tnot_candidate"
+   ],
+   "examples_only_b": [
+    "0\tR2_restored_D_shore__greedy.0000\tseed.1913989.4561\t1913989.4561\t136\t28611\tfold\tspecies\tR2_restored_D_shore__concoct.bin.012_sub\tnone\tFAILED_QC\t1\t1\t1\tfolds:no_pooled_target",
+    "1\tR2_restored_D_shore__greedy.0001\tseed.1913989.4417\t1913989.4417\t78\t15924\tkept_separate:family_only\t\t\t\tFAILED_QC\t0\t0\t0\tnot_candidate",
+    "2\tR2_restored_D_shore__greedy.0002\tseed.2448046.18\t2448046.18\t4\t13515\tno_match\t\t\t\tFAILED_QC\t0\t0\t0\tnot_candidate"
+   ]
+  },
+  {
+   "table": "clearinghouse/contig_calls.tsv",
+   "status": "differ",
+   "n_a": 44024,
+   "n_b": 44007,
+   "only_a": 17,
+   "only_b": 0,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__unbinned|NODE_22625_length_2565_cov_1.096801\t2565\tno_hit\tno_hit\tno_hit\t\t\t\t\t\tno_hit",
+    "R2_restored_D_shore__unbinned|NODE_29288_length_2173_cov_1.613392\t2173\tno_hit\tno_hit\tno_hit\t\t\t\t\t\tno_hit",
+    "R2_restored_D_shore__unbinned|NODE_30260_length_2129_cov_0.886114\t2129\tno_hit\tno_hit\tno_hit\t\t\t\t\t\tno_hit"
+   ],
+   "examples_only_b": []
+  },
+  {
+   "table": "fragments/synth genomes",
+   "status": "differ",
+   "n_a": 1281,
+   "n_b": 1279,
+   "only_a": 3,
+   "only_b": 1,
+   "both": 1278,
+   "both_files_equal": 0,
+   "both_differ": 1278,
+   "examples_differ": [
+    "R2_restored_D_shore__frag.1001822.3",
+    "R2_restored_D_shore__frag.1002870.3",
+    "R2_restored_D_shore__frag.1003195.29",
+    "R2_restored_D_shore__frag.1008153.3",
+    "R2_restored_D_shore__frag.1017351.3"
+   ],
+   "files_linked": 0,
+   "b_reused": 0,
+   "b_status": {
+    "built": 1279
+   },
+   "masked": {
+    "n": 1278,
+    "masked_equal": 1278,
+    "content_differ": 0,
+    "taxonomies_differ": 1277,
+    "domain_changes": {
+     "Bacteria -> Archaea": 409
+    },
+    "scientific_name_changed": 1176,
+    "taxonomy_changed": 1278,
+    "examples_content_differ": [],
+    "content_differ_files": {}
+   }
+  }
+ ]
+}

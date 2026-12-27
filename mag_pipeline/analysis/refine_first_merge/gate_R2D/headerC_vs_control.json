@@ -1,0 +1,34 @@
+{
+ "run": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031",
+ "out": "/mnt/hot/magp_rf/R2_restored_D_shore.headerC",
+ "write": false,
+ "wall_s": 237.1,
+ "seconds": {
+  "sources": 19.1,
+  "aggregate": 0.7,
+  "rewrite": 197.3,
+  "write": 0.0,
+  "compare": 19.9
+ },
+ "counts": {
+  "keys": 1281,
+  "done": 1281,
+  "missing_source": 0,
+  "no_roundtrip": 0,
+  "bytes_written": 0,
+  "sources_loaded": 1236
+ },
+ "compare": {
+  "equal": 1278,
+  "differ": 0,
+  "missing": 3,
+  "examples_differ": []
+ },
+ "rebuilt_run": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+ "converter": {
+  "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+  "sha256": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+ },
+ "max_rss_kb": 308496,
+ "recorded": "2026-12-27 01:20:30 CST"
+}

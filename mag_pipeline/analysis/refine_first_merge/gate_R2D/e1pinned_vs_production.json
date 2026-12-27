@@ -1,0 +1,9 @@
+{
+ "table": "fragments/e1/hits.paf.gz",
+ "status": "equal",
+ "n_a": 1583367,
+ "n_b": 1583367,
+ "only_a": 0,
+ "only_b": 0,
+ "header_equal": true
+}

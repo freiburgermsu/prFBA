@@ -5,7 +5,11 @@
 #   [REUSE_FROM=<production run>] [REUSE_ACCEPT_CODE="<module> ..."] [CODE=<code snapshot>/prFBA] rf_lane.sh <run dir>
 #   (CODE: the prFBA tree the stages import, default the live one; tools/code_snapshot.sh makes a frozen one.
 #   REUSE_ACCEPT_CODE: the build modules step 7 may link across although they differ from REUSE_FROM's build,
-#   fragments --reuse-accept-code; without it a differing module refuses the reuse.)
+#   fragments --reuse-accept-code; without it a differing module refuses the reuse.
+#   REFDB_GIDS / TARGETS_LIST: pin the reference set, fragments --refdb-gids FILE (E1) and cluster --targets-list
+#   FILE (step 8), e.g. production's fragments/e1/targets.tsv gids and clusters/work/targets.tsv: REFDB grows
+#   whenever a refine run fetches a reference, and one added genome changes the split index of both maps.
+#   CLUSTER_EXTRA: more cluster arguments, e.g. --allow-partial-step7, which a REFDB_GIDS step 7 needs.)
 #   The converter bvbrc_to_kbase_genome is imported from its live path (build_synthetic_genomes._MERGE_DIR), and a
 #   code snapshot links the top-level prFBA modules (build_synthetic_genomes.py, pfunc_estimator.py, ...) to the
 #   live tree: so the sha256 of the converter and of those modules (PINNED) is taken at the start and checked
@@ -39,6 +43,9 @@ NAME=$(basename "$RUN")
 THREADS=${THREADS:-8}
 REUSE_FROM=${REUSE_FROM:-}
 REUSE_ACCEPT_CODE=${REUSE_ACCEPT_CODE:-}
+REFDB_GIDS=${REFDB_GIDS:-}; TARGETS_LIST=${TARGETS_LIST:-}; CLUSTER_EXTRA=${CLUSTER_EXTRA:-}
+[ -n "$REFDB_GIDS" ] && REFDB_GIDS=$(realpath "$REFDB_GIDS")
+[ -n "$TARGETS_LIST" ] && TARGETS_LIST=$(realpath "$TARGETS_LIST")
 CONVERTER=${CONVERTER:-$HOME/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py}
 [ -n "$REUSE_FROM" ] && REUSE_FROM=$(realpath "$REUSE_FROM")
 if [ -z "${HOT:-}" ]; then
@@ -136,12 +143,18 @@ for d in fragments clusters; do
 done
 
 # 4. steps 7 to the clearinghouse
-FARGS=()
+FA=""
 if [ -n "$REUSE_FROM" ]; then
   FA="--reuse-from $REUSE_FROM"
   for m in $REUSE_ACCEPT_CODE; do FA="$FA --reuse-accept-code $m"; done
-  FARGS=(--args "fragments=$FA")
 fi
+[ -n "$REFDB_GIDS" ] && FA="${FA:+$FA }--refdb-gids $REFDB_GIDS"
+FARGS=()
+[ -n "$FA" ] && FARGS+=(--args "fragments=$FA")
+# a REFDB_GIDS step 7 records itself as a pilot (summary refdb_subset_n), which cluster refuses unless
+# --allow-partial-step7 (recorded in its summary): give it in CLUSTER_EXTRA when the gids list is a whole pinned REFDB
+CA="${TARGETS_LIST:+--targets-list $TARGETS_LIST}${CLUSTER_EXTRA:+ $CLUSTER_EXTRA}"
+[ -n "$CA" ] && FARGS+=(--args "cluster=${CA# }")
 step steps7_ch $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
   --until clearinghouse "${FARGS[@]}"
 

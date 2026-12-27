@@ -1,0 +1,743 @@
+{
+ "R1_A_D1": {
+  "sample": "R1_A_D1",
+  "recruit_qc_s": 1629.4,
+  "recruit_s": 77.2,
+  "fragments_s": 4437.5,
+  "fragments_rss_gb": 36.48,
+  "step8_s": 5870.037887334824,
+  "reads_paf_bytes": 2030776479,
+  "recruit_db_kb": 3074164,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 3816988,
+   "fragments": 21319180,
+   "clusters": 4060652,
+   "greedy": 1611628,
+   "pool": 186896,
+   "clearinghouse": 1136468
+  }
+ },
+ "R1_A_D2": {
+  "sample": "R1_A_D2",
+  "recruit_qc_s": 1582.5,
+  "recruit_s": 69.4,
+  "fragments_s": 3408.2,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 5854.253844976425,
+  "reads_paf_bytes": 1667657151,
+  "recruit_db_kb": 2822092,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 3493420,
+   "fragments": 19727960,
+   "clusters": 3709428,
+   "greedy": 1377452,
+   "pool": 174928,
+   "clearinghouse": 1176200
+  }
+ },
+ "R1_A_H2O": {
+  "sample": "R1_A_H2O",
+  "recruit_qc_s": 602.0,
+  "recruit_s": 16.9,
+  "fragments_s": 1832.8,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 15570.240085840225,
+  "reads_paf_bytes": 3264765072,
+  "recruit_db_kb": 441112,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 693328,
+   "fragments": 5058676,
+   "clusters": 5725336,
+   "greedy": 1156352,
+   "pool": 29904,
+   "clearinghouse": 1592648
+  }
+ },
+ "R1_B_D1": {
+  "sample": "R1_B_D1",
+  "recruit_qc_s": 1772.6,
+  "recruit_s": 110.8,
+  "fragments_s": 4478.4,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 7418.242068767548,
+  "reads_paf_bytes": 3324837301,
+  "recruit_db_kb": 3401988,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 4185816,
+   "fragments": 26854464,
+   "clusters": 5755320,
+   "greedy": 2336196,
+   "pool": 218968,
+   "clearinghouse": 1311652
+  }
+ },
+ "R1_B_D2": {
+  "sample": "R1_B_D2",
+  "recruit_qc_s": 1502.9,
+  "recruit_s": 88.5,
+  "fragments_s": 3721.4,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 5518.112651586533,
+  "reads_paf_bytes": 1967086825,
+  "recruit_db_kb": 3061832,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 3712724,
+   "fragments": 21708496,
+   "clusters": 3983652,
+   "greedy": 1606348,
+   "pool": 180540,
+   "clearinghouse": 1141072
+  }
+ },
+ "R1_B_H2O": {
+  "sample": "R1_B_H2O",
+  "recruit_qc_s": 723.3,
+  "recruit_s": 18.4,
+  "fragments_s": 1885.9,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 7130.825330018997,
+  "reads_paf_bytes": 1741029252,
+  "recruit_db_kb": 602488,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 825828,
+   "fragments": 7118704,
+   "clusters": 3946664,
+   "greedy": 788548,
+   "pool": 56608,
+   "clearinghouse": 1482236
+  }
+ },
+ "R1_C_D1": {
+  "sample": "R1_C_D1",
+  "recruit_qc_s": 1501.7,
+  "recruit_s": 70.4,
+  "fragments_s": 3465.1,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 5882.314948558807,
+  "reads_paf_bytes": 2467723777,
+  "recruit_db_kb": 2423192,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 3013816,
+   "fragments": 21339128,
+   "clusters": 4350276,
+   "greedy": 1676544,
+   "pool": 157640,
+   "clearinghouse": 1033904
+  }
+ },
+ "R1_C_D2": {
+  "sample": "R1_C_D2",
+  "recruit_qc_s": 1624.5,
+  "recruit_s": 72.2,
+  "fragments_s": 3429.0,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 6191.1380479335785,
+  "reads_paf_bytes": 2762044217,
+  "recruit_db_kb": 2723716,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 3272268,
+   "fragments": 21844056,
+   "clusters": 4648220,
+   "greedy": 1921420,
+   "pool": 153268,
+   "clearinghouse": 972444
+  }
+ },
+ "R1_C_H2O": {
+  "sample": "R1_C_H2O",
+  "recruit_qc_s": 925.1,
+  "recruit_s": 27.5,
+  "fragments_s": 2399.4,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 8340.416186332703,
+  "reads_paf_bytes": 1830631179,
+  "recruit_db_kb": 986200,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1295140,
+   "fragments": 9429412,
+   "clusters": 3816016,
+   "greedy": 1035332,
+   "pool": 75604,
+   "clearinghouse": 1258840
+  }
+ },
+ "R2A_A_D1": {
+  "sample": "R2A_A_D1",
+  "recruit_qc_s": 809.7,
+  "recruit_s": 1112.3,
+  "fragments_s": 3925.5,
+  "fragments_rss_gb": 37.29,
+  "step8_s": 8254.16603255272,
+  "reads_paf_bytes": 2512966562,
+  "recruit_db_kb": 895236,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1422944,
+   "fragments": 24406256,
+   "clusters": 5956400,
+   "greedy": 1617164,
+   "pool": 182340,
+   "clearinghouse": 2257208
+  }
+ },
+ "R2A_A_D2": {
+  "sample": "R2A_A_D2",
+  "recruit_qc_s": 945.3,
+  "recruit_s": 1191.9,
+  "fragments_s": 3678.0,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 7332.45099902153,
+  "reads_paf_bytes": 2741023929,
+  "recruit_db_kb": 607236,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1117100,
+   "fragments": 23364116,
+   "clusters": 6462940,
+   "greedy": 1557236,
+   "pool": 180480,
+   "clearinghouse": 2546092
+  }
+ },
+ "R2A_A_H2O": {
+  "sample": "R2A_A_H2O",
+  "recruit_qc_s": 837.3,
+  "recruit_s": 1231.7,
+  "fragments_s": 2456.7,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 8418.221947908401,
+  "reads_paf_bytes": 2948706179,
+  "recruit_db_kb": 935620,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1793688,
+   "fragments": 12316896,
+   "clusters": 5653808,
+   "greedy": 1105600,
+   "pool": 125896,
+   "clearinghouse": 1781288
+  }
+ },
+ "R2A_B_D1": {
+  "sample": "R2A_B_D1",
+  "recruit_qc_s": 630.8,
+  "recruit_s": 813.8,
+  "fragments_s": 1603.2,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 6404.997411489487,
+  "reads_paf_bytes": 2578427536,
+  "recruit_db_kb": 269756,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 595896,
+   "fragments": 18153276,
+   "clusters": 5410988,
+   "greedy": 1489404,
+   "pool": 108612,
+   "clearinghouse": 1911376
+  }
+ },
+ "R2A_B_D2": {
+  "sample": "R2A_B_D2",
+  "recruit_qc_s": 703.4,
+  "recruit_s": 956.6,
+  "fragments_s": 879.8,
+  "fragments_rss_gb": 1.35,
+  "step8_s": 4581.81506562233,
+  "reads_paf_bytes": 2167672453,
+  "recruit_db_kb": 525136,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 922884,
+   "fragments": 19698960,
+   "clusters": 5121872,
+   "greedy": 1333960,
+   "pool": 133608,
+   "clearinghouse": 2014536
+  }
+ },
+ "R2A_B_H2O": {
+  "sample": "R2A_B_H2O",
+  "recruit_qc_s": 1010.4,
+  "recruit_s": 993.8,
+  "fragments_s": 1491.6,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 5973.696580886841,
+  "reads_paf_bytes": 2942714480,
+  "recruit_db_kb": 876432,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1481552,
+   "fragments": 8381424,
+   "clusters": 5502848,
+   "greedy": 1153176,
+   "pool": 84064,
+   "clearinghouse": 1678528
+  }
+ },
+ "R2A_C_D1": {
+  "sample": "R2A_C_D1",
+  "recruit_qc_s": 702.6,
+  "recruit_s": 837.0,
+  "fragments_s": 3458.4,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 5714.39595246315,
+  "reads_paf_bytes": 1977480334,
+  "recruit_db_kb": 781824,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1249612,
+   "fragments": 23807224,
+   "clusters": 4657516,
+   "greedy": 1325352,
+   "pool": 168500,
+   "clearinghouse": 1748172
+  }
+ },
+ "R2A_C_D2": {
+  "sample": "R2A_C_D2",
+  "recruit_qc_s": 1153.9,
+  "recruit_s": 967.0,
+  "fragments_s": 2764.0,
+  "fragments_rss_gb": 35.68,
+  "step8_s": 7722.47819185257,
+  "reads_paf_bytes": 1753002817,
+  "recruit_db_kb": 1602400,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 2428764,
+   "fragments": 28728716,
+   "clusters": 4724404,
+   "greedy": 1350528,
+   "pool": 296756,
+   "clearinghouse": 1941624
+  }
+ },
+ "R2A_C_H2O": {
+  "sample": "R2A_C_H2O",
+  "recruit_qc_s": 985.3,
+  "recruit_s": 1323.8,
+  "fragments_s": 1870.2,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 6534.2488758563995,
+  "reads_paf_bytes": 2998114009,
+  "recruit_db_kb": 689608,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1288708,
+   "fragments": 11575288,
+   "clusters": 6641044,
+   "greedy": 1440604,
+   "pool": 97760,
+   "clearinghouse": 2490024
+  }
+ },
+ "R2_A_D1": {
+  "sample": "R2_A_D1",
+  "recruit_qc_s": 1719.6,
+  "recruit_s": 1224.9,
+  "fragments_s": 2249.2,
+  "fragments_rss_gb": 37.92,
+  "step8_s": 5098.621143102646,
+  "reads_paf_bytes": 2444223609,
+  "recruit_db_kb": 2492704,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 3615500,
+   "fragments": 20628536,
+   "clusters": 5532092,
+   "greedy": 1779072,
+   "pool": 218512,
+   "clearinghouse": 1928952
+  }
+ },
+ "R2_A_D2": {
+  "sample": "R2_A_D2",
+  "recruit_qc_s": 836.9,
+  "recruit_s": 1047.1,
+  "fragments_s": 2128.3,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 5633.94887638092,
+  "reads_paf_bytes": 3928154559,
+  "recruit_db_kb": 1411244,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 2291964,
+   "fragments": 14063392,
+   "clusters": 6212840,
+   "greedy": 2283632,
+   "pool": 193144,
+   "clearinghouse": 1173792
+  }
+ },
+ "R2_A_H2O": {
+  "sample": "R2_A_H2O",
+  "recruit_qc_s": 730.0,
+  "recruit_s": 739.6,
+  "fragments_s": 1537.3,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4710.399218320847,
+  "reads_paf_bytes": 2679383714,
+  "recruit_db_kb": 1042460,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1746276,
+   "fragments": 8567528,
+   "clusters": 4251044,
+   "greedy": 1493172,
+   "pool": 193088,
+   "clearinghouse": 778160
+  }
+ },
+ "R2_B_D1": {
+  "sample": "R2_B_D1",
+  "recruit_qc_s": 1431.1,
+  "recruit_s": 957.0,
+  "fragments_s": 2072.2,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4406.960759401321,
+  "reads_paf_bytes": 2997034064,
+  "recruit_db_kb": 2107728,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 2949648,
+   "fragments": 21130376,
+   "clusters": 5406420,
+   "greedy": 1979608,
+   "pool": 150296,
+   "clearinghouse": 1419968
+  }
+ },
+ "R2_B_D2": {
+  "sample": "R2_B_D2",
+  "recruit_qc_s": 1815.1,
+  "recruit_s": 136.3,
+  "fragments_s": 2924.3,
+  "fragments_rss_gb": 36.4,
+  "step8_s": 5641.958478689194,
+  "reads_paf_bytes": 3598222506,
+  "recruit_db_kb": 3718712,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 4708364,
+   "fragments": 31555568,
+   "clusters": 7096480,
+   "greedy": 2628152,
+   "pool": 314024,
+   "clearinghouse": 1960996
+  }
+ },
+ "R2_B_H2O": {
+  "sample": "R2_B_H2O",
+  "recruit_qc_s": 707.7,
+  "recruit_s": 46.9,
+  "fragments_s": 1548.5,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 3825.373063325882,
+  "reads_paf_bytes": 1933567741,
+  "recruit_db_kb": 1145700,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1424288,
+   "fragments": 8352080,
+   "clusters": 3275644,
+   "greedy": 1124976,
+   "pool": 156296,
+   "clearinghouse": 677344
+  }
+ },
+ "R2_C_D1": {
+  "sample": "R2_C_D1",
+  "recruit_qc_s": 1395.0,
+  "recruit_s": 69.7,
+  "fragments_s": 2299.9,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 3965.779356479645,
+  "reads_paf_bytes": 2241682756,
+  "recruit_db_kb": 2669652,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 3338784,
+   "fragments": 23479492,
+   "clusters": 4594220,
+   "greedy": 1697852,
+   "pool": 208648,
+   "clearinghouse": 1401384
+  }
+ },
+ "R2_C_D2": {
+  "sample": "R2_C_D2",
+  "recruit_qc_s": 1022.5,
+  "recruit_s": 47.6,
+  "fragments_s": 440.0,
+  "fragments_rss_gb": 1.15,
+  "step8_s": 5440.368407487869,
+  "reads_paf_bytes": 1545304005,
+  "recruit_db_kb": 1782492,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 2213860,
+   "fragments": 14410348,
+   "clusters": 3270608,
+   "greedy": 1116552,
+   "pool": 114168,
+   "clearinghouse": 1033072
+  }
+ },
+ "R2_C_H2O": {
+  "sample": "R2_C_H2O",
+  "recruit_qc_s": 774.5,
+  "recruit_s": 56.5,
+  "fragments_s": 1524.2,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4308.888566493988,
+  "reads_paf_bytes": 1979375812,
+  "recruit_db_kb": 1180364,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1509144,
+   "fragments": 8580368,
+   "clusters": 3398684,
+   "greedy": 1250128,
+   "pool": 182060,
+   "clearinghouse": 663460
+  }
+ },
+ "R2_restored_C_black": {
+  "sample": "R2_restored_C_black",
+  "recruit_qc_s": 1330.4,
+  "recruit_s": 58.3,
+  "fragments_s": 2385.1,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4550.459213256836,
+  "reads_paf_bytes": 1922678262,
+  "recruit_db_kb": 2467484,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 3122708,
+   "fragments": 21583604,
+   "clusters": 4351296,
+   "greedy": 1446676,
+   "pool": 221408,
+   "clearinghouse": 1485944
+  }
+ },
+ "R2_restored_D_shore": {
+  "sample": "R2_restored_D_shore",
+  "recruit_qc_s": 1206.6,
+  "recruit_s": 42.4,
+  "fragments_s": 2060.6,
+  "fragments_rss_gb": 36.54,
+  "step8_s": 3763.6017684936523,
+  "reads_paf_bytes": 1422762996,
+  "recruit_db_kb": 871364,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1404344,
+   "fragments": 16935540,
+   "clusters": 3517048,
+   "greedy": 1077096,
+   "pool": 186284,
+   "clearinghouse": 1346852
+  }
+ },
+ "R2_restored_H2O": {
+  "sample": "R2_restored_H2O",
+  "recruit_qc_s": 765.1,
+  "recruit_s": 10.4,
+  "fragments_s": 1228.4,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 3162.2128398418427,
+  "reads_paf_bytes": 1486121296,
+  "recruit_db_kb": 132992,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 316156,
+   "fragments": 1581428,
+   "clusters": 2629224,
+   "greedy": 737864,
+   "pool": 43696,
+   "clearinghouse": 789808
+  }
+ },
+ "SF2_A_D1": {
+  "sample": "SF2_A_D1",
+  "recruit_qc_s": 725.6,
+  "recruit_s": 18.2,
+  "fragments_s": 1676.8,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4205.4290063381195,
+  "reads_paf_bytes": 1471506777,
+  "recruit_db_kb": 483372,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 700088,
+   "fragments": 8103072,
+   "clusters": 4623496,
+   "greedy": 914168,
+   "pool": 88512,
+   "clearinghouse": 2221052
+  }
+ },
+ "SF2_A_D2": {
+  "sample": "SF2_A_D2",
+  "recruit_qc_s": 1026.4,
+  "recruit_s": 28.9,
+  "fragments_s": 1735.3,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4277.426844835281,
+  "reads_paf_bytes": 1742490510,
+  "recruit_db_kb": 998156,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1388964,
+   "fragments": 15123976,
+   "clusters": 5261840,
+   "greedy": 1238240,
+   "pool": 135384,
+   "clearinghouse": 2446292
+  }
+ },
+ "SF2_A_H2O": {
+  "sample": "SF2_A_H2O",
+  "recruit_qc_s": 1140.8,
+  "recruit_s": 30.3,
+  "fragments_s": 1139.7,
+  "fragments_rss_gb": 36.05,
+  "step8_s": 15304.372502326965,
+  "reads_paf_bytes": 3325359472,
+  "recruit_db_kb": 998972,
+  "fragments_fs": "/mnt/cold",
+  "du_kb": {
+   "recruit": 1429884,
+   "fragments": 11331148,
+   "clusters": 13901556,
+   "greedy": 1214352,
+   "pool": 112844,
+   "clearinghouse": 2652852
+  }
+ },
+ "SF2_B_D1": {
+  "sample": "SF2_B_D1",
+  "recruit_qc_s": 968.2,
+  "recruit_s": 22.9,
+  "fragments_s": 1656.3,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4243.6215608119965,
+  "reads_paf_bytes": 1885006714,
+  "recruit_db_kb": 654436,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 972684,
+   "fragments": 12465028,
+   "clusters": 5294596,
+   "greedy": 1222868,
+   "pool": 135428,
+   "clearinghouse": 2346032
+  }
+ },
+ "SF2_B_D2": {
+  "sample": "SF2_B_D2",
+  "recruit_qc_s": 920.4,
+  "recruit_s": 23.2,
+  "fragments_s": 1721.1,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4401.554315567017,
+  "reads_paf_bytes": 2131487953,
+  "recruit_db_kb": 696168,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 987800,
+   "fragments": 16064036,
+   "clusters": 5458456,
+   "greedy": 1379980,
+   "pool": 121216,
+   "clearinghouse": 2258668
+  }
+ },
+ "SF2_B_H2O": {
+  "sample": "SF2_B_H2O",
+  "recruit_qc_s": 983.4,
+  "recruit_s": 36.4,
+  "fragments_s": 1433.2,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 6453.685401916504,
+  "reads_paf_bytes": 3097528418,
+  "recruit_db_kb": 798804,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1235320,
+   "fragments": 8500508,
+   "clusters": 6018364,
+   "greedy": 1072984,
+   "pool": 119772,
+   "clearinghouse": 1863760
+  }
+ },
+ "SF2_C_D1": {
+  "sample": "SF2_C_D1",
+  "recruit_qc_s": 840.4,
+  "recruit_s": 17.4,
+  "fragments_s": 1405.9,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4249.430521965027,
+  "reads_paf_bytes": 2050234008,
+  "recruit_db_kb": 541432,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 785584,
+   "fragments": 7338256,
+   "clusters": 5280152,
+   "greedy": 1180148,
+   "pool": 69484,
+   "clearinghouse": 2291808
+  }
+ },
+ "SF2_C_D2": {
+  "sample": "SF2_C_D2",
+  "recruit_qc_s": 1024.1,
+  "recruit_s": 25.1,
+  "fragments_s": 1510.2,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 4171.617915868759,
+  "reads_paf_bytes": 2074971210,
+  "recruit_db_kb": 826616,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1195896,
+   "fragments": 12358524,
+   "clusters": 4508852,
+   "greedy": 1382792,
+   "pool": 119524,
+   "clearinghouse": 1588064
+  }
+ },
+ "SF2_C_H2O": {
+  "sample": "SF2_C_H2O",
+  "recruit_qc_s": 1073.2,
+  "recruit_s": 45.5,
+  "fragments_s": 1270.3,
+  "fragments_rss_gb": 36.06,
+  "step8_s": 7471.0741946697235,
+  "reads_paf_bytes": 3836407123,
+  "recruit_db_kb": 885088,
+  "fragments_fs": "/mnt/hot",
+  "du_kb": {
+   "recruit": 1394020,
+   "fragments": 8500836,
+   "clusters": 7287024,
+   "greedy": 1215640,
+   "pool": 127828,
+   "clearinghouse": 2250808
+  }
+ }
+}

@@ -84,7 +84,7 @@ Run these scripts from a separate checkout of this branch: `final/run_fv_final.s
 9. `final/run_fv_final.sh <dep>`, then `final/post_final.sh <dep>`.
 
 Create the folders the scripts write into first: `log/`, `staging/<dep>/`, `compare/out/`, `final/<dep>/` and `final/log/`.
-The full builds of step 7 ran twice: a first round (about 7:35–8:08 PM CST) was rebuilt from 8:23 PM after review fixes, and `compare/merged_taxid_leak.py` ran in between. The rebuilt staged set is the one compared below.
+The full builds of step 7 ran twice: a first round (about 7:35–8:08 PM CST) was rebuilt from 8:23 PM after review fixes, and `compare/merged_taxid_leak.py` ran during the first round (about 7:50 PM). The rebuilt staged set is the one compared below.
 
 `final/run_fv_final.sh` exited with code 1 for both deployments, and a rerun will too.
 Its closing check flags `domain_map.json` as changed, because every build with the filter rewrites that file (same 22,385 taxids before and after).
@@ -103,7 +103,7 @@ The provenance files parse equal but differ in bytes: the key order of their `fu
 - for the scorer, the consensus folder's `ec_score.py` and `work/ec/ec_summary.json` (tracked);
 - the panel files the verify scripts read: `panel_md5_seq.json`, `_cache_panel_ec.json`, the per-fold `ref_db.json`, `ref_id_db.json` and `queries.fna`, and the fold hits (not tracked);
 - the NCBI taxdump (`nodes.dmp`, `names.dmp`; `merged.dmp` for `merged_taxid_leak.py`), not tracked;
-- the function-string tooling `~/prfba_funcvote/fv_bench` (stage 2, and the scorer's stored `out/ec/cells_{pilot,rest}.parquet`) and `~/prfba_funcvote/fvbuild` (`check_build.py`, the record index). Both belong to the function-string work and are not tracked in this commit;
+- the function-string tooling `~/prfba_funcvote/fv_bench` (stage 2, and the scorer's stored `out/ec/cells_{pilot,rest}.parquet`) and `~/prfba_funcvote/fvbuild` (`check_build.py`, the record index). Both belong to the function-string work and are in this repository on branch `hardware-aware-alignment-dispatch` (commit `a2010a6`; `check_build.py` added in `d2a20a5`), under `funcvote_rast/scripts/strings/fv_bench/` and `funcvote_rast/scripts/strings/fvbuild/`. Copied to `~/prfba_funcvote/`, they match the paths here. The record index `fv_index.sqlite` (4.8 GB) and fv_bench's `out/ec/cells_*.parquet` are not committed there: `function_strings.py` builds the index from the records, and `fv_bench/ec.py` makes the cells again;
 - the function-record store `~/prfba_funcvote/function_cache/fv1/records`;
 - `~/Documents/repo_reports/md_to_pdf.py` for the scorer's PDFs (or `--no-pdf`);
 - for the builds and the acceptance: each project's depth-100 hit table, FASTA, taxonomy table, production `mapping_provenance.json`, `gene_families_tieset.json`, the production audit and vote build, and the BV-BRC genome cache.

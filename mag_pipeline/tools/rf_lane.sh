@@ -6,9 +6,10 @@
 #   (CODE: the prFBA tree the stages import, default the live one; tools/code_snapshot.sh makes a frozen one.
 #   REUSE_ACCEPT_CODE: the build modules step 7 may link across although they differ from REUSE_FROM's build,
 #   fragments --reuse-accept-code; without it a differing module refuses the reuse.)
-#   The converter bvbrc_to_kbase_genome is imported from its live path (build_synthetic_genomes._MERGE_DIR), not
-#   from CODE: its sha256 is taken at the start and checked before and after every step; a change stops the lane
-#   (rc 6), since the genomes would then come from two converter versions.
+#   The converter bvbrc_to_kbase_genome is imported from its live path (build_synthetic_genomes._MERGE_DIR), and a
+#   code snapshot links the top-level prFBA modules (build_synthetic_genomes.py, pfunc_estimator.py, ...) to the
+#   live tree: so the sha256 of the converter and of those modules (PINNED) is taken at the start and checked
+#   before and after every step; a change stops the lane (rc 6), since its outputs would mix two code versions.
 #   1. pipeline run --until recruit-qc --no-reads: step 6's contig stage and recruit-qc (gate must read 'applied');
 #   2. step 6's reads on FM's GPU, as production (/mnt/hot/magp_reads_gpu_fm/fm_route.sh), one read job on the card
 #      at a time ($HOT/.gpu.lock) and only once it has GPU_FREE_MB free (default 5000; waits up to GPU_WAIT_S,
@@ -34,7 +35,6 @@ THREADS=${THREADS:-8}
 REUSE_FROM=${REUSE_FROM:-}
 REUSE_ACCEPT_CODE=${REUSE_ACCEPT_CODE:-}
 CONVERTER=${CONVERTER:-$HOME/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py}
-CONV_SHA=$(sha256sum "$CONVERTER" | cut -d' ' -f1)
 [ -n "$REUSE_FROM" ] && REUSE_FROM=$(realpath "$REUSE_FROM")
 if [ -z "${HOT:-}" ]; then
   if [ -n "$REUSE_FROM" ]; then HOT=$(df --output=target "$(readlink -f "$REUSE_FROM/fragments")" | tail -1)/magp_rf
@@ -47,14 +47,18 @@ SNAP_READS=$PRFBA/mag_pipeline/runs/code_snapshots/reads_route_2026-12-05/prFBA
 PY=$HOME/Documents/py_venv/bin/python
 MM2=$HOME/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2
 export MAGP_GTDB_SKANI_DB=$PRFBA/skani_db/skani_gtdb_r226-v0.3 GIT_OPTIONAL_LOCKS=0
+PINNED=("$CONVERTER")
+for f in mag_skani_hits.py select_references.py build_synthetic_genomes.py prefetch_gene_families.py mag_read_lca.py \
+         pfunc_estimator.py; do PINNED+=("$(readlink -f "$CODE/$f")"); done
+PIN_SHA=$(sha256sum "${PINNED[@]}")
 L=$RUN/logs; W=$HOT/$NAME/reads_route
 mkdir -p "$L" "$W"
 TIMING=$L/rf_lane.timing.tsv
 [ -e "$TIMING" ] || printf 'step\tstart\tend\twall_s\tmaxrss_kb\trc\tload_start\tload_end\n' > "$TIMING"
 log() { echo "[rf_lane $NAME $(date '+%F %T %Z')] $*" | tee -a "$L/rf_lane.log"; }
-conv_check() {   # conv_check <when>: stop (rc 6) when the converter is no longer the one the lane started with
-  local now; now=$(sha256sum "$CONVERTER" | cut -d' ' -f1)
-  [ "$now" = "$CONV_SHA" ] || { log "FAILED: converter $CONVERTER changed $1 ($CONV_SHA -> $now)"; exit 6; }; }
+conv_check() {   # conv_check <when>: stop (rc 6) when a PINNED file is no longer the one the lane started with
+  local now; now=$(sha256sum "${PINNED[@]}")
+  [ "$now" = "$PIN_SHA" ] || { log "FAILED: pinned code changed $1: $(diff <(echo "$PIN_SHA") <(echo "$now") | grep '^>' | tr '\n' ' ')"; exit 6; }; }
 load() { cut -d' ' -f1-3 /proc/loadavg | tr ' ' '/'; }
 step() {   # step <name> cmd...
   local name=$1; shift
@@ -86,7 +90,8 @@ gpu_wait() {     # hold $HOT/.gpu.lock (fd 9) and wait for GPU_FREE_MB free on t
 gate() { $PY -m mag_pipeline pipeline gate-check --run-dir "$RUN" > "$L/gate_$1.log" 2>&1 || return 1
   awk '/"state": *"/ && !f {f=1; print}' "$L/gate_$1.log" | grep -Eq '"state": *"applied"'; }
 cd "$CODE" || exit 1
-log "code $CODE; HOT $HOT; REUSE_FROM ${REUSE_FROM:-none}; accept ${REUSE_ACCEPT_CODE:-none}; converter $CONVERTER $CONV_SHA"
+log "code $CODE; HOT $HOT; REUSE_FROM ${REUSE_FROM:-none}; accept ${REUSE_ACCEPT_CODE:-none}"
+log "pinned: $(echo "$PIN_SHA" | awk '{printf "%s %s; ", substr($1,1,12), $2}')"
 
 # 1. step 6 contigs + recruit-qc
 step recruit_contigs $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \

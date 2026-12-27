@@ -5,6 +5,12 @@
 A is the reference (production, or the control), B the run checked against it. For every table both runs have,
 the rows are compared as multisets after dropping columns that name paths, times or run directories (VOLATILE);
 gzipped PAFs and TSVs are compared the same way, line by line; step 7's genome files by sha256, key by key.
+A key whose files are not byte-equal is compared again with the converter's header fields masked (HEADER: the
+genome and genome_objects copies without their top-level taxonomy, scientific_name, domain and warnings; the
+provenance copy whole; taxonomies/<key>.json counted on its own, since the converter alone writes it). Masking
+exists because the converter's taxonomy rule changed on 2026-12-16 (codiffusion d4a2463 / 849e0c8 / d1d167c),
+after the salterns production step-7 build: "masked equal" = only those header fields differ, "content differs"
+= features, probabilities or provenance differ, which would make a linked genome unlike a rebuilt one.
 Prints one line per table (equal / differ, with counts) and writes OUT.json with the details. Reads only.
 """
 import argparse
@@ -29,6 +35,7 @@ TABLES = [
     "clearinghouse/contig_calls.tsv",
 ]
 BIG = ["clusters/work/reads.paf.gz"]
+HEADER = ("taxonomy", "scientific_name", "domain", "warnings")
 
 
 def _open(p):
@@ -125,12 +132,62 @@ def compare_genomes(a, b):
         same += ok
         if not ok:
             diff.append(k)
+    masked = _masked(a, b, diff)
     st = {k: e.get("status") for k, e in eb.items()}
     return {"table": "fragments/synth genomes", "status": "equal" if not diff and set(ea) == set(eb) else "differ",
             "n_a": len(ea), "n_b": len(eb), "only_a": len(set(ea) - set(eb)), "only_b": len(set(eb) - set(ea)),
             "both": len(both), "both_files_equal": same, "both_differ": len(diff), "examples_differ": diff[:5],
             "files_linked": linked, "b_reused": sum(1 for e in eb.values() if e.get("reused_from")),
-            "b_status": dict(collections.Counter(st.values()))}
+            "b_status": dict(collections.Counter(st.values())), "masked": masked}
+
+
+def _load(p):
+    with open(p) as fh:
+        return json.load(fh)
+
+
+def _canon(o):
+    return json.dumps(o, sort_keys=True)
+
+
+def _masked(a, b, keys):
+    """For keys whose files differ: masked_equal (only HEADER fields and the taxonomies copy differ) vs
+    content_differ, with the header changes tallied (domain pairs, scientific_name / taxonomy changes)."""
+    out = {"n": len(keys), "masked_equal": 0, "content_differ": 0, "taxonomies_differ": 0,
+           "domain_changes": collections.Counter(), "scientific_name_changed": 0, "taxonomy_changed": 0,
+           "examples_content_differ": [], "content_differ_files": collections.Counter()}
+    for k in keys:
+        ok = True
+        for rel in (f"{k}.json", f"genome_objects/{k}.json", f"provenance/{k}.json"):
+            fa, fb = (os.path.join(r, "fragments", "synth", rel) for r in (a, b))
+            if not (os.path.isfile(fa) and os.path.isfile(fb)):
+                ok = ok and os.path.isfile(fa) == os.path.isfile(fb)
+                continue
+            ja, jb = _load(fa), _load(fb)
+            if not rel.startswith("provenance/"):
+                if rel == f"{k}.json":
+                    da, db = ja.get("domain"), jb.get("domain")
+                    if da != db:
+                        out["domain_changes"][f"{da} -> {db}"] += 1
+                    out["scientific_name_changed"] += ja.get("scientific_name") != jb.get("scientific_name")
+                    out["taxonomy_changed"] += ja.get("taxonomy") != jb.get("taxonomy")
+                ja = {x: v for x, v in ja.items() if x not in HEADER}
+                jb = {x: v for x, v in jb.items() if x not in HEADER}
+            if _canon(ja) != _canon(jb):
+                ok = False
+                out["content_differ_files"][rel.split("/")[0] if "/" in rel else "genome"] += 1
+        ta, tb = (os.path.join(r, "fragments", "synth", "taxonomies", f"{k}.json") for r in (a, b))
+        if os.path.isfile(ta) and os.path.isfile(tb) and _canon(_load(ta)) != _canon(_load(tb)):
+            out["taxonomies_differ"] += 1
+        if ok:
+            out["masked_equal"] += 1
+        else:
+            out["content_differ"] += 1
+            if len(out["examples_content_differ"]) < 5:
+                out["examples_content_differ"].append(k)
+    out["domain_changes"] = dict(out["domain_changes"])
+    out["content_differ_files"] = dict(out["content_differ_files"])
+    return out
 
 
 def main(argv=None):
@@ -151,6 +208,12 @@ def main(argv=None):
     print(f"{g['status']:8s} {g['table']}  " + (f"A {g['n_a']} B {g['n_b']} both {g['both']} equal "
                                                f"{g['both_files_equal']} linked files {g['files_linked']} "
                                                f"B reused {g['b_reused']}" if "n_a" in g else ""))
+    if g.get("masked", {}).get("n"):
+        m = g["masked"]
+        print(f"         of the {m['n']} keys whose files differ: masked equal {m['masked_equal']}, content differs "
+              f"{m['content_differ']} {m['content_differ_files']}; domain changes {m['domain_changes']}; "
+              f"scientific_name changed {m['scientific_name_changed']}, taxonomy changed {m['taxonomy_changed']}, "
+              f"taxonomies copy differs {m['taxonomies_differ']}")
     if x.out:
         with open(x.out, "w") as fh:
             json.dump({"a": os.path.abspath(x.a), "b": os.path.abspath(x.b), "results": res}, fh, indent=1)

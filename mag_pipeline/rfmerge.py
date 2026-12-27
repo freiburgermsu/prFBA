@@ -509,7 +509,9 @@ def _write_merged(tmp, out_run, p, prun, prep_run, P, R, keep_p, added, trim, wd
     rj.update(run_id=os.path.basename(out_run), created=C.now_ct(), n_mags=len(mags),
               mags={m: mags[m] for m in sorted(mags)}, merged=meta)
     C.write_json(os.path.join(tmp, "run.json"), rj)
-    rec = {"status": "done", "merged": C.now_ct(), "argv": None, "exit": None, "log": None,
+    # log: the merge record stands in for the stage log (pipeline.write_report needs a path)
+    rec = {"status": "done", "merged": C.now_ct(), "argv": None, "exit": None,
+           "log": os.path.join(out_run, "merge.json"),
            "note": "made by rfmerge.build (merge.json), not by the stage"}
     C.write_json(os.path.join(tmp, "pipeline.json"),
                  {"run_dir": out_run, "created": C.now_ct(), "updated": C.now_ct(), "attempts": [], "runs": [],

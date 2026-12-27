@@ -2,10 +2,17 @@
 # One merged refine-first run (mag_pipeline.rfmerge.build) from step 6 to the clearinghouse, with today's code
 # (prFBA mag_pipeline, 2026-12-26). Andrew 2026-12-26 10:44 PM CST via taxfold: add the 265 refine-first genomes,
 # computing again only what changes.
-#   [REUSE_FROM=<production run>] [CODE=<code snapshot>/prFBA] rf_lane.sh <merged run dir>
-#   (CODE: the prFBA tree the stages import, default the live one; tools/code_snapshot.sh makes a frozen one)
+#   [REUSE_FROM=<production run>] [REUSE_ACCEPT_CODE="<module> ..."] [CODE=<code snapshot>/prFBA] rf_lane.sh <run dir>
+#   (CODE: the prFBA tree the stages import, default the live one; tools/code_snapshot.sh makes a frozen one.
+#   REUSE_ACCEPT_CODE: the build modules step 7 may link across although they differ from REUSE_FROM's build,
+#   fragments --reuse-accept-code; without it a differing module refuses the reuse.)
+#   The converter bvbrc_to_kbase_genome is imported from its live path (build_synthetic_genomes._MERGE_DIR), not
+#   from CODE: its sha256 is taken at the start and checked before and after every step; a change stops the lane
+#   (rc 6), since the genomes would then come from two converter versions.
 #   1. pipeline run --until recruit-qc --no-reads: step 6's contig stage and recruit-qc (gate must read 'applied');
-#   2. step 6's reads on FM's GPU, as production (/mnt/hot/magp_reads_gpu_fm/fm_route.sh): recruit-reads-job,
+#   2. step 6's reads on FM's GPU, as production (/mnt/hot/magp_reads_gpu_fm/fm_route.sh), one read job on the card
+#      at a time ($HOT/.gpu.lock) and only once it has GPU_FREE_MB free (default 5000; waits up to GPU_WAIT_S,
+#      default 6 h, logged as step gpu_wait): recruit-reads-job,
 #      tools/reads_job_remote.py --backend gpu with the read classifier of snapshot reads_route_2026-12-05 (the code
 #      production's reads were classified with), recruit-import-reads (today's recruit: credit tiers), then the
 #      gate and the same verification (backend gpu, pairs = the job's unbinned pairs, recruit DB hash unchanged);
@@ -25,6 +32,9 @@ RUN=$(realpath "$1")
 NAME=$(basename "$RUN")
 THREADS=${THREADS:-8}
 REUSE_FROM=${REUSE_FROM:-}
+REUSE_ACCEPT_CODE=${REUSE_ACCEPT_CODE:-}
+CONVERTER=${CONVERTER:-$HOME/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py}
+CONV_SHA=$(sha256sum "$CONVERTER" | cut -d' ' -f1)
 [ -n "$REUSE_FROM" ] && REUSE_FROM=$(realpath "$REUSE_FROM")
 if [ -z "${HOT:-}" ]; then
   if [ -n "$REUSE_FROM" ]; then HOT=$(df --output=target "$(readlink -f "$REUSE_FROM/fragments")" | tail -1)/magp_rf
@@ -42,22 +52,41 @@ mkdir -p "$L" "$W"
 TIMING=$L/rf_lane.timing.tsv
 [ -e "$TIMING" ] || printf 'step\tstart\tend\twall_s\tmaxrss_kb\trc\tload_start\tload_end\n' > "$TIMING"
 log() { echo "[rf_lane $NAME $(date '+%F %T %Z')] $*" | tee -a "$L/rf_lane.log"; }
+conv_check() {   # conv_check <when>: stop (rc 6) when the converter is no longer the one the lane started with
+  local now; now=$(sha256sum "$CONVERTER" | cut -d' ' -f1)
+  [ "$now" = "$CONV_SHA" ] || { log "FAILED: converter $CONVERTER changed $1 ($CONV_SHA -> $now)"; exit 6; }; }
 load() { cut -d' ' -f1-3 /proc/loadavg | tr ' ' '/'; }
 step() {   # step <name> cmd...
   local name=$1; shift
   [ -e "$RUN/STOP" ] && { log "STOP file: stopping before $name"; exit 4; }
+  conv_check "before $name"
   log "$name: $*"
   local s0 l0; s0=$(date '+%F %T %Z'); l0=$(load)
   /usr/bin/time -o "$L/.time.$name" -f "%e\t%M" "$@" >> "$L/rf_lane.$name.log" 2>&1
   local rc=$?
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$s0" "$(date '+%F %T %Z')" "$(tail -1 "$L/.time.$name")" "$rc" \
     "$l0" "$(load)" >> "$TIMING"
+  conv_check "during $name"
   [ $rc -eq 0 ] || { log "FAILED $name rc=$rc (see $L/rf_lane.$name.log)"; exit $rc; }
 }
+gpu_wait() {     # hold $HOT/.gpu.lock (fd 9) and wait for GPU_FREE_MB free on the card; the wait is a timing row
+  local need=${GPU_FREE_MB:-5000} cap=${GPU_WAIT_S:-21600} t0 s0 l0 f
+  s0=$(date '+%F %T %Z'); l0=$(load); t0=$(date +%s)
+  exec 9>"$HOT/.gpu.lock"; flock 9
+  while :; do
+    f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1 | tr -d ' ')
+    [ "${f:-0}" -ge "$need" ] && break
+    [ $(( $(date +%s) - t0 )) -gt "$cap" ] && { log "FAILED: the GPU has ${f} MiB free after ${cap} s (need $need)"; exit 7; }
+    [ -e "$RUN/STOP" ] && { log "STOP file: stopping while waiting for the GPU"; exit 4; }
+    sleep 60
+  done
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' gpu_wait "$s0" "$(date '+%F %T %Z')" "$(( $(date +%s) - t0 ))" "" 0 \
+    "$l0" "$(load)" >> "$TIMING"
+  log "gpu: ${f} MiB free (need $need), after $(( $(date +%s) - t0 )) s"; }
 gate() { $PY -m mag_pipeline pipeline gate-check --run-dir "$RUN" > "$L/gate_$1.log" 2>&1 || return 1
   awk '/"state": *"/ && !f {f=1; print}' "$L/gate_$1.log" | grep -Eq '"state": *"applied"'; }
 cd "$CODE" || exit 1
-log "code $CODE; HOT $HOT; REUSE_FROM ${REUSE_FROM:-none}"
+log "code $CODE; HOT $HOT; REUSE_FROM ${REUSE_FROM:-none}; accept ${REUSE_ACCEPT_CODE:-none}; converter $CONVERTER $CONV_SHA"
 
 # 1. step 6 contigs + recruit-qc
 step recruit_contigs $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
@@ -69,9 +98,11 @@ if ! grep -q '"backend": "gpu"' "$RUN/recruit/summary.json" 2>/dev/null; then
   DBH=$($PY -c "import json,sys; print(json.load(open(sys.argv[1]))['hash'])" "$RUN/recruit/db/build_key.json")
   step reads_job $PY -m mag_pipeline recruit-reads-job --run-dir "$RUN"
   rsync -a --exclude '*.mmi' "$RUN/recruit/db/" "$W/db/"
+  gpu_wait
   step reads_gpu env OMP_NUM_THREADS=2 nice -n 10 $PY "$SNAP_READS/mag_pipeline/tools/reads_job_remote.py" \
     --job "$RUN/recruit/reads/job" --db "$W/db" --out "$W/out" --code "$SNAP_READS" --minimap2 "$MM2" \
     --backend gpu --threads 2 --python "$PY"
+  exec 9>&-                                  # the card is free for the other lane
   step reads_import $PY -m mag_pipeline recruit-import-reads --run-dir "$RUN" --calls "$W/out/reads_all"
   gate after || { log "FAILED: gate not applied after the read import"; exit 1; }
   $PY - "$RUN" "$DBH" <<'PY' >> "$L/rf_lane.log" 2>&1 || { log "FAILED: read import verification"; exit 3; }
@@ -96,7 +127,11 @@ done
 
 # 4. steps 7 to the clearinghouse
 FARGS=()
-[ -n "$REUSE_FROM" ] && FARGS=(--args "fragments=--reuse-from $REUSE_FROM")
+if [ -n "$REUSE_FROM" ]; then
+  FA="--reuse-from $REUSE_FROM"
+  for m in $REUSE_ACCEPT_CODE; do FA="$FA --reuse-accept-code $m"; done
+  FARGS=(--args "fragments=$FA")
+fi
 step steps7_ch $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
   --until clearinghouse "${FARGS[@]}"
 

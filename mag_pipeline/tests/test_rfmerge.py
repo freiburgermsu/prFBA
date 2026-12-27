@@ -5,11 +5,12 @@ import os
 import pytest
 
 from mag_pipeline import common as C
+from mag_pipeline import pipeline as PL
 from mag_pipeline import rfmerge as M
 
 S = "S1"
 SUMMARY_COLS = ("mag", "status", "iterations", "checkm1_completeness_0", "checkm1_completeness_final",
-                "keep_0", "keep_final", "hq_0", "hq_final")
+                "keep_0", "keep_final", "hq_0", "hq_final", "bp_removed")
 REMOVED_COLS = ("mag", "contig", "length", "iteration", "decision", "rule", "reason")
 
 
@@ -192,6 +193,8 @@ def test_build_merges_records_iterations_and_removals(world):
         (world["A"], "ax"), (world["rf1"], "z9")}                          # arm removal renamed; none for rf2
     st = C.read_json(str(out / "pipeline.json"))["stages"]
     assert all(st[s]["status"] == "done" for s in ("refine", "checkm1-final", "checkm1-fixed"))
+    assert all(os.path.isfile(st[s]["log"]) for s in ("refine", "checkm1-final", "checkm1-fixed"))
+    PL.write_report(str(out))                                               # the stage table needs a log path
     owners = [C.split_contig_name(n)[1] for f in os.listdir(fin / "bins") for n, _, _ in C.read_fasta(str(fin / "bins" / f))]
     assert len(owners) == len(set(owners))
     with pytest.raises(FileExistsError):

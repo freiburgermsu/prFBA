@@ -138,6 +138,14 @@ copies), and the entry records reused_from with its paths rewritten to this run.
 writes in place, so before any build every file of the key that is a hard link or a symbolic
 link is unlinked first (whether or not --reuse-from is given): a rebuild never writes into
 another run's file. Linked runs share those files: nothing may edit one of them in place.
+The code that writes a genome's bytes (BUILD_CODE: synth, gene_seqs, build_synthetic_genomes and
+the prFBA modules it imports, and the external converter bvbrc_to_kbase_genome) must also have the
+sha256 recorded in OLD_RUN's summary.json code: a linked genome is then what a rebuild would
+write. When any differs the run refuses, unless each differing module is named with
+--reuse-accept-code NAME; the old and new sha256 of every module, and the accepted ones, go into
+the manifest and summary (reuse.code). Found 2026-12-27: the converter changed after the
+salterns production build (codiffusion d4a2463 / 849e0c8 / d1d167c, 12-16, rank-based taxonomy,
+scientific_name and domain), so production genomes differ from a rebuild in those header fields.
 
 Run: ~/Documents/py_venv/bin/python -m mag_pipeline fragments --run-dir RUN [--min-len-e1 N
 --min-len-e2 N] [--threads 4]; full-scale runs through `fragments-launcher` (a systemd-run
@@ -1219,15 +1227,49 @@ def _source_digest(gid):
     return PE.source_digest(BSG.load_source_genome(p))
 
 
-def load_reuse(old_run, *, sample, kn, new_synth):
+#: the code that writes a step-7 genome's bytes: the driver (synth), the gene-DNA store
+#: (gene_seqs), build_for_asv's module and the prFBA modules it imports (prFBA-relative paths, as
+#: code_provenance records them), and the converter outside prFBA (external_modules)
+BUILD_CODE = ("mag_pipeline/synth.py", "mag_pipeline/gene_seqs.py", "build_synthetic_genomes.py",
+              "pfunc_estimator.py", "prefetch_gene_families.py", "select_references.py")
+BUILD_EXTERNAL = ("bvbrc_to_kbase_genome",)
+
+
+def _build_code(code):
+    """{name: sha256 or None} of BUILD_CODE and BUILD_EXTERNAL in a code_provenance record."""
+    files = (code or {}).get("files") or {}
+    ext = (code or {}).get("external_modules") or {}
+    out = {f: (files.get(f) or {}).get("sha256") for f in BUILD_CODE}
+    out.update({m: (ext.get(m) or {}).get("sha256") for m in BUILD_EXTERNAL})
+    return out
+
+
+def reuse_code_check(old_code, accept=(), new_code=None):
+    """{compared, differs: {name: {old, new}}, accepted, refused}: the build code of OLD_RUN's
+    summary.json (old_code) against this process's (new_code, default C.code_provenance()).
+    refused = the differing names not in accept; an accept name that is no build module raises."""
+    unknown = sorted(set(accept) - set(BUILD_CODE) - set(BUILD_EXTERNAL))
+    if unknown:
+        raise ValueError(f"--reuse-accept-code: {unknown} name no build module (one of "
+                         f"{list(BUILD_CODE) + list(BUILD_EXTERNAL)})")
+    old = _build_code(old_code)
+    new = _build_code(new_code if new_code is not None else C.code_provenance())
+    differs = {n: {"old": old[n], "new": new[n]} for n in old if old[n] != new[n]}
+    return {"compared": list(old), "differs": differs,
+            "accepted": sorted(n for n in differs if n in accept),
+            "refused": sorted(n for n in differs if n not in accept)}
+
+
+def load_reuse(old_run, *, sample, kn, new_synth, accept_code=()):
     """OLD_RUN's step-7 genomes for --reuse-from (module docstring, Reuse): {run_dir, synth,
     sel, groups, entries, digests, conflicts, build_key}. Refuses (ValueError / StaleStage /
     OSError EXDEV) when OLD_RUN is another sample, its build is not compacted, its build used
-    other knobs, VERSION or gene-DNA setting, or its synth/ is on another filesystem."""
+    other knobs, VERSION or gene-DNA setting, or other build code (reuse_code_check; names in
+    accept_code are linked anyway and recorded), or its synth/ is on another filesystem."""
     import errno
     old_run = os.path.abspath(old_run)
     O = paths(old_run)
-    for k in ("pool_json", "e1_json", "e2_json", "selection", "progress"):
+    for k in ("pool_json", "e1_json", "e2_json", "selection", "progress", "summary"):
         if not os.path.isfile(O[k]):
             raise FileNotFoundError(f"--reuse-from {old_run}: no {O[k]}")
     if os.path.exists(O["progress_log"]):
@@ -1247,6 +1289,16 @@ def load_reuse(old_run, *, sample, kn, new_synth):
     meta = sel.pop("_meta", {}) or {}
     if meta.get("knobs") != kn:
         raise StaleStage(f"--reuse-from {old_run}: its selection used other knobs")
+    code = reuse_code_check(C.read_json(O["summary"]).get("code"), accept_code)
+    if code["refused"]:
+        raise StaleStage(
+            f"--reuse-from {old_run}: the code that writes genome bytes differs from its build's: "
+            + "; ".join(f"{n} {code['differs'][n]['old']} -> {code['differs'][n]['new']}"
+                        for n in code["refused"])
+            + ". A linked genome would not be what a rebuild writes; name each with "
+              "--reuse-accept-code NAME to link anyway (recorded in the manifest)")
+    if code["differs"]:
+        C.log(f"reuse: build code differs from {old_run}'s, accepted: {code['accepted']}")
     if os.stat(O["synth"]).st_dev != os.stat(new_synth).st_dev:
         raise OSError(errno.EXDEV, f"--reuse-from {old_run}: {O['synth']} is on another "
                       f"filesystem than {new_synth}; hard links need the same one (put this "
@@ -1254,7 +1306,7 @@ def load_reuse(old_run, *, sample, kn, new_synth):
     return {"run_dir": old_run, "synth": O["synth"], "sel": sel,
             "groups": group_by_key(sel, sample), "entries": dict(prog.get("entries") or {}),
             "digests": dict(prog.get("digests") or {}),
-            "conflicts": set(prog.get("conflicts") or []), "build_key": bk}
+            "conflicts": set(prog.get("conflicts") or []), "build_key": bk, "code": code}
 
 
 def _canon(obj):
@@ -1602,10 +1654,11 @@ def settings_knobs(overrides=None):
 def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads=4,
         split_index="4G", refdb_gids=None, max_fragments=None, knobs=None, skip_reads=False,
         redo_all=False, redo_from=None, until=None, mem_guard=True, e2_db=None, builder=None,
-        reuse_from=None):
+        reuse_from=None, reuse_accept_code=()):
     """Step 7 for one run (module docstring). Returns summary.json's dict, or None when
     stopped early by `until` ('pool', 'e1', 'e2', 'select'). reuse_from: an earlier run of the
-    same sample whose genomes may be linked (module docstring, Reuse)."""
+    same sample whose genomes may be linked (module docstring, Reuse); reuse_accept_code: the
+    build modules allowed to differ from its build's (reuse_code_check)."""
     run_dir = os.path.abspath(run_dir)
     P = paths(run_dir)
     C.check_writable(P["summary"])
@@ -1728,7 +1781,8 @@ def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads
         reuse, rstats = None, {}
         if reuse_from:
             _mkdir(P["synth"])
-            reuse = load_reuse(reuse_from, sample=pool["sample"], kn=kn, new_synth=P["synth"])
+            reuse = load_reuse(reuse_from, sample=pool["sample"], kn=kn, new_synth=P["synth"],
+                               accept_code=reuse_accept_code)
         entries, digests, conflicts, n_new = build_genomes(run_dir, groups, sel, build_key,
                                                            builder=builder, reuse=reuse,
                                                            stats=rstats)
@@ -1736,6 +1790,7 @@ def run(run_dir, *, min_len_e1=None, min_len_e2=None, study_report=None, threads
             ran.append("build")
         if reuse is not None:
             reuse_info = {"from": reuse["run_dir"], "old_build_key": reuse["build_key"],
+                          "code": reuse["code"],
                           "now": rstats,
                           "linked_keys": sum(1 for k in groups
                                              if (entries.get(k) or {}).get("reused_from"))}
@@ -2250,6 +2305,9 @@ def add_cli(sub):
                    help="link the genomes of an earlier run of the same sample whose record, "
                         "files and sources are unchanged instead of building them (same "
                         "filesystem; module docstring, Reuse)")
+    p.add_argument("--reuse-accept-code", action="append", default=[], metavar="NAME",
+                   help="with --reuse-from: link even though this build module differs from the "
+                        "old build's (one of BUILD_CODE / BUILD_EXTERNAL; repeatable; recorded)")
     p.add_argument("--check", action="store_true",
                    help="pre-flight only (floors, reads gate, inputs; writes nothing): print "
                         "the result as JSON, exit non-zero on a refusal")
@@ -2287,7 +2345,7 @@ def _cli_fragments(a):
         refdb_gids=_read_ids(a.refdb_gids), max_fragments=a.max_fragments,
         knobs=dict(parse_knob(x) for x in a.knob), skip_reads=a.skip_reads,
         redo_all=a.redo, redo_from=a.redo_from, until=a.until, mem_guard=not a.no_mem_guard,
-        reuse_from=a.reuse_from)
+        reuse_from=a.reuse_from, reuse_accept_code=tuple(a.reuse_accept_code))
 
 
 def _cli_launcher(a):

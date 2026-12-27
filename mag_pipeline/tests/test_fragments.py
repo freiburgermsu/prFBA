@@ -1528,3 +1528,36 @@ def test_reuse_refuses_other_knobs_another_sample_and_another_filesystem(toy, fa
     C.write_json(Fr.paths(a)["pool_json"], dict(pool, sample="S2"))
     with pytest.raises(ValueError, match="sample S2"):
         Fr.run(b, builder=builder, reuse_from=a, **KW)
+
+
+def test_reuse_refuses_other_build_code_unless_each_module_is_accepted(toy, fakes, monkeypatch):
+    """The build code (BUILD_CODE, BUILD_EXTERNAL) of the old run's summary.json must equal this
+    process's: a differing module refuses the reuse until it is named in reuse_accept_code; the
+    old and new sha256 and the accepted names are recorded."""
+    a, b, sa, builder = _reuse_setup(toy, fakes, monkeypatch)
+    PA = Fr.paths(a)
+
+    def rec(**old):
+        return {"files": {f: {"sha256": old.get(f, f"new-{f}")} for f in Fr.BUILD_CODE},
+                "external_modules": {m: {"path": "/x", "sha256": old.get(m, f"new-{m}")}
+                                     for m in Fr.BUILD_EXTERNAL}}
+    monkeypatch.setattr(C, "code_provenance", lambda extra=(): rec())
+    summ = C.read_json(PA["summary"])
+    summ["code"] = rec(**{"build_synthetic_genomes.py": "old-bsg", "bvbrc_to_kbase_genome": "old-conv"})
+    C.write_json(PA["summary"], summ)
+    with pytest.raises(Fr.StaleStage, match="bvbrc_to_kbase_genome old-conv -> .*build_synthetic"
+                                            "|build_synthetic_genomes.py old-bsg"):
+        Fr.run(b, builder=builder, reuse_from=a, **KW)
+    with pytest.raises(Fr.StaleStage, match="bvbrc_to_kbase_genome old-conv"):
+        Fr.run(b, builder=builder, reuse_from=a, reuse_accept_code=("build_synthetic_genomes.py",), **KW)
+    with pytest.raises(ValueError, match="name no build module"):
+        Fr.run(b, builder=builder, reuse_from=a, reuse_accept_code=("cluster.py",), **KW)
+    n0 = len(fakes["calls"]["build"])
+    sb = Fr.run(b, builder=builder, reuse_from=a,
+                reuse_accept_code=("build_synthetic_genomes.py", "bvbrc_to_kbase_genome"), **KW)
+    assert len(fakes["calls"]["build"]) == n0                   # linked, nothing built
+    code = C.read_json(Fr.paths(b)["manifest"])["_meta"]["reuse"]["code"]
+    assert code["accepted"] == ["build_synthetic_genomes.py", "bvbrc_to_kbase_genome"]
+    assert code["refused"] == [] and code["differs"]["bvbrc_to_kbase_genome"]["old"] == "old-conv"
+    assert sb["genomes"]["reuse"]["code"] == code
+    assert set(code["compared"]) == set(Fr.BUILD_CODE) | set(Fr.BUILD_EXTERNAL)

@@ -42,6 +42,7 @@ The scripts keep the paths they ran with.
 
 **6. Library checks**
 - `fvbuild/vote/pilot_check.py`: the library's vote equals the pilot's in 200 of 200 cells, for fold 0 and for fold 1 (`FV_FOLD=1`).
+- `fvbuild/integrate/check_build.py OUT_DIR`: checks a built genome set for blank functions, probabilities outside 0 to 1 and duplicate ids. The builds in `deploy_fv` (branch `fv-domain-scripts`) call it.
 - `fvbuild/seed_client/validate_a3n.py`: `seed_annotate.py` gives the stored function for 7,283 of 7,286 genes of 5 BV-BRC genomes.
 
 **7. Strings that name several functions** (`fvwf/multifunction/scripts/`)
@@ -59,6 +60,7 @@ The scripts keep the paths they ran with.
 
 ## Inputs that are not in this repository
 
+- **The record index `fv_index.sqlite`** (4.8 GB): `function_strings.py` builds it from the records when it is missing.
 - **EC benchmark:** 16S hits, predictions and reference sets under `region_validation/shared_reference/data/` (run artefacts, ignored by git).
 - **`fv_bench/gem.py`:** the function-set digests of an earlier run, `consensus/work/flux_gem/genomes/`.
 - **`fv_bench/stageo.py`:** the Stage O code and inputs in `picrust2_matching_review/blend_stage_o/`.

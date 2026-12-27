@@ -64,7 +64,7 @@ The scripts keep the paths they ran with.
 - **EC benchmark:** 16S hits, predictions and reference sets under `region_validation/shared_reference/data/` (run artefacts, ignored by git).
 - **`fv_bench/gem.py`:** the function-set digests of an earlier run, `consensus/work/flux_gem/genomes/`.
 - **`fv_bench/stageo.py`:** the Stage O code and inputs in `picrust2_matching_review/blend_stage_o/`.
-- **Model code:** ModelSEEDpy 601c1ce (`~/Documents/ModelSEEDpy-p10kfix`) and e1a4d70 (`ModelSEEDpy-c2e31a0-gfcand`), ModelSEEDTemplates 21a8084 (`ModelSEEDTemplates-c12run`), ModelSEEDDatabase e8446e3e.
+- **Model code:** ModelSEEDpy 601c1ce (`~/Documents/ModelSEEDpy-p10kfix`) and e1a4d70 (`ModelSEEDpy-c2e31a0-gfcand`), both public on branch `p10k-gapfill-fixes` of `freiburgermsu/ModelSEEDpy`, ModelSEEDTemplates 21a8084 (`ModelSEEDTemplates-c12run`), ModelSEEDDatabase e8446e3e.
 - **`fvwf/`:** the genome sample, stored routes and `score_venues.py` of `~/prfba_funcvote/venue_pilot/`; `scripts/match.py` and `out/sets.json` of `~/prfba_funcvote/borrow/`.
 - **`report.py`:** the PDF step calls `~/Documents/repo_reports/md_to_pdf.py`. The JSON and markdown are written before it.
 - **`sel_compare.py deploy`, `genus_cover.py`, `kbase_path_test*.py`:** files of other projects.

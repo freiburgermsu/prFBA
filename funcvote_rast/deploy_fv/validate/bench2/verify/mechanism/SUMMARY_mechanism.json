@@ -1,0 +1,12 @@
+{
+ "written": "2026-12-25 about 9:55 AM CST, label mechanism, read-only check of bench2 depth 100",
+ "scripts": ["m1_classify.py", "m2_hits.py", "m3_16s_domain.py", "m4_detail.py", "m5_deploy.py", "m6_wrongboth.py", "m7_extra.py"],
+ "archaeal_population_delta_pgfam": {"total": -0.000420, "class_i_correct_archaeal_decision_then_abstain": -0.000358, "class_ii_bacterial_decision_drops_archaeal_rank1": -0.000061, "class_iii_neighbour_only_changes": -0.0000004},
+ "archaeal_population_delta_role": {"total": -0.000415, "class_i": -0.000358, "class_ii": -0.000040, "class_iii": -0.000018},
+ "archaeal_population_delta_cvmap": {"total": -0.000424, "class_i": -0.000379, "class_ii": -0.000034, "class_iii": -0.000011},
+ "r3_archaea": {"wrong_domain_cells": "216 -> 219 = 211 both + 5 class i (fixed by abstention) / + 8 class ii (newly wrong)",
+                "corrections_12": "rank-1 = 2080303.83 (7 queries) or 3024410.26 (5); 5 answered->abstain (class i), 7 abstained in both",
+                "harms_11": "rank-1 = 1507183.4 (8, class ii), 2014372.8 (2, abstained both), 2250530.17 (1, abstained both)"},
+ "files": {"cells": "archaeal_touched_cells.tsv", "classes": "archaeal_class_summary.json", "detail": "class_detail.json",
+           "own16s": "own16s_nearest_domain.tsv", "wrong_both": "wrong_both_vs_holdout.json", "deploy": "deploy_transfer.json, deploy_codif_annotated.tsv, deploy_emilykin_annotated.tsv", "ec_f1": "ec_f1_and_deploy_extra.json"}
+}

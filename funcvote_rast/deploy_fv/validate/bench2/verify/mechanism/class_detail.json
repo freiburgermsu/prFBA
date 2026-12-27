@@ -1,0 +1,1267 @@
+{
+ "fold_reference_counts": {
+  "0": {
+   "bac": 5707,
+   "arc": 1081,
+   "test_genomes": 2084
+  },
+  "1": {
+   "bac": 6347,
+   "arc": 828,
+   "test_genomes": 1697
+  },
+  "2": {
+   "bac": 6282,
+   "arc": 893,
+   "test_genomes": 1697
+  },
+  "3": {
+   "bac": 6434,
+   "arc": 741,
+   "test_genomes": 1697
+  },
+  "4": {
+   "bac": 6266,
+   "arc": 909,
+   "test_genomes": 1697
+  }
+ },
+ "class_i": [
+  {
+   "md5": "b67b1a1f09bfe2c67c8b660a84ef8cd3",
+   "fold": 1,
+   "region": "V7-V9",
+   "src": "2026764.511",
+   "src_species": "Nanobdellota archaeon",
+   "group": "grp00664",
+   "group_genomes": [
+    [
+     "1302614.7",
+     "Nanoarchaeota archaeon SCGC AAA011-J2"
+    ],
+    [
+     "2026764.511",
+     "Nanobdellota archaeon"
+    ]
+   ],
+   "bi_before": 0.8988,
+   "bi_after_first_kept_by_rank": 0.7939,
+   "first_kept": [
+    2,
+    "2586965.4",
+    0.7939,
+    "Nanobdella aerobiophila"
+   ],
+   "max_identity_kept": 0.8042,
+   "max_kept_hit": [
+    7,
+    "42879.3",
+    0.8042,
+    "Methanococcus aeolicus"
+   ],
+   "n_kept_ge_0865": 0,
+   "dropped": [
+    [
+     1,
+     "2080303.83",
+     0.8988,
+     "Candidatus Dadabacteria bacterium"
+    ]
+   ],
+   "tier_before": "family",
+   "tier_after": "below",
+   "f1_before_pgfam": 0.0628930817610062,
+   "f1_after_pgfam": 0.0,
+   "dropped_2080303.83_own16s": {
+    "label": "Bacteria",
+    "species": "Candidatus Dadabacteria bacterium",
+    "best_archaeal": 0.8115,
+    "best_archaeal_species": "Candidatus Woesearchaeota archaeon",
+    "best_bacterial": 0.6784,
+    "best_bacterial_species": "Syntrophobacteria bacterium"
+   }
+  },
+  {
+   "md5": "d582c6d55a31f33272e61e820c165a24",
+   "fold": 4,
+   "region": "V3-V4",
+   "src": "3037984.259",
+   "src_species": "uncultured Candidatus Bathyarchaeia archaeon",
+   "group": "grp01034",
+   "group_genomes": [
+    [
+     "3037984.259",
+     "uncultured Candidatus Bathyarchaeia archaeon"
+    ],
+    [
+     "3045160.94",
+     "Candidatus Bathyarchaeia archaeon"
+    ]
+   ],
+   "bi_before": 0.8857,
+   "bi_after_first_kept_by_rank": 0.8371,
+   "first_kept": [
+    2,
+    "3107054.7",
+    0.8371,
+    "Candidatus Bathyarchaeales archaeon"
+   ],
+   "max_identity_kept": 0.8374,
+   "max_kept_hit": [
+    3,
+    "1779368.4",
+    0.8374,
+    "Candidatus Bathyarchaeota archaeon B24"
+   ],
+   "n_kept_ge_0865": 0,
+   "dropped": [
+    [
+     1,
+     "3024410.26",
+     0.8857,
+     "Syntrophobacteria bacterium"
+    ]
+   ],
+   "tier_before": "family",
+   "tier_after": "below",
+   "f1_before_pgfam": 0.3371150729335494,
+   "f1_after_pgfam": 0.0,
+   "dropped_3024410.26_own16s": {
+    "label": "Bacteria",
+    "species": "Syntrophobacteria bacterium",
+    "best_archaeal": 0.8209,
+    "best_archaeal_species": "uncultured Candidatus Bathyarchaeia archaeon",
+    "best_bacterial": 0.6784,
+    "best_bacterial_species": "Candidatus Dadabacteria bacterium"
+   }
+  },
+  {
+   "md5": "155689868bdccbb57000088b9989c5ca",
+   "fold": 4,
+   "region": "V4",
+   "src": "3037984.259",
+   "src_species": "uncultured Candidatus Bathyarchaeia archaeon",
+   "group": "grp01034",
+   "group_genomes": [
+    [
+     "3037984.259",
+     "uncultured Candidatus Bathyarchaeia archaeon"
+    ],
+    [
+     "3045160.94",
+     "Candidatus Bathyarchaeia archaeon"
+    ]
+   ],
+   "bi_before": 0.8892,
+   "bi_after_first_kept_by_rank": 0.8165,
+   "first_kept": [
+    2,
+    "3107054.7",
+    0.8165,
+    "Candidatus Bathyarchaeales archaeon"
+   ],
+   "max_identity_kept": 0.8202,
+   "max_kept_hit": [
+    3,
+    "1779368.4",
+    0.8202,
+    "Candidatus Bathyarchaeota archaeon B24"
+   ],
+   "n_kept_ge_0865": 0,
+   "dropped": [
+    [
+     1,
+     "3024410.26",
+     0.8892,
+     "Syntrophobacteria bacterium"
+    ]
+   ],
+   "tier_before": "family",
+   "tier_after": "below",
+   "f1_before_pgfam": 0.3371150729335494,
+   "f1_after_pgfam": 0.0,
+   "dropped_3024410.26_own16s": {
+    "label": "Bacteria",
+    "species": "Syntrophobacteria bacterium",
+    "best_archaeal": 0.8209,
+    "best_archaeal_species": "uncultured Candidatus Bathyarchaeia archaeon",
+    "best_bacterial": 0.6784,
+    "best_bacterial_species": "Candidatus Dadabacteria bacterium"
+   }
+  },
+  {
+   "md5": "ddf1a6fc0fc37e3ffa762de818060c89",
+   "fold": 4,
+   "region": "V3-V4",
+   "src": "3045160.94",
+   "src_species": "Candidatus Bathyarchaeia archaeon",
+   "group": "grp01034",
+   "group_genomes": [
+    [
+     "3037984.259",
+     "uncultured Candidatus Bathyarchaeia archaeon"
+    ],
+    [
+     "3045160.94",
+     "Candidatus Bathyarchaeia archaeon"
+    ]
+   ],
+   "bi_before": 0.8916,
+   "bi_after_first_kept_by_rank": 0.8449,
+   "first_kept": [
+    2,
+    "3107054.7",
+    0.8449,
+    "Candidatus Bathyarchaeales archaeon"
+   ],
+   "max_identity_kept": 0.8449,
+   "max_kept_hit": [
+    2,
+    "3107054.7",
+    0.8449,
+    "Candidatus Bathyarchaeales archaeon"
+   ],
+   "n_kept_ge_0865": 0,
+   "dropped": [
+    [
+     1,
+     "3024410.26",
+     0.8916,
+     "Syntrophobacteria bacterium"
+    ]
+   ],
+   "tier_before": "family",
+   "tier_after": "below",
+   "f1_before_pgfam": 0.3736263736263736,
+   "f1_after_pgfam": 0.0,
+   "dropped_3024410.26_own16s": {
+    "label": "Bacteria",
+    "species": "Syntrophobacteria bacterium",
+    "best_archaeal": 0.8209,
+    "best_archaeal_species": "uncultured Candidatus Bathyarchaeia archaeon",
+    "best_bacterial": 0.6784,
+    "best_bacterial_species": "Candidatus Dadabacteria bacterium"
+   }
+  },
+  {
+   "md5": "2d914e0951d5be795409e0f74bf85ffe",
+   "fold": 4,
+   "region": "V4",
+   "src": "3045160.94",
+   "src_species": "Candidatus Bathyarchaeia archaeon",
+   "group": "grp01034",
+   "group_genomes": [
+    [
+     "3037984.259",
+     "uncultured Candidatus Bathyarchaeia archaeon"
+    ],
+    [
+     "3045160.94",
+     "Candidatus Bathyarchaeia archaeon"
+    ]
+   ],
+   "bi_before": 0.8978,
+   "bi_after_first_kept_by_rank": 0.8275,
+   "first_kept": [
+    2,
+    "3107054.7",
+    0.8275,
+    "Candidatus Bathyarchaeales archaeon"
+   ],
+   "max_identity_kept": 0.828,
+   "max_kept_hit": [
+    3,
+    "1779368.4",
+    0.828,
+    "Candidatus Bathyarchaeota archaeon B24"
+   ],
+   "n_kept_ge_0865": 0,
+   "dropped": [
+    [
+     1,
+     "3024410.26",
+     0.8978,
+     "Syntrophobacteria bacterium"
+    ]
+   ],
+   "tier_before": "family",
+   "tier_after": "below",
+   "f1_before_pgfam": 0.3736263736263736,
+   "f1_after_pgfam": 0.0,
+   "dropped_3024410.26_own16s": {
+    "label": "Bacteria",
+    "species": "Syntrophobacteria bacterium",
+    "best_archaeal": 0.8209,
+    "best_archaeal_species": "uncultured Candidatus Bathyarchaeia archaeon",
+    "best_bacterial": 0.6784,
+    "best_bacterial_species": "Candidatus Dadabacteria bacterium"
+   }
+  }
+ ],
+ "own_cells_3024410.26": [
+  {
+   "md5": "b83697d161376eb60a4393c73049c070",
+   "region": "V4",
+   "truth": "Bacteria",
+   "decision": "sole_domain",
+   "kept": "Archaea",
+   "species_B/A": "0/100",
+   "answered_w": true,
+   "answered_f": true,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true,
+   "rank1": "3045160.94",
+   "rank1_domain": "Archaea"
+  },
+  {
+   "md5": "38953e4ab13b84b015273f1b5a9fe3f8",
+   "region": "V7-V9",
+   "truth": "Bacteria",
+   "decision": "sole_domain",
+   "kept": "Archaea",
+   "species_B/A": "0/100",
+   "answered_w": true,
+   "answered_f": true,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true,
+   "rank1": "3045160.94",
+   "rank1_domain": "Archaea"
+  }
+ ],
+ "own_cells_2080303.83": [
+  {
+   "md5": "cd0baa9eb0968938cce4c1143cf2ddbc",
+   "region": "V7-V9",
+   "truth": "Bacteria",
+   "decision": "sole_domain",
+   "kept": "Archaea",
+   "species_B/A": "0/100",
+   "answered_w": true,
+   "answered_f": true,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true,
+   "rank1": "2026764.511",
+   "rank1_domain": "Archaea"
+  }
+ ],
+ "bacteria_truth_still_wrong_after": [
+  {
+   "md5": "cd0baa9eb0968938cce4c1143cf2ddbc",
+   "src": "2080303.83",
+   "src_species": "Candidatus Dadabacteria bacterium",
+   "region": "V7-V9",
+   "decision": "sole_domain",
+   "kept": "Archaea",
+   "species_B/A": "0/100",
+   "reps_after": [
+    "2026764.511"
+   ]
+  },
+  {
+   "md5": "b83697d161376eb60a4393c73049c070",
+   "src": "3024410.26",
+   "src_species": "Syntrophobacteria bacterium",
+   "region": "V4",
+   "decision": "sole_domain",
+   "kept": "Archaea",
+   "species_B/A": "0/100",
+   "reps_after": [
+    "3045160.94"
+   ]
+  },
+  {
+   "md5": "38953e4ab13b84b015273f1b5a9fe3f8",
+   "src": "3024410.26",
+   "src_species": "Syntrophobacteria bacterium",
+   "region": "V7-V9",
+   "decision": "sole_domain",
+   "kept": "Archaea",
+   "species_B/A": "0/100",
+   "reps_after": [
+    "3037984.259"
+   ]
+  }
+ ],
+ "class_ii": [
+  {
+   "md5": "301da6a0b9ce3f70539869c0f31e1037",
+   "region": "V3-V4",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "group": "grp01511",
+   "group_genomes": [
+    [
+     "2250530.17",
+     "Archaeoglobi archaeon",
+     "unclassified_class:Archaeoglobi"
+    ]
+   ],
+   "species_B/A": "97/3",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.8747,
+     "uncultured Archaeoglobaceae archaeon"
+    ],
+    [
+     22,
+     "2691038.6",
+     0.8596,
+     "Candidatus Methanoperedentaceae archaeon GB50"
+    ],
+    [
+     74,
+     "35749.83",
+     0.8436,
+     "Thermococcus sp."
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "1621989.13",
+    0.8712,
+    "Candidatus Desulfofervidus auxilii"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 3,
+   "reps_before": "1507183.4",
+   "reps_after": "1621989.13",
+   "reps_after_species": [
+    "Candidatus Desulfofervidus auxilii"
+   ],
+   "f1_before_pgfam": 0.638235294117647,
+   "f1_after_pgfam": 0.5830065359477125
+  },
+  {
+   "md5": "2f7da04f9d2cc33dfc800da4c594e4b0",
+   "region": "V4",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "group": "grp01511",
+   "group_genomes": [
+    [
+     "2250530.17",
+     "Archaeoglobi archaeon",
+     "unclassified_class:Archaeoglobi"
+    ]
+   ],
+   "species_B/A": "99/1",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.8818,
+     "uncultured Archaeoglobaceae archaeon"
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "3062777.5",
+    0.8767,
+    "Caloramator sp. CAR-1"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 5,
+   "reps_before": "1507183.4",
+   "reps_after": "2052185.37;698762.3",
+   "reps_after_species": [
+    "Syntrophobacteraceae bacterium",
+    "Thermanaeromonas toyohensis"
+   ],
+   "f1_before_pgfam": 0.5917001338688086,
+   "f1_after_pgfam": 0.5665859564164649
+  },
+  {
+   "md5": "21d134c68da46de510037da941a7e787",
+   "region": "V4-V5",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "group": "grp01511",
+   "group_genomes": [
+    [
+     "2250530.17",
+     "Archaeoglobi archaeon",
+     "unclassified_class:Archaeoglobi"
+    ]
+   ],
+   "species_B/A": "98/2",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.8942,
+     "uncultured Archaeoglobaceae archaeon"
+    ],
+    [
+     68,
+     "2691038.6",
+     0.8616,
+     "Candidatus Methanoperedentaceae archaeon GB50"
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "3069220.50",
+    0.8846,
+    "Candidatus Deferrimicrobiaceae bacterium"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 1,
+   "reps_before": "1507183.4",
+   "reps_after": "3069220.50",
+   "reps_after_species": [
+    "Candidatus Deferrimicrobiaceae bacterium"
+   ],
+   "f1_before_pgfam": 0.5619596541786743,
+   "f1_after_pgfam": 0.5393858477970628
+  },
+  {
+   "md5": "064ccdcd6324e89219bb22648a2f8b72",
+   "region": "V4-V5_944R",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "group": "grp01511",
+   "group_genomes": [
+    [
+     "2250530.17",
+     "Archaeoglobi archaeon",
+     "unclassified_class:Archaeoglobi"
+    ]
+   ],
+   "species_B/A": "98/2",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.9027,
+     "uncultured Archaeoglobaceae archaeon"
+    ],
+    [
+     98,
+     "2691038.6",
+     0.8687,
+     "Candidatus Methanoperedentaceae archaeon GB50"
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "3069220.50",
+    0.8938,
+    "Candidatus Deferrimicrobiaceae bacterium"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 1,
+   "reps_before": "1507183.4",
+   "reps_after": "3069220.50",
+   "reps_after_species": [
+    "Candidatus Deferrimicrobiaceae bacterium"
+   ],
+   "f1_before_pgfam": 0.5500705218617772,
+   "f1_after_pgfam": 0.5406125166444741
+  },
+  {
+   "md5": "e48d624b31ed87417a94bd3bfe58a644",
+   "region": "V3-V4",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "group": "grp01779",
+   "group_genomes": [
+    [
+     "2830916.16",
+     "Candidatus Freyarchaeota archaeon",
+     "unclassified_phylum:Candidatus Freyarchaeota"
+    ]
+   ],
+   "species_B/A": "98/2",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.8745,
+     "uncultured Archaeoglobaceae archaeon"
+    ],
+    [
+     37,
+     "35749.83",
+     0.8483,
+     "Thermococcus sp."
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "1156395.6",
+    0.8694,
+    "Dissulfuribacter thermophilus"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 4,
+   "reps_before": "1507183.4",
+   "reps_after": "1156395.6",
+   "reps_after_species": [
+    "Dissulfuribacter thermophilus"
+   ],
+   "f1_before_pgfam": 0.4734848484848485,
+   "f1_after_pgfam": 0.4131147540983607
+  },
+  {
+   "md5": "fce38bcec2d4f5d8aefd8325cb63a71f",
+   "region": "V4",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "group": "grp01779",
+   "group_genomes": [
+    [
+     "2830916.16",
+     "Candidatus Freyarchaeota archaeon",
+     "unclassified_phylum:Candidatus Freyarchaeota"
+    ]
+   ],
+   "species_B/A": "98/2",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.9075,
+     "uncultured Archaeoglobaceae archaeon"
+    ],
+    [
+     60,
+     "2480821.142",
+     0.8664,
+     "Desulfurococcales archaeon"
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "1842532.3",
+    0.887,
+    "Syntrophotalea acetylenivorans"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 0,
+   "reps_before": "1507183.4",
+   "reps_after": "2049428.164",
+   "reps_after_species": [
+    "Ignavibacteriales bacterium"
+   ],
+   "f1_before_pgfam": 0.4098073555166375,
+   "f1_after_pgfam": 0.3653250773993808
+  },
+  {
+   "md5": "895bb2b040fcbf602692f783928cc6a8",
+   "region": "V4-V5",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "group": "grp01779",
+   "group_genomes": [
+    [
+     "2830916.16",
+     "Candidatus Freyarchaeota archaeon",
+     "unclassified_phylum:Candidatus Freyarchaeota"
+    ]
+   ],
+   "species_B/A": "99/1",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.908,
+     "uncultured Archaeoglobaceae archaeon"
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "349283.71",
+    0.895,
+    "uncultured Thermoleophilaceae bacterium"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 0,
+   "reps_before": "1507183.4",
+   "reps_after": "349283.71",
+   "reps_after_species": [
+    "uncultured Thermoleophilaceae bacterium"
+   ],
+   "f1_before_pgfam": 0.4377224199288256,
+   "f1_after_pgfam": 0.4165341812400636
+  },
+  {
+   "md5": "dedd03e5671772e0a4f71d5fa33d4483",
+   "region": "V4-V5_944R",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "group": "grp01779",
+   "group_genomes": [
+    [
+     "2830916.16",
+     "Candidatus Freyarchaeota archaeon",
+     "unclassified_phylum:Candidatus Freyarchaeota"
+    ]
+   ],
+   "species_B/A": "99/1",
+   "archaeal_hits_top100": [
+    [
+     1,
+     "1507183.4",
+     0.9131,
+     "uncultured Archaeoglobaceae archaeon"
+    ]
+   ],
+   "best_bacterial_hit": [
+    2,
+    "3069220.50",
+    0.8953,
+    "Candidatus Deferrimicrobiaceae bacterium"
+   ],
+   "n_bacterial_ge_rank1_minus_0.01": 0,
+   "reps_before": "1507183.4",
+   "reps_after": "349283.71",
+   "reps_after_species": [
+    "uncultured Thermoleophilaceae bacterium"
+   ],
+   "f1_before_pgfam": 0.431578947368421,
+   "f1_after_pgfam": 0.4152139461172742
+  }
+ ],
+ "panel_same_class_2250530.17": {
+  "class": "Archaeoglobi",
+  "n": 15,
+  "genomes": [
+   [
+    "113653.26",
+    "Geoglobus ahangari",
+    "Geoglobus",
+    "grp00444"
+   ],
+   [
+    "1507183.4",
+    "uncultured Archaeoglobaceae archaeon",
+    "unclassified_family:Archaeoglobaceae",
+    "grp00699"
+   ],
+   [
+    "1872626.12",
+    "Archaeoglobus sp.",
+    "Archaeoglobus",
+    "grp00275"
+   ],
+   [
+    "1915566.3",
+    "Archaeoglobus sp. UBA231",
+    "Archaeoglobus",
+    "grp00275"
+   ],
+   [
+    "1935139.3",
+    "Candidatus Mnemosynella biddleae",
+    "Candidatus Mnemosynella",
+    "grp01351"
+   ],
+   [
+    "2234.7",
+    "Archaeoglobus fulgidus",
+    "Archaeoglobus",
+    "grp00275"
+   ],
+   [
+    "2250258.16",
+    "Archaeoglobales archaeon",
+    "unclassified_order:Archaeoglobales",
+    "grp00891"
+   ],
+   [
+    "2250530.17",
+    "Archaeoglobi archaeon",
+    "unclassified_class:Archaeoglobi",
+    "grp01511"
+   ],
+   [
+    "2511821.55",
+    "Archaeoglobaceae archaeon",
+    "unclassified_family:Archaeoglobaceae",
+    "grp00699"
+   ],
+   [
+    "2614232.23",
+    "Geoglobus sp.",
+    "Geoglobus",
+    "grp00444"
+   ],
+   [
+    "269247.3",
+    "uncultured Archaeoglobus sp.",
+    "Archaeoglobus",
+    "grp00275"
+   ],
+   [
+    "2798580.3",
+    "Archaeoglobus neptunius",
+    "Archaeoglobus",
+    "grp00275"
+   ],
+   [
+    "309173.4",
+    "uncultured Archaeoglobales archaeon",
+    "unclassified_order:Archaeoglobales",
+    "grp00891"
+   ],
+   [
+    "3101521.4",
+    "Candidatus Methanoglobus sp.",
+    "Candidatus Methanoglobus",
+    "grp02095"
+   ],
+   [
+    "565033.18",
+    "Geoglobus acetivorans",
+    "Geoglobus",
+    "grp00444"
+   ]
+  ]
+ },
+ "panel_same_class_2830916.16": {
+  "class": "unclassified_phylum:Candidatus Freyarchaeota",
+  "n": 1,
+  "genomes": [
+   [
+    "2830916.16",
+    "Candidatus Freyarchaeota archaeon",
+    "unclassified_phylum:Candidatus Freyarchaeota",
+    "grp01779"
+   ]
+  ]
+ },
+ "r3_archaeal_queries": [
+  {
+   "md5": "064ccdcd6324e89219bb22648a2f8b72",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "region": "V4-V5_944R",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "98/2",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.9027,
+   "bi_after": 0.8938,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  },
+  {
+   "md5": "10a70dc5adb63a0e53847843a3f17d81",
+   "fold": 1,
+   "kind": "correction",
+   "src": "2026764.511",
+   "src_species": "Nanobdellota archaeon",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "2080303.83",
+   "rank1_species": "Candidatus Dadabacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.8434,
+   "bi_after": 0.7986,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "155689868bdccbb57000088b9989c5ca",
+   "fold": 4,
+   "kind": "correction",
+   "src": "3037984.259",
+   "src_species": "uncultured Candidatus Bathyarchaeia archaeon",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "3024410.26",
+   "rank1_species": "Syntrophobacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": false,
+   "abst_after": true,
+   "bi_before": 0.8892,
+   "bi_after": 0.8165,
+   "touched_class": "i_arch_decision_rank1_bact_dropped_abstains"
+  },
+  {
+   "md5": "16200420cb774785964474d3eb05f471",
+   "fold": 4,
+   "kind": "correction",
+   "src": "3045160.94",
+   "src_species": "Candidatus Bathyarchaeia archaeon",
+   "region": "V4-V5",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "3024410.26",
+   "rank1_species": "Syntrophobacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.8923,
+   "bi_after": 0.8429,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "21d134c68da46de510037da941a7e787",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "region": "V4-V5",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "98/2",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.8942,
+   "bi_after": 0.8846,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  },
+  {
+   "md5": "25073dc2565deb405806e34f2a5a8968",
+   "fold": 1,
+   "kind": "correction",
+   "src": "2026803.661",
+   "src_species": "Candidatus Woesearchaeota archaeon",
+   "region": "V7-V9",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "2080303.83",
+   "rank1_species": "Candidatus Dadabacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.8544,
+   "bi_after": 0.7823,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "2d914e0951d5be795409e0f74bf85ffe",
+   "fold": 4,
+   "kind": "correction",
+   "src": "3045160.94",
+   "src_species": "Candidatus Bathyarchaeia archaeon",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "3024410.26",
+   "rank1_species": "Syntrophobacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": false,
+   "abst_after": true,
+   "bi_before": 0.8978,
+   "bi_after": 0.8275,
+   "touched_class": "i_arch_decision_rank1_bact_dropped_abstains"
+  },
+  {
+   "md5": "2f7da04f9d2cc33dfc800da4c594e4b0",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "99/1",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.8818,
+   "bi_after": 0.8767,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  },
+  {
+   "md5": "301da6a0b9ce3f70539869c0f31e1037",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2250530.17",
+   "src_species": "Archaeoglobi archaeon",
+   "region": "V3-V4",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "97/3",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.8747,
+   "bi_after": 0.8712,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  },
+  {
+   "md5": "3b43e162e9055b23b36e53eb05c7ab7e",
+   "fold": 3,
+   "kind": "harm",
+   "src": "2013767.3",
+   "src_species": "Candidatus Huberarchaeum julieae",
+   "region": "V4-V5",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "58/42",
+   "rank1": "2014372.8",
+   "rank1_species": "uncultured Candidatus Woesearchaeota archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.7,
+   "bi_after": 0.7018,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "85507cb0fc73a1bc3df262e38e5e2e8c",
+   "fold": 3,
+   "kind": "harm",
+   "src": "2599821.18",
+   "src_species": "Candidatus Altarchaeota archaeon",
+   "region": "FullLength16S",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "97/3",
+   "rank1": "2250530.17",
+   "rank1_species": "Archaeoglobi archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.8,
+   "bi_after": 0.8003,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "895bb2b040fcbf602692f783928cc6a8",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "region": "V4-V5",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "99/1",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.908,
+   "bi_after": 0.895,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  },
+  {
+   "md5": "b67b1a1f09bfe2c67c8b660a84ef8cd3",
+   "fold": 1,
+   "kind": "correction",
+   "src": "2026764.511",
+   "src_species": "Nanobdellota archaeon",
+   "region": "V7-V9",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "2080303.83",
+   "rank1_species": "Candidatus Dadabacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": false,
+   "abst_after": true,
+   "bi_before": 0.8988,
+   "bi_after": 0.7939,
+   "touched_class": "i_arch_decision_rank1_bact_dropped_abstains"
+  },
+  {
+   "md5": "c1a450ad8cd7cc704bf7624be930fd81",
+   "fold": 1,
+   "kind": "correction",
+   "src": "1974463.3",
+   "src_species": "Candidatus Woesearchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_37_12",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "2080303.83",
+   "rank1_species": "Candidatus Dadabacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.8214,
+   "bi_after": 0.7845,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "d582c6d55a31f33272e61e820c165a24",
+   "fold": 4,
+   "kind": "correction",
+   "src": "3037984.259",
+   "src_species": "uncultured Candidatus Bathyarchaeia archaeon",
+   "region": "V3-V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "3024410.26",
+   "rank1_species": "Syntrophobacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": false,
+   "abst_after": true,
+   "bi_before": 0.8857,
+   "bi_after": 0.8371,
+   "touched_class": "i_arch_decision_rank1_bact_dropped_abstains"
+  },
+  {
+   "md5": "db2b339d3657651dd235efc31b7d9730",
+   "fold": 1,
+   "kind": "correction",
+   "src": "1302614.7",
+   "src_species": "Nanoarchaeota archaeon SCGC AAA011-J2",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "2080303.83",
+   "rank1_species": "Candidatus Dadabacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.8028,
+   "bi_after": 0.7778,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "db8b2efba9fdd66651f6f985291fc1fa",
+   "fold": 1,
+   "kind": "correction",
+   "src": "2026764.511",
+   "src_species": "Nanobdellota archaeon",
+   "region": "V3-V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "2080303.83",
+   "rank1_species": "Candidatus Dadabacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.7851,
+   "bi_after": 0.8006,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "ddf1a6fc0fc37e3ffa762de818060c89",
+   "fold": 4,
+   "kind": "correction",
+   "src": "3045160.94",
+   "src_species": "Candidatus Bathyarchaeia archaeon",
+   "region": "V3-V4",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "3024410.26",
+   "rank1_species": "Syntrophobacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": false,
+   "abst_after": true,
+   "bi_before": 0.8916,
+   "bi_after": 0.8449,
+   "touched_class": "i_arch_decision_rank1_bact_dropped_abstains"
+  },
+  {
+   "md5": "dedd03e5671772e0a4f71d5fa33d4483",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "region": "V4-V5_944R",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "99/1",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.9131,
+   "bi_after": 0.8953,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  },
+  {
+   "md5": "e48d624b31ed87417a94bd3bfe58a644",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "region": "V3-V4",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "98/2",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.8745,
+   "bi_after": 0.8694,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  },
+  {
+   "md5": "ee8d8e943fdfe0662a9fb58005b2a494",
+   "fold": 1,
+   "kind": "correction",
+   "src": "1974463.3",
+   "src_species": "Candidatus Woesearchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_37_12",
+   "region": "V7-V9",
+   "decision": "filtered",
+   "kept": "Archaea",
+   "species_B/A": "1/99",
+   "rank1": "2080303.83",
+   "rank1_species": "Candidatus Dadabacteria bacterium",
+   "rank1_domain": "Bacteria",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.8111,
+   "bi_after": 0.7672,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "f548af9f9edb6e0cb2ea8857d9262617",
+   "fold": 3,
+   "kind": "harm",
+   "src": "2013767.3",
+   "src_species": "Candidatus Huberarchaeum julieae",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "75/25",
+   "rank1": "2014372.8",
+   "rank1_species": "uncultured Candidatus Woesearchaeota archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": true,
+   "abst_after": true,
+   "bi_before": 0.7,
+   "bi_after": 0.6981,
+   "touched_class": "abstained_both_or_unchanged"
+  },
+  {
+   "md5": "fce38bcec2d4f5d8aefd8325cb63a71f",
+   "fold": 2,
+   "kind": "harm",
+   "src": "2830916.16",
+   "src_species": "Candidatus Freyarchaeota archaeon",
+   "region": "V4",
+   "decision": "filtered",
+   "kept": "Bacteria",
+   "species_B/A": "98/2",
+   "rank1": "1507183.4",
+   "rank1_species": "uncultured Archaeoglobaceae archaeon",
+   "rank1_domain": "Archaea",
+   "abst_before": false,
+   "abst_after": false,
+   "bi_before": 0.9075,
+   "bi_after": 0.887,
+   "touched_class": "ii_bact_decision_rank1_arch_dropped"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "written": "2026-12-25 ~9:50 AM CST, rule referee (verdict logic), read-only checks",
+ "outcome_line_applied": "R2 or R3 fails: the default is NOT changed, and the harm goes to Andrew.",
+ "R2_lower_bounds_vs_-0.005": {
+  "pgfam|Bacteria": -0.000194,
+  "pgfam|Archaea": -0.001248,
+  "role|Bacteria": -0.000293,
+  "role|Archaea": -0.00125
+ },
+ "R3_archaea_recomputed_from_cells_joined_d100": {
+  "wrong_domain_cells": [
+   216,
+   219
+  ],
+  "wrong_domain_queries": [
+   216,
+   219
+  ],
+  "corrections_harms_pairs": [
+   12,
+   11
+  ],
+  "corrections_harms_cells": [
+   12,
+   11
+  ],
+  "answered_in_either_corr_harm": [
+   5,
+   8
+  ]
+ },
+ "R3_archaea_newly_wrong_cells": {
+  "n": 8,
+  "src_genomes": [
+   "2250530.17 (grp01511)",
+   "2830916.16 (grp01779)"
+  ],
+  "fold": 2,
+  "all_flagged_harm": true
+ },
+ "R3_archaea_fixed_by_abstention": 5,
+ "R3_bacteria_recomputed": {
+  "wrong_domain_cells": [
+   235,
+   3
+  ],
+  "corrections_harms_pairs": [
+   286,
+   0
+  ]
+ },
+ "domain_map_vs_truth_domain": {
+  "cells_agree": 63871,
+  "genomes": 8871,
+  "rep_domain_agree": "121828/121828",
+  "rank1_domain_agree": "57304/57304"
+ },
+ "depth_d100_vs_d200_stage1": {
+  "hits_in": "100 vs 200 for every query",
+  "kept_domain_flips": 0,
+  "decision_changes": "sole_domain->filtered only (7617 queries)",
+  "reps_after_differ": 0,
+  "abst_after_differ": 0,
+  "rank1_dropped_differ": 0,
+  "nb_changed_differ": 4
+ },
+ "stage2_meta_diff_without_vs_with": [
+  "condition",
+  "inputs",
+  "out"
+ ],
+ "stage1_file_hashes_match_both_runs": true,
+ "stage2_output_hashes_match": true,
+ "stored_fv_bench_cells": {
+  "rows": 57021,
+  "unique_amplicons": 57021,
+  "cvmap_equals_benchmark_vote": 57002
+ },
+ "without_cvmap_equals_benchmark_vote": 57002,
+ "R3_primary_file_recompute": {
+  "source": "sel/d100 f*.json.gz abst/reps + domain_map.json + ec_scored_cells.csv.gz domain",
+  "Archaea": {
+   "wrong": [
+    216,
+    219
+   ],
+   "corr_harm": [
+    12,
+    11
+   ],
+   "holds": false
+  },
+  "Bacteria": {
+   "wrong": [
+    235,
+    3
+   ],
+   "corr_harm": [
+    286,
+    0
+   ],
+   "holds": true
+  }
+ },
+ "R3_leave_one_genome_out_archaea": {
+  "drop 2250530.17": {
+   "wrong": [
+    213,
+    212
+   ],
+   "corr_harm": [
+    12,
+    7
+   ],
+   "holds": true
+  },
+  "drop 2830916.16": {
+   "wrong": [
+    214,
+    213
+   ],
+   "corr_harm": [
+    12,
+    7
+   ],
+   "holds": true
+  },
+  "drop both": {
+   "wrong": [
+    211,
+    206
+   ],
+   "corr_harm": [
+    12,
+    3
+   ],
+   "holds": true
+  }
+ },
+ "unchanged_cells_direct_diff": {
+  "stage1_unchanged_md5s": 53166,
+  "answered_cells": 52567,
+  "only_in_one_run": 0,
+  "count_columns": 69,
+  "cells_differing": 0
+ },
+ "logs": {
+  "warnings": 0,
+  "invocation": "run_full.sh: no --smoke/--limit/--overwrite; stage2 --workers 10"
+ }
+}

@@ -1,0 +1,187 @@
+{
+  "stage": "bench2 stage 1 (filter, selection, neighbours)",
+  "fold": 0,
+  "depth": 200,
+  "limit": 0,
+  "md5_file": null,
+  "n_queries": 12770,
+  "n_fold_queries": 12770,
+  "missing_record": 0,
+  "missing_stored": 0,
+  "control_reps_equal_stored": 12770,
+  "control_abstain_equal_stored": 12770,
+  "control_tier_equal_stored": 12770,
+  "control_bi_equal_stored": 12770,
+  "control_nb_equal_fvbench": 12770,
+  "nb_before_differs_from_fvbench_unchanged": {},
+  "changed_hits": 1954,
+  "changed_reps": 27,
+  "changed_nb": 266,
+  "changed_tier": 18,
+  "changed_bi": 24,
+  "changed_any": 266,
+  "newly_abstained": 11,
+  "newly_answered": 0,
+  "unchanged_hits_but_changed": 0,
+  "species_dedup_collisions_before": 0,
+  "species_dedup_collisions_after": 0,
+  "species_dedup_queries_after": 0,
+  "abstained_before": 1019,
+  "abstained_after": 1030,
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "rank1_by_domain": {
+    "Archaea:dropped": 25,
+    "Archaea:kept": 100,
+    "Bacteria:kept": 12645
+  },
+  "rank1_check_disagree": 0,
+  "records_rank_resorted": 0,
+  "best_identity_ne_rank1_identity": 0,
+  "empty_fv1_genomes": {
+    "1503470.4": {
+      "sole_rep_before": 0,
+      "sole_rep_after": 0,
+      "rep_before": 0,
+      "rep_after": 0
+    }
+  },
+  "examples": {
+    "control_reps_mismatch": [],
+    "control_abstain_mismatch": [],
+    "control_nb_mismatch": [],
+    "unchanged_hits_but_changed": [],
+    "rank1_check_disagree": [],
+    "newly_abstained": [
+      "0f6bb92ef769b105a40827d1a63857ef",
+      "1497358272fc5dbcac012117a6780cd6",
+      "2011678208dc7f507049ae8671a3f304",
+      "3228ca4d195f5db199fb4f2815a97ddf",
+      "476f4e9c8cee996aed70faf27130f1b3",
+      "4c2b7a8406b9661352f61a3fcac8152b",
+      "8790ee590a33a9cc83ef55f58866012b",
+      "9d354939c831054718c955a276f156cb",
+      "caa10b70855d9800f88a00cd74fa4365",
+      "d6b7ab3b3465dad3896e792b5d71b769",
+      "e0ec61efbea7150bb35d391da958e01a"
+    ],
+    "newly_answered": []
+  },
+  "domain_filter": {
+    "mode": "species",
+    "rule": "select_references.DomainFilter (mode 'species'): per query, the distinct NCBI species of its bacterial hits vs of its archaeal hits (unweighted, from the genome taxid in the NCBI taxdump); the domain with more species wins and the other domain's hits are dropped before selection, vote, pricing and abstention. Equal counts (tie), no bacterial/archaeal hit (unresolved) and an empty hit list (no_hits) drop nothing; a hit of a third domain, of no domain (a taxid the dump holds outside every domain, e.g. 'metagenome') or with a taxid the dump does not hold (both counted as hits_unknown_taxid) is counted in neither side and never dropped",
+    "counts": {
+      "decision_filtered": 1954,
+      "decision_sole_domain": 10816,
+      "domain_Archaea": 100,
+      "domain_Bacteria": 12670,
+      "hits_dropped": 2772,
+      "hits_in": 2554000,
+      "hits_other_domain": 0,
+      "hits_unknown_taxid": 0,
+      "queries": 12770,
+      "queries_filtered": 1954
+    },
+    "taxonomy": {
+      "source": "NCBI taxdump nodes.dmp/names.dmp (no merged.dmp), via taxopy — the same source and settings as the hit lineage",
+      "taxdump": {
+        "nodes": {
+          "path": "/home/freiburger/Documents/prFBA-fvdom/nodes.dmp",
+          "size": 215648303,
+          "mtime_ns": 1780701389249216147
+        },
+        "names": {
+          "path": "/home/freiburger/Documents/prFBA-fvdom/names.dmp",
+          "size": 289864833,
+          "mtime_ns": 1780701388556181634
+        },
+        "merged": null
+      },
+      "taxdump_present": true,
+      "taxdump_loaded": false,
+      "map_file": "/home/freiburger/prfba_funcvote/deploy_fv/validate/out/domain_map.json",
+      "n_taxids": 8872,
+      "n_from_map": 8872,
+      "n_resolved_now": 0
+    }
+  },
+  "domain_map": {
+    "path": "/home/freiburger/prfba_funcvote/deploy_fv/validate/out/domain_map.json",
+    "sha256": "e503b35617f69bb89a347de83314fbaabf5e5f859a044685e9c4ca88a3797781",
+    "n_taxids": 8872
+  },
+  "code": {
+    "worktree": "/home/freiburger/Documents/prFBA-fvdom",
+    "worktree_head": "a4fc044cdbf8de200c2914fa2708d6407a001028",
+    "commit": "a4fc044",
+    "commit_full": "a4fc044cdbf8de200c2914fa2708d6407a001028",
+    "blobs": {
+      "select_references.py": {
+        "disk": "dc95b44c1982fb1976ba6258235a4426d6c5804b",
+        "a4fc044": "dc95b44c1982fb1976ba6258235a4426d6c5804b",
+        "equal": true
+      },
+      "pfunc_estimator.py": {
+        "disk": "5e93b839f0af9fa60d25c4b5c40f151d6be07a5f",
+        "a4fc044": "5e93b839f0af9fa60d25c4b5c40f151d6be07a5f",
+        "equal": true
+      },
+      "pfunc_strings.py": {
+        "disk": "175671851f16d4c21198b29354e925a9de67583d",
+        "a4fc044": "175671851f16d4c21198b29354e925a9de67583d",
+        "equal": true
+      }
+    },
+    "pfunc_estimator_equals_live_tree": true,
+    "pfunc_estimator_live": {
+      "path": "/home/freiburger/Documents/prFBA/pfunc_estimator.py",
+      "blob_sha1": "5e93b839f0af9fa60d25c4b5c40f151d6be07a5f"
+    },
+    "modules": {
+      "select_references": "/home/freiburger/Documents/prFBA-fvdom/select_references.py",
+      "pfunc_estimator": "/home/freiburger/Documents/prFBA-fvdom/pfunc_estimator.py",
+      "pfunc_strings": "/home/freiburger/Documents/prFBA-fvdom/pfunc_strings.py"
+    },
+    "script": "/home/freiburger/prfba_funcvote/deploy_fv/validate/bench2/code/stage1_select.py",
+    "script_sha256": "ddc1fe2c9875653c421150a3f5d8e64758a722270778baeded3ecaf4dde40550",
+    "parser": "ijson 3.5.0 yajl2_c, use_float=True"
+  },
+  "knobs": {
+    "t_species": 0.987,
+    "t_genus": 0.945,
+    "t_family": 0.865,
+    "family_floor": 0.865,
+    "decay_tau": 0.01
+  },
+  "neighbours": "pfunc_estimator.neighbours_from_hits(rec, reps, dedup='species', reps_first=False)",
+  "inputs": {
+    "hits": {
+      "path": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/prfba/f00_d100/hits/asv_top20_alignment_hits.json",
+      "sha256": "eb8785f572fc6c964aa6d57e34e62ec9d21f40709c5ab344f0d7b90a18a3499b"
+    },
+    "predictions": {
+      "path": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/prfba/f00_d100/predictions.json",
+      "sha256": "411a3ebe1dd350334a04805292a9ca3a05ca9384201e05f9a68aec55e3dbd50e"
+    },
+    "pgfam_subset": {
+      "path": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/data/prfba/f00_d100/_cache_pgfam_subset.json",
+      "sha256": "6578fc81b2ff7a2cfd7f7eb84ba4ef44958d38a8c44eb3873256fc0bf603d5f9",
+      "genomes": 6788
+    },
+    "cells": {
+      "path": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/ec/ec_scored_cells.csv.gz",
+      "sha256": "4d46823add67c8f72c8410da2b30ee9617df5ba4d78fd8d25680e1556e04ac03"
+    }
+  },
+  "seconds": {
+    "predictions": 2.6,
+    "pgfam": 3.7,
+    "stream": 86.3,
+    "selection": 66.8,
+    "total": 93.6
+  },
+  "ms_per_query": 5.23,
+  "peak_gb": 0.82,
+  "host": "frankensteinsmonster",
+  "finished": "2026-12-25 09:18:48 CST"
+}

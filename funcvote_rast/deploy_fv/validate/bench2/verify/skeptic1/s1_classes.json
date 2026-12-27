@@ -1,0 +1,3164 @@
+{
+ "flag_agreement_cells": {
+  "answered_w==not abst_before": 63871,
+  "answered_f==not abst_after": 63871,
+  "rank1_dropped": 63871,
+  "rank1_domain": 63871,
+  "reps_changed": 63871,
+  "nb_changed": 63871,
+  "n": 63871
+ },
+ "n_archaea_cells": 4150,
+ "archaea_pop_delta": {
+  "pgfam": -0.0004195143063269623,
+  "role": -0.0004154138939794713,
+  "cvmap": -0.0004239564477488169
+ },
+ "archaea_pop_delta_mean": {
+  "pgfam": -0.0004195143063269623,
+  "role": -0.0004154138939794713,
+  "cvmap": -0.0004239564477488169
+ },
+ "bacteria_pop_delta": {
+  "pgfam": 2.566853401402472e-06,
+  "role": -8.427019281219301e-05,
+  "cvmap": 4.2106605248282035e-05
+ },
+ "all_pop_delta": {
+  "pgfam": -2.4857749514987038e-05,
+  "role": -0.00010578616030673994,
+  "cvmap": 1.1824291366583578e-05
+ },
+ "archaea_changed_cells": 52,
+ "changed_eq_reps_or_nb_or_abst": true,
+ "unchanged_archaea_all_measures_zero": true,
+ "unchanged_archaea_max_abs": 0.0,
+ "changed_falling_any_of_pgfam_role": 35,
+ "changed_falling_any_of_3": 37,
+ "changed_pgfam_up_down": [
+  12,
+  26
+ ],
+ "changed_role_up_down": [
+  8,
+  33
+ ],
+ "changed_cvmap_up_down": [
+  10,
+  30
+ ],
+ "class_sizes": {
+  "i": 5,
+  "ii": 8,
+  "iii": 39
+ },
+ "iii_reps_equal_all": true,
+ "iii_abst_unchanged_all": true,
+ "iii_decisions": {
+  "filtered:Bacteria": 36,
+  "filtered:Archaea": 3
+ },
+ "iii_r1drop": 0,
+ "iii_answered_both": 39,
+ "iii_wrong_rep_w_f": [
+  36,
+  36
+ ],
+ "class_i_contrib": {
+  "pgfam": -0.0003576809578026151,
+  "role": -0.0003576809578026151,
+  "cvmap": -0.00037860156322015135
+ },
+ "class_i_sum": {
+  "pgfam": -1.4843759748808525,
+  "role": -1.4843759748808525,
+  "cvmap": -1.5711964873636282
+ },
+ "class_i_share_of_archaea_delta": {
+  "pgfam": 0.8526072946934129,
+  "role": 0.8610230976537601,
+  "cvmap": 0.8930199439836398
+ },
+ "class_i_n_queries": 5,
+ "class_i_n_src": 3,
+ "class_ii_contrib": {
+  "pgfam": -6.139285775056537e-05,
+  "role": -3.997978725346247e-05,
+  "cvmap": -3.434432740550884e-05
+ },
+ "class_ii_sum": {
+  "pgfam": -0.2547803596648463,
+  "role": -0.16591611710186926,
+  "cvmap": -0.1425289587328617
+ },
+ "class_ii_share_of_archaea_delta": {
+  "pgfam": 0.14634270351370765,
+  "role": 0.0962408523953659,
+  "cvmap": 0.0810090932402966
+ },
+ "class_ii_n_queries": 8,
+ "class_ii_n_src": 2,
+ "class_iii_contrib": {
+  "pgfam": -4.4049077378186006e-07,
+  "role": -1.7753148923393793e-05,
+  "cvmap": -1.1010557123156676e-05
+ },
+ "class_iii_sum": {
+  "pgfam": -0.0018280367111947193,
+  "role": -0.07367556803208425,
+  "cvmap": -0.04569381206110021
+ },
+ "class_iii_share_of_archaea_delta": {
+  "pgfam": 0.0010500017928793805,
+  "role": 0.04273604995087408,
+  "cvmap": 0.025970962776063602
+ },
+ "class_iii_n_queries": 39,
+ "class_iii_n_src": 18,
+ "classes_sum": {
+  "pgfam": -0.0004195143063269623,
+  "role": -0.0004154138939794713,
+  "cvmap": -0.0004239564477488169
+ },
+ "class_i_rows": [
+  {
+   "md5": "b67b1a1f09bfe2c67c8b660a84ef8cd3",
+   "fold": 1,
+   "src": "2026764.511",
+   "region": "V7-V9",
+   "group_id": "grp00664",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8988,
+   "s_bi_b": 0.8988,
+   "s_bi_a": 0.7939,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "2080303.83"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.06289308176100629,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.06289308176100629,
+   "d_ecf_role": -0.06289308176100629,
+   "d_ecf_cvmap": -0.07008086253369272,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "d582c6d55a31f33272e61e820c165a24",
+   "fold": 4,
+   "src": "3037984.259",
+   "region": "V3-V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8857,
+   "s_bi_b": 0.8857,
+   "s_bi_a": 0.8371,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.3371150729335494,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.3371150729335494,
+   "d_ecf_role": -0.3371150729335494,
+   "d_ecf_cvmap": -0.3533697632058288,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "155689868bdccbb57000088b9989c5ca",
+   "fold": 4,
+   "src": "3037984.259",
+   "region": "V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8892,
+   "s_bi_b": 0.8892,
+   "s_bi_a": 0.8165,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.3371150729335494,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.3371150729335494,
+   "d_ecf_role": -0.3371150729335494,
+   "d_ecf_cvmap": -0.3533697632058288,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "ddf1a6fc0fc37e3ffa762de818060c89",
+   "fold": 4,
+   "src": "3045160.94",
+   "region": "V3-V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8916,
+   "s_bi_b": 0.8916,
+   "s_bi_a": 0.8449,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.37362637362637363,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.37362637362637363,
+   "d_ecf_role": -0.37362637362637363,
+   "d_ecf_cvmap": -0.39718804920913886,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "2d914e0951d5be795409e0f74bf85ffe",
+   "fold": 4,
+   "src": "3045160.94",
+   "region": "V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8978,
+   "s_bi_b": 0.8978,
+   "s_bi_a": 0.8275,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.37362637362637363,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.37362637362637363,
+   "d_ecf_role": -0.37362637362637363,
+   "d_ecf_cvmap": -0.39718804920913886,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  }
+ ],
+ "class_ii_rows": [
+  {
+   "md5": "301da6a0b9ce3f70539869c0f31e1037",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V3-V4",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8747,
+   "s_bi_b": 0.8747,
+   "s_bi_a": 0.8712,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "1621989.13"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.638235294117647,
+   "f1_ecf_pgfam_f": 0.5830065359477125,
+   "d_ecf_pgfam": -0.055228758169934555,
+   "d_ecf_role": -0.05050932943255604,
+   "d_ecf_cvmap": -0.04493874919406826,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "2f7da04f9d2cc33dfc800da4c594e4b0",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V4",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8818,
+   "s_bi_b": 0.8818,
+   "s_bi_a": 0.8767,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "2052185.37",
+    "698762.3"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5917001338688086,
+   "f1_ecf_pgfam_f": 0.5665859564164649,
+   "d_ecf_pgfam": -0.025114177452343678,
+   "d_ecf_role": -0.012009803921568696,
+   "d_ecf_cvmap": -0.0013985610680968819,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "21d134c68da46de510037da941a7e787",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V4-V5",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8942,
+   "s_bi_b": 0.8942,
+   "s_bi_a": 0.8846,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "3069220.50"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5619596541786743,
+   "f1_ecf_pgfam_f": 0.5393858477970628,
+   "d_ecf_pgfam": -0.02257380638161155,
+   "d_ecf_role": -0.032731499266176134,
+   "d_ecf_cvmap": -0.02109826589595376,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "064ccdcd6324e89219bb22648a2f8b72",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V4-V5_944R",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9027,
+   "s_bi_b": 0.9027,
+   "s_bi_a": 0.8938,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "3069220.50"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5500705218617772,
+   "f1_ecf_pgfam_f": 0.5406125166444741,
+   "d_ecf_pgfam": -0.009458005217303112,
+   "d_ecf_role": -0.008006279434850883,
+   "d_ecf_cvmap": -0.009707265281359012,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "e48d624b31ed87417a94bd3bfe58a644",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V3-V4",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8745,
+   "s_bi_b": 0.8745,
+   "s_bi_a": 0.8694,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "1156395.6"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4734848484848485,
+   "f1_ecf_pgfam_f": 0.4131147540983607,
+   "d_ecf_pgfam": -0.06037009438648783,
+   "d_ecf_role": -0.037009184168118714,
+   "d_ecf_cvmap": -0.035115864527629215,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "fce38bcec2d4f5d8aefd8325cb63a71f",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V4",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9075,
+   "s_bi_b": 0.9075,
+   "s_bi_a": 0.887,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "2049428.164"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4098073555166375,
+   "f1_ecf_pgfam_f": 0.3653250773993808,
+   "d_ecf_pgfam": -0.04448227811725669,
+   "d_ecf_role": -0.012120817177674215,
+   "d_ecf_cvmap": -0.013466536059601353,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "895bb2b040fcbf602692f783928cc6a8",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V4-V5",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.908,
+   "s_bi_b": 0.908,
+   "s_bi_a": 0.895,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "349283.71"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4377224199288256,
+   "f1_ecf_pgfam_f": 0.4165341812400636,
+   "d_ecf_pgfam": -0.021188238688762018,
+   "d_ecf_role": -0.009126773832656199,
+   "d_ecf_cvmap": -0.009678841391471182,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "dedd03e5671772e0a4f71d5fa33d4483",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V4-V5_944R",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9131,
+   "s_bi_b": 0.9131,
+   "s_bi_a": 0.8953,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "349283.71"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.43157894736842106,
+   "f1_ecf_pgfam_f": 0.4152139461172742,
+   "d_ecf_pgfam": -0.01636500125114687,
+   "d_ecf_role": -0.004402429868268387,
+   "d_ecf_cvmap": -0.007124875314682033,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  }
+ ],
+ "class_iii_rows": [
+  {
+   "md5": "642ce445816f2a194818e5fcc5a1288c",
+   "fold": 3,
+   "src": "1507183.4",
+   "region": "V3-V4",
+   "group_id": "grp00699",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "3041276.15",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9101,
+   "s_bi_b": 0.9101,
+   "s_bi_a": 0.9101,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "3041276.15"
+   ],
+   "s_reps_a": [
+    "3041276.15"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4949640287769784,
+   "f1_ecf_pgfam_f": 0.4985835694050991,
+   "d_ecf_pgfam": 0.0036195406281206988,
+   "d_ecf_role": -0.004762798717868444,
+   "d_ecf_cvmap": 0.005921746759809443,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "0af20ef7540334ae4026c33f6eb41103",
+   "fold": 3,
+   "src": "1507183.4",
+   "region": "V4",
+   "group_id": "grp00699",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "2282154.27",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9116,
+   "s_bi_b": 0.9116,
+   "s_bi_a": 0.9116,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2282154.27"
+   ],
+   "s_reps_a": [
+    "2282154.27"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.49295774647887325,
+   "f1_ecf_pgfam_f": 0.49372384937238495,
+   "d_ecf_pgfam": 0.0007661028935116998,
+   "d_ecf_role": 0.0026075619295957697,
+   "d_ecf_cvmap": -5.160091849631954e-05,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "f6a62e6d0d92ceb9fa822e337894a4a3",
+   "fold": 3,
+   "src": "1507183.4",
+   "region": "V4-V5",
+   "group_id": "grp00699",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "2819264.3",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9128,
+   "s_bi_b": 0.9128,
+   "s_bi_a": 0.9128,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2819264.3",
+    "3041276.15"
+   ],
+   "s_reps_a": [
+    "2819264.3",
+    "3041276.15"
+   ],
+   "s_repdom_b": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5105782792665726,
+   "f1_ecf_pgfam_f": 0.5160390516039052,
+   "d_ecf_pgfam": 0.005460772337332553,
+   "d_ecf_role": -0.00782185330034324,
+   "d_ecf_cvmap": 0.0028682201210586955,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "6ac8c67e79697ffee3b6de9de571c6d2",
+   "fold": 3,
+   "src": "1507183.4",
+   "region": "V4-V5_944R",
+   "group_id": "grp00699",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "2819264.3",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9198,
+   "s_bi_b": 0.9198,
+   "s_bi_a": 0.9198,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2819264.3",
+    "3041276.15"
+   ],
+   "s_reps_a": [
+    "2819264.3",
+    "3041276.15"
+   ],
+   "s_repdom_b": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5098591549295775,
+   "f1_ecf_pgfam_f": 0.5097493036211699,
+   "d_ecf_pgfam": -0.0001098513084075714,
+   "d_ecf_role": -0.007802950934171382,
+   "d_ecf_cvmap": -0.0047811263079515776,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "626aee5b3dd43bea2cffa4f349c2fa64",
+   "fold": 3,
+   "src": "1507183.4",
+   "region": "V7-V9",
+   "group_id": "grp00699",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "2819264.3",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9281,
+   "s_bi_b": 0.9281,
+   "s_bi_a": 0.9281,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "3041276.15"
+   ],
+   "s_reps_a": [
+    "3041276.15"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.49710982658959535,
+   "f1_ecf_pgfam_f": 0.498567335243553,
+   "d_ecf_pgfam": 0.001457508653957662,
+   "d_ecf_role": -0.0013530787641428121,
+   "d_ecf_cvmap": 0.0006367442049504124,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "2cf315b65046b9bb64902a1d0ae1e012",
+   "fold": 2,
+   "src": "1700836.6",
+   "region": "V4",
+   "group_id": "grp00344",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3107054.7",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9178,
+   "s_bi_b": 0.9178,
+   "s_bi_a": 0.9178,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "3107054.7"
+   ],
+   "s_reps_a": [
+    "3107054.7"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Archaea"
+   ],
+   "f1_ecf_pgfam_w": 0.5413105413105413,
+   "f1_ecf_pgfam_f": 0.5434173669467787,
+   "d_ecf_pgfam": 0.0021068256362373194,
+   "d_ecf_role": -0.025528834046839588,
+   "d_ecf_cvmap": -0.0012034251330710344,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "1e29a34f99edb5f922933790d08738bc",
+   "fold": 2,
+   "src": "1700836.6",
+   "region": "V4-V5",
+   "group_id": "grp00344",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3107054.7",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9231,
+   "s_bi_b": 0.9231,
+   "s_bi_a": 0.9231,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "3107054.7"
+   ],
+   "s_reps_a": [
+    "3107054.7"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Archaea"
+   ],
+   "f1_ecf_pgfam_w": 0.5486725663716814,
+   "f1_ecf_pgfam_f": 0.5449101796407185,
+   "d_ecf_pgfam": -0.0037623867309628523,
+   "d_ecf_role": -0.008105127262467593,
+   "d_ecf_cvmap": -0.009271456074577022,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "8827cfe23d30628953280207454091a5",
+   "fold": 0,
+   "src": "2026739.858",
+   "region": "V7-V9",
+   "group_id": "grp00000",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1678841.5",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8951,
+   "s_bi_b": 0.8951,
+   "s_bi_a": 0.8951,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1678841.5"
+   ],
+   "s_reps_a": [
+    "1678841.5"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.33476394849785407,
+   "f1_ecf_pgfam_f": 0.3314447592067989,
+   "d_ecf_pgfam": -0.00331918929105518,
+   "d_ecf_role": -0.0009469696969696684,
+   "d_ecf_cvmap": -0.0035834266517357216,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "62ac0f12d464478f7b9ed5e7056bc5ab",
+   "fold": 3,
+   "src": "2026795.450",
+   "region": "V4",
+   "group_id": "grp00006",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "2910174.108",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.887,
+   "s_bi_b": 0.887,
+   "s_bi_a": 0.887,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2910174.108"
+   ],
+   "s_reps_a": [
+    "2910174.108"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.24358974358974358,
+   "f1_ecf_pgfam_f": 0.24203821656050956,
+   "d_ecf_pgfam": -0.0015515270292340289,
+   "d_ecf_role": 0.0015949093764313638,
+   "d_ecf_cvmap": -0.001796272734076787,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "3da232ca61d3a4de87ba424913c38375",
+   "fold": 3,
+   "src": "2026795.450",
+   "region": "V4-V5_944R",
+   "group_id": "grp00006",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "2067990.7",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8844,
+   "s_bi_b": 0.8844,
+   "s_bi_a": 0.8844,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2067990.7"
+   ],
+   "s_reps_a": [
+    "2067990.7"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.24836601307189543,
+   "f1_ecf_pgfam_f": 0.24786324786324787,
+   "d_ecf_pgfam": -0.0005027652086475598,
+   "d_ecf_role": -0.00337177054444604,
+   "d_ecf_cvmap": -0.0005193871231946312,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "29acea8f073e851be430440304ce321c",
+   "fold": 3,
+   "src": "2099680.69",
+   "region": "FullLength16S",
+   "group_id": "grp00025",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1948295.3",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9227,
+   "s_bi_b": 0.9227,
+   "s_bi_a": 0.9227,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1948295.3"
+   ],
+   "s_reps_a": [
+    "1948295.3"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6887417218543046,
+   "f1_ecf_pgfam_f": 0.6887417218543046,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "ab84f5641c3e9f04a3ac128399d88dde",
+   "fold": 3,
+   "src": "2099680.69",
+   "region": "V3-V4",
+   "group_id": "grp00025",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1948290.4",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9335,
+   "s_bi_b": 0.9335,
+   "s_bi_a": 0.9335,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1948290.4",
+    "1948295.3"
+   ],
+   "s_reps_a": [
+    "1948290.4",
+    "1948295.3"
+   ],
+   "s_repdom_b": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6818923327895595,
+   "f1_ecf_pgfam_f": 0.6818923327895595,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "0ff8e00700e0d5c07fd318e73297780a",
+   "fold": 3,
+   "src": "2099680.69",
+   "region": "V4",
+   "group_id": "grp00025",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "1948290.4",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9386,
+   "s_bi_b": 0.9386,
+   "s_bi_a": 0.9386,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1948290.4",
+    "1948295.3"
+   ],
+   "s_reps_a": [
+    "1948290.4",
+    "1948295.3"
+   ],
+   "s_repdom_b": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6797385620915033,
+   "f1_ecf_pgfam_f": 0.6797385620915033,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": -0.0011217809763287567,
+   "d_ecf_cvmap": -0.0016096775767034943,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "2fe393430f006655ed85ce5d63014cc6",
+   "fold": 3,
+   "src": "2099680.69",
+   "region": "V4-V5",
+   "group_id": "grp00025",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "2461380.3",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9277,
+   "s_bi_b": 0.9277,
+   "s_bi_a": 0.9277,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2461380.3"
+   ],
+   "s_reps_a": [
+    "2461380.3"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6565143824027073,
+   "f1_ecf_pgfam_f": 0.6565143824027073,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "6a08a8a9e49be16ac8f3473b63f38f89",
+   "fold": 3,
+   "src": "2099680.69",
+   "region": "V4-V5_944R",
+   "group_id": "grp00025",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "2461380.3",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9335,
+   "s_bi_b": 0.9335,
+   "s_bi_a": 0.9335,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2461380.3"
+   ],
+   "s_reps_a": [
+    "2461380.3"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6576271186440678,
+   "f1_ecf_pgfam_f": 0.6565143824027073,
+   "d_ecf_pgfam": -0.0011127362413604347,
+   "d_ecf_role": -0.005530786161747292,
+   "d_ecf_cvmap": -0.0030508252768643995,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "4b990078e6dd17557d425136dcb5c061",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V7-V9",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1765737.5",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9129,
+   "s_bi_b": 0.9129,
+   "s_bi_a": 0.9129,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1765737.5"
+   ],
+   "s_reps_a": [
+    "1765737.5"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5313351498637602,
+   "f1_ecf_pgfam_f": 0.5340599455040872,
+   "d_ecf_pgfam": 0.0027247956403270157,
+   "d_ecf_role": 0.0018549525591778915,
+   "d_ecf_cvmap": 0.0028985507246377384,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "740d2df2e403fc48f84d6aca879da032",
+   "fold": 1,
+   "src": "2478476.12",
+   "region": "V4",
+   "group_id": "grp00912",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "2291.6",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9795,
+   "s_bi_b": 0.9795,
+   "s_bi_a": 0.9795,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2291.6"
+   ],
+   "s_reps_a": [
+    "2291.6"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5038503850385039,
+   "f1_ecf_pgfam_f": 0.5038503850385039,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "8cc16fd93e063f532081a71e442357b1",
+   "fold": 1,
+   "src": "2478476.12",
+   "region": "V4-V5_944R",
+   "group_id": "grp00912",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "2291.6",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9777,
+   "s_bi_b": 0.9777,
+   "s_bi_a": 0.9777,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2291.6"
+   ],
+   "s_reps_a": [
+    "2291.6"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5055187637969095,
+   "f1_ecf_pgfam_f": 0.5055187637969095,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "aee06fb6d3f3bdc252b667d3799fab88",
+   "fold": 3,
+   "src": "2480821.142",
+   "region": "V4",
+   "group_id": "grp00378",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2268178.111",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9281,
+   "s_bi_b": 0.9281,
+   "s_bi_a": 0.9281,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2268178.111"
+   ],
+   "s_reps_a": [
+    "2268178.111"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.3050847457627119,
+   "f1_ecf_pgfam_f": 0.30354131534569984,
+   "d_ecf_pgfam": -0.0015434304170120483,
+   "d_ecf_role": 0.0005313750391889305,
+   "d_ecf_cvmap": -0.00208691279386497,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "5852d63cecc544c65e67ef1561e189b8",
+   "fold": 1,
+   "src": "2507556.26",
+   "region": "V7-V9",
+   "group_id": "grp00311",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "2814263.11",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9373,
+   "s_bi_b": 0.9373,
+   "s_bi_a": 0.9373,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2814263.11"
+   ],
+   "s_reps_a": [
+    "2814263.11"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5523520485584219,
+   "f1_ecf_pgfam_f": 0.5553869499241275,
+   "d_ecf_pgfam": 0.003034901365705611,
+   "d_ecf_role": -0.0024912436485620137,
+   "d_ecf_cvmap": 0.0006339084535772477,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "739905fe37b1196b50d3910aff9fc74a",
+   "fold": 2,
+   "src": "2594798.85",
+   "region": "V3-V4",
+   "group_id": "grp00497",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "2049433.291",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.957,
+   "s_bi_b": 0.957,
+   "s_bi_a": 0.957,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2049433.291"
+   ],
+   "s_reps_a": [
+    "2049433.291"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6658227848101266,
+   "f1_ecf_pgfam_f": 0.6675094816687737,
+   "d_ecf_pgfam": 0.0016866968586470854,
+   "d_ecf_role": -0.0008271221724502897,
+   "d_ecf_cvmap": 0.0017828709829337264,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "bf5d1e90040f1e14148ff3ac41741fee",
+   "fold": 2,
+   "src": "2594798.85",
+   "region": "V4",
+   "group_id": "grp00497",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2049433.291",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9692,
+   "s_bi_b": 0.9692,
+   "s_bi_a": 0.9692,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2049433.291"
+   ],
+   "s_reps_a": [
+    "2049433.291"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6380208333333334,
+   "f1_ecf_pgfam_f": 0.6381322957198443,
+   "d_ecf_pgfam": 0.00011146238651094098,
+   "d_ecf_role": 0.0026123301985371272,
+   "d_ecf_cvmap": 1.5453621749483837e-05,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "6d273e03b1f9eaed7edc07c0d7220eab",
+   "fold": 2,
+   "src": "2594798.85",
+   "region": "V4-V5",
+   "group_id": "grp00497",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2049433.291",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9709,
+   "s_bi_b": 0.9709,
+   "s_bi_a": 0.9709,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2049433.291"
+   ],
+   "s_reps_a": [
+    "2049433.291"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6529562982005142,
+   "f1_ecf_pgfam_f": 0.6529562982005142,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.003341692799814,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "71836bd04ccb2e3a9f18aa473f7f634a",
+   "fold": 2,
+   "src": "2594798.85",
+   "region": "V4-V5_944R",
+   "group_id": "grp00497",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2049433.291",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9733,
+   "s_bi_b": 0.9733,
+   "s_bi_a": 0.9733,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2049433.291"
+   ],
+   "s_reps_a": [
+    "2049433.291"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6450777202072538,
+   "f1_ecf_pgfam_f": 0.6442432082794308,
+   "d_ecf_pgfam": -0.0008345119278230229,
+   "d_ecf_role": -0.004140237099684918,
+   "d_ecf_cvmap": -0.0009271397359171818,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "a93b7fcc0be4c278df13ffba6bdf499e",
+   "fold": 3,
+   "src": "262503.6",
+   "region": "V7-V9",
+   "group_id": "grp00194",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "1797174.3",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8947,
+   "s_bi_b": 0.8947,
+   "s_bi_a": 0.8947,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1797174.3"
+   ],
+   "s_reps_a": [
+    "1797174.3"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4827586206896552,
+   "f1_ecf_pgfam_f": 0.48700410396716826,
+   "d_ecf_pgfam": 0.004245483277513062,
+   "d_ecf_role": -0.0032634032634033527,
+   "d_ecf_cvmap": 0.004252971563267982,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "72516abad85667cf20bce632a37aebe3",
+   "fold": 4,
+   "src": "2691038.6",
+   "region": "V4-V5_944R",
+   "group_id": "grp00546",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "2820295.7",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9275,
+   "s_bi_b": 0.9275,
+   "s_bi_a": 0.9275,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2820295.7"
+   ],
+   "s_reps_a": [
+    "2820295.7"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.7058823529411765,
+   "f1_ecf_pgfam_f": 0.7058823529411765,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "ca49b9f4fa13c5bdb1ace3333cf80846",
+   "fold": 4,
+   "src": "2691038.6",
+   "region": "V7-V9",
+   "group_id": "grp00546",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "96/4",
+   "s_hd": 4,
+   "s_r1gid": "2820295.7",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9406,
+   "s_bi_b": 0.9406,
+   "s_bi_a": 0.9406,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2820295.7"
+   ],
+   "s_reps_a": [
+    "2820295.7"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.6890243902439024,
+   "f1_ecf_pgfam_f": 0.6907993966817496,
+   "d_ecf_pgfam": 0.0017750064378472263,
+   "d_ecf_role": -0.002342421871927236,
+   "d_ecf_cvmap": 0.0037232392181197893,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "71a0ab0575b737a4b6c4ca9d86e515c4",
+   "fold": 1,
+   "src": "274854.207",
+   "region": "V4-V5_944R",
+   "group_id": "grp00028",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2913493.49",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.902,
+   "s_bi_b": 0.902,
+   "s_bi_a": 0.902,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2913493.49"
+   ],
+   "s_reps_a": [
+    "2913493.49"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.24,
+   "f1_ecf_pgfam_f": 0.24,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "3f95da710cd01f03b5acff5944cf17ad",
+   "fold": 1,
+   "src": "274854.207",
+   "region": "V7-V9",
+   "group_id": "grp00028",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2026743.78",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9161,
+   "s_bi_b": 0.9161,
+   "s_bi_a": 0.9161,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2026743.78"
+   ],
+   "s_reps_a": [
+    "2026743.78"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.23511450381679388,
+   "f1_ecf_pgfam_f": 0.23511450381679388,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "f05be99114983c5b959f86b9dace46f1",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V7-V9",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1621989.13",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.905,
+   "s_bi_b": 0.905,
+   "s_bi_a": 0.905,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1621989.13"
+   ],
+   "s_reps_a": [
+    "1621989.13"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4166666666666667,
+   "f1_ecf_pgfam_f": 0.41522491349480967,
+   "d_ecf_pgfam": -0.0014417531718570187,
+   "d_ecf_role": -0.00255847953216376,
+   "d_ecf_cvmap": -0.003161312371838698,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "5e4610a554d4f33b85f75fac8cf62660",
+   "fold": 1,
+   "src": "2928968.4",
+   "region": "V4",
+   "group_id": "grp01012",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2952944.52",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9358,
+   "s_bi_b": 0.9358,
+   "s_bi_a": 0.9358,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2952944.52"
+   ],
+   "s_reps_a": [
+    "2952944.52"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Archaea"
+   ],
+   "f1_ecf_pgfam_w": 0.6039603960396039,
+   "f1_ecf_pgfam_f": 0.6039603960396039,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "2e77647142e768441010bd82a9461c7b",
+   "fold": 3,
+   "src": "3002863.7",
+   "region": "V7-V9",
+   "group_id": "grp00061",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "884107.4",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8892,
+   "s_bi_b": 0.8892,
+   "s_bi_a": 0.8892,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "884107.4"
+   ],
+   "s_reps_a": [
+    "884107.4"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4034833091436865,
+   "f1_ecf_pgfam_f": 0.40173410404624277,
+   "d_ecf_pgfam": -0.0017492050974437512,
+   "d_ecf_role": -0.005779097816436041,
+   "d_ecf_cvmap": -0.0018424522678419653,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "b49ec90d4fdc7d208f9a9066a4e24add",
+   "fold": 4,
+   "src": "35749.83",
+   "region": "V4",
+   "group_id": "grp00019",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2683721.10",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9658,
+   "s_bi_b": 0.9658,
+   "s_bi_a": 0.9658,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2683721.10"
+   ],
+   "s_reps_a": [
+    "2683721.10"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.38626609442060084,
+   "f1_ecf_pgfam_f": 0.38516405135520687,
+   "d_ecf_pgfam": -0.001102043065393965,
+   "d_ecf_role": -0.002812939521800284,
+   "d_ecf_cvmap": -0.0011573665676318234,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "88bbb99c39510b058d6e238a264f8703",
+   "fold": 4,
+   "src": "35749.83",
+   "region": "V4-V5_944R",
+   "group_id": "grp00019",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "2683721.10",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9577,
+   "s_bi_b": 0.9577,
+   "s_bi_a": 0.9577,
+   "s_tier_b": "genus",
+   "s_tier_a": "genus",
+   "s_reps_b": [
+    "2683721.10"
+   ],
+   "s_reps_a": [
+    "2683721.10"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.39339752407152684,
+   "f1_ecf_pgfam_f": 0.39339752407152684,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0005374222522878114,
+   "d_ecf_cvmap": -0.0005915240330490179,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "9da690bc4a78547873e7dfbba76fcb8a",
+   "fold": 1,
+   "src": "90427.40",
+   "region": "FullLength16S",
+   "group_id": "grp00020",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "1798912.38",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8913,
+   "s_bi_b": 0.8913,
+   "s_bi_a": 0.8913,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1798912.38"
+   ],
+   "s_reps_a": [
+    "1798912.38"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4568245125348189,
+   "f1_ecf_pgfam_f": 0.47522236340533675,
+   "d_ecf_pgfam": 0.018397850870517818,
+   "d_ecf_role": 0.008830045161166644,
+   "d_ecf_cvmap": 0.013205490010512688,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "4e297941a51ae4c7c4816b8f161a1751",
+   "fold": 1,
+   "src": "90427.40",
+   "region": "V3-V4",
+   "group_id": "grp00020",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "96/4",
+   "s_hd": 4,
+   "s_r1gid": "543364.31",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9058,
+   "s_bi_b": 0.9058,
+   "s_bi_a": 0.9058,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "543364.31"
+   ],
+   "s_reps_a": [
+    "543364.31"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.45558739255014324,
+   "f1_ecf_pgfam_f": 0.4438122332859175,
+   "d_ecf_pgfam": -0.011775159264225732,
+   "d_ecf_role": -0.000468164794007464,
+   "d_ecf_cvmap": -0.023479251079155716,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "169825ad9d792bdd64586926566fec85",
+   "fold": 1,
+   "src": "90427.40",
+   "region": "V4",
+   "group_id": "grp00020",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "1798912.38",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9281,
+   "s_bi_b": 0.9281,
+   "s_bi_a": 0.9281,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1798912.38"
+   ],
+   "s_reps_a": [
+    "1798912.38"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.45519203413940257,
+   "f1_ecf_pgfam_f": 0.4367816091954023,
+   "d_ecf_pgfam": -0.018410424944000248,
+   "d_ecf_role": -0.004556797222523612,
+   "d_ecf_cvmap": -0.022519851075747055,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "b817e47236be23e99e64966e7e376ff6",
+   "fold": 1,
+   "src": "90427.40",
+   "region": "V4-V5",
+   "group_id": "grp00020",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1798912.38",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9298,
+   "s_bi_b": 0.9298,
+   "s_bi_a": 0.9298,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1798912.38"
+   ],
+   "s_reps_a": [
+    "1798912.38"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.47522236340533675,
+   "f1_ecf_pgfam_f": 0.47522236340533675,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "f7b8b8d418002f3df56ab41f195bcb3e",
+   "fold": 1,
+   "src": "90427.40",
+   "region": "V4-V5_944R",
+   "group_id": "grp00020",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1798912.38",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.9354,
+   "s_bi_b": 0.9354,
+   "s_bi_a": 0.9354,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1798912.38"
+   ],
+   "s_reps_a": [
+    "1798912.38"
+   ],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.47522236340533675,
+   "f1_ecf_pgfam_f": 0.47522236340533675,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  }
+ ],
+ "wrong_rep_w_archaea": 216,
+ "wrong_rep_f_archaea": 219,
+ "archaea_wrong_both": 211,
+ "archaea_wrong_only_without": 5,
+ "archaea_wrong_only_with": 8,
+ "wrong_only_without_in_class_i": 5,
+ "wrong_only_with_in_class_ii": 8,
+ "wrong_only_without_answered_after": 0,
+ "wrong_both_in_class_iii": 36,
+ "wrong_both_n_queries": 211,
+ "wrong_both_n_src": 37,
+ "wrong_both_decisions": {
+  "sole_domain:Bacteria": 80,
+  "filtered:Bacteria": 131
+ },
+ "wrong_both_species_archaea_mean_max": [
+  1.080568720379147,
+  4
+ ],
+ "wrong_both_mean_pgfam_w": 0.470404129663354,
+ "wrong_both_src_counts": {
+  "1005933.11": 8,
+  "1291540.66": 8,
+  "1507183.4": 5,
+  "1915633.3": 1,
+  "2026714.1053": 5,
+  "2026739.858": 1,
+  "2026795.450": 5,
+  "2026886.28": 4,
+  "2052170.61": 8,
+  "2060325.13": 8,
+  "2099680.69": 8,
+  "2250255.200": 6,
+  "2250256.18": 6,
+  "2250530.17": 3,
+  "2478476.12": 8,
+  "2480821.142": 6,
+  "2507556.26": 6,
+  "2511821.55": 4,
+  "2517205.86": 6,
+  "2594798.85": 8,
+  "2599821.18": 1,
+  "260469.7": 8,
+  "2614263.26": 7,
+  "262503.6": 4,
+  "2691038.6": 8,
+  "2716262.11": 8,
+  "274854.207": 7,
+  "2823144.116": 4,
+  "2830916.16": 2,
+  "2838695.12": 5,
+  "3002863.7": 4,
+  "3121981.12": 2,
+  "35749.83": 7,
+  "437136.6": 8,
+  "497727.6": 8,
+  "66852.161": 8,
+  "90427.40": 6
+ },
+ "wrong_both_md5s": [
+  "004979537626ddd22dd42522439dea42",
+  "0099b4e189823dd4f56f970de7c4290c",
+  "015387cd473f0e9eb579a15d627d27f0",
+  "02cfecd60a960058027a0e48a6c24f9c",
+  "056eb3983daa07406f81eaa98ea1288a",
+  "06716b9bac049ce76996d2db1ba77d0b",
+  "075d5aa908f2e6d15ae6edf355f36308",
+  "09202e3e73c4fc0fa93bde8a8eba29dd",
+  "0af20ef7540334ae4026c33f6eb41103",
+  "0cf35c790130cc5def1c7ea5efb69747",
+  "0ff8e00700e0d5c07fd318e73297780a",
+  "114e8f91e20e3f39f9e5069599acfd52",
+  "116d42db7b42bd3e24aba57bbf3b35cb",
+  "126760f2f8a376114248216599c2d617",
+  "130be44c96bb5166034cc3e64f634cde",
+  "143c692f3b252530966491e8bcdfaf63",
+  "145f315af74eb26b658f3c75fc5e9bc2",
+  "1659e9dddb3c2024af89f40fc914606b",
+  "169825ad9d792bdd64586926566fec85",
+  "17845419fa1beb445016e2276d4791e4",
+  "1e7b24dc97bc8e47f3941eed5408496c",
+  "1f9376167f4e932945cd3f916de18c40",
+  "20a234f542ad196d15441dd690c6d68b",
+  "215014e31556fc4ac368041988d04727",
+  "23d769ac253b90ff99075bb0cbf2af32",
+  "2489e49360821848d96916e0c87cf0a5",
+  "24d1a63b856e2fe5b5d01a55851578df",
+  "259ff7799ef596cf2ece5a39e458e23f",
+  "25b43f3ee41874744bbc072bee61717f",
+  "25efd97e73ac58fe97c996d3f82fcde9",
+  "29acea8f073e851be430440304ce321c",
+  "2acde0917ee4e7f46b5783339bf8a31f",
+  "2aeb0d6d72c3e20a95e9a8f09ea477a2",
+  "2bab3a63ad6a692bea430ccbfb5eb266",
+  "2db9703e366f848f097e8d5df820704c",
+  "2e1c75eef86a918ef9d42700bfb8af5e",
+  "2e429e8f73064cdf550480831763c911",
+  "2e77647142e768441010bd82a9461c7b",
+  "2fe393430f006655ed85ce5d63014cc6",
+  "30503944f0f77f85bf12adbbe358e1e2",
+  "31ceeb99ebe5ee158a0251f8470ba94f",
+  "32f4e1907d26fbe088ba0bb9eeaabffa",
+  "33656b989db1e10df8429f2759afaa47",
+  "33b9f63d15afa6494475c7efde6653c4",
+  "33fc4aea1adc43cc39231bf23bc11ece",
+  "34967f276c9ff704dba83fe31172064b",
+  "39f9aeb4932af90002fdf2c9d4cbc247",
+  "3a30661c27e8f3d5c5dc16be31e4f0c7",
+  "3aba1d1966134930ed6b1a67b04a271b",
+  "3cdec0cffe32e02040eb7cecdb145ddf",
+  "3da232ca61d3a4de87ba424913c38375",
+  "3e0e80fb6844974de49f39cf76507bf0",
+  "3e22aed8f35b247abd4af2d963870080",
+  "3ebe84308e29464f03a036b01bf5ec6f",
+  "3f67b461d417eb658b7e07a2b1cf1f4c",
+  "3f95da710cd01f03b5acff5944cf17ad",
+  "42f294792e2db7b17374210edcd24cdc",
+  "4325f014cf78b1dde8286619a34c5025",
+  "4357e73ac2bec8697b3dcb2cae2bce70",
+  "4474ac89a21f72e4a40e77d05862db4b",
+  "45a331f955f46d1545bd2dd0674a410f",
+  "4b990078e6dd17557d425136dcb5c061",
+  "4c2a096325c083254ea5e32450b03168",
+  "4e297941a51ae4c7c4816b8f161a1751",
+  "4f0df13c7948df802b90a9761a5907b6",
+  "4f28428d88223c1bff5f09b2eaa40b5b",
+  "50473208224eafc40967e56665a13789",
+  "5053acb00f4a76b89a5bd02c5f6b21fe",
+  "514f27094b3633161c47b980ed3054e8",
+  "529c5b5ec05fe2c90bd35b68107d3d22",
+  "52a8a30e5bf387d3dfbe4449009a75cf",
+  "5323fe2a36996ef32460d2981947516a",
+  "544652373beaa4cedaeee8d5e7550c7c",
+  "54ae5cd44956c683b641638dfd79239c",
+  "55f9474bc209b3c26b66ee78268185cb",
+  "5697f25a41c257ee0788781c03d0a177",
+  "577bc720262ef869af446ee764af7d16",
+  "57f1491a01377c8f04ad0217467e5c2c",
+  "5852d63cecc544c65e67ef1561e189b8",
+  "5abdbad4c5bd4beca82ade090cb16749",
+  "5b9bdad40f25baf6d64b3cf3294dce6d",
+  "5cb0dba7460795ab4e4a97646ba17ee1",
+  "5d13f52b4c2f3b4c6166e720f065b8b6",
+  "5d5388f2cf12e4c4493375f0c4857470",
+  "5fd4964b831ea27992028300c25059dc",
+  "5fdd4c4ba7825b11c021e6dc626d0326",
+  "6139f0d1ca57a561ba3f3c24b5eb0384",
+  "615d16484aa22eeb96a564df3333f9df",
+  "6180ec504c02368ae8a8684b2488dc3f",
+  "624e64f3ddbfe70e4f977b96fe9db8d6",
+  "626aee5b3dd43bea2cffa4f349c2fa64",
+  "628b73a331fbdba8cd2263926f373f5d",
+  "62ac0f12d464478f7b9ed5e7056bc5ab",
+  "63accb843be5f6782656c0cb85b75a13",
+  "642ce445816f2a194818e5fcc5a1288c",
+  "64907c31d95df920ad0edfbc3915910b",
+  "65b53c6dcc6c06877d23ca166f1cfd92",
+  "6a08a8a9e49be16ac8f3473b63f38f89",
+  "6a6635d4fb770072110c82aa24d95ec0",
+  "6ac8c67e79697ffee3b6de9de571c6d2",
+  "6d273e03b1f9eaed7edc07c0d7220eab",
+  "6d8a15f9e0627ae50f43cb7db3f1f0a5",
+  "71836bd04ccb2e3a9f18aa473f7f634a",
+  "71a0ab0575b737a4b6c4ca9d86e515c4",
+  "722d5ea779668416f04a5193298d4281",
+  "72516abad85667cf20bce632a37aebe3",
+  "7347dd019b0953cc9880fa4cfe0a72cb",
+  "739905fe37b1196b50d3910aff9fc74a",
+  "740d2df2e403fc48f84d6aca879da032",
+  "7557977d8cd0a6e310f11402c26dd50e",
+  "758f83ef826e3e539d7f012c24c84485",
+  "7752d30c2a59b05d422b5f410922421a",
+  "7ab77657cc64d6187b81b25cf52347af",
+  "7bd7a60b5474f682a7f487ed6c31539a",
+  "7e6500e7baafc59bc68dc5ec049de84d",
+  "7ec99f3bfed1c7867de18ed55e77a3d4",
+  "81c0e65508c4bd500802931cfced9c58",
+  "820b4b5a6fc04c094f20db6010e60143",
+  "8215fd4be9b9b1679b0f52d7c9f9631a",
+  "8365a3905bdda789937a3c128a5f042b",
+  "84808590682977c3da639fb22402163d",
+  "864d749d129615a31d7da1dba6de10c7",
+  "86b5784390eedf1216d28ba779348602",
+  "86e5e1358a60e3ee8926a2127d29b4c1",
+  "8773c86159602cdbcf758cd6556233db",
+  "8827cfe23d30628953280207454091a5",
+  "886dbe54ff6efb71f5d3138572b176c1",
+  "88bbb99c39510b058d6e238a264f8703",
+  "8984648cd7383894c75f0211426c3fab",
+  "89b8bc3476bda51e25a83915ab6e7770",
+  "8a11c20a9394584696918a53c0137fce",
+  "8a3743d531c6e795682e7bcecf07b802",
+  "8cc16fd93e063f532081a71e442357b1",
+  "8ee8031614f585b4a4416adc9f45d80d",
+  "901d2dd8bafde0227b6aac3e80a12e5e",
+  "90ead1f8c22dc948b574736e2d48cb44",
+  "9489a07b34233466158c298c997d6524",
+  "951068a809f8cfd687731c76fd505e88",
+  "955b1ae225d4f4529ac34b2ad8ab6441",
+  "9638e9eba4a0e348eb03caa391adf7da",
+  "966667965a3bd33f5981c806089194f2",
+  "96a75f277a9abb19cc08626afb41baf2",
+  "96e228611bc83e869e276c2cf1ffee6a",
+  "9b63b4bb7465397437746519cf1a4ad2",
+  "9ca775fd91c4e778571578a93bee1c59",
+  "9d77d85518cd008fb8401029ae351bf1",
+  "9da690bc4a78547873e7dfbba76fcb8a",
+  "a0abe14c61672185e99916ccb2890b33",
+  "a31009474cf68f763fd681a6c9a6f52c",
+  "a864ebc64c83eae627cbcb1401847c5b",
+  "a93b7fcc0be4c278df13ffba6bdf499e",
+  "a9e619706aac114ccab506ae5f66c8fd",
+  "ab84f5641c3e9f04a3ac128399d88dde",
+  "acc6139bf7478438f4613b81b0e2b9e7",
+  "ae9fdd5ecc9bb6aac8c6a940f88046d1",
+  "aee06fb6d3f3bdc252b667d3799fab88",
+  "b0a9f6ec3a4c750bb132741e3a6edffc",
+  "b136b965b7c4558079c8493853f84324",
+  "b49ec90d4fdc7d208f9a9066a4e24add",
+  "b4d5617b029b8f8f135e6bf9d92d61ae",
+  "b54dd75f0b85ee6d537dfe7c8aeb75d8",
+  "b5eb2c1e349807a4eabe663f334e300c",
+  "b817e47236be23e99e64966e7e376ff6",
+  "b8ecdd9161a9d8391d9a6a1c9c332297",
+  "ba71d4fbc9972737b560493d813bf50e",
+  "ba8e0212f3186cea92f694f9078b7b23",
+  "baa6c7d99d4e4014fd071ac6decb1148",
+  "bada8613957ade620767c7d60b9b5e14",
+  "bcb3ea21adcf8605e6fb42e4e5828d14",
+  "be2fe94e5351910a8552d2381f522ca8",
+  "be31df8f4a9c88f1c35d73cf9737b098",
+  "bf5d1e90040f1e14148ff3ac41741fee",
+  "c2a2d69ecaf2cd656dcc02229b9bc440",
+  "c2b2822869ab8d93d7c4e1404f840a31",
+  "c2f93dad4e6436f4c395d0c90dcd8434",
+  "c3577e8ec546b4e4ec71d4204b673812",
+  "c361947e5ae7d5930f05201af1f2e729",
+  "c6c678243347a0be41e0f5f3a7a06bb1",
+  "ca49b9f4fa13c5bdb1ace3333cf80846",
+  "caf1a2add012b1ab36e64d2a070977cd",
+  "cc6edf47076e926be760501716fc159c",
+  "cd0fa906e6013ec487209449918cf402",
+  "ce14b5a6825411873a720a309c638534",
+  "ce7f9d6b28fd17911f62a8506d199843",
+  "ceeef3bc52691dc7b4490cc114275076",
+  "cf7f926cc773b241b9a255fdf34d531a",
+  "d0e9b248c853f91a10e1b04a1ab73300",
+  "d18a29557b9cf1a94c5af2189df450a0",
+  "d510c32059d89b4723c1d87e6e843d20",
+  "d7927b5b9b80694ce81ff93bfa36063b",
+  "d7b80e567c43815b2de186df7711dacd",
+  "dc4b92d568c0d21bd1f139ef8e10577c",
+  "e3537951821615a544ab96de00a2ee78",
+  "e44471257196ff9ca3f00f0c26473ee7",
+  "e52c2672a982695140b0c42a1ac73f1d",
+  "e60e4cf38914996c8f5eeb906fe3bd08",
+  "e91c6131e58d55df9e3614c6c4625b10",
+  "eb9c739f57bbf8592c2c35d3a0896b33",
+  "ed917e143ae9516a9a96317e23270f95",
+  "efd8be77782b7e76cd7ea373aa9148bb",
+  "f05be99114983c5b959f86b9dace46f1",
+  "f0fd0ff1c3f2f357c8bba8ec87284ad0",
+  "f1f97210304a6ca93217828a3e6f6ccb",
+  "f2b9cbeda351a9f6e2e8de5a2ca03e57",
+  "f6a62e6d0d92ceb9fa822e337894a4a3",
+  "f79da8a71dfc4dfa5f1b9290c8ccf4cd",
+  "f7b8b8d418002f3df56ab41f195bcb3e",
+  "f8d0579458cd69db577d2a63cfc2035b",
+  "f8d8861f69068e59653340e858e833aa",
+  "fd4218ac7cf410b9ba8a319e048345a5",
+  "fe56477cf56c7eef08662e483a8f9c58"
+ ],
+ "wrong_rep_w_eq_any": 4150,
+ "wrong_rep_w_eq_all": 4150,
+ "Archaea_corrections_cells_queries": [
+  12,
+  12
+ ],
+ "Archaea_harms_cells_queries": [
+  11,
+  11
+ ],
+ "A_corr_by_r1gid": {
+  "2080303.83": 7,
+  "3024410.26": 5
+ },
+ "A_harm_by_r1gid": {
+  "2014372.8": 2,
+  "1507183.4": 8,
+  "2250530.17": 1
+ },
+ "A_corr_states": {
+  "abst->abst": 7,
+  "ans->abst": 5
+ },
+ "A_harm_states": {
+  "abst->abst": 3,
+  "ans->ans": 8
+ },
+ "A_corr_rows": [
+  {
+   "md5": "db2b339d3657651dd235efc31b7d9730",
+   "fold": 1,
+   "src": "1302614.7",
+   "region": "V4",
+   "group_id": "grp00664",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8028,
+   "s_bi_b": 0.8028,
+   "s_bi_a": 0.7778,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "c1a450ad8cd7cc704bf7624be930fd81",
+   "fold": 1,
+   "src": "1974463.3",
+   "region": "V4",
+   "group_id": "grp00276",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8214,
+   "s_bi_b": 0.8214,
+   "s_bi_a": 0.7845,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "ee8d8e943fdfe0662a9fb58005b2a494",
+   "fold": 1,
+   "src": "1974463.3",
+   "region": "V7-V9",
+   "group_id": "grp00276",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8111,
+   "s_bi_b": 0.8111,
+   "s_bi_a": 0.7672,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "db8b2efba9fdd66651f6f985291fc1fa",
+   "fold": 1,
+   "src": "2026764.511",
+   "region": "V3-V4",
+   "group_id": "grp00664",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.7851,
+   "s_bi_b": 0.7851,
+   "s_bi_a": 0.8006,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "10a70dc5adb63a0e53847843a3f17d81",
+   "fold": 1,
+   "src": "2026764.511",
+   "region": "V4",
+   "group_id": "grp00664",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8434,
+   "s_bi_b": 0.8434,
+   "s_bi_a": 0.7986,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "b67b1a1f09bfe2c67c8b660a84ef8cd3",
+   "fold": 1,
+   "src": "2026764.511",
+   "region": "V7-V9",
+   "group_id": "grp00664",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8988,
+   "s_bi_b": 0.8988,
+   "s_bi_a": 0.7939,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "2080303.83"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.06289308176100629,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.06289308176100629,
+   "d_ecf_role": -0.06289308176100629,
+   "d_ecf_cvmap": -0.07008086253369272,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "25073dc2565deb405806e34f2a5a8968",
+   "fold": 1,
+   "src": "2026803.661",
+   "region": "V7-V9",
+   "group_id": "grp00276",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "2080303.83",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8544,
+   "s_bi_b": 0.8544,
+   "s_bi_a": 0.7823,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "d582c6d55a31f33272e61e820c165a24",
+   "fold": 4,
+   "src": "3037984.259",
+   "region": "V3-V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8857,
+   "s_bi_b": 0.8857,
+   "s_bi_a": 0.8371,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.3371150729335494,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.3371150729335494,
+   "d_ecf_role": -0.3371150729335494,
+   "d_ecf_cvmap": -0.3533697632058288,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "155689868bdccbb57000088b9989c5ca",
+   "fold": 4,
+   "src": "3037984.259",
+   "region": "V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8892,
+   "s_bi_b": 0.8892,
+   "s_bi_a": 0.8165,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.3371150729335494,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.3371150729335494,
+   "d_ecf_role": -0.3371150729335494,
+   "d_ecf_cvmap": -0.3533697632058288,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "ddf1a6fc0fc37e3ffa762de818060c89",
+   "fold": 4,
+   "src": "3045160.94",
+   "region": "V3-V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8916,
+   "s_bi_b": 0.8916,
+   "s_bi_a": 0.8449,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.37362637362637363,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.37362637362637363,
+   "d_ecf_role": -0.37362637362637363,
+   "d_ecf_cvmap": -0.39718804920913886,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "2d914e0951d5be795409e0f74bf85ffe",
+   "fold": 4,
+   "src": "3045160.94",
+   "region": "V4",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8978,
+   "s_bi_b": 0.8978,
+   "s_bi_a": 0.8275,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [
+    "3024410.26"
+   ],
+   "s_reps_a": [],
+   "s_repdom_b": [
+    "Bacteria"
+   ],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.37362637362637363,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": -0.37362637362637363,
+   "d_ecf_role": -0.37362637362637363,
+   "d_ecf_cvmap": -0.39718804920913886,
+   "wrong_rep_w": true,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "16200420cb774785964474d3eb05f471",
+   "fold": 4,
+   "src": "3045160.94",
+   "region": "V4-V5",
+   "group_id": "grp01034",
+   "s_dec": "filtered:Archaea",
+   "s_sp": "1/99",
+   "s_hd": 1,
+   "s_r1gid": "3024410.26",
+   "s_r1dom": "Bacteria",
+   "rank1_identity": 0.8923,
+   "s_bi_b": 0.8923,
+   "s_bi_a": 0.8429,
+   "s_tier_b": "family",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  }
+ ],
+ "A_harm_rows": [
+  {
+   "md5": "f548af9f9edb6e0cb2ea8857d9262617",
+   "fold": 3,
+   "src": "2013767.3",
+   "region": "V4",
+   "group_id": "grp01393",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "75/25",
+   "s_hd": 25,
+   "s_r1gid": "2014372.8",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.7,
+   "s_bi_b": 0.7,
+   "s_bi_a": 0.6981,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "3b43e162e9055b23b36e53eb05c7ab7e",
+   "fold": 3,
+   "src": "2013767.3",
+   "region": "V4-V5",
+   "group_id": "grp01393",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "58/42",
+   "s_hd": 42,
+   "s_r1gid": "2014372.8",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.7,
+   "s_bi_b": 0.7,
+   "s_bi_a": 0.7018,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "301da6a0b9ce3f70539869c0f31e1037",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V3-V4",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8747,
+   "s_bi_b": 0.8747,
+   "s_bi_a": 0.8712,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "1621989.13"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.638235294117647,
+   "f1_ecf_pgfam_f": 0.5830065359477125,
+   "d_ecf_pgfam": -0.055228758169934555,
+   "d_ecf_role": -0.05050932943255604,
+   "d_ecf_cvmap": -0.04493874919406826,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "2f7da04f9d2cc33dfc800da4c594e4b0",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V4",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8818,
+   "s_bi_b": 0.8818,
+   "s_bi_a": 0.8767,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "2052185.37",
+    "698762.3"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria",
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5917001338688086,
+   "f1_ecf_pgfam_f": 0.5665859564164649,
+   "d_ecf_pgfam": -0.025114177452343678,
+   "d_ecf_role": -0.012009803921568696,
+   "d_ecf_cvmap": -0.0013985610680968819,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "21d134c68da46de510037da941a7e787",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V4-V5",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8942,
+   "s_bi_b": 0.8942,
+   "s_bi_a": 0.8846,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "3069220.50"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5619596541786743,
+   "f1_ecf_pgfam_f": 0.5393858477970628,
+   "d_ecf_pgfam": -0.02257380638161155,
+   "d_ecf_role": -0.032731499266176134,
+   "d_ecf_cvmap": -0.02109826589595376,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "064ccdcd6324e89219bb22648a2f8b72",
+   "fold": 2,
+   "src": "2250530.17",
+   "region": "V4-V5_944R",
+   "group_id": "grp01511",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9027,
+   "s_bi_b": 0.9027,
+   "s_bi_a": 0.8938,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "3069220.50"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.5500705218617772,
+   "f1_ecf_pgfam_f": 0.5406125166444741,
+   "d_ecf_pgfam": -0.009458005217303112,
+   "d_ecf_role": -0.008006279434850883,
+   "d_ecf_cvmap": -0.009707265281359012,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "85507cb0fc73a1bc3df262e38e5e2e8c",
+   "fold": 3,
+   "src": "2599821.18",
+   "region": "FullLength16S",
+   "group_id": "grp01601",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "97/3",
+   "s_hd": 3,
+   "s_r1gid": "2250530.17",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8,
+   "s_bi_b": 0.8,
+   "s_bi_a": 0.8003,
+   "s_tier_b": "below",
+   "s_tier_a": "below",
+   "s_reps_b": [],
+   "s_reps_a": [],
+   "s_repdom_b": [],
+   "s_repdom_a": [],
+   "f1_ecf_pgfam_w": 0.0,
+   "f1_ecf_pgfam_f": 0.0,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": false,
+   "wrong_rep_f": false
+  },
+  {
+   "md5": "e48d624b31ed87417a94bd3bfe58a644",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V3-V4",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8745,
+   "s_bi_b": 0.8745,
+   "s_bi_a": 0.8694,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "1156395.6"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4734848484848485,
+   "f1_ecf_pgfam_f": 0.4131147540983607,
+   "d_ecf_pgfam": -0.06037009438648783,
+   "d_ecf_role": -0.037009184168118714,
+   "d_ecf_cvmap": -0.035115864527629215,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "fce38bcec2d4f5d8aefd8325cb63a71f",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V4",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "98/2",
+   "s_hd": 2,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9075,
+   "s_bi_b": 0.9075,
+   "s_bi_a": 0.887,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "2049428.164"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4098073555166375,
+   "f1_ecf_pgfam_f": 0.3653250773993808,
+   "d_ecf_pgfam": -0.04448227811725669,
+   "d_ecf_role": -0.012120817177674215,
+   "d_ecf_cvmap": -0.013466536059601353,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "895bb2b040fcbf602692f783928cc6a8",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V4-V5",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.908,
+   "s_bi_b": 0.908,
+   "s_bi_a": 0.895,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "349283.71"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.4377224199288256,
+   "f1_ecf_pgfam_f": 0.4165341812400636,
+   "d_ecf_pgfam": -0.021188238688762018,
+   "d_ecf_role": -0.009126773832656199,
+   "d_ecf_cvmap": -0.009678841391471182,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "dedd03e5671772e0a4f71d5fa33d4483",
+   "fold": 2,
+   "src": "2830916.16",
+   "region": "V4-V5_944R",
+   "group_id": "grp01779",
+   "s_dec": "filtered:Bacteria",
+   "s_sp": "99/1",
+   "s_hd": 1,
+   "s_r1gid": "1507183.4",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9131,
+   "s_bi_b": 0.9131,
+   "s_bi_a": 0.8953,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "1507183.4"
+   ],
+   "s_reps_a": [
+    "349283.71"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Bacteria"
+   ],
+   "f1_ecf_pgfam_w": 0.43157894736842106,
+   "f1_ecf_pgfam_f": 0.4152139461172742,
+   "d_ecf_pgfam": -0.01636500125114687,
+   "d_ecf_role": -0.004402429868268387,
+   "d_ecf_cvmap": -0.007124875314682033,
+   "wrong_rep_w": false,
+   "wrong_rep_f": true
+  }
+ ],
+ "A_corr_def_check": [
+  4150,
+  4150
+ ],
+ "A_harm_def_check": [
+  4150,
+  4150
+ ],
+ "Bacteria_corrections_cells_queries": [
+  301,
+  286
+ ],
+ "Bacteria_harms_cells_queries": [
+  0,
+  0
+ ],
+ "bacteria_wrong_f_rows": [
+  {
+   "md5": "cd0baa9eb0968938cce4c1143cf2ddbc",
+   "fold": 4,
+   "src": "2080303.83",
+   "region": "V7-V9",
+   "group_id": "grp00722",
+   "s_dec": "sole_domain:Archaea",
+   "s_sp": "0/100",
+   "s_hd": 0,
+   "s_r1gid": "2026764.511",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8988,
+   "s_bi_b": 0.8988,
+   "s_bi_a": 0.8988,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "2026764.511"
+   ],
+   "s_reps_a": [
+    "2026764.511"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Archaea"
+   ],
+   "f1_ecf_pgfam_w": 0.09947643979057591,
+   "f1_ecf_pgfam_f": 0.09947643979057591,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "b83697d161376eb60a4393c73049c070",
+   "fold": 3,
+   "src": "3024410.26",
+   "region": "V4",
+   "group_id": "grp01973",
+   "s_dec": "sole_domain:Archaea",
+   "s_sp": "0/100",
+   "s_hd": 0,
+   "s_r1gid": "3045160.94",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.8978,
+   "s_bi_b": 0.8978,
+   "s_bi_a": 0.8978,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "3045160.94"
+   ],
+   "s_reps_a": [
+    "3045160.94"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Archaea"
+   ],
+   "f1_ecf_pgfam_w": 0.4768,
+   "f1_ecf_pgfam_f": 0.4768,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  },
+  {
+   "md5": "38953e4ab13b84b015273f1b5a9fe3f8",
+   "fold": 3,
+   "src": "3024410.26",
+   "region": "V7-V9",
+   "group_id": "grp01973",
+   "s_dec": "sole_domain:Archaea",
+   "s_sp": "0/100",
+   "s_hd": 0,
+   "s_r1gid": "3045160.94",
+   "s_r1dom": "Archaea",
+   "rank1_identity": 0.9007,
+   "s_bi_b": 0.9007,
+   "s_bi_a": 0.9007,
+   "s_tier_b": "family",
+   "s_tier_a": "family",
+   "s_reps_b": [
+    "3037984.259"
+   ],
+   "s_reps_a": [
+    "3037984.259"
+   ],
+   "s_repdom_b": [
+    "Archaea"
+   ],
+   "s_repdom_a": [
+    "Archaea"
+   ],
+   "f1_ecf_pgfam_w": 0.43577235772357725,
+   "f1_ecf_pgfam_f": 0.43577235772357725,
+   "d_ecf_pgfam": 0.0,
+   "d_ecf_role": 0.0,
+   "d_ecf_cvmap": 0.0,
+   "wrong_rep_w": true,
+   "wrong_rep_f": true
+  }
+ ],
+ "newly_abstained_cells": 39,
+ "newly_abstained_queries": 37,
+ "newly_abstained_by_domain": {
+  "Bacteria": 34,
+  "Archaea": 5
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "n_flagged_archaea": 41,
+ "2830916.16": {
+  "nearest_archaeal_excluding_flagged": [
+   [
+    0.6849,
+    "2528704.51",
+    "Pyrodictiaceae archaeon",
+    "Thermoprotei"
+   ],
+   [
+    0.6829,
+    "1273541.6",
+    "Pyrodictium delaneyi",
+    "Thermoprotei"
+   ],
+   [
+    0.6822,
+    "54256.3",
+    "Pyrodictium abyssi",
+    "Thermoprotei"
+   ]
+  ],
+  "vs_A_fulgidus_2234.7": 0.6678,
+  "nearest_bacterial": [
+   0.8673,
+   "1621989.13",
+   "Candidatus Desulfofervidus auxilii"
+  ]
+ },
+ "2250530.17": {
+  "nearest_archaeal_excluding_flagged": [
+   [
+    0.8698,
+    "2830916.16",
+    "Candidatus Freyarchaeota archaeon",
+    "unclassified_phylum:Candidatus Freyarchaeota"
+   ],
+   [
+    0.6825,
+    "1915633.3",
+    "Methanomassiliicoccaceae archaeon UBA296",
+    "Thermoplasmata"
+   ],
+   [
+    0.6764,
+    "2528704.51",
+    "Pyrodictiaceae archaeon",
+    "Thermoprotei"
+   ]
+  ],
+  "vs_A_fulgidus_2234.7": 0.6537,
+  "nearest_bacterial": [
+   0.8756,
+   "1621989.13",
+   "Candidatus Desulfofervidus auxilii"
+  ]
+ },
+ "1507183.4": {
+  "nearest_archaeal_excluding_flagged": [
+   [
+    0.8639,
+    "2830916.16",
+    "Candidatus Freyarchaeota archaeon",
+    "unclassified_phylum:Candidatus Freyarchaeota"
+   ],
+   [
+    0.686,
+    "2928968.4",
+    "Candidatus Culexmicrobium cathedralense",
+    "Candidatus Culexarchaeia"
+   ],
+   [
+    0.686,
+    "1273541.6",
+    "Pyrodictium delaneyi",
+    "Thermoprotei"
+   ]
+  ],
+  "vs_A_fulgidus_2234.7": 0.6651,
+  "nearest_bacterial": [
+   0.9137,
+   "3041276.15",
+   "Thermovirgaceae bacterium"
+  ]
+ },
+ "flagged_nearest_bacterium_is_arch16S_bacterium": [
+  "2026747.147",
+  "2026803.661"
+ ],
+ "wrong_both_flagged_whose_nearest_bacterium_is_arch16S_bacterium": [],
+ "flagged_nearest_bacteria": {
+  "1005933.11": [
+   0.9837,
+   "2987520.3",
+   "Acidovorax benzenivorans",
+   0.8296
+  ],
+  "1291540.66": [
+   0.9958,
+   "2569488.3",
+   "Bifidobacteriaceae bacterium MCC01943",
+   0.787
+  ],
+  "1507183.4": [
+   0.9137,
+   "3041276.15",
+   "Thermovirgaceae bacterium",
+   0.8706
+  ],
+  "2026714.1053": [
+   0.8562,
+   "1797612.3",
+   "Chloroflexi bacterium GWB2_49_20",
+   0.805
+  ],
+  "2026739.858": [
+   0.9974,
+   "1852815.3",
+   "Bacteroidetes bacterium ADurb.BinA012",
+   0.8086
+  ],
+  "2026747.147": [
+   0.6366,
+   "3024410.26",
+   "Syntrophobacteria bacterium",
+   0.6288
+  ],
+  "2026795.450": [
+   0.8455,
+   "2044940.237",
+   "Desulfobacterales bacterium",
+   0.8276
+  ],
+  "2026803.661": [
+   0.8115,
+   "2080303.83",
+   "Candidatus Dadabacteria bacterium",
+   0.7637
+  ],
+  "2026886.28": [
+   0.8201,
+   "2304002.106",
+   "Methylococcales bacterium",
+   0.659
+  ],
+  "2032688.73": [
+   0.9634,
+   "1618491.4",
+   "Candidatus Shapirobacteria bacterium GW2011_GWF1_38_23",
+   0.6911
+  ],
+  "2052170.61": [
+   0.9381,
+   "3107139.3",
+   "Candidatus Humimicrobiales bacterium",
+   0.7894
+  ],
+  "2058474.219": [
+   0.8392,
+   "3039898.6",
+   "Candidatus Stygibacter australis",
+   0.7582
+  ],
+  "2060325.13": [
+   0.9879,
+   "2820293.20",
+   "Caldisericaceae bacterium",
+   0.777
+  ],
+  "2099680.69": [
+   0.9243,
+   "1948295.3",
+   "Verrucomicrobia bacterium UBA770",
+   0.8686
+  ],
+  "2200881.3": [
+   0.9928,
+   "2100.133",
+   "Mesomycoplasma hyorhinis",
+   0.7555
+  ],
+  "2250255.200": [
+   0.9226,
+   "3041142.4",
+   "Candidatus Susulua stagnicola",
+   0.7498
+  ],
+  "2250256.18": [
+   0.8783,
+   "913108.7",
+   "Aggregatilinea lenta",
+   0.805
+  ],
+  "2250530.17": [
+   0.8756,
+   "1621989.13",
+   "Candidatus Desulfofervidus auxilii",
+   0.8706
+  ],
+  "2478476.12": [
+   0.9789,
+   "3064664.11",
+   "Candidatus Cloacimonadaceae bacterium",
+   0.8477
+  ],
+  "2480821.142": [
+   0.9721,
+   "348149.5",
+   "uncultured Caldithrix sp.",
+   0.8101
+  ],
+  "2507556.26": [
+   0.9152,
+   "2814263.11",
+   "Candidatus Eremiobacterales bacterium",
+   0.8145
+  ],
+  "2511821.55": [
+   0.8445,
+   "2035417.3",
+   "Candidatus Thermoflexus japonica",
+   0.8038
+  ],
+  "2517205.86": [
+   0.8749,
+   "1802192.3",
+   "Spirochaetes bacterium GWF2_52_7",
+   0.7743
+  ],
+  "2594798.85": [
+   0.9357,
+   "1748965.3",
+   "uncultured Desulfatiglans sp.",
+   0.8477
+  ],
+  "2599821.18": [
+   0.8019,
+   "768505.30",
+   "uncultured Cytophagia bacterium",
+   0.799
+  ],
+  "260469.7": [
+   0.9195,
+   "2025948.7",
+   "Thiohalobacter sp.",
+   0.8339
+  ],
+  "2614263.26": [
+   0.9846,
+   "2482794.33",
+   "Desulfurellales bacterium",
+   0.7978
+  ],
+  "262503.6": [
+   0.8643,
+   "2049428.164",
+   "Ignavibacteriales bacterium",
+   0.8214
+  ],
+  "2691038.6": [
+   0.9314,
+   "2820295.7",
+   "Candidatus Desulfofervidaceae bacterium",
+   0.8586
+  ],
+  "2716262.11": [
+   0.9193,
+   "1005740.3",
+   "Aminivibrio pyruvatiphilus",
+   0.8155
+  ],
+  "274854.207": [
+   0.9352,
+   "1101446.45",
+   "uncultured Puniceicoccaceae bacterium",
+   0.8339
+  ],
+  "2823144.116": [
+   0.8269,
+   "2802395.3",
+   "Acidisoma cellulosilyticum",
+   0.7601
+  ],
+  "2838695.12": [
+   0.9887,
+   "889794.41",
+   "uncultured Cloacibacillus sp.",
+   0.8155
+  ],
+  "2933264.168": [
+   0.7956,
+   "2735562.9",
+   "Candidatus Absconditicoccus praedator",
+   0.7257
+  ],
+  "3002863.7": [
+   0.8467,
+   "2875962.4",
+   "Candidatus Sulfidibacterium hydrothermale",
+   0.8132
+  ],
+  "3121981.12": [
+   0.8235,
+   "633813.3",
+   "Rhodothermus profundi",
+   0.7878
+  ],
+  "35749.83": [
+   0.9395,
+   "1293588.5",
+   "Desulfothermus okinawensis",
+   0.8154
+  ],
+  "437136.6": [
+   0.9597,
+   "44754.9",
+   "Fervidobacterium gondwanense",
+   0.7926
+  ],
+  "497727.6": [
+   0.931,
+   "1101402.3",
+   "Flavobacterium aciduliphilum",
+   0.8132
+  ],
+  "66852.161": [
+   0.9522,
+   "2651167.6",
+   "Ignavibacterium sp.",
+   0.799
+  ],
+  "90427.40": [
+   0.9942,
+   "1852927.3",
+   "Verrucomicrobia bacterium ADurb.Bin070",
+   0.8686
+  ]
+ }
+}

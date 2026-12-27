@@ -1,0 +1,497 @@
+{
+ "wb37_sym_bact_nearer_panel": 35,
+ "wb37_sym_bact_nearer_infold": 35,
+ "wb37_sym_margin_gt004_bact": 30,
+ "wb37_sym_margin_le004": [
+  [
+   "2026795.450",
+   "Nitrososphaerota archaeon",
+   0.8276,
+   0.8455
+  ],
+  [
+   "2250530.17",
+   "Archaeoglobi archaeon",
+   0.8706,
+   0.8756
+  ],
+  [
+   "2599821.18",
+   "Candidatus Altarchaeota archaeon",
+   0.799,
+   0.8019
+  ],
+  [
+   "2830916.16",
+   "Candidatus Freyarchaeota archaeon",
+   0.8698,
+   0.8673
+  ],
+  [
+   "3002863.7",
+   "Methanocorpusculum petauri",
+   0.8132,
+   0.8467
+  ],
+  [
+   "3121981.12",
+   "Thermocladiaceae archaeon",
+   0.7878,
+   0.8235
+  ]
+ ],
+ "wb37_sym_archaeal_nearer": [
+  [
+   "1915633.3",
+   "Methanomassiliicoccaceae archaeon UBA296",
+   0.8246,
+   0.7626
+  ],
+  [
+   "2830916.16",
+   "Candidatus Freyarchaeota archaeon",
+   0.8698,
+   0.8673
+  ]
+ ],
+ "wb37_sym_B_min_median": [
+  0.7626,
+  0.9226
+ ],
+ "wb37_sym_holdout_drop_gt0005": 5,
+ "wb37_sym_holdout_drop_top3": [
+  [
+   0.0083,
+   "2052170.61"
+  ],
+  [
+   0.0153,
+   "2823144.116"
+  ],
+  [
+   0.04,
+   "1915633.3"
+  ]
+ ],
+ "ctrl_sym_bact_nearer_panel": [
+  [
+   "2026714.1053",
+   "Candidatus Bathyarchaeota archaeon",
+   0.805,
+   0.8562,
+   true
+  ],
+  [
+   "2026739.858",
+   "Methanobacteriota archaeon",
+   0.8086,
+   0.9974,
+   true
+  ],
+  [
+   "2200881.3",
+   "Sulfolobus sp. A20-N-F6",
+   0.7555,
+   0.9928,
+   false
+  ],
+  [
+   "2507556.26",
+   "Candidatus Nitrosotenuis sp.",
+   0.8145,
+   0.9152,
+   true
+  ],
+  [
+   "2594798.85",
+   "Candidatus Nanohaloarchaea archaeon",
+   0.8477,
+   0.9357,
+   true
+  ],
+  [
+   "2838695.12",
+   "Candidatus Methanocorpusculum faecipullorum",
+   0.8155,
+   0.9887,
+   true
+  ],
+  [
+   "2933264.168",
+   "Acidilobaceae archaeon",
+   0.7257,
+   0.7956,
+   false
+  ]
+ ],
+ "ctrl_sym_archaeal_nearer_n": 93,
+ "ctrl_sym_archnearer_nonsuspect_n_B_noncontam_median_p95_max": [
+  91,
+  0.6641,
+  0.6964,
+  0.7077
+ ],
+ "ctrl_sym_archnearer_nonsuspect_top3_B_noncontam": [
+  [
+   "35616.3",
+   "Pyrodictium brockii",
+   0.7077,
+   "Carboxydichorda subterranea"
+  ],
+  [
+   "3391032.5",
+   "Infirmifilum sp. SLHALR2",
+   0.701,
+   "Carboxydichorda subterranea"
+  ],
+  [
+   "2269.10",
+   "Thermofilum pendens",
+   0.697,
+   "Carboxydichorda subterranea"
+  ]
+ ],
+ "ctrl_sym_archnearer_nonsuspect_B_incl_contam_max": 0.7384,
+ "ctrl_sym_infold_flips": [
+  [
+   "2830916.16",
+   "Candidatus Freyarchaeota archaeon",
+   "A_infold",
+   0.8639,
+   "B_infold",
+   0.8673,
+   "Candidatus Desulfofervidus auxilii",
+   "1621989.13"
+  ],
+  [
+   "3037984.259",
+   "uncultured Candidatus Bathyarchaeia archaeon",
+   "A_infold",
+   0.7907,
+   "B_infold",
+   0.8209,
+   "Syntrophobacteria bacterium",
+   "3024410.26"
+  ]
+ ],
+ "focal_sym_3024410.26": {
+  "A_panel": [
+   "3037984.259",
+   0.8209
+  ],
+  "B_panel": [
+   "2080303.83",
+   0.6784
+  ],
+  "A_infold": [
+   "3037984.259",
+   0.8209
+  ],
+  "B_infold": [
+   "2080303.83",
+   0.6784
+  ],
+  "B_noncontam": [
+   "393607.6",
+   0.6152
+  ]
+ },
+ "focal_sym_2080303.83": {
+  "A_panel": [
+   "2026803.661",
+   0.8115
+  ],
+  "B_panel": [
+   "3024410.26",
+   0.6784
+  ],
+  "A_infold": [
+   "2026803.661",
+   0.8115
+  ],
+  "B_infold": [
+   "3024410.26",
+   0.6784
+  ],
+  "B_noncontam": [
+   "1281767.3",
+   0.5994
+  ]
+ },
+ "focal_sym_2250530.17": {
+  "A_panel": [
+   "1507183.4",
+   0.8706
+  ],
+  "B_panel": [
+   "1621989.13",
+   0.8756
+  ],
+  "A_infold": [
+   "1507183.4",
+   0.8706
+  ],
+  "B_infold": [
+   "1621989.13",
+   0.8756
+  ],
+  "B_noncontam": [
+   "1621989.13",
+   0.8756
+  ]
+ },
+ "focal_sym_2830916.16": {
+  "A_panel": [
+   "2250530.17",
+   0.8698
+  ],
+  "B_panel": [
+   "1621989.13",
+   0.8673
+  ],
+  "A_infold": [
+   "1507183.4",
+   0.8639
+  ],
+  "B_infold": [
+   "1621989.13",
+   0.8673
+  ],
+  "B_noncontam": [
+   "1621989.13",
+   0.8673
+  ]
+ },
+ "focal_sym_1507183.4": {
+  "A_panel": [
+   "2250530.17",
+   0.8706
+  ],
+  "B_panel": [
+   "3041276.15",
+   0.9137
+  ],
+  "A_infold": [
+   "2250530.17",
+   0.8706
+  ],
+  "B_infold": [
+   "3041276.15",
+   0.9137
+  ],
+  "B_noncontam": [
+   "3041276.15",
+   0.9137
+  ]
+ },
+ "focal_sym_2691038.6": {
+  "A_panel": [
+   "2250530.17",
+   0.8586
+  ],
+  "B_panel": [
+   "2820295.7",
+   0.9314
+  ],
+  "A_infold": [
+   "2250530.17",
+   0.8586
+  ],
+  "B_infold": [
+   "2820295.7",
+   0.9314
+  ],
+  "B_noncontam": [
+   "2820295.7",
+   0.9314
+  ]
+ },
+ "focal_sym_35749.83": {
+  "A_panel": [
+   "1507183.4",
+   0.8154
+  ],
+  "B_panel": [
+   "1293588.5",
+   0.9395
+  ],
+  "A_infold": [
+   "1507183.4",
+   0.8154
+  ],
+  "B_infold": [
+   "2683721.10",
+   0.9301
+  ],
+  "B_noncontam": [
+   "1293588.5",
+   0.9395
+  ]
+ },
+ "focal_sym_2480821.142": {
+  "A_panel": [
+   "2250530.17",
+   0.8101
+  ],
+  "B_panel": [
+   "348149.5",
+   0.9721
+  ],
+  "A_infold": [
+   "2250530.17",
+   0.8101
+  ],
+  "B_infold": [
+   "2268178.111",
+   0.8808
+  ],
+  "B_noncontam": [
+   "348149.5",
+   0.9721
+  ]
+ },
+ "focal_sym_2234.7": {
+  "A_panel": [
+   "269247.3",
+   0.9866
+  ],
+  "B_panel": [
+   "3024410.26",
+   0.6832
+  ],
+  "A_infold": [
+   "113653.26",
+   0.9619
+  ],
+  "B_infold": [
+   "3024410.26",
+   0.6832
+  ],
+  "B_noncontam": [
+   "133270.3",
+   0.6832
+  ]
+ },
+ "focal_sym_2014372.8": {
+  "A_panel": [
+   "1974463.3",
+   0.7503
+  ],
+  "B_panel": [
+   "2080303.83",
+   0.6658
+  ],
+  "A_infold": [
+   "3107264.6",
+   0.7436
+  ],
+  "B_infold": [
+   "2080303.83",
+   0.6658
+  ],
+  "B_noncontam": [
+   "2547457.3",
+   0.6536
+  ]
+ },
+ "focal_sym_3037984.259": {
+  "A_panel": [
+   "3045160.94",
+   0.9321
+  ],
+  "B_panel": [
+   "3024410.26",
+   0.8209
+  ],
+  "A_infold": [
+   "3107054.7",
+   0.7907
+  ],
+  "B_infold": [
+   "3024410.26",
+   0.8209
+  ],
+  "B_noncontam": [
+   "1298851.4",
+   0.6406
+  ]
+ },
+ "focal_sym_3045160.94": {
+  "A_panel": [
+   "3037984.259",
+   0.9321
+  ],
+  "B_panel": [
+   "3024410.26",
+   0.8197
+  ],
+  "A_infold": [
+   "1700836.6",
+   0.8208
+  ],
+  "B_infold": [
+   "3024410.26",
+   0.8197
+  ],
+  "B_noncontam": [
+   "2954744.3",
+   0.6426
+  ]
+ },
+ "focal_sym_2026764.511": {
+  "A_panel": [
+   "1302614.7",
+   0.7898
+  ],
+  "B_panel": [
+   "2080303.83",
+   0.7578
+  ],
+  "A_infold": [
+   "42879.3",
+   0.7497
+  ],
+  "B_infold": [
+   "2080303.83",
+   0.7578
+  ],
+  "B_noncontam": [
+   "2053621.18",
+   0.6522
+  ]
+ },
+ "wb211_amp_allcarriers_bact_nearest_panel": 209,
+ "wb211_amp_allcarriers_bact_nearest_notgroup": 209,
+ "wb211_amp_allcarriers_bact_nearest_infold": 211,
+ "wb211_amp_allcarriers_archaeal_nearest_panel": [
+  [
+   "2830916.16",
+   [
+    "2830916.16"
+   ],
+   [
+    "2250530.17",
+    0.8687
+   ],
+   [
+    "1621989.13",
+    0.8668
+   ]
+  ],
+  [
+   "2830916.16",
+   [
+    "2830916.16"
+   ],
+   [
+    "2250530.17",
+    0.9095
+   ],
+   [
+    "1621989.13",
+    0.9048
+   ]
+  ]
+ ],
+ "wb211_amp_margin_gt002": 204
+}

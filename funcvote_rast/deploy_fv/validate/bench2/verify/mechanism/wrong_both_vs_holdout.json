@@ -1,0 +1,150 @@
+{
+ "genuine_cross_domain_max_full16s (60 archaeal controls, best bacterial identity)": 0.7064,
+ "wrong_both": {
+  "cells": 211,
+  "queries": 211,
+  "src_genomes": 37,
+  "decisions": {
+   "filtered:Bacteria": 131,
+   "sole_domain:Bacteria": 80
+  },
+  "species_archaea_in_top100": {
+   "count": 211.0,
+   "mean": 1.08,
+   "std": 1.05,
+   "min": 0.0,
+   "25%": 0.0,
+   "50%": 1.0,
+   "75%": 2.0,
+   "max": 4.0
+  },
+  "regions": {
+   "V7-V9": 34,
+   "V4": 33,
+   "V4-V5": 31,
+   "V4-V5_944R": 31,
+   "V3-V4": 28,
+   "FullLength16S": 23,
+   "V1-V3": 17,
+   "V1-V2": 14
+  },
+  "src_16s_nearer_bacterial_whole_panel": 35,
+  "src_16s_nearer_bacterial_infold_refs": 35,
+  "src_16s_best_bacterial_above_genuine_cross_domain_max": 37,
+  "src_best_bacterial_identity": {
+   "count": 37.0,
+   "mean": 0.9111,
+   "std": 0.0626,
+   "min": 0.7626,
+   "25%": 0.8643,
+   "50%": 0.9226,
+   "75%": 0.9597,
+   "max": 0.9974
+  },
+  "src_best_archaeal_identity_whole_panel": {
+   "count": 37.0,
+   "mean": 0.8126,
+   "std": 0.0403,
+   "min": 0.659,
+   "25%": 0.7978,
+   "50%": 0.8132,
+   "75%": 0.8339,
+   "max": 0.8706
+  },
+  "holdout_lowered_best_archaeal_by_gt_0.005": 5,
+  "holdout_lowered_best_archaeal_list": {
+   "1915633.3": 0.04,
+   "2052170.61": 0.0083,
+   "262503.6": 0.0069,
+   "2823144.116": 0.0153,
+   "2830916.16": 0.0059
+  },
+  "cells_from_bact_like_src": 208,
+  "cells_from_src_above_cross_max": 211,
+  "src_not_bact_like": {
+   "1915633.3": {
+    "species": "Methanomassiliicoccaceae archaeon UBA296",
+    "best_Archaea_id": 0.8246,
+    "best_Archaea_species": "Methanomassiliicoccaceae archaeon UBA378",
+    "best_Bacteria_id": 0.7626,
+    "best_Bacteria_species": "Petrimonas mucosa"
+   },
+   "2830916.16": {
+    "species": "Candidatus Freyarchaeota archaeon",
+    "best_Archaea_id": 0.8698,
+    "best_Archaea_species": "Archaeoglobi archaeon",
+    "best_Bacteria_id": 0.8673,
+    "best_Bacteria_species": "Candidatus Desulfofervidus auxilii"
+   }
+  },
+  "mean_f1_ecf_pgfam_without": 0.4704,
+  "phyla": {
+   "Methanobacteriota": 19,
+   "Thermoplasmatota": 6,
+   "Nitrososphaerota": 4,
+   "Thermoproteota": 4,
+   "Candidatus Altarchaeota": 2,
+   "Candidatus Bathyarchaeota": 1,
+   "Candidatus Freyarchaeota": 1
+  }
+ },
+ "archaeal_controls_infold": {
+  "n": 60,
+  "best_archaeal_infold": {
+   "count": 60.0,
+   "mean": 0.9235,
+   "std": 0.0397,
+   "min": 0.7806,
+   "25%": 0.9127,
+   "50%": 0.9364,
+   "75%": 0.9477,
+   "max": 0.9823
+  },
+  "best_bacterial_infold": {
+   "count": 60.0,
+   "mean": 0.6623,
+   "std": 0.0162,
+   "min": 0.6177,
+   "25%": 0.6518,
+   "50%": 0.6576,
+   "75%": 0.6716,
+   "max": 0.7057
+  },
+  "nearer_archaeal_infold": 60
+ },
+ "archaeal_cells_by_decision": {
+  "sole_domain:Archaea": 3692,
+  "filtered:Bacteria": 176,
+  "filtered:Archaea": 153,
+  "sole_domain:Bacteria": 129
+ },
+ "archaeal_src_genomes_total": 1112,
+ "own16s_2014372.8": {
+  "species": "uncultured Candidatus Woesearchaeota archaeon",
+  "domain_label": "Archaea",
+  "best_Archaea": [
+   0.7503,
+   "1974463.3",
+   "Candidatus Woesearchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_37_12"
+  ],
+  "best_Bacteria": [
+   0.6658,
+   "2080303.83",
+   "Candidatus Dadabacteria bacterium"
+  ]
+ },
+ "own16s_2013767.3": {
+  "species": "Candidatus Huberarchaeum julieae",
+  "domain_label": "Archaea",
+  "best_Archaea": [
+   0.6819,
+   "45200.35",
+   "Methanospirillum sp."
+  ],
+  "best_Bacteria": [
+   0.6183,
+   "2080303.83",
+   "Candidatus Dadabacteria bacterium"
+  ]
+ }
+}

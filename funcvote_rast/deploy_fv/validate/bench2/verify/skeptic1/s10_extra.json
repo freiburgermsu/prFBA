@@ -1,0 +1,15 @@
+{
+ "class_iii_nb_check": {
+  "('Bacteria', 'Bacteria', False, True, True, True)": 36,
+  "('Archaea', 'Archaea', False, True, True, True)": 3
+ },
+ "wb_ec_bacterial_like": [
+  "2099680.69",
+  "2250255.200",
+  "2507556.26",
+  "2594798.85",
+  "260469.7",
+  "2691038.6"
+ ],
+ "wb_ec_bacterial_like_cells": 44
+}

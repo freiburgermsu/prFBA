@@ -1,0 +1,29 @@
+{
+ "taxids": 8872,
+ "by_domain": {
+  "Bacteria": 7759,
+  "Archaea": 1113
+ },
+ "resolver": {
+  "source": "NCBI taxdump nodes.dmp/names.dmp (no merged.dmp), via taxopy \u2014 the same source and settings as the hit lineage",
+  "taxdump": {
+   "nodes": {
+    "path": "/home/freiburger/Documents/prFBA/nodes.dmp",
+    "size": 215648303,
+    "mtime_ns": 1780701389249216147
+   },
+   "names": {
+    "path": "/home/freiburger/Documents/prFBA/names.dmp",
+    "size": 289864833,
+    "mtime_ns": 1780701388556181634
+   },
+   "merged": null
+  },
+  "taxdump_present": true,
+  "taxdump_loaded": true,
+  "map_file": null,
+  "n_taxids": 8872,
+  "n_from_map": 0,
+  "n_resolved_now": 8872
+ }
+}

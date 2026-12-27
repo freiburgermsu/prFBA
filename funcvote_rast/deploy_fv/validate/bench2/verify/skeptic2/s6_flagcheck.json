@@ -1,0 +1,488 @@
+{
+ "n": 40,
+ "bacterial_nearer_vs_unflagged_archaea": 40,
+ "min_margin": 0.1159,
+ "max_unflagged_archaeal": 0.7185,
+ "rows": {
+  "1005933.11": {
+   "species": "uncultured Methanoregula sp.",
+   "nearest_unflagged_archaeon": [
+    0.6662,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9837,
+    "2987520.3"
+   ],
+   "bacterial_minus_archaeal": 0.3175
+  },
+  "1291540.66": {
+   "species": "Methanomethylophilus alvi",
+   "nearest_unflagged_archaeon": [
+    0.6839,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9958,
+    "2569488.3"
+   ],
+   "bacterial_minus_archaeal": 0.3119
+  },
+  "1507183.4": {
+   "species": "uncultured Archaeoglobaceae archaeon",
+   "nearest_unflagged_archaeon": [
+    0.686,
+    "2928968.4"
+   ],
+   "nearest_bacterium": [
+    0.9137,
+    "3041276.15"
+   ],
+   "bacterial_minus_archaeal": 0.2277
+  },
+  "2026714.1053": {
+   "species": "Candidatus Bathyarchaeota archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6798,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8562,
+    "1797612.3"
+   ],
+   "bacterial_minus_archaeal": 0.1764
+  },
+  "2026739.858": {
+   "species": "Methanobacteriota archaeon",
+   "nearest_unflagged_archaeon": [
+    0.7015,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9974,
+    "1852815.3"
+   ],
+   "bacterial_minus_archaeal": 0.2959
+  },
+  "2026795.450": {
+   "species": "Nitrososphaerota archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6621,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8455,
+    "2044940.237"
+   ],
+   "bacterial_minus_archaeal": 0.1834
+  },
+  "2026886.28": {
+   "species": "Nitrosarchaeum sp.",
+   "nearest_unflagged_archaeon": [
+    0.6255,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8201,
+    "2304002.106"
+   ],
+   "bacterial_minus_archaeal": 0.1946
+  },
+  "2032688.73": {
+   "species": "Candidatus Methanoperedens sp.",
+   "nearest_unflagged_archaeon": [
+    0.637,
+    "667138.15"
+   ],
+   "nearest_bacterium": [
+    0.9634,
+    "1618491.4"
+   ],
+   "bacterial_minus_archaeal": 0.3264
+  },
+  "2052170.61": {
+   "species": "Methanoregula sp.",
+   "nearest_unflagged_archaeon": [
+    0.6696,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9381,
+    "3107139.3"
+   ],
+   "bacterial_minus_archaeal": 0.2685
+  },
+  "2058474.219": {
+   "species": "Methanocorpusculum sp.",
+   "nearest_unflagged_archaeon": [
+    0.6499,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8392,
+    "3039898.6"
+   ],
+   "bacterial_minus_archaeal": 0.1893
+  },
+  "2060325.13": {
+   "species": "Candidatus Aciduliprofundum sp.",
+   "nearest_unflagged_archaeon": [
+    0.6621,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9879,
+    "2820293.20"
+   ],
+   "bacterial_minus_archaeal": 0.3258
+  },
+  "2099680.69": {
+   "species": "Methanobacteriaceae archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6574,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9243,
+    "1948295.3"
+   ],
+   "bacterial_minus_archaeal": 0.2669
+  },
+  "2200881.3": {
+   "species": "Sulfolobus sp. A20-N-F6",
+   "nearest_unflagged_archaeon": [
+    0.6506,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9928,
+    "2100.133"
+   ],
+   "bacterial_minus_archaeal": 0.3422
+  },
+  "2250255.200": {
+   "species": "Methanosarcinales archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6723,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9226,
+    "3041142.4"
+   ],
+   "bacterial_minus_archaeal": 0.2503
+  },
+  "2250256.18": {
+   "species": "Candidatus Altarchaeales archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6764,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8783,
+    "913108.7"
+   ],
+   "bacterial_minus_archaeal": 0.2019
+  },
+  "2250530.17": {
+   "species": "Archaeoglobi archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6825,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8756,
+    "1621989.13"
+   ],
+   "bacterial_minus_archaeal": 0.1931
+  },
+  "2478476.12": {
+   "species": "Methanobacteriales archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6784,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9789,
+    "3064664.11"
+   ],
+   "bacterial_minus_archaeal": 0.3005
+  },
+  "2480821.142": {
+   "species": "Desulfurococcales archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6954,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9721,
+    "348149.5"
+   ],
+   "bacterial_minus_archaeal": 0.2767
+  },
+  "2507556.26": {
+   "species": "Candidatus Nitrosotenuis sp.",
+   "nearest_unflagged_archaeon": [
+    0.7117,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9152,
+    "2814263.11"
+   ],
+   "bacterial_minus_archaeal": 0.2035
+  },
+  "2511821.55": {
+   "species": "Archaeoglobaceae archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6955,
+    "2528704.51"
+   ],
+   "nearest_bacterium": [
+    0.8445,
+    "2035417.3"
+   ],
+   "bacterial_minus_archaeal": 0.149
+  },
+  "2517205.86": {
+   "species": "Candidatus Methanomethylophilaceae archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6798,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8749,
+    "1802192.3"
+   ],
+   "bacterial_minus_archaeal": 0.1951
+  },
+  "2594798.85": {
+   "species": "Candidatus Nanohaloarchaea archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6832,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9357,
+    "1748965.3"
+   ],
+   "bacterial_minus_archaeal": 0.2525
+  },
+  "2599821.18": {
+   "species": "Candidatus Altarchaeota archaeon",
+   "nearest_unflagged_archaeon": [
+    0.673,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8019,
+    "768505.30"
+   ],
+   "bacterial_minus_archaeal": 0.1289
+  },
+  "260469.7": {
+   "species": "uncultured Halobacteria archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6723,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9195,
+    "2025948.7"
+   ],
+   "bacterial_minus_archaeal": 0.2472
+  },
+  "2614263.26": {
+   "species": "DHVE2 group archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6676,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9846,
+    "2482794.33"
+   ],
+   "bacterial_minus_archaeal": 0.317
+  },
+  "262503.6": {
+   "species": "uncultured Methanospirillum sp.",
+   "nearest_unflagged_archaeon": [
+    0.694,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8643,
+    "2049428.164"
+   ],
+   "bacterial_minus_archaeal": 0.1703
+  },
+  "2691038.6": {
+   "species": "Candidatus Methanoperedentaceae archaeon GB50",
+   "nearest_unflagged_archaeon": [
+    0.6682,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9314,
+    "2820295.7"
+   ],
+   "bacterial_minus_archaeal": 0.2632
+  },
+  "2716262.11": {
+   "species": "Methanomicrobiaceae archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6777,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9193,
+    "1005740.3"
+   ],
+   "bacterial_minus_archaeal": 0.2416
+  },
+  "274854.207": {
+   "species": "uncultured Candidatus Poseidoniales archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6662,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9352,
+    "1101446.45"
+   ],
+   "bacterial_minus_archaeal": 0.269
+  },
+  "2823144.116": {
+   "species": "Candidatus Martarchaeota archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6615,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8269,
+    "2802395.3"
+   ],
+   "bacterial_minus_archaeal": 0.1654
+  },
+  "2830916.16": {
+   "species": "Candidatus Freyarchaeota archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6849,
+    "2528704.51"
+   ],
+   "nearest_bacterium": [
+    0.8673,
+    "1621989.13"
+   ],
+   "bacterial_minus_archaeal": 0.1824
+  },
+  "2838695.12": {
+   "species": "Candidatus Methanocorpusculum faecipullorum",
+   "nearest_unflagged_archaeon": [
+    0.6934,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9887,
+    "889794.41"
+   ],
+   "bacterial_minus_archaeal": 0.2953
+  },
+  "2933264.168": {
+   "species": "Acidilobaceae archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6544,
+    "42879.3"
+   ],
+   "nearest_bacterium": [
+    0.7956,
+    "2735562.9"
+   ],
+   "bacterial_minus_archaeal": 0.1412
+  },
+  "3002863.7": {
+   "species": "Methanocorpusculum petauri",
+   "nearest_unflagged_archaeon": [
+    0.7042,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8467,
+    "2875962.4"
+   ],
+   "bacterial_minus_archaeal": 0.1425
+  },
+  "3121981.12": {
+   "species": "Thermocladiaceae archaeon",
+   "nearest_unflagged_archaeon": [
+    0.7076,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.8235,
+    "633813.3"
+   ],
+   "bacterial_minus_archaeal": 0.1159
+  },
+  "35749.83": {
+   "species": "Thermococcus sp.",
+   "nearest_unflagged_archaeon": [
+    0.6628,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9395,
+    "1293588.5"
+   ],
+   "bacterial_minus_archaeal": 0.2767
+  },
+  "437136.6": {
+   "species": "uncultured Sulfolobales archaeon",
+   "nearest_unflagged_archaeon": [
+    0.6906,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9597,
+    "44754.9"
+   ],
+   "bacterial_minus_archaeal": 0.2691
+  },
+  "497727.6": {
+   "species": "Candidatus Nitrososphaera gargensis",
+   "nearest_unflagged_archaeon": [
+    0.7185,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.931,
+    "1101402.3"
+   ],
+   "bacterial_minus_archaeal": 0.2125
+  },
+  "66852.161": {
+   "species": "Methanobrevibacter sp.",
+   "nearest_unflagged_archaeon": [
+    0.692,
+    "1915633.3"
+   ],
+   "nearest_bacterium": [
+    0.9522,
+    "2651167.6"
+   ],
+   "bacterial_minus_archaeal": 0.2602
+  },
+  "90427.40": {
+   "species": "Methanoculleus sp.",
+   "nearest_unflagged_archaeon": [
+    0.6598,
+    "35616.3"
+   ],
+   "nearest_bacterium": [
+    0.9942,
+    "1852927.3"
+   ],
+   "bacterial_minus_archaeal": 0.3344
+  }
+ }
+}

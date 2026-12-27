@@ -1,0 +1,286 @@
+{
+ "depth": 100,
+ "role": "primary (the decision follows depth 100)",
+ "smoke": true,
+ "rule": "PREDECLARE.md R1-R3 with amendment 1 (R3 per truth domain); measure ecf, population regime, abstained = 0",
+ "R1": {
+  "text": "pgfam AND role: population delta F1 (ecf, all cells) > 0 with its 95% CI excluding 0",
+  "arms": {
+   "pgfam": {
+    "config": "A (pgfam arm, package default)",
+    "delta": 0.007335467695207853,
+    "ci95": [
+     -0.004826432454889816,
+     0.020034996100686334
+    ],
+    "n": 467,
+    "holds": false,
+    "ci_includes_0": true,
+    "ci_below_0": false
+   },
+   "role": {
+    "config": "B (role arm, deployed function-string configuration)",
+    "delta": 0.004123089870760625,
+    "ci95": [
+     -0.00765431496013431,
+     0.016179423260601827
+    ],
+    "n": 467,
+    "holds": false,
+    "ci_includes_0": true,
+    "ci_below_0": false
+   }
+  },
+  "holds": false
+ },
+ "R2": {
+  "text": "pgfam AND role, Bacteria cells AND Archaea cells: 95% CI lower bound of the population delta F1 >= -0.005",
+  "cases": {
+   "pgfam|Bacteria": {
+    "delta": 0.01129870933981798,
+    "ci95": [
+     0.0006000626754701189,
+     0.024614247062754984
+    ],
+    "n": 429,
+    "evaluable": true,
+    "holds": true
+   },
+   "pgfam|Archaea": {
+    "delta": -0.03740744455578543,
+    "ci95": [
+     -0.11229815956848288,
+     0.0
+    ],
+    "n": 38,
+    "evaluable": true,
+    "holds": false
+   },
+   "role|Bacteria": {
+    "delta": 0.007801785227890578,
+    "ci95": [
+     -0.0021861948046770817,
+     0.019992701696930324
+    ],
+    "n": 429,
+    "evaluable": true,
+    "holds": true
+   },
+   "role|Archaea": {
+    "delta": -0.03740744455578543,
+    "ci95": [
+     -0.11229815956848288,
+     0.0
+    ],
+    "n": 38,
+    "evaluable": true,
+    "holds": false
+   }
+  },
+  "holds": false
+ },
+ "R3": {
+  "text": "per truth domain (Bacteria AND Archaea): fewer answered cells with a selected genome of the wrong domain with the filter, and more rank-1 corrections than harms",
+  "domains": {
+   "Bacteria": {
+    "wrong_domain_answered_cells_without": 84,
+    "wrong_domain_answered_cells_with": 0,
+    "fewer_wrong_domain_answers": true,
+    "corrections": 77,
+    "harms": 0,
+    "unit": "queries ((md5, truth domain) pairs)",
+    "more_corrections_than_harms": true,
+    "holds": true,
+    "evaluable": true,
+    "cell_unit": {
+     "corrections": 77,
+     "harms": 0,
+     "holds": true
+    },
+    "unit_sensitive": false,
+    "information_excluding_mixed_truth_md5s": {
+     "md5s_excluded": 0,
+     "wrong_domain_answered_cells": {
+      "without": 84,
+      "with": 0
+     },
+     "corrections": 77,
+     "harms": 0,
+     "would_hold": true
+    },
+    "information_answered_in_either": {
+     "corrections": 76,
+     "harms": 0,
+     "abstained_both_pairs": 42,
+     "abstained_both_corrections": 1,
+     "abstained_both_harms": 0,
+     "would_hold": true
+    }
+   },
+   "Archaea": {
+    "wrong_domain_answered_cells_without": 8,
+    "wrong_domain_answered_cells_with": 4,
+    "fewer_wrong_domain_answers": true,
+    "corrections": 5,
+    "harms": 0,
+    "unit": "queries ((md5, truth domain) pairs)",
+    "more_corrections_than_harms": true,
+    "holds": true,
+    "evaluable": true,
+    "cell_unit": {
+     "corrections": 5,
+     "harms": 0,
+     "holds": true
+    },
+    "unit_sensitive": false,
+    "information_excluding_mixed_truth_md5s": {
+     "md5s_excluded": 0,
+     "wrong_domain_answered_cells": {
+      "without": 8,
+      "with": 4
+     },
+     "corrections": 5,
+     "harms": 0,
+     "would_hold": true
+    },
+    "information_answered_in_either": {
+     "corrections": 4,
+     "harms": 0,
+     "abstained_both_pairs": 2,
+     "abstained_both_corrections": 1,
+     "abstained_both_harms": 0,
+     "would_hold": true
+    }
+   }
+  },
+  "holds": true
+ },
+ "R_all": {
+  "R1": false,
+  "R2": false,
+  "R3": true
+ },
+ "outcome": "SMOKE_harm",
+ "outcome_text": "SMOKE TEST ON A SUBSET, NOT A VERDICT. R2 fails: the default is NOT changed, and the harm goes to Andrew. (R1 fails too.) Depth 200 is not scored in this folder yet: the depth comparison is pending.",
+ "outcome_text_base": "SMOKE TEST ON A SUBSET, NOT A VERDICT. R2 fails: the default is NOT changed, and the harm goes to Andrew. (R1 fails too.)",
+ "controls_gate": {
+  "pair_integrity": {
+   "stage1_stage2_integrity_failures": 0,
+   "unchanged_cells_any_count_differs": 0,
+   "unchanged_cells_delta_nonzero": 0,
+   "unchanged_cells_excluded_md5s": 0,
+   "runs_answered_cells_not_equal": 0,
+   "runs_folds_built_not_equal": 0,
+   "genomes_loaded_union_differs": 0,
+   "store_records_sha256_differs": 0,
+   "boot_selfcheck_differs": 0,
+   "pilot_membership_differs": 0
+  },
+  "pair_integrity_clean": true,
+  "reproduction": {
+   "f1_control_reps_equal_stored_short": 0,
+   "f1_control_abstain_equal_stored_short": 0,
+   "f1_control_nb_equal_fvbench_short": 0,
+   "f1_missing_stored": 0,
+   "f4_control_reps_equal_stored_short": 0,
+   "f4_control_abstain_equal_stored_short": 0,
+   "f4_control_nb_equal_fvbench_short": 0,
+   "f4_missing_stored": 0,
+   "stage2_abst_before_ne_stored": 0,
+   "stage2_reps_before_ne_stored": 0,
+   "stage2_nb_before_ne_fvbench": 0,
+   "stage2_nb_unchanged_ne_fvbench": 0,
+   "without_vs_stored_cells_differing": 0,
+   "without_cells_not_in_stored": 0
+  },
+  "reproduction_clean": true,
+  "reproduction_required": true,
+  "clean": true
+ },
+ "default_changes": false,
+ "controls": {
+  "note": "the controls gate (controls_gate) reads these; R1-R3 do not",
+  "unchanged_cells_compared": 258,
+  "unchanged_cells_any_count_differs": 0,
+  "unchanged_cells_delta_nonzero": {},
+  "without_vs_stored_fv_bench_compared": 421,
+  "without_vs_stored_fv_bench_differing": 0,
+  "integrity": {
+   "n_failures": 0,
+   "counts": {}
+  },
+  "control_mismatch_md5s": {
+   "integrity_failed_md5s": 0,
+   "nb_unchanged_ne_fvbench_md5s": 0
+  },
+  "stage1": {
+   "1": {
+    "n_queries": 301,
+    "control_reps_equal_stored": 301,
+    "control_abstain_equal_stored": 301,
+    "control_nb_equal_fvbench": 301,
+    "rank1_check_disagree": 0,
+    "species_dedup_collisions_after": 0
+   },
+   "4": {
+    "n_queries": 143,
+    "control_reps_equal_stored": 143,
+    "control_abstain_equal_stored": 143,
+    "control_nb_equal_fvbench": 143,
+    "rank1_check_disagree": 0,
+    "species_dedup_collisions_after": 0
+   }
+  },
+  "stage2": {
+   "without": {
+    "md5s": 444,
+    "cells": 467,
+    "abst_before_ne_stored": 0,
+    "reps_before_ne_stored": 0,
+    "nb_before_ne_fvbench": 0,
+    "nb_before_compared": 158,
+    "nb_changed_flag_but_equal": 0,
+    "nb_unchanged_ne_fvbench": 0,
+    "genomes_this_condition": 4789,
+    "genomes_loaded_union": 4789,
+    "answered_cells_status": 421,
+    "answered_cells_counted": 421,
+    "answered_cells_equal": true,
+    "folds_built": [
+     1,
+     4
+    ],
+    "folds_built_equal": true
+   },
+   "with": {
+    "md5s": 444,
+    "cells": 467,
+    "abst_before_ne_stored": 0,
+    "reps_before_ne_stored": 0,
+    "nb_before_ne_fvbench": 0,
+    "nb_before_compared": 158,
+    "nb_changed_flag_but_equal": 0,
+    "nb_unchanged_ne_fvbench": 0,
+    "genomes_this_condition": 4762,
+    "genomes_loaded_union": 4789,
+    "answered_cells_status": 410,
+    "answered_cells_counted": 410,
+    "answered_cells_equal": true,
+    "folds_built": [
+     1,
+     4
+    ],
+    "folds_built_equal": true
+   }
+  },
+  "boot_selfcheck_equal": true,
+  "pilot_membership_equal": true
+ },
+ "other_depth": {
+  "depth": 200,
+  "comparable": null,
+  "why": [
+   "not scored in this folder yet"
+  ]
+ }
+}

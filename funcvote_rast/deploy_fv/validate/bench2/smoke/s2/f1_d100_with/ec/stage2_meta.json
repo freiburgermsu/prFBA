@@ -1,0 +1,88 @@
+{
+ "condition": "with",
+ "depth": 100,
+ "sel_dir": "/home/freiburger/prfba_funcvote/deploy_fv/validate/bench2/smoke/sel/d100",
+ "stage1_files": {
+  "1": {
+   "path": "/home/freiburger/prfba_funcvote/deploy_fv/validate/bench2/smoke/sel/d100/f1.json.gz",
+   "sha256": "d6cccd8f12b2ab8cb7bc4fee6ec73b468ac99281cecbf16fd76ac251c97e1fcf",
+   "bytes": 48153
+  }
+ },
+ "stage1_meta_controls": {
+  "1": {
+   "stage": "bench2 stage 1 (filter, selection, neighbours)",
+   "fold": 1,
+   "depth": 100,
+   "limit": 300,
+   "n_queries": 301,
+   "n_fold_queries": 11103,
+   "missing_record": 0,
+   "missing_stored": 0,
+   "control_reps_equal_stored": 301,
+   "control_abstain_equal_stored": 301,
+   "control_tier_equal_stored": 301,
+   "control_bi_equal_stored": 301,
+   "control_nb_equal_fvbench": 301,
+   "changed_hits": 96,
+   "changed_reps": 1,
+   "changed_nb": 31,
+   "changed_tier": 0,
+   "changed_bi": 3,
+   "changed_any": 31,
+   "newly_abstained": 0,
+   "newly_answered": 0,
+   "unchanged_hits_but_changed": 0,
+   "species_dedup_collisions_before": 0,
+   "species_dedup_collisions_after": 0,
+   "species_dedup_queries_after": 0,
+   "abstained_before": 38,
+   "abstained_after": 38,
+   "fallback_before": 0,
+   "fallback_after": 0,
+   "rank1_check_disagree": 0,
+   "records_rank_resorted": 0,
+   "best_identity_ne_rank1_identity": 0,
+   "neighbours": "pfunc_estimator.neighbours_from_hits(rec, reps, dedup='species', reps_first=False)",
+   "ms_per_query": 8.86,
+   "peak_gb": 0.92,
+   "host": "frankensteinsmonster",
+   "finished": "2026-12-25 07:00:59 CST"
+  }
+ },
+ "limit_md5s": "../smoke/s2/md5s_f1.txt",
+ "checks": {
+  "md5s": 301,
+  "cells": 320,
+  "folds": [
+   1
+  ],
+  "abst_before_ne_stored": 0,
+  "reps_before_ne_stored": 0,
+  "nb_before_ne_fvbench": 0,
+  "nb_before_compared": 31,
+  "nb_changed_flag_but_equal": 0,
+  "nb_unchanged_ne_fvbench": 0,
+  "examples": [],
+  "genomes_this_condition": 4341,
+  "genomes_loaded_union": 4356,
+  "answered_cells_status": 280,
+  "answered_cells_counted": 280,
+  "answered_cells_equal": true
+ },
+ "overrides": {
+  "reps_overridden": 1,
+  "nb_overridden": 31,
+  "nb_from_stage1_unfiltered": 0,
+  "newly_abstained_md5": 0,
+  "newly_answered_md5": 0
+ },
+ "workers": 4,
+ "fv_bench": "/home/freiburger/prfba_funcvote/fv_bench",
+ "cells_file": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/ec/ec_scored_cells.csv.gz",
+ "hits_used": 100,
+ "seconds": 85,
+ "peak_gb_parent": 8.33,
+ "peak_gb_children": 1.78,
+ "finished": "2026-12-25 07:08:16 CST"
+}

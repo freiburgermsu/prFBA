@@ -1,0 +1,65 @@
+{
+ "groups": "all",
+ "limit": 0,
+ "cells": 280,
+ "query_sequences": 263,
+ "controls": {
+  "cvmap_equals_benchmark_vote": 280,
+  "picrust2_f1_equals_benchmark": 280,
+  "cells": 280
+ },
+ "tables": {
+  "strings": 82530,
+  "roles": 74991,
+  "roles_whose_spelling_changes_ec_or_reaction": 287,
+  "ec_free_functions": 72143,
+  "ec_free_functions_with_2plus_role_keys": 2614,
+  "ecs": 2331,
+  "reactions": 2649,
+  "templates": {
+   "templates": [
+    {
+     "file": "GramNegModelTemplateV7.json",
+     "n_rxn_with_complex": 2719
+    },
+    {
+     "file": "GramPosModelTemplateV7.json",
+     "n_rxn_with_complex": 2719
+    },
+    {
+     "file": "ArchaeaTemplateV6.json",
+     "n_rxn_with_complex": 2737
+    }
+   ],
+   "n_roles": 20553,
+   "n_rxn_with_complex": 2737
+  }
+ },
+ "store": {
+  "genomes": 4356,
+  "records_sha256": "9eabddfd7e3d8e547d7a87eb6781331bfe488a49246e1bb76c9b4169d8cb0c0f",
+  "index": "/home/freiburger/prfba_funcvote/fvbuild/core/fv_index.sqlite",
+  "by_snapshot": {
+   "2026-12-20": 4356
+  },
+  "by_schema": {
+   "fv1": 4356
+  },
+  "empty": {
+   "pgfam": 1,
+   "string": 1,
+   "role": 1
+  },
+  "n_parts_without_key": 2
+ },
+ "seconds": {
+  "load": 76,
+  "votes": 7
+ },
+ "workers": 4,
+ "peak_gb": {
+  "parent": 8.33,
+  "worker_incl_shared": 2.0
+ },
+ "finished": "2026-12-25 07:06:41 CST"
+}

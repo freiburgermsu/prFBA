@@ -1,0 +1,84 @@
+{
+ "2250530.17->1507183.4": 0.8275,
+ "1507183.4->2250530.17": 0.8706,
+ "2250530.17->2234.7": 0.6684,
+ "2234.7->2250530.17": 0.6537,
+ "2830916.16->2234.7": 0.6813,
+ "2234.7->2830916.16": 0.6678,
+ "2234.7->1621989.13": 0.6731,
+ "1621989.13->2234.7": 0.6863,
+ "3024410.26->3037984.259": 0.8104,
+ "3037984.259->3024410.26": 0.8209,
+ "3024410.26->2080303.83": 0.6887,
+ "2080303.83->3024410.26": 0.6784,
+ "3045160.94->3037984.259": 0.9098,
+ "3037984.259->3045160.94": 0.9321,
+ "2830916.16: nearest archaeal excluding suspect archaea": [
+  "2058474.219",
+  "Methanocorpusculum sp.",
+  0.7378
+ ],
+ "2250530.17: nearest archaeal excluding suspect archaea": [
+  "2058474.219",
+  "Methanocorpusculum sp.",
+  0.7464
+ ],
+ "1507183.4: nearest archaeal excluding suspect archaea": [
+  "2058474.219",
+  "Methanocorpusculum sp.",
+  0.748
+ ],
+ "3024410.26: nearest bacterial excluding the 2 contaminants": [
+  "1387569.4",
+  "Caldicellulosiruptor naganoensis",
+  0.6348
+ ],
+ "2080303.83: nearest bacterial excluding the 2 contaminants": [
+  "908842.5",
+  "Magnetospirillum aberrantis",
+  0.6138
+ ],
+ "ctrl_archaeal_nearer_excl_suspects_n_median_p95_max": [
+  91,
+  0.664,
+  0.7077,
+  0.7384
+ ],
+ "ctrl_archaeal_nearer_excl_suspects_top5": [
+  [
+   "2268198.172",
+   "Nitrososphaeria archaeon",
+   0.7384,
+   "3024410.26",
+   "Syntrophobacteria bacterium"
+  ],
+  [
+   "3238636.3",
+   "Candidatus Methanosuratincola verstraetei",
+   0.731,
+   "3024410.26",
+   "Syntrophobacteria bacterium"
+  ],
+  [
+   "3391032.5",
+   "Infirmifilum sp. SLHALR2",
+   0.7276,
+   "3024410.26",
+   "Syntrophobacteria bacterium"
+  ],
+  [
+   "2269.10",
+   "Thermofilum pendens",
+   0.7256,
+   "3024410.26",
+   "Syntrophobacteria bacterium"
+  ],
+  [
+   "35616.3",
+   "Pyrodictium brockii",
+   0.7077,
+   "3109565.5",
+   "Carboxydichorda subterranea"
+  ]
+ ]
+}

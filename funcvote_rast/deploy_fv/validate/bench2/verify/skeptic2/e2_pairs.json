@@ -1,0 +1,107 @@
+{
+ "pairs": {
+  "3037984.259 vs 3024410.26": 0.3534,
+  "3045160.94 vs 3024410.26": 0.3972,
+  "3037984.259 vs 3107054.7": 0.479,
+  "3045160.94 vs 3107054.7": 0.4576,
+  "2026764.511 vs 2080303.83": 0.0701,
+  "2250530.17 vs 2234.7": 0.9186,
+  "2250530.17 vs 1507183.4": 0.8534,
+  "2250530.17 vs 1621989.13": 0.552,
+  "1507183.4 vs 2234.7": 0.8567,
+  "2830916.16 vs 1507183.4": 0.5379,
+  "2830916.16 vs 2234.7": 0.5378
+ },
+ "calib_3037984.259": {
+  "archaea_median": 0.4207,
+  "archaea_p90": 0.4649,
+  "bacteria_median": 0.3077,
+  "bacteria_p90": 0.3538
+ },
+ "calib_3045160.94": {
+  "archaea_median": 0.4366,
+  "archaea_p90": 0.472,
+  "bacteria_median": 0.3356,
+  "bacteria_p90": 0.3845
+ },
+ "archaeoglobi": {
+  "n_class_Archaeoglobi": 15,
+  "fold2_refs": 12,
+  "fold_of_each": {
+   "113653.26": [
+    1,
+    "Geoglobus ahangari"
+   ],
+   "1507183.4": [
+    3,
+    "uncultured Archaeoglobaceae archaeon"
+   ],
+   "1872626.12": [
+    4,
+    "Archaeoglobus sp."
+   ],
+   "1915566.3": [
+    4,
+    "Archaeoglobus sp. UBA231"
+   ],
+   "1935139.3": [
+    2,
+    "Candidatus Mnemosynella biddleae"
+   ],
+   "2234.7": [
+    4,
+    "Archaeoglobus fulgidus"
+   ],
+   "2250258.16": [
+    3,
+    "Archaeoglobales archaeon"
+   ],
+   "2250530.17": [
+    2,
+    "Archaeoglobi archaeon"
+   ],
+   "2511821.55": [
+    3,
+    "Archaeoglobaceae archaeon"
+   ],
+   "2614232.23": [
+    1,
+    "Geoglobus sp."
+   ],
+   "269247.3": [
+    4,
+    "uncultured Archaeoglobus sp."
+   ],
+   "2798580.3": [
+    4,
+    "Archaeoglobus neptunius"
+   ],
+   "309173.4": [
+    3,
+    "uncultured Archaeoglobales archaeon"
+   ],
+   "3101521.4": [
+    2,
+    "Candidatus Methanoglobus sp."
+   ],
+   "565033.18": [
+    1,
+    "Geoglobus acetivorans"
+   ]
+  },
+  "fold2_n_ref_arc": 893,
+  "fold2_arc_refs_counted": 893,
+  "2234.7_in_fold2_refs": true
+ },
+ "fold_of": {
+  "2250530.17": 2,
+  "2830916.16": 2,
+  "1507183.4": 3,
+  "3037984.259": 4,
+  "3045160.94": 4,
+  "3024410.26": 3,
+  "2080303.83": 4,
+  "2026764.511": 1,
+  "3107054.7": 3
+ }
+}

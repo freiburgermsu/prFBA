@@ -1,0 +1,106 @@
+{
+ "condition": "with",
+ "depth": 200,
+ "inputs": "stage 1 'after' (reps, abstention, neighbour lists)",
+ "sel_dir": "/home/freiburger/prfba_funcvote/deploy_fv/validate/bench2/smoke/v2/sel/d200",
+ "stage1_files": {
+  "1": {
+   "path": "/home/freiburger/prfba_funcvote/deploy_fv/validate/bench2/smoke/v2/sel/d200/f1.json.gz",
+   "sha256": "bfeac0bc232c519aa64a81ab79d289d11da1fcfc5cf7772cf70c39536396ae34",
+   "bytes": 48583
+  }
+ },
+ "stage1_meta_controls": {
+  "1": {
+   "stage": "bench2 stage 1 (filter, selection, neighbours)",
+   "fold": 1,
+   "depth": 200,
+   "limit": 300,
+   "md5_file": null,
+   "n_queries": 301,
+   "n_fold_queries": 11103,
+   "missing_record": 0,
+   "missing_stored": 0,
+   "control_reps_equal_stored": 301,
+   "control_abstain_equal_stored": 301,
+   "control_tier_equal_stored": 301,
+   "control_bi_equal_stored": 301,
+   "control_nb_equal_fvbench": 301,
+   "changed_hits": 147,
+   "changed_reps": 1,
+   "changed_nb": 31,
+   "changed_tier": 0,
+   "changed_bi": 3,
+   "changed_any": 31,
+   "newly_abstained": 0,
+   "newly_answered": 0,
+   "unchanged_hits_but_changed": 0,
+   "species_dedup_collisions_before": 0,
+   "species_dedup_collisions_after": 0,
+   "species_dedup_queries_after": 0,
+   "abstained_before": 38,
+   "abstained_after": 38,
+   "fallback_before": 0,
+   "fallback_after": 0,
+   "rank1_check_disagree": 0,
+   "records_rank_resorted": 0,
+   "best_identity_ne_rank1_identity": 0,
+   "neighbours": "pfunc_estimator.neighbours_from_hits(rec, reps, dedup='species', reps_first=False)",
+   "ms_per_query": 9.93,
+   "peak_gb": 0.92,
+   "host": "frankensteinsmonster",
+   "finished": "2026-12-25 07:47:10 CST"
+  }
+ },
+ "limit_md5s": "/home/freiburger/prfba_funcvote/deploy_fv/validate/bench2/smoke/s2/md5s_f1.txt",
+ "checks": {
+  "md5s": 301,
+  "cells": 320,
+  "folds": [
+   1
+  ],
+  "abst_before_ne_stored": 0,
+  "reps_before_ne_stored": 0,
+  "nb_before_ne_fvbench": 0,
+  "nb_before_compared": 31,
+  "nb_changed_flag_but_equal": 0,
+  "nb_unchanged_ne_fvbench": 0,
+  "examples": [],
+  "genomes_this_condition": 4343,
+  "genomes_loaded_union": 4358,
+  "answered_cells_status": 280,
+  "answered_cells_counted": 280,
+  "answered_cells_equal": true,
+  "folds_built": [
+   1
+  ],
+  "folds_built_equal": true
+ },
+ "overrides": {
+  "inputs": "stage 1 'after'",
+  "reps_differ_from_stored": 1,
+  "nb_from_stage1_changed": 31,
+  "nb_from_stage1_unfiltered": 0,
+  "nb_from_fvbench": 232,
+  "newly_abstained_md5": 0,
+  "newly_answered_md5": 0
+ },
+ "workers": 4,
+ "fv_bench": "/home/freiburger/prfba_funcvote/fv_bench",
+ "cells_file": "/home/freiburger/Documents/prFBA/region_validation/shared_reference/picrust2_matching_review/consensus/work/ec/ec_scored_cells.csv.gz",
+ "hits_used": 100,
+ "pfunc_estimator": {
+  "path": "/home/freiburger/Documents/prFBA/pfunc_estimator.py",
+  "blob_sha1": "5e93b839f0af9fa60d25c4b5c40f151d6be07a5f"
+ },
+ "outputs_sha256": {
+  "cells_all.parquet": "042a79ba66c050504f29f609536b958d4636773e2f432da474c3ce5d327cb6e4",
+  "meta_all.json": "ffbdad7039ddcc92314978c0e0e93c2674c7ac30b4c8f8759908f72277ec2cd5",
+  "status.parquet": "712ee8f3b98bfc1ab7ecaca8a0c9ac97cac94a654d7067fdb9bfe799f5089727"
+ },
+ "out": "/home/freiburger/prfba_funcvote/deploy_fv/validate/bench2/smoke/v2/s2/f1_d200_with/ec",
+ "seconds": 75,
+ "peak_gb_parent": 8.33,
+ "peak_gb_children": 1.78,
+ "finished": "2026-12-25 07:55:57 CST"
+}

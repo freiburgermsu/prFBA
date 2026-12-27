@@ -1,0 +1,893 @@
+{
+ "wb_phyla": {
+  "Methanobacteriota": 19,
+  "Thermoplasmatota": 6,
+  "Nitrososphaerota": 4,
+  "Thermoproteota": 4,
+  "Candidatus Altarchaeota": 2,
+  "Candidatus Bathyarchaeota": 1,
+  "Candidatus Freyarchaeota": 1
+ },
+ "archaeoglobi_panel": [
+  [
+   "113653.26",
+   "Geoglobus ahangari",
+   1,
+   "grp00444"
+  ],
+  [
+   "1507183.4",
+   "uncultured Archaeoglobaceae archaeon",
+   3,
+   "grp00699"
+  ],
+  [
+   "1872626.12",
+   "Archaeoglobus sp.",
+   4,
+   "grp00275"
+  ],
+  [
+   "1915566.3",
+   "Archaeoglobus sp. UBA231",
+   4,
+   "grp00275"
+  ],
+  [
+   "1935139.3",
+   "Candidatus Mnemosynella biddleae",
+   2,
+   "grp01351"
+  ],
+  [
+   "2234.7",
+   "Archaeoglobus fulgidus",
+   4,
+   "grp00275"
+  ],
+  [
+   "2250258.16",
+   "Archaeoglobales archaeon",
+   3,
+   "grp00891"
+  ],
+  [
+   "2250530.17",
+   "Archaeoglobi archaeon",
+   2,
+   "grp01511"
+  ],
+  [
+   "2511821.55",
+   "Archaeoglobaceae archaeon",
+   3,
+   "grp00699"
+  ],
+  [
+   "2614232.23",
+   "Geoglobus sp.",
+   1,
+   "grp00444"
+  ],
+  [
+   "269247.3",
+   "uncultured Archaeoglobus sp.",
+   4,
+   "grp00275"
+  ],
+  [
+   "2798580.3",
+   "Archaeoglobus neptunius",
+   4,
+   "grp00275"
+  ],
+  [
+   "309173.4",
+   "uncultured Archaeoglobales archaeon",
+   3,
+   "grp00891"
+  ],
+  [
+   "3101521.4",
+   "Candidatus Methanoglobus sp.",
+   2,
+   "grp02095"
+  ],
+  [
+   "565033.18",
+   "Geoglobus acetivorans",
+   1,
+   "grp00444"
+  ]
+ ],
+ "archaeoglobi_n": 15,
+ "archaeoglobi_other_n": 14,
+ "archaeoglobi_other_fold2_refs": 12,
+ "fold2_archaeal_refs": 893,
+ "grp01511": [
+  "2250530.17"
+ ],
+ "grp01779": [
+  "2830916.16"
+ ],
+ "grp01034": [
+  "3037984.259",
+  "3045160.94"
+ ],
+ "grp00664": [
+  "1302614.7",
+  "2026764.511"
+ ],
+ "grp00276": [
+  "1916027.3",
+  "1974460.3",
+  "1974463.3",
+  "2014372.8",
+  "2026803.661"
+ ],
+ "lineages_focal": {
+  "2250530.17": {
+   "class": "Archaeoglobi",
+   "phylum": "Methanobacteriota"
+  },
+  "2830916.16": {
+   "phylum": "Candidatus Freyarchaeota"
+  },
+  "1507183.4": {
+   "family": "Archaeoglobaceae",
+   "order": "Archaeoglobales",
+   "class": "Archaeoglobi",
+   "phylum": "Methanobacteriota"
+  },
+  "2234.7": {
+   "genus": "Archaeoglobus",
+   "family": "Archaeoglobaceae",
+   "order": "Archaeoglobales",
+   "class": "Archaeoglobi",
+   "phylum": "Methanobacteriota"
+  },
+  "3024410.26": {
+   "class": "Syntrophobacteria",
+   "phylum": "Thermodesulfobacteriota"
+  },
+  "2080303.83": {
+   "class": "Candidatus Dadabacteria",
+   "phylum": "Thermodesulfobacteriota"
+  },
+  "3037984.259": {
+   "class": "Candidatus Bathyarchaeia",
+   "phylum": "Candidatus Bathyarchaeota"
+  },
+  "3045160.94": {
+   "class": "Candidatus Bathyarchaeia",
+   "phylum": "Candidatus Bathyarchaeota"
+  },
+  "2026764.511": {
+   "phylum": "Nanobdellota"
+  },
+  "2013767.3": {
+   "genus": "Candidatus Huberarchaeum",
+   "family": "Candidatus Huberarchaeaceae",
+   "order": "Candidatus Huberarchaeales",
+   "class": "Candidatus Huberarchaeia",
+   "phylum": "Candidatus Huberarchaeota"
+  },
+  "2014372.8": {
+   "phylum": "Candidatus Woesearchaeota"
+  },
+  "113653.26": {
+   "genus": "Geoglobus",
+   "family": "Archaeoglobaceae",
+   "order": "Archaeoglobales",
+   "class": "Archaeoglobi",
+   "phylum": "Methanobacteriota"
+  },
+  "1621989.13": {
+   "genus": "Candidatus Desulfofervidus",
+   "family": "Candidatus Desulfofervidaceae",
+   "order": "Candidatus Desulfofervidales",
+   "class": "Candidatus Desulfofervidia",
+   "phylum": "Thermodesulfobacteriota"
+  }
+ },
+ "ec_genomes": 8872,
+ "pair_f1": {
+  "3037984.259|3024410.26": 0.3534,
+  "3045160.94|3024410.26": 0.3972,
+  "3037984.259|3107054.7": 0.479,
+  "3045160.94|3107054.7": 0.4576,
+  "2026764.511|2080303.83": 0.0701,
+  "2250530.17|2234.7": 0.9186,
+  "2250530.17|1507183.4": 0.8534,
+  "2250530.17|1621989.13": 0.552,
+  "1507183.4|2234.7": 0.8567,
+  "2830916.16|1507183.4": 0.5379,
+  "2830916.16|1621989.13": 0.3915,
+  "2830916.16|2234.7": 0.5378
+ },
+ "ec_sizes": {
+  "3024410.26": 385,
+  "2080303.83": 351,
+  "3037984.259": 164,
+  "3045160.94": 184,
+  "2026764.511": 20,
+  "2250530.17": 363,
+  "2830916.16": 209,
+  "1507183.4": 319,
+  "2234.7": 386,
+  "3107054.7": 170,
+  "1621989.13": 358
+ },
+ "ec_nn": {
+  "3024410.26": {
+   "top5": [
+    [
+     0.7961,
+     "2052185.37",
+     "Syntrophobacteraceae bacterium",
+     "Bacteria"
+    ],
+    [
+     0.737,
+     "1121390.3",
+     "Desulfacinum hydrothermale",
+     "Bacteria"
+    ],
+    [
+     0.7219,
+     "2865782.6",
+     "Desulfoferrobacter suflitae",
+     "Bacteria"
+    ],
+    [
+     0.721,
+     "40218.3",
+     "Desulforhabdus amnigena",
+     "Bacteria"
+    ],
+    [
+     0.7133,
+     "2301220.3",
+     "Desulfacinum sp.",
+     "Bacteria"
+    ]
+   ],
+   "best_archaeal": [
+    0.6039,
+    "260469.7",
+    "uncultured Halobacteria archaeon"
+   ],
+   "best_bacterial": [
+    0.7961,
+    "2052185.37",
+    "Syntrophobacteraceae bacterium"
+   ],
+   "top20_domains": {
+    "Bacteria": 20
+   }
+  },
+  "2080303.83": {
+   "top5": [
+    [
+     0.7835,
+     "2935766.3",
+     "Desulfobacterota bacterium AH_259_B03_O07",
+     "Bacteria"
+    ],
+    [
+     0.7252,
+     "1640508.4",
+     "Candidatus Dadabacteria bacterium CSP1-2",
+     "Bacteria"
+    ],
+    [
+     0.6904,
+     "2024844.73",
+     "Nitrospina sp.",
+     "Bacteria"
+    ],
+    [
+     0.6898,
+     "2714.5",
+     "Aquifex pyrophilus",
+     "Bacteria"
+    ],
+    [
+     0.6861,
+     "3159508.4",
+     "Candidatus Methylomirabilales bacterium",
+     "Bacteria"
+    ]
+   ],
+   "best_archaeal": [
+    0.6097,
+    "260469.7",
+    "uncultured Halobacteria archaeon"
+   ],
+   "best_bacterial": [
+    0.7835,
+    "2935766.3",
+    "Desulfobacterota bacterium AH_259_B03_O07"
+   ],
+   "top20_domains": {
+    "Bacteria": 20
+   }
+  },
+  "2250530.17": {
+   "top5": [
+    [
+     0.9503,
+     "269247.3",
+     "uncultured Archaeoglobus sp.",
+     "Archaea"
+    ],
+    [
+     0.9426,
+     "2798580.3",
+     "Archaeoglobus neptunius",
+     "Archaea"
+    ],
+    [
+     0.931,
+     "1915566.3",
+     "Archaeoglobus sp. UBA231",
+     "Archaea"
+    ],
+    [
+     0.9186,
+     "2234.7",
+     "Archaeoglobus fulgidus",
+     "Archaea"
+    ],
+    [
+     0.908,
+     "1872626.12",
+     "Archaeoglobus sp.",
+     "Archaea"
+    ]
+   ],
+   "best_archaeal": [
+    0.9503,
+    "269247.3",
+    "uncultured Archaeoglobus sp."
+   ],
+   "best_bacterial": [
+    0.5972,
+    "1965289.15",
+    "Thermodesulfobacterium sp."
+   ],
+   "top20_domains": {
+    "Archaea": 20
+   }
+  },
+  "2830916.16": {
+   "top5": [
+    [
+     0.5976,
+     "3067280.14",
+     "Promethearchaeia archaeon",
+     "Archaea"
+    ],
+    [
+     0.5865,
+     "2799012.6",
+     "Candidatus Wukongarchaeota archaeon",
+     "Archaea"
+    ],
+    [
+     0.5763,
+     "3107108.3",
+     "Candidatus Geothermarchaeales archaeon",
+     "Archaea"
+    ],
+    [
+     0.5748,
+     "3036989.4",
+     "Candidatus Njordarchaeum guaymasense",
+     "Archaea"
+    ],
+    [
+     0.5745,
+     "2250258.16",
+     "Archaeoglobales archaeon",
+     "Archaea"
+    ]
+   ],
+   "best_archaeal": [
+    0.5976,
+    "3067280.14",
+    "Promethearchaeia archaeon"
+   ],
+   "best_bacterial": [
+    0.506,
+    "2006128.163",
+    "uncultured Dehalococcoidales bacterium"
+   ],
+   "top20_domains": {
+    "Archaea": 20
+   }
+  },
+  "1507183.4": {
+   "top5": [
+    [
+     0.8926,
+     "1872626.12",
+     "Archaeoglobus sp.",
+     "Archaea"
+    ],
+    [
+     0.8738,
+     "3101521.4",
+     "Candidatus Methanoglobus sp.",
+     "Archaea"
+    ],
+    [
+     0.8647,
+     "269247.3",
+     "uncultured Archaeoglobus sp.",
+     "Archaea"
+    ],
+    [
+     0.8567,
+     "2798580.3",
+     "Archaeoglobus neptunius",
+     "Archaea"
+    ],
+    [
+     0.8567,
+     "2234.7",
+     "Archaeoglobus fulgidus",
+     "Archaea"
+    ]
+   ],
+   "best_archaeal": [
+    0.8926,
+    "1872626.12",
+    "Archaeoglobus sp."
+   ],
+   "best_bacterial": [
+    0.5768,
+    "2736299.3",
+    "Syntrophothermus sp."
+   ],
+   "top20_domains": {
+    "Archaea": 20
+   }
+  },
+  "2691038.6": {
+   "top5": [
+    [
+     0.7331,
+     "2820295.7",
+     "Candidatus Desulfofervidaceae bacterium",
+     "Bacteria"
+    ],
+    [
+     0.7049,
+     "1621989.13",
+     "Candidatus Desulfofervidus auxilii",
+     "Bacteria"
+    ],
+    [
+     0.6721,
+     "2024963.21",
+     "Caldimicrobium sp.",
+     "Bacteria"
+    ],
+    [
+     0.6717,
+     "1295609.11",
+     "Thermodesulfobacterium geofontis",
+     "Bacteria"
+    ],
+    [
+     0.6687,
+     "999894.9",
+     "Thermosulfurimonas dismutans",
+     "Bacteria"
+    ]
+   ],
+   "best_archaeal": [
+    0.5286,
+    "1915539.3",
+    "Methanomassiliicoccus sp. UBA393"
+   ],
+   "best_bacterial": [
+    0.7331,
+    "2820295.7",
+    "Candidatus Desulfofervidaceae bacterium"
+   ],
+   "top20_domains": {
+    "Bacteria": 20
+   }
+  },
+  "35749.83": {
+   "top5": [
+    [
+     0.8061,
+     "46540.9",
+     "Thermococcus fumicolans",
+     "Archaea"
+    ],
+    [
+     0.7939,
+     "195522.11",
+     "Thermococcus nautili",
+     "Archaea"
+    ],
+    [
+     0.7879,
+     "588319.9",
+     "Palaeococcus ferrophilus",
+     "Archaea"
+    ],
+    [
+     0.7874,
+     "227597.5",
+     "Thermococcus coalescens",
+     "Archaea"
+    ],
+    [
+     0.7833,
+     "90909.7",
+     "Thermococcus waiotapuensis",
+     "Archaea"
+    ]
+   ],
+   "best_archaeal": [
+    0.8061,
+    "46540.9",
+    "Thermococcus fumicolans"
+   ],
+   "best_bacterial": [
+    0.4696,
+    "55509.6",
+    "Coprothermobacter sp."
+   ],
+   "top20_domains": {
+    "Archaea": 20
+   }
+  },
+  "2480821.142": {
+   "top5": [
+    [
+     0.705,
+     "2822207.5",
+     "Desulfurococcaceae archaeon MEX13E-LK6-19",
+     "Archaea"
+    ],
+    [
+     0.7013,
+     "437136.6",
+     "uncultured Sulfolobales archaeon",
+     "Archaea"
+    ],
+    [
+     0.6978,
+     "2776706.3",
+     "Infirmifilum lucidum",
+     "Archaea"
+    ],
+    [
+     0.6952,
+     "3136289.3",
+     "Thermogladius sp. KZ2Tp1",
+     "Archaea"
+    ],
+    [
+     0.69,
+     "53426.3",
+     "Sulfophobococcus zilligii",
+     "Archaea"
+    ]
+   ],
+   "best_archaeal": [
+    0.705,
+    "2822207.5",
+    "Desulfurococcaceae archaeon MEX13E-LK6-19"
+   ],
+   "best_bacterial": [
+    0.4844,
+    "2681877.3",
+    "Zhurongbacter thermophilus"
+   ],
+   "top20_domains": {
+    "Archaea": 20
+   }
+  }
+ },
+ "rand_bact_vs_3037984.259": {
+  "median": 0.3063,
+  "p90": 0.3618,
+  "max": 0.4368
+ },
+ "all_arch_vs_3037984.259": {
+  "median": 0.4209,
+  "p90": 0.4598,
+  "max": 0.6494
+ },
+ "rand_bact_vs_3045160.94": {
+  "median": 0.3408,
+  "p90": 0.3839,
+  "max": 0.4703
+ },
+ "all_arch_vs_3045160.94": {
+  "median": 0.4359,
+  "p90": 0.472,
+  "max": 0.6494
+ },
+ "rand_bact_vs_2026764.511": {
+  "median": 0.0567,
+  "p90": 0.0838,
+  "max": 0.1892
+ },
+ "all_arch_vs_2026764.511": {
+  "median": 0.0835,
+  "p90": 0.1237,
+  "max": 0.25
+ },
+ "wb_ec_archaeal_nearer": 31,
+ "wb_ec_n": 37,
+ "wb_ec_rows": {
+  "1005933.11": {
+   "best_A": 0.888,
+   "best_B": 0.5991,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "1291540.66": {
+   "best_A": 0.9787,
+   "best_B": 0.6053,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "1507183.4": {
+   "best_A": 0.8926,
+   "best_B": 0.5768,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "1915633.3": {
+   "best_A": 0.8889,
+   "best_B": 0.564,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2026714.1053": {
+   "best_A": 0.458,
+   "best_B": 0.3642,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2026739.858": {
+   "best_A": 0.6513,
+   "best_B": 0.4663,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2026795.450": {
+   "best_A": 0.4303,
+   "best_B": 0.386,
+   "top20": {
+    "Archaea": 19,
+    "Bacteria": 1
+   }
+  },
+  "2026886.28": {
+   "best_A": 0.9067,
+   "best_B": 0.5614,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2052170.61": {
+   "best_A": 0.7881,
+   "best_B": 0.5293,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2060325.13": {
+   "best_A": 0.9044,
+   "best_B": 0.57,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2099680.69": {
+   "best_A": 0.4945,
+   "best_B": 0.7413,
+   "top20": {
+    "Bacteria": 20
+   }
+  },
+  "2250255.200": {
+   "best_A": 0.5189,
+   "best_B": 0.7433,
+   "top20": {
+    "Bacteria": 20
+   }
+  },
+  "2250256.18": {
+   "best_A": 0.6299,
+   "best_B": 0.5459,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2250530.17": {
+   "best_A": 0.9503,
+   "best_B": 0.5972,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2478476.12": {
+   "best_A": 0.9804,
+   "best_B": 0.5662,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2480821.142": {
+   "best_A": 0.705,
+   "best_B": 0.4844,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2507556.26": {
+   "best_A": 0.4432,
+   "best_B": 0.5174,
+   "top20": {
+    "Bacteria": 20
+   }
+  },
+  "2511821.55": {
+   "best_A": 0.7643,
+   "best_B": 0.509,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2517205.86": {
+   "best_A": 0.7209,
+   "best_B": 0.5079,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2594798.85": {
+   "best_A": 0.4955,
+   "best_B": 0.6853,
+   "top20": {
+    "Bacteria": 20
+   }
+  },
+  "2599821.18": {
+   "best_A": 0.7086,
+   "best_B": 0.5381,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "260469.7": {
+   "best_A": 0.5533,
+   "best_B": 0.8284,
+   "top20": {
+    "Bacteria": 20
+   }
+  },
+  "2614263.26": {
+   "best_A": 0.775,
+   "best_B": 0.5507,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "262503.6": {
+   "best_A": 0.905,
+   "best_B": 0.5922,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2691038.6": {
+   "best_A": 0.5286,
+   "best_B": 0.7331,
+   "top20": {
+    "Bacteria": 20
+   }
+  },
+  "2716262.11": {
+   "best_A": 0.8658,
+   "best_B": 0.5823,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "274854.207": {
+   "best_A": 0.5701,
+   "best_B": 0.3763,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2823144.116": {
+   "best_A": 0.6804,
+   "best_B": 0.4615,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2830916.16": {
+   "best_A": 0.5976,
+   "best_B": 0.506,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "2838695.12": {
+   "best_A": 0.9154,
+   "best_B": 0.5802,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "3002863.7": {
+   "best_A": 0.9202,
+   "best_B": 0.5987,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "3121981.12": {
+   "best_A": 0.7355,
+   "best_B": 0.5367,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "35749.83": {
+   "best_A": 0.8061,
+   "best_B": 0.4696,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "437136.6": {
+   "best_A": 0.7013,
+   "best_B": 0.4643,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "497727.6": {
+   "best_A": 0.8297,
+   "best_B": 0.5061,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "66852.161": {
+   "best_A": 0.9828,
+   "best_B": 0.5739,
+   "top20": {
+    "Archaea": 20
+   }
+  },
+  "90427.40": {
+   "best_A": 0.8956,
+   "best_B": 0.5852,
+   "top20": {
+    "Archaea": 20
+   }
+  }
+ }
+}

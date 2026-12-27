@@ -1,0 +1,158 @@
+{
+ "i_arch_decision_rank1_bact_dropped_abstains": {
+  "cells": 5,
+  "queries": 5,
+  "src_genomes": 3,
+  "folds": [
+   1,
+   4
+  ],
+  "cells_falling_any_arm": 5,
+  "answered_w_to_f": {
+   "True->True": 0,
+   "True->False": 5,
+   "False->True": 0,
+   "False->False": 0
+  },
+  "sum_delta": {
+   "pgfam": -1.48438,
+   "role": -1.48438,
+   "cvmap": -1.5712
+  },
+  "contribution_to_archaeal_pop_delta": {
+   "pgfam": -0.000358,
+   "role": -0.000358,
+   "cvmap": -0.000379
+  },
+  "wrong_rep_w_to_f": {
+   "True->True": 0,
+   "True->False": 5,
+   "False->True": 0,
+   "False->False": 0
+  },
+  "correction": 5,
+  "harm": 0
+ },
+ "ii_bact_decision_rank1_arch_dropped": {
+  "cells": 8,
+  "queries": 8,
+  "src_genomes": 2,
+  "folds": [
+   2
+  ],
+  "cells_falling_any_arm": 8,
+  "answered_w_to_f": {
+   "True->True": 8,
+   "True->False": 0,
+   "False->True": 0,
+   "False->False": 0
+  },
+  "sum_delta": {
+   "pgfam": -0.25478,
+   "role": -0.16592,
+   "cvmap": -0.14253
+  },
+  "contribution_to_archaeal_pop_delta": {
+   "pgfam": -6.1e-05,
+   "role": -4e-05,
+   "cvmap": -3.4e-05
+  },
+  "wrong_rep_w_to_f": {
+   "True->True": 0,
+   "True->False": 0,
+   "False->True": 8,
+   "False->False": 0
+  },
+  "correction": 0,
+  "harm": 8
+ },
+ "iii_arch_decision_rank1_arch_kept_bact_neighbours_dropped": {
+  "cells": 3,
+  "queries": 3,
+  "src_genomes": 2,
+  "folds": [
+   1,
+   2
+  ],
+  "cells_falling_any_arm": 2,
+  "answered_w_to_f": {
+   "True->True": 3,
+   "True->False": 0,
+   "False->True": 0,
+   "False->False": 0
+  },
+  "sum_delta": {
+   "pgfam": -0.00166,
+   "role": -0.03363,
+   "cvmap": -0.01047
+  },
+  "contribution_to_archaeal_pop_delta": {
+   "pgfam": -0.0,
+   "role": -8e-06,
+   "cvmap": -3e-06
+  },
+  "wrong_rep_w_to_f": {
+   "True->True": 0,
+   "True->False": 0,
+   "False->True": 0,
+   "False->False": 3
+  },
+  "correction": 0,
+  "harm": 0
+ },
+ "iii_bact_decision_rank1_bact_kept_arch_neighbours_dropped": {
+  "cells": 36,
+  "queries": 36,
+  "src_genomes": 16,
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "cells_falling_any_arm": 22,
+  "answered_w_to_f": {
+   "True->True": 36,
+   "True->False": 0,
+   "False->True": 0,
+   "False->False": 0
+  },
+  "sum_delta": {
+   "pgfam": -0.00017,
+   "role": -0.04004,
+   "cvmap": -0.03522
+  },
+  "contribution_to_archaeal_pop_delta": {
+   "pgfam": -0.0,
+   "role": -1e-05,
+   "cvmap": -8e-06
+  },
+  "wrong_rep_w_to_f": {
+   "True->True": 36,
+   "True->False": 0,
+   "False->True": 0,
+   "False->False": 0
+  },
+  "correction": 0,
+  "harm": 0
+ },
+ "_untouched_archaeal_cells": {
+  "cells": 4098,
+  "sum_delta": {
+   "pgfam": 0.0,
+   "role": 0.0,
+   "cvmap": 0.0
+  }
+ },
+ "_archaeal_pop_delta": {
+  "pgfam": -0.00042,
+  "role": -0.000415,
+  "cvmap": -0.000424
+ },
+ "_check_sum_of_contributions": {
+  "pgfam": -0.000419,
+  "role": -0.000416,
+  "cvmap": -0.000424
+ }
+}

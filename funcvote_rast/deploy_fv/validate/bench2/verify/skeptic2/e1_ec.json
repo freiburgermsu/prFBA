@@ -1,0 +1,7558 @@
+{
+ "summary": {
+  "arch_label_classii_hit": {
+   "n": 3,
+   "top10_archaea_dist": [
+    0,
+    10,
+    10
+   ],
+   "content_archaeal(top10_arch>=6)": 2
+  },
+  "arch_label_classii_rank1": {
+   "n": 1,
+   "top10_archaea_dist": [
+    10
+   ],
+   "content_archaeal(top10_arch>=6)": 1
+  },
+  "arch_label_classii_src": {
+   "n": 2,
+   "top10_archaea_dist": [
+    10,
+    10
+   ],
+   "content_archaeal(top10_arch>=6)": 2
+  },
+  "bact_label_arch16S_classi": {
+   "n": 2,
+   "top10_archaea_dist": [
+    0,
+    0
+   ],
+   "content_archaeal(top10_arch>=6)": 0
+  },
+  "classi_kept_archaeal": {
+   "n": 1,
+   "top10_archaea_dist": [
+    10
+   ],
+   "content_archaeal(top10_arch>=6)": 1
+  },
+  "classi_truth": {
+   "n": 3,
+   "top10_archaea_dist": [
+    7,
+    10,
+    10
+   ],
+   "content_archaeal(top10_arch>=6)": 3
+  },
+  "control_archaea_random": {
+   "n": 60,
+   "top10_archaea_dist": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_archaeal(top10_arch>=6)": 60
+  },
+  "control_bacteria_random": {
+   "n": 60,
+   "top10_archaea_dist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "content_archaeal(top10_arch>=6)": 0
+  },
+  "wrong_both_src": {
+   "n": 31,
+   "top10_archaea_dist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_archaeal(top10_arch>=6)": 26
+  }
+ },
+ "per_genome": {
+  "3024410.26": {
+   "why": "bact_label_arch16S_classi",
+   "label": "Bacteria",
+   "species": "Syntrophobacteria bacterium",
+   "phylum": "Thermodesulfobacteriota",
+   "n_ec": 385,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2052185.37",
+     "Bacteria",
+     "Syntrophobacteraceae bacterium",
+     0.796
+    ],
+    [
+     "1121390.3",
+     "Bacteria",
+     "Desulfacinum hydrothermale",
+     0.737
+    ],
+    [
+     "2865782.6",
+     "Bacteria",
+     "Desulfoferrobacter suflitae",
+     0.722
+    ],
+    [
+     "40218.3",
+     "Bacteria",
+     "Desulforhabdus amnigena",
+     0.721
+    ],
+    [
+     "2301220.3",
+     "Bacteria",
+     "Desulfacinum sp.",
+     0.713
+    ]
+   ],
+   "best_archaea_f1": 0.604,
+   "best_bacteria_f1": 0.796,
+   "mean_top10_f1_archaea": 0.561,
+   "mean_top10_f1_bacteria": 0.722
+  },
+  "2080303.83": {
+   "why": "bact_label_arch16S_classi",
+   "label": "Bacteria",
+   "species": "Candidatus Dadabacteria bacterium",
+   "phylum": "Thermodesulfobacteriota",
+   "n_ec": 351,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2935766.3",
+     "Bacteria",
+     "Desulfobacterota bacterium AH_259_B03_O07",
+     0.784
+    ],
+    [
+     "1640508.4",
+     "Bacteria",
+     "Candidatus Dadabacteria bacterium CSP1-2",
+     0.725
+    ],
+    [
+     "2024844.73",
+     "Bacteria",
+     "Nitrospina sp.",
+     0.69
+    ],
+    [
+     "2714.5",
+     "Bacteria",
+     "Aquifex pyrophilus",
+     0.69
+    ],
+    [
+     "3159508.4",
+     "Bacteria",
+     "Candidatus Methylomirabilales bacterium",
+     0.686
+    ]
+   ],
+   "best_archaea_f1": 0.61,
+   "best_bacteria_f1": 0.784,
+   "mean_top10_f1_archaea": 0.56,
+   "mean_top10_f1_bacteria": 0.7
+  },
+  "2250530.17": {
+   "why": "arch_label_classii_src",
+   "label": "Archaea",
+   "species": "Archaeoglobi archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 363,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "269247.3",
+     "Archaea",
+     "uncultured Archaeoglobus sp.",
+     0.95
+    ],
+    [
+     "2798580.3",
+     "Archaea",
+     "Archaeoglobus neptunius",
+     0.943
+    ],
+    [
+     "1915566.3",
+     "Archaea",
+     "Archaeoglobus sp. UBA231",
+     0.931
+    ],
+    [
+     "2234.7",
+     "Archaea",
+     "Archaeoglobus fulgidus",
+     0.919
+    ],
+    [
+     "1872626.12",
+     "Archaea",
+     "Archaeoglobus sp.",
+     0.908
+    ]
+   ],
+   "best_archaea_f1": 0.95,
+   "best_bacteria_f1": 0.597,
+   "mean_top10_f1_archaea": 0.895,
+   "mean_top10_f1_bacteria": 0.587
+  },
+  "2830916.16": {
+   "why": "arch_label_classii_src",
+   "label": "Archaea",
+   "species": "Candidatus Freyarchaeota archaeon",
+   "phylum": "Candidatus Freyarchaeota",
+   "n_ec": 209,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3067280.14",
+     "Archaea",
+     "Promethearchaeia archaeon",
+     0.598
+    ],
+    [
+     "2799012.6",
+     "Archaea",
+     "Candidatus Wukongarchaeota archaeon",
+     0.587
+    ],
+    [
+     "3107108.3",
+     "Archaea",
+     "Candidatus Geothermarchaeales archaeon",
+     0.576
+    ],
+    [
+     "3036989.4",
+     "Archaea",
+     "Candidatus Njordarchaeum guaymasense",
+     0.575
+    ],
+    [
+     "2250258.16",
+     "Archaea",
+     "Archaeoglobales archaeon",
+     0.574
+    ]
+   ],
+   "best_archaea_f1": 0.598,
+   "best_bacteria_f1": 0.506,
+   "mean_top10_f1_archaea": 0.568,
+   "mean_top10_f1_bacteria": 0.469
+  },
+  "1507183.4": {
+   "why": "arch_label_classii_rank1",
+   "label": "Archaea",
+   "species": "uncultured Archaeoglobaceae archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 319,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1872626.12",
+     "Archaea",
+     "Archaeoglobus sp.",
+     0.893
+    ],
+    [
+     "3101521.4",
+     "Archaea",
+     "Candidatus Methanoglobus sp.",
+     0.874
+    ],
+    [
+     "269247.3",
+     "Archaea",
+     "uncultured Archaeoglobus sp.",
+     0.865
+    ],
+    [
+     "2234.7",
+     "Archaea",
+     "Archaeoglobus fulgidus",
+     0.857
+    ],
+    [
+     "2798580.3",
+     "Archaea",
+     "Archaeoglobus neptunius",
+     0.857
+    ]
+   ],
+   "best_archaea_f1": 0.893,
+   "best_bacteria_f1": 0.577,
+   "mean_top10_f1_archaea": 0.852,
+   "mean_top10_f1_bacteria": 0.558
+  },
+  "2691038.6": {
+   "why": "arch_label_classii_hit",
+   "label": "Archaea",
+   "species": "Candidatus Methanoperedentaceae archaeon GB50",
+   "phylum": "Methanobacteriota",
+   "n_ec": 269,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2820295.7",
+     "Bacteria",
+     "Candidatus Desulfofervidaceae bacterium",
+     0.733
+    ],
+    [
+     "1621989.13",
+     "Bacteria",
+     "Candidatus Desulfofervidus auxilii",
+     0.705
+    ],
+    [
+     "2024963.21",
+     "Bacteria",
+     "Caldimicrobium sp.",
+     0.672
+    ],
+    [
+     "1295609.11",
+     "Bacteria",
+     "Thermodesulfobacterium geofontis",
+     0.672
+    ],
+    [
+     "999894.9",
+     "Bacteria",
+     "Thermosulfurimonas dismutans",
+     0.669
+    ]
+   ],
+   "best_archaea_f1": 0.529,
+   "best_bacteria_f1": 0.733,
+   "mean_top10_f1_archaea": 0.52,
+   "mean_top10_f1_bacteria": 0.677
+  },
+  "35749.83": {
+   "why": "arch_label_classii_hit",
+   "label": "Archaea",
+   "species": "Thermococcus sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 252,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "46540.9",
+     "Archaea",
+     "Thermococcus fumicolans",
+     0.806
+    ],
+    [
+     "195522.11",
+     "Archaea",
+     "Thermococcus nautili",
+     0.794
+    ],
+    [
+     "588319.9",
+     "Archaea",
+     "Palaeococcus ferrophilus",
+     0.788
+    ],
+    [
+     "227597.5",
+     "Archaea",
+     "Thermococcus coalescens",
+     0.787
+    ],
+    [
+     "90909.7",
+     "Archaea",
+     "Thermococcus waiotapuensis",
+     0.783
+    ]
+   ],
+   "best_archaea_f1": 0.806,
+   "best_bacteria_f1": 0.47,
+   "mean_top10_f1_archaea": 0.786,
+   "mean_top10_f1_bacteria": 0.454
+  },
+  "2480821.142": {
+   "why": "arch_label_classii_hit",
+   "label": "Archaea",
+   "species": "Desulfurococcales archaeon",
+   "phylum": "Thermoproteota",
+   "n_ec": 205,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2822207.5",
+     "Archaea",
+     "Desulfurococcaceae archaeon MEX13E-LK6-19",
+     0.705
+    ],
+    [
+     "437136.6",
+     "Archaea",
+     "uncultured Sulfolobales archaeon",
+     0.701
+    ],
+    [
+     "2776706.3",
+     "Archaea",
+     "Infirmifilum lucidum",
+     0.698
+    ],
+    [
+     "3136289.3",
+     "Archaea",
+     "Thermogladius sp. KZ2Tp1",
+     0.695
+    ],
+    [
+     "53426.3",
+     "Archaea",
+     "Sulfophobococcus zilligii",
+     0.69
+    ]
+   ],
+   "best_archaea_f1": 0.705,
+   "best_bacteria_f1": 0.484,
+   "mean_top10_f1_archaea": 0.682,
+   "mean_top10_f1_bacteria": 0.451
+  },
+  "3037984.259": {
+   "why": "classi_truth",
+   "label": "Archaea",
+   "species": "uncultured Candidatus Bathyarchaeia archaeon",
+   "phylum": "Candidatus Bathyarchaeota",
+   "n_ec": 164,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3045160.94",
+     "Archaea",
+     "Candidatus Bathyarchaeia archaeon",
+     0.649
+    ],
+    [
+     "2448472.4",
+     "Archaea",
+     "uncultured Candidatus Nitrosocosmicus sp.",
+     0.574
+    ],
+    [
+     "171534.23",
+     "Archaea",
+     "uncultured Nitrosopumilales archaeon",
+     0.562
+    ],
+    [
+     "3141786.3",
+     "Archaea",
+     "Candidatus Nitrosocosmicus sp. R",
+     0.556
+    ],
+    [
+     "2109671.36",
+     "Archaea",
+     "Candidatus Nitrosocosmicus sp.",
+     0.555
+    ]
+   ],
+   "best_archaea_f1": 0.649,
+   "best_bacteria_f1": 0.485,
+   "mean_top10_f1_archaea": 0.556,
+   "mean_top10_f1_bacteria": 0.458
+  },
+  "3045160.94": {
+   "why": "classi_truth",
+   "label": "Archaea",
+   "species": "Candidatus Bathyarchaeia archaeon",
+   "phylum": "Candidatus Bathyarchaeota",
+   "n_ec": 184,
+   "top10_archaea": 10,
+   "top25_archaea": 24,
+   "nearest": [
+    [
+     "3037984.259",
+     "Archaea",
+     "uncultured Candidatus Bathyarchaeia archaeon",
+     0.649
+    ],
+    [
+     "3400171.3",
+     "Archaea",
+     "Cuniculiplasma thermophilum",
+     0.558
+    ],
+    [
+     "667137.12",
+     "Archaea",
+     "Thermoplasmatales archaeon E-plasma",
+     0.545
+    ],
+    [
+     "2953047.17",
+     "Archaea",
+     "Thermoplasmataceae archaeon",
+     0.538
+    ],
+    [
+     "2838776.3",
+     "Archaea",
+     "Candidatus Nitrosocaldaceae archaeon",
+     0.537
+    ]
+   ],
+   "best_archaea_f1": 0.649,
+   "best_bacteria_f1": 0.511,
+   "mean_top10_f1_archaea": 0.546,
+   "mean_top10_f1_bacteria": 0.474
+  },
+  "2026764.511": {
+   "why": "classi_truth",
+   "label": "Archaea",
+   "species": "Nanobdellota archaeon",
+   "phylum": "Nanobdellota",
+   "n_ec": 20,
+   "top10_archaea": 7,
+   "top25_archaea": 18,
+   "nearest": [
+    [
+     "3101447.28",
+     "Archaea",
+     "Candidatus Iainarchaeum sp.",
+     0.25
+    ],
+    [
+     "2833549.3",
+     "Archaea",
+     "Candidatus Diapherotrites archaeon LH_S51",
+     0.25
+    ],
+    [
+     "3101490.3",
+     "Archaea",
+     "Candidatus Acidifodinimicrobium sp.",
+     0.25
+    ],
+    [
+     "2833504.3",
+     "Archaea",
+     "Candidatus Aenigmarchaeota archaeon LH_S8",
+     0.246
+    ],
+    [
+     "1919220.3",
+     "Archaea",
+     "Nanohaloarchaea archaeon SW_4_43_9",
+     0.242
+    ]
+   ],
+   "best_archaea_f1": 0.25,
+   "best_bacteria_f1": 0.234,
+   "mean_top10_f1_archaea": 0.237,
+   "mean_top10_f1_bacteria": 0.212
+  },
+  "3107054.7": {
+   "why": "classi_kept_archaeal",
+   "label": "Archaea",
+   "species": "Candidatus Bathyarchaeales archaeon",
+   "phylum": "Candidatus Bathyarchaeota",
+   "n_ec": 170,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3036989.4",
+     "Archaea",
+     "Candidatus Njordarchaeum guaymasense",
+     0.649
+    ],
+    [
+     "2928966.4",
+     "Archaea",
+     "Candidatus Culexarchaeum nevadense",
+     0.605
+    ],
+    [
+     "1700835.6",
+     "Archaea",
+     "Candidatus Bathyarchaeota archaeon BA1",
+     0.598
+    ],
+    [
+     "683846.17",
+     "Archaea",
+     "Fervidicoccus fontis",
+     0.591
+    ],
+    [
+     "53426.3",
+     "Archaea",
+     "Sulfophobococcus zilligii",
+     0.589
+    ]
+   ],
+   "best_archaea_f1": 0.649,
+   "best_bacteria_f1": 0.472,
+   "mean_top10_f1_archaea": 0.593,
+   "mean_top10_f1_bacteria": 0.453
+  },
+  "1005933.11": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "uncultured Methanoregula sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 388,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3029836.6",
+     "Archaea",
+     "Methanoregula sp. SKADARSKE-2",
+     0.888
+    ],
+    [
+     "3350244.3",
+     "Archaea",
+     "Methanosphaerula subterraneus",
+     0.885
+    ],
+    [
+     "668570.9",
+     "Archaea",
+     "Methanospirillum lacunae",
+     0.883
+    ],
+    [
+     "547055.3",
+     "Archaea",
+     "Methanolinea mesophila",
+     0.883
+    ],
+    [
+     "45200.35",
+     "Archaea",
+     "Methanospirillum sp.",
+     0.877
+    ]
+   ],
+   "best_archaea_f1": 0.888,
+   "best_bacteria_f1": 0.599,
+   "mean_top10_f1_archaea": 0.879,
+   "mean_top10_f1_bacteria": 0.592
+  },
+  "1291540.66": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanomethylophilus alvi",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 284,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1262903.3",
+     "Archaea",
+     "Methanoculleus sp. CAG:1088",
+     0.979
+    ],
+    [
+     "3018978.5",
+     "Archaea",
+     "Methanomassiliicoccales archaeon LGM-DZ1",
+     0.888
+    ],
+    [
+     "1495144.7",
+     "Archaea",
+     "methanogenic archaeon ISO4-H5",
+     0.838
+    ],
+    [
+     "2848114.3",
+     "Archaea",
+     "Candidatus Methanogranum gryphiswaldense",
+     0.834
+    ],
+    [
+     "1915676.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA593",
+     0.828
+    ]
+   ],
+   "best_archaea_f1": 0.979,
+   "best_bacteria_f1": 0.605,
+   "mean_top10_f1_archaea": 0.84,
+   "mean_top10_f1_bacteria": 0.579
+  },
+  "1915633.3": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanomassiliicoccaceae archaeon UBA296",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 229,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1915643.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA333",
+     0.889
+    ],
+    [
+     "1915653.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA378",
+     0.879
+    ],
+    [
+     "2093355.6",
+     "Archaea",
+     "uncultured Candidatus Methanogranum sp.",
+     0.823
+    ],
+    [
+     "3228838.3",
+     "Archaea",
+     "Candidatus Methanoprimaticola sp. MG2",
+     0.816
+    ],
+    [
+     "1915677.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA71",
+     0.808
+    ]
+   ],
+   "best_archaea_f1": 0.889,
+   "best_bacteria_f1": 0.564,
+   "mean_top10_f1_archaea": 0.822,
+   "mean_top10_f1_bacteria": 0.547
+  },
+  "2026714.1053": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Bathyarchaeota archaeon",
+   "phylum": "Candidatus Bathyarchaeota",
+   "n_ec": 99,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2928967.4",
+     "Archaea",
+     "Candidatus Culexmicrobium thermophilum",
+     0.458
+    ],
+    [
+     "1935121.3",
+     "Archaea",
+     "Candidatus Geothermarchaeum rappei",
+     0.441
+    ],
+    [
+     "2876572.6",
+     "Archaea",
+     "Candidatus Heimdallarchaeum endolithica",
+     0.438
+    ],
+    [
+     "3456187.7",
+     "Archaea",
+     "Candidatus Heimdallarchaeaceae archaeon",
+     0.434
+    ],
+    [
+     "2831942.3",
+     "Archaea",
+     "Candidatus Korarchaeum sp.",
+     0.431
+    ]
+   ],
+   "best_archaea_f1": 0.458,
+   "best_bacteria_f1": 0.364,
+   "mean_top10_f1_archaea": 0.428,
+   "mean_top10_f1_bacteria": 0.327
+  },
+  "2026739.858": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanobacteriota archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 184,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2666341.40",
+     "Archaea",
+     "Methanofastidiosum sp.",
+     0.651
+    ],
+    [
+     "2099674.6",
+     "Archaea",
+     "Candidatus Methanofastidiosia archaeon",
+     0.618
+    ],
+    [
+     "215775.71",
+     "Archaea",
+     "uncultured Thermoplasmatales archaeon",
+     0.515
+    ],
+    [
+     "1293041.6",
+     "Archaea",
+     "Methanogenium cariaci",
+     0.513
+    ],
+    [
+     "3122427.3",
+     "Archaea",
+     "Methanobrevibacter sp. CfCl-M3",
+     0.512
+    ]
+   ],
+   "best_archaea_f1": 0.651,
+   "best_bacteria_f1": 0.466,
+   "mean_top10_f1_archaea": 0.534,
+   "mean_top10_f1_bacteria": 0.449
+  },
+  "2026795.450": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Nitrososphaerota archaeon",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 95,
+   "top10_archaea": 10,
+   "top25_archaea": 24,
+   "nearest": [
+    [
+     "1740634.11",
+     "Archaea",
+     "uncultured Nitrososphaerales archaeon",
+     0.43
+    ],
+    [
+     "2613914.12",
+     "Archaea",
+     "Conexivisphaera sp.",
+     0.424
+    ],
+    [
+     "3388566.3",
+     "Archaea",
+     "Candidatus Nanosalina sp. VS9-1",
+     0.422
+    ],
+    [
+     "1867260.3",
+     "Archaea",
+     "Candidatus Methanomethylicus oleisabuli",
+     0.415
+    ],
+    [
+     "2053490.3",
+     "Archaea",
+     "Candidatus Odinarchaeota archaeon",
+     0.403
+    ]
+   ],
+   "best_archaea_f1": 0.43,
+   "best_bacteria_f1": 0.386,
+   "mean_top10_f1_archaea": 0.409,
+   "mean_top10_f1_bacteria": 0.368
+  },
+  "2026886.28": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Nitrosarchaeum sp.",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 328,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2795383.3",
+     "Archaea",
+     "Nitrosopumilus sp. K4",
+     0.907
+    ],
+    [
+     "3569261.3",
+     "Archaea",
+     "Nitrosopumilus sp. S4",
+     0.902
+    ],
+    [
+     "1776294.3",
+     "Archaea",
+     "Nitrosopumilus sp. Nsub",
+     0.901
+    ],
+    [
+     "3569260.3",
+     "Archaea",
+     "Nitrosopumilus sp. S6",
+     0.898
+    ],
+    [
+     "3477456.3",
+     "Archaea",
+     "Candidatus Nitrosopumilus sp. bin_6a",
+     0.897
+    ]
+   ],
+   "best_archaea_f1": 0.907,
+   "best_bacteria_f1": 0.561,
+   "mean_top10_f1_archaea": 0.898,
+   "mean_top10_f1_bacteria": 0.557
+  },
+  "2052170.61": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanoregula sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 273,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "547055.3",
+     "Archaea",
+     "Methanolinea mesophila",
+     0.788
+    ],
+    [
+     "2184052.35",
+     "Archaea",
+     "Methanomicrobiales archaeon",
+     0.778
+    ],
+    [
+     "521103.3",
+     "Archaea",
+     "uncultured Methanolinea sp.",
+     0.774
+    ],
+    [
+     "1915694.3",
+     "Archaea",
+     "Methanoregulaceae archaeon UBA467",
+     0.772
+    ],
+    [
+     "3029836.6",
+     "Archaea",
+     "Methanoregula sp. SKADARSKE-2",
+     0.768
+    ]
+   ],
+   "best_archaea_f1": 0.788,
+   "best_bacteria_f1": 0.529,
+   "mean_top10_f1_archaea": 0.77,
+   "mean_top10_f1_bacteria": 0.503
+  },
+  "2060325.13": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Aciduliprofundum sp.",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 278,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "379547.9",
+     "Archaea",
+     "Candidatus Aciduliprofundum boonei",
+     0.904
+    ],
+    [
+     "1935018.3",
+     "Archaea",
+     "Candidatus Aciduliprofundum sp. JdFR-45",
+     0.776
+    ],
+    [
+     "2614263.26",
+     "Archaea",
+     "DHVE2 group archaeon",
+     0.775
+    ],
+    [
+     "46540.9",
+     "Archaea",
+     "Thermococcus fumicolans",
+     0.724
+    ],
+    [
+     "523851.4",
+     "Archaea",
+     "Thermococcus peptonophilus",
+     0.719
+    ]
+   ],
+   "best_archaea_f1": 0.904,
+   "best_bacteria_f1": 0.57,
+   "mean_top10_f1_archaea": 0.745,
+   "mean_top10_f1_bacteria": 0.553
+  },
+  "2099680.69": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanobacteriaceae archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 249,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2461380.3",
+     "Bacteria",
+     "Lentisphaeraceae bacterium",
+     0.741
+    ],
+    [
+     "1948290.4",
+     "Bacteria",
+     "Verrucomicrobia bacterium UBA740",
+     0.703
+    ],
+    [
+     "1948295.3",
+     "Bacteria",
+     "Verrucomicrobia bacterium UBA770",
+     0.686
+    ],
+    [
+     "543364.31",
+     "Bacteria",
+     "uncultured Kiritimatiellota bacterium",
+     0.665
+    ],
+    [
+     "760260.3",
+     "Bacteria",
+     "Oligosphaera ethanolica",
+     0.647
+    ]
+   ],
+   "best_archaea_f1": 0.495,
+   "best_bacteria_f1": 0.741,
+   "mean_top10_f1_archaea": 0.462,
+   "mean_top10_f1_bacteria": 0.66
+  },
+  "2250255.200": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanosarcinales archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 208,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3041142.4",
+     "Bacteria",
+     "Candidatus Susulua stagnicola",
+     0.743
+    ],
+    [
+     "1974757.3",
+     "Bacteria",
+     "Candidatus Sherwoodlollariibacterium unditelluris",
+     0.686
+    ],
+    [
+     "1930593.3",
+     "Bacteria",
+     "Candidatus Velamenicoccus archaeovorus",
+     0.679
+    ],
+    [
+     "3041136.4",
+     "Bacteria",
+     "Candidatus Gygaella obscura",
+     0.673
+    ],
+    [
+     "2725315.3",
+     "Bacteria",
+     "Candidatus Goldiibacteriota bacterium",
+     0.672
+    ]
+   ],
+   "best_archaea_f1": 0.519,
+   "best_bacteria_f1": 0.743,
+   "mean_top10_f1_archaea": 0.498,
+   "mean_top10_f1_bacteria": 0.67
+  },
+  "2250256.18": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Altarchaeales archaeon",
+   "phylum": "Candidatus Altarchaeota",
+   "n_ec": 189,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1495144.7",
+     "Archaea",
+     "methanogenic archaeon ISO4-H5",
+     0.63
+    ],
+    [
+     "2817952.5",
+     "Archaea",
+     "Candidatus Altarchaeum sp.",
+     0.628
+    ],
+    [
+     "1878999.3",
+     "Archaea",
+     "Candidatus Altarchaeales archaeon IMC4",
+     0.623
+    ],
+    [
+     "3228838.3",
+     "Archaea",
+     "Candidatus Methanoprimaticola sp. MG2",
+     0.622
+    ],
+    [
+     "1915676.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA593",
+     0.622
+    ]
+   ],
+   "best_archaea_f1": 0.63,
+   "best_bacteria_f1": 0.546,
+   "mean_top10_f1_archaea": 0.621,
+   "mean_top10_f1_bacteria": 0.524
+  },
+  "2478476.12": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanobacteriales archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 333,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1045764.3",
+     "Archaea",
+     "Methanothermobacter crinale",
+     0.98
+    ],
+    [
+     "680118.9",
+     "Archaea",
+     "Methanothermobacter tenebrarum",
+     0.95
+    ],
+    [
+     "1884223.12",
+     "Archaea",
+     "Methanothermobacter sp.",
+     0.944
+    ],
+    [
+     "2998972.3",
+     "Archaea",
+     "Methanothermobacter sp. DP",
+     0.924
+    ],
+    [
+     "145263.3",
+     "Archaea",
+     "Methanothermobacter marburgensis",
+     0.921
+    ]
+   ],
+   "best_archaea_f1": 0.98,
+   "best_bacteria_f1": 0.566,
+   "mean_top10_f1_archaea": 0.921,
+   "mean_top10_f1_bacteria": 0.56
+  },
+  "2507556.26": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Nitrosotenuis sp.",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 259,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2814263.11",
+     "Bacteria",
+     "Candidatus Eremiobacterales bacterium",
+     0.517
+    ],
+    [
+     "2838783.6",
+     "Bacteria",
+     "Gaiellaceae bacterium",
+     0.513
+    ],
+    [
+     "2169413.3",
+     "Bacteria",
+     "Blastocatellia bacterium AA13",
+     0.512
+    ],
+    [
+     "1872113.3",
+     "Bacteria",
+     "Acidipila sp.",
+     0.503
+    ],
+    [
+     "1906157.3",
+     "Bacteria",
+     "Candidatus Obscuribacter phosphatis",
+     0.5
+    ]
+   ],
+   "best_archaea_f1": 0.443,
+   "best_bacteria_f1": 0.517,
+   "mean_top10_f1_archaea": 0.425,
+   "mean_top10_f1_bacteria": 0.504
+  },
+  "2511821.55": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Archaeoglobaceae archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 255,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2614232.23",
+     "Archaea",
+     "Geoglobus sp.",
+     0.764
+    ],
+    [
+     "113653.26",
+     "Archaea",
+     "Geoglobus ahangari",
+     0.752
+    ],
+    [
+     "309173.4",
+     "Archaea",
+     "uncultured Archaeoglobales archaeon",
+     0.73
+    ],
+    [
+     "565033.18",
+     "Archaea",
+     "Geoglobus acetivorans",
+     0.726
+    ],
+    [
+     "1872626.12",
+     "Archaea",
+     "Archaeoglobus sp.",
+     0.714
+    ]
+   ],
+   "best_archaea_f1": 0.764,
+   "best_bacteria_f1": 0.509,
+   "mean_top10_f1_archaea": 0.722,
+   "mean_top10_f1_bacteria": 0.496
+  },
+  "2517205.86": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Methanomethylophilaceae archaeon",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 171,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3101443.3",
+     "Archaea",
+     "Candidatus Methanogranum sp.",
+     0.721
+    ],
+    [
+     "1235852.39",
+     "Archaea",
+     "uncultured Methanomassiliicoccales archaeon",
+     0.698
+    ],
+    [
+     "2093355.6",
+     "Archaea",
+     "uncultured Candidatus Methanogranum sp.",
+     0.692
+    ],
+    [
+     "3228838.3",
+     "Archaea",
+     "Candidatus Methanoprimaticola sp. MG2",
+     0.69
+    ],
+    [
+     "2848114.3",
+     "Archaea",
+     "Candidatus Methanogranum gryphiswaldense",
+     0.686
+    ]
+   ],
+   "best_archaea_f1": 0.721,
+   "best_bacteria_f1": 0.508,
+   "mean_top10_f1_archaea": 0.688,
+   "mean_top10_f1_bacteria": 0.499
+  },
+  "2594798.85": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Nanohaloarchaea archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 342,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2049433.291",
+     "Bacteria",
+     "Desulfobacteraceae bacterium",
+     0.685
+    ],
+    [
+     "3024416.52",
+     "Bacteria",
+     "Desulfatiglandales bacterium",
+     0.655
+    ],
+    [
+     "3058419.3",
+     "Bacteria",
+     "Desulfoferula mesophila",
+     0.641
+    ],
+    [
+     "1748965.3",
+     "Bacteria",
+     "uncultured Desulfatiglans sp.",
+     0.622
+    ],
+    [
+     "2093367.10",
+     "Bacteria",
+     "Desulfarculus sp.",
+     0.622
+    ]
+   ],
+   "best_archaea_f1": 0.495,
+   "best_bacteria_f1": 0.685,
+   "mean_top10_f1_archaea": 0.461,
+   "mean_top10_f1_bacteria": 0.632
+  },
+  "2599821.18": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Altarchaeota archaeon",
+   "phylum": "Candidatus Altarchaeota",
+   "n_ec": 176,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1878999.3",
+     "Archaea",
+     "Candidatus Altarchaeales archaeon IMC4",
+     0.709
+    ],
+    [
+     "3107025.18",
+     "Archaea",
+     "Candidatus Altarchaeia archaeon",
+     0.688
+    ],
+    [
+     "2013673.3",
+     "Archaea",
+     "Candidatus Altarchaeales archaeon HGW-Altarchaeales s-1",
+     0.682
+    ],
+    [
+     "2014241.3",
+     "Archaea",
+     "Candidatus Altarchaeum sp. CG03_land_8_20_14_0_80_32_618",
+     0.676
+    ],
+    [
+     "2817952.5",
+     "Archaea",
+     "Candidatus Altarchaeum sp.",
+     0.675
+    ]
+   ],
+   "best_archaea_f1": 0.709,
+   "best_bacteria_f1": 0.538,
+   "mean_top10_f1_archaea": 0.668,
+   "mean_top10_f1_bacteria": 0.513
+  },
+  "260469.7": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "uncultured Halobacteria archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 433,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2025948.7",
+     "Bacteria",
+     "Thiohalobacter sp.",
+     0.828
+    ],
+    [
+     "2795687.3",
+     "Bacteria",
+     "Thiohalobacter sp. COW1",
+     0.809
+    ],
+    [
+     "575449.4",
+     "Bacteria",
+     "uncultured Hydrogenophilales bacterium",
+     0.792
+    ],
+    [
+     "3028392.7",
+     "Bacteria",
+     "Thiohalophilus sp.",
+     0.789
+    ],
+    [
+     "3110231.4",
+     "Bacteria",
+     "Thiobacillus sedimenti",
+     0.788
+    ]
+   ],
+   "best_archaea_f1": 0.553,
+   "best_bacteria_f1": 0.828,
+   "mean_top10_f1_archaea": 0.54,
+   "mean_top10_f1_bacteria": 0.791
+  },
+  "2614263.26": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "DHVE2 group archaeon",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 202,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2060325.13",
+     "Archaea",
+     "Candidatus Aciduliprofundum sp.",
+     0.775
+    ],
+    [
+     "379547.9",
+     "Archaea",
+     "Candidatus Aciduliprofundum boonei",
+     0.748
+    ],
+    [
+     "1935018.3",
+     "Archaea",
+     "Candidatus Aciduliprofundum sp. JdFR-45",
+     0.705
+    ],
+    [
+     "376542.120",
+     "Archaea",
+     "uncultured Thermoplasmata archaeon",
+     0.636
+    ],
+    [
+     "683846.17",
+     "Archaea",
+     "Fervidicoccus fontis",
+     0.633
+    ]
+   ],
+   "best_archaea_f1": 0.775,
+   "best_bacteria_f1": 0.551,
+   "mean_top10_f1_archaea": 0.654,
+   "mean_top10_f1_bacteria": 0.508
+  },
+  "262503.6": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "uncultured Methanospirillum sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 394,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "668570.9",
+     "Archaea",
+     "Methanospirillum lacunae",
+     0.905
+    ],
+    [
+     "1277351.6",
+     "Archaea",
+     "Methanospirillum stamsii",
+     0.882
+    ],
+    [
+     "2203.14",
+     "Archaea",
+     "Methanospirillum hungatei",
+     0.881
+    ],
+    [
+     "2834276.3",
+     "Archaea",
+     "Methanospirillum purgamenti",
+     0.881
+    ],
+    [
+     "45200.35",
+     "Archaea",
+     "Methanospirillum sp.",
+     0.881
+    ]
+   ],
+   "best_archaea_f1": 0.905,
+   "best_bacteria_f1": 0.592,
+   "mean_top10_f1_archaea": 0.866,
+   "mean_top10_f1_bacteria": 0.584
+  },
+  "2716262.11": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanomicrobiaceae archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 308,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "183762.4",
+     "Archaea",
+     "uncultured Methanoculleus sp.",
+     0.866
+    ],
+    [
+     "1671625.20",
+     "Archaea",
+     "Candidatus Methanoculleus thermohydrogenotrophicum",
+     0.864
+    ],
+    [
+     "2937282.4",
+     "Archaea",
+     "Methanoculleus bovis",
+     0.846
+    ],
+    [
+     "204050.3",
+     "Archaea",
+     "Methanoculleus submarinus",
+     0.844
+    ],
+    [
+     "1293042.3",
+     "Archaea",
+     "Methanoculleus chikugoensis",
+     0.842
+    ]
+   ],
+   "best_archaea_f1": 0.866,
+   "best_bacteria_f1": 0.582,
+   "mean_top10_f1_archaea": 0.845,
+   "mean_top10_f1_bacteria": 0.565
+  },
+  "274854.207": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "uncultured Candidatus Poseidoniales archaeon",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 100,
+   "top10_archaea": 10,
+   "top25_archaea": 23,
+   "nearest": [
+    [
+     "1915809.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA133",
+     0.57
+    ],
+    [
+     "1915808.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA132",
+     0.558
+    ],
+    [
+     "1915935.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA557",
+     0.557
+    ],
+    [
+     "1915949.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA598",
+     0.545
+    ],
+    [
+     "1811652.5",
+     "Archaea",
+     "Marine group II euryarchaeote REDSEA-S19_B7N8",
+     0.541
+    ]
+   ],
+   "best_archaea_f1": 0.57,
+   "best_bacteria_f1": 0.376,
+   "mean_top10_f1_archaea": 0.541,
+   "mean_top10_f1_bacteria": 0.356
+  },
+  "2823144.116": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Martarchaeota archaeon",
+   "phylum": "Thermoproteota",
+   "n_ec": 185,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1978161.4",
+     "Archaea",
+     "Candidatus Marsarchaeota G2 archaeon ECH_B_3",
+     0.68
+    ],
+    [
+     "1978159.4",
+     "Archaea",
+     "Candidatus Marsarchaeota G2 archaeon ECH_B_1",
+     0.677
+    ],
+    [
+     "1978156.4",
+     "Archaea",
+     "Candidatus Marsarchaeota G1 archaeon BE_D",
+     0.648
+    ],
+    [
+     "1978154.4",
+     "Archaea",
+     "Candidatus Marsarchaeota G1 archaeon OSP_C",
+     0.617
+    ],
+    [
+     "1915709.3",
+     "Archaea",
+     "Thermoplasmatales archaeon UBA262",
+     0.581
+    ]
+   ],
+   "best_archaea_f1": 0.68,
+   "best_bacteria_f1": 0.462,
+   "mean_top10_f1_archaea": 0.607,
+   "mean_top10_f1_bacteria": 0.443
+  },
+  "2838695.12": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Methanocorpusculum faecipullorum",
+   "phylum": "Methanobacteriota",
+   "n_ec": 318,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3028300.3",
+     "Archaea",
+     "Methanorbis rubei",
+     0.915
+    ],
+    [
+     "3028299.3",
+     "Archaea",
+     "Methanorbis furvi",
+     0.913
+    ],
+    [
+     "3028301.3",
+     "Archaea",
+     "Methanocorpusculaceae archaeon Sp1",
+     0.907
+    ],
+    [
+     "3002864.4",
+     "Archaea",
+     "Methanocorpusculum vombati",
+     0.903
+    ],
+    [
+     "176309.12",
+     "Archaea",
+     "uncultured Methanocorpusculum sp.",
+     0.89
+    ]
+   ],
+   "best_archaea_f1": 0.915,
+   "best_bacteria_f1": 0.58,
+   "mean_top10_f1_archaea": 0.882,
+   "mean_top10_f1_bacteria": 0.57
+  },
+  "3002863.7": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanocorpusculum petauri",
+   "phylum": "Methanobacteriota",
+   "n_ec": 315,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3028299.3",
+     "Archaea",
+     "Methanorbis furvi",
+     0.92
+    ],
+    [
+     "3028301.3",
+     "Archaea",
+     "Methanocorpusculaceae archaeon Sp1",
+     0.917
+    ],
+    [
+     "3002864.4",
+     "Archaea",
+     "Methanocorpusculum vombati",
+     0.91
+    ],
+    [
+     "3028300.3",
+     "Archaea",
+     "Methanorbis rubei",
+     0.907
+    ],
+    [
+     "176309.12",
+     "Archaea",
+     "uncultured Methanocorpusculum sp.",
+     0.888
+    ]
+   ],
+   "best_archaea_f1": 0.92,
+   "best_bacteria_f1": 0.599,
+   "mean_top10_f1_archaea": 0.88,
+   "mean_top10_f1_bacteria": 0.585
+  },
+  "3121981.12": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Thermocladiaceae archaeon",
+   "phylum": "Thermoproteota",
+   "n_ec": 225,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "309174.5",
+     "Archaea",
+     "uncultured Thermoproteales archaeon",
+     0.736
+    ],
+    [
+     "1295372.5",
+     "Archaea",
+     "Vulcanisaeta sp. JCM 16161",
+     0.733
+    ],
+    [
+     "1295371.5",
+     "Archaea",
+     "Vulcanisaeta sp. JCM 16159",
+     0.729
+    ],
+    [
+     "35616.3",
+     "Archaea",
+     "Pyrodictium brockii",
+     0.728
+    ],
+    [
+     "867917.4",
+     "Archaea",
+     "Vulcanisaeta thermophila",
+     0.727
+    ]
+   ],
+   "best_archaea_f1": 0.736,
+   "best_bacteria_f1": 0.537,
+   "mean_top10_f1_archaea": 0.722,
+   "mean_top10_f1_bacteria": 0.513
+  },
+  "437136.6": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "uncultured Sulfolobales archaeon",
+   "phylum": "Thermoproteota",
+   "n_ec": 180,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2480821.142",
+     "Archaea",
+     "Desulfurococcales archaeon",
+     0.701
+    ],
+    [
+     "54250.3",
+     "Archaea",
+     "Thermodiscus maritimus",
+     0.654
+    ],
+    [
+     "683846.17",
+     "Archaea",
+     "Fervidicoccus fontis",
+     0.653
+    ],
+    [
+     "54254.5",
+     "Archaea",
+     "Thermosphaera aggregans",
+     0.648
+    ],
+    [
+     "3450718.3",
+     "Archaea",
+     "Thermogladius sp. 4427co",
+     0.646
+    ]
+   ],
+   "best_archaea_f1": 0.701,
+   "best_bacteria_f1": 0.464,
+   "mean_top10_f1_archaea": 0.646,
+   "mean_top10_f1_bacteria": 0.428
+  },
+  "497727.6": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Candidatus Nitrososphaera gargensis",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 244,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "759874.8",
+     "Archaea",
+     "uncultured Nitrososphaera sp.",
+     0.83
+    ],
+    [
+     "1459636.10",
+     "Archaea",
+     "Candidatus Nitrososphaera evergladensis",
+     0.815
+    ],
+    [
+     "2301191.3",
+     "Archaea",
+     "Nitrososphaera sp. AFS",
+     0.788
+    ],
+    [
+     "3402837.3",
+     "Archaea",
+     "Candidatus Nitrosomirales archaeon",
+     0.782
+    ],
+    [
+     "2479206.21",
+     "Archaea",
+     "Cenarchaeum sp.",
+     0.781
+    ]
+   ],
+   "best_archaea_f1": 0.83,
+   "best_bacteria_f1": 0.506,
+   "mean_top10_f1_archaea": 0.788,
+   "mean_top10_f1_bacteria": 0.502
+  },
+  "66852.161": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanobrevibacter sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 347,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1293039.3",
+     "Archaea",
+     "Methanobrevibacter arboriphilus",
+     0.983
+    ],
+    [
+     "2848611.10",
+     "Archaea",
+     "Methanobrevibacter sp. TMH8",
+     0.941
+    ],
+    [
+     "2006182.3",
+     "Archaea",
+     "Candidatus Methanobinarius endosymbioticus",
+     0.924
+    ],
+    [
+     "190976.3",
+     "Archaea",
+     "Methanobrevibacter woesei",
+     0.922
+    ],
+    [
+     "3242727.3",
+     "Archaea",
+     "Methanobrevibacter sp. DSM 116169",
+     0.917
+    ]
+   ],
+   "best_archaea_f1": 0.983,
+   "best_bacteria_f1": 0.574,
+   "mean_top10_f1_archaea": 0.922,
+   "mean_top10_f1_bacteria": 0.567
+  },
+  "90427.40": {
+   "why": "wrong_both_src",
+   "label": "Archaea",
+   "species": "Methanoculleus sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 356,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "528314.3",
+     "Archaea",
+     "Methanoculleus horonobensis",
+     0.896
+    ],
+    [
+     "204050.3",
+     "Archaea",
+     "Methanoculleus submarinus",
+     0.891
+    ],
+    [
+     "430615.4",
+     "Archaea",
+     "Methanoculleus sp. 10",
+     0.885
+    ],
+    [
+     "2200.7",
+     "Archaea",
+     "Methanoculleus thermophilus",
+     0.885
+    ],
+    [
+     "183762.4",
+     "Archaea",
+     "uncultured Methanoculleus sp.",
+     0.883
+    ]
+   ],
+   "best_archaea_f1": 0.896,
+   "best_bacteria_f1": 0.585,
+   "mean_top10_f1_archaea": 0.884,
+   "mean_top10_f1_bacteria": 0.57
+  },
+  "2953748.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halorussus aquaticus",
+   "phylum": "Methanobacteriota",
+   "n_ec": 451,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2938695.4",
+     "Archaea",
+     "Halorussus limi",
+     0.96
+    ],
+    [
+     "3034024.8",
+     "Archaea",
+     "Halorussus lipolyticus",
+     0.946
+    ],
+    [
+     "3421651.3",
+     "Archaea",
+     "Halorussus sp. AFM4",
+     0.934
+    ],
+    [
+     "660515.3",
+     "Archaea",
+     "Halorussus rarus",
+     0.928
+    ],
+    [
+     "3034025.10",
+     "Archaea",
+     "Halorussus caseinilyticus",
+     0.928
+    ]
+   ],
+   "best_archaea_f1": 0.96,
+   "best_bacteria_f1": 0.613,
+   "mean_top10_f1_archaea": 0.925,
+   "mean_top10_f1_bacteria": 0.6
+  },
+  "1935139.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Mnemosynella biddleae",
+   "phylum": "Methanobacteriota",
+   "n_ec": 241,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1968520.3",
+     "Archaea",
+     "Candidatus Methanomarinus sp. HR1",
+     0.733
+    ],
+    [
+     "2666334.7",
+     "Archaea",
+     "Methanocellales archaeon",
+     0.731
+    ],
+    [
+     "2977098.10",
+     "Archaea",
+     "Candidatus Methanospirare jalkutatii",
+     0.719
+    ],
+    [
+     "2766897.3",
+     "Archaea",
+     "Candidatus Ethanoperedens thermophilum",
+     0.715
+    ],
+    [
+     "2977099.4",
+     "Archaea",
+     "Candidatus Methanoxibalbensis ujae",
+     0.714
+    ]
+   ],
+   "best_archaea_f1": 0.733,
+   "best_bacteria_f1": 0.554,
+   "mean_top10_f1_archaea": 0.715,
+   "mean_top10_f1_bacteria": 0.546
+  },
+  "3110270.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Haloarculaceae archaeon H-GB11",
+   "phylum": "Methanobacteriota",
+   "n_ec": 441,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3110269.4",
+     "Archaea",
+     "Haloarculaceae archaeon H-GB2-1",
+     0.987
+    ],
+    [
+     "3037652.3",
+     "Archaea",
+     "Haloarculaceae archaeon H-GB1-1",
+     0.984
+    ],
+    [
+     "1765055.3",
+     "Archaea",
+     "Haloarcula sp. CBA1127",
+     0.907
+    ],
+    [
+     "932660.4",
+     "Archaea",
+     "Haloarcula sebkhae",
+     0.906
+    ],
+    [
+     "662476.12",
+     "Archaea",
+     "Haloarcula marismortui",
+     0.905
+    ]
+   ],
+   "best_archaea_f1": 0.987,
+   "best_bacteria_f1": 0.606,
+   "mean_top10_f1_archaea": 0.92,
+   "mean_top10_f1_bacteria": 0.593
+  },
+  "1434099.4": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Methanosarcina sp. Kolksee",
+   "phylum": "Methanobacteriota",
+   "n_ec": 455,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1434123.4",
+     "Archaea",
+     "Methanosarcina vacuolata",
+     0.991
+    ],
+    [
+     "1434107.4",
+     "Archaea",
+     "Methanosarcina barkeri",
+     0.968
+    ],
+    [
+     "3073890.3",
+     "Archaea",
+     "Methanosarcina baikalica",
+     0.96
+    ],
+    [
+     "523844.20",
+     "Archaea",
+     "Methanosarcina thermophila",
+     0.951
+    ],
+    [
+     "1434110.5",
+     "Archaea",
+     "Methanosarcina horonobensis",
+     0.95
+    ]
+   ],
+   "best_archaea_f1": 0.991,
+   "best_bacteria_f1": 0.601,
+   "mean_top10_f1_archaea": 0.955,
+   "mean_top10_f1_bacteria": 0.596
+  },
+  "1670455.11": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Sulfodiicoccus acidiphilus",
+   "phylum": "Thermoproteota",
+   "n_ec": 351,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1132506.5",
+     "Archaea",
+     "Saccharolobus islandicus",
+     0.84
+    ],
+    [
+     "2287.19",
+     "Archaea",
+     "Saccharolobus solfataricus",
+     0.837
+    ],
+    [
+     "1111107.6",
+     "Archaea",
+     "Metallosphaera yellowstonensis",
+     0.836
+    ],
+    [
+     "2100761.19",
+     "Archaea",
+     "Saccharolobus sp.",
+     0.835
+    ],
+    [
+     "2285.52",
+     "Archaea",
+     "Sulfolobus acidocaldarius",
+     0.835
+    ]
+   ],
+   "best_archaea_f1": 0.84,
+   "best_bacteria_f1": 0.532,
+   "mean_top10_f1_archaea": 0.835,
+   "mean_top10_f1_bacteria": 0.527
+  },
+  "1776294.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Nitrosopumilus sp. Nsub",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 336,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1898749.6",
+     "Archaea",
+     "Candidatus Nitrosomarinus catalinensis",
+     0.973
+    ],
+    [
+     "1089683.5",
+     "Archaea",
+     "uncultured marine crenarchaeote 'Gulf of Maine'",
+     0.972
+    ],
+    [
+     "2478979.9",
+     "Archaea",
+     "Candidatus Nitrosomarinus sp.",
+     0.968
+    ],
+    [
+     "3477455.3",
+     "Archaea",
+     "Candidatus Nitrosopumilus sp. bin_68KS",
+     0.966
+    ],
+    [
+     "718286.13",
+     "Archaea",
+     "Nitrosopumilus zosterae",
+     0.965
+    ]
+   ],
+   "best_archaea_f1": 0.973,
+   "best_bacteria_f1": 0.576,
+   "mean_top10_f1_archaea": 0.966,
+   "mean_top10_f1_bacteria": 0.571
+  },
+  "3037654.5": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Methanonatronarchaeum sp. AMET-Sl",
+   "phylum": "Methanobacteriota",
+   "n_ec": 217,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2933293.5",
+     "Archaea",
+     "Methanonatronarchaeum sp. AMET6-2",
+     0.824
+    ],
+    [
+     "1869250.3",
+     "Archaea",
+     "uncultured ANME-2 cluster archaeon",
+     0.691
+    ],
+    [
+     "1838285.3",
+     "Archaea",
+     "Candidatus Syntropharchaeum caldarium",
+     0.688
+    ],
+    [
+     "2666334.7",
+     "Archaea",
+     "Methanocellales archaeon",
+     0.686
+    ],
+    [
+     "1406512.51",
+     "Archaea",
+     "Candidatus Methanomassiliicoccus intestinalis",
+     0.684
+    ]
+   ],
+   "best_archaea_f1": 0.824,
+   "best_bacteria_f1": 0.538,
+   "mean_top10_f1_archaea": 0.695,
+   "mean_top10_f1_bacteria": 0.515
+  },
+  "1502290.5": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Marine Group I thaumarchaeote SCGC AAA799-D07",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 121,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2026808.78",
+     "Archaea",
+     "Candidatus Nitrosopelagicus sp.",
+     0.556
+    ],
+    [
+     "1915598.3",
+     "Archaea",
+     "Nitrosopumilus sp. UBA527",
+     0.54
+    ],
+    [
+     "1640512.4",
+     "Archaea",
+     "Thaumarchaeota archaeon CSP1-1",
+     0.535
+    ],
+    [
+     "1353246.11",
+     "Archaea",
+     "Candidatus Nitrosotenuis chungbukensis",
+     0.531
+    ],
+    [
+     "2479206.21",
+     "Archaea",
+     "Cenarchaeum sp.",
+     0.529
+    ]
+   ],
+   "best_archaea_f1": 0.556,
+   "best_bacteria_f1": 0.332,
+   "mean_top10_f1_archaea": 0.529,
+   "mean_top10_f1_bacteria": 0.312
+  },
+  "69527.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Natrinema pallidum",
+   "phylum": "Methanobacteriota",
+   "n_ec": 452,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "222984.10",
+     "Archaea",
+     "Natrinema altunense",
+     0.976
+    ],
+    [
+     "121872.8",
+     "Archaea",
+     "Natrinema thermotolerans",
+     0.945
+    ],
+    [
+     "370324.3",
+     "Archaea",
+     "Natrinema longum",
+     0.939
+    ],
+    [
+     "373386.4",
+     "Archaea",
+     "Natrinema ejinorense",
+     0.931
+    ],
+    [
+     "301967.3",
+     "Archaea",
+     "Natrinema saccharevitans",
+     0.93
+    ]
+   ],
+   "best_archaea_f1": 0.976,
+   "best_bacteria_f1": 0.611,
+   "mean_top10_f1_archaea": 0.935,
+   "mean_top10_f1_bacteria": 0.607
+  },
+  "2309.8": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Pyrodictium occultum",
+   "phylum": "Thermoproteota",
+   "n_ec": 237,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "35616.3",
+     "Archaea",
+     "Pyrodictium brockii",
+     0.987
+    ],
+    [
+     "54256.3",
+     "Archaea",
+     "Pyrodictium abyssi",
+     0.875
+    ],
+    [
+     "1273541.6",
+     "Archaea",
+     "Pyrodictium delaneyi",
+     0.864
+    ],
+    [
+     "52001.3",
+     "Archaea",
+     "Stetteria hydrogenophila",
+     0.749
+    ],
+    [
+     "3101454.4",
+     "Archaea",
+     "Ignicoccus sp.",
+     0.749
+    ]
+   ],
+   "best_archaea_f1": 0.987,
+   "best_bacteria_f1": 0.508,
+   "mean_top10_f1_archaea": 0.775,
+   "mean_top10_f1_bacteria": 0.501
+  },
+  "1364937.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Salinigranum salinum",
+   "phylum": "Methanobacteriota",
+   "n_ec": 424,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3252687.3",
+     "Archaea",
+     "Salinigranum sp. GCM10025319",
+     0.917
+    ],
+    [
+     "1515595.3",
+     "Archaea",
+     "Salinigranum marinum",
+     0.91
+    ],
+    [
+     "2565931.3",
+     "Archaea",
+     "Salinigranum halophilum",
+     0.909
+    ],
+    [
+     "368624.6",
+     "Archaea",
+     "Halorubrum lipolyticum",
+     0.906
+    ],
+    [
+     "2283527.3",
+     "Archaea",
+     "Haloprofundus halophilus",
+     0.902
+    ]
+   ],
+   "best_archaea_f1": 0.917,
+   "best_bacteria_f1": 0.604,
+   "mean_top10_f1_archaea": 0.903,
+   "mean_top10_f1_bacteria": 0.595
+  },
+  "1715806.13": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Methanosarcina flavescens",
+   "phylum": "Methanobacteriota",
+   "n_ec": 416,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "523844.20",
+     "Archaea",
+     "Methanosarcina thermophila",
+     0.988
+    ],
+    [
+     "1915580.3",
+     "Archaea",
+     "Methanosarcina sp. UBA342",
+     0.961
+    ],
+    [
+     "3073890.3",
+     "Archaea",
+     "Methanosarcina baikalica",
+     0.96
+    ],
+    [
+     "1434107.4",
+     "Archaea",
+     "Methanosarcina barkeri",
+     0.958
+    ],
+    [
+     "176230.8",
+     "Archaea",
+     "uncultured Methanosarcinaceae archaeon",
+     0.957
+    ]
+   ],
+   "best_archaea_f1": 0.988,
+   "best_bacteria_f1": 0.608,
+   "mean_top10_f1_archaea": 0.958,
+   "mean_top10_f1_bacteria": 0.592
+  },
+  "3400171.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Cuniculiplasma thermophilum",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 221,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1915736.3",
+     "Archaea",
+     "Thermoplasmatales archaeon UBA570",
+     0.822
+    ],
+    [
+     "1915732.3",
+     "Archaea",
+     "Thermoplasmatales archaeon UBA564",
+     0.814
+    ],
+    [
+     "1915719.3",
+     "Archaea",
+     "Thermoplasmatales archaeon UBA505",
+     0.812
+    ],
+    [
+     "667137.12",
+     "Archaea",
+     "Thermoplasmatales archaeon E-plasma",
+     0.803
+    ],
+    [
+     "2003557.12",
+     "Archaea",
+     "Cuniculiplasma sp.",
+     0.799
+    ]
+   ],
+   "best_archaea_f1": 0.822,
+   "best_bacteria_f1": 0.521,
+   "mean_top10_f1_archaea": 0.797,
+   "mean_top10_f1_bacteria": 0.497
+  },
+  "3252685.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Natronoarchaeum sp. GCM10025703",
+   "phylum": "Methanobacteriota",
+   "n_ec": 433,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3252684.3",
+     "Archaea",
+     "Natronoarchaeum sp. GCM10025321",
+     0.982
+    ],
+    [
+     "2917711.3",
+     "Archaea",
+     "Natranaeroarchaeum aerophilus",
+     0.909
+    ],
+    [
+     "2784880.3",
+     "Archaea",
+     "Natranaeroarchaeum sulfidigenes",
+     0.896
+    ],
+    [
+     "2950539.4",
+     "Archaea",
+     "Haloarcula onubensis",
+     0.891
+    ],
+    [
+     "3032579.4",
+     "Archaea",
+     "Haloarcula litorea",
+     0.89
+    ]
+   ],
+   "best_archaea_f1": 0.982,
+   "best_bacteria_f1": 0.607,
+   "mean_top10_f1_archaea": 0.895,
+   "mean_top10_f1_bacteria": 0.599
+  },
+  "1635285.4": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Euryarchaeota archaeon 55_53",
+   "phylum": "Methanobacteriota",
+   "n_ec": 260,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2691037.3",
+     "Archaea",
+     "Candidatus Methanoperedentaceae archaeon GB37",
+     0.761
+    ],
+    [
+     "1968520.3",
+     "Archaea",
+     "Candidatus Methanomarinus sp. HR1",
+     0.755
+    ],
+    [
+     "176232.25",
+     "Archaea",
+     "uncultured Methanotrichaceae archaeon",
+     0.751
+    ],
+    [
+     "2199.6",
+     "Archaea",
+     "Methanogenium organophilum",
+     0.745
+    ],
+    [
+     "2837493.4",
+     "Archaea",
+     "Methanohalobium sp.",
+     0.743
+    ]
+   ],
+   "best_archaea_f1": 0.761,
+   "best_bacteria_f1": 0.548,
+   "mean_top10_f1_archaea": 0.744,
+   "mean_top10_f1_bacteria": 0.531
+  },
+  "2595067.37": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Methanotrichaceae archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 318,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "90426.175",
+     "Archaea",
+     "Methanothrix sp.",
+     0.889
+    ],
+    [
+     "3033396.3",
+     "Archaea",
+     "Candidatus Methanocrinis natronophilus",
+     0.878
+    ],
+    [
+     "301375.20",
+     "Archaea",
+     "Methanothrix harundinacea",
+     0.867
+    ],
+    [
+     "3033395.3",
+     "Archaea",
+     "Candidatus Methanocrinis alkalitolerans",
+     0.863
+    ],
+    [
+     "2223.43",
+     "Archaea",
+     "Methanothrix soehngenii",
+     0.863
+    ]
+   ],
+   "best_archaea_f1": 0.889,
+   "best_bacteria_f1": 0.595,
+   "mean_top10_f1_archaea": 0.85,
+   "mean_top10_f1_bacteria": 0.571
+  },
+  "176232.25": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "uncultured Methanotrichaceae archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 342,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "90426.175",
+     "Archaea",
+     "Methanothrix sp.",
+     0.887
+    ],
+    [
+     "301375.20",
+     "Archaea",
+     "Methanothrix harundinacea",
+     0.886
+    ],
+    [
+     "2223.43",
+     "Archaea",
+     "Methanothrix soehngenii",
+     0.881
+    ],
+    [
+     "3033396.3",
+     "Archaea",
+     "Candidatus Methanocrinis natronophilus",
+     0.879
+    ],
+    [
+     "3033395.3",
+     "Archaea",
+     "Candidatus Methanocrinis alkalitolerans",
+     0.868
+    ]
+   ],
+   "best_archaea_f1": 0.887,
+   "best_bacteria_f1": 0.589,
+   "mean_top10_f1_archaea": 0.859,
+   "mean_top10_f1_bacteria": 0.568
+  },
+  "3380649.7": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Korarchaeaceae archaeon",
+   "phylum": "Thermoproteota",
+   "n_ec": 159,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "498846.4",
+     "Archaea",
+     "Candidatus Korarchaeum cryptofilum",
+     0.741
+    ],
+    [
+     "2831942.3",
+     "Archaea",
+     "Candidatus Korarchaeum sp.",
+     0.737
+    ],
+    [
+     "2933264.168",
+     "Archaea",
+     "Acidilobaceae archaeon",
+     0.647
+    ],
+    [
+     "2819534.8",
+     "Archaea",
+     "Candidatus Methanodesulfokora sp.",
+     0.645
+    ],
+    [
+     "2478471.6",
+     "Archaea",
+     "Candidatus Methanodesulfokora washburnensis",
+     0.629
+    ]
+   ],
+   "best_archaea_f1": 0.741,
+   "best_bacteria_f1": 0.47,
+   "mean_top10_f1_archaea": 0.646,
+   "mean_top10_f1_bacteria": 0.44
+  },
+  "1510225.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halovenus salina",
+   "phylum": "Methanobacteriota",
+   "n_ec": 396,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "869890.6",
+     "Archaea",
+     "Halovenus rubra",
+     0.935
+    ],
+    [
+     "1710541.3",
+     "Archaea",
+     "Salinibaculum litoreum",
+     0.9
+    ],
+    [
+     "3058903.6",
+     "Archaea",
+     "Salinibaculum rarum",
+     0.897
+    ],
+    [
+     "3131996.3",
+     "Archaea",
+     "Salinibaculum salinum",
+     0.887
+    ],
+    [
+     "3386963.3",
+     "Archaea",
+     "Halobacteriales archaeon Cl-PHB",
+     0.887
+    ]
+   ],
+   "best_archaea_f1": 0.935,
+   "best_bacteria_f1": 0.6,
+   "mean_top10_f1_archaea": 0.89,
+   "mean_top10_f1_bacteria": 0.592
+  },
+  "1915467.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Methanobacterium sp. UBA44",
+   "phylum": "Methanobacteriota",
+   "n_ec": 368,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "69540.4",
+     "Archaea",
+     "Methanobacterium oryzae",
+     0.934
+    ],
+    [
+     "3240853.3",
+     "Archaea",
+     "Methanobacterium nebraskense",
+     0.926
+    ],
+    [
+     "2164.140",
+     "Archaea",
+     "Methanobacterium sp.",
+     0.924
+    ],
+    [
+     "1036678.5",
+     "Archaea",
+     "Methanobacterium movilense",
+     0.92
+    ],
+    [
+     "490098.3",
+     "Archaea",
+     "Methanobacterium flexile",
+     0.92
+    ]
+   ],
+   "best_archaea_f1": 0.934,
+   "best_bacteria_f1": 0.591,
+   "mean_top10_f1_archaea": 0.92,
+   "mean_top10_f1_bacteria": 0.581
+  },
+  "2497325.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halorubrum sp. BOL3-1",
+   "phylum": "Methanobacteriota",
+   "n_ec": 421,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2739057.3",
+     "Archaea",
+     "Halorubrum salinarum",
+     0.958
+    ],
+    [
+     "29283.8",
+     "Archaea",
+     "Halorubrum distributum",
+     0.958
+    ],
+    [
+     "2518111.3",
+     "Archaea",
+     "Halorubrum sp. GN11GM_10-3_MGM",
+     0.957
+    ],
+    [
+     "425309.6",
+     "Archaea",
+     "Halorubrum ejinorense",
+     0.955
+    ],
+    [
+     "1855872.3",
+     "Archaea",
+     "Halorubrum sp. ARQ200",
+     0.954
+    ]
+   ],
+   "best_archaea_f1": 0.958,
+   "best_bacteria_f1": 0.612,
+   "mean_top10_f1_archaea": 0.952,
+   "mean_top10_f1_bacteria": 0.606
+  },
+  "1537267.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halorubrum sp. SP9",
+   "phylum": "Methanobacteriota",
+   "n_ec": 431,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1537265.3",
+     "Archaea",
+     "Halorubrum sp. SP3",
+     0.985
+    ],
+    [
+     "2282126.3",
+     "Archaea",
+     "Halorubrum sp. Atlit-8R",
+     0.961
+    ],
+    [
+     "35743.8",
+     "Archaea",
+     "Halorubrum sodomense",
+     0.955
+    ],
+    [
+     "1855872.3",
+     "Archaea",
+     "Halorubrum sp. ARQ200",
+     0.954
+    ],
+    [
+     "1855858.3",
+     "Archaea",
+     "Halorubrum sp. ASP121",
+     0.954
+    ]
+   ],
+   "best_archaea_f1": 0.985,
+   "best_bacteria_f1": 0.619,
+   "mean_top10_f1_archaea": 0.956,
+   "mean_top10_f1_bacteria": 0.611
+  },
+  "311400.5": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Thermococcus kodakarensis",
+   "phylum": "Methanobacteriota",
+   "n_ec": 385,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1295125.6",
+     "Archaea",
+     "Thermococcus sp. JCM 11816",
+     0.988
+    ],
+    [
+     "49900.4",
+     "Archaea",
+     "Thermococcus stetteri",
+     0.941
+    ],
+    [
+     "187879.5",
+     "Archaea",
+     "Thermococcus marinus",
+     0.933
+    ],
+    [
+     "2016361.3",
+     "Archaea",
+     "Thermococcus henrietii",
+     0.92
+    ],
+    [
+     "1674923.6",
+     "Archaea",
+     "Thermococcus sp. 2319x1",
+     0.916
+    ]
+   ],
+   "best_archaea_f1": 0.988,
+   "best_bacteria_f1": 0.564,
+   "mean_top10_f1_archaea": 0.921,
+   "mean_top10_f1_bacteria": 0.558
+  },
+  "1434110.5": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Methanosarcina horonobensis",
+   "phylum": "Methanobacteriota",
+   "n_ec": 448,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2213.87",
+     "Archaea",
+     "Methanosarcina sp.",
+     0.971
+    ],
+    [
+     "418010.3",
+     "Archaea",
+     "Methanosarcina subterranea",
+     0.969
+    ],
+    [
+     "3078083.4",
+     "Archaea",
+     "Methanosarcina hadiensis",
+     0.967
+    ],
+    [
+     "3439062.3",
+     "Archaea",
+     "Methanosarcina mangrovi",
+     0.962
+    ],
+    [
+     "3073890.3",
+     "Archaea",
+     "Methanosarcina baikalica",
+     0.961
+    ]
+   ],
+   "best_archaea_f1": 0.971,
+   "best_bacteria_f1": 0.604,
+   "mean_top10_f1_archaea": 0.962,
+   "mean_top10_f1_bacteria": 0.597
+  },
+  "2487746.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Haloarcula salinisoli",
+   "phylum": "Methanobacteriota",
+   "n_ec": 430,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3033387.6",
+     "Archaea",
+     "Haloarcula rara",
+     0.966
+    ],
+    [
+     "3252673.3",
+     "Archaea",
+     "Halomicroarcula sp. GCM10025894",
+     0.953
+    ],
+    [
+     "2950534.4",
+     "Archaea",
+     "Haloarcula saliterrae",
+     0.945
+    ],
+    [
+     "2950539.4",
+     "Archaea",
+     "Haloarcula onubensis",
+     0.938
+    ],
+    [
+     "1427151.3",
+     "Archaea",
+     "Haloarcula pellucida",
+     0.937
+    ]
+   ],
+   "best_archaea_f1": 0.966,
+   "best_bacteria_f1": 0.614,
+   "mean_top10_f1_archaea": 0.939,
+   "mean_top10_f1_bacteria": 0.609
+  },
+  "1429915.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Haloarcula limicola",
+   "phylum": "Methanobacteriota",
+   "n_ec": 454,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2487747.3",
+     "Archaea",
+     "Haloarcula rubra",
+     0.946
+    ],
+    [
+     "3470772.3",
+     "Archaea",
+     "Haloarcula sp. MBLA0163",
+     0.941
+    ],
+    [
+     "1427151.3",
+     "Archaea",
+     "Haloarcula pellucida",
+     0.94
+    ],
+    [
+     "2950538.3",
+     "Archaea",
+     "Haloarcula sp. S1AR25-4",
+     0.938
+    ],
+    [
+     "1429914.12",
+     "Archaea",
+     "Haloarcula salina",
+     0.934
+    ]
+   ],
+   "best_archaea_f1": 0.946,
+   "best_bacteria_f1": 0.612,
+   "mean_top10_f1_archaea": 0.933,
+   "mean_top10_f1_bacteria": 0.605
+  },
+  "1915653.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Methanomassiliicoccaceae archaeon UBA378",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 194,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1915643.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA333",
+     0.922
+    ],
+    [
+     "1915633.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA296",
+     0.879
+    ],
+    [
+     "2093355.6",
+     "Archaea",
+     "uncultured Candidatus Methanogranum sp.",
+     0.796
+    ],
+    [
+     "3228838.3",
+     "Archaea",
+     "Candidatus Methanoprimaticola sp. MG2",
+     0.789
+    ],
+    [
+     "2848114.3",
+     "Archaea",
+     "Candidatus Methanogranum gryphiswaldense",
+     0.771
+    ]
+   ],
+   "best_archaea_f1": 0.922,
+   "best_bacteria_f1": 0.52,
+   "mean_top10_f1_archaea": 0.799,
+   "mean_top10_f1_bacteria": 0.505
+  },
+  "2874846.8": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Methanoliparum sp. LAM-1",
+   "phylum": "Methanobacteriota",
+   "n_ec": 215,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2588692.3",
+     "Archaea",
+     "Candidatus Methanolliviera sp. GoM_asphalt",
+     0.806
+    ],
+    [
+     "2977098.10",
+     "Archaea",
+     "Candidatus Methanospirare jalkutatii",
+     0.717
+    ],
+    [
+     "2971472.3",
+     "Archaea",
+     "Candidatus Alkanophaga volatiphilum",
+     0.716
+    ],
+    [
+     "2971473.3",
+     "Archaea",
+     "Candidatus Alkanophaga liquidiphilum",
+     0.714
+    ],
+    [
+     "3107170.5",
+     "Archaea",
+     "Candidatus Methanospirareceae archaeon",
+     0.703
+    ]
+   ],
+   "best_archaea_f1": 0.806,
+   "best_bacteria_f1": 0.557,
+   "mean_top10_f1_archaea": 0.71,
+   "mean_top10_f1_bacteria": 0.523
+  },
+  "3252690.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Saliphagus sp. GCM10025308",
+   "phylum": "Methanobacteriota",
+   "n_ec": 406,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3252691.3",
+     "Archaea",
+     "Saliphagus sp. GCM10025317",
+     0.969
+    ],
+    [
+     "2953746.8",
+     "Archaea",
+     "Natronosalvus halobius",
+     0.934
+    ],
+    [
+     "3252692.3",
+     "Archaea",
+     "Saliphagus sp. GCM10025334",
+     0.932
+    ],
+    [
+     "2953753.6",
+     "Archaea",
+     "Natronosalvus rutilus",
+     0.929
+    ],
+    [
+     "2953881.6",
+     "Archaea",
+     "Natronosalvus vescus",
+     0.915
+    ]
+   ],
+   "best_archaea_f1": 0.969,
+   "best_bacteria_f1": 0.616,
+   "mean_top10_f1_archaea": 0.918,
+   "mean_top10_f1_bacteria": 0.602
+  },
+  "1915973.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Euryarchaeota archaeon UBA69",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 142,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1915949.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA598",
+     0.82
+    ],
+    [
+     "1915808.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA132",
+     0.747
+    ],
+    [
+     "1915935.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA557",
+     0.741
+    ],
+    [
+     "1915893.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA463",
+     0.708
+    ],
+    [
+     "1811660.5",
+     "Archaea",
+     "Marine group II euryarchaeote REDSEA-S43_B8",
+     0.689
+    ]
+   ],
+   "best_archaea_f1": 0.82,
+   "best_bacteria_f1": 0.461,
+   "mean_top10_f1_archaea": 0.692,
+   "mean_top10_f1_bacteria": 0.45
+  },
+  "1903525.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "methanogenic archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 241,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1495144.7",
+     "Archaea",
+     "methanogenic archaeon ISO4-H5",
+     0.85
+    ],
+    [
+     "1262903.3",
+     "Archaea",
+     "Methanoculleus sp. CAG:1088",
+     0.837
+    ],
+    [
+     "1915676.3",
+     "Archaea",
+     "Methanomassiliicoccaceae archaeon UBA593",
+     0.832
+    ],
+    [
+     "3018978.5",
+     "Archaea",
+     "Methanomassiliicoccales archaeon LGM-DZ1",
+     0.831
+    ],
+    [
+     "1291540.66",
+     "Archaea",
+     "Methanomethylophilus alvi",
+     0.823
+    ]
+   ],
+   "best_archaea_f1": 0.85,
+   "best_bacteria_f1": 0.556,
+   "mean_top10_f1_archaea": 0.82,
+   "mean_top10_f1_bacteria": 0.544
+  },
+  "2928968.4": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Culexmicrobium cathedralense",
+   "phylum": "Candidatus Culexarchaeota",
+   "n_ec": 193,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2928967.4",
+     "Archaea",
+     "Candidatus Culexmicrobium thermophilum",
+     0.713
+    ],
+    [
+     "2928966.4",
+     "Archaea",
+     "Candidatus Culexarchaeum nevadense",
+     0.7
+    ],
+    [
+     "2928963.3",
+     "Archaea",
+     "Candidatus Culexarchaeum yellowstonense",
+     0.667
+    ],
+    [
+     "683846.17",
+     "Archaea",
+     "Fervidicoccus fontis",
+     0.662
+    ],
+    [
+     "2056631.333",
+     "Archaea",
+     "Thermoproteota archaeon",
+     0.651
+    ]
+   ],
+   "best_archaea_f1": 0.713,
+   "best_bacteria_f1": 0.456,
+   "mean_top10_f1_archaea": 0.653,
+   "mean_top10_f1_bacteria": 0.44
+  },
+  "2081359.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Methanophagaceae archaeon GoMg1",
+   "phylum": "Methanobacteriota",
+   "n_ec": 227,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1945595.79",
+     "Archaea",
+     "Methanosarcinaceae archaeon",
+     0.799
+    ],
+    [
+     "2833508.3",
+     "Archaea",
+     "Methanomicrobia archaeon LH_S10",
+     0.765
+    ],
+    [
+     "2833511.3",
+     "Archaea",
+     "Methanomicrobia archaeon LH_S13",
+     0.764
+    ],
+    [
+     "346909.18",
+     "Archaea",
+     "uncultured Methanomicrobia archaeon",
+     0.762
+    ],
+    [
+     "2833567.3",
+     "Archaea",
+     "Nitrosotalea sp.",
+     0.752
+    ]
+   ],
+   "best_archaea_f1": 0.799,
+   "best_bacteria_f1": 0.526,
+   "mean_top10_f1_archaea": 0.753,
+   "mean_top10_f1_bacteria": 0.509
+  },
+  "183759.6": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "uncultured Methanomethylovorans sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 401,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1874706.3",
+     "Archaea",
+     "Methanolobus psychrotolerans",
+     0.927
+    ],
+    [
+     "3125781.3",
+     "Archaea",
+     "Methanolobus sp. ZRKC1",
+     0.92
+    ],
+    [
+     "3125782.3",
+     "Archaea",
+     "Methanolobus sp. WCC1",
+     0.92
+    ],
+    [
+     "2758717.13",
+     "Archaea",
+     "Methanomethylovorans sp.",
+     0.919
+    ],
+    [
+     "3136295.4",
+     "Archaea",
+     "Methanolobus sp. ZRKC5",
+     0.913
+    ]
+   ],
+   "best_archaea_f1": 0.927,
+   "best_bacteria_f1": 0.616,
+   "mean_top10_f1_archaea": 0.915,
+   "mean_top10_f1_bacteria": 0.592
+  },
+  "215774.28": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "uncultured Halobacteriales archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 303,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3074077.3",
+     "Archaea",
+     "Halodesulfurarchaeum sp. HSR-GB",
+     0.893
+    ],
+    [
+     "3100168.41",
+     "Archaea",
+     "Halobacteriota archaeon",
+     0.876
+    ],
+    [
+     "1980530.4",
+     "Archaea",
+     "Halodesulfurarchaeum sp.",
+     0.859
+    ],
+    [
+     "555874.3",
+     "Archaea",
+     "Haloplanus vescus",
+     0.818
+    ],
+    [
+     "2866382.5",
+     "Archaea",
+     "Halanaeroarchaeum sp. HSR-CO",
+     0.814
+    ]
+   ],
+   "best_archaea_f1": 0.893,
+   "best_bacteria_f1": 0.552,
+   "mean_top10_f1_archaea": 0.829,
+   "mean_top10_f1_bacteria": 0.545
+  },
+  "3071590.30": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Caldarchaeales archaeon",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 146,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3447498.3",
+     "Archaea",
+     "Candidatus Calditenuaceae archaeon GBS85_8",
+     0.76
+    ],
+    [
+     "3447496.3",
+     "Archaea",
+     "Candidatus Calditenuaceae archaeon GBS60_51",
+     0.738
+    ],
+    [
+     "3411636.3",
+     "Archaea",
+     "Candidatus Calditenuis sp. GBS_LZ",
+     0.637
+    ],
+    [
+     "3447462.3",
+     "Archaea",
+     "Candidatus Calditenuis sp. GBS70_40",
+     0.606
+    ],
+    [
+     "1935121.3",
+     "Archaea",
+     "Candidatus Geothermarchaeum rappei",
+     0.549
+    ]
+   ],
+   "best_archaea_f1": 0.76,
+   "best_bacteria_f1": 0.433,
+   "mean_top10_f1_archaea": 0.594,
+   "mean_top10_f1_bacteria": 0.421
+  },
+  "1798806.4": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Nitrosocosmicus franklandianus",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 228,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3141786.3",
+     "Archaea",
+     "Candidatus Nitrosocosmicus sp. R",
+     0.852
+    ],
+    [
+     "2109671.36",
+     "Archaea",
+     "Candidatus Nitrosocosmicus sp.",
+     0.821
+    ],
+    [
+     "2301191.3",
+     "Archaea",
+     "Nitrososphaera sp. AFS",
+     0.807
+    ],
+    [
+     "2126347.36",
+     "Archaea",
+     "uncultured Nitrososphaeraceae archaeon",
+     0.8
+    ],
+    [
+     "2448472.4",
+     "Archaea",
+     "uncultured Candidatus Nitrosocosmicus sp.",
+     0.797
+    ]
+   ],
+   "best_archaea_f1": 0.852,
+   "best_bacteria_f1": 0.503,
+   "mean_top10_f1_archaea": 0.801,
+   "mean_top10_f1_bacteria": 0.488
+  },
+  "1552990.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halosolutus halophilus",
+   "phylum": "Methanobacteriota",
+   "n_ec": 484,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2932267.3",
+     "Archaea",
+     "Halosolutus amylolyticus",
+     0.935
+    ],
+    [
+     "2055836.3",
+     "Archaea",
+     "Natronococcus pandeyae",
+     0.918
+    ],
+    [
+     "3447018.3",
+     "Archaea",
+     "Natronorubrum halobium",
+     0.918
+    ],
+    [
+     "3068275.7",
+     "Archaea",
+     "Natronococcus wangiae",
+     0.916
+    ],
+    [
+     "1052014.3",
+     "Archaea",
+     "Natronococcus roseus",
+     0.912
+    ]
+   ],
+   "best_archaea_f1": 0.935,
+   "best_bacteria_f1": 0.628,
+   "mean_top10_f1_archaea": 0.914,
+   "mean_top10_f1_bacteria": 0.615
+  },
+  "1515593.5": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halolamina litorea",
+   "phylum": "Methanobacteriota",
+   "n_ec": 363,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1480675.8",
+     "Archaea",
+     "Halolamina sediminis",
+     0.943
+    ],
+    [
+     "1853690.3",
+     "Archaea",
+     "Halolamina sp. CBA1230",
+     0.939
+    ],
+    [
+     "3421640.3",
+     "Archaea",
+     "Halolamina sp. C58",
+     0.934
+    ],
+    [
+     "699431.7",
+     "Archaea",
+     "Halolamina pelagica",
+     0.932
+    ],
+    [
+     "2715752.3",
+     "Archaea",
+     "Halolamina sp. R1-12",
+     0.927
+    ]
+   ],
+   "best_archaea_f1": 0.943,
+   "best_bacteria_f1": 0.605,
+   "mean_top10_f1_archaea": 0.915,
+   "mean_top10_f1_bacteria": 0.592
+  },
+  "2268142.49": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Ignisphaera sp.",
+   "phylum": "Thermoproteota",
+   "n_ec": 206,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "529699.3",
+     "Archaea",
+     "uncultured Ignisphaera sp.",
+     0.873
+    ],
+    [
+     "3050454.5",
+     "Archaea",
+     "Ignisphaera cupida",
+     0.818
+    ],
+    [
+     "1779368.4",
+     "Archaea",
+     "Candidatus Bathyarchaeota archaeon B24",
+     0.64
+    ],
+    [
+     "53426.3",
+     "Archaea",
+     "Sulfophobococcus zilligii",
+     0.605
+    ],
+    [
+     "274044.3",
+     "Archaea",
+     "uncultured Thermofilaceae archaeon",
+     0.599
+    ]
+   ],
+   "best_archaea_f1": 0.873,
+   "best_bacteria_f1": 0.469,
+   "mean_top10_f1_archaea": 0.646,
+   "mean_top10_f1_bacteria": 0.456
+  },
+  "60847.28": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halogeometricum borinquense",
+   "phylum": "Methanobacteriota",
+   "n_ec": 466,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2246.41",
+     "Archaea",
+     "Haloferax volcanii",
+     0.92
+    ],
+    [
+     "1109010.5",
+     "Archaea",
+     "Haloferax chudinovii",
+     0.916
+    ],
+    [
+     "555875.3",
+     "Archaea",
+     "Halogeometricum limi",
+     0.908
+    ],
+    [
+     "3388425.4",
+     "Archaea",
+     "Haloferax sp. YSMS24",
+     0.907
+    ],
+    [
+     "222984.10",
+     "Archaea",
+     "Natrinema altunense",
+     0.904
+    ]
+   ],
+   "best_archaea_f1": 0.92,
+   "best_bacteria_f1": 0.624,
+   "mean_top10_f1_archaea": 0.907,
+   "mean_top10_f1_bacteria": 0.616
+  },
+  "3386286.4": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Natrialbaceae archaeon A-chndr2",
+   "phylum": "Methanobacteriota",
+   "n_ec": 416,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2961994.5",
+     "Archaea",
+     "Natronosalvus amylolyticus",
+     0.986
+    ],
+    [
+     "3386284.3",
+     "Archaea",
+     "Natrialbaceae archaeon A-CW2",
+     0.983
+    ],
+    [
+     "2979988.4",
+     "Archaea",
+     "Natronosalvus hydrolyticus",
+     0.96
+    ],
+    [
+     "2953881.6",
+     "Archaea",
+     "Natronosalvus vescus",
+     0.928
+    ],
+    [
+     "2953746.8",
+     "Archaea",
+     "Natronosalvus halobius",
+     0.921
+    ]
+   ],
+   "best_archaea_f1": 0.986,
+   "best_bacteria_f1": 0.611,
+   "mean_top10_f1_archaea": 0.935,
+   "mean_top10_f1_bacteria": 0.603
+  },
+  "2937524.4": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halorussus gelatinilyticus",
+   "phylum": "Methanobacteriota",
+   "n_ec": 415,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "660515.3",
+     "Archaea",
+     "Halorussus rarus",
+     0.928
+    ],
+    [
+     "2953750.7",
+     "Archaea",
+     "Halorussus salilacus",
+     0.923
+    ],
+    [
+     "3034025.10",
+     "Archaea",
+     "Halorussus caseinilyticus",
+     0.923
+    ],
+    [
+     "3034024.8",
+     "Archaea",
+     "Halorussus lipolyticus",
+     0.922
+    ],
+    [
+     "2505976.3",
+     "Archaea",
+     "Halorussus marinus",
+     0.919
+    ]
+   ],
+   "best_archaea_f1": 0.928,
+   "best_bacteria_f1": 0.621,
+   "mean_top10_f1_archaea": 0.918,
+   "mean_top10_f1_bacteria": 0.608
+  },
+  "370324.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Natrinema longum",
+   "phylum": "Methanobacteriota",
+   "n_ec": 447,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "373386.4",
+     "Archaea",
+     "Natrinema ejinorense",
+     0.971
+    ],
+    [
+     "121872.8",
+     "Archaea",
+     "Natrinema thermotolerans",
+     0.948
+    ],
+    [
+     "2878680.9",
+     "Archaea",
+     "Natrinema sp. DC36",
+     0.947
+    ],
+    [
+     "2961598.5",
+     "Archaea",
+     "Natrinema marinum",
+     0.947
+    ],
+    [
+     "301967.3",
+     "Archaea",
+     "Natrinema saccharevitans",
+     0.942
+    ]
+   ],
+   "best_archaea_f1": 0.971,
+   "best_bacteria_f1": 0.622,
+   "mean_top10_f1_archaea": 0.945,
+   "mean_top10_f1_bacteria": 0.612
+  },
+  "3447498.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Calditenuaceae archaeon GBS85_8",
+   "phylum": "Nitrososphaerota",
+   "n_ec": 162,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3447496.3",
+     "Archaea",
+     "Candidatus Calditenuaceae archaeon GBS60_51",
+     0.965
+    ],
+    [
+     "3071590.30",
+     "Archaea",
+     "Candidatus Caldarchaeales archaeon",
+     0.76
+    ],
+    [
+     "3411636.3",
+     "Archaea",
+     "Candidatus Calditenuis sp. GBS_LZ",
+     0.685
+    ],
+    [
+     "1052827.5",
+     "Archaea",
+     "Candidatus Calditenuaceae archaeon SCGC AAA471-E14",
+     0.639
+    ],
+    [
+     "3447462.3",
+     "Archaea",
+     "Candidatus Calditenuis sp. GBS70_40",
+     0.639
+    ]
+   ],
+   "best_archaea_f1": 0.965,
+   "best_bacteria_f1": 0.476,
+   "mean_top10_f1_archaea": 0.656,
+   "mean_top10_f1_bacteria": 0.459
+  },
+  "3033939.5": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halomarina ordinaria",
+   "phylum": "Methanobacteriota",
+   "n_ec": 428,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3033386.11",
+     "Archaea",
+     "Halomarina halobia",
+     0.905
+    ],
+    [
+     "2961599.4",
+     "Archaea",
+     "Halomarina pelagica",
+     0.901
+    ],
+    [
+     "2961595.6",
+     "Archaea",
+     "Halomarina litorea",
+     0.894
+    ],
+    [
+     "1872699.4",
+     "Archaea",
+     "Halomarina salina",
+     0.893
+    ],
+    [
+     "2938695.4",
+     "Archaea",
+     "Halorussus limi",
+     0.89
+    ]
+   ],
+   "best_archaea_f1": 0.905,
+   "best_bacteria_f1": 0.624,
+   "mean_top10_f1_archaea": 0.891,
+   "mean_top10_f1_bacteria": 0.608
+  },
+  "2896368.8": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halobacterium sp. KA-6",
+   "phylum": "Methanobacteriota",
+   "n_ec": 423,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1407499.23",
+     "Archaea",
+     "Halobacterium hubeiense",
+     0.94
+    ],
+    [
+     "1341552.6",
+     "Archaea",
+     "Halobacterium rubrum",
+     0.932
+    ],
+    [
+     "3108497.4",
+     "Archaea",
+     "Halobacterium yunchengense",
+     0.93
+    ],
+    [
+     "2243.17",
+     "Archaea",
+     "Halobacterium sp.",
+     0.926
+    ],
+    [
+     "355548.5",
+     "Archaea",
+     "Halobacterium jilantaiense",
+     0.919
+    ]
+   ],
+   "best_archaea_f1": 0.94,
+   "best_bacteria_f1": 0.614,
+   "mean_top10_f1_archaea": 0.918,
+   "mean_top10_f1_bacteria": 0.606
+  },
+  "2666344.94": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Poseidonia sp.",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 168,
+   "top10_archaea": 10,
+   "top25_archaea": 23,
+   "nearest": [
+    [
+     "1915863.7",
+     "Archaea",
+     "Candidatus Poseidonia alphae",
+     0.795
+    ],
+    [
+     "114243.71",
+     "Archaea",
+     "uncultured euryarchaeote",
+     0.77
+    ],
+    [
+     "1915808.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA132",
+     0.65
+    ],
+    [
+     "1915973.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA69",
+     0.645
+    ],
+    [
+     "1915935.3",
+     "Archaea",
+     "Euryarchaeota archaeon UBA557",
+     0.644
+    ]
+   ],
+   "best_archaea_f1": 0.795,
+   "best_bacteria_f1": 0.535,
+   "mean_top10_f1_archaea": 0.656,
+   "mean_top10_f1_bacteria": 0.499
+  },
+  "2080321.24": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Haloferacaceae archaeon",
+   "phylum": "Methanobacteriota",
+   "n_ec": 413,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1364940.6",
+     "Archaea",
+     "Halobium salinum",
+     0.913
+    ],
+    [
+     "2283527.3",
+     "Archaea",
+     "Haloprofundus halophilus",
+     0.909
+    ],
+    [
+     "3031916.8",
+     "Archaea",
+     "Halobaculum limi",
+     0.899
+    ],
+    [
+     "555875.3",
+     "Archaea",
+     "Halogeometricum limi",
+     0.898
+    ],
+    [
+     "2876193.5",
+     "Archaea",
+     "Haloprofundus salinisoli",
+     0.897
+    ]
+   ],
+   "best_archaea_f1": 0.913,
+   "best_bacteria_f1": 0.602,
+   "mean_top10_f1_archaea": 0.899,
+   "mean_top10_f1_bacteria": 0.597
+  },
+  "261388.7": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Ferroplasma sp. Type II",
+   "phylum": "Thermoplasmatota",
+   "n_ec": 349,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "74969.9",
+     "Archaea",
+     "Ferroplasma acidiphilum",
+     0.945
+    ],
+    [
+     "2591003.43",
+     "Archaea",
+     "Ferroplasma sp.",
+     0.927
+    ],
+    [
+     "1872114.21",
+     "Archaea",
+     "Acidiplasma sp.",
+     0.925
+    ],
+    [
+     "1295373.3",
+     "Archaea",
+     "Acidiplasma cupricumulans",
+     0.922
+    ],
+    [
+     "1122961.3",
+     "Archaea",
+     "Picrophilus oshimae",
+     0.852
+    ]
+   ],
+   "best_archaea_f1": 0.945,
+   "best_bacteria_f1": 0.567,
+   "mean_top10_f1_archaea": 0.834,
+   "mean_top10_f1_bacteria": 0.553
+  },
+  "1702103.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halomicrococcus gelatinilyticus",
+   "phylum": "Methanobacteriota",
+   "n_ec": 434,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2953750.7",
+     "Archaea",
+     "Halorussus salilacus",
+     0.917
+    ],
+    [
+     "3034025.10",
+     "Archaea",
+     "Halorussus caseinilyticus",
+     0.917
+    ],
+    [
+     "3421651.3",
+     "Archaea",
+     "Halorussus sp. AFM4",
+     0.907
+    ],
+    [
+     "1419050.3",
+     "Archaea",
+     "Natribaculum breve",
+     0.907
+    ],
+    [
+     "660515.3",
+     "Archaea",
+     "Halorussus rarus",
+     0.905
+    ]
+   ],
+   "best_archaea_f1": 0.917,
+   "best_bacteria_f1": 0.608,
+   "mean_top10_f1_archaea": 0.907,
+   "mean_top10_f1_bacteria": 0.599
+  },
+  "2902623.6": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halobacterium wangiae",
+   "phylum": "Methanobacteriota",
+   "n_ec": 400,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3108497.4",
+     "Archaea",
+     "Halobacterium yunchengense",
+     0.922
+    ],
+    [
+     "2902624.6",
+     "Archaea",
+     "Halobacterium zhouii",
+     0.916
+    ],
+    [
+     "1341552.6",
+     "Archaea",
+     "Halobacterium rubrum",
+     0.916
+    ],
+    [
+     "355548.5",
+     "Archaea",
+     "Halobacterium jilantaiense",
+     0.915
+    ],
+    [
+     "2962671.7",
+     "Archaea",
+     "Halorarius halobius",
+     0.899
+    ]
+   ],
+   "best_archaea_f1": 0.922,
+   "best_bacteria_f1": 0.611,
+   "mean_top10_f1_archaea": 0.904,
+   "mean_top10_f1_bacteria": 0.597
+  },
+  "57705.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halomicrobium mukohataei",
+   "phylum": "Methanobacteriota",
+   "n_ec": 454,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3242663.3",
+     "Archaea",
+     "Halomicrobium sp. HM KBTZ05",
+     0.978
+    ],
+    [
+     "2610902.3",
+     "Archaea",
+     "Halomicrobium sp. LC1Hm",
+     0.978
+    ],
+    [
+     "1069082.6",
+     "Archaea",
+     "Halomicrobium katesii",
+     0.975
+    ],
+    [
+     "2778916.3",
+     "Archaea",
+     "Halomicrobium sp. IBSBa",
+     0.972
+    ],
+    [
+     "2487746.3",
+     "Archaea",
+     "Haloarcula salinisoli",
+     0.919
+    ]
+   ],
+   "best_archaea_f1": 0.978,
+   "best_bacteria_f1": 0.621,
+   "mean_top10_f1_archaea": 0.939,
+   "mean_top10_f1_bacteria": 0.611
+  },
+  "2996466.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halobellus rubicundus",
+   "phylum": "Methanobacteriota",
+   "n_ec": 402,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3421647.3",
+     "Archaea",
+     "Halobellus sp. EA9",
+     0.959
+    ],
+    [
+     "755310.3",
+     "Archaea",
+     "Halobellus litoreus",
+     0.937
+    ],
+    [
+     "2592614.3",
+     "Archaea",
+     "Halobellus captivus",
+     0.929
+    ],
+    [
+     "1433523.3",
+     "Archaea",
+     "Halorubrum laminariae",
+     0.927
+    ],
+    [
+     "3075123.5",
+     "Archaea",
+     "Halobellus marinus",
+     0.927
+    ]
+   ],
+   "best_archaea_f1": 0.959,
+   "best_bacteria_f1": 0.596,
+   "mean_top10_f1_archaea": 0.925,
+   "mean_top10_f1_bacteria": 0.591
+  },
+  "3439094.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Candidatus Flexarchaeum multiprotrusionis",
+   "phylum": "Candidatus Hodarchaeota",
+   "n_ec": 215,
+   "top10_archaea": 10,
+   "top25_archaea": 24,
+   "nearest": [
+    [
+     "3439093.3",
+     "Archaea",
+     "Candidatus Margulisarchaeum peptidophila",
+     0.664
+    ],
+    [
+     "2876572.6",
+     "Archaea",
+     "Candidatus Heimdallarchaeum endolithica",
+     0.599
+    ],
+    [
+     "2876573.6",
+     "Archaea",
+     "Candidatus Heimdallarchaeum aukensis",
+     0.583
+    ],
+    [
+     "2594042.3",
+     "Archaea",
+     "Promethearchaeum syntrophicum",
+     0.574
+    ],
+    [
+     "3456187.7",
+     "Archaea",
+     "Candidatus Heimdallarchaeaceae archaeon",
+     0.564
+    ]
+   ],
+   "best_archaea_f1": 0.664,
+   "best_bacteria_f1": 0.49,
+   "mean_top10_f1_archaea": 0.568,
+   "mean_top10_f1_bacteria": 0.483
+  },
+  "2871694.9": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Natrinema sp. SYSU A 869",
+   "phylum": "Methanobacteriota",
+   "n_ec": 474,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "2878679.8",
+     "Archaea",
+     "Natrinema amylolyticum",
+     0.945
+    ],
+    [
+     "1710539.3",
+     "Archaea",
+     "Natrinema zhouii",
+     0.942
+    ],
+    [
+     "88724.5",
+     "Archaea",
+     "Natrinema versiforme",
+     0.931
+    ],
+    [
+     "3384159.4",
+     "Archaea",
+     "Natrinema sp. 74",
+     0.928
+    ],
+    [
+     "2741724.3",
+     "Archaea",
+     "Haloterrigena gelatinilytica",
+     0.927
+    ]
+   ],
+   "best_archaea_f1": 0.945,
+   "best_bacteria_f1": 0.615,
+   "mean_top10_f1_archaea": 0.929,
+   "mean_top10_f1_bacteria": 0.611
+  },
+  "1670458.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Haloarchaeobius baliensis",
+   "phylum": "Methanobacteriota",
+   "n_ec": 435,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "1198298.4",
+     "Archaea",
+     "Haloarchaeobius salinus",
+     0.952
+    ],
+    [
+     "996166.12",
+     "Archaea",
+     "Haloarchaeobius iranensis",
+     0.94
+    ],
+    [
+     "2978732.5",
+     "Archaea",
+     "Haloarchaeobius sp. HME9146",
+     0.932
+    ],
+    [
+     "3446118.3",
+     "Archaea",
+     "Haloarchaeobius marinus",
+     0.925
+    ],
+    [
+     "3446116.3",
+     "Archaea",
+     "Haloarchaeobius ordinarius",
+     0.92
+    ]
+   ],
+   "best_archaea_f1": 0.952,
+   "best_bacteria_f1": 0.601,
+   "mean_top10_f1_archaea": 0.923,
+   "mean_top10_f1_bacteria": 0.595
+  },
+  "755311.3": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Natronoarchaeum rubrum",
+   "phylum": "Methanobacteriota",
+   "n_ec": 425,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "926360.5",
+     "Archaea",
+     "Natronoarchaeum mannanilyticum",
+     0.956
+    ],
+    [
+     "558529.3",
+     "Archaea",
+     "Natronoarchaeum philippinense",
+     0.927
+    ],
+    [
+     "3033387.6",
+     "Archaea",
+     "Haloarcula rara",
+     0.914
+    ],
+    [
+     "3252673.3",
+     "Archaea",
+     "Halomicroarcula sp. GCM10025894",
+     0.913
+    ],
+    [
+     "2487746.3",
+     "Archaea",
+     "Haloarcula salinisoli",
+     0.912
+    ]
+   ],
+   "best_archaea_f1": 0.956,
+   "best_bacteria_f1": 0.605,
+   "mean_top10_f1_archaea": 0.915,
+   "mean_top10_f1_bacteria": 0.597
+  },
+  "2018670.7": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Salinarchaeum sp.",
+   "phylum": "Methanobacteriota",
+   "n_ec": 318,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "3421641.3",
+     "Archaea",
+     "Haloplanus sp. C73",
+     0.834
+    ],
+    [
+     "2750669.3",
+     "Archaea",
+     "Natronomonas salinimetallica",
+     0.831
+    ],
+    [
+     "1604004.17",
+     "Archaea",
+     "Halanaeroarchaeum sulfurireducens",
+     0.828
+    ],
+    [
+     "1198300.3",
+     "Archaea",
+     "Salinirussus salinus",
+     0.826
+    ],
+    [
+     "3402277.3",
+     "Archaea",
+     "Halorubrum sp. SY-15",
+     0.826
+    ]
+   ],
+   "best_archaea_f1": 0.834,
+   "best_bacteria_f1": 0.571,
+   "mean_top10_f1_archaea": 0.825,
+   "mean_top10_f1_bacteria": 0.559
+  },
+  "2979993.4": {
+   "why": "control_archaea_random",
+   "label": "Archaea",
+   "species": "Halobacteria archaeon HArc-gm2",
+   "phylum": "Methanobacteriota",
+   "n_ec": 444,
+   "top10_archaea": 10,
+   "top25_archaea": 25,
+   "nearest": [
+    [
+     "767519.3",
+     "Archaea",
+     "Halomicrobium zhouii",
+     0.979
+    ],
+    [
+     "2878391.5",
+     "Archaea",
+     "Halomicrobium salinisoli",
+     0.926
+    ],
+    [
+     "2610902.3",
+     "Archaea",
+     "Halomicrobium sp. LC1Hm",
+     0.924
+    ],
+    [
+     "1586233.4",
+     "Archaea",
+     "Halomicrobium urmianum",
+     0.922
+    ],
+    [
+     "3242663.3",
+     "Archaea",
+     "Halomicrobium sp. HM KBTZ05",
+     0.922
+    ]
+   ],
+   "best_archaea_f1": 0.979,
+   "best_bacteria_f1": 0.618,
+   "mean_top10_f1_archaea": 0.926,
+   "mean_top10_f1_bacteria": 0.609
+  },
+  "1674897.4": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Syntrophobacterales bacterium Delta_03",
+   "phylum": "Thermodesulfobacteriota",
+   "n_ec": 351,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1961429.3",
+     "Bacteria",
+     "Syntrophaceae bacterium UBA4054",
+     0.732
+    ],
+    [
+     "2052184.81",
+     "Bacteria",
+     "Syntrophaceae bacterium",
+     0.731
+    ],
+    [
+     "2964540.98",
+     "Bacteria",
+     "Smithellaceae bacterium",
+     0.714
+    ],
+    [
+     "1678137.4",
+     "Bacteria",
+     "Smithella sp. M82",
+     0.709
+    ],
+    [
+     "293303.30",
+     "Bacteria",
+     "uncultured Syntrophaceae bacterium",
+     0.707
+    ]
+   ],
+   "best_archaea_f1": 0.571,
+   "best_bacteria_f1": 0.732,
+   "mean_top10_f1_archaea": 0.52,
+   "mean_top10_f1_bacteria": 0.707
+  },
+  "904071.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "uncultured Caldisericum sp.",
+   "phylum": "Caldisericota",
+   "n_ec": 263,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2499687.11",
+     "Bacteria",
+     "Caldisericum sp.",
+     0.849
+    ],
+    [
+     "1953180.3",
+     "Bacteria",
+     "Caldiserica bacterium UBA4770",
+     0.828
+    ],
+    [
+     "904955.10",
+     "Bacteria",
+     "uncultured Caldisericales bacterium",
+     0.806
+    ],
+    [
+     "2820293.20",
+     "Bacteria",
+     "Caldisericaceae bacterium",
+     0.794
+    ],
+    [
+     "693075.9",
+     "Bacteria",
+     "Caldisericum exile",
+     0.79
+    ]
+   ],
+   "best_archaea_f1": 0.477,
+   "best_bacteria_f1": 0.849,
+   "mean_top10_f1_archaea": 0.454,
+   "mean_top10_f1_bacteria": 0.74
+  },
+  "2678889.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Anaerosacchariphilus sp.",
+   "phylum": "Bacillota",
+   "n_ec": 449,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3133166.3",
+     "Bacteria",
+     "Laedolimicola intestinihominis",
+     0.952
+    ],
+    [
+     "2981771.5",
+     "Bacteria",
+     "Laedolimicola ammoniilytica",
+     0.945
+    ],
+    [
+     "1965555.3",
+     "Bacteria",
+     "Lachnoclostridium sp. An131",
+     0.886
+    ],
+    [
+     "2885259.9",
+     "Bacteria",
+     "Blautia sp. DFI.4.84",
+     0.865
+    ],
+    [
+     "2109334.3",
+     "Bacteria",
+     "Blautia sp. SG-772",
+     0.865
+    ]
+   ],
+   "best_archaea_f1": 0.578,
+   "best_bacteria_f1": 0.952,
+   "mean_top10_f1_archaea": 0.536,
+   "mean_top10_f1_bacteria": 0.882
+  },
+  "242230.15": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Eggerthella sinensis",
+   "phylum": "Actinomycetota",
+   "n_ec": 465,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1871008.3",
+     "Bacteria",
+     "Eggerthella timonensis",
+     0.96
+    ],
+    [
+     "84112.751",
+     "Bacteria",
+     "Eggerthella lenta",
+     0.939
+    ],
+    [
+     "2871986.3",
+     "Bacteria",
+     "Gordonibacter sp. RACS_AR49",
+     0.939
+    ],
+    [
+     "2872005.3",
+     "Bacteria",
+     "Gordonibacter sp. RACS_AR68",
+     0.935
+    ],
+    [
+     "1335613.91",
+     "Bacteria",
+     "Gordonibacter urolithinfaciens",
+     0.935
+    ]
+   ],
+   "best_archaea_f1": 0.592,
+   "best_bacteria_f1": 0.96,
+   "mean_top10_f1_archaea": 0.551,
+   "mean_top10_f1_bacteria": 0.932
+  },
+  "1227551.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Meiothermus granaticius",
+   "phylum": "Deinococcota",
+   "n_ec": 564,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1227553.3",
+     "Bacteria",
+     "Meiothermus hypogaeus",
+     0.906
+    ],
+    [
+     "2817942.3",
+     "Bacteria",
+     "Meiothermus sp. CFH 77666",
+     0.9
+    ],
+    [
+     "873128.8",
+     "Bacteria",
+     "Meiothermus sp. Pnk-1",
+     0.898
+    ],
+    [
+     "52022.5",
+     "Bacteria",
+     "Allomeiothermus silvanus",
+     0.898
+    ],
+    [
+     "1644118.3",
+     "Bacteria",
+     "Calidithermus roseus",
+     0.897
+    ]
+   ],
+   "best_archaea_f1": 0.598,
+   "best_bacteria_f1": 0.906,
+   "mean_top10_f1_archaea": 0.577,
+   "mean_top10_f1_bacteria": 0.892
+  },
+  "2982690.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Macrococcus capreoli",
+   "phylum": "Bacillota",
+   "n_ec": 525,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2875764.38",
+     "Bacteria",
+     "Macrococcus armenti",
+     0.921
+    ],
+    [
+     "1855823.21",
+     "Bacteria",
+     "Macrococcoides canis",
+     0.916
+    ],
+    [
+     "1903056.8",
+     "Bacteria",
+     "Macrococcoides bohemicum",
+     0.913
+    ],
+    [
+     "69966.78",
+     "Bacteria",
+     "Macrococcoides caseolyticum",
+     0.912
+    ],
+    [
+     "3395467.3",
+     "Bacteria",
+     "Macrococcus animalis",
+     0.909
+    ]
+   ],
+   "best_archaea_f1": 0.56,
+   "best_bacteria_f1": 0.921,
+   "mean_top10_f1_archaea": 0.547,
+   "mean_top10_f1_bacteria": 0.896
+  },
+  "1423745.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Fructilactobacillus florum",
+   "phylum": "Bacillota",
+   "n_ec": 287,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1614.23",
+     "Bacteria",
+     "Fructilactobacillus fructivorans",
+     0.909
+    ],
+    [
+     "2940297.6",
+     "Bacteria",
+     "Fructilactobacillus carniphilus",
+     0.896
+    ],
+    [
+     "2940299.4",
+     "Bacteria",
+     "Fructilactobacillus cliffordii",
+     0.894
+    ],
+    [
+     "3242688.3",
+     "Bacteria",
+     "Fructilactobacillus frigidiflavus",
+     0.876
+    ],
+    [
+     "2923364.4",
+     "Bacteria",
+     "Apilactobacillus apisilvae",
+     0.855
+    ]
+   ],
+   "best_archaea_f1": 0.456,
+   "best_bacteria_f1": 0.909,
+   "mean_top10_f1_archaea": 0.436,
+   "mean_top10_f1_bacteria": 0.861
+  },
+  "3142759.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Lachnospiraceae bacterium 48-42",
+   "phylum": "Bacillota",
+   "n_ec": 485,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3142751.3",
+     "Bacteria",
+     "Lachnospiraceae bacterium 42-17",
+     0.899
+    ],
+    [
+     "3142764.3",
+     "Bacteria",
+     "Lachnospiraceae bacterium 62-26",
+     0.895
+    ],
+    [
+     "3142757.3",
+     "Bacteria",
+     "Lachnospiraceae bacterium 48-21",
+     0.881
+    ],
+    [
+     "3112621.3",
+     "Bacteria",
+     "Sporofaciens sp. JLR.KK001",
+     0.875
+    ],
+    [
+     "3142763.3",
+     "Bacteria",
+     "Lachnospiraceae bacterium 56-18",
+     0.871
+    ]
+   ],
+   "best_archaea_f1": 0.566,
+   "best_bacteria_f1": 0.899,
+   "mean_top10_f1_archaea": 0.535,
+   "mean_top10_f1_bacteria": 0.872
+  },
+  "2809031.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Marinitoga aeolica",
+   "phylum": "Thermotogota",
+   "n_ec": 441,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1755814.5",
+     "Bacteria",
+     "Marinitoga sp. 38H-ov",
+     0.94
+    ],
+    [
+     "1428449.13",
+     "Bacteria",
+     "Marinitoga sp. 1197",
+     0.938
+    ],
+    [
+     "2201189.3",
+     "Bacteria",
+     "Marinitoga lauensis",
+     0.935
+    ],
+    [
+     "1122195.4",
+     "Bacteria",
+     "Marinitoga hydrogenitolerans",
+     0.934
+    ],
+    [
+     "1428448.5",
+     "Bacteria",
+     "Marinitoga sp. 1155",
+     0.927
+    ]
+   ],
+   "best_archaea_f1": 0.563,
+   "best_bacteria_f1": 0.94,
+   "mean_top10_f1_archaea": 0.556,
+   "mean_top10_f1_bacteria": 0.895
+  },
+  "2827235.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Erythrobacter ani",
+   "phylum": "Pseudomonadota",
+   "n_ec": 591,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3349631.3",
+     "Bacteria",
+     "Qipengyuania algicola",
+     0.94
+    ],
+    [
+     "2013670.3",
+     "Bacteria",
+     "Alphaproteobacteria bacterium HGW-Alphaproteobacteria-7",
+     0.927
+    ],
+    [
+     "255984.3",
+     "Bacteria",
+     "Qipengyuania aquimaris",
+     0.926
+    ],
+    [
+     "3032592.8",
+     "Bacteria",
+     "Altererythrobacter arenosus",
+     0.917
+    ],
+    [
+     "361183.4",
+     "Bacteria",
+     "Altererythrobacter epoxidivorans",
+     0.916
+    ]
+   ],
+   "best_archaea_f1": 0.688,
+   "best_bacteria_f1": 0.94,
+   "mean_top10_f1_archaea": 0.596,
+   "mean_top10_f1_bacteria": 0.911
+  },
+  "3363961.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Cryptosporangium sp. NPDC048952",
+   "phylum": "Actinomycetota",
+   "n_ec": 776,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "134849.3",
+     "Bacteria",
+     "Cryptosporangium aurantiacum",
+     0.921
+    ],
+    [
+     "2792083.3",
+     "Bacteria",
+     "Actinoplanes aureus",
+     0.855
+    ],
+    [
+     "135947.3",
+     "Bacteria",
+     "Actinoplanes awajinensis",
+     0.843
+    ],
+    [
+     "715473.3",
+     "Bacteria",
+     "Amycolatopsis acidiphila",
+     0.843
+    ],
+    [
+     "2939490.3",
+     "Bacteria",
+     "Paractinoplanes aksuensis",
+     0.842
+    ]
+   ],
+   "best_archaea_f1": 0.578,
+   "best_bacteria_f1": 0.921,
+   "mean_top10_f1_archaea": 0.559,
+   "mean_top10_f1_bacteria": 0.851
+  },
+  "568603.4": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Jeotgalicoccus nanhaiensis",
+   "phylum": "Bacillota",
+   "n_ec": 482,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2921494.3",
+     "Bacteria",
+     "Jeotgalicoccus sp. FSL K6-3177",
+     0.979
+    ],
+    [
+     "157227.7",
+     "Bacteria",
+     "Jeotgalicoccus halotolerans",
+     0.973
+    ],
+    [
+     "2708346.3",
+     "Bacteria",
+     "Jeotgalicoccus sp. WY2",
+     0.961
+    ],
+    [
+     "1122129.6",
+     "Bacteria",
+     "Jeotgalicoccus psychrophilus",
+     0.956
+    ],
+    [
+     "709510.3",
+     "Bacteria",
+     "Jeotgalicoccus aerolatus",
+     0.955
+    ]
+   ],
+   "best_archaea_f1": 0.581,
+   "best_bacteria_f1": 0.979,
+   "mean_top10_f1_archaea": 0.565,
+   "mean_top10_f1_bacteria": 0.945
+  },
+  "39060.15": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Desulfoscipio geothermicus",
+   "phylum": "Bacillota",
+   "n_ec": 441,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "182264.3",
+     "Bacteria",
+     "Sporotomaculum syntrophicum",
+     0.915
+    ],
+    [
+     "3144975.4",
+     "Bacteria",
+     "Desulfoscipio sp. L",
+     0.861
+    ],
+    [
+     "2736299.3",
+     "Bacteria",
+     "Syntrophothermus sp.",
+     0.856
+    ],
+    [
+     "1294023.3",
+     "Bacteria",
+     "Syntrophomonas palmitatica",
+     0.853
+    ],
+    [
+     "2787620.3",
+     "Bacteria",
+     "Desulfallas sp. Bu1-1",
+     0.849
+    ]
+   ],
+   "best_archaea_f1": 0.602,
+   "best_bacteria_f1": 0.915,
+   "mean_top10_f1_archaea": 0.59,
+   "mean_top10_f1_bacteria": 0.855
+  },
+  "2013842.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Synergistetes bacterium HGW-Synergistetes-1",
+   "phylum": "Synergistota",
+   "n_ec": 378,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3397570.3",
+     "Bacteria",
+     "Synergistaceae bacterium DZ-S5",
+     0.918
+    ],
+    [
+     "2006111.3",
+     "Bacteria",
+     "Caenicola nitritireducens",
+     0.918
+    ],
+    [
+     "1674908.5",
+     "Bacteria",
+     "Synergistales bacterium Syner_03",
+     0.885
+    ],
+    [
+     "2053624.170",
+     "Bacteria",
+     "Synergistaceae bacterium",
+     0.873
+    ],
+    [
+     "2754.52",
+     "Bacteria",
+     "Synergistes jonesii",
+     0.821
+    ]
+   ],
+   "best_archaea_f1": 0.55,
+   "best_bacteria_f1": 0.918,
+   "mean_top10_f1_archaea": 0.522,
+   "mean_top10_f1_bacteria": 0.842
+  },
+  "2044594.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Delongbacteria bacterium",
+   "phylum": "Candidatus Delongiibacteriota",
+   "n_ec": 287,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1702214.45",
+     "Bacteria",
+     "Candidatus [Bacteroides] periocalifornicus",
+     0.646
+    ],
+    [
+     "3064664.11",
+     "Bacteria",
+     "Candidatus Cloacimonadaceae bacterium",
+     0.631
+    ],
+    [
+     "2941335.3",
+     "Bacteria",
+     "Odoribacter lunatus",
+     0.631
+    ],
+    [
+     "2952975.78",
+     "Bacteria",
+     "Tenuifilaceae bacterium",
+     0.631
+    ],
+    [
+     "1797343.3",
+     "Bacteria",
+     "Bacteroidetes bacterium GWF2_35_48",
+     0.625
+    ]
+   ],
+   "best_archaea_f1": 0.493,
+   "best_bacteria_f1": 0.646,
+   "mean_top10_f1_archaea": 0.464,
+   "mean_top10_f1_bacteria": 0.626
+  },
+  "3027808.8": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Mycobacterium wuenschmannii",
+   "phylum": "Actinomycetota",
+   "n_ec": 692,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1964395.3",
+     "Bacteria",
+     "Mycobacterium ahvazicum",
+     0.938
+    ],
+    [
+     "2943498.4",
+     "Bacteria",
+     "Candidatus Mycobacterium methanotrophicum",
+     0.922
+    ],
+    [
+     "67081.11",
+     "Bacteria",
+     "Mycolicibacterium alvei",
+     0.922
+    ],
+    [
+     "2835306.3",
+     "Bacteria",
+     "Mycolicibacter acidiphilus",
+     0.921
+    ],
+    [
+     "1774.91",
+     "Bacteria",
+     "Mycobacteroides chelonae",
+     0.92
+    ]
+   ],
+   "best_archaea_f1": 0.592,
+   "best_bacteria_f1": 0.938,
+   "mean_top10_f1_archaea": 0.58,
+   "mean_top10_f1_bacteria": 0.91
+  },
+  "2053503.118": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Aquificaceae bacterium",
+   "phylum": "Aquificota",
+   "n_ec": 396,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1632019.3",
+     "Bacteria",
+     "Pampinifervens florentissimum",
+     0.937
+    ],
+    [
+     "1632018.3",
+     "Bacteria",
+     "Pampinifervens diazotrophicum",
+     0.929
+    ],
+    [
+     "92642.4",
+     "Bacteria",
+     "Hydrogenobacter subterraneus",
+     0.92
+    ],
+    [
+     "3136723.3",
+     "Bacteria",
+     "Hydrogenobacter sp. RSW1",
+     0.915
+    ],
+    [
+     "381751.3",
+     "Bacteria",
+     "Thermocrinis minervae",
+     0.913
+    ]
+   ],
+   "best_archaea_f1": 0.647,
+   "best_bacteria_f1": 0.937,
+   "mean_top10_f1_archaea": 0.579,
+   "mean_top10_f1_bacteria": 0.914
+  },
+  "2861190.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Hyalangium versicolor",
+   "phylum": "Myxococcota",
+   "n_ec": 750,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "394092.4",
+     "Bacteria",
+     "Hyalangium gracile",
+     0.958
+    ],
+    [
+     "394096.7",
+     "Bacteria",
+     "Hyalangium minutum",
+     0.957
+    ],
+    [
+     "3103134.3",
+     "Bacteria",
+     "Hyalangium rubrum",
+     0.95
+    ],
+    [
+     "2995309.3",
+     "Bacteria",
+     "Stigmatella ashevillensis",
+     0.941
+    ],
+    [
+     "394097.7",
+     "Bacteria",
+     "Stigmatella hybrida",
+     0.925
+    ]
+   ],
+   "best_archaea_f1": 0.612,
+   "best_bacteria_f1": 0.958,
+   "mean_top10_f1_archaea": 0.587,
+   "mean_top10_f1_bacteria": 0.93
+  },
+  "2695275.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Hufsiella arboris",
+   "phylum": "Bacteroidota",
+   "n_ec": 586,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2282421.3",
+     "Bacteria",
+     "Pedobacter chinensis",
+     0.914
+    ],
+    [
+     "2695265.3",
+     "Bacteria",
+     "Mucilaginibacter agri",
+     0.911
+    ],
+    [
+     "454586.7",
+     "Bacteria",
+     "Pedobacter agri",
+     0.91
+    ],
+    [
+     "2100740.4",
+     "Bacteria",
+     "Paradesertivirga mongoliensis",
+     0.906
+    ],
+    [
+     "1590643.4",
+     "Bacteria",
+     "Pedobacter alpinus",
+     0.905
+    ]
+   ],
+   "best_archaea_f1": 0.626,
+   "best_bacteria_f1": 0.914,
+   "mean_top10_f1_archaea": 0.59,
+   "mean_top10_f1_bacteria": 0.905
+  },
+  "2838522.6": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Collinsella stercoripullorum",
+   "phylum": "Actinomycetota",
+   "n_ec": 409,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "626935.61",
+     "Bacteria",
+     "Collinsella tanakaei",
+     0.907
+    ],
+    [
+     "1720204.22",
+     "Bacteria",
+     "Collinsella ihumii",
+     0.902
+    ],
+    [
+     "2840848.5",
+     "Bacteria",
+     "Candidatus Limicola stercorigallinarum",
+     0.865
+    ],
+    [
+     "1920692.8",
+     "Bacteria",
+     "Enorma sp.",
+     0.861
+    ],
+    [
+     "2590867.3",
+     "Bacteria",
+     "Enorma burkinafasonensis",
+     0.858
+    ]
+   ],
+   "best_archaea_f1": 0.546,
+   "best_bacteria_f1": 0.907,
+   "mean_top10_f1_archaea": 0.501,
+   "mean_top10_f1_bacteria": 0.865
+  },
+  "3392114.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Anabaena azotica",
+   "phylum": "Cyanobacteriota",
+   "n_ec": 633,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1973480.3",
+     "Bacteria",
+     "Sphaerospermopsis kisseleviana",
+     0.956
+    ],
+    [
+     "683339.4",
+     "Bacteria",
+     "uncultured Trichormus sp.",
+     0.95
+    ],
+    [
+     "2777972.3",
+     "Bacteria",
+     "Sphaerospermopsis aphanizomenoides",
+     0.95
+    ],
+    [
+     "1973481.3",
+     "Bacteria",
+     "Dolichospermum compactum",
+     0.943
+    ],
+    [
+     "1853259.3",
+     "Bacteria",
+     "Trichormus sp. NMC-1",
+     0.943
+    ]
+   ],
+   "best_archaea_f1": 0.632,
+   "best_bacteria_f1": 0.956,
+   "mean_top10_f1_archaea": 0.587,
+   "mean_top10_f1_bacteria": 0.938
+  },
+  "2562704.15": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Avelusimicrobium gallicola",
+   "phylum": "Elusimicrobiota",
+   "n_ec": 272,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1947924.3",
+     "Bacteria",
+     "Candidatus Avelusimicrobium stercoris",
+     0.937
+    ],
+    [
+     "575659.124",
+     "Bacteria",
+     "uncultured Elusimicrobium sp.",
+     0.919
+    ],
+    [
+     "2840689.5",
+     "Bacteria",
+     "Candidatus Avelusimicrobium excrementipullorum",
+     0.901
+    ],
+    [
+     "3048833.4",
+     "Bacteria",
+     "Candidatus Avelusimicrobium sp.",
+     0.865
+    ],
+    [
+     "1645736.36",
+     "Bacteria",
+     "uncultured Elusimicrobiales bacterium",
+     0.839
+    ]
+   ],
+   "best_archaea_f1": 0.522,
+   "best_bacteria_f1": 0.937,
+   "mean_top10_f1_archaea": 0.461,
+   "mean_top10_f1_bacteria": 0.811
+  },
+  "1378168.13": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Firmicutes bacterium ASF500",
+   "phylum": "Bacillota",
+   "n_ec": 405,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3142776.3",
+     "Bacteria",
+     "Oscillospiraceae bacterium 50-58",
+     0.888
+    ],
+    [
+     "2941327.3",
+     "Bacteria",
+     "Flintibacter muris",
+     0.882
+    ],
+    [
+     "3142772.3",
+     "Bacteria",
+     "Oscillospiraceae bacterium 44-34",
+     0.877
+    ],
+    [
+     "3142773.3",
+     "Bacteria",
+     "Oscillospiraceae bacterium 44-5",
+     0.857
+    ],
+    [
+     "3142775.3",
+     "Bacteria",
+     "Oscillospiraceae bacterium 50-16",
+     0.833
+    ]
+   ],
+   "best_archaea_f1": 0.544,
+   "best_bacteria_f1": 0.888,
+   "mean_top10_f1_archaea": 0.497,
+   "mean_top10_f1_bacteria": 0.845
+  },
+  "447679.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Ekhidna lutea",
+   "phylum": "Bacteroidota",
+   "n_ec": 474,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1548457.3",
+     "Bacteria",
+     "Marivirga atlantica",
+     0.845
+    ],
+    [
+     "2529383.3",
+     "Bacteria",
+     "Fulvivirga aurantia",
+     0.842
+    ],
+    [
+     "2482724.3",
+     "Bacteria",
+     "Chryseotalea sanaruensis",
+     0.84
+    ],
+    [
+     "1563681.3",
+     "Bacteria",
+     "Roseivirga misakiensis",
+     0.839
+    ],
+    [
+     "2979869.4",
+     "Bacteria",
+     "Reichenbachiella carrageenanivorans",
+     0.838
+    ]
+   ],
+   "best_archaea_f1": 0.6,
+   "best_bacteria_f1": 0.845,
+   "mean_top10_f1_archaea": 0.577,
+   "mean_top10_f1_bacteria": 0.832
+  },
+  "1490.139": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Paraclostridium bifermentans",
+   "phylum": "Bacillota",
+   "n_ec": 509,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1629550.38",
+     "Bacteria",
+     "Paraclostridium benzoelyticum",
+     0.944
+    ],
+    [
+     "1505.134",
+     "Bacteria",
+     "Paraclostridium sordellii",
+     0.905
+    ],
+    [
+     "1737.12",
+     "Bacteria",
+     "Paraclostridium tenue",
+     0.889
+    ],
+    [
+     "1476973.4",
+     "Bacteria",
+     "Peptostreptococcaceae bacterium VA2",
+     0.869
+    ],
+    [
+     "1537.3",
+     "Bacteria",
+     "Romboutsia lituseburensis",
+     0.863
+    ]
+   ],
+   "best_archaea_f1": 0.512,
+   "best_bacteria_f1": 0.944,
+   "mean_top10_f1_archaea": 0.505,
+   "mean_top10_f1_bacteria": 0.872
+  },
+  "985016.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Olivibacter jilunii",
+   "phylum": "Bacteroidota",
+   "n_ec": 656,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3376061.3",
+     "Bacteria",
+     "Olivibacter sp. EAT-5",
+     0.991
+    ],
+    [
+     "2592345.3",
+     "Bacteria",
+     "Olivibacter sp. LS-1",
+     0.99
+    ],
+    [
+     "3056486.4",
+     "Bacteria",
+     "Olivibacter sp. 47",
+     0.99
+    ],
+    [
+     "3061276.3",
+     "Bacteria",
+     "Olivibacter sp. CPCC 101650",
+     0.968
+    ],
+    [
+     "3061275.3",
+     "Bacteria",
+     "Olivibacter sp. CPCC 101516",
+     0.944
+    ]
+   ],
+   "best_archaea_f1": 0.615,
+   "best_bacteria_f1": 0.991,
+   "mean_top10_f1_archaea": 0.595,
+   "mean_top10_f1_bacteria": 0.939
+  },
+  "1948161.4": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Proteobacteria bacterium UBA3065",
+   "phylum": "Pseudomonadota",
+   "n_ec": 460,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1356306.8",
+     "Bacteria",
+     "Ferrovum sp. PN-J185",
+     0.828
+    ],
+    [
+     "1356299.4",
+     "Bacteria",
+     "Ferrovum sp. JA12",
+     0.825
+    ],
+    [
+     "554632.6",
+     "Bacteria",
+     "uncultured Ferrovum sp.",
+     0.823
+    ],
+    [
+     "556053.3",
+     "Bacteria",
+     "Polynucleobacter acidiphobus",
+     0.821
+    ],
+    [
+     "1778481.5",
+     "Bacteria",
+     "Methylophilales bacterium LSUCC0135",
+     0.801
+    ]
+   ],
+   "best_archaea_f1": 0.735,
+   "best_bacteria_f1": 0.828,
+   "mean_top10_f1_archaea": 0.552,
+   "mean_top10_f1_bacteria": 0.807
+  },
+  "2606709.4": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Allobaileyella intestinalis",
+   "phylum": "Bacillota",
+   "n_ec": 344,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1871012.3",
+     "Bacteria",
+     "Mobilibacterium timonense",
+     0.867
+    ],
+    [
+     "3115222.3",
+     "Bacteria",
+     "Olsenella absiana",
+     0.745
+    ],
+    [
+     "35519.44",
+     "Bacteria",
+     "Mogibacterium timidum",
+     0.742
+    ],
+    [
+     "2594427.3",
+     "Bacteria",
+     "Candidatus Pseudoramibacter fermentans",
+     0.739
+    ],
+    [
+     "114528.6",
+     "Bacteria",
+     "Mogibacterium neglectum",
+     0.737
+    ]
+   ],
+   "best_archaea_f1": 0.539,
+   "best_bacteria_f1": 0.867,
+   "mean_top10_f1_archaea": 0.535,
+   "mean_top10_f1_bacteria": 0.746
+  },
+  "3030834.4": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Sphingobium arseniciresistens",
+   "phylum": "Pseudomonadota",
+   "n_ec": 735,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "365341.5",
+     "Bacteria",
+     "Sphingobium aromaticiconvertens",
+     0.904
+    ],
+    [
+     "2038656.4",
+     "Bacteria",
+     "Sphingobium aquiterrae",
+     0.898
+    ],
+    [
+     "1778665.4",
+     "Bacteria",
+     "Sphingobium aromaticivastans",
+     0.885
+    ],
+    [
+     "135719.3",
+     "Bacteria",
+     "Sphingobium amiense",
+     0.882
+    ],
+    [
+     "237611.3",
+     "Bacteria",
+     "Sphingomonas abaci",
+     0.863
+    ]
+   ],
+   "best_archaea_f1": 0.635,
+   "best_bacteria_f1": 0.904,
+   "mean_top10_f1_archaea": 0.558,
+   "mean_top10_f1_bacteria": 0.871
+  },
+  "2976773.6": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Regnicoccus frigidus",
+   "phylum": "Cyanobacteriota",
+   "n_ec": 542,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2823700.4",
+     "Bacteria",
+     "Cyanobium sp. ATX 6A2",
+     0.93
+    ],
+    [
+     "2164130.4",
+     "Bacteria",
+     "Cyanobium sp.",
+     0.926
+    ],
+    [
+     "2856995.4",
+     "Bacteria",
+     "Vulcanococcus sp.",
+     0.925
+    ],
+    [
+     "3023213.3",
+     "Bacteria",
+     "Cyanobacteria bacterium J06638_7",
+     0.923
+    ],
+    [
+     "2823744.6",
+     "Bacteria",
+     "Vulcanococcus limneticus",
+     0.92
+    ]
+   ],
+   "best_archaea_f1": 0.665,
+   "best_bacteria_f1": 0.93,
+   "mean_top10_f1_archaea": 0.579,
+   "mean_top10_f1_bacteria": 0.917
+  },
+  "1350314.26": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "uncultured Tissierellia bacterium",
+   "phylum": "Bacillota",
+   "n_ec": 353,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1288971.6",
+     "Bacteria",
+     "Schnuerera ultunensis",
+     0.807
+    ],
+    [
+     "165813.31",
+     "Bacteria",
+     "Sporanaerobacter acetigenes",
+     0.774
+    ],
+    [
+     "932217.3",
+     "Bacteria",
+     "Anaerosalibacter bizertensis",
+     0.77
+    ],
+    [
+     "2010183.3",
+     "Bacteria",
+     "Sporanaerobacter sp.",
+     0.768
+    ],
+    [
+     "3070999.5",
+     "Bacteria",
+     "Tissierella sp. MB52-C2",
+     0.766
+    ]
+   ],
+   "best_archaea_f1": 0.475,
+   "best_bacteria_f1": 0.807,
+   "mean_top10_f1_archaea": 0.459,
+   "mean_top10_f1_bacteria": 0.764
+  },
+  "1335.85": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Streptococcus equinus",
+   "phylum": "Bacillota",
+   "n_ec": 432,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "150055.253",
+     "Bacteria",
+     "Streptococcus lutetiensis",
+     0.962
+    ],
+    [
+     "102684.41",
+     "Bacteria",
+     "Streptococcus infantarius",
+     0.95
+    ],
+    [
+     "59310.86",
+     "Bacteria",
+     "Streptococcus macedonicus",
+     0.94
+    ],
+    [
+     "197614.126",
+     "Bacteria",
+     "Streptococcus pasteurianus",
+     0.935
+    ],
+    [
+     "29389.22",
+     "Bacteria",
+     "Streptococcus alactolyticus",
+     0.933
+    ]
+   ],
+   "best_archaea_f1": 0.585,
+   "best_bacteria_f1": 0.962,
+   "mean_top10_f1_archaea": 0.531,
+   "mean_top10_f1_bacteria": 0.927
+  },
+  "3077420.1140": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Acutalibacteraceae bacterium",
+   "phylum": "Bacillota",
+   "n_ec": 384,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3022888.106",
+     "Bacteria",
+     "Candidatus Fimenecus sp.",
+     0.831
+    ],
+    [
+     "290054.137",
+     "Bacteria",
+     "Eubacterium coprostanoligenes",
+     0.82
+    ],
+    [
+     "1637505.3",
+     "Bacteria",
+     "Carnobacterium sp. N15.MGS-251",
+     0.809
+    ],
+    [
+     "1918636.35",
+     "Bacteria",
+     "Acutalibacter sp.",
+     0.805
+    ],
+    [
+     "2840815.6",
+     "Bacteria",
+     "Candidatus Fimenecus excrementavium",
+     0.786
+    ]
+   ],
+   "best_archaea_f1": 0.566,
+   "best_bacteria_f1": 0.831,
+   "mean_top10_f1_archaea": 0.486,
+   "mean_top10_f1_bacteria": 0.793
+  },
+  "3035703.5": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Pontiellaceae bacterium B12227",
+   "phylum": "Kiritimatiellota",
+   "n_ec": 417,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3035704.5",
+     "Bacteria",
+     "Pontiellaceae bacterium B1224",
+     0.819
+    ],
+    [
+     "3038953.3",
+     "Bacteria",
+     "Pontiella agarivorans",
+     0.813
+    ],
+    [
+     "2202731.8",
+     "Bacteria",
+     "Kiritimatiellales bacterium",
+     0.804
+    ],
+    [
+     "2837462.12",
+     "Bacteria",
+     "Pontiella sp.",
+     0.797
+    ],
+    [
+     "2697043.3",
+     "Bacteria",
+     "Tichowtungia aerotolerans",
+     0.748
+    ]
+   ],
+   "best_archaea_f1": 0.565,
+   "best_bacteria_f1": 0.819,
+   "mean_top10_f1_archaea": 0.535,
+   "mean_top10_f1_bacteria": 0.747
+  },
+  "2006128.163": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "uncultured Dehalococcoidales bacterium",
+   "phylum": "Chloroflexota",
+   "n_ec": 293,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1966486.7",
+     "Bacteria",
+     "Dehalococcoides sp.",
+     0.752
+    ],
+    [
+     "1217799.28",
+     "Bacteria",
+     "Dehalogenimonas alkenigignens",
+     0.748
+    ],
+    [
+     "61435.129",
+     "Bacteria",
+     "Dehalococcoides mccartyi",
+     0.744
+    ],
+    [
+     "1536648.11",
+     "Bacteria",
+     "Dehalogenimonas etheniformans",
+     0.743
+    ],
+    [
+     "1973940.3",
+     "Bacteria",
+     "Chloroflexi bacterium CG_4_9_14_3_um_filter_45_9",
+     0.743
+    ]
+   ],
+   "best_archaea_f1": 0.6,
+   "best_bacteria_f1": 0.752,
+   "mean_top10_f1_archaea": 0.579,
+   "mean_top10_f1_bacteria": 0.733
+  },
+  "29508.7": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Leptospira meyeri",
+   "phylum": "Spirochaetota",
+   "n_ec": 541,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2484962.7",
+     "Bacteria",
+     "Leptospira bourretii",
+     0.991
+    ],
+    [
+     "293085.4",
+     "Bacteria",
+     "Leptospira vanthielii",
+     0.983
+    ],
+    [
+     "2484912.4",
+     "Bacteria",
+     "Leptospira mtsangambouensis",
+     0.983
+    ],
+    [
+     "2810036.3",
+     "Bacteria",
+     "Leptospira abararensis",
+     0.982
+    ],
+    [
+     "1257025.17",
+     "Bacteria",
+     "Leptospira terpstrae",
+     0.981
+    ]
+   ],
+   "best_archaea_f1": 0.678,
+   "best_bacteria_f1": 0.991,
+   "mean_top10_f1_archaea": 0.599,
+   "mean_top10_f1_bacteria": 0.979
+  },
+  "2835870.7": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Leptodesmis sichuanensis",
+   "phylum": "Cyanobacteriota",
+   "n_ec": 603,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "864702.7",
+     "Bacteria",
+     "Leptolyngbyaceae cyanobacterium JSC-12",
+     0.934
+    ],
+    [
+     "2855467.4",
+     "Bacteria",
+     "Leptolyngbyaceae cyanobacterium HOT.MB2.61",
+     0.915
+    ],
+    [
+     "3126709.3",
+     "Bacteria",
+     "Sivoneniella epilithica",
+     0.911
+    ],
+    [
+     "2016068.5",
+     "Bacteria",
+     "Leptothermofonsia sichuanensis",
+     0.907
+    ],
+    [
+     "1199.13",
+     "Bacteria",
+     "Phormidium sp.",
+     0.906
+    ]
+   ],
+   "best_archaea_f1": 0.629,
+   "best_bacteria_f1": 0.934,
+   "mean_top10_f1_archaea": 0.592,
+   "mean_top10_f1_bacteria": 0.907
+  },
+  "2997948.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Coprococcus sp. AF99-45",
+   "phylum": "Bacillota",
+   "n_ec": 514,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2997955.3",
+     "Bacteria",
+     "Bariatricus sp. TF06-38A",
+     0.975
+    ],
+    [
+     "410072.1007",
+     "Bacteria",
+     "Allocoprococcus comes",
+     0.965
+    ],
+    [
+     "2883200.4",
+     "Bacteria",
+     "Lachnospiraceae bacterium 210521-DFI.3.101",
+     0.903
+    ],
+    [
+     "2981789.20",
+     "Bacteria",
+     "Dorea amylophila",
+     0.901
+    ],
+    [
+     "2838476.6",
+     "Bacteria",
+     "Candidatus Bariatricus faecipullorum",
+     0.892
+    ]
+   ],
+   "best_archaea_f1": 0.566,
+   "best_bacteria_f1": 0.975,
+   "mean_top10_f1_archaea": 0.543,
+   "mean_top10_f1_bacteria": 0.903
+  },
+  "396056.5": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Halobacillus alkaliphilus",
+   "phylum": "Bacillota",
+   "n_ec": 650,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "240303.4",
+     "Bacteria",
+     "Halobacillus aidingensis",
+     0.922
+    ],
+    [
+     "3025679.6",
+     "Bacteria",
+     "Guptibacillus spartinae",
+     0.885
+    ],
+    [
+     "208199.24",
+     "Bacteria",
+     "Guptibacillus hwajinpoensis",
+     0.884
+    ],
+    [
+     "2932259.5",
+     "Bacteria",
+     "Halobacillus amylolyticus",
+     0.884
+    ],
+    [
+     "265426.4",
+     "Bacteria",
+     "Pontibacillus chungwhensis",
+     0.88
+    ]
+   ],
+   "best_archaea_f1": 0.604,
+   "best_bacteria_f1": 0.922,
+   "mean_top10_f1_archaea": 0.593,
+   "mean_top10_f1_bacteria": 0.88
+  },
+  "2518612.307": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Nanopelagicales bacterium",
+   "phylum": "Actinomycetota",
+   "n_ec": 382,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1962179.3",
+     "Bacteria",
+     "Actinomycetales bacterium mxb001",
+     0.772
+    ],
+    [
+     "1848255.3",
+     "Bacteria",
+     "Actinobacteria bacterium IMCC25003",
+     0.759
+    ],
+    [
+     "1848754.3",
+     "Bacteria",
+     "Actinobacteria bacterium IMCC19121",
+     0.757
+    ],
+    [
+     "573600.9",
+     "Bacteria",
+     "Candidatus Planktophila limnetica",
+     0.75
+    ],
+    [
+     "1848756.3",
+     "Bacteria",
+     "Actinobacteria bacterium IMCC26103",
+     0.743
+    ]
+   ],
+   "best_archaea_f1": 0.577,
+   "best_bacteria_f1": 0.772,
+   "mean_top10_f1_archaea": 0.562,
+   "mean_top10_f1_bacteria": 0.742
+  },
+  "1965635.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Pseudoflavonifractor sp. An44",
+   "phylum": "Bacillota",
+   "n_ec": 415,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3133171.3",
+     "Bacteria",
+     "Pseudoflavonifractor intestinihominis",
+     0.836
+    ],
+    [
+     "2787132.4",
+     "Bacteria",
+     "Anaeromassilibacillus sp. 1001302B_160321_C8",
+     0.823
+    ],
+    [
+     "2838581.5",
+     "Bacteria",
+     "Candidatus Faecalibacterium intestinigallinarum",
+     0.823
+    ],
+    [
+     "3141186.3",
+     "Bacteria",
+     "Clostridia bacterium i40-0019-1A8",
+     0.823
+    ],
+    [
+     "106588.36",
+     "Bacteria",
+     "Pseudoflavonifractor capillosus",
+     0.822
+    ]
+   ],
+   "best_archaea_f1": 0.601,
+   "best_bacteria_f1": 0.836,
+   "mean_top10_f1_archaea": 0.536,
+   "mean_top10_f1_bacteria": 0.822
+  },
+  "3058050.124": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Polyangia bacterium",
+   "phylum": "Myxococcota",
+   "n_ec": 455,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3042689.3",
+     "Bacteria",
+     "Polyangium sp. 6x1",
+     0.71
+    ],
+    [
+     "889272.3",
+     "Bacteria",
+     "Polyangium fumosum",
+     0.707
+    ],
+    [
+     "2995306.3",
+     "Bacteria",
+     "Polyangium mundeleinium",
+     0.703
+    ],
+    [
+     "1391654.13",
+     "Bacteria",
+     "Labilithrix luteola",
+     0.702
+    ],
+    [
+     "52.12",
+     "Bacteria",
+     "Chondromyces crocatus",
+     0.7
+    ]
+   ],
+   "best_archaea_f1": 0.505,
+   "best_bacteria_f1": 0.71,
+   "mean_top10_f1_archaea": 0.495,
+   "mean_top10_f1_bacteria": 0.7
+  },
+  "218538.1329": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Dialister invisus",
+   "phylum": "Bacillota",
+   "n_ec": 393,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1588754.4",
+     "Bacteria",
+     "Veillonellaceae bacterium DNF00626",
+     0.909
+    ],
+    [
+     "487173.179",
+     "Bacteria",
+     "Dialister succinatiphilus",
+     0.899
+    ],
+    [
+     "278064.50",
+     "Bacteria",
+     "uncultured Dialister sp.",
+     0.891
+    ],
+    [
+     "2582419.21",
+     "Bacteria",
+     "Dialister hominis",
+     0.883
+    ],
+    [
+     "3141190.3",
+     "Bacteria",
+     "Dialister sp. i34-0019-2H8",
+     0.883
+    ]
+   ],
+   "best_archaea_f1": 0.593,
+   "best_bacteria_f1": 0.909,
+   "mean_top10_f1_archaea": 0.539,
+   "mean_top10_f1_bacteria": 0.876
+  },
+  "63.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Vitreoscilla filiformis",
+   "phylum": "Pseudomonadota",
+   "n_ec": 675,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1230953.3",
+     "Bacteria",
+     "Hydrogenophaga electricum",
+     0.881
+    ],
+    [
+     "439611.3",
+     "Bacteria",
+     "Hydrogenophaga bisanensis",
+     0.874
+    ],
+    [
+     "1349752.3",
+     "Bacteria",
+     "Hydrogenophaga flava",
+     0.862
+    ],
+    [
+     "249409.3",
+     "Bacteria",
+     "Hydrogenophaga atypica",
+     0.86
+    ],
+    [
+     "2824118.3",
+     "Bacteria",
+     "Ideonella alba",
+     0.86
+    ]
+   ],
+   "best_archaea_f1": 0.679,
+   "best_bacteria_f1": 0.881,
+   "mean_top10_f1_archaea": 0.578,
+   "mean_top10_f1_bacteria": 0.862
+  },
+  "2983191.6": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Poriferisodalis multihospitum",
+   "phylum": "Actinomycetota",
+   "n_ec": 389,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2080302.273",
+     "Bacteria",
+     "Acidimicrobiia bacterium",
+     0.933
+    ],
+    [
+     "3107219.3",
+     "Bacteria",
+     "Candidatus Poriferisodalaceae bacterium",
+     0.782
+    ],
+    [
+     "1121881.44",
+     "Bacteria",
+     "Ferrithrix thermotolerans",
+     0.741
+    ],
+    [
+     "349275.77",
+     "Bacteria",
+     "uncultured Candidatus Nemicrothrix sp.",
+     0.729
+    ],
+    [
+     "3107022.5",
+     "Bacteria",
+     "Candidatus Aldehydirespiratoraceae bacterium",
+     0.722
+    ]
+   ],
+   "best_archaea_f1": 0.562,
+   "best_bacteria_f1": 0.933,
+   "mean_top10_f1_archaea": 0.558,
+   "mean_top10_f1_bacteria": 0.745
+  },
+  "2052178.102": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Parachlamydiales bacterium",
+   "phylum": "Chlamydiota",
+   "n_ec": 174,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2720720.3",
+     "Bacteria",
+     "Candidatus Rhabdochlamydia oedothoracis",
+     0.707
+    ],
+    [
+     "2720721.3",
+     "Bacteria",
+     "Candidatus Rhabdochlamydia sp. W815",
+     0.705
+    ],
+    [
+     "2047756.36",
+     "Bacteria",
+     "Rhabdochlamydiaceae bacterium",
+     0.703
+    ],
+    [
+     "225148.8",
+     "Bacteria",
+     "Candidatus Rhabdochlamydia porcellionis",
+     0.7
+    ],
+    [
+     "3097555.3",
+     "Bacteria",
+     "Chlamydiales bacterium BSEPT1",
+     0.688
+    ]
+   ],
+   "best_archaea_f1": 0.429,
+   "best_bacteria_f1": 0.707,
+   "mean_top10_f1_archaea": 0.386,
+   "mean_top10_f1_bacteria": 0.679
+  },
+  "112901.6": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Sporomusa malonica",
+   "phylum": "Bacillota",
+   "n_ec": 655,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "204936.3",
+     "Bacteria",
+     "Sporomusa aerivorans",
+     0.912
+    ],
+    [
+     "78126.3",
+     "Bacteria",
+     "Desulfosporomusa polytropa",
+     0.899
+    ],
+    [
+     "2376.5",
+     "Bacteria",
+     "Sporomusa paucivorans",
+     0.898
+    ],
+    [
+     "307249.3",
+     "Bacteria",
+     "uncultured Sporomusa sp.",
+     0.897
+    ],
+    [
+     "47679.7",
+     "Bacteria",
+     "Sporomusa sphaeroides",
+     0.895
+    ]
+   ],
+   "best_archaea_f1": 0.597,
+   "best_bacteria_f1": 0.912,
+   "mean_top10_f1_archaea": 0.569,
+   "mean_top10_f1_bacteria": 0.891
+  },
+  "938278.4": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Casaltella massiliensis",
+   "phylum": "Bacillota",
+   "n_ec": 417,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3048859.5",
+     "Bacteria",
+     "Candidatus Fimisoma sp.",
+     0.82
+    ],
+    [
+     "3142736.3",
+     "Bacteria",
+     "Anaerovoracaceae bacterium 41-7",
+     0.776
+    ],
+    [
+     "3114296.4",
+     "Bacteria",
+     "Emergencia sp. JLR.KK010",
+     0.773
+    ],
+    [
+     "2652293.9",
+     "Bacteria",
+     "Hornefia butyriciproducens",
+     0.767
+    ],
+    [
+     "3142737.3",
+     "Bacteria",
+     "Anaerovoracaceae bacterium 42-11",
+     0.764
+    ]
+   ],
+   "best_archaea_f1": 0.534,
+   "best_bacteria_f1": 0.82,
+   "mean_top10_f1_archaea": 0.517,
+   "mean_top10_f1_bacteria": 0.766
+  },
+  "2580394.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Thermodesulfovibrio sp. Kuro-1",
+   "phylum": "Nitrospirota",
+   "n_ec": 462,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3118333.3",
+     "Bacteria",
+     "Thermodesulfovibrio autotrophicus",
+     0.968
+    ],
+    [
+     "86166.4",
+     "Bacteria",
+     "Thermodesulfovibrio aggregans",
+     0.962
+    ],
+    [
+     "3118332.3",
+     "Bacteria",
+     "Thermodesulfovibrio obliviosus",
+     0.956
+    ],
+    [
+     "3043424.5",
+     "Bacteria",
+     "Thermodesulfovibrio sp. 1176",
+     0.951
+    ],
+    [
+     "340095.3",
+     "Bacteria",
+     "Thermodesulfovibrio thiophilus",
+     0.948
+    ]
+   ],
+   "best_archaea_f1": 0.664,
+   "best_bacteria_f1": 0.968,
+   "mean_top10_f1_archaea": 0.602,
+   "mean_top10_f1_bacteria": 0.909
+  },
+  "2053640.8": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Wallbacteria bacterium",
+   "phylum": "Candidatus Walliibacteriota",
+   "n_ec": 306,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2053465.3",
+     "Bacteria",
+     "Candidatus Muiribacterium halophilum",
+     0.671
+    ],
+    [
+     "2108365.3",
+     "Bacteria",
+     "Tepiditoga spiralis",
+     0.658
+    ],
+    [
+     "2013765.3",
+     "Bacteria",
+     "Elusimicrobia bacterium HGW-Elusimicrobia-3",
+     0.648
+    ],
+    [
+     "3060593.20",
+     "Bacteria",
+     "Candidatus Cloacimonadales bacterium",
+     0.643
+    ],
+    [
+     "1947870.3",
+     "Bacteria",
+     "Cloacimonetes bacterium UBA6081",
+     0.639
+    ]
+   ],
+   "best_archaea_f1": 0.526,
+   "best_bacteria_f1": 0.671,
+   "mean_top10_f1_archaea": 0.486,
+   "mean_top10_f1_bacteria": 0.642
+  },
+  "173560.5": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Saccharothrix algeriensis",
+   "phylum": "Actinomycetota",
+   "n_ec": 743,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2072.3",
+     "Bacteria",
+     "Saccharothrix australiensis",
+     0.934
+    ],
+    [
+     "3231910.3",
+     "Bacteria",
+     "Saccharothrix camelliae",
+     0.905
+    ],
+    [
+     "1280637.5",
+     "Bacteria",
+     "Saccharothrix carnea",
+     0.899
+    ],
+    [
+     "33919.4",
+     "Bacteria",
+     "Saccharothrix coeruleofusca",
+     0.896
+    ],
+    [
+     "103721.19",
+     "Bacteria",
+     "Actinosynnema pretiosum",
+     0.87
+    ]
+   ],
+   "best_archaea_f1": 0.59,
+   "best_bacteria_f1": 0.934,
+   "mean_top10_f1_archaea": 0.581,
+   "mean_top10_f1_bacteria": 0.873
+  },
+  "2896527.8": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Planctomycetes bacterium syqfu",
+   "phylum": "Planctomycetota",
+   "n_ec": 374,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3342864.3",
+     "Bacteria",
+     "Phycisphaeraceae bacterium JB051",
+     0.87
+    ],
+    [
+     "2723666.3",
+     "Bacteria",
+     "Planctomycetales bacterium ZRK34",
+     0.764
+    ],
+    [
+     "2527982.3",
+     "Bacteria",
+     "Mucisphaera calidilacus",
+     0.757
+    ],
+    [
+     "2528020.3",
+     "Bacteria",
+     "Poriferisphaera corsica",
+     0.74
+    ],
+    [
+     "3242702.3",
+     "Bacteria",
+     "Natronomicrosphaera hydrolytica",
+     0.738
+    ]
+   ],
+   "best_archaea_f1": 0.548,
+   "best_bacteria_f1": 0.87,
+   "mean_top10_f1_archaea": 0.524,
+   "mean_top10_f1_bacteria": 0.745
+  },
+  "1588.206": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Lentilactobacillus hilgardii",
+   "phylum": "Bacillota",
+   "n_ec": 502,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1987503.3",
+     "Bacteria",
+     "Lentilactobacillus raoultii",
+     0.93
+    ],
+    [
+     "1423786.4",
+     "Bacteria",
+     "Lentilactobacillus parafarraginis",
+     0.927
+    ],
+    [
+     "1423743.5",
+     "Bacteria",
+     "Lentilactobacillus farraginis",
+     0.924
+    ],
+    [
+     "1581.281",
+     "Bacteria",
+     "Lentilactobacillus buchneri",
+     0.905
+    ],
+    [
+     "1423808.3",
+     "Bacteria",
+     "Lentilactobacillus sunkii",
+     0.903
+    ]
+   ],
+   "best_archaea_f1": 0.556,
+   "best_bacteria_f1": 0.93,
+   "mean_top10_f1_archaea": 0.538,
+   "mean_top10_f1_bacteria": 0.907
+  },
+  "2691532.32": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Isosphaeraceae bacterium",
+   "phylum": "Planctomycetota",
+   "n_ec": 447,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "100371.47",
+     "Bacteria",
+     "uncultured Planctomycetales bacterium",
+     0.747
+    ],
+    [
+     "886293.27",
+     "Bacteria",
+     "Singulisphaera acidiphila",
+     0.746
+    ],
+    [
+     "3139350.3",
+     "Bacteria",
+     "Kueselia aquadivae",
+     0.732
+    ],
+    [
+     "3030827.3",
+     "Bacteria",
+     "Paludisphaera mucosa",
+     0.726
+    ],
+    [
+     "2527974.6",
+     "Bacteria",
+     "Tautonia plasticadhaerens",
+     0.725
+    ]
+   ],
+   "best_archaea_f1": 0.527,
+   "best_bacteria_f1": 0.747,
+   "mean_top10_f1_archaea": 0.513,
+   "mean_top10_f1_bacteria": 0.723
+  },
+  "1326.7": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Streptococcus acidominimus",
+   "phylum": "Bacillota",
+   "n_ec": 427,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "149015.24",
+     "Bacteria",
+     "Streptococcus hyovaginalis",
+     0.954
+    ],
+    [
+     "82348.25",
+     "Bacteria",
+     "Streptococcus pluranimalium",
+     0.914
+    ],
+    [
+     "1640501.4",
+     "Bacteria",
+     "Streptococcus caprae",
+     0.897
+    ],
+    [
+     "3161189.3",
+     "Bacteria",
+     "Streptococcus jiangjianxini",
+     0.888
+    ],
+    [
+     "3391450.3",
+     "Bacteria",
+     "Streptococcus lishijunsis",
+     0.888
+    ]
+   ],
+   "best_archaea_f1": 0.521,
+   "best_bacteria_f1": 0.954,
+   "mean_top10_f1_archaea": 0.493,
+   "mean_top10_f1_bacteria": 0.896
+  },
+  "1852813.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Bacteroidetes bacterium ADurb.Bin408",
+   "phylum": "Bacteroidota",
+   "n_ec": 279,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1797343.3",
+     "Bacteria",
+     "Bacteroidetes bacterium GWF2_35_48",
+     0.685
+    ],
+    [
+     "2952975.78",
+     "Bacteria",
+     "Tenuifilaceae bacterium",
+     0.654
+    ],
+    [
+     "2790682.8",
+     "Bacteria",
+     "uncultured Marinilabiliales bacterium",
+     0.64
+    ],
+    [
+     "1678841.5",
+     "Bacteria",
+     "Lentimicrobium saccharophilum",
+     0.627
+    ],
+    [
+     "2058172.5",
+     "Bacteria",
+     "uncultured Vicingus sp.",
+     0.601
+    ]
+   ],
+   "best_archaea_f1": 0.467,
+   "best_bacteria_f1": 0.685,
+   "mean_top10_f1_archaea": 0.433,
+   "mean_top10_f1_bacteria": 0.62
+  },
+  "3151119.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Dorea sp. YH-dor226",
+   "phylum": "Bacillota",
+   "n_ec": 478,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "3151120.3",
+     "Bacteria",
+     "Dorea sp. YH-dor228",
+     0.928
+    ],
+    [
+     "88431.1776",
+     "Bacteria",
+     "Dorea longicatena",
+     0.902
+    ],
+    [
+     "2981789.20",
+     "Bacteria",
+     "Dorea amylophila",
+     0.893
+    ],
+    [
+     "1871024.7",
+     "Bacteria",
+     "Mordavella massiliensis",
+     0.881
+    ],
+    [
+     "2883200.4",
+     "Bacteria",
+     "Lachnospiraceae bacterium 210521-DFI.3.101",
+     0.881
+    ]
+   ],
+   "best_archaea_f1": 0.562,
+   "best_bacteria_f1": 0.928,
+   "mean_top10_f1_archaea": 0.541,
+   "mean_top10_f1_bacteria": 0.886
+  },
+  "1969697.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Desulfatiglans sp.",
+   "phylum": "Thermodesulfobacteriota",
+   "n_ec": 252,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1748965.3",
+     "Bacteria",
+     "uncultured Desulfatiglans sp.",
+     0.602
+    ],
+    [
+     "2024963.21",
+     "Bacteria",
+     "Caldimicrobium sp.",
+     0.588
+    ],
+    [
+     "3024410.26",
+     "Bacteria",
+     "Syntrophobacteria bacterium",
+     0.587
+    ],
+    [
+     "293303.30",
+     "Bacteria",
+     "uncultured Syntrophaceae bacterium",
+     0.584
+    ],
+    [
+     "1765737.5",
+     "Bacteria",
+     "Dissulfurirhabdus thermomarina",
+     0.583
+    ]
+   ],
+   "best_archaea_f1": 0.522,
+   "best_bacteria_f1": 0.602,
+   "mean_top10_f1_archaea": 0.474,
+   "mean_top10_f1_bacteria": 0.584
+  },
+  "1618661.4": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Jorgensenbacteria bacterium GW2011_GWA1_48_13",
+   "phylum": "Candidatus Joergenseniibacteriota",
+   "n_ec": 63,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "1619015.5",
+     "Bacteria",
+     "Candidatus Wolfebacteria bacterium GW2011_GWD2_47_17",
+     0.744
+    ],
+    [
+     "1974585.3",
+     "Bacteria",
+     "Candidatus Harrisonbacteria bacterium CG10_big_fil_rev_8_21_14_0_10_44_23",
+     0.739
+    ],
+    [
+     "1619009.4",
+     "Bacteria",
+     "Candidatus Wolfebacteria bacterium GW2011_GWB2_46_69",
+     0.738
+    ],
+    [
+     "1974634.3",
+     "Bacteria",
+     "Candidatus Liptonbacteria bacterium CG11_big_fil_rev_8_21_14_0_20_35_14",
+     0.723
+    ],
+    [
+     "1619012.4",
+     "Bacteria",
+     "Candidatus Wolfebacteria bacterium GW2011_GWC1_47_103",
+     0.709
+    ]
+   ],
+   "best_archaea_f1": 0.511,
+   "best_bacteria_f1": 0.744,
+   "mean_top10_f1_archaea": 0.472,
+   "mean_top10_f1_bacteria": 0.714
+  },
+  "3097447.3": {
+   "why": "control_bacteria_random",
+   "label": "Bacteria",
+   "species": "Candidatus Pullichristensenella sp.",
+   "phylum": "Bacillota",
+   "n_ec": 331,
+   "top10_archaea": 0,
+   "top25_archaea": 0,
+   "nearest": [
+    [
+     "2763662.3",
+     "Bacteria",
+     "Yeguia hominis",
+     0.729
+    ],
+    [
+     "3142771.3",
+     "Bacteria",
+     "Oscillospiraceae bacterium 42-9",
+     0.715
+    ],
+    [
+     "2841523.3",
+     "Bacteria",
+     "Acetivibrio sp. MSJd-27",
+     0.714
+    ],
+    [
+     "3093658.3",
+     "Bacteria",
+     "Neglectibacter caecimuris",
+     0.713
+    ],
+    [
+     "3142776.3",
+     "Bacteria",
+     "Oscillospiraceae bacterium 50-58",
+     0.712
+    ]
+   ],
+   "best_archaea_f1": 0.541,
+   "best_bacteria_f1": 0.729,
+   "mean_top10_f1_archaea": 0.499,
+   "mean_top10_f1_bacteria": 0.713
+  }
+ }
+}

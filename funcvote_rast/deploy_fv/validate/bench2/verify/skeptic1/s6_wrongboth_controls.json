@@ -1,0 +1,1681 @@
+{
+ "res": {
+  "wb_n": 37,
+  "wb_bact_nearer_panel": 35,
+  "wb_bact_nearer_infold": 35,
+  "wb_bact_nearer_notgroup": 35,
+  "wb_B_panel_min_median": [
+   0.7626,
+   0.9226
+  ],
+  "wb_holdout_drop_gt0005": 5,
+  "wb_holdout_drop_largest": [
+   [
+    0.013299999999999979,
+    "2250530.17"
+   ],
+   [
+    0.02980000000000005,
+    "2830916.16"
+   ],
+   [
+    0.03939999999999999,
+    "1915633.3"
+   ]
+  ],
+  "wb_archaea_nearer": [
+   [
+    "1915633.3",
+    "Methanomassiliicoccaceae archaeon UBA296",
+    0.8223,
+    0.7626,
+    0.7829,
+    0.7626
+   ],
+   [
+    "2830916.16",
+    "Candidatus Freyarchaeota archaeon",
+    0.8698,
+    0.8673,
+    0.84,
+    0.8673
+   ]
+  ],
+  "wb_archaea_nearer_infold": [
+   [
+    "1915633.3",
+    0.7829,
+    0.7626
+   ],
+   [
+    "2599821.18",
+    0.7991,
+    0.7991
+   ]
+  ],
+  "ctrl_n": 100,
+  "ctrl_bact_nearer_panel": 7,
+  "ctrl_bact_nearer_infold": 9,
+  "ctrl_B_panel_median_max": [
+   0.6652,
+   0.9974
+  ],
+  "ctrl_bact_nearer_list": [
+   [
+    "2026714.1053",
+    "Candidatus Bathyarchaeota archaeon",
+    0.8136,
+    0.8648,
+    true
+   ],
+   [
+    "2026739.858",
+    "Methanobacteriota archaeon",
+    0.8124,
+    0.9974,
+    true
+   ],
+   [
+    "2200881.3",
+    "Sulfolobus sp. A20-N-F6",
+    0.7555,
+    0.9928,
+    false
+   ],
+   [
+    "2507556.26",
+    "Candidatus Nitrosotenuis sp.",
+    0.8145,
+    0.9161,
+    true
+   ],
+   [
+    "2594798.85",
+    "Candidatus Nanohaloarchaea archaeon",
+    0.8477,
+    0.9359,
+    true
+   ],
+   [
+    "2838695.12",
+    "Candidatus Methanocorpusculum faecipullorum",
+    0.8301,
+    0.9887,
+    true
+   ],
+   [
+    "2933264.168",
+    "Acidilobaceae archaeon",
+    0.7255,
+    0.7956,
+    false
+   ]
+  ],
+  "ctrl_archaeal_nearer_n": 93,
+  "ctrl_archaeal_nearer_B_panel_median_max": [
+   0.6644,
+   0.8673
+  ],
+  "ctrl_archaeal_nearer_A_infold_median_min": [
+   0.9286,
+   0.7656
+  ],
+  "ctrl_archaeal_nearer_infold_still_archaeal": 91,
+  "ctrl_B_panel_sorted_top8": [
+   [
+    0.8209,
+    "3037984.259"
+   ],
+   [
+    0.8648,
+    "2026714.1053"
+   ],
+   [
+    0.8673,
+    "2830916.16"
+   ],
+   [
+    0.9161,
+    "2507556.26"
+   ],
+   [
+    0.9359,
+    "2594798.85"
+   ],
+   [
+    0.9887,
+    "2838695.12"
+   ],
+   [
+    0.9928,
+    "2200881.3"
+   ],
+   [
+    0.9974,
+    "2026739.858"
+   ]
+  ],
+  "wb_amp_n": 211,
+  "wb_amp_bact_nearest_panel_minus_self": 208,
+  "wb_amp_bact_nearest_notgroup": 209,
+  "wb_amp_bact_nearest_infold": 211,
+  "wb_amp_archaeal_ge0865_panel_any": 42,
+  "wb_amp_archaeal_ge0865_infold_any": 36,
+  "wb_amp_more_arch_than_bact_ge0865_panel": 0,
+  "wb_amp_archaeal_nearest_panel_by_src": {
+   "1101446.45": 1,
+   "2830916.16": 2
+  }
+ },
+ "wb_rows": [
+  {
+   "g": "1005933.11",
+   "name": "uncultured Methanoregula sp.",
+   "A_panel": 0.8296,
+   "B_panel": 0.9837,
+   "A_infold": 0.8296,
+   "B_infold": 0.955,
+   "A_notgrp": 0.8296,
+   "A_panel_g": "260469.7",
+   "B_panel_g": "2987520.3"
+  },
+  {
+   "g": "1291540.66",
+   "name": "Methanomethylophilus alvi",
+   "A_panel": 0.788,
+   "B_panel": 0.985,
+   "A_infold": 0.788,
+   "B_infold": 0.9387,
+   "A_notgrp": 0.788,
+   "A_panel_g": "2507556.26",
+   "B_panel_g": "1680.2918"
+  },
+  {
+   "g": "1507183.4",
+   "name": "uncultured Archaeoglobaceae archaeon",
+   "A_panel": 0.8706,
+   "B_panel": 0.9137,
+   "A_infold": 0.8706,
+   "B_infold": 0.9137,
+   "A_notgrp": 0.8706,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "3041276.15"
+  },
+  {
+   "g": "1915633.3",
+   "name": "Methanomassiliicoccaceae archaeon UBA296",
+   "A_panel": 0.8223,
+   "B_panel": 0.7626,
+   "A_infold": 0.7829,
+   "B_infold": 0.7626,
+   "A_notgrp": 0.7829,
+   "A_panel_g": "1915653.3",
+   "B_panel_g": "1642646.3"
+  },
+  {
+   "g": "2026714.1053",
+   "name": "Candidatus Bathyarchaeota archaeon",
+   "A_panel": 0.8136,
+   "B_panel": 0.8648,
+   "A_infold": 0.8136,
+   "B_infold": 0.8648,
+   "A_notgrp": 0.8136,
+   "A_panel_g": "2250256.18",
+   "B_panel_g": "1797612.3"
+  },
+  {
+   "g": "2026739.858",
+   "name": "Methanobacteriota archaeon",
+   "A_panel": 0.8124,
+   "B_panel": 0.9974,
+   "A_infold": 0.8124,
+   "B_infold": 0.8299,
+   "A_notgrp": 0.8124,
+   "A_panel_g": "3002863.7",
+   "B_panel_g": "1852815.3"
+  },
+  {
+   "g": "2026795.450",
+   "name": "Nitrososphaerota archaeon",
+   "A_panel": 0.8276,
+   "B_panel": 0.8455,
+   "A_infold": 0.8276,
+   "B_infold": 0.8429,
+   "A_notgrp": 0.8276,
+   "A_panel_g": "2594798.85",
+   "B_panel_g": "2044940.237"
+  },
+  {
+   "g": "2026886.28",
+   "name": "Nitrosarchaeum sp.",
+   "A_panel": 0.6704,
+   "B_panel": 0.8268,
+   "A_infold": 0.6704,
+   "B_infold": 0.8268,
+   "A_notgrp": 0.6704,
+   "A_panel_g": "437136.6",
+   "B_panel_g": "2304002.106"
+  },
+  {
+   "g": "2052170.61",
+   "name": "Methanoregula sp.",
+   "A_panel": 0.7932,
+   "B_panel": 0.9381,
+   "A_infold": 0.7811,
+   "B_infold": 0.9177,
+   "A_notgrp": 0.7932,
+   "A_panel_g": "2480821.142",
+   "B_panel_g": "3107139.3"
+  },
+  {
+   "g": "2060325.13",
+   "name": "Candidatus Aciduliprofundum sp.",
+   "A_panel": 0.771,
+   "B_panel": 0.9879,
+   "A_infold": 0.7589,
+   "B_infold": 0.9167,
+   "A_notgrp": 0.771,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "2820293.20"
+  },
+  {
+   "g": "2099680.69",
+   "name": "Methanobacteriaceae archaeon",
+   "A_panel": 0.8686,
+   "B_panel": 0.9243,
+   "A_infold": 0.8686,
+   "B_infold": 0.9243,
+   "A_notgrp": 0.8686,
+   "A_panel_g": "90427.40",
+   "B_panel_g": "1948295.3"
+  },
+  {
+   "g": "2250255.200",
+   "name": "Methanosarcinales archaeon",
+   "A_panel": 0.7509,
+   "B_panel": 0.9226,
+   "A_infold": 0.7509,
+   "B_infold": 0.9226,
+   "A_notgrp": 0.7509,
+   "A_panel_g": "2599821.18",
+   "B_panel_g": "3041142.4"
+  },
+  {
+   "g": "2250256.18",
+   "name": "Candidatus Altarchaeales archaeon",
+   "A_panel": 0.805,
+   "B_panel": 0.8777,
+   "A_infold": 0.805,
+   "B_infold": 0.8777,
+   "A_notgrp": 0.805,
+   "A_panel_g": "2026714.1053",
+   "B_panel_g": "913108.7"
+  },
+  {
+   "g": "2250530.17",
+   "name": "Archaeoglobi archaeon",
+   "A_panel": 0.8719,
+   "B_panel": 0.8763,
+   "A_infold": 0.8586,
+   "B_infold": 0.8763,
+   "A_notgrp": 0.8719,
+   "A_panel_g": "2830916.16",
+   "B_panel_g": "1621989.13"
+  },
+  {
+   "g": "2478476.12",
+   "name": "Methanobacteriales archaeon",
+   "A_panel": 0.8477,
+   "B_panel": 0.9789,
+   "A_infold": 0.8477,
+   "B_infold": 0.9559,
+   "A_notgrp": 0.8477,
+   "A_panel_g": "2594798.85",
+   "B_panel_g": "3064664.11"
+  },
+  {
+   "g": "2480821.142",
+   "name": "Desulfurococcales archaeon",
+   "A_panel": 0.8101,
+   "B_panel": 0.9721,
+   "A_infold": 0.8101,
+   "B_infold": 0.8808,
+   "A_notgrp": 0.8101,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "348149.5"
+  },
+  {
+   "g": "2507556.26",
+   "name": "Candidatus Nitrosotenuis sp.",
+   "A_panel": 0.8145,
+   "B_panel": 0.9161,
+   "A_infold": 0.8145,
+   "B_infold": 0.9161,
+   "A_notgrp": 0.8145,
+   "A_panel_g": "262503.6",
+   "B_panel_g": "2814263.11"
+  },
+  {
+   "g": "2511821.55",
+   "name": "Archaeoglobaceae archaeon",
+   "A_panel": 0.7984,
+   "B_panel": 0.8445,
+   "A_infold": 0.7984,
+   "B_infold": 0.8445,
+   "A_notgrp": 0.7984,
+   "A_panel_g": "2026714.1053",
+   "B_panel_g": "2035417.3"
+  },
+  {
+   "g": "2517205.86",
+   "name": "Candidatus Methanomethylophilaceae archaeon",
+   "A_panel": 0.7712,
+   "B_panel": 0.8749,
+   "A_infold": 0.7712,
+   "B_infold": 0.8749,
+   "A_notgrp": 0.7712,
+   "A_panel_g": "2480821.142",
+   "B_panel_g": "1802192.3"
+  },
+  {
+   "g": "2594798.85",
+   "name": "Candidatus Nanohaloarchaea archaeon",
+   "A_panel": 0.8477,
+   "B_panel": 0.9359,
+   "A_infold": 0.8477,
+   "B_infold": 0.9213,
+   "A_notgrp": 0.8477,
+   "A_panel_g": "2478476.12",
+   "B_panel_g": "1748965.3"
+  },
+  {
+   "g": "2599821.18",
+   "name": "Candidatus Altarchaeota archaeon",
+   "A_panel": 0.7991,
+   "B_panel": 0.8023,
+   "A_infold": 0.7991,
+   "B_infold": 0.7991,
+   "A_notgrp": 0.7991,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "1633643.4"
+  },
+  {
+   "g": "260469.7",
+   "name": "uncultured Halobacteria archaeon",
+   "A_panel": 0.8339,
+   "B_panel": 0.9195,
+   "A_infold": 0.8339,
+   "B_infold": 0.9195,
+   "A_notgrp": 0.8339,
+   "A_panel_g": "274854.207",
+   "B_panel_g": "2025948.7"
+  },
+  {
+   "g": "2614263.26",
+   "name": "DHVE2 group archaeon",
+   "A_panel": 0.7991,
+   "B_panel": 0.9846,
+   "A_infold": 0.7991,
+   "B_infold": 0.8935,
+   "A_notgrp": 0.7991,
+   "A_panel_g": "437136.6",
+   "B_panel_g": "2482794.33"
+  },
+  {
+   "g": "262503.6",
+   "name": "uncultured Methanospirillum sp.",
+   "A_panel": 0.8169,
+   "B_panel": 0.8643,
+   "A_infold": 0.8169,
+   "B_infold": 0.8591,
+   "A_notgrp": 0.8169,
+   "A_panel_g": "2507556.26",
+   "B_panel_g": "2049428.164"
+  },
+  {
+   "g": "2691038.6",
+   "name": "Candidatus Methanoperedentaceae archaeon GB50",
+   "A_panel": 0.8586,
+   "B_panel": 0.9318,
+   "A_infold": 0.8586,
+   "B_infold": 0.9318,
+   "A_notgrp": 0.8586,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "2820295.7"
+  },
+  {
+   "g": "2716262.11",
+   "name": "Methanomicrobiaceae archaeon",
+   "A_panel": 0.8155,
+   "B_panel": 0.9193,
+   "A_infold": 0.8155,
+   "B_infold": 0.9193,
+   "A_notgrp": 0.8155,
+   "A_panel_g": "2838695.12",
+   "B_panel_g": "1005740.3"
+  },
+  {
+   "g": "274854.207",
+   "name": "uncultured Candidatus Poseidoniales archaeon",
+   "A_panel": 0.8357,
+   "B_panel": 0.9358,
+   "A_infold": 0.8357,
+   "B_infold": 0.8729,
+   "A_notgrp": 0.8357,
+   "A_panel_g": "260469.7",
+   "B_panel_g": "1101446.45"
+  },
+  {
+   "g": "2823144.116",
+   "name": "Candidatus Martarchaeota archaeon",
+   "A_panel": 0.7467,
+   "B_panel": 0.8353,
+   "A_infold": 0.7448,
+   "B_infold": 0.834,
+   "A_notgrp": 0.7467,
+   "A_panel_g": "262503.6",
+   "B_panel_g": "2802395.3"
+  },
+  {
+   "g": "2830916.16",
+   "name": "Candidatus Freyarchaeota archaeon",
+   "A_panel": 0.8698,
+   "B_panel": 0.8673,
+   "A_infold": 0.84,
+   "B_infold": 0.8673,
+   "A_notgrp": 0.8698,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "1621989.13"
+  },
+  {
+   "g": "2838695.12",
+   "name": "Candidatus Methanocorpusculum faecipullorum",
+   "A_panel": 0.8301,
+   "B_panel": 0.9887,
+   "A_infold": 0.8301,
+   "B_infold": 0.919,
+   "A_notgrp": 0.8301,
+   "A_panel_g": "2716262.11",
+   "B_panel_g": "889794.41"
+  },
+  {
+   "g": "3002863.7",
+   "name": "Methanocorpusculum petauri",
+   "A_panel": 0.8132,
+   "B_panel": 0.8467,
+   "A_infold": 0.8132,
+   "B_infold": 0.8467,
+   "A_notgrp": 0.8132,
+   "A_panel_g": "497727.6",
+   "B_panel_g": "2875962.4"
+  },
+  {
+   "g": "3121981.12",
+   "name": "Thermocladiaceae archaeon",
+   "A_panel": 0.7878,
+   "B_panel": 0.8235,
+   "A_infold": 0.7878,
+   "B_infold": 0.8235,
+   "A_notgrp": 0.7878,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "633813.3"
+  },
+  {
+   "g": "35749.83",
+   "name": "Thermococcus sp.",
+   "A_panel": 0.8122,
+   "B_panel": 0.9417,
+   "A_infold": 0.8122,
+   "B_infold": 0.9319,
+   "A_notgrp": 0.8122,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "1293588.5"
+  },
+  {
+   "g": "437136.6",
+   "name": "uncultured Sulfolobales archaeon",
+   "A_panel": 0.7926,
+   "B_panel": 0.9597,
+   "A_infold": 0.7926,
+   "B_infold": 0.9597,
+   "A_notgrp": 0.7926,
+   "A_panel_g": "2614263.26",
+   "B_panel_g": "44754.9"
+  },
+  {
+   "g": "497727.6",
+   "name": "Candidatus Nitrososphaera gargensis",
+   "A_panel": 0.8134,
+   "B_panel": 0.931,
+   "A_infold": 0.8134,
+   "B_infold": 0.931,
+   "A_notgrp": 0.8134,
+   "A_panel_g": "3002863.7",
+   "B_panel_g": "3400345.3"
+  },
+  {
+   "g": "66852.161",
+   "name": "Methanobrevibacter sp.",
+   "A_panel": 0.799,
+   "B_panel": 0.9522,
+   "A_infold": 0.799,
+   "B_infold": 0.9522,
+   "A_notgrp": 0.799,
+   "A_panel_g": "2480821.142",
+   "B_panel_g": "2651167.6"
+  },
+  {
+   "g": "90427.40",
+   "name": "Methanoculleus sp.",
+   "A_panel": 0.8702,
+   "B_panel": 0.9942,
+   "A_infold": 0.8702,
+   "B_infold": 0.8913,
+   "A_notgrp": 0.8702,
+   "A_panel_g": "2099680.69",
+   "B_panel_g": "1852927.3"
+  }
+ ],
+ "ctrl_rows": [
+  {
+   "g": "1008152.7",
+   "name": "Haladaptatus pallidirubidus",
+   "A_panel": 0.9653,
+   "B_panel": 0.6619,
+   "A_infold": 0.9245,
+   "B_infold": 0.6619,
+   "A_notgrp": 0.9245,
+   "A_panel_g": "3368987.3",
+   "B_panel_g": "1871019.14"
+  },
+  {
+   "g": "1042953.5",
+   "name": "Haloparvum alkalitolerans",
+   "A_panel": 0.9518,
+   "B_panel": 0.6619,
+   "A_infold": 0.9518,
+   "B_infold": 0.6572,
+   "A_notgrp": 0.9518,
+   "A_panel_g": "3234950.4",
+   "B_panel_g": "3064537.4"
+  },
+  {
+   "g": "1126236.3",
+   "name": "Halobellus inordinatus",
+   "A_panel": 0.964,
+   "B_panel": 0.6594,
+   "A_infold": 0.943,
+   "B_infold": 0.6594,
+   "A_notgrp": 0.943,
+   "A_panel_g": "2996466.3",
+   "B_panel_g": "1871019.14"
+  },
+  {
+   "g": "1245458.3",
+   "name": "Halostagnicola bangensis",
+   "A_panel": 0.9973,
+   "B_panel": 0.6576,
+   "A_infold": 0.9505,
+   "B_infold": 0.6569,
+   "A_notgrp": 0.9505,
+   "A_panel_g": "3048066.4",
+   "B_panel_g": "3064317.3"
+  },
+  {
+   "g": "12915.8",
+   "name": "Acidianus infernus",
+   "A_panel": 0.99,
+   "B_panel": 0.6877,
+   "A_infold": 0.9236,
+   "B_infold": 0.6877,
+   "A_notgrp": 0.9236,
+   "A_panel_g": "563177.8",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "1367881.8",
+   "name": "Halorientalis persicus",
+   "A_panel": 0.9505,
+   "B_panel": 0.6658,
+   "A_infold": 0.9403,
+   "B_infold": 0.6658,
+   "A_notgrp": 0.9403,
+   "A_panel_g": "1126241.4",
+   "B_panel_g": "2590867.3"
+  },
+  {
+   "g": "1459636.10",
+   "name": "Candidatus Nitrososphaera evergladensis",
+   "A_panel": 0.9593,
+   "B_panel": 0.694,
+   "A_infold": 0.9566,
+   "B_infold": 0.694,
+   "A_notgrp": 0.9566,
+   "A_panel_g": "759874.8",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "1487865.3",
+   "name": "Halovivax cerinus",
+   "A_panel": 0.9803,
+   "B_panel": 0.6617,
+   "A_infold": 0.9593,
+   "B_infold": 0.6617,
+   "A_notgrp": 0.9593,
+   "A_panel_g": "1453760.4",
+   "B_panel_g": "3095381.3"
+  },
+  {
+   "g": "1537267.3",
+   "name": "Halorubrum sp. SP9",
+   "A_panel": 0.9946,
+   "B_panel": 0.6547,
+   "A_infold": 0.9211,
+   "B_infold": 0.6533,
+   "A_notgrp": 0.9273,
+   "A_panel_g": "2282126.3",
+   "B_panel_g": "1871019.14"
+  },
+  {
+   "g": "1591054.3",
+   "name": "Thermococcus sp. EP1",
+   "A_panel": 0.9993,
+   "B_panel": 0.6938,
+   "A_infold": 0.8704,
+   "B_infold": 0.6938,
+   "A_notgrp": 0.9483,
+   "A_panel_g": "1638272.3",
+   "B_panel_g": "243274.19"
+  },
+  {
+   "g": "1609231.3",
+   "name": "Vulcanisaeta sp. AZ3",
+   "A_panel": 0.9664,
+   "B_panel": 0.7016,
+   "A_infold": 0.9209,
+   "B_infold": 0.7016,
+   "A_notgrp": 0.9209,
+   "A_panel_g": "1295371.5",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "1698261.4",
+   "name": "candidate division MSBL1 archaeon SCGC-AAA259D14",
+   "A_panel": 0.9427,
+   "B_panel": 0.6797,
+   "A_infold": 0.8314,
+   "B_infold": 0.6797,
+   "A_notgrp": 0.8314,
+   "A_panel_g": "2099668.3",
+   "B_panel_g": "2972948.7"
+  },
+  {
+   "g": "175631.4",
+   "name": "Halorubrum tibetense",
+   "A_panel": 0.9721,
+   "B_panel": 0.6562,
+   "A_infold": 0.9368,
+   "B_infold": 0.6542,
+   "A_notgrp": 0.9368,
+   "A_panel_g": "1383851.3",
+   "B_panel_g": "2714958.4"
+  },
+  {
+   "g": "1758255.3",
+   "name": "Halorubrum aethiopicum",
+   "A_panel": 0.9918,
+   "B_panel": 0.6556,
+   "A_infold": 0.9314,
+   "B_infold": 0.6549,
+   "A_notgrp": 0.9327,
+   "A_panel_g": "1383851.3",
+   "B_panel_g": "3064317.3"
+  },
+  {
+   "g": "176309.12",
+   "name": "uncultured Methanocorpusculum sp.",
+   "A_panel": 0.9905,
+   "B_panel": 0.6587,
+   "A_infold": 0.8978,
+   "B_infold": 0.6533,
+   "A_notgrp": 0.8978,
+   "A_panel_g": "2527877.3",
+   "B_panel_g": "2030824.24"
+  },
+  {
+   "g": "1811652.5",
+   "name": "Marine group II euryarchaeote REDSEA-S19_B7N8",
+   "A_panel": 0.9898,
+   "B_panel": 0.6476,
+   "A_infold": 0.8769,
+   "B_infold": 0.6476,
+   "A_notgrp": 0.949,
+   "A_panel_g": "1811653.5",
+   "B_panel_g": "3004094.3"
+  },
+  {
+   "g": "1872104.6",
+   "name": "Acidianus sp.",
+   "A_panel": 0.9993,
+   "B_panel": 0.6862,
+   "A_infold": 0.9242,
+   "B_infold": 0.6862,
+   "A_notgrp": 0.9242,
+   "A_panel_g": "563177.8",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "1872399.4",
+   "name": "Aeropyrum sp.",
+   "A_panel": 0.9248,
+   "B_panel": 0.7059,
+   "A_infold": 0.9082,
+   "B_infold": 0.7059,
+   "A_notgrp": 0.9248,
+   "A_panel_g": "52001.3",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "1874706.3",
+   "name": "Methanolobus psychrotolerans",
+   "A_panel": 0.9898,
+   "B_panel": 0.6644,
+   "A_infold": 0.9471,
+   "B_infold": 0.6644,
+   "A_notgrp": 0.9471,
+   "A_panel_g": "218300.3",
+   "B_panel_g": "2933588.4"
+  },
+  {
+   "g": "1903525.3",
+   "name": "methanogenic archaeon",
+   "A_panel": 0.9843,
+   "B_panel": 0.653,
+   "A_infold": 0.9843,
+   "B_infold": 0.653,
+   "A_notgrp": 0.9843,
+   "A_panel_g": "1495144.7",
+   "B_panel_g": "3022127.3"
+  },
+  {
+   "g": "1915542.3",
+   "name": "Methanoregula sp. UBA143",
+   "A_panel": 0.9261,
+   "B_panel": 0.6507,
+   "A_infold": 0.8681,
+   "B_infold": 0.6507,
+   "A_notgrp": 0.8681,
+   "A_panel_g": "1915543.3",
+   "B_panel_g": "957042.16"
+  },
+  {
+   "g": "1933281.3",
+   "name": "Thermoplasmata archaeon M11B2D",
+   "A_panel": 0.952,
+   "B_panel": 0.6544,
+   "A_infold": 0.8394,
+   "B_infold": 0.6544,
+   "A_notgrp": 0.8394,
+   "A_panel_g": "1915768.3",
+   "B_panel_g": "2528249.11"
+  },
+  {
+   "g": "1935129.3",
+   "name": "Candidatus Hydrothermarchaeum profundi",
+   "A_panel": 0.902,
+   "B_panel": 0.677,
+   "A_infold": 0.8743,
+   "B_infold": 0.677,
+   "A_notgrp": 0.902,
+   "A_panel_g": "2250275.41",
+   "B_panel_g": "3064310.3"
+  },
+  {
+   "g": "2016361.3",
+   "name": "Thermococcus henrietii",
+   "A_panel": 0.9993,
+   "B_panel": 0.6944,
+   "A_infold": 0.8727,
+   "B_infold": 0.6944,
+   "A_notgrp": 0.9444,
+   "A_panel_g": "195522.11",
+   "B_panel_g": "2687298.6"
+  },
+  {
+   "g": "2022697.3",
+   "name": "Nitrosopumilales archaeon CG_4_9_14_0_8_um_filter_34_10",
+   "A_panel": 0.9844,
+   "B_panel": 0.6753,
+   "A_infold": 0.9471,
+   "B_infold": 0.659,
+   "A_notgrp": 0.958,
+   "A_panel_g": "1089683.5",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "2026714.1053",
+   "name": "Candidatus Bathyarchaeota archaeon",
+   "A_panel": 0.8136,
+   "B_panel": 0.8648,
+   "A_infold": 0.8136,
+   "B_infold": 0.8648,
+   "A_notgrp": 0.8136,
+   "A_panel_g": "2250256.18",
+   "B_panel_g": "1797612.3"
+  },
+  {
+   "g": "2026739.858",
+   "name": "Methanobacteriota archaeon",
+   "A_panel": 0.8124,
+   "B_panel": 0.9974,
+   "A_infold": 0.8124,
+   "B_infold": 0.8299,
+   "A_notgrp": 0.8124,
+   "A_panel_g": "3002863.7",
+   "B_panel_g": "1852815.3"
+  },
+  {
+   "g": "2026768.26",
+   "name": "Nitrosopumilales archaeon",
+   "A_panel": 0.9444,
+   "B_panel": 0.6766,
+   "A_infold": 0.9437,
+   "B_infold": 0.6624,
+   "A_notgrp": 0.9437,
+   "A_panel_g": "1640512.4",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "2032630.3",
+   "name": "Halorubrum salipaludis",
+   "A_panel": 0.9837,
+   "B_panel": 0.6465,
+   "A_infold": 0.9171,
+   "B_infold": 0.6465,
+   "A_notgrp": 0.9177,
+   "A_panel_g": "2801032.3",
+   "B_panel_g": "3064537.4"
+  },
+  {
+   "g": "2055836.3",
+   "name": "Natronococcus pandeyae",
+   "A_panel": 0.9891,
+   "B_panel": 0.6574,
+   "A_infold": 0.9505,
+   "B_infold": 0.6574,
+   "A_notgrp": 0.9505,
+   "A_panel_g": "2951804.8",
+   "B_panel_g": "2282153.16"
+  },
+  {
+   "g": "207243.5",
+   "name": "Palaeococcus helgesonii",
+   "A_panel": 0.9663,
+   "B_panel": 0.6891,
+   "A_infold": 0.8631,
+   "B_infold": 0.6891,
+   "A_notgrp": 0.9528,
+   "A_panel_g": "588319.9",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "215774.28",
+   "name": "uncultured Halobacteriales archaeon",
+   "A_panel": 0.9817,
+   "B_panel": 0.6628,
+   "A_infold": 0.9349,
+   "B_infold": 0.6628,
+   "A_notgrp": 0.9349,
+   "A_panel_g": "3074077.3",
+   "B_panel_g": "2590867.3"
+  },
+  {
+   "g": "215775.71",
+   "name": "uncultured Thermoplasmatales archaeon",
+   "A_panel": 0.961,
+   "B_panel": 0.6715,
+   "A_infold": 0.961,
+   "B_infold": 0.6715,
+   "A_notgrp": 0.961,
+   "A_panel_g": "376542.120",
+   "B_panel_g": "2528249.11"
+  },
+  {
+   "g": "2169593.94",
+   "name": "Nitrososphaeraceae archaeon",
+   "A_panel": 0.9892,
+   "B_panel": 0.6753,
+   "A_infold": 0.9492,
+   "B_infold": 0.6597,
+   "A_notgrp": 0.9553,
+   "A_panel_g": "718286.13",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "2200881.3",
+   "name": "Sulfolobus sp. A20-N-F6",
+   "A_panel": 0.7555,
+   "B_panel": 0.9928,
+   "A_infold": 0.7555,
+   "B_infold": 0.8121,
+   "A_notgrp": 0.7555,
+   "A_panel_g": "2052170.61",
+   "B_panel_g": "2100.133"
+  },
+  {
+   "g": "2268198.172",
+   "name": "Nitrososphaeria archaeon",
+   "A_panel": 0.9022,
+   "B_panel": 0.7384,
+   "A_infold": 0.9022,
+   "B_infold": 0.7384,
+   "A_notgrp": 0.9022,
+   "A_panel_g": "171534.23",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "2269.10",
+   "name": "Thermofilum pendens",
+   "A_panel": 0.9708,
+   "B_panel": 0.7256,
+   "A_infold": 0.8983,
+   "B_infold": 0.7256,
+   "A_notgrp": 0.9708,
+   "A_panel_g": "3391032.5",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "230361.8",
+   "name": "Methanobrevibacter millerae",
+   "A_panel": 0.9804,
+   "B_panel": 0.6773,
+   "A_infold": 0.9208,
+   "B_infold": 0.6773,
+   "A_notgrp": 0.9208,
+   "A_panel_g": "190975.3",
+   "B_panel_g": "3104318.3"
+  },
+  {
+   "g": "2507556.26",
+   "name": "Candidatus Nitrosotenuis sp.",
+   "A_panel": 0.8145,
+   "B_panel": 0.9161,
+   "A_infold": 0.8145,
+   "B_infold": 0.9161,
+   "A_notgrp": 0.8145,
+   "A_panel_g": "262503.6",
+   "B_panel_g": "2814263.11"
+  },
+  {
+   "g": "2512240.3",
+   "name": "Sulfolobus sp. S-194",
+   "A_panel": 0.986,
+   "B_panel": 0.7035,
+   "A_infold": 0.9214,
+   "B_infold": 0.7035,
+   "A_notgrp": 0.9214,
+   "A_panel_g": "2100761.19",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "2559572.3",
+   "name": "Halosimplex halophilum",
+   "A_panel": 0.964,
+   "B_panel": 0.6735,
+   "A_infold": 0.9525,
+   "B_infold": 0.6735,
+   "A_notgrp": 0.9525,
+   "A_panel_g": "1198301.3",
+   "B_panel_g": "1871019.14"
+  },
+  {
+   "g": "2591003.43",
+   "name": "Ferroplasma sp.",
+   "A_panel": 0.9857,
+   "B_panel": 0.6533,
+   "A_infold": 0.9613,
+   "B_infold": 0.6533,
+   "A_notgrp": 0.9613,
+   "A_panel_g": "261388.7",
+   "B_panel_g": "2080303.83"
+  },
+  {
+   "g": "2594798.85",
+   "name": "Candidatus Nanohaloarchaea archaeon",
+   "A_panel": 0.8477,
+   "B_panel": 0.9359,
+   "A_infold": 0.8477,
+   "B_infold": 0.9213,
+   "A_notgrp": 0.8477,
+   "A_panel_g": "2478476.12",
+   "B_panel_g": "1748965.3"
+  },
+  {
+   "g": "261291.13",
+   "name": "Halorubrum xinjiangense",
+   "A_panel": 0.9905,
+   "B_panel": 0.6547,
+   "A_infold": 0.9218,
+   "B_infold": 0.6519,
+   "A_notgrp": 0.9266,
+   "A_panel_g": "337243.49",
+   "B_panel_g": "1871019.14"
+  },
+  {
+   "g": "2663020.3",
+   "name": "Sulfolobus sp. E11-6",
+   "A_panel": 0.998,
+   "B_panel": 0.7027,
+   "A_infold": 0.9213,
+   "B_infold": 0.7027,
+   "A_notgrp": 0.9213,
+   "A_panel_g": "2663019.3",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "2666334.7",
+   "name": "Methanocellales archaeon",
+   "A_panel": 0.878,
+   "B_panel": 0.6698,
+   "A_infold": 0.878,
+   "B_infold": 0.6698,
+   "A_notgrp": 0.878,
+   "A_panel_g": "176232.25",
+   "B_panel_g": "1003195.29"
+  },
+  {
+   "g": "2675329.3",
+   "name": "Candidatus Hikarchaeia archaeon HikBin4",
+   "A_panel": 0.9131,
+   "B_panel": 0.666,
+   "A_infold": 0.8988,
+   "B_infold": 0.666,
+   "A_notgrp": 0.8988,
+   "A_panel_g": "1915765.3",
+   "B_panel_g": "274587.45"
+  },
+  {
+   "g": "2774294.19",
+   "name": "Methanomethylophilus sp.",
+   "A_panel": 0.9959,
+   "B_panel": 0.6533,
+   "A_infold": 0.9653,
+   "B_infold": 0.6533,
+   "A_notgrp": 0.9653,
+   "A_panel_g": "1915676.3",
+   "B_panel_g": "3022127.3"
+  },
+  {
+   "g": "277988.5",
+   "name": "Thermococcus thioreducens",
+   "A_panel": 0.996,
+   "B_panel": 0.6964,
+   "A_infold": 0.8713,
+   "B_infold": 0.6964,
+   "A_notgrp": 0.9444,
+   "A_panel_g": "2969672.4",
+   "B_panel_g": "2687298.6"
+  },
+  {
+   "g": "2830916.16",
+   "name": "Candidatus Freyarchaeota archaeon",
+   "A_panel": 0.8698,
+   "B_panel": 0.8673,
+   "A_infold": 0.84,
+   "B_infold": 0.8673,
+   "A_notgrp": 0.8698,
+   "A_panel_g": "2250530.17",
+   "B_panel_g": "1621989.13"
+  },
+  {
+   "g": "2838695.12",
+   "name": "Candidatus Methanocorpusculum faecipullorum",
+   "A_panel": 0.8301,
+   "B_panel": 0.9887,
+   "A_infold": 0.8301,
+   "B_infold": 0.919,
+   "A_notgrp": 0.8301,
+   "A_panel_g": "2716262.11",
+   "B_panel_g": "889794.41"
+  },
+  {
+   "g": "2841655.3",
+   "name": "Methanobacterium sp. YSL",
+   "A_panel": 0.9798,
+   "B_panel": 0.6869,
+   "A_infold": 0.9286,
+   "B_infold": 0.6842,
+   "A_notgrp": 0.9286,
+   "A_panel_g": "176306.12",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "2847861.3",
+   "name": "Candidatus Undinarchaeota archaeon",
+   "A_panel": 0.7806,
+   "B_panel": 0.6804,
+   "A_infold": 0.7806,
+   "B_infold": 0.6791,
+   "A_notgrp": 0.7806,
+   "A_panel_g": "3240853.3",
+   "B_panel_g": "2714958.4"
+  },
+  {
+   "g": "2866384.3",
+   "name": "Thermococcus argininiproducens",
+   "A_panel": 0.9993,
+   "B_panel": 0.6944,
+   "A_infold": 0.8717,
+   "B_infold": 0.6944,
+   "A_notgrp": 0.9496,
+   "A_panel_g": "1638272.3",
+   "B_panel_g": "243274.19"
+  },
+  {
+   "g": "2876572.6",
+   "name": "Candidatus Heimdallarchaeum endolithica",
+   "A_panel": 0.9812,
+   "B_panel": 0.646,
+   "A_infold": 0.8896,
+   "B_infold": 0.646,
+   "A_notgrp": 0.8896,
+   "A_panel_g": "3456187.7",
+   "B_panel_g": "2714958.4"
+  },
+  {
+   "g": "2876573.6",
+   "name": "Candidatus Heimdallarchaeum aukensis",
+   "A_panel": 0.9993,
+   "B_panel": 0.6467,
+   "A_infold": 0.8964,
+   "B_infold": 0.6467,
+   "A_notgrp": 0.8964,
+   "A_panel_g": "3456187.7",
+   "B_panel_g": "1947876.3"
+  },
+  {
+   "g": "2883576.15",
+   "name": "Candidatus Parvarchaeum sp.",
+   "A_panel": 0.974,
+   "B_panel": 0.6509,
+   "A_infold": 0.8825,
+   "B_infold": 0.6509,
+   "A_notgrp": 0.8825,
+   "A_panel_g": "1916010.3",
+   "B_panel_g": "2080303.83"
+  },
+  {
+   "g": "2885185.3",
+   "name": "Methanimicrococcus sp. OttesenSCG-928-J09",
+   "A_panel": 0.9986,
+   "B_panel": 0.6579,
+   "A_infold": 0.9587,
+   "B_infold": 0.6579,
+   "A_notgrp": 0.9587,
+   "A_panel_g": "91560.10",
+   "B_panel_g": "2933588.4"
+  },
+  {
+   "g": "29282.11",
+   "name": "Haloarcula japonica",
+   "A_panel": 0.9946,
+   "B_panel": 0.6565,
+   "A_infold": 0.909,
+   "B_infold": 0.6565,
+   "A_notgrp": 0.909,
+   "A_panel_g": "51589.7",
+   "B_panel_g": "2282153.16"
+  },
+  {
+   "g": "2933264.168",
+   "name": "Acidilobaceae archaeon",
+   "A_panel": 0.7255,
+   "B_panel": 0.7956,
+   "A_infold": 0.7201,
+   "B_infold": 0.7956,
+   "A_notgrp": 0.7255,
+   "A_panel_g": "2250256.18",
+   "B_panel_g": "2735562.9"
+  },
+  {
+   "g": "2934938.4",
+   "name": "Haloplanus halobius",
+   "A_panel": 0.9708,
+   "B_panel": 0.6562,
+   "A_infold": 0.926,
+   "B_infold": 0.6562,
+   "A_notgrp": 0.926,
+   "A_panel_g": "555874.3",
+   "B_panel_g": "2778476.3"
+  },
+  {
+   "g": "2940280.23",
+   "name": "Ferroplasmaceae archaeon",
+   "A_panel": 0.9871,
+   "B_panel": 0.6556,
+   "A_infold": 0.9565,
+   "B_infold": 0.6556,
+   "A_notgrp": 0.9565,
+   "A_panel_g": "261388.7",
+   "B_panel_g": "2080303.83"
+  },
+  {
+   "g": "294671.4",
+   "name": "Methanobrevibacter olleyae",
+   "A_panel": 0.9493,
+   "B_panel": 0.6872,
+   "A_infold": 0.9297,
+   "B_infold": 0.6872,
+   "A_notgrp": 0.9297,
+   "A_panel_g": "190976.3",
+   "B_panel_g": "1439888.6"
+  },
+  {
+   "g": "2950533.3",
+   "name": "Haloarcula terrestris",
+   "A_panel": 0.9966,
+   "B_panel": 0.6619,
+   "A_infold": 0.943,
+   "B_infold": 0.6619,
+   "A_notgrp": 0.943,
+   "A_panel_g": "3111455.4",
+   "B_panel_g": "2282153.16"
+  },
+  {
+   "g": "2961574.6",
+   "name": "Haloarcula marina",
+   "A_panel": 0.9558,
+   "B_panel": 0.6583,
+   "A_infold": 0.9178,
+   "B_infold": 0.6583,
+   "A_notgrp": 0.9178,
+   "A_panel_g": "1429915.3",
+   "B_panel_g": "3064310.3"
+  },
+  {
+   "g": "2961597.7",
+   "name": "Halovivax gelatinilyticus",
+   "A_panel": 0.9749,
+   "B_panel": 0.6644,
+   "A_infold": 0.9586,
+   "B_infold": 0.6644,
+   "A_notgrp": 0.9586,
+   "A_panel_g": "1453760.4",
+   "B_panel_g": "2933588.4"
+  },
+  {
+   "g": "2961598.5",
+   "name": "Natrinema marinum",
+   "A_panel": 0.9797,
+   "B_panel": 0.6617,
+   "A_infold": 0.9505,
+   "B_infold": 0.6617,
+   "A_notgrp": 0.9614,
+   "A_panel_g": "3384159.4",
+   "B_panel_g": "3104325.3"
+  },
+  {
+   "g": "2963433.3",
+   "name": "Natronobeatus ordinarius",
+   "A_panel": 0.9579,
+   "B_panel": 0.6655,
+   "A_infold": 0.9478,
+   "B_infold": 0.6655,
+   "A_notgrp": 0.9579,
+   "A_panel_g": "1487865.3",
+   "B_panel_g": "3095381.3"
+  },
+  {
+   "g": "3018267.43",
+   "name": "Candidatus Micrarchaeia archaeon",
+   "A_panel": 0.8014,
+   "B_panel": 0.6505,
+   "A_infold": 0.7656,
+   "B_infold": 0.6505,
+   "A_notgrp": 0.8014,
+   "A_panel_g": "3070761.3",
+   "B_panel_g": "3064317.3"
+  },
+  {
+   "g": "3033939.5",
+   "name": "Halomarina ordinaria",
+   "A_panel": 0.9776,
+   "B_panel": 0.6721,
+   "A_infold": 0.9443,
+   "B_infold": 0.6721,
+   "A_notgrp": 0.9443,
+   "A_panel_g": "2961599.4",
+   "B_panel_g": "3104325.3"
+  },
+  {
+   "g": "3034026.9",
+   "name": "Haloglomus litoreum",
+   "A_panel": 0.9905,
+   "B_panel": 0.6728,
+   "A_infold": 0.9409,
+   "B_infold": 0.6728,
+   "A_notgrp": 0.9423,
+   "A_panel_g": "2962672.8",
+   "B_panel_g": "2590867.3"
+  },
+  {
+   "g": "3037984.259",
+   "name": "uncultured Candidatus Bathyarchaeia archaeon",
+   "A_panel": 0.9321,
+   "B_panel": 0.8209,
+   "A_infold": 0.8203,
+   "B_infold": 0.8209,
+   "A_notgrp": 0.8203,
+   "A_panel_g": "3045160.94",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "3075123.5",
+   "name": "Halobellus marinus",
+   "A_panel": 0.9919,
+   "B_panel": 0.6649,
+   "A_infold": 0.9389,
+   "B_infold": 0.6649,
+   "A_notgrp": 0.9389,
+   "A_panel_g": "3075120.4",
+   "B_panel_g": "3064317.3"
+  },
+  {
+   "g": "3077418.3",
+   "name": "Candidatus Methanarcanum sp.",
+   "A_panel": 0.9776,
+   "B_panel": 0.6535,
+   "A_infold": 0.9124,
+   "B_infold": 0.6535,
+   "A_notgrp": 0.9124,
+   "A_panel_g": "2911857.17",
+   "B_panel_g": "3022127.3"
+  },
+  {
+   "g": "3101495.5",
+   "name": "Candidatus Nitrosothermus sp.",
+   "A_panel": 0.9347,
+   "B_panel": 0.6954,
+   "A_infold": 0.8967,
+   "B_infold": 0.6954,
+   "A_notgrp": 0.9347,
+   "A_panel_g": "2838776.3",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "3107150.7",
+   "name": "Candidatus Kariarchaeaceae archaeon",
+   "A_panel": 0.7728,
+   "B_panel": 0.632,
+   "A_infold": 0.7728,
+   "B_infold": 0.632,
+   "A_notgrp": 0.7728,
+   "A_panel_g": "3107143.8",
+   "B_panel_g": "2855394.3"
+  },
+  {
+   "g": "3107202.3",
+   "name": "Candidatus Norongarragalinaceae archaeon",
+   "A_panel": 0.9593,
+   "B_panel": 0.666,
+   "A_infold": 0.7749,
+   "B_infold": 0.666,
+   "A_notgrp": 0.9593,
+   "A_panel_g": "1974409.3",
+   "B_panel_g": "2547457.3"
+  },
+  {
+   "g": "3107505.5",
+   "name": "Nanobdellia archaeon",
+   "A_panel": 0.8091,
+   "B_panel": 0.6855,
+   "A_infold": 0.8085,
+   "B_infold": 0.6855,
+   "A_notgrp": 0.8091,
+   "A_panel_g": "3414487.3",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "3125782.3",
+   "name": "Methanolobus sp. WCC1",
+   "A_panel": 0.9993,
+   "B_panel": 0.6588,
+   "A_infold": 0.941,
+   "B_infold": 0.6588,
+   "A_notgrp": 0.941,
+   "A_panel_g": "3125781.3",
+   "B_panel_g": "37625.16"
+  },
+  {
+   "g": "3125784.3",
+   "name": "Methanolobus sp. WCC4",
+   "A_panel": 0.9864,
+   "B_panel": 0.6644,
+   "A_infold": 0.9458,
+   "B_infold": 0.6624,
+   "A_notgrp": 0.9458,
+   "A_panel_g": "487685.3",
+   "B_panel_g": "2030824.24"
+  },
+  {
+   "g": "3125786.3",
+   "name": "Methanolobus sp. ZRKC3",
+   "A_panel": 0.9722,
+   "B_panel": 0.6637,
+   "A_infold": 0.9614,
+   "B_infold": 0.6637,
+   "A_notgrp": 0.9614,
+   "A_panel_g": "3136295.4",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "3238636.3",
+   "name": "Candidatus Methanosuratincola verstraetei",
+   "A_panel": 0.996,
+   "B_panel": 0.731,
+   "A_infold": 0.9527,
+   "B_infold": 0.731,
+   "A_notgrp": 0.9527,
+   "A_panel_g": "2495426.9",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "3252692.3",
+   "name": "Saliphagus sp. GCM10025334",
+   "A_panel": 0.9993,
+   "B_panel": 0.664,
+   "A_infold": 0.9621,
+   "B_infold": 0.664,
+   "A_notgrp": 0.9634,
+   "A_panel_g": "3252691.3",
+   "B_panel_g": "28077.17"
+  },
+  {
+   "g": "3391032.5",
+   "name": "Infirmifilum sp. SLHALR2",
+   "A_panel": 0.9993,
+   "B_panel": 0.7276,
+   "A_infold": 0.8983,
+   "B_infold": 0.7276,
+   "A_notgrp": 0.9708,
+   "A_panel_g": "2926850.5",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "3396622.3",
+   "name": "Halovenus halobia",
+   "A_panel": 0.9776,
+   "B_panel": 0.6612,
+   "A_infold": 0.945,
+   "B_infold": 0.6612,
+   "A_notgrp": 0.9525,
+   "A_panel_g": "3126691.3",
+   "B_panel_g": "1871019.14"
+  },
+  {
+   "g": "3402163.3",
+   "name": "Halorubrum sp. DTA98",
+   "A_panel": 0.9796,
+   "B_panel": 0.6562,
+   "A_infold": 0.9361,
+   "B_infold": 0.6562,
+   "A_notgrp": 0.9361,
+   "A_panel_g": "2690782.3",
+   "B_panel_g": "3104325.3"
+  },
+  {
+   "g": "3402276.3",
+   "name": "Halorubrum sp. N11",
+   "A_panel": 0.9884,
+   "B_panel": 0.6547,
+   "A_infold": 0.9307,
+   "B_infold": 0.6533,
+   "A_notgrp": 0.9307,
+   "A_panel_g": "2583990.3",
+   "B_panel_g": "3064317.3"
+  },
+  {
+   "g": "3402682.3",
+   "name": "Haloarcula sp. KBTZ06",
+   "A_panel": 0.9912,
+   "B_panel": 0.6619,
+   "A_infold": 0.9117,
+   "B_infold": 0.6619,
+   "A_notgrp": 0.9117,
+   "A_panel_g": "1765056.4",
+   "B_panel_g": "2282153.16"
+  },
+  {
+   "g": "3421647.3",
+   "name": "Halobellus sp. EA9",
+   "A_panel": 0.9966,
+   "B_panel": 0.6655,
+   "A_infold": 0.9457,
+   "B_infold": 0.6655,
+   "A_notgrp": 0.9457,
+   "A_panel_g": "2996466.3",
+   "B_panel_g": "1871019.14"
+  },
+  {
+   "g": "35616.3",
+   "name": "Pyrodictium brockii",
+   "A_panel": 0.9993,
+   "B_panel": 0.7077,
+   "A_infold": 0.9407,
+   "B_infold": 0.7077,
+   "A_notgrp": 0.9407,
+   "A_panel_g": "2309.8",
+   "B_panel_g": "3109565.5"
+  },
+  {
+   "g": "43776.34",
+   "name": "Haloarcula argentinensis",
+   "A_panel": 0.9946,
+   "B_panel": 0.6578,
+   "A_infold": 0.9104,
+   "B_infold": 0.6578,
+   "A_notgrp": 0.9104,
+   "A_panel_g": "662476.12",
+   "B_panel_g": "3064317.3"
+  },
+  {
+   "g": "44930.7",
+   "name": "Natronobacterium gregoryi",
+   "A_panel": 0.9532,
+   "B_panel": 0.6599,
+   "A_infold": 0.9525,
+   "B_infold": 0.6592,
+   "A_notgrp": 0.9525,
+   "A_panel_g": "358396.172",
+   "B_panel_g": "2795687.3"
+  },
+  {
+   "g": "52001.3",
+   "name": "Stetteria hydrogenophila",
+   "A_panel": 0.9681,
+   "B_panel": 0.7019,
+   "A_infold": 0.9401,
+   "B_infold": 0.7019,
+   "A_notgrp": 0.9401,
+   "A_panel_g": "54250.3",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "523851.4",
+   "name": "Thermococcus peptonophilus",
+   "A_panel": 0.9634,
+   "B_panel": 0.6761,
+   "A_infold": 0.8364,
+   "B_infold": 0.6761,
+   "A_notgrp": 0.9012,
+   "A_panel_g": "1293037.3",
+   "B_panel_g": "3109565.5"
+  },
+  {
+   "g": "588898.3",
+   "name": "Natronorubrum daqingense",
+   "A_panel": 0.9993,
+   "B_panel": 0.661,
+   "A_infold": 0.9519,
+   "B_infold": 0.661,
+   "A_notgrp": 0.9647,
+   "A_panel_g": "640943.3",
+   "B_panel_g": "3104325.3"
+  },
+  {
+   "g": "634157.3",
+   "name": "Halorubrum sp. PV6",
+   "A_panel": 0.9993,
+   "B_panel": 0.6547,
+   "A_infold": 0.93,
+   "B_infold": 0.6547,
+   "A_notgrp": 0.93,
+   "A_panel_g": "413816.8",
+   "B_panel_g": "3104325.3"
+  },
+  {
+   "g": "662476.12",
+   "name": "Haloarcula marismortui",
+   "A_panel": 0.9973,
+   "B_panel": 0.6544,
+   "A_infold": 0.9063,
+   "B_infold": 0.6544,
+   "A_notgrp": 0.9063,
+   "A_panel_g": "51589.7",
+   "B_panel_g": "3064317.3"
+  },
+  {
+   "g": "680118.9",
+   "name": "Methanothermobacter tenebrarum",
+   "A_panel": 0.9939,
+   "B_panel": 0.6873,
+   "A_infold": 0.9328,
+   "B_infold": 0.6873,
+   "A_notgrp": 0.9328,
+   "A_panel_g": "1884223.12",
+   "B_panel_g": "3024410.26"
+  },
+  {
+   "g": "691825.3",
+   "name": "Halostagnicola alkaliphila",
+   "A_panel": 0.9953,
+   "B_panel": 0.6556,
+   "A_infold": 0.9492,
+   "B_infold": 0.6556,
+   "A_notgrp": 0.9492,
+   "A_panel_g": "3048066.4",
+   "B_panel_g": "2996932.3"
+  },
+  {
+   "g": "755311.3",
+   "name": "Natronoarchaeum rubrum",
+   "A_panel": 0.9735,
+   "B_panel": 0.6637,
+   "A_infold": 0.9375,
+   "B_infold": 0.6637,
+   "A_notgrp": 0.9375,
+   "A_panel_g": "926360.5",
+   "B_panel_g": "1871019.14"
+  }
+ ]
+}

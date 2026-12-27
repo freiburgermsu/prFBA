@@ -1,0 +1,18 @@
+{
+ "written_CST": "2026-12-20 10:50 PM CST",
+ "note": "Records that are stored as successful fetches but hold no CDS rows. Both are BV-BRC's own values on 2026-12-20 (re-queried 10:45 PM CST), not fetch errors. Any benchmark recomputed from this snapshot must treat them explicitly.",
+ "records": {
+  "1503470.4": {
+   "status": "absent_from_bvbrc",
+   "evidence": "genome endpoint returns [] and genome_feature has 0 rows of any type on 2026-12-20; the 12-11 harness pgfam_sets.pkl held 4,073 PGFams for it",
+   "lists": ["panel_8872 (EC truth panel)", "a_gem_nbrs_all", "a_gem_nbrs_pgfam_kept", "b_ec_nbrs_all", "b_ec_nbrs_answered", "b_ec_nbrs_forced", "d_both_vote_nbrs", "d_codif_vote_nbrs", "d_emilykin_vote_nbrs", "d_both_e3_required_all_n", "UNION_needed"],
+   "consequence": "CV recomputed from this snapshot differs from the stored 12-11 CV wherever it was a kept neighbour; as an EC truth genome its T_gene truth cannot come from this snapshot"
+  },
+  "2697499.3": {
+   "status": "no_cds_in_bvbrc",
+   "evidence": "genome record present (Dietzia sp. Marseille-Q0999, cds 0, inserted 2020-04-12); 12 non-CDS features; 0 PATRIC CDS rows",
+   "lists": ["a_gem_nbrs_all", "d_both_vote_nbrs", "d_codif_vote_nbrs", "d_emilykin_vote_nbrs", "d_both_pgfam_store", "d_both_e3_required_all_n", "UNION_needed"],
+   "consequence": "never in the 12-11 PGFam sets; excluded by any keep filter in both keys"
+  }
+ }
+}

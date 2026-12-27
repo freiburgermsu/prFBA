@@ -1,0 +1,38 @@
+{
+ "pooled": {
+  "bv_hyp": 60939,
+  "bv_hyp_A3n_named": 2232,
+  "bv_hyp_A3_named": 1906,
+  "bv_hyp_B1_named": 2197,
+  "named": 67417,
+  "A3_blank": 1456,
+  "A3n_blank": 139,
+  "A3_same": 65716,
+  "A3n_same": 66997,
+  "b1m": 66588,
+  "B1_same": 66301,
+  "B1_same_A3n": 66559,
+  "gain_same": 1287,
+  "B1only": 1281,
+  "B1only_recovered": 1274,
+  "still_blank": 132,
+  "gain_other": 37,
+  "B1_blank": 51
+ },
+ "by_db": {
+  "db": 29,
+  "db|named": 52317,
+  "db|A3_blank": 1419,
+  "db|A3n_blank": 102,
+  "db|gain_same": 1283,
+  "db|still_blank": 100,
+  "db|B1_blank": 30,
+  "none": 11,
+  "none|named": 15100,
+  "none|A3_blank": 37,
+  "none|A3n_blank": 37,
+  "none|gain_same": 4,
+  "none|still_blank": 32,
+  "none|B1_blank": 21
+ }
+}

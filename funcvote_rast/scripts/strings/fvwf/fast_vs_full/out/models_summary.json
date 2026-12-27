@@ -1,0 +1,2234 @@
+{
+ "vs_BV": {
+  "whole|BV": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 0,
+   "lost_max": 0,
+   "gained_median": 0.0,
+   "gained_total": 0,
+   "gained_max": 0,
+   "draft_jac_median": 1.0,
+   "draft_jac_min": 1.0,
+   "d_gapfilled_mean": 0,
+   "gapfilled_median": 144.0,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 1.0,
+   "biolog_agree_min": 1.0,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 0,
+   "any_loss": 0,
+   "any_biolog_flip": 0,
+   "gapfill_changed": 0
+  },
+  "whole|B1": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 44,
+   "lost_max": 18,
+   "gained_median": 14.0,
+   "gained_total": 682,
+   "gained_max": 58,
+   "draft_jac_median": 0.9777,
+   "draft_jac_min": 0.7689,
+   "d_gapfilled_mean": -0.68,
+   "gapfilled_median": 143.5,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.998,
+   "biolog_agree_min": 0.9666,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 34,
+   "any_loss": 9,
+   "any_biolog_flip": 9,
+   "gapfill_changed": 27
+  },
+  "whole|A3n": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 33,
+   "lost_max": 18,
+   "gained_median": 12.5,
+   "gained_total": 673,
+   "gained_max": 60,
+   "draft_jac_median": 0.9792,
+   "draft_jac_min": 0.7793,
+   "d_gapfilled_mean": -0.6,
+   "gapfilled_median": 143.5,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.9981,
+   "biolog_agree_min": 0.9666,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 31,
+   "any_loss": 5,
+   "any_biolog_flip": 8,
+   "gapfill_changed": 24
+  },
+  "whole|fastE2E": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 53,
+   "lost_max": 18,
+   "gained_median": 12.0,
+   "gained_total": 686,
+   "gained_max": 61,
+   "draft_jac_median": 0.9786,
+   "draft_jac_min": 0.7689,
+   "d_gapfilled_mean": -0.82,
+   "gapfilled_median": 143.5,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.9979,
+   "biolog_agree_min": 0.9666,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 35,
+   "any_loss": 14,
+   "any_biolog_flip": 10,
+   "gapfill_changed": 25
+  },
+  "whole|A3": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 116,
+   "lost_max": 29,
+   "gained_median": 12.0,
+   "gained_total": 659,
+   "gained_max": 60,
+   "draft_jac_median": 0.977,
+   "draft_jac_min": 0.7793,
+   "d_gapfilled_mean": -0.55,
+   "gapfilled_median": 143.5,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.9972,
+   "biolog_agree_min": 0.9666,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 35,
+   "any_loss": 18,
+   "any_biolog_flip": 11,
+   "gapfill_changed": 26
+  },
+  "split|BV": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 0,
+   "lost_max": 0,
+   "gained_median": 0.0,
+   "gained_total": 0,
+   "gained_max": 0,
+   "draft_jac_median": 1.0,
+   "draft_jac_min": 1.0,
+   "d_gapfilled_mean": 0,
+   "gapfilled_median": 112.0,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 1.0,
+   "biolog_agree_min": 1.0,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 0,
+   "any_loss": 0,
+   "any_biolog_flip": 0,
+   "gapfill_changed": 0
+  },
+  "split|B1": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 50,
+   "lost_max": 18,
+   "gained_median": 14.0,
+   "gained_total": 708,
+   "gained_max": 61,
+   "draft_jac_median": 0.9788,
+   "draft_jac_min": 0.7833,
+   "d_gapfilled_mean": -1.27,
+   "gapfilled_median": 112.0,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.9966,
+   "biolog_agree_min": 0.9635,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 35,
+   "any_loss": 12,
+   "any_biolog_flip": 13,
+   "gapfill_changed": 26
+  },
+  "split|A3n": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 38,
+   "lost_max": 18,
+   "gained_median": 13.0,
+   "gained_total": 693,
+   "gained_max": 60,
+   "draft_jac_median": 0.9798,
+   "draft_jac_min": 0.7932,
+   "d_gapfilled_mean": -1.4,
+   "gapfilled_median": 111.5,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.9969,
+   "biolog_agree_min": 0.9635,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 33,
+   "any_loss": 6,
+   "any_biolog_flip": 12,
+   "gapfill_changed": 25
+  },
+  "split|fastE2E": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 66,
+   "lost_max": 18,
+   "gained_median": 12.5,
+   "gained_total": 714,
+   "gained_max": 64,
+   "draft_jac_median": 0.9788,
+   "draft_jac_min": 0.7833,
+   "d_gapfilled_mean": -1.07,
+   "gapfilled_median": 112.0,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.9968,
+   "biolog_agree_min": 0.9635,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 36,
+   "any_loss": 18,
+   "any_biolog_flip": 12,
+   "gapfill_changed": 29
+  },
+  "split|A3": {
+   "genomes": 40,
+   "lost_median": 0.0,
+   "lost_total": 126,
+   "lost_max": 28,
+   "gained_median": 12.5,
+   "gained_total": 687,
+   "gained_max": 60,
+   "draft_jac_median": 0.9765,
+   "draft_jac_min": 0.7932,
+   "d_gapfilled_mean": -1.18,
+   "gapfilled_median": 112.0,
+   "biolog_agree_median": 1.0,
+   "biolog_agree_mean": 0.9954,
+   "biolog_agree_min": 0.9635,
+   "glucose_grow": 40,
+   "gates": {
+    "pass": 40
+   },
+   "any_draft_change": 35,
+   "any_loss": 19,
+   "any_biolog_flip": 17,
+   "gapfill_changed": 28
+  }
+ },
+ "vs_B1": {
+  "whole|A3n_vs_B1": {
+   "genomes": 40,
+   "lost_total": 16,
+   "gained_total": 18,
+   "any_draft_change": 15,
+   "any_loss": 8,
+   "any_flip": 1,
+   "flips_total": 2,
+   "gapfill_changed": 10,
+   "gate_differs": [],
+   "detail": [
+    {
+     "genome": "2049040.739",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00105_c0",
+      "rxn02155_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1307457.3",
+     "lost": 3,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00691_c0",
+      "rxn05608_c0",
+      "rxn08869_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1423815.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn01258_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2498121.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn05578_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 2,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3069120.67",
+     "lost": 1,
+     "gained": 2,
+     "lost_ids": [
+      "rxn00337_c0"
+     ],
+     "gained_ids": [
+      "rxn08136_c0",
+      "rxn09296_c0"
+     ],
+     "d_gapfilled": 2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3039803.1113",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00172_c0"
+     ],
+     "d_gapfilled": 3,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2026809.121",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08098_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2684409.8",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn01476_c0",
+      "rxn13892_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1937017.56",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02160_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797195.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn02775_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1047013.8",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn01513_c0",
+      "rxn01517_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 3,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2013732.3",
+     "lost": 0,
+     "gained": 7,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00148_c0",
+      "rxn00304_c0",
+      "rxn00411_c0",
+      "rxn00460_c0",
+      "rxn00840_c0",
+      "rxn00879_c0",
+      "rxn01354_c0"
+     ],
+     "d_gapfilled": -5,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1974862.3",
+     "lost": 1,
+     "gained": 1,
+     "lost_ids": [
+      "rxn02834_c0"
+     ],
+     "gained_ids": [
+      "rxn00247_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797199.3",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00250_c0",
+      "rxn01643_c0"
+     ],
+     "d_gapfilled": -4,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2714958.4",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00222_c0",
+      "rxn05155_c0",
+      "rxn09978_c0",
+      "rxn09979_c0",
+      "rxn25839_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    }
+   ]
+  },
+  "whole|fastE2E_vs_B1": {
+   "genomes": 40,
+   "lost_total": 30,
+   "gained_total": 25,
+   "any_draft_change": 17,
+   "any_loss": 13,
+   "any_flip": 1,
+   "flips_total": 1,
+   "gapfill_changed": 11,
+   "gate_differs": [],
+   "detail": [
+    {
+     "genome": "1495066.10",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05599_c0",
+      "rxn05620_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "82803.93",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00834_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "38284.109",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00547_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1121395.3",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05565_c0",
+      "rxn05572_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3069120.67",
+     "lost": 1,
+     "gained": 4,
+     "lost_ids": [
+      "rxn00337_c0"
+     ],
+     "gained_ids": [
+      "rxn00853_c0",
+      "rxn08084_c0",
+      "rxn08089_c0",
+      "rxn08136_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "991135.10",
+     "lost": 4,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00776_c0",
+      "rxn05619_c0",
+      "rxn08084_c0",
+      "rxn08089_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3039803.1113",
+     "lost": 2,
+     "gained": 1,
+     "lost_ids": [
+      "rxn01203_c0",
+      "rxn26307_c0"
+     ],
+     "gained_ids": [
+      "rxn05121_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2026809.121",
+     "lost": 0,
+     "gained": 3,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn09001_c0",
+      "rxn09003_c0",
+      "rxn14427_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2684409.8",
+     "lost": 1,
+     "gained": 3,
+     "lost_ids": [
+      "rxn01257_c0"
+     ],
+     "gained_ids": [
+      "rxn01368_c0",
+      "rxn01800_c0",
+      "rxn03147_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "239935.4504",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn02160_c0",
+      "rxn40410_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1937017.56",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02160_c0",
+      "rxn08354_c0",
+      "rxn08355_c0",
+      "rxn08356_c0",
+      "rxn09315_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797195.3",
+     "lost": 2,
+     "gained": 5,
+     "lost_ids": [
+      "rxn00086_c0",
+      "rxn02895_c0"
+     ],
+     "gained_ids": [
+      "rxn00060_c0",
+      "rxn02775_c0",
+      "rxn05651_c0",
+      "rxn07587_c0",
+      "rxn40041_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1047013.8",
+     "lost": 2,
+     "gained": 2,
+     "lost_ids": [
+      "rxn01513_c0",
+      "rxn01517_c0"
+     ],
+     "gained_ids": [
+      "rxn01990_c0",
+      "rxn02346_c0"
+     ],
+     "d_gapfilled": 2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2013732.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00879_c0"
+     ],
+     "d_gapfilled": -5,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "397291.7",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02483_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797199.3",
+     "lost": 2,
+     "gained": 3,
+     "lost_ids": [
+      "rxn00001_c0",
+      "rxn02483_c0"
+     ],
+     "gained_ids": [
+      "rxn00250_c0",
+      "rxn01465_c0",
+      "rxn01643_c0"
+     ],
+     "d_gapfilled": -6,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2714958.4",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00222_c0",
+      "rxn05155_c0",
+      "rxn09978_c0",
+      "rxn09979_c0",
+      "rxn25839_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    }
+   ]
+  },
+  "whole|A3_vs_B1": {
+   "genomes": 40,
+   "lost_total": 112,
+   "gained_total": 17,
+   "any_draft_change": 25,
+   "any_loss": 22,
+   "any_flip": 3,
+   "flips_total": 10,
+   "gapfill_changed": 12,
+   "gate_differs": [],
+   "detail": [
+    {
+     "genome": "83456.17",
+     "lost": 6,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00333_c0",
+      "rxn00776_c0",
+      "rxn08655_c0",
+      "rxn08656_c0",
+      "rxn08657_c0",
+      "rxn21860_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1495066.10",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02173_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3136229.3",
+     "lost": 14,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00371_c0",
+      "rxn00947_c0",
+      "rxn00988_c0",
+      "rxn05247_c0",
+      "rxn05248_c0",
+      "rxn05249_c0",
+      "rxn05250_c0",
+      "rxn05251_c0",
+      "rxn05252_c0",
+      "rxn05567_c0",
+      "rxn05736_c0",
+      "rxn09448_c0",
+      "rxn09449_c0",
+      "rxn09450_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "38284.109",
+     "lost": 4,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05187_c0",
+      "rxn05515_c0",
+      "rxn08070_c0",
+      "rxn08192_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2049040.739",
+     "lost": 4,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00105_c0",
+      "rxn02155_c0",
+      "rxn03852_c0",
+      "rxn05158_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 3,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "114652.24",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00076_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1307457.3",
+     "lost": 3,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00691_c0",
+      "rxn05608_c0",
+      "rxn08869_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1423815.3",
+     "lost": 4,
+     "gained": 1,
+     "lost_ids": [
+      "rxn00776_c0",
+      "rxn01133_c0",
+      "rxn02177_c0",
+      "rxn06600_c0"
+     ],
+     "gained_ids": [
+      "rxn01258_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1638783.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08975_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1121395.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00776_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3069120.67",
+     "lost": 30,
+     "gained": 2,
+     "lost_ids": [
+      "rxn00337_c0",
+      "rxn00371_c0",
+      "rxn01454_c0",
+      "rxn01489_c0",
+      "rxn01923_c0",
+      "rxn01973_c0",
+      "rxn02268_c0",
+      "rxn02945_c0",
+      "rxn03030_c0",
+      "rxn04036_c0",
+      "rxn05031_c0",
+      "rxn05147_c0",
+      "rxn05533_c0",
+      "rxn05534_c0",
+      "rxn05535_c0",
+      "rxn05536_c0",
+      "rxn05537_c0",
+      "rxn05538_c0",
+      "rxn05539_c0",
+      "rxn05540_c0",
+      "rxn05541_c0",
+      "rxn05542_c0",
+      "rxn05543_c0",
+      "rxn05544_c0",
+      "rxn05545_c0",
+      "rxn05546_c0",
+      "rxn05547_c0",
+      "rxn12849_c0",
+      "rxn12850_c0",
+      "rxn12851_c0"
+     ],
+     "gained_ids": [
+      "rxn08136_c0",
+      "rxn09296_c0"
+     ],
+     "d_gapfilled": 6,
+     "flips": 6,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "991135.10",
+     "lost": 19,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00714_c0",
+      "rxn00776_c0",
+      "rxn05533_c0",
+      "rxn05534_c0",
+      "rxn05535_c0",
+      "rxn05536_c0",
+      "rxn05537_c0",
+      "rxn05538_c0",
+      "rxn05540_c0",
+      "rxn05541_c0",
+      "rxn05542_c0",
+      "rxn05543_c0",
+      "rxn05544_c0",
+      "rxn05545_c0",
+      "rxn05546_c0",
+      "rxn05547_c0",
+      "rxn12849_c0",
+      "rxn12850_c0",
+      "rxn12851_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 3,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3066321.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00778_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3039803.1113",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00172_c0"
+     ],
+     "d_gapfilled": 3,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2026809.121",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08098_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2684409.8",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn01476_c0",
+      "rxn13892_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "464461.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05145_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1937017.56",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05162_c0",
+      "rxn08354_c0",
+      "rxn08355_c0",
+      "rxn08356_c0",
+      "rxn09315_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797195.3",
+     "lost": 1,
+     "gained": 1,
+     "lost_ids": [
+      "rxn00086_c0"
+     ],
+     "gained_ids": [
+      "rxn02775_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2013732.3",
+     "lost": 3,
+     "gained": 7,
+     "lost_ids": [
+      "rxn03004_c0",
+      "rxn03005_c0",
+      "rxn05515_c0"
+     ],
+     "gained_ids": [
+      "rxn00148_c0",
+      "rxn00304_c0",
+      "rxn00411_c0",
+      "rxn00460_c0",
+      "rxn00840_c0",
+      "rxn00879_c0",
+      "rxn01354_c0"
+     ],
+     "d_gapfilled": -2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "397291.7",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08599_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1974862.3",
+     "lost": 1,
+     "gained": 1,
+     "lost_ids": [
+      "rxn00714_c0"
+     ],
+     "gained_ids": [
+      "rxn00247_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1974417.3",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn01487_c0",
+      "rxn05145_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797199.3",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00250_c0",
+      "rxn01643_c0"
+     ],
+     "d_gapfilled": -4,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2714958.4",
+     "lost": 8,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00222_c0",
+      "rxn00303_c0",
+      "rxn02144_c0",
+      "rxn05150_c0",
+      "rxn05155_c0",
+      "rxn09978_c0",
+      "rxn09979_c0",
+      "rxn25839_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    }
+   ]
+  },
+  "split|A3n_vs_B1": {
+   "genomes": 40,
+   "lost_total": 27,
+   "gained_total": 24,
+   "any_draft_change": 17,
+   "any_loss": 9,
+   "any_flip": 5,
+   "flips_total": 6,
+   "gapfill_changed": 8,
+   "gate_differs": [],
+   "detail": [
+    {
+     "genome": "2049040.739",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00105_c0",
+      "rxn02155_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1307457.3",
+     "lost": 3,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00691_c0",
+      "rxn05608_c0",
+      "rxn08869_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1423815.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn01258_c0"
+     ],
+     "d_gapfilled": -4,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2498121.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn05578_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 2,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3069120.67",
+     "lost": 1,
+     "gained": 2,
+     "lost_ids": [
+      "rxn00337_c0"
+     ],
+     "gained_ids": [
+      "rxn08136_c0",
+      "rxn09296_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3039803.1113",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00172_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2026809.121",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08098_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2684409.8",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn01476_c0",
+      "rxn13892_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1937017.56",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02160_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2707299.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00205_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797195.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn02775_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2692584.3",
+     "lost": 11,
+     "gained": 0,
+     "lost_ids": [
+      "rxn01451_c0",
+      "rxn02345_c0",
+      "rxn02933_c0",
+      "rxn02934_c0",
+      "rxn03239_c0",
+      "rxn03242_c0",
+      "rxn03244_c0",
+      "rxn03246_c0",
+      "rxn03249_c0",
+      "rxn04750_c0",
+      "rxn06777_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1047013.8",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn01513_c0",
+      "rxn01517_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2013732.3",
+     "lost": 0,
+     "gained": 7,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00148_c0",
+      "rxn00304_c0",
+      "rxn00411_c0",
+      "rxn00460_c0",
+      "rxn00840_c0",
+      "rxn00879_c0",
+      "rxn01354_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1974862.3",
+     "lost": 1,
+     "gained": 3,
+     "lost_ids": [
+      "rxn02834_c0"
+     ],
+     "gained_ids": [
+      "rxn00247_c0",
+      "rxn02160_c0",
+      "rxn02473_c0"
+     ],
+     "d_gapfilled": -2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797199.3",
+     "lost": 0,
+     "gained": 5,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00250_c0",
+      "rxn01643_c0",
+      "rxn08971_c0",
+      "rxn08975_c0",
+      "rxn08976_c0"
+     ],
+     "d_gapfilled": -3,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2714958.4",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00222_c0",
+      "rxn05155_c0",
+      "rxn09978_c0",
+      "rxn09979_c0",
+      "rxn25839_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    }
+   ]
+  },
+  "split|fastE2E_vs_B1": {
+   "genomes": 40,
+   "lost_total": 36,
+   "gained_total": 26,
+   "any_draft_change": 18,
+   "any_loss": 14,
+   "any_flip": 4,
+   "flips_total": 5,
+   "gapfill_changed": 11,
+   "gate_differs": [],
+   "detail": [
+    {
+     "genome": "1495066.10",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05599_c0",
+      "rxn05620_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "38284.109",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00547_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "888833.12",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00179_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1121395.3",
+     "lost": 2,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05565_c0",
+      "rxn05572_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3069120.67",
+     "lost": 1,
+     "gained": 4,
+     "lost_ids": [
+      "rxn00337_c0"
+     ],
+     "gained_ids": [
+      "rxn00853_c0",
+      "rxn08084_c0",
+      "rxn08089_c0",
+      "rxn08136_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "991135.10",
+     "lost": 4,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00776_c0",
+      "rxn05619_c0",
+      "rxn08084_c0",
+      "rxn08089_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3039803.1113",
+     "lost": 3,
+     "gained": 1,
+     "lost_ids": [
+      "rxn01203_c0",
+      "rxn16503_c0",
+      "rxn26307_c0"
+     ],
+     "gained_ids": [
+      "rxn05121_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2026809.121",
+     "lost": 0,
+     "gained": 3,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn09001_c0",
+      "rxn09003_c0",
+      "rxn14427_c0"
+     ],
+     "d_gapfilled": 9,
+     "flips": 2,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2684409.8",
+     "lost": 0,
+     "gained": 3,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn01368_c0",
+      "rxn01800_c0",
+      "rxn03147_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1334116.15",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05516_c0",
+      "rxn05528_c0",
+      "rxn08715_c0",
+      "rxn10344_c0",
+      "rxn10481_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "239935.4504",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn02160_c0",
+      "rxn40410_c0"
+     ],
+     "d_gapfilled": -2,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1937017.56",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02160_c0",
+      "rxn08354_c0",
+      "rxn08355_c0",
+      "rxn08356_c0",
+      "rxn09315_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797195.3",
+     "lost": 2,
+     "gained": 5,
+     "lost_ids": [
+      "rxn00086_c0",
+      "rxn02895_c0"
+     ],
+     "gained_ids": [
+      "rxn00060_c0",
+      "rxn02775_c0",
+      "rxn05651_c0",
+      "rxn07587_c0",
+      "rxn40041_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1047013.8",
+     "lost": 2,
+     "gained": 2,
+     "lost_ids": [
+      "rxn01513_c0",
+      "rxn01517_c0"
+     ],
+     "gained_ids": [
+      "rxn01990_c0",
+      "rxn02346_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2013732.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00879_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "397291.7",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02483_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797199.3",
+     "lost": 2,
+     "gained": 5,
+     "lost_ids": [
+      "rxn00001_c0",
+      "rxn02483_c0"
+     ],
+     "gained_ids": [
+      "rxn00250_c0",
+      "rxn01465_c0",
+      "rxn01643_c0",
+      "rxn02834_c0",
+      "rxn02835_c0"
+     ],
+     "d_gapfilled": -4,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2714958.4",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00222_c0",
+      "rxn05155_c0",
+      "rxn09978_c0",
+      "rxn09979_c0",
+      "rxn25839_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    }
+   ]
+  },
+  "split|A3_vs_B1": {
+   "genomes": 40,
+   "lost_total": 117,
+   "gained_total": 20,
+   "any_draft_change": 26,
+   "any_loss": 22,
+   "any_flip": 8,
+   "flips_total": 20,
+   "gapfill_changed": 18,
+   "gate_differs": [],
+   "detail": [
+    {
+     "genome": "83456.17",
+     "lost": 6,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00333_c0",
+      "rxn00776_c0",
+      "rxn08655_c0",
+      "rxn08656_c0",
+      "rxn08657_c0",
+      "rxn21860_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1495066.10",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn02173_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3136229.3",
+     "lost": 14,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00371_c0",
+      "rxn00947_c0",
+      "rxn00988_c0",
+      "rxn05247_c0",
+      "rxn05248_c0",
+      "rxn05249_c0",
+      "rxn05250_c0",
+      "rxn05251_c0",
+      "rxn05252_c0",
+      "rxn05567_c0",
+      "rxn05736_c0",
+      "rxn09448_c0",
+      "rxn09449_c0",
+      "rxn09450_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": -2,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "38284.109",
+     "lost": 4,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05187_c0",
+      "rxn05515_c0",
+      "rxn08070_c0",
+      "rxn08192_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2049040.739",
+     "lost": 4,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00105_c0",
+      "rxn02155_c0",
+      "rxn03852_c0",
+      "rxn05158_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 3,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "114652.24",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00076_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1307457.3",
+     "lost": 3,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00691_c0",
+      "rxn05608_c0",
+      "rxn08869_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1423815.3",
+     "lost": 4,
+     "gained": 1,
+     "lost_ids": [
+      "rxn00776_c0",
+      "rxn01133_c0",
+      "rxn02177_c0",
+      "rxn06600_c0"
+     ],
+     "gained_ids": [
+      "rxn01258_c0"
+     ],
+     "d_gapfilled": -2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1638783.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08975_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1121395.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00776_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3069120.67",
+     "lost": 29,
+     "gained": 2,
+     "lost_ids": [
+      "rxn00337_c0",
+      "rxn01454_c0",
+      "rxn01489_c0",
+      "rxn01923_c0",
+      "rxn01973_c0",
+      "rxn02268_c0",
+      "rxn02945_c0",
+      "rxn03030_c0",
+      "rxn04036_c0",
+      "rxn05031_c0",
+      "rxn05147_c0",
+      "rxn05533_c0",
+      "rxn05534_c0",
+      "rxn05535_c0",
+      "rxn05536_c0",
+      "rxn05537_c0",
+      "rxn05538_c0",
+      "rxn05539_c0",
+      "rxn05540_c0",
+      "rxn05541_c0",
+      "rxn05542_c0",
+      "rxn05543_c0",
+      "rxn05544_c0",
+      "rxn05545_c0",
+      "rxn05546_c0",
+      "rxn05547_c0",
+      "rxn12849_c0",
+      "rxn12850_c0",
+      "rxn12851_c0"
+     ],
+     "gained_ids": [
+      "rxn08136_c0",
+      "rxn09296_c0"
+     ],
+     "d_gapfilled": 2,
+     "flips": 6,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "991135.10",
+     "lost": 19,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00714_c0",
+      "rxn00776_c0",
+      "rxn05533_c0",
+      "rxn05534_c0",
+      "rxn05535_c0",
+      "rxn05536_c0",
+      "rxn05537_c0",
+      "rxn05538_c0",
+      "rxn05540_c0",
+      "rxn05541_c0",
+      "rxn05542_c0",
+      "rxn05543_c0",
+      "rxn05544_c0",
+      "rxn05545_c0",
+      "rxn05546_c0",
+      "rxn05547_c0",
+      "rxn12849_c0",
+      "rxn12850_c0",
+      "rxn12851_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 7,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3066321.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00778_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": -4,
+     "flips": 2,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "3039803.1113",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00172_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2026809.121",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08098_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2684409.8",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn01476_c0",
+      "rxn13892_c0"
+     ],
+     "d_gapfilled": 0,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "464461.3",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05145_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1937017.56",
+     "lost": 5,
+     "gained": 0,
+     "lost_ids": [
+      "rxn05162_c0",
+      "rxn08354_c0",
+      "rxn08355_c0",
+      "rxn08356_c0",
+      "rxn09315_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2707299.3",
+     "lost": 0,
+     "gained": 1,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00205_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797195.3",
+     "lost": 1,
+     "gained": 1,
+     "lost_ids": [
+      "rxn00086_c0"
+     ],
+     "gained_ids": [
+      "rxn02775_c0"
+     ],
+     "d_gapfilled": -1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2013732.3",
+     "lost": 6,
+     "gained": 7,
+     "lost_ids": [
+      "rxn00640_c0",
+      "rxn00641_c0",
+      "rxn01329_c0",
+      "rxn03004_c0",
+      "rxn03005_c0",
+      "rxn05515_c0"
+     ],
+     "gained_ids": [
+      "rxn00148_c0",
+      "rxn00304_c0",
+      "rxn00411_c0",
+      "rxn00460_c0",
+      "rxn00840_c0",
+      "rxn00879_c0",
+      "rxn01354_c0"
+     ],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "397291.7",
+     "lost": 1,
+     "gained": 0,
+     "lost_ids": [
+      "rxn08599_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 1,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1974862.3",
+     "lost": 3,
+     "gained": 3,
+     "lost_ids": [
+      "rxn00714_c0",
+      "rxn03916_c0",
+      "rxn03918_c0"
+     ],
+     "gained_ids": [
+      "rxn00247_c0",
+      "rxn02160_c0",
+      "rxn02473_c0"
+     ],
+     "d_gapfilled": -8,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1974417.3",
+     "lost": 4,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00182_c0",
+      "rxn00184_c0",
+      "rxn01487_c0",
+      "rxn05145_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 13,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "1797199.3",
+     "lost": 0,
+     "gained": 2,
+     "lost_ids": [],
+     "gained_ids": [
+      "rxn00250_c0",
+      "rxn01643_c0"
+     ],
+     "d_gapfilled": -2,
+     "flips": 0,
+     "gate_b1": "pass",
+     "gate": "pass"
+    },
+    {
+     "genome": "2714958.4",
+     "lost": 7,
+     "gained": 0,
+     "lost_ids": [
+      "rxn00222_c0",
+      "rxn02144_c0",
+      "rxn05150_c0",
+      "rxn05155_c0",
+      "rxn09978_c0",
+      "rxn09979_c0",
+      "rxn25839_c0"
+     ],
+     "gained_ids": [],
+     "d_gapfilled": 0,
+     "flips": 1,
+     "gate_b1": "pass",
+     "gate": "pass"
+    }
+   ]
+  }
+ },
+ "missing": []
+}

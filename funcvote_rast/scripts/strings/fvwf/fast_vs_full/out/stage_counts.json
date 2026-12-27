@@ -1,0 +1,14 @@
+{
+ "named_by_stage": {
+  "blank": 52469,
+  "kmer_search": 63895,
+  "annotate_proteins_similarity": 1599,
+  "KmerAnnotationByFigfam": 3602,
+  "annotate_proteins_similarity|phage": 95
+ },
+ "bv_hypothetical_named_by": {
+  "KmerAnnotationByFigfam": 1811,
+  "annotate_proteins_similarity|phage": 7,
+  "annotate_proteins_similarity": 281
+ }
+}

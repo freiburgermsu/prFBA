@@ -1,0 +1,191 @@
+{
+ "pooled": {
+  "genes": 36111,
+  "named_before": 15912,
+  "named_after": 16694,
+  "by_similarity": 793,
+  "bv_hypothetical": 785,
+  "metabolic": 126,
+  "new_template_rxns": 105
+ },
+ "per_genome": [
+  {
+   "genome": "1047013.8",
+   "name": "Aminicenantes bacterium SCGC AAA252-A02",
+   "dbs": [
+    "Acidobacterium=Acidobacterium.fasta.nr",
+    "Candidatus=Candidatus.fasta.nr",
+    "uncultured=uncultured.fasta.nr"
+   ],
+   "seconds": 17.2,
+   "genes": 3030,
+   "named_before": 1169,
+   "named_after": 1243,
+   "by_similarity": 75,
+   "bv_hypothetical": 73,
+   "metabolic": 18,
+   "new_template_rxns": 29
+  },
+  {
+   "genome": "1307457.3",
+   "name": "Kineosporia mikuniensis JCM 9961",
+   "dbs": [
+    "Kineococcus=Kineococcus.fasta.nr",
+    "Nakamurella=Nakamurella.fasta.nr",
+    "Geodermatophilus=Geodermatophilus.fasta.nr"
+   ],
+   "seconds": 6.7,
+   "genes": 2372,
+   "named_before": 558,
+   "named_after": 587,
+   "by_similarity": 30,
+   "bv_hypothetical": 30,
+   "metabolic": 8,
+   "new_template_rxns": 11
+  },
+  {
+   "genome": "1742973.5",
+   "name": "Nitrospira sp. 2 'RAS filter enrichment'",
+   "dbs": [
+    "Leptospirillum=Leptospirillum.fasta.nr",
+    "Thermodesulfovibrio=Thermodesulfovibrio.fasta.nr",
+    "Candidatus=Candidatus.fasta.nr"
+   ],
+   "seconds": 18.5,
+   "genes": 4482,
+   "named_before": 1946,
+   "named_after": 2084,
+   "by_similarity": 140,
+   "bv_hypothetical": 140,
+   "metabolic": 16,
+   "new_template_rxns": 10
+  },
+  {
+   "genome": "1797195.3",
+   "name": "Actinobacteria bacterium GWC2_53_9",
+   "dbs": [
+    "Rubrobacter=Rubrobacter.fasta.nr",
+    "Conexibacter=Conexibacter.fasta.nr",
+    "Atopobium=Atopobium.fasta.nr"
+   ],
+   "seconds": 6.6,
+   "genes": 1923,
+   "named_before": 930,
+   "named_after": 950,
+   "by_similarity": 21,
+   "bv_hypothetical": 18,
+   "metabolic": 8,
+   "new_template_rxns": 4
+  },
+  {
+   "genome": "1797199.3",
+   "name": "Actinobacteria bacterium RBG_16_55_12",
+   "dbs": [
+    "Rubrobacter=Rubrobacter.fasta.nr",
+    "Conexibacter=Conexibacter.fasta.nr",
+    "Atopobium=Atopobium.fasta.nr"
+   ],
+   "seconds": 7.8,
+   "genes": 2623,
+   "named_before": 1127,
+   "named_after": 1154,
+   "by_similarity": 31,
+   "bv_hypothetical": 29,
+   "metabolic": 7,
+   "new_template_rxns": 10
+  },
+  {
+   "genome": "1874706.3",
+   "name": "Methanolobus sp. YSF-03",
+   "dbs": [],
+   "seconds": 5.3,
+   "genes": 3250,
+   "named_before": 1668,
+   "named_after": 1671,
+   "new_template_rxns": 0
+  },
+  {
+   "genome": "1937017.56",
+   "name": "Rectinema sp. AMR_MDS_2813",
+   "dbs": [
+    "Treponema=Treponema.fasta.nr",
+    "Spirochaeta=Spirochaeta.fasta.nr"
+   ],
+   "seconds": 10.7,
+   "genes": 2002,
+   "named_before": 1099,
+   "named_after": 1189,
+   "by_similarity": 92,
+   "bv_hypothetical": 91,
+   "metabolic": 18,
+   "new_template_rxns": 14
+  },
+  {
+   "genome": "2026809.121",
+   "name": "Campylobacterota bacterium MAG190",
+   "dbs": [
+    "Sulfurimonas=Sulfurimonas.fasta.nr",
+    "Arcobacter=Arcobacter.fasta.nr",
+    "Sulfurospirillum=Sulfurospirillum.fasta.nr"
+   ],
+   "seconds": 6.8,
+   "genes": 1602,
+   "named_before": 838,
+   "named_after": 856,
+   "by_similarity": 18,
+   "bv_hypothetical": 18,
+   "metabolic": 6,
+   "new_template_rxns": 7
+  },
+  {
+   "genome": "2684409.8",
+   "name": "Archangiaceae bacterium PLS170224_bin_272",
+   "dbs": [
+    "Cystobacter=Cystobacter.fasta.nr",
+    "Stigmatella=Stigmatella.fasta.nr",
+    "Myxococcus=Myxococcus.fasta.nr"
+   ],
+   "seconds": 17.2,
+   "genes": 7090,
+   "named_before": 2327,
+   "named_after": 2531,
+   "by_similarity": 207,
+   "bv_hypothetical": 207,
+   "metabolic": 18,
+   "new_template_rxns": 9
+  },
+  {
+   "genome": "2692584.3",
+   "name": "Sunxiuqinia sp. RC1_OXG_1F",
+   "dbs": [
+    "Anaerophaga=Anaerophaga.fasta.nr",
+    "Marinilabilia=Marinilabilia.fasta.nr"
+   ],
+   "seconds": 8.7,
+   "genes": 4736,
+   "named_before": 2314,
+   "named_after": 2404,
+   "by_similarity": 88,
+   "bv_hypothetical": 88,
+   "metabolic": 11,
+   "new_template_rxns": 4
+  },
+  {
+   "genome": "82803.93",
+   "name": "Trichococcus flocculiformis H17-26",
+   "dbs": [
+    "Carnobacterium=Carnobacterium.fasta.nr",
+    "Dolosigranulum=Dolosigranulum.fasta.nr",
+    "Enterococcus=Enterococcus.fasta.nr"
+   ],
+   "seconds": 15.4,
+   "genes": 3001,
+   "named_before": 1936,
+   "named_after": 2025,
+   "by_similarity": 91,
+   "bv_hypothetical": 91,
+   "metabolic": 16,
+   "new_template_rxns": 7
+  }
+ ]
+}

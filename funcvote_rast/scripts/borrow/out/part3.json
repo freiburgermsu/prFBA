@@ -1,0 +1,356 @@
+{
+ "by_fclass": {
+  "hypothetical": {
+   "genes": 37374,
+   "borrowed": 0.7233,
+   "agreement": 0.9912,
+   "wrong_per_10k_borrowed": 38.0783,
+   "missed": 0.2767
+  },
+  "metabolic": {
+   "genes": 20462,
+   "borrowed": 0.9431,
+   "agreement": 0.9978,
+   "wrong_per_10k_borrowed": 7.0423,
+   "missed": 0.0569
+  },
+  "other named": {
+   "genes": 41099,
+   "borrowed": 0.9088,
+   "agreement": 0.9937,
+   "wrong_per_10k_borrowed": 27.2935,
+   "missed": 0.0912
+  }
+ },
+ "by_mag": {
+  "False": {
+   "genes": 57422,
+   "borrowed": 0.8702,
+   "agreement": 0.9954,
+   "wrong_per_10k_borrowed": 16.451,
+   "missed": 0.1298
+  },
+  "True": {
+   "genes": 41513,
+   "borrowed": 0.812,
+   "agreement": 0.9924,
+   "wrong_per_10k_borrowed": 35.9164,
+   "missed": 0.188
+  }
+ },
+ "by_len_band": {
+  "<100": {
+   "genes": 14733,
+   "borrowed": 0.4989,
+   "agreement": 0.9906,
+   "wrong_per_10k_borrowed": 26.8877,
+   "missed": 0.5011
+  },
+  "100-200": {
+   "genes": 21450,
+   "borrowed": 0.8566,
+   "agreement": 0.9925,
+   "wrong_per_10k_borrowed": 20.611,
+   "missed": 0.1434
+  },
+  "200-400": {
+   "genes": 39134,
+   "borrowed": 0.9244,
+   "agreement": 0.9951,
+   "wrong_per_10k_borrowed": 24.9066,
+   "missed": 0.0756
+  },
+  "400-800": {
+   "genes": 20367,
+   "borrowed": 0.9328,
+   "agreement": 0.9956,
+   "wrong_per_10k_borrowed": 23.2599,
+   "missed": 0.0672
+  },
+  ">800": {
+   "genes": 3080,
+   "borrowed": 0.9016,
+   "agreement": 0.9901,
+   "wrong_per_10k_borrowed": 39.4945,
+   "missed": 0.0984
+  }
+ },
+ "by_aai_band": {
+  "(0.95, 0.98]": {
+   "genes": 2886,
+   "borrowed": 0.8694,
+   "agreement": 0.9596,
+   "wrong_per_10k_borrowed": 54.2495,
+   "missed": 0.1306
+  },
+  "(0.98, 1.01]": {
+   "genes": 96049,
+   "borrowed": 0.8451,
+   "agreement": 0.9951,
+   "wrong_per_10k_borrowed": 23.5623,
+   "missed": 0.1549
+  }
+ },
+ "genus_by_aai": {
+  "(0.6, 0.7]": {
+   "genes": 2684,
+   "borrowed": 0.1129,
+   "agreement": 0.9735,
+   "wrong_per_10k_borrowed": 132.4503,
+   "missed": 0.8871
+  },
+  "(0.7, 0.8]": {
+   "genes": 28889,
+   "borrowed": 0.2749,
+   "agreement": 0.9709,
+   "wrong_per_10k_borrowed": 130.6492,
+   "missed": 0.7251
+  },
+  "(0.8, 0.9]": {
+   "genes": 33382,
+   "borrowed": 0.4565,
+   "agreement": 0.9653,
+   "wrong_per_10k_borrowed": 121.4575,
+   "missed": 0.5435
+  },
+  "(0.9, 1.01]": {
+   "genes": 33980,
+   "borrowed": 0.6676,
+   "agreement": 0.9528,
+   "wrong_per_10k_borrowed": 258.6012,
+   "missed": 0.3324
+  }
+ },
+ "wrong_all": {
+  "n": 166,
+  "same_function": 21,
+  "changes_reactions": 23,
+  "ident_median": 0.9826908437433702,
+  "len_median": 308.5,
+  "margin_median": 0.8704704446176175,
+  "donor_blank": 229,
+  "donor_blank_same_function": 172,
+  "borrowed": 83677,
+  "any_borrowed_gene_with_other_reactions": 237,
+  "metabolic_borrowed": 19297
+ },
+ "wrong_species": {
+  "n": 151,
+  "same_function": 20,
+  "changes_reactions": 21,
+  "ident_median": 0.9838420107719928,
+  "len_median": 303.0,
+  "margin_median": 0.8836987607244995,
+  "donor_blank": 201,
+  "donor_blank_same_function": 156,
+  "borrowed": 82349,
+  "any_borrowed_gene_with_other_reactions": 226,
+  "metabolic_borrowed": 18960
+ },
+ "wrong_genus": {
+  "n": 839,
+  "same_function": 88,
+  "changes_reactions": 150,
+  "ident_median": 0.8977272727272727,
+  "len_median": 280.0,
+  "margin_median": 0.8463810930576071,
+  "donor_blank": 903,
+  "donor_blank_same_function": 652,
+  "borrowed": 46168,
+  "any_borrowed_gene_with_other_reactions": 351,
+  "metabolic_borrowed": 14084
+ },
+ "reactions_from_strings": {
+  "borrowed": {
+   "n_own": 769.0,
+   "lost": 11.0,
+   "gained": 1.0,
+   "jac": 0.9779411764705883,
+   "jac_min": 0.8571428571428571
+  },
+  "genus": {
+   "n_own": 769.0,
+   "lost": 173.5,
+   "gained": 2.0,
+   "jac": 0.762233457049717,
+   "jac_min": 0.2161764705882353
+  },
+  "missed_only": {
+   "n_own": 769.0,
+   "lost": 11.0,
+   "gained": 0.0,
+   "jac": 0.9843880359899484,
+   "jac_min": 0.8827292110874201
+  },
+  "species": {
+   "n_own": 769.0,
+   "lost": 16.0,
+   "gained": 1.0,
+   "jac": 0.9758096169138621,
+   "jac_min": 0.7270788912579957
+  },
+  "wrong_only": {
+   "n_own": 769.0,
+   "lost": 0.5,
+   "gained": 1.0,
+   "jac": 0.9966950416530249,
+   "jac_min": 0.949814126394052
+  }
+ },
+ "bars": [
+  {
+   "arm": "all",
+   "bar": 0.95,
+   "gate": "30/50",
+   "val_agree": 0.9851,
+   "val_lo": 0.979,
+   "val_borrowed_share": 0.8837
+  },
+  {
+   "arm": "all",
+   "bar": 0.98,
+   "gate": "40/50",
+   "val_agree": 0.9876,
+   "val_lo": 0.9824,
+   "val_borrowed_share": 0.8792
+  },
+  {
+   "arm": "all",
+   "bar": 0.99,
+   "gate": "80/70",
+   "val_agree": 0.9942,
+   "val_lo": 0.9914,
+   "val_borrowed_share": 0.8458
+  },
+  {
+   "arm": "all",
+   "bar": 0.995,
+   "gate": "98/70",
+   "val_agree": 0.9969,
+   "val_lo": 0.9956,
+   "val_borrowed_share": 0.7735
+  },
+  {
+   "arm": "all",
+   "bar": 0.999,
+   "gate": "100/90",
+   "val_agree": 0.9996,
+   "val_lo": 0.9994,
+   "val_borrowed_share": 0.539
+  },
+  {
+   "arm": "species",
+   "bar": 0.95,
+   "gate": "30/50",
+   "val_agree": 0.9908,
+   "val_lo": 0.9868,
+   "val_borrowed_share": 0.8549
+  },
+  {
+   "arm": "species",
+   "bar": 0.98,
+   "gate": "30/50",
+   "val_agree": 0.9908,
+   "val_lo": 0.9868,
+   "val_borrowed_share": 0.8549
+  },
+  {
+   "arm": "species",
+   "bar": 0.99,
+   "gate": "70/50",
+   "val_agree": 0.9931,
+   "val_lo": 0.9898,
+   "val_borrowed_share": 0.8494
+  },
+  {
+   "arm": "species",
+   "bar": 0.995,
+   "gate": "95/95",
+   "val_agree": 0.9962,
+   "val_lo": 0.994,
+   "val_borrowed_share": 0.7853
+  },
+  {
+   "arm": "species",
+   "bar": 0.999,
+   "gate": "100/90",
+   "val_agree": 0.9996,
+   "val_lo": 0.9994,
+   "val_borrowed_share": 0.5383
+  },
+  {
+   "arm": "genus",
+   "bar": 0.95,
+   "gate": "80/50",
+   "val_agree": 0.9586,
+   "val_lo": 0.9495,
+   "val_borrowed_share": 0.4774
+  },
+  {
+   "arm": "genus",
+   "bar": 0.98,
+   "gate": "95/50",
+   "val_agree": 0.9836,
+   "val_lo": 0.9771,
+   "val_borrowed_share": 0.1287
+  },
+  {
+   "arm": "genus",
+   "bar": 0.99,
+   "gate": "98/50",
+   "val_agree": 0.9919,
+   "val_lo": 0.9877,
+   "val_borrowed_share": 0.037
+  },
+  {
+   "arm": "genus",
+   "bar": 0.995,
+   "gate": "none qualifies"
+  },
+  {
+   "arm": "genus",
+   "bar": 0.999,
+   "gate": "none qualifies"
+  },
+  {
+   "arm": "family",
+   "bar": 0.95,
+   "gate": "70/95",
+   "val_agree": 0.9701,
+   "val_lo": 0.963,
+   "val_borrowed_share": 0.1654
+  },
+  {
+   "arm": "family",
+   "bar": 0.98,
+   "gate": "100/50",
+   "val_agree": 1.0,
+   "val_lo": 1.0,
+   "val_borrowed_share": 0.0003
+  },
+  {
+   "arm": "family",
+   "bar": 0.99,
+   "gate": "100/50",
+   "val_agree": 1.0,
+   "val_lo": 1.0,
+   "val_borrowed_share": 0.0003
+  },
+  {
+   "arm": "family",
+   "bar": 0.995,
+   "gate": "100/50",
+   "val_agree": 1.0,
+   "val_lo": 1.0,
+   "val_borrowed_share": 0.0003
+  },
+  {
+   "arm": "family",
+   "bar": 0.999,
+   "gate": "100/50",
+   "val_agree": 1.0,
+   "val_lo": 1.0,
+   "val_borrowed_share": 0.0003
+  }
+ ]
+}

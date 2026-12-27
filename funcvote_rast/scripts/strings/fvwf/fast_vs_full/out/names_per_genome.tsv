@@ -1,0 +1,81 @@
+set	variant	genome	name_sent	close_sent	dbs	seconds	n_named	blank	exact	exact_rate	rxn_metabolic	genes	named_any	same_as_real_name	sim_named	sim_bv_named	sim_same	sim_same_rxn	sim_bv_hyp
+main	real	114652.24	Streptococcus orisratti SS1650		Streptococcus=Streptococcus.fasta.nr	27.4	1751	4	1724	0.9846	0.9934	2409	1754	2409	84	83	77	83	1
+main	real	53346.255	Enterococcus mundtii CM5		Enterococcus=Enterococcus.fasta.nr	12.7	1956	12	1913	0.978	0.9901	2945	1956	2945	73	71	69	71	2
+main	real	83456.17	Myxococcus virescens AT3		Myxococcus=Myxococcus.fasta.nr	8.0	4705	16	4673	0.9932	0.9951	7648	4707	7648	92	88	82	87	4
+main	real	3136229.3	Collinsella sp. CLA-ER-H8		Collinsella=Collinsella.fasta.nr	5.2	1258	5	1239	0.9849	0.9945	1998	1276	1998	59	57	56	57	2
+main	real	38284.109	Corynebacterium accolens PCR22		Corynebacterium=Corynebacterium.fasta.nr	9.2	1604	7	1562	0.9738	0.9844	2342	1609	2342	31	31	28	31	0
+main	real	2049040.739	Roseburia sp. 40-1_06		Roseburia=Roseburia.fasta.nr	5.2	1665	12	1644	0.9874	0.9984	2856	1687	2856	29	29	28	28	0
+main	real	2707299.3	Adlercreutzia sp. 8CFCBH1		Adlercreutzia=Adlercreutzia.fasta.nr	4.7	1513	1	1507	0.996	0.9967	2562	1528	2562	37	36	36	36	1
+main	real	1495066.10	Pseudomonas capeferrum PseudoSSchier:88		Pseudomonas=Pseudomonas.fasta.nr	59.6	4432	0	4422	0.9977	0.9978	5497	4437	5497	60	60	60	60	0
+main	gtdb_suffix	114652.24	Streptococcus_A orisratti			4.3	1751	87	1647	0.9406	0.9819	2409	1670	2318	0	0	0	0	0
+main	gtdb_suffix	53346.255	Enterococcus_A mundtii			4.2	1956	84	1844	0.9427	0.9816	2945	1883	2833	0	0	0	0	0
+main	gtdb_suffix	83456.17	Myxococcus_A virescens			6.3	4705	103	4591	0.9758	0.9912	7648	4616	7547	0	0	0	0	0
+main	gtdb_suffix	3136229.3	Collinsella_A sp.			3.9	1258	62	1183	0.9404	0.9817	1998	1217	1925	0	0	0	0	0
+main	gtdb_suffix	38284.109	Corynebacterium_A accolens			4.2	1604	37	1534	0.9564	0.9766	2342	1579	2303	0	0	0	0	0
+main	gtdb_suffix	2049040.739	Roseburia_A sp.			4.6	1665	41	1616	0.9706	0.9935	2856	1658	2804	0	0	0	0	0
+main	gtdb_suffix	2707299.3	Adlercreutzia_A sp.			4.7	1513	37	1471	0.9722	0.9886	2562	1492	2523	0	0	0	0	0
+main	gtdb_suffix	1495066.10	Pseudomonas_A capeferrum			5.7	4432	60	4362	0.9842	0.9956	5497	4377	5421	0	0	0	0	0
+main	placeholder	114652.24	UBA1234 sp001			4.3	1751	88	1647	0.9406	0.9819	2409	1669	2318	0	0	0	0	0
+main	placeholder	53346.255	UBA1234 sp001			5.2	1956	83	1843	0.9422	0.9816	2945	1883	2834	0	0	0	0	0
+main	placeholder	83456.17	UBA1234 sp001			6.2	4705	103	4591	0.9758	0.9912	7648	4617	7548	0	0	0	0	0
+main	placeholder	3136229.3	UBA1234 sp001			4.5	1258	63	1182	0.9396	0.9817	1998	1215	1925	0	0	0	0	0
+main	placeholder	38284.109	UBA1234 sp001			4.1	1604	37	1534	0.9564	0.9766	2342	1579	2303	0	0	0	0	0
+main	placeholder	2049040.739	UBA1234 sp001			4.7	1665	42	1615	0.97	0.9935	2856	1657	2803	0	0	0	0	0
+main	placeholder	2707299.3	UBA1234 sp001			4.5	1513	38	1470	0.9716	0.9886	2562	1490	2523	0	0	0	0	0
+main	placeholder	1495066.10	UBA1234 sp001			5.3	4432	60	4362	0.9842	0.9956	5497	4377	5421	0	0	0	0	0
+main	wrong_genus	114652.24	Lactococcus orisratti		Lactococcus=Lactococcus.fasta.nr	7.4	1751	82	1649	0.9417	0.9803	2409	1677	2317	8	6	2	5	2
+main	wrong_genus	53346.255	Vagococcus mundtii		Vagococcus=Vagococcus.fasta.nr	4.5	1956	81	1845	0.9433	0.9816	2945	1886	2835	3	2	1	2	1
+main	wrong_genus	83456.17	Corallococcus virescens		Corallococcus=Corallococcus.fasta.nr	8.4	4705	81	4606	0.979	0.9942	7648	4652	7553	37	23	15	23	14
+main	wrong_genus	3136229.3	Coriobacterium sp.		Coriobacterium=Coriobacterium.fasta.nr	5.2	1258	59	1182	0.9396	0.9835	1998	1227	1918	11	4	0	4	7
+main	wrong_genus	38284.109	Rhodococcus accolens		Rhodococcus=Rhodococcus.fasta.nr	10.8	1604	32	1537	0.9582	0.9766	2342	1586	2302	7	5	3	5	2
+main	wrong_genus	2049040.739	Blautia sp.		Blautia=Blautia.fasta.nr	5.0	1665	41	1615	0.97	0.9903	2856	1673	2788	17	2	1	1	15
+main	wrong_genus	2707299.3	Eggerthella sp.		Eggerthella=Eggerthella.fasta.nr	5.7	1513	24	1479	0.9775	0.9919	2562	1515	2513	26	14	9	14	12
+main	wrong_genus	1495066.10	Azotobacter capeferrum		Azotobacter=Azotobacter.fasta.nr	5.2	4432	56	4364	0.9847	0.9956	5497	4382	5422	5	4	2	4	1
+main	genus_alone	114652.24	Streptococcus		Streptococcus=Streptococcus.fasta.nr	27.5	1751	4	1724	0.9846	0.9934	2409	1754	2409	84	83	77	83	1
+main	genus_alone	53346.255	Enterococcus		Enterococcus=Enterococcus.fasta.nr	12.8	1956	12	1912	0.9775	0.9901	2945	1956	2944	72	70	68	70	2
+main	genus_alone	83456.17	Myxococcus		Myxococcus=Myxococcus.fasta.nr	7.8	4705	15	4673	0.9932	0.9942	7648	4709	7646	92	88	82	87	4
+main	genus_alone	3136229.3	Collinsella		Collinsella=Collinsella.fasta.nr	4.2	1258	5	1239	0.9849	0.9945	1998	1275	1997	60	58	57	58	2
+main	genus_alone	38284.109	Corynebacterium		Corynebacterium=Corynebacterium.fasta.nr	9.9	1604	7	1561	0.9732	0.9829	2342	1609	2341	30	30	27	30	0
+main	genus_alone	2049040.739	Roseburia		Roseburia=Roseburia.fasta.nr	5.5	1665	12	1644	0.9874	0.9984	2856	1687	2856	29	29	28	28	0
+main	genus_alone	2707299.3	Adlercreutzia		Adlercreutzia=Adlercreutzia.fasta.nr	4.7	1513	1	1507	0.996	0.9967	2562	1529	2561	37	36	36	36	1
+main	genus_alone	1495066.10	Pseudomonas		Pseudomonas=Pseudomonas.fasta.nr	58.6	4432	0	4422	0.9977	0.9978	5497	4437	5497	60	60	60	60	0
+main	placeholder+close_real	114652.24	UBA1234 sp001	Streptococcus orisratti	Streptococcus=Streptococcus.fasta.nr	27.2	1751	5	1724	0.9846	0.9934	2409	1753	2408	83	82	76	82	1
+main	placeholder+close_real	53346.255	UBA1234 sp001	Enterococcus mundtii	Enterococcus=Enterococcus.fasta.nr	12.9	1956	12	1914	0.9785	0.9901	2945	1956	2944	74	72	70	72	2
+main	placeholder+close_real	83456.17	UBA1234 sp001	Myxococcus virescens	Myxococcus=Myxococcus.fasta.nr	8.5	4705	16	4673	0.9932	0.9951	7648	4706	7647	92	88	82	87	4
+main	placeholder+close_real	3136229.3	UBA1234 sp001	Collinsella sp.	Collinsella=Collinsella.fasta.nr	4.6	1258	5	1239	0.9849	0.9945	1998	1276	1998	59	57	56	57	2
+main	placeholder+close_real	38284.109	UBA1234 sp001	Corynebacterium accolens	Corynebacterium=Corynebacterium.fasta.nr	9.6	1604	7	1562	0.9738	0.9844	2342	1609	2342	31	31	28	31	0
+main	placeholder+close_real	2049040.739	UBA1234 sp001	Roseburia sp.	Roseburia=Roseburia.fasta.nr	5.5	1665	12	1644	0.9874	0.9984	2856	1687	2856	31	31	30	30	0
+main	placeholder+close_real	2707299.3	UBA1234 sp001	Adlercreutzia sp.	Adlercreutzia=Adlercreutzia.fasta.nr	4.8	1513	1	1507	0.996	0.9967	2562	1528	2562	38	37	37	37	1
+main	placeholder+close_real	1495066.10	UBA1234 sp001	Pseudomonas capeferrum	Pseudomonas=Pseudomonas.fasta.nr	59.2	4432	0	4422	0.9977	0.9978	5497	4437	5497	60	60	60	60	0
+main	placeholder+close_family	114652.24	UBA1234 sp001	Lactococcus sp.	Lactococcus=Lactococcus.fasta.nr	5.8	1751	82	1649	0.9417	0.9803	2409	1677	2316	8	6	2	5	2
+main	placeholder+close_family	53346.255	UBA1234 sp001	Vagococcus sp.|Tetragenococcus sp.|Melissococcus sp.|Catellicoccus sp.	Vagococcus=Vagococcus.fasta.nr|Tetragenococcus=Tetragenococcus.fasta.nr|Melissococcus=Melissococcus.fasta.nr|Catellicoccus=Catellicoccus.fasta.nr	6.1	1956	78	1847	0.9443	0.983	2945	1892	2834	10	6	4	6	4
+main	placeholder+close_family	83456.17	UBA1234 sp001	Corallococcus sp.|Stigmatella sp.|Cystobacter sp.	Corallococcus=Corallococcus.fasta.nr|Stigmatella=Stigmatella.fasta.nr|Cystobacter=Cystobacter.fasta.nr	9.5	4705	63	4613	0.9804	0.9913	7648	4678	7547	63	40	21	38	23
+main	placeholder+close_family	3136229.3	UBA1234 sp001	Coriobacterium sp.|Olsenella sp.|Atopobium sp.	Coriobacterium=Coriobacterium.fasta.nr|Olsenella=Olsenella.fasta.nr|Atopobium=Atopobium.fasta.nr	6.0	1258	43	1189	0.9452	0.9835	1998	1255	1913	36	18	6	17	18
+main	placeholder+close_family	38284.109	UBA1234 sp001	Mycobacterium sp.|Rhodococcus sp.|Turicella sp.	Mycobacterium=Mycobacterium.fasta.nr|Rhodococcus=Rhodococcus.fasta.nr|Turicella=Turicella.fasta.nr	32.3	1604	30	1538	0.9589	0.9751	2342	1591	2299	12	7	4	6	5
+main	placeholder+close_family	2049040.739	UBA1234 sp001	Blautia sp.|Lachnospira sp.|Butyrivibrio sp.	Blautia=Blautia.fasta.nr|Lachnospira=Lachnospira.fasta.nr|Butyrivibrio=Butyrivibrio.fasta.nr	13.3	1665	26	1622	0.9742	0.9919	2856	1718	2761	61	16	7	13	45
+main	placeholder+close_family	2707299.3	UBA1234 sp001	Eggerthella sp.|Gordonibacter sp.|Slackia sp.	Eggerthella=Eggerthella.fasta.nr|Gordonibacter=Gordonibacter.fasta.nr|Slackia=Slackia.fasta.nr	5.8	1513	17	1483	0.9802	0.9935	2562	1526	2510	35	20	12	19	15
+main	placeholder+close_family	1495066.10	UBA1234 sp001	Azotobacter sp.	Azotobacter=Azotobacter.fasta.nr	5.7	4432	56	4364	0.9847	0.9956	5497	4382	5422	5	4	2	4	1
+main	real+close_family	114652.24	Streptococcus orisratti SS1650	Lactococcus sp.	Streptococcus=Streptococcus.fasta.nr|Lactococcus=Lactococcus.fasta.nr	28.3	1751	5	1724	0.9846	0.9934	2409	1755	2405	86	83	77	83	3
+main	real+close_family	53346.255	Enterococcus mundtii CM5	Vagococcus sp.|Tetragenococcus sp.|Melissococcus sp.|Catellicoccus sp.	Enterococcus=Enterococcus.fasta.nr|Vagococcus=Vagococcus.fasta.nr|Tetragenococcus=Tetragenococcus.fasta.nr|Melissococcus=Melissococcus.fasta.nr|Catellicoccus=Catellicoccus.fasta.nr	12.8	1956	11	1912	0.9775	0.9901	2945	1960	2939	76	72	69	72	4
+main	real+close_family	83456.17	Myxococcus virescens AT3	Corallococcus sp.|Stigmatella sp.|Cystobacter sp.	Myxococcus=Myxococcus.fasta.nr|Corallococcus=Corallococcus.fasta.nr|Stigmatella=Stigmatella.fasta.nr|Cystobacter=Cystobacter.fasta.nr	10.3	4705	12	4673	0.9932	0.9951	7648	4731	7622	116	92	82	91	24
+main	real+close_family	3136229.3	Collinsella sp. CLA-ER-H8	Coriobacterium sp.|Olsenella sp.|Atopobium sp.	Collinsella=Collinsella.fasta.nr|Coriobacterium=Coriobacterium.fasta.nr|Olsenella=Olsenella.fasta.nr|Atopobium=Atopobium.fasta.nr	5.7	1258	5	1239	0.9849	0.9945	1998	1295	1978	78	57	56	57	21
+main	real+close_family	38284.109	Corynebacterium accolens PCR22	Mycobacterium sp.|Rhodococcus sp.|Turicella sp.	Corynebacterium=Corynebacterium.fasta.nr|Mycobacterium=Mycobacterium.fasta.nr|Rhodococcus=Rhodococcus.fasta.nr|Turicella=Turicella.fasta.nr	35.1	1604	7	1562	0.9738	0.9844	2342	1614	2334	36	31	28	31	5
+main	real+close_family	2049040.739	Roseburia sp. 40-1_06	Blautia sp.|Lachnospira sp.|Butyrivibrio sp.	Roseburia=Roseburia.fasta.nr|Blautia=Blautia.fasta.nr|Lachnospira=Lachnospira.fasta.nr|Butyrivibrio=Butyrivibrio.fasta.nr	13.4	1665	11	1644	0.9874	0.9984	2856	1730	2804	73	31	29	30	42
+main	real+close_family	2707299.3	Adlercreutzia sp. 8CFCBH1	Eggerthella sp.|Gordonibacter sp.|Slackia sp.	Adlercreutzia=Adlercreutzia.fasta.nr|Eggerthella=Eggerthella.fasta.nr|Gordonibacter=Gordonibacter.fasta.nr|Slackia=Slackia.fasta.nr	5.5	1513	1	1507	0.996	0.9967	2562	1543	2536	54	37	37	37	17
+main	real+close_family	1495066.10	Pseudomonas capeferrum PseudoSSchier:88	Azotobacter sp.	Pseudomonas=Pseudomonas.fasta.nr|Azotobacter=Azotobacter.fasta.nr	62.5	4432	0	4422	0.9977	0.9978	5497	4438	5496	61	60	60	60	1
+main	uncultured	114652.24	uncultured Streptococcus sp.		uncultured=uncultured.fasta.nr	4.4	1751	86	1647	0.9406	0.9819	2409	1671	2319	1	1	0	1	0
+main	uncultured	53346.255	uncultured Enterococcus sp.		uncultured=uncultured.fasta.nr	4.8	1956	83	1844	0.9427	0.9816	2945	1883	2836	0	0	0	0	0
+main	uncultured	83456.17	uncultured Myxococcus sp.		uncultured=uncultured.fasta.nr	7.3	4705	103	4592	0.976	0.9912	7648	4617	7547	1	0	0	0	1
+main	uncultured	3136229.3	uncultured Collinsella sp.		uncultured=uncultured.fasta.nr	4.6	1258	62	1183	0.9404	0.9817	1998	1216	1926	0	0	0	0	0
+main	uncultured	38284.109	uncultured Corynebacterium sp.		uncultured=uncultured.fasta.nr	4.4	1604	38	1534	0.9564	0.9782	2342	1578	2303	0	0	0	0	0
+main	uncultured	2049040.739	uncultured Roseburia sp.		uncultured=uncultured.fasta.nr	4.8	1665	43	1614	0.9694	0.9919	2856	1657	2801	1	0	0	0	1
+main	uncultured	2707299.3	uncultured Adlercreutzia sp.		uncultured=uncultured.fasta.nr	4.3	1513	36	1471	0.9722	0.987	2562	1493	2523	2	1	0	0	1
+main	uncultured	1495066.10	uncultured Pseudomonas sp.		uncultured=uncultured.fasta.nr	5.8	4432	60	4362	0.9842	0.9956	5497	4377	5421	0	0	0	0	0
+extra	real	397291.7	Lachnospiraceae bacterium A4		Lachnospiraceae=Lachnospiraceae.fasta.nr	19.5	2878	4	2867	0.9962	0.9987	7286	2878	7286	415	413	410	413	2
+extra	real	3069120.67	Candidatus Acidoferrum sp. SMAG_U13708		Candidatus=Candidatus.fasta.nr	22.7	1913	23	1847	0.9655	0.9736	6063	1988	6063	180	178	173	177	2
+extra	placeholder	397291.7	UBA1234 sp001			9.9	2878	415	2461	0.8551	0.9509	7286	2466	6851	0	0	0	0	0
+extra	placeholder	3069120.67	UBA1234 sp001			8.3	1913	199	1674	0.8751	0.94	6063	1806	5872	0	0	0	0	0
+extra	placeholder+close_family	397291.7	UBA1234 sp001	Lachnospira sp.|Roseburia sp.|Blautia sp.|Butyrivibrio sp.|Clostridium sp.	Lachnospira=Lachnospira.fasta.nr|Roseburia=Roseburia.fasta.nr|Blautia=Blautia.fasta.nr|Butyrivibrio=Butyrivibrio.fasta.nr|Clostridium=Clostridium.fasta.nr	77.9	2878	3	2870	0.9972	0.9987	7286	3007	7098	543	413	411	412	130
+extra	placeholder+close_family	3069120.67	UBA1234 sp001	Acidobacterium sp.|Terriglobus sp.|Granulicella sp.	Acidobacterium=Acidobacterium.fasta.nr|Terriglobus=Terriglobus.fasta.nr	9.9	1913	150	1702	0.8897	0.9402	6063	1894	5865	83	47	26	42	36
+extra	real+close_family	397291.7	Lachnospiraceae bacterium A4	Lachnospira sp.|Roseburia sp.|Blautia sp.|Butyrivibrio sp.|Clostridium sp.	Lachnospiraceae=Lachnospiraceae.fasta.nr|Lachnospira=Lachnospira.fasta.nr|Roseburia=Roseburia.fasta.nr|Blautia=Blautia.fasta.nr|Butyrivibrio=Butyrivibrio.fasta.nr|Clostridium=Clostridium.fasta.nr	94.7	2878	2	2870	0.9972	1.0	7286	3008	7099	540	412	410	412	128
+extra	real+close_family	3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	Acidobacterium sp.|Terriglobus sp.|Granulicella sp.	Candidatus=Candidatus.fasta.nr|Acidobacterium=Acidobacterium.fasta.nr|Terriglobus=Terriglobus.fasta.nr	25.3	1913	23	1845	0.9645	0.9754	6063	2022	6016	213	175	170	174	38

@@ -1,0 +1,401 @@
+genome	name	mode	arm	template	n_fn	same_set	draft_gene_rxn	lost	gained	draft_jac	gapfilled	d_gapfilled	final_jac	glucose	d_glucose	complete	biolog_n	biolog_grow	biolog_flips	biolog_lost	biolog_gained	biolog_agree	gate	atp_empty	bv_gate
+83456.17	Myxococcus virescens AT3	whole	BV	gramneg	2694	True	995	0	0	1.0	75	0	1.0	0.398891	0.0	11.980502	329	13	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	whole	B1	gramneg	2674	False	984	11	0	0.9889	75	0	0.9883	0.398891	0.0	11.980502	329	13	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	whole	A3n	gramneg	2674	False	984	11	0	0.9889	75	0	0.9883	0.398891	0.0	11.980502	329	13	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	whole	fastE2E	gramneg	2674	False	984	11	0	0.9889	75	0	0.9883	0.398891	0.0	11.980502	329	13	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	whole	A3	gramneg	2611	False	978	17	0	0.9829	75	0	0.9775	0.398891	0.0	11.980502	329	13	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	split	BV	gramneg	2795	True	1150	0	0	1.0	44	0	1.0	0.543975	0.0	18.846378	329	19	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	split	B1	gramneg	2775	False	1139	11	0	0.9904	44	0	0.9878	0.543975	0.0	18.846378	329	19	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	split	A3n	gramneg	2775	False	1139	11	0	0.9904	44	0	0.9878	0.543975	0.0	18.846378	329	19	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	split	fastE2E	gramneg	2775	False	1139	11	0	0.9904	44	0	0.9878	0.543975	0.0	18.846378	329	19	0	0	0	1.0	pass	0.0	pass
+83456.17	Myxococcus virescens AT3	split	A3	gramneg	2711	False	1133	17	0	0.9852	45	1	0.9822	0.543963	-1.2e-05	18.844338	329	19	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	whole	BV	gramneg	1307	True	627	0	0	1.0	140	0	1.0	0.378014	0.0	10.213301	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	whole	B1	gramneg	1307	False	627	0	0	1.0	140	0	1.0	0.378014	0.0	10.213301	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	whole	A3n	gramneg	1307	False	627	0	0	1.0	140	0	1.0	0.378014	0.0	10.213301	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	whole	fastE2E	gramneg	1307	False	627	0	0	1.0	140	0	1.0	0.378014	0.0	10.213301	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	whole	A3	gramneg	1307	False	627	0	0	1.0	140	0	1.0	0.378014	0.0	10.213301	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	split	BV	gramneg	1368	True	711	0	0	1.0	99	0	1.0	0.383986	0.0	10.371184	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	split	B1	gramneg	1368	False	711	0	0	1.0	99	0	1.0	0.383986	0.0	10.371184	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	split	A3n	gramneg	1368	False	711	0	0	1.0	99	0	1.0	0.383986	0.0	10.371184	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	split	fastE2E	gramneg	1368	False	711	0	0	1.0	99	0	1.0	0.383986	0.0	10.371184	329	5	0	0	0	1.0	pass	0.0	pass
+28262.23	Thermodesulfovibrio yellowstonii Kamch4316-2DMB-03	split	A3	gramneg	1368	False	711	0	0	1.0	99	0	1.0	0.383986	0.0	10.371184	329	5	0	0	0	1.0	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	whole	BV	gramneg	3292	True	1235	0	0	1.0	57	0	1.0	0.500667	0.0	34.55155	329	60	0	0	0	1.0	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	whole	B1	gramneg	3296	False	1237	0	2	0.9984	56	-1	0.9948	0.500667	0.0	34.551159	329	60	0	0	0	1.0	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	whole	A3n	gramneg	3296	False	1237	0	2	0.9984	56	-1	0.9948	0.500667	0.0	34.551159	329	60	0	0	0	1.0	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	whole	fastE2E	gramneg	3273	False	1235	2	2	0.9968	57	0	0.9925	0.500292	-0.000375	34.454804	329	60	0	0	0	1.0	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	whole	A3	gramneg	3236	False	1236	1	2	0.9976	56	-1	0.9895	0.500667	0.0	34.551159	329	60	0	0	0	1.0	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	split	BV	gramneg	3405	True	1361	0	0	1.0	27	0	1.0	0.54352	0.0	40.416387	329	69	0	0	0	1.0	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	split	B1	gramneg	3410	False	1363	0	2	0.9985	27	0	0.9958	0.544241	0.000721	41.021879	329	75	6	0	6	0.9818	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	split	A3n	gramneg	3410	False	1363	0	2	0.9985	27	0	0.9958	0.544241	0.000721	41.021879	329	75	6	0	6	0.9818	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	split	fastE2E	gramneg	3387	False	1361	2	2	0.9971	27	0	0.9944	0.542752	-0.000768	40.205385	329	75	6	0	6	0.9818	pass	0.0	pass
+1495066.10	Pseudomonas capeferrum PseudoSSchier:88	split	A3	gramneg	3350	False	1362	1	2	0.9978	27	0	0.9951	0.543471	-4.9e-05	40.804525	329	75	6	0	6	0.9818	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	whole	BV	grampos	1130	True	600	0	0	1.0	164	0	1.0	0.174218	0.0	15.529277	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	whole	B1	grampos	1134	False	603	0	3	0.995	164	0	0.9815	0.174218	0.0	15.529277	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	whole	A3n	grampos	1134	False	603	0	3	0.995	164	0	0.9815	0.174218	0.0	15.529277	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	whole	fastE2E	grampos	1134	False	603	0	3	0.995	164	0	0.9815	0.174218	0.0	15.529277	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	whole	A3	grampos	1082	False	589	14	3	0.9718	164	0	0.9619	0.174192	-2.6e-05	15.509248	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	split	BV	grampos	1199	True	675	0	0	1.0	134	0	1.0	0.174379	0.0	12.197284	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	split	B1	grampos	1199	False	683	0	8	0.9883	133	-1	0.9803	0.174379	0.0	12.197284	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	split	A3n	grampos	1199	False	683	0	8	0.9883	133	-1	0.9803	0.174379	0.0	12.197284	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	split	fastE2E	grampos	1199	False	683	0	8	0.9883	133	-1	0.9803	0.174379	0.0	12.197284	329	13	0	0	0	1.0	pass	0.0	pass
+3136229.3	Collinsella sp. CLA-ER-H8	split	A3	grampos	1146	False	669	14	8	0.9678	131	-3	0.9662	0.174379	0.0	12.197284	329	12	1	1	0	0.997	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	whole	BV	grampos	1453	True	747	0	0	1.0	130	0	1.0	0.218292	0.0	28.126334	329	17	0	0	0	1.0	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	whole	B1	grampos	1521	False	762	0	15	0.9803	124	-6	0.9461	0.161614	-0.056678	27.652355	329	19	2	0	2	0.9939	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	whole	A3n	grampos	1521	False	762	0	15	0.9803	124	-6	0.9461	0.161614	-0.056678	27.652355	329	19	2	0	2	0.9939	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	whole	fastE2E	grampos	1519	False	763	0	16	0.979	123	-7	0.9502	0.161057	-0.057235	27.561161	329	19	2	0	2	0.9939	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	whole	A3	grampos	1521	False	762	0	15	0.9803	124	-6	0.9461	0.161614	-0.056678	27.652355	329	19	2	0	2	0.9939	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	split	BV	grampos	1522	True	869	0	0	1.0	106	0	1.0	0.171476	0.0	32.040964	329	24	0	0	0	1.0	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	split	B1	grampos	1591	False	885	0	16	0.9819	98	-8	0.971	0.166723	-0.004753	32.158498	329	26	2	0	2	0.9939	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	split	A3n	grampos	1591	False	885	0	16	0.9819	98	-8	0.971	0.166723	-0.004753	32.158498	329	26	2	0	2	0.9939	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	split	fastE2E	grampos	1591	False	885	0	16	0.9819	98	-8	0.971	0.166723	-0.004753	32.158498	329	26	2	0	2	0.9939	pass	0.0	pass
+82803.93	Trichococcus flocculiformis H17-26	split	A3	grampos	1591	False	885	0	16	0.9819	98	-8	0.971	0.166723	-0.004753	32.158498	329	26	2	0	2	0.9939	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	whole	BV	grampos	1530	True	706	0	0	1.0	145	0	1.0	0.133498	0.0	19.604272	329	26	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	whole	B1	grampos	1535	False	719	0	13	0.9819	146	1	0.9693	0.133498	0.0	19.601029	329	26	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	whole	A3n	grampos	1535	False	719	0	13	0.9819	146	1	0.9693	0.133498	0.0	19.601029	329	26	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	whole	fastE2E	grampos	1527	False	718	0	12	0.9833	148	3	0.9661	0.133498	0.0	19.600844	329	26	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	whole	A3	grampos	1503	False	715	0	9	0.9874	147	2	0.9768	0.133498	0.0	19.604272	329	26	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	split	BV	grampos	1602	True	784	0	0	1.0	103	0	1.0	0.17162	0.0	33.19558	329	33	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	split	B1	grampos	1607	False	797	0	13	0.9837	103	0	0.9819	0.17162	0.0	33.19558	329	33	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	split	A3n	grampos	1607	False	797	0	13	0.9837	103	0	0.9819	0.17162	0.0	33.19558	329	33	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	split	fastE2E	grampos	1599	False	796	0	12	0.9849	103	0	0.983	0.17162	0.0	33.19558	329	33	0	0	0	1.0	pass	0.0	pass
+38284.109	Corynebacterium accolens PCR22	split	A3	grampos	1575	False	793	0	9	0.9887	103	0	0.9861	0.17162	0.0	33.19558	329	33	0	0	0	1.0	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	whole	BV	grampos	1420	True	651	0	0	1.0	143	0	1.0	0.216889	0.0	16.295451	329	10	0	0	0	1.0	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	whole	B1	grampos	1421	False	674	0	23	0.9659	140	-3	0.9628	0.216889	0.0	19.632061	329	11	1	0	1	0.997	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	whole	A3n	grampos	1422	False	672	0	21	0.9688	142	-1	0.9743	0.216889	0.0	19.650531	329	11	1	0	1	0.997	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	whole	fastE2E	grampos	1421	False	674	0	23	0.9659	140	-3	0.9628	0.216889	0.0	19.632061	329	11	1	0	1	0.997	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	whole	A3	grampos	1373	False	670	2	21	0.9658	143	0	0.9708	0.216889	0.0	19.298241	329	10	2	1	1	0.9939	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	split	BV	grampos	1481	True	786	0	0	1.0	120	0	1.0	0.179671	0.0	18.675111	329	10	0	0	0	1.0	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	split	B1	grampos	1482	False	809	0	23	0.9716	118	-2	0.9722	0.179671	0.0	22.568019	329	15	5	0	5	0.9848	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	split	A3n	grampos	1485	False	807	0	21	0.974	120	0	0.9702	0.179671	0.0	22.568019	329	15	5	0	5	0.9848	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	split	fastE2E	grampos	1482	False	809	0	23	0.9716	118	-2	0.9722	0.179671	0.0	22.568019	329	15	5	0	5	0.9848	pass	0.0	pass
+2049040.739	Roseburia sp. 40-1_06	split	A3	grampos	1436	False	805	2	21	0.9715	121	1	0.9671	0.179671	0.0	22.302142	329	14	6	1	5	0.9818	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	whole	BV	grampos	1495	True	624	0	0	1.0	138	0	1.0	0.209062	0.0	18.786371	329	11	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	whole	B1	grampos	1465	False	639	0	15	0.9765	137	-1	0.978	0.209062	0.0	18.786371	329	11	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	whole	A3n	grampos	1465	False	639	0	15	0.9765	137	-1	0.978	0.209062	0.0	18.786371	329	11	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	whole	fastE2E	grampos	1465	False	639	0	15	0.9765	137	-1	0.978	0.209062	0.0	18.786371	329	11	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	whole	A3	grampos	1415	False	638	1	15	0.975	137	-1	0.9768	0.209062	0.0	18.786371	329	11	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	split	BV	grampos	1563	True	685	0	0	1.0	117	0	1.0	0.167748	0.0	11.999249	329	13	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	split	B1	grampos	1533	False	700	0	15	0.9786	116	-1	0.9767	0.167748	0.0	11.999249	329	13	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	split	A3n	grampos	1533	False	700	0	15	0.9786	116	-1	0.9767	0.167748	0.0	11.999249	329	13	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	split	fastE2E	grampos	1533	False	700	0	15	0.9786	116	-1	0.9767	0.167748	0.0	11.999249	329	13	0	0	0	1.0	pass	0.0	pass
+114652.24	Streptococcus orisratti SS1650	split	A3	grampos	1483	False	699	1	15	0.9771	117	0	0.9744	0.167748	0.0	11.999249	329	13	0	0	0	1.0	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	whole	BV	grampos	1688	True	701	0	0	1.0	171	0	1.0	0.156073	0.0	26.378194	329	23	0	0	0	1.0	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	whole	B1	grampos	1675	False	705	2	6	0.9887	172	1	0.9763	0.156073	0.0	26.378194	329	22	1	1	0	0.997	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	whole	A3n	grampos	1675	False	705	2	6	0.9887	172	1	0.9763	0.156073	0.0	26.378194	329	22	1	1	0	0.997	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	whole	fastE2E	grampos	1675	False	705	2	6	0.9887	172	1	0.9763	0.156073	0.0	26.378194	329	22	1	1	0	0.997	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	whole	A3	grampos	1675	False	705	2	6	0.9887	172	1	0.9763	0.156073	0.0	26.378194	329	22	1	1	0	0.997	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	split	BV	grampos	1759	True	753	0	0	1.0	146	0	1.0	0.164769	0.0	32.949056	329	25	0	0	0	1.0	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	split	B1	grampos	1745	False	757	2	6	0.9895	152	6	0.9677	0.164818	4.9e-05	32.999947	329	24	1	1	0	0.997	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	split	A3n	grampos	1745	False	757	2	6	0.9895	152	6	0.9677	0.164818	4.9e-05	32.999947	329	24	1	1	0	0.997	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	split	fastE2E	grampos	1745	False	757	2	6	0.9895	152	6	0.9677	0.164818	4.9e-05	32.999947	329	24	1	1	0	0.997	pass	0.0	pass
+53346.255	Enterococcus mundtii CM5	split	A3	grampos	1745	False	757	2	6	0.9895	152	6	0.9677	0.164818	4.9e-05	32.999947	329	24	1	1	0	0.997	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	whole	BV	gramneg	3311	True	1272	0	0	1.0	97	0	1.0	0.439656	0.0	77.282501	329	72	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	whole	B1	gramneg	3311	False	1272	0	0	1.0	97	0	1.0	0.439656	0.0	77.282501	329	72	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	whole	A3n	gramneg	3311	False	1272	0	0	1.0	97	0	1.0	0.439656	0.0	77.282501	329	72	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	whole	fastE2E	gramneg	3311	False	1272	0	0	1.0	97	0	1.0	0.439656	0.0	77.282501	329	72	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	whole	A3	gramneg	3311	False	1272	0	0	1.0	97	0	1.0	0.439656	0.0	77.282501	329	72	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	split	BV	gramneg	3459	True	1439	0	0	1.0	38	0	1.0	0.461877	0.0	81.880222	329	82	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	split	B1	gramneg	3459	False	1439	0	0	1.0	38	0	1.0	0.461877	0.0	81.880222	329	82	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	split	A3n	gramneg	3459	False	1439	0	0	1.0	38	0	1.0	0.461877	0.0	81.880222	329	82	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	split	fastE2E	gramneg	3459	False	1439	0	0	1.0	38	0	1.0	0.461877	0.0	81.880222	329	82	0	0	0	1.0	pass	0.0	pass
+562.189154	Escherichia coli PMN-1_IN_FF1_bin.22	split	A3	gramneg	3459	False	1439	0	0	1.0	38	0	1.0	0.461877	0.0	81.880222	329	82	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	whole	BV	grampos	334	True	173	0	0	1.0	327	0	1.0	0.631432	0.0	9.89736	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	whole	B1	grampos	391	False	225	0	52	0.7689	348	21	0.7634	0.536961	-0.094471	8.318177	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	whole	A3n	grampos	388	False	222	0	49	0.7793	348	21	0.7615	0.536769	-0.094663	8.305388	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	whole	fastE2E	grampos	391	False	225	0	52	0.7689	348	21	0.7634	0.536961	-0.094471	8.318177	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	whole	A3	grampos	388	False	222	0	49	0.7793	348	21	0.7615	0.536769	-0.094663	8.305388	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	split	BV	grampos	355	True	188	0	0	1.0	310	0	1.0	0.606737	0.0	9.432097	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	split	B1	grampos	411	False	240	0	52	0.7833	307	-3	0.8973	0.606922	0.000185	9.499058	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	split	A3n	grampos	408	False	237	0	49	0.7932	307	-3	0.9019	0.606725	-1.2e-05	9.446763	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	split	fastE2E	grampos	411	False	240	0	52	0.7833	307	-3	0.8973	0.606922	0.000185	9.499058	329	5	0	0	0	1.0	pass	0.0	pass
+1307457.3	Kineosporia mikuniensis JCM 9961	split	A3	grampos	408	False	237	0	49	0.7932	307	-3	0.9019	0.606725	-1.2e-05	9.446763	329	5	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	whole	BV	grampos	1322	True	645	0	0	1.0	167	0	1.0	0.174812	0.0	18.716299	329	16	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	whole	B1	grampos	1443	False	663	0	18	0.9729	165	-2	0.9702	0.174812	0.0	18.716299	329	16	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	whole	A3n	grampos	1443	False	663	0	18	0.9729	165	-2	0.9702	0.174812	0.0	18.716299	329	16	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	whole	fastE2E	grampos	1443	False	663	0	18	0.9729	165	-2	0.9702	0.174812	0.0	18.716299	329	16	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	whole	A3	grampos	1443	False	663	0	18	0.9729	165	-2	0.9702	0.174812	0.0	18.716299	329	16	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	split	BV	grampos	1393	True	721	0	0	1.0	138	0	1.0	0.166414	0.0	18.710133	329	17	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	split	B1	grampos	1514	False	738	0	17	0.977	135	-3	0.9781	0.166414	0.0	18.710133	329	17	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	split	A3n	grampos	1514	False	738	0	17	0.977	135	-3	0.9781	0.166414	0.0	18.710133	329	17	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	split	fastE2E	grampos	1505	False	737	1	17	0.9756	137	-1	0.9792	0.166414	0.0	18.710133	329	17	0	0	0	1.0	pass	0.0	pass
+888833.12	Streptococcus australis ATCC 700641	split	A3	grampos	1514	False	738	0	17	0.977	135	-3	0.9781	0.166414	0.0	18.710133	329	17	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	whole	BV	archaea	1260	True	507	0	0	1.0	115	0	1.0	0.22894	0.0	6.592062	329	5	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	whole	B1	archaea	1328	False	519	0	12	0.9769	115	0	0.9764	0.2308	0.00186	6.686807	329	5	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	whole	A3n	archaea	1328	False	519	0	12	0.9769	115	0	0.9764	0.2308	0.00186	6.686807	329	5	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	whole	fastE2E	archaea	1328	False	519	0	12	0.9769	115	0	0.9764	0.2308	0.00186	6.686807	329	5	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	whole	A3	archaea	1328	False	519	0	12	0.9769	115	0	0.9764	0.2308	0.00186	6.686807	329	5	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	split	BV	archaea	1316	True	563	0	0	1.0	87	0	1.0	0.231459	0.0	9.508018	329	10	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	split	B1	archaea	1384	False	575	0	12	0.9791	86	-1	0.9787	0.231459	0.0	9.563472	329	10	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	split	A3n	archaea	1384	False	575	0	12	0.9791	86	-1	0.9787	0.231459	0.0	9.563472	329	10	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	split	fastE2E	archaea	1384	False	575	0	12	0.9791	86	-1	0.9787	0.231459	0.0	9.563472	329	10	0	0	0	1.0	pass	0.0	pass
+1874706.3	Methanolobus sp. YSF-03	split	A3	archaea	1384	False	575	0	12	0.9791	86	-1	0.9787	0.231459	0.0	9.563472	329	10	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	whole	BV	gramneg	1165	True	584	0	0	1.0	149	0	1.0	0.246287	0.0	11.784323	329	14	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	whole	B1	gramneg	1165	False	584	0	0	1.0	149	0	1.0	0.246287	0.0	11.784323	329	14	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	whole	A3n	gramneg	1165	False	584	0	0	1.0	149	0	1.0	0.246287	0.0	11.784323	329	14	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	whole	fastE2E	gramneg	1165	False	584	0	0	1.0	149	0	1.0	0.246287	0.0	11.784323	329	14	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	whole	A3	gramneg	1165	False	584	0	0	1.0	149	0	1.0	0.246287	0.0	11.784323	329	14	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	split	BV	gramneg	1229	True	679	0	0	1.0	118	0	1.0	0.298878	0.0	12.247378	329	23	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	split	B1	gramneg	1229	False	679	0	0	1.0	118	0	1.0	0.298878	0.0	12.247378	329	23	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	split	A3n	gramneg	1229	False	679	0	0	1.0	118	0	1.0	0.298878	0.0	12.247378	329	23	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	split	fastE2E	gramneg	1229	False	679	0	0	1.0	118	0	1.0	0.298878	0.0	12.247378	329	23	0	0	0	1.0	pass	0.0	pass
+1979368.3	Campylobacter sp. P255	split	A3	gramneg	1229	False	679	0	0	1.0	118	0	1.0	0.298878	0.0	12.247378	329	23	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	whole	BV	gramneg	1318	True	635	0	0	1.0	139	0	1.0	0.377758	0.0	10.090056	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	whole	B1	gramneg	1318	True	635	0	0	1.0	139	0	1.0	0.377758	0.0	10.090056	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	whole	A3n	gramneg	1318	True	635	0	0	1.0	139	0	1.0	0.377758	0.0	10.090056	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	whole	fastE2E	gramneg	1318	False	635	0	0	1.0	139	0	1.0	0.377758	0.0	10.090056	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	whole	A3	gramneg	1318	False	635	0	0	1.0	139	0	1.0	0.377758	0.0	10.090056	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	split	BV	gramneg	1383	True	719	0	0	1.0	99	0	1.0	0.383722	0.0	10.249661	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	split	B1	gramneg	1383	True	719	0	0	1.0	99	0	1.0	0.383722	0.0	10.249661	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	split	A3n	gramneg	1383	True	719	0	0	1.0	99	0	1.0	0.383722	0.0	10.249661	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	split	fastE2E	gramneg	1383	False	719	0	0	1.0	99	0	1.0	0.383722	0.0	10.249661	329	6	0	0	0	1.0	pass	0.0	pass
+2580394.3	Thermodesulfovibrio sp. Kuro-1	split	A3	gramneg	1383	False	719	0	0	1.0	99	0	1.0	0.383722	0.0	10.249661	329	6	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	whole	BV	gramneg	1499	True	715	0	0	1.0	109	0	1.0	0.503237	0.0	7.820379	329	8	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	whole	B1	gramneg	1546	False	736	0	21	0.9715	111	2	0.9456	0.5157	0.012463	10.011264	329	8	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	whole	A3n	gramneg	1546	False	736	0	21	0.9715	111	2	0.9456	0.5157	0.012463	10.011264	329	8	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	whole	fastE2E	gramneg	1546	False	736	0	21	0.9715	111	2	0.9456	0.5157	0.012463	10.011264	329	8	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	whole	A3	gramneg	1546	False	736	0	21	0.9715	111	2	0.9456	0.5157	0.012463	10.011264	329	8	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	split	BV	gramneg	1569	True	800	0	0	1.0	71	0	1.0	0.503512	0.0	7.942301	329	9	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	split	B1	gramneg	1622	False	821	0	21	0.9744	74	3	0.9504	0.530615	0.027103	10.280382	329	9	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	split	A3n	gramneg	1622	False	821	0	21	0.9744	74	3	0.9504	0.530615	0.027103	10.280382	329	9	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	split	fastE2E	gramneg	1622	False	821	0	21	0.9744	74	3	0.9504	0.530615	0.027103	10.280382	329	9	0	0	0	1.0	pass	0.0	pass
+1742973.5	Nitrospira sp. 2 'RAS filter enrichment'	split	A3	gramneg	1622	False	821	0	21	0.9744	74	3	0.9504	0.530615	0.027103	10.280382	329	9	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	whole	BV	grampos	1130	True	611	0	0	1.0	151	0	1.0	0.254866	0.0	12.430342	329	21	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	whole	B1	grampos	1387	False	661	0	50	0.9244	147	-4	0.9054	0.305802	0.050936	13.043565	329	21	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	whole	A3n	grampos	1388	False	662	0	51	0.923	148	-3	0.8946	0.306378	0.051512	14.197888	329	21	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	whole	fastE2E	grampos	1387	False	661	0	50	0.9244	147	-4	0.9054	0.305802	0.050936	13.043565	329	21	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	whole	A3	grampos	1244	False	658	0	47	0.9286	147	-4	0.8932	0.305678	0.050812	14.152505	329	21	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	split	BV	grampos	1199	True	751	0	0	1.0	128	0	1.0	0.445217	0.0	25.336354	329	28	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	split	B1	grampos	1462	False	802	0	51	0.9364	122	-6	0.9234	0.440325	-0.004892	25.222614	329	28	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	split	A3n	grampos	1463	False	803	0	52	0.9352	118	-10	0.9223	0.437854	-0.007363	25.172507	329	28	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	split	fastE2E	grampos	1462	False	802	0	51	0.9364	122	-6	0.9234	0.440325	-0.004892	25.222614	329	28	0	0	0	1.0	pass	0.0	pass
+1423815.3	Lactobacillus versmoldensis DSM 14857 = KCTC 3814	split	A3	grampos	1317	False	799	0	48	0.9399	120	-8	0.9301	0.438	-0.007217	25.030146	329	28	0	0	0	1.0	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	whole	BV	gramneg	1169	True	630	0	0	1.0	112	0	1.0	0.484496	0.0	8.23188	329	11	0	0	0	1.0	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	whole	B1	gramneg	1188	False	614	18	2	0.9684	112	0	0.9695	0.484496	0.0	7.706187	329	5	6	6	0	0.9818	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	whole	A3n	gramneg	1188	False	614	18	2	0.9684	112	0	0.9695	0.484496	0.0	7.706187	329	5	6	6	0	0.9818	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	whole	fastE2E	gramneg	1188	False	614	18	2	0.9684	112	0	0.9695	0.484496	0.0	7.706187	329	5	6	6	0	0.9818	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	whole	A3	gramneg	1179	False	613	18	1	0.9699	112	0	0.9632	0.484496	0.0	7.706187	329	5	6	6	0	0.9818	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	split	BV	gramneg	1255	True	735	0	0	1.0	77	0	1.0	0.493399	0.0	8.444792	329	11	0	0	0	1.0	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	split	B1	gramneg	1274	False	719	18	2	0.9729	77	0	0.9697	0.493399	0.0	7.913964	329	5	6	6	0	0.9818	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	split	A3n	gramneg	1274	False	719	18	2	0.9729	77	0	0.9697	0.493399	0.0	7.913964	329	5	6	6	0	0.9818	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	split	fastE2E	gramneg	1274	False	719	18	2	0.9729	77	0	0.9697	0.493399	0.0	7.913964	329	5	6	6	0	0.9818	pass	0.0	pass
+1638783.3	Akkermansia sp. UNK.MGS-1	split	A3	gramneg	1265	False	718	18	1	0.9742	77	0	0.9708	0.493399	0.0	7.913964	329	5	6	6	0	0.9818	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	whole	BV	grampos	2350	True	871	0	0	1.0	99	0	1.0	0.354665	0.0	24.748146	329	25	0	0	0	1.0	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	whole	B1	grampos	2482	False	898	0	27	0.9699	99	0	0.972	0.354665	0.0	28.556981	329	36	11	0	11	0.9666	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	whole	A3n	grampos	2482	False	898	0	27	0.9699	99	0	0.972	0.354665	0.0	28.556981	329	36	11	0	11	0.9666	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	whole	fastE2E	grampos	2474	False	896	0	25	0.9721	99	0	0.972	0.354665	0.0	28.556981	329	36	11	0	11	0.9666	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	whole	A3	grampos	2431	False	897	0	26	0.971	99	0	0.973	0.354665	0.0	28.556981	329	36	11	0	11	0.9666	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	split	BV	grampos	2451	True	1052	0	0	1.0	60	0	1.0	0.411867	0.0	39.098561	329	27	0	0	0	1.0	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	split	B1	grampos	2582	False	1079	0	27	0.975	60	0	0.9754	0.411947	8e-05	42.180715	329	39	12	0	12	0.9635	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	split	A3n	grampos	2582	False	1079	0	27	0.975	60	0	0.9754	0.411947	8e-05	42.180715	329	39	12	0	12	0.9635	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	split	fastE2E	grampos	2574	False	1077	0	25	0.9768	60	0	0.9771	0.411947	8e-05	42.180715	329	39	12	0	12	0.9635	pass	0.0	pass
+1121395.3	Desulfitobacterium chlororespirans DSM 11544	split	A3	grampos	2531	False	1078	0	26	0.9759	60	0	0.9779	0.411947	8e-05	42.180715	329	39	12	0	12	0.9635	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	whole	BV	gramneg	1264	True	632	0	0	1.0	140	0	1.0	0.207347	0.0	14.777441	329	14	0	0	0	1.0	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	whole	B1	gramneg	1259	False	631	1	0	0.9984	140	0	0.989	0.207347	0.0	11.6572	329	12	2	2	0	0.9939	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	whole	A3n	gramneg	1264	False	632	0	0	1.0	140	0	1.0	0.207347	0.0	14.777441	329	14	0	0	0	1.0	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	whole	fastE2E	gramneg	1259	False	631	1	0	0.9984	140	0	0.989	0.207347	0.0	11.6572	329	12	2	2	0	0.9939	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	whole	A3	gramneg	1259	False	631	1	0	0.9984	140	0	0.989	0.207347	0.0	11.6572	329	12	2	2	0	0.9939	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	split	BV	gramneg	1333	True	729	0	0	1.0	105	0	1.0	0.254532	0.0	15.805231	329	16	0	0	0	1.0	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	split	B1	gramneg	1328	False	728	1	0	0.9986	105	0	0.9875	0.254532	0.0	12.867598	329	14	2	2	0	0.9939	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	split	A3n	gramneg	1333	False	729	0	0	1.0	105	0	1.0	0.254532	0.0	15.805231	329	16	0	0	0	1.0	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	split	fastE2E	gramneg	1328	False	728	1	0	0.9986	105	0	0.9875	0.254532	0.0	12.867598	329	14	2	2	0	0.9939	pass	0.0	pass
+2498121.3	Campylobacter sp. US42a	split	A3	gramneg	1328	False	728	1	0	0.9986	105	0	0.9875	0.254532	0.0	12.867598	329	14	2	2	0	0.9939	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	whole	BV	gramneg	1182	True	583	0	0	1.0	224	0	1.0	0.437679	0.0	12.103611	329	12	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	whole	B1	gramneg	1204	False	596	2	15	0.9716	213	-11	0.9629	0.437821	0.000142	12.090516	329	12	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	whole	A3n	gramneg	1201	False	597	0	14	0.9765	215	-9	0.9573	0.437821	0.000142	12.090516	329	12	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	whole	fastE2E	gramneg	1211	False	599	1	17	0.97	214	-10	0.9495	0.437821	0.000142	12.090516	329	12	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	whole	A3	gramneg	1095	False	568	29	14	0.928	219	-5	0.9	0.493715	0.056036	12.01822	329	6	6	6	0	0.9818	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	split	BV	gramneg	1230	True	651	0	0	1.0	193	0	1.0	0.423626	0.0	11.084484	329	14	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	split	B1	gramneg	1254	False	665	2	16	0.973	188	-5	0.97	0.423679	5.3e-05	11.086478	329	14	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	split	A3n	gramneg	1251	False	666	0	15	0.9775	189	-4	0.9679	0.423679	5.3e-05	11.086478	329	14	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	split	fastE2E	gramneg	1263	False	668	1	18	0.9716	189	-4	0.9614	0.423679	5.3e-05	11.086478	329	14	0	0	0	1.0	pass	0.0	pass
+3069120.67	Candidatus Acidoferrum sp. SMAG_U13708	split	A3	gramneg	1143	False	638	28	15	0.9354	190	-3	0.9252	0.453573	0.029947	9.235237	329	8	6	6	0	0.9818	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	whole	BV	gramneg	1174	True	651	0	0	1.0	112	0	1.0	0.211317	0.0	5.366684	329	8	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	whole	B1	gramneg	1246	False	707	0	56	0.9208	111	-1	0.8983	0.210697	-0.00062	4.695882	329	8	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	whole	A3n	gramneg	1246	False	707	0	56	0.9208	111	-1	0.8983	0.210697	-0.00062	4.695882	329	8	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	whole	fastE2E	gramneg	1243	False	703	3	55	0.9178	111	-1	0.909	0.210697	-0.00062	4.696903	329	8	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	whole	A3	gramneg	1238	False	688	18	55	0.8966	112	0	0.8885	0.210697	-0.00062	4.138822	329	5	3	3	0	0.9909	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	split	BV	gramneg	1238	True	762	0	0	1.0	83	0	1.0	0.173447	0.0	6.107169	329	14	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	split	B1	gramneg	1311	False	818	0	56	0.9315	91	8	0.9095	0.170352	-0.003095	6.013651	329	14	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	split	A3n	gramneg	1311	False	818	0	56	0.9315	91	8	0.9095	0.170352	-0.003095	6.013651	329	14	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	split	fastE2E	gramneg	1308	False	814	3	55	0.929	91	8	0.9053	0.170352	-0.003095	6.013651	329	14	0	0	0	1.0	pass	0.0	pass
+991135.10	uncultured Methylomirabilota bacterium MFD00032.bin.1.264	split	A3	gramneg	1303	False	799	18	55	0.9106	91	8	0.8956	0.170352	-0.003095	5.210537	329	7	7	7	0	0.9787	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	whole	BV	grampos	500	True	245	0	0	1.0	300	0	1.0	0.13815	0.0	3.892573	329	7	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	whole	B1	grampos	500	False	245	0	0	1.0	300	0	1.0	0.13815	0.0	3.892573	329	7	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	whole	A3n	grampos	500	False	245	0	0	1.0	300	0	1.0	0.13815	0.0	3.892573	329	7	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	whole	fastE2E	grampos	500	False	245	0	0	1.0	300	0	1.0	0.13815	0.0	3.892573	329	7	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	whole	A3	grampos	476	False	244	1	0	0.9959	299	-1	0.9797	0.138146	-4e-06	3.892573	329	7	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	split	BV	grampos	541	True	322	0	0	1.0	289	0	1.0	0.138715	0.0	4.227583	329	8	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	split	B1	grampos	548	False	323	0	1	0.9969	288	-1	0.9788	0.138715	0.0	4.227583	329	8	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	split	A3n	grampos	548	False	323	0	1	0.9969	288	-1	0.9788	0.138715	0.0	4.227583	329	8	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	split	fastE2E	grampos	548	False	323	0	1	0.9969	288	-1	0.9788	0.138715	0.0	4.227583	329	8	0	0	0	1.0	pass	0.0	pass
+3066321.3	Spiroplasma endosymbiont of Seladonia tumulorum 54790	split	A3	grampos	520	False	322	1	1	0.9938	284	-5	0.9475	0.139469	0.000754	8.443945	329	10	2	0	2	0.9939	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	whole	BV	grampos	1620	True	836	0	0	1.0	122	0	1.0	0.495696	0.0	12.738388	329	8	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	whole	B1	grampos	1706	False	859	0	23	0.9732	120	-2	0.964	0.495681	-1.5e-05	12.736519	329	8	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	whole	A3n	grampos	1705	False	860	0	24	0.9721	123	1	0.9386	0.495735	3.9e-05	14.339939	329	8	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	whole	fastE2E	grampos	1700	False	858	2	24	0.9698	121	-1	0.9602	0.495708	1.2e-05	12.757383	329	8	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	whole	A3	grampos	1705	False	860	0	24	0.9721	123	1	0.9386	0.495735	3.9e-05	14.339939	329	8	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	split	BV	grampos	1706	True	924	0	0	1.0	86	0	1.0	0.538616	0.0	23.825121	329	14	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	split	B1	grampos	1795	False	947	0	23	0.9757	84	-2	0.9712	0.538804	0.000188	23.825121	329	14	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	split	A3n	grampos	1794	False	948	0	24	0.9747	85	-1	0.9767	0.538616	0.0	23.825121	329	14	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	split	fastE2E	grampos	1789	False	945	3	24	0.9715	85	-1	0.9702	0.538616	0.0	23.825121	329	14	0	0	0	1.0	pass	0.0	pass
+3039803.1113	uncultured Actinomycetota bacterium MFD04850.bin.1.9	split	A3	grampos	1794	False	948	0	24	0.9747	85	-1	0.9767	0.538616	0.0	23.825121	329	14	0	0	0	1.0	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	whole	BV	gramneg	750	True	532	0	0	1.0	136	0	1.0	0.404417	0.0	5.91872	329	6	0	0	0	1.0	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	whole	B1	gramneg	783	False	590	0	58	0.9017	132	-4	0.8995	0.41238	0.007963	6.808561	329	6	0	0	0	1.0	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	whole	A3n	gramneg	782	False	589	0	57	0.9032	132	-4	0.8934	0.41238	0.007963	6.854715	329	6	0	0	0	1.0	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	whole	fastE2E	gramneg	785	False	593	0	61	0.8971	132	-4	0.8925	0.41238	0.007963	7.145542	329	7	1	0	1	0.997	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	whole	A3	gramneg	782	False	589	0	57	0.9032	132	-4	0.8934	0.41238	0.007963	6.854715	329	6	0	0	0	1.0	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	split	BV	gramneg	792	True	578	0	0	1.0	107	0	1.0	0.3815	0.0	5.842068	329	8	0	0	0	1.0	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	split	B1	gramneg	826	False	639	0	61	0.9045	92	-15	0.8741	0.575039	0.193539	6.70421	329	9	1	0	1	0.997	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	split	A3n	gramneg	825	False	638	0	60	0.906	93	-14	0.8649	0.575039	0.193539	6.709708	329	8	0	0	0	1.0	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	split	fastE2E	gramneg	827	False	642	0	64	0.9003	101	-6	0.9234	0.397775	0.016275	7.132593	329	9	1	0	1	0.997	pass	0.0	pass
+2026809.121	Campylobacterota bacterium MAG190	split	A3	gramneg	825	False	638	0	60	0.906	93	-14	0.8649	0.575039	0.193539	6.709708	329	8	0	0	0	1.0	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	whole	BV	gramneg	1533	True	789	0	0	1.0	120	0	1.0	0.218291	0.0	9.132171	329	8	0	0	0	1.0	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	whole	B1	gramneg	1659	False	847	0	58	0.9315	114	-6	0.9306	0.246465	0.028174	8.837623	329	9	1	0	1	0.997	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	whole	A3n	gramneg	1660	False	849	0	60	0.9293	114	-6	0.9268	0.246465	0.028174	8.837623	329	9	1	0	1	0.997	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	whole	fastE2E	gramneg	1657	False	849	0	60	0.9293	114	-6	0.9249	0.246465	0.028174	8.837623	329	9	1	0	1	0.997	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	whole	A3	gramneg	1660	False	849	0	60	0.9293	114	-6	0.9268	0.246465	0.028174	8.837623	329	9	1	0	1	0.997	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	split	BV	gramneg	1604	True	921	0	0	1.0	92	0	1.0	0.545309	0.0	11.663841	329	11	0	0	0	1.0	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	split	B1	gramneg	1733	False	978	0	57	0.9417	88	-4	0.9468	0.5454	9.1e-05	16.884991	329	12	1	0	1	0.997	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	split	A3n	gramneg	1734	False	980	0	59	0.9398	88	-4	0.9346	0.5454	9.1e-05	16.884991	329	12	1	0	1	0.997	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	split	fastE2E	gramneg	1732	False	981	0	60	0.9388	87	-5	0.9415	0.5454	9.1e-05	16.884991	329	12	1	0	1	0.997	pass	0.0	pass
+2684409.8	Archangiaceae bacterium PLS170224_bin_272	split	A3	gramneg	1734	False	980	0	59	0.9398	88	-4	0.9346	0.5454	9.1e-05	16.884991	329	12	1	0	1	0.997	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	whole	BV	gramneg	1017	True	610	0	0	1.0	183	0	1.0	0.213286	0.0	7.996751	329	13	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	whole	B1	gramneg	1057	False	642	0	32	0.9502	179	-4	0.9541	0.213283	-3e-06	7.997676	329	13	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	whole	A3n	gramneg	1057	False	642	0	32	0.9502	179	-4	0.9541	0.213283	-3e-06	7.997676	329	13	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	whole	fastE2E	gramneg	1057	False	642	0	32	0.9502	179	-4	0.9541	0.213283	-3e-06	7.997676	329	13	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	whole	A3	gramneg	1057	False	642	0	32	0.9502	179	-4	0.9541	0.213283	-3e-06	7.997676	329	13	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	split	BV	gramneg	1074	True	693	0	0	1.0	148	0	1.0	0.231002	0.0	10.961179	329	18	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	split	B1	gramneg	1115	False	725	0	32	0.9559	144	-4	0.9543	0.230999	-3e-06	10.961986	329	18	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	split	A3n	gramneg	1115	False	725	0	32	0.9559	144	-4	0.9543	0.230999	-3e-06	10.961986	329	18	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	split	fastE2E	gramneg	1110	False	720	5	32	0.949	145	-3	0.95	0.230999	-3e-06	10.961986	329	18	0	0	0	1.0	pass	0.0	pass
+1334116.15	uncultured Melioribacter sp. binchicken_co291_86	split	A3	gramneg	1115	False	725	0	32	0.9559	144	-4	0.9543	0.230999	-3e-06	10.961986	329	18	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	whole	BV	gramneg	868	True	576	0	0	1.0	163	0	1.0	0.565681	0.0	9.272801	329	9	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	whole	B1	gramneg	917	False	626	0	50	0.9201	159	-4	0.9257	0.565678	-3e-06	9.272599	329	9	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	whole	A3n	gramneg	917	False	626	0	50	0.9201	159	-4	0.9257	0.565678	-3e-06	9.272599	329	9	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	whole	fastE2E	gramneg	917	False	626	0	50	0.9201	159	-4	0.9257	0.565678	-3e-06	9.272599	329	9	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	whole	A3	gramneg	913	False	625	1	50	0.9185	160	-3	0.9165	0.566022	0.000341	9.293502	329	9	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	split	BV	gramneg	915	True	646	0	0	1.0	149	0	1.0	0.55024	0.0	10.05736	329	22	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	split	B1	gramneg	968	False	696	0	50	0.9282	146	-3	0.9315	0.550236	-4e-06	10.05714	329	22	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	split	A3n	gramneg	968	False	696	0	50	0.9282	146	-3	0.9315	0.550236	-4e-06	10.05714	329	22	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	split	fastE2E	gramneg	968	False	696	0	50	0.9282	146	-3	0.9315	0.550236	-4e-06	10.05714	329	22	0	0	0	1.0	pass	0.0	pass
+464461.3	uncultured Parachlamydiaceae bacterium MFD05502.bin.c.3	split	A3	gramneg	964	False	695	1	50	0.9267	147	-2	0.9271	0.550572	0.000332	10.079854	329	22	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	whole	BV	gramneg	998	True	568	0	0	1.0	122	0	1.0	0.196433	0.0	3.92278	329	6	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	whole	B1	gramneg	1029	False	599	0	31	0.9482	121	-1	0.9452	0.19609	-0.000343	3.930694	329	6	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	whole	A3n	gramneg	1029	False	599	0	31	0.9482	121	-1	0.9452	0.19609	-0.000343	3.930694	329	6	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	whole	fastE2E	gramneg	1028	False	601	0	33	0.9451	120	-2	0.9415	0.19609	-0.000343	3.930694	329	6	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	whole	A3	gramneg	1029	False	599	0	31	0.9482	121	-1	0.9452	0.19609	-0.000343	3.930694	329	6	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	split	BV	gramneg	1057	True	657	0	0	1.0	94	0	1.0	0.195994	0.0	8.308666	329	8	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	split	B1	gramneg	1089	False	690	1	34	0.9493	92	-2	0.9575	0.195994	0.0	7.215231	329	9	1	0	1	0.997	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	split	A3n	gramneg	1089	False	690	1	34	0.9493	92	-2	0.9575	0.195994	0.0	7.215231	329	9	1	0	1	0.997	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	split	fastE2E	gramneg	1088	False	692	1	36	0.9466	90	-4	0.9552	0.195994	0.0	8.308492	329	8	0	0	0	1.0	pass	0.0	pass
+239935.4504	Akkermansia muciniphila H07663-L1_cleanbin_000017	split	A3	gramneg	1089	False	690	1	34	0.9493	92	-2	0.9575	0.195994	0.0	7.215231	329	9	1	0	1	0.997	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	whole	BV	gramneg	860	True	556	0	0	1.0	193	0	1.0	0.215601	0.0	9.928612	329	8	0	0	0	1.0	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	whole	B1	gramneg	913	False	597	0	41	0.9313	186	-7	0.94	0.216038	0.000437	10.539218	329	8	0	0	0	1.0	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	whole	A3n	gramneg	913	False	596	0	40	0.9329	187	-6	0.94	0.216038	0.000437	10.539218	329	8	0	0	0	1.0	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	whole	fastE2E	gramneg	908	False	592	0	36	0.9392	187	-6	0.9469	0.216038	0.000437	10.539218	329	8	0	0	0	1.0	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	whole	A3	gramneg	913	False	592	0	36	0.9392	186	-7	0.9481	0.216038	0.000437	10.539218	329	8	0	0	0	1.0	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	split	BV	gramneg	907	True	649	0	0	1.0	177	0	1.0	0.216983	0.0	10.468829	329	9	0	0	0	1.0	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	split	B1	gramneg	958	False	693	0	44	0.9365	170	-7	0.9399	0.215845	-0.001138	10.677894	329	12	3	0	3	0.9909	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	split	A3n	gramneg	961	False	692	0	43	0.9379	170	-7	0.9367	0.217422	0.000439	10.681902	329	11	2	0	2	0.9939	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	split	fastE2E	gramneg	952	False	688	0	39	0.9433	170	-7	0.9451	0.217422	0.000439	10.681902	329	11	2	0	2	0.9939	pass	0.0	pass
+1937017.56	Rectinema sp. AMR_MDS_2813	split	A3	gramneg	961	False	688	0	39	0.9433	169	-8	0.9418	0.215845	-0.001138	10.677894	329	12	3	0	3	0.9909	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	whole	BV	grampos	1187	True	593	0	0	1.0	145	0	1.0	0.350913	0.0	9.71809	329	6	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	whole	B1	grampos	1188	False	595	0	2	0.9966	144	-1	0.986	0.350913	0.0	9.71809	329	6	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	whole	A3n	grampos	1188	False	595	0	2	0.9966	144	-1	0.986	0.350913	0.0	9.71809	329	6	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	whole	fastE2E	grampos	1188	False	595	0	2	0.9966	144	-1	0.986	0.350913	0.0	9.71809	329	6	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	whole	A3	grampos	1188	False	595	0	2	0.9966	144	-1	0.986	0.350913	0.0	9.71809	329	6	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	split	BV	grampos	1248	True	706	0	0	1.0	106	0	1.0	0.335697	0.0	11.227078	329	8	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	split	B1	grampos	1248	False	707	1	2	0.9958	108	2	0.9757	0.335725	2.8e-05	11.231026	329	8	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	split	A3n	grampos	1251	False	708	0	2	0.9972	107	1	0.9895	0.335697	0.0	11.227078	329	7	1	1	0	0.997	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	split	fastE2E	grampos	1248	False	707	1	2	0.9958	108	2	0.9757	0.335725	2.8e-05	11.231026	329	8	0	0	0	1.0	pass	0.0	pass
+2707299.3	Adlercreutzia sp. 8CFCBH1	split	A3	grampos	1251	False	708	0	2	0.9972	107	1	0.9895	0.335697	0.0	11.227078	329	7	1	1	0	0.997	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	whole	BV	grampos	842	True	515	0	0	1.0	195	0	1.0	0.257564	0.0	4.098195	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	whole	B1	grampos	829	False	531	1	17	0.9662	194	-1	0.9451	0.257701	0.000137	4.103689	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	whole	A3n	grampos	833	False	532	1	18	0.9644	193	-2	0.9451	0.257701	0.000137	5.410429	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	whole	fastE2E	grampos	837	False	534	2	21	0.9571	193	-2	0.9501	0.279055	0.021491	5.771367	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	whole	A3	grampos	834	False	531	1	17	0.9662	193	-2	0.9613	0.257701	0.000137	4.103689	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	split	BV	grampos	885	True	554	0	0	1.0	184	0	1.0	0.243429	0.0	3.543898	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	split	B1	grampos	871	False	568	1	15	0.9719	184	0	0.9578	0.245504	0.002075	4.456042	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	split	A3n	grampos	875	False	569	1	16	0.9702	184	0	0.9591	0.24444	0.001011	4.456042	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	split	fastE2E	grampos	879	False	571	2	19	0.9634	183	-1	0.953	0.265111	0.021682	4.821292	329	6	0	0	0	1.0	pass	0.0	pass
+1797195.3	Actinobacteria bacterium GWC2_53_9	split	A3	grampos	876	False	568	1	15	0.9719	183	-1	0.9639	0.24444	0.001011	4.456042	329	6	0	0	0	1.0	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	whole	BV	gramneg	1580	True	850	0	0	1.0	89	0	1.0	0.566276	0.0	17.569598	329	14	0	0	0	1.0	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	whole	B1	gramneg	1681	False	869	0	19	0.9781	94	5	0.9663	0.568219	0.001943	23.3581	329	16	2	0	2	0.9939	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	whole	A3n	gramneg	1681	False	869	0	19	0.9781	94	5	0.9663	0.568219	0.001943	23.3581	329	16	2	0	2	0.9939	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	whole	fastE2E	gramneg	1681	False	869	0	19	0.9781	94	5	0.9663	0.568219	0.001943	23.3581	329	16	2	0	2	0.9939	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	whole	A3	gramneg	1681	False	869	0	19	0.9781	94	5	0.9663	0.568219	0.001943	23.3581	329	16	2	0	2	0.9939	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	split	BV	gramneg	1651	True	953	0	0	1.0	53	0	1.0	0.560264	0.0	39.146465	329	21	0	0	0	1.0	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	split	B1	gramneg	1754	False	983	0	30	0.9695	52	-1	0.9657	0.563705	0.003441	39.983273	329	23	2	0	2	0.9939	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	split	A3n	gramneg	1751	False	972	0	19	0.9805	52	-1	0.9757	0.563705	0.003441	39.983273	329	23	2	0	2	0.9939	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	split	fastE2E	gramneg	1754	False	983	0	30	0.9695	52	-1	0.9657	0.563705	0.003441	39.983273	329	23	2	0	2	0.9939	pass	0.0	pass
+2692584.3	Sunxiuqinia sp. RC1_OXG_1F	split	A3	gramneg	1754	False	983	0	30	0.9695	52	-1	0.9657	0.563705	0.003441	39.983273	329	23	2	0	2	0.9939	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	whole	BV	gramneg	923	True	523	0	0	1.0	180	0	1.0	0.181256	0.0	3.016167	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	whole	B1	gramneg	924	False	525	0	2	0.9962	177	-3	0.988	0.181256	0.0	3.016167	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	whole	A3n	gramneg	923	False	523	0	0	1.0	180	0	1.0	0.181256	0.0	3.016167	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	whole	fastE2E	gramneg	915	False	525	0	2	0.9962	179	-1	0.9748	0.181256	0.0	3.016167	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	whole	A3	gramneg	924	False	525	0	2	0.9962	177	-3	0.988	0.181256	0.0	3.016167	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	split	BV	gramneg	983	True	581	0	0	1.0	157	0	1.0	0.218432	0.0	5.198669	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	split	B1	gramneg	984	False	583	0	2	0.9966	157	0	0.9822	0.218432	0.0	5.198669	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	split	A3n	gramneg	983	False	581	0	0	1.0	157	0	1.0	0.218432	0.0	5.198669	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	split	fastE2E	gramneg	972	False	583	0	2	0.9966	158	1	0.9785	0.218432	0.0	5.198669	329	6	0	0	0	1.0	pass	0.0	pass
+1047013.8	Aminicenantes bacterium SCGC AAA252-A02	split	A3	gramneg	984	False	583	0	2	0.9966	157	0	0.9822	0.218432	0.0	5.198669	329	6	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	whole	BV	grampos	937	True	538	0	0	1.0	174	0	1.0	0.438649	0.0	17.209702	329	6	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	whole	B1	grampos	928	False	532	6	0	0.9888	179	5	0.9621	0.438656	7e-06	17.382143	329	6	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	whole	A3n	grampos	930	False	539	0	1	0.9981	174	0	0.9828	0.438611	-3.8e-05	17.209702	329	6	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	whole	fastE2E	grampos	932	False	533	6	1	0.987	174	0	0.9697	0.396557	-0.042092	13.159405	329	6	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	whole	A3	grampos	911	False	536	3	1	0.9926	177	3	0.9647	0.444601	0.005952	17.370469	329	6	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	split	BV	grampos	1001	True	656	0	0	1.0	153	0	1.0	0.338113	0.0	13.804738	329	13	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	split	B1	grampos	992	False	650	6	0	0.9909	153	0	0.9882	0.338113	0.0	13.804738	329	13	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	split	A3n	grampos	994	False	657	0	1	0.9985	153	0	0.9918	0.338113	0.0	13.804738	329	13	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	split	fastE2E	grampos	996	False	651	6	1	0.9893	153	0	0.9871	0.338113	0.0	13.804738	329	13	0	0	0	1.0	pass	0.0	pass
+2013732.3	Chloroflexi bacterium HGW-Chloroflexi-9	split	A3	grampos	972	False	651	6	1	0.9893	154	1	0.9836	0.338113	0.0	13.767348	329	13	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	whole	BV	grampos	1879	True	674	0	0	1.0	143	0	1.0	0.215554	0.0	18.687045	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	whole	B1	grampos	1879	False	674	0	0	1.0	143	0	1.0	0.215554	0.0	18.687045	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	whole	A3n	grampos	1879	False	674	0	0	1.0	143	0	1.0	0.215554	0.0	18.687045	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	whole	fastE2E	grampos	1866	False	673	1	0	0.9985	143	0	0.9919	0.215554	0.0	18.687045	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	whole	A3	grampos	1649	False	673	1	0	0.9985	142	-1	0.9884	0.215554	0.0	18.687045	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	split	BV	grampos	1948	True	805	0	0	1.0	122	0	1.0	0.219134	0.0	18.712769	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	split	B1	grampos	1948	False	805	0	0	1.0	122	0	1.0	0.219134	0.0	18.712769	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	split	A3n	grampos	1948	False	805	0	0	1.0	122	0	1.0	0.219134	0.0	18.712769	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	split	fastE2E	grampos	1934	False	804	1	0	0.9988	123	1	0.9918	0.219134	0.0	18.712769	329	12	0	0	0	1.0	pass	0.0	pass
+397291.7	Lachnospiraceae bacterium A4	split	A3	grampos	1714	False	804	1	0	0.9988	123	1	0.9897	0.219134	0.0	18.712769	329	12	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	whole	BV	gramneg	368	True	186	0	0	1.0	267	0	1.0	0.049131	0.0	0.450429	329	6	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	whole	B1	gramneg	362	False	187	1	2	0.984	264	-3	0.9455	0.04914	9e-06	0.449651	329	6	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	whole	A3n	gramneg	364	False	187	0	1	0.9947	265	-2	0.9627	0.049139	8e-06	0.450635	329	6	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	whole	fastE2E	gramneg	362	False	187	1	2	0.984	264	-3	0.9455	0.04914	9e-06	0.449651	329	6	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	whole	A3	gramneg	351	False	187	1	2	0.984	263	-4	0.9665	0.049132	1e-06	0.44918	329	6	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	split	BV	gramneg	389	True	203	0	0	1.0	252	0	1.0	0.050003	0.0	1.069746	329	5	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	split	B1	gramneg	382	False	204	1	2	0.9854	255	3	0.9306	0.050022	1.9e-05	1.070181	329	5	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	split	A3n	gramneg	386	False	206	0	3	0.9854	253	1	0.9456	0.050022	1.9e-05	1.070181	329	5	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	split	fastE2E	gramneg	382	False	204	1	2	0.9854	255	3	0.9306	0.050022	1.9e-05	1.070181	329	5	0	0	0	1.0	pass	0.0	pass
+1974862.3	Candidatus Roizmanbacteria bacterium CG22_combo_CG10-13_8_21_14_all_38_20	split	A3	gramneg	372	False	204	3	4	0.9662	247	-5	0.9152	0.049884	-0.000119	1.067036	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	whole	BV	archaea	292	True	167	0	0	1.0	232	0	1.0	0.185754	0.0	2.920935	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	whole	B1	archaea	294	False	168	0	1	0.994	232	0	0.9844	0.18538	-0.000374	2.91374	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	whole	A3n	archaea	294	False	168	0	1	0.994	232	0	0.9844	0.18538	-0.000374	2.91374	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	whole	fastE2E	archaea	294	False	168	0	1	0.994	232	0	0.9844	0.18538	-0.000374	2.91374	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	whole	A3	archaea	287	False	166	1	0	0.994	232	0	0.9843	0.185754	0.0	2.920935	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	split	BV	archaea	314	True	194	0	0	1.0	209	0	1.0	0.188844	0.0	2.955807	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	split	B1	archaea	316	False	195	0	1	0.9949	207	-2	0.9414	0.188457	-0.000387	2.948439	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	split	A3n	archaea	316	False	195	0	1	0.9949	207	-2	0.9414	0.188457	-0.000387	2.948439	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	split	fastE2E	archaea	316	False	195	0	1	0.9949	207	-2	0.9414	0.188457	-0.000387	2.948439	329	5	0	0	0	1.0	pass	0.0	pass
+1974417.3	Candidatus Micrarchaeota archaeon CG10_big_fil_rev_8_21_14_0_10_45_29	split	A3	archaea	308	False	191	3	0	0.9845	220	11	0.8873	0.188046	-0.000798	2.935552	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	whole	BV	grampos	934	True	586	0	0	1.0	169	0	1.0	0.219554	0.0	5.616168	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	whole	B1	grampos	918	False	584	2	0	0.9966	173	4	0.9654	0.2195	-5.4e-05	5.614769	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	whole	A3n	grampos	934	False	586	0	0	1.0	169	0	1.0	0.219554	0.0	5.616168	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	whole	fastE2E	grampos	926	False	585	2	1	0.9949	167	-2	0.9641	0.224497	0.004943	5.74563	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	whole	A3	grampos	934	False	586	0	0	1.0	169	0	1.0	0.219554	0.0	5.616168	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	split	BV	grampos	980	True	647	0	0	1.0	141	0	1.0	0.221209	0.0	5.669763	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	split	B1	grampos	964	False	645	2	0	0.9969	143	2	0.9644	0.221171	-3.8e-05	5.668338	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	split	A3n	grampos	973	False	650	0	3	0.9954	140	-1	0.9738	0.221209	0.0	5.669763	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	split	fastE2E	grampos	970	False	648	2	3	0.9923	139	-2	0.9632	0.226345	0.005136	5.802999	329	5	0	0	0	1.0	pass	0.0	pass
+1797199.3	Actinobacteria bacterium RBG_16_55_12	split	A3	grampos	980	False	647	0	0	1.0	141	0	1.0	0.221209	0.0	5.669763	329	5	0	0	0	1.0	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	whole	BV	gramneg	1292	True	688	0	0	1.0	147	0	1.0	0.120225	0.0	4.52603	329	12	0	0	0	1.0	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	whole	B1	gramneg	1348	False	704	0	16	0.9773	146	-1	0.9809	0.120225	0.0	4.588276	329	13	1	0	1	0.997	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	whole	A3n	gramneg	1345	False	699	1	12	0.9814	146	-1	0.9731	0.120225	0.0	4.580846	329	13	1	0	1	0.997	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	whole	fastE2E	gramneg	1345	False	699	1	12	0.9814	146	-1	0.9731	0.120225	0.0	4.580846	329	13	1	0	1	0.997	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	whole	A3	gramneg	1302	False	696	4	12	0.9771	146	-1	0.9697	0.120225	0.0	4.580846	329	13	1	0	1	0.997	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	split	BV	gramneg	1363	True	764	0	0	1.0	103	0	1.0	0.148669	0.0	6.853877	329	19	0	0	0	1.0	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	split	B1	gramneg	1422	False	777	4	17	0.9731	99	-4	0.9528	0.151763	0.003094	7.011054	329	22	3	0	3	0.9909	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	split	A3n	gramneg	1419	False	772	5	13	0.9768	99	-4	0.9538	0.151763	0.003094	7.011054	329	21	2	0	2	0.9939	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	split	fastE2E	gramneg	1419	False	772	5	13	0.9768	99	-4	0.9538	0.151763	0.003094	7.011054	329	21	2	0	2	0.9939	pass	0.0	pass
+2714958.4	Candidatus Aurora vandensis strain LV9	split	A3	gramneg	1373	False	770	7	13	0.9743	99	-4	0.9537	0.151763	0.003094	7.011054	329	21	2	0	2	0.9939	pass	0.0	pass

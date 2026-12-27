@@ -1,0 +1,25 @@
+{
+ "tie": {
+  "rows": 0,
+  "records": 0,
+  "stage_pairs": {},
+  "by_arm": {}
+ },
+ "legacy": {
+  "rows": 1703,
+  "records": 451,
+  "stage_pairs": {
+   "selected->marginal_gain": 1091,
+   "marginal_gain->selected": 425,
+   "tier_cap->selected": 118,
+   "selected->tier_cap": 66,
+   "selected->contamination_budget": 3
+  },
+  "by_arm": {
+   "string": 420,
+   "role": 437,
+   "role_drop": 458,
+   "role_split": 388
+  }
+ }
+}

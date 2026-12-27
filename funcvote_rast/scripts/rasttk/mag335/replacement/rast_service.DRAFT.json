@@ -1,0 +1,20 @@
+{
+ "method": "local RASTtk (rootless container on poplar, no network)",
+ "client": null,
+ "url": null,
+ "stages": [
+  {
+   "name": "annotate_proteins_kmer_v2"
+  },
+  {
+   "name": "annotate_proteins_kmer_v1"
+  }
+ ],
+ "notes": "kmer_v1 (FIGfam k-mers) only fills proteins that kmer_v2 left blank; the similarity step and the genus-specific step were not run",
+ "ids": "protein sha256, translated to protein md5",
+ "updated": "2026-12-24 02:14:30 CST",
+ "n_proteins": 916596,
+ "n_local": 761546,
+ "n_kept_from_seed_server": 155050,
+ "stage_per_protein": "rast_functions_stage.tsv"
+}

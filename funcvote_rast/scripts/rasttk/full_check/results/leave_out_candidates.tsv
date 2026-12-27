@@ -1,0 +1,514 @@
+genome_id	source	n_rows	share	ribo	taxonomy	reason
+SAMN41498405	ATB	31752	0.1791	53.0		looks broken or mixed
+SAMN05920673	ATB	26659	0.2397	7.0		looks broken or mixed
+spire_mag_00808406	SPIRE	18282	0.2597	11.0	d__Bacteria;p__Proteobacteria;c__Alphaproteobacteria;o__Rhizobiales;f__Hyphomicrobiaceae;g__;s__	looks broken or mixed
+spire_mag_02160443	SPIRE	5351	0.0007	0.0	Unclassified	no classification
+spire_mag_01787455	SPIRE	4403	0.0016	0.0	Unclassified	no classification
+spire_mag_02168640	SPIRE	4342	0.0018	0.0	Unclassified	no classification
+spire_mag_01788372	SPIRE	3855	0.0021	0.0	Unclassified	no classification
+spire_mag_02297011	SPIRE	4258	0.0021	0.0	Unclassified	no classification
+spire_mag_00738184	SPIRE	2259	0.0022	0.0	Unclassified	no classification
+spire_mag_02292934	SPIRE	1339	0.0022	0.0	Unclassified	no classification
+spire_mag_02293710	SPIRE	2039	0.0025	0.0	Unclassified	no classification
+spire_mag_01787180	SPIRE	3622	0.0025	0.0	Unclassified	no classification
+spire_mag_01877898	SPIRE	4326	0.0025	0.0	Unclassified	no classification
+spire_mag_02298639	SPIRE	1820	0.0027	0.0	Unclassified	no classification
+spire_mag_01787878	SPIRE	4070	0.0032	0.0	Unclassified	no classification
+spire_mag_02296420	SPIRE	1540	0.0032	0.0	Unclassified	no classification
+spire_mag_01244810	SPIRE	3070	0.0033	0.0	Unclassified	no classification
+spire_mag_02300713	SPIRE	4293	0.0035	1.0	Unclassified	no classification
+spire_mag_00036105	SPIRE	5316	0.0038	0.0	Unclassified	no classification
+spire_mag_02017665	SPIRE	1815	0.0039	0.0	Unclassified	no classification
+spire_mag_02298517	SPIRE	1002	0.004	0.0	Unclassified	no classification
+spire_mag_02297080	SPIRE	1232	0.0041	0.0	Unclassified	no classification
+spire_mag_02299844	SPIRE	983	0.0041	0.0	Unclassified	no classification
+spire_mag_02756643	SPIRE	4141	0.0041	1.0	Unclassified	no classification
+spire_mag_02297878	SPIRE	2189	0.0041	0.0	Unclassified	no classification
+spire_mag_02293661	SPIRE	1692	0.0041	0.0	Unclassified	no classification
+spire_mag_02021039	SPIRE	4472	0.0045	0.0	Unclassified	no classification
+spire_mag_02297204	SPIRE	1067	0.0047	0.0	Unclassified	no classification
+spire_mag_02305588	SPIRE	1248	0.0048	0.0	Unclassified	no classification
+spire_mag_02579391	SPIRE	1872	0.0053	0.0	Unclassified	no classification
+spire_mag_02297679	SPIRE	914	0.0055	0.0	Unclassified	no classification
+spire_mag_02296938	SPIRE	1091	0.0055	0.0	Unclassified	no classification
+spire_mag_01666013	SPIRE	3348	0.0057	1.0	Unclassified Archaea	no classification
+spire_mag_02039388	SPIRE	2087	0.0057	0.0	Unclassified	no classification
+spire_mag_00016981	SPIRE	866	0.0058	0.0	Unclassified	no classification
+spire_mag_02306265	SPIRE	1501	0.006	0.0	Unclassified	no classification
+spire_mag_01907781	SPIRE	2320	0.006	0.0	Unclassified	no classification
+spire_mag_02017676	SPIRE	3774	0.0061	2.0	Unclassified Archaea	no classification
+spire_mag_02299400	SPIRE	2187	0.0064	0.0	Unclassified Archaea	no classification
+spire_mag_01876588	SPIRE	4666	0.0064	0.0	Unclassified	no classification
+spire_mag_00725918	SPIRE	1598	0.0069	0.0	Unclassified	no classification
+spire_mag_02300639	SPIRE	1300	0.0069	0.0	Unclassified Bacteria	no classification
+spire_mag_02579585	SPIRE	2884	0.0069	0.0	Unclassified	no classification
+spire_mag_02306907	SPIRE	1546	0.0071	0.0	Unclassified	no classification
+spire_mag_02306482	SPIRE	1399	0.0071	0.0	Unclassified	no classification
+spire_mag_02295933	SPIRE	1627	0.0074	0.0	Unclassified	no classification
+spire_mag_02021176	SPIRE	3273	0.0076	0.0	Unclassified	no classification
+spire_mag_00057744	SPIRE	1418	0.0078	0.0	Unclassified	no classification
+spire_mag_01807455	SPIRE	3977	0.0078	1.0	Unclassified	no classification
+spire_mag_02200646	SPIRE	3401	0.0079	0.0	Unclassified	no classification
+spire_mag_02306397	SPIRE	1862	0.0081	0.0	Unclassified	no classification
+spire_mag_02293415	SPIRE	1331	0.0083	0.0	Unclassified	no classification
+spire_mag_02307258	SPIRE	1046	0.0086	0.0	Unclassified	no classification
+spire_mag_00035943	SPIRE	1514	0.0092	0.0	Unclassified Archaea	no classification
+spire_mag_02017670	SPIRE	1616	0.0093	0.0	Unclassified	no classification
+spire_mag_02307011	SPIRE	2905	0.0093	0.0	Unclassified	no classification
+spire_mag_02165618	SPIRE	4147	0.0094	0.0	Unclassified Bacteria	no classification
+spire_mag_02294450	SPIRE	1366	0.0095	1.0	Unclassified	no classification
+spire_mag_02579254	SPIRE	3280	0.0101	0.0	Unclassified Archaea	no classification
+spire_mag_01962125	SPIRE	1091	0.0101	0.0	Unclassified	no classification
+spire_mag_00918790	SPIRE	3726	0.0107	0.0	Unclassified Archaea	no classification
+spire_mag_02015713	SPIRE	553	0.0108	0.0	Unclassified	no classification
+spire_mag_01246957	SPIRE	1117	0.0116	0.0	Unclassified	no classification
+spire_mag_02159551	SPIRE	1638	0.0122	0.0	Unclassified	no classification
+spire_mag_01705156	SPIRE	1502	0.0126	0.0	Unclassified	no classification
+spire_mag_02292972	SPIRE	2369	0.0127	0.0	Unclassified	no classification
+spire_mag_02014624	SPIRE	2816	0.0128	0.0	Unclassified	no classification
+spire_mag_00731420	SPIRE	3123	0.0131	0.0	Unclassified	no classification
+spire_mag_01961292	SPIRE	1209	0.0132	0.0	Unclassified	no classification
+spire_mag_00709613	SPIRE	979	0.0133	0.0	Unclassified Bacteria	no classification
+spire_mag_02300573	SPIRE	3744	0.0134	1.0	Unclassified	no classification
+spire_mag_02165821	SPIRE	5107	0.0143	1.0	Unclassified Bacteria	no classification
+spire_mag_01582516	SPIRE	1325	0.0143	0.0	Unclassified	no classification
+spire_mag_00564141	SPIRE	69	0.0145	0.0	Unclassified	no classification
+spire_mag_02304854	SPIRE	2304	0.0148	0.0	Unclassified Bacteria	no classification
+spire_mag_00336493	SPIRE	3514	0.0148	0.0	Unclassified	no classification
+spire_mag_01714984	SPIRE	1732	0.015	0.0	Unclassified Archaea	no classification
+spire_mag_02030137	SPIRE	1528	0.0151	1.0	Unclassified	no classification
+spire_mag_01280714	SPIRE	3690	0.0152	1.0	Unclassified	no classification
+spire_mag_00717198	SPIRE	4306	0.0158	2.0	Unclassified	no classification
+spire_mag_01683289	SPIRE	1681	0.0161	0.0	Unclassified Archaea	no classification
+spire_mag_02559913	SPIRE	2021	0.0163	0.0	Unclassified Archaea	no classification
+spire_mag_02581602	SPIRE	2223	0.0166	0.0	Unclassified	no classification
+spire_mag_00530501	SPIRE	2708	0.017	0.0	Unclassified	no classification
+spire_mag_02194008	SPIRE	2824	0.017	1.0	Unclassified	no classification
+spire_mag_02595986	SPIRE	1469	0.017	0.0	Unclassified Bacteria	no classification
+spire_mag_02102765	SPIRE	1273	0.0173	0.0	Unclassified	no classification
+spire_mag_00872316	SPIRE	3971	0.0176	0.0	Unclassified Bacteria	no classification
+spire_mag_02388471	SPIRE	4000	0.0177	1.0	Unclassified Bacteria	no classification
+spire_mag_02293888	SPIRE	2066	0.0184	0.0	Unclassified Bacteria	no classification
+spire_mag_01582395	SPIRE	1779	0.0185	0.0	Unclassified	no classification
+spire_mag_02030170	SPIRE	1831	0.0186	0.0	Unclassified	no classification
+spire_mag_00864576	SPIRE	1871	0.0187	0.0	Unclassified	no classification
+spire_mag_01582094	SPIRE	1458	0.0192	0.0	Unclassified	no classification
+spire_mag_02015840	SPIRE	2150	0.0195	0.0	Unclassified Bacteria	no classification
+spire_mag_02031129	SPIRE	1469	0.0197	0.0	Unclassified	no classification
+spire_mag_02300033	SPIRE	2268	0.0198	1.0	Unclassified	no classification
+spire_mag_02299767	SPIRE	1002	0.02	0.0	Unclassified Bacteria	no classification
+spire_mag_01125094	SPIRE	1174	0.0204	0.0	Unclassified	no classification
+spire_mag_00242941	SPIRE	2997	0.0207	2.0	Unclassified	no classification
+spire_mag_01718073	SPIRE	1687	0.0207	0.0	Unclassified Bacteria	no classification
+spire_mag_01581735	SPIRE	1771	0.0215	0.0	Unclassified	no classification
+spire_mag_01777877	SPIRE	4533	0.0221	1.0	Unclassified Archaea	no classification
+spire_mag_01685575	SPIRE	1674	0.0221	0.0	Unclassified	no classification
+spire_mag_01582797	SPIRE	1564	0.0224	0.0	Unclassified Bacteria	no classification
+spire_mag_02207780	SPIRE	1427	0.0224	0.0	Unclassified	no classification
+spire_mag_00840146	SPIRE	1961	0.0229	0.0	Unclassified	no classification
+spire_mag_02299430	SPIRE	3769	0.0236	7.0	Unclassified Archaea	no classification
+spire_mag_01746105	SPIRE	4008	0.0237	1.0	Unclassified Bacteria	no classification
+spire_mag_00784294	SPIRE	2678	0.0243	0.0	Unclassified	no classification
+spire_mag_00528744	SPIRE	1000	0.025	4.0	Unclassified Archaea	no classification
+spire_mag_01581026	SPIRE	1707	0.0252	0.0	Unclassified	no classification
+spire_mag_00315327	SPIRE	850	0.0259	0.0	Unclassified	no classification
+spire_mag_02030866	SPIRE	1191	0.026	0.0	Unclassified Bacteria	no classification
+spire_mag_00709642	SPIRE	1688	0.0261	0.0	Unclassified Bacteria	no classification
+spire_mag_02103919	SPIRE	2519	0.0266	0.0	Unclassified	no classification
+spire_mag_01279223	SPIRE	1842	0.0266	0.0	Unclassified Archaea	no classification
+spire_mag_02351188	SPIRE	1454	0.0268	0.0	Unclassified Bacteria	no classification
+spire_mag_01581598	SPIRE	2981	0.0275	0.0	Unclassified	no classification
+spire_mag_02011928	SPIRE	1976	0.0278	0.0	Unclassified Bacteria	no classification
+spire_mag_01581038	SPIRE	2420	0.0281	0.0	Unclassified	no classification
+spire_mag_00032819	SPIRE	5405	0.0283	0.0	Unclassified Bacteria	no classification
+spire_mag_02594113	SPIRE	1083	0.0286	0.0	Unclassified	no classification
+spire_mag_01961947	SPIRE	1569	0.0287	0.0	Unclassified	no classification
+spire_mag_02593076	SPIRE	2567	0.0288	0.0	Unclassified	no classification
+spire_mag_01581947	SPIRE	1380	0.029	0.0	Unclassified	no classification
+spire_mag_01582602	SPIRE	1239	0.0291	0.0	Unclassified	no classification
+spire_mag_02207810	SPIRE	1987	0.0292	0.0	Unclassified Bacteria	no classification
+spire_mag_02595376	SPIRE	1908	0.0294	0.0	Unclassified	no classification
+spire_mag_02305891	SPIRE	2562	0.0297	2.0	Unclassified Bacteria	no classification
+spire_mag_00233221	SPIRE	1509	0.0298	0.0	Unclassified Bacteria	no classification
+spire_mag_02103934	SPIRE	2128	0.0305	0.0	Unclassified	no classification
+spire_mag_01581621	SPIRE	1250	0.0312	0.0	Unclassified	no classification
+spire_mag_01581837	SPIRE	2356	0.0314	0.0	Unclassified Bacteria	no classification
+spire_mag_00866803	SPIRE	1303	0.0315	0.0	Unclassified Bacteria	no classification
+spire_mag_02297393	SPIRE	2047	0.0322	0.0	Unclassified Archaea	no classification
+spire_mag_00655370	SPIRE	1741	0.0327	0.0	Unclassified	no classification
+spire_mag_02763910	SPIRE	2312	0.0333	0.0	Unclassified Bacteria	no classification
+spire_mag_00659395	SPIRE	1885	0.034	0.0	Unclassified Archaea	no classification
+spire_mag_01582103	SPIRE	1147	0.034	0.0	Unclassified	no classification
+spire_mag_00323216	SPIRE	850	0.0341	0.0	Unclassified Bacteria	no classification
+spire_mag_01581163	SPIRE	1171	0.0342	0.0	Unclassified Bacteria	no classification
+spire_mag_00688006	SPIRE	2950	0.0342	0.0	Unclassified Bacteria	no classification
+spire_mag_02305508	SPIRE	1369	0.0343	0.0	Unclassified	no classification
+spire_mag_00056680	SPIRE	785	0.0344	0.0	Unclassified Bacteria	no classification
+spire_mag_01760183	SPIRE	2265	0.0344	0.0	Unclassified Bacteria	no classification
+spire_mag_00709816	SPIRE	1525	0.0348	0.0	Unclassified	no classification
+spire_mag_01776491	SPIRE	883	0.0351	0.0	Unclassified Bacteria	no classification
+spire_mag_02186890	SPIRE	1466	0.0355	0.0	Unclassified Bacteria	no classification
+spire_mag_00226879	SPIRE	1661	0.0355	0.0	Unclassified	no classification
+spire_mag_01125078	SPIRE	1236	0.0356	0.0	Unclassified	no classification
+spire_mag_00727264	SPIRE	2940	0.0357	0.0	Unclassified	no classification
+spire_mag_00793825	SPIRE	2350	0.0357	0.0	Unclassified Bacteria	no classification
+spire_mag_00219922	SPIRE	1471	0.036	0.0	Unclassified Bacteria	no classification
+spire_mag_02035283	SPIRE	997	0.0361	0.0	Unclassified Archaea	no classification
+spire_mag_00729098	SPIRE	1903	0.0363	0.0	Unclassified Bacteria	no classification
+spire_mag_00727303	SPIRE	3164	0.0363	3.0	Unclassified Bacteria	no classification
+spire_mag_00055406	SPIRE	4138	0.0365	16.0	Unclassified Archaea	no classification
+spire_mag_02406455	SPIRE	1089	0.0367	0.0	Unclassified	no classification
+spire_mag_01581855	SPIRE	1031	0.0369	0.0	Unclassified Bacteria	no classification
+spire_mag_00909833	SPIRE	1347	0.0371	0.0	Unclassified Bacteria	no classification
+spire_mag_02221913	SPIRE	1400	0.0371	0.0	Unclassified	no classification
+spire_mag_00185037	SPIRE	988	0.0374	0.0	Unclassified Bacteria	no classification
+spire_mag_02017994	SPIRE	4802	0.0375	1.0	Unclassified Bacteria	no classification
+spire_mag_01582371	SPIRE	1947	0.0375	0.0	Unclassified	no classification
+spire_mag_02102865	SPIRE	986	0.0375	0.0	Unclassified	no classification
+spire_mag_01961712	SPIRE	1185	0.038	0.0	Unclassified	no classification
+spire_mag_01975923	SPIRE	1058	0.0388	0.0	Unclassified Bacteria	no classification
+spire_mag_00909731	SPIRE	2417	0.0393	0.0	Unclassified	no classification
+spire_mag_02595609	SPIRE	2041	0.0397	0.0	Unclassified	no classification
+spire_mag_01760035	SPIRE	880	0.0398	0.0	Unclassified Bacteria	no classification
+spire_mag_01683431	SPIRE	1353	0.0399	0.0	Unclassified	no classification
+spire_mag_02378755	SPIRE	1453	0.0399	0.0	Unclassified Archaea	no classification
+spire_mag_01963993	SPIRE	1596	0.0401	0.0	Unclassified Bacteria	no classification
+spire_mag_01961287	SPIRE	2365	0.0402	0.0	Unclassified Bacteria	no classification
+spire_mag_00013071	SPIRE	2439	0.0402	1.0	Unclassified Archaea	no classification
+spire_mag_02992004	SPIRE	1228	0.0407	0.0	Unclassified	no classification
+spire_mag_02595054	SPIRE	1999	0.041	0.0	Unclassified	no classification
+spire_mag_02756871	SPIRE	731	0.041	0.0	Unclassified Bacteria	no classification
+spire_mag_00786171	SPIRE	1433	0.0412	0.0	Unclassified Bacteria	no classification
+spire_mag_02591697	SPIRE	1809	0.0415	0.0	Unclassified	no classification
+spire_mag_00193969	SPIRE	1298	0.0416	0.0	Unclassified Bacteria	no classification
+spire_mag_01093219	SPIRE	887	0.0417	0.0	Unclassified Bacteria	no classification
+spire_mag_01698113	SPIRE	1315	0.0418	1.0	Unclassified Bacteria	no classification
+spire_mag_02038369	SPIRE	1052	0.0418	0.0	Unclassified	no classification
+spire_mag_00218585	SPIRE	4785	0.042	1.0	Unclassified	no classification
+spire_mag_02174813	SPIRE	1563	0.0422	0.0	Unclassified Bacteria	no classification
+spire_mag_02222328	SPIRE	1818	0.0424	0.0	Unclassified Bacteria	no classification
+spire_mag_02757537	SPIRE	887	0.0428	0.0	Unclassified Bacteria	no classification
+spire_mag_02591432	SPIRE	1695	0.0431	0.0	Unclassified	no classification
+spire_mag_02594791	SPIRE	1806	0.0432	0.0	Unclassified	no classification
+spire_mag_02378658	SPIRE	1938	0.0433	0.0	Unclassified	no classification
+spire_mag_02103566	SPIRE	1251	0.044	0.0	Unclassified	no classification
+spire_mag_00228691	SPIRE	1154	0.0442	0.0	Unclassified Bacteria	no classification
+spire_mag_01822862	SPIRE	1282	0.0445	0.0	Unclassified	no classification
+spire_mag_02158597	SPIRE	1281	0.0445	0.0	Unclassified Bacteria	no classification
+spire_mag_01706783	SPIRE	1190	0.0445	0.0	Unclassified Bacteria	no classification
+spire_mag_00725120	SPIRE	1631	0.0448	0.0	Unclassified Bacteria	no classification
+spire_mag_02173152	SPIRE	1402	0.0449	0.0	Unclassified Bacteria	no classification
+spire_mag_02223327	SPIRE	3197	0.0457	0.0	Unclassified Bacteria	no classification
+spire_mag_01542287	SPIRE	1002	0.0459	0.0	Unclassified Bacteria	no classification
+spire_mag_02555246	SPIRE	1301	0.0461	0.0	Unclassified	no classification
+spire_mag_00910750	SPIRE	910	0.0462	0.0	Unclassified Bacteria	no classification
+spire_mag_02087971	SPIRE	756	0.0463	0.0	Unclassified Bacteria	no classification
+spire_mag_00727076	SPIRE	712	0.0463	1.0	Unclassified Bacteria	no classification
+spire_mag_00839470	SPIRE	1434	0.0467	1.0	Unclassified Bacteria	no classification
+spire_mag_02405350	SPIRE	1173	0.0469	0.0	Unclassified Bacteria	no classification
+spire_mag_00244808	SPIRE	850	0.0471	0.0	Unclassified	no classification
+spire_mag_02035865	SPIRE	956	0.0471	0.0	Unclassified Bacteria	no classification
+spire_mag_00842833	SPIRE	1303	0.0476	0.0	Unclassified Bacteria	no classification
+spire_mag_02551041	SPIRE	1565	0.0479	0.0	Unclassified Bacteria	no classification
+spire_mag_02035562	SPIRE	1063	0.048	0.0	Unclassified Bacteria	no classification
+spire_mag_01544655	SPIRE	996	0.0482	1.0	Unclassified	no classification
+spire_mag_01118987	SPIRE	1928	0.0482	1.0	Unclassified Bacteria	no classification
+spire_mag_02029157	SPIRE	1465	0.0485	0.0	Unclassified	no classification
+spire_mag_00910741	SPIRE	1112	0.0486	0.0	Unclassified Bacteria	no classification
+spire_mag_00013732	SPIRE	1194	0.0486	0.0	Unclassified	no classification
+spire_mag_02595556	SPIRE	2015	0.0486	0.0	Unclassified	no classification
+spire_mag_01769293	SPIRE	1330	0.0489	0.0	Unclassified	no classification
+spire_mag_02306390	SPIRE	1964	0.0489	1.0	Unclassified Bacteria	no classification
+spire_mag_01544539	SPIRE	1435	0.0495	0.0	Unclassified Bacteria	no classification
+spire_mag_00730618	SPIRE	1575	0.0495	0.0	Unclassified Bacteria	no classification
+spire_mag_02762786	SPIRE	1191	0.0495	1.0	Unclassified Bacteria	no classification
+spire_mag_00910374	SPIRE	1108	0.0496	0.0	Unclassified Bacteria	no classification
+spire_mag_02559785	SPIRE	1509	0.0497	0.0	Unclassified Bacteria	no classification
+spire_mag_02755959	SPIRE	1446	0.0498	0.0	Unclassified	no classification
+spire_mag_02511570	SPIRE	842	0.0499	0.0	Unclassified Bacteria	no classification
+spire_mag_01683960	SPIRE	991	0.0505	0.0	Unclassified Bacteria	no classification
+spire_mag_00524420	SPIRE	1165	0.0506	1.0	Unclassified Bacteria	no classification
+spire_mag_01574976	SPIRE	1086	0.0506	0.0	Unclassified Bacteria	no classification
+spire_mag_02963865	SPIRE	2477	0.0509	3.0	Unclassified Bacteria	no classification
+spire_mag_02764345	SPIRE	805	0.0509	0.0	Unclassified Bacteria	no classification
+spire_mag_00919590	SPIRE	1256	0.051	0.0	Unclassified Bacteria	no classification
+spire_mag_01747515	SPIRE	1177	0.051	0.0	Unclassified	no classification
+spire_mag_00865527	SPIRE	1112	0.0513	0.0	Unclassified Bacteria	no classification
+spire_mag_01828848	SPIRE	1964	0.0514	0.0	Unclassified Archaea	no classification
+spire_mag_02305110	SPIRE	1981	0.0515	0.0	Unclassified Archaea	no classification
+spire_mag_00220105	SPIRE	1557	0.052	0.0	Unclassified	no classification
+spire_mag_00864312	SPIRE	1153	0.052	1.0	Unclassified Bacteria	no classification
+spire_mag_00518318	SPIRE	2007	0.0523	0.0	Unclassified Bacteria	no classification
+spire_mag_01822316	SPIRE	801	0.0524	0.0	Unclassified Bacteria	no classification
+spire_mag_02762287	SPIRE	1428	0.0525	0.0	Unclassified Bacteria	no classification
+spire_mag_00274262	SPIRE	1000	0.053	1.0	Unclassified Bacteria	no classification
+spire_mag_01845190	SPIRE	3075	0.0533	4.0	Unclassified Bacteria	no classification
+spire_mag_00218528	SPIRE	4386	0.0534	0.0	Unclassified Bacteria	no classification
+spire_mag_00728374	SPIRE	768	0.0534	0.0	Unclassified Bacteria	no classification
+spire_mag_02768516	SPIRE	693	0.0534	0.0	Unclassified Bacteria	no classification
+spire_mag_02527198	SPIRE	1243	0.0539	0.0	Unclassified Bacteria	no classification
+spire_mag_00528878	SPIRE	2727	0.0539	0.0	Unclassified	no classification
+spire_mag_01822932	SPIRE	1167	0.054	0.0	Unclassified	no classification
+spire_mag_00866028	SPIRE	1812	0.0541	0.0	Unclassified Bacteria	no classification
+spire_mag_01752496	SPIRE	1808	0.0542	0.0	Unclassified Bacteria	no classification
+spire_mag_00528623	SPIRE	2448	0.0543	0.0	Unclassified Bacteria	no classification
+spire_mag_00726715	SPIRE	607	0.0544	0.0	Unclassified Bacteria	no classification
+spire_mag_02543548	SPIRE	1009	0.0545	0.0	Unclassified Bacteria	no classification
+spire_mag_01546529	SPIRE	1174	0.0545	0.0	Unclassified Bacteria	no classification
+spire_mag_01799275	SPIRE	1174	0.0545	0.0	Unclassified Bacteria	no classification
+spire_mag_02757744	SPIRE	769	0.0546	0.0	Unclassified Bacteria	no classification
+spire_mag_02523289	SPIRE	1500	0.0547	0.0	Unclassified Bacteria	no classification
+spire_mag_01945270	SPIRE	1022	0.0548	0.0	Unclassified Bacteria	no classification
+spire_mag_02552974	SPIRE	1259	0.0548	0.0	Unclassified Bacteria	no classification
+spire_mag_02511268	SPIRE	1164	0.055	1.0	Unclassified Bacteria	no classification
+spire_mag_01105784	SPIRE	1758	0.0552	0.0	Unclassified	no classification
+spire_mag_00528856	SPIRE	1757	0.0552	0.0	Unclassified Bacteria	no classification
+spire_mag_02764181	SPIRE	1756	0.0552	0.0	Unclassified Bacteria	no classification
+spire_mag_02102347	SPIRE	1282	0.0554	0.0	Unclassified Bacteria	no classification
+spire_mag_01112109	SPIRE	1488	0.0558	0.0	Unclassified Bacteria	no classification
+spire_mag_01623276	SPIRE	1805	0.056	0.0	Unclassified Bacteria	no classification
+spire_mag_02103595	SPIRE	999	0.0561	0.0	Unclassified	no classification
+spire_mag_01757356	SPIRE	1190	0.0563	0.0	Unclassified	no classification
+spire_mag_02030920	SPIRE	1736	0.0565	0.0	Unclassified Archaea	no classification
+spire_mag_02088808	SPIRE	1041	0.0567	0.0	Unclassified Bacteria	no classification
+spire_mag_01632322	SPIRE	1179	0.0568	0.0	Unclassified Bacteria	no classification
+spire_mag_02100097	SPIRE	1038	0.0568	0.0	Unclassified Bacteria	no classification
+spire_mag_02088486	SPIRE	1158	0.057	0.0	Unclassified Bacteria	no classification
+spire_mag_02513840	SPIRE	1171	0.0572	0.0	Unclassified Bacteria	no classification
+spire_mag_00379540	SPIRE	1065	0.0573	0.0	Unclassified Bacteria	no classification
+spire_mag_01814645	SPIRE	1814	0.0573	0.0	Unclassified	no classification
+spire_mag_02103897	SPIRE	837	0.0573	0.0	Unclassified	no classification
+spire_mag_00221531	SPIRE	1722	0.0575	0.0	Unclassified Bacteria	no classification
+spire_mag_00016950	SPIRE	2070	0.058	0.0	Unclassified Archaea	no classification
+spire_mag_02088129	SPIRE	1518	0.058	0.0	Unclassified Bacteria	no classification
+spire_mag_02512630	SPIRE	1188	0.0581	0.0	Unclassified	no classification
+spire_mag_02103138	SPIRE	1203	0.0582	0.0	Unclassified Bacteria	no classification
+spire_mag_00710284	SPIRE	908	0.0584	0.0	Unclassified Bacteria	no classification
+spire_mag_02591983	SPIRE	1366	0.0586	0.0	Unclassified	no classification
+spire_mag_02557082	SPIRE	1820	0.0588	0.0	Unclassified Archaea	no classification
+spire_mag_02763929	SPIRE	935	0.0588	0.0	Unclassified Bacteria	no classification
+spire_mag_01581510	SPIRE	866	0.0589	0.0	Unclassified Bacteria	no classification
+spire_mag_00194003	SPIRE	1483	0.0593	0.0	Unclassified Bacteria	no classification
+spire_mag_01882941	SPIRE	1153	0.0598	0.0	Unclassified Bacteria	no classification
+spire_mag_01093947	SPIRE	802	0.0599	0.0	Unclassified Bacteria	no classification
+spire_mag_02088927	SPIRE	969	0.0599	0.0	Unclassified Bacteria	no classification
+spire_mag_02205347	SPIRE	1418	0.0599	0.0	Unclassified Bacteria	no classification
+spire_mag_02207782	SPIRE	1184	0.06	0.0	Unclassified Bacteria	no classification
+spire_mag_02298454	SPIRE	2125	0.0602	0.0	Unclassified Archaea	no classification
+spire_mag_01788394	SPIRE	27169	0.0603	41.0	Unclassified Archaea	no classification
+spire_mag_02530884	SPIRE	1041	0.0605	0.0	Unclassified	no classification
+spire_mag_00868261	SPIRE	1584	0.0606	0.0	Unclassified Bacteria	no classification
+spire_mag_02088955	SPIRE	939	0.0607	0.0	Unclassified Bacteria	no classification
+spire_mag_00096148	SPIRE	1367	0.0607	2.0	Unclassified Bacteria	no classification
+spire_mag_01050478	SPIRE	1738	0.0616	0.0	Unclassified Archaea	no classification
+spire_mag_01751903	SPIRE	1409	0.0617	0.0	Unclassified Bacteria	no classification
+spire_mag_00870051	SPIRE	1230	0.0618	0.0	Unclassified	no classification
+spire_mag_01072484	SPIRE	1412	0.0623	0.0	Unclassified Bacteria	no classification
+spire_mag_01677148	SPIRE	1315	0.0624	0.0	Unclassified Bacteria	no classification
+spire_mag_01749386	SPIRE	1297	0.0625	1.0	Unclassified Bacteria	no classification
+spire_mag_02004234	SPIRE	893	0.0627	0.0	Unclassified Bacteria	no classification
+spire_mag_00232069	SPIRE	1466	0.0628	0.0	Unclassified	no classification
+spire_mag_02766787	SPIRE	524	0.063	0.0	Unclassified Bacteria	no classification
+spire_mag_02088250	SPIRE	1110	0.0631	0.0	Unclassified Bacteria	no classification
+spire_mag_00688860	SPIRE	1152	0.0634	0.0	Unclassified	no classification
+spire_mag_00036139	SPIRE	803	0.0635	0.0	Unclassified Bacteria	no classification
+spire_mag_01582408	SPIRE	1228	0.0635	0.0	Unclassified	no classification
+spire_mag_01747119	SPIRE	1102	0.0635	2.0	Unclassified Bacteria	no classification
+spire_mag_02378603	SPIRE	2075	0.0636	1.0	Unclassified Archaea	no classification
+spire_mag_00327793	SPIRE	1391	0.0647	1.0	Unclassified Bacteria	no classification
+spire_mag_00527554	SPIRE	1159	0.0647	0.0	Unclassified Bacteria	no classification
+spire_mag_01960652	SPIRE	2592	0.0648	1.0	Unclassified	no classification
+spire_mag_01544427	SPIRE	1542	0.0649	0.0	Unclassified Archaea	no classification
+spire_mag_01123828	SPIRE	1121	0.0651	0.0	Unclassified	no classification
+spire_mag_02755716	SPIRE	963	0.0654	0.0	Unclassified Bacteria	no classification
+spire_mag_02031541	SPIRE	1448	0.0656	0.0	Unclassified Bacteria	no classification
+spire_mag_02089477	SPIRE	923	0.0661	0.0	Unclassified Bacteria	no classification
+spire_mag_02103111	SPIRE	1648	0.0661	0.0	Unclassified	no classification
+spire_mag_00824628	SPIRE	1767	0.0662	0.0	Unclassified Bacteria	no classification
+spire_mag_02762413	SPIRE	1172	0.0666	0.0	Unclassified Bacteria	no classification
+spire_mag_01245092	SPIRE	1560	0.0667	0.0	Unclassified Bacteria	no classification
+spire_mag_02034012	SPIRE	989	0.0667	0.0	Unclassified	no classification
+spire_mag_00408817	SPIRE	1318	0.0668	0.0	Unclassified	no classification
+spire_mag_01581444	SPIRE	1314	0.067	0.0	Unclassified Bacteria	no classification
+spire_mag_00405484	SPIRE	1508	0.067	0.0	Unclassified Bacteria	no classification
+spire_mag_01751268	SPIRE	1507	0.067	0.0	Unclassified	no classification
+spire_mag_02033270	SPIRE	1549	0.0671	0.0	Unclassified Bacteria	no classification
+spire_mag_01582479	SPIRE	1038	0.0674	0.0	Unclassified Bacteria	no classification
+spire_mag_01678857	SPIRE	1955	0.0675	0.0	Unclassified Bacteria	no classification
+spire_mag_02762819	SPIRE	1036	0.0676	0.0	Unclassified Bacteria	no classification
+spire_mag_01110974	SPIRE	856	0.0678	0.0	Unclassified Bacteria	no classification
+spire_mag_00840039	SPIRE	1092	0.0678	0.0	Unclassified Bacteria	no classification
+spire_mag_01961551	SPIRE	1174	0.0681	0.0	Unclassified Bacteria	no classification
+spire_mag_02089209	SPIRE	894	0.0682	0.0	Unclassified Bacteria	no classification
+spire_mag_01093298	SPIRE	1238	0.0687	0.0	Unclassified Bacteria	no classification
+spire_mag_02029193	SPIRE	1251	0.0687	0.0	Unclassified Bacteria	no classification
+spire_mag_02099723	SPIRE	1347	0.069	0.0	Unclassified Bacteria	no classification
+spire_mag_01572542	SPIRE	1151	0.0695	1.0	Unclassified Bacteria	no classification
+spire_mag_01124896	SPIRE	1365	0.0696	0.0	Unclassified Bacteria	no classification
+spire_mag_01825066	SPIRE	788	0.0698	0.0	Unclassified Bacteria	no classification
+spire_mag_01050508	SPIRE	1431	0.0699	0.0	Unclassified Bacteria	no classification
+spire_mag_02034705	SPIRE	1491	0.0704	0.0	Unclassified	no classification
+spire_mag_02193894	SPIRE	960	0.0708	0.0	Unclassified Bacteria	no classification
+spire_mag_02031863	SPIRE	1482	0.0709	0.0	Unclassified	no classification
+spire_mag_02029210	SPIRE	1247	0.0714	0.0	Unclassified	no classification
+spire_mag_00837568	SPIRE	840	0.0714	0.0	Unclassified Bacteria	no classification
+spire_mag_00261224	SPIRE	755	0.0715	0.0	Unclassified Bacteria	no classification
+spire_mag_01581199	SPIRE	1084	0.072	0.0	Unclassified Bacteria	no classification
+spire_mag_02026959	SPIRE	1276	0.0721	0.0	Unclassified Bacteria	no classification
+spire_mag_00017413	SPIRE	1234	0.0721	0.0	Unclassified Bacteria	no classification
+spire_mag_02101401	SPIRE	1104	0.0725	0.0	Unclassified	no classification
+spire_mag_02074185	SPIRE	1791	0.0726	0.0	Unclassified Bacteria	no classification
+spire_mag_01162795	SPIRE	1266	0.0727	0.0	Unclassified Bacteria	no classification
+spire_mag_00218268	SPIRE	2047	0.0728	2.0	Unclassified Bacteria	no classification
+spire_mag_02023875	SPIRE	906	0.0728	0.0	Unclassified	no classification
+spire_mag_00011289	SPIRE	959	0.073	0.0	Unclassified	no classification
+spire_mag_01277032	SPIRE	1255	0.0733	0.0	Unclassified Bacteria	no classification
+spire_mag_00016800	SPIRE	1373	0.0736	0.0	Unclassified	no classification
+spire_mag_00840688	SPIRE	1237	0.0736	0.0	Unclassified Bacteria	no classification
+spire_mag_00256399	SPIRE	1264	0.0736	0.0	Unclassified Bacteria	no classification
+spire_mag_01822149	SPIRE	1263	0.0736	0.0	Unclassified Bacteria	no classification
+spire_mag_01750484	SPIRE	1290	0.0736	0.0	Unclassified Bacteria	no classification
+spire_mag_00012738	SPIRE	827	0.0738	0.0	Unclassified Bacteria	no classification
+spire_mag_02558521	SPIRE	1124	0.0738	0.0	Unclassified Bacteria	no classification
+spire_mag_00560377	SPIRE	677	0.0739	0.0	Unclassified Bacteria	no classification
+spire_mag_02025269	SPIRE	1674	0.0741	1.0	Unclassified Bacteria	no classification
+spire_mag_00792606	SPIRE	1025	0.0741	0.0	Unclassified Bacteria	no classification
+spire_mag_02090846	SPIRE	1185	0.0743	0.0	Unclassified Bacteria	no classification
+spire_mag_01582676	SPIRE	807	0.0743	0.0	Unclassified	no classification
+spire_mag_00655291	SPIRE	1708	0.0744	0.0	Unclassified Archaea	no classification
+spire_mag_02021744	SPIRE	1057	0.0747	1.0	Unclassified Bacteria	no classification
+spire_mag_02089109	SPIRE	1122	0.0749	0.0	Unclassified Bacteria	no classification
+spire_mag_01572267	SPIRE	1163	0.0757	0.0	Unclassified Bacteria	no classification
+spire_mag_02088982	SPIRE	975	0.0759	0.0	Unclassified Bacteria	no classification
+spire_mag_00423478	SPIRE	2199	0.0764	0.0	Unclassified Bacteria	no classification
+spire_mag_02509260	SPIRE	1092	0.0769	0.0	Unclassified Bacteria	no classification
+spire_mag_00498234	SPIRE	921	0.0771	0.0	Unclassified Bacteria	no classification
+spire_mag_01582636	SPIRE	1114	0.0772	0.0	Unclassified	no classification
+spire_mag_01745563	SPIRE	1334	0.0772	0.0	Unclassified Bacteria	no classification
+spire_mag_02088628	SPIRE	1135	0.0775	0.0	Unclassified Bacteria	no classification
+spire_mag_00379569	SPIRE	1259	0.0778	0.0	Unclassified Bacteria	no classification
+spire_mag_01581558	SPIRE	719	0.0779	0.0	Unclassified	no classification
+spire_mag_01085936	SPIRE	1372	0.078	1.0	Unclassified Bacteria	no classification
+spire_mag_00142992	SPIRE	1151	0.0782	1.0	Unclassified Bacteria	no classification
+spire_mag_00691519	SPIRE	818	0.0782	0.0	Unclassified Bacteria	no classification
+spire_mag_01165299	SPIRE	1149	0.0783	0.0	Unclassified	no classification
+spire_mag_00146547	SPIRE	1527	0.0786	0.0	Unclassified Bacteria	no classification
+spire_mag_02004240	SPIRE	1640	0.0799	0.0	Unclassified Archaea	no classification
+spire_mag_00791345	SPIRE	1364	0.0799	1.0	Unclassified Bacteria	no classification
+spire_mag_00724510	SPIRE	787	0.0801	0.0	Unclassified Bacteria	no classification
+spire_mag_02182875	SPIRE	861	0.0801	0.0	Unclassified Bacteria	no classification
+spire_mag_00842943	SPIRE	1093	0.0805	0.0	Unclassified Bacteria	no classification
+spire_mag_02510789	SPIRE	1112	0.0809	0.0	Unclassified Bacteria	no classification
+spire_mag_01582502	SPIRE	1012	0.081	0.0	Unclassified Bacteria	no classification
+spire_mag_02597119	SPIRE	1271	0.081	0.0	Unclassified Bacteria	no classification
+spire_mag_00723100	SPIRE	1209	0.0819	0.0	Unclassified Archaea	no classification
+spire_mag_02307186	SPIRE	1055	0.0834	0.0	Unclassified Bacteria	no classification
+spire_mag_00672367	SPIRE	1390	0.0835	0.0	Unclassified Bacteria	no classification
+spire_mag_00319869	SPIRE	1306	0.0835	0.0	Unclassified	no classification
+spire_mag_00241502	SPIRE	1411	0.0836	0.0	Unclassified Bacteria	no classification
+spire_mag_01582686	SPIRE	1012	0.084	0.0	Unclassified	no classification
+spire_mag_00405144	SPIRE	892	0.0841	1.0	Unclassified Bacteria	no classification
+spire_mag_01944508	SPIRE	892	0.0841	0.0	Unclassified Bacteria	no classification
+spire_mag_02172433	SPIRE	1022	0.0841	0.0	Unclassified Bacteria	no classification
+spire_mag_01582126	SPIRE	1194	0.0846	0.0	Unclassified	no classification
+spire_mag_01791975	SPIRE	1075	0.0847	0.0	Unclassified Bacteria	no classification
+spire_mag_01524089	SPIRE	907	0.0849	0.0	Unclassified Bacteria	no classification
+spire_mag_02026038	SPIRE	788	0.085	0.0	Unclassified Archaea	no classification
+spire_mag_00865431	SPIRE	1011	0.0851	1.0	Unclassified Bacteria	no classification
+spire_mag_02306689	SPIRE	762	0.0853	0.0	Unclassified Bacteria	no classification
+spire_mag_01622119	SPIRE	818	0.0856	0.0	Unclassified Bacteria	no classification
+spire_mag_00691811	SPIRE	1578	0.0862	0.0	Unclassified Bacteria	no classification
+spire_mag_01582162	SPIRE	1112	0.0863	0.0	Unclassified	no classification
+spire_mag_00137948	SPIRE	1141	0.0868	0.0	Unclassified Bacteria	no classification
+spire_mag_01581542	SPIRE	1203	0.0873	0.0	Unclassified	no classification
+spire_mag_01583306	SPIRE	903	0.0875	0.0	Unclassified Bacteria	no classification
+spire_mag_02593178	SPIRE	935	0.0877	0.0	Unclassified	no classification
+spire_mag_02527274	SPIRE	1082	0.0878	0.0	Unclassified	no classification
+spire_mag_02015258	SPIRE	1275	0.0878	0.0	Unclassified	no classification
+spire_mag_00377404	SPIRE	1192	0.0881	0.0	Unclassified	no classification
+spire_mag_00326931	SPIRE	1051	0.0885	0.0	Unclassified Bacteria	no classification
+spire_mag_01941057	SPIRE	1033	0.0891	0.0	Unclassified Bacteria	no classification
+spire_mag_02591339	SPIRE	1044	0.0891	0.0	Unclassified Bacteria	no classification
+spire_mag_00691689	SPIRE	1761	0.0892	0.0	Unclassified Bacteria	no classification
+spire_mag_00866723	SPIRE	1208	0.0894	0.0	Unclassified Bacteria	no classification
+spire_mag_02165167	SPIRE	2051	0.0897	0.0	Unclassified	no classification
+spire_mag_01125583	SPIRE	987	0.0912	0.0	Unclassified Bacteria	no classification
+spire_mag_01806734	SPIRE	1040	0.0913	1.0	Unclassified	no classification
+spire_mag_00537058	SPIRE	1148	0.0915	0.0	Unclassified Bacteria	no classification
+spire_mag_02589195	SPIRE	949	0.0917	0.0	Unclassified Bacteria	no classification
+spire_mag_00562822	SPIRE	1324	0.0929	0.0	Unclassified Bacteria	no classification
+spire_mag_02073370	SPIRE	1234	0.094	0.0	Unclassified Archaea	no classification
+spire_mag_02207798	SPIRE	1044	0.0948	0.0	Unclassified Bacteria	no classification
+spire_mag_02515584	SPIRE	995	0.0955	1.0	Unclassified	no classification
+spire_mag_02593197	SPIRE	1389	0.0965	0.0	Unclassified	no classification
+spire_mag_01975828	SPIRE	1291	0.0968	0.0	Unclassified Archaea	no classification
+spire_mag_01165994	SPIRE	963	0.0976	0.0	Unclassified Bacteria	no classification
+spire_mag_02021656	SPIRE	1255	0.1012	0.0	Unclassified Bacteria	no classification
+spire_mag_02297109	SPIRE	1755	0.1014	0.0	Unclassified Archaea	no classification
+spire_mag_00932945	SPIRE	3342	0.1014	30.0	Unclassified Archaea	no classification
+spire_mag_02306972	SPIRE	1240	0.1016	0.0	Unclassified Archaea	no classification
+spire_mag_01719477	SPIRE	1234	0.1037	0.0	Unclassified Bacteria	no classification
+spire_mag_02591110	SPIRE	1278	0.1056	0.0	Unclassified	no classification
+spire_mag_01041502	SPIRE	1084	0.1061	0.0	Unclassified Bacteria	no classification
+spire_mag_01582644	SPIRE	593	0.1062	0.0	Unclassified	no classification
+spire_mag_02590439	SPIRE	893	0.1097	0.0	Unclassified	no classification
+spire_mag_00284930	SPIRE	1185	0.1105	0.0	Unclassified	no classification
+spire_mag_01582185	SPIRE	969	0.1135	0.0	Unclassified Bacteria	no classification
+spire_mag_01581350	SPIRE	1085	0.1152	0.0	Unclassified	no classification
+spire_mag_02597646	SPIRE	1600	0.1162	0.0	Unclassified	no classification
+spire_mag_02590525	SPIRE	1689	0.1178	0.0	Unclassified	no classification
+spire_mag_01582645	SPIRE	915	0.118	0.0	Unclassified Bacteria	no classification
+spire_mag_02165178	SPIRE	1970	0.1244	0.0	Unclassified	no classification
+spire_mag_02036404	SPIRE	1121	0.1249	0.0	Unclassified Bacteria	no classification
+spire_mag_02592328	SPIRE	1039	0.1501	0.0	Unclassified	no classification
+spire_mag_02165062	SPIRE	1581	0.155	0.0	Unclassified	no classification
+spire_mag_01572471	SPIRE	811	0.1566	0.0	Unclassified Bacteria	no classification
+spire_mag_00284998	SPIRE	1740	0.1575	0.0	Unclassified	no classification
+spire_mag_02103827	SPIRE	2602	0.158	0.0	Unclassified	no classification
+spire_mag_00035953	SPIRE	1185	0.1646	0.0	Unclassified	no classification
+spire_mag_02206554	SPIRE	1256	0.1648	0.0	Unclassified	no classification
+spire_mag_02297653	SPIRE	1186	0.1703	0.0	Unclassified	no classification
+spire_mag_00282578	SPIRE	1325	0.1743	0.0	Unclassified	no classification
+spire_mag_02565854	SPIRE	1717	0.1759	0.0	Unclassified	no classification
+spire_mag_00032761	SPIRE	2084	0.1862	0.0	Unclassified	no classification
+spire_mag_02594867	SPIRE	1127	0.1863	0.0	Unclassified	no classification
+spire_mag_02589159	SPIRE	1228	0.1906	0.0	Unclassified	no classification
+spire_mag_00408941	SPIRE	183	0.1913	4.0	Unclassified Bacteria	no classification
+spire_mag_01581786	SPIRE	1320	0.1924	0.0	Unclassified	no classification
+spire_mag_02102482	SPIRE	1201	0.1965	0.0	Unclassified	no classification
+spire_mag_02206547	SPIRE	1396	0.1977	0.0	Unclassified	no classification
+spire_mag_02165267	SPIRE	1324	0.1986	0.0	Unclassified	no classification
+spire_mag_00034323	SPIRE	1256	0.199	0.0	Unclassified	no classification
+spire_mag_02306156	SPIRE	1741	0.2028	0.0	Unclassified	no classification
+spire_mag_02589953	SPIRE	1709	0.2042	0.0	Unclassified	no classification
+spire_mag_00032266	SPIRE	1541	0.2096	0.0	Unclassified	no classification
+spire_mag_02101269	SPIRE	1270	0.2134	0.0	Unclassified	no classification
+spire_mag_00281244	SPIRE	1284	0.2157	0.0	Unclassified	no classification
+spire_mag_01582359	SPIRE	1708	0.2166	0.0	Unclassified	no classification
+spire_mag_02103680	SPIRE	1521	0.2249	0.0	Unclassified	no classification
+spire_mag_00285108	SPIRE	933	0.2283	0.0	Unclassified	no classification
+spire_mag_01094926	SPIRE	1192	0.2408	0.0	Unclassified	no classification
+spire_mag_02595341	SPIRE	1259	0.2423	0.0	Unclassified	no classification
+spire_mag_00996326	SPIRE	2369	0.2537	2.0	Unclassified Bacteria	no classification
+spire_mag_02594215	SPIRE	1319	0.2547	0.0	Unclassified	no classification
+spire_mag_02200688	SPIRE	1333	0.2558	0.0	Unclassified	no classification
+spire_mag_01801512	SPIRE	969	0.259	0.0	Unclassified	no classification
+spire_mag_00032994	SPIRE	1270	0.2717	0.0	Unclassified	no classification
+spire_mag_02709513	SPIRE	931	0.2803	1.0	Unclassified Bacteria	no classification
+spire_mag_00528786	SPIRE	2072	0.2915	4.0	Unclassified Bacteria	no classification
+spire_mag_02594088	SPIRE	1365	0.3048	0.0	Unclassified	no classification
+spire_mag_00032746	SPIRE	1051	0.313	0.0	Unclassified	no classification
+spire_mag_01821811	SPIRE	3455	0.7855	2.0	Unclassified Bacteria	no classification
+spire_mag_02033479	SPIRE	2171	0.0193	1.0		under 10% named
+spire_mag_02029189	SPIRE	1763	0.0459	0.0		under 10% named
+spire_mag_02580457	SPIRE	14844	0.0655	14.0	d__Archaea;p__Thermoproteota;c__Korarchaeia;o__;f__;g__;s__	under 10% named
+GCA_965263245.1	GTDB_r232	26866	0.0749	46.0	d__Bacteria;p__Bacillota_I;c__Bacilli_A;o__Mycoplasmatales;f__Metamycoplasmataceae;g__DT-68;s__DT-68 sp965263245	under 10% named
+spire_mag_02031833	SPIRE	1905	0.0761	1.0		under 10% named
+spire_mag_00039484	SPIRE	1716	0.0775	0.0	d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Evansiales;f__Evansiaceae;g__;s__	under 10% named
+GCA_965203295.1	GTDB_r232	19722	0.0776	46.0	d__Bacteria;p__Nitrospirota;c__Nitrospiria;o__Nitrospirales;f__UBA8639;g__CBDBCZ01;s__CBDBCZ01 sp965203295	under 10% named
+spire_mag_00405139	SPIRE	3999	0.078	28.0	d__Archaea;p__Thermoproteota;c__Korarchaeia;o__;f__;g__;s__	under 10% named
+spire_mag_02762727	SPIRE	1534	0.0828	28.0	d__Bacteria;p__Cyanobacteria;c__Cyanobacteriia;o__;f__;g__;s__	under 10% named
+spire_mag_01161546	SPIRE	2083	0.0845	1.0	d__Bacteria;p__Patescibacteria;c__JACMRA01;o__;f__;g__;s__	under 10% named
+spire_mag_01548988	SPIRE	5901	0.0905	37.0	d__Archaea;p__Thermoproteota;c__Korarchaeia;o__;f__;g__;s__	under 10% named
+spire_mag_02508840	SPIRE	1473	0.0916	28.0	d__Bacteria;p__Firmicutes;c__Bacilli;o__RF39;f__UBA660;g__CAG-1193;s__	under 10% named
+spire_mag_00407361	SPIRE	1763	0.0953	0.0	d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__LLD-282;f__;g__;s__	under 10% named

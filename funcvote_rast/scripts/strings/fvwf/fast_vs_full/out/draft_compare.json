@@ -1,0 +1,578 @@
+{
+ "whole|B1 vs BV": {
+  "ref_rxns": 25427,
+  "lost": 44,
+  "gained": 682,
+  "lost_median": 0.0,
+  "gained_median": 14.0,
+  "lost_max": 18,
+  "genomes_with_loss": 9,
+  "genomes_with_gain": 30,
+  "identical": 6,
+  "jac_median": 0.9777,
+  "jac_min": 0.7689,
+  "same_draft": 6,
+  "worst": [
+   [
+    18,
+    2,
+    "1638783.3"
+   ],
+   [
+    11,
+    0,
+    "83456.17"
+   ],
+   [
+    6,
+    0,
+    "2013732.3"
+   ],
+   [
+    2,
+    15,
+    "3069120.67"
+   ]
+  ]
+ },
+ "whole|A3n vs BV": {
+  "ref_rxns": 25427,
+  "lost": 33,
+  "gained": 673,
+  "lost_median": 0.0,
+  "gained_median": 12.5,
+  "lost_max": 18,
+  "genomes_with_loss": 5,
+  "genomes_with_gain": 30,
+  "identical": 9,
+  "jac_median": 0.9792,
+  "jac_min": 0.7793,
+  "same_draft": 9,
+  "worst": [
+   [
+    18,
+    2,
+    "1638783.3"
+   ],
+   [
+    11,
+    0,
+    "83456.17"
+   ],
+   [
+    2,
+    6,
+    "53346.255"
+   ],
+   [
+    1,
+    18,
+    "1797195.3"
+   ]
+  ]
+ },
+ "whole|fastE2E vs BV": {
+  "ref_rxns": 25427,
+  "lost": 53,
+  "gained": 686,
+  "lost_median": 0.0,
+  "gained_median": 12.0,
+  "lost_max": 18,
+  "genomes_with_loss": 14,
+  "genomes_with_gain": 32,
+  "identical": 5,
+  "jac_median": 0.9786,
+  "jac_min": 0.7689,
+  "same_draft": 5,
+  "worst": [
+   [
+    18,
+    2,
+    "1638783.3"
+   ],
+   [
+    11,
+    0,
+    "83456.17"
+   ],
+   [
+    6,
+    1,
+    "2013732.3"
+   ],
+   [
+    3,
+    55,
+    "991135.10"
+   ]
+  ]
+ },
+ "whole|A3 vs BV": {
+  "ref_rxns": 25427,
+  "lost": 116,
+  "gained": 659,
+  "lost_median": 0.0,
+  "gained_median": 12.0,
+  "lost_max": 29,
+  "genomes_with_loss": 18,
+  "genomes_with_gain": 30,
+  "identical": 5,
+  "jac_median": 0.977,
+  "jac_min": 0.7793,
+  "same_draft": 5,
+  "worst": [
+   [
+    29,
+    14,
+    "3069120.67"
+   ],
+   [
+    18,
+    55,
+    "991135.10"
+   ],
+   [
+    18,
+    1,
+    "1638783.3"
+   ],
+   [
+    17,
+    0,
+    "83456.17"
+   ]
+  ]
+ },
+ "whole|BV vs B1": {
+  "ref_rxns": 26065,
+  "lost": 682,
+  "gained": 44,
+  "lost_median": 14.0,
+  "gained_median": 0.0,
+  "lost_max": 58,
+  "genomes_with_loss": 30,
+  "genomes_with_gain": 9,
+  "identical": 6,
+  "jac_median": 0.9777,
+  "jac_min": 0.7689,
+  "same_draft": 6,
+  "worst": [
+   [
+    58,
+    0,
+    "2684409.8"
+   ],
+   [
+    58,
+    0,
+    "2026809.121"
+   ],
+   [
+    56,
+    0,
+    "991135.10"
+   ],
+   [
+    52,
+    0,
+    "1307457.3"
+   ]
+  ]
+ },
+ "whole|A3n vs B1": {
+  "ref_rxns": 26065,
+  "lost": 16,
+  "gained": 18,
+  "lost_median": 0.0,
+  "gained_median": 0.0,
+  "lost_max": 5,
+  "genomes_with_loss": 8,
+  "genomes_with_gain": 9,
+  "identical": 25,
+  "jac_median": 1.0,
+  "jac_min": 0.9867,
+  "same_draft": 25,
+  "worst": [
+   [
+    5,
+    0,
+    "2714958.4"
+   ],
+   [
+    3,
+    0,
+    "1307457.3"
+   ],
+   [
+    2,
+    0,
+    "2049040.739"
+   ],
+   [
+    2,
+    0,
+    "1047013.8"
+   ]
+  ]
+ },
+ "whole|fastE2E vs B1": {
+  "ref_rxns": 26065,
+  "lost": 30,
+  "gained": 25,
+  "lost_median": 0.0,
+  "gained_median": 0.0,
+  "lost_max": 5,
+  "genomes_with_loss": 13,
+  "genomes_with_gain": 10,
+  "identical": 23,
+  "jac_median": 1.0,
+  "jac_min": 0.9869,
+  "same_draft": 23,
+  "worst": [
+   [
+    5,
+    0,
+    "2714958.4"
+   ],
+   [
+    5,
+    0,
+    "1937017.56"
+   ],
+   [
+    4,
+    0,
+    "991135.10"
+   ],
+   [
+    2,
+    5,
+    "1797195.3"
+   ]
+  ]
+ },
+ "whole|A3 vs B1": {
+  "ref_rxns": 26065,
+  "lost": 112,
+  "gained": 17,
+  "lost_median": 1.0,
+  "gained_median": 0.0,
+  "lost_max": 30,
+  "genomes_with_loss": 22,
+  "genomes_with_gain": 8,
+  "identical": 15,
+  "jac_median": 0.9984,
+  "jac_min": 0.9465,
+  "same_draft": 15,
+  "worst": [
+   [
+    30,
+    2,
+    "3069120.67"
+   ],
+   [
+    19,
+    0,
+    "991135.10"
+   ],
+   [
+    14,
+    0,
+    "3136229.3"
+   ],
+   [
+    8,
+    0,
+    "2714958.4"
+   ]
+  ]
+ },
+ "split|B1 vs BV": {
+  "ref_rxns": 29016,
+  "lost": 50,
+  "gained": 708,
+  "lost_median": 0.0,
+  "gained_median": 14.0,
+  "lost_max": 18,
+  "genomes_with_loss": 12,
+  "genomes_with_gain": 31,
+  "identical": 5,
+  "jac_median": 0.9789,
+  "jac_min": 0.7833,
+  "same_draft": 5,
+  "worst": [
+   [
+    18,
+    2,
+    "1638783.3"
+   ],
+   [
+    11,
+    0,
+    "83456.17"
+   ],
+   [
+    6,
+    0,
+    "2013732.3"
+   ],
+   [
+    4,
+    17,
+    "2714958.4"
+   ]
+  ]
+ },
+ "split|A3n vs BV": {
+  "ref_rxns": 29016,
+  "lost": 38,
+  "gained": 693,
+  "lost_median": 0.0,
+  "gained_median": 13.0,
+  "lost_max": 18,
+  "genomes_with_loss": 6,
+  "genomes_with_gain": 32,
+  "identical": 7,
+  "jac_median": 0.9798,
+  "jac_min": 0.7932,
+  "same_draft": 7,
+  "worst": [
+   [
+    18,
+    2,
+    "1638783.3"
+   ],
+   [
+    11,
+    0,
+    "83456.17"
+   ],
+   [
+    5,
+    13,
+    "2714958.4"
+   ],
+   [
+    2,
+    6,
+    "53346.255"
+   ]
+  ]
+ },
+ "split|fastE2E vs BV": {
+  "ref_rxns": 29016,
+  "lost": 66,
+  "gained": 714,
+  "lost_median": 0.0,
+  "gained_median": 12.5,
+  "lost_max": 18,
+  "genomes_with_loss": 18,
+  "genomes_with_gain": 33,
+  "identical": 4,
+  "jac_median": 0.9789,
+  "jac_min": 0.7833,
+  "same_draft": 4,
+  "worst": [
+   [
+    18,
+    2,
+    "1638783.3"
+   ],
+   [
+    11,
+    0,
+    "83456.17"
+   ],
+   [
+    6,
+    1,
+    "2013732.3"
+   ],
+   [
+    5,
+    32,
+    "1334116.15"
+   ]
+  ]
+ },
+ "split|A3 vs BV": {
+  "ref_rxns": 29016,
+  "lost": 126,
+  "gained": 687,
+  "lost_median": 0.0,
+  "gained_median": 12.5,
+  "lost_max": 28,
+  "genomes_with_loss": 19,
+  "genomes_with_gain": 31,
+  "identical": 5,
+  "jac_median": 0.9764,
+  "jac_min": 0.7932,
+  "same_draft": 5,
+  "worst": [
+   [
+    28,
+    15,
+    "3069120.67"
+   ],
+   [
+    18,
+    55,
+    "991135.10"
+   ],
+   [
+    18,
+    1,
+    "1638783.3"
+   ],
+   [
+    17,
+    0,
+    "83456.17"
+   ]
+  ]
+ },
+ "split|BV vs B1": {
+  "ref_rxns": 29674,
+  "lost": 708,
+  "gained": 50,
+  "lost_median": 14.0,
+  "gained_median": 0.0,
+  "lost_max": 61,
+  "genomes_with_loss": 31,
+  "genomes_with_gain": 12,
+  "identical": 5,
+  "jac_median": 0.9789,
+  "jac_min": 0.7833,
+  "same_draft": 5,
+  "worst": [
+   [
+    61,
+    0,
+    "2026809.121"
+   ],
+   [
+    57,
+    0,
+    "2684409.8"
+   ],
+   [
+    56,
+    0,
+    "991135.10"
+   ],
+   [
+    52,
+    0,
+    "1307457.3"
+   ]
+  ]
+ },
+ "split|A3n vs B1": {
+  "ref_rxns": 29674,
+  "lost": 27,
+  "gained": 24,
+  "lost_median": 0.0,
+  "gained_median": 0.0,
+  "lost_max": 11,
+  "genomes_with_loss": 9,
+  "genomes_with_gain": 10,
+  "identical": 23,
+  "jac_median": 1.0,
+  "jac_min": 0.9807,
+  "same_draft": 23,
+  "worst": [
+   [
+    11,
+    0,
+    "2692584.3"
+   ],
+   [
+    5,
+    0,
+    "2714958.4"
+   ],
+   [
+    3,
+    0,
+    "1307457.3"
+   ],
+   [
+    2,
+    0,
+    "2049040.739"
+   ]
+  ]
+ },
+ "split|fastE2E vs B1": {
+  "ref_rxns": 29674,
+  "lost": 36,
+  "gained": 26,
+  "lost_median": 0.0,
+  "gained_median": 0.0,
+  "lost_max": 5,
+  "genomes_with_loss": 14,
+  "genomes_with_gain": 9,
+  "identical": 22,
+  "jac_median": 1.0,
+  "jac_min": 0.9878,
+  "same_draft": 22,
+  "worst": [
+   [
+    5,
+    0,
+    "2714958.4"
+   ],
+   [
+    5,
+    0,
+    "1937017.56"
+   ],
+   [
+    5,
+    0,
+    "1334116.15"
+   ],
+   [
+    4,
+    0,
+    "991135.10"
+   ]
+  ]
+ },
+ "split|A3 vs B1": {
+  "ref_rxns": 29674,
+  "lost": 117,
+  "gained": 20,
+  "lost_median": 1.0,
+  "gained_median": 0.0,
+  "lost_max": 29,
+  "genomes_with_loss": 22,
+  "genomes_with_gain": 9,
+  "identical": 14,
+  "jac_median": 0.9986,
+  "jac_min": 0.9535,
+  "same_draft": 14,
+  "worst": [
+   [
+    29,
+    2,
+    "3069120.67"
+   ],
+   [
+    19,
+    0,
+    "991135.10"
+   ],
+   [
+    14,
+    0,
+    "3136229.3"
+   ],
+   [
+    7,
+    0,
+    "2714958.4"
+   ]
+  ]
+ }
+}

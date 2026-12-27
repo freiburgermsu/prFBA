@@ -1,0 +1,8 @@
+genome_id	code	worklist_code	codons_scored	share_W	share_G	reason
+spire_mag_00033305	25	4	324	0.009	0.571	glycine at UGA
+spire_mag_00173773	25	4	586	0.000	0.568	glycine at UGA
+spire_mag_02034436	25	4	240	0.004	0.429	glycine at UGA
+spire_mag_02034591	25	4	155	0.000	0.465	glycine at UGA
+spire_mag_00017149	11	4	445	0.016	0.081	no amino acid favoured at UGA: stays a stop
+spire_mag_01746105	11	4	216	0.023	0.083	no amino acid favoured at UGA: stays a stop
+spire_mag_01960652	11	4	155	0.026	0.071	no amino acid favoured at UGA: stays a stop

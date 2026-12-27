@@ -1,0 +1,8 @@
+{
+ "lost | gene not called by the other": 15,
+ "gained | other start or same gene, blank in the other": 8,
+ "lost | same gene, different name": 3,
+ "gained | gene not called by the other": 17,
+ "lost | other start or same gene, blank in the other": 11,
+ "lost | not traced": 1
+}

@@ -1,0 +1,66 @@
+{
+ "n_list": 14137,
+ "missing_records": [],
+ "extra_records": [],
+ "index_dup": [],
+ "sha_mismatch": [],
+ "zero_rows": [
+  "1503470.4",
+  "2697499.3"
+ ],
+ "zero_functions": [
+  "1503470.4",
+  "2697499.3"
+ ],
+ "n_zero_pgfam": 44,
+ "zero_pgfam_examples": [
+  "100234.16",
+  "1268785.69",
+  "1387507.184",
+  "1503470.4",
+  "156588.537",
+  "156588.539",
+  "1613.1480",
+  "162156.1432",
+  "165190.2831",
+  "175537.98",
+  "1812261.4",
+  "1898104.3871",
+  "194843.3829",
+  "1977087.4637",
+  "2015354.4",
+  "2022749.198",
+  "2358456.106",
+  "2358456.114",
+  "243904.482",
+  "254354.40"
+ ],
+ "rows_not_own_total": 0,
+ "distinct_strings_total": 20836099,
+ "pgfamless_string_share": 0.0801,
+ "pgfam_crosscheck": {
+  "n_both": 14054,
+  "equal": 14053,
+  "differ": 1,
+  "differ_old_empty": 0,
+  "differ_new_empty": 1,
+  "largest_diffs": [
+   [
+    "1503470.4",
+    4073,
+    0,
+    4073,
+    0
+   ]
+  ]
+ },
+ "converted_vs_fetched": {
+  "n_cached_in_list": 12455,
+  "sample": 200,
+  "seed": 20261220,
+  "string_sets_equal": 200,
+  "string_sets_differ": 0,
+  "differ_examples": [],
+  "strings_with_pgfam_not_in_fetch": 0
+ }
+}

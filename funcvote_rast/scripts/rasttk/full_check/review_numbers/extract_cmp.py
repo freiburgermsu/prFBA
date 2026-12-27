@@ -1,0 +1,16 @@
+import pandas as pd,numpy as np,pyarrow.parquet as pq,collections
+J=pd.read_parquet("full/jobs.parquet").set_index("genome_id"); G=pd.read_parquet("full/out/genomes.parquet").set_index("genome_id"); W=pd.read_parquet("worklist/worklist.parquet").set_index("genome_id")
+I=pq.read_table("verify1/pass1/my_proteins.parquet").to_pandas(); gi=set(I.genome_id); inr=[g for g in gi if g in J.index]; print("independent genomes",len(gi),"in run",len(inr),"not in run",len(gi)-len(inr),J.loc[inr].groupby(["source","code","calls"]).size().to_dict())
+IG={g:d for g,d in I.groupby("genome_id")}; res=[]; ex=[]
+for a,gs in J.loc[inr].groupby("archive_oid"):
+    t=pq.read_table(f"full/cds/{a}.parquet",filters=[("genome_id","in",list(gs.index))],columns=["genome_id","ordinal","sha256"]).to_pandas(); t["h"]=t.sha256.map(bytes.hex)
+    for g,x in t.groupby("genome_id"):
+        y=IG[g]; m=x.merge(y,on="ordinal",how="outer",indicator=True); same=(m.h==m["hash"]); c1,c2=collections.Counter(x.h),collections.Counter(y["hash"]); res.append((g,J.source[g],J.code[g],J.calls[g],len(x),len(y),int(same.sum()),int((m._merge=="both").sum()),sum((c1&c2).values())))
+R=pd.DataFrame(res,columns="g source code calls ours theirs same_ordinal_hash shared_ordinal shared_hash".split()); R["nx"]=G.n_with_x.reindex(R.g).to_numpy(); R.to_csv("full_check/review_numbers/extract_cmp.tsv",sep="\t",index=False)
+for k,d in R.groupby(["code","calls"]): print(k,len(d),"ours",d.ours.sum(),"theirs",d.theirs.sum(),"identical",d.same_ordinal_hash.sum(),"differ",(d.ours-d.same_ordinal_hash).sum(),"genomes with diff",(d.ours!=d.same_ordinal_hash).sum(),"genes counts differ",(d.ours!=d.theirs).sum())
+d=R[(R.code==11)&(R.calls=="kbdl")]; e=d.ours-d.same_ordinal_hash; print("code 11: diff<=n_with_x in all",(e<=d.nx).all(),"genomes with nx>0",(d.nx>0).sum(),"n_with_x where no diff",d.nx[e==0].sum(),"sum nx",d.nx.sum(),"diff",e.sum(),"nx where diff",d.nx[e>0].sum()); print(d.source.value_counts().to_dict())
+K=W.reindex(J.index); k=K[J.calls.reindex(K.index)=="kbdl"]; print("kbdl calls",k.kbdl_n_cds.sum(),"kept",k.kbdl_n_cds_kept.sum(),"dropped",(k.kbdl_n_cds-k.kbdl_n_cds_kept).sum(),"genomes w dropped",(k.kbdl_n_cds>k.kbdl_n_cds_kept).sum(),"kept==rows",(k.kbdl_n_cds_kept==G.n_rows.reindex(k.index)).all())
+p=K[(J.calls.reindex(K.index)=="pyrodigal")]; a=p[p.code_recall_n_cds_alt.notna()]; print("alt recall known",len(a),"differs"); print(pd.concat([a.code_recall_n_cds_alt,G.n_rows.reindex(a.index)],axis=1)[lambda z:z.code_recall_n_cds_alt!=z.n_rows]); b=p[p.code_recall_n_cds_alt.isna()]; print(len(b)); print(pd.concat([b[["source","genetic_code_use","f3_gene_count","f3_gene_count_source"]],G.n_rows.reindex(b.index)],axis=1).assign(r=lambda z:z.n_rows/z.f3_gene_count).r.describe())
+print("with annotated relative in run",K.annotated_relative.notna().sum(),K.f3_annotated_twin.sum(), "BV-BRC relative id",K.annotated_relative_bvbrc_genome_id.notna().sum(), K.annotated_relative_basis.value_counts().to_dict())
+print("genes n_with_x",G.n_with_x.sum(),"bp",G.bp.sum())
+q=pd.read_csv("full_check/packs.tsv",sep="\t"); low=[x.strip() for x in open("full_check/recheck_low.txt")]; print("lowest 20 by v2 among packs with rehearsal<1000",set(q[q.rehearsal<1000].sort_values("v2").pack.head(20))==set(low))

@@ -1,0 +1,194 @@
+{
+ "function rows": 230588611,
+ "distinct names": 95511,
+ "stages": {
+  "kmer_v2": 0,
+  "kmer_v1": 1
+ },
+ "first 8 bytes unique (so no protein twice)": true,
+ "empty or odd names": [],
+ "strings counted as hypothetical": [
+  "hypothetical protein",
+  "Hypothetical Protein"
+ ],
+ "blank with a stage or hits, name without": [
+  0,
+  0
+ ],
+ "distinct proteins blank/hyp/named": [
+  62486742,
+  48127410,
+  119974459
+ ],
+ "by stage": {
+  "kmer_v2": 159779277,
+  "kmer_v1": 8322592
+ },
+ "jobs, genomes table, cds files": [
+  84741,
+  84741,
+  3218
+ ],
+ "same genomes in job list and result": true,
+ "genes read": 235172863,
+ "genes whose protein has no row": 0,
+ "same gene twice in a genome": 0,
+ "function rows no gene uses": 0,
+ "genomes in cds files, once each": [
+  84741,
+  true
+ ],
+ "genomes whose recounted blank/hypothetical/named/v1 differ from genomes.parquet": [
+  0,
+  159,
+  159,
+  0
+ ],
+ "genomes without a gene": [],
+ "gene counts equal the job list's expected count": "0 differ (['expect_cds'])",
+ "percent of genes by source": {
+  "ATB": {
+   "blank": 15.2,
+   "hypothetical": 19.2,
+   "named": 65.6,
+   "genes": 20654903,
+   "genomes": 4116.0
+  },
+  "GTDB_r232": {
+   "blank": 26.7,
+   "hypothetical": 21.2,
+   "named": 52.2,
+   "genes": 50162031,
+   "genomes": 14999.0
+  },
+  "MGnify": {
+   "blank": 27.2,
+   "hypothetical": 20.2,
+   "named": 52.6,
+   "genes": 4620639,
+   "genomes": 1627.0
+  },
+  "SPIRE": {
+   "blank": 28.7,
+   "hypothetical": 20.8,
+   "named": 50.5,
+   "genes": 159735290,
+   "genomes": 63999.0
+  },
+  "all": {
+   "blank": 27.0,
+   "hypothetical": 20.7,
+   "named": 52.2,
+   "genes": 235172863,
+   "genomes": 84741.0
+  }
+ },
+ "genomes with proteins identical to the independent extraction / not": [
+  "401",
+  39,
+  [
+   [
+    "GCA_049699815.1",
+    2437,
+    2437,
+    9
+   ],
+   [
+    "GCA_049965035.1",
+    1677,
+    1677,
+    1
+   ],
+   [
+    "GCA_050633605.1",
+    3366,
+    3366,
+    3
+   ],
+   [
+    "GCA_051532055.1",
+    4063,
+    4063,
+    1
+   ],
+   [
+    "GCA_051879215.1",
+    3049,
+    3049,
+    3
+   ],
+   [
+    "GCA_964365865.1",
+    1958,
+    1958,
+    3
+   ],
+   [
+    "GCA_964401845.1",
+    3887,
+    3887,
+    5
+   ],
+   [
+    "GCA_964417945.1",
+    3370,
+    3370,
+    12
+   ],
+   [
+    "GCA_964423215.1",
+    1152,
+    1152,
+    3
+   ],
+   [
+    "GCA_964429685.1",
+    2258,
+    2258,
+    5
+   ],
+   [
+    "GCA_964445715.1",
+    1519,
+    1519,
+    8
+   ],
+   [
+    "GCA_964461335.1",
+    1646,
+    1646,
+    1
+   ],
+   [
+    "GCA_964472925.1",
+    3812,
+    3812,
+    6
+   ],
+   [
+    "GCA_964490985.1",
+    3993,
+    3993,
+    7
+   ],
+   [
+    "GCA_964495695.1",
+    3723,
+    3723,
+    9
+   ]
+  ]
+ ],
+ "independent genomes that are not in this run": 8,
+ "rehearsal proteins, found here, with another name": [
+  4488558,
+  4488558,
+  697,
+  0.0155
+ ],
+ "of these a name against blank, kmer_v1 involved": [
+  697,
+  697
+ ],
+ "examples name against another name": []
+}

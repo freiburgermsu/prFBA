@@ -1,0 +1,11 @@
+{
+ "B1 only": 8749,
+ "B1 only named": 532,
+ "B1 only metabolic": 119,
+ "B1 only under 300 nt": 7939,
+ "B1 only named, name nowhere else in the fast set": 174,
+ "fast only": 2146,
+ "fast only named": 246,
+ "fast only metabolic": 77,
+ "fast only partial": 422
+}

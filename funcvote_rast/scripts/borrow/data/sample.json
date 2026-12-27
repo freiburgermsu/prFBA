@@ -1,0 +1,2189 @@
+[
+{
+"target": "28454.89",
+"mag": true,
+"acc": "GCF_032110175.1",
+"lineage": "d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Sphingobacteriales;f__Sphingobacteriaceae;g__Sphingobacterium;s__Sphingobacterium multivorum",
+"table": "11",
+"donors": {
+"species": [
+"1947507.3",
+"1947484.3",
+"28454.61"
+],
+"genus": [
+"2082722.3",
+"2710879.3",
+"1947522.3"
+],
+"family": [
+"2953739.3",
+"1842495.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 5311,
+"n_pgfam": 5085,
+"share": 0.9574468085106383,
+"missing_seq": 0
+},
+"n_contigs": 16,
+"split": "calibrate"
+},
+{
+"target": "576131.16",
+"mag": true,
+"acc": "GCF_023254745.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodobacterales;f__Rhodobacteraceae;g__Lentibacter;s__Lentibacter algarum",
+"table": "11",
+"donors": {
+"species": [
+"2024994.6",
+"576131.18",
+"576131.19"
+],
+"genus": [
+"576131.12",
+"1659309.4",
+"1659309.5"
+],
+"family": [
+"1904441.697",
+"2692916.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2876,
+"n_pgfam": 2162,
+"share": 0.7517385257301809,
+"missing_seq": 0
+},
+"n_contigs": 185,
+"split": "validate"
+},
+{
+"target": "2026887.529",
+"mag": true,
+"acc": "GCA_021819305.1",
+"lineage": "d__Bacteria;p__Nitrospirota;c__Leptospirillia;o__Leptospirillales;f__Leptospirillaceae;g__Leptospirillum_A;s__Leptospirillum_A ferriphilum",
+"table": "none",
+"donors": {
+"species": [
+"178606.30",
+"178606.65",
+"178606.4"
+],
+"genus": [
+"181.56",
+"178606.14",
+"181.36"
+],
+"family": [
+"181.29",
+"2026770.176"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 1613,
+"n_pgfam": 1477,
+"share": 0.9156850588964662,
+"missing_seq": 0
+},
+"n_contigs": 22,
+"split": "validate"
+},
+{
+"target": "35828.7",
+"mag": true,
+"acc": "GCA_012515825.1",
+"lineage": "d__Bacteria;p__Fibrobacterota;c__Fibrobacteria;o__Fibrobacterales;f__Fibrobacteraceae;g__Fibro-01;s__Fibro-01 sp012515825",
+"table": "11",
+"donors": {
+"species": [
+"2652288.11",
+"2652288.10",
+"2052160.54"
+],
+"genus": [
+"35828.12",
+"1674899.4"
+],
+"family": [
+"1946526.3",
+"2652288.3"
+]
+},
+"dropped": [
+[
+"species",
+"2652288.18",
+"PGFam 1233/2879"
+],
+[
+"family",
+"187319.11",
+"PGFam 1028/3755"
+]
+],
+"info": {
+"n_cds": 1891,
+"n_pgfam": 1125,
+"share": 0.594923320994183,
+"missing_seq": 0
+},
+"n_contigs": 312,
+"split": "calibrate"
+},
+{
+"target": "1898104.4584",
+"mag": true,
+"acc": "GCA_039184365.1",
+"lineage": "d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Flavobacteriales;f__Flavobacteriaceae;g__Croceivirga;s__Croceivirga sp039184365",
+"table": "11",
+"donors": {
+"species": [
+"1898104.4509"
+],
+"genus": [
+"2670377.3",
+"2721162.3",
+"1929488.3"
+],
+"family": [
+"442714.3",
+"1736674.21"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 3199,
+"n_pgfam": 2145,
+"share": 0.6705220381369178,
+"missing_seq": 0
+},
+"n_contigs": 157,
+"split": "validate"
+},
+{
+"target": "167.127",
+"mag": true,
+"acc": "GCF_021631445.1",
+"lineage": "d__Bacteria;p__Spirochaetota;c__Spirochaetia;o__Treponematales;f__Treponemataceae;g__Treponema_D;s__Treponema_D succinifaciens",
+"table": "11",
+"donors": {
+"species": [
+"869209.15",
+"2202144.195",
+"167.143"
+],
+"genus": [
+"166.139",
+"162155.141",
+"162155.70"
+],
+"family": [
+"2854022.119",
+"166.109"
+]
+},
+"dropped": [
+[
+"family",
+"2854022.130",
+"PGFam 1177/2427"
+],
+[
+"family",
+"2880008.4",
+"PGFam 1407/3581"
+],
+[
+"family",
+"2840840.3",
+"PGFam 982/2132"
+]
+],
+"info": {
+"n_cds": 2251,
+"n_pgfam": 2031,
+"share": 0.902265659706797,
+"missing_seq": 0
+},
+"n_contigs": 131,
+"split": "calibrate"
+},
+{
+"target": "980427.9",
+"mag": true,
+"acc": "GCF_943913535.1",
+"lineage": "d__Bacteria;p__Deinococcota;c__Deinococci;o__Deinococcales;f__Deinococcaceae;g__Deinococcus;s__Deinococcus wulumuqiensis",
+"table": "11",
+"donors": {
+"species": [
+"980427.12",
+"980427.6",
+"1288484.18"
+],
+"genus": [
+"1751295.3",
+"2682977.3",
+"158789.22"
+],
+"family": [
+"709986.3",
+"521158.3"
+]
+},
+"dropped": [
+[
+"family",
+"1936787.4",
+"PGFam 986/2395"
+],
+[
+"family",
+"392414.3",
+"PGFam 2739/5907"
+],
+[
+"family",
+"694435.3",
+"PGFam 2414/4833"
+]
+],
+"info": {
+"n_cds": 3038,
+"n_pgfam": 2584,
+"share": 0.8505595786701777,
+"missing_seq": 0
+},
+"n_contigs": 454,
+"split": "validate"
+},
+{
+"target": "2017437.22",
+"mag": true,
+"acc": "GCF_024511985.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Chromatiales;f__Chromatiaceae;g__Thiolapillus;s__Thiolapillus brandeum_A",
+"table": "11",
+"donors": {
+"species": [
+"2017437.35",
+"2017437.41",
+"2017437.50"
+],
+"genus": [
+"1940285.73",
+"1940285.52",
+"1940285.75"
+],
+"family": [
+"120681.6",
+"61595.4"
+]
+},
+"dropped": [
+[
+"species",
+"2017437.30",
+"PGFam 1952/4689"
+],
+[
+"species",
+"2017437.8",
+"PGFam 2039/5016"
+],
+[
+"species",
+"2017437.42",
+"PGFam 2128/5288"
+],
+[
+"species",
+"2017437.45",
+"PGFam 2047/5052"
+],
+[
+"species",
+"2017437.52",
+"PGFam 2000/4978"
+],
+[
+"genus",
+"330915.3",
+"PGFam 1511/3101"
+]
+],
+"info": {
+"n_cds": 2710,
+"n_pgfam": 1436,
+"share": 0.529889298892989,
+"missing_seq": 0
+},
+"n_contigs": 369,
+"split": "validate"
+},
+{
+"target": "1526.33",
+"mag": true,
+"acc": "GCF_040308065.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Clostridium_R;s__Clostridium_R aminophilum_A",
+"table": "11",
+"donors": {
+"species": [
+"1526.10",
+"1526.27"
+],
+"genus": [
+"1506.494",
+"297314.218",
+"2784388.3"
+],
+"family": [
+"1898203.3284",
+"1898203.1841"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2684,
+"n_pgfam": 2187,
+"share": 0.8148286140089419,
+"missing_seq": 0
+},
+"n_contigs": 59,
+"split": "validate"
+},
+{
+"target": "1898112.424",
+"mag": true,
+"acc": "GCA_947496015.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Dongiales;f__Dongiaceae;g__Dongia;s__Dongia mobilis_A",
+"table": "none",
+"donors": {
+"species": [
+"1898112.428"
+],
+"genus": [
+"3069224.44",
+"940149.3",
+"1977262.7"
+],
+"family": [
+"3069224.55",
+"1977087.1830"
+]
+},
+"dropped": [
+[
+"species",
+"578943.19",
+"PGFam 1833/3843"
+],
+[
+"species",
+"1898112.425",
+"PGFam 1871/3916"
+],
+[
+"species",
+"1898112.430",
+"PGFam 1655/3475"
+],
+[
+"genus",
+"3069224.26",
+"PGFam 2631/5376"
+],
+[
+"genus",
+"1898112.198",
+"PGFam 2236/4956"
+],
+[
+"genus",
+"3069224.24",
+"PGFam 2204/4710"
+]
+],
+"info": {
+"n_cds": 3914,
+"n_pgfam": 1854,
+"share": 0.47368421052631576,
+"missing_seq": 0
+},
+"n_contigs": 78,
+"split": "calibrate"
+},
+{
+"target": "1968895.10",
+"mag": true,
+"acc": "GCF_020054775.1",
+"lineage": "d__Bacteria;p__Thermotogota;c__Thermotogae;o__Thermotogales;f__Fervidobacteriaceae;g__Thermosipho;s__Thermosipho africanus",
+"table": "11",
+"donors": {
+"species": [
+"344616.4",
+"1968895.12",
+"1161912.4"
+],
+"genus": [
+"391009.9",
+"90323.3",
+"1643331.5"
+],
+"family": [
+"2053689.81",
+"2814656.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2160,
+"n_pgfam": 1921,
+"share": 0.8893518518518518,
+"missing_seq": 0
+},
+"n_contigs": 107,
+"split": "calibrate"
+},
+{
+"target": "3032276.3",
+"mag": true,
+"acc": "GCA_029212525.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodobacterales;f__Rhodobacteraceae;g__Phycobacter;s__Phycobacter gallaeciensis_A",
+"table": "11",
+"donors": {
+"species": [
+"60890.417",
+"60890.423",
+"60890.431"
+],
+"genus": [
+"1971739.6",
+"3029980.3",
+"3133977.3"
+],
+"family": [
+"1931204.7",
+"2804194.4"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4239,
+"n_pgfam": 4071,
+"share": 0.9603680113234253,
+"missing_seq": 0
+},
+"n_contigs": 40,
+"split": "calibrate"
+},
+{
+"target": "1929293.3",
+"mag": true,
+"acc": "GCA_015075165.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae_C;g__JAEUPI01;s__JAEUPI01 sp015075165",
+"table": "11",
+"donors": {
+"species": [
+"70125.167"
+],
+"genus": [
+"2030806.1023",
+"208544.471",
+"2030806.1394"
+],
+"family": [
+"165437.21",
+"1871071.400"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 5021,
+"n_pgfam": 3131,
+"share": 0.6235809599681338,
+"missing_seq": 0
+},
+"n_contigs": 28,
+"split": "calibrate"
+},
+{
+"target": "227322.63",
+"mag": true,
+"acc": "GCF_963515335.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Bacilli;o__Paenibacillales;f__Paenibacillaceae;g__Paenibacillus_I;s__Paenibacillus_I sp035510375",
+"table": "11",
+"donors": {
+"species": [
+"58172.84"
+],
+"genus": [
+"416012.3",
+"1879010.9122",
+"1879010.9792"
+],
+"family": [
+"1122924.4",
+"393250.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4270,
+"n_pgfam": 3009,
+"share": 0.7046838407494145,
+"missing_seq": 0
+},
+"n_contigs": 122,
+"split": "calibrate"
+},
+{
+"target": "159271.69",
+"mag": true,
+"acc": "GCA_963526175.1",
+"lineage": "d__Bacteria;p__Fusobacteriota;c__Fusobacteriia;o__Fusobacteriales;f__Leptotrichiaceae;g__Leptotrichia_A;s__Leptotrichia_A sp905371725",
+"table": "none",
+"donors": {
+"species": [
+"159271.73",
+"712359.89",
+"159271.107"
+],
+"genus": [
+"104608.30",
+"159271.102",
+"159271.85"
+],
+"family": [
+"1162717.3",
+"316096.4"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 1904,
+"n_pgfam": 1616,
+"share": 0.8487394957983193,
+"missing_seq": 0
+},
+"n_contigs": 259,
+"split": "validate"
+},
+{
+"target": "29348.61",
+"mag": true,
+"acc": "GCA_020742445.1",
+"lineage": "d__Bacteria;p__Bacillota_I;c__Bacilli_A;o__Erysipelotrichales;f__Coprobacillaceae;g__Thomasclavelia;s__Thomasclavelia spiroformis",
+"table": "11",
+"donors": {
+"species": [
+"29348.54",
+"3025757.7",
+"29348.79"
+],
+"genus": [
+"2049044.307",
+"344338.741",
+"69824.93"
+],
+"family": [
+"331630.423",
+"655306.13"
+]
+},
+"dropped": [
+[
+"family",
+"331630.848",
+"PGFam 955/2173"
+]
+],
+"info": {
+"n_cds": 2471,
+"n_pgfam": 1998,
+"share": 0.8085795224605423,
+"missing_seq": 0
+},
+"n_contigs": 404,
+"split": "calibrate"
+},
+{
+"target": "2005673.3",
+"mag": true,
+"acc": "GCA_027293825.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rickettsiales;f__Rickettsiaceae;g__Rickettsia;s__Rickettsia sp027293795",
+"table": "11",
+"donors": {
+"species": [
+"2005673.5",
+"2005673.7",
+"2005673.10"
+],
+"genus": [
+"2866307.10",
+"1090944.3",
+"356939.3"
+],
+"family": [
+"781.6",
+"1359185.3"
+]
+},
+"dropped": [
+[
+"family",
+"2770581.3",
+"PGFam 424/1654"
+],
+[
+"family",
+"2601646.3",
+"PGFam 186/621"
+]
+],
+"info": {
+"n_cds": 2286,
+"n_pgfam": 1593,
+"share": 0.6968503937007874,
+"missing_seq": 0
+},
+"n_contigs": 429,
+"split": "validate"
+},
+{
+"target": "2053307.180",
+"mag": true,
+"acc": "GCA_027324145.1",
+"lineage": "d__Bacteria;p__Desulfobacterota;c__Desulfobulbia;o__Desulfobulbales;f__Desulfurivibrionaceae;g__JAJZRJ01;s__JAJZRJ01 sp021802775",
+"table": "none",
+"donors": {
+"species": [
+"2026735.1831"
+],
+"genus": [
+"2202153.250",
+"2053307.184"
+],
+"family": [
+"1961556.3"
+]
+},
+"dropped": [
+[
+"genus",
+"2202153.248",
+"PGFam 1318/2653"
+],
+[
+"family",
+"2053307.84",
+"PGFam 1554/3230"
+],
+[
+"family",
+"2026735.456",
+"PGFam 1239/2646"
+],
+[
+"family",
+"2093369.28",
+"PGFam 1241/2556"
+],
+[
+"family",
+"1961545.3",
+"PGFam 1508/3050"
+]
+],
+"info": {
+"n_cds": 2278,
+"n_pgfam": 1203,
+"share": 0.5280948200175593,
+"missing_seq": 0
+},
+"n_contigs": 75,
+"split": "validate"
+},
+{
+"target": "2044936.141",
+"mag": true,
+"acc": "GCA_018679505.1",
+"lineage": "d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Flavobacteriales;f__Flavobacteriaceae;g__Pukyongia;s__Pukyongia sp013043685",
+"table": "11",
+"donors": {
+"species": [
+"1871037.230",
+"1871037.239",
+"2044936.147"
+],
+"genus": [
+"2044936.577",
+"165436.409",
+"239.52"
+],
+"family": [
+"1871037.1128",
+"1966449.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2606,
+"n_pgfam": 1967,
+"share": 0.7547966231772832,
+"missing_seq": 0
+},
+"n_contigs": 73,
+"split": "validate"
+},
+{
+"target": "1872648.11",
+"mag": true,
+"acc": "GCA_027489155.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Caulobacterales;f__Caulobacteraceae;g__Asticcacaulis;s__Asticcacaulis sp027484505",
+"table": "none",
+"donors": {
+"species": [
+"1872648.10"
+],
+"genus": [
+"2817848.3",
+"1872648.5",
+"1282360.3"
+],
+"family": [
+"2282150.42",
+"293.85"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 3708,
+"n_pgfam": 3206,
+"share": 0.8646170442286947,
+"missing_seq": 0
+},
+"n_contigs": 339,
+"split": "calibrate"
+},
+{
+"target": "1294148.16",
+"mag": true,
+"acc": "GCA_905200045.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Negativicutes;o__Acidaminococcales;f__Acidaminococcaceae;g__Succiniclasticum;s__Succiniclasticum sp900544275",
+"table": "none",
+"donors": {
+"species": [
+"1500547.5",
+"1500547.74",
+"2775030.5"
+],
+"genus": [
+"1294148.15",
+"2049052.48",
+"2049052.29"
+],
+"family": [
+"2049039.112",
+"512296.137"
+]
+},
+"dropped": [
+[
+"genus",
+"1123323.3",
+"PGFam 1214/2451"
+],
+[
+"genus",
+"1500547.39",
+"PGFam 1069/2177"
+]
+],
+"info": {
+"n_cds": 1945,
+"n_pgfam": 1109,
+"share": 0.5701799485861182,
+"missing_seq": 0
+},
+"n_contigs": 17,
+"split": "calibrate"
+},
+{
+"target": "3064514.3",
+"mag": true,
+"acc": "GCA_037130595.1",
+"lineage": "d__Bacteria;p__Cyanobacteriota;c__Cyanobacteriia;o__Cyanobacteriales;f__Microcystaceae;g__CAISPN01;s__CAISPN01 sp903887375",
+"table": "11",
+"donors": {
+"species": [
+"1211.59",
+"1211.11",
+"1211.63"
+],
+"genus": [
+"1211.35",
+"1211.174"
+],
+"family": [
+"1920663.3",
+"2976343.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2886,
+"n_pgfam": 1750,
+"share": 0.6063756063756064,
+"missing_seq": 0
+},
+"n_contigs": 103,
+"split": "validate"
+},
+{
+"target": "2282154.87",
+"mag": true,
+"acc": "GCA_041488555.1",
+"lineage": "d__Bacteria;p__Desulfobacterota;c__Desulfuromonadia;o__Geobacterales;f__Geobacteraceae;g__JAMPXD01;s__JAMPXD01 sp041481895",
+"table": "none",
+"donors": {
+"species": [
+"2282154.83"
+],
+"genus": [
+"2282154.24",
+"2282154.60",
+"2282154.70"
+],
+"family": [
+"2282154.86",
+"46610.114"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 3185,
+"n_pgfam": 2288,
+"share": 0.7183673469387755,
+"missing_seq": 0
+},
+"n_contigs": 231,
+"split": "validate"
+},
+{
+"target": "297314.1524",
+"mag": true,
+"acc": "GCA_934352145.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__Jutongia;s__Jutongia huaianensis",
+"table": "none",
+"donors": {
+"species": [
+"59620.4955",
+"59620.5155",
+"2944204.6"
+],
+"genus": [
+"297314.1465",
+"297314.1482",
+"297314.1502"
+],
+"family": [
+"297314.16564",
+"1898203.2837"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2745,
+"n_pgfam": 2495,
+"share": 0.9089253187613844,
+"missing_seq": 0
+},
+"n_contigs": 19,
+"split": "calibrate"
+},
+{
+"target": "345910.13",
+"mag": true,
+"acc": "GCA_937129325.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Oceanobacteraceae;g__Oceanobacter;s__Oceanobacter antarcticus",
+"table": "none",
+"donors": {
+"species": [
+"345910.10",
+"345910.14"
+],
+"genus": [
+"3062623.4",
+"2862510.3",
+"1947669.3"
+],
+"family": [
+"1171596.4",
+"261015.12"
+]
+},
+"dropped": [
+[
+"family",
+"1667053.9",
+"PGFam 1535/4780"
+]
+],
+"info": {
+"n_cds": 4829,
+"n_pgfam": 2709,
+"share": 0.5609857113273969,
+"missing_seq": 0
+},
+"n_contigs": 72,
+"split": "calibrate"
+},
+{
+"target": "1883156.43",
+"mag": true,
+"acc": "GCA_029249175.1",
+"lineage": "d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Flavobacteriales;f__Flavobacteriaceae;g__Winogradskyella;s__Winogradskyella sp905480385",
+"table": "11",
+"donors": {
+"species": [
+"1883156.82",
+"395353.3",
+"395353.14"
+],
+"genus": [
+"2877122.10",
+"2023240.3",
+"1517766.5"
+],
+"family": [
+"1926601.6",
+"165436.16"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2095,
+"n_pgfam": 1766,
+"share": 0.8429594272076373,
+"missing_seq": 0
+},
+"n_contigs": 175,
+"split": "calibrate"
+},
+{
+"target": "2026743.240",
+"mag": true,
+"acc": "GCA_039964455.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Halieaceae;g__CALJFL01;s__CALJFL01 sp039964455",
+"table": "11",
+"donors": {
+"species": [
+"2026743.241"
+],
+"genus": [
+"2024834.65",
+"2026743.133"
+],
+"family": [
+"1265313.9",
+"2024834.74"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 3967,
+"n_pgfam": 2432,
+"share": 0.6130577262414924,
+"missing_seq": 0
+},
+"n_contigs": 28,
+"split": "calibrate"
+},
+{
+"target": "244328.8124",
+"mag": true,
+"acc": "GCA_949381275.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Clostridia;o__UBA1381;f__UBA1381;g__Hominilimicola;s__Hominilimicola sp010206265",
+"table": "none",
+"donors": {
+"species": [
+"2044939.3784",
+"2044939.3754",
+"244328.167"
+],
+"genus": [
+"1869227.6800",
+"244328.6136",
+"2485925.1911"
+],
+"family": [
+"2044939.3717"
+]
+},
+"dropped": [
+[
+"species",
+"707003.1245",
+"PGFam 1204/2524"
+],
+[
+"genus",
+"244328.5790",
+"PGFam 968/1985"
+],
+[
+"family",
+"244328.6791",
+"PGFam 916/2153"
+],
+[
+"family",
+"1950820.3",
+"PGFam 969/2036"
+],
+[
+"family",
+"244328.944",
+"PGFam 905/2348"
+],
+[
+"family",
+"244328.954",
+"PGFam 1061/2319"
+],
+[
+"family",
+"244328.956",
+"PGFam 1011/2597"
+],
+[
+"family",
+"2485925.1899",
+"PGFam 1049/2767"
+],
+[
+"family",
+"707003.276",
+"PGFam 1111/2494"
+]
+],
+"info": {
+"n_cds": 2056,
+"n_pgfam": 1004,
+"share": 0.4883268482490272,
+"missing_seq": 0
+},
+"n_contigs": 362,
+"split": "validate"
+},
+{
+"target": "1977087.3326",
+"mag": true,
+"acc": "GCA_023405075.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Xanthobacteraceae;g__Azorhizobium;s__Azorhizobium caulinodans",
+"table": "none",
+"donors": {
+"species": [
+"438753.4",
+"7.55",
+"7.53"
+],
+"genus": [
+"980631.3",
+"1038858.13",
+"2183897.5"
+],
+"family": [
+"3069710.4",
+"1761771.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4039,
+"n_pgfam": 3844,
+"share": 0.9517207229512256,
+"missing_seq": 0
+},
+"n_contigs": 725,
+"split": "validate"
+},
+{
+"target": "264251.31",
+"mag": true,
+"acc": "GCF_963966395.1",
+"lineage": "d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Cellulomonadaceae;g__Cellulosimicrobium;s__Cellulosimicrobium funkei",
+"table": "11",
+"donors": {
+"species": [
+"1710.27",
+"264251.36",
+"264251.42"
+],
+"genus": [
+"1710.43",
+"2587808.3",
+"2672572.4"
+],
+"family": [
+"2021367.9",
+"471856.5"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4153,
+"n_pgfam": 3938,
+"share": 0.9482301950397303,
+"missing_seq": 0
+},
+"n_contigs": 384,
+"split": "validate"
+},
+{
+"target": "3072791.3",
+"mag": false,
+"acc": "GCA_031629035.1",
+"lineage": "d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Paludibacteraceae;g__MVYY01;s__MVYY01 sp012517575",
+"table": "11",
+"donors": {
+"species": [
+"2748031.550",
+"2748031.566",
+"2030927.5525"
+],
+"genus": [
+"2748031.571",
+"2748031.294",
+"1898104.1537"
+],
+"family": [
+"194843.1298",
+"2049047.324"
+]
+},
+"dropped": [
+[
+"family",
+"2748031.631",
+"PGFam 1011/2344"
+],
+[
+"family",
+"2049047.304",
+"PGFam 1271/3279"
+],
+[
+"family",
+"2748031.364",
+"PGFam 900/1978"
+],
+[
+"family",
+"1898104.3468",
+"PGFam 1307/3367"
+],
+[
+"family",
+"194843.2496",
+"PGFam 915/2212"
+]
+],
+"info": {
+"n_cds": 2349,
+"n_pgfam": 1555,
+"share": 0.6619838229033631,
+"missing_seq": 0
+},
+"n_contigs": 27,
+"split": "validate"
+},
+{
+"target": "1922333.4",
+"mag": false,
+"acc": "GCF_027944115.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhizobiaceae;g__Hoeflea_A;s__Hoeflea_A prorocentri",
+"table": "11",
+"donors": {
+"species": [
+"1922333.3"
+],
+"genus": [
+"196379.26",
+"1913961.93",
+"3230023.3"
+],
+"family": [
+"3276279.3",
+"2907202.6"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4951,
+"n_pgfam": 3054,
+"share": 0.6168450818016562,
+"missing_seq": 0
+},
+"n_contigs": 2,
+"split": "validate"
+},
+{
+"target": "2502208.3",
+"mag": false,
+"acc": "GCF_005503555.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Xanthomonadales;f__Rhodanobacteraceae;g__Rudaea;s__Rudaea sp005503555",
+"table": "11",
+"donors": {
+"species": [
+"2136325.3"
+],
+"genus": [
+"2136325.31",
+"1977087.945",
+"2136325.37"
+],
+"family": [
+"522259.3",
+"1977087.3562"
+]
+},
+"dropped": [
+[
+"species",
+"2136325.4",
+"PGFam 2335/4820"
+]
+],
+"info": {
+"n_cds": 4927,
+"n_pgfam": 2455,
+"share": 0.4982748122589811,
+"missing_seq": 0
+},
+"n_contigs": 16,
+"split": "calibrate"
+},
+{
+"target": "1323731.3",
+"mag": false,
+"acc": "GCF_013410565.1",
+"lineage": "d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Streptosporangiales;f__Streptosporangiaceae;g__Streptomonospora;s__Streptomonospora nanhaiensis",
+"table": "11",
+"donors": {
+"species": [
+"1323731.6",
+"1544738.3",
+"1323731.5"
+],
+"genus": [
+"183763.4",
+"412417.3",
+"2607326.3"
+],
+"family": [
+"111803.3",
+"1605990.4"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 5853,
+"n_pgfam": 3927,
+"share": 0.6709379805228088,
+"missing_seq": 0
+},
+"n_contigs": 2,
+"split": "calibrate"
+},
+{
+"target": "1366656.3",
+"mag": false,
+"acc": "GCF_009821115.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Balneatricaceae;g__Nitrincola;s__Nitrincola alkalisediminis",
+"table": "11",
+"donors": {
+"species": [
+"1229521.9"
+],
+"genus": [
+"1926584.5",
+"1545442.5",
+"1571224.3"
+],
+"family": [
+"75684.5",
+"1971898.10"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 3740,
+"n_pgfam": 2362,
+"share": 0.6315508021390375,
+"missing_seq": 0
+},
+"n_contigs": 36,
+"split": "validate"
+},
+{
+"target": "1898203.3185",
+"mag": false,
+"acc": "GCA_910574095.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Clostridia;o__Lachnospirales;f__Lachnospiraceae;g__MD308;s__MD308 sp010206225",
+"table": "none",
+"donors": {
+"species": [
+"1235799.21",
+"1235799.18",
+"297314.2297"
+],
+"genus": [
+"286138.1092",
+"286138.1252",
+"286138.1158"
+],
+"family": [
+"1120918.3",
+"2569098.16"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4784,
+"n_pgfam": 2783,
+"share": 0.5817307692307693,
+"missing_seq": 0
+},
+"n_contigs": 132,
+"split": "validate"
+},
+{
+"target": "622759.3",
+"mag": false,
+"acc": "GCF_000024245.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Sphingomonadales;f__Sphingomonadaceae;g__Zymomonas;s__Zymomonas mobilis",
+"table": "11",
+"donors": {
+"species": [
+"627343.5",
+"264203.23",
+"555217.8"
+],
+"genus": [
+"542.21",
+"120044.3",
+"2068624.5"
+],
+"family": [
+"1921510.10",
+"169976.13"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2102,
+"n_pgfam": 2102,
+"share": 1.0,
+"missing_seq": 0
+},
+"n_contigs": 4,
+"split": "calibrate"
+},
+{
+"target": "46224.165",
+"mag": false,
+"acc": "GCF_042674005.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae_C;g__Heyndrickxia;s__Heyndrickxia sporothermodurans",
+"table": "11",
+"donors": {
+"species": [
+"46224.3",
+"46224.145",
+"46224.152"
+],
+"genus": [
+"1476025.3",
+"46224.154",
+"38875.35"
+],
+"family": [
+"1889774.35",
+"1398.143"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4479,
+"n_pgfam": 3936,
+"share": 0.8787675820495646,
+"missing_seq": 0
+},
+"n_contigs": 93,
+"split": "validate"
+},
+{
+"target": "143387.4",
+"mag": false,
+"acc": "GCF_001596485.1",
+"lineage": "d__Bacteria;p__Fusobacteriota;c__Fusobacteriia;o__Fusobacteriales;f__Fusobacteriaceae;g__Fusobacterium_C;s__Fusobacterium_C necrophorum",
+"table": "11",
+"donors": {
+"species": [
+"143387.58",
+"143387.17",
+"859.269"
+],
+"genus": [
+"469615.12",
+"859.268",
+"68766.101"
+],
+"family": [
+"167642.3",
+"544433.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2406,
+"n_pgfam": 2404,
+"share": 0.999168744804655,
+"missing_seq": 0
+},
+"n_contigs": 117,
+"split": "calibrate"
+},
+{
+"target": "2162019.3",
+"mag": false,
+"acc": "GCA_003209895.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Pelagibacterales;f__Pelagibacteraceae;g__Anoxypelagibacter;s__Anoxypelagibacter sp003209895",
+"table": "none",
+"donors": {
+"species": [
+"2162020.3",
+"1667051.1392"
+],
+"genus": [
+"1667051.1483",
+"1667051.1200",
+"1667051.1413"
+],
+"family": [
+"2026775.139",
+"1667051.411"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 992,
+"n_pgfam": 719,
+"share": 0.7247983870967742,
+"missing_seq": 0
+},
+"n_contigs": 27,
+"split": "validate"
+},
+{
+"target": "264462.9",
+"mag": false,
+"acc": "GCF_000196175.1",
+"lineage": "d__Bacteria;p__Bdellovibrionota;c__Bdellovibrionia;o__Bdellovibrionales;f__Bdellovibrionaceae;g__Bdellovibrio;s__Bdellovibrio bacteriovorus",
+"table": "11",
+"donors": {
+"species": [
+"959.69",
+"959.3"
+],
+"genus": [
+"2220073.3",
+"1069642.3",
+"28201.17"
+],
+"family": []
+},
+"dropped": [
+[
+"family",
+"2053517.13",
+"PGFam 1127/3688"
+],
+[
+"family",
+"2026715.160",
+"PGFam 1326/5033"
+],
+[
+"family",
+"2026715.120",
+"PGFam 1086/2954"
+],
+[
+"family",
+"2026715.58",
+"PGFam 1393/3580"
+],
+[
+"family",
+"2026715.162",
+"PGFam 1074/3052"
+],
+[
+"family",
+"2053517.306",
+"PGFam 1001/3207"
+],
+[
+"family",
+"2026715.24",
+"PGFam 1474/3396"
+],
+[
+"family",
+"2026715.156",
+"PGFam 1308/3225"
+]
+],
+"info": {
+"n_cds": 3592,
+"n_pgfam": 3592,
+"share": 1.0,
+"missing_seq": 0
+},
+"n_contigs": 1,
+"split": "calibrate"
+},
+{
+"target": "2487332.3",
+"mag": false,
+"acc": "GCF_024343675.1",
+"lineage": "d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Cytophagales;f__Spirosomataceae;g__Leadbetterella;s__Leadbetterella sp002256295",
+"table": "11",
+"donors": {
+"species": [
+"194250.12",
+"2025967.9"
+],
+"genus": [
+"2025967.10",
+"2026729.144",
+"869394.4"
+],
+"family": [
+"1079859.22",
+"2026729.38"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4652,
+"n_pgfam": 2784,
+"share": 0.5984522785898538,
+"missing_seq": 9
+},
+"n_contigs": 117,
+"split": "calibrate"
+},
+{
+"target": "2951804.5",
+"mag": false,
+"acc": "GCF_023913515.1",
+"lineage": "d__Archaea;p__Halobacteriota;c__Halobacteria;o__Halobacteriales;f__Natrialbaceae;g__Natronococcus;s__Natronococcus zhouii",
+"table": "11",
+"donors": {
+"species": [
+"3252682.3",
+"3252683.3"
+],
+"genus": [
+"2055836.3",
+"694430.4",
+"3037648.3"
+],
+"family": [
+"2961596.5",
+"1293048.3"
+]
+},
+"dropped": [
+[
+"family",
+"2963434.5",
+"PGFam 2065/4298"
+],
+[
+"family",
+"2093806.12",
+"PGFam 1121/3304"
+],
+[
+"family",
+"2963433.5",
+"PGFam 2279/4573"
+]
+],
+"info": {
+"n_cds": 5289,
+"n_pgfam": 2887,
+"share": 0.5458498771034221,
+"missing_seq": 0
+},
+"n_contigs": 3,
+"split": "calibrate"
+},
+{
+"target": "1270.271",
+"mag": false,
+"acc": "GCF_019890915.1",
+"lineage": "d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Actinomycetales;f__Micrococcaceae;g__Micrococcus;s__Micrococcus luteus",
+"table": "11",
+"donors": {
+"species": [
+"2666106.3",
+"1270.638",
+"1270.656"
+],
+"genus": [
+"1271.17",
+"1273.3",
+"2853450.4"
+],
+"family": [
+"3116490.3",
+"516699.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2365,
+"n_pgfam": 2275,
+"share": 0.9619450317124736,
+"missing_seq": 0
+},
+"n_contigs": 2,
+"split": "validate"
+},
+{
+"target": "223786.22",
+"mag": false,
+"acc": "GCA_028116025.1",
+"lineage": "d__Bacteria;p__Campylobacterota;c__Campylobacteria;o__Campylobacterales;f__Hydrogenimonadaceae;g__Hydrogenimonas;s__Hydrogenimonas thermophila",
+"table": "none",
+"donors": {
+"species": [
+"223786.24",
+"223786.23",
+"223786.20"
+],
+"genus": [
+"2268180.175",
+"2268180.188",
+"2231112.13"
+],
+"family": []
+},
+"dropped": [],
+"info": {
+"n_cds": 2582,
+"n_pgfam": 1407,
+"share": 0.5449264136328428,
+"missing_seq": 0
+},
+"n_contigs": 3,
+"split": "calibrate"
+},
+{
+"target": "1526571.4",
+"mag": false,
+"acc": "GCF_002591895.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Alteromonadaceae;g__Lacimicrobium;s__Lacimicrobium alkaliphilum",
+"table": "11",
+"donors": {
+"species": [
+"1526571.11"
+],
+"genus": [
+"1526571.10",
+"2005569.3"
+],
+"family": [
+"2994676.3",
+"485448.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4055,
+"n_pgfam": 2572,
+"share": 0.6342786683107275,
+"missing_seq": 0
+},
+"n_contigs": 51,
+"split": "calibrate"
+},
+{
+"target": "1247510.21",
+"mag": false,
+"acc": "GCF_039544675.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Burkholderiales;f__Burkholderiaceae_B;g__Verticiella;s__Verticiella sediminum",
+"table": "11",
+"donors": {
+"species": [
+"1247510.3"
+],
+"genus": [
+"340361.3",
+"2779529.3",
+"1977564.14"
+],
+"family": [
+"3069727.4",
+"1851544.43"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 5618,
+"n_pgfam": 3462,
+"share": 0.6162335350658598,
+"missing_seq": 0
+},
+"n_contigs": 20,
+"split": "validate"
+},
+{
+"target": "1137095.18",
+"mag": false,
+"acc": "GCF_963872035.1",
+"lineage": "d__Bacteria;p__Cyanobacteriota;c__Cyanobacteriia;o__Cyanobacteriales;f__Nostocaceae;g__Kalymmatonema;s__Kalymmatonema sp002368235",
+"table": "11",
+"donors": {
+"species": [
+"1137095.6"
+],
+"genus": [
+"2005464.3",
+"1939789.3"
+],
+"family": [
+"3036784.3",
+"2741322.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 9655,
+"n_pgfam": 8852,
+"share": 0.9168306576903159,
+"missing_seq": 0
+},
+"n_contigs": 179,
+"split": "calibrate"
+},
+{
+"target": "69968.3",
+"mag": false,
+"acc": "GCF_004359575.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Macrococcus;s__Macrococcus bovicus",
+"table": "11",
+"donors": {
+"species": [
+"69968.12"
+],
+"genus": [
+"69967.4",
+"198482.4",
+"1871621.3"
+],
+"family": [
+"1280.3918",
+"189668.55"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2273,
+"n_pgfam": 1526,
+"share": 0.6713594368675759,
+"missing_seq": 0
+},
+"n_contigs": 46,
+"split": "validate"
+},
+{
+"target": "2690518.3",
+"mag": false,
+"acc": "GCF_013110045.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodobacterales;f__Rhodobacteraceae;g__Rhodophyticola;s__Rhodophyticola oceani",
+"table": "11",
+"donors": {
+"species": [
+"2690544.3",
+"2690635.3",
+"2690500.3"
+],
+"genus": [
+"2763261.3",
+"1852017.4",
+"2680032.3"
+],
+"family": [
+"1978374.22",
+"1948890.9"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4598,
+"n_pgfam": 2873,
+"share": 0.6248368856024359,
+"missing_seq": 0
+},
+"n_contigs": 72,
+"split": "calibrate"
+},
+{
+"target": "648757.17",
+"mag": false,
+"acc": "GCF_016461745.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhizobiales;f__Rhodomicrobiaceae;g__Rhodomicrobium;s__Rhodomicrobium udaipurense",
+"table": "11",
+"donors": {
+"species": [
+"858455.3",
+"1202716.4"
+],
+"genus": [
+"2498452.7",
+"648757.4",
+"2839034.3"
+],
+"family": [
+"1069.4",
+"2952957.3"
+]
+},
+"dropped": [
+[
+"family",
+"1909294.1186",
+"PGFam 1499/3032"
+]
+],
+"info": {
+"n_cds": 4029,
+"n_pgfam": 3279,
+"share": 0.813849590469099,
+"missing_seq": 0
+},
+"n_contigs": 177,
+"split": "calibrate"
+},
+{
+"target": "505252.25",
+"mag": false,
+"acc": "GCF_016819615.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodobacterales;f__Rhodobacteraceae;g__Marivita;s__Marivita cryptomonadis",
+"table": "11",
+"donors": {
+"species": [
+"505252.27",
+"505252.31",
+"505252.33"
+],
+"genus": [
+"1913988.2887",
+"1904441.682",
+"996342.4"
+],
+"family": [
+"2705419.4",
+"1227549.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4915,
+"n_pgfam": 4611,
+"share": 0.9381485249237029,
+"missing_seq": 0
+},
+"n_contigs": 66,
+"split": "validate"
+},
+{
+"target": "2885158.10",
+"mag": false,
+"acc": "GCF_020567705.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Acetobacterales;f__Acetobacteraceae;g__Acidocella;s__Acidocella sp020567705",
+"table": "11",
+"donors": {
+"species": [
+"50710.23"
+],
+"genus": [
+"1970306.3",
+"2026786.406",
+"50710.18"
+],
+"family": [
+"2972766.3",
+"1977087.948"
+]
+},
+"dropped": [
+[
+"family",
+"1909293.369",
+"PGFam 2273/4989"
+]
+],
+"info": {
+"n_cds": 3102,
+"n_pgfam": 2089,
+"share": 0.6734364925854287,
+"missing_seq": 0
+},
+"n_contigs": 71,
+"split": "validate"
+},
+{
+"target": "33030.4",
+"mag": false,
+"acc": "GCF_900454665.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Clostridia;o__Tissierellales;f__Peptoniphilaceae;g__Peptoniphilus;s__Peptoniphilus indolicus",
+"table": "11",
+"donors": {
+"species": [
+"997350.3"
+],
+"genus": [
+"1971214.14",
+"3016343.3",
+"1258.4"
+],
+"family": [
+"2897414.3",
+"33033.143"
+]
+},
+"dropped": [
+[
+"family",
+"2683910.3",
+"PGFam 966/2024"
+]
+],
+"info": {
+"n_cds": 2216,
+"n_pgfam": 2062,
+"share": 0.9305054151624549,
+"missing_seq": 0
+},
+"n_contigs": 4,
+"split": "calibrate"
+},
+{
+"target": "3095030.3",
+"mag": false,
+"acc": "GCF_033843225.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Scandinavium;s__Scandinavium lactucae",
+"table": "11",
+"donors": {
+"species": [
+"3095029.3",
+"3095028.3",
+"3095027.3"
+],
+"genus": [
+"299767.451",
+"1851514.4",
+"2489522.3"
+],
+"family": [
+"399969.3",
+"562.124925"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4415,
+"n_pgfam": 3930,
+"share": 0.8901472253680635,
+"missing_seq": 0
+},
+"n_contigs": 45,
+"split": "calibrate"
+},
+{
+"target": "1808955.6",
+"mag": false,
+"acc": "GCF_016908955.1",
+"lineage": "d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__SA4;g__Bacillus_BS;s__Bacillus_BS mesophilus",
+"table": "11",
+"donors": {
+"species": [
+"1808955.3"
+],
+"genus": [
+"1409.134",
+"2607061.3",
+"2901866.4"
+],
+"family": [
+"1437434.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 4407,
+"n_pgfam": 2736,
+"share": 0.6208304969366917,
+"missing_seq": 0
+},
+"n_contigs": 22,
+"split": "validate"
+},
+{
+"target": "758.35",
+"mag": false,
+"acc": "GCF_004795475.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Pasteurellaceae;g__Rodentibacter;s__Rodentibacter pneumotropicus",
+"table": "11",
+"donors": {
+"species": [
+"758.24",
+"758.39",
+"758.29"
+],
+"genus": [
+"1908258.3",
+"1908525.3",
+"1908266.3"
+],
+"family": [
+"1443036.4",
+"733.3"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 2240,
+"n_pgfam": 2173,
+"share": 0.9700892857142858,
+"missing_seq": 0
+},
+"n_contigs": 188,
+"split": "validate"
+},
+{
+"target": "2162561.3",
+"mag": false,
+"acc": "GCA_003213495.1",
+"lineage": "d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Magnimaribacterales;f__D2472;g__SAR86A;s__SAR86A sp003213495",
+"table": "none",
+"donors": {
+"species": [
+"648174.47"
+],
+"genus": [
+"648174.286",
+"648174.243",
+"648174.421"
+],
+"family": [
+"648174.708",
+"1913989.4803"
+]
+},
+"dropped": [
+[
+"family",
+"1913989.1919",
+"PGFam 806/1666"
+]
+],
+"info": {
+"n_cds": 1321,
+"n_pgfam": 762,
+"share": 0.5768357305071915,
+"missing_seq": 0
+},
+"n_contigs": 2,
+"split": "calibrate"
+},
+{
+"target": "2971256.3",
+"mag": false,
+"acc": "GCF_025384745.1",
+"lineage": "d__Bacteria;p__Spirochaetota;c__Leptospiria;o__Leptospirales;f__Leptospiraceae;g__Leptospira_A;s__Leptospira_A montravelensis",
+"table": "11",
+"donors": {
+"species": [
+"2484961.5",
+"2484961.4"
+],
+"genus": [
+"1193500.7",
+"2484931.4",
+"1249483.3"
+],
+"family": [
+"2026757.107",
+"409998.13"
+]
+},
+"dropped": [
+[
+"family",
+"2026757.111",
+"PGFam 1588/4830"
+]
+],
+"info": {
+"n_cds": 4042,
+"n_pgfam": 3523,
+"share": 0.8715982187036121,
+"missing_seq": 0
+},
+"n_contigs": 32,
+"split": "validate"
+},
+{
+"target": "561176.4",
+"mag": false,
+"acc": "GCF_001708125.1",
+"lineage": "d__Bacteria;p__Actinomycetota;c__Actinomycetes;o__Jiangellales;f__Jiangellaceae;g__Jiangella;s__Jiangella alba",
+"table": "11",
+"donors": {
+"species": [
+"561176.5"
+],
+"genus": [
+"702383.7",
+"2530374.3",
+"1524084.3"
+],
+"family": [
+"2768363.23",
+"2768363.9"
+]
+},
+"dropped": [],
+"info": {
+"n_cds": 7165,
+"n_pgfam": 7163,
+"share": 0.9997208653175157,
+"missing_seq": 0
+},
+"n_contigs": 33,
+"split": "validate"
+}
+]

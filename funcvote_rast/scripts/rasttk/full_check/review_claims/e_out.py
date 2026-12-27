@@ -1,0 +1,11 @@
+import numpy as np,pandas as pd,warnings; warnings.simplefilter("ignore")
+pd.set_option("display.width",280,"display.max_columns",50,"display.max_colwidth",110)
+G=pd.read_parquet("genomes_x.parquet"); G["tax"]=G.taxonomy.fillna(G.taxonomy_r232_via_twin); 
+rk=G.tax.str.split(";",expand=True).iloc[:,:7]; rk.columns=list("dpcofgs"); G=G.join(rk.apply(lambda x:x.str.strip()))
+G.to_parquet("genomes_t.parquet"); print("with taxonomy",G.tax.notna().sum(),G.tax.isna().groupby(G.source).sum().to_dict())
+lo=G[G.pn<.1]; print("<10% named:",len(lo),lo.source.value_counts().to_dict(),"tax missing",lo.tax.isna().groupby(lo.source).sum().to_dict()); print(lo[lo.tax.notna()][["genome_id","source","r_n","dens","mean_full","ribo","pn","tax","organism_name_ncbi"]].to_string())
+sp=G[(G.source=="SPIRE")&G.tax.isna()]; print("SPIRE no tax",len(sp),"named share quantiles",sp.pn.quantile([0,.1,.25,.5,.75,.9,1]).round(3).to_dict(),"with >=10%",(sp.pn>=.1).sum(),"with>=30%",(sp.pn>=.3).sum(),"ribo median",sp.ribo.median(),"dens",sp.dens.median())
+print(sp[sp.pn>=.1][["genome_id","r_n","bp","dens","mean_full","short","ribo","pn","domain"]].sort_values("pn").to_string())
+for a,b in ((.1,.15),(.15,.2),(.2,.25),(.25,.3)): x=G[(G.pn>=a)&(G.pn<b)]; print(a,b,len(x),x.source.value_counts().to_dict(),"no tax",x.tax.isna().sum(),x.p.value_counts().head(6).to_dict())
+x=G[(G.pn<.2)&(G.pn>=.1)]; print(x.groupby(["d","p","c"]).size().sort_values(ascending=False).head(20))
+print("eukaryote-like: dens<.7",(G.dens<.7).sum(),(G[G.dens<.7].code.value_counts().to_dict())); print(G[G.dens<.7][["genome_id","source","code","r_n","bp","dens","kbdl_coding_density","mean_full","part","ribo","pn","tax"]].sort_values("dens").head(45).to_string())

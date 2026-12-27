@@ -1,0 +1,122 @@
+{
+ "A1": {
+  "genomes": 40,
+  "seconds_median": 1.7,
+  "seconds_mean": 1.82,
+  "exact": 0.9518,
+  "norm": 0.9518,
+  "roles": 0.9518,
+  "ec": 0.9935,
+  "rxn": 0.9916,
+  "other_empty": 0.048,
+  "other_hyp": 0.0,
+  "rxn_metabolic": 0.9772,
+  "n": 67417,
+  "n_metabolic": 24800,
+  "blank_or_hypothetical": 0.048,
+  "exact_median": 0.9824999999999999,
+  "exact_min": 0.788,
+  "strata": {
+   "hi|new": 0.9601,
+   "hi|old": 0.9996,
+   "lo|new": 0.9875,
+   "lo|old": 0.8948
+  },
+  "pgfam": {
+   "n": 86760,
+   "same": 0.0,
+   "none": 1.0,
+   "diff": 0.0
+  }
+ },
+ "A2": {
+  "genomes": 40,
+  "seconds_median": 24.25,
+  "seconds_mean": 27.23,
+  "exact": 0.9537,
+  "norm": 0.9537,
+  "roles": 0.9537,
+  "ec": 0.9935,
+  "rxn": 0.9916,
+  "other_empty": 0.0461,
+  "other_hyp": 0.0,
+  "rxn_metabolic": 0.9773,
+  "n": 67417,
+  "n_metabolic": 24800,
+  "blank_or_hypothetical": 0.0461,
+  "exact_median": 0.98305,
+  "exact_min": 0.7901,
+  "strata": {
+   "hi|new": 0.9602,
+   "hi|old": 0.9998,
+   "lo|new": 0.991,
+   "lo|old": 0.8948
+  },
+  "pgfam": {
+   "n": 86760,
+   "same": 0.9878400184416782,
+   "none": 0.012044721069617336,
+   "diff": 0.0001152604887044721
+  }
+ },
+ "A3": {
+  "genomes": 40,
+  "seconds_median": 4.75,
+  "seconds_mean": 5.3,
+  "exact": 0.9748,
+  "norm": 0.9748,
+  "roles": 0.9748,
+  "ec": 0.9981,
+  "rxn": 0.997,
+  "other_empty": 0.0214,
+  "other_hyp": 0.0001,
+  "rxn_metabolic": 0.9918,
+  "n": 67417,
+  "n_metabolic": 24842,
+  "blank_or_hypothetical": 0.0216,
+  "exact_median": 0.9893000000000001,
+  "exact_min": 0.8548,
+  "strata": {
+   "hi|new": 0.9732,
+   "hi|old": 0.9998,
+   "lo|new": 0.9932,
+   "lo|old": 0.9759
+  },
+  "pgfam": {
+   "n": 86760,
+   "same": 0.0,
+   "none": 1.0,
+   "diff": 0.0
+  }
+ },
+ "A4": {
+  "genomes": 40,
+  "seconds_median": 7.45,
+  "seconds_mean": 8.17,
+  "exact": 0.9747,
+  "norm": 0.9747,
+  "roles": 0.9748,
+  "ec": 0.9981,
+  "rxn": 0.9969,
+  "other_empty": 0.0214,
+  "other_hyp": 0.0001,
+  "rxn_metabolic": 0.9916,
+  "n": 67417,
+  "n_metabolic": 24844,
+  "blank_or_hypothetical": 0.0216,
+  "exact_median": 0.9884,
+  "exact_min": 0.8555,
+  "strata": {
+   "hi|new": 0.9726,
+   "hi|old": 0.9996,
+   "lo|new": 0.9934,
+   "lo|old": 0.9759
+  },
+  "pgfam": {
+   "n": 86760,
+   "same": 0.9878169663439373,
+   "none": 0.012044721069617336,
+   "diff": 0.00013831258644536652
+  }
+ }
+}

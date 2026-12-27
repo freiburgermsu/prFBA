@@ -1,0 +1,126 @@
+{
+ "GTDB r232 species reps": {
+  "n": 199923,
+  "1 genus as written": [
+   38309,
+   0.1916
+  ],
+  "2 genus after dropping the suffix": [
+   5784,
+   0.0289
+  ],
+  "3 another genus of the family": [
+   56844,
+   0.2843
+  ],
+  "4 another genus of the order": [
+   26542,
+   0.1328
+  ],
+  "5 another genus of the class": [
+   31664,
+   0.1584
+  ],
+  "6 another genus of the phylum": [
+   12681,
+   0.0634
+  ],
+  "7 nothing in the phylum": [
+   28099,
+   0.1405
+  ]
+ },
+ "r232 reps BV-BRC has not annotated": {
+  "n": 14999,
+  "1 genus as written": [
+   1938,
+   0.1292
+  ],
+  "2 genus after dropping the suffix": [
+   242,
+   0.0161
+  ],
+  "3 another genus of the family": [
+   4707,
+   0.3138
+  ],
+  "4 another genus of the order": [
+   2479,
+   0.1653
+  ],
+  "5 another genus of the class": [
+   3310,
+   0.2207
+  ],
+  "6 another genus of the phylum": [
+   1158,
+   0.0772
+  ],
+  "7 nothing in the phylum": [
+   1165,
+   0.0777
+  ]
+ },
+ "Salterns MAGs (2026 reassembly)": {
+  "n": 1324,
+  "1 genus as written": [
+   120,
+   0.0906
+  ],
+  "2 genus after dropping the suffix": [
+   7,
+   0.0053
+  ],
+  "3 another genus of the family": [
+   355,
+   0.2681
+  ],
+  "4 another genus of the order": [
+   402,
+   0.3036
+  ],
+  "5 another genus of the class": [
+   175,
+   0.1322
+  ],
+  "6 another genus of the phylum": [
+   38,
+   0.0287
+  ],
+  "7 nothing in the phylum": [
+   227,
+   0.1715
+  ]
+ },
+ "GROW MAGs (2026 assembly)": {
+  "n": 2202,
+  "1 genus as written": [
+   323,
+   0.1467
+  ],
+  "2 genus after dropping the suffix": [
+   41,
+   0.0186
+  ],
+  "3 another genus of the family": [
+   1001,
+   0.4546
+  ],
+  "4 another genus of the order": [
+   236,
+   0.1072
+  ],
+  "5 another genus of the class": [
+   397,
+   0.1803
+  ],
+  "6 another genus of the phylum": [
+   74,
+   0.0336
+  ],
+  "7 nothing in the phylum": [
+   130,
+   0.059
+  ]
+ }
+}

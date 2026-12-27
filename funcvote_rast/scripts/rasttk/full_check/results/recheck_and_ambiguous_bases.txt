@@ -1,0 +1,7 @@
+Copied by hand on 2026-12-23 from the session's screen output; the original logs were in the server's plan/recheck folder, which was deleted before they were saved.
+
+1. 60 packs annotated a second time (list: recheck_packs.tsv; the 20 with the fewest kmer_v2 names among packs with fewer than 200 rehearsal proteins: recheck_low.txt; 40 random ones), 12 containers, 3:07 to 3:09 PM CST:
+   DONE 60 of 60 packs, 0 without a result, exit code 0
+   packs, proteins, different names, of these not kmer_v1-against-blank: {'low': [20, 400000, 20, 0], 'random': [40, 800000, 182, 0]}   most in one pack (13, 'p000351')
+2. The 339 proteins that differ from the second extraction, translated again from the raw contigs (ambig.py, diff.tsv):
+   339 genes; {(X rule gives ours, degenerate translation gives the other): 339}   ambiguous codons min 2

@@ -1,0 +1,110 @@
+{
+ "all": {
+  "metabolic_gate": [
+   90,
+   50
+  ],
+  "validation_metabolic_only": {
+   "borrowed": 19688.0,
+   "agree": 0.9939746187480004,
+   "lo": 0.9910196471821076,
+   "hi": 0.9963975557238031
+  },
+  "frozen": {
+   "agree": 0.9942159288925334,
+   "lo": 0.9913522452896993,
+   "hi": 0.9964369400249938,
+   "borrowed": 83677,
+   "rxn_lost_median": 11.0,
+   "rxn_gained_median": 1.0,
+   "rxn_lost_share": 0.030646063788576594,
+   "jac_median": 0.9779411764705883,
+   "jac_ge_99": 8,
+   "jac_min": 0.8571428571428571
+  },
+  "combined": {
+   "agree": 0.9941466690021603,
+   "lo": 0.9912952048173574,
+   "hi": 0.9963754626790722,
+   "borrowed": 83907,
+   "rxn_lost_median": 9.0,
+   "rxn_gained_median": 1.0,
+   "rxn_lost_share": 0.024577110145052296,
+   "jac_median": 0.9816357577513765,
+   "jac_ge_99": 11,
+   "jac_min": 0.8718487394957983
+  }
+ },
+ "species": {
+  "metabolic_gate": [
+   30,
+   50
+  ],
+  "validation_metabolic_only": {
+   "borrowed": 19476.0,
+   "agree": 0.9967651498813889,
+   "lo": 0.9950704932748282,
+   "hi": 0.9981821611129279
+  },
+  "frozen": {
+   "agree": 0.9947590191027798,
+   "lo": 0.9920515586370381,
+   "hi": 0.9968698865186122,
+   "borrowed": 82349,
+   "rxn_lost_median": 16.0,
+   "rxn_gained_median": 1.0,
+   "rxn_lost_share": 0.039943184263762754,
+   "jac_median": 0.9758096169138621,
+   "jac_ge_99": 8,
+   "jac_min": 0.7270788912579957
+  },
+  "combined": {
+   "agree": 0.9945462898469108,
+   "lo": 0.9917825915844528,
+   "hi": 0.9967110954731393,
+   "borrowed": 82681,
+   "rxn_lost_median": 11.0,
+   "rxn_gained_median": 1.0,
+   "rxn_lost_share": 0.03030172599319933,
+   "jac_median": 0.9774877735493805,
+   "jac_ge_99": 9,
+   "jac_min": 0.7702127659574468
+  }
+ },
+ "genus": {
+  "metabolic_gate": [
+   95,
+   50
+  ],
+  "validation_metabolic_only": {
+   "borrowed": 4666.0,
+   "agree": 0.9920464316423044,
+   "lo": 0.9868870410104191,
+   "hi": 0.997307068208614
+  },
+  "frozen": {
+   "agree": 0.9599604661318868,
+   "lo": 0.9509632619613015,
+   "hi": 0.9695061494346273,
+   "borrowed": 46168,
+   "rxn_lost_median": 173.5,
+   "rxn_gained_median": 2.0,
+   "rxn_lost_share": 0.2400895278267981,
+   "jac_median": 0.762233457049717,
+   "jac_ge_99": 0,
+   "jac_min": 0.2161764705882353
+  },
+  "combined": {
+   "agree": 0.9599568342020067,
+   "lo": 0.9509796000477722,
+   "hi": 0.9694923367434319,
+   "borrowed": 46214,
+   "rxn_lost_median": 173.0,
+   "rxn_gained_median": 2.0,
+   "rxn_lost_share": 0.23914259888951062,
+   "jac_median": 0.7625767752198311,
+   "jac_ge_99": 0,
+   "jac_min": 0.2161764705882353
+  }
+ }
+}

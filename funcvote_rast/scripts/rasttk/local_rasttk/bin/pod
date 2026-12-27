@@ -1,0 +1,9 @@
+#!/bin/bash
+# Rootless podman for an account without a subuid range (-> single mapping). Image storage must be on a local disk: NFS cannot hold it
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+# no kernel session key per container: 200 per user is the limit, and a pool used it up on 2026-12-22
+export CONTAINERS_CONF_OVERRIDE=${RASTTK_ROOT:?}/cfg/containers_override.conf
+cd /tmp
+exec nice -n 10 podman --root ${RASTTK_SCRATCH:?}/podman/storage_ovl --runroot $XDG_RUNTIME_DIR/podman-run3 \
+  --storage-driver overlay --storage-opt overlay.mount_program=/usr/bin/fuse-overlayfs \
+  --storage-opt overlay.ignore_chown_errors=true "$@"

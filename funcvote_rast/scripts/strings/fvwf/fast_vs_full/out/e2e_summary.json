@@ -1,0 +1,218 @@
+{
+ "E2E_vs_BV": {
+  "exact": 0.9962,
+  "norm": 0.9962,
+  "roles": 0.9963,
+  "ec": 0.9991,
+  "rxn": 0.999,
+  "other_empty": 0.0003,
+  "other_hyp": 0.0001,
+  "rxn_metabolic": 0.9974,
+  "n": 65029,
+  "n_metabolic": 24162
+ },
+ "B1_vs_BV": {
+  "exact": 0.9957,
+  "norm": 0.9957,
+  "roles": 0.9957,
+  "ec": 0.9991,
+  "rxn": 0.9991,
+  "other_empty": 0.0006,
+  "other_hyp": 0.0002,
+  "rxn_metabolic": 0.9974,
+  "n": 66588,
+  "n_metabolic": 24616
+ },
+ "E2E_vs_B1": {
+  "exact": 0.999,
+  "norm": 0.999,
+  "roles": 0.999,
+  "ec": 0.9998,
+  "rxn": 0.9998,
+  "other_empty": 0.0007,
+  "other_hyp": 0.0,
+  "rxn_metabolic": 0.9995,
+  "n": 67253,
+  "n_metabolic": 24758
+ },
+ "A3n_vs_BV": {
+  "exact": 0.9938,
+  "norm": 0.9938,
+  "roles": 0.9938,
+  "ec": 0.999,
+  "rxn": 0.9989,
+  "other_empty": 0.0019,
+  "other_hyp": 0.0002,
+  "rxn_metabolic": 0.9971,
+  "n": 67417,
+  "n_metabolic": 24847
+ },
+ "A3n_vs_B1": {
+  "exact": 0.9991,
+  "norm": 0.9991,
+  "roles": 0.9991,
+  "ec": 0.9999,
+  "rxn": 0.9998,
+  "other_empty": 0.0006,
+  "other_hyp": 0.0,
+  "rxn_metabolic": 0.9995,
+  "n": 68512,
+  "n_metabolic": 25160
+ },
+ "pooled": {
+  "bv_noseq": 208,
+  "bv_noseq_named": 109,
+  "bv_genes": 128564,
+  "bv_distinct": 127454,
+  "e2e_genes": 120775,
+  "b1_genes": 128263,
+  "e2e_match_bv": 114835,
+  "b1_match_bv": 125237,
+  "e2e_match_b1": 115584,
+  "bv_named": 67526,
+  "bv_named_nomatch_e2e": 2497,
+  "bv_named_nomatch_b1": 938,
+  "e2e_named": 68970,
+  "b1_named": 69493,
+  "shared_e2e_b1": 115584,
+  "shared_same": 115489
+ },
+ "match_share_median": {
+  "e2e": 0.9218002730478336,
+  "e2e_min": 0.7567853366231935,
+  "b1": 0.9871010014555196,
+  "b1_min": 0.8914346140289038
+ },
+ "time": {
+  "t_pyrodigal": {
+   "median": 1.025,
+   "mean": 1.3,
+   "max": 5.27,
+   "total": 52
+  },
+  "t_server": {
+   "median": 6.15,
+   "mean": 10.4,
+   "max": 58.8,
+   "total": 415
+  },
+  "t_b1": {
+   "median": 307.4,
+   "mean": 345.1,
+   "max": 714.9,
+   "total": 13805
+  },
+  "t_a3n": {
+   "median": 11.1,
+   "mean": 26.9,
+   "max": 280.6,
+   "total": 1076
+  }
+ },
+ "sets_median": {
+  "E2E": {
+   "n_ref": 1210.0,
+   "n_oth": 1272.0,
+   "lost": 10.0,
+   "gained": 24.0,
+   "str_jac": 0.9595255159331031,
+   "rxn_ref": 727.5,
+   "rxn_lost": 0.0,
+   "rxn_gained": 12.0,
+   "rxn_jac": 0.9806528406205048
+  },
+  "B1": {
+   "n_ref": 1210.0,
+   "n_oth": 1273.0,
+   "lost": 5.0,
+   "gained": 26.0,
+   "str_jac": 0.960714221720511,
+   "rxn_ref": 727.5,
+   "rxn_lost": 0.0,
+   "rxn_gained": 12.5,
+   "rxn_jac": 0.9806528406205048
+  },
+  "A3n": {
+   "n_ref": 1210.0,
+   "n_oth": 1274.0,
+   "lost": 3.5,
+   "gained": 24.5,
+   "str_jac": 0.9621860819058942,
+   "rxn_ref": 727.5,
+   "rxn_lost": 0.0,
+   "rxn_gained": 12.5,
+   "rxn_jac": 0.9814748412354766
+  },
+  "A3": {
+   "n_ref": 1210.0,
+   "n_oth": 1240.5,
+   "lost": 10.0,
+   "gained": 22.0,
+   "str_jac": 0.9534197187960958,
+   "rxn_ref": 727.5,
+   "rxn_lost": 1.0,
+   "rxn_gained": 10.5,
+   "rxn_jac": 0.9768740987001926
+  },
+  "E2Evs1": {
+   "n_ref": 1273.0,
+   "n_oth": 1272.0,
+   "lost": 5.0,
+   "gained": 3.0,
+   "str_jac": 0.9933526773753263,
+   "rxn_ref": 733.0,
+   "rxn_lost": 0.0,
+   "rxn_gained": 0.0,
+   "rxn_jac": 1.0
+  }
+ },
+ "sets_total": {
+  "E2E": {
+   "n_ref": 51924,
+   "lost": 581,
+   "gained": 1677,
+   "rxn_ref": 29563,
+   "rxn_lost": 68,
+   "rxn_gained": 698
+  },
+  "B1": {
+   "n_ref": 51924,
+   "lost": 465,
+   "gained": 1653,
+   "rxn_ref": 29563,
+   "rxn_lost": 51,
+   "rxn_gained": 683
+  },
+  "A3n": {
+   "n_ref": 51924,
+   "lost": 414,
+   "gained": 1607,
+   "rxn_ref": 29563,
+   "rxn_lost": 40,
+   "rxn_gained": 672
+  },
+  "A3": {
+   "n_ref": 51924,
+   "lost": 1177,
+   "gained": 1354,
+   "rxn_ref": 29563,
+   "rxn_lost": 149,
+   "rxn_gained": 662
+  },
+  "E2Evs1": {
+   "n_ref": 53112,
+   "lost": 244,
+   "gained": 152,
+   "rxn_ref": 30195,
+   "rxn_lost": 37,
+   "rxn_gained": 35
+  }
+ },
+ "genomes_same_rxns": {
+  "E2E": 4,
+  "B1": 6,
+  "A3n": 8,
+  "A3": 5,
+  "E2Evs1": 22
+ }
+}

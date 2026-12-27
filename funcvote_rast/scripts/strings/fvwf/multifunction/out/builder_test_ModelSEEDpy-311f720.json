@@ -1,0 +1,126 @@
+{
+ "modelseedpy": "/home/freiburger/Documents/ModelSEEDpy-311f720/modelseedpy",
+ "split_in__aSearch": false,
+ "cases": {
+  "/": {
+   "string": "FMN adenylyltransferase (EC 2.7.7.2) / Riboflavin kinase (EC 2.7.1.26)",
+   "gf_core_whole": [],
+   "split": [
+    "rxn00122_c0",
+    "rxn00392_c0"
+   ],
+   "rastclient_terms": [
+    "FMN adenylyltransferase (EC 2.7.7.2)",
+    "Riboflavin kinase (EC 2.7.1.26)"
+   ],
+   "rastclient": [
+    "rxn00122_c0",
+    "rxn00392_c0"
+   ],
+   "cobrakbase_terms": [
+    "FMN adenylyltransferase (EC 2.7.7.2)",
+    "Riboflavin kinase (EC 2.7.1.26)"
+   ],
+   "cobrakbase": [
+    "rxn00122_c0",
+    "rxn00392_c0"
+   ]
+  },
+  "@": {
+   "string": "Glutamate N-acetyltransferase (EC 2.3.1.35) @ N-acetylglutamate synthase (EC 2.3.1.1)",
+   "gf_core_whole": [],
+   "split": [
+    "rxn00192_c0",
+    "rxn01636_c0"
+   ],
+   "rastclient_terms": [
+    "Glutamate N-acetyltransferase (EC 2.3.1.35)",
+    " N-acetylglutamate synthase (EC 2.3.1.1)"
+   ],
+   "rastclient": [
+    "rxn00192_c0",
+    "rxn01636_c0"
+   ],
+   "cobrakbase_terms": [
+    "Glutamate N-acetyltransferase (EC 2.3.1.35)",
+    "N-acetylglutamate synthase (EC 2.3.1.1)"
+   ],
+   "cobrakbase": [
+    "rxn00192_c0",
+    "rxn01636_c0"
+   ]
+  },
+  ";": {
+   "string": "3-hydroxyacyl-CoA dehydrogenase (EC 1.1.1.35); 3-hydroxybutyryl-CoA epimerase (EC 5.1.2.3)",
+   "gf_core_whole": [],
+   "split": [
+    "rxn01451_c0",
+    "rxn02345_c0",
+    "rxn02933_c0",
+    "rxn03239_c0",
+    "rxn03242_c0",
+    "rxn03244_c0",
+    "rxn03246_c0",
+    "rxn03249_c0",
+    "rxn04750_c0",
+    "rxn06777_c0"
+   ],
+   "rastclient_terms": [
+    "3-hydroxyacyl-CoA dehydrogenase (EC 1.1.1.35)",
+    "3-hydroxybutyryl-CoA epimerase (EC 5.1.2.3)"
+   ],
+   "rastclient": [
+    "rxn01451_c0",
+    "rxn02345_c0",
+    "rxn02933_c0",
+    "rxn03239_c0",
+    "rxn03242_c0",
+    "rxn03244_c0",
+    "rxn03246_c0",
+    "rxn03249_c0",
+    "rxn04750_c0",
+    "rxn06777_c0"
+   ],
+   "cobrakbase_terms": [
+    "3-hydroxyacyl-CoA dehydrogenase (EC 1.1.1.35)",
+    "3-hydroxybutyryl-CoA epimerase (EC 5.1.2.3)"
+   ],
+   "cobrakbase": [
+    "rxn01451_c0",
+    "rxn02345_c0",
+    "rxn02933_c0",
+    "rxn03239_c0",
+    "rxn03242_c0",
+    "rxn03244_c0",
+    "rxn03246_c0",
+    "rxn03249_c0",
+    "rxn04750_c0",
+    "rxn06777_c0"
+   ]
+  },
+  "/ (whole role)": {
+   "string": "Methylenetetrahydrofolate dehydrogenase (NADP+) (EC 1.5.1.5) / Methenyltetrahydrofolate cyclohydrolase (EC 3.5.4.9)",
+   "gf_core_whole": [],
+   "split": [
+    "rxn00907_c0",
+    "rxn01211_c0"
+   ],
+   "rastclient_terms": [
+    "Methylenetetrahydrofolate dehydrogenase (NADP+) (EC 1.5.1.5)",
+    "Methenyltetrahydrofolate cyclohydrolase (EC 3.5.4.9)"
+   ],
+   "rastclient": [
+    "rxn00907_c0",
+    "rxn01211_c0"
+   ],
+   "cobrakbase_terms": [
+    "Methenyltetrahydrofolate cyclohydrolase (EC 3.5.4.9)",
+    "Methylenetetrahydrofolate dehydrogenase (NADP+) (EC 1.5.1.5)"
+   ],
+   "cobrakbase": [
+    "rxn00907_c0",
+    "rxn01211_c0"
+   ]
+  }
+ }
+}

@@ -1,0 +1,3152 @@
+{
+ "pooled": {
+  "local_proteins_vs_bvbrc": {
+   "exact": 0.9734,
+   "norm": 0.9734,
+   "roles": 0.9734,
+   "ec": 0.998,
+   "rxn": 0.9969,
+   "other_empty": 0.0227,
+   "other_hyp": 0.0001,
+   "rxn_metabolic": 0.9916,
+   "n": 67417,
+   "n_metabolic": 24843
+  },
+  "seedA3_vs_bvbrc": {
+   "exact": 0.9748,
+   "norm": 0.9748,
+   "roles": 0.9748,
+   "ec": 0.9981,
+   "rxn": 0.997,
+   "other_empty": 0.0214,
+   "other_hyp": 0.0001,
+   "rxn_metabolic": 0.9918,
+   "n": 67417,
+   "n_metabolic": 24842
+  },
+  "seedA3_realname_vs_bvbrc": {
+   "exact": 0.9938,
+   "norm": 0.9938,
+   "roles": 0.9938,
+   "ec": 0.999,
+   "rxn": 0.9989,
+   "other_empty": 0.0019,
+   "other_hyp": 0.0002,
+   "rxn_metabolic": 0.9971,
+   "n": 67417,
+   "n_metabolic": 24847
+  },
+  "local_contigs_vs_bvbrc": {
+   "exact": 0.9753,
+   "norm": 0.9753,
+   "roles": 0.9754,
+   "ec": 0.9982,
+   "rxn": 0.9971,
+   "other_empty": 0.0212,
+   "other_hyp": 0.0001,
+   "rxn_metabolic": 0.9922,
+   "n": 66591,
+   "n_metabolic": 24616
+  },
+  "seedB1_vs_bvbrc": {
+   "exact": 0.9957,
+   "norm": 0.9957,
+   "roles": 0.9957,
+   "ec": 0.9991,
+   "rxn": 0.9991,
+   "other_empty": 0.0006,
+   "other_hyp": 0.0002,
+   "rxn_metabolic": 0.9974,
+   "n": 66588,
+   "n_metabolic": 24616
+  }
+ },
+ "local_vs_A3": {
+  "n": 128356,
+  "same_name": 67730,
+  "both_unnamed": 60435,
+  "only_seed_names": 132,
+  "only_local_names": 54,
+  "different_name": 5
+ },
+ "examples": {
+  "only_seed_names": [
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.772",
+    "Phage internal (core) protein"
+   ],
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.1905",
+    "ABC transporter ATP-binding protein"
+   ],
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.1909",
+    "Phage endopeptidase"
+   ],
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.2139",
+    "Phage helicase, polymerase, or exonuclease (ACLAME 182)"
+   ],
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.2335",
+    "cAMP-binding proteins - catabolite gene activator and regulatory subunit of cAMP-dependent protein kinases"
+   ],
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.2531",
+    "Phosphoribosylaminoimidazole-succinocarboxamide synthase (EC 6.3.2.6)"
+   ],
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.2659",
+    "Phage protein"
+   ],
+   [
+    "1121395.3",
+    "fig|1121395.3.peg.3380",
+    "Radical SAM"
+   ],
+   [
+    "1121395.3",
+    "fig|1121395.3.peg.2447",
+    "Phage protein (ACLAME 453)"
+   ],
+   [
+    "1121395.3",
+    "fig|1121395.3.peg.3790",
+    "Phage protein"
+   ],
+   [
+    "1121395.3",
+    "fig|1121395.3.peg.179",
+    "Phage integrase, site-specific tyrosine recombinase"
+   ],
+   [
+    "114652.24",
+    "fig|114652.24.peg.184",
+    "Heme efflux system ATPase HrtA"
+   ]
+  ],
+  "only_local_names": [
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.2359",
+    "Mobile element protein"
+   ],
+   [
+    "1047013.8",
+    "fig|1047013.8.peg.2946",
+    "amine oxidase, putative"
+   ],
+   [
+    "1307457.3",
+    "fig|1307457.3.peg.2208",
+    "putative cytochrome P450 hydroxylase"
+   ],
+   [
+    "1334116.15",
+    "fig|1334116.15.peg.914",
+    "Phage tail length tape-measure protein"
+   ],
+   [
+    "1334116.15",
+    "fig|1334116.15.peg.1829",
+    "NADH-ubiquinone oxidoreductase chain N (EC 1.6.5.3)"
+   ],
+   [
+    "1423815.3",
+    "fig|1423815.3.peg.8",
+    "DNA double-strand break repair Rad50 ATPase"
+   ],
+   [
+    "1423815.3",
+    "fig|1423815.3.peg.919",
+    "NADPH-flavin oxidoreductase"
+   ],
+   [
+    "1742973.5",
+    "fig|1742973.5.peg.290",
+    "glycosyl transferase, family 2"
+   ],
+   [
+    "1742973.5",
+    "fig|1742973.5.peg.629",
+    "Glutathione-regulated potassium-efflux system protein KefB"
+   ],
+   [
+    "1742973.5",
+    "fig|1742973.5.peg.2649",
+    "Possible epoxide hydrolase-related protein"
+   ],
+   [
+    "1797195.3",
+    "fig|1797195.3.peg.177",
+    "Nucleoside-diphosphate-sugar epimerases"
+   ],
+   [
+    "1797199.3",
+    "fig|1797199.3.peg.1776",
+    "FIG011178: rRNA methylase"
+   ]
+  ],
+  "different_name": [
+   [
+    "1742973.5",
+    "fig|1742973.5.peg.704",
+    "sigma-54-dependent transcriptional regulator",
+    "Two-component transcriptional response regulator, AtoC family"
+   ],
+   [
+    "2498121.3",
+    "fig|2498121.3.peg.159",
+    "LmbE family protein",
+    "LmbE-like protein"
+   ],
+   [
+    "2692584.3",
+    "fig|2692584.3.peg.3547",
+    "ABC transporter, ATP-binding protein",
+    "Efflux ABC transporter, ATP-binding protein"
+   ],
+   [
+    "397291.7",
+    "fig|397291.7.peg.1253",
+    "Bactoprenol glucosyl transferase (EC 2.4.1.-)",
+    "Bactoprenol glucosyl transferase (EC 2.4.1.-); Glycosyltransferase, group 2 family protein"
+   ],
+   [
+    "397291.7",
+    "fig|397291.7.peg.5141",
+    "Possible elongation subunit of DNA-dependent DNA polymerase",
+    "Predicted exonuclease"
+   ]
+  ]
+ },
+ "per_genome": {
+  "1047013.8": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9957,
+    "norm": 0.9957,
+    "roles": 0.9957,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0043,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1170,
+    "n_metabolic": 474
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9983,
+    "norm": 0.9983,
+    "roles": 0.9983,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0017,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1170,
+    "n_metabolic": 474
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9974,
+    "norm": 0.9974,
+    "roles": 0.9974,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0026,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1170,
+    "n_metabolic": 474
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9923,
+    "norm": 0.9923,
+    "roles": 0.9923,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0077,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1170,
+    "n_metabolic": 474,
+    "cds": 3032,
+    "md5_in_bvbrc": 3030,
+    "bvbrc_cds": 3030
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1170,
+    "n_metabolic": 474,
+    "cds": 3030,
+    "md5_in_bvbrc": 3030,
+    "bvbrc_cds": 3030
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2998,
+    "B1": 2996,
+    "shared": 2996
+   }
+  },
+  "1121395.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3734,
+    "n_metabolic": 1095
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3734,
+    "n_metabolic": 1095
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3734,
+    "n_metabolic": 1095
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3725,
+    "n_metabolic": 1094,
+    "cds": 5679,
+    "md5_in_bvbrc": 5650,
+    "bvbrc_cds": 5678
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3721,
+    "n_metabolic": 1090,
+    "cds": 5677,
+    "md5_in_bvbrc": 5646,
+    "bvbrc_cds": 5678
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 5674,
+    "B1": 5672,
+    "shared": 5670
+   }
+  },
+  "114652.24": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.94,
+    "norm": 0.94,
+    "roles": 0.94,
+    "ec": 0.996,
+    "rxn": 0.9937,
+    "other_empty": 0.0497,
+    "other_hyp": 0.0011,
+    "rxn_metabolic": 0.9819,
+    "n": 1751,
+    "n_metabolic": 609
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9412,
+    "norm": 0.9412,
+    "roles": 0.9412,
+    "ec": 0.996,
+    "rxn": 0.9937,
+    "other_empty": 0.0485,
+    "other_hyp": 0.0011,
+    "rxn_metabolic": 0.9819,
+    "n": 1751,
+    "n_metabolic": 609
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9846,
+    "norm": 0.9846,
+    "roles": 0.9846,
+    "ec": 0.9966,
+    "rxn": 0.9977,
+    "other_empty": 0.0011,
+    "other_hyp": 0.0017,
+    "rxn_metabolic": 0.9934,
+    "n": 1751,
+    "n_metabolic": 609
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9435,
+    "norm": 0.9435,
+    "roles": 0.9435,
+    "ec": 0.9953,
+    "rxn": 0.9936,
+    "other_empty": 0.0454,
+    "other_hyp": 0.0012,
+    "rxn_metabolic": 0.9818,
+    "n": 1717,
+    "n_metabolic": 605,
+    "cds": 2412,
+    "md5_in_bvbrc": 2365,
+    "bvbrc_cds": 2447
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9884,
+    "norm": 0.9884,
+    "roles": 0.9884,
+    "ec": 0.9965,
+    "rxn": 0.9977,
+    "other_empty": 0.0006,
+    "other_hyp": 0.0017,
+    "rxn_metabolic": 0.9934,
+    "n": 1717,
+    "n_metabolic": 605,
+    "cds": 2410,
+    "md5_in_bvbrc": 2365,
+    "bvbrc_cds": 2447
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2408,
+    "B1": 2406,
+    "shared": 2406
+   }
+  },
+  "1307457.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 477,
+    "n_metabolic": 218
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 477,
+    "n_metabolic": 218
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 477,
+    "n_metabolic": 218
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 466,
+    "n_metabolic": 212,
+    "cds": 2425,
+    "md5_in_bvbrc": 2310,
+    "bvbrc_cds": 2372
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 466,
+    "n_metabolic": 212,
+    "cds": 2422,
+    "md5_in_bvbrc": 2310,
+    "bvbrc_cds": 2372
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2425,
+    "B1": 2422,
+    "shared": 2422
+   }
+  },
+  "1334116.15": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.993,
+    "norm": 0.993,
+    "roles": 0.993,
+    "ec": 1.0,
+    "rxn": 0.9974,
+    "other_empty": 0.0053,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.994,
+    "n": 1136,
+    "n_metabolic": 500
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9947,
+    "norm": 0.9947,
+    "roles": 0.9947,
+    "ec": 1.0,
+    "rxn": 0.9974,
+    "other_empty": 0.0035,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.994,
+    "n": 1136,
+    "n_metabolic": 500
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9982,
+    "norm": 0.9982,
+    "roles": 0.9982,
+    "ec": 1.0,
+    "rxn": 0.9991,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.998,
+    "n": 1136,
+    "n_metabolic": 500
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.993,
+    "norm": 0.993,
+    "roles": 0.993,
+    "ec": 1.0,
+    "rxn": 0.9974,
+    "other_empty": 0.0053,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.994,
+    "n": 1135,
+    "n_metabolic": 500,
+    "cds": 2154,
+    "md5_in_bvbrc": 2152,
+    "bvbrc_cds": 2153
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9982,
+    "norm": 0.9982,
+    "roles": 0.9982,
+    "ec": 1.0,
+    "rxn": 0.9991,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.998,
+    "n": 1135,
+    "n_metabolic": 500,
+    "cds": 2153,
+    "md5_in_bvbrc": 2152,
+    "bvbrc_cds": 2153
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2154,
+    "B1": 2153,
+    "shared": 2153
+   }
+  },
+  "1423815.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1369,
+    "n_metabolic": 638
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1369,
+    "n_metabolic": 638
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1369,
+    "n_metabolic": 638
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1360,
+    "n_metabolic": 635,
+    "cds": 2378,
+    "md5_in_bvbrc": 2349,
+    "bvbrc_cds": 2377
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1354,
+    "n_metabolic": 631,
+    "cds": 2374,
+    "md5_in_bvbrc": 2343,
+    "bvbrc_cds": 2377
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2378,
+    "B1": 2374,
+    "shared": 2371
+   }
+  },
+  "1495066.10": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9833,
+    "norm": 0.9833,
+    "roles": 0.9833,
+    "ec": 0.9991,
+    "rxn": 0.9986,
+    "other_empty": 0.0144,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9956,
+    "n": 4432,
+    "n_metabolic": 1359
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9842,
+    "norm": 0.9842,
+    "roles": 0.9842,
+    "ec": 0.9991,
+    "rxn": 0.9986,
+    "other_empty": 0.0135,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9956,
+    "n": 4432,
+    "n_metabolic": 1359
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9977,
+    "norm": 0.9977,
+    "roles": 0.9977,
+    "ec": 0.9998,
+    "rxn": 0.9993,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9978,
+    "n": 4432,
+    "n_metabolic": 1359
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9837,
+    "norm": 0.9837,
+    "roles": 0.9837,
+    "ec": 0.9991,
+    "rxn": 0.9989,
+    "other_empty": 0.0142,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9963,
+    "n": 4423,
+    "n_metabolic": 1356,
+    "cds": 5506,
+    "md5_in_bvbrc": 5485,
+    "bvbrc_cds": 5497
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.998,
+    "norm": 0.998,
+    "roles": 0.998,
+    "ec": 0.9998,
+    "rxn": 0.9995,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9985,
+    "n": 4424,
+    "n_metabolic": 1357,
+    "cds": 5499,
+    "md5_in_bvbrc": 5486,
+    "bvbrc_cds": 5497
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 5493,
+    "B1": 5487,
+    "shared": 5486
+   }
+  },
+  "1638783.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9993,
+    "norm": 0.9993,
+    "roles": 0.9993,
+    "ec": 1.0,
+    "rxn": 0.9993,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9982,
+    "n": 1419,
+    "n_metabolic": 556
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9993,
+    "norm": 0.9993,
+    "roles": 0.9993,
+    "ec": 1.0,
+    "rxn": 0.9993,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9982,
+    "n": 1419,
+    "n_metabolic": 556
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9993,
+    "norm": 0.9993,
+    "roles": 0.9993,
+    "ec": 1.0,
+    "rxn": 0.9993,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9982,
+    "n": 1419,
+    "n_metabolic": 556
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9992,
+    "norm": 0.9992,
+    "roles": 0.9992,
+    "ec": 1.0,
+    "rxn": 0.9992,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9981,
+    "n": 1320,
+    "n_metabolic": 522,
+    "cds": 2877,
+    "md5_in_bvbrc": 2545,
+    "bvbrc_cds": 2854
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9992,
+    "norm": 0.9992,
+    "roles": 0.9992,
+    "ec": 1.0,
+    "rxn": 0.9992,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9981,
+    "n": 1320,
+    "n_metabolic": 522,
+    "cds": 2877,
+    "md5_in_bvbrc": 2545,
+    "bvbrc_cds": 2854
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2858,
+    "B1": 2858,
+    "shared": 2858
+   }
+  },
+  "1742973.5": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9989,
+    "norm": 0.9989,
+    "roles": 0.9989,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1866,
+    "n_metabolic": 643
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9995,
+    "norm": 0.9995,
+    "roles": 0.9995,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1866,
+    "n_metabolic": 643
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9989,
+    "norm": 0.9989,
+    "roles": 0.9989,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1866,
+    "n_metabolic": 643
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9989,
+    "norm": 0.9989,
+    "roles": 0.9989,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1854,
+    "n_metabolic": 638,
+    "cds": 4340,
+    "md5_in_bvbrc": 4223,
+    "bvbrc_cds": 4482
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9989,
+    "norm": 0.9989,
+    "roles": 0.9989,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1854,
+    "n_metabolic": 638,
+    "cds": 4340,
+    "md5_in_bvbrc": 4223,
+    "bvbrc_cds": 4482
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 4297,
+    "B1": 4297,
+    "shared": 4297
+   }
+  },
+  "1797195.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9871,
+    "norm": 0.9871,
+    "roles": 0.9871,
+    "ec": 0.9946,
+    "rxn": 0.9936,
+    "other_empty": 0.0097,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.986,
+    "n": 932,
+    "n_metabolic": 429
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9871,
+    "norm": 0.9871,
+    "roles": 0.9871,
+    "ec": 0.9946,
+    "rxn": 0.9936,
+    "other_empty": 0.0097,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.986,
+    "n": 932,
+    "n_metabolic": 429
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9861,
+    "norm": 0.9861,
+    "roles": 0.9861,
+    "ec": 0.9957,
+    "rxn": 0.9946,
+    "other_empty": 0.0097,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9883,
+    "n": 932,
+    "n_metabolic": 429
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9889,
+    "norm": 0.9889,
+    "roles": 0.9889,
+    "ec": 0.9955,
+    "rxn": 0.9944,
+    "other_empty": 0.0089,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9879,
+    "n": 897,
+    "n_metabolic": 414,
+    "cds": 1970,
+    "md5_in_bvbrc": 1860,
+    "bvbrc_cds": 1977
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9888,
+    "norm": 0.9888,
+    "roles": 0.9888,
+    "ec": 0.9967,
+    "rxn": 0.9955,
+    "other_empty": 0.0078,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9903,
+    "n": 896,
+    "n_metabolic": 413,
+    "cds": 1967,
+    "md5_in_bvbrc": 1858,
+    "bvbrc_cds": 1977
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1970,
+    "B1": 1967,
+    "shared": 1966
+   }
+  },
+  "1797199.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9902,
+    "norm": 0.9902,
+    "roles": 0.9902,
+    "ec": 0.9956,
+    "rxn": 0.9956,
+    "other_empty": 0.008,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9912,
+    "n": 1126,
+    "n_metabolic": 571
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9911,
+    "norm": 0.9911,
+    "roles": 0.9911,
+    "ec": 0.9956,
+    "rxn": 0.9964,
+    "other_empty": 0.0071,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.993,
+    "n": 1126,
+    "n_metabolic": 571
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.992,
+    "norm": 0.992,
+    "roles": 0.992,
+    "ec": 0.9964,
+    "rxn": 0.9964,
+    "other_empty": 0.0062,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.993,
+    "n": 1126,
+    "n_metabolic": 571
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9945,
+    "norm": 0.9945,
+    "roles": 0.9945,
+    "ec": 0.9973,
+    "rxn": 0.9973,
+    "other_empty": 0.0037,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9946,
+    "n": 1092,
+    "n_metabolic": 556,
+    "cds": 2663,
+    "md5_in_bvbrc": 2540,
+    "bvbrc_cds": 2665
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9926,
+    "norm": 0.9926,
+    "roles": 0.9926,
+    "ec": 0.9972,
+    "rxn": 0.9963,
+    "other_empty": 0.0055,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9927,
+    "n": 1084,
+    "n_metabolic": 548,
+    "cds": 2658,
+    "md5_in_bvbrc": 2529,
+    "bvbrc_cds": 2665
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2663,
+    "B1": 2658,
+    "shared": 2652
+   }
+  },
+  "1874706.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1586,
+    "n_metabolic": 532
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1586,
+    "n_metabolic": 532
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1586,
+    "n_metabolic": 532
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1566,
+    "n_metabolic": 520,
+    "cds": 3259,
+    "md5_in_bvbrc": 3131,
+    "bvbrc_cds": 3250
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1571,
+    "n_metabolic": 525,
+    "cds": 3253,
+    "md5_in_bvbrc": 3136,
+    "bvbrc_cds": 3250
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 3231,
+    "B1": 3225,
+    "shared": 3219
+   }
+  },
+  "1937017.56": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9873,
+    "norm": 0.9873,
+    "roles": 0.9873,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.0088,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1021,
+    "n_metabolic": 511
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9873,
+    "norm": 0.9873,
+    "roles": 0.9873,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.0088,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1021,
+    "n_metabolic": 511
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9873,
+    "norm": 0.9873,
+    "roles": 0.9873,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.0088,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1021,
+    "n_metabolic": 511
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9909,
+    "norm": 0.9909,
+    "roles": 0.9909,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.005,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 994,
+    "n_metabolic": 500,
+    "cds": 1996,
+    "md5_in_bvbrc": 1964,
+    "bvbrc_cds": 2002
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9909,
+    "norm": 0.9909,
+    "roles": 0.9909,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.005,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 994,
+    "n_metabolic": 500,
+    "cds": 1994,
+    "md5_in_bvbrc": 1964,
+    "bvbrc_cds": 2002
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1995,
+    "B1": 1993,
+    "shared": 1993
+   }
+  },
+  "1974417.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9769,
+    "norm": 0.9769,
+    "roles": 0.9769,
+    "ec": 0.9934,
+    "rxn": 0.9934,
+    "other_empty": 0.0231,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9862,
+    "n": 303,
+    "n_metabolic": 145
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9769,
+    "norm": 0.9769,
+    "roles": 0.9769,
+    "ec": 0.9934,
+    "rxn": 0.9934,
+    "other_empty": 0.0231,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9862,
+    "n": 303,
+    "n_metabolic": 145
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9934,
+    "norm": 0.9934,
+    "roles": 0.9934,
+    "ec": 1.0,
+    "rxn": 0.9967,
+    "other_empty": 0.0033,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9932,
+    "n": 303,
+    "n_metabolic": 146
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9767,
+    "norm": 0.9767,
+    "roles": 0.9767,
+    "ec": 0.9933,
+    "rxn": 0.9933,
+    "other_empty": 0.0233,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9861,
+    "n": 300,
+    "n_metabolic": 144,
+    "cds": 1252,
+    "md5_in_bvbrc": 1216,
+    "bvbrc_cds": 1257
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9933,
+    "norm": 0.9933,
+    "roles": 0.9933,
+    "ec": 1.0,
+    "rxn": 0.9967,
+    "other_empty": 0.0033,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9931,
+    "n": 300,
+    "n_metabolic": 145,
+    "cds": 1253,
+    "md5_in_bvbrc": 1217,
+    "bvbrc_cds": 1257
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1252,
+    "B1": 1253,
+    "shared": 1252
+   }
+  },
+  "1974862.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9499,
+    "norm": 0.9499,
+    "roles": 0.9499,
+    "ec": 0.9975,
+    "rxn": 0.99,
+    "other_empty": 0.0476,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9805,
+    "n": 399,
+    "n_metabolic": 205
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9499,
+    "norm": 0.9499,
+    "roles": 0.9499,
+    "ec": 0.9975,
+    "rxn": 0.99,
+    "other_empty": 0.0501,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9805,
+    "n": 399,
+    "n_metabolic": 205
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9875,
+    "norm": 0.9875,
+    "roles": 0.9875,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0125,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 399,
+    "n_metabolic": 205
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9565,
+    "norm": 0.9565,
+    "roles": 0.9565,
+    "ec": 0.9949,
+    "rxn": 0.9872,
+    "other_empty": 0.0435,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9751,
+    "n": 391,
+    "n_metabolic": 201,
+    "cds": 1265,
+    "md5_in_bvbrc": 1230,
+    "bvbrc_cds": 1267
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9949,
+    "norm": 0.9949,
+    "roles": 0.9949,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0026,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 391,
+    "n_metabolic": 201,
+    "cds": 1264,
+    "md5_in_bvbrc": 1230,
+    "bvbrc_cds": 1267
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1265,
+    "B1": 1264,
+    "shared": 1264
+   }
+  },
+  "1979368.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9788,
+    "norm": 0.9788,
+    "roles": 0.9788,
+    "ec": 0.9961,
+    "rxn": 0.9953,
+    "other_empty": 0.0212,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.988,
+    "n": 1272,
+    "n_metabolic": 501
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9788,
+    "norm": 0.9788,
+    "roles": 0.9788,
+    "ec": 0.9961,
+    "rxn": 0.9953,
+    "other_empty": 0.0212,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.988,
+    "n": 1272,
+    "n_metabolic": 501
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1272,
+    "n_metabolic": 501
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9802,
+    "norm": 0.9802,
+    "roles": 0.9802,
+    "ec": 0.9976,
+    "rxn": 0.9968,
+    "other_empty": 0.0198,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9919,
+    "n": 1264,
+    "n_metabolic": 496,
+    "cds": 1495,
+    "md5_in_bvbrc": 1481,
+    "bvbrc_cds": 1496
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1266,
+    "n_metabolic": 497,
+    "cds": 1493,
+    "md5_in_bvbrc": 1483,
+    "bvbrc_cds": 1496
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1488,
+    "B1": 1486,
+    "shared": 1484
+   }
+  },
+  "2013732.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9713,
+    "norm": 0.9713,
+    "roles": 0.9713,
+    "ec": 0.9946,
+    "rxn": 0.9901,
+    "other_empty": 0.026,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9801,
+    "n": 1114,
+    "n_metabolic": 552
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9749,
+    "norm": 0.9749,
+    "roles": 0.9749,
+    "ec": 0.9946,
+    "rxn": 0.9901,
+    "other_empty": 0.0224,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9801,
+    "n": 1114,
+    "n_metabolic": 552
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9928,
+    "norm": 0.9928,
+    "roles": 0.9928,
+    "ec": 0.9991,
+    "rxn": 0.9991,
+    "other_empty": 0.0054,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9982,
+    "n": 1114,
+    "n_metabolic": 552
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9742,
+    "norm": 0.9742,
+    "roles": 0.9742,
+    "ec": 0.9945,
+    "rxn": 0.9908,
+    "other_empty": 0.024,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9814,
+    "n": 1085,
+    "n_metabolic": 538,
+    "cds": 2696,
+    "md5_in_bvbrc": 2601,
+    "bvbrc_cds": 2710
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9954,
+    "norm": 0.9954,
+    "roles": 0.9954,
+    "ec": 0.9991,
+    "rxn": 0.9991,
+    "other_empty": 0.0028,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9981,
+    "n": 1086,
+    "n_metabolic": 539,
+    "cds": 2696,
+    "md5_in_bvbrc": 2602,
+    "bvbrc_cds": 2710
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2696,
+    "B1": 2696,
+    "shared": 2695
+   }
+  },
+  "2026809.121": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9849,
+    "norm": 0.9849,
+    "roles": 0.9849,
+    "ec": 0.9987,
+    "rxn": 0.9987,
+    "other_empty": 0.0138,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9977,
+    "n": 797,
+    "n_metabolic": 430
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9875,
+    "norm": 0.9875,
+    "roles": 0.9875,
+    "ec": 0.9987,
+    "rxn": 0.9987,
+    "other_empty": 0.0113,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9977,
+    "n": 797,
+    "n_metabolic": 430
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9875,
+    "norm": 0.9875,
+    "roles": 0.9875,
+    "ec": 0.9987,
+    "rxn": 0.9987,
+    "other_empty": 0.0113,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9977,
+    "n": 797,
+    "n_metabolic": 430
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9936,
+    "norm": 0.9936,
+    "roles": 0.9936,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0064,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 781,
+    "n_metabolic": 424,
+    "cds": 1601,
+    "md5_in_bvbrc": 1578,
+    "bvbrc_cds": 1603
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9962,
+    "norm": 0.9962,
+    "roles": 0.9962,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0038,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 781,
+    "n_metabolic": 424,
+    "cds": 1598,
+    "md5_in_bvbrc": 1578,
+    "bvbrc_cds": 1603
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1597,
+    "B1": 1594,
+    "shared": 1594
+   }
+  },
+  "2049040.739": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9694,
+    "norm": 0.9694,
+    "roles": 0.97,
+    "ec": 0.9982,
+    "rxn": 0.997,
+    "other_empty": 0.0258,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9919,
+    "n": 1665,
+    "n_metabolic": 616
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9706,
+    "norm": 0.9706,
+    "roles": 0.9712,
+    "ec": 0.9982,
+    "rxn": 0.9976,
+    "other_empty": 0.0246,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9935,
+    "n": 1665,
+    "n_metabolic": 616
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9874,
+    "norm": 0.9874,
+    "roles": 0.988,
+    "ec": 0.9994,
+    "rxn": 0.9994,
+    "other_empty": 0.0066,
+    "other_hyp": 0.0006,
+    "rxn_metabolic": 0.9984,
+    "n": 1665,
+    "n_metabolic": 617
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9737,
+    "norm": 0.9737,
+    "roles": 0.9743,
+    "ec": 0.9982,
+    "rxn": 0.9976,
+    "other_empty": 0.022,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9935,
+    "n": 1635,
+    "n_metabolic": 612,
+    "cds": 2846,
+    "md5_in_bvbrc": 2811,
+    "bvbrc_cds": 2859
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9914,
+    "norm": 0.9914,
+    "roles": 0.992,
+    "ec": 0.9994,
+    "rxn": 0.9994,
+    "other_empty": 0.0031,
+    "other_hyp": 0.0006,
+    "rxn_metabolic": 0.9984,
+    "n": 1635,
+    "n_metabolic": 613,
+    "cds": 2846,
+    "md5_in_bvbrc": 2811,
+    "bvbrc_cds": 2859
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2840,
+    "B1": 2840,
+    "shared": 2840
+   }
+  },
+  "239935.4504": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9955,
+    "norm": 0.9955,
+    "roles": 0.9955,
+    "ec": 0.9982,
+    "rxn": 0.9982,
+    "other_empty": 0.0018,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9958,
+    "n": 1115,
+    "n_metabolic": 479
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9964,
+    "norm": 0.9964,
+    "roles": 0.9964,
+    "ec": 0.9991,
+    "rxn": 0.9982,
+    "other_empty": 0.0009,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9958,
+    "n": 1115,
+    "n_metabolic": 479
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9973,
+    "norm": 0.9973,
+    "roles": 0.9973,
+    "ec": 0.9991,
+    "rxn": 0.9982,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9958,
+    "n": 1115,
+    "n_metabolic": 479
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9955,
+    "norm": 0.9955,
+    "roles": 0.9955,
+    "ec": 0.9982,
+    "rxn": 0.9982,
+    "other_empty": 0.0018,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9958,
+    "n": 1115,
+    "n_metabolic": 479,
+    "cds": 2357,
+    "md5_in_bvbrc": 2355,
+    "bvbrc_cds": 2357
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9973,
+    "norm": 0.9973,
+    "roles": 0.9973,
+    "ec": 0.9991,
+    "rxn": 0.9982,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9958,
+    "n": 1115,
+    "n_metabolic": 479,
+    "cds": 2357,
+    "md5_in_bvbrc": 2355,
+    "bvbrc_cds": 2357
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2354,
+    "B1": 2354,
+    "shared": 2354
+   }
+  },
+  "2498121.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9946,
+    "norm": 0.9946,
+    "roles": 0.9946,
+    "ec": 1.0,
+    "rxn": 0.9993,
+    "other_empty": 0.0048,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9982,
+    "n": 1469,
+    "n_metabolic": 548
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9952,
+    "norm": 0.9952,
+    "roles": 0.9952,
+    "ec": 1.0,
+    "rxn": 0.9993,
+    "other_empty": 0.0048,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9982,
+    "n": 1469,
+    "n_metabolic": 548
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.998,
+    "norm": 0.998,
+    "roles": 0.998,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0007,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1469,
+    "n_metabolic": 548
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9966,
+    "norm": 0.9966,
+    "roles": 0.9966,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0034,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1450,
+    "n_metabolic": 542,
+    "cds": 1670,
+    "md5_in_bvbrc": 1645,
+    "bvbrc_cds": 1679
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1450,
+    "n_metabolic": 542,
+    "cds": 1669,
+    "md5_in_bvbrc": 1645,
+    "bvbrc_cds": 1679
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1669,
+    "B1": 1668,
+    "shared": 1668
+   }
+  },
+  "2580394.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9927,
+    "norm": 0.9927,
+    "roles": 0.9927,
+    "ec": 0.9987,
+    "rxn": 0.9993,
+    "other_empty": 0.0066,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9983,
+    "n": 1511,
+    "n_metabolic": 600
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9927,
+    "norm": 0.9927,
+    "roles": 0.9927,
+    "ec": 0.9987,
+    "rxn": 0.9993,
+    "other_empty": 0.0066,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9983,
+    "n": 1511,
+    "n_metabolic": 600
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1511,
+    "n_metabolic": 600
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9927,
+    "norm": 0.9927,
+    "roles": 0.9927,
+    "ec": 0.9987,
+    "rxn": 0.9993,
+    "other_empty": 0.0073,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9983,
+    "n": 1511,
+    "n_metabolic": 600,
+    "cds": 2002,
+    "md5_in_bvbrc": 2002,
+    "bvbrc_cds": 2002
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1511,
+    "n_metabolic": 600,
+    "cds": 2002,
+    "md5_in_bvbrc": 2002,
+    "bvbrc_cds": 2002
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1999,
+    "B1": 1999,
+    "shared": 1999
+   }
+  },
+  "2684409.8": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9934,
+    "norm": 0.9934,
+    "roles": 0.9934,
+    "ec": 0.9991,
+    "rxn": 1.0,
+    "other_empty": 0.0052,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2126,
+    "n_metabolic": 750
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9986,
+    "norm": 0.9986,
+    "roles": 0.9986,
+    "ec": 0.9995,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2126,
+    "n_metabolic": 750
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9986,
+    "norm": 0.9986,
+    "roles": 0.9986,
+    "ec": 0.9995,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2126,
+    "n_metabolic": 750
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9934,
+    "norm": 0.9934,
+    "roles": 0.9934,
+    "ec": 0.9991,
+    "rxn": 1.0,
+    "other_empty": 0.0052,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2124,
+    "n_metabolic": 748,
+    "cds": 7094,
+    "md5_in_bvbrc": 7085,
+    "bvbrc_cds": 7090
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9986,
+    "norm": 0.9986,
+    "roles": 0.9986,
+    "ec": 0.9995,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2125,
+    "n_metabolic": 749,
+    "cds": 7092,
+    "md5_in_bvbrc": 7085,
+    "bvbrc_cds": 7090
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 7094,
+    "B1": 7092,
+    "shared": 7090
+   }
+  },
+  "2692584.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9977,
+    "norm": 0.9977,
+    "roles": 0.9977,
+    "ec": 1.0,
+    "rxn": 0.9995,
+    "other_empty": 0.0009,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9988,
+    "n": 2158,
+    "n_metabolic": 808
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9991,
+    "norm": 0.9991,
+    "roles": 0.9991,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2158,
+    "n_metabolic": 808
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9991,
+    "norm": 0.9991,
+    "roles": 0.9991,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2158,
+    "n_metabolic": 808
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9977,
+    "norm": 0.9977,
+    "roles": 0.9977,
+    "ec": 1.0,
+    "rxn": 0.9995,
+    "other_empty": 0.0009,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9988,
+    "n": 2150,
+    "n_metabolic": 806,
+    "cds": 4727,
+    "md5_in_bvbrc": 4701,
+    "bvbrc_cds": 4736
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9986,
+    "norm": 0.9986,
+    "roles": 0.9986,
+    "ec": 1.0,
+    "rxn": 0.9995,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9988,
+    "n": 2150,
+    "n_metabolic": 806,
+    "cds": 4725,
+    "md5_in_bvbrc": 4700,
+    "bvbrc_cds": 4736
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 4721,
+    "B1": 4719,
+    "shared": 4718
+   }
+  },
+  "2707299.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9722,
+    "norm": 0.9722,
+    "roles": 0.9722,
+    "ec": 0.9967,
+    "rxn": 0.9954,
+    "other_empty": 0.0245,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9886,
+    "n": 1513,
+    "n_metabolic": 614
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9722,
+    "norm": 0.9722,
+    "roles": 0.9722,
+    "ec": 0.9967,
+    "rxn": 0.9954,
+    "other_empty": 0.0245,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9886,
+    "n": 1513,
+    "n_metabolic": 614
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.996,
+    "norm": 0.996,
+    "roles": 0.996,
+    "ec": 0.9967,
+    "rxn": 0.9987,
+    "other_empty": 0.0007,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9967,
+    "n": 1513,
+    "n_metabolic": 614
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9725,
+    "norm": 0.9725,
+    "roles": 0.9725,
+    "ec": 0.9966,
+    "rxn": 0.9953,
+    "other_empty": 0.0242,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9884,
+    "n": 1490,
+    "n_metabolic": 605,
+    "cds": 2538,
+    "md5_in_bvbrc": 2506,
+    "bvbrc_cds": 2562
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9966,
+    "norm": 0.9966,
+    "roles": 0.9966,
+    "ec": 0.9966,
+    "rxn": 0.9987,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9967,
+    "n": 1490,
+    "n_metabolic": 605,
+    "cds": 2538,
+    "md5_in_bvbrc": 2506,
+    "bvbrc_cds": 2562
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2508,
+    "B1": 2508,
+    "shared": 2508
+   }
+  },
+  "2714958.4": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9575,
+    "norm": 0.9575,
+    "roles": 0.9575,
+    "ec": 0.9948,
+    "rxn": 0.9954,
+    "other_empty": 0.0314,
+    "other_hyp": 0.0007,
+    "rxn_metabolic": 0.9881,
+    "n": 1531,
+    "n_metabolic": 588
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9589,
+    "norm": 0.9589,
+    "roles": 0.9589,
+    "ec": 0.9948,
+    "rxn": 0.9954,
+    "other_empty": 0.03,
+    "other_hyp": 0.0007,
+    "rxn_metabolic": 0.9881,
+    "n": 1531,
+    "n_metabolic": 588
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9882,
+    "norm": 0.9882,
+    "roles": 0.9882,
+    "ec": 0.998,
+    "rxn": 0.9987,
+    "other_empty": 0.0,
+    "other_hyp": 0.0007,
+    "rxn_metabolic": 0.9966,
+    "n": 1531,
+    "n_metabolic": 588
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9587,
+    "norm": 0.9587,
+    "roles": 0.9587,
+    "ec": 0.9954,
+    "rxn": 0.9954,
+    "other_empty": 0.0295,
+    "other_hyp": 0.0007,
+    "rxn_metabolic": 0.9881,
+    "n": 1525,
+    "n_metabolic": 587,
+    "cds": 3352,
+    "md5_in_bvbrc": 3317,
+    "bvbrc_cds": 3350
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9895,
+    "norm": 0.9895,
+    "roles": 0.9895,
+    "ec": 0.998,
+    "rxn": 0.9993,
+    "other_empty": 0.0,
+    "other_hyp": 0.0007,
+    "rxn_metabolic": 0.9983,
+    "n": 1525,
+    "n_metabolic": 587,
+    "cds": 3352,
+    "md5_in_bvbrc": 3318,
+    "bvbrc_cds": 3350
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 3349,
+    "B1": 3349,
+    "shared": 3348
+   }
+  },
+  "28262.23": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9865,
+    "norm": 0.9865,
+    "roles": 0.9865,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.0121,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1482,
+    "n_metabolic": 580
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9865,
+    "norm": 0.9865,
+    "roles": 0.9865,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.0121,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1482,
+    "n_metabolic": 580
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9946,
+    "norm": 0.9946,
+    "roles": 0.9946,
+    "ec": 0.9993,
+    "rxn": 1.0,
+    "other_empty": 0.0027,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1482,
+    "n_metabolic": 580
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9898,
+    "norm": 0.9898,
+    "roles": 0.9898,
+    "ec": 0.998,
+    "rxn": 1.0,
+    "other_empty": 0.0089,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1468,
+    "n_metabolic": 575,
+    "cds": 1996,
+    "md5_in_bvbrc": 1980,
+    "bvbrc_cds": 2004
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.998,
+    "norm": 0.998,
+    "roles": 0.998,
+    "ec": 0.9993,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1468,
+    "n_metabolic": 575,
+    "cds": 1996,
+    "md5_in_bvbrc": 1980,
+    "bvbrc_cds": 2004
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1994,
+    "B1": 1994,
+    "shared": 1994
+   }
+  },
+  "3039803.1113": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9968,
+    "norm": 0.9968,
+    "roles": 0.9968,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0014,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2194,
+    "n_metabolic": 867
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9973,
+    "norm": 0.9973,
+    "roles": 0.9973,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0009,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2194,
+    "n_metabolic": 867
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9982,
+    "norm": 0.9982,
+    "roles": 0.9982,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2194,
+    "n_metabolic": 867
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9968,
+    "norm": 0.9968,
+    "roles": 0.9968,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0014,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2194,
+    "n_metabolic": 867,
+    "cds": 4374,
+    "md5_in_bvbrc": 4369,
+    "bvbrc_cds": 4370
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9986,
+    "norm": 0.9986,
+    "roles": 0.9986,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 2194,
+    "n_metabolic": 867,
+    "cds": 4374,
+    "md5_in_bvbrc": 4369,
+    "bvbrc_cds": 4370
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 4366,
+    "B1": 4366,
+    "shared": 4366
+   }
+  },
+  "3066321.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.8675,
+    "norm": 0.8675,
+    "roles": 0.8675,
+    "ec": 0.999,
+    "rxn": 0.998,
+    "other_empty": 0.1167,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9937,
+    "n": 1011,
+    "n_metabolic": 316
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.8783,
+    "norm": 0.8783,
+    "roles": 0.8783,
+    "ec": 0.999,
+    "rxn": 0.998,
+    "other_empty": 0.1058,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9937,
+    "n": 1011,
+    "n_metabolic": 316
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9842,
+    "norm": 0.9842,
+    "roles": 0.9842,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1011,
+    "n_metabolic": 316
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.8675,
+    "norm": 0.8675,
+    "roles": 0.8675,
+    "ec": 0.999,
+    "rxn": 0.998,
+    "other_empty": 0.1167,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9937,
+    "n": 1011,
+    "n_metabolic": 316,
+    "cds": 2788,
+    "md5_in_bvbrc": 2788,
+    "bvbrc_cds": 2788
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9842,
+    "norm": 0.9842,
+    "roles": 0.9842,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1011,
+    "n_metabolic": 316,
+    "cds": 2788,
+    "md5_in_bvbrc": 2788,
+    "bvbrc_cds": 2788
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2358,
+    "B1": 2358,
+    "shared": 2358
+   }
+  },
+  "3069120.67": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.873,
+    "norm": 0.873,
+    "roles": 0.873,
+    "ec": 0.9854,
+    "rxn": 0.9822,
+    "other_empty": 0.1082,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.94,
+    "n": 1913,
+    "n_metabolic": 567
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.8756,
+    "norm": 0.8756,
+    "roles": 0.8756,
+    "ec": 0.9854,
+    "rxn": 0.9822,
+    "other_empty": 0.104,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.94,
+    "n": 1913,
+    "n_metabolic": 567
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.965,
+    "norm": 0.965,
+    "roles": 0.965,
+    "ec": 0.9937,
+    "rxn": 0.9922,
+    "other_empty": 0.012,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9736,
+    "n": 1913,
+    "n_metabolic": 568
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.884,
+    "norm": 0.884,
+    "roles": 0.884,
+    "ec": 0.9869,
+    "rxn": 0.9831,
+    "other_empty": 0.0997,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9435,
+    "n": 1836,
+    "n_metabolic": 549,
+    "cds": 6145,
+    "md5_in_bvbrc": 5863,
+    "bvbrc_cds": 6069
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9782,
+    "norm": 0.9782,
+    "roles": 0.9782,
+    "ec": 0.9956,
+    "rxn": 0.994,
+    "other_empty": 0.0022,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.98,
+    "n": 1838,
+    "n_metabolic": 550,
+    "cds": 6047,
+    "md5_in_bvbrc": 5868,
+    "bvbrc_cds": 6069
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 6145,
+    "B1": 6047,
+    "shared": 6042
+   }
+  },
+  "3136229.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9396,
+    "norm": 0.9396,
+    "roles": 0.9396,
+    "ec": 0.9921,
+    "rxn": 0.9921,
+    "other_empty": 0.0493,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9817,
+    "n": 1258,
+    "n_metabolic": 545
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9396,
+    "norm": 0.9396,
+    "roles": 0.9396,
+    "ec": 0.9921,
+    "rxn": 0.9921,
+    "other_empty": 0.0493,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9817,
+    "n": 1258,
+    "n_metabolic": 545
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9841,
+    "norm": 0.9841,
+    "roles": 0.9841,
+    "ec": 0.9968,
+    "rxn": 0.9976,
+    "other_empty": 0.004,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9945,
+    "n": 1258,
+    "n_metabolic": 545
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9435,
+    "norm": 0.9435,
+    "roles": 0.9435,
+    "ec": 0.9919,
+    "rxn": 0.9919,
+    "other_empty": 0.0476,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9815,
+    "n": 1240,
+    "n_metabolic": 540,
+    "cds": 1995,
+    "md5_in_bvbrc": 1961,
+    "bvbrc_cds": 1999
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9887,
+    "norm": 0.9887,
+    "roles": 0.9887,
+    "ec": 0.9968,
+    "rxn": 0.9976,
+    "other_empty": 0.0008,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9945,
+    "n": 1241,
+    "n_metabolic": 541,
+    "cds": 1995,
+    "md5_in_bvbrc": 1962,
+    "bvbrc_cds": 1999
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 1990,
+    "B1": 1990,
+    "shared": 1989
+   }
+  },
+  "38284.109": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9557,
+    "norm": 0.9557,
+    "roles": 0.9564,
+    "ec": 0.9938,
+    "rxn": 0.9906,
+    "other_empty": 0.0206,
+    "other_hyp": 0.0031,
+    "rxn_metabolic": 0.9766,
+    "n": 1604,
+    "n_metabolic": 642
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9564,
+    "norm": 0.9564,
+    "roles": 0.957,
+    "ec": 0.9938,
+    "rxn": 0.9913,
+    "other_empty": 0.0206,
+    "other_hyp": 0.0031,
+    "rxn_metabolic": 0.9782,
+    "n": 1604,
+    "n_metabolic": 641
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9732,
+    "norm": 0.9732,
+    "roles": 0.9738,
+    "ec": 0.9944,
+    "rxn": 0.9931,
+    "other_empty": 0.0012,
+    "other_hyp": 0.0031,
+    "rxn_metabolic": 0.9829,
+    "n": 1604,
+    "n_metabolic": 642
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9646,
+    "norm": 0.9646,
+    "roles": 0.9653,
+    "ec": 0.9936,
+    "rxn": 0.991,
+    "other_empty": 0.0167,
+    "other_hyp": 0.0019,
+    "rxn_metabolic": 0.9778,
+    "n": 1555,
+    "n_metabolic": 630,
+    "cds": 2345,
+    "md5_in_bvbrc": 2248,
+    "bvbrc_cds": 2354
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9814,
+    "norm": 0.9814,
+    "roles": 0.982,
+    "ec": 0.9942,
+    "rxn": 0.9936,
+    "other_empty": 0.0,
+    "other_hyp": 0.0019,
+    "rxn_metabolic": 0.9842,
+    "n": 1556,
+    "n_metabolic": 631,
+    "cds": 2343,
+    "md5_in_bvbrc": 2249,
+    "bvbrc_cds": 2354
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2345,
+    "B1": 2343,
+    "shared": 2342
+   }
+  },
+  "397291.7": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.8516,
+    "norm": 0.8516,
+    "roles": 0.8516,
+    "ec": 0.9986,
+    "rxn": 0.9861,
+    "other_empty": 0.1473,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9483,
+    "n": 2878,
+    "n_metabolic": 774
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.8548,
+    "norm": 0.8548,
+    "roles": 0.8548,
+    "ec": 0.9986,
+    "rxn": 0.9861,
+    "other_empty": 0.1452,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9483,
+    "n": 2878,
+    "n_metabolic": 774
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9972,
+    "norm": 0.9972,
+    "roles": 0.9972,
+    "ec": 1.0,
+    "rxn": 0.9997,
+    "other_empty": 0.0014,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9987,
+    "n": 2878,
+    "n_metabolic": 774
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.8539,
+    "norm": 0.8539,
+    "roles": 0.8539,
+    "ec": 0.9986,
+    "rxn": 0.9864,
+    "other_empty": 0.1454,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9496,
+    "n": 2874,
+    "n_metabolic": 774,
+    "cds": 7274,
+    "md5_in_bvbrc": 7242,
+    "bvbrc_cds": 7286
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9983,
+    "norm": 0.9983,
+    "roles": 0.9983,
+    "ec": 1.0,
+    "rxn": 0.9997,
+    "other_empty": 0.0007,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9987,
+    "n": 2873,
+    "n_metabolic": 775,
+    "cds": 7274,
+    "md5_in_bvbrc": 7241,
+    "bvbrc_cds": 7286
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 7143,
+    "B1": 7143,
+    "shared": 7142
+   }
+  },
+  "464461.3": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9847,
+    "norm": 0.9847,
+    "roles": 0.9847,
+    "ec": 1.0,
+    "rxn": 0.9981,
+    "other_empty": 0.0124,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9959,
+    "n": 1046,
+    "n_metabolic": 490
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9943,
+    "norm": 0.9943,
+    "roles": 0.9943,
+    "ec": 1.0,
+    "rxn": 0.9981,
+    "other_empty": 0.0029,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9959,
+    "n": 1046,
+    "n_metabolic": 490
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9971,
+    "norm": 0.9971,
+    "roles": 0.9971,
+    "ec": 1.0,
+    "rxn": 0.999,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.998,
+    "n": 1046,
+    "n_metabolic": 490
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9856,
+    "norm": 0.9856,
+    "roles": 0.9856,
+    "ec": 1.0,
+    "rxn": 0.9981,
+    "other_empty": 0.0115,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9959,
+    "n": 1045,
+    "n_metabolic": 489,
+    "cds": 2577,
+    "md5_in_bvbrc": 2575,
+    "bvbrc_cds": 2576
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9971,
+    "norm": 0.9971,
+    "roles": 0.9971,
+    "ec": 1.0,
+    "rxn": 0.999,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.998,
+    "n": 1045,
+    "n_metabolic": 489,
+    "cds": 2577,
+    "md5_in_bvbrc": 2575,
+    "bvbrc_cds": 2576
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2498,
+    "B1": 2498,
+    "shared": 2498
+   }
+  },
+  "53346.255": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9397,
+    "norm": 0.9397,
+    "roles": 0.9397,
+    "ec": 0.9964,
+    "rxn": 0.9934,
+    "other_empty": 0.0445,
+    "other_hyp": 0.001,
+    "rxn_metabolic": 0.9816,
+    "n": 1956,
+    "n_metabolic": 706
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9422,
+    "norm": 0.9422,
+    "roles": 0.9422,
+    "ec": 0.9964,
+    "rxn": 0.9934,
+    "other_empty": 0.0424,
+    "other_hyp": 0.001,
+    "rxn_metabolic": 0.9816,
+    "n": 1956,
+    "n_metabolic": 706
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.978,
+    "norm": 0.978,
+    "roles": 0.978,
+    "ec": 0.9964,
+    "rxn": 0.9964,
+    "other_empty": 0.0051,
+    "other_hyp": 0.001,
+    "rxn_metabolic": 0.9901,
+    "n": 1956,
+    "n_metabolic": 706
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9458,
+    "norm": 0.9458,
+    "roles": 0.9458,
+    "ec": 0.9964,
+    "rxn": 0.9933,
+    "other_empty": 0.0387,
+    "other_hyp": 0.001,
+    "rxn_metabolic": 0.9815,
+    "n": 1938,
+    "n_metabolic": 704,
+    "cds": 2938,
+    "md5_in_bvbrc": 2912,
+    "bvbrc_cds": 2954
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.984,
+    "norm": 0.984,
+    "roles": 0.984,
+    "ec": 0.9964,
+    "rxn": 0.9964,
+    "other_empty": 0.001,
+    "other_hyp": 0.001,
+    "rxn_metabolic": 0.9901,
+    "n": 1938,
+    "n_metabolic": 704,
+    "cds": 2938,
+    "md5_in_bvbrc": 2912,
+    "bvbrc_cds": 2954
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2934,
+    "B1": 2934,
+    "shared": 2934
+   }
+  },
+  "562.189154": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9971,
+    "norm": 0.9971,
+    "roles": 0.9971,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0012,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3456,
+    "n_metabolic": 1209
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9971,
+    "norm": 0.9971,
+    "roles": 0.9971,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0012,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3456,
+    "n_metabolic": 1209
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9983,
+    "norm": 0.9983,
+    "roles": 0.9983,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3456,
+    "n_metabolic": 1209
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9971,
+    "norm": 0.9971,
+    "roles": 0.9971,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0012,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3448,
+    "n_metabolic": 1207,
+    "cds": 3689,
+    "md5_in_bvbrc": 3665,
+    "bvbrc_cds": 3675
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9983,
+    "norm": 0.9983,
+    "roles": 0.9983,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 3450,
+    "n_metabolic": 1209,
+    "cds": 3685,
+    "md5_in_bvbrc": 3667,
+    "bvbrc_cds": 3675
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 3689,
+    "B1": 3685,
+    "shared": 3683
+   }
+  },
+  "82803.93": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.994,
+    "norm": 0.994,
+    "roles": 0.994,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0038,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1841,
+    "n_metabolic": 828
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9978,
+    "norm": 0.9978,
+    "roles": 0.9978,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1841,
+    "n_metabolic": 828
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9978,
+    "norm": 0.9978,
+    "roles": 0.9978,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1841,
+    "n_metabolic": 828
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.994,
+    "norm": 0.994,
+    "roles": 0.994,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0038,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1841,
+    "n_metabolic": 828,
+    "cds": 3001,
+    "md5_in_bvbrc": 3001,
+    "bvbrc_cds": 3001
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9978,
+    "norm": 0.9978,
+    "roles": 0.9978,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1841,
+    "n_metabolic": 828,
+    "cds": 3001,
+    "md5_in_bvbrc": 3001,
+    "bvbrc_cds": 3001
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2994,
+    "B1": 2994,
+    "shared": 2994
+   }
+  },
+  "83456.17": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9758,
+    "norm": 0.9758,
+    "roles": 0.9758,
+    "ec": 0.9985,
+    "rxn": 0.9983,
+    "other_empty": 0.0221,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9922,
+    "n": 4705,
+    "n_metabolic": 1026
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9758,
+    "norm": 0.9758,
+    "roles": 0.9758,
+    "ec": 0.9985,
+    "rxn": 0.9983,
+    "other_empty": 0.0221,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9922,
+    "n": 4705,
+    "n_metabolic": 1026
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9934,
+    "norm": 0.9934,
+    "roles": 0.9934,
+    "ec": 0.9989,
+    "rxn": 0.9987,
+    "other_empty": 0.0032,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9942,
+    "n": 4705,
+    "n_metabolic": 1027
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9799,
+    "norm": 0.9799,
+    "roles": 0.9799,
+    "ec": 0.9987,
+    "rxn": 0.9985,
+    "other_empty": 0.0181,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.993,
+    "n": 4531,
+    "n_metabolic": 1007,
+    "cds": 7633,
+    "md5_in_bvbrc": 7358,
+    "bvbrc_cds": 7668
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9978,
+    "norm": 0.9978,
+    "roles": 0.9978,
+    "ec": 0.9993,
+    "rxn": 0.9991,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.996,
+    "n": 4531,
+    "n_metabolic": 1007,
+    "cds": 7633,
+    "md5_in_bvbrc": 7358,
+    "bvbrc_cds": 7668
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 7615,
+    "B1": 7615,
+    "shared": 7615
+   }
+  },
+  "888833.12": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1533,
+    "n_metabolic": 620
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1533,
+    "n_metabolic": 620
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1533,
+    "n_metabolic": 620
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1525,
+    "n_metabolic": 620,
+    "cds": 2075,
+    "md5_in_bvbrc": 2056,
+    "bvbrc_cds": 2073
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 1.0,
+    "norm": 1.0,
+    "roles": 1.0,
+    "ec": 1.0,
+    "rxn": 1.0,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 1.0,
+    "n": 1525,
+    "n_metabolic": 620,
+    "cds": 2072,
+    "md5_in_bvbrc": 2056,
+    "bvbrc_cds": 2073
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 2069,
+    "B1": 2067,
+    "shared": 2067
+   }
+  },
+  "991135.10": {
+   "local_proteins_vs_bvbrc": {
+    "exact": 0.9903,
+    "norm": 0.9903,
+    "roles": 0.9903,
+    "ec": 0.9987,
+    "rxn": 0.9974,
+    "other_empty": 0.0065,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9943,
+    "n": 1548,
+    "n_metabolic": 702
+   },
+   "seedA3_vs_bvbrc": {
+    "exact": 0.9922,
+    "norm": 0.9922,
+    "roles": 0.9922,
+    "ec": 0.9994,
+    "rxn": 0.9974,
+    "other_empty": 0.0039,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9943,
+    "n": 1548,
+    "n_metabolic": 702
+   },
+   "seedA3_realname_vs_bvbrc": {
+    "exact": 0.9961,
+    "norm": 0.9961,
+    "roles": 0.9961,
+    "ec": 1.0,
+    "rxn": 0.9994,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9986,
+    "n": 1548,
+    "n_metabolic": 702
+   },
+   "local_contigs_vs_bvbrc": {
+    "exact": 0.9909,
+    "norm": 0.9909,
+    "roles": 0.9909,
+    "ec": 0.9994,
+    "rxn": 0.9974,
+    "other_empty": 0.0052,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9943,
+    "n": 1545,
+    "n_metabolic": 702,
+    "cds": 4003,
+    "md5_in_bvbrc": 3983,
+    "bvbrc_cds": 3995
+   },
+   "seedB1_vs_bvbrc": {
+    "exact": 0.9961,
+    "norm": 0.9961,
+    "roles": 0.9961,
+    "ec": 1.0,
+    "rxn": 0.9994,
+    "other_empty": 0.0,
+    "other_hyp": 0.0,
+    "rxn_metabolic": 0.9986,
+    "n": 1546,
+    "n_metabolic": 702,
+    "cds": 4001,
+    "md5_in_bvbrc": 3984,
+    "bvbrc_cds": 3995
+   },
+   "gene_calls_local_vs_B1": {
+    "local": 3993,
+    "B1": 3991,
+    "shared": 3990
+   }
+  }
+ }
+}

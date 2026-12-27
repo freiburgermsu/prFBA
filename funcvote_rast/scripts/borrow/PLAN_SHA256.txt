@@ -1,0 +1,7 @@
+be51b022320d5197b8303ca1691adc4af14eb84c49b27302e212c5debcbf8688  /home/freiburger/Documents/prFBA/funcvote_rast/BORROW_PREDECLARE.md
+2026-12-21 8:42 PM CST
+f856c477976a7923f81279231a2783f7bf3e90f02aec21e7bc3427171824e020  /home/freiburger/Documents/prFBA/funcvote_rast/BORROW_PREDECLARE.md
+2026-12-21 8:52 PM CST amendment 1
+6567feaf17de7ac7de62c7a184460ae2d18f36449a255d2ea828d758b59c7a9d  /home/freiburger/Documents/prFBA/funcvote_rast/BORROW_PREDECLARE.md
+2026-12-21 8:54 PM CST amendment 1, time in its header corrected
+baa38decdd506eb3644d7cdc3057ba5b5f5963b4248307463488ff5306bf636c  out/gate.json

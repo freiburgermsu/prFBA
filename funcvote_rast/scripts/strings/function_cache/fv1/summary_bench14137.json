@@ -1,0 +1,16 @@
+{
+ "tag": "bench14137",
+ "snapshot": "2026-12-20",
+ "concurrency": 8,
+ "n": 14137,
+ "ok": 14137,
+ "failed": 0,
+ "stopped": 0,
+ "wall_s": 1229.8,
+ "genomes_per_s": 11.495,
+ "rows": 52620614,
+ "raw_bytes": 10968795715,
+ "gz_bytes": 851787735,
+ "started": "2026-12-20 22:20:53 CST",
+ "ended": "2026-12-20 22:41:23 CST"
+}

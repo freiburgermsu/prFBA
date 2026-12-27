@@ -1,0 +1,15 @@
+{
+ "created": "2026-12-16 13:55:13 CST",
+ "samples": 27,
+ "totals": {
+  "sample": "TOTAL",
+  "placed_read_pairs": 4543048,
+  "no_alignment": 14,
+  "argmax cov>=0.0&id>=0.92": 4009623,
+  "taxfold cov>=0.8&id>=0.96": 186652
+ },
+ "gate_reproduces_taxfold": true,
+ "taxfold_script": "/home/freiburger/Documents/prFBA-taxfold/mag_pipeline/analysis/cpg_pool/placed_on_mag_evidence.py",
+ "taxfold_sha256": "dfb7647a1cfeb77ca4a59bafe56fdd1a2b705b51ba17484fd8b82d18a4249b60",
+ "note": "R1_A_H2O holds 2,632,797 of the 4,009,623 pairs the argmax bar credits (66%) and 160,610 of taxfold's 186,652 (86%); in the read_credit_tiers test it has the worst per-sample result at the argmax (F1 0.104, precision 0.088, 2 test MAGs). The argmax bar is a measured candidate, not adopted."
+}

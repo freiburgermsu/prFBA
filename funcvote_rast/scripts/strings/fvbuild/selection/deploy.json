@@ -1,0 +1,90 @@
+{
+ "asvs": 3950,
+ "covered": 3454,
+ "records_with_a_species_collision": 846,
+ "collisions_total": 4170,
+ "covered_with_a_collision": 350,
+ "mean_size_pg_cache": 1.634,
+ "by_key": {
+  "pg_store": {
+   "records_changed": 1,
+   "set_changed": 1,
+   "order_only": 0,
+   "size_changed": 0,
+   "changed_among_collision_records": 1,
+   "mean_size": 1.634,
+   "mean_union_ec": [
+    509.0,
+    509.0
+   ],
+   "mean_union_rxn": [
+    820.0,
+    820.0
+   ]
+  },
+  "string": {
+   "records_changed": 122,
+   "set_changed": 122,
+   "order_only": 0,
+   "size_changed": 0,
+   "changed_among_collision_records": 122,
+   "mean_size": 1.634,
+   "mean_union_ec": [
+    509.0,
+    509.1
+   ],
+   "mean_union_rxn": [
+    820.0,
+    820.1
+   ]
+  },
+  "role": {
+   "records_changed": 125,
+   "set_changed": 125,
+   "order_only": 0,
+   "size_changed": 0,
+   "changed_among_collision_records": 125,
+   "mean_size": 1.634,
+   "mean_union_ec": [
+    509.0,
+    509.1
+   ],
+   "mean_union_rxn": [
+    820.0,
+    820.1
+   ]
+  },
+  "role_drop": {
+   "records_changed": 125,
+   "set_changed": 125,
+   "order_only": 0,
+   "size_changed": 0,
+   "changed_among_collision_records": 125,
+   "mean_size": 1.634,
+   "mean_union_ec": [
+    509.0,
+    509.1
+   ],
+   "mean_union_rxn": [
+    820.0,
+    820.1
+   ]
+  },
+  "role_split": {
+   "records_changed": 78,
+   "set_changed": 78,
+   "order_only": 0,
+   "size_changed": 0,
+   "changed_among_collision_records": 78,
+   "mean_size": 1.634,
+   "mean_union_ec": [
+    509.0,
+    508.6
+   ],
+   "mean_union_rxn": [
+    820.0,
+    819.3
+   ]
+  }
+ }
+}

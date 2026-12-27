@@ -1,0 +1,57 @@
+{
+ "generated": "2026-12-22 14:59:26 CST",
+ "fold": 0,
+ "cells": 200,
+ "groups": 1,
+ "groups_in_fold": 1,
+ "genomes_needed": 1940,
+ "genomes_absent": 0,
+ "equality": {
+  "cells_with_equal_vote_sets": 200,
+  "cells_with_the_same_kept_relatives": 200,
+  "cells_whose_store_sets_equal_the_records": 200,
+  "total_strings_voted_pilot": 235218,
+  "total_strings_voted_mine": 235218,
+  "total_only_pilot": 0,
+  "total_only_mine": 0
+ },
+ "against_the_stored_pilot_numbers": {
+  "cells_with_n_FV_K1_equal": 200,
+  "median_difference": 0.0,
+  "mean_abs_difference": 0.0,
+  "max_abs_difference": 0,
+  "note": "the store has gained records since the pilot ran; a cell whose neighbour had no record then and has one now votes over more relatives"
+ },
+ "ec_digit_split_of_the_role_key": {
+  "median_role_keys_seen": 7300.0,
+  "median_role_keys_voted": 1193.0,
+  "median_share_of_seen_keys_with_an_ec_sibling": 0.03401106643505303,
+  "total_seen_keys_with_an_ec_sibling": 54069,
+  "median_values_voted_only_after_merging_ec_variants": 2.0,
+  "mean_values_voted_only_after_merging_ec_variants": 2.105,
+  "mean_voted_keys_whose_merged_base_is_not_voted": 0.0,
+  "note": "measurement only: the key keeps EC digits (the model builder's own rule)"
+ },
+ "resources": {
+  "seconds_total": 136.3,
+  "seconds_per_cell_vote": 0.346,
+  "max_rss_gb": 10.04,
+  "threads": 1
+ },
+ "store_report": {
+  "dirs": 1,
+  "index": "/home/freiburger/prfba_funcvote/fvbuild/vote/fv_index_pilot.sqlite",
+  "genomes": 1940,
+  "by_schema": 1,
+  "by_snapshot": 1,
+  "missing": 0,
+  "fetch_failed": 0,
+  "empty": 3,
+  "pgfams_unavailable": 0,
+  "shadowed": 0,
+  "n_strings": 62334,
+  "n_roles": 56405,
+  "n_parts_without_key": 2,
+  "records_parsed": 303
+ }
+}

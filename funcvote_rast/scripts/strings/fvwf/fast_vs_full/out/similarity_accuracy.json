@@ -1,0 +1,46 @@
+{
+ "real|main": {
+  "n": 455,
+  "same string": 436,
+  "same rxn": 453,
+  "metab n": 41,
+  "metab same": 39,
+  "metab false positive": 1,
+  "bv hyp": 10,
+  "bv hyp but adds reaction": 0,
+  "recoverable": 465
+ },
+ "wrong_genus|main": {
+  "n": 60,
+  "same string": 33,
+  "same rxn": 58,
+  "metab n": 7,
+  "metab same": 5,
+  "metab false positive": 2,
+  "bv hyp": 54,
+  "bv hyp but adds reaction": 2,
+  "recoverable": 465
+ },
+ "placeholder+close_family|main": {
+  "n": 117,
+  "same string": 58,
+  "same rxn": 108,
+  "metab n": 18,
+  "metab same": 9,
+  "metab false positive": 7,
+  "bv hyp": 113,
+  "bv hyp but adds reaction": 8,
+  "recoverable": 465
+ },
+ "placeholder+close_family|extra": {
+  "n": 460,
+  "same string": 437,
+  "same rxn": 454,
+  "metab n": 46,
+  "metab same": 40,
+  "metab false positive": 3,
+  "bv hyp": 166,
+  "bv hyp but adds reaction": 6,
+  "recoverable": 595
+ }
+}

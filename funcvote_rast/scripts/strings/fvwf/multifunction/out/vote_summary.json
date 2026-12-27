@@ -1,0 +1,87 @@
+{
+ "neighbourhoods": 23951,
+ "groups": 257,
+ "n_neighbours_median": 83,
+ "hoods_1_neighbour": 1169,
+ "parts_won_by_whole_mean": [
+  1258.1971,
+  1196.6044,
+  1324.5901
+ ],
+ "parts_won_by_split_mean": [
+  1268.6558,
+  1205.9659,
+  1335.4039
+ ],
+ "rescued_mean": [
+  10.4587,
+  9.11,
+  11.0702
+ ],
+ "rescued_median": 9,
+ "rescued_quartiles": [
+  3.0,
+  9.0,
+  16.0
+ ],
+ "hoods_with_rescue": [
+  0.8549,
+  0.7831,
+  0.8791
+ ],
+ "rescued_model_role_mean": [
+  6.4647,
+  5.4118,
+  6.8818
+ ],
+ "hoods_with_model_role_rescue": [
+  0.8347,
+  0.758,
+  0.8608
+ ],
+ "rx_whole_mean": [
+  758.397,
+  715.7872,
+  784.8305
+ ],
+ "rx_split_mean": [
+  768.6943,
+  726.1257,
+  795.7561
+ ],
+ "rx_gain_mean": [
+  10.2973,
+  9.4286,
+  11.5156
+ ],
+ "rx_gain_median": 7,
+ "rescued_not_in_PGFam_vote_mean": [
+  10.4365,
+  9.0837,
+  11.0481
+ ],
+ "rx_gain_also_missing_in_PGFam_vote_mean": [
+  10.2843,
+  9.4169,
+  11.5036
+ ],
+ "truth_pairs": 28616,
+ "rescued_true_share": 0.581913317280978,
+ "rescued_model_role_true_share": 0.5944881680827465,
+ "rx_gain_true_share": 0.6045539559247353,
+ "rescued_not_in_CV_share": 0.997876213592233,
+ "how_written": {
+  "alone in some relatives, combined in others": [
+   218431,
+   0.872
+  ],
+  "always combined, in different strings": [
+   31666,
+   0.126
+  ],
+  "spelling": [
+   399,
+   0.002
+  ]
+ }
+}

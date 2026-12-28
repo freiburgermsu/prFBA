@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "pass": "restore",
+ "restored_at": "2026-12-28 01:57:40 CST",
+ "counts": {
+  "keys": 1280,
+  "restored": 1280,
+  "already": 0,
+  "refused": 0
+ },
+ "refused": [],
+ "journal": "/mnt/hot/magp_rf/step7_headers/journal/R2_restored_D_shore.combined_031.journal.jsonl"
+}

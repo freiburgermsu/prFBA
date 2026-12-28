@@ -1946,3 +1946,19 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     the skipped key (identical apart from the header). Restore test running.
   - Preps (unit magp-rfprep-all, 1:44 AM, 4 at once, snapshot code): R2D's new plan == the 12-26 plan.
   - Queue dir runs/salterns_rf/queue_2026-12-28 (list.tsv, lane.env), pins in runs/salterns_rf/pins_2026-12-28.
+- 12-28 2:32 AM CST: header CHECK DONE, all 39 (44,626 keys: 44,599 equal to a per-key rebuild, 27 skipped = gene
+  DNA rewritten since the build, 0 differ, build code unchanged). APPLY + VERIFY DONE 3:54 AM, 39/39 (R2D from the
+  demonstration), 0 refused. Report: analysis/refine_first_merge/HEADER_PASS_REPORT.md (draft; header_pass_report.py).
+- 12-28 2:34 AM CST: R1_A_H2O (cold test lane) FAILED at reads_gpu (rc 2): run.json's raw reads
+  (rollout_poplar/reads/<S>/) do not exist for the 18 R1/SF2 samples; their reads are on FM at
+  /mnt/hot/salterns_reads_poplar/<S>/ (rollout_poplar/<S>/READS_ON_FM, md5, copied 12-16). Production ran their
+  step-6 reads on poplar and step 8 with cluster --reads1/--reads2 on the FM copy (pool.json params). Cross-GPU
+  identity FM 5070 Ti vs H100 shown 12-07 (analysis/decision2/RESULT.md section 3). Fix 9da716e: rf_lane.sh checks
+  READS_ON_FM (size + md5) and passes the paths to recruit-reads-job and cluster; run.json unchanged (step 7 probes
+  run.json's read files, must see what production's step 7 saw).
+- 12-28 3:15 AM CST: prep R2_A_H2O FAILED (rfmerge.arm_source: maxbin2.Bin.035_sub held by maxbin2.Bin.035 and by
+  mx1000_Q.Bin.017). Fix 9da716e: DAS Tool's name decides when 2+ arm bins hold the genome (all 262 genomes of the
+  other 37 plans already trace to the bin of their name). Prep rerun from snapshot rf_2026-12-28b (= rf_2026-12-28
+  but rfmerge.py), unit magp-rfprep-R2_A_H2O, 8:17 AM. 37 other preps built (3:59 AM).
+- 12-28 4:49 AM CST: R2D GATE LANE DONE (step 7 23 min, spot 20/20 byte-identical of 1,270 linked, cluster 68 min,
+  post8 41 min). Session idle 4:49-8:12 AM (FM idle). Comparisons vs rf_pinned_reuse and the 12-27 .rf running.

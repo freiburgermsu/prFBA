@@ -1,0 +1,3251 @@
+{
+ "prod": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031",
+ "ref": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+ "built_prod": 1281,
+ "built_ref": 1279,
+ "shared": 1278,
+ "only_prod": [
+  "R2_restored_D_shore__frag.1121939.11",
+  "R2_restored_D_shore__frag.1982043.5",
+  "R2_restored_D_shore__frag.2885762.3"
+ ],
+ "only_ref": [
+  "R2_restored_D_shore__frag.1914406.3"
+ ],
+ "status_of_only_prod_in_ref": {
+  "R2_restored_D_shore__frag.1121939.11": null,
+  "R2_restored_D_shore__frag.1982043.5": null,
+  "R2_restored_D_shore__frag.2885762.3": null
+ },
+ "status_of_only_ref_in_prod": {
+  "R2_restored_D_shore__frag.1914406.3": null
+ },
+ "counts": {
+  "differs": 1278
+ },
+ "differs": [
+  {
+   "key": "R2_restored_D_shore__frag.1001822.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1002870.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1003195.29",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1008153.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1017351.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1033806.93",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1038867.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.104.10",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1042953.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1046043.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1046946.8",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1047013.8",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1047013.8_1047017.4_1047028.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1047018.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1047018.4_1047026.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1048396.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1048396.9",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1057.9_765912.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1075768.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1079.15",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1082.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1086.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1094.9",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1104597.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1104602.6",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1104602.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1109010.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1114924.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1121016.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1121035.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1121918.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123362.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123362.3_1123364.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123368.14",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123392.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123393.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123397.11",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123501.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1123504.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126234.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126236.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126237.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126238.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126240.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126241.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126242.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1126245.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1132509.6",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.113395.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1144329.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1155722.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1162708.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1168034.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1168035.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1168039.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.117209.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1191687.65",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1193105.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1193105.4_3421639.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1193105.4_489913.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1194090.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1198295.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1198296.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1198296.3_2961599.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1198298.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1198300.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1198301.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1198324.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1202767.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1207504.8",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1211115.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1214077.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1219356.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1220023.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1220554.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1227461.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1227466.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1227485.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1227487.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1227488.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1227488.3_2741724.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1227497.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1231185.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1234381.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1234381.3_1572758.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1234555.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1236960.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1236989.10",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1245526.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1245935.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1249664.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1250339.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1255043.27",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1260251.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1261621.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1263732.13",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1263866.6",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1266925.11",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1267564.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1268622.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.128780.25",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1294021.26",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1294026.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1300915.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1302730.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1307759.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1307763.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1331297.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1340425.12",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1341552.6",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1341552.6_1407499.23",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.134375.25",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.134375.41",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1349774.9",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1364933.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1364937.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1364940.6",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1364940.6_2953750.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1364945.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1367881.8",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1376.395",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1379270.33",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1380430.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1383812.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1383816.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1383841.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1383841.3_1480728.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1383851.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1387174.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1391653.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1391654.13",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1392877.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1392877.3_2478489.14",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1395169.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1397530.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1404360.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1407499.23",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1408473.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1409788.11",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.141390.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1418234.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1419050.3_1985678.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1419051.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1419722.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1419723.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1429914.12",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1429915.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1433523.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1434072.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1437882.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1448860.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1448860.3_2862545.3_2961939.6",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1449348.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1449351.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1453760.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1459636.10",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.146939.10",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1476858.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1476858.3_309800.28",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1480728.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1483399.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1483400.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1484053.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.148448.7",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.148449.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1486281.19",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1486281.29",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1486281.57",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1486281.72",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1487865.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1505932.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1507808.8",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1510391.3_2030808.326",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1515593.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1515595.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1517758.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.152480.20",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1526162.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.153233.11",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.153266.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1536638.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1536642.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1537400.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.153809.1344",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.153809.730",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1542388.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1543381.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1543381.3_2821489.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1547897.4",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1547897.4_2528831.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1547898.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.155197.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1552990.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1560235.5",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1566351.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1574409.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1586232.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1586233.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.159723.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1603606.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  }
+ ],
+ "n_differs": 1278,
+ "provenance_same_json_other_bytes": 1278,
+ "build_code_prod_summary": {
+  "mag_pipeline/synth.py": "48a6df3e58aad7a8b5e0b88219d3057aea69412e15845aaddb7f2ad56c5b5a05",
+  "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+  "build_synthetic_genomes.py": "4324ff411d207153d0e339c81e1a0edbde4cb5b3f724c969bca0a9b53891275a",
+  "pfunc_estimator.py": "87d9bcdc56f330aa5922e1eee5fb52a1ae852e7c81fd7c24f4a1317d64d50868",
+  "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+  "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+  "bvbrc_to_kbase_genome": "066f41f11fbf1b3c76b9f12c8288e7916b557f6ca2cef587293f2e5f1500c12b"
+ },
+ "build_code_ref_summary": {
+  "mag_pipeline/synth.py": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+  "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+  "build_synthetic_genomes.py": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+  "pfunc_estimator.py": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+  "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+  "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+  "bvbrc_to_kbase_genome": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+ },
+ "build_code_now": {
+  "mag_pipeline/synth.py": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+  "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+  "build_synthetic_genomes.py": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+  "pfunc_estimator.py": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+  "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+  "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+  "bvbrc_to_kbase_genome": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+ },
+ "header_fix_prod": null,
+ "recorded": "2026-12-28 01:41:11 CST"
+}

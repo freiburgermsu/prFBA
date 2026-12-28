@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "pass": "apply",
+ "applied": "2026-12-28 02:19:05 CST",
+ "counts": {
+  "keys": 1386,
+  "written": 1386,
+  "already": 0,
+  "unchanged": 0,
+  "refused": 0,
+  "linked_elsewhere": 0
+ },
+ "refused": [],
+ "check_file": "/mnt/hot/magp_rf/step7_headers/check/R1_A_D2.combined_031.check.jsonl.gz",
+ "check_sha256": "798620454b30c63d444972d1c9dbfa2b6a682b8e8e01538ce1edacc5adef08c4",
+ "journal": "/mnt/hot/magp_rf/step7_headers/journal/R1_A_D2.combined_031.journal.jsonl",
+ "build_code": {
+  "mag_pipeline/synth.py": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+  "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+  "build_synthetic_genomes.py": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+  "pfunc_estimator.py": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+  "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+  "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+  "bvbrc_to_kbase_genome": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+ },
+ "converter_path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+ "why": "header fields (taxonomy, scientific_name, domain, warnings) set to what a rebuild with the converter of 2026-12-16 writes; gene content unchanged (Andrew 2026-12-28)",
+ "wall_s": 856.1
+}

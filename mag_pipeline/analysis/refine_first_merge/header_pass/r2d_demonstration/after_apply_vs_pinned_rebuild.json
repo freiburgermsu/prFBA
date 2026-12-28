@@ -1,0 +1,92 @@
+{
+ "prod": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031",
+ "ref": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned",
+ "built_prod": 1281,
+ "built_ref": 1281,
+ "shared": 1281,
+ "only_prod": [],
+ "only_ref": [],
+ "status_of_only_prod_in_ref": {},
+ "status_of_only_ref_in_prod": {},
+ "counts": {
+  "equal": 1280,
+  "differs": 1
+ },
+ "differs": [
+  {
+   "key": "R2_restored_D_shore__frag.1121016.3",
+   "diffs": [
+    "genome bytes",
+    "genome_object bytes",
+    "taxonomy bytes",
+    "progress taxonomy",
+    "progress scientific_name",
+    "progress stamp genome",
+    "progress stamp genome_object",
+    "manifest taxonomy",
+    "manifest scientific_name",
+    "manifest stamp genome",
+    "manifest stamp genome_object"
+   ]
+  }
+ ],
+ "n_differs": 1,
+ "provenance_same_json_other_bytes": 1281,
+ "build_code_prod_summary": {
+  "mag_pipeline/synth.py": "48a6df3e58aad7a8b5e0b88219d3057aea69412e15845aaddb7f2ad56c5b5a05",
+  "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+  "build_synthetic_genomes.py": "4324ff411d207153d0e339c81e1a0edbde4cb5b3f724c969bca0a9b53891275a",
+  "pfunc_estimator.py": "87d9bcdc56f330aa5922e1eee5fb52a1ae852e7c81fd7c24f4a1317d64d50868",
+  "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+  "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+  "bvbrc_to_kbase_genome": "066f41f11fbf1b3c76b9f12c8288e7916b557f6ca2cef587293f2e5f1500c12b"
+ },
+ "build_code_ref_summary": {
+  "mag_pipeline/synth.py": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+  "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+  "build_synthetic_genomes.py": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+  "pfunc_estimator.py": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+  "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+  "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+  "bvbrc_to_kbase_genome": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+ },
+ "build_code_now": {
+  "mag_pipeline/synth.py": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+  "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+  "build_synthetic_genomes.py": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+  "pfunc_estimator.py": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+  "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+  "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+  "bvbrc_to_kbase_genome": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+ },
+ "header_fix_prod": {
+  "version": 1,
+  "pass": "apply",
+  "applied": "2026-12-28 01:47:58 CST",
+  "counts": {
+   "keys": 1280,
+   "written": 1280,
+   "already": 0,
+   "unchanged": 0,
+   "refused": 0,
+   "linked_elsewhere": 3809
+  },
+  "refused": [],
+  "check_file": "/mnt/hot/magp_rf/step7_headers/check/R2_restored_D_shore.combined_031.check.jsonl.gz",
+  "check_sha256": "767e04b674d4ecabb0f1fcd9add5eb00aefbfcdbb17afbcd86c695c3110cab22",
+  "journal": "/mnt/hot/magp_rf/step7_headers/journal/R2_restored_D_shore.combined_031.journal.jsonl",
+  "build_code": {
+   "mag_pipeline/synth.py": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+   "mag_pipeline/gene_seqs.py": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+   "build_synthetic_genomes.py": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+   "pfunc_estimator.py": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+   "prefetch_gene_families.py": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+   "select_references.py": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+   "bvbrc_to_kbase_genome": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+  },
+  "converter_path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+  "why": "header fields (taxonomy, scientific_name, domain, warnings) set to what a rebuild with the converter of 2026-12-16 writes; gene content unchanged (Andrew 2026-12-28)",
+  "wall_s": 399.2
+ },
+ "recorded": "2026-12-28 01:50:41 CST"
+}

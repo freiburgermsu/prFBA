@@ -1,0 +1,29 @@
+{
+ "built": 44626,
+ "equal": 44599,
+ "skipped": 27,
+ "other": 0,
+ "domain_changed": 9344,
+ "name_changed": 41874,
+ "lineage_changed": 44599,
+ "name_same": 2725,
+ "name_descendant": 36300,
+ "name_placeholder": 4762,
+ "name_other": 786,
+ "name_ancestor": 10,
+ "name_unknown": 16,
+ "written": 44599,
+ "refused": 0,
+ "linked_elsewhere": 0,
+ "samples": 39,
+ "states": {
+  "applied+verified": 39
+ },
+ "code_same_all": true,
+ "verify_ok_all": true,
+ "domain_moves": {
+  "Bacteria -> Archaea (the old lineage already named it)": 9264,
+  "Bacteria -> Archaea": 64,
+  "Bacteria -> Unknown": 16
+ }
+}

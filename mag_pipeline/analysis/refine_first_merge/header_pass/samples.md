@@ -1,0 +1,42 @@
+| Sample | State | Keys built | Equal to rebuild | Skipped | Domain changed | Name same | New name below old | Old name a placeholder | Other rename | Written | Refused | Verified |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| R1_A_D1 | applied+verified | 1545 | 1545 | 0 | 417 | 54 | 1354 | 123 | 14 | 1545 | 0 | True |
+| R1_A_D2 | applied+verified | 1388 | 1386 | 2 | 220 | 61 | 1192 | 121 | 12 | 1386 | 0 | True |
+| R1_A_H2O | applied+verified | 363 | 363 | 0 | 103 | 7 | 336 | 20 | 0 | 363 | 0 | True |
+| R1_B_D1 | applied+verified | 1918 | 1917 | 1 | 487 | 72 | 1676 | 147 | 22 | 1917 | 0 | True |
+| R1_B_D2 | applied+verified | 1497 | 1497 | 0 | 237 | 57 | 1283 | 142 | 15 | 1497 | 0 | True |
+| R1_B_H2O | applied+verified | 542 | 542 | 0 | 180 | 13 | 494 | 33 | 2 | 542 | 0 | True |
+| R1_C_D1 | applied+verified | 1559 | 1559 | 0 | 473 | 68 | 1359 | 116 | 15 | 1559 | 0 | True |
+| R1_C_D2 | applied+verified | 1585 | 1585 | 0 | 518 | 66 | 1396 | 111 | 12 | 1585 | 0 | True |
+| R1_C_H2O | applied+verified | 687 | 686 | 1 | 142 | 31 | 590 | 58 | 7 | 686 | 0 | True |
+| R2A_A_D1 | applied+verified | 1522 | 1520 | 2 | 21 | 101 | 1208 | 182 | 29 | 1520 | 0 | True |
+| R2A_A_D2 | applied+verified | 1487 | 1486 | 1 | 68 | 114 | 1149 | 182 | 40 | 1486 | 0 | True |
+| R2A_A_H2O | applied+verified | 951 | 950 | 1 | 19 | 69 | 722 | 115 | 44 | 950 | 0 | True |
+| R2A_B_D1 | applied+verified | 1177 | 1176 | 1 | 53 | 101 | 856 | 183 | 35 | 1176 | 0 | True |
+| R2A_B_D2 | applied+verified | 1290 | 1289 | 1 | 55 | 111 | 910 | 205 | 61 | 1289 | 0 | True |
+| R2A_B_H2O | applied+verified | 715 | 715 | 0 | 7 | 59 | 522 | 94 | 38 | 715 | 0 | True |
+| R2A_C_D1 | applied+verified | 1502 | 1502 | 0 | 44 | 112 | 1118 | 215 | 56 | 1502 | 0 | True |
+| R2A_C_D2 | applied+verified | 1818 | 1818 | 0 | 25 | 137 | 1382 | 252 | 46 | 1818 | 0 | True |
+| R2A_C_H2O | applied+verified | 895 | 895 | 0 | 13 | 66 | 692 | 122 | 14 | 895 | 0 | True |
+| R2_A_D1 | applied+verified | 1491 | 1490 | 1 | 318 | 91 | 1246 | 143 | 9 | 1490 | 0 | True |
+| R2_A_D2 | applied+verified | 1220 | 1217 | 3 | 837 | 32 | 1132 | 49 | 4 | 1217 | 0 | True |
+| R2_A_H2O | applied+verified | 817 | 817 | 0 | 793 | 3 | 806 | 6 | 2 | 817 | 0 | True |
+| R2_B_D1 | applied+verified | 1522 | 1521 | 1 | 368 | 77 | 1304 | 119 | 20 | 1521 | 0 | True |
+| R2_B_D2 | applied+verified | 2185 | 2184 | 1 | 524 | 87 | 1899 | 172 | 26 | 2184 | 0 | True |
+| R2_B_H2O | applied+verified | 804 | 804 | 0 | 779 | 3 | 790 | 9 | 2 | 804 | 0 | True |
+| R2_C_D1 | applied+verified | 1597 | 1596 | 1 | 210 | 81 | 1368 | 133 | 12 | 1596 | 0 | True |
+| R2_C_D2 | applied+verified | 1019 | 1019 | 0 | 143 | 54 | 869 | 90 | 5 | 1019 | 0 | True |
+| R2_C_H2O | applied+verified | 816 | 815 | 1 | 787 | 2 | 803 | 8 | 2 | 815 | 0 | True |
+| R2_restored_C_black | applied+verified | 1432 | 1431 | 1 | 101 | 84 | 1194 | 138 | 14 | 1431 | 0 | True |
+| R2_restored_D_shore | applied+verified | 1281 | 1280 | 1 | 409 | 102 | 996 | 152 | 30 | 1280 | 0 | True |
+| R2_restored_H2O | applied+verified | 97 | 96 | 1 | 0 | 6 | 69 | 18 | 3 | 96 | 0 | True |
+| SF2_A_D1 | applied+verified | 587 | 586 | 1 | 11 | 92 | 378 | 107 | 9 | 586 | 0 | True |
+| SF2_A_D2 | applied+verified | 1051 | 1051 | 0 | 69 | 92 | 752 | 193 | 12 | 1051 | 0 | True |
+| SF2_A_H2O | applied+verified | 955 | 954 | 1 | 29 | 108 | 631 | 174 | 39 | 954 | 0 | True |
+| SF2_B_D1 | applied+verified | 901 | 901 | 0 | 69 | 95 | 646 | 146 | 14 | 901 | 0 | True |
+| SF2_B_D2 | applied+verified | 1248 | 1247 | 1 | 359 | 87 | 978 | 167 | 15 | 1247 | 0 | True |
+| SF2_B_H2O | applied+verified | 797 | 795 | 2 | 14 | 96 | 514 | 139 | 45 | 795 | 0 | True |
+| SF2_C_D1 | applied+verified | 558 | 557 | 1 | 17 | 77 | 355 | 117 | 7 | 557 | 0 | True |
+| SF2_C_D2 | applied+verified | 1030 | 1030 | 0 | 406 | 70 | 829 | 117 | 13 | 1030 | 0 | True |
+| SF2_C_H2O | applied+verified | 777 | 777 | 0 | 19 | 87 | 502 | 144 | 41 | 777 | 0 | True |
+| **Total** | | 44626 | 44599 | 27 | 9344 | 2725 | 36300 | 4762 | 786 | 44599 | | |

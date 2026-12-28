@@ -652,3 +652,128 @@ def test_the_constant_stamp_is_true_of_the_builders_that_write_it():
     for other in (None, GS.annotation_stamp(BOTH)):
         with pytest.raises(SystemExit):
             R.check_annotation({"annotation": other})
+
+
+# =========================================================================== NCBI taxon ids
+MINI_TAXDUMP = os.path.join(ROOT, "tests", "fixtures", "taxdump_mini")   # 900001 -> 562 retired
+
+
+def retired_world_sel(anchor_gid):
+    return {"tier": "species", "best_identity": 0.99, "flags": [], "asv_len": 250, "selected": [
+        {"genome_id": anchor_gid, "organism": "Escherichia coli", "identity": 0.99,
+         "taxon_id": int(anchor_gid.split(".")[0]), "role": "anchor"},
+        {"genome_id": "28901.3", "organism": "Salmonella enterica", "identity": 0.99,
+         "taxon_id": 28901, "role": "member"}]}
+
+
+def uploaded(anchor_gid, merged=None):
+    g = {"features": [], "cdss": []}
+    s = retired_world_sel(anchor_gid)
+    kw = {} if merged is None else {"merged": merged}
+    return (U.to_kbase_genome(g, asv="a", sel=s, man={}, commit="c", **kw),
+            U.ws_meta("a", s, {"n_features": 0}, "c", 0.1, **kw),
+            U.ws_provenance("a", s, {}, "c", "h", "s", "/g", **kw)[0])
+
+
+def test_a_retired_anchor_taxid_is_uploaded_as_its_current_id(monkeypatch):
+    """BV-BRC files some genomes under a taxon id NCBI retired (mini dump merged.dmp: 900001 ->
+    562): taxon_assignments 'ncbi' and anchor_ncbi_taxon_id carry the CURRENT id, the raw BV-BRC
+    id is kept (anchor_bvbrc_taxon_id; the provenance's taxon_id beside ncbi_taxon_id_current)
+    and the texts say which is which. A genome whose id is not retired uploads as before."""
+    import ncbi_taxdump as NT
+    assert os.path.dirname(os.path.abspath(NT.__file__)) == ROOT
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI_TAXDUMP)        # the default map: this dump's
+    monkeypatch.setattr(U, "now_kbase", lambda: "2026-01-01T00:00:00+0000")
+    merged = U.require_merged_map("/g")
+    assert merged[900001] == 562 and merged == NT.load_merged(os.path.join(MINI_TAXDUMP, "merged.dmp"))
+    assert U.ncbi_taxon_ids(900001, merged) == (562, 900001)
+    assert U.ncbi_taxon_ids(562, merged) == (562, None) and U.ncbi_taxon_ids(None, merged) == (None, None)
+    assert U.ncbi_taxon_ids("x", merged) == ("x", None)          # not an id: passed on unchanged
+    for kw in ({"merged": merged}, {}):                         # passed, or read from the dump
+        g, meta, prov = uploaded("900001.5", **kw)
+        assert g["taxon_assignments"] == {"ncbi": "562"}
+        assert meta["anchor_ncbi_taxon_id"] == "562" and meta["anchor_bvbrc_taxon_id"] == "900001"
+        assert U.retired_taxon_text("900001.5", 562, 900001) in g["notes"]
+        assert "retired and merged into 562" in g["notes"]
+        sel_ = prov["method_params"][0]["selected"]
+        assert sel_[0]["taxon_id"] == 900001 and sel_[0]["ncbi_taxon_id_current"] == 562
+        assert "ncbi_taxon_id_current" not in sel_[1] and sel_[1]["taxon_id"] == 28901
+        assert prov["method_params"][0]["taxon_ids"] == U.TAXON_IDS_TEXT
+    # not retired: exactly the old output (the metadata, notes and provenance of before)
+    g, meta, prov = uploaded("562.1", merged)
+    assert g["taxon_assignments"] == {"ncbi": "562"} and meta["anchor_ncbi_taxon_id"] == "562"
+    assert "anchor_bvbrc_taxon_id" not in meta and "retired" not in g["notes"]
+    assert "taxon_ids" not in prov["method_params"][0]
+    assert all("ncbi_taxon_id_current" not in x for x in prov["method_params"][0]["selected"])
+    assert g == uploaded("562.1", {})[0] and meta == uploaded("562.1", {})[1]
+    assert prov == uploaded("562.1", {})[2]
+
+
+def test_the_upload_refuses_a_dump_without_merged_dmp(monkeypatch, tmp_path):
+    for f in ("nodes.dmp", "names.dmp"):
+        (tmp_path / f).write_text(open(os.path.join(MINI_TAXDUMP, f)).read())
+    for where, env in (("no merged.dmp", str(tmp_path)), ("no nodes.dmp / names.dmp",
+                                                         str(tmp_path / "nowhere"))):
+        monkeypatch.setenv("PRGR_TAXDUMP_DIR", env)
+        with pytest.raises(SystemExit) as ei:
+            U.require_merged_map("/g")
+        msg = ei.value.code
+        assert msg.startswith("[upload] REFUSED: /g:") and where in msg
+        assert msg.endswith("Nothing was uploaded.")
+        # the object builders, given no map, refuse with the same text (no raw dump error)
+        for call in (lambda: uploaded("900001.5"), lambda: uploaded("562.1")):
+            with pytest.raises(SystemExit) as ei2:
+                call()
+            assert ei2.value.code.startswith("[upload] REFUSED: ") and where in ei2.value.code
+            assert ei2.value.code.endswith("Nothing was uploaded.")
+        # ... unless they need no map: no taxon id, or a map given
+        s = retired_world_sel("562.1")
+        for x in s["selected"]:
+            x["taxon_id"] = None
+        U.to_kbase_genome({"features": [], "cdss": []}, asv="a", sel=s, man={}, commit="c")
+        assert uploaded("900001.5", {900001: 562})[0]["taxon_assignments"] == {"ncbi": "562"}
+    src = inspect.getsource(U.main)
+    # main reads the map after the build's own gates (the feature gate's refusal comes first) and
+    # before the token, and passes it to every object it builds and to the stripped retry
+    assert src.index("require_own_patric_ids(gdir") < src.index("require_merged_map(gdir)") \
+        < src.index("open(TOKEN_FILE)")
+    assert src.count("merged=merged") == 3 and src.count('"merged": merged') == 1
+
+
+def test_the_stripped_retry_rebuilds_with_main_s_map(monkeypatch):
+    """save_batch's retry (extra feature keys rejected) rebuilds the genome from the batch entry
+    with the SAME NCBI taxon-id map main used: a sentinel map that differs from the dump's
+    (900001 -> 777, the mini dump says 562) must reach the rebuilt object."""
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI_TAXDUMP)
+    monkeypatch.setattr(U, "now_kbase", lambda: "2026-01-01T00:00:00+0000")
+    sentinel = {900001: 777}
+    s = retired_world_sel("900001.5")
+    raw = {"features": [], "cdss": []}
+
+    class WS:
+        """Rejects the first save (extra keys), accepts the retry."""
+        def __init__(self):
+            self.calls, self.saved = 0, []
+
+        def call(self, method, params):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("additional properties not allowed: probability")
+            self.saved.extend(params[0]["objects"])
+            return [[1, o["name"], "T", "t", 1, "u", 7, "w", "c", 10, {}]
+                    for o in params[0]["objects"]]
+
+    data = U.to_kbase_genome(raw, asv="a", sel=s, man={}, commit="c", merged=sentinel)
+    assert data["taxon_assignments"] == {"ncbi": "777"}
+    entry = {"asv": "a", "obj": {"name": "a", "data": data}, "nbytes": 1, "raw": raw, "sel": s,
+             "man": {}, "commit": "c", "pfunc_meta": None, "annotation": None,
+             "dataset": U.DEFAULT_DATASET, "content": None, "merged": sentinel}
+    ws, log = WS(), {}
+    stats = {"n": 0, "bytes": 0, "calls": 0, "failed": 0, "stripped": 0}
+    U.save_batch(ws, 7, [entry], log, True, stats)
+    assert stats["stripped"] == 1 and stats["failed"] == 0 and stats["n"] == 1 and ws.calls == 2
+    rebuilt = ws.saved[-1]["data"]
+    assert rebuilt["taxon_assignments"] == {"ncbi": "777"}          # main's map, not the dump's
+    assert "retired and merged into 777" in rebuilt["notes"]
+    assert rebuilt == U.to_kbase_genome(raw, asv="a", sel=s, man={}, commit="c",
+                                        keep_extra_keys=False, merged=sentinel)

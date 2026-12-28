@@ -24,6 +24,21 @@ race). Abstained ASVs (n_selected == 0) get a manifest entry, no genome.
 --selection AUDIT builds from a prebuilt exact audit instead of --hits (skips step 1; an
 'estimated' audit is refused unless --allow-estimated, as in build_synthetic_genomes.py).
 
+Retired NCBI taxon ids (2026-12-28; build_synthetic_genomes.py RETIRED NCBI TAXON IDS): with
+--hits the stored hit lineages of genomes under a retired id are repaired in memory before the
+domain filter and the selection (BSG.selection_hits), and the repair's report goes into the
+audit's and the manifest's _meta.lineage_repair (also for a --limit run, which writes no audit);
+a --selection audit selected from unrepaired lineages is refused (BSG.audit_lineage_check), and
+the manifest then carries the verdict, the audit's current lineage_repair or None, with an audit
+record that is not current kept as lineage_repair_in_audit. Checking a --selection audit without
+a current lineage_repair (every audit made before the fix) reads merged.dmp, so it needs the
+NCBI dump: PRGR_TAXDUMP_DIR when set, else this tree, else the live checkout (only merged.dmp is
+read, but nodes.dmp and names.dmp must sit beside it); without one the run stops before anything
+is written. An --out-dir that holds a build made before the fix (its manifest _meta has no
+lineage_repair), whose lineage_repair is a value the fix never writes (neither None nor a current
+record: BSG.manifest_lineage_ok), or whose manifest exists but cannot be parsed, is refused (BSG.
+lineage_outdir_guard, run before the content and domain out-dir guards): use a new --out-dir.
+
 BV-BRC PATRIC annotation only (since 2026-11-13; no option to include RefSeq): every source
 genome dict, cached or fetched by the warm step, passes through build_synthetic_genomes.
 bvbrc_only (see that module's docstring); the manifest _meta records 'annotation'. Builds made
@@ -83,6 +98,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 
 import build_synthetic_genomes as BSG
+import ncbi_taxdump as NT
 import select_references as S
 
 # ---- worker globals (set per process in _winit) ----
@@ -183,7 +199,14 @@ def main():
     src.add_argument("--selection", help="a prebuilt exact selection audit to build from (skips selection)")
     ap.add_argument("--allow-estimated", action="store_true",
                     help="(with --selection) permit an audit whose _meta.gene_data is 'estimated'")
-    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--out-dir", required=True,
+                    help="output directory. One that holds a build made before the NCBI "
+                         "merged.dmp fix (its manifest _meta has no lineage_repair), whose "
+                         "lineage_repair is a value the fix never writes (neither None nor a "
+                         "current record), or whose manifest exists but cannot be parsed, is "
+                         "refused: use a new --out-dir; "
+                         "so is one built with other content, selection or domain-filter "
+                         "settings")
     ap.add_argument("--gene-cache", default="bvbrc_cache/genome_gene_families.json",
                     help="warm PGFam cache from prefetch_gene_families.py (exact novelty)")
     ap.add_argument("--genome-cache-dir", default="bvbrc_cache/kbase_genome_cache")
@@ -207,6 +230,10 @@ def main():
     # E3 (the default) needs a current clade catalogue: fail now, not after selection/warm
     preflight = BSG.pfunc_preflight(args.pfunc, args.pfunc_catalogue, args.pfunc_pgfam_cache,
                                     allow_stale=args.pfunc_allow_stale_catalogue)
+    # no build from before the merged.dmp fix in out_dir: checked FIRST, because such a folder
+    # cannot be continued under any settings (the content and domain guards below would
+    # otherwise advise passing the settings it was built with)
+    BSG.lineage_outdir_guard(out_dir)
     BSG.content_outdir_guard(out_dir, args.content, key=args.content_key,
                              sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                              pricing=args.content_pricing, selection_key=args.selection_key)
@@ -221,9 +248,10 @@ def main():
                                         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                                         pricing=args.content_pricing,
                                         catalogue=args.content_catalogue)
-    # the hit records, read (and domain-filtered) ONCE: the dry run, the tied-genome records and
-    # the selection all read these
-    hits = BSG.selection_hits(args, dom) if args.hits else None
+    # the hit records, read (lineage-repaired, then domain-filtered) ONCE: the dry run, the
+    # tied-genome records and the selection all read these; the repair's report goes into the
+    # audit's and the manifest's _meta.lineage_repair
+    hits, lineage_report = BSG.selection_hits(args, dom) if args.hits else (None, None)
     if args.content_function_dry_run is not None:
         return BSG.function_records_dry_run(args, prep, gene_cache=gene_cache,
                                             gene_tiebreak=not args.no_gene_tiebreak, hits=hits)
@@ -244,6 +272,10 @@ def main():
                              "(pass --hits for the exact pipeline, or --allow-estimated)")
         BSG.check_selection_gene_data(gene_data, args.selection_key)
         BSG.check_audit_domain_filter(sel_meta, audit, source=selection_out)
+        # an audit selected from hit lineages made without merged.dmp is refused (whole audit,
+        # before --limit); the verdict (the audit's current repair record, or None) goes into
+        # the manifest, with a non-current audit record kept beside it (BSG.lineage_stamp)
+        lineage_report = BSG.audit_lineage_check(sel_meta, audit, source=selection_out)
         BSG.domain_outdir_guard(out_dir, S.domain_filter_mode(sel_meta))
         if args.limit:
             audit = {a: audit[a] for a in list(audit)[:args.limit]}
@@ -286,6 +318,7 @@ def main():
             sel_file_meta["gene_provider"] = {**sel_provider.report(),
                                               "dirs": sel_provider.store.dirs,
                                               "index": sel_provider.store.index}
+        sel_file_meta["lineage_repair"] = lineage_report
         if dom is not None:
             sel_file_meta["domain_filter"] = dom.report()
         with open(selection_out, "w") as f:
@@ -332,6 +365,12 @@ def main():
         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
         content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
         records_fetched=prep is not None)
+    # Nothing reads the NCBI taxdump past this point, in the parent or in a worker. E3 and the
+    # function-namespace pricing released it when they were prepared; this also covers a
+    # --pfunc kn run whose lineage repair loaded it (a hit under a retired taxon id): the pool
+    # below forks without ncbi_taxdump.load_taxdb's cache holding it (a --domain-filter species
+    # run's TaxdumpDomains keeps its own reference).
+    NT.release_taxdb()
     if content.vote and content.key == BSG.CONTENT_KEY_DEFAULT:
         # ---- 2'. --content vote: store -> vote/donors -> warm (reps + expected donors) ----
         # the expected donor of a voted family is its rank-0 carrier (the benchmark fetched only
@@ -394,6 +433,9 @@ def main():
     BSG.selection_stamp(man_meta, args.selection_key, sel_provider)
     BSG.domain_stamp(man_meta, sel_meta.get("domain_filter") if args.selection
                      else (dom.report() if dom is not None else None))
+    # this run's repair (--hits), or the verdict on the prebuilt audit with its own record kept
+    # when that is not current (--selection)
+    BSG.lineage_stamp(man_meta, lineage_report, audit_meta=sel_meta if args.selection else None)
     BSG.content_stamp(man_meta, content, content_meta, manifest.values())
     if prep is not None:
         man_meta["function_records"] = prep.report()

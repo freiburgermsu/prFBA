@@ -17,6 +17,19 @@ each unique sequence is mapped back to a representative genome via 16S_md5_ID.js
 with taxon_id parsed from the BV-BRC genome_id and a full NCBI lineage attached via
 taxopy (prFBA taxdump). Identical reference sequences (same md5) collapse to one hit.
 
+NCBI TAXDUMP AND RETIRED TAXON IDS (2026-12-28)
+  The lineage is read from nodes.dmp + names.dmp + merged.dmp (TAXDUMP_NODES / TAXDUMP_NAMES /
+  TAXDUMP_MERGED, module globals read at call time) through ncbi_taxdump.LineageResolver, the
+  same function the selection's lineage repair uses. A genome that BV-BRC files under a taxon
+  id NCBI has retired (merged.dmp: old -> current) gets the lineage of the current id; before
+  this fix merged.dmp was not read and such a hit got an all-None lineage. The hit's taxon_id
+  stays the BV-BRC id (the genome-id prefix, possibly a retired id): every consumer that keys or
+  compares taxon ids maps it with ncbi_taxdump.current_taxid first. A taxon id that is in
+  neither nodes.dmp nor merged.dmp (a taxon NCBI deleted outright, e.g. 2461416) keeps the
+  all-None lineage; enrich_and_write prints how many there were and the first few.
+  main() checks the trio first (require_taxdump_files: exit 2, 'No alignment was run.', before
+  --outdir is created), as align_hits.py and gpu_align.py --full do.
+
 REFERENCE-DB OVERRIDE (why it exists)
   Those two DB paths used to be module constants with no way in, so every alignment was
   against the whole ~112k-genome BV-BRC 16S set. A cross-validated benchmark cannot work
@@ -48,10 +61,39 @@ Outputs (in --outdir):
 Interpreter: ~/Documents/py_venv/bin/python   (per project convention)
 """
 from __future__ import annotations
-import argparse, csv, heapq, json, os, re, time
+import argparse, csv, heapq, json, os, re, sys, time
 from multiprocessing import Pool
 
 import numpy as np
+
+
+def _load_ncbi_taxdump():
+    """ncbi_taxdump.py of THIS tree (the file beside this one), whichever directory comes first
+    on sys.path: several benchmark scripts put the live tree there, and a module imported by
+    path has none of its tree on it. Registered as 'ncbi_taxdump' when no module of that name is
+    loaded yet; when another tree's copy already is, this tree's is loaded under a private name
+    beside it, so the producer always resolves lineages with its own tree's rules."""
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ncbi_taxdump.py")
+    have = sys.modules.get("ncbi_taxdump")
+    if have is not None and os.path.realpath(getattr(have, "__file__", None) or "") == os.path.realpath(path):
+        return have
+    name = ("ncbi_taxdump" if have is None
+            else "_ncbi_taxdump_of_" + re.sub(r"\W", "_", os.path.dirname(path)))
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
+    return mod
+
+
+NT = _load_ncbi_taxdump()   # the taxdump trio, retired ids and the alignment's lineage format
 
 # ----------------------------------------------------------------------------- paths
 CODIF = "/home/freiburger/Documents/codiffusion_bioreactor/model_inputs"
@@ -62,6 +104,7 @@ ASVS_FASTA = os.path.join(EMILYKIN, "asvs.fasta")
 TAXONOMY_CSV = os.path.join(EMILYKIN, "bvbrc_embedding_hits/inputs/taxonomy.csv")  # MiDAS lineage + rel_ab
 TAXDUMP_NODES = "/home/freiburger/Documents/prFBA/nodes.dmp"
 TAXDUMP_NAMES = "/home/freiburger/Documents/prFBA/names.dmp"
+TAXDUMP_MERGED = "/home/freiburger/Documents/prFBA/merged.dmp"   # retired id -> current id
 
 RANKS = ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"]
 # biopython local (Smith-Waterman) scoring — BLASTN-like nucleotide scheme
@@ -72,6 +115,10 @@ REF_BLOB: bytes = b""          # all uppercased reference sequences concatenated
 REF_OFF: np.ndarray = None     # int64[N+1] offsets into REF_BLOB
 REF_LEN: np.ndarray = None     # int32[N] lengths
 ALIGNER = None                 # per-worker Bio.Align.PairwiseAligner
+#: what the last enrich_and_write resolved its lineages with, set at its end:
+#: {"taxdump": (nodes, names, merged), "unresolved": sorted taxon ids in neither nodes.dmp nor
+#: merged.dmp}. align_hits.py stamps method_selection.json from it.
+LAST_LINEAGE: dict | None = None
 
 
 # ----------------------------------------------------------------------------- loaders
@@ -290,6 +337,69 @@ def process_asv_biopython_full(task):
     return asv_idx, out, 0.0, time.perf_counter() - t1
 
 
+# ------------------------------------------------------------------------ NCBI lineage
+def taxdump_files():
+    """(nodes.dmp, names.dmp, merged.dmp) the hit lineages are resolved with: the module globals
+    TAXDUMP_NODES / TAXDUMP_NAMES / TAXDUMP_MERGED, read at call time (a test or a caller may
+    rebind all three). Raises ncbi_taxdump.TaxdumpNotFound when nodes.dmp or names.dmp is
+    missing, and ncbi_taxdump.MergedDmpMissing when merged.dmp is missing or is not the one beside
+    nodes.dmp (or beside its real path): a merged.dmp of another dump is never paired with these
+    nodes, and a two-file load is never made."""
+    n, m, g = TAXDUMP_NODES, TAXDUMP_NAMES, TAXDUMP_MERGED
+    missing = [p for p in (n, m) if not p or not os.path.exists(p)]
+    if missing:
+        raise NT.TaxdumpNotFound(f"[lineage] NCBI taxdump file(s) missing: {missing} "
+                                 f"(edlib_biopython_hits.TAXDUMP_NODES / TAXDUMP_NAMES)")
+    beside = {os.path.realpath(os.path.join(d, "merged.dmp"))
+              for d in (os.path.dirname(os.path.abspath(n)), os.path.dirname(os.path.realpath(n)))}
+    if not g or not os.path.exists(g) or os.path.realpath(g) not in beside:
+        raise NT.MergedDmpMissing(
+            f"[lineage] TAXDUMP_MERGED={g!r} is missing or is not the merged.dmp beside "
+            f"TAXDUMP_NODES={n!r}: the lineage needs merged.dmp of the SAME NCBI dump, or every "
+            f"genome filed under a retired taxon id gets an empty lineage")
+    return n, m, g
+
+
+def require_taxdump_files():
+    """taxdump_files() for a command line that is about to align (edlib_biopython_hits.main,
+    align_hits.main, gpu_align.main --full): a missing trio or a merged.dmp that is not the one
+    beside nodes.dmp prints '[abort] ... No alignment was run.' to stderr and exits 2 BEFORE any
+    alignment work or output, so hours of alignment never end in a failed enrichment. Returns
+    the trio and prints it."""
+    try:
+        paths = taxdump_files()
+    except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+        print(f"[abort] {exc}. No alignment was run.", file=sys.stderr, flush=True)
+        raise SystemExit(2)
+    print(f"[taxdump] {' + '.join(paths)}", flush=True)
+    return paths
+
+
+def lineage_resolver(paths=None):
+    """ncbi_taxdump.LineageResolver on the taxdump `paths` (default taxdump_files()): taxid ->
+    {Kingdom..Species} in the alignment's format (Kingdom = superkingdom or kingdom or domain),
+    a retired id resolved through merged.dmp to its current id, a taxid the dump does not hold
+    (taxopy TaxidError only) -> the all-None lineage, counted in `.unresolved`. The TaxDb is
+    loaded once per process (ncbi_taxdump.load_taxdb). gpu_align.py uses this one too."""
+    n, m, g = paths or taxdump_files()
+    resolver = NT.LineageResolver(NT.load_taxdb(n, m, g))
+    resolver.paths = (n, m, g)
+    return resolver
+
+
+def report_unresolved(resolver, tag="[lineage]", show=10):
+    """Print how many taxon ids the resolver could not resolve, and the first few."""
+    bad = sorted(resolver.unresolved, key=lambda t: (0, t) if isinstance(t, int) else (1, str(t)))
+    if not bad:
+        print(f"{tag} every taxon id resolved (nodes.dmp + merged.dmp of "
+              f"{os.path.dirname(resolver.paths[0])})", flush=True)
+    else:
+        print(f"{tag} {len(bad)} taxon ids in neither nodes.dmp nor merged.dmp (taxa NCBI deleted) "
+              f"keep an all-None lineage: {', '.join(map(str, bad[:show]))}"
+              f"{' ...' if len(bad) > show else ''}", flush=True)
+    return bad
+
+
 # ------------------------------------------------------------------- enrichment + output
 def enrich_and_write(outdir, asv_ids, asv_seqs, md5s, results, *,
                      k2=20, n_cand_per_asv=None, search_label=None,
@@ -308,30 +418,13 @@ def enrich_and_write(outdir, asv_ids, asv_seqs, md5s, results, *,
     used for `load_references`; `midas_csv` defaults to TAXONOMY_CSV and may be a
     header-only CSV to assert that no external MiDAS lineage enters the records.
     """
-    print("[enrich] loading md5->header + taxdump ...", flush=True)
+    global LAST_LINEAGE
+    print("[enrich] loading md5->header + taxdump (nodes.dmp, names.dmp, merged.dmp) ...", flush=True)
     with open(id_db_path or DB_MD5_ID) as fh:
         md5_hdr = json.load(fh)
     midas = load_midas(midas_csv or TAXONOMY_CSV)
-    import taxopy
-    taxdb = taxopy.TaxDb(nodes_dmp=TAXDUMP_NODES, names_dmp=TAXDUMP_NAMES)
-    lin_cache: dict[int, dict] = {}
-
-    def lineage_for(taxon_id):
-        if taxon_id is None:
-            return {r: None for r in RANKS}
-        if taxon_id in lin_cache:
-            return lin_cache[taxon_id]
-        try:
-            rd = taxopy.Taxon(taxon_id, taxdb).rank_name_dictionary
-            lin = {
-                "Kingdom": rd.get("superkingdom") or rd.get("kingdom") or rd.get("domain"),
-                "Phylum": rd.get("phylum"), "Class": rd.get("class"), "Order": rd.get("order"),
-                "Family": rd.get("family"), "Genus": rd.get("genus"), "Species": rd.get("species"),
-            }
-        except Exception:
-            lin = {r: None for r in RANKS}
-        lin_cache[taxon_id] = lin
-        return lin
+    # the shared resolver (ncbi_taxdump): retired ids through merged.dmp, TaxidError only -> None
+    lineage_for = lineage_resolver()
 
     mapping, summary_rows = {}, []
     for i, asv in enumerate(asv_ids):
@@ -394,6 +487,8 @@ def enrich_and_write(outdir, asv_ids, asv_seqs, md5s, results, *,
         w = csv.DictWriter(fh, fieldnames=list(summary_rows[0].keys()))
         w.writeheader(); w.writerows(summary_rows)
     print(f"[done] wrote {out_json}\n        {out_csv}", flush=True)
+    unresolved = report_unresolved(lineage_for)
+    LAST_LINEAGE = {"taxdump": lineage_for.paths, "unresolved": unresolved}
     return mapping, summary_rows
 
 
@@ -419,6 +514,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="benchmark on first N ASVs (0=all)")
     ap.add_argument("--chunksize", type=int, default=2)
     args = ap.parse_args()
+    require_taxdump_files()   # the trio the enrichment will read: exit 2 now, before --outdir
     os.makedirs(args.outdir, exist_ok=True)
     global REF_BLOB, REF_OFF, REF_LEN, TAXONOMY_CSV, DB_MD5_SEQ, DB_MD5_ID
     midas_csv = args.midas_csv or args.taxonomy_csv

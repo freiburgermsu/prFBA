@@ -340,8 +340,8 @@ Practical consequence: the anchor set grows, so the shared PGFam store and the c
 grow with it (genomes in the E3 store: EmilyKin 30,807 at min_n 1 vs 21,026 at min_n 2; codiffusion
 29,782 vs 20,823).
 More anchors need taxopy's NCBI taxdump for the family/order fallback, so the deployment pipeline now
-links `nodes.dmp` and `names.dmp` into the tree before the build (no download is ever attempted; a
-missing dump raises `FileNotFoundError`).
+links `nodes.dmp`, `names.dmp` and `merged.dmp` into the tree before the build (no download is ever
+attempted; a missing dump stops the run).
 
 **Validation gate (passed; `region_validation_d100/data/pfunc_e3_gate.json`).** This is the production
 implementation on the 10k panel, in its own PGFam namespace. Setting: self-exclusion at 0.987,
@@ -378,14 +378,17 @@ warns.
 | `--pfunc-min-n 2` | E3 only for ASVs with at least this many built source genomes |
 | `--pfunc-dedup {species,genome}` | neighbour dedup (default species) |
 | `--pfunc-pgfam-cache` | shared PGFam cache `bvbrc_cache/genome_gene_families.json`, streamed with ijson, never loaded whole or written (not `--gene-cache`, which a d100 build points at its small tie-set file) |
-| `--pfunc-catalogue` | E3 clade catalogue `bvbrc_cache/e3_clade_catalogue.json` |
+| `--pfunc-catalogue` | E3 clade catalogue `bvbrc_cache/e3_clade_catalogue.json`; `PRGR_PGFAM_CATALOGUE` changes this default for every step that reads it |
 | `--pfunc-allow-stale-catalogue` | continue with a catalogue that does not match the PGFam cache |
 | `--pfunc-no-fetch` | do not fetch PGFam sets missing from the cache from BV-BRC |
 | `--pfunc-fetch-workers 8` | fetch threads |
 
 The catalogue check runs **before selection**. An e3 run stops, printing the rebuild command, if the
 catalogue is missing or no longer matches the PGFam cache (size and mtime). The rebuild takes about
-45 s and 2.7 GB. It writes `bvbrc_cache/e3_clade_catalogue.json` (the `--out` default):
+45 s and 2.7 GB. It writes `bvbrc_cache/e3_clade_catalogue.json` (the `--out` default). That
+in-place rebuild is for a catalogue that no longer matches the cache. A catalogue refused as made before
+the merged.dmp repair is rebuilt into a new file instead (see "What is refused" below); for that one,
+use the command the refusal prints, or `rebuild-command --out <new file>`:
 ```bash
 /home/freiburger/Documents/py_venv/bin/python /home/freiburger/Documents/prFBA/pfunc_estimator.py rebuild-command   # prints the line below, with explicit --cache/--out
 systemd-run --user --unit=e3-catalogue-$(date +%s) --collect -p MemoryMax=8G -p MemorySwapMax=0 \
@@ -652,16 +655,19 @@ rule, so a dropped hit is used nowhere. Nothing is dropped when:
 
 A hit of a third domain, of no domain, or with a taxid the dump does not hold, is counted on neither
 side and never dropped. The audit counts the last two together as `hits_unknown_taxid`. The taxdump is
-the one every PrGR lineage uses: `nodes.dmp` and `names.dmp`, without `merged.dmp`.
+the one every PrGR lineage uses: `nodes.dmp`, `names.dmp` and `merged.dmp`. A taxid that NCBI retired is
+read as the taxid it was merged into (see "Retired NCBI taxids" below).
 
-On the two depth-100 deployments, 2,731 and 3,702 hits have such a taxid (0.8% and 0.9% of all hits).
-Across both, 629 of these 630 taxids are ones NCBI merged into others. The remaining one is
-"metagenome" (256318), which the dump holds under no domain.
+Before that repair the filter read only `nodes.dmp` and `names.dmp`. On the two depth-100 deployments,
+2,731 and 3,702 hits then had a taxid the dump did not hold (0.8% and 0.9% of all hits). Across both,
+629 of these 630 taxids were retired ids. The remaining one is "metagenome" (256318), which the dump
+holds under no domain, so it stays unknown.
 
-Reading `merged.dmp` would change none of the filter's decisions on either deployment (measured
-2026-12-24). It would catch one more genome of the dropped domain: a selected genome in one codiffusion
-ASV, holding 0.003% of that deployment's summed abundance. It would also remove 17 codiffusion and 25 EmilyKin vote-neighbour
-entries.
+With the selection held fixed, reading `merged.dmp` changed none of the filter's decisions on either
+deployment (measured 2026-12-24). It caught one more genome of the dropped domain: a selected genome in
+one codiffusion ASV, holding 0.003% of that deployment's summed abundance. It also removed 17 codiffusion
+and 25 EmilyKin vote-neighbour entries. The retired ids also changed the selection itself, which that
+measure did not cover (next section).
 
 A dump that cannot be loaded stops the run. It is not read as "unknown taxid".
 
@@ -669,9 +675,16 @@ A dump that cannot be loaded stops the run. It is not read as "unknown taxid".
 `build_synthetic_genomes_parallel.py` and `deployment_d100/build_d100.py`. The default is `none`, which
 touches no hit list and writes nothing new. Two more options:
 - `--domain-map JSON`: a cache of taxid → (domain, species). The dumps take about 30 s and 2.7 GB to
-  load, and with the cache they load only for taxids it lacks. The cache carries the dump's size and
-  mtime, and a different dump is refused.
-- `--domain-taxdump DIR`: another directory holding the dumps.
+  load, and with the cache they load only for taxids it lacks. The cache carries the size and mtime of
+  all three dump files and the taxid rule `ncbi-merged-v1`. A map of another dump is refused, and so is
+  a map written before the retired-taxid repair (no rule in its stamp): pass a new path, and the run
+  writes a new map there. Leave the old file alone while code from before the repair still uses it:
+  that code would rewrite a map at the same path with its own, older stamp.
+- `--domain-taxdump DIR`: another directory holding the three dump files. It is accepted only with
+  `--domain-filter species`, and the run's lineage repair reads the same directory. The other steps
+  of a build (E3 catalogue lookups, the `--selection` audit check, the deployment scripts) read
+  `PRGR_TAXDUMP_DIR` or the default dump: to have a whole run read one other dump, set
+  `PRGR_TAXDUMP_DIR=DIR` instead.
 
 The filter works on hit lists, so it needs `--hits`. `--selection` with `species` is refused. An audit
 made with the filter keeps its stamp when it is built from later.
@@ -719,6 +732,126 @@ set is made from the unfiltered hits, so its guard stops the run. Build filtered
 Equal counts, unresolved ASVs and ASVs without hits: none. With the filter off, the code reproduces both
 shipped selections record for record. Tests: `tests/test_domain_filter.py`.
 
+## Retired NCBI taxids (`merged.dmp`, since 2026-12-28)
+
+NCBI retires a taxid when it merges two taxa, and lists the old id in `merged.dmp` beside the id it now
+belongs to. BV-BRC genome ids start with the taxid the genome was filed under, which can be a retired one
+(3,531 of 314,557 genomes in the 16S universe). Until this repair PrGR read the taxdump without
+`merged.dmp`, so such a genome had no lineage. It then counted as a species of its own in the species
+dedup and the vote, gave its query no genus name, was missing from the E3 clade catalogue, was counted in
+neither domain by the domain filter, and the benchmark's held-out rule kept own-taxon references filed
+under the old id. Measured on the released sets: the selected references change for 40 of 3,225
+codiffusion and 122 of 3,755 EmilyKin sequences, and genus accuracy in the 10k benchmark rises by 1–2
+points (`~/prfba_funcvote/merged_taxid/MERGED_TAXID_RESULT.md`).
+
+**The rule.** `ncbi_taxdump.py` finds and loads the dump for the selection, the builders, E3, the
+upload and the deployment scripts:
+- `taxdump_paths()` returns `nodes.dmp`, `names.dmp` and `merged.dmp` from one directory: the tree's
+  root, else the live tree, or the directory in `PRGR_TAXDUMP_DIR`. A dump without `merged.dmp` is an
+  error (`MergedDmpMissing`); it is never read without it.
+- Some loaders find the dump their own way, all with `merged.dmp`: the benchmark scorers'
+  `_common.py` copies read `PRGR_TAXDUMP_DIR`, else the live tree (not the tree's root);
+  `edlib_biopython_hits.py` reads the live tree's three files (its `TAXDUMP_*` globals);
+  `concordance.py` reads (or lets taxopy download) the three files in its working directory; the MAG
+  pipeline's `refdb.py` resolves through the scorers' `_common.py`.
+- `current_taxid(t)` maps a retired id to the id it was merged into. Every place that uses a taxid as a
+  key (species dedup, catalogue rows, domain map, held-out rule) maps it first. taxopy alone is not
+  enough: it gives a retired id the current names but keeps the old id as the lineage's first taxid.
+- A genome's own `taxon_id` stays the raw genome-id prefix in hit files and audits, because it is part
+  of BV-BRC's genome id. Where a current id is written next to it, it is named so
+  (`anchor_taxon_id_current`).
+- The domain map, the E3 catalogues and the `lineage_repair` records of audits and manifests carry
+  `taxid_rule: ncbi-merged-v1` and the size and mtime of all three files. The MAG `lineages.tsv` is
+  marked by `LINEAGE_VERSION` 2 and the stamps of the three files. A cache without the mark was made
+  before this repair and is refused, not rebuilt silently.
+
+**Hit files are repaired when they are read.** The stored hit files of the depth-100 deployments were
+written without `merged.dmp` (2,464 codiffusion and 3,322 EmilyKin hits have an empty lineage, every one
+under a retired id). They are not rewritten. `selection_hits()`, the entry point of both builders, runs
+`ncbi_taxdump.LineageRepair` over them: each hit under a retired id with an empty lineage gets the
+lineage of its current id, other hits are left as they are. The audit's `_meta.lineage_repair` records
+the rule, the dump and the counts. A deleted taxid that `merged.dmp` does not list either (one genome,
+2461416.6) stays without a lineage. It is not a retired id, so it is counted only in
+`n_hits_empty_lineage_after` (and as `hits_unknown_taxid` by the domain filter), not in
+`n_retired_taxids_unresolved`.
+
+**What is refused** (each message names the command that fixes it, and nothing is written):
+
+| what | when | fix |
+|---|---|---|
+| domain map (`--domain-map`) | made before the repair, or of another dump | pass a new `--domain-map` path; the run writes a new map there |
+| E3 clade catalogue (PGFam or function-string) | made before the repair | rebuild it into a new file beside it (`<name>.ncbi-merged-v1.json`, the command is printed; the old file stays, as builds made from it name it) and give the run the new file: PGFam `--pfunc-catalogue NEW`, or `PRGR_PGFAM_CATALOGUE=NEW` for every step that reads the default (`d100_pipeline.sh` takes `CATALOGUE=NEW` and passes it to the union and the vote build); function strings `--content-catalogue NEW` (`--catalogue NEW` for `prepare_function_records.py`) or `PRGR_FUNCTION_CATALOGUE=NEW`. The function-string catalogue is rebuilt with `--no-resume`. Once the new file exists and passes, the refusal names it instead of printing the rebuild again |
+| prebuilt audit (`--selection`) | made from unrepaired hits that select a genome under a retired id | select again from the hit file (`--hits`) |
+| output folder | its manifest has no `lineage_repair` key (built before the repair), a value the fixed code never writes (neither None nor a current record, e.g. a trial record), or exists but cannot be parsed; checked before the content and domain-filter out-dir checks | use a new `--out-dir` |
+| benchmark selection (`selection.json`) read by `score_taxacc`, `score_genecap`, `diagnose_self_recovery` and `genecap_tau0995` | made before the repair, or repaired from another dump than the one the scorer reads | re-make it with `select_references` (a variant selection with `build_variant_selection`) |
+| MAG `lineages.tsv` (`mag_pipeline/refdb.py`) | made before the repair (`LINEAGE_VERSION` 1) or from another dump | `python -m mag_pipeline refdb lineages --rebuild`, the MAG pipeline owner's call |
+
+`--pfunc-allow-stale-catalogue` does not override the taxonomy check: it only lets a catalogue that
+lacks some genomes through. A domain map with no stamp at all (hand-built) is still read, but where the
+dump is found its entries for retired ids are dropped and resolved again; the audit counts them under
+`_meta.domain_filter.taxonomy.n_dropped_retired`. A `PRGR_TAXDUMP_DIR` that names a directory without
+the dump is an error, also beside an existing `--domain-map`: it is never taken as "no dump on this
+machine".
+
+Every `--hits` run of the selection CLI and both builders now needs a dump with `merged.dmp`
+(`PRGR_TAXDUMP_DIR`, the tree's root, or the live tree; `--domain-taxdump DIR` for both the repair and
+the filter). A `--selection` build from an audit without a current `lineage_repair` reads `merged.dmp`
+to check the audit. The aligners (`align_hits.py`, `edlib_biopython_hits.py`, `gpu_align.py --full`)
+check the dump before any alignment. `align_hits.py` stamps it into `method_selection.json` and
+`gpu_align.py --full` into `gpu_exhaustive_full_stats.json`; `edlib_biopython_hits.py` run on its own
+writes no stamp. The rebuild commands the refusals print pass `PRGR_TAXDUMP_DIR` on to `systemd-run`
+when it is set.
+
+The benchmark refusal also stops `score_variant --which genecap`, a `run_validation.sh` rerun, and
+`rescore_2026-11/tools/dump_genecap_reps.py` and `r14_d20.sh`, which re-score stored selections: no
+stored selection carries the stamp yet. Reproducing a table made before the repair needs the code from
+before it.
+
+**What it writes.**
+- Audits: `_meta.lineage_repair` (rule, `taxid_rule`, the dump's stamp and counts).
+- Manifests: `_meta.lineage_repair` (the accepted record, or None for an accepted audit from before the
+  repair that selects no genome under a retired id) and, for such an audit, its own record under
+  `lineage_repair_in_audit`. E3 manifests also record the catalogue's taxdump stamp, and the code
+  provenance includes `ncbi_taxdump.py`.
+- `reweight_build_e3.py` keeps its source's `lineage_repair` when it is one the fixed code writes
+  (None or a current record). A source built before the repair, or whose value is anything else (kept
+  as `lineage_repair_in_source`), is checked on the audit records of every built ASV, and the verdict
+  is stamped. When it cannot check them (`--pfunc kn`, an audit that does not match the build, records
+  missing from the audit) it writes no `lineage_repair` and says why under `lineage_repair_unchecked`,
+  so the builders keep refusing that folder. The lineage notes of a source that was itself such an
+  unchecked re-weight are not copied (they stay in `reweighted_from.source_meta`).
+- KBase genomes: `taxon_assignments` and `anchor_ncbi_taxon_id` hold the current id; the BV-BRC id is
+  kept as `anchor_bvbrc_taxon_id`, and in the provenance as `taxon_id` beside `ncbi_taxon_id_current`.
+  The mapping is made at upload, not stored in the genome JSON, so uploading an unchanged build again
+  does not correct objects already in KBase; only a rebuild does.
+- `write_mapping_provenance.py`: `asv_mapping_summary.csv` gains `anchor_taxon_id_current` when an
+  anchor's id is retired, and `mapping_provenance.json` records the taxdump stamp.
+- `deployment_d100/deployment_stats.py` reads its own tree's default dump (`PRGR_TAXDUMP_DIR`, else
+  the tree's root; it used to read the live tree's) and stamps it in its JSON. That is the selection's
+  dump unless the selection used `--domain-taxdump`; the two are not compared. A rerun resolves the
+  retired ids; the published counts were made without them.
+- The domain filter's taxonomy stamp (`_meta.domain_filter.taxonomy`) now names `merged.dmp` in its
+  `source` text and carries `taxid_rule` when its dump stamp is current; with a stamp-less map that
+  lost entries for retired ids it also has `n_dropped_retired`.
+
+**Frozen panels keep the old gate.** The 10k, k-means and random panels were drawn with a taxdump
+admission gate that dropped every unresolved taxid. Their selection scripts (`select_10k.py`,
+`select_kmeans.py`, `select_random.py`) and the checks that re-derive them (`figdata_space.py`,
+`knn_density.py`) still load the dump without `merged.dmp`, so a rerun reproduces the frozen panels.
+Scoring uses the merged-aware lineage and held-out rule.
+
+**The held-out rule's other changes.** Besides mapping retired ids, the scorers now compare ids as
+integers on both sides: a hit whose `taxon_id` is the string `'562'` matches source taxon 562 in
+`score_taxacc` too (`score_genecap` already did), and `prefetch_universe` keeps a hit with no taxon id
+when the source's genome id is not numeric (as `score_genecap.exclude_self_record` does). Stored hit
+files hold integer ids and numeric sources, so real runs are not affected.
+
+**Not covered by this repair:** the stored benchmark hits and scores (rescoring is a separate step), the
+copies of the aligner and filters in the EmilyKin, codiffusion and gpuSW folders, the scripts that
+live only in the main tree, `genecap_vote_gate.py` and `genecap_vote_donors.py` (pinned to the
+`prFBA-vote` worktree), and `manuscript_numbers/derived_numbers.py`, whose copy of the MAG held-out
+rule still compares raw ids so that it reproduces the published numbers.
+
 ## Quick start
 
 ```bash
@@ -743,7 +876,7 @@ These exceed GitHub's 100 MB limit and are **git-ignored** (regenerable). Expect
 |---|---|---|
 | `embeddings.f16.npy` | 900 MB | `python embed_16s.py` |
 | `v4v5_refs.json` | 534 MB | `python insilico_pcr.py` |
-| `names.dmp` / `nodes.dmp` | 277 MB / 206 MB | NCBI taxdump auto-downloaded by `taxopy` (concordance.py) |
+| `names.dmp` / `nodes.dmp` / `merged.dmp` | 277 MB / 206 MB / 2 MB | NCBI taxdump (`taxdump.tar.gz`; taxopy downloads it when `concordance.py` finds none); all three are required, `merged.dmp` maps retired taxids to current ones |
 | `v4v5_store/embeddings.f16.npy` | 192 MB | `python embed_16s.py --fasta v4v5_refs.json --outdir v4v5_store` |
 | `old_asv_comparison/asv_top100_hits.json` | ~100 MB | `python hit_amplicons.py --topk 100` |
 | `bvbrc_cache/genome_gene_families.json` | ~1.5 GB | per-genome PGFam cache, rebuilt by `prefetch_gene_families.py` (whole `bvbrc_cache/` is git-ignored) |

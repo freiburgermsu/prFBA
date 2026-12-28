@@ -131,6 +131,30 @@ OUT/pfunc/source_digests.json = {genome_id: pfunc_estimator.source_digest} for e
 source genome (the dicts as loaded, before the merge; a genome whose digest differed between
 two ASVs of the run is stored as null and listed in _meta.source_digests).
 
+RETIRED NCBI TAXON IDS (2026-12-28, ncbi_taxdump.py). The alignment read the taxdump without
+merged.dmp, so a stored hit whose genome is filed under a retired taxon id has an empty lineage
+(it counted as its own species). A --hits run repairs those lineages in memory as the hits are
+read (selection_hits -> ncbi_taxdump.LineageRepair, BEFORE the domain filter; the hit file is
+never rewritten) and writes the repair's report into the audit's and the manifest's
+_meta.lineage_repair; every --hits run therefore needs the dump's merged.dmp (--domain-taxdump
+DIR, else PRGR_TAXDUMP_DIR, this tree, the live checkout). A prebuilt --selection audit is
+refused when it was selected from unrepaired lineages (check_audit_lineage: no current
+lineage_repair and an entry under a retired id with no family, genus or species). That check
+reads merged.dmp unless the audit's lineage_repair is current, so a --selection build of an
+audit made before the fix needs the dump too: PRGR_TAXDUMP_DIR when set, else this tree, else the
+live checkout (only merged.dmp is read, but nodes.dmp and names.dmp must sit beside it;
+--domain-taxdump is not read for it); without one the run stops before anything is written. The
+manifest's lineage_repair is the verdict: the audit's current record, or None; an audit record
+that is not current is kept beside it as lineage_repair_in_audit. An --out-dir whose manifest has
+no lineage_repair key, i.e. a build made before the fix, whose lineage_repair is a value the fix
+never writes (neither None nor a current record: manifest_lineage_ok), or whose manifest exists
+but cannot be parsed, is refused (lineage_outdir_guard, run before the content and domain
+out-dir guards): use a new --out-dir. The E3 clade catalogues (PGFam: --pfunc e3; function namespace: --content-pricing
+e3) are refused when built before the fix (catalogue_taxonomy_ok), whatever
+--pfunc-allow-stale-catalogue says; their _meta.taxdump is copied into the manifest's catalogue
+records. ncbi_taxdump.py is part of the code provenance an e3 or vote build records
+(PFUNC_PROVENANCE_FILES).
+
 Interpreter: ~/Documents/py_venv/bin/python
 """
 from __future__ import annotations
@@ -147,6 +171,7 @@ import time
 import urllib.request
 from collections import Counter
 
+import ncbi_taxdump as NT  # noqa: E402
 import pfunc_estimator as P  # noqa: E402
 import prefetch_gene_families as PF  # noqa: E402
 import select_references as S  # noqa: E402
@@ -542,7 +567,8 @@ def add_pfunc_args(ap, default="e3"):
     g.add_argument("--pfunc-allow-stale-catalogue", action="store_true",
                    help="proceed with a clade catalogue that does not match the PGFam cache "
                         "(size/mtime); genomes added to the cache since are then not clade "
-                        "members. Recorded in the manifest _meta.pfunc.catalogue")
+                        "members. Recorded in the manifest _meta.pfunc.catalogue; it does not "
+                        "admit a catalogue built before the merged.dmp fix")
     g.add_argument("--pfunc-no-fetch", action="store_true",
                    help="do not fetch genomes missing from the PGFam cache from BV-BRC "
                         "(they are then left out of the neighbour list / prior and counted)")
@@ -551,8 +577,12 @@ def add_pfunc_args(ap, default="e3"):
 
 
 # code whose sha256 / git state a run's _meta.pfunc records (item: estimator provenance);
-# wrappers (build_d100.py) append themselves before calling a builder's main()
-PFUNC_PROVENANCE_FILES = [os.path.join(P.ROOT, "pfunc_estimator.py"), os.path.abspath(__file__)]
+# wrappers (build_d100.py) append themselves before calling a builder's main(). ncbi_taxdump.py
+# (2026-12-28) maps retired taxon ids for E3 (pfunc_estimator.resolve_taxid, the clade
+# catalogue's taxonomy gate) and repairs the selection's hit lineages, so it is part of the
+# code a build records.
+PFUNC_PROVENANCE_FILES = [os.path.join(P.ROOT, "pfunc_estimator.py"),
+                          os.path.join(P.ROOT, "ncbi_taxdump.py"), os.path.abspath(__file__)]
 
 
 def _sha256_file(path):
@@ -604,11 +634,25 @@ def _catalogue_error(why, catalogue, pgfam_cache):
         f"added to the cache since), or --pfunc kn for the earlier k/n build.")
 
 
+def pgfam_catalogue_taxonomy_check(meta, catalogue, pgfam_cache=P.DEFAULT_PGFAM_CACHE):
+    """Refuse (SystemExit) a PGFam clade catalogue whose _meta fails
+    pfunc_estimator.catalogue_taxonomy_ok: one built before the NCBI merged.dmp fix, whose species
+    keys keep retired taxon ids as species of their own. This is not the staleness test, and no
+    flag bypasses it (--pfunc-allow-stale-catalogue allows a catalogue that misses genomes, not
+    one whose taxonomy is wrong). A hand-built catalogue with no 'taxdump' key passes."""
+    if not P.catalogue_taxonomy_ok(meta):
+        new = P.rebuilt_catalogue_path(catalogue or P.DEFAULT_CATALOGUE)
+        raise SystemExit(P.catalogue_taxonomy_message(
+            f"the clade catalogue {catalogue or '(an in-memory CladeCatalogue)'}",
+            P.catalogue_rebuild_command(pgfam_cache, new), new_path=new))
+
+
 def pfunc_preflight(mode, catalogue, pgfam_cache, allow_stale=False, log=print):
     """Check, BEFORE selection / cache warming / any merge, that an e3 run can prepare E3:
-    the PGFam cache and the clade catalogue exist, and the catalogue is current for the cache
-    (pfunc_estimator.catalogue_meta_is_current) unless allow_stale. Raises SystemExit with the
-    rebuild command otherwise. Returns None in kn mode, else a snapshot dict that
+    the PGFam cache and the clade catalogue exist, the catalogue's taxonomy was made with
+    merged.dmp (pgfam_catalogue_taxonomy_check; never bypassed), and the catalogue is current for
+    the cache (pfunc_estimator.catalogue_meta_is_current) unless allow_stale. Raises SystemExit
+    with the rebuild command otherwise. Returns None in kn mode, else a snapshot dict that
     prepare_pfunc uses to tell a catalogue that was stale from the start (refused) from one
     that this run's own selection/prefetch made stale by writing new genomes into the PGFam
     cache (warned, recorded as 'staled_by_this_run')."""
@@ -621,6 +665,7 @@ def pfunc_preflight(mode, catalogue, pgfam_cache, allow_stale=False, log=print):
     if not os.path.exists(catalogue):
         raise _catalogue_error(f"clade catalogue {catalogue} not found", catalogue, pgfam_cache)
     meta = P.catalogue_meta(catalogue)
+    pgfam_catalogue_taxonomy_check(meta, catalogue, pgfam_cache)
     current = P.catalogue_meta_is_current(meta, pgfam_cache)
     if not current and not allow_stale:
         raise _catalogue_error(
@@ -675,10 +720,13 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
     (taxdb='auto' loads the taxdump only if needed) and cached in the catalogue before any
     worker forks.
 
-    Catalogue rule: missing -> SystemExit with the rebuild command; stale (not matching
-    `pgfam_cache`) -> SystemExit unless allow_stale, or unless `preflight` (pfunc_preflight's
-    snapshot) shows it was current when the run started and the cache has changed since
-    (this run's selection/prefetch wrote to it: warned, recorded as staled_by_this_run).
+    Catalogue rule: missing -> SystemExit with the rebuild command; built before the merged.dmp
+    fix (pfunc_estimator.catalogue_taxonomy_ok False) -> SystemExit, whatever allow_stale and
+    `preflight` say; stale (not matching `pgfam_cache`) -> SystemExit unless allow_stale, or
+    unless `preflight` (pfunc_preflight's snapshot) shows it was current when the run started
+    and the cache has changed since (this run's selection/prefetch wrote to it: warned,
+    recorded as staled_by_this_run). The stamp's catalogue record carries the catalogue's
+    _meta.taxdump (None for a hand-built catalogue without one).
 
     extra_genomes: more genome ids for the same single ensure() pass (a --content vote build
     passes consensus_vote.required_genomes of every answered ASV, so E3 and the vote share one
@@ -699,6 +747,8 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
     if isinstance(catalogue, str) and not os.path.exists(catalogue):
         raise _catalogue_error(f"clade catalogue {catalogue} not found", catalogue, pgfam_cache)
     cat = catalogue if isinstance(catalogue, P.CladeCatalogue) else P.load_clade_catalogue(catalogue)
+    # before the staleness rule, and whatever allow_stale says (pgfam_catalogue_taxonomy_check)
+    pgfam_catalogue_taxonomy_check(cat.meta, cat_path, pgfam_cache)
     current = P.catalogue_is_current(cat, pgfam_cache)
     staled_by_run = False
     if not current:
@@ -743,7 +793,13 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
                           fetch=fetch, workers=fetch_workers, log=log)
     store.save(os.path.join(pdir, PFUNC_STORE))
     n_taxdb = cat.n_taxdb_lookups
-    P._TAXDB = None                     # the taxdump is not needed past this point
+    # The taxdump is not needed past this point: every anchor the workers price from was resolved
+    # above and cached in the catalogue. Clearing P._TAXDB alone frees nothing, because
+    # ncbi_taxdump.load_taxdb keeps every TaxDb it loaded (the lineage repair's included);
+    # release_taxdb drops that cache before any worker forks. An object that holds its own
+    # reference (a domain filter's TaxdumpDomains) keeps its TaxDb.
+    P._TAXDB = None
+    NT.release_taxdb()
     meta.update({
         "code_provenance": code_provenance(code_files),
         "pgfam_cache": os.path.abspath(pgfam_cache) if pgfam_cache else None,
@@ -754,6 +810,7 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
                       "n_genomes": len(cat.genomes),
                       "source_cache_mtime": (cat.meta or {}).get("source_cache_mtime"),
                       "generated": (cat.meta or {}).get("generated"),
+                      "taxdump": (cat.meta or {}).get("taxdump"),
                       "anchors_resolved_with_taxopy": n_taxdb},
         "scope_rule": ("ASVs with n_selected >= min_n get a PGFam store entry before the merge; "
                        "E3 is applied when the BUILT n >= min_n" if n_by_asv is None else
@@ -922,8 +979,8 @@ def function_records_dry_run(args, prep, *, gene_cache, gene_tiebreak=True, hits
     """--content-function-dry-run: the exit code of prepare_function_records.dry_run on this run's
     inputs. A --hits run is selected in memory, on the records and the PGFam cache as they are (no
     prefetch, no audit written). `hits`: the run's hit records as its selection reads them
-    (selection_hits: limited and, with --domain-filter species, filtered); default
-    limited_hits(args)."""
+    (selection_hits: limited, lineage-repaired and, with --domain-filter species, filtered);
+    default selection_hits(args) without a domain filter (limited and lineage-repaired)."""
     import prepare_function_records as FR
     out = {"listing": args.content_function_dry_run or None,
            "genome_cache_dir": os.path.abspath(args.genome_cache_dir)}
@@ -938,27 +995,200 @@ def function_records_dry_run(args, prep, *, gene_cache, gene_tiebreak=True, hits
     provider = (S.bvbrc_gene_provider(gene_cache) if args.selection_key == SELECTION_KEY_DEFAULT
                 else selection_provider(args.selection_key, store=prep.store, strict=False,
                                         hypothetical=args.selection_hypothetical))
-    return FR.dry_run(prep, hits=hits if hits is not None else limited_hits(args), provider=provider,
-                      tiebreak=gene_tiebreak, **out)
+    return FR.dry_run(prep, hits=hits if hits is not None else selection_hits(args)[0],
+                      provider=provider, tiebreak=gene_tiebreak, **out)
 
 
 def limited_hits(args):
-    """The --hits records, the first --limit ASVs only when it is set."""
+    """The --hits records AS STORED, the first --limit ASVs only when it is set. Nothing here
+    repairs a lineage: a selection reads selection_hits(args), never this alone."""
     with open(os.path.abspath(args.hits)) as fh:
         hits = json.load(fh)
     return {a: hits[a] for a in list(hits)[:args.limit]} if args.limit else hits
 
 
+def repair_hit_lineages(args, hits, log=print):
+    """(hits, report): ncbi_taxdump.LineageRepair on the hit records, i.e. every stored hit whose
+    taxon id is retired in merged.dmp and whose lineage is empty (the alignment read the taxdump
+    without merged.dmp) gets its current id's lineage, in memory; the input and every other
+    record are left as they are, and the hit file is never rewritten. `report` is the repair's
+    report(), which goes into the written audit's and the manifest's _meta.lineage_repair.
+
+    The dump is the one select_references.py's own --hits run reads: --domain-taxdump DIR's
+    nodes.dmp and names.dmp with the merged.dmp beside them (select_references.
+    domain_taxdump_paths -> ncbi_taxdump.paths_with_merged; the domain filter reads the same
+    directory), else ncbi_taxdump.taxdump_paths() (PRGR_TAXDUMP_DIR, this tree, then the live
+    prFBA checkout). The species-dedup fallback key of a hit that still has no Species (a
+    retired id above species rank, a deleted taxon) then maps retired ids through the same
+    merged.dmp (select_references._dedup_merged_from, as select_references.main does), so the
+    repair and the selection's dedup key read one merged.dmp. That is all this ties to
+    --domain-taxdump: E3's anchors (--pfunc e3, --content-pricing e3) resolve through the
+    DEFAULT dump (pfunc_estimator / pfunc_strings _auto_taxdb: ncbi_taxdump.taxdump_paths()),
+    and a prebuilt --selection audit is checked against it too (audit_lineage_check).
+
+    Every --hits run needs the dump's merged.dmp (1.9 MB, read whole); taxopy is loaded only when
+    a retired-id hit with an empty lineage is found. A dump that cannot be found, or one without
+    merged.dmp, stops the run (SystemExit) before anything is written: without merged.dmp no one
+    can tell which hits are affected; it is never paired with another dump's merged.dmp."""
+    rep = NT.LineageRepair(paths=S.domain_taxdump_paths(args), log=log)
+    try:
+        out = rep.repair(hits)
+    except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+        raise SystemExit(f"[lineage] the hit lineages of {os.path.abspath(args.hits)} cannot be "
+                         f"checked for retired NCBI taxon ids: {str(exc).rstrip('.')}. "
+                         f"Nothing was written.")
+    S._dedup_merged_from(rep.paths[2])
+    return out, rep.report()
+
+
 def selection_hits(args, domain_filter=None):
-    """The hit records this run's selection reads: limited_hits(args) and, with --domain-filter
-    species, those records through `domain_filter` (select_references.DomainFilter). A builder
-    calls this ONCE and hands the result to the record preparation, the dry run and the
-    selection, so all three see the same hit lists. The domain map is saved after the filter."""
-    hits = limited_hits(args)
+    """(hits, lineage_report): the hit records this run's selection reads, and the lineage
+    repair's report. The records are limited_hits(args), then repair_hit_lineages (BEFORE the
+    domain filter, which counts each hit's species and domain from its taxon id), then, with
+    --domain-filter species, `domain_filter` (select_references.DomainFilter). A builder calls
+    this ONCE and hands the records to the record preparation, the dry run and the selection, so
+    all three see the same hit lists, and the report to get_selection (lineage_report=), which
+    writes it into the audit's _meta.lineage_repair. The domain map is saved after the filter."""
+    hits, lineage_report = repair_hit_lineages(args, limited_hits(args))
     if domain_filter is not None:
         hits = domain_filter.filter_hits(hits)
         domain_filter.resolver.save()
-    return hits
+    return hits, lineage_report
+
+
+def audit_lineage_check(meta, audit, source="the audit"):
+    """check_audit_lineage on a PREBUILT audit, with a dump that cannot be found (or one without
+    merged.dmp) turned into a refusal: the audit cannot then be checked for entries selected from
+    unrepaired lineages. Returns accepted_lineage(meta): the audit's lineage_repair record when it
+    is current, else None (an audit from before the fix that needed no repair); raises SystemExit
+    otherwise.
+
+    An audit whose lineage_repair is current needs no dump. Any other audit (every audit made
+    before the fix) is checked against merged.dmp, so the run needs the NCBI dump:
+    ncbi_taxdump.taxdump_paths(), i.e. PRGR_TAXDUMP_DIR, else this tree's root, else the live
+    prFBA checkout (--domain-taxdump is not read here). Only merged.dmp is read, but it is looked
+    for beside nodes.dmp and names.dmp, which must be there too."""
+    try:
+        return check_audit_lineage(meta, audit, source)
+    except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+        raise SystemExit(
+            f"[lineage] {source} cannot be checked for genomes under retired NCBI taxon ids: "
+            f"{str(exc).rstrip('.')}. An audit without a current lineage_repair (every audit made "
+            f"before the merged.dmp fix) is checked against the NCBI dump's merged.dmp, looked "
+            f"for in PRGR_TAXDUMP_DIR when it is set, else in this tree's root, else in the live "
+            f"checkout {NT.LIVE_TREE}: only merged.dmp is read, but nodes.dmp and names.dmp must "
+            f"sit beside it. Set PRGR_TAXDUMP_DIR to a directory holding the three files of one "
+            f"dump (a --hits run reads the same dump). Nothing was written.")
+
+
+def accepted_lineage(meta):
+    """The verdict on a prebuilt audit's lineage that check_audit_lineage returns when it accepts
+    the audit: its _meta.lineage_repair record when that comes from the merged.dmp fix
+    (ncbi_taxdump.repair_is_current), else None (an audit from before the fix whose entries
+    needed no repair). This only reads the record: the refusal is check_audit_lineage's."""
+    rep = (meta or {}).get("lineage_repair")
+    return rep if NT.repair_is_current(rep) else None
+
+
+def lineage_stamp(man_meta, report, audit_meta=None):
+    """Add 'lineage_repair' to a manifest _meta in place, always: the run's repair report (a
+    --hits run), or the verdict on the prebuilt audit (--selection: accepted_lineage, the audit's
+    current record, or None for an audit from before the merged.dmp fix that audit_lineage_check
+    accepted because none of its entries needed a repair).
+
+    `audit_meta` (a --selection run: the prebuilt audit's _meta as read) also adds
+    'lineage_repair_in_audit', a copy of the audit's OWN lineage_repair record, when the audit
+    carries one (not None) that is not current (e.g. a record without the fix's marker, as the
+    2026-12-25 trial wrote): the verdict is then None, and the build's provenance still says what
+    the audit held. Nothing is added for an audit without a record (no key, or None) or with a
+    current one (the verdict is that record)."""
+    man_meta["lineage_repair"] = report
+    own = (audit_meta or {}).get("lineage_repair")
+    if own is not None and not NT.repair_is_current(own):
+        man_meta["lineage_repair_in_audit"] = own
+    return man_meta
+
+
+def manifest_lineage_ok(meta):
+    """Whether a manifest _meta's lineage_repair is one the fixed code writes: None (its verdict
+    on an accepted prebuilt audit from before the fix) or a current record
+    (ncbi_taxdump.repair_is_current). False without the key, or for any other value (e.g. the
+    2026-12-25 trial record, which has no marker)."""
+    if not isinstance(meta, dict) or "lineage_repair" not in meta:
+        return False
+    rep = meta["lineage_repair"]
+    return rep is None or NT.repair_is_current(rep)
+
+
+def lineage_outdir_guard(out_dir):
+    """Refuse, before anything is written, to build into an out_dir whose genomes the fixed code
+    cannot vouch for. Mainly a build made BEFORE the NCBI merged.dmp fix (2026-12-28): its
+    manifest _meta has no 'lineage_repair' key at all (also a reweight of such a build whose
+    selection could not be checked: lineage_repair_unchecked says why).
+    Every manifest the fixed code writes has the key: the two builders (lineage_stamp; a None
+    value is the fixed code's verdict on an accepted audit from before the fix, and passes) and
+    reweight_build_e3.py (the source manifest's key, else the verdict of its own audit check), so
+    its absence marks genomes selected from hit lineages made without merged.dmp. No per-ASV file
+    says which build wrote it, so a second run would leave one directory holding genomes selected
+    both ways. The builders call this guard BEFORE the content and domain out-dir guards: such a
+    directory cannot be continued under any settings, so their advice to pass the settings it was
+    built with would only lead here.
+
+    A missing manifest passes (a new or partial directory), as in the other out-dir guards. Unlike
+    them, this guard refuses a manifest that exists but cannot be read or parsed (e.g. one cut off
+    while a build made before the fix was writing it): it cannot tell which build wrote it. A
+    manifest without any _meta is refused, and so is one whose lineage_repair is neither None nor
+    a current record (manifest_lineage_ok). Returns None without a manifest, True for a manifest
+    written by the fixed code."""
+    man = os.path.join(out_dir, "synthetic_genome_manifest.json")
+    if not os.path.isfile(man):
+        return None
+    meta = _outdir_manifest_meta(out_dir)
+    if not isinstance(meta, dict):
+        raise SystemExit(f"[lineage] refusing to build into {out_dir}: its manifest {man} cannot "
+                         f"be read or parsed, so this code cannot tell which build wrote it; use "
+                         f"a new --out-dir. Nothing was written.")
+    if "lineage_repair" not in meta:
+        why = ("; a re-weight whose selection could not be checked: see its "
+               "_meta.lineage_repair_unchecked" if "lineage_repair_unchecked" in meta else "")
+        raise SystemExit(f"[lineage] refusing to build into {out_dir}: the folder holds genomes "
+                         f"built before the NCBI merged.dmp fix (its manifest _meta has no "
+                         f"lineage_repair{why}), selected from hit lineages made without "
+                         f"merged.dmp, and a new build would mix with them. Use a new --out-dir. "
+                         f"Nothing was written.")
+    if not manifest_lineage_ok(meta):
+        raise SystemExit(f"[lineage] refusing to build into {out_dir}: its manifest's "
+                         f"lineage_repair is neither the fixed code's verdict on an accepted audit "
+                         f"(None) nor a record of the merged.dmp fix (taxid_rule "
+                         f"{NT.TAXID_RULE!r} and a merged.dmp stamp), e.g. a trial record, so "
+                         f"this code cannot tell how its genomes were selected. Use a new "
+                         f"--out-dir. Nothing was written.")
+    return True
+
+
+def check_audit_lineage(meta, audit, source="the audit"):
+    """Refuse a PREBUILT audit that was selected from hit lineages made without merged.dmp.
+
+    An audit whose _meta.lineage_repair comes from the merged.dmp fix (ncbi_taxdump.
+    repair_is_current) passes. Any other audit passes only if none of its selected[] or
+    decisions[] entries is a genome under a retired NCBI taxid with no family, genus or species
+    (ncbi_taxdump.audit_unrepaired_entries; reads merged.dmp only): such an entry was selected,
+    deduplicated and voted as its own species. Returns accepted_lineage(meta): the audit's
+    lineage_repair record when current, else None (an audit from before the fix that needed no
+    repair). Raises SystemExit otherwise."""
+    rep = accepted_lineage(meta)
+    if rep is not None:
+        return rep
+    bad = NT.audit_unrepaired_entries(audit)
+    if bad:
+        qs = sorted({q for q, _ in bad})
+        raise SystemExit(
+            f"[lineage] refusing {source}: {len(bad)} entries of {len(qs)} records name genomes "
+            f"filed under a retired NCBI taxon id with an empty lineage (e.g. {bad[0][1]} in "
+            f"{bad[0][0]}), so it was selected from hits whose lineages were made without "
+            f"merged.dmp. Select again from the hit file (--hits; the lineages are repaired when "
+            f"the hits are read). Nothing was written.")
+    return None
 
 
 def check_audit_domain_filter(meta, audit, source="the audit"):
@@ -1049,7 +1279,8 @@ def content_pricing_id(key=CONTENT_KEY_DEFAULT, pricing=CONTENT_PRICING_DEFAULT)
 
 def _outdir_manifest_meta(out_dir):
     """The _meta of an out_dir's existing manifest, or None (a new or partial directory, or a
-    file this code cannot read -- the guards then pass, as they always have)."""
+    file this code cannot read -- the content and domain guards then pass, as they always have;
+    lineage_outdir_guard refuses a manifest that exists but cannot be read)."""
     man = os.path.join(out_dir, "synthetic_genome_manifest.json")
     if not os.path.isfile(man):
         return None
@@ -1142,6 +1373,28 @@ def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT
     return have
 
 
+def fv_catalogue_taxonomy_check(meta, catalogue=None, dirs=None, index=None):
+    """Refuse (SystemExit) a function-namespace clade catalogue whose _meta fails
+    pfunc_strings.catalogue_taxonomy_ok: one built before the NCBI merged.dmp fix. Independent
+    of the store-drift rule (pfunc_strings.catalogue_is_current, which never refuses a run) and
+    bypassed by nothing. The rebuild command carries --no-resume: a resumed rebuild would reuse
+    the .partial.json resolved without merged.dmp. A hand-built catalogue with no 'taxdump' key
+    passes."""
+    import pfunc_strings as PS
+    if PS.catalogue_taxonomy_ok(meta):
+        return
+    if catalogue is None:                # an in-memory catalogue: pfunc_strings' default command
+        rebuild = new = None             # (catalogue_taxonomy_message adds --no-resume)
+    else:
+        kw = {} if index is None else {"index": index}
+        new = P.rebuilt_catalogue_path(catalogue)
+        rebuild = PS.catalogue_rebuild_command(new, dirs, **kw) + " --no-resume"
+    raise SystemExit(PS.catalogue_taxonomy_message(
+        f"the function-namespace clade catalogue "
+        f"{catalogue or '(an in-memory CladeCatalogue)'} (--content-pricing e3)", rebuild,
+        new_path=new))
+
+
 def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_KEY_DEFAULT,
                       pfunc_mode=None, function_dirs=None, function_index=None,
                       sources=CONTENT_SOURCES_DEFAULT, pricing=CONTENT_PRICING_DEFAULT,
@@ -1151,7 +1404,8 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
     which the fast builder's dicts carry); for a function-string key every record directory
     exists, the run is not asking for E3 on the PGFam path (which prices PGFam features;
     `pfunc_mode` is the run's --pfunc), and, with --content-pricing e3, the function-namespace
-    clade catalogue exists. None for union."""
+    clade catalogue exists and its taxonomy was made with merged.dmp
+    (fv_catalogue_taxonomy_check). None for union."""
     if mode not in CONTENT_MODES:
         raise SystemExit(f"[content] --content must be one of {CONTENT_MODES}, not {mode!r}")
     if key not in CONTENT_KEYS:
@@ -1213,6 +1467,7 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
                 f"{PS.catalogue_rebuild_command(cat, dirs, index)}\n"
                 f"[content] or pass --content-pricing q (every feature keeps the vote's q). "
                 f"Nothing was written.")
+        fv_catalogue_taxonomy_check(PS.catalogue_meta(cat), cat, dirs, index)
     if log:
         log(f"[content] preflight: consensus vote on the {key} key, records {dirs}, index {index}, "
             f"sources {'+'.join(sources)}, pricing {pricing}"
@@ -1524,12 +1779,20 @@ def function_price_hook(key, catalogue, *, min_n=P.MIN_N, dedup="species", taxdb
     must be in the store before the workers fork (content_required_genomes(catalogue=...)); a
     member without a record is counted by the estimator, not silently dropped.
 
-    `catalogue` is a CladeCatalogue, its JSON dict, or the path of the file (loaded here).
+    `catalogue` is a CladeCatalogue, its JSON dict, or the path of the file (loaded here). A
+    catalogue built before the NCBI merged.dmp fix is refused here (fv_catalogue_taxonomy_check,
+    SystemExit), so every e3 hook, _prepare_content_strings' included, is built on a catalogue
+    whose clades map retired taxon ids to their current ids.
     `sources` are the build's accepted annotation sources: the hook drops the neighbours and
     clade members of any other source, so it prices from the relatives the vote voted with."""
     import pfunc_strings as PS
     cat = (PS.load_clade_catalogue(catalogue) if isinstance(catalogue, str)
            else PS._as_catalogue(catalogue))
+    # the rebuild command a refusal prints names the record dirs and index the catalogue was
+    # built from (its _meta), as pfunc_strings.CladeCatalogue.require_taxonomy does
+    cmeta = cat.meta or {}
+    fv_catalogue_taxonomy_check(cmeta, cat.path, (cmeta.get("store") or {}).get("dirs"),
+                                cmeta.get("index"))
     allow = check_sources(sources)
 
     def price(genome_obj, rec, src_dicts, n_built, *, key=key, store, sets, weights, built_ids,
@@ -1560,14 +1823,17 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
     (--content-function-fetch, _meta.function_records), which the stamp's keep_filter text says.
 
     `pricing` 'e3' builds the pricing hook itself (function_price_hook on the function-namespace
-    clade catalogue) and widens the single ensure() pass to the genomes E3 reads, so the workers
-    fork with every record already in the store. `sources` is the vote's accepted annotation
-    sources (CONTENT_SOURCES_DEFAULT = BV-BRC only, the shipped set)."""
+    clade catalogue, which refuses one built before the merged.dmp fix; the stamp's catalogue
+    record carries its _meta.taxdump) and widens the single ensure() pass to the genomes E3
+    reads, so the workers fork with every record already in the store. `sources` is the vote's
+    accepted annotation sources (CONTENT_SOURCES_DEFAULT = BV-BRC only, the shipped set)."""
     CV, F = _cv(), _fs()
     t0 = time.time()
     if pricing not in CONTENT_PRICINGS:
         raise ValueError(f"content pricing must be one of {CONTENT_PRICINGS}, not {pricing!r}")
     sources = check_sources(sources)
+    dirs = [os.path.abspath(d) for d in F.or_default(function_dirs, "records")]
+    index = os.path.abspath(F.or_default(function_index, "index"))
     cat = None
     if pricing == "e3":
         import pfunc_strings as PS
@@ -1577,18 +1843,19 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         cat_path = catalogue if catalogue is not None else F.or_default(None, "catalogue")
         cat = (cat_path if isinstance(cat_path, PS.CladeCatalogue)
                else PS.load_clade_catalogue(cat_path))
+        # a catalogue built before the merged.dmp fix is refused before the store is built, with
+        # this run's rebuild command (function_price_hook checks it again, for its own callers)
+        fv_catalogue_taxonomy_check(cat.meta, cat.path, dirs, index)
         price = function_price_hook(key, cat, min_n=min_n, dedup=dedup, taxdb="auto",
                                     sources=sources)
     if need is None:
         need = content_required_genomes(records, key=key, catalogue=cat)
-    dirs = [os.path.abspath(d) for d in F.or_default(function_dirs, "records")]
-    index = os.path.abspath(F.or_default(function_index, "index"))
     store = F.FunctionStore(dirs=dirs, index=index, log=log)      # log=None: quiet (FunctionStore)
     rep = store.ensure(sorted(need)) if need else {}
     ctx = ContentContext("vote", store=store, fetched=frozenset(), fetch_donors=False,
                          key=key, price=price, sources=sources)
     files = list(code_files or PFUNC_PROVENANCE_FILES)
-    mods = [CV, F]
+    mods = [CV, F, NT]           # NT: the selection's lineage repair, the catalogue's taxonomy
     if cat is not None:
         mods.append(sys.modules["pfunc_strings"])
     if sources != tuple(sorted(CONTENT_SOURCES_DEFAULT)):
@@ -1668,13 +1935,21 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
             "path": cat.path, "n_genomes": len(cat.genomes),
             "generated": (cat.meta or {}).get("generated"),
             "store": (cat.meta or {}).get("store"),
+            "taxdump": (cat.meta or {}).get("taxdump"),
             "current_vs_record_store": PS.catalogue_is_current(cat, dirs),
             "anchors_resolved_with_taxopy": cat.n_taxdb_lookups,
             "stale_rule": "False while the fetch adds records: the catalogue then misses them as "
                           "clade members and anchors among them resolve through taxopy instead "
                           "(pfunc_strings.catalogue_is_current). The run is not refused for it: "
                           "a missing member lowers a prior's n, it does not change a key"}
-        PS._TAXDB = None                # the taxdump is not needed past this point
+        # The taxdump is not needed past this point: with need=None (the builders' e3 call),
+        # content_required_genomes resolved every rep that can anchor the prior
+        # (anchor_candidates) into the catalogue above, so the hook's taxdb='auto' does not load
+        # it in a worker (one that met an unresolved anchor would load its own). As in
+        # prepare_pfunc, clearing PS._TAXDB alone frees nothing (ncbi_taxdump.load_taxdb's
+        # cache): release_taxdb drops it before any worker forks.
+        PS._TAXDB = None
+        NT.release_taxdb()
     if log:
         log(f"[content] vote store ({key}): {meta['function_store']['genomes_available']}/"
             f"{len(need)} genomes for {meta['n_asvs_in_scope']} answered ASVs "
@@ -2209,26 +2484,37 @@ def check_selection_gene_data(gd, key=SELECTION_KEY_DEFAULT):
 
 
 def get_selection(args, *, gene_cache, selection_out, provider=None, hits=None,
-                  domain_report=None, meta_out=None):
+                  domain_report=None, meta_out=None, lineage_report=None):
     """Return the {asv: record} audit to build from. Exact by default:
     - with --hits: prefetch + exact selection, written to selection_out (authoritative).
     - with --selection: build from a prebuilt audit, but REFUSE an 'estimated' one unless
-      --allow-estimated (so we never silently build from estimate-error decisions), or one whose
-      gene_data was decided on another --selection-key.
+      --allow-estimated (so we never silently build from estimate-error decisions), one whose
+      gene_data was decided on another --selection-key, or one selected from hit lineages made
+      without merged.dmp (audit_lineage_check).
 
     `provider` is selection_provider(args.selection_key, ...): None (the default key) keeps the
     PGFam path, and with it the audit this function has always written.
-    `hits` (with --hits): the records to select on, as selection_hits gives them (limited, and
-    filtered with --domain-filter species); None reads them here, limited. `domain_report` (the
-    DomainFilter's report) goes into the written audit's _meta. `meta_out` (a dict) receives the
-    audit's _meta, written or read."""
+    `hits` (with --hits): the records to select on, as selection_hits gives them (limited,
+    lineage-repaired, and filtered with --domain-filter species), with `lineage_report`, the
+    repair's report (both from the same selection_hits call; hits without it raise ValueError,
+    because the audit would then not say whether its lineages were repaired); None reads them
+    here through selection_hits(args) (limited and repaired, no domain filter). The repair's
+    report and `domain_report` (the DomainFilter's report) go into the written audit's _meta
+    ('lineage_repair', 'domain_filter'). `meta_out` (a dict) receives the audit's _meta as
+    written or read, unchanged: with --selection its 'lineage_repair' is the audit's own record
+    (or absent), and the verdict audit_lineage_check accepted is accepted_lineage(meta_out).
+    With --selection an audit without a current lineage_repair needs the NCBI dump's merged.dmp
+    (audit_lineage_check)."""
     key = getattr(args, "selection_key", SELECTION_KEY_DEFAULT)
     hyp = getattr(args, "selection_hypothetical", "keep")
     if args.hits:
         if hits is None:
-            hits = json.load(open(os.path.abspath(args.hits)))
-            if args.limit:  # restrict selection+prefetch to the same ASVs we will build
-                hits = {a: hits[a] for a in list(hits)[:args.limit]}
+            # limited to the same ASVs we will build, and lineage-repaired, as the builders' own
+            # selection_hits call
+            hits, lineage_report = selection_hits(args)
+        elif lineage_report is None:
+            raise ValueError("get_selection: hits given without their lineage_report (pass both "
+                             "from one selection_hits call)")
         if args.estimated:
             print("[select] ESTIMATOR mode (not exact) — testing only")
             audit, summary = S.build_audit(hits)
@@ -2245,6 +2531,7 @@ def get_selection(args, *, gene_cache, selection_out, provider=None, hits=None,
         if provider is not None:
             meta["gene_provider"] = {**provider.report(), "dirs": provider.store.dirs,
                                      "index": provider.store.index}
+        meta["lineage_repair"] = lineage_report
         if domain_report:
             meta["domain_filter"] = domain_report
         with open(selection_out, "w") as f:
@@ -2262,6 +2549,9 @@ def get_selection(args, *, gene_cache, selection_out, provider=None, hits=None,
             "Pass --hits HITS to (re)generate the exact selection, or --allow-estimated to override.")
     check_selection_gene_data(gd, key)
     check_audit_domain_filter(meta, data, source=os.path.abspath(args.selection))
+    # refused when selected from unrepaired lineages; the verdict (accepted_lineage) is the
+    # caller's to stamp, and meta_out keeps the audit's own record
+    audit_lineage_check(meta, data, source=os.path.abspath(args.selection))
     if meta_out is not None:
         meta_out.update(meta)
     return data, gd
@@ -2273,7 +2563,14 @@ def main():
     src = ap.add_argument_group("selection source (give --hits for the exact end-to-end pipeline)")
     src.add_argument("--hits", help="asv_top20_alignment_hits.json -> prefetch + EXACT selection + build")
     src.add_argument("--selection", help="a prebuilt asv_reference_selection.json to build from")
-    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--out-dir", required=True,
+                    help="output directory. One that holds a build made before the NCBI "
+                         "merged.dmp fix (its manifest _meta has no lineage_repair), whose "
+                         "lineage_repair is a value the fix never writes (neither None nor a "
+                         "current record), or whose manifest exists but cannot be parsed, is "
+                         "refused: use a new --out-dir; "
+                         "so is one built with other content, selection or domain-filter "
+                         "settings")
     ap.add_argument("--gene-cache", default="bvbrc_cache/genome_gene_families.json", help="PGFam cache (exact novelty)")
     ap.add_argument("--selection-out", default=None, help="where to write the exact audit (with --hits)")
     ap.add_argument("--genome-cache-dir", default="bvbrc_cache/kbase_genome_cache")
@@ -2310,6 +2607,10 @@ def main():
               "everywhere (manifest reason 'no feature resolved to a PGFam'); use --builder "
               "fast for E3", flush=True)
 
+    # no build from before the merged.dmp fix in out_dir: checked FIRST, because such a folder
+    # cannot be continued under any settings (the content and domain guards below would
+    # otherwise advise passing the settings it was built with)
+    lineage_outdir_guard(out_dir)
     content_outdir_guard(out_dir, args.content, key=args.content_key,
                          sources=CONTENT_SOURCE_SETS[args.content_sources],
                          pricing=args.content_pricing, selection_key=args.selection_key)
@@ -2324,9 +2625,10 @@ def main():
                                    sources=CONTENT_SOURCE_SETS[args.content_sources],
                                    pricing=args.content_pricing,
                                    catalogue=args.content_catalogue)
-    # the hit records, read (and domain-filtered) ONCE: the dry run, the tied-genome records and
-    # the selection all read these
-    hits = selection_hits(args, dom) if args.hits else None
+    # the hit records, read (lineage-repaired, then domain-filtered) ONCE: the dry run, the
+    # tied-genome records and the selection all read these; the repair's report goes into the
+    # audit's and the manifest's _meta.lineage_repair
+    hits, lineage_report = selection_hits(args, dom) if args.hits else (None, None)
     if args.content_function_dry_run is not None:
         raise SystemExit(function_records_dry_run(args, prep, gene_cache=gene_cache, hits=hits))
     if prep is not None and args.hits and not args.estimated:
@@ -2342,7 +2644,7 @@ def main():
     audit, gene_data = get_selection(args, gene_cache=gene_cache, selection_out=selection_out,
                                      provider=sel_provider, hits=hits,
                                      domain_report=dom.report() if dom is not None else None,
-                                     meta_out=sel_meta)
+                                     meta_out=sel_meta, lineage_report=lineage_report)
     if not args.hits:
         domain_outdir_guard(out_dir, S.domain_filter_mode(sel_meta))
     sel_src = selection_out if args.hits else os.path.abspath(args.selection)
@@ -2374,6 +2676,12 @@ def main():
         sources=CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
         content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
         records_fetched=prep is not None)
+    # Nothing reads the NCBI taxdump past this point. E3 and the function-namespace pricing
+    # released it when they were prepared; this also covers a --pfunc kn run whose lineage repair
+    # loaded it (a hit under a retired taxon id), which ncbi_taxdump.load_taxdb's cache would
+    # otherwise keep for the whole build (a --domain-filter species run's TaxdumpDomains keeps
+    # its own reference).
+    NT.release_taxdb()
     os.chdir(out_dir)  # contain the merger's hardcoded relative side-effect dirs here
     for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
         os.makedirs(d, exist_ok=True)
@@ -2424,6 +2732,10 @@ def main():
                 "pfunc": pfunc_meta}
     selection_stamp(man_meta, args.selection_key, sel_provider)
     domain_stamp(man_meta, sel_meta.get("domain_filter"))
+    # this run's repair (--hits), or the verdict on the prebuilt audit with its own record kept
+    # when that is not current (--selection)
+    lineage_stamp(man_meta, lineage_report if args.hits else accepted_lineage(sel_meta),
+                  audit_meta=None if args.hits else sel_meta)
     content_stamp(man_meta, content, content_meta, manifest.values())
     if prep is not None:
         man_meta["function_records"] = prep.report()

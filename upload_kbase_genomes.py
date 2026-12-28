@@ -92,6 +92,19 @@ carrying the full mapping provenance in each object's metadata + workspace prove
       - --dry-run reads the token and the workspace and saves nothing: per-object predicted
         version, totals, and the GenomeSet it would write.
   * --dataset-label: the dataset named in each genome's notes (default: the codiffusion text).
+  * NCBI taxon ids (2026-12-28): BV-BRC files some genomes under a taxon id NCBI has retired and
+    merged into another (merged.dmp: old -> current). The genome object's taxon_assignments
+    {'ncbi': ...} and the ws metadata 'anchor_ncbi_taxon_id' carry the anchor's CURRENT NCBI id
+    (ncbi_taxdump.current_taxid; merged.dmp only, no taxopy). Only for an anchor filed under a
+    retired id, the raw BV-BRC id is kept as ws metadata 'anchor_bvbrc_taxon_id', the notes say
+    which id is which, and each such selected genome in the provenance's method_params[0]
+    'selected' gains 'ncbi_taxon_id_current' beside its 'taxon_id' (the BV-BRC id as the
+    selection recorded it), with method_params[0]['taxon_ids'] saying so. A genome whose id is
+    not retired uploads exactly as before. merged.dmp is read from ncbi_taxdump.taxdump_paths()
+    (PRGR_TAXDUMP_DIR, else this tree's root, else the live prFBA tree) right after the build's
+    own gates (annotation stamp, feature gate) and before any token or network use; a dump
+    without it refuses the upload (exit 1, nothing uploaded), and so do the object builders
+    (to_kbase_genome, ws_meta, ws_provenance) when called without a map and no dump is found.
 
     ~/Documents/py_venv/bin/python upload_kbase_genomes.py --genome-dir DIR --ws-id 261948 [--limit 3]
     ... --new-version --prior-upload-log OLD_BUILD/kbase_upload_log.json --genomeset-name NAME
@@ -115,6 +128,11 @@ import requests
 
 import consensus_vote as CV   # what a _meta.content stamp says: its key, sources and pricing
 import genome_source as GS    # which annotation a gene id and an annotation stamp belong to
+import ncbi_taxdump as NT     # the current NCBI id of a retired BV-BRC taxon id (merged.dmp)
+# (a plain import, like CV/GS/P/S beside it: a process that already loaded ANOTHER tree's
+#  ncbi_taxdump gets that copy here, and so that tree's root in taxdump_paths().
+#  edlib_biopython_hits loads its own tree's copy by path, but the uploader does not import
+#  the aligner. Run as a script, as the pipeline runs it, it gets this tree's.)
 import pfunc_estimator as P   # probability_description: what Feature.probability means
 import select_references as S  # domain_filter_text: the selection's domain-filter clause
 
@@ -412,8 +430,56 @@ def pricing_meta(man_meta):
     return out
 
 
+def ncbi_taxon_ids(taxon_id, merged=None):
+    """(ncbi, bvbrc_retired) for a selected genome's taxon id as the selection recorded it (the
+    BV-BRC genome-id prefix). When NCBI retired that id (merged.dmp), ncbi is its CURRENT id and
+    bvbrc_retired the recorded id; otherwise ncbi is the recorded id unchanged and bvbrc_retired
+    None (so a genome whose id is not retired uploads exactly as before). (None, None) for no id.
+    `merged`: a {retired: current} map; None (the default) reads the dump's with
+    require_merged_map(), which refuses ('[upload] REFUSED ... Nothing was uploaded.') when no
+    dump or no merged.dmp is found. No dump is read for no id or one that is not an integer."""
+    if taxon_id is None:
+        return None, None
+    if merged is None and NT.as_taxid(taxon_id) is not None:
+        merged = require_merged_map()
+    cur = NT.current_taxid(taxon_id, merged)
+    if cur is None or cur == NT.as_taxid(taxon_id):
+        return taxon_id, None
+    return cur, taxon_id
+
+
+def retired_taxon_text(genome_id, ncbi, bvbrc):
+    """The notes sentence of an anchor that BV-BRC files under a retired NCBI taxon id."""
+    return (f"NCBI taxon id {ncbi} (taxon_assignments 'ncbi', ws metadata anchor_ncbi_taxon_id) is "
+            f"the current id of the anchor genome {genome_id}, which BV-BRC files under taxon id "
+            f"{bvbrc} (ws metadata anchor_bvbrc_taxon_id), an id NCBI retired and merged into "
+            f"{ncbi} (NCBI taxdump merged.dmp).")
+
+
+TAXON_IDS_TEXT = ("selected[].taxon_id is the BV-BRC taxon id as the selection recorded it (the "
+                  "genome-id prefix); selected[].ncbi_taxon_id_current, given only where NCBI "
+                  "retired that id, is its current NCBI id (NCBI taxdump merged.dmp)")
+
+
+def require_merged_map(gdir=None):
+    """{retired NCBI taxon id: current id} from the dump's merged.dmp (ncbi_taxdump.taxdump_paths:
+    PRGR_TAXDUMP_DIR, else this tree's root, else the live prFBA tree), read by main() after the
+    build's own gates and before any token or network use, and by the object builders when they
+    are given no map. A dump without merged.dmp (or no dump) refuses the upload (SystemExit:
+    exit status 1): the taxon ids uploaded must be current ones. `gdir`, when given, prefixes
+    the message as in the uploader's other refusals."""
+    try:
+        return NT.load_merged(NT.taxdump_paths()[2])
+    except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+        where = f"{gdir}: " if gdir else ""
+        raise SystemExit(f"[upload] REFUSED: {where}{exc}. The genomes' NCBI taxon ids "
+                         f"(taxon_assignments 'ncbi', anchor_ncbi_taxon_id) must be current ones, "
+                         f"and BV-BRC still files some genomes under ids NCBI retired. "
+                         f"Nothing was uploaded.")
+
+
 def to_kbase_genome(g, *, asv, sel, man, commit, keep_extra_keys=True, pfunc_meta=None,
-                    annotation=None, dataset=DEFAULT_DATASET, content=None):
+                    annotation=None, dataset=DEFAULT_DATASET, content=None, merged=None):
     """pfunc_meta: the build manifest's _meta['pfunc'] (None for builds made before E3, or
     estimator 'kn': the probability text is then the original k/n sentence, unchanged), or for a
     function-string build the stamp pricing_meta() returns.
@@ -422,7 +488,11 @@ def to_kbase_genome(g, *, asv, sel, man, commit, keep_extra_keys=True, pfunc_met
     dataset: the dataset the ASV comes from, as named in the notes.
     content: the manifest's _meta['content'] (None for a union build: the text is unchanged; a
     consensus-vote stamp names the vote in the method and the notes, a function-string one also
-    its key, its annotation sources and its relatives)."""
+    its key, its annotation sources and its relatives).
+    merged: the {retired: current} NCBI taxon-id map (main passes require_merged_map's; None reads
+    the dump's through require_merged_map, which refuses without one):
+    taxon_assignments 'ncbi' is the anchor's current id, and an anchor filed under a retired id
+    gets one more notes sentence naming both ids (ncbi_taxon_ids)."""
     g = copy.deepcopy(g)
     for k in ("assembly_ref", "taxon_ref"):
         if k in g and not g[k]:
@@ -504,8 +574,11 @@ def to_kbase_genome(g, *, asv, sel, man, commit, keep_extra_keys=True, pfunc_met
                   f"{commit} from {from_text} Tier={sel.get('tier')}, best identity={sel.get('best_identity')}, "
                   f"flags={sel.get('flags')}. Functions: {fdesc}. Feature.probability = {ptext} "
                   f"(also in inference_data category=prFBA). No sequences: {carries}.")
-    if anchor.get("taxon_id") is not None:
-        g["taxon_assignments"] = {"ncbi": str(anchor["taxon_id"])}
+    ncbi, bvbrc = ncbi_taxon_ids(anchor.get("taxon_id"), merged)
+    if bvbrc is not None:        # a retired BV-BRC taxon id only: other notes unchanged
+        g["notes"] += " " + retired_taxon_text(anchor.get("genome_id"), ncbi, bvbrc)
+    if ncbi is not None:
+        g["taxon_assignments"] = {"ncbi": str(ncbi)}
     g.setdefault("warnings", [])
     return g
 
@@ -531,12 +604,16 @@ def probability_estimator_tag(entry_pfunc, entry_content=None):
 
 
 def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None, content=None,
-            relatives=None, gene_data="bvbrc"):
+            relatives=None, gene_data="bvbrc", merged=None):
     """relatives: {genome id: 'bvbrc' or 'seed'}, the source relatives of a function-string
     build's genome (the feature gate's result). gene_data: the manifest's word for the gene sets
-    the selection's tie-break read ('bvbrc' = the PGFam sets of every released build)."""
+    the selection's tie-break read ('bvbrc' = the PGFam sets of every released build).
+    merged: the {retired: current} NCBI taxon-id map (None: the dump's, as in to_kbase_genome):
+    anchor_ncbi_taxon_id is the anchor's current id; anchor_bvbrc_taxon_id (the raw BV-BRC id) is
+    added only when that id is retired."""
     selected = sel.get("selected") or []
     anchor = selected[0] if selected else {}
+    ncbi, bvbrc = ncbi_taxon_ids(anchor.get("taxon_id"), merged)
     m = {
         "asv": asv, "prFBA_commit": commit[:12],
         "selection": f"exact-tie dedup union + P3 gene tie-break{selection_key_text(gene_data)} "
@@ -547,7 +624,9 @@ def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None, con
         "n_source_genomes": str(len(selected)),
         "source_genomes": "|".join(str(s.get("genome_id")) for s in selected)[:800],
         "anchor_genome": str(anchor.get("genome_id")), "anchor_organism": str(anchor.get("organism"))[:200],
-        "anchor_identity": str(anchor.get("identity")), "anchor_ncbi_taxon_id": str(anchor.get("taxon_id")),
+        "anchor_identity": str(anchor.get("identity")), "anchor_ncbi_taxon_id": str(ncbi),
+        # a retired BV-BRC taxon id only (ncbi above is then its current id): others unchanged
+        **({"anchor_bvbrc_taxon_id": str(bvbrc)} if bvbrc is not None else {}),
         "consensus_family": str(sel.get("consensus_family")),
         "flags": ",".join(sel.get("flags") or [])[:800],
         "n_features": str(man.get("n_features")),
@@ -611,7 +690,7 @@ def relative_external_data(gid, source):
 
 def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=None,
                   annotation=None, content=None, entry_content=None, donor_genomes=None,
-                  relatives=None, gene_data="bvbrc"):
+                  relatives=None, gene_data="bvbrc", merged=None):
     """pfunc_meta: the manifest _meta['pfunc']; for an E3 build it is recorded as
     method_params[0]['feature_probability'] (estimator, parameters, gating rule, code sha256
     and git state, counts). A k/n build's provenance is unchanged. annotation: the manifest
@@ -626,7 +705,10 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
     relatives (function-string builds only): {genome id: 'bvbrc' or 'seed'}, the genome's source
     relatives; listed with their annotation in method_params[0]['source_relatives'] and in
     external_data, a SEED-annotated one under the SEED server. gene_data: the manifest's own word
-    for the gene sets behind the selection's P3 tie-break."""
+    for the gene sets behind the selection's P3 tie-break.
+    merged: the {retired: current} NCBI taxon-id map (None: the dump's, as in to_kbase_genome):
+    a selected genome whose recorded taxon_id NCBI retired also gets 'ncbi_taxon_id_current', and
+    then method_params[0]['taxon_ids'] says which is which; nothing changes for other genomes."""
     selected = sel.get("selected") or []
     strings = is_string_build(content)
     knobs = ((prov.get("stages") or {}).get("3_selection") or {}).get("knobs") or {}
@@ -636,6 +718,7 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
                            f"coverage={s.get('coverage')}, role={s.get('role')}, confidence={s.get('confidence')}"}
            for s in selected]
     gitinfo = (prov.get("pipeline") or {}).get("git") or {}
+    taxon_ids = [ncbi_taxon_ids(s.get("taxon_id"), merged) for s in selected]
     out = [{
         "time": now_kbase(), "service": "prFBA", "service_ver": commit,
         "method": "gpu_align.py --full -> select_references (exact-tie dedup union + P3) -> build_synthetic_genomes_parallel.py",
@@ -643,9 +726,11 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
                            "alignment_scoring": ((prov.get("stages") or {}).get("1_alignment") or {}).get("scoring"),
                            "tier": sel.get("tier"), "best_identity": sel.get("best_identity"),
                            "flags": sel.get("flags"), "selected": [
-                               {k: s.get(k) for k in ("genome_id", "organism", "taxon_id", "identity", "coverage",
-                                                       "role", "confidence", "est_genes", "gene_set_empty")}
-                               for s in selected]}],
+                               {**{k: s.get(k) for k in ("genome_id", "organism", "taxon_id", "identity",
+                                                         "coverage", "role", "confidence", "est_genes",
+                                                         "gene_set_empty")},
+                                **({"ncbi_taxon_id_current": cur} if retired is not None else {})}
+                               for s, (cur, retired) in zip(selected, taxon_ids)]}],
         "script": "upload_kbase_genomes.py", "script_ver": commit, "script_command_line": " ".join(sys.argv),
         "description": f"{'PrGR' if strings else 'prFBA'} 16S ASV -> reference-genome -> synthetic-genome "
                        f"mapping; {'prFBA ' if strings else ''}commit {commit} "
@@ -656,6 +741,8 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
                    "per_asv_provenance": os.path.join(gdir, "provenance", f"{asv}.json"),
                    "genome_json": os.path.join(gdir, f"{asv}.json")},
     }]
+    if any(r is not None for _c, r in taxon_ids):   # a retired BV-BRC taxon id only
+        out[0]["method_params"][0]["taxon_ids"] = TAXON_IDS_TEXT
     dom = sel.get("domain_filter")
     if dom:                     # domain-filtered selections only: other provenance unchanged
         out[0]["method"] = out[0]["method"].replace(
@@ -720,7 +807,9 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
 
 # --------------------------------------------------------------------------- upload
 def save_batch(ws, ws_id, objs, log, keep_extra_keys, stats):
-    """Save a batch; on failure bisect to isolate the offending object(s)."""
+    """Save a batch; on failure bisect to isolate the offending object(s). An object whose extra
+    feature keys are rejected is rebuilt without them from its batch entry, with the same inputs
+    as main built it from (the NCBI taxon-id map 'merged' included)."""
     if not objs:
         return
     t0 = time.perf_counter()
@@ -749,7 +838,7 @@ def save_batch(ws, ws_id, objs, log, keep_extra_keys, stats):
                     o["raw"], asv=o["asv"], sel=o["sel"], man=o["man"], commit=o["commit"], keep_extra_keys=False,
                     pfunc_meta=o.get("pfunc_meta"), annotation=o.get("annotation"),
                     content=o.get("content"),
-                    dataset=o.get("dataset", DEFAULT_DATASET))
+                    dataset=o.get("dataset", DEFAULT_DATASET), merged=o.get("merged"))
                 stats["stripped"] += 1
                 return save_batch(ws, ws_id, [o2], log, False, stats)
             log[o["asv"]] = {"error": msg[:2000]}
@@ -1362,6 +1451,9 @@ def main():
     gene_data = man_meta.get("gene_data") or "not recorded in the manifest"
     gate = require_own_patric_ids(gdir, manifest, workers=args.gate_workers,   # likewise
                                   return_digests=nv)
+    # after the build's own gates, still before any token/network use: the current NCBI ids of
+    # retired ones (a dump without merged.dmp refuses, exit 1)
+    merged = require_merged_map(gdir)
     digests = gate.get("digests") or {}
     relatives = gate.get("relatives") or {}  # function-string builds: {asv: {genome id: source}}
     prior_objs = load_prior_objects(args.prior_upload_log) if args.prior_upload_log else None
@@ -1435,17 +1527,18 @@ def main():
         rel_ab = s.get("rel_ab")
         data = to_kbase_genome(raw, asv=asv, sel=s, man=m, commit=commit, keep_extra_keys=keep,
                                pfunc_meta=pfunc_meta, annotation=annotation, dataset=args.dataset_label,
-                               content=content)
+                               content=content, merged=merged)
         name = object_name(asv)
         obj = {"type": GENOME_TYPE, "name": name, "data": data,
                "meta": ws_meta(asv, s, m, commit, rel_ab, pfunc_meta=pfunc_meta,
                                annotation=annotation, content=content,
-                               relatives=relatives.get(asv), gene_data=gene_data),
+                               relatives=relatives.get(asv), gene_data=gene_data, merged=merged),
                "provenance": ws_provenance(asv, s, prov, commit, hits_path, sel_path, gdir,
                                            pfunc_meta=pfunc_meta, annotation=annotation,
                                            content=content, entry_content=m.get("content"),
                                            donor_genomes=_donor_genomes(gdir, asv, content, m),
-                                           relatives=relatives.get(asv), gene_data=gene_data)}
+                                           relatives=relatives.get(asv), gene_data=gene_data,
+                                           merged=merged)}
         if nv:
             d = hashlib.sha256(b).hexdigest()
             if d != digests[asv]:           # the file changed after the gate read it
@@ -1477,7 +1570,7 @@ def main():
                   f"eta {el/max(stats['n'],1)*(len(todo)-stats['n'])/60:.0f} min | failed={stats['failed']}", flush=True)
         batch.append({"asv": asv, "obj": obj, "nbytes": nbytes, "raw": raw, "sel": s, "man": m, "commit": commit,
                       "pfunc_meta": pfunc_meta, "annotation": annotation, "dataset": args.dataset_label,
-                      "content": content})
+                      "content": content, "merged": merged})   # save_batch's stripped retry rebuilds
         bsize += nbytes
     if batch and not args.dry_run:
         save_batch(ws, args.ws_id, batch, log, keep, stats)

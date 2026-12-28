@@ -24,10 +24,26 @@ at run time: it counts gene_count_fn queries outside the tie set and aborts if a
         --hits  <d100 hits dir>/asv_top20_alignment_hits.json \
         --source-cache bvbrc_cache/genome_gene_families.json \
         --out   <d100 hits dir>/gene_families_tieset.json
-    # writes OUT and OUT.tieset.json (the tie-set genome ids + source-cache identity)
+    # writes OUT and OUT.tieset.json (the tie-set genome ids + source-cache identity + the
+    # lineage repair's report)
 
 Then prefetch_gene_families.py --cache OUT fetches the selected genomes the shared cache
 lacked (exactly what it would have fetched into the shared cache).
+
+RETIRED NCBI TAXON IDS (the merged.dmp fix, 2026-12-28). The build selects from hits whose stored
+lineages were repaired in memory (build_synthetic_genomes.repair_hit_lineages ->
+ncbi_taxdump.LineageRepair: a hit under a taxon id NCBI retired, stored with an empty lineage, gets
+its current id's lineage; the species-dedup key then maps retired ids through the same merged.dmp).
+main() runs the same repair on the hits right after reading them, before tie_set(), so the tie set
+is computed from the lineages the build selects from, and writes the repair's report into
+OUT.tieset.json as `lineage_repair`. Under the shipped exact-tie union the pool (and so the tie
+set) does not depend on lineages; the repair changes which pool member represents a species. The
+dump is ncbi_taxdump.taxdump_paths() of this script's tree (PRGR_TAXDUMP_DIR when set, else the
+tree's root, which d100_pipeline.sh's taxdump_guard fills, else the live prFBA tree), the dump the
+build's repair reads; no dump, or one without merged.dmp, stops the run before the hits are read
+and before anything is written. taxopy (several GB) is loaded only if a hit needs a repair, and
+released before the source cache is streamed. tie_set() itself repairs nothing (its other caller,
+compare_d20_d100.py, passes hits as stored).
 
 Interpreter: ~/Documents/py_venv/bin/python
 """
@@ -40,7 +56,11 @@ import re
 import sys
 import time
 
-sys.path.insert(0, "/home/freiburger/Documents/prFBA")
+# this script's own tree, so a git worktree runs its own code (as build_d100.py does); in the
+# live tree this is /home/freiburger/Documents/prFBA, as before
+PRFBA = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, PRFBA)
+import ncbi_taxdump as NT  # noqa: E402
 import select_references as S  # noqa: E402
 
 _ENTRY = re.compile(rb'"([^"]+)": \[([^\]]*)\]')
@@ -93,8 +113,23 @@ def main():
     if os.path.exists(args.out) and not args.force:
         sys.exit(f"[abort] {args.out} exists (a prefetch may already have added to it); "
                  f"pass --force to rebuild it from the source cache")
+    try:                      # the dump of the lineage repair: refuse now, before the hits are read
+        taxdump = NT.taxdump_paths()
+    except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+        sys.exit(f"[abort] the hit lineages of {os.path.abspath(args.hits)} cannot be checked for "
+                 f"retired NCBI taxon ids: {str(exc).rstrip('.')}. Nothing was written.")
     t0 = time.perf_counter()
     hits = json.load(open(args.hits))
+    # the build's lineage repair (retired taxon ids), so the tie set is computed from the
+    # lineages the build selects from; the species-dedup key reads the same merged.dmp
+    rep = NT.LineageRepair(paths=taxdump)
+    hits = rep.repair(hits)
+    S._dedup_merged_from(taxdump[2])
+    lineage_repair = rep.report()
+    loaded = bool(rep.retired_taxids)             # a repair was needed: taxopy was loaded
+    del rep
+    if loaded:
+        NT.release_taxdb()                        # its several GB, before the cache is streamed
     want, summary = tie_set(hits)
     del hits
     print(f"[tieset] {len(want)} genomes in the exact-tie pools of {summary['n_asvs']} ASVs "
@@ -111,7 +146,8 @@ def main():
     side = {"hits": os.path.abspath(args.hits), "source_cache": os.path.abspath(args.source_cache),
             "source_cache_size": st.st_size, "source_cache_mtime": st.st_mtime,
             "source_cache_entries": n_seen, "n_tieset": len(want),
-            "n_present_in_source": len(sub), "tieset": sorted(want)}
+            "n_present_in_source": len(sub), "tieset": sorted(want),
+            "lineage_repair": lineage_repair}
     with open(args.out + ".tieset.json", "w") as f:
         json.dump(side, f)
     print(f"[tieset] wrote {args.out} ({os.path.getsize(args.out)/1e6:.1f} MB) + .tieset.json "

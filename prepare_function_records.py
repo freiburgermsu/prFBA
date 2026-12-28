@@ -46,11 +46,19 @@ COMMANDS
                   is copied. The same file system only.
         symlink   no space at all, but everything stays where it was.
       Size and modification time are kept, so the index needs no parsing again and the catalogue's
-      digest still holds; both are checked. The old store is only read.
+      digest still holds; both are checked. The old store is only read. A catalogue built before
+      the NCBI merged.dmp fix (pfunc_strings.catalogue_taxonomy_ok false) is refused before
+      anything is written: install without it (--catalogue none) and rebuild it in the new home.
   prepare_function_records.py status [--dir D ...] [--index I] [--catalogue C]
       Where each part is and why (option, environment, repository, scratch), its size, how many
-      records the index holds, and whether the catalogue is current, with the command that rebuilds
-      it when it is not. Exit code 0 only when it is.
+      records the index holds, whether the catalogue is current and whether its taxonomy is from
+      the merged.dmp fix (taxonomy_ok, with its taxdump stamp; one built before the fix is NOT
+      usable), with the command that rebuilds it when it is not usable (with --no-resume when its
+      taxonomy is not). taxonomy_ok is read from the catalogue's _meta whenever the file exists,
+      also when a record directory is missing and currency cannot be checked. A catalogue file
+      that cannot be parsed (empty, cut off, not JSON) is reported as catalogue_unreadable, with
+      taxonomy_ok null and a rebuild command with --no-resume. Exit code 0 only when it is usable:
+      current and taxonomy_ok.
 
 Interpreter: ~/Documents/py_venv/bin/python
 """
@@ -65,6 +73,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import function_strings as F
+import ncbi_taxdump as NT
 import pfunc_strings as PS
 import select_references as S
 
@@ -124,7 +133,11 @@ class RecordPrep:
     there is one, and it is added to `dirs` (read last) when it is another. Without `fetch` (a dry
     run) an existing one is read, so that an earlier fetch's records are not listed as missing, and
     nothing is written to it. strict_ties: a tied genome that stays without a record stops the run
-    (the selection would)."""
+    (the selection would).
+
+    An e3-priced run refuses, when it is constructed (before anything is fetched or created), a
+    clade catalogue built before the NCBI merged.dmp fix (pfunc_strings.catalogue_taxonomy_ok),
+    and `catalogue` refuses one again when it loads it."""
 
     def __init__(self, *, dirs=None, index=None, catalogue=None, key=PGFAM, selection_key=PGFAM,
                  pricing="q", fetch=False, fetch_dir=None, workers=2, strict_ties=True, log=print):
@@ -140,6 +153,11 @@ class RecordPrep:
         self.key, self.selection_key, self.pricing = key, selection_key, pricing
         self.fetch, self.workers, self.strict_ties = bool(fetch), int(workers), strict_ties
         self.log = log or (lambda *a: None)
+        self._cat_path = catalogue
+        if self._e3():                          # before the fetch directory is created
+            path = self._catalogue_path()
+            if os.path.exists(path):
+                self._refuse_pre_fix(PS.catalogue_meta(path), path)
         self.fetch_dir = None
         if fetch:
             if fetch_dir is None and len(self.dirs) > 1:
@@ -161,7 +179,6 @@ class RecordPrep:
             self.log(f"[records] reading {os.path.abspath(fetch_dir)} too (an earlier fetch's "
                      f"records); nothing is written there")
         self._store = self._catalogue = None
-        self._cat_path = catalogue
         self.kinds = {k: set() for k in KINDS}
         self.missing_before, self.absent, self.empty = set(), set(), set()
         self.reasons, self.fetched, self._seen = {}, set(), set()
@@ -173,12 +190,33 @@ class RecordPrep:
             self._store = F.FunctionStore(self.dirs, self.index, fetch_dir=self.fetch_dir, log=self.log)
         return self._store
 
+    def _e3(self):
+        return self.key != PGFAM and self.pricing == "e3"
+
+    def _catalogue_path(self):
+        return os.path.abspath(F.or_default(self._cat_path, "catalogue"))
+
+    def _refuse_pre_fix(self, meta, path, tail="Nothing was written."):
+        """SystemExit when the catalogue's _meta says it was built before the merged.dmp fix."""
+        if not PS.catalogue_taxonomy_ok(meta):
+            new = PS.P.rebuilt_catalogue_path(path)
+            raise SystemExit(PS.catalogue_taxonomy_message(
+                f"the clade catalogue {path}",
+                PS.catalogue_rebuild_command(new, self.dirs, self.index) + " --no-resume",
+                tail=tail, new_path=new))
+
     @property
     def catalogue(self):
-        """The loaded clade catalogue of an e3-priced run (hand it to prepare_content), else None."""
-        if self._catalogue is None and self.key != PGFAM and self.pricing == "e3":
-            self._catalogue = PS.load_clade_catalogue(
-                os.path.abspath(F.or_default(self._cat_path, "catalogue")))
+        """The loaded clade catalogue of an e3-priced run (hand it to prepare_content), else None.
+        A catalogue built before the merged.dmp fix is refused (SystemExit): __init__ refused it
+        already unless the file was replaced since, so this refusal does not claim that nothing
+        was written (an earlier fetch may have stored records)."""
+        if self._catalogue is None and self._e3():
+            path = self._catalogue_path()
+            cat = PS.load_clade_catalogue(path)
+            self._refuse_pre_fix(cat.meta, path, tail="Nothing was built; records fetched before "
+                                                      "this point stay in the store.")
+            self._catalogue = cat
         return self._catalogue
 
     def _ensure(self, gids):
@@ -379,6 +417,14 @@ def install(home=F.STORE_HOME, mode="copy", records=None, index=None, catalogue=
     gone = [p for p in src.values() if p is not None and not os.path.exists(p)]
     if src["records"] is None or gone:
         raise SystemExit(f"[install] nothing to install from: {gone or 'no record directory'}")
+    if src["catalogue"] is not None and not PS.catalogue_taxonomy_ok(PS.catalogue_meta(src["catalogue"])):
+        raise SystemExit(
+            f"[install] refusing the catalogue {src['catalogue']}: it was built before the NCBI "
+            f"merged.dmp fix (ncbi_taxdump.{NT.TAXID_RULE}), so genomes filed under a retired taxon "
+            f"id are missing from its clades or counted as a second species, and the permanent home "
+            f"must not carry it. Install without it (--catalogue none), then rebuild it there:\n    "
+            f"{PS.catalogue_rebuild_command(dst['catalogue'], [dst['records']], dst['index'])} "
+            f"--no-resume\nNothing was written.")
     if os.path.lexists(dst["records"]):
         raise SystemExit(f"[install] {dst['records']} exists already: a store is installed once. New "
                          f"records are fetched into it (--content-function-fetch)")
@@ -445,8 +491,22 @@ def install(home=F.STORE_HOME, mode="copy", records=None, index=None, catalogue=
 
 
 # =========================================================================== status
+def _parse_error(exc):
+    """'<type>: <first line>' of a parse error, for the status report (ijson's messages run over
+    several lines and may be bytes)."""
+    msg = exc.args[0] if exc.args and isinstance(exc.args[0], bytes) else str(exc)
+    if isinstance(msg, bytes):
+        msg = msg.decode("utf-8", "replace")
+    lines = msg.strip().splitlines()
+    return f"{type(exc).__name__}: {lines[0].strip() if lines else ''}"
+
+
 def status(dirs=None, index=None, catalogue=None):
-    """Where the store is and whether its catalogue is current (JSON-ready; module docstring)."""
+    """Where the store is and whether its catalogue is current and its taxonomy usable
+    (JSON-ready; module docstring). taxonomy_ok and taxdump come from the catalogue's _meta
+    whenever the file exists; currency (catalogue_drift) only when every record directory does.
+    A catalogue that cannot be parsed is reported (catalogue_unreadable), never raised."""
+    import ijson
     given = {"records": dirs, "index": index, "catalogue": catalogue}
     at = {k: F.or_default(v, k) for k, v in given.items()}
     out = {"origin": {k: "option" if v else F.DEFAULT_ORIGIN[k] for k, v in given.items()}}
@@ -471,13 +531,44 @@ def status(dirs=None, index=None, catalogue=None):
             con.close()
         out["index"].update(gb=round(os.path.getsize(ix) / 1e9, 2), n_records_current=n,
                             n_records_to_index=sum(map(len, files.values())) - n)
-    out["catalogue"] = {"path": cat, "exists": os.path.exists(cat), "current": False}
-    if out["catalogue"]["exists"] and len(files) == len(dirs):
-        c = PS.load_clade_catalogue(cat)
-        out["catalogue"].update(n_genomes=len(c.genomes), generated=c.meta.get("generated"),
-                                **PS.catalogue_drift(c, dirs))
-    if not out["catalogue"]["current"]:
-        out["catalogue"]["rebuild"] = PS.catalogue_rebuild_command(cat, dirs, ix)
+    out["catalogue"] = {"path": cat, "exists": os.path.exists(cat), "current": False,
+                        "taxonomy_ok": None, "usable": False}
+    if out["catalogue"]["exists"]:
+        # the taxonomy from the _meta alone (a few hundred bytes), whatever the record directories
+        try:
+            meta = PS.catalogue_meta(cat)
+        except (ijson.JSONError, UnicodeDecodeError, OSError) as exc:
+            out["catalogue"]["catalogue_unreadable"] = _parse_error(exc)
+        else:
+            out["catalogue"].update(taxdump=meta.get("taxdump"),
+                                    taxonomy_ok=PS.catalogue_taxonomy_ok(meta))
+    if (out["catalogue"]["exists"] and "catalogue_unreadable" not in out["catalogue"]
+            and len(files) == len(dirs)):
+        try:
+            c = PS.load_clade_catalogue(cat)
+        except (json.JSONDecodeError, UnicodeDecodeError, OSError) as exc:  # e.g. cut off after _meta
+            out["catalogue"].update(catalogue_unreadable=_parse_error(exc),
+                                    taxonomy_ok=None)
+        else:
+            out["catalogue"].update(n_genomes=len(c.genomes), generated=c.meta.get("generated"),
+                                    **PS.catalogue_drift(c, dirs))
+            out["catalogue"]["usable"] = out["catalogue"]["current"] and out["catalogue"]["taxonomy_ok"]
+    if not out["catalogue"]["usable"]:
+        # one built before the merged.dmp fix is rebuilt from scratch (its rows are not resumed)
+        # into a new file beside it (the old one is the provenance of the builds made from it),
+        # and one that cannot be read is rebuilt from scratch too (a resumed build would read it
+        # as its resume source)
+        # (beside the path as given, as the refusals of the build steps say, not beside a
+        # symlink's target)
+        pre_fix = out["catalogue"]["taxonomy_ok"] is False
+        given = os.path.abspath(at["catalogue"])
+        if pre_fix:
+            out["catalogue"]["rebuilt_path"] = PS.P.rebuilt_catalogue_path(given)
+            out["catalogue"]["rebuilt_exists_ok"] = PS.P.rebuilt_catalogue_ok(
+                out["catalogue"]["rebuilt_path"])
+        out["catalogue"]["rebuild"] = (
+            PS.catalogue_rebuild_command(out["catalogue"]["rebuilt_path"] if pre_fix else cat, dirs, ix)
+            + (" --no-resume" if pre_fix or "catalogue_unreadable" in out["catalogue"] else ""))
     return out
 
 
@@ -503,13 +594,23 @@ def main(argv=None):
     rep = status(a.dir, a.index, a.catalogue)
     print(json.dumps(rep, indent=1), flush=True)
     c = rep["catalogue"]
-    print("[status] the clade catalogue is " + (
-        "current" if c["current"] else "NOT current: " + (
-            f"{c['n_added']:,} records were added and {c['n_removed']:,} removed since it was built"
-            if c.get("n_added") or c.get("n_removed") else
-            "records were rewritten since it was built" if "n_added" in c else
-            "it, or a record directory, does not exist")), file=sys.stderr)
-    return 0 if c["current"] else 1
+    drift = ("current" if c["current"] else "NOT current: " + (
+        f"{c['n_added']:,} records were added and {c['n_removed']:,} removed since it was built"
+        if c.get("n_added") or c.get("n_removed") else
+        "records were rewritten since it was built" if "n_added" in c else
+        "it, or a record directory, does not exist"))
+    if "catalogue_unreadable" in c:
+        print(f"[status] the clade catalogue is NOT usable: it cannot be read ("
+              f"{c['catalogue_unreadable']}). Rebuild it from scratch with the 'rebuild' command "
+              f"above", file=sys.stderr)
+    elif c["taxonomy_ok"] is False:
+        print(f"[status] the clade catalogue is NOT usable: it was built before the NCBI merged.dmp "
+              f"fix (ncbi_taxdump.{NT.TAXID_RULE}), so genomes filed under a retired taxon id are "
+              f"missing from its clades or counted as a second species. Rebuild it from scratch "
+              f"with the 'rebuild' command above (for its records it is {drift})", file=sys.stderr)
+    else:
+        print("[status] the clade catalogue is " + drift, file=sys.stderr)
+    return 0 if c["usable"] else 1
 
 
 if __name__ == "__main__":

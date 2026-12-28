@@ -5,7 +5,8 @@ deployment run (selection JSON [+ hits JSON] -> stats JSON).
 
 It is the counting method behind the manuscript's deployment figures (prFBA.tex
 sec:recon / Discussion / Limitations; deck DEPLOY_N1, XPHYLUM_DEPLOY). Run on the
-20-hit EmilyKin build selection it reproduces them exactly:
+20-hit EmilyKin build selection it reproduced them exactly before merged.dmp was read (see
+the cross-phylum rule below: the cross-phylum census now resolves retired taxon ids too):
 
     3,950 ASVs | 3,753 answered | 197 abstain | n_genomes=1: 2,344 (62.5% of answered)
     | 2: 599 | >=3: 810 | mean 2.034 (over ANSWERED ASVs; the selection _meta's
@@ -20,9 +21,17 @@ see README.md in this directory):
     --provenance-dir). Equivalent (species-deduplicated) genomes are NOT counted.
   * mean n_genomes is over answered ASVs.
   * cross-phylum: for each ASV with n_genomes >= 2, map every selected genome_id to an
-    NCBI taxon id, resolve its lineage with taxopy on prFBA's nodes.dmp/names.dmp
-    (no merged.dmp), keep the members that resolve; a merge with < 2 resolved members
-    is "unresolved" and leaves the denominator. The merge is bucketed by its FULL
+    NCBI taxon id, resolve its lineage with taxopy on nodes.dmp/names.dmp AND merged.dmp of
+    ONE dump (since 2026-12-28, ncbi_taxdump.load_taxdb: a taxon id NCBI retired gets its
+    current id's names; the published numbers above were counted without merged.dmp, when such
+    a member stayed unresolved, so a rerun resolves a few more merges). The dump is
+    ncbi_taxdump.taxdump_paths() of this script's own tree (PRGR_TAXDUMP_DIR when set, else that
+    tree's root, else the live prFBA tree): the same dump the selection's lineage repair, E3 and
+    write_mapping_provenance.py read; no dump or no merged.dmp stops the run before --out is
+    written. The stats JSON records it as `taxdump` (ncbi_taxdump.taxdump_stamp: the three
+    files and the marker taxid_rule = ncbi-merged-v1), so a census made with merged.dmp is told
+    apart from one made before the fix (no `taxdump` key). Keep the members that resolve; a
+    merge with < 2 resolved members is "unresolved" and leaves the denominator. The merge is bucketed by its FULL
     member count (n=2 vs n>=3, resolved or not). It spans phyla when its resolved
     members carry > 1 distinct NON-None phylum (an unassigned phylum is not a
     distinct value). The None-counting variant (len(set) > 1 with None allowed) is
@@ -57,8 +66,6 @@ import time
 
 PRFBA = "/home/freiburger/Documents/prFBA"
 INDEX_PARQUET = os.path.join(PRFBA, "index.parquet")
-TAXDUMP_NODES = os.path.join(PRFBA, "nodes.dmp")
-TAXDUMP_NAMES = os.path.join(PRFBA, "names.dmp")
 RANKS = ["domain", "phylum", "class", "order", "family", "genus", "species"]
 
 
@@ -71,11 +78,50 @@ def _pct(a, b, nd=1):
 
 
 # ------------------------------------------------------------------ lineage resolution
+def _ncbi_taxdump():
+    """ncbi_taxdump.py of this script's own tree (its parent directory, as build_d100.py does),
+    loaded by path as edlib_biopython_hits loads it, so that taxdump_paths() looks in THIS tree's
+    root: the module named 'ncbi_taxdump' when it is that file, or when none is loaded yet (it is
+    then registered under that name); when a process already holds another tree's copy under
+    that name (a test), this tree's is loaded beside it under the private name
+    edlib_biopython_hits uses."""
+    import importlib.util
+    import re
+    tree = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    path = os.path.join(tree, "ncbi_taxdump.py")
+    have = sys.modules.get("ncbi_taxdump")
+    if have is not None and os.path.realpath(getattr(have, "__file__", None) or "") == os.path.realpath(path):
+        return have
+    name = "ncbi_taxdump" if have is None else "_ncbi_taxdump_of_" + re.sub(r"\W", "_", tree)
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod
+        try:
+            spec.loader.exec_module(mod)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return sys.modules[name]
+
+
+def taxdump_files():
+    """(nodes.dmp, names.dmp, merged.dmp) of ONE dump: ncbi_taxdump.taxdump_paths() of this
+    script's tree (PRGR_TAXDUMP_DIR when set, else the tree's root, which d100_pipeline.sh's
+    taxdump_guard fills, else the live prFBA tree). Raises ncbi_taxdump.TaxdumpNotFound /
+    MergedDmpMissing."""
+    return _ncbi_taxdump().taxdump_paths()
+
+
 class Lineages:
-    def __init__(self, taxon_source, selection_recs):
+    def __init__(self, taxon_source, selection_recs, taxdump=None):
+        """taxdump: the (nodes, names, merged) trio; default taxdump_files()."""
         import taxopy
 
-        self.taxdb = taxopy.TaxDb(nodes_dmp=TAXDUMP_NODES, names_dmp=TAXDUMP_NAMES)
+        # WITH merged.dmp (cached per process; keep_files): the lookups below are by name
+        # (rank_name_dictionary), which taxopy gives a retired id from its current id
+        self.taxdump = tuple(taxdump or taxdump_files())
+        self.taxdb = _ncbi_taxdump().load_taxdb(*self.taxdump)
         self.taxopy = taxopy
         self.cache = {}
         self.source = taxon_source
@@ -233,6 +279,11 @@ def main():
     args = ap.parse_args()
     if os.path.exists(args.out) and not args.force:
         sys.exit(f"[abort] {args.out} exists (pass --force to overwrite)")
+    NT = _ncbi_taxdump()
+    try:                      # the dump of the cross-phylum census: refuse now, not after the counts
+        taxdump = taxdump_files()
+    except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+        sys.exit(f"[abort] {exc}. Nothing was written.")
 
     t0 = time.perf_counter()
     sel = json.load(open(args.selection))
@@ -282,8 +333,9 @@ def main():
                                        mismatched_or_missing=len(mism),
                                        extra_in_provenance=len(set(prov) - answered_ids),
                                        examples=sorted(mism)[:10])
-    lin = Lineages(args.taxon_source, recs)
+    lin = Lineages(args.taxon_source, recs, taxdump=taxdump)
     out["cross_phylum"] = cross_phylum(merges, lin)
+    out["taxdump"] = NT.taxdump_stamp(lin.taxdump)   # the dump the census read (merged.dmp fix)
     out["wall_seconds"] = round(time.perf_counter() - t0, 1)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:

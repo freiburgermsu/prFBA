@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_synthetic_genomes as BSG  # noqa: E402
 import build_synthetic_genomes_parallel as BSGP  # noqa: E402
 import function_strings as F  # noqa: E402
+import ncbi_taxdump as NT  # noqa: E402
 import pfunc_strings as PS  # noqa: E402
 import prepare_function_records as R  # noqa: E402
 import select_references as S  # noqa: E402
@@ -25,6 +26,8 @@ import test_function_strings as TF  # noqa: E402  (the fake BV-BRC)
 import test_integration_strings as TI  # noqa: E402
 
 FEATS = {**TV.FEATS, "2.2": [("Beta", 3)], "7.1": [("Theta", 7)]}    # 2.2: a poorer strain of Sp two
+MINI = os.path.join(ROOT, "tests", "fixtures", "taxdump_mini")       # a tiny real NCBI dump
+PRE_FIX = {"nodes": "/x/nodes.dmp", "names": "/x/names.dmp", "merged": None}   # every old build
 
 
 # --------------------------------------------------------------------------- fixtures
@@ -355,8 +358,10 @@ def test_a_mistyped_store_is_not_created(world, bvbrc, monkeypatch, tmp_path):
 
 # =========================================================================== install and status
 @pytest.fixture
-def old_store(world):
-    """The world's store with a filled index and a current catalogue: {records, index, catalogue}."""
+def old_store(world, monkeypatch):
+    """The world's store with a filled index and a current catalogue: {records, index, catalogue}.
+    The catalogue is stamped with taxdump_mini (the taxdb passed in is a stand-in)."""
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
     st = F.FunctionStore([world["records"]], world["index"], log=None)
     st.ensure(FEATS)
     PS.build_clade_catalogue(st, out_path=world["fn_catalogue"], log=None,
@@ -445,3 +450,204 @@ def test_install_refuses_what_cannot_work(old_store, tmp_path, monkeypatch):
     assert not os.path.exists(home)
     rep = R.install(home, "copy", old_store["records"], "none", "none", log=lambda *a: None)
     assert os.listdir(home) == ["records"] and "n_index_rows" not in rep
+
+
+# =========================================================================== merged.dmp fix
+def test_the_modules_are_this_worktree_s():
+    """Several scripts put the live tree on sys.path: these tests must exercise this tree."""
+    here = os.path.realpath(ROOT) + os.sep
+    for m in (R, PS, NT, F, BSG):
+        assert os.path.realpath(m.__file__).startswith(here), m.__file__
+
+
+def restamp(path, taxdump, out=None):
+    """A copy of a catalogue (or the file itself) with its _meta.taxdump replaced or removed."""
+    cat = json.load(open(path))
+    if taxdump is None:
+        cat["_meta"].pop("taxdump", None)
+    else:
+        cat["_meta"]["taxdump"] = taxdump
+    out = out or path
+    with open(out, "w") as fh:
+        json.dump(cat, fh)
+    return out
+
+
+def test_status_calls_a_catalogue_built_before_the_fix_not_usable(old_store, capsys):
+    args = ["status", "--dir", old_store["records"], "--index", old_store["index"],
+            "--catalogue", old_store["catalogue"]]
+    s = R.status([old_store["records"]], old_store["index"], old_store["catalogue"])
+    c = s["catalogue"]
+    assert c["current"] and c["taxonomy_ok"] and c["usable"] and "rebuild" not in c
+    assert NT.stamp_is_current_rule(c["taxdump"])
+    assert R.main(args) == 0 and "the clade catalogue is current" in capsys.readouterr().err
+    restamp(old_store["catalogue"], PRE_FIX)
+    c = R.status([old_store["records"]], old_store["index"], old_store["catalogue"])["catalogue"]
+    assert c["current"] and c["taxonomy_ok"] is False and not c["usable"]     # drift is not it
+    assert c["taxdump"] == PRE_FIX and c["rebuild"].endswith("--no-resume")
+    assert f"--out {PS.P.rebuilt_catalogue_path(old_store['catalogue'])} --no-resume" in c["rebuild"]
+    assert R.main(args) == 1
+    err = capsys.readouterr().err
+    assert "NOT usable: it was built before the NCBI merged.dmp fix" in err and "is current)" in err
+    restamp(old_store["catalogue"], None)                # hand-built: no 'taxdump' key
+    c = R.status([old_store["records"]], old_store["index"], old_store["catalogue"])["catalogue"]
+    assert c["taxonomy_ok"] and c["usable"] and c["taxdump"] is None
+
+
+def test_status_rebuilds_a_linked_catalogue_beside_the_link_and_names_a_rebuilt_one(old_store,
+                                                                                    tmp_path):
+    """A catalogue given as a symlink (install --mode symlink makes one) is rebuilt beside the
+    path as given, as the build steps' refusals say, not beside the link's target; once that file
+    exists and passes, status says so."""
+    restamp(old_store["catalogue"], PRE_FIX)
+    home = tmp_path / "home"
+    home.mkdir()
+    link = home / "e3_clade_catalogue_fv.json"
+    os.symlink(old_store["catalogue"], link)
+    c = R.status([old_store["records"]], old_store["index"], str(link))["catalogue"]
+    new = PS.P.rebuilt_catalogue_path(str(link))
+    assert os.path.dirname(new) == str(home) and c["rebuilt_path"] == new
+    assert f"--out {new} --no-resume" in c["rebuild"] and c["rebuilt_exists_ok"] is False
+    restamp(old_store["catalogue"], None, out=new)       # a copy that passes (hand-built)
+    c = R.status([old_store["records"]], old_store["index"], str(link))["catalogue"]
+    assert c["rebuilt_exists_ok"] is True
+
+
+def test_status_reads_the_taxonomy_even_when_a_record_directory_is_missing(old_store, tmp_path,
+                                                                           capsys):
+    """Currency needs every record directory; the taxonomy needs only the catalogue's _meta."""
+    here = os.path.realpath(ROOT) + os.sep
+    for m in (R, PS, NT):
+        assert os.path.realpath(m.__file__).startswith(here), m.__file__
+    gone = str(tmp_path / "no_such_records")
+    args = ["status", "--dir", old_store["records"], "--dir", gone, "--index", old_store["index"],
+            "--catalogue", old_store["catalogue"]]
+    c = R.status([old_store["records"], gone], old_store["index"], old_store["catalogue"])["catalogue"]
+    assert c["exists"] and not c["current"] and not c["usable"] and "n_added" not in c
+    assert c["taxonomy_ok"] is True and NT.stamp_is_current_rule(c["taxdump"])
+    assert not c["rebuild"].endswith("--no-resume")                     # resumable: same dump
+    assert R.main(args) == 1
+    err = capsys.readouterr().err
+    assert "NOT current: it, or a record directory, does not exist" in err and "NOT usable" not in err
+    restamp(old_store["catalogue"], PRE_FIX)
+    c = R.status([old_store["records"], gone], old_store["index"], old_store["catalogue"])["catalogue"]
+    assert c["taxonomy_ok"] is False and c["taxdump"] == PRE_FIX and not c["usable"]
+    assert c["rebuild"].endswith("--no-resume") and f"--dir {gone}" in c["rebuild"]
+    assert R.main(args) == 1
+    err = capsys.readouterr().err
+    assert "NOT usable: it was built before the NCBI merged.dmp fix" in err
+    assert "it, or a record directory, does not exist)" in err
+    restamp(old_store["catalogue"], None)                # hand-built: no 'taxdump' key
+    c = R.status([old_store["records"], gone], old_store["index"], old_store["catalogue"])["catalogue"]
+    assert c["taxonomy_ok"] is True and c["taxdump"] is None and not c["usable"]
+
+
+@pytest.mark.parametrize("content", [b"", b"garbage{", b"\xff\xfe"], ids=["empty", "not_json", "bytes"])
+def test_status_reports_a_catalogue_that_cannot_be_read(old_store, tmp_path, capsys, content):
+    """A catalogue file that cannot be parsed is reported, not raised: catalogue_unreadable, no
+    taxonomy, not usable, exit 1 and a rebuild command that does not resume from it."""
+    here = os.path.realpath(ROOT) + os.sep
+    for m in (R, PS):
+        assert os.path.realpath(m.__file__).startswith(here), m.__file__
+    bad = str(tmp_path / "bad_catalogue.json")
+    with open(bad, "wb") as fh:
+        fh.write(content)
+    gone = str(tmp_path / "no_such_records")
+    for dirs in ([old_store["records"], gone], [old_store["records"]]):    # a --dir missing, or not
+        c = R.status(dirs, old_store["index"], bad)["catalogue"]
+        assert c["exists"] and c["catalogue_unreadable"] and "\n" not in c["catalogue_unreadable"]
+        assert c["taxonomy_ok"] is None and not c["usable"] and not c["current"]
+        assert "taxdump" not in c and "n_genomes" not in c
+        assert c["rebuild"].endswith("--no-resume") and f"--out {bad}" in c["rebuild"]
+        args = ["status", *(x for d in dirs for x in ("--dir", d)), "--index", old_store["index"],
+                "--catalogue", bad]
+        assert R.main(args) == 1
+        got = capsys.readouterr()
+        assert json.loads(got.out)["catalogue"]["catalogue_unreadable"] == c["catalogue_unreadable"]
+        assert "NOT usable: it cannot be read (" in got.err and "Traceback" not in got.err
+
+
+def test_status_reports_a_catalogue_path_that_cannot_be_opened(old_store, tmp_path, capsys):
+    """A --catalogue path that exists but cannot be opened (here a directory: IsADirectoryError,
+    an OSError like a file without read permission) is reported as catalogue_unreadable, exit 1,
+    with no traceback, whether or not a --dir is missing."""
+    bad = tmp_path / "a_directory"
+    bad.mkdir()
+    gone = str(tmp_path / "no_such_records")
+    for dirs in ([old_store["records"], gone], [old_store["records"]]):
+        c = R.status(dirs, old_store["index"], str(bad))["catalogue"]
+        assert c["catalogue_unreadable"].startswith("IsADirectoryError: ")
+        assert c["taxonomy_ok"] is None and not c["usable"]
+        args = ["status", *(x for d in dirs for x in ("--dir", d)), "--index", old_store["index"],
+                "--catalogue", str(bad)]
+        assert R.main(args) == 1
+        assert "Traceback" not in capsys.readouterr().err
+
+
+def test_status_reports_a_catalogue_cut_off_after_its_meta(old_store, capsys):
+    """_meta (written first) parses; the rows do not: with every record directory present the full
+    read finds it, and it is reported like an unreadable one."""
+    here = os.path.realpath(ROOT) + os.sep
+    for m in (R, PS):
+        assert os.path.realpath(m.__file__).startswith(here), m.__file__
+    text = open(old_store["catalogue"]).read()
+    assert text.startswith('{"_meta"')
+    with open(old_store["catalogue"], "w") as fh:
+        fh.write(text[:len(text) - 5])
+    assert NT.stamp_is_current_rule(PS.catalogue_meta(old_store["catalogue"])["taxdump"])
+    c = R.status([old_store["records"]], old_store["index"], old_store["catalogue"])["catalogue"]
+    assert c["catalogue_unreadable"].startswith("JSONDecodeError: ")
+    assert c["taxonomy_ok"] is None and not c["usable"] and c["rebuild"].endswith("--no-resume")
+    assert R.main(["status", "--dir", old_store["records"], "--index", old_store["index"],
+                   "--catalogue", old_store["catalogue"]]) == 1
+    assert "it cannot be read (JSONDecodeError" in capsys.readouterr().err
+
+
+def test_install_refuses_a_catalogue_built_before_the_fix(old_store, tmp_path):
+    home = tmp_path / "home_a"
+    restamp(old_store["catalogue"], PRE_FIX)
+    for mode in R.MODES:
+        with pytest.raises(SystemExit) as e:
+            R.install(str(home), mode, **old_store, log=lambda *a: None)
+        msg = str(e.value)
+        assert "built before the NCBI merged.dmp fix" in msg and msg.endswith("Nothing was written.")
+        assert "--catalogue none" in msg and "--no-resume" in msg and not home.exists()
+    # without the catalogue the store installs; a marked or a hand-built catalogue installs too
+    R.install(str(home), "copy", old_store["records"], old_store["index"], "none", log=lambda *a: None)
+    assert sorted(os.listdir(home)) == ["fv_index.sqlite", "records"]
+    for name, stamp in (("home_b", NT.taxdump_stamp(NT.taxdump_paths(MINI))), ("home_c", None)):
+        restamp(old_store["catalogue"], stamp)
+        R.install(str(tmp_path / name), "copy", **old_store, log=lambda *a: None)
+        meta = PS.catalogue_meta(F.store_paths(str(tmp_path / name))["catalogue"])
+        assert meta.get("taxdump") == stamp
+
+
+def prep(old_store, **kw):
+    return R.RecordPrep(dirs=[old_store["records"]], index=old_store["index"],
+                        catalogue=old_store["catalogue"], key="role", selection_key="role",
+                        pricing="e3", log=lambda *a: None, **kw)
+
+
+def test_record_prep_refuses_a_catalogue_built_before_the_fix(old_store, tmp_path):
+    assert prep(old_store).catalogue.taxonomy_ok                         # marked: accepted
+    restamp(old_store["catalogue"], None)
+    assert prep(old_store).catalogue.genomes                             # hand-built: accepted
+    restamp(old_store["catalogue"], PRE_FIX)
+    new = tmp_path / "fetch_here"
+    with pytest.raises(SystemExit) as e:                                 # before anything is made
+        prep(old_store, fetch=True, fetch_dir=str(new))
+    msg = str(e.value)
+    assert "merged.dmp fix" in msg and old_store["catalogue"] in msg and msg.endswith("Nothing was written.")
+    assert "--no-resume" in msg and not new.exists()
+    # a run that prices with q (or a pgfam vote) reads no catalogue and is not refused
+    assert R.RecordPrep(dirs=[old_store["records"]], index=old_store["index"],
+                        catalogue=old_store["catalogue"], key="role", selection_key="role",
+                        pricing="q", log=None).catalogue is None
+    # the loader refuses again when the file was replaced after the run was set up
+    restamp(old_store["catalogue"], NT.taxdump_stamp(NT.taxdump_paths(MINI)))
+    p = prep(old_store)
+    restamp(old_store["catalogue"], PRE_FIX)
+    with pytest.raises(SystemExit) as e:
+        p.catalogue
+    assert "merged.dmp fix" in str(e.value) and "Nothing was built" in str(e.value)
+    assert "Nothing was written" not in str(e.value)

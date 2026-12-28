@@ -37,7 +37,14 @@ from mag_pipeline import pipeline as PL
 from mag_pipeline import qc as Q
 from mag_pipeline import runs as RU
 
-from conftest import lane_of
+# lane_of from THIS folder's conftest, loaded by path: tests/conftest.py is also a top-level
+# "conftest" module, and in a run that lists both folders the bare import could get that one.
+import importlib.util as _ilu  # noqa: E402
+_cf_spec = _ilu.spec_from_file_location(
+    "_magp_tests_conftest", os.path.join(os.path.dirname(os.path.abspath(__file__)), "conftest.py"))
+_cf = _ilu.module_from_spec(_cf_spec)
+_cf_spec.loader.exec_module(_cf)
+lane_of = _cf.lane_of
 
 # the toy runs of the clearinghouse and cluster-pool tests, as fixtures under other names (tests/ is not a package:
 # pytest puts this directory on sys.path)

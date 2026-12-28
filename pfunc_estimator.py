@@ -49,13 +49,18 @@ Public API (see each docstring):
                             hits_used=HITS_USED)
   neighbours_from_hits(hit_record, reps=None, dedup='genome', K=K, tau=TAU,
                        hits_used=HITS_USED, reps_first=True, info=None)
-  load_taxdb(nodes_dmp=..., names_dmp=...)
+  load_taxdb(nodes_dmp=None, names_dmp=None, merged_dmp=None)   (ncbi_taxdump.load_taxdb)
+  resolve_taxid(taxid, taxdb) ; taxdump_of(taxdb)
   build_clade_catalogue(cache_path=..., taxdb=None, out_path=..., log=print)
   load_clade_catalogue(path=...) -> CladeCatalogue ; catalogue_is_current(cat, cache_path)
   catalogue_meta(path) ; catalogue_meta_is_current(meta, cache_path)
+  catalogue_taxonomy_ok(meta) ; catalogue_taxonomy_message(...) ; CatalogueTaxonomyError
   catalogue_rebuild_command(cache_path, out_path)   (CLI: `pfunc_estimator.py build-catalogue`)
   clade_members(anchor_gid, catalogue, exclude_species=None, exclude_genomes=None,
                 taxdb=None, min_clade=MIN_CLADE, max_species=MAX_CLADE_SPECIES)
+  excluded_species_ids(exclude_species, meta=None, species_keys=None)   (clade_members'
+        exclusions: species keys as given, any other id with its current id)
+  CladeCatalogue.species_keys
   PGFamStore (ensure / fetch_missing / save / load / get)
   prior_anchor(rec, built_ids=None)
   required_genomes(rec, catalogue, dedup='species', K=K, tau=TAU, taxdb=None,
@@ -75,16 +80,31 @@ import hashlib
 import json
 import math
 import os
+import sys
 import time
 from collections import Counter
 
+import ncbi_taxdump as NT
 import select_references as S
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_PGFAM_CACHE = os.path.join(ROOT, "bvbrc_cache", "genome_gene_families.json")
-DEFAULT_CATALOGUE = os.path.join(ROOT, "bvbrc_cache", "e3_clade_catalogue.json")
+# PRGR_PGFAM_CATALOGUE names another clade catalogue for every step that reads the default (as
+# PRGR_FUNCTION_CATALOGUE does for the function namespace): the way to give a whole run, including
+# steps with no catalogue option, the file rebuilt after a merged.dmp refusal
+# (rebuilt_catalogue_path; catalogue_taxonomy_message says so).
+DEFAULT_CATALOGUE = os.path.abspath(os.environ.get("PRGR_PGFAM_CATALOGUE") or
+                                    os.path.join(ROOT, "bvbrc_cache", "e3_clade_catalogue.json"))
+# How a run is given another PGFam catalogue (NEW is replaced by the path when it is known)
+GIVE_CATALOGUE = ("--pfunc-catalogue NEW, or PRGR_PGFAM_CATALOGUE=NEW for every step that reads "
+                  "the default; deployment_d100/d100_pipeline.sh: CATALOGUE=NEW")
+# This tree's own copies of the NCBI taxdump (git-ignored, so absent in the worktrees). They are
+# the first place ncbi_taxdump.taxdump_paths() looks after PRGR_TAXDUMP_DIR, not the dump in use:
+# load_taxdb() and build_clade_catalogue() take the three files of ONE dump from taxdump_paths()
+# (the live checkout's when this tree has none), merged.dmp included (2026-12-28).
 TAXDUMP_NODES = os.path.join(ROOT, "nodes.dmp")
 TAXDUMP_NAMES = os.path.join(ROOT, "names.dmp")
+TAXDUMP_MERGED = os.path.join(ROOT, "merged.dmp")
 
 # --------------------------------------------------------------------------- constants
 K = 100                 # neighbours kept (PE:136 K3 = 100; selected.json families.E3)
@@ -311,13 +331,16 @@ def neighbours_from_hits(hit_record, reps=None, dedup="genome", K=K, tau=TAU,
 
 
 # =========================================================================== taxonomy
-def load_taxdb(nodes_dmp=TAXDUMP_NODES, names_dmp=TAXDUMP_NAMES):
-    """taxopy TaxDb from the prFBA-root NCBI taxdump, without merged.dmp -- the same source
-    and settings the hit lineage uses (edlib_biopython_hits.lineage_for;
-    region_validation_d100/scripts/_common._get_taxdb). keep_files=True: never delete the
-    dump files. Several GB of RAM and about a minute to load."""
-    import taxopy
-    return taxopy.TaxDb(nodes_dmp=nodes_dmp, names_dmp=names_dmp, keep_files=True)
+def load_taxdb(nodes_dmp=None, names_dmp=None, merged_dmp=None):
+    """taxopy TaxDb WITH merged.dmp: ncbi_taxdump.load_taxdb, the one loader of PrGR's taxdump
+    (keep_files=True, so the dump files are never deleted; cached per process and per dump).
+    Without arguments the dump is ncbi_taxdump.taxdump_paths() (PRGR_TAXDUMP_DIR, else this
+    tree's root, else the live checkout); a positional (nodes, names) pair keeps working and takes
+    merged.dmp from beside nodes.dmp (or beside its real path), never from another dump
+    (MergedDmpMissing when there is none). Several GB of RAM and about a minute to load.
+    Because ncbi_taxdump keeps the TaxDb it returns, dropping one's own reference frees nothing:
+    a caller done with the taxonomy also calls ncbi_taxdump.release_taxdb()."""
+    return NT.load_taxdb(nodes_dmp, names_dmp, merged_dmp)
 
 
 def _taxid_of(genome_id):
@@ -330,12 +353,19 @@ def _taxid_of(genome_id):
 def resolve_taxid(taxid, taxdb):
     """(species_taxid, family_name, order_name) for an NCBI taxid via taxopy; missing ranks
     are None (the production analogue of the panel's 'unclassified_*' placeholders, spec
-    'Amendments'); an unknown taxid (or any taxopy failure) -> (None, None, None)."""
+    'Amendments'); an unknown taxid (a deleted taxon, or any taxopy failure) -> (None, None, None).
+
+    A retired id is first mapped to its current id through the TaxDb's own merged.dmp map
+    (ncbi_taxdump.current_taxid_in; a TaxDb without one, or a test double, maps nothing). taxopy
+    loaded with merged.dmp keeps the OLD id as the first element of a retired id's lineage, so
+    without the mapping a species-rank retired id would be its own species taxid: a second
+    'species' beside its current id in the clade index. The species taxid returned is therefore
+    always a current id."""
     import taxopy
     if taxid is None:
         return (None, None, None)
     try:
-        t = taxopy.Taxon(int(taxid), taxdb)
+        t = taxopy.Taxon(NT.current_taxid_in(taxdb, int(taxid)), taxdb)
         rn = t.rank_name_dictionary
         rt = t.rank_taxid_dictionary
         sp = rt.get("species")
@@ -343,6 +373,32 @@ def resolve_taxid(taxid, taxdb):
                 rn.get("order") or None)
     except Exception:
         return (None, None, None)
+
+
+def taxdump_of(taxdb=None, default=None):
+    """(nodes.dmp, names.dmp, merged.dmp) of the dump a clade catalogue is resolved with: what
+    its _meta.taxdump stamp (ncbi_taxdump.taxdump_stamp) names.
+
+    A taxopy TaxDb gives the files it was read from (taxopy keeps them as _nodes_dmp, _names_dmp
+    and _merged_dmp). One read WITHOUT merged.dmp (or whose files taxopy does not record) is
+    refused with ValueError: its retired ids would resolve to nothing while the stamp claimed the
+    fix's rule. Anything else -- None (the builder then loads this very dump itself) or a test
+    double such as object() -- gives `default()`, by default ncbi_taxdump.taxdump_paths(): the
+    default dump, whose stamp then describes what a real load would have read. That raises
+    TaxdumpNotFound or MergedDmpMissing when the dump cannot be found; the builders call this
+    before they read or write anything, so a catalogue is never written without a stamp naming
+    its dump (a _meta with no 'taxdump' key would pass catalogue_taxonomy_ok as hand-built)."""
+    import taxopy
+    if isinstance(taxdb, taxopy.TaxDb):
+        files = tuple(getattr(taxdb, a, None) for a in ("_nodes_dmp", "_names_dmp", "_merged_dmp"))
+        if not all(files) or getattr(taxdb, "oldtaxid2newtaxid", None) is None:
+            raise ValueError(
+                f"[catalogue] the TaxDb given was read without merged.dmp (its files: {files}): "
+                f"genomes filed under a retired taxon id would get no species, family or order. "
+                f"Load it with pfunc_estimator.load_taxdb() (ncbi_taxdump.load_taxdb), or pass no "
+                f"taxdb. Nothing was written.")
+        return files
+    return (default or NT.taxdump_paths)()
 
 
 def build_clade_catalogue(cache_path=DEFAULT_PGFAM_CACHE, taxdb=None, out_path=DEFAULT_CATALOGUE,
@@ -353,19 +409,31 @@ def build_clade_catalogue(cache_path=DEFAULT_PGFAM_CACHE, taxdb=None, out_path=D
     Streams the cache with ijson.kvitems (one pass; values are only measured for emptiness,
     never kept) -- the cache is never loaded or written. Each genome's taxid is its
     genome_id prefix (as edlib_biopython_hits.py:144); species/family/order come from taxopy
-    on the prFBA-root nodes.dmp/names.dmp without merged.dmp (as the hit lineage).
+    on the NCBI taxdump WITH merged.dmp (ncbi_taxdump.taxdump_paths(), loaded by load_taxdb),
+    and resolve_taxid maps a retired prefix taxid to its current id first, so a genome filed
+    under a retired id gets its current species (never a species of its own).
     Genomes whose cached PGFam list is empty (16S-only assemblies or stored failures) are
     excluded from 'genomes' (they would count as members lacking every function) and
     counted in _meta. Genomes with an unknown taxid or no species rank are kept with None
     fields; clade_members never selects them.
 
+    _meta.taxdump is ncbi_taxdump.taxdump_stamp of the dump used (taxdump_of): the three files
+    (path, size, mtime_ns) and the marker taxid_rule, which catalogue_taxonomy_ok requires. With
+    `taxdb` None that is the default dump, loaded here. A taxopy TaxDb passed in stamps the files
+    it was read from (one read without merged.dmp is refused); any other object passed in (the
+    tests' object() with a patched resolve_taxid) stamps the default dump, which must then exist.
+    The dump is looked up before the cache is read, so a missing dump writes nothing.
+
     Output JSON (compact): {"_meta": {...}, "genomes": {gid: [species_taxid|null,
     family|null, order|null]}, "taxa": {taxid: [species_taxid|null, family|null,
-    order|null]}}; 'taxa' covers every prefix taxid seen, for anchors outside the cache.
+    order|null]}}; 'taxa' covers every prefix taxid seen (keyed by the prefix as it is, a
+    retired id included), for anchors outside the cache.
     Written atomically (tmp + os.replace). Returns the _meta dict.
     """
     import ijson
     t0 = time.time()
+    dump = taxdump_of(taxdb)            # before anything is read or written
+    stamp = NT.taxdump_stamp(dump)
     st = os.stat(cache_path)
     gids, empty = [], []
     with open(cache_path, "rb") as fh:
@@ -382,13 +450,14 @@ def build_clade_catalogue(cache_path=DEFAULT_PGFAM_CACHE, taxdb=None, out_path=D
         log(f"[catalogue] {len(gids)} non-empty + {len(empty)} empty keys in {t_stream:.0f}s")
     if taxdb is None:
         if log:
-            log("[catalogue] loading taxdump ...")
-        taxdb = load_taxdb()
+            log(f"[catalogue] loading the taxdump {dump[0]} with merged.dmp ...")
+        taxdb = load_taxdb(*dump)
     taxa = {}
     for g in list(gids) + list(empty):
         t = _taxid_of(g)
         if t is not None and t not in taxa:
             taxa[t] = resolve_taxid(t, taxdb)
+    merged = NT.load_merged(dump[2])    # the counts below: merged.dmp alone (1.9 MB)
     genomes = {}
     n_bad_id = n_unres = n_nosp = n_nofam = n_noord = 0
     for g in gids:
@@ -412,7 +481,10 @@ def build_clade_catalogue(cache_path=DEFAULT_PGFAM_CACHE, taxdb=None, out_path=D
         "source_cache": os.path.abspath(cache_path),
         "source_cache_size": st.st_size,
         "source_cache_mtime": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(st.st_mtime)),
-        "taxdump": {"nodes": TAXDUMP_NODES, "names": TAXDUMP_NAMES, "merged": None},
+        "taxdump": stamp,
+        "taxid_rule_text": NT.TAXID_RULE_TEXT,
+        "n_taxa_retired": sum(1 for t in taxa if t in merged),
+        "n_genomes_retired_taxid": sum(1 for g in genomes if _taxid_of(g) in merged),
         "n_cache_keys": len(gids) + len(empty),
         "n_genomes": len(genomes),
         "n_empty_pgfam_lists_excluded": len(empty),
@@ -439,12 +511,25 @@ def build_clade_catalogue(cache_path=DEFAULT_PGFAM_CACHE, taxdb=None, out_path=D
     return meta
 
 
+class CatalogueTaxonomyError(RuntimeError):
+    """A clade catalogue built before the NCBI merged.dmp fix (catalogue_taxonomy_ok False) was
+    asked for an anchor's ranks or a clade."""
+
+
 class CladeCatalogue:
     """In-memory clade catalogue: genomes {gid: (species_taxid, family, order)} (the clade
     member universe = non-empty PGFam-cached genomes) and taxa {taxid: (...)} (anchor
     lookup for genomes outside the cache). Build from build_clade_catalogue's JSON
     (load_clade_catalogue) or directly from dicts (tests). The per-rank species index is
-    built lazily on first use."""
+    built lazily on first use.
+
+    A catalogue whose _meta says it was built before the merged.dmp fix (catalogue_taxonomy_ok
+    False) can be loaded and inspected (its _meta, its genome count, catalogue_is_current), but
+    every reader of its taxonomy -- ranks_for (its genomes, then its stored 'taxa') and the
+    species index behind clade_members -- raises CatalogueTaxonomyError instead of answering:
+    its rows give a genome filed under a retired taxon id no species (no clade member, no prior
+    as an anchor) or the retired id as a species of its own. A catalogue built from dicts with
+    no _meta, or a _meta without a 'taxdump' key (hand-built), is answered as before."""
 
     def __init__(self, genomes, taxa=None, meta=None):
         self.genomes = {str(g): tuple(v) for g, v in genomes.items()}
@@ -452,9 +537,36 @@ class CladeCatalogue:
         self.meta = meta or {}
         self.path = None
         self._index = None
+        self._species = None
         self.n_taxdb_lookups = 0
 
+    @property
+    def taxonomy_ok(self):
+        """catalogue_taxonomy_ok(self.meta), read at every call (a test may set .meta)."""
+        return catalogue_taxonomy_ok(self.meta)
+
+    @property
+    def species_keys(self):
+        """Every species taxid this catalogue answers with: those of its genomes and of its stored
+        'taxa' (collected with the species index), plus the species of each taxopy lookup that
+        ranks_for has stored since. excluded_species_ids excludes such an id as it is, reading no
+        dump. CatalogueTaxonomyError for a catalogue built before the merged.dmp fix."""
+        if self._species is None:
+            self._build_index()
+        return self._species
+
+    def require_taxonomy(self):
+        """Raise CatalogueTaxonomyError (with the rebuild command) when this catalogue was built
+        before the merged.dmp fix. The message makes no claim about what the caller wrote."""
+        if not self.taxonomy_ok:
+            raise CatalogueTaxonomyError(catalogue_taxonomy_message(
+                f"the clade catalogue {self.path or '(given in memory)'}",
+                catalogue_rebuild_command(self.meta.get("source_cache") or DEFAULT_PGFAM_CACHE,
+                                          rebuilt_catalogue_path(self.path or DEFAULT_CATALOGUE)),
+                tail=None, new_path=rebuilt_catalogue_path(self.path or DEFAULT_CATALOGUE)))
+
     def _build_index(self):
+        self.require_taxonomy()
         # rank -> label -> species_taxid -> sorted genome ids (string order)
         idx = {r: {} for r in CLADE_RANKS}
         for g, (sp, fam, order) in self.genomes.items():
@@ -471,11 +583,15 @@ class CladeCatalogue:
                 # species in the deterministic cap order: smallest sha1(str(species_taxid))
                 order_sp = sorted(sps, key=lambda s: hashlib.sha1(str(s).encode()).hexdigest())
                 self._index[r][lab] = [(s, sorted(sps[s])) for s in order_sp]
+        self._species = {v[0] for v in (*self.genomes.values(), *self.taxa.values())
+                         if v[0] is not None}
 
     def ranks_for(self, genome_id, taxdb=None):
         """(species_taxid, family, order) of a genome: its catalogue entry, else its prefix
         taxid in 'taxa', else a taxopy lookup when `taxdb` is given (a TaxDb, or 'auto' to
-        load the prFBA-root taxdump once), else (None, None, None)."""
+        load the default taxdump, with merged.dmp, once), else (None, None, None).
+        CatalogueTaxonomyError for a catalogue built before the merged.dmp fix (class doc)."""
+        self.require_taxonomy()
         g = str(genome_id)
         v = self.genomes.get(g)
         if v is not None:
@@ -488,6 +604,8 @@ class CladeCatalogue:
                 taxdb = _auto_taxdb()
             v = resolve_taxid(t, taxdb)
             self.taxa[t] = v
+            if self._species is not None and v[0] is not None:
+                self._species.add(v[0])
             self.n_taxdb_lookups += 1
             return v
         return (None, None, None)
@@ -497,6 +615,11 @@ _TAXDB = None
 
 
 def _auto_taxdb():
+    """load_taxdb() once per process: the default dump (ncbi_taxdump.taxdump_paths()) with
+    merged.dmp. A caller done with the taxonomy frees it in two steps: it sets
+    `pfunc_estimator._TAXDB = None` AND calls ncbi_taxdump.release_taxdb(), because the TaxDb
+    also stays in ncbi_taxdump.load_taxdb's per-process cache (clearing _TAXDB alone frees no
+    memory)."""
     global _TAXDB
     if _TAXDB is None:
         _TAXDB = load_taxdb()
@@ -505,7 +628,8 @@ def _auto_taxdb():
 
 def load_clade_catalogue(path=DEFAULT_CATALOGUE) -> CladeCatalogue:
     """Load build_clade_catalogue's JSON (tens of MB) into a CladeCatalogue (its `path`
-    attribute records where it came from)."""
+    attribute records where it came from). A catalogue built before the merged.dmp fix loads,
+    but refuses every taxonomy lookup (CladeCatalogue); its `taxonomy_ok` says so up front."""
     with open(path) as f:
         obj = json.load(f)
     cat = CladeCatalogue(obj["genomes"], obj.get("taxa"), obj.get("_meta"))
@@ -522,6 +646,59 @@ def catalogue_meta(path=DEFAULT_CATALOGUE):
             if k == "_meta":
                 return v or {}
     return {}
+
+
+def catalogue_taxonomy_ok(meta):
+    """Whether a clade catalogue's taxonomy is usable: True for a catalogue made by this fix
+    (its _meta.taxdump carries ncbi_taxdump's marker: merged.dmp read, retired ids mapped to
+    their current id), and for a hand-built catalogue whose _meta has no 'taxdump' key at all.
+    False for a catalogue made before the fix (merged None, or no marker): its species keys keep
+    retired ids as their own species and its stored 'taxa' answer before taxopy. This is NOT the
+    staleness test (catalogue_meta_is_current) and --pfunc-allow-stale-catalogue does not bypass
+    it: rebuild with catalogue_rebuild_command()."""
+    import ncbi_taxdump as NT
+    m = meta or {}
+    return "taxdump" not in m or NT.stamp_is_current_rule(m.get("taxdump"))
+
+
+def rebuilt_catalogue_ok(path):
+    """Whether `path` (a rebuilt_catalogue_path) holds a catalogue whose _meta passes
+    catalogue_taxonomy_ok: False when it is missing or its _meta cannot be read."""
+    if not path or not os.path.isfile(path):
+        return False
+    try:
+        return catalogue_taxonomy_ok(catalogue_meta(path))
+    except Exception:                       # ijson / OS errors: a file that cannot be vouched for
+        return False
+
+
+def catalogue_taxonomy_message(source="the clade catalogue", rebuild=None,
+                               tail="Nothing was written.", new_path=None, give=None):
+    """The refusal text for a catalogue that fails catalogue_taxonomy_ok. `rebuild` is the command
+    to print; callers build it with --out rebuilt_catalogue_path(<the refused file>), so the old
+    catalogue is kept, and pass that path as `new_path`. Without `rebuild` the default
+    catalogue's command and path are used. `give` says how a run is given the new file
+    (GIVE_CATALOGUE; NEW stands for the path). When `new_path` already holds a catalogue that
+    passes (rebuilt_catalogue_ok), the text names it instead of the rebuild command, so a
+    second refused run does not rebuild it again. `tail` closes it: the default suits a refusal
+    made before anything is written (the builders' preflight); a refusal at the moment of use
+    (CladeCatalogue.require_taxonomy) passes None, as it cannot know what its caller wrote
+    before."""
+    if rebuild is None:
+        new_path = rebuilt_catalogue_path(DEFAULT_CATALOGUE)
+        rebuild = catalogue_rebuild_command(out_path=new_path)
+    give = give or GIVE_CATALOGUE
+    head = (f"[pfunc] refusing {source}: it was built before the NCBI merged.dmp fix "
+            f"(ncbi_taxdump.{__import__('ncbi_taxdump').TAXID_RULE}), so genomes filed under a "
+            f"retired taxon id are missing from its clades or counted as a second species. ")
+    if rebuilt_catalogue_ok(new_path):
+        body = (f"A catalogue rebuilt by the fix already exists beside it, {new_path}: give the "
+                f"run that file ({give.replace('NEW', new_path)}).")
+    else:
+        body = (f"Rebuild it to a new file, keeping this one (builds made from it name it in "
+                f"their provenance), then give the run the new file "
+                f"({give.replace('NEW', new_path) if new_path else give}): {rebuild}.")
+    return head + body + (f" {tail}" if tail else "")
 
 
 def catalogue_meta_is_current(meta, cache_path=DEFAULT_PGFAM_CACHE):
@@ -546,15 +723,46 @@ def catalogue_is_current(catalogue, cache_path=DEFAULT_PGFAM_CACHE):
     return catalogue_meta_is_current(_as_catalogue(catalogue).meta, cache_path)
 
 
+def taxdump_env_flag():
+    """'-E PRGR_TAXDUMP_DIR=<dir> ' for a systemd-run command when the variable is set (systemd-run
+    does not pass the caller's environment on), else ''. The rebuild commands carry it, so a
+    catalogue is rebuilt from the dump the refused run reads."""
+    import shlex
+    v = os.environ.get("PRGR_TAXDUMP_DIR")
+    return f"-E {shlex.quote('PRGR_TAXDUMP_DIR=' + os.path.abspath(v))} " if v else ""
+
+
+def rebuilt_catalogue_path(path):
+    """Where to rebuild a catalogue refused as made before the merged.dmp fix: beside it, with
+    '.ncbi-merged-v1' before the extension (e3_clade_catalogue.json ->
+    e3_clade_catalogue.ncbi-merged-v1.json). The old file stays where it is, because builds made
+    from it name it in their provenance; the run is then given the new file. '.json.gz' counts as
+    one extension. A path that already carries the marker (a file at that name refused all the
+    same, e.g. written there by code from before the fix) gets '.2' after it, so the rebuild
+    never overwrites the refused file."""
+    import ncbi_taxdump as NT
+    p = os.path.abspath(path)
+    tag = "." + NT.TAXID_RULE
+    if p.endswith(".json.gz"):
+        stem, ext = p[:-len(".json.gz")], ".json.gz"
+    else:
+        stem, ext = os.path.splitext(p)
+    if stem.endswith(tag):
+        return f"{stem}.2{ext or '.json'}"
+    return f"{stem}{tag}{ext or '.json'}"
+
+
 def catalogue_rebuild_command(cache_path=DEFAULT_PGFAM_CACHE, out_path=DEFAULT_CATALOGUE):
     """The shell command that rebuilds the clade catalogue (this module's CLI, wrapped in
-    systemd-run as the shared machine requires; measured 2026-11-11: 45 s, 2.7 GB peak RSS)."""
+    systemd-run as the shared machine requires; measured 2026-11-11: 45 s, 2.7 GB peak RSS).
+    Carries PRGR_TAXDUMP_DIR when it is set (taxdump_env_flag). Paths are shell-quoted."""
+    from shlex import quote as q
     py = os.path.expanduser("~/Documents/py_venv/bin/python")
     return (f"systemd-run --user --unit=e3-catalogue-$(date +%s) --collect -p MemoryMax=8G "
-            f"-p MemorySwapMax=0 -p WorkingDirectory={ROOT} --wait --pipe {py} "
-            f"{os.path.join(ROOT, 'pfunc_estimator.py')} "
-            f"build-catalogue --cache {os.path.abspath(cache_path)} "
-            f"--out {os.path.abspath(out_path)}")
+            f"-p MemorySwapMax=0 -p {q('WorkingDirectory=' + ROOT)} {taxdump_env_flag()}--wait "
+            f"--pipe {q(py)} {q(os.path.join(ROOT, 'pfunc_estimator.py'))} "
+            f"build-catalogue --cache {q(os.path.abspath(cache_path))} "
+            f"--out {q(os.path.abspath(out_path))}")
 
 
 def _as_catalogue(catalogue):
@@ -563,6 +771,114 @@ def _as_catalogue(catalogue):
     if isinstance(catalogue, dict) and "genomes" in catalogue:
         return CladeCatalogue(catalogue["genomes"], catalogue.get("taxa"), catalogue.get("_meta"))
     return CladeCatalogue(catalogue)
+
+
+def excluded_species_ids(exclude_species, meta=None, species_keys=None):
+    """The species taxids clade_members leaves out (pfunc_strings.clade_members too): every id of
+    `exclude_species` as given (int(), so a non-integer id still raises), and for each id that is
+    NOT one of the catalogue's `species_keys` (CladeCatalogue.species_keys) also its current NCBI
+    id (ncbi_taxdump.current_taxid). The species keys of a catalogue made by the merged.dmp fix are
+    current ids (resolve_taxid), while a caller may hold a source's retired id; compared raw, that
+    id would keep the source's own species in its clade.
+
+    An id that is one of the species keys is excluded as it is, with no dump read: in a catalogue
+    of the fix it is current in the catalogue's own dump, so its mapping is itself. A call whose
+    ids are all species keys (the held-out callers pass the source's species as ranks_for gives
+    it) therefore reads no dump and answers exactly as before the fix, with or without a dump on
+    the machine. merged.dmp is read only when some id is not a species key, and only such ids are
+    mapped; `species_keys` None (a caller with no catalogue) treats every id that way.
+
+    The merged.dmp of the mapping, from the catalogue's `meta` (_exclusion_merged):
+      - stamped (_meta.taxdump, a catalogue of the fix): the merged.dmp its stamp names, when that
+        file is here with the size and mtime_ns the stamp records (ncbi_taxdump.file_stamp, the
+        same_dump rule; a stamp that records a bare path matches by the path). Otherwise the
+        default dump's (ncbi_taxdump.taxdump_paths()), said ONCE per process on stderr for each
+        pair of files, naming both; with no default dump either, ncbi_taxdump.TaxdumpNotFound
+        that says to set PRGR_TAXDUMP_DIR (MergedDmpMissing for a dump without merged.dmp) --
+        never a quiet unmapped comparison;
+      - hand-built (no 'taxdump' key): the default dump's. Where none is found, select_references.
+        _dedup_taxon's rule: PRGR_TAXDUMP_DIR set (an explicit directory without a dump is a
+        misconfiguration) re-raises TaxdumpNotFound; unset, the raw ids are kept and that is said
+        ONCE per process on stderr. MergedDmpMissing always raises.
+    The raw id of a mapped id stays beside its current id: a dump other than the catalogue's own
+    may have retired one of the catalogue's current ids since. An empty `exclude_species` reads no
+    dump."""
+    raw = {int(s) for s in (exclude_species or ()) if s is not None}
+    keys = species_keys if species_keys is not None else ()
+    todo = [s for s in raw if s not in keys]
+    if not todo:
+        return raw
+    merged = _exclusion_merged(meta or {})
+    return raw | {NT.current_taxid(s, merged) for s in todo}
+
+
+#: the stderr notices excluded_species_ids has printed in this process (each key once)
+_EXCLUSION_NOTICES: set = set()
+
+
+def _exclusion_notice(key, text):
+    if key not in _EXCLUSION_NOTICES:
+        _EXCLUSION_NOTICES.add(key)
+        print(text, file=sys.stderr, flush=True)
+
+
+def _stamped_merged_mismatch(m):
+    """Why the merged.dmp a catalogue's stamp names (`m`: the stamp's 'merged' entry) cannot be
+    used here, or None when it can: the file exists and, for a stamp that records its size and
+    mtime_ns (ncbi_taxdump.file_stamp), still has them."""
+    path = m.get("path") if isinstance(m, dict) else m
+    if not path:
+        return "is not recorded in the catalogue's stamp"
+    if not os.path.exists(path):
+        return "is not on this machine"
+    if isinstance(m, dict):
+        try:
+            now = NT.file_stamp(path)
+        except OSError as exc:
+            return f"cannot be read ({exc})"
+        if (now["size"], now["mtime_ns"]) != (m.get("size"), m.get("mtime_ns")):
+            return (f"is not the file the catalogue was built with (size {now['size']}, mtime_ns "
+                    f"{now['mtime_ns']} now; stamped {m.get('size')}, {m.get('mtime_ns')}): it was "
+                    f"replaced or modified since")
+    return None
+
+
+def _exclusion_merged(meta):
+    """{retired id: current id} for excluded_species_ids (its docstring says which merged.dmp)."""
+    if "taxdump" not in meta:                       # hand-built
+        try:
+            return NT.load_merged()
+        except NT.TaxdumpNotFound as exc:
+            if os.environ.get("PRGR_TAXDUMP_DIR"):
+                raise
+            _exclusion_notice(("no_dump",), (
+                f"[clade] no NCBI taxdump on this machine ({exc}): exclude_species of a hand-built "
+                f"clade catalogue (no _meta.taxdump) is compared as given, so a retired NCBI id "
+                f"there does not exclude its current id's species"))
+            return {}
+    m = (meta.get("taxdump") or {}).get("merged")
+    path = m.get("path") if isinstance(m, dict) else m
+    why = _stamped_merged_mismatch(m)
+    if why is None:
+        return NT.load_merged(path)
+    try:
+        dflt = NT.taxdump_paths()[2]
+    except NT.TaxdumpNotFound as exc:
+        raise NT.TaxdumpNotFound(
+            f"[clade] exclude_species cannot be mapped to current NCBI taxon ids: the catalogue's "
+            f"merged.dmp ({path}) {why}, and no default dump was found ({exc}). Set "
+            f"PRGR_TAXDUMP_DIR to a directory holding nodes.dmp, names.dmp and merged.dmp of the "
+            f"catalogue's NCBI dump") from exc
+    now = NT.file_stamp(dflt)
+    same = isinstance(m, dict) and ((now["size"], now["mtime_ns"])
+                                    == (m.get("size"), m.get("mtime_ns")))
+    _exclusion_notice(("stamp", path, os.path.realpath(dflt)), (
+        f"[clade] the clade catalogue's merged.dmp {path} {why}: exclude_species is mapped through "
+        f"the default dump's {dflt} instead ("
+        + ("its size and mtime_ns match the stamp" if same else
+           "not the stamped file's size and mtime_ns: another NCBI release may retire other ids")
+        + ")"))
+    return NT.load_merged(dflt)
 
 
 def clade_members(anchor_gid, catalogue, exclude_species=None, exclude_genomes=None,
@@ -579,12 +895,21 @@ def clade_members(anchor_gid, catalogue, exclude_species=None, exclude_genomes=N
     with the smallest sha1(str(species_taxid)). Unlike PE (where the members were exactly
     the fold reference), the anchor and the reps are members when their clade contains them.
     No admissible rank -> (None, []), i.e. no prior (alpha dropped).
+
+    `exclude_species` may hold retired NCBI ids (excluded_species_ids): an id that is one of the
+    catalogue's species keys is excluded as it is, with no dump read (so ids taken from ranks_for
+    answer as before the fix, with or without a dump); any other id is excluded together with its
+    current id, through the merged.dmp of the catalogue's stamped dump when that file is here
+    unchanged, else the default dump's (said once on stderr; TaxdumpNotFound with neither). So a
+    source filed under a retired id loses its own species, whose key in the catalogue is the
+    current id. A hand-built catalogue maps a non-key id with the default dump; with none found it
+    raises when PRGR_TAXDUMP_DIR is set and compares the raw id (said once) when it is not.
     """
     cat = _as_catalogue(catalogue)
     if cat._index is None:
         cat._build_index()
     _sp, fam, order = cat.ranks_for(anchor_gid, taxdb=taxdb)
-    exs = {int(s) for s in (exclude_species or ()) if s is not None}
+    exs = excluded_species_ids(exclude_species, cat.meta, cat.species_keys)
     exg = {str(g) for g in (exclude_genomes or ())}
     for rank, lab in (("family", fam), ("order", order)):
         if lab is None:
@@ -1302,18 +1627,24 @@ def probability_description(pfunc_meta=None, entry_pfunc=None, content=None, ent
 def main(argv=None):
     """`python pfunc_estimator.py build-catalogue [--cache P] [--out P]`: (re)build the E3
     clade catalogue from the shared PGFam cache (streamed, never loaded or written) and the
-    prFBA-root taxdump. ~45 s and ~2.7 GB RSS (2026-11-11); run it under systemd-run on the
-    shared machine (catalogue_rebuild_command() prints the full command)."""
+    NCBI taxdump of ncbi_taxdump.taxdump_paths() with merged.dmp (PRGR_TAXDUMP_DIR, else this
+    tree's root, else the live checkout). ~45 s and ~2.7 GB RSS (2026-11-11); run it under
+    systemd-run on the shared machine (catalogue_rebuild_command() prints the full command)."""
     import argparse
     ap = argparse.ArgumentParser(description=main.__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build-catalogue", help="rebuild the E3 clade catalogue")
     b.add_argument("--cache", default=DEFAULT_PGFAM_CACHE, help="shared PGFam cache (read only)")
     b.add_argument("--out", default=DEFAULT_CATALOGUE, help="catalogue JSON to write")
-    sub.add_parser("rebuild-command", help="print the systemd-run rebuild command")
+    r = sub.add_parser("rebuild-command", help="print the systemd-run rebuild command (in place by "
+                       "default: for a stale catalogue. For one refused as built before the "
+                       "merged.dmp fix, use the command the refusal prints, or --out with "
+                       "rebuilt_catalogue_path's new file)")
+    r.add_argument("--cache", default=DEFAULT_PGFAM_CACHE)
+    r.add_argument("--out", default=DEFAULT_CATALOGUE)
     args = ap.parse_args(argv)
     if args.cmd == "rebuild-command":
-        print(catalogue_rebuild_command())
+        print(catalogue_rebuild_command(args.cache, args.out))
         return 0
     if os.path.abspath(args.out) == os.path.abspath(args.cache):
         raise SystemExit("--out must not be the PGFam cache")

@@ -61,6 +61,7 @@ import argparse
 import json
 import os
 import re
+import sys
 import time
 from collections import Counter
 
@@ -222,6 +223,58 @@ def _estimate_novelty(rec, selected, k) -> float:
     return (1.0 - best_overlap) * max(0.0, 1.0 - k["accum_decay"] * len(selected))
 
 
+#: {retired NCBI taxid: current taxid} for the union species-dedup fallback key, loaded at the
+#: first use (None = not loaded yet; {} = no dump on this machine and PRGR_TAXDUMP_DIR unset)
+_DEDUP_MERGED = None
+
+
+def _dedup_taxon(taxon_id):
+    """The taxon id of the union species-dedup fallback key ('taxon:<id>', used when a hit's
+    stored Species is blank): the CURRENT NCBI id when `taxon_id` is a retired one (merged.dmp,
+    ncbi_taxdump.current_taxid), so a genome filed under a retired id and one under its current
+    id share the key; any other value exactly as given (so every key of a non-retired id, and of
+    a value that is not an integer, is what it always was).
+
+    merged.dmp (1.9 MB) is read once per process, at the first blank-Species hit with a taxon
+    id, from ncbi_taxdump.taxdump_paths(). Where that finds no dump:
+      * PRGR_TAXDUMP_DIR set: the directory it names is explicit (taxdump_paths: its files are
+        used or the call fails), so a wrong setting is a misconfiguration, not an absent dump:
+        ncbi_taxdump.TaxdumpNotFound propagates and nothing is cached (a later call with a
+        corrected setting reads that dump).
+      * PRGR_TAXDUMP_DIR unset (neither this tree nor the live checkout holds a dump): the raw
+        id is kept, so the selection still runs where the dump is absent, and that is said ONCE
+        per process on stderr. Hits read through the hit loaders were repaired with the dump
+        already (a retired id at or below species rank then has a Species and never reaches this
+        key), so only a direct caller with unrepaired hits keeps the old key there.
+    A dump without merged.dmp (MergedDmpMissing) is an error and propagates."""
+    global _DEDUP_MERGED
+    import ncbi_taxdump as NT
+    if _DEDUP_MERGED is None:
+        try:
+            _DEDUP_MERGED = NT.load_merged()
+        except NT.TaxdumpNotFound as exc:
+            if os.environ.get("PRGR_TAXDUMP_DIR"):
+                raise
+            _DEDUP_MERGED = {}
+            print(f"[selection] no NCBI taxdump on this machine ({exc}): the union's species-dedup "
+                  f"key of a hit with a blank Species keeps its raw taxon id, so a genome filed "
+                  f"under a retired NCBI id is not grouped with its current id's genomes",
+                  file=sys.stderr)
+    t = NT.as_taxid(taxon_id)
+    if t is None or t not in _DEDUP_MERGED:
+        return taxon_id
+    return NT.current_taxid(t, _DEDUP_MERGED)
+
+
+def _dedup_merged_from(path):
+    """Make _dedup_taxon map retired ids through `path`: the merged.dmp the run's hits were
+    repaired from (select_references.main), so one run never maps ids through two dumps (the
+    default dump and --domain-taxdump's). merged.dmp is then already read (cached)."""
+    global _DEDUP_MERGED
+    import ncbi_taxdump as NT
+    _DEDUP_MERGED = NT.load_merged(path)
+
+
 # ----------------------------------------------------------------- domain filter (2026-12-24)
 # Some BV-BRC genomes carry a contaminating 16S gene of another organism, so ONE wrong
 # genome with a near-perfect match can outweigh dozens of true relatives: it becomes the
@@ -236,8 +289,13 @@ def _estimate_novelty(rec, selected, k) -> float:
 #   abstention.
 #
 # The domain and the species of a hit come from the NCBI taxdump by the genome's taxid (the
-# hit's `taxon_id`, which is its genome_id's prefix) -- the same nodes.dmp/names.dmp without
-# merged.dmp that every other PrGR lineage comes from (pfunc_estimator.load_taxdb).
+# hit's `taxon_id`, which is its genome_id's prefix) -- nodes.dmp + names.dmp + merged.dmp of
+# ONE dump (ncbi_taxdump.taxdump_paths / load_taxdb), the source every PrGR lineage comes from
+# since the merged.dmp fix (2026-12-28). A taxid NCBI retired (merged into another; merged.dmp)
+# is first mapped to its current id (ncbi_taxdump.current_taxid_in), so it counts in its current
+# id's domain and as its current id's species: a genome filed under the retired id and one under
+# the current id of the same species are ONE species. Until that fix merged.dmp was not read and
+# a retired taxid counted in neither domain (as hits_unknown_taxid).
 #
 # The four cases the majority rule does not decide, each explicit, counted in `report()` and
 # stamped in the audit and the manifest (never a silent fallback):
@@ -250,11 +308,17 @@ def _estimate_novelty(rec, selected, k) -> float:
 #                  (`decision_no_hits`); the selection abstains as it always did.
 #   other domain   a hit whose domain is neither Bacteria nor Archaea (Eukaryota, Viruses), whose
 #                  taxid the dump holds outside every domain ('metagenome', 256318) or whose taxid
-#                  the dump does not hold (a taxid NCBI merged into another: merged.dmp is not
-#                  read) is counted in NEITHER species count and
+#                  the dump does not hold at all (in neither nodes.dmp nor merged.dmp: a deleted
+#                  taxon, delnodes.dmp, which is not read; a RETIRED taxid is held, through its
+#                  current id) is counted in NEITHER species count and
 #                  is NEVER dropped (it is not "the other domain" of the rule, and dropping it
 #                  would be a second, undecided rule); counted as hits_other_domain /
 #                  hits_unknown_taxid.
+# DOMAIN_FILTER_RULE (stamped into domain maps, audits, manifests and, as the current constant,
+# into the KBase upload provenance) is deliberately unchanged by the merged.dmp fix: its words
+# ("a taxid the dump does not hold") stay true, and a changed text would be stamped into
+# re-uploads of builds selected before the fix. Whether retired ids were mapped is recorded per
+# run in the taxonomy stamp (TaxdumpDomains.stamp: taxid_rule, the merged.dmp file stamp).
 # "Very few species" is not a special case: a 2-vs-1 list is a majority and filters, a 1-vs-1
 # list is a tie and does not. There is no minimum species count and no margin, because the
 # contamination the rule targets is exactly the one-genome minority.
@@ -290,99 +354,203 @@ def taxid_of_hit(h):
 class TaxdumpDomains:
     """``taxid -> (domain name or None, species key or None)`` from the NCBI taxdump.
 
-    The species key is the taxid's SPECIES-rank taxid; a taxon with no species rank (a
-    genus-level or unranked assembly taxid) counts as its own species, key ``'taxid:<id>'``.
-    A taxid the dump does not hold resolves to ``(None, None)``, one it holds outside every domain
-    to ``(None, species key)``; both are counted in neither domain (as hits_unknown_taxid).
+    The taxdump is nodes.dmp + names.dmp + merged.dmp of ONE dump (ncbi_taxdump). A taxid NCBI
+    retired (merged.dmp: old -> current) is mapped to its current id before it is looked up, so
+    it resolves exactly as its current id does: the same domain and the same species key (map
+    keys stay the taxids asked for). The species key is the (current) taxid's SPECIES-rank
+    taxid; a taxon with no species rank (a genus-level or unranked assembly taxid) counts as its
+    own species, key ``'taxid:<current id>'``. A taxid the dump does not hold at all (in neither
+    nodes.dmp nor merged.dmp: a deleted taxon) resolves to ``(None, None)``, one it holds outside
+    every domain to ``(None, species key)``; both are counted in neither domain (as
+    hits_unknown_taxid).
 
     The dumps cost about 30 s and 2.7 GB to load, so they are loaded LAZILY (never when
     `cache` already answers every taxid) and each taxid is resolved once. `cache` is a JSON
-    map written by `save()`: a cache of the dump, carrying the dump's size/mtime stamp, which
-    is compared with the dumps on load -- a mismatch raises instead of quietly resolving
-    against a different taxonomy. When the dumps are not on this machine the cache is still
-    used and the stamp records `taxdump_present: false`, so the audit says so.
+    map written by `save()`: a cache of the dump, carrying the stamp of its three files and the
+    marker of the merged.dmp fix (ncbi_taxdump.taxdump_stamp). On load a map whose stamp lacks
+    that marker is refused (built before the fix: without merged.dmp its retired taxids are
+    [None, None]; with merged.dmp read but the ids not mapped a retired species-rank taxid is a
+    species of its own), and the stamp is compared with the dumps -- a mismatch raises instead
+    of quietly resolving against a different taxonomy. A map with no stamp at all (hand-built)
+    is used, but where the dump is on this machine its entries for retired taxids are dropped
+    on load and resolved again, so the stamp `save()` then writes covers every entry (the
+    audit stamp, `stamp()`, counts the dropped entries as `n_dropped_retired` when there are
+    any). When the dumps are not on this machine a marked cache is still used and the stamp
+    records `taxdump_present: false`, so the audit says so.
+
+    `nodes` and `names` are given together or not at all (ncbi_taxdump.load_taxdb's rule), and
+    `merged` only with both: a ValueError otherwise. The lone merged.dmp refusal is this
+    class's own rule (load_taxdb pairs a lone merged= with the default dump's nodes and names);
+    here a given file is never completed from another dump. Paths given are explicit: a missing
+    file raises (ncbi_taxdump.TaxdumpNotFound, or MergedDmpMissing for merged.dmp) and is never
+    read as 'no dump on this machine'. So is PRGR_TAXDUMP_DIR (ncbi_taxdump.taxdump_paths: its
+    files are used or the call fails): set to a directory without the dump it is a
+    misconfiguration, and TaxdumpNotFound propagates, as in the species-dedup fallback
+    (_dedup_taxon). Only the default lookup with PRGR_TAXDUMP_DIR unset (this tree, then the
+    live prFBA checkout) can find the dump absent.
     """
 
-    def __init__(self, nodes=None, names=None, cache=None, log=print):
-        self.nodes, self.names = nodes, names
+    def __init__(self, nodes=None, names=None, cache=None, log=print, *, merged=None):
+        self._check_given(nodes, names, merged)
+        self.nodes, self.names, self.merged = nodes, names, merged
+        self._explicit = bool(nodes and names)      # paths given: never 'absent' (_taxdump_stamp;
+                                                    # nor is a PRGR_TAXDUMP_DIR, read at the lookup)
         self.cache_path = cache
         self.log = log or (lambda *a, **k: None)
         self._db = None
         self._map = {}
         self.n_from_cache = 0
+        self.n_dropped_retired = 0
         self.n_resolved = 0
         self.n_unknown_taxid = 0
         self.taxdump_present = None
         self._cache_meta = None
+        self._unchecked = False
         if cache and os.path.exists(cache):
             self._load_cache(cache)
 
     # -- the dumps ---------------------------------------------------------
+    @staticmethod
+    def _check_given(nodes, names, merged):
+        """nodes and names together (ncbi_taxdump.load_taxdb's rule), merged only with both (this
+        class's own rule: load_taxdb pairs a lone merged= with the default dump's nodes and
+        names): a lone half of a dump or a lone merged.dmp is never completed from another
+        dump."""
+        if bool(nodes) != bool(names) or (merged and not (nodes and names)):
+            raise ValueError("TaxdumpDomains: give nodes and names together (merged only with "
+                             "both), or none of them for the default dump")
+
     def _paths(self):
+        """(nodes.dmp, names.dmp, merged.dmp) of ONE dump: the nodes and names given, with the
+        merged.dmp given or the one beside nodes.dmp or beside its real path
+        (ncbi_taxdump.paths_with_merged); else ncbi_taxdump.taxdump_paths() (PRGR_TAXDUMP_DIR,
+        this tree, then the live prFBA checkout). Only one of nodes/names, or merged without
+        both, raises ValueError. A given nodes.dmp or names.dmp that does not exist raises
+        ncbi_taxdump.TaxdumpNotFound naming it, a given merged.dmp that does not exist
+        MergedDmpMissing; a dump without merged.dmp raises ncbi_taxdump.MergedDmpMissing; no
+        dump at all raises ncbi_taxdump.TaxdumpNotFound."""
+        import ncbi_taxdump as NT
+        self._check_given(self.nodes, self.names, self.merged)
         if self.nodes and self.names:
-            return self.nodes, self.names
-        import pfunc_strings as FS
-        self.nodes, self.names = FS.taxdump_paths()
-        return self.nodes, self.names
-
-    @staticmethod
-    def _dump_stamp(path):
-        st = os.stat(path)
-        return {"path": path, "size": st.st_size, "mtime_ns": st.st_mtime_ns}
-
-    @staticmethod
-    def _same_dump(a, b):
-        """Whether two dump stamps name the same file content: size and mtime (of the file a
-        symlink points to, as os.stat gives them). The path is where the dump was read, not
-        what it is: d100_pipeline.sh links the dumps into a worktree's root, and that link is
-        the same dump as the live tree's file."""
-        return (a or {}).get("size") == (b or {}).get("size") and \
-            (a or {}).get("mtime_ns") == (b or {}).get("mtime_ns")
+            missing = [p for p in (self.nodes, self.names) if not os.path.exists(p)]
+            if missing:
+                raise NT.TaxdumpNotFound(f"the NCBI taxdump file(s) given do not exist: "
+                                         f"{', '.join(missing)}")
+            if self.merged and not os.path.exists(self.merged):
+                raise NT.MergedDmpMissing(f"the merged.dmp given ({self.merged}) does not exist; "
+                                          f"PrGR needs merged.dmp of the same NCBI dump as "
+                                          f"{self.nodes}")
+            self.nodes, self.names, self.merged = NT.paths_with_merged(
+                self.nodes, self.names, self.merged)
+        else:
+            self.nodes, self.names, self.merged = NT.taxdump_paths()
+        return self.nodes, self.names, self.merged
 
     def _taxdump_stamp(self):
+        """The stamp of the dump on this machine (ncbi_taxdump.taxdump_stamp: the three files and
+        the marker), or None when the default lookup with PRGR_TAXDUMP_DIR unset finds no dump
+        on this machine (TaxdumpNotFound of ncbi_taxdump.taxdump_paths over this tree and the
+        live prFBA checkout only). Paths given that do not exist, a PRGR_TAXDUMP_DIR without the
+        dump (explicit, as in _dedup_taxon: a misconfiguration, not an absent dump), and a dump
+        without merged.dmp (MergedDmpMissing) are errors, never 'absent': they propagate."""
+        import ncbi_taxdump as NT
         try:
-            n, m = self._paths()
-        except FileNotFoundError:
+            paths = self._paths()
+        except NT.TaxdumpNotFound:
+            if self._explicit or os.environ.get("PRGR_TAXDUMP_DIR"):
+                raise
             self.taxdump_present = False
             return None
         self.taxdump_present = True
-        return {"nodes": self._dump_stamp(n), "names": self._dump_stamp(m), "merged": None}
+        return NT.taxdump_stamp(paths)
 
     def _taxdb(self):
         if self._db is None:
-            n, m = self._paths()
-            self.log(f"[domain] loading the NCBI taxdump {n} (~30 s, ~2.7 GB) ...")
-            import pfunc_estimator as PE
-            self._db = PE.load_taxdb(n, m)
+            import ncbi_taxdump as NT
+            n, m, g = self._paths()
+            self.log(f"[domain] loading the NCBI taxdump {n} with {g} (~30 s, ~2.7 GB) ...")
+            self._db = NT.load_taxdb(n, m, g)
         return self._db
 
     # -- the cache ---------------------------------------------------------
     def _load_cache(self, path):
+        import ncbi_taxdump as NT
         with open(path) as fh:
             data = json.load(fh)
         self._cache_meta = data.get("_meta") or {}
-        have = self._taxdump_stamp()
         was = self._cache_meta.get("taxdump")
-        if have is not None and was is not None and not (
-                self._same_dump(have["nodes"], was.get("nodes"))
-                and self._same_dump(have["names"], was.get("names"))):
+        # a stamp without the merged.dmp fix's marker is refused whether or not the dumps are on
+        # this machine (checked before the dumps are looked for); a map with NO stamp
+        # (_meta.taxdump None or missing: hand-built, the test fixtures) is used, minus its
+        # entries for retired taxids where the dump is here (below)
+        if was is not None and not NT.stamp_is_current_rule(was):
+            if not (isinstance(was, dict) and was.get("merged")):
+                how = ("merged.dmp was not read, so every taxid NCBI retired is [None, None] in it "
+                       "(counted in neither domain)")
+            else:
+                how = (f"it names merged.dmp but has no taxid_rule '{NT.TAXID_RULE}' marker: "
+                       f"retired taxids were not mapped to their current ids, so a retired "
+                       f"species-rank taxid (or one of no species rank, keyed by its old id) "
+                       f"counts as a species of its own")
+            raise SystemExit(
+                f"[domain] refusing the domain map {path}: it was built before the NCBI merged.dmp "
+                f"fix; {how}. Pass a new --domain-map path (the run writes the map there from "
+                f"the dump with merged.dmp) and leave this file as it is: code from before the fix "
+                f"that still uses it would otherwise rewrite a rebuilt map with its own, older "
+                f"stamp. Nothing was written.")
+        have = self._taxdump_stamp()
+        if have is not None and was is not None and not NT.same_dump(have, was):
             raise SystemExit(
                 f"[domain] refusing the domain map {path}: it was built from another NCBI "
-                f"taxdump ({was.get('nodes')} / {was.get('names')}) than the one on this "
-                f"machine ({have['nodes']} / {have['names']}), so its domains and species are "
-                f"not this taxonomy's. Delete the map to rebuild it, or point "
-                f"--domain-taxdump at the dump it was built from. Nothing was written.")
+                f"taxdump ({was.get('nodes')} / {was.get('names')} / {was.get('merged')}) than "
+                f"the one on this machine ({have['nodes']} / {have['names']} / "
+                f"{have['merged']}), so its domains and species are not this taxonomy's. Delete "
+                f"the map to rebuild it, or point --domain-taxdump at the dump it was built "
+                f"from. Nothing was written.")
         self._map = {str(k): list(v) for k, v in (data.get("taxids") or {}).items()}
+        if was is None and have is not None:
+            # A map with no stamp says nothing about how its entries were made: an entry for a
+            # retired taxid may be [None, None] (merged.dmp not read) or a species of its own (ids
+            # not mapped). Those entries are dropped, so every retired taxid asked for is resolved
+            # again from this dump, and the stamp save() writes covers every entry it keeps.
+            merged = NT.load_merged(have["merged"]["path"])
+            stale = [k for k in self._map if NT.is_retired(k, merged)]
+            for k in stale:
+                del self._map[k]
+            self.n_dropped_retired = len(stale)
+            self.log(f"[domain] the domain map {path} has no taxdump stamp: {len(stale)} entries "
+                     f"for taxids retired in {have['merged']['path']} dropped, to be resolved "
+                     f"again from the dump")
+        # a map with no stamp read where no dump is: its entries were not checked, so it keeps no
+        # stamp (_map_stamp), even should a dump be found later in this process
+        self._unchecked = was is None and have is None
         self.n_from_cache = len(self._map)
         self.log(f"[domain] {self.n_from_cache} taxids from the domain map {path}")
+
+    def _map_stamp(self):
+        """The taxdump stamp of the map's entries, which save() writes and stamp() reports: the
+        dump on this machine (ncbi_taxdump.taxdump_stamp, the merged.dmp fix's marker included),
+        else the loaded map's own stamp; None for a map with no stamp read where no dump was
+        (its entries were never checked for retired taxids)."""
+        have = self._taxdump_stamp()            # also records taxdump_present
+        if self._unchecked:
+            return None
+        return have or (self._cache_meta or {}).get("taxdump")
 
     def save(self, path=None):
         """Write the taxid -> (domain, species) map (atomically). Returns the path."""
         path = path or self.cache_path
         if not path:
             return None
+        # Stamped with the dump on this machine (the merged.dmp fix's marker included), else the
+        # loaded map's own stamp (_map_stamp). No entry made before the fix can be laundered by
+        # this stamp: _load_cache refuses every map whose stamp lacks the marker, and drops the
+        # entries for retired taxids of a map with no stamp at all (hand-built) where the dump is
+        # here, so each entry written under the marker was resolved with merged.dmp in this run,
+        # comes from a map that carries the marker, or is of a taxid that is not retired. A map
+        # with no stamp read where no dump was keeps no stamp.
         out = {"_meta": {"rule": DOMAIN_FILTER_RULE,
-                         "taxdump": self._taxdump_stamp() or (self._cache_meta or {}).get("taxdump"),
+                         "taxdump": self._map_stamp(),
                          "n_taxids": len(self._map)},
                "taxids": {k: self._map[k] for k in sorted(self._map, key=int)}}
         tmp = f"{path}.tmp.{os.getpid()}"
@@ -408,12 +576,17 @@ class TaxdumpDomains:
         return (got[0], got[1])
 
     def _resolve(self, taxid):
-        """A taxid the map lacks, from the dump. Only a taxid the dump does not hold is 'unknown';
-        a dump that cannot be loaded (absent, truncated, out of memory) stops the run, because
-        reading it as 'unknown' would count every such hit on neither side, drop nothing under a
-        'species' stamp, and save those entries into the map for every later run."""
+        """A taxid the map lacks, from the dump. A retired taxid is mapped to its current id first
+        (ncbi_taxdump.current_taxid_in: taxopy, even with merged.dmp, keeps a retired id as its
+        own lineage[0], so a retired species-rank id would be its own species key), and its
+        domain and species key are those of the current id. Only a taxid the dump does not hold
+        is 'unknown'; a dump that cannot be loaded (absent, without merged.dmp, truncated, out of
+        memory) stops the run, because reading it as 'unknown' would count every such hit on
+        neither side, drop nothing under a 'species' stamp, and save those entries into the map
+        for every later run."""
         import taxopy
         from taxopy.exceptions import TaxidError
+        import ncbi_taxdump as NT
         try:
             db = self._taxdb()
         except Exception as exc:
@@ -422,8 +595,9 @@ class TaxdumpDomains:
                 f"loaded ({type(exc).__name__}: {exc}), so the filter cannot tell its domain. "
                 f"Give --domain-taxdump DIR (or PRGR_TAXDUMP_DIR), or a --domain-map that holds "
                 f"it. Nothing was written.") from exc
+        current = NT.current_taxid_in(db, taxid)
         try:
-            t = taxopy.Taxon(int(taxid), db)
+            t = taxopy.Taxon(current, db)
         except TaxidError:
             return [None, None]
         rn = t.rank_name_dictionary
@@ -432,16 +606,28 @@ class TaxdumpDomains:
             lin = set(t.taxid_lineage)
             dom = next((name for tid, name in _DOMAIN_ROOTS if tid in lin), None)
         sp = t.rank_taxid_dictionary.get("species")
-        return [dom or None, int(sp) if sp is not None else f"taxid:{taxid}"]
+        return [dom or None, int(sp) if sp is not None else f"taxid:{current}"]
 
     def stamp(self):
-        return {"source": "NCBI taxdump nodes.dmp/names.dmp (no merged.dmp), via taxopy — the "
-                          "same source and settings as the hit lineage",
-                "taxdump": self._taxdump_stamp() or (self._cache_meta or {}).get("taxdump"),
+        """The audit's _meta.domain_filter.taxonomy. `taxid_rule` is there only when the
+        taxonomy stamp is current (ncbi_taxdump.stamp_is_current_rule): always where the dump is
+        on this machine or the map carries the marker; not where no dump is and the map, if any,
+        has no stamp (its entries nobody checked for retired taxids). `n_dropped_retired` (the
+        entries for retired taxids dropped from a map with no stamp, read where the dump is) is
+        there only when it is nonzero, so every other stamp keeps its keys."""
+        import ncbi_taxdump as NT
+        tx = self._map_stamp()
+        return {"source": f"{NT.TAXID_RULE_TEXT}; a retired taxid counts in its current id's "
+                          f"domain and as its current id's species -- the same source and "
+                          f"settings as the hit lineage (ncbi_taxdump)",
+                **({"taxid_rule": NT.TAXID_RULE} if NT.stamp_is_current_rule(tx) else {}),
+                "taxdump": tx,
                 "taxdump_present": self.taxdump_present,
                 "taxdump_loaded": self._db is not None,
                 "map_file": self.cache_path,
                 "n_taxids": len(self._map), "n_from_map": self.n_from_cache,
+                **({"n_dropped_retired": self.n_dropped_retired} if self.n_dropped_retired
+                   else {}),
                 "n_resolved_now": self.n_resolved}
 
 
@@ -584,31 +770,82 @@ def add_domain_filter_args(ap):
                    help="(--domain-filter species) cache of the taxid -> (domain, species) map: "
                         "read when it exists (then the taxdump is not loaded), written/extended "
                         "after the run. It carries the taxdump's stamp and is refused against "
-                        "another dump")
+                        "another dump, and when it was built before the merged.dmp fix (pass a "
+                        "new path; the run writes the map there)")
     g.add_argument("--domain-taxdump", default=None, metavar="DIR",
-                   help="(--domain-filter species) directory holding nodes.dmp and names.dmp "
-                        "(default: pfunc_strings.taxdump_paths(), i.e. PRGR_TAXDUMP_DIR, this "
-                        "tree, then the live prFBA checkout)")
+                   help="(--domain-filter species) directory holding nodes.dmp, names.dmp and "
+                        "merged.dmp of one NCBI dump (merged.dmp in DIR or beside the real path "
+                        "of DIR/nodes.dmp; without it the run is refused). The selection CLI "
+                        "(select_references.py --hits) and both builders (--hits) read this "
+                        "directory for the hit lineage repair (retired NCBI taxon ids, "
+                        "ncbi_taxdump.LineageRepair) as well as for the domain filter. Other "
+                        "steps of a build (E3 and function-namespace catalogue lookups, the "
+                        "--selection audit check, the deployment scripts) read "
+                        "ncbi_taxdump.taxdump_paths() instead, i.e. PRGR_TAXDUMP_DIR, this tree, "
+                        "then the live prFBA checkout (also the default here): to have a whole "
+                        "run read one other dump, set PRGR_TAXDUMP_DIR=DIR instead")
     return g
+
+
+def domain_taxdump_paths(args):
+    """(nodes.dmp, names.dmp, merged.dmp) of --domain-taxdump DIR, or None without the option.
+    merged.dmp is DIR's or the one beside the real path of DIR/nodes.dmp
+    (ncbi_taxdump.paths_with_merged). A DIR without nodes.dmp and names.dmp, or without
+    merged.dmp, is refused here, before anything is read or written."""
+    d = getattr(args, "domain_taxdump", None)
+    if not d:
+        return None
+    import ncbi_taxdump as NT
+    n, m = os.path.join(d, "nodes.dmp"), os.path.join(d, "names.dmp")
+    missing = [os.path.basename(p) for p in (n, m) if not os.path.exists(p)]
+    if missing:
+        raise SystemExit(f"[domain] --domain-taxdump {d} holds no {' / '.join(missing)}. "
+                         f"Nothing was written.")
+    try:
+        return NT.paths_with_merged(n, m)
+    except NT.MergedDmpMissing as exc:
+        raise SystemExit(f"[domain] --domain-taxdump {d}: {exc} Nothing was written.") from exc
 
 
 def domain_filter_from_args(args, log=print):
     """The DomainFilter for a parsed argv, or None with --domain-filter none (then no hit list
     is touched and no audit or manifest field is added)."""
     if args.domain_filter == "none":
-        for opt in ("domain_map", "domain_taxdump"):
-            if getattr(args, opt, None):
-                raise SystemExit(f"[domain] --{opt.replace('_', '-')} does nothing without "
-                                 f"--domain-filter species")
+        if getattr(args, "domain_map", None):
+            raise SystemExit("[domain] --domain-map does nothing without --domain-filter species")
+        if getattr(args, "domain_taxdump", None):
+            # the help: DIR is read by the domain filter and, in the same run, by the hit lineage
+            # repair; without the filter the repair's dump is PRGR_TAXDUMP_DIR or the default
+            raise SystemExit("[domain] --domain-taxdump is accepted only with --domain-filter "
+                             "species (the hit lineage repair then reads the same dump); without "
+                             "the filter, point the lineage repair at a dump with "
+                             "PRGR_TAXDUMP_DIR. Nothing was written.")
         return None
     if getattr(args, "selection", None):
         raise SystemExit("[domain] --domain-filter species filters hit lists, and --selection is a "
                          "selection already made: pass --hits. An audit made with the filter keeps "
                          "its stamp without the option.")
-    d = args.domain_taxdump
-    return DomainFilter(TaxdumpDomains(nodes=os.path.join(d, "nodes.dmp") if d else None,
-                                       names=os.path.join(d, "names.dmp") if d else None,
-                                       cache=args.domain_map, log=log), log=log)
+    n, m, g = domain_taxdump_paths(args) or (None, None, None)
+    import ncbi_taxdump as NT
+    try:
+        resolver = TaxdumpDomains(nodes=n, names=m, merged=g, cache=args.domain_map, log=log)
+    except (NT.MergedDmpMissing, NT.TaxdumpNotFound) as exc:
+        # only reached when --domain-map exists (it is checked against the dump on load):
+        #   MergedDmpMissing  a default dump (PRGR_TAXDUMP_DIR's included) without merged.dmp
+        #                     (domain_taxdump_paths has refused a --domain-taxdump DIR without
+        #                     it), or DIR's merged.dmp removed since then (a race);
+        #   TaxdumpNotFound   PRGR_TAXDUMP_DIR set to a directory without the dump (explicit:
+        #                     TaxdumpDomains._taxdump_stamp raises, as _dedup_taxon does), or a
+        #                     --domain-taxdump nodes.dmp / names.dmp removed between
+        #                     domain_taxdump_paths and this construction (a race).
+        # With PRGR_TAXDUMP_DIR unset an absent default dump is not an error here: TaxdumpDomains
+        # records it as taxdump_present false.
+        raise SystemExit(
+            f"[domain] the domain map {args.domain_map} cannot be checked against the NCBI "
+            f"taxdump ({type(exc).__name__}: {exc}). Give --domain-taxdump DIR (or "
+            f"PRGR_TAXDUMP_DIR) at a dump with nodes.dmp, names.dmp and merged.dmp. Nothing was "
+            f"written.") from exc
+    return DomainFilter(resolver, log=log)
 
 
 # --------------------------------------------------------------------------- core
@@ -754,16 +991,16 @@ def select_representatives(asv_record, *, knobs=None, gene_provider=None, gene_c
         #
         # The "same species" determination is a BV-BRC TAXONOMY judgement, NOT an identity
         # one: the grouping key is the BV-BRC lineage Species name (falling back to the
-        # BV-BRC taxon_id, then genome_id, when the species rank is blank) — never the
-        # identity score. So two genomes with identical identity but different BV-BRC
-        # species are BOTH kept (e.g. a Pediococcus and a Clostridium whose conserved V4
-        # amplicons both match at 1.0), while two assemblies of the same BV-BRC species
-        # collapse even if their identities differ. Identity only chooses WHICH assembly
-        # represents the species (the copy closest to the ASV: highest identity -> highest
-        # align_score -> P3 biology-aware tie-break: MOST CDS genes when a gene_count_fn is
-        # supplied, so the gene-richest / most-complete conspecific becomes the metabolic
-        # representative -> lowest genome_id), so the source is kept whenever it is its
-        # species' best self-hit.
+        # BV-BRC taxon_id -- a retired NCBI id as its current id, merged.dmp -- then
+        # genome_id, when the species rank is blank) — never the identity score. So two
+        # genomes with identical identity but different BV-BRC species are BOTH kept (e.g. a
+        # Pediococcus and a Clostridium whose conserved V4 amplicons both match at 1.0), while
+        # two assemblies of the same BV-BRC species collapse even if their identities
+        # differ. Identity only chooses WHICH assembly represents the species (the copy
+        # closest to the ASV: highest identity -> highest align_score -> P3 biology-aware
+        # tie-break: MOST CDS genes when a gene_count_fn is supplied, so the gene-richest /
+        # most-complete conspecific becomes the metabolic representative -> lowest
+        # genome_id), so the source is kept whenever it is its species' best self-hit.
         # P2 (tie-cluster provenance): `equiv` maps each kept representative -> the
         # same-species, equal/near-identity genomes de-duplicated INTO it. The audit then
         # records the 16S-INDISTINGUISHABLE equivalent organisms the rep stands in for, so
@@ -779,7 +1016,9 @@ def select_representatives(asv_record, *, knobs=None, gene_provider=None, gene_c
             by_sp = {}
             for r in sorted(pool, key=lambda x: (-x["_h"]["identity"], -x["_h"]["align_score"],
                                                  -_gc_tiebreak(x), str(x["genome_id"]))):
-                sp = _norm(r["species"]) or (f"taxon:{r['taxon_id']}" if r.get("taxon_id") else r["genome_id"])
+                # blank Species: the taxon id, a retired one as its current id (_dedup_taxon)
+                sp = _norm(r["species"]) or (f"taxon:{_dedup_taxon(r['taxon_id'])}"
+                                             if r.get("taxon_id") else r["genome_id"])
                 if sp in by_sp:
                     rep = by_sp[sp]
                     excl(r, "species_dedup",
@@ -1410,6 +1649,22 @@ def main():
     hits = json.load(open(args.hits))
     if args.limit:
         hits = {a: hits[a] for a in list(hits)[:args.limit]}
+    # The merged.dmp fix (2026-12-28): a stored hit whose taxid NCBI retired got an EMPTY lineage
+    # at alignment time (merged.dmp was not read). Fill those lineages in memory, from the dump
+    # of --domain-taxdump when given, else ncbi_taxdump.taxdump_paths(), BEFORE the domain filter
+    # and the selection read them; the hit file is not touched. Only those hits change, so the
+    # records of a hit file without them are selected exactly as before.
+    import ncbi_taxdump as NT
+    repair = NT.LineageRepair(paths=domain_taxdump_paths(args))
+    try:
+        hits = repair.repair(hits)
+    except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+        raise SystemExit(
+            f"[lineage] cannot check the hit lineages of {args.hits} for retired NCBI taxon ids "
+            f"({type(exc).__name__}: {exc}). Give PRGR_TAXDUMP_DIR (or --domain-taxdump DIR with "
+            f"--domain-filter species) at a dump with nodes.dmp, names.dmp and merged.dmp. "
+            f"Nothing was written.") from exc
+    _dedup_merged_from(repair.paths[2])
     if dom is not None:
         hits = dom.filter_hits(hits)
         dom.resolver.save()
@@ -1446,7 +1701,11 @@ def main():
         "scheme": "local SW match+2/mismatch-3/gap_open-5/gap_extend-2",
         "gene_data": gene_data,
         "select_mode": args.select_mode,
-        # only the new options add fields, so an existing run's audit is byte-identical
+        # the hits' lineage repair (above): in every audit written since the merged.dmp fix, so
+        # a builder can tell an audit selected from repaired hits (ncbi_taxdump.repair_is_current).
+        # Beyond it only the new options add fields, so an existing run's audit differs from
+        # before only by this field (and by the records whose hits had a retired taxid)
+        "lineage_repair": repair.report(),
         **({"gene_tiebreak": True} if gcf else {}),
         **({"function_store": fn_meta} if fn_meta else {}),
         **({"domain_filter": dom.report()} if dom is not None else {}),

@@ -181,6 +181,10 @@ def main():
         P.ASVS_FASTA = args.fasta            # retarget the alignment to any ASV set
     if args.taxonomy_csv:
         P.TAXONOMY_CSV = args.taxonomy_csv   # enrich midas_taxonomy/rel_ab from this set's taxonomy
+    if args.full:
+        # the trio run_full's lineage will read (P.TAXDUMP_NODES/NAMES/MERGED): exit 2 now, before
+        # the references load, the kernel runs or anything is written, not after the GPU pass
+        P.require_taxdump_files()
 
     t0 = time.perf_counter()
     print("[load] references + ASVs ...", flush=True)
@@ -371,24 +375,12 @@ def run_full(args, gpu, blob, md5s, off, ref_len, asv_ids, asv_seqs, t0):
     print(f"[full] enrichment done in {time.perf_counter() - te:.0f}s", flush=True)
 
     # ---- attach md5 / BV-BRC header metadata / NCBI lineage (parent, cached) ----
-    print("[full] md5->header + taxdump ...", flush=True)
+    print("[full] md5->header + taxdump (nodes.dmp, names.dmp, merged.dmp) ...", flush=True)
     md5_hdr = json.load(open(P.DB_MD5_ID))
-    import taxopy
-    taxdb = taxopy.TaxDb(nodes_dmp=P.TAXDUMP_NODES, names_dmp=P.TAXDUMP_NAMES)
-    lin_cache = {}
-
-    def lineage_for(tid):
-        if tid is None:
-            return {r: None for r in P.RANKS}
-        if tid not in lin_cache:
-            try:
-                rd = taxopy.Taxon(tid, taxdb).rank_name_dictionary
-                lin_cache[tid] = {"Kingdom": rd.get("superkingdom") or rd.get("kingdom") or rd.get("domain"),
-                                  "Phylum": rd.get("phylum"), "Class": rd.get("class"), "Order": rd.get("order"),
-                                  "Family": rd.get("family"), "Genus": rd.get("genus"), "Species": rd.get("species")}
-            except Exception:
-                lin_cache[tid] = {r: None for r in P.RANKS}
-        return lin_cache[tid]
+    # the producer's own resolver (edlib_biopython_hits.lineage_resolver -> ncbi_taxdump): the
+    # TaxDb of P.TAXDUMP_NODES/NAMES/MERGED, a retired taxon id resolved through merged.dmp to its
+    # current id, only taxopy's TaxidError -> the all-None lineage (counted, printed below)
+    lineage_for = P.lineage_resolver()
 
     midas = P.load_midas(P.TAXONOMY_CSV)
     listkey = f"top{K}"
@@ -415,6 +407,7 @@ def run_full(args, gpu, blob, md5s, off, ref_len, asv_ids, asv_seqs, t0):
     with open(out_json, "w") as fh:
         json.dump(mapping, fh)
     print(f"[full] wrote {out_json} ({os.path.getsize(out_json) / 1e6:.0f} MB)", flush=True)
+    unresolved = P.report_unresolved(lineage_for, tag="[full] [lineage]")
 
     # ---- full-scale prefilter validation: GPU-exhaustive (truth) vs edlib->biopython pipeline ----
     summary = {}
@@ -461,7 +454,10 @@ def run_full(args, gpu, blob, md5s, off, ref_len, asv_ids, asv_seqs, t0):
              "gpu_exhaustive_wall_s": round(gpu_wall, 1), "gpu_exhaustive_gcups": round(cells / gpu_wall / 1e9, 1),
              "cpu_exhaustive_extrapolated_h": round(511.0 * (nq / 20) / 3600, 1),
              "total_wall_s": round(time.perf_counter() - t0, 1),
-             "comparison_vs_pipeline": summary}
+             "comparison_vs_pipeline": summary,
+             # the dump the hit lineages came from (ncbi_taxdump marker: merged.dmp read)
+             "taxdump": P.NT.taxdump_stamp(lineage_for.paths),
+             "lineage_unresolved": {"n_taxids": len(unresolved), "taxids": unresolved}}
     json.dump(stats, open(os.path.join(here, "gpu_exhaustive_full_stats.json"), "w"), indent=2)
     print("\n[full stats]", json.dumps(stats, indent=2), flush=True)
 

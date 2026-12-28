@@ -110,6 +110,9 @@ def test_the_cli_defaults_are_unchanged_by_the_new_flags(world, monkeypatch, tmp
         assert meta["content"] == CV.rule_id("kn")            # --pfunc kn: the vote's initial p
         assert "annotation_sources" not in meta["content_meta"]
         assert "catalogue" not in meta["content_meta"]
+        # the merged.dmp fix: always stamped; None for an audit from before it that needed no
+        # lineage repair (tests/test_lineage_repair_builders.py)
+        assert meta["lineage_repair"] is None
 
 
 # =========================================================================== refusals
@@ -168,6 +171,7 @@ def test_the_pricing_hook_is_wired_from_the_cli_flag(world):
     assert meta["pricing_estimator"]["catalogue"]["path"] == os.path.abspath(cat)
     assert meta["catalogue"]["current_vs_record_store"] is True
     assert meta["catalogue"]["n_genomes"] == len(FN_CATALOGUE)
+    assert meta["catalogue"]["taxdump"] is None      # hand-built: no _meta.taxdump, gate passes
     assert any(os.path.basename(str(f)) == "pfunc_strings.py"
                for f in meta["code_provenance"]["files"])
 
@@ -400,6 +404,8 @@ def test_an_exact_selection_on_role_keys_touches_no_pgfam_cache(world, tmp_path)
     assert gd == "functions:role"
     written = json.load(open(out))
     assert written["_meta"]["gene_data"] == "functions:role"
+    # the hits are read through the lineage repair (no retired taxon id here: nothing repaired)
+    assert written["_meta"]["lineage_repair"]["n_hits_repaired"] == 0
     assert written["_meta"]["gene_provider"]["key"] == "role"
     assert written["_meta"]["gene_provider"]["index"] == world["index"]
     assert audit["asv_n2"]["provenance"]["gene_data"] == "functions:role"

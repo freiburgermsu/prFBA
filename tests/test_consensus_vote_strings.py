@@ -140,6 +140,13 @@ CATALOGUE = {**{g: [int(g.split(".")[0]), "Fam", "Ord"] for g in ("1.1", "2.1", 
              "4.1": [4, "Fam4", "Ord4"]}
 
 
+# Since the merged.dmp fix (2026-12-28) every --hits run reads merged.dmp (the hit-lineage
+# repair) and every --selection run reads it to check the audit for retired taxon ids:
+# tests/conftest.py pins PRGR_TAXDUMP_DIR to the tiny real dump tests/fixtures/taxdump_mini for
+# every test under tests/ (this module's and those that build with its world), never the live
+# tree's, and resets select_references' species-dedup map of retired ids around each test.
+
+
 def make_world(tmp_path, feats=FEATS, audit=AUDIT, name="w"):
     """A genome cache, function-string records + index, PGFam cache, clade catalogue and
     selection audit under tmp_path/<name>. The audit is a copy: a test that adds an ASV to its

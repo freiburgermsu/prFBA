@@ -4,7 +4,9 @@ union's P3 species-dedup tie-break, the legacy reducer's exact novelty), the hyp
 modes, and the rule that NOTHING changes unless a caller asks for the new provider.
 
 No test touches the network: every record is written to a temporary store with
-function_strings.write_record. Run:
+function_strings.write_record. The CLI repairs retired-taxid hit lineages (the merged.dmp fix) from
+the NCBI dump: PRGR_TAXDUMP_DIR points at the tiny real-format dump tests/fixtures/taxdump_mini in
+every test, so nothing reads the live tree's dumps. Run:
     ~/Documents/py_venv/bin/python -m pytest -q tests/test_select_strings.py
 """
 import json
@@ -16,9 +18,23 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import function_strings as F  # noqa: E402
+import ncbi_taxdump as NT  # noqa: E402
 import select_references as S  # noqa: E402
 
 assert os.path.dirname(os.path.abspath(S.__file__)) == ROOT
+assert os.path.dirname(os.path.abspath(NT.__file__)) == ROOT
+
+MINI = os.path.join(ROOT, "tests", "fixtures", "taxdump_mini")
+
+
+@pytest.fixture(autouse=True)
+def _mini_taxdump(monkeypatch):
+    """The CLI's lineage repair (and the union's species-dedup fallback) read the tiny dump, never
+    the live tree's; select_references' fallback merged map starts unloaded and is restored.
+    tests/conftest.py does the same for sys.modules['select_references']; this pins THIS
+    module's S."""
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    monkeypatch.setattr(S, "_DEDUP_MERGED", None)
 
 HYP = "hypothetical protein"
 FMN = "FMN adenylyltransferase (EC 2.7.7.2) / Riboflavin kinase (EC 2.7.1.26)"
@@ -301,10 +317,25 @@ def _cli(tmp_path, store, *extra):
 
 
 def test_cli_default_audit_has_no_new_fields(tmp_path, store):
+    """No option of the function provider adds a field to the default audit. The one field every
+    CLI audit now has is _meta.lineage_repair (the merged.dmp fix, 2026-12-28; its content is
+    test_cli_audit_stamps_the_lineage_repair's), so _meta holds exactly the fields it held
+    before, plus that one."""
     out = _cli(tmp_path, store)
+    assert set(out["_meta"]) == {"generated_from", "scheme", "gene_data", "select_mode",
+                                 "lineage_repair", "knobs", "summary"}
     assert out["_meta"]["gene_data"] == "estimated"
     assert "gene_tiebreak" not in out["_meta"] and "function_store" not in out["_meta"]
     assert [s["genome_id"] for s in out["a1"]["selected"]] == ["11.1"]   # genome_id tie-break
+
+
+def test_cli_audit_stamps_the_lineage_repair(tmp_path, store):
+    """Every CLI audit records the hits' lineage repair (here: no retired taxid, nothing
+    repaired), and the records are those of the default selection."""
+    out = _cli(tmp_path, store)
+    rep = out["_meta"]["lineage_repair"]
+    assert NT.repair_is_current(rep) and rep["n_hits_repaired"] == 0 and rep["n_hits"] == 2
+    assert rep["taxdump"]["merged"]["path"] == os.path.join(MINI, "merged.dmp")
 
 
 def test_cli_function_provider(tmp_path, store):

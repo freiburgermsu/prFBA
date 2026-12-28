@@ -30,6 +30,12 @@ TAX = ("cellular organisms; Bacteria; Pseudomonadota; Gammaproteobacteria; Enter
 
 
 # --------------------------------------------------------------------------- fixtures
+# Since the merged.dmp fix (2026-12-28) the builders read merged.dmp on every --hits run (the
+# hit-lineage repair) and every --selection run (the audit's retired-id check), and
+# reweight_build_e3 on the audit records it streams: tests/conftest.py pins PRGR_TAXDUMP_DIR to
+# the tiny real dump tests/fixtures/taxdump_mini for every test here, never the live tree's.
+
+
 def patric_cds(gid, n, product, pg):
     """A fast-builder BV-BRC PATRIC CDS (patric_id 'fig|...'; pgfam None for the ~10% of
     PATRIC CDSs without a PGFam)."""
@@ -703,6 +709,9 @@ def test_stale_catalogue_allowed_by_flag_and_recorded(world, monkeypatch):
     c = m["_meta"]["pfunc"]["catalogue"]
     assert c["current_vs_pgfam_cache"] is False and c["stale_allowed"] is True
     assert c["staled_by_this_run"] is False and m["asv_n2"]["pfunc"]["applied"]
+    # a hand-built catalogue has no _meta.taxdump: it passes the merged.dmp taxonomy gate, and
+    # the stamp records None (tests/test_lineage_repair_builders.py: the gate itself)
+    assert c["taxdump"] is None
 
 
 def test_catalogue_staled_by_this_run_is_warned_not_fatal(world):
@@ -733,7 +742,10 @@ def test_e3_stamp_records_code_provenance(world, monkeypatch):
     mp_ = cli(world, world["tmp"] / "cp", ["--pfunc-no-fetch"], monkeypatch, parallel=True)
     for m, extra in ((ms, set()), (mp_, {"build_synthetic_genomes_parallel.py"})):
         cp = m["_meta"]["pfunc"]["code_provenance"]
-        assert set(cp["files"]) == {"pfunc_estimator.py", "build_synthetic_genomes.py"} | extra
+        # ncbi_taxdump.py since the merged.dmp fix (2026-12-28): E3's taxid mapping and the
+        # catalogue's taxonomy gate run through it
+        assert set(cp["files"]) == {"pfunc_estimator.py", "ncbi_taxdump.py",
+                                    "build_synthetic_genomes.py"} | extra
         for rel, rec in cp["files"].items():
             assert rec["sha256"] == _sha(os.path.join(ROOT, rel))
             assert rec["git_status"] is None or isinstance(rec["git_status"], str)
@@ -962,8 +974,10 @@ def test_retro_stamped_audit_mismatch_keeps_kn_everywhere(world, monkeypatch):
     selp = world["tmp"] / "sel_dec.json"
     selp.write_text(json.dumps({"_meta": {"gene_data": "bvbrc"}, **aud}))
     calls = []
-    monkeypatch.setattr(R, "stream_records", lambda *a, **k: calls.append(a) or ({}, {}))
-    rc, m = retro(world, src, world["tmp"] / "rs", selection=str(selp), extra=["--procs", "2"])
+    with monkeypatch.context() as mp:                          # (the run below streams for real)
+        mp.setattr(R, "stream_records", lambda *a, **k: calls.append(a) or ({}, {}))
+        rc, m = retro(world, src, world["tmp"] / "rs", selection=str(selp),
+                      extra=["--procs", "2"])
     assert rc == 0 and calls == []                             # nothing streamed
     for a in BUILT:                                            # n = 1 included
         assert m[a]["status"] == "built"
@@ -976,7 +990,6 @@ def test_retro_stamped_audit_mismatch_keeps_kn_everywhere(world, monkeypatch):
     assert sa["result"].startswith("MISMATCH") and sa["stamp_in_build"]["sha256"] == \
         _sha(world["selection"]) and sa["audit_now"]["sha256"] == _sha(selp)
     # the same bytes at another path, newer than the build: the stamp matches -> applied
-    monkeypatch.undo()
     cp = world["tmp"] / "sel_copy.json"
     shutil.copyfile(world["selection"], cp)
     set_mtime(cp, time.time() + 100)
@@ -1250,22 +1263,47 @@ def test_d100_pipeline_default_e3_and_refuses_any_existing_syn(tmp_path):
     r = run_pipe(tmp_path, {"OUT": str(out), "SYN": str(syn), "PFUNC": "bogus"})
     assert r.returncode == 2 and "PFUNC=bogus (must be kn or e3)" in r.stdout
     assert tree_digest(syn) == before and os.listdir(out) == []
-    # which --pfunc / audit / stats paths the build stage passes: the script with PY=echo
-    stub = tmp_path / "pipe_stub.sh"
+    # which --pfunc / audit / stats paths the build stage passes: the script with PY=echo. The
+    # stub sits one directory below tmp_path, so its tree root (PRFBA, the script's grandparent)
+    # is tmp_path, which holds its own nodes.dmp / names.dmp / merged.dmp: the build stage's
+    # taxdump_guard then links nothing (it would link the live tree's dump into a tree that lacks
+    # one, and tmp_path's parent is pytest's shared base directory)
+    d = tmp_path / "deployment_d100"
+    d.mkdir()
+    stub = d / "pipe_stub.sh"
     txt = open(PIPE).read()
     assert txt.count("\nPY=/home/freiburger/Documents/py_venv/bin/python\n") == 1
     stub.write_text(txt.replace("\nPY=/home/freiburger/Documents/py_venv/bin/python\n", "\nPY=echo\n"))
+    dumps = ("nodes.dmp", "names.dmp", "merged.dmp")
+    for n_ in dumps:                                  # non-empty: the guard tests -s
+        (tmp_path / n_).write_text("x")
     (out / "asv_top20_alignment_hits.json").write_text("{}")
     for pf, name in ((None, "syn_new_d100"), ("kn", "syn_kn_d100")):   # a NEW SYN runs
         new = tmp_path / name
         env = {"OUT": str(out), "SYN": str(new), **({"PFUNC": pf} if pf else {})}
         r = run_pipe(tmp_path, env, script=str(stub))
         assert r.returncode == 0, r.stdout + r.stderr
+        assert "taxdump: linked" not in r.stdout + r.stderr
+        for n_ in dumps:                              # nothing was linked from the live tree
+            assert not os.path.islink(tmp_path / n_) and (tmp_path / n_).read_text() == "x"
         b = [ln for ln in r.stdout.splitlines() if "build_d100.py" in ln and "--tieset" in ln][-1]
         assert f"--pfunc {pf or 'e3'}" in b and f"--out-dir {new} " in b
         assert f"--selection-out {new}/asv_reference_selection_d100.json" in b
         assert f"--out {new}/deployment_stats_d100.json" in r.stdout
         assert f"{out}/asv_reference_selection_d100.json" not in r.stdout
+        # the union build is given the shared E3 inputs, as the vote build is
+        assert " --pfunc-pgfam-cache " in b and b.split(" --pfunc-catalogue ")[1].split()[0] \
+            .endswith("/bvbrc_cache/e3_clade_catalogue.json"), b
+    # CATALOGUE, else PRGR_PGFAM_CATALOGUE, reaches the union build (e.g. the file rebuilt after a
+    # merged.dmp refusal)
+    for env_cat, want in (({"PRGR_PGFAM_CATALOGUE": "/r/new.json"}, "/r/new.json"),
+                          ({"PRGR_PGFAM_CATALOGUE": "/r/new.json", "CATALOGUE": "/c/x.json"},
+                           "/c/x.json")):
+        new = tmp_path / ("syn_cat_" + want.split("/")[1] + "_d100")
+        r = run_pipe(tmp_path, {"OUT": str(out), "SYN": str(new), **env_cat}, script=str(stub))
+        assert r.returncode == 0, r.stdout + r.stderr
+        b = [ln for ln in r.stdout.splitlines() if "build_d100.py" in ln and "--tieset" in ln][-1]
+        assert f" --pfunc-catalogue {want} " in b, b
     assert tree_digest(syn) == before
 
 

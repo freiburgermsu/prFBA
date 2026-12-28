@@ -8,6 +8,9 @@ the model loaders can use it directly).
 What it checks first (run level, e3 mode, before any audit streaming or PGFam work):
   * the E3 clade catalogue must exist and match the PGFam cache (else it stops and prints the
     rebuild command; --pfunc-allow-stale-catalogue overrides);
+  * the E3 clade catalogue must have been built with NCBI merged.dmp (build_synthetic_genomes.
+    pgfam_catalogue_taxonomy_check, in pfunc_preflight and prepare_pfunc; NOT bypassed by
+    --pfunc-allow-stale-catalogue);
   * the source build must be a k/n build (a manifest _meta.pfunc naming E3 is refused);
   * the source build must be BV-BRC PATRIC-only (manifest _meta.annotation ==
     build_synthetic_genomes.ANNOTATION_STAMP, in every mode). Builds made at or before git
@@ -28,6 +31,15 @@ What it checks first (run level, e3 mode, before any audit streaming or PGFam wo
     _meta.pfunc.input_checks.selection_audit records the override). The audit's content is
     covered only by these two checks; the per-ASV checks below compare the selected genomes,
     not decisions[] (the neighbour list).
+  * RETIRED TAXON IDS. The in-scope audit records (streamed below) must not have been selected
+    from hit lineages made without merged.dmp (check_audit_lineage; refused before --out-dir is
+    created); the result is _meta.pfunc.input_checks.audit_lineage. Not checked when no record
+    is streamed (--pfunc kn, an audit-stamp mismatch, no ASV in scope). For a source build made
+    before the fix the records of every built ASV of the scope are streamed and checked, not
+    only those re-weighted. An audit without a current lineage_repair is checked against the
+    NCBI dump's merged.dmp (PRGR_TAXDUMP_DIR when set, else this tree, else the live checkout;
+    nodes.dmp and names.dmp must sit beside it), so re-weighting a build made before the fix
+    needs that dump. Which lineage_repair the new manifest carries: see the last bullet below.
 Then, per built ASV of the source manifest (in manifest order):
   * n = the manifest's n_genomes (= built source genomes, the n of k/n; cross-checked against
     provenance/{asv}.json 'genomes').
@@ -67,7 +79,20 @@ Then, per built ASV of the source manifest (in manifest order):
   * the new manifest _meta keeps the source _meta (selection, selection_stamp, gene_data,
     builder, source_digests) and adds 'pfunc' (estimator, parameters, gating rule, code sha256
     + git state, catalogue/store provenance, input_checks, counts) and 'reweighted_from'; the
-    source build's pfunc/source_digests.json is copied along.
+    source build's pfunc/source_digests.json is copied along. 'lineage_repair': the source
+    _meta's (with its lineage_repair_in_audit) when it is one the fixed code writes (None or a
+    current record: build_synthetic_genomes.manifest_lineage_ok). A source without the key (made
+    before the merged.dmp fix), or with any other value (kept as lineage_repair_in_source, e.g. a
+    trial record), is checked on the audit records of EVERY built
+    ASV of the scope (not only those re-weighted), and the new manifest gets the verdict
+    (input_checks.audit_lineage's lineage_repair: the audit's current record, or None, with the
+    audit's own record kept as lineage_repair_in_audit when it is not current;
+    build_synthetic_genomes.lineage_stamp) only when that check covered the whole build: the
+    audit's lineage_repair is current, or every built ASV had its record checked. Otherwise
+    (--pfunc kn, an audit-stamp mismatch, no built ASV re-weighted, a built ASV without a record
+    in the audit) the new manifest has NO lineage_repair, as its source had none, and
+    'lineage_repair_unchecked' says why, so build_synthetic_genomes.lineage_outdir_guard keeps
+    refusing to build into the folder (a warning is printed).
 Inputs: the selection audit (default: the source manifest's _meta.selection), streamed with
 ijson, only the in-scope records kept; the source genome dicts (--genome-cache-dir) for the
 feature -> PGFam product-string route; the PGFam sets of every neighbour / clade member,
@@ -136,6 +161,22 @@ def stream_records(path, wanted, log=print):
         log(f"[reweight] selection: {len(out)}/{len(wanted)} records streamed from {path} "
             f"({time.time() - t0:.1f}s)")
     return out, meta
+
+
+def check_audit_lineage(sel_meta, recs, sel_path):
+    """Run-level: the streamed in-scope records of the selection audit must not have been
+    selected from hit lineages made without merged.dmp (build_synthetic_genomes.
+    audit_lineage_check: the audit's _meta.lineage_repair is current, or none of these records'
+    selected[] / decisions[] entries is a genome under a retired NCBI taxon id with no family,
+    genus or species). Such an entry counted as a species of its own among E3's neighbours, which
+    a repaired catalogue does not undo. SystemExit otherwise (nothing written: called before
+    --out-dir is created). Returns the record for _meta.pfunc.input_checks.audit_lineage."""
+    rep = BSG.audit_lineage_check(sel_meta, recs, source=f"the selection audit {sel_path}")
+    return {"method": "build_synthetic_genomes.audit_lineage_check on the streamed records",
+            "n_records_checked": len(recs),
+            "result": ("the audit's lineage_repair is current" if rep is not None else
+                       "no entry under a retired taxon id without a lineage"),
+            "lineage_repair": rep}
 
 
 def load_sources(gids, cache_dir):
@@ -543,10 +584,25 @@ def main(argv=None):
         if forced:
             want = []          # every built ASV is copied: no audit streaming, no PGFam store
 
+    # the in-scope audit records, read and checked BEFORE anything is written: E3 reads their
+    # decisions[] (the neighbour list and its species), so an audit selected from hit lineages
+    # made without merged.dmp is refused here, leaving --out-dir as it was
+    # A source made before the fix (no lineage_repair in its manifest) is checked on the records
+    # of EVERY built ASV of the scope, not only of those re-weighted, so that the new manifest's
+    # verdict covers every genome it carries; only the re-weighted ASVs' records go on to E3.
+    # a source whose lineage_repair is not one the fixed code writes (no key: built before the
+    # fix; or a value without the fix's marker, e.g. a trial record) is checked like a build made
+    # before the fix, and its own value is not carried over
+    keyless = not BSG.manifest_lineage_ok(src_meta)
+    check_ids = (built_scope if keyless else want) if want else []
+    streamed, sel_meta = stream_records(sel_path, check_ids) if check_ids else ({}, {})
+    if streamed:
+        input_checks["audit_lineage"] = check_audit_lineage(sel_meta, streamed, sel_path)
+    want_set = set(want)
+    recs = {a: r for a, r in streamed.items() if a in want_set}
     os.makedirs(out_dir, exist_ok=True)
     for d in SUBDIRS:
         os.makedirs(os.path.join(out_dir, d), exist_ok=True)
-    recs, sel_meta = stream_records(sel_path, want) if want else ({}, {})
     ctx, pfunc_meta = BSG.prepare_pfunc(
         recs, out_dir, mode=args.pfunc, min_n=args.pfunc_min_n, dedup=args.pfunc_dedup,
         pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache),
@@ -638,12 +694,53 @@ def main(argv=None):
                                 "selection_meta_gene_data": (sel_meta or {}).get("gene_data"),
                                 "tool": "reweight_build_e3.py",
                                 "seconds": round(time.time() - t0, 1)}}
+    unchecked = None
+    if keyless:
+        # a source build made before the merged.dmp fix, or one whose lineage_repair is a value
+        # the fix never writes (BSG.manifest_lineage_ok; that value is kept as
+        # lineage_repair_in_source). The verdict of this run's own audit check (the audit's
+        # current record, or None) is stamped only when the check covered the whole build: the
+        # audit's lineage_repair is current, or every built ASV of the scope had its record
+        # checked. An audit record that is not current is kept as lineage_repair_in_audit
+        # (build_synthetic_genomes.lineage_stamp, the builders' rule). Otherwise (--pfunc kn, an
+        # audit-stamp mismatch, no built ASV re-weighted, a built ASV whose record is not in the
+        # audit) the manifest gets NO lineage_repair, so build_synthetic_genomes.
+        # lineage_outdir_guard keeps refusing the folder, and 'lineage_repair_unchecked' says
+        # why. The lineage notes copied with src_meta (a source that was itself an unchecked
+        # re-weight) are dropped first: this run writes its own, and reweighted_from.source_meta
+        # keeps the source's. A source manifest whose lineage_repair the fix writes keeps that
+        # verdict (and lineage_repair_in_audit), copied with the rest of src_meta.
+        al = input_checks.get("audit_lineage")
+        missing = [a for a in built_scope if a not in streamed]
+        for k in ("lineage_repair_unchecked", "lineage_repair_in_audit", "lineage_repair_in_source"):
+            meta.pop(k, None)
+        if "lineage_repair" in meta:          # the source's own value, not one the fix writes
+            meta["lineage_repair_in_source"] = meta.pop("lineage_repair")
+        if al is not None and (al.get("lineage_repair") is not None or not missing):
+            BSG.lineage_stamp(meta, al.get("lineage_repair"), audit_meta=sel_meta)
+        else:
+            why = ("the selection audit does not match the build" if forced else
+                   "--pfunc kn streams no audit record" if args.pfunc != "e3" else
+                   "no built ASV of the scope was re-weighted" if not want else
+                   "built ASVs of the scope have no record in the selection audit")
+            unchecked = {"reason": why, "n_built": len(built_scope),
+                         "n_built_unchecked": len(missing),
+                         "built_unchecked_first": missing[:20]}
+            meta["lineage_repair_unchecked"] = unchecked
     with open(os.path.join(out_dir, MANIFEST), "w") as f:
         json.dump({"_meta": meta, **manifest}, f, indent=1)
     c = pfunc_meta
     print(f"[reweight] done in {time.time() - t0:.0f}s: applied={c.get('n_applied')} "
           f"not_applied={c.get('not_applied_by_reason')} errors={n_err} "
           f"demoted_to_failed={n_err_failed} -> {os.path.join(out_dir, MANIFEST)}", flush=True)
+    if unchecked:
+        print(f"[reweight] WARNING: the source build was made before the NCBI merged.dmp fix (or "
+              f"carries a lineage_repair the fix never writes, kept as lineage_repair_in_source) "
+              f"and its selection could not be checked for genomes under retired taxon ids "
+              f"({unchecked['reason']}; {unchecked['n_built_unchecked']} of "
+              f"{unchecked['n_built']} built ASVs unchecked), so the new manifest has no "
+              f"lineage_repair (see _meta.lineage_repair_unchecked) and the builders refuse to "
+              f"build into {out_dir}. Rebuild the source with the fixed builder.", flush=True)
     if forced:
         print(f"[reweight] WARNING: nothing was reweighted: {forced} (see "
               f"_meta.pfunc.input_checks.selection_audit)", flush=True)

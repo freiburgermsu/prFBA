@@ -8,9 +8,20 @@ manifest, and writes into --genome-dir:
 
   mapping_provenance.json   pipeline commit + script hashes, every input (md5/size/mtime),
                             per-stage method + parameters (alignment scoring, selection knobs,
-                            tier thresholds, abstain rules), environment, and result summaries
+                            tier thresholds, abstain rules), environment, and result summaries;
+                            'taxdump' (ncbi_taxdump.taxdump_stamp) names the NCBI dump whose
+                            merged.dmp gave anchor_taxon_id_current, whenever it was read (any
+                            anchor with a taxon id)
   asv_mapping_summary.csv   one row per ASV (built AND abstained): tier, flags, anchor genome,
-                            every selected source genome, KBase-genome stats, abstain reason
+                            every selected source genome, KBase-genome stats, abstain reason;
+                            anchor_taxon_id is the BV-BRC taxon id as the selection recorded it,
+                            and only when some anchor's id is one NCBI retired (merged.dmp) the
+                            column anchor_taxon_id_current beside it holds every anchor's current
+                            NCBI id (ncbi_taxdump.current_taxid; merged.dmp only), so a run with
+                            no retired anchor writes the same columns as before. merged.dmp comes
+                            from ncbi_taxdump.taxdump_paths() (PRGR_TAXDUMP_DIR, else this tree's
+                            root, else the live prFBA tree); no dump or no merged.dmp refuses the
+                            run (exit 1) before anything is written
   abstained_asvs.csv        every abstained ASV: machine flags + the per-hit exclusion
   abstained_asvs.md         stage/reason evidence + a plain-English explanation
 
@@ -38,6 +49,10 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# a plain import, like P and S: with HERE first on sys.path it is this tree's, unless a process
+# already loaded ANOTHER tree's ncbi_taxdump (then that copy, and that tree's root in
+# taxdump_paths(); edlib_biopython_hits loads its own tree's by path, this script does not)
+import ncbi_taxdump as NT  # noqa: E402  the current NCBI id of a retired taxon id (merged.dmp)
 import pfunc_estimator as P  # noqa: E402
 import select_references as S  # noqa: E402
 
@@ -48,6 +63,8 @@ PIPELINE_SCRIPTS = [
     "reweight_build_e3.py", "consensus_vote.py",
     # the function-string vote, its pricing and its records (2026-12-23)
     "function_strings.py", "pfunc_strings.py", "genome_source.py", "prepare_function_records.py",
+    # the NCBI taxdump trio, retired taxon ids and the hit-lineage format and repair (2026-12-28)
+    "ncbi_taxdump.py",
 ]
 
 
@@ -362,6 +379,20 @@ def main():
     abst_cat = Counter(r["reason_category"] for r in abst_rows)
 
     # ---- per-ASV summary (all) ----
+    # anchor_taxon_id stays the BV-BRC id the selection recorded; anchor_taxon_id_current (merged.dmp
+    # only) is added beside it only when some anchor's id is retired, so other CSVs are unchanged
+    anchor_tids = [((sel[a].get("selected") or [{}])[0]).get("taxon_id") for a in asvs]
+    merged, taxdump = {}, None       # taxdump: the stamp of the dump whose merged.dmp was read
+    if any(t is not None for t in anchor_tids):
+        try:
+            paths = NT.taxdump_paths()
+            merged = NT.load_merged(paths[2])
+        except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+            raise SystemExit(f"[provenance] REFUSED: {gdir}: {exc}. asv_mapping_summary.csv must "
+                             f"give every anchor's current NCBI taxon id (BV-BRC still files some "
+                             f"genomes under ids NCBI retired). Nothing was written.")
+        taxdump = NT.taxdump_stamp(paths)
+    retired_anchor = any(NT.is_retired(t, merged) for t in anchor_tids)
     sum_rows = []
     for a in asvs:
         rec = sel[a]; m = manifest.get(a, {})
@@ -375,6 +406,8 @@ def main():
             "n_selected": rec.get("n_selected", 0),
             "anchor_genome_id": anchor.get("genome_id"), "anchor_organism": anchor.get("organism"),
             "anchor_identity": anchor.get("identity"), "anchor_taxon_id": anchor.get("taxon_id"),
+            **({"anchor_taxon_id_current": NT.current_taxid(anchor.get("taxon_id"), merged)}
+               if retired_anchor else {}),
             "selected_genome_ids": "|".join(str(s.get("genome_id")) for s in selected),
             "selected_roles": "|".join(str(s.get("role")) for s in selected),
             "selected_confidence": "|".join(str(s.get("confidence")) for s in selected),
@@ -437,6 +470,8 @@ def main():
                                                                   "bvbrc_to_kbase_genome.py")),
                      "build_command": args.build_command},
         "inputs": inputs,
+        # the NCBI dump whose merged.dmp gave anchor_taxon_id_current (whenever it was read)
+        **({"taxdump": taxdump} if taxdump is not None else {}),
         "stages": {
             "1_alignment": {
                 "method": args.alignment_method,

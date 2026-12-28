@@ -254,8 +254,41 @@ def pricing_id(pricing="e3", min_n=P.MIN_N, dedup="species"):
     return f"p={e3}(n>={m})/initial(n<{m})"
 
 
+# Which naming steps of the RASTtk (local) records vote (function_strings.RASTTK_STEPS; the
+# records' vote_steps). Both is the default and adds nothing to the stamp; any other set is named
+# ('rasttk_steps=kmer_v2'), so two builds that differ only in it never share a stamp.
+RASTTK_STEPS_DEFAULT = ("kmer_v2", "kmer_v1")
+
+
+def check_rasttk_steps(steps, sources):
+    """The RASTtk (local) vote steps of a vote over `sources` as a tuple in RASTTK_STEPS order,
+    or ValueError: None means the default, and only a vote that accepts 'rasttk_local' may name
+    another set."""
+    if steps is None:
+        return RASTTK_STEPS_DEFAULT
+    got = tuple(s for s in RASTTK_STEPS_DEFAULT if s in set(steps))
+    if "kmer_v2" not in got or len(got) != len(set(steps)):
+        raise ValueError(f"RASTtk (local) vote steps must be kmer_v2, with or without kmer_v1, "
+                         f"not {steps!r}")
+    if got != RASTTK_STEPS_DEFAULT and "rasttk_local" not in check_sources(sources):
+        raise ValueError(f"RASTtk (local) vote steps {'+'.join(got)} need the source rasttk_local")
+    return got
+
+
+def content_rasttk_steps_of(content):
+    """The RASTtk (local) vote steps a vote stamp was built with: None when its sources do not
+    include 'rasttk_local' (or it is no vote stamp), RASTTK_STEPS_DEFAULT when it names none."""
+    src = content_sources_of(content)
+    if src is None or "rasttk_local" not in src:
+        return None
+    got = [f[len("rasttk_steps="):] for f in content.split("|") if f.startswith("rasttk_steps=")]
+    if len(got) > 1:
+        raise ValueError(f"content stamp {content!r} names {len(got)} RASTtk step sets")
+    return check_rasttk_steps(got[0].split("+") if got else None, src)
+
+
 def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
-            sources=SOURCES_DEFAULT):
+            sources=SOURCES_DEFAULT, rasttk_steps=None):
     """The manifest _meta.content stamp of a vote build. pricing: the build's --pfunc ('e3', the
     default: E3 on the vote genome at every n; 'kn': the vote's initial p at every n); min_n,
     dedup: the e3 run's --pfunc-min-n and --pfunc-dedup (pricing_id). key: the content key
@@ -264,8 +297,10 @@ def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
     the genome (`pricing` is then the pricing callable's id, 'q' with no callable). sources: the
     annotation sources the vote accepted among its relatives; the shipped default adds no field,
     so a role build whose relatives are BV-BRC's carries the stamp it carried before this
-    option existed."""
+    option existed. rasttk_steps: the RASTtk (local) naming steps that vote (check_rasttk_steps;
+    named only when not both)."""
     head = f"{RULE_NAME}|K={K}|tau={TAU}|{DEDUP}|reps_first={REPS_FIRST}|THR=0.5-1e-12"
+    steps = check_rasttk_steps(rasttk_steps, sources)
     if check_key(key) == "pgfam":
         if check_sources(sources) != tuple(sorted(SOURCES_DEFAULT)):
             raise ValueError(f"the PGFam vote reads BV-BRC PGFam sets only, so it cannot accept "
@@ -277,6 +312,8 @@ def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
         raise ValueError(f"a pricing id must be a short token without '|', not {pricing!r}")
     tail = Q_PRICING_ID if pricing in (None, "q") else f"p={pricing}(n>=1)"
     src = sources_token(sources)
+    if steps != RASTTK_STEPS_DEFAULT:
+        src += "|rasttk_steps=" + "+".join(steps)
     return (f"{head}|{KEY_TOKENS[key]}|donors=none|F2=none" + (f"|{src}" if src else "")
             + f"|{tail}")
 
@@ -313,6 +350,12 @@ assert all(content_sources_of(rule_id("q", key=k, sources=s)) == tuple(sorted(s)
            for k in STRING_KEYS for s in (("bvbrc", "rasttk_local"), ("rasttk_local",),
                                           ("bvbrc", "rasttk_local", "seed")))
 assert content_key_of(rule_id("q", key="role", sources=("bvbrc", "seed"))) == "role"
+assert content_rasttk_steps_of(rule_id("q", key="role", sources=("bvbrc", "rasttk_local"))) == \
+    RASTTK_STEPS_DEFAULT and content_rasttk_steps_of(RULE_ID) is None
+assert content_rasttk_steps_of(rule_id("q", key="role", sources=("bvbrc", "rasttk_local"),
+                                       rasttk_steps=("kmer_v2",))) == ("kmer_v2",)
+assert rule_id("q", key="role", sources=("bvbrc", "rasttk_local"), rasttk_steps=("kmer_v2", "kmer_v1")) \
+    == rule_id("q", key="role", sources=("bvbrc", "rasttk_local"))
 # every stamp also reads back as the pricing it was built with (the out-dir guard compares it)
 assert content_pricing_of(RULE_ID) == "E3" and content_pricing_of(rule_id("kn")) == "initial"
 assert content_pricing_of(rule_id("e3", min_n=2)) == "E3"

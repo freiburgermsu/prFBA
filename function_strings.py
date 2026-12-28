@@ -1312,6 +1312,13 @@ class FunctionStore:
             raise FunctionStoreError(f"index {self.index} has layout version {v}, this code "
                                      f"{INDEX_VERSION}: delete the file, it is rebuilt from the records")
 
+    @property
+    def overlay_sources(self):
+        """The sources of the marked directories this store reads (sorted; () for none): what a
+        caller must name in its stamps, since those records replace BV-BRC's."""
+        return tuple(sorted({SCHEMAS[self.markers[d]].source for d in self.dirs
+                             if self.markers.get(d) is not None}))
+
     # ----------------------------------------------------------------------- plumbing
     def _runtime(self):
         """What a pickled copy cannot take along."""

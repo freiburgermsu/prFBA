@@ -1,0 +1,65 @@
+{
+ "per_genome": {
+  "1797199.3": {
+   "n": 1126,
+   "identical": 1115,
+   "share": 0.9902,
+   "pilot_share": 0.9902,
+   "pilot_n": 1126
+  },
+  "2013732.3": {
+   "n": 1114,
+   "identical": 1080,
+   "share": 0.9695,
+   "pilot_share": 0.9713,
+   "pilot_n": 1114
+  },
+  "2026809.121": {
+   "n": 797,
+   "identical": 785,
+   "share": 0.9849,
+   "pilot_share": 0.9849,
+   "pilot_n": 797
+  },
+  "2049040.739": {
+   "n": 1665,
+   "identical": 1616,
+   "share": 0.9706,
+   "pilot_share": 0.9694,
+   "pilot_n": 1665
+  },
+  "239935.4504": {
+   "n": 1115,
+   "identical": 1110,
+   "share": 0.9955,
+   "pilot_share": 0.9955,
+   "pilot_n": 1115
+  },
+  "2684409.8": {
+   "n": 2126,
+   "identical": 2112,
+   "share": 0.9934,
+   "pilot_share": 0.9934,
+   "pilot_n": 2126
+  },
+  "2714958.4": {
+   "n": 1531,
+   "identical": 1466,
+   "share": 0.9575,
+   "pilot_share": 0.9575,
+   "pilot_n": 1531
+  },
+  "3066321.3": {
+   "n": 1011,
+   "identical": 877,
+   "share": 0.8675,
+   "pilot_share": 0.8675,
+   "pilot_n": 1011
+  }
+ },
+ "pooled": {
+  "n": 10485,
+  "identical": 10161,
+  "share": 0.9691
+ }
+}

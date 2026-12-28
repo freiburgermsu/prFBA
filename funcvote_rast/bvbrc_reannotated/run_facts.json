@@ -1,0 +1,451 @@
+{
+ "what": "Local RASTtk protein annotation of 974,375 distinct proteins (49 packs): two k-mer stages, no similarity search against genus databases, no PGFams. CPU only.",
+ "times_note": "US Central Time, from the run machine's own clock",
+ "started": "01:37:59 AM CST on 2026-12-28 (checksums of the k-mer tables; passed)",
+ "first_container_started": "2026-12-28 01:40:22 AM CST",
+ "first_pack_started": "2026-12-28 01:40:24 AM CST",
+ "last_pack_finished": "2026-12-28 01:42:20 AM CST",
+ "ended": "2026-12-28 01:42:22 AM CST",
+ "image": {
+  "tag": "docker.io/kbase/rast_base:1.9.1",
+  "digest": "sha256:918925afb411e511baeb9f9de95c22668014a179e752ea428afac5e8da861745",
+  "id": "96702d7dfbb662d02fbca42697b4a75cb1cce37672262d514aa71e12234c6a39",
+  "created": "2021-06-23T21:31:24Z",
+  "note": "read with podman image inspect right after the run; the containers were started by tag with --pull=never, so they used this local image"
+ },
+ "podman": "4.9.3, rootless",
+ "containers": {
+  "number": 8,
+  "threads_each": 1,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "network": "none",
+  "environment": {
+   "PERL_HASH_SEED": "0",
+   "PERL_PERTURB_KEYS": "0",
+   "OMP_NUM_THREADS": "1"
+  }
+ },
+ "command": "rast_run_pipeline_local_direct -i <pack>.proteins.gto.json -o o.json -w workflow_proteins.json",
+ "workflow": {
+  "stages": [
+   {
+    "name": "annotate_proteins_kmer_v2",
+    "kmer_v2_parameters": {}
+   },
+   {
+    "name": "annotate_proteins_kmer_v1",
+    "kmer_v1_parameters": {
+     "dataset_name": "Release70",
+     "annotate_null_only": 1
+    }
+   }
+  ]
+ },
+ "workflow_text": "{\"stages\": [\n {\"name\": \"annotate_proteins_kmer_v2\", \"kmer_v2_parameters\": {}},\n {\"name\": \"annotate_proteins_kmer_v1\", \"kmer_v1_parameters\": {\"dataset_name\": \"Release70\", \"annotate_null_only\": 1}}\n]}\n",
+ "workflow_sha256": "c282a642f58c7ffdca5c2bceb40fbc830edf707fdefc4d9675c91000bc0d2fa5",
+ "tables": {
+  "sha256_of_tables.sha256": "06a714642c058f0dab7d6649ab0800f74bca80825b1274cdf9eb45d40262a355",
+  "note": "tables.sha256 lists the k-mer tables, the workflow, deploy_local.cfg and GenomeAnnotationImpl.patched.pm; annotate.sh checked all of them before the first container started"
+ },
+ "patched_files": {
+  "note": "mounted read-only over the image's own copies. The first is in tables.sha256 and was checked at the start; the other four are not in that list, their checksums were taken after the run (last changed 2026-12-22 6:00 PM CST)",
+  "GenomeAnnotationImpl.pm": "b6b3c035d46ea41c3b5a05b5743262b5ec71304132e285c32f63e30834085e11",
+  "GenomeTypeObject.pm": "5bdb09545a8776fdd52ebbf4ec9dba1a6b79c8ab0a606525e8d1970844adb56a",
+  "Kmers.pm": "aa1d25d14961b387eae877a773d6f546c0e25134f631d5d1331fc54802cb2acb",
+  "kmer_search.pl": "8f31bce4e7f57c5f76f2ab0185bdc5edba14730b682e442051717f59561e95db",
+  "km_pick_best_hit_in_peg.pl": "e096fbebfb9caabbc75191c1604fa8f5ea44d5210a9108d32b90bb490e98bff0"
+ },
+ "scripts_sha256": {
+  "annotate.sh": "b6d217462cfba84dd56d5af409a1aff9c7196400d900436269812526c252e532",
+  "pool.sh": "d6085ffe86ca59e7873a1462c6e90177b991c684e2dec64e08a634b153c314ed",
+  "in_worker.sh": "d5645babb9e6287f10ec2282ec1e49056ebe1d0c591c94b500cd71a92438242c",
+  "reduce.pl": "ac663c0e2a822271ac2227cb7f361fb20bd4b205cdd052046f5a6454b5113aef",
+  "guard.sh": "4b46fb94ada352a2a7cf8d99bc25de8a127aab3862cd7db5af7592986b1f7c5e",
+  "collect.py": "efaa7a127d24d7f937d1324d20a0341ad1eec9e6b983c921ce20777f63bc3446",
+  "collect_packs.py": "67c5b98cd5a6b708747dee05e109e679393d20d032e175c104f21023f11f4ced",
+  "pack.py": "3a29fa879c7c0b5d23ac751d0725eeac1ce68c3d98d887db50f944f460163de8"
+ },
+ "sent": {
+  "contigs": [],
+  "domain": "Bacteria",
+  "genetic_code": 11,
+  "scientific_name": "Unknown",
+  "id": "the pack id (p000000 to p000048)",
+  "each_protein": "id = SHA-256 of the sequence, type CDS, protein_translation, empty location",
+  "pooled": true,
+  "pooled_note": "distinct proteins of all genomes together; no genome id, organism name or gene position was sent, and domain and genetic_code are the same fixed values for every pack, not each genome's own"
+ },
+ "packs": [
+  {
+   "pack": "p000000",
+   "proteins": 20000,
+   "ids_sha256": "f9a61777c6cdc72f191188f9a8e296e73e6a0b6477892d595a2e5d72f6423402",
+   "started": "2026-12-28 01:40:24 AM CST",
+   "seconds": 19.8
+  },
+  {
+   "pack": "p000001",
+   "proteins": 20000,
+   "ids_sha256": "224bf43094b39a8ef35dec610c6825818fb3862abb2cbd9e7dcff8f654e7f40b",
+   "started": "2026-12-28 01:40:25 AM CST",
+   "seconds": 20.4
+  },
+  {
+   "pack": "p000002",
+   "proteins": 20000,
+   "ids_sha256": "7dd6fad7ad3a76af55a229a6d07d92d0d2a84c40b934b0c40fdba9c6b6e8089c",
+   "started": "2026-12-28 01:40:25 AM CST",
+   "seconds": 16.0
+  },
+  {
+   "pack": "p000003",
+   "proteins": 20000,
+   "ids_sha256": "e81f72d55d55b5235db5e23a4b4761f17873bcaac7576e00154294171afdd5bb",
+   "started": "2026-12-28 01:40:25 AM CST",
+   "seconds": 19.3
+  },
+  {
+   "pack": "p000004",
+   "proteins": 20000,
+   "ids_sha256": "a80d947e38a21d00e790ba5b3463d85b18e5b8c6a43feba372299096d07f7394",
+   "started": "2026-12-28 01:40:25 AM CST",
+   "seconds": 19.9
+  },
+  {
+   "pack": "p000005",
+   "proteins": 20000,
+   "ids_sha256": "9bd0996a65ae91bb804aaa44509d62e990b3734ebb9a81362e935d1282c4cf04",
+   "started": "2026-12-28 01:40:25 AM CST",
+   "seconds": 18.3
+  },
+  {
+   "pack": "p000006",
+   "proteins": 20000,
+   "ids_sha256": "6f9d2f78d31e650f891625a4cc1368d8952d13d87e1596099337f7f461d3a4d8",
+   "started": "2026-12-28 01:40:25 AM CST",
+   "seconds": 18.4
+  },
+  {
+   "pack": "p000007",
+   "proteins": 20000,
+   "ids_sha256": "4df4a442a503246d5ae3fd2f41e1848dc0a48fd8bd902e8dbeda25538bbd426c",
+   "started": "2026-12-28 01:40:25 AM CST",
+   "seconds": 18.4
+  },
+  {
+   "pack": "p000008",
+   "proteins": 20000,
+   "ids_sha256": "0a456dae95b1851bca87241cf5d26435b58bd30feb4e370c749e4fc1f4eb5c9f",
+   "started": "2026-12-28 01:40:41 AM CST",
+   "seconds": 16.7
+  },
+  {
+   "pack": "p000009",
+   "proteins": 20000,
+   "ids_sha256": "9387f0a7cd5290117249bb918f3ddc715d681667666581cf721be2f84531aae0",
+   "started": "2026-12-28 01:40:43 AM CST",
+   "seconds": 15.1
+  },
+  {
+   "pack": "p000010",
+   "proteins": 20000,
+   "ids_sha256": "e5eb1551144c87663cd059722858a00abdb7d6e582fd7f516c0e1093a96aa37c",
+   "started": "2026-12-28 01:40:43 AM CST",
+   "seconds": 15.5
+  },
+  {
+   "pack": "p000011",
+   "proteins": 20000,
+   "ids_sha256": "63c27428b8d14f1731d15d210024f636f3636147798bd74bd23690226f482132",
+   "started": "2026-12-28 01:40:43 AM CST",
+   "seconds": 15.7
+  },
+  {
+   "pack": "p000012",
+   "proteins": 20000,
+   "ids_sha256": "9e2755bebd8bcd823ba2495f25c857f11e4682c86c7c2edf6433b68478006d3f",
+   "started": "2026-12-28 01:40:44 AM CST",
+   "seconds": 16.6
+  },
+  {
+   "pack": "p000013",
+   "proteins": 20000,
+   "ids_sha256": "97e15c9fcd4d138f0c561bb66d6c7ed128bea541838c38fcba6c082b3551385c",
+   "started": "2026-12-28 01:40:44 AM CST",
+   "seconds": 16.8
+  },
+  {
+   "pack": "p000014",
+   "proteins": 20000,
+   "ids_sha256": "deb518a36b852e114ae53a17ee79504057dd0d053cd5dae2ddfd1e2ba4a7e067",
+   "started": "2026-12-28 01:40:45 AM CST",
+   "seconds": 14.9
+  },
+  {
+   "pack": "p000015",
+   "proteins": 20000,
+   "ids_sha256": "28ccf81f5e41d26096b05ec7abd67f737e3957ff54ff7ffca0fee36bc98397bc",
+   "started": "2026-12-28 01:40:45 AM CST",
+   "seconds": 15.5
+  },
+  {
+   "pack": "p000016",
+   "proteins": 20000,
+   "ids_sha256": "61aa32877ad3de8cda56b6dfed064d200274ebbf5944b3d511b6f4d6b48ed335",
+   "started": "2026-12-28 01:40:58 AM CST",
+   "seconds": 17.4
+  },
+  {
+   "pack": "p000017",
+   "proteins": 20000,
+   "ids_sha256": "54ac54afec9508c22c329198cb3c3d6a6f69d4133c165994d689a4fcc9a5de68",
+   "started": "2026-12-28 01:40:59 AM CST",
+   "seconds": 15.6
+  },
+  {
+   "pack": "p000018",
+   "proteins": 20000,
+   "ids_sha256": "ccc9550382c533225ec08e9c6872a8807565fa157e2135addfb8d9317c3b533b",
+   "started": "2026-12-28 01:40:59 AM CST",
+   "seconds": 15.9
+  },
+  {
+   "pack": "p000019",
+   "proteins": 20000,
+   "ids_sha256": "3c486048d32a2f0c029dbfcebfb2466bf2b3e5b924d438a24705152abe945efb",
+   "started": "2026-12-28 01:40:59 AM CST",
+   "seconds": 15.5
+  },
+  {
+   "pack": "p000020",
+   "proteins": 20000,
+   "ids_sha256": "d87fb44623f4fa703357145f89424ccf31c921dad388811abaff4e9470ab0f08",
+   "started": "2026-12-28 01:41:00 AM CST",
+   "seconds": 15.0
+  },
+  {
+   "pack": "p000021",
+   "proteins": 20000,
+   "ids_sha256": "084d6a9e69d75a263ec5a2cf772bf42c02a8fd48475b5653ee7c6f256c65832a",
+   "started": "2026-12-28 01:41:01 AM CST",
+   "seconds": 15.4
+  },
+  {
+   "pack": "p000022",
+   "proteins": 20000,
+   "ids_sha256": "257a097165aabcf7082aa548d818b1a64ff1a075aba9718fe44e478b7b04b33c",
+   "started": "2026-12-28 01:41:01 AM CST",
+   "seconds": 15.6
+  },
+  {
+   "pack": "p000023",
+   "proteins": 20000,
+   "ids_sha256": "e39b24068dbd02dddbf702a21bb37dc2737a51f8d87212a7f82d9e875ebcd3d2",
+   "started": "2026-12-28 01:41:01 AM CST",
+   "seconds": 16.0
+  },
+  {
+   "pack": "p000024",
+   "proteins": 20000,
+   "ids_sha256": "e39ace45a71aa38309a17be84f6a52bcfd0c621f10e2f81f1df16d18302207f6",
+   "started": "2026-12-28 01:41:14 AM CST",
+   "seconds": 15.4
+  },
+  {
+   "pack": "p000025",
+   "proteins": 20000,
+   "ids_sha256": "3133e2cf56773afeb8616dccd0bcd2ecc2a7c16f5bfcc6fc255eb826568fb3bc",
+   "started": "2026-12-28 01:41:15 AM CST",
+   "seconds": 15.0
+  },
+  {
+   "pack": "p000026",
+   "proteins": 20000,
+   "ids_sha256": "55c6aa3eebc99ce43a557ff489da9e5d389cdfa889b7874669e780b6eba1acf9",
+   "started": "2026-12-28 01:41:15 AM CST",
+   "seconds": 14.8
+  },
+  {
+   "pack": "p000027",
+   "proteins": 20000,
+   "ids_sha256": "d1db49cb5cab6740555a5e22664088cfd97a0da2389d48d9d4f14037c7d46934",
+   "started": "2026-12-28 01:41:15 AM CST",
+   "seconds": 14.5
+  },
+  {
+   "pack": "p000028",
+   "proteins": 20000,
+   "ids_sha256": "2f7d13b141a144790fb7370ecec404b05b176a49ffdc8f8618b8c48915ede7ea",
+   "started": "2026-12-28 01:41:15 AM CST",
+   "seconds": 15.0
+  },
+  {
+   "pack": "p000029",
+   "proteins": 20000,
+   "ids_sha256": "2965c7492e332bef5abf704eb3df0362c38f9d23c75bc4a4ca3a6b200903a9f4",
+   "started": "2026-12-28 01:41:16 AM CST",
+   "seconds": 15.5
+  },
+  {
+   "pack": "p000030",
+   "proteins": 20000,
+   "ids_sha256": "fb9c7ef6aaeb581457e47a9ae08c89d8781743396d47c792c5dc1bac855cb765",
+   "started": "2026-12-28 01:41:17 AM CST",
+   "seconds": 14.8
+  },
+  {
+   "pack": "p000031",
+   "proteins": 20000,
+   "ids_sha256": "7c4c707bf705e0dfc316a7914ad392ae892d5437451151e39d2659a3636d7f7b",
+   "started": "2026-12-28 01:41:17 AM CST",
+   "seconds": 15.4
+  },
+  {
+   "pack": "p000032",
+   "proteins": 20000,
+   "ids_sha256": "84b11e67b2ffba309a7537556552a36a53d8810c389091b1f0cce5dfcfaf4711",
+   "started": "2026-12-28 01:41:30 AM CST",
+   "seconds": 20.0
+  },
+  {
+   "pack": "p000033",
+   "proteins": 20000,
+   "ids_sha256": "dd69fb4c2fb64eec113781dd9a81f2f6bd3a3f4d886131e04aa02f9d5aa940b7",
+   "started": "2026-12-28 01:41:30 AM CST",
+   "seconds": 19.4
+  },
+  {
+   "pack": "p000034",
+   "proteins": 20000,
+   "ids_sha256": "fe06536e63200fa90e637ce9ab5859278e80f0ffc13a209644f9857ac465ed10",
+   "started": "2026-12-28 01:41:30 AM CST",
+   "seconds": 19.8
+  },
+  {
+   "pack": "p000035",
+   "proteins": 20000,
+   "ids_sha256": "47e271b9b54b28452c299dc379136c0eed9394ca36e048d9e72ff7d8f22a8475",
+   "started": "2026-12-28 01:41:30 AM CST",
+   "seconds": 19.8
+  },
+  {
+   "pack": "p000036",
+   "proteins": 20000,
+   "ids_sha256": "c1c1373c522f47b4d5fa9dc44d3a4b01c7d5a6542acbbb38bc45eb65db5e3ff8",
+   "started": "2026-12-28 01:41:30 AM CST",
+   "seconds": 19.0
+  },
+  {
+   "pack": "p000037",
+   "proteins": 20000,
+   "ids_sha256": "f01905ca8f5cbd7a48f174f9f027d404565b111b41555b3ad626814b346916d6",
+   "started": "2026-12-28 01:41:32 AM CST",
+   "seconds": 18.3
+  },
+  {
+   "pack": "p000038",
+   "proteins": 20000,
+   "ids_sha256": "bb44d82285f9934fd80cc73ffced838981590f68e2e95dd58641b721bd704a98",
+   "started": "2026-12-28 01:41:32 AM CST",
+   "seconds": 17.5
+  },
+  {
+   "pack": "p000039",
+   "proteins": 20000,
+   "ids_sha256": "b39e9669eadaf24c6253daa594c50cbbcccb520b90661e66247b6ace248634f0",
+   "started": "2026-12-28 01:41:33 AM CST",
+   "seconds": 17.7
+  },
+  {
+   "pack": "p000040",
+   "proteins": 20000,
+   "ids_sha256": "7f514b98150df30635925c2a5cab0311b99ad55d27c81eb526f69c534597a146",
+   "started": "2026-12-28 01:41:49 AM CST",
+   "seconds": 17.1
+  },
+  {
+   "pack": "p000041",
+   "proteins": 20000,
+   "ids_sha256": "faa8858f97310d9b2dc0dee2d602528b51e5a90c34e47bade2174af92c8d9258",
+   "started": "2026-12-28 01:41:49 AM CST",
+   "seconds": 20.2
+  },
+  {
+   "pack": "p000042",
+   "proteins": 20000,
+   "ids_sha256": "249ca278b71a016dd39a435e08e020bc8ac75e7be0b8c2a7a6c714e5276ca416",
+   "started": "2026-12-28 01:41:49 AM CST",
+   "seconds": 18.0
+  },
+  {
+   "pack": "p000043",
+   "proteins": 20000,
+   "ids_sha256": "c7e982049afd047a2f1b7d7ef68ac585855c52ad04ab86b10420cc2511fcecb0",
+   "started": "2026-12-28 01:41:50 AM CST",
+   "seconds": 17.5
+  },
+  {
+   "pack": "p000044",
+   "proteins": 20000,
+   "ids_sha256": "ee6ae1bbda9a6a10b8ee85bfabbfb8a38f451ec8e8f78ce35965bf4a8f2928f9",
+   "started": "2026-12-28 01:41:50 AM CST",
+   "seconds": 18.8
+  },
+  {
+   "pack": "p000045",
+   "proteins": 20000,
+   "ids_sha256": "d48ea1bcb8035f89b8b58e9816f8409683ff0bf678ad42521636558822be02ea",
+   "started": "2026-12-28 01:41:50 AM CST",
+   "seconds": 18.4
+  },
+  {
+   "pack": "p000046",
+   "proteins": 20000,
+   "ids_sha256": "fc66d78c07815c3c94621fc53a4d0fac0ccf73323e05204149a91fdd09e27eed",
+   "started": "2026-12-28 01:41:50 AM CST",
+   "seconds": 17.3
+  },
+  {
+   "pack": "p000047",
+   "proteins": 20000,
+   "ids_sha256": "2024365419bddd3426c2277d2a91921b16e50fc2766e13435842d8fb79484dfb",
+   "started": "2026-12-28 01:41:50 AM CST",
+   "seconds": 17.3
+  },
+  {
+   "pack": "p000048",
+   "proteins": 14375,
+   "ids_sha256": "6b104810e5cec7e054a91512b5b41e9348cef9cf476c79cd2b46153249004495",
+   "started": "2026-12-28 01:42:06 AM CST",
+   "seconds": 14.0
+  }
+ ],
+ "result": {
+  "file": "functions.parquet",
+  "sha256": "91a85873c9848eafa83ee129db6a60bc67ee56f3dab5539005de720d6a712903",
+  "rows": 974375,
+  "named": 458738,
+  "hypothetical": 202117,
+  "blank": 313520,
+  "names_from_kmer_v2": 627457,
+  "names_from_kmer_v1": 33398,
+  "packs_failed": 0,
+  "note": "names_from_* include 'hypothetical protein'; sha256 is stored as 32 raw bytes; blank = no k-mer match, not proof that the function is absent"
+ },
+ "checks_after_the_run": {
+  "same_proteins_as_sent": true,
+  "proteins_also_in_the_84741_genome_run": 7458,
+  "of_these_with_another_name_or_stage": 0,
+  "selenocysteine": "286 proteins contain U: 210 named, 37 hypothetical, 39 blank. The same 286 with U written as X: 1 other name; with U written as C: 9 other names (compared in packs of the same 286).",
+  "repeatability": "The same pack gave the same names in every repeat. When a protein sits in a pack with other proteins, a weak kmer_v1 name (2 or 3 hits) can become blank, or the reverse. Per repeat, U-free controls: 0 to 4 of 1,000 names with 3 hits, 0 or 1 of 1,500 blanks, none of 500 names with 6 or more hits. U proteins: 2 of 286. Names with 4 or 5 hits were not tested, and names with 2 hits were not tested as a group."
+ }
+}

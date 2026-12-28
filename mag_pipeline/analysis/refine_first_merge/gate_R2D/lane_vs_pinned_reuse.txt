@@ -1,0 +1,23 @@
+equal    recruit/contig_assignments.pregate.tsv  A 84,085 B 84,085 only A 0 only B 0
+equal    recruit/contig_assignments.tsv  A 84,085 B 84,085 only A 0 only B 0
+equal    recruit/membership_gated.tsv  A 18,307 B 18,307 only A 0 only B 0
+equal    recruit/call_evidence.tsv  A 12,636 B 12,636 only A 0 only B 0
+equal    recruit/read_assignments.parquet  A 13,848,699 B 13,848,699 only A 0 only B 0
+equal    fragments/pool.tsv  A 83,084 B 83,084 only A 0 only B 0
+equal    fragments/e1/hits.paf.gz  A 1,572,329 B 1,572,329 only A 0 only B 0
+equal    fragments/e2/hits.tsv.gz  A 9,906 B 9,906 only A 0 only B 0
+equal    fragments/routing.tsv  A 83,084 B 83,084 only A 0 only B 0
+missing  clusters/work/contigs.paf.gz  
+missing  clusters/work/targets.tsv  
+missing  greedy/mag_credit.tsv  
+missing  greedy/clusters.tsv  
+missing  greedy/greedy_map.tsv  
+missing  greedy/fragment_clusters.parquet  
+missing  greedy/a1_fragments.parquet  
+missing  greedy/b1_fragments.parquet  
+missing  pool/cluster_qc.tsv  
+missing  pool/greedy_fold.tsv  
+missing  clearinghouse/contig_calls.tsv  
+differ   fragments/synth genomes  A 1279 B 1279 both 1279 equal 0 linked files 0 B reused 1270
+         of the 1279 keys whose files differ: masked equal 1279, content differs 0 {}; domain changes {'Bacteria -> Archaea': 409}; scientific_name changed 1169, taxonomy changed 1270, taxonomies copy differs 1269
+rc=0

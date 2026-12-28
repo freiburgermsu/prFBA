@@ -158,6 +158,21 @@ Step 8 and later are 113 of the 154 lane-hours.
 Reuse needs an edit to cluster.py (Andrew's approval) and works only with reference set (i), since a changed set shifts the split index.
 The saving is not measured; perhaps 20 to 30 lane-hours.
 
+## Addendum, 2026-12-28: the gate sample through the production lane
+
+Andrew approved the setup on 12-28 at 1:15 AM CST (via taxfold): production's reference set (choice 3(i)), new fetches in a separate cache, production's step-7 labels corrected in place, and the withdraw/trim rule.
+The gate sample then ran through the same lane (`mag_pipeline/tools/rf_lane.sh`) and code snapshot as the other 37 samples (`R2_restored_D_shore.rf_merged`, 2:05 to 4:49 AM CST, 164 min, 8.6 GB new on disk).
+
+| Check | Result |
+|---|---|
+| Lane vs the 12-27 pinned reuse run (`rf_pinned_reuse`), step 6 | identical: contig calls (84,085), gate, call evidence, 13,848,699 read calls |
+| Lane vs `rf_pinned_reuse`, step 7 | identical: pool, E1 (1,572,329 lines), E2, routing; all 1,279 genomes equal once the header fields are masked. The header fields differ only because production's labels were corrected in between (409 Bacteria -> Archaea) |
+| Spot check after step 7 | 20 of the 1,270 genomes linked from production rebuilt: 20 byte-identical |
+| Lane vs the unpinned 12-27 merged run (`.rf`, 12,845 references) | step 6 identical; step 7 differs only through 1914406.3 (6,190 E1 lines, 83 routing rows); step 8 and later differ as the 12-27 control did (contig map 11.8% of lines, member counts in most greedy clusters, 16 of 43,218 clearinghouse calls) |
+| MAGs | 41 (38 - 2 withdrawn + 5 added; 4 trimmed) |
+
+Records: `gate_R2D/lane_vs_pinned_reuse.{txt,json}`, `gate_R2D/lane_vs_rf1227.{txt,json}`; the lane's timing and disk tables are in the run's `logs/`.
+
 ## Notes
 
 - Step-6 scores of the added genomes: CheckM1 equals taxfold's table; CheckM2 and GUNC differ by up to 1.5 points (a DIAMOND batch effect). checkm1-fixed was not needed (no MAG's contigs changed between the first and last iteration).

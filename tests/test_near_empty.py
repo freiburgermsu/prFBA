@@ -187,6 +187,45 @@ def test_a_near_empty_built_rep_is_exempt_and_keeps_its_own_functions(w, tmp_pat
     assert fd == fk
 
 
+def test_the_build_names_the_reps_it_built_from_to_the_vote(w, tmp_path, monkeypatch):
+    """The exempt set is the ids the genome was BUILT from, passed down explicitly: leaving the
+    vote to read them back out of the reference dicts makes the exemption depend on a shape the
+    builder does not control."""
+    seen = {}
+    real = CV.vote_strings
+
+    def spy(*a, **kw):
+        seen["rep_ids"] = kw.get("rep_ids")
+        return real(*a, **kw)
+    monkeypatch.setattr(CV, "vote_strings", spy)
+    TV.build_one(w, str(tmp_path / "rid"), "asv_rep", ctx_of(w, "drop"))
+    assert seen["rep_ids"] == ["7.1"]           # not None: the kwarg is passed, not inferred
+
+
+def test_an_asv_whose_vote_won_nothing_still_carries_the_rules_counts(tmp_path):
+    """The vote can run, drop a near-empty relative and still reach no value at q >= 0.5. That
+    raise is the builder's own, not the vote's, so it has to carry the counts across as well or
+    the run total loses the ASV."""
+    feats = {"1.1": [("Uno", 1)], "2.1": [("Dos", 2)], "3.1": [("Tres", 3)],
+             "7.1": [(THETA, None), (IOTA, None)]}        # three disjoint relatives: every q <= 1/3
+    audit = {"asv_thin": TV.record(
+        [TV.sel("1.1", 0.99, "Sp one", 1)],
+        [TV.dec(1, "1.1", 0.99, "Sp one"), TV.dec(2, "2.1", 0.99, "Sp two"),
+         TV.dec(3, "3.1", 0.99, "Sp three"), TV.dec(4, "7.1", 0.99, "Sp seven")])}
+    w2 = TV.make_world(tmp_path, feats=feats, audit=audit, name="thin")
+    st = F.FunctionStore(dirs=[w2["records"]], index=w2["index"], log=None, accept=("bvbrc",))
+    st.ensure(sorted(feats))
+    ctx = BSG.ContentContext("vote", store=st, key="role", near_empty="drop")
+    e = TV.build_one(w2, str(tmp_path / "th"), "asv_thin", ctx)
+    c = e["content"]
+    assert not c["applied"] and "the vote produced no feature" in c["reason"]
+    assert c["near_empty"] == "drop" and c["n_refused_near_empty"] == 1
+    assert c["refused_near_empty"] == ["7.1"] and c["n_near_empty_reps"] == 0
+    out = CV.counts([e])
+    assert out["n_relatives_refused_near_empty"] == 1
+    assert out["n_asvs_not_voted_with_a_refused_near_empty_relative"] == 1
+
+
 def test_a_default_builds_abstention_text_is_the_one_it_had_before_the_rule(tmp_path):
     """The reason text goes into the manifest entry and from there into the uploaded object, so
     a build that did not ask for the rule must not mention it."""

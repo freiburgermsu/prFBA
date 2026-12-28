@@ -33,6 +33,9 @@ TABLES = [
     "greedy/a1_fragments.parquet", "greedy/b1_fragments.parquet",
     "pool/cluster_qc.tsv", "pool/greedy_fold.tsv",
     "clearinghouse/contig_calls.tsv",
+    # added 2026-12-28 (the manuscript session's review): the read profile, where production and the pinned control
+    # differ in one row (two equally scoring references in two sylph databases)
+    "clearinghouse/reads/profile_joint.tsv", "clearinghouse/reads/read_taxonomy.tsv",
 ]
 BIG = ["clusters/work/reads.paf.gz"]
 HEADER = ("taxonomy", "scientific_name", "domain", "warnings")
@@ -197,6 +200,9 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--big", action="store_true", help="also compare the step-8 read PAF (GBs)")
     x = ap.parse_args(argv)
+    for d in (x.a, x.b):          # the gate test runs were deleted on 2026-12-28: a missing run must not overwrite a record
+        if not os.path.isdir(d):
+            raise SystemExit(f"compare_runs: {d} is not a folder; nothing written")
     res = []
     for rel in TABLES + (BIG if x.big else []):
         r = compare_table(x.a, x.b, rel)

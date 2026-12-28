@@ -12,9 +12,9 @@ No other sample has started.
   The merged run keeps 32 production MAGs unchanged, trims 4, withdraws 2 and adds 5 (38 -> 41 MAGs).
   It links 1,263 of 1,276 step-7 genomes from production and rebuilds 13.
 - **Today's code reproduces production exactly.**
-  Given production's reference set (12,844 genomes), every table from step 6 to the clearinghouse is identical, including the step-8 read map (48.8 million lines).
-  The only difference is in the step-7 genomes' header fields (taxonomy, scientific name, domain), which the converter has written differently since its 12-16 fix.
-  Without that pin, the one reference genome fetched for an added MAG changes 12% of the lines of the step-8 contig map.
+  Given production's reference set (12,844 genomes), every table from step 6 to the clearinghouse is identical, including the step-8 read map (48.8 million lines), except one row of the clearinghouse read profile (see Corrections).
+  Otherwise the only difference is in the step-7 genomes' header fields (taxonomy, scientific name, domain), which the converter has written differently since its 12-16 fix.
+  Without that pin, the one reference genome fetched for an added MAG changes some step-8 hit of 2,071 of the 23,511 contigs with hits in both runs (1.9% of the step-8 contig map's lines; 12.4% when the lines are compared as written, see Corrections).
 - **Reuse saves disk, not time.**
   Each sample still takes about 2.5 to 7 hours, because steps 8 to the clearinghouse are recomputed in full.
   For the 37 samples that change (SF2_C_D1 gains nothing), that is about 154 lane-hours: about 2.2 days at 3 lanes on FM.
@@ -24,6 +24,18 @@ No other sample has started.
   Even with reuse, the 37 samples need about 420 GB on /mnt/hot and /mnt/cold together, and 382 GB are free.
   Without reuse they need about 980 GB.
 - **Five decisions for Andrew** (end of this report): the genome headers, where the disk comes from, the reference set, the shared reference cache, and the withdraw/trim rule.
+
+## Corrections (2026-12-28, after the manuscript session's review of the raw runs)
+
+- **"Every table" has one exception.** `compare_runs.py` did not compare the clearinghouse read profile. In `clearinghouse/reads/profile_joint.tsv` and `read_taxonomy.tsv`, production names GTDB's GCA_963783355.1 and the pinned control names MGnify's MGYG000495493 for the same profile row (ANI 96.55, sequence abundance 0.0339, taxonomic abundance 0.2978, containment 1008/18725), so the read summary counts 81 GTDB and 77 novel-database genomes instead of 82 and 76. This is most likely a tie between two equally scoring references in two sylph databases (inferred). Production, the unpinned control and both merged runs name the GTDB genome. `compare_runs.py` compares both files since 2026-12-28. Record: `gate_R2D/raw_run_residue.txt`.
+- **"17 of 44,024 clearinghouse calls differ"** means 17 contigs (no-hit in both databases) leave the clearinghouse list; no call of the 44,007 shared contigs changes. The 44,024 are the contigs searched in the clearinghouse. They leave because they now hit the added reference: 16 are clustered at step 8 into the cluster on 1914406.3 (best identity 0.73 to 0.98; in production all 17 are step-8 no-hit) and 1 (NODE_74296) is routed at step 7 to frag.1914406.3 (E1 family, identity 0.8058; e1_no_hit in production). Twelve of the 16 also change only their step-7 reason, from e1_no_hit to e1_low_coverage or e1_low_identity. Record: `gate_R2D/raw_run_residue_more.txt`, part F2.
+- **Greedy genomes of the unpinned control.** 13,099 of 13,985,618 fragments change greedy genome when clusters are matched by their top reference genomes as a set, over the 13,985,609 fragments both runs hold (the manuscript's rule); comparing top_gids as written and counting production's 9 extra fragments gives 13,656 (`raw_run_residue.txt`, part E). Both give 11,118 into the one cluster on 1914406.3. The extra reference also changes which cluster genome is pooled: greedy.0009 on 1914406.3 (CheckM2 89.22/4.91) instead of greedy.0059 on 2182432.10 (84.53/9.39). Record: `raw_run_residue_more.txt`, parts E2 and I.
+- **The GTDB-only read profile** (`clearinghouse/reads/profile_gtdb_r232.tsv`, 96 rows) of the pinned arm equals production's, byte for byte once the run folder in its path column is swapped (part H).
+- **Test 1's arms.** Step 6 was recomputed in the unpinned control and copied into the pinned arm. The pinned arm imported production's clearinghouse contig search after a check that the queries were identical; the search was rerun on poplar only in the unpinned control.
+- **Production's step 7** was written from 2026-12-11 10:58 AM to 2026-12-16 4:55 AM CST, not all on 12-15.
+- **Stronger reuse check.** Every genome the production lane linked equals the pinned full rebuild byte for byte, labels included (`gate_R2D/raw_run_residue.txt`, part B).
+- **38 samples** gain genomes (the gate sample and 37 others); 37 is the number of lanes after the gate sample.
+- **"12% of the step-8 contig map"** counts lines as written. The map names each query by its index in the contig pool (c0, c1, ...), and the control's pool lost 9 contigs and gained 7, which renumbers 27,770 contigs. Matched by contig name, 29,903 of production's 1,555,973 lines (1.9%) and 15,024 of the control's 1,541,094 differ; of the 23,544 contigs with hits in either run, 23,511 have hits in both, and 2,071 of those change some line (1,533 of them with a hit on 1914406.3), 7 contigs with hits left the control's pool and 26 gain hits (7 new to the pool, 25 with a hit on 1914406.3); 382 of the 2,071 differ only in MAPQ or tags. The read map's 1.08% is real: its read pool is identical. Record: `gate_R2D/raw_run_residue_more.txt`, part J (found by the second pre-deletion check, 12-28).
 
 ## What ran
 
@@ -43,10 +55,10 @@ The reference set (REFDB) is every genome in that cache, so it grows whenever a 
 | Check | Result |
 |---|---|
 | Control vs production, step 6 (contig calls, gate, 14,095,767 read calls, today's read classifier) | identical |
-| Control vs production, step 7 | E1 differs for 1,685 of the queries (1,300 of them hit 1914406.3; the rest change because one more genome shifts the split index); 86 of 84,007 routing rows differ (83 involve 1914406.3) |
+| Control vs production, step 7 | E1: 6,326 of production's 1,583,367 lines and 6,292 of the control's differ, for 1,685 queries; for 1,300 of them a differing control line is on 1914406.3 (the rest most likely change because one more genome shifts the split index; inferred). Routing: 86 of 84,007 rows differ; 83 of these fragments have an E1 line on 1914406.3 in the control, and 34 of the control's rows name it as genome or in the reason; 41 change the fragment's genome (16 of them also its route), the other 45 only the reason text (`raw_run_residue_more.txt`, part G) |
 | Pinned arm vs production, step 7 | E1 (1,583,367 lines), E2, pool and routing identical; all 1,281 genomes identical once the header fields are masked |
 | Pinned arm vs production, steps 8 to clearinghouse | identical: step-8 contig map (1,555,973 lines) and read map (48,824,037), greedy (6,840 clusters, 38 MAG credit rows, 13,985,618 fragment rows), pool QC, clearinghouse calls (44,024); production's saved contig-search tables accepted for its queries |
-| Control vs production, steps 8 to clearinghouse | 12% of the step-8 contig map's lines (any changed field), 10 of 38 MAG credit rows and 17 of 44,024 clearinghouse calls differ; the control and the pinned arm run the same code, so the extra reference genome causes all of it |
+| Control vs production, steps 8 to clearinghouse | 1.9% of the step-8 contig map's lines by contig name (12.4% as written: queries are named by pool index, see Corrections), 10 of 38 MAG credit rows and 17 of 44,024 clearinghouse calls differ; the control and the pinned arm run the same code, so the extra reference genome causes all of it |
 | Merged vs control, step 7 | 1,274 shared genomes, all identical once the header fields are masked; the 11 it rebuilt are byte-identical to the control's (their provenance records differ only in key order) |
 | Merged step 6, then step 7 with reuse AND production's reference set (`rf_pinned_reuse`; the setup of choice 3(i)) | works: 1,270 of 1,279 genomes linked, 9 rebuilt, 0.61 GB new on disk (16.9 GB apparent), 20 min, 38 GB peak. Against the unpinned merged run, 83 of 83,084 routing rows differ: 40 change the fragment's genome (16 of them also its route; 33 rows had 1914406.3), 43 only the reason text. The MAGs and the pool are the same |
 | Header rewrite (option C) on production's genomes vs the control's rebuild | 1,278 of 1,278 byte-identical |
@@ -143,7 +155,7 @@ The other 37 samples, projected the same way (new outputs go to the disk of the 
    - moving data to TF's main disk (414 GB free; not the 8 TB drive) or to poplar scratch.
 3. **Reference set for the 37 samples.**
    - (i) Production's 12,844 genomes: the gate shows this reproduces production exactly, so every difference in the new runs comes from the merge itself. It leaves out the references fetched for the added genomes. In the gate sample that changes the genome of 40 unbinned fragments (of 83,084) against the unpinned merged run; the MAGs themselves are not affected. Tested together with reuse: it works (row above).
-   - (ii) One fixed list for all samples: production's plus every reference the 37 preps fetch. This is production's own rule (every genome in the cache), so the added genomes' references are searched too. About 12% of the step-8 contig map then shifts in every sample, as in the control, because the split index changes.
+   - (ii) One fixed list for all samples: production's plus every reference the 37 preps fetch. This is production's own rule (every genome in the cache), so the added genomes' references are searched too. About 2% of the step-8 contig map's lines (12% as written) then change in every sample, as in the control.
    - Either way the list is fixed before the 37 runs start (all preps first), and the gate sample's merged run is redone with it (2.7 h).
    - I lean to (i): what the 265 genomes change can then be read directly, and it is the setting the gate verified. Growing the reference set can come later as its own step (for example with the novel-database rebuild).
 4. **The shared reference cache.**
@@ -161,14 +173,14 @@ The saving is not measured; perhaps 20 to 30 lane-hours.
 ## Addendum, 2026-12-28: the gate sample through the production lane
 
 Andrew approved the setup on 12-28 at 1:15 AM CST (via taxfold): production's reference set (choice 3(i)), new fetches in a separate cache, production's step-7 labels corrected in place, and the withdraw/trim rule.
-The gate sample then ran through the same lane (`mag_pipeline/tools/rf_lane.sh`) and code snapshot as the other 37 samples (`R2_restored_D_shore.rf_merged`, 2:05 to 4:49 AM CST, 164 min, 8.6 GB new on disk).
+The gate sample then ran through the same lane (`mag_pipeline/tools/rf_lane.sh`) and code snapshot as the other 37 samples (`R2_restored_D_shore.rf_merged`, 2:05 to 4:49 AM CST, 164 min, 8.8 GB (8.2 GiB) new on disk).
 
 | Check | Result |
 |---|---|
 | Lane vs the 12-27 pinned reuse run (`rf_pinned_reuse`), step 6 | identical: contig calls (84,085), gate, call evidence, 13,848,699 read calls |
 | Lane vs `rf_pinned_reuse`, step 7 | identical: pool, E1 (1,572,329 lines), E2, routing; all 1,279 genomes equal once the header fields are masked. The header fields differ only because production's labels were corrected in between (409 Bacteria -> Archaea) |
 | Spot check after step 7 | 20 of the 1,270 genomes linked from production rebuilt: 20 byte-identical |
-| Lane vs the unpinned 12-27 merged run (`.rf`, 12,845 references) | step 6 identical; step 7 differs only through 1914406.3 (6,190 E1 lines, 83 routing rows); step 8 and later differ as the 12-27 control did (contig map 11.8% of lines, member counts in most greedy clusters, 16 of 43,218 clearinghouse calls) |
+| Lane vs the unpinned 12-27 merged run (`.rf`, 12,845 references) | step 6 identical; step 7 differs only through 1914406.3 (6,190 E1 lines, 83 routing rows); step 8 and later differ as the 12-27 control did (contig map 11.8% of lines as written, with queries named by pool index; not recounted by contig name, both runs are kept; member counts in most greedy clusters, 16 of 43,218 clearinghouse calls) |
 | MAGs | 41 (38 - 2 withdrawn + 5 added; 4 trimmed) |
 
 Records: `gate_R2D/lane_vs_pinned_reuse.{txt,json}`, `gate_R2D/lane_vs_rf1227.{txt,json}`; the lane's timing and disk tables are in the run's `logs/`.
@@ -180,4 +192,4 @@ Records: `gate_R2D/lane_vs_pinned_reuse.{txt,json}`, `gate_R2D/lane_vs_rf1227.{t
 - The merged runs hard-link production's step-7 genomes, so the two stay coupled: deleting or compressing one copy frees nothing while the other exists.
 - A pinned step 7 (`--refdb-gids`) records itself as a pilot, and step 8 refuses a pilot unless `--allow-partial-step7` is given (recorded). Choice 3(i) would use this for every sample.
 - The pinned arm took the same time as the control (step 7 27.5 min, step 8 64.8, greedy 14.6, cluster-pool 19.7, clearinghouse 8.7) and needed no poplar search.
-- Records: `gate_R2D/` (comparisons, among them `pinned_vs_production.json` and `pinned_reuse_step7.json`; `gate_numbers.json`, `project_38.json`); scripts `compare_runs.py`, `gate_numbers.py`, `project_38.py`, `header_redo.py`; lane `mag_pipeline/tools/rf_lane.sh`.
+- Records: `gate_R2D/` (comparisons, among them `pinned_vs_production.json` and `pinned_reuse_step7.json`; `gate_numbers.json`, `project_38.json`); scripts `compare_runs.py`, `gate_numbers.py`, `project_38.py`, `header_redo.py`; lane `mag_pipeline/tools/rf_lane.sh`. The `gate_R2D/` outputs are frozen records of test runs deleted on 2026-12-28: do not rerun these scripts into it (see "Frozen records" in `VALIDATION_FOR_PAPER_AND_SLIDES.md`).

@@ -1,0 +1,31 @@
+
+[pipeline 2026-12-27 02:37:02 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster-pool --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8 --clusters-subdir greedy
+[magp 2026-12-27 02:37:37 CST cluster-pool] 6,836 built cluster genomes; 3,181 have member contigs (0 on a MAG's reference)
+[magp 2026-12-27 02:37:37 CST runs] pool/ placed beside clusters/: /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool -> /mnt/hot/magp_rf/R2_restored_D_shore.rf_control/pool
+[magp 2026-12-27 02:37:39 CST run] run: checkm2 predict --input /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/cluster_bins -x fa --output-directory /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/qc/checkm2/out --threads 8 --database_path /home/freiburger/Documents/salterns_rollout_local/refdata/checkm2/CheckM2_database/uniref100.KO.1.dmnd --tmpdir /tmp/ro_1c8e55e611 --allmodels --force
+[magp 2026-12-27 02:45:36 CST run] run: gunc run --input_dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/cluster_bins --file_suffix .fa --db_file /home/freiburger/Documents/salterns_rollout_local/refdata/gunc/gunc_db_progenomes2.1.dmnd --threads 8 --out_dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/qc/gunc --temp_dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/qc/gunc/tmp --contig_taxonomy_output --detailed_output
+[magp 2026-12-27 02:57:09 CST cluster-pool] fold labels: {"not_candidate": 6814, "kept:qc_passed": 0, "folds": 7, "folds:no_pooled_target": 15} -> /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/greedy_fold.tsv
+[magp 2026-12-27 02:57:09 CST cluster-pool] pool: 27 MAGs + 2 cluster genomes (0 on a MAG's reference)
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster-pool --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8 --clusters-subdir greedy"
+	User time (seconds): 5770.71
+	System time (seconds): 383.75
+	Percent of CPU this job got: 509%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:08.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9339380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 54
+	Minor (reclaiming a frame) page faults: 121964244
+	Voluntary context switches: 2758260
+	Involuntary context switches: 44265
+	Swaps: 0
+	File system inputs: 363472
+	File system outputs: 10667000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

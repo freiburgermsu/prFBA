@@ -1,0 +1,129 @@
+{
+ "gate_sample": "R2_restored_D_shore",
+ "pinned": {
+  "tables": 21,
+  "equal": 21,
+  "references": 12844,
+  "contig_map": 1555973,
+  "read_map": 48824037,
+  "read_calls": 14095767,
+  "greedy_clusters": 6840,
+  "clearinghouse_calls": 44024,
+  "genomes": 1281,
+  "genomes_equal_masked": 1281
+ },
+ "one_more_reference": {
+  "references": 12845,
+  "equal": 7,
+  "tables": 20,
+  "contig_map_share": 0.12408698608523412,
+  "credit_rows": 10,
+  "credit_rows_of": 38,
+  "calls": 17,
+  "calls_of": 44024
+ },
+ "reuse": {
+  "shared": 1274,
+  "linked": 1263,
+  "equal_masked": 1274
+ },
+ "lane": {
+  "tables": 9,
+  "equal": 9,
+  "genomes": 1279,
+  "genomes_equal_masked": 1279
+ },
+ "labels": {
+  "built": 44626,
+  "equal": 44599,
+  "skipped": 27,
+  "other": 0,
+  "samples": 39,
+  "name_same": 2725,
+  "name_descendant": 36300,
+  "name_placeholder": 4762,
+  "name_other": 786,
+  "name_ancestor": 10,
+  "name_unknown": 16,
+  "domain_moves": {
+   "Bacteria -> Archaea (the old lineage already named it)": 9264,
+   "Bacteria -> Archaea": 64,
+   "Bacteria -> Unknown": 16
+  }
+ },
+ "added": {
+  "genomes": 265,
+  "samples": 38,
+  "samples_all": 39
+ },
+ "final_run": {
+  "linked": 1270,
+  "byte_identical": 1270,
+  "read_tables": {
+   "profile_gtdb_r232.tsv": {
+    "rows": 96,
+    "rows_rebuild": 96,
+    "differ": 0,
+    "differ_rebuild": 0
+   },
+   "profile_joint.tsv": {
+    "rows": 158,
+    "rows_rebuild": 158,
+    "differ": 1,
+    "differ_rebuild": 1
+   },
+   "read_taxonomy.tsv": {
+    "rows": 256,
+    "rows_rebuild": 256,
+    "differ": 1,
+    "differ_rebuild": 1
+   }
+  }
+ },
+ "mags": {
+  "before": 1051,
+  "before_hq": 505,
+  "after": 1316,
+  "after_hq": 514,
+  "added": 265,
+  "added_keep": 264,
+  "added_hq": 9,
+  "now_pass": 1,
+  "merged_samples": 38
+ },
+ "gate_mags": {
+  "before": 38,
+  "unchanged": 32,
+  "trimmed": 4,
+  "withdrawn": 2,
+  "added": 5,
+  "after": 41,
+  "source": "GATE_R2D_REPORT.md"
+ },
+ "spot": {
+  "R1_A_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 315,
+   "recorded": "2026-12-28 08:43:40 CST"
+  },
+  "R2A_A_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 907,
+   "recorded": "2026-12-28 08:59:20 CST"
+  },
+  "R2_restored_D_shore": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1270,
+   "recorded": "2026-12-28 02:54:28 CST"
+  },
+  "SF2_A_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 925,
+   "recorded": "2026-12-28 09:07:35 CST"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+
+[pipeline 2026-12-27 11:18:40 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline fragments --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse --threads 8 --skip-reads --reuse-from /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031 --reuse-accept-code mag_pipeline/synth.py --reuse-accept-code build_synthetic_genomes.py --reuse-accept-code pfunc_estimator.py --reuse-accept-code bvbrc_to_kbase_genome --refdb-gids /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse/production_refdb_gids.txt
+[magp 2026-12-27 11:18:43 CST fragments] recruit-qc gate applied (gate.json 2026-12-27 00:01:38 CST; reverted 4 MAGs): MAG basis final/bins+recruit/bins_gated; 847 GATE_REVERTED step-6 rows, 847 of them in the pool
+[magp 2026-12-27 11:18:45 CST fragments] pool: 83084 leftover contigs, 83084 routed ({'e1': 62045, 'e2': 21039})
+[magp 2026-12-27 11:18:46 CST fragments] E1 minimap2: 222 GB available (need ~29.2, keep 20)
+[magp 2026-12-27 11:18:46 CST fragsearch] run: /home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2 -x map-ont -c -N 1000 -p 0.2 -t 8 -I 4G --split-prefix /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse/fragments/e1/.mm2split.1086514/part - /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse/fragments/queries_e1.fa  [stdin: 12844 target files]
+[magp 2026-12-27 11:34:48 CST fragsearch] minimap2 done: 1572329 PAF lines in 961.4 s (peak child RSS 30.51 GB)
+[magp 2026-12-27 11:34:48 CST fragments] E2 skani: 221 GB available (need ~38.0, keep 20)
+[magp 2026-12-27 11:34:48 CST run] run: /home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/bin/skani search -d /home/freiburger/Documents/prFBA/skani_db/skani_gtdb_r226-v0.3 --qi --short-header -q /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse/fragments/queries_e2.fa -o /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse/fragments/e2/hits.tsv.gz.raw.1086514 -t 8 --min-af 0
+[magp 2026-12-27 11:36:44 CST fragsearch] skani search done: 9906 rows in 116.4 s
+[magp 2026-12-27 11:37:27 CST refs] loading GTDB->BV-BRC map /home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/reference_maps/gtdb_r226_acc_to_bvbrc.tsv.gz
+[magp 2026-12-27 11:37:28 CST refs] loading GTDB r226 taxonomy
+[magp 2026-12-27 11:37:33 CST] reuse: build code differs from /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031's, accepted: ['build_synthetic_genomes.py', 'bvbrc_to_kbase_genome', 'mag_pipeline/synth.py', 'pfunc_estimator.py']
+[magp 2026-12-27 11:37:36 CST step1] R2_restored_D_shore__frag.1121016.3: built tier=genus n=1 features=2178
+[magp 2026-12-27 11:37:38 CST step1] R2_restored_D_shore__frag.113395.3: built tier=family n=1 features=2803
+[magp 2026-12-27 11:37:51 CST step1] R2_restored_D_shore__frag.1869227.7059: built tier=species n=1 features=1221
+[magp 2026-12-27 11:38:02 CST step1] R2_restored_D_shore__frag.2053492.154: built tier=family n=1 features=2175
+[magp 2026-12-27 11:38:04 CST step1] R2_restored_D_shore__frag.2099376.6: built tier=family n=1 features=1588
+[magp 2026-12-27 11:38:04 CST step1] R2_restored_D_shore__frag.2099678.96: built tier=family n=1 features=1401
+[magp 2026-12-27 11:38:13 CST step1] R2_restored_D_shore__frag.2678685.3: built tier=genus n=1 features=2758
+[magp 2026-12-27 11:38:15 CST step1] R2_restored_D_shore__frag.2724193.3: built tier=family n=1 features=1421
+[magp 2026-12-27 11:38:36 CST step1] R2_restored_D_shore__frag.421628.6: built tier=family n=1 features=1910
+[magp 2026-12-27 11:38:44 CST fragments] genomes: 1279 keys, 9 built now, 1270 linked from /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031 (not linked: {'source gene DNA written since the build': 1, 'record differs': 6, 'new key': 2})
+[magp 2026-12-27 11:38:45 CST fragments] routing: {'pool': 68242, 'own_genome': 14842}; genomes 1279 keys (1279 built); stages run now: ['pool', 'e1', 'e2', 'build']
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.1121016.3.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.113395.3.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.1869227.7059.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.2053492.154.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.2099376.6.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.2099678.96.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.2678685.3.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.2724193.3.json
+  Taxonomy saved to taxonomies/R2_restored_D_shore__frag.421628.6.json
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline fragments --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse --threads 8 --skip-reads --reuse-from /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031 --reuse-accept-code mag_pipeline/synth.py --reuse-accept-code build_synthetic_genomes.py --reuse-accept-code pfunc_estimator.py --reuse-accept-code bvbrc_to_kbase_genome --refdb-gids /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_pinned_reuse/production_refdb_gids.txt"
+	User time (seconds): 3663.07
+	System time (seconds): 289.53
+	Percent of CPU this job got: 327%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:05.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 37813832
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 31909
+	Minor (reclaiming a frame) page faults: 100939318
+	Voluntary context switches: 11250974
+	Involuntary context switches: 21876
+	Swaps: 0
+	File system inputs: 32519344
+	File system outputs: 3190048
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

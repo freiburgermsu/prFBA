@@ -1,0 +1,2 @@
+[magp 2026-12-27 00:47:49 CST recruit] reusing DB /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db
+[magp 2026-12-27 00:48:29 CST recruit] R2_restored_D_shore: reads imported (gpu backend on frankensteinsmonster) {'UNCLASSIFIED': 13266278, 'LOW_IDENTITY': 608584, 'DECOY': 39337, 'RECRUITED': 167585, 'CLUSTER_CREDIT': 11720, 'AMBIGUOUS': 2263}

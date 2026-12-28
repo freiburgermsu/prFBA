@@ -1,0 +1,28 @@
+
+[pipeline 2026-12-26 23:17:56 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline recruit --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8
+[magp 2026-12-26 23:17:57 CST run] run: /home/freiburger/Documents/py_venv/bin/python /home/freiburger/Documents/prFBA/mag_read_lca.py --minimap2 /home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2 build --genomes /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db/inputs/mags --genomes /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db/inputs/refs --mags /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db/inputs/mags --taxonomy /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db/inputs/lineages.json --genome-groups /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db/inputs/groups.json --preset asm20 --threads 8 --out /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db
+[magp 2026-12-26 23:18:14 CST run] run: /home/freiburger/Documents/py_venv/bin/python /home/freiburger/Documents/prFBA/mag_read_lca.py --minimap2 /home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2 classify --db /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db --reads /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/contigs/pool.fa --out /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/contigs/contigs --backend cpu --preset asm20 --threads 8 --gz
+[magp 2026-12-26 23:18:49 CST recruit] R2_restored_D_shore: 85008 pool contigs; RECRUITED 1727, CLUSTER_CREDIT 97, AMBIGUOUS 43, LOW_IDENTITY 8632, LOW_COVERAGE 428, DECOY 1097, REMOVED_RETURN_BLOCKED 2, COMP_COV_OUTLIER 399, UNCLASSIFIED 72583
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline recruit --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8"
+	User time (seconds): 139.40
+	System time (seconds): 11.57
+	Percent of CPU this job got: 281%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:53.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4439028
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 2438348
+	Voluntary context switches: 2190
+	Involuntary context switches: 25299
+	Swaps: 0
+	File system inputs: 164368
+	File system outputs: 2286336
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

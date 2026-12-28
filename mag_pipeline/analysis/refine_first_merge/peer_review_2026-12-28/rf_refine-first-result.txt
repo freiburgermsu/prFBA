@@ -1,0 +1,150 @@
+[0] Production today: 1,394 final MAGs in 39 samples, 1,054 KEEP (259 in the ten pilot samples), 505 HQ. Three KEEP MAGs fall under the new CheckM1 limit, so 1,051 remain; none of the three is HQ.
+   REC Recounted from the 39 production runs' final/refine_summary.tsv and final/qc/checkm1/qa.tsv: 1,394 / 1,054 / 259 / 505. CheckM1 completeness below 30: R2A_B_H2O maxbin2.Bin.005 (16.30%, 115 kb), SF2_C_H2O metabat2.bin.058 (15.44%, 421 kb), SF2_B_H2O maxbin2.Bin.006 (18.58%, 2.00 Mbp). 1,054 - 3 = 1,051.
+   DISC None in the counts. The three leave because of the CheckM1 limit alone, not because of anything the second round found. None of the three has a reference. The same limit would take 2 of the 935 initially passing bins out (935 to 933), which matters if the paper restates 935 to 1,054. refine_summary.tsv shows 26.28% CheckM2 completeness for Bin.005 because that column holds the same-model value; the KEEP decision used 51.39% (iter5/qc/qc.tsv).
+[1] Pilot, ten samples, today's 259 MAGs held fixed: choose then refine adds 58, wider candidates without refining adds 62, refine first then DAS Tool adds 87, refine first then direct CheckM2+GUNC choice adds 149.
+   REC Recounted from pilot/<S>/arm/{F0,F1n_das,F1_das,F1_cg}/kept.json: 317, 321, 346 and 408 genomes kept, i.e. +58, +62, +87, +149. Every added genome's keep decision was re-derived from the runs' qc.tsv and score tables (0 without support), no contig is in two genomes of an arm, and all 259 MAGs have unchanged contig sets. Medians of the added genomes: 73.2/3.5, 71.8/3.8, 72.0/3.9, 62.4/3.5 (% complete / % contaminated).
+   DISC Counts match. The report's split of the 29 extra genomes ('about 25 from refining and 4 from more candidates') is loose: the 58 already includes refinement after the choice (54 before it), while the 62 has no refinement and drops every bin failing the keep rule, not only GUNC failures. Unrefined against unrefined, the wider candidates add 8 (54 to 62).
+[2] Refine first wins in 9 of 10 samples and ties in the tenth; earlier five 43 against 27, fresh five 44 against 31; the advantage is 23 to 29 genomes when any one sample is left out.
+   REC From kept.json, refine first / choose first: R1_A_D1 17/12, R1_C_H2O 10/9, R2A_A_D2 3/1, R2A_B_H2O 8/2, R2_B_D1 11/7, R2_C_D2 10/7, R2_restored_C_black 11/9, R2_restored_H2O 2/2, SF2_A_H2O 6/4, SF2_C_H2O 9/5. Sums 43/27 and 44/31; leave-one-out 23 to 29.
+   DISC none
+[3] From scratch (refine all, DAS Tool, then a second round): 337 genomes, 87 added and 9 of the 259 lost.
+   REC R2_das/kept.json holds 337 genomes. For 9 production MAGs no kept genome holds half of the sequence (R1_A_D1 two, SF2_A_H2O three, one each in R1_C_H2O, R2A_A_D2, R2A_B_H2O, R2_B_D1). 87 added taken from pilot_summary.tsv (38 new + 49 rescued) and consistent with 337 - 250.
+   DISC None in the count. One of the 9 'lost' MAGs is R2A_B_H2O maxbin2.Bin.005, the 115-kb fragment that the CheckM1 limit now removes anyway, so by today's keep rule the loss is 8.
+[4] CheckM1 (at least 50% complete, under 10% contaminated) agrees for 79 of the 87 and 48 of the 58; for the direct choice, 107 of 149, and 14 of those have almost no marker genes.
+   REC Recounted from ~/magp_refine_first/verify/checkm1/qa.tsv by genome hash: 79/87, 48/58, 107/149; 14 of the 149 are under 10% complete by CheckM1.
+   DISC Counts match, but the report's 'all near the limits' for the 8 failures is too kind: completeness 43.1, 47.1, 49.2 and 49.7%, contamination 12.3, 13.2, 13.5 and 15.6%.
+[5] Refinement turned 78 of 764 failing candidates into passing ones in the pilot; 349 of the 764 have no reference.
+   REC Recounted from iteration-0 and accepted-iteration qc.tsv of all pilot F1 runs: 984 candidates, 220 pass before and 293 after, 78 fail-to-pass, 5 pass-to-fail, 349 of the 764 without a reference. All 39 samples: 3,433 candidates, 728 pass before and 966 after, 261 of 2,705 rescued (9.6%), 23 pass-to-fail, 1,418 of 2,705 without a reference. Of the 265 kept genomes, 187 came from candidates that passed already and 78 from rescued ones; refinement removed contigs from 227.
+   DISC None. The all-39 totals and the 187/78 split are not in RESULT_ALL39.md and are worth giving.
+[6] All 39 samples: 267 genomes found, 1 fails GUNC at production's setting, 1 is under 30% complete by CheckM1, 265 pass; 1,051 + 265 = 1,316 (+25%).
+   REC From F1_das/kept.json of all 39 samples, the eval/fa FASTAs, both GUNC block-2.0 tables and both CheckM1 tables: 267 (87 + 180); SF2_A_D1 mb1500_Q.bin.1_sub fails GUNC (CSS 0.45); R2_A_D2 mb1500_Q.bin.24 has CheckM1 23.99%; 265 = 87 + 178. All 39 rows of the per-sample table match, 586.0 Mbp added.
+   DISC NOT IN ANY REPORT: when the merge step re-scored the same FASTAs with production's settings (salterns_rf/*.rf_prep), 264 of the 265 pass. R1_C_D1 metabat2.bin.027 drops from 50.12% to 49.78% CheckM2 completeness. In the same pass one failing production bin that lost shared contigs, SF2_C_H2O metabat2.bin.023_sub, now passes (78.0% / 5.0%, CheckM1 58.0%). The 38 merged runs' starting tables plus SF2_C_D1's 8 MAGs still total 1,316 KEEP (1,051 + 264 + 1), by coincidence. 'All 265 pass the keep rule' is true only for the selection run's scores.
+[7] 8 of the 265 are high quality.
+   REC Recounted: 8 with completeness >= 90 and contamination < 5 (4 pilot, 4 other), before the swap.
+   DISC The approved swap makes it 9: mx1000_Q.Bin.046 is 90.48% / 1.28% and replaces a genome of 82.8% / 6.4%. The merge preps confirm 9 HQ among the added genomes and 514 in all (505 + 9). State '8 before the swap, 9 as adopted'.
+[8] The added genomes are weaker than today's MAGs: medians 72% complete / 4% contaminated against 92% / 2%.
+   REC Added 265: 71.77% / 3.63%; today's 1,051 by their own accepted scores: 91.63% / 2.03%. CheckM1 medians of the added: 71.4% / 3.9%. 24 of the 265 lie at 50 to 55% CheckM2 completeness and 11 are under 600 kb.
+   DISC none
+[9] 226 of the 265 also meet 50% / 10% by CheckM1 (85%; today's MAGs 94%); 24 are at least 10% contaminated by CheckM1.
+   REC 226 of 265; 989 of 1,051 today (94.1%); 24 at or above 10% contamination (4 pilot, 20 other), maximum 17.55%, against 36 of 1,051 today; 15 of the 265 are under 50% complete; the minimum is 36.2%.
+   DISC none; both counts also hold after the swap
+[10] The 265 are 202 species, 84 of them new to the 39-sample set (406 to 490).
+   REC Own greedy clustering of the raw skani table (all39/summary/species/skani.tsv; ANI >= 95 over at least half of either genome, production MAGs first): 406, 490, 202, 84 new, with 89 genomes in the new species. Connected components also give 84 new (404 to 488). At 30% aligned fraction 71 are new, as the report says.
+   DISC None in the numbers. The counts are for the selection before the swap; I did not recluster with mx1000_Q.Bin.046.
+[11] 135 of the 265 are organisms whose bin fails the rule today; the other 130 have no such bin in their sample.
+   REC From each sample's raw skani table and contig sets: 135 match the species of a failing production bin of their sample (124 also hold at least half of one), 130 do not, and none matches a kept MAG of its sample.
+   DISC none
+[12] 100 of the 265 have no reference genome.
+   REC ref_0 of each genome's source candidate in the F1 runs: 100 without a reference. The merge preps' step 1 gives the same answer for all 264 genomes they share, and 100 in all including the swapped-in genome.
+   DISC none
+[13] 194 failing production bins share DNA with 197 of the 265; the merge note says 193 bins in 38 samples, 127 to withdraw and 66 to trim.
+   REC Both are right. For the 265 as selected: 194 bins (127 at or above half their sequence, 67 below), 197 genomes, 38 samples. After the swap: 193 bins (127 + 66), 196 genomes. The bin that drops out is R2_restored_D_shore maxbin2.Bin.018, which shared only 5,246 bp, and only with the swapped-out genome. The 38 plan files hold 127 withdraw + 66 trim, all with keep_final 0.
+   DISC Reconciled: 194/197 is before the swap, 193/196 after it. Use 193 and 196 for the adopted set.
+[14] One swap: in R2_restored_D_shore, mx1000_Q.Bin.046 replaces mb1500_Q.bin.11_sub, about 18% of whose DNA is in contigs that mostly do not belong to it.
+   REC Raw tables: out 3,995,916 bp, CheckM2 82.76/6.44, CheckM1 84.26/6.99, GUNC 0.31, DAS Tool score 0.549; in 3,239,459 bp, CheckM2 90.48/1.28, CheckM1 84.75/1.19, GUNC 0.10, DAS Tool score 0.412 (limit 0.5). They share 3.14 Mbp, and the new one shares no contig with the sample's other added genomes. The 18% was not recomputed (it comes from a review script).
+   DISC The swap is a choice by hand, outside the stated method, and must be disclosed as such.
+[15] 38 of 39 samples gain genomes; SF2_C_D1 gains none because none of its 26 candidates passed.
+   REC Added per sample from kept.json: 0 in SF2_C_D1, 1 to 17 elsewhere. SF2_C_D1: 26 candidates, 0 passing before or after refinement.
+   DISC none
+[16] 37 merged runs.
+   REC 38 samples change and 38 rf_plan, rf_prep and rf_merged folders exist. The gate sample R2_restored_D_shore finished its merged run on 2026-12-28 at 4:49 AM CST, which leaves 37 in the queue. SF2_C_D1 is not rerun: no added genome and none of the three MAGs under the CheckM1 limit.
+   DISC The hand-off note's suggested sentence 'Each of the 37 samples that gains a genome received a merged run' is wrong. It is 38 samples: the gate sample plus 37.
+[17] The yield is lower than in the pilot (6 genomes per sample against 9), p = 0.11.
+   REC 8.7 per pilot sample against 6.1 in the other 29; my two-sided permutation test (20,000 draws) gives p = 0.10.
+   DISC Minor (0.10 against 0.11, test not named in the report). Best omitted or given as 'could be chance'.
+[18] The run's code gave production's keep decision for 368 of 368 MAGs (exact contigs for 365) in the pilot and 1,025 of 1,026 in the other 29.
+   REC From the self runs' final FASTAs against production's membership tables: 365/368 and 1,013/1,026 equal contig sets; 368/368 and 1,025/1,026 equal keep decisions. The exception is R2_A_D2 maxbin2.Bin.007_sub.
+   DISC None. The 1,013 of 1,026 equal contig sets is not in the report.
+[19] GUNC checked in both directions: one added genome fails at production's setting and none of 20 narrowly rejected ones passes.
+   REC From all39/check/extra_gunc/out and all39/check/report_review/gunc/out: 11 + 9 = 20 rejects, all still failing (CSS 0.45 to 0.47). Three other rows there pass, but they are the swap candidate and two controls.
+   DISC none
+[20] Where the added genomes come from.
+   REC By source candidate: CONCOCT 1 kb on pool Q 125, MetaBAT2 1.5 kb 73, MaxBin2 1 kb 32 (230 from the second round); production's first-round bins without kept contigs 35 (MetaBAT2 14, CONCOCT 11, MaxBin2 10), in 23 samples. 31 of the 265 were trimmed by DAS Tool after refinement.
+   DISC Not in the report. The 35 first-round genomes (0.9 per sample) agree with the paper's separate estimate of 1.1 per sample from dropped bins.
+[21] MANUSCRIPT lines 470-471: 'A second binning round (tested, not adopted)' and 'The pipeline takes the bins of a single round of binning, and the contigs that no MAG keeps are credited or clustered but never binned again.'
+   REC Compared with the adoption record of 2026-12-26 and the merged runs on disk.
+   DISC Both become wrong. The title should say tested, then adopted in another form, with a pointer to a new paragraph; the sentence should read 'took ... until 2026-12-26'. The rest of the paragraph (five samples, four pools, declared bar) stays valid as the earlier test. Its pool Q is exactly the input pool of the adopted round.
+[22] MANUSCRIPT line 324: the pipeline 'takes one sample's DAS Tool bins ... and returns refined MAGs'; line 361: 'Iteration 0 holds every DAS Tool bin of the sample.'
+   REC Compared with refine_first.py and rfmerge.py.
+   DISC Still right for the production runs reported. Needs a pointer: the second round applies the same loop to raw candidate bins before DAS Tool, and the added genomes enter merged runs at step 6.
+[23] MANUSCRIPT line 365: 'A MAG is kept (KEEP) at CheckM2 completeness >= 50%, contamination < 10% and a GUNC pass'; line 366: the final bins 'are also scored outside the loop with CheckM1'.
+   REC Compared with DESIGN.md and commit 63fbe40 (2026-12-24 1:46 AM CST).
+   DISC Wrong since 2026-12-24: KEEP also requires at least 30% completeness by CheckM1, applied to the final bins outside the loop, with no CheckM1 contamination limit. It does not apply to the loop's own tables, to recruitment's re-check or to the pooled greedy genomes, which keep the CheckM2+GUNC rule. CheckM1 is therefore no longer fully independent of KEEP.
+[24] MANUSCRIPT lines 482-485: 'Bins that DAS Tool dropped (tested, not adopted)' and 'the bins it passes over never reach the pipeline'.
+   REC 35 of the 265 adopted genomes come from first-round bins offered again.
+   DISC Becomes partly wrong: the adopted design offers production's three raw bin sets again, without the kept MAGs' contigs, so passed-over bins now reach refinement. The stand-alone rescue as tested was indeed not adopted. Add a pointer.
+[25] MANUSCRIPT line 2916: 'the pilot had not finished at the time of writing, nothing has been adopted, and a second round would require every later step to be rerun on each sample it changes.'
+   REC The pilot's last sample finished 2026-12-23 12:03 PM CST, the other 29 samples finished 2026-12-24 11:16 PM CST, adoption was approved 2026-12-26 10:44 PM CST (project records).
+   DISC Wrong; replace with the pilot result, the 39-sample result and the adoption. The merged runs do rerun every stage from step 6, though step 7 links unchanged genomes from production.
+[26] MANUSCRIPT lines 2913-2915: the five-sample caveats ('One judging sample supplies about two thirds of the gains, only 2 or 3 of the 18-20 genomes are HQ, the five samples were not drawn at random, and the gains were not refined').
+   REC Not recomputed: outside the refine-first runs.
+   DISC Still right for that test; add that the pilot and the 39-sample run answered the sampling and refinement points. The five samples are the same five as the pilot's 'earlier five', so the pilot is not independent of this test.
+[27] MANUSCRIPT lines 2921-2928: 'Rescuing dropped bins would add about one genome per sample' ... 'nothing has been adopted'.
+   REC Compared with the adopted set.
+   DISC 'nothing has been adopted' needs a pointer to the adopted design. The comparison '1.1 genomes per sample, against 5.3' stays right for those tests; the adopted method gives 6.8 per sample over all 39 (265/39) and 8.7 in the pilot.
+[28] MANUSCRIPT line 2696: 'the KEEP MAGs rose from 935 to 1,054 and the HQ MAGs from 473 to 505', and other uses of 1,054 (lines 2875, 2889).
+   REC 935, 1,054 and 505 confirmed from refine_summary.tsv; 473 not checked.
+   DISC Still right for the production runs under the CheckM2+GUNC rule. Add once that the CheckM1 limit leaves 1,051 and that the adopted round takes the set to 1,316. Do not change read-credit, greedy or clearinghouse numbers until the 37 merged runs finish.
+[29] MANUSCRIPT line 3113 ('nothing has been adopted from either') and line 3114 ('The next steps are to finish the pilot of a second binning round ...').
+   REC Compared with the adoption record.
+   DISC Both wrong now. 3113 should carry the limitations of the adopted round instead (caveats below); the first item of 3114 should become finishing the merged runs of the 38 changed samples.
+[30] MANUSCRIPT line 2645: '... and, reported after the production results, separate genomes against a fold and a second binning round' in the list of validations whose criteria were declared before their results.
+   REC I found no plan document or pass mark in the refine_first folder.
+   DISC Right for the five-sample test, not for the refine-first pilot or the 39-sample run. Say that these had no declared pass mark. If a results table is added, include it in the 'Real data, no truth' row of the regimes table (line 873).
+
+METHOD SCOPE. The 39 salterns samples of the MAG pipeline. In each, the MAGs production kept are fixed; the method only adds genomes. PrGR/MAG reconstruction work only, no prFBA (flux).
+
+INPUT POOL. Yes, it is pool Q of the earlier test: contigs of at least 1 kb in no final MAG (pool N) plus the contigs of final MAGs that fail KEEP. Verified in all 39 samples from the contig lists: Q equals all contigs >= 1 kb minus the kept MAGs' contigs (3,289,353 contigs, 6.85 Gbp in all; N is 3,061,098, the number the paper gives for step 6). KEEP here was production's rule before the CheckM1 limit, so the three MAGs that now leave were still held fixed.
+
+BINNERS. Second round on pool Q: MetaBAT2 2.12.1 from 1.5 kb, MaxBin2 2.2.7 from 1 kb, CONCOCT 1.1.0 from 1 kb, production's other settings and depth tables, one seed (1). First round offered again: production's three raw bin sets (2.5, 1 and 2.5 kb).
+
+SERIOUS CANDIDATE. A bin from any of the six sets, after the kept MAGs' contigs are taken out, of at least 250 kb, with CheckM2 completeness >= 50% and contamination < 50% before refinement; GUNC is not required. 984 in the pilot, 3,433 over all 39 samples.
+
+REFINEMENT. Production's own loop and settings (rule combined:031, at most 5 rounds, same acceptance gate; code hashes and settings asserted equal to production's). One run per bin set, because bins of one run may not share a contig. The kept MAGs are present in each run as context, so that their references compete for doubtful contigs; they are never changed or counted.
+
+CHOICE. Refined bins failing CheckM2 >= 50% / < 10% or GUNC are dropped. DAS Tool 1.1.7 chooses among the rest, each binner's refined set one input (score threshold 0.5, duplicate penalty 0.6, megabin penalty 0.5, production's protein and marker calls). A bin DAS Tool trims is scored again and must still pass (31 of the 265). Kept MAGs then rejoin unchanged.
+
+FINAL FILTERS. CheckM2 1.1.0; GUNC 1.1.1, run with a smaller DIAMOND block (0.5) during the search and repeated at production's 2.0 on every added genome; CheckM1 1.1.3 (lineage_wf --reduced_tree) on every added genome, at least 30% complete, no contamination limit. CheckM1 played no part in the refinement or the DAS Tool choice.
+
+PILOT ARMS (ten samples). (a) second-round bins, GUNC failures removed, DAS Tool, then refine the picks: +58 (+54 before refining); (b) same candidates as (c), unrefined, keep-rule failures removed, DAS Tool: +62; (c) refine first, then DAS Tool: +87; (d) refine first, then direct choice by completeness minus 5 x contamination with at most 10% overlap: +149; (e) from scratch, nothing fixed: 87 added, 9 lost. (b) also had a direct-choice version (+121), and the from-scratch arm too.
+
+TEN SAMPLES. Five from the earlier re-binning test (R2_C_D2, R2A_B_H2O, R2_restored_H2O, R1_A_D1, SF2_A_H2O; not a random draw) and five drawn at random with a fixed seed (20261222), one per sample group (R1, R2, R2A, R2_restored, SF2), from the 34 others, all of which had the needed inputs: R1_C_H2O, R2_B_D1, R2A_A_D2, R2_restored_C_black, SF2_C_H2O.
+
+SPECIES. skani, ANI >= 95 over at least half of either genome. An added genome is 'rescued' if it matches the species of, or holds at least half of, a failing production bin of its sample, else 'new'.
+
+TIMELINE (CST). 12-22 about 12:27 PM: Andrew asks for refining every serious bin before GUNC and DAS Tool plus a second round, pilot first, all samples if promising (project records). 12-22 12:54 to 4:49 PM: all arms run on one trial sample, R2_restored_H2O, at another CheckM2 search setting. 12-22 9:22 to 9:49 PM: last edits of the pilot code. 10:43 PM: code hashes recorded; they still match today's files, and the other nine samples ran after that. 12-23 12:03 PM: pilot done; 1:18 PM: report recommending (c). 12-23 1:26 PM to 12-24 11:16 PM: other 29 samples, arm (c) only. 12-24 1:09 AM: Andrew sets the CheckM1 limit. This was after the pilot's results and CheckM1 scores were known (it was prompted by 14 marker-poor genomes of arm (d)) and when 6 of the 29 samples were finished, but before CheckM1 had been run on any added genome of the 29 (it ran 12-24 11:47 PM to 12-25 12:23 AM). It removes none of the pilot's 87 and one of the 180. 12-26 10:44 PM: 265 genomes and the swap approved. 12-28 1:15 AM: withdraw/trim rule approved.
+
+NO DECLARED CRITERION. The earlier five-sample test had declared rules and a bar; I found none for the refine-first pilot. (c) was picked from the arms after their results were seen. The other 29 samples ran only (c), so they confirm its yield but not its advantage.
+
+ADOPTION. 38 samples get a merged run (gate sample plus 37); SF2_C_D1 does not. A failing production bin sharing contigs with added genomes is withdrawn when they hold at least half of its sequence (127) and trimmed otherwise (66). Every stage from step 6 is run again; step 7 links production's unchanged genomes.
+
+COMPUTE. All CPU; no GPU version of these tools.
+
+CAVEATS
+- Do not write that all 265 pass the keep rule without qualification. In the merge step's re-scoring 264 pass (R1_C_D1 metabat2.bin.027 at 49.78% completeness) and one trimmed production bin newly passes; the total stays 1,316 by coincidence. No report mentions this, so the MAG pipeline session and Andrew should be told before 1,316 is printed as final.
+- 1,316 describes the merged runs' starting MAG sets. Step 6 recruits contigs and re-checks MAGs, so final KEEP counts may move. As of 2026-12-28 9:15 AM CST only the gate sample's merged run had finished.
+- The gain of refining first over choosing first (87 against 58) is known only from ten samples, five of them not random and already used in the earlier test; the pilot had no declared pass mark, and its arm was chosen after the results.
+- Quality is as CheckM2 and GUNC estimate it, and the same two tools drive both the refinement gate and the choice. CheckM1 is a partial outside check (226 of 265), and it is now part of the keep rule through its 30% limit.
+- 100 of the 265 have no reference, so the reference-based contamination evidence could not act on them and nothing closely related confirms them. There is no truth genome for any.
+- 24 of the 265 are at least 10% contaminated by CheckM1 (up to 17.6%) and stay in, because the rule sets no such limit. Today's set has 36 of 1,051.
+- The 84 new species depend on the definition (71 at 30% aligned fraction) and on counting against today's 1,051 MAGs only. 'New' does not mean new to science.
+- One seed only: whether the additions recur with another seed was not tested for refine first. The earlier test found 84% recurrence for its own rule.
+- The three MAGs under the CheckM1 limit were still held fixed, so their contigs were not offered to the second round.
+- The genome CheckM1 removed (R2_A_D2 mb1500_Q.bin.24) is 52.2% complete with general archaeal markers, so the 30% limit can remove a real genome when CheckM1 picks the wrong lineage.
+- The swap in R2_restored_D_shore is by hand: DAS Tool scores the adopted version 0.41, under its 0.5 limit.
+- Use '38 samples' for the merged runs in total and '37' only for those still in the queue. The hand-off note's draft sentence has this wrong.
+- Counts before and after the swap differ: 8 or 9 HQ, 194 or 193 failing bins, 197 or 196 genomes. Pick one state and keep to it; the adopted state is 9, 193 and 196.
+- Dates of Andrew's decisions come from the project's logs, DESIGN.md and memory records. I did not find or read the session transcripts themselves.
+- Not recomputed: the 18% of foreign DNA in the swapped-out genome, the 1,170 of 1,170 match of the pilot's second code, the 15 genomes rescored without a hit cache, the species counts of the pilot (56 and 171), and the time and disk projections.
+
+RECORDS GAP
+- The four test runs covered by Andrew's deletion approval (R2_restored_D_shore .rf_control, .rf_control_pinned, .rf_control_e1pinned, .rf_pinned_reuse) hold nothing the refine-first numbers depend on. Everything recomputed here comes from ~/magp_refine_first, the production runs and the .rf_plan/.rf_prep/.rf_merged folders.
+- ~/magp_refine_first (about 160 GB, not in git) is the only place for the contig membership of the pilot arms (arm/*/kept.json) and of the 267 selected genomes with their FASTAs (eval/fa). The committed tables hold only hashes and scores. If it is ever cleaned, the comparison 58 / 62 / 87 / 149, the 9 lost MAGs and the shared-DNA count cannot be rebuilt. The merged runs keep only the 265 adopted genomes, not the swapped-out one or the two rejected ones.
+- The pilot's CheckM1 scores for the arms not adopted (48 of 58, 107 of 149, the 14 marker-poor genomes) are only in ~/magp_refine_first/verify/checkm1/qa.tsv; I saw no committed table with them. Copy that small file into results/.
+- results/all39_keep.tsv has no column for the reference, for the source candidate or for whether it passed before refinement. The 100 without a reference, the 187 / 78 split and the 230 / 35 split need arm/F1/candidates.tsv and the runs' refine_summary.tsv, or the .rf_prep folders for the reference.
+- The merge step's re-scoring (264 of 265, 9 HQ, the newly passing trimmed bin SF2_C_H2O metabat2.bin.023_sub) is recorded only inside the .rf_prep and .rf_merged folders. No report states it.
+- The reason 194 became 193 (the swap frees R2_restored_D_shore maxbin2.Bin.018, 5,246 bp shared) is not written in either report.
+- I found no file stating before the results what would count as a promising pilot or how the option would be chosen. The order of events can be shown only by file times, the recorded code hashes and the logs in ~/magp_refine_first; the code was first committed on 2026-12-23 1:18 PM CST, after the pilot.
+- The trial run of all arms on R2_restored_H2O before the final code (~/magp_refine_first/review/pilot_block05_R2_restored_H2O) is not mentioned in RESULT.md.
+- Raw GUNC and CheckM2 outputs of the candidate runs (gene calls, DIAMOND tables) were already deleted by the runs' own cleaning, so per-gene evidence for a verdict would have to be recomputed from the FASTAs. The verdicts and per-round scores remain in qc.tsv.
+- RESULT_ALL39.md states the state before the swap and before the merge re-scoring. A short dated addendum there (9 HQ, 193 / 196, 264 of 265, 38 merged runs) would keep later sessions from quoting superseded figures.

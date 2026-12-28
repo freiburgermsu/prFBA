@@ -1,0 +1,38 @@
+
+[pipeline 2026-12-27 01:16:23 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8 --stop-after tophits
+[magp 2026-12-27 01:16:24 CST cluster] targets: 12845 from refdb.targets()
+[magp 2026-12-27 01:16:24 CST cluster] building the pool
+[magp 2026-12-27 01:24:51 CST cluster] pool: 69154 contigs (155670836 bp), 13916462 read pairs
+[magp 2026-12-27 01:24:52 CST cluster] map contigs: 193 GB available (need ~29.8, keep 20)
+[magp 2026-12-27 01:24:52 CST fragsearch] run: /home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2 -x map-ont -c -N 1000 -p 0.2 -t 8 -I 4G --split-prefix /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clusters/work/.mm2split.155535/part - /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clusters/work/queries_contigs.fa  [stdin: 12845 target files]
+[magp 2026-12-27 01:47:42 CST fragsearch] minimap2 done: 1541094 PAF lines in 1370.7 s (peak child RSS 32.32 GB)
+[magp 2026-12-27 01:47:42 CST cluster] map reads: 188 GB available (need ~39.2, keep 20)
+[magp 2026-12-27 01:47:42 CST fragsearch] run: /home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2 -x sr -c -N 1000 -p 0.2 --secondary=yes --frag=no -t 8 -I 4G --split-prefix /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clusters/work/.mm2split.155535/part - /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clusters/work/queries_reads.fa.gz  [stdin: 12845 target files]
+[magp 2026-12-27 02:14:25 CST fragsearch] minimap2 done: 48852880 PAF lines in 1602.6 s (peak child RSS 53.67 GB)
+[magp 2026-12-27 02:22:13 CST cluster] top hits: {'contig': {'clustered': 23285, 'no_hit': 45840, 'uninformative': 29, 'capped': 240, 'cap_uninformative': 0, 'capped_kept': 239}, 'read_pair': {'clustered': 1882956, 'no_hit': 12029223, 'uninformative': 4283, 'capped': 11185, 'cap_uninformative': 1104, 'capped_kept': 8999}, 'n_genomes_hit': 12828, 'mean_tophits_informative': 1.893722252328011}
+{
+ "stopped_after": "tophits"
+}
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8 --stop-after tophits"
+	User time (seconds): 13967.42
+	System time (seconds): 575.32
+	Percent of CPU this job got: 368%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:05:49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 56276780
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 175298943
+	Voluntary context switches: 25735722
+	Involuntary context switches: 72693
+	Swaps: 0
+	File system inputs: 11293000
+	File system outputs: 40174992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

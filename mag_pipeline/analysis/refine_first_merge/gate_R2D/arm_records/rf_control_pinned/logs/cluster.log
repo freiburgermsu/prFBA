@@ -1,0 +1,80 @@
+
+[pipeline 2026-12-27 09:00:14 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned --threads 8 --stop-after tophits --targets-list /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/production_cluster_targets.tsv
+[magp 2026-12-27 09:00:15 CST cluster] targets: 12844 from /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/production_cluster_targets.tsv
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/__main__.py", line 41, in <module>
+    sys.exit(main() or 0)
+             ^^^^^^
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/__main__.py", line 36, in main
+    a.fn(a)
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/cluster.py", line 2853, in _cli_cluster
+    res = run(a.run_dir, targets=targets, lineage_fn=lineage_fn, threads=a.threads,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/cluster.py", line 2429, in run
+    raise RuntimeError("step 7 did not route its whole pool: " + "; ".join(s7["reasons"])
+RuntimeError: step 7 did not route its whole pool: fragments/summary.json says pilot ({'max_fragments': None, 'refdb_subset_n': 12844}). Rerun step 7 in full, or pass --allow-partial-step7 (recorded) to cluster the unrouted contigs anyway
+Command exited with non-zero status 1
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned --threads 8 --stop-after tophits --targets-list /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/production_cluster_targets.tsv"
+	User time (seconds): 4.53
+	System time (seconds): 0.11
+	Percent of CPU this job got: 1474%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 62088
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12464
+	Voluntary context switches: 84
+	Involuntary context switches: 405
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+
+[pipeline 2026-12-27 09:07:53 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned --threads 8 --stop-after tophits --targets-list /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/production_cluster_targets.tsv --allow-partial-step7
+[magp 2026-12-27 09:07:53 CST cluster] targets: 12844 from /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/production_cluster_targets.tsv
+[magp 2026-12-27 09:07:53 CST cluster] partial step 7 allowed: fragments/summary.json says pilot ({'max_fragments': None, 'refdb_subset_n': 12844})
+[magp 2026-12-27 09:07:53 CST cluster] building the pool
+[magp 2026-12-27 09:16:17 CST cluster] pool: 69156 contigs (155672736 bp), 13916462 read pairs
+[magp 2026-12-27 09:16:17 CST cluster] map contigs: 221 GB available (need ~29.8, keep 20)
+[magp 2026-12-27 09:16:17 CST fragsearch] run: /home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2 -x map-ont -c -N 1000 -p 0.2 -t 8 -I 4G --split-prefix /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/clusters/work/.mm2split.4098068/part - /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/clusters/work/queries_contigs.fa  [stdin: 12844 target files]
+[magp 2026-12-27 09:38:10 CST fragsearch] minimap2 done: 1555973 PAF lines in 1312.9 s (peak child RSS 36.59 GB)
+[magp 2026-12-27 09:38:10 CST cluster] map reads: 221 GB available (need ~39.2, keep 20)
+[magp 2026-12-27 09:38:10 CST fragsearch] run: /home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2 -x sr -c -N 1000 -p 0.2 --secondary=yes --frag=no -t 8 -I 4G --split-prefix /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/clusters/work/.mm2split.4098068/part - /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/clusters/work/queries_reads.fa.gz  [stdin: 12844 target files]
+[magp 2026-12-27 10:05:00 CST fragsearch] minimap2 done: 48824037 PAF lines in 1609.8 s (peak child RSS 47.12 GB)
+[magp 2026-12-27 10:12:43 CST cluster] top hits: {'contig': {'clustered': 23265, 'no_hit': 45862, 'uninformative': 29, 'capped': 259, 'cap_uninformative': 0, 'capped_kept': 258}, 'read_pair': {'clustered': 1876408, 'no_hit': 12035753, 'uninformative': 4301, 'capped': 11186, 'cap_uninformative': 1113, 'capped_kept': 8989}, 'n_genomes_hit': 12827, 'mean_tophits_informative': 1.8984720001810838}
+{
+ "stopped_after": "tophits"
+}
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline cluster --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned --threads 8 --stop-after tophits --targets-list /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control_pinned/production_cluster_targets.tsv --allow-partial-step7"
+	User time (seconds): 13658.36
+	System time (seconds): 541.88
+	Percent of CPU this job got: 364%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:04:50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 49404160
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 170557152
+	Voluntary context switches: 25991335
+	Involuntary context switches: 73203
+	Swaps: 0
+	File system inputs: 72506992
+	File system outputs: 40176840
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,31 @@
+
+[pipeline 2026-12-27 02:57:10 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline clearinghouse local --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8 --clusters-subdir greedy
+[magp 2026-12-27 02:58:00 CST runs] clearinghouse/ placed beside clusters/: /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse -> /mnt/hot/magp_rf/R2_restored_D_shore.rf_control/clearinghouse
+[magp 2026-12-27 03:05:16 CST clearinghouse] exported 44,007 no-hit contigs (1,833 A1-credited skipped) and 11,972,173 no-hit pairs (57,050 skipped) -> /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse; hit tables none
+[magp 2026-12-27 03:05:16 CST clearinghouse] run: /home/freiburger/opt/sylph-1.0.0/bin/sylph sketch -1 /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse/reads/nohit_1.fa.gz -2 /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse/reads/nohit_2.fa.gz -d /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse/reads/sketch -t 12
+[magp 2026-12-27 03:05:29 CST clearinghouse] run: /home/freiburger/opt/sylph-1.0.0/bin/sylph profile /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse/reads/sketch/nohit_1.fa.gz.paired.sylsp -d /mnt/warm/clearinghouse_db/gtdb-r232-c200-dbv2.syl2db -u -t 8
+[magp 2026-12-27 03:05:34 CST clearinghouse] run: /home/freiburger/opt/sylph-1.0.0/bin/sylph profile /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse/reads/sketch/nohit_1.fa.gz.paired.sylsp -d /mnt/warm/clearinghouse_db/gtdb-r232-c200-dbv2.syl2db /mnt/warm/clearinghouse_db/novel_reps_sylph/novel_reps_c200.syldb -u -t 8
+[magp 2026-12-27 03:05:52 CST clearinghouse] summary -> /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/clearinghouse/summary.json
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline clearinghouse local --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8 --clusters-subdir greedy"
+	User time (seconds): 573.41
+	System time (seconds): 47.33
+	Percent of CPU this job got: 118%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:42.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11588128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7197186
+	Voluntary context switches: 3425706
+	Involuntary context switches: 3830
+	Swaps: 0
+	File system inputs: 232
+	File system outputs: 2683112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,57 @@
+
+[pipeline 2026-12-27 02:22:13 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline greedy --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8
+[magp 2026-12-27 02:22:13 CST runs] greedy/ placed beside clusters/: /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/greedy -> /mnt/hot/magp_rf/R2_restored_D_shore.rf_control/greedy
+[magp 2026-12-27 02:22:14 CST greedy] targets: start (key d39c11fa0ad0b84f)
+[magp 2026-12-27 02:22:14 CST cpg_prod] targets: 22,091 sequences, 38 MAGs, 15 step-1 references
+[magp 2026-12-27 02:22:14 CST greedy] targets: finished
+[magp 2026-12-27 02:22:14 CST greedy] map: start (key a895e921e1b52f7f)
+[magp 2026-12-27 02:22:31 CST cpg_prod] contig on MAG targets: 17 s
+[magp 2026-12-27 02:23:02 CST cpg_prod] read_pair on MAG targets: 31 s
+[magp 2026-12-27 02:23:02 CST greedy] map: finished
+[magp 2026-12-27 02:23:02 CST greedy] hits: start (key 6002b8fdeb11448c)
+[magp 2026-12-27 02:23:17 CST cpg_assign] contigs.paf.gz (source 0): 23,537 fragments, 15 s
+[magp 2026-12-27 02:30:36 CST cpg_assign] reads.paf.gz (source 0): 1,887,447 fragments, 439 s
+[magp 2026-12-27 02:30:37 CST cpg_assign] mags_contigs.paf.gz (source 1): 16,009 fragments, 1 s
+[magp 2026-12-27 02:30:53 CST cpg_assign] mags_reads.paf.gz (source 1): 349,761 fragments, 16 s
+[magp 2026-12-27 02:30:59 CST greedy] hits: 31,208,901 rows over 12,881 genomes; C0 {'pairs_both': 212465, 'equal': 211324, 'share_equal': 0.9946297037159062, 'passed': True}
+[magp 2026-12-27 02:30:59 CST greedy] hits: finished
+[magp 2026-12-27 02:30:59 CST greedy] build: start (key cee486d96def71c8)
+[magp 2026-12-27 02:31:15 CST cpg_prod] C0: {'pairs_both': 212465, 'equal': 211324, 'share_equal': 0.9946297037159062, 'passed': True}
+[magp 2026-12-27 02:31:15 CST cpg_prod] setup_prod: 13,985,616 fragments (69,154 contigs), in scope 13,985,616, with hits 2,006,743, 38 MAG targets, 12,881 genomes
+[magp 2026-12-27 02:31:18 CST cpg_algos] amendment 7: 4,312 free uninformative fragments left unassigned (4,312 with hits)
+[magp 2026-12-27 02:31:19 CST cpg_algos] ctx all: free 13,981,304 (with hits 2,002,431), pinned 0, censored 358 of 1,910,984
+[magp 2026-12-27 02:31:21 CST cpg_algos] C2: {'skipped': 'no taxfold run (production: no step-8 clusters)'}
+[magp 2026-12-27 02:31:35 CST cpg_algos] G1m: greedy picked 7,046 in 12 s
+[magp 2026-12-27 02:32:37 CST cpg_algos] G1m iter 1: live 6857 (seeds 6857), moved 89,069.9, test rp 0.9956, contig 0.9996, moved share 0.04448 (stop below 0.001)
+[magp 2026-12-27 02:33:21 CST cpg_algos] G1m iter 2: live 6840 (seeds 6840), moved 14,672.3, test rp 0.9945, contig 0.9989, moved share 0.00733 (stop below 0.001)
+[magp 2026-12-27 02:34:05 CST cpg_algos] G1m iter 3: live 6837 (seeds 6837), moved 4,782.7, test rp 0.9953, contig 0.9990, moved share 0.00239 (stop below 0.001)
+[magp 2026-12-27 02:34:50 CST cpg_algos] G1m iter 4: live 6836 (seeds 6836), moved 27,746.2, test rp 0.9953, contig 0.9990, moved share 0.01386 (stop below 0.001)
+[magp 2026-12-27 02:35:38 CST cpg_algos] G1m iter 5: live 6836 (seeds 6836), moved 881.0, test rp 0.9945, contig 0.9989, moved share 0.00044 (stop below 0.001)
+[magp 2026-12-27 02:36:34 CST cpg_algos] G1m done in 311.5 s: live 6836, test rp 0.9945, amb 0.265, fold 22
+[magp 2026-12-27 02:36:34 CST cpg_algos] all done in 335 s
+[magp 2026-12-27 02:36:35 CST greedy] build: finished
+[magp 2026-12-27 02:36:35 CST greedy] format: start (key 419505ab7a4378b6)
+[magp 2026-12-27 02:37:02 CST greedy] format: finished
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline greedy --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8"
+	User time (seconds): 1132.59
+	System time (seconds): 73.08
+	Percent of CPU this job got: 135%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:48.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8510480
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 32516082
+	Voluntary context switches: 55348
+	Involuntary context switches: 7090
+	Swaps: 0
+	File system inputs: 84120
+	File system outputs: 2155008
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

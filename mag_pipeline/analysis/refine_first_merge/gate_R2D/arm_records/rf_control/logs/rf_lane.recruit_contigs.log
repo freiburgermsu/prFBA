@@ -1,0 +1,39 @@
+[magp 2026-12-26 23:17:56 CST pipeline] recruit: 167 GB available
+[magp 2026-12-26 23:17:56 CST pipeline] recruit: start (recruit --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8)
+[magp 2026-12-26 23:18:50 CST pipeline] recruit: done (exit 0, 54 s, peak 4.23 GB)
+[magp 2026-12-26 23:18:50 CST pipeline] recruit-qc: 167 GB available
+[magp 2026-12-26 23:18:50 CST pipeline] recruit-qc: start (recruit-qc --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8)
+[magp 2026-12-26 23:42:05 CST pipeline] recruit-qc: done (exit 0, 1396 s, peak 9.5 GB)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/__main__.py", line 41, in <module>
+    sys.exit(main() or 0)
+             ^^^^^^
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/__main__.py", line 36, in main
+    a.fn(a)
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/pipeline.py", line 1070, in _run
+    rc = run(a)
+         ^^^^^^
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/pipeline.py", line 928, in run
+    write_report(run_dir, st)
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/pipeline.py", line 974, in write_report
+    f"`{os.path.relpath(r['log'], run_dir)}` |")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 513, in relpath
+ValueError: no path specified
+refine          skip (done)  
+checkm1-final   skip (done)  
+checkm1-fixed   skip (done)  
+recruit         run          recruit --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8
+recruit-qc      run          recruit-qc --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8
+refine          skip (done)  
+checkm1-final   skip (done)  
+checkm1-fixed   skip (done)  
+recruit         skip (done)  
+recruit-qc      skip (done)  
+refine          skip (done)  
+checkm1-final   skip (done)  
+checkm1-fixed   skip (done)  
+recruit         skip (done)  
+recruit-qc      skip (done)  

@@ -1,0 +1,169 @@
+
+######## merge-facts | I recomputed these numbers from the raw runs, read-only and on CPU.
+
+**Merge counts**
+- From the refine_summary, plan and merge files of all 39 samples: 193 failing bins (127 withdrawn, 66 trimmed), all of them failing KEEP. The 50% rule was applied without exception.
+- There are 38 merged runs. At 
+
+[1] L514 error
+Q: Production's step-7 genomes were written before 2026-12-16 by a converter that read a genome's domain
+P: The date is wrong. Three samples' step-7 genomes were written on 2026-12-16 itself, a few hours before the converter was corrected that afternoon.
+E: Modification times of all 44,626 genome files in runs/salterns_all/*.combined_031/fragments/synth (the label pass keeps the old times): 4,907 on 2026-12-11, 9,673 on 12-12, 7,122 on 12-13, 5,424 on 12-14, 15,135 on 12-15 and 2,365 on 2026-12-16 (SF2_C_D1, SF2_C_D2, SF2_C_H2O). The last is 04:55:18 AM CST, and SF2_C_H2O fragments/summary.json says created 2026-12-16 04:55:20 CST. The converter fix, commit d4a2463, is dated 2026-12-16 12:15 PM CST. HEADER_PASS_REPORT's 'built on 2026-12-15' is also wrong for most samples.
+F: Production's step-7 genomes were written from 2026-12-11 to the morning of 2026-12-16, hours before the converter was corrected, by a version that read a genome's domain
+
+[2] L3027 error
+Q: 13{,}985{,}618 fragment assignments, 44{,}024 contigs with no hit;
+P: Both counts are mislabeled. The 13,985,618 rows are one status row per fragment, and most of those fragments are not assigned to any greedy genome. The 44,024 contigs are not the contigs with no hit: they are the no-hit contigs left after those credited to MAGs are removed, that is, the ones searched in the clearinghouse. About 1,600 of them do get some hit there.
+E: greedy/fragment_clusters.parquet of production's gate sample: status clustered 1,782,236, unclustered 117,437, uninformative 4,330, no_hit 12,081,615. It has 69,156 contigs and 13,916,462 read pairs. clearinghouse/export.json: contigs n 44,024, a1_credited_skipped 1,838, all_nohit 45,862. In clearinghouse/contig_calls.tsv the final call is no_hit for 42,412 of the 44,024 and species for 1,506.
+F: the status of all 13{,}985{,}618 fragments (1{,}782{,}236 of them placed in a greedy genome), the calls of the 44{,}024 contigs searched in the clearinghouse (of 45{,}862 with no step-8 hit, the other 1{,}838 being credited to MAGs);
+
+[3] L3033 misleading
+Q: and all 1{,}270 are byte-identical to the full rebuild's.
+P: This points to the wrong run. The only 'full rebuild' the table has defined is in the row above, the one with the extra reference (12,845 genomes). The 1,270 were compared with the first row's rerun, which has production's 12,844 references.
+E: My own sha256 comparison: rf_merged against rf_control_pinned (12,844 references) has 1,277 shared genomes. All 1,277 are byte-identical in the genome, genome-object and taxonomy files, including all 1,270 that share an inode with production. rf_control (12,845 references) is the run used in the 1,274/1,263 row.
+F: and all 1{,}270 are byte-identical to those of the first row's rerun, which built every genome.
+
+[4] L3031 misleading
+Q: Merged MAGs with linked genomes, against a full rebuild (both with the extra reference)
+P: This reads as a full rebuild of the merged MAG set, which was never run. The comparison run is the second row's rerun of production's 38 MAGs, which is why only 1,274 of its 1,279 genomes and the merged run's 1,276 are shared.
+E: gate_R2D/merged_vs_control.txt: A = rf_control, 38 MAGs and 1,279 genomes; B = rf, 41 MAGs and 1,276 genomes, 1,263 reused; both 1,274, masked equal 1,274. GATE_R2D_REPORT 'What ran': the control is production's MAGs with everything recomputed.
+F: Merged MAGs with linked genomes, against the rerun of the row above, which has production's MAGs and built every genome (both with the extra reference)
+
+[5] L3035 misleading
+Q: on the gate sample 1{,}280 of 1{,}281 files equal those of a full rebuild byte for byte, and a test restore returned every old file.
+P: The unit is genomes (each has several files), not files. The rebuild is the first row's rerun, not the one in the third row. The one exception is the skipped genome, not a mismatch, which the cell does not say.
+E: My sha256 comparison of corrected production against rf_control_pinned: 1,280 of 1,281 equal for each of the genome, genome-object and taxonomy files. The exception is frag.1121016.3, skipped because its source gene DNA was rewritten after the build. header_pass/r2d_demonstration/restore.out: 1,280 keys restored, 0 refused.
+F: on the gate sample 1{,}280 of 1{,}281 genomes equal those of the first row's rerun byte for byte (the other was skipped), and a test restore returned the old files of all 1{,}280.
+
+[6] L3005 misleading
+Q: Its effect on results is smaller (the read pairs credited to a MAG change by at most 4.8\%, and 17 of 44{,}024 contigs leave the list of those with no hit), but it would have been mixed with the merge's own effect in every sample, which is why the references are fixed.
+P: The evidence given for 'smaller' is selective and partly undefined. (1) The same table shows credited contigs falling from 5 to 3 in one MAG (credited bp 7,668 to 3,553) and from 187 to 184 in another, which the 4.8% hides. (2) The credit concerned is only the credit for fragments without a step-8 hit; step-6 credits do not change. (3) The greedy genomes, the main product of these stages, are not mentioned, although the added reference opens a genome of its own with 11,121 fragments. (4) The reason the 17 contigs drop out is not given. The raw runs that show this are to be deleted.
+E: Recomputed from production and rf_control. mag_credit.tsv: read_pairs_credited 2,758 to 2,626 (4.8%, the largest change); contigs_credited 187 to 184 and 5 to 3. All recruit/ tables are equal. fragment_clusters.parquet, matched by top-reference set: 13,099 of 13,985,618 fragments change greedy genome, 11,118 of them into the genome of 1914406.3; there are 6,840 greedy genomes against 6,836. Of the 17 contigs, 16 have best_gid 1914406.3 in the control's step 8, and NODE_74296 is routed to frag.1914406.3 in step 7.
+F: Its effect on results is smaller: 13{,}099 of 13{,}985{,}618 fragments change greedy genome, 11{,}118 of them into one opened on the added reference; among the fragments without a step-8 hit, the read pairs credited to a MAG change by at most 4.8\%, and two MAGs lose credited contigs (187 to 184 and 5 to 3); and 17 of the 44{,}024 contigs searched in the clearinghouse are no longer searched, because they now hit the added reference.
+It would still have been mixed with the merge's own effect in every sample, which is why the references are fixed.
+
+[7] L3029 misleading
+Q: 10 of 38 rows of the credit table change; 17 of 44{,}024 contigs leave the no-hit list, and the other 44{,}007 get the same calls.
+P: 'The credit table' is not defined anywhere, and the row does not say what changes in it or what happens to the greedy genomes and the 17 contigs. Since the runs will be deleted, this row is the only lasting record.
+E: greedy/mag_credit.tsv has one row per MAG and counts no-hit fragments credited to MAGs; step-6 credits are identical. Ten rows differ in some column: credited read pairs in 7 MAGs, by at most 2,758 to 2,626, and credited contigs in 2 MAGs, 187 to 184 and 5 to 3. Greedy genomes go from 6,840 to 6,836. The 17 missing contigs all hit reference 1914406.3 in the control (16 in step 8, 1 in step 7). The 44,007 shared rows are identical in every column.
+F: the greedy genomes number 6{,}836 instead of 6{,}840, and 13{,}099 fragments change genome; 10 of the 38 MAGs' rows change in the table of no-hit fragments credited to MAGs (credited read pairs in 7 MAGs, by at most 4.8\%, and credited contigs in 2, from 187 to 184 and from 5 to 3); 17 of the 44{,}024 contigs hit the added reference and are no longer searched in the clearinghouse, and the other 44{,}007 get the same calls.
+
+[8] L2970 misleading
+Q: so the merged runs start from 1{,}316 KEEP MAGs instead of 1{,}051 (514 of them HQ).
+P: '(514 of them HQ)' follows 1,051 and reads as that set's HQ count, but 514 belongs to the 1,316; the 1,051 have 505. The 1,316 also cover all 39 samples, while the merged runs cover 38 and hold 1,308.
+E: Counted from final/refine_summary.tsv. Production KEEP with CheckM1 >= 30: 1,051, of which 505 are HQ. The 38 rf_merged runs plus SF2_C_D1 (8 KEEP MAGs, no merged run): 1,316 KEEP, of which 514 are HQ (505 + 9 added). 1,316 = 1,051 + 264 + 1.
+F: so the 39 samples have 1{,}316 KEEP MAGs after the merge, 514 of them HQ, instead of 1{,}051 with 505 HQ; 8 of the 1{,}316 are in the sample that gains no genome and is not run again.
+
+[9] L3018 nit
+Q: The gate sample has 38 MAGs in production;
+P: The text around the table counts KEEP MAGs (1,051 to 1,316), but the 38 here, and the '38 to 41' in the table, include bins that fail KEEP. A reader would take 38 to 41 as KEEP MAGs and get a gain of 3 instead of 5.
+E: R2_restored_D_shore refine_summary.tsv: production has 38 MAGs, 27 with keep_final; rf_merged has 41, 32 with keep_final (27 carried over plus 5 added). The 4 trimmed and 2 withdrawn bins all fail KEEP.
+F: The gate sample has 38 MAGs in production, 27 of which reach KEEP, and 41 after the merge, 32 of which do;
+
+[10] L3009 nit
+Q: 44{,}599 equal their rebuild once relabeled, 27 were skipped and none differs.
+P: The text does not say what happens to the 27 skipped genomes. They keep the wrong labels in production, which matters because the next paragraph says the labels go to KBase.
+E: HEADER_PASS_REPORT 'The skipped genomes': the 27, in 22 samples, keep the old label in production, and the merged runs rebuild them by the same rule (fragments.py line 1348, 'source gene DNA written since the build'). The one in SF2_C_D1 has no merged run. On the gate sample, pinned_reuse_step7.json lists 1 genome not reused for this reason.
+F: 44{,}599 equal their rebuild once relabeled, 27 were skipped and none differs.
+The 27 keep their old labels in production; the merged runs build them anew, except the one in the sample that gains no genome.
+
+######## round-facts-and-consistency | I recomputed the numbers from the raw files rather than from the reports, read-only and single-threaded. The files used were kept.json, picks.tsv, candidates.tsv and removed_contigs.tsv, the two CheckM1 tables, the pilot GUNC block-2.0 table, all39_keep.tsv, and the plan, prep and merged-run folders
+
+[11] L2965 error
+Q: and 100 have no reference genome, so that the audit's reference evidence could not act on them.
+P: False. A MAG without a reference still goes through the audit's competitor evidence, which is reference evidence, at the stricter bar that the manuscript itself gives at line 353 (competitor identity >= 0.95 over at least half the contig). That evidence acted on most of these 100 genomes. Only own-reference evidence was missing.
+E: I read final/removed_contigs.tsv of every F1.* run for the 100 adopted genomes with has_ref False. REMOVE_COMPETITOR removed 681 contigs (1.59 Mbp) from 68 of the 100, every one with the reason 'no own reference; <competitor> at ...'. The same table has 847 REMOVE_TAXONOMY and 88 REMOVE_COMP_COV removals for them. The rule is in mag_pipeline/contig_audit.py, _decide_competitive, branch mag_status != 'built'.
+F: and 100 have no reference genome of their own, so that the audit had no own-reference evidence for them, although its competitor evidence, on the stricter bar for such MAGs, removed 681 contigs from 68 of them.
+
+[12] L493 error
+Q: Both tests choose among bins as the binners made them, although the refinement loop can repair a bin that fails at first.
+P: This contradicts the paragraph just above it and the Results. In the count of dropped bins, near misses went through the refinement loop (line 488), 8 of 111 were rescued (line 2950), and the better of the passing bins was kept, so that test does not take bins only as the binners made them.
+E: Line 488: 'A near miss ... went through the refinement loop of steps 4--5'. Line 2950: 'Refinement rescues 8 of the 111 near misses'. What is true of both is that DAS Tool, or the direct rule, had chosen among unrefined bins first.
+F: In both tests the choice among a sample's bins was made on bins as the binners made them, before any refinement, although the refinement loop can repair a bin that fails at first.
+
+[13] L2961 error
+Q: and DAS Tool chooses 267.
+One of these fails GUNC at production's setting and one falls below the CheckM1 limit, which leaves 265 genomes
+P: DAS Tool chose 268 bins, not 267. One pick failed GUNC once DAS Tool had trimmed it, which is the re-scoring step described at line 498. The 267 are the picks that still pass.
+E: Sum of arm/F1_das/picks.tsv over the 39 samples: 268 rows, 267 with keep True. The exception is R2_B_D2 cc1000_Q.cc.54_sub (50.71% / 1.37%, GUNC False, CSS 0.47, trimmed True). In all, 33 picks were trimmed and 32 of them kept.
+F: and DAS Tool chooses 268, one of which fails GUNC once trimmed.
+Of the other 267, one fails GUNC at production's setting and one falls below the CheckM1 limit, which leaves 265 genomes
+
+[14] L2990 error
+Q: \quad From scratch & 87 & 9 & 69 & 3.4 & --- \\
+P: The median completeness is 68.49%, which rounds to 68, not 69. RESULT.md carries the same rounding error.
+E: results/pilot_summary.tsv, R2_das, 'all ten': gained_comp_median 68.49, gained_cont_median 3.38. I recomputed it from pilot/collected/genomes.tsv (87 added genomes; the middle values are 68.07, 68.49, 69.14) and got 68.49. The other rows check out: 73.2/3.5, 71.8/3.8, 72.0/3.9, 62.4/3.5 and 71.8/3.6.
+F: \quad From scratch & 87 & 9 & 68 & 3.4 & --- \\
+
+[15] L2963 misleading
+Q: and 135 of them are organisms whose bin in production fails the thresholds.
+P: The sentence is counting species (202, of which 84), so '135 of them' reads as 135 of the 202 species. The 135 are genomes out of the 265, and they belong to 115 species.
+E: results/all39_keep.tsv, keep True: cls 'rescued' 135 and 'new' 130 genomes. The rescued ones have 115 distinct species_across values.
+F: and 135 of the 265 genomes are of organisms whose bin in the same sample's production run fails the thresholds.
+
+[16] L499 misleading
+Q: choosing first and refining the chosen bins, the order of production; offering the same candidates without refining any; choosing refined bins directly by the thresholds; and refining and choosing from scratch, with no MAG held fixed.
+P: The choose-first arm was not offered the same bins. It drew only on the three sets binned from pool Q, after the GUNC filter of the first test, whereas the round was offered six sets. 58 against 87 therefore mixes the order with a wider candidate set, and the text does not say so. The direct-choice and from-scratch arms are also too thin for a lasting record: the ranking rule and the second round after the first are both missing.
+E: pilot/refine_first.py: F0() uses raw = {k: x.sets(k) for k in Q_SETS}, drops bins >= 50% complete that fail GUNC, runs DAS Tool (its picks are asserted equal to the first test's Q_s1_GD where present), and then refines the picks. F1() uses {**Q_SETS, **PROD_SETS}. cg() ranks by completeness - 5 x contamination with at most 10% overlap. R1() then R2() refine and choose production's sets, then the pool-Q sets without R1's kept contigs. RESULT.md splits the 29 extra genomes as about 25 from refining and 4 from more candidates.
+F: choosing first, among the bins of pool~Q alone and with the GUNC filter of the first test, and refining the chosen bins, the order of production; offering the round's own candidates to DAS Tool without refining any; choosing the refined bins directly by the thresholds, by the fourth rule of the first test, instead of by DAS Tool; and starting from scratch, with no MAG held fixed, by refining and choosing first among production's bins and then among those of pool~Q without the contigs already kept.
+
+[17] L2958 misleading
+Q: and in the five samples of the first test (43 against 27) as in the five drawn at random (44 against 31).
+P: The headline comparison is presented as the effect of order alone, but the choose-first arm was offered fewer bins. The comparison on equal candidates (62 unrefined against 87 refined) appears only as a table row and is never used in the text.
+E: The F0 arm's candidates are the pool-Q sets only (refine_first.py). Recounted from kept.json: F0 +58 (+54 before refining its picks), F1n_das +62, F1_das +87.
+F: and in the five samples of the first test (43 against 27) as in the five drawn at random (44 against 31).
+The two differ in more than order, because the second was offered only the bins of pool~Q; the round's own candidates, offered to DAS Tool without refinement, add 62, so about 25 of the 29 extra genomes come from refining.
+
+[18] L366 misleading
+Q: Since 2026-12-24 a MAG must also be at least 30\% complete by CheckM1 (below) to be kept; the production runs reported in the \nameref{sec:salterns} section predate that limit, which would keep 1{,}051 of their 1{,}054 KEEP MAGs.
+P: The scope of the limit is missing, and later text now reads wrongly because of it. Lines 427 and 455 put cluster and greedy genomes through 'the same KEEP ... thresholds', and the round's own choice and step 6's re-check use KEEP as well, but the CheckM1 limit applies to none of these. It applies only to a MAG's final bin, for KEEP and HQ, and it sets no contamination limit.
+E: mag_pipeline/DESIGN.md lines 647-664: 'Measured on the final bins, before recruitment ... Not applied to: the iteration QC tables, recruit's keep_before/keep_after, and the pooled greedy genomes (9.1), which keep the CheckM2 + GUNC rule'. The floor is applied to keep_* and hq_*. DESIGN.md line 1753 repeats this for the pool. The counts are verified: 3 of 1,054 are below 30% (15.44, 16.30 and 18.58).
+F: Since 2026-12-24 a MAG's final bin must also be at least 30\% complete by CheckM1 (below) for the MAG to be kept or HQ, with no CheckM1 limit on contamination.
+That limit applies neither inside the loop, nor when step~6 re-scores a MAG, nor to cluster and greedy genomes, which keep the CheckM2 and GUNC thresholds alone.
+The production runs reported in the \nameref{sec:salterns} section predate it; it would keep 1{,}051 of their 1{,}054 KEEP MAGs.
+
+[19] L2970 misleading
+Q: so the merged runs start from 1{,}316 KEEP MAGs instead of 1{,}051 (514 of them HQ).
+P: 1,316 is the total for all 39 samples, including the 8 KEEP MAGs of the sample that gains no genome and has no merged run. The 38 merged runs start from 1,308. The text also never says that the three KEEP MAGs below the CheckM1 limit were still held fixed during the round, so their contigs were never offered to it.
+E: Sum of keep_final over the 38 *.rf_merged/final/refine_summary.tsv files: 1,308 KEEP, 512 HQ. SF2_C_D1 production: 8 KEEP, 2 HQ. Together 1,316 and 514. On the three MAGs: prep() saves R0 as every production MAG with keep True (1,054), and RESULT_ALL39.md says under Limits 'The three MAGs that leave were still held fixed in this run'.
+F: so the 39 samples start from 1{,}316 KEEP MAGs instead of 1{,}051 (514 of them HQ), 1{,}308 of them in the 38 merged runs.
+The three production MAGs that the CheckM1 limit removes were still held fixed in the round, so their contigs were not offered to it.
+
+[20] L3224 misleading
+Q: CheckM2 and GUNC both gate its refinement and choose its genomes,
+P: This contradicts the Methods. DAS Tool chooses the genomes from its own marker-gene score; CheckM2 and GUNC decide which bins it is offered and which picks count. The direct choice by CheckM2 and GUNC is the alternative that was not adopted (149 genomes).
+E: Line 498, and refine_first.py select() with kind 'das'. The hand replacement at line 2968 exists only because DAS Tool scored the better version 0.41 against its limit of 0.5.
+F: CheckM2 and GUNC both gate its refinement and decide which bins DAS Tool may choose from and which of its choices count,
+
+[21] L2976 misleading
+Q: Added counts genomes that reach the CheckM2 and GUNC thresholds of KEEP and, in the last row, its CheckM1 limit; Lost counts production's KEEP MAGs without a counterpart.
+P: The rows are not on one standard, and the caption does not say so. The pilot rows use GUNC at the round's smaller search block; the last row uses production's setting. At production's setting three of the pilot arms lose one genome each. Under the CheckM1 limit the 149 lose 14, while the 58 and the 87 of the adopted arm lose none. These facts exist only in run folders.
+E: ~/magp_refine_first/gunc_check/all.tsv joined to pilot/collected/genomes.tsv: F0 57 of 58 pass, F1n_das 61 of 62 (both fail on R1_A_D1 mb1500_Q.bin.2_sub), F1_cg 148 of 149 (R2_restored_C_black mb1500_Q.bin.21_sub), F1_das 87 of 87, R2_das 87 of 87. verify/checkm1.tsv, completeness below 30: F0 0, F1_das 0, F1_cg 14.
+F: Added counts genomes that reach the CheckM2 and GUNC thresholds of KEEP and, in the last row, its CheckM1 limit.
+The pilot's rows use GUNC at the round's smaller search block; at production's setting, which the last row uses, one genome each of the 58, the 62 and the 149 fails and none of the others.
+The CheckM1 limit would take 14 of the 149 and none of the 58 or of the adopted round's 87.
+Lost counts production's KEEP MAGs without a counterpart.
+
+[22] L2912 nit
+Q: pass all three KEEP criteria
+P: KEEP now has four criteria (line 366). The greedy genomes are judged only on the three from CheckM2 and GUNC, and the CheckM1 limit is deliberately not applied to them, so 'all three KEEP criteria' contradicts the new definition.
+E: DESIGN.md line 1753: 'the MAGs' CheckM1 floor of 2026-12-24 is not applied here'.
+F: pass KEEP's three CheckM2 and GUNC criteria
+
+[23] L502 nit
+Q: Each added genome was also scored with CheckM1, which had no part in the refinement or the choice,
+P: This follows a description of all the pilot arms, so it reads as covering every arm, but tab:refinefirst marks two arms as not scored by CheckM1.
+E: verify/rf_checkm1.py scores only F0, F1_das and F1_cg. verify/checkm1.tsv has no rows for F1n_das or R2_das.
+F: Each genome that the round added, and each that two of the alternatives added (\Cref{tab:refinefirst}), was also scored with CheckM1, which had no part in the refinement or the choice,
+
+[24] L2671 nit
+Q: and the first test of a second binning round, whereas the round that refines before choosing, reported last, had no declared pass mark)
+P: The round is not reported last: the paragraph on the merge checks and its table follow it. The roadmap also leaves out two other results without a declared criterion, the count of dropped bins (line 485: 'no pass mark was set') and the merge checks (line 511: settled after the first of their results).
+E: Order of the paragraphs at lines 2947, 2956 and 2998, and the statements at lines 485, 501 and 511.
+F: and the first test of a second binning round, whereas the count of dropped bins, the round that refines before choosing and the checks on its merge, reported last, had no pass mark declared before their results)
+
+[25] L3225 nit
+Q: to finish the merged runs of the 38 samples that gain a genome,
+P: Line 3000 says that one of the 38, the gate sample, has already finished and 37 remain.
+E: queue_2026-12-28/queue.status: 'done R2_restored_D_shore (finished before this queue)'; four other samples were started at 8:21 AM CST on 2026-12-28.
+F: to finish the merged runs of the other 37 samples that gain a genome,

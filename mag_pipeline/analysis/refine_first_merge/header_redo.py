@@ -74,6 +74,8 @@ def main(argv=None):
     ap.add_argument("--compare", metavar="REBUILT_RUN")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
+    if a.compare and not os.path.isdir(a.compare):   # e.g. a gate test run deleted on 2026-12-28
+        raise SystemExit(f"header_redo: --compare {a.compare} is not a folder")
     BSG._patch_taxonomy_viz()            # as synth.build: no per-key PNG
     conv = BSG.KB.LocalGenomeConverter()
     synth = os.path.join(os.path.abspath(a.run), "fragments", "synth")

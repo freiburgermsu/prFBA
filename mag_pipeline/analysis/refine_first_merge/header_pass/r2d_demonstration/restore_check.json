@@ -1,0 +1,15 @@
+{
+ "result": {
+  "keys": 1280,
+  "problems": 0,
+  "first": [],
+  "header_fix_in_manifest": true,
+  "header_fix_json": true
+ },
+ "what": "check after the step7_headers restore on the gate sample: every key's genome, genome object and taxonomy hold the bytes, times and stamps the check recorded as old",
+ "ran": "2026-12-28 1:57:48 to 1:58:02 AM CST (after restore.out, 1:57:40 AM; before the second correction, ~2:00 AM)",
+ "command": "~/Documents/py_venv/bin/python <scratch copy of header_restore_check.py> mag_pipeline/runs/salterns_all/R2_restored_D_shore.combined_031 /mnt/hot/magp_rf/step7_headers/check/R2_restored_D_shore.combined_031.check.jsonl.gz /mnt/hot/magp_rf/step7_headers/r2d/journal_apply1.jsonl",
+ "script": "header_restore_check.py (run then as a scratch copy whose body is the same; the committed copy only adds the docstring header and drops unused imports gzip and hashlib)",
+ "source": "stdout of that command in session transcript 4c0d5a72-b877-56ba-9bbd-ce057d4825e6 (tool call toolu_01DE8hVyJ8HucHzo7M316tiM); saved here on 2026-12-28 ~10:50 AM CST after the pre-deletion audit found it unrecorded",
+ "rerun": "cannot be rerun: the second correction (2:00 AM) overwrote the restored state"
+}

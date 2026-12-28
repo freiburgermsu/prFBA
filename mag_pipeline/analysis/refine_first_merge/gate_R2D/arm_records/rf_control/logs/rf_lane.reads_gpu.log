@@ -1,0 +1,2 @@
+REFUSED: /home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/reads_route_2026-12-05/prFBA/mag_read_lca.py does not hash to job.json's mag_read_lca_sha256
+R2_restored_D_shore: 14,095,767 pairs classified (gpu) -> /mnt/hot/magp_rf/R2_restored_D_shore.rf_control/reads_route/out/reads_all.*

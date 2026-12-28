@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/__main__.py", line 41, in <module>
+    sys.exit(main() or 0)
+             ^^^^^^
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/__main__.py", line 36, in main
+    a.fn(a)
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/clearinghouse.py", line 1048, in <lambda>
+    ih.set_defaults(fn=lambda a: import_hits(a.run_dir, a.hits_from))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/clearinghouse.py", line 513, in import_hits
+    refuse(f"{sx_p} contigs_sha256 {sx.get('contigs_sha256')} is neither this export's queries "
+  File "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/clearinghouse.py", line 492, in refuse
+    raise HitsImportRefused(f"import-hits from {src}: {msg}")
+mag_pipeline.clearinghouse.HitsImportRefused: import-hits from /mnt/hot/magp_greedyB/hits_saved/R2_restored_D_shore: /mnt/hot/magp_greedyB/hits_saved/R2_restored_D_shore/export.json contigs_sha256 d2487e846865bf30cd2d331962398b09140f4ba2be3b6b4687c4645c19e7b5f3 is neither this export's queries (bf1754704033ecab7ba1822555b2577bacceab65057dc48c8d715c44b1e96d13) nor its every-no-hit set (bdea42d28f36aa3a7a45af9e71799abd1ee10c8d8a30b6db42015958d112b3b9)

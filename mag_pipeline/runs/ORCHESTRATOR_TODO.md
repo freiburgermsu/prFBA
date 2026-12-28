@@ -1962,3 +1962,54 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   but rfmerge.py), unit magp-rfprep-R2_A_H2O, 8:17 AM. 37 other preps built (3:59 AM).
 - 12-28 4:49 AM CST: R2D GATE LANE DONE (step 7 23 min, spot 20/20 byte-identical of 1,270 linked, cluster 68 min,
   post8 41 min). Session idle 4:49-8:12 AM (FM idle). Comparisons vs rf_pinned_reuse and the 12-27 .rf running.
+- 12-28 8:21 AM CST: main queue magp-rfqueue (queue_2026-12-28, 37 rows, max_lanes 4) RUNNING on FM. Gate comparisons
+  recorded in GATE_R2D_REPORT addendum (f20df98). Validation hand-off note
+  analysis/refine_first_merge/VALIDATION_FOR_PAPER_AND_SLIDES.md/.pdf (c693582) SENT 9:15 AM to the manuscript
+  [fcaa85] and slides [7c3e1c] sessions; delete the raw runs it lists only after BOTH confirm (Andrew 1:09 AM).
+- 12-28 ~8:40 AM CST Andrew: "be sure that FF is given some of the work load here". FF lanes (c693582):
+  tools/rf_ff.sh (frozen copy + rf_lane.sh + lane.env in runs/salterns_rf/ff_2026-12-28/):
+  push (run, plan, prep, production run + step 7, every run.json input + symlink targets, READS_ON_FM reads) to
+  FF:~/fm_mirror/{home,hot,cold,warm}; run the lane with LANE_PART=ff (sections 1-4: step 6 to clearinghouse local,
+  spot, post8) under bwrap (ff_bwrap.sh maps the mirror to /home/freiburger and /mnt/*; FF's venv bound as
+  py_venv), one heavy slot; pull back (fragments --link-dest production step 7, step 8+ to /mnt/hot/magp_rf,
+  run folder; second rsync dry pass must show 0 changes); finish on FM with LANE_PART=finish (pin line equal,
+  dry-run all done, spot_fm, poplar contig search, import, DONE). Driver claims rows from the tail of list.tsv
+  (FM queue takes from the head), FF_LANES default 1. Pull REQUIRES ff_2026-12-28/VALIDATED.
+  - Shared inputs to FF: unit magp-rfFF-sync (sync_shared.sh, from 8:44 AM).
+  - Validation: R2_restored_D_shore.rf_ffcheck (fresh rf-merge build = .rf_merged's final/ + iter* md5s) runs on FF
+    under strace (unit magp-rfFF-check, waits for the sync); then compare_runs.py vs R2_restored_D_shore.rf_merged
+    (every table step 6 -> clearinghouse must be equal) + ENOENT check of the strace; equal -> touch VALIDATED,
+    record gate_R2D/ff_vs_fm.*, start driver unit magp-rfFF-driver. Not equal -> NOT_VALIDATED, report.
+  - Nothing to install on FF (answered Andrew): venv identical (359 pkgs), gpusw tree identical, tools user-space.
+- 12-28 ~9:25 AM CST: manuscript session [fcaa85] (peer) pointed out that Andrew's 1:09 AM yes answered "may I remove
+  my four test runs" only: covered = rf_control, rf_control_pinned, rf_control_e1pinned, rf_pinned_reuse. NOT covered
+  (ask Andrew): R2D.rf (12-27 unpinned merged, 24 GB hot), .headerC, .rfprep/.plan. Note narrowed (4f5b1d0). It asks
+  to keep ALL raw runs until it sends its commit id (re-deriving numbers). Send it per-sample totals when lanes finish.
+  FF driver unit magp-rfFF-driver started ~9:20 AM (waits for sync DONE, then claims tail rows, FF_LANES 1, pull
+  gated on VALIDATED).
+- 12-28 ~9:46 AM CST: first FF lanes FAILED at step 7 (rc 1): missing on FF = validation/length_study/work/{full,pilot}/
+  report.json and validation/cluster_sim/CALIBRATION.json (snapshot links them into the live tree; sync copied the links
+  only). Copied; also prFBA/.git + .gitignore files so code_provenance() records the same git HEAD/status as FM (checked
+  inside bwrap: same HEAD, clean). sync_shared.sh lists them now. Old driver had claimed SF2_A_D1 (READS_ON_FM type):
+  stopped, unit reset, FF mirror cleaned, row back to FM. Driver fixed (707d41d): type filter (no READS_ON_FM, step 7
+  on /mnt/hot = 10 R2 rows), brake, adopt-on-restart, 60 GB heavy threshold. Restarted 9:54 AM: magp-rfFF-check
+  (R2D.rf_ffcheck, strace) + magp-rfFF-driver (claimed R2_restored_H2O). Check waits for the heavy slot that
+  R2_restored_H2O holds (step 8 from 10:11) -> FF part ~1:30 PM. Criteria declared before the result:
+  runs/salterns_rf/ff_2026-12-28/VALIDATION_CRITERIA.md.
+- 12-28 ~10:00 AM CST: manuscript f5be498 + slides (slide 75) CONFIRMED documentation of the merge validations
+  (covers only the 4 test runs). Their review: "every table" had one exception (clearinghouse read-profile row,
+  GCA_963783355.1 vs MGYG000495493, equal stats; summary 82/76 -> 81/77) -> fixed in VALIDATION note, GATE + HEADER
+  reports (Corrections sections), compare_runs.py now compares clearinghouse/reads/{profile_joint,read_taxonomy}.tsv.
+  Records written: gate_R2D/raw_run_residue.{py,json,txt} (lane 1,277/1,277 = pinned rebuild incl. 1,270 linked; read
+  map 1.078%/1.136%; clusters 6,828 recur by top_gids; 13,656 fragments change, 11,118 to 1914406.3),
+  gate_R2D/hash_manifests/ (sha256 of every file of the 4 runs + production R2D), gate_R2D/arm_records/,
+  peer_review_2026-12-28/. Pre-deletion audit workflow wf_f8dec5fa-5ca running; delete the 4 only after it (and commit).
+  Asked Andrew about .rf/.headerC/.rfprep/.plan (not covered).
+
+### 2026-12-28 ~10:50 AM CST: pre-deletion audit answered (MAG pipeline session)
+- Audit workflow wf_f8dec5fa-5ca (3 auditors + skeptics): 21 problem findings, none refuted. Fixed: records added (`raw_run_residue_more.py` + `gate_R2D/raw_run_residue_more.*`: 13,099 set matching vs 13,656, 17-contig cause, step-7 E1/routing in full, GTDB-only profile, pooled genome change; hot-folder manifests for rf_control ch_search/reads_route; rf_control summaries; `restore_check.json`; manuscript session's frag.py and find_rf.txt; rf_merge_constants copy), number fixes (68,443 -> 44,626 genome objects; 8.6 -> 8.8 GB; sequence vs taxonomic abundance; 26 of 27 skipped rebuilt, SF2_C_D1 keeps old label; spot count 3 of 37; HEADER_PASS sizes/date/journal wording; 152 warnings recounted), input guards on compare_runs/hash_manifest/header_redo/raw_run_residue, frozen-records note, poplar 83 MB rf_control copy listed as NOT covered.
+- Space the deletion frees: 4.8 GB on /, 49.8 GB on /mnt/hot (rf_pinned_reuse's 16.5 GB is hard-linked to kept runs).
+- Second check workflow wf_d5dde128-a17 (closure, numbers, deletion plan) running; commit + push, then delete the four.
+- FM queue max_lanes 4 -> 5 at 10:49 AM (FM load 18/64, 165 GB available; heavy slots stay 3): one more lane does step 6 while the heavy slots are busy.
+- 11:01 AM: FF part of R2_restored_H2O done (66 min, rc 0); its pull waits for VALIDATED. ff_lanes 1 -> 2 (FF load 1.9/32, 88 GB available) so FF runs a second row's FF part meanwhile; nothing of FF enters FM before VALIDATED.
+- ~11:45 AM: second check wf_d5dde128-a17 (closure 17/21 closed, the rest = the commit + wording; numbers all reproduced; deletion plan safe) and recount wf_b8600df3-c73. NEW: "12% of the step-8 contig map" counts lines renamed by pool index; by contig name 1.9% (29,903 of 1,555,973), 2,071 of 23,511 contigs with hits in both change some line (part J, recomputed twice independently). Manuscript (prFBA.tex 3011, 3038) and slides (slide 75, contig_map_share) sessions told ~11:45 AM. Kept the control's clusters/work/{contigs.paf.gz,pool.npz} (313 MB, hard links) at /mnt/hot/magp_rf/gate_R2D_kept/ so part J stays reproducible. Next: commit + push records, then delete the four runs.

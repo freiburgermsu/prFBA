@@ -1,0 +1,29 @@
+
+[pipeline 2026-12-26 23:18:50 CST] $ /usr/bin/time -v /home/freiburger/Documents/py_venv/bin/python -m mag_pipeline recruit-qc --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8
+[magp 2026-12-26 23:18:51 CST run] run: checkm2 predict --input /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/qc/input -x fa --output-directory /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/qc/checkm2/out --threads 8 --database_path /home/freiburger/Documents/salterns_rollout_local/refdata/checkm2/CheckM2_database/uniref100.KO.1.dmnd --tmpdir /tmp/ro_aec13d8986 --allmodels --force
+[magp 2026-12-26 23:25:53 CST run] run: gunc run --input_dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/qc/input --file_suffix .fa --db_file /home/freiburger/Documents/salterns_rollout_local/refdata/gunc/gunc_db_progenomes2.1.dmnd --threads 8 --out_dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/qc/gunc --temp_dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/qc/gunc/tmp --contig_taxonomy_output --detailed_output
+[magp 2026-12-26 23:42:05 CST recruit] pre-gate copy of the contig table: /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/contig_assignments.pregate.tsv
+[magp 2026-12-26 23:42:05 CST recruit] recruit QC: 18 changed MAGs; gate accepts 14, reverts 4; contig table: 823 of 1727 RECRUITED rows -> GATE_REVERTED
+	Command being timed: "/home/freiburger/Documents/py_venv/bin/python -m mag_pipeline recruit-qc --run-dir /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control --threads 8"
+	User time (seconds): 7682.07
+	System time (seconds): 220.60
+	Percent of CPU this job got: 566%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:15.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9959948
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1407
+	Minor (reclaiming a frame) page faults: 44647316
+	Voluntary context switches: 384722
+	Involuntary context switches: 933348
+	Swaps: 0
+	File system inputs: 32141112
+	File system outputs: 14405960
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,78 @@
+[apply_all 2026-12-28 02:04:47 CST] start R1_A_D1.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:04:47 CST] start R1_A_D2.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:04:47 CST] start R2A_C_D2.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:04:47 CST] start R2_A_D1.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:04:48 CST] start R2_A_H2O.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:04:48 CST] start R2_B_D1.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:04:48 CST] start R2_B_D2.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:04:48 CST] start R2_B_H2O.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:04:48 CST] already applied: R2_restored_D_shore.combined_031
+[apply_all 2026-12-28 02:10:05 CST] applied + verified R2_A_H2O.combined_031
+[apply_all 2026-12-28 02:10:05 CST] applied + verified R2_B_H2O.combined_031
+[apply_all 2026-12-28 02:10:05 CST] start R2_C_D1.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:10:05 CST] start R2_C_H2O.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:14:58 CST] applied + verified R2_C_H2O.combined_031
+[apply_all 2026-12-28 02:14:59 CST] start R2_restored_C_black.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:16:43 CST] applied + verified R2_A_D1.combined_031
+[apply_all 2026-12-28 02:16:43 CST] start R2_restored_H2O.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:17:04 CST] applied + verified R2_B_D1.combined_031
+[apply_all 2026-12-28 02:17:05 CST] start SF2_A_D1.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:17:46 CST] applied + verified R2_restored_H2O.combined_031
+[apply_all 2026-12-28 02:17:47 CST] start SF2_A_D2.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:20:33 CST] applied + verified R1_A_D2.combined_031
+[apply_all 2026-12-28 02:20:33 CST] start R1_A_H2O.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:20:55 CST] applied + verified R2A_C_D2.combined_031
+[apply_all 2026-12-28 02:20:55 CST] start SF2_B_D1.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:21:58 CST] applied + verified R1_A_D1.combined_031
+[apply_all 2026-12-28 02:21:58 CST] applied + verified SF2_A_D1.combined_031
+[apply_all 2026-12-28 02:21:58 CST] start R1_B_D1.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:21:59 CST] start SF2_B_D2.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:23:22 CST] applied + verified R2_C_D1.combined_031
+[apply_all 2026-12-28 02:23:22 CST] applied + verified R2_B_D2.combined_031
+[apply_all 2026-12-28 02:23:23 CST] start SF2_B_H2O.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:23:23 CST] start SF2_C_D1.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:24:45 CST] applied + verified R1_A_H2O.combined_031
+[apply_all 2026-12-28 02:24:45 CST] start R1_B_D2.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:26:49 CST] applied + verified SF2_A_D2.combined_031
+[apply_all 2026-12-28 02:26:50 CST] start SF2_C_D2.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:27:31 CST] applied + verified R2_restored_C_black.combined_031
+[apply_all 2026-12-28 02:27:32 CST] start SF2_C_H2O.combined_031 (/mnt/hot)
+[apply_all 2026-12-28 02:27:52 CST] applied + verified SF2_C_D1.combined_031
+[apply_all 2026-12-28 02:28:33 CST] applied + verified SF2_B_D1.combined_031
+[apply_all 2026-12-28 02:28:33 CST] applied + verified SF2_B_H2O.combined_031
+[apply_all 2026-12-28 02:30:58 CST] applied + verified SF2_B_D2.combined_031
+[apply_all 2026-12-28 02:32:00 CST] applied + verified SF2_C_H2O.combined_031
+[apply_all 2026-12-28 02:33:02 CST] applied + verified SF2_C_D2.combined_031
+[apply_all 2026-12-28 02:39:54 CST] applied + verified R1_B_D2.combined_031
+[apply_all 2026-12-28 02:39:54 CST] start R1_B_H2O.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:41:37 CST] applied + verified R1_B_D1.combined_031
+[apply_all 2026-12-28 02:41:37 CST] start R1_C_D1.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:44:00 CST] applied + verified R1_B_H2O.combined_031
+[apply_all 2026-12-28 02:44:00 CST] start R1_C_D2.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:54:35 CST] applied + verified R1_C_D1.combined_031
+[apply_all 2026-12-28 02:54:35 CST] start R1_C_H2O.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 02:57:18 CST] applied + verified R1_C_D2.combined_031
+[apply_all 2026-12-28 02:57:18 CST] start R2A_A_D1.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:00:21 CST] applied + verified R1_C_H2O.combined_031
+[apply_all 2026-12-28 03:00:22 CST] start R2A_A_D2.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:12:14 CST] applied + verified R2A_A_D1.combined_031
+[apply_all 2026-12-28 03:12:14 CST] start R2A_A_H2O.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:14:16 CST] applied + verified R2A_A_D2.combined_031
+[apply_all 2026-12-28 03:14:16 CST] start R2A_B_D1.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:19:40 CST] applied + verified R2A_A_H2O.combined_031
+[apply_all 2026-12-28 03:19:40 CST] start R2A_B_D2.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:25:04 CST] applied + verified R2A_B_D1.combined_031
+[apply_all 2026-12-28 03:25:05 CST] start R2A_B_H2O.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:30:28 CST] applied + verified R2A_B_H2O.combined_031
+[apply_all 2026-12-28 03:30:28 CST] start R2A_C_D1.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:31:49 CST] applied + verified R2A_B_D2.combined_031
+[apply_all 2026-12-28 03:31:49 CST] start R2A_C_H2O.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:38:51 CST] applied + verified R2A_C_H2O.combined_031
+[apply_all 2026-12-28 03:38:51 CST] start R2_A_D2.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:44:33 CST] applied + verified R2A_C_D1.combined_031
+[apply_all 2026-12-28 03:44:33 CST] start R2_C_D2.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:47:33 CST] applied + verified R2_A_D2.combined_031
+[apply_all 2026-12-28 03:47:33 CST] start SF2_A_H2O.combined_031 (/mnt/cold)
+[apply_all 2026-12-28 03:53:13 CST] applied + verified R2_C_D2.combined_031
+[apply_all 2026-12-28 03:54:13 CST] applied + verified SF2_A_H2O.combined_031
+[apply_all 2026-12-28 03:54:13 CST] end: 39 applied, 0 failed, 0 not applied

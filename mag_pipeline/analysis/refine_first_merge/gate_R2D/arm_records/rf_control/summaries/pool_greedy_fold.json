@@ -1,0 +1,50 @@
+{
+ "stage": "greedy fold labels (decision B)",
+ "created": "2026-12-27 02:57:09 CST",
+ "rule": "fold_candidate = greedy_map fold_outcome 'fold'; effective_fold = candidate AND cluster_qc outcome in FOLD_FAIL_OUTCOMES; folded = effective_fold, a flag only (the genome is kept; nothing removed or re-credited); targets_in_pool against pool/manifest.json entries with source 'mag'",
+ "fold_fail_outcomes": [
+  "FAILED_QC",
+  "NOT_ASSESSABLE"
+ ],
+ "greedy_key": "419505ab7a4378b6",
+ "inputs": {
+  "greedy_map.tsv": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/greedy/greedy_map.tsv",
+   "sha256": "2f73d102dcca9913ecea6927005e5902ea90367254cfa3d20530d66295a70440",
+   "size": 609941
+  },
+  "cluster_qc.tsv": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/cluster_qc.tsv",
+   "sha256": "ef1a6e21696453fd32bee02e506f4343930bd2f8dbb7c53818bbc62f7b0625db",
+   "size": 883501
+  },
+  "manifest.json": {
+   "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/pool/manifest.json",
+   "sha256": "3c7abc8f0ca7d506585b67f78ea2ddbef75c67aacacdfa7b4129f39035e44145",
+   "size": 28323
+  }
+ },
+ "counts": {
+  "genomes": 6836,
+  "fold_status": {
+   "not_candidate": 6814,
+   "kept:qc_passed": 0,
+   "folds": 7,
+   "folds:no_pooled_target": 15
+  },
+  "candidates": 22,
+  "folded": 22,
+  "candidates_by_qc_outcome": {
+   "FAILED_QC": 22
+  },
+  "candidates_by_targets_in_pool": {
+   "none": 15,
+   "all": 7
+  },
+  "folded_read_pairs": 108941,
+  "folded_contigs": 1234
+ },
+ "note": "labels only: the folded genomes are kept and flagged; what a fold does waits for Andrew",
+ "clusters_subdir": "greedy",
+ "greedy_format_version": 3
+}

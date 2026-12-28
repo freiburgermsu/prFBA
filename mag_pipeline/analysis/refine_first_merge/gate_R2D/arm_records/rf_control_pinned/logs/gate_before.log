@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "stage": "fragments",
+ "state": "applied",
+ "reason": "gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+ "created": "2026-12-26 23:42:05 CST",
+ "accepted": [
+  "R2_restored_D_shore__concoct.bin.011_sub",
+  "R2_restored_D_shore__concoct.bin.015_sub",
+  "R2_restored_D_shore__concoct.bin.056_sub",
+  "R2_restored_D_shore__maxbin2.Bin.031",
+  "R2_restored_D_shore__maxbin2.Bin.051",
+  "R2_restored_D_shore__metabat2.bin.005",
+  "R2_restored_D_shore__metabat2.bin.006_sub",
+  "R2_restored_D_shore__metabat2.bin.017_sub",
+  "R2_restored_D_shore__metabat2.bin.023_sub",
+  "R2_restored_D_shore__metabat2.bin.031_sub",
+  "R2_restored_D_shore__metabat2.bin.038",
+  "R2_restored_D_shore__metabat2.bin.045_sub",
+  "R2_restored_D_shore__metabat2.bin.053_sub",
+  "R2_restored_D_shore__metabat2.bin.059"
+ ],
+ "reverted": [
+  "R2_restored_D_shore__maxbin2.Bin.024",
+  "R2_restored_D_shore__metabat2.bin.015",
+  "R2_restored_D_shore__metabat2.bin.018",
+  "R2_restored_D_shore__metabat2.bin.022"
+ ],
+ "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+ "n_recruited_pregate": 1727,
+ "n_gate_reverted": 823
+}

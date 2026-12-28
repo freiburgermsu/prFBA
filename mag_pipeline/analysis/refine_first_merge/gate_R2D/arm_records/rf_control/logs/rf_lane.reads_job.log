@@ -1,0 +1,4 @@
+[magp 2026-12-27 00:31:17 CST recruit] reusing DB /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db
+[magp 2026-12-27 00:31:19 CST recruit] R2_restored_D_shore: read job -> /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/reads/job (14,095,767 of 21,844,699 pairs; DB c5ce45db34d2)
+[magp 2026-12-27 00:39:55 CST recruit] reusing DB /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/db
+[magp 2026-12-27 00:39:57 CST recruit] R2_restored_D_shore: read job -> /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/reads/job (14,095,767 of 21,844,699 pairs; DB c5ce45db34d2)

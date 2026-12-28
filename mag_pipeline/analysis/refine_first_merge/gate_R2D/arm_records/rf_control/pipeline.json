@@ -1,0 +1,1323 @@
+{
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+ "created": "2026-12-26 23:17:49 CST",
+ "updated": "2026-12-27 03:05:53 CST",
+ "attempts": [
+  {
+   "argv": [
+    "recruit",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8"
+   ],
+   "status": "done",
+   "started": "2026-12-26 23:17:56 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/recruit.log",
+   "exit": 0,
+   "finished": "2026-12-26 23:18:50 CST",
+   "wall_s": 53.6,
+   "max_rss_gb": 4.23,
+   "stage": "recruit"
+  },
+  {
+   "argv": [
+    "recruit-qc",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8"
+   ],
+   "status": "done",
+   "started": "2026-12-26 23:18:50 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/recruit-qc.log",
+   "exit": 0,
+   "finished": "2026-12-26 23:42:05 CST",
+   "wall_s": 1395.8,
+   "max_rss_gb": 9.5,
+   "stage": "recruit-qc"
+  },
+  {
+   "argv": [
+    "fragments",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--skip-reads"
+   ],
+   "status": "done",
+   "started": "2026-12-27 00:48:30 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/fragments.log",
+   "exit": 0,
+   "finished": "2026-12-27 01:16:23 CST",
+   "wall_s": 1673.5,
+   "max_rss_gb": 37.06,
+   "decisions": {
+    "--skip-reads": "reads stay out of step 7 and go to step 8 unrouted (DESIGN 8.3, decision 2026-12-03 CST): routing reads in step 7 is not implemented and the sr read path has no measured floor; fragments/summary.json 'reads' records the gate's outcome (status 'eligible_skipped' when a read pair could reach a floor)"
+   },
+   "gate": {
+    "ok": true,
+    "stage": "fragments",
+    "state": "applied",
+    "reason": "gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "created": "2026-12-26 23:42:05 CST",
+    "accepted": [
+     "R2_restored_D_shore__concoct.bin.011_sub",
+     "R2_restored_D_shore__concoct.bin.015_sub",
+     "R2_restored_D_shore__concoct.bin.056_sub",
+     "R2_restored_D_shore__maxbin2.Bin.031",
+     "R2_restored_D_shore__maxbin2.Bin.051",
+     "R2_restored_D_shore__metabat2.bin.005",
+     "R2_restored_D_shore__metabat2.bin.006_sub",
+     "R2_restored_D_shore__metabat2.bin.017_sub",
+     "R2_restored_D_shore__metabat2.bin.023_sub",
+     "R2_restored_D_shore__metabat2.bin.031_sub",
+     "R2_restored_D_shore__metabat2.bin.038",
+     "R2_restored_D_shore__metabat2.bin.045_sub",
+     "R2_restored_D_shore__metabat2.bin.053_sub",
+     "R2_restored_D_shore__metabat2.bin.059"
+    ],
+    "reverted": [
+     "R2_restored_D_shore__maxbin2.Bin.024",
+     "R2_restored_D_shore__metabat2.bin.015",
+     "R2_restored_D_shore__metabat2.bin.018",
+     "R2_restored_D_shore__metabat2.bin.022"
+    ],
+    "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "n_recruited_pregate": 1727,
+    "n_gate_reverted": 823
+   },
+   "stage": "fragments"
+  },
+  {
+   "argv": [
+    "cluster",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--stop-after",
+    "tophits"
+   ],
+   "status": "done",
+   "started": "2026-12-27 01:16:23 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/cluster.log",
+   "exit": 0,
+   "finished": "2026-12-27 02:22:13 CST",
+   "wall_s": 3949.2,
+   "max_rss_gb": 53.67,
+   "gate": {
+    "ok": true,
+    "stage": "cluster",
+    "state": "applied",
+    "reason": "gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "created": "2026-12-26 23:42:05 CST",
+    "accepted": [
+     "R2_restored_D_shore__concoct.bin.011_sub",
+     "R2_restored_D_shore__concoct.bin.015_sub",
+     "R2_restored_D_shore__concoct.bin.056_sub",
+     "R2_restored_D_shore__maxbin2.Bin.031",
+     "R2_restored_D_shore__maxbin2.Bin.051",
+     "R2_restored_D_shore__metabat2.bin.005",
+     "R2_restored_D_shore__metabat2.bin.006_sub",
+     "R2_restored_D_shore__metabat2.bin.017_sub",
+     "R2_restored_D_shore__metabat2.bin.023_sub",
+     "R2_restored_D_shore__metabat2.bin.031_sub",
+     "R2_restored_D_shore__metabat2.bin.038",
+     "R2_restored_D_shore__metabat2.bin.045_sub",
+     "R2_restored_D_shore__metabat2.bin.053_sub",
+     "R2_restored_D_shore__metabat2.bin.059"
+    ],
+    "reverted": [
+     "R2_restored_D_shore__maxbin2.Bin.024",
+     "R2_restored_D_shore__metabat2.bin.015",
+     "R2_restored_D_shore__metabat2.bin.018",
+     "R2_restored_D_shore__metabat2.bin.022"
+    ],
+    "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "n_recruited_pregate": 1727,
+    "n_gate_reverted": 823,
+    "fragments_pool_step6_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe"
+   },
+   "stage": "cluster"
+  },
+  {
+   "argv": [
+    "greedy",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8"
+   ],
+   "status": "done",
+   "started": "2026-12-27 02:22:13 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/greedy.log",
+   "exit": 0,
+   "finished": "2026-12-27 02:37:02 CST",
+   "wall_s": 888.8,
+   "max_rss_gb": 8.12,
+   "gate": {
+    "ok": true,
+    "stage": "greedy",
+    "state": "applied",
+    "reason": "gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "created": "2026-12-26 23:42:05 CST",
+    "accepted": [
+     "R2_restored_D_shore__concoct.bin.011_sub",
+     "R2_restored_D_shore__concoct.bin.015_sub",
+     "R2_restored_D_shore__concoct.bin.056_sub",
+     "R2_restored_D_shore__maxbin2.Bin.031",
+     "R2_restored_D_shore__maxbin2.Bin.051",
+     "R2_restored_D_shore__metabat2.bin.005",
+     "R2_restored_D_shore__metabat2.bin.006_sub",
+     "R2_restored_D_shore__metabat2.bin.017_sub",
+     "R2_restored_D_shore__metabat2.bin.023_sub",
+     "R2_restored_D_shore__metabat2.bin.031_sub",
+     "R2_restored_D_shore__metabat2.bin.038",
+     "R2_restored_D_shore__metabat2.bin.045_sub",
+     "R2_restored_D_shore__metabat2.bin.053_sub",
+     "R2_restored_D_shore__metabat2.bin.059"
+    ],
+    "reverted": [
+     "R2_restored_D_shore__maxbin2.Bin.024",
+     "R2_restored_D_shore__metabat2.bin.015",
+     "R2_restored_D_shore__metabat2.bin.018",
+     "R2_restored_D_shore__metabat2.bin.022"
+    ],
+    "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "n_recruited_pregate": 1727,
+    "n_gate_reverted": 823,
+    "fragments_pool_step6_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "step8": "ok"
+   },
+   "stage": "greedy"
+  },
+  {
+   "argv": [
+    "cluster-pool",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--clusters-subdir",
+    "greedy"
+   ],
+   "status": "done",
+   "started": "2026-12-27 02:37:02 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/cluster-pool.log",
+   "exit": 0,
+   "finished": "2026-12-27 02:57:10 CST",
+   "wall_s": 1208.3,
+   "max_rss_gb": 8.91,
+   "stage": "cluster-pool"
+  },
+  {
+   "argv": [
+    "clearinghouse",
+    "local",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--clusters-subdir",
+    "greedy"
+   ],
+   "status": "done",
+   "started": "2026-12-27 02:57:10 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/clearinghouse.log",
+   "exit": 0,
+   "finished": "2026-12-27 03:05:53 CST",
+   "wall_s": 522.6,
+   "max_rss_gb": 11.05,
+   "stage": "clearinghouse"
+  }
+ ],
+ "runs": [
+  {
+   "started": "2026-12-26 23:17:55 CST",
+   "argv": [
+    "pipeline",
+    "run",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--rule",
+    "combined",
+    "--threads",
+    "8",
+    "--until",
+    "recruit-qc",
+    "--no-reads"
+   ],
+   "plan": [
+    [
+     "refine",
+     "skip (done)"
+    ],
+    [
+     "checkm1-final",
+     "skip (done)"
+    ],
+    [
+     "checkm1-fixed",
+     "skip (done)"
+    ],
+    [
+     "recruit",
+     "run"
+    ],
+    [
+     "recruit-qc",
+     "run"
+    ]
+   ],
+   "code": {
+    "git_head": "86e9a61fba7c5da9672c50746236cc7954e82d7b",
+    "dirty": true,
+    "files": {
+     "mag_pipeline/__init__.py": {
+      "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38",
+      "git_status": ""
+     },
+     "mag_pipeline/__main__.py": {
+      "sha256": "e71fb4d1d7a1ed6dee8d053b19dced60ec1237d26d19e0206017bf23ad5cc237",
+      "git_status": " M"
+     },
+     "mag_pipeline/a1_bar.py": {
+      "sha256": "4a2cb798eaad4a8bc728ba7964e65e857353c802690181c897fcc1764303db44",
+      "git_status": ""
+     },
+     "mag_pipeline/clearinghouse.py": {
+      "sha256": "0e3ebb4f471609d68a37f3dc777a91d320c53c3521fcffd0edfba7be29bc1e66",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster.py": {
+      "sha256": "519f82ffe97076500c94e799513f97fb0f03c8d15cdb3b4cc72b6956a04257aa",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_merge.py": {
+      "sha256": "37219e9fd0dad53f2dd36d58f92a708faa0016da39d314ec56bf5ebef8bcf4f7",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pgenome.py": {
+      "sha256": "90ce3bb0a875852f32adbb30dbf5022ec7a70a54810a0d6fe99836f30a680618",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pool.py": {
+      "sha256": "65710e1b5d041c79ae4d19145006c911753fdb17aea5b81a6c429ce8e1bfb1a9",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_reads.py": {
+      "sha256": "58d7952a87b0e65e3deda4a61065be04c8bb0f6046ce0523502263da315d565b",
+      "git_status": ""
+     },
+     "mag_pipeline/common.py": {
+      "sha256": "9fe4a2f86a8e90b6be5e5e95874b176d343f31cf4b6bfc500b22d30bbaf3f750",
+      "git_status": ""
+     },
+     "mag_pipeline/contig_audit.py": {
+      "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_algos.py": {
+      "sha256": "a8c5cb74c69ec46b2866788b2688843d33ca138eec8032c27ef1a287cc14cfe8",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_assign.py": {
+      "sha256": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_hits.py": {
+      "sha256": "338338113c7ed38cdd464c6a88ef10106ef87d0ea21ad2d12f88d1f49924563d",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_pool.py": {
+      "sha256": "a8a113a685a93042098acd1aadd3f103c53dabea677d4f221b8fd824752c32cb",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_prod.py": {
+      "sha256": "bf7a74503907c25545b62c8d2a8783477b39f5e6ddb8f12deef1388350627add",
+      "git_status": ""
+     },
+     "mag_pipeline/fragments.py": {
+      "sha256": "e16cdd30db8a00b0853201e26c85c413686e0f6e79d250e8f19e609ac46dd659",
+      "git_status": ""
+     },
+     "mag_pipeline/fragsearch.py": {
+      "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+      "git_status": ""
+     },
+     "mag_pipeline/gene_seqs.py": {
+      "sha256": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy.py": {
+      "sha256": "819ab855a5fd82bdc90d141614640ddd6581086f1b28f761717cdfd2207ef228",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy_fold.py": {
+      "sha256": "d4f8511c9987f92009f409c99fd335c4b5ecfd997274a44dcb5c47e0cdde16d5",
+      "git_status": ""
+     },
+     "mag_pipeline/novel_db.py": {
+      "sha256": "cafaa362c9b5195f8cd7042f0dd4067988ef1223b2d1231b42fb3816efaf8177",
+      "git_status": ""
+     },
+     "mag_pipeline/pipeline.py": {
+      "sha256": "7c64362f954a5b2360386c35aa81f350eaee5117e3bada6f3cbf51487f6dc9f5",
+      "git_status": ""
+     },
+     "mag_pipeline/qc.py": {
+      "sha256": "0769c836a01eb305eec1723feaeb8d163dc4aaf61c810fcda72aafb975e5b693",
+      "git_status": ""
+     },
+     "mag_pipeline/recruit.py": {
+      "sha256": "aaf8c1b7f0bac58c8f6a9860a97c17f9579a984fef6e778261723351acfd0a18",
+      "git_status": ""
+     },
+     "mag_pipeline/refdb.py": {
+      "sha256": "0afcee456dc525f3c66dfda99b3c6e6413b5202d077702b132883eb7ac85e1f2",
+      "git_status": ""
+     },
+     "mag_pipeline/refine.py": {
+      "sha256": "44457f2353a95833f72f16ea0dfb374ede74adc647d0b68b97672da73a6be951",
+      "git_status": ""
+     },
+     "mag_pipeline/refs.py": {
+      "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063",
+      "git_status": ""
+     },
+     "mag_pipeline/rfmerge.py": {
+      "sha256": "111b151c9113b78ffaf40005e7033d8eb27027f6c54e2d4304af1244573e04c7",
+      "git_status": "??"
+     },
+     "mag_pipeline/runs.py": {
+      "sha256": "ba8f142062de334844e36d88b9322328d1addeb05cfc81fb671105150f2ec0de",
+      "git_status": ""
+     },
+     "mag_pipeline/synth.py": {
+      "sha256": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+      "git_status": ""
+     },
+     "mag_pipeline/taxfold.py": {
+      "sha256": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60",
+      "git_status": ""
+     },
+     "mag_skani_hits.py": {
+      "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87",
+      "git_status": ""
+     },
+     "select_references.py": {
+      "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+      "git_status": ""
+     },
+     "build_synthetic_genomes.py": {
+      "sha256": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+      "git_status": ""
+     },
+     "prefetch_gene_families.py": {
+      "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+      "git_status": ""
+     },
+     "mag_read_lca.py": {
+      "sha256": "93f3067b55fbd80274fe6c0ca9be65a6d3678b4682ebf747ab7bfbb923cc86c1",
+      "git_status": ""
+     },
+     "pfunc_estimator.py": {
+      "sha256": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+      "git_status": ""
+     }
+    },
+    "external_modules": {
+     "bvbrc_to_kbase_genome": {
+      "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+      "sha256": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+     }
+    },
+    "recorded": "2026-12-26 23:17:56 CST"
+   }
+  },
+  {
+   "started": "2026-12-27 00:31:16 CST",
+   "argv": [
+    "pipeline",
+    "run",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--rule",
+    "combined",
+    "--threads",
+    "8",
+    "--until",
+    "recruit-qc",
+    "--no-reads"
+   ],
+   "plan": [
+    [
+     "refine",
+     "skip (done)"
+    ],
+    [
+     "checkm1-final",
+     "skip (done)"
+    ],
+    [
+     "checkm1-fixed",
+     "skip (done)"
+    ],
+    [
+     "recruit",
+     "skip (done)"
+    ],
+    [
+     "recruit-qc",
+     "skip (done)"
+    ]
+   ],
+   "code": {
+    "git_head": "7ac7fb2c7a5751394afb521197675787fa6706c4",
+    "dirty": false,
+    "files": {
+     "mag_pipeline/__init__.py": {
+      "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38",
+      "git_status": ""
+     },
+     "mag_pipeline/__main__.py": {
+      "sha256": "e71fb4d1d7a1ed6dee8d053b19dced60ec1237d26d19e0206017bf23ad5cc237",
+      "git_status": ""
+     },
+     "mag_pipeline/a1_bar.py": {
+      "sha256": "4a2cb798eaad4a8bc728ba7964e65e857353c802690181c897fcc1764303db44",
+      "git_status": ""
+     },
+     "mag_pipeline/clearinghouse.py": {
+      "sha256": "0e3ebb4f471609d68a37f3dc777a91d320c53c3521fcffd0edfba7be29bc1e66",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster.py": {
+      "sha256": "519f82ffe97076500c94e799513f97fb0f03c8d15cdb3b4cc72b6956a04257aa",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_merge.py": {
+      "sha256": "37219e9fd0dad53f2dd36d58f92a708faa0016da39d314ec56bf5ebef8bcf4f7",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pgenome.py": {
+      "sha256": "90ce3bb0a875852f32adbb30dbf5022ec7a70a54810a0d6fe99836f30a680618",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pool.py": {
+      "sha256": "65710e1b5d041c79ae4d19145006c911753fdb17aea5b81a6c429ce8e1bfb1a9",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_reads.py": {
+      "sha256": "58d7952a87b0e65e3deda4a61065be04c8bb0f6046ce0523502263da315d565b",
+      "git_status": ""
+     },
+     "mag_pipeline/common.py": {
+      "sha256": "9fe4a2f86a8e90b6be5e5e95874b176d343f31cf4b6bfc500b22d30bbaf3f750",
+      "git_status": ""
+     },
+     "mag_pipeline/contig_audit.py": {
+      "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_algos.py": {
+      "sha256": "a8c5cb74c69ec46b2866788b2688843d33ca138eec8032c27ef1a287cc14cfe8",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_assign.py": {
+      "sha256": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_hits.py": {
+      "sha256": "338338113c7ed38cdd464c6a88ef10106ef87d0ea21ad2d12f88d1f49924563d",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_pool.py": {
+      "sha256": "a8a113a685a93042098acd1aadd3f103c53dabea677d4f221b8fd824752c32cb",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_prod.py": {
+      "sha256": "bf7a74503907c25545b62c8d2a8783477b39f5e6ddb8f12deef1388350627add",
+      "git_status": ""
+     },
+     "mag_pipeline/fragments.py": {
+      "sha256": "96f2280e77a1a6507fd007fa82bf139300675f2458abc5c2fc86aa8139ae2fcd",
+      "git_status": ""
+     },
+     "mag_pipeline/fragsearch.py": {
+      "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+      "git_status": ""
+     },
+     "mag_pipeline/gene_seqs.py": {
+      "sha256": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy.py": {
+      "sha256": "819ab855a5fd82bdc90d141614640ddd6581086f1b28f761717cdfd2207ef228",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy_fold.py": {
+      "sha256": "d4f8511c9987f92009f409c99fd335c4b5ecfd997274a44dcb5c47e0cdde16d5",
+      "git_status": ""
+     },
+     "mag_pipeline/novel_db.py": {
+      "sha256": "cafaa362c9b5195f8cd7042f0dd4067988ef1223b2d1231b42fb3816efaf8177",
+      "git_status": ""
+     },
+     "mag_pipeline/pipeline.py": {
+      "sha256": "7c64362f954a5b2360386c35aa81f350eaee5117e3bada6f3cbf51487f6dc9f5",
+      "git_status": ""
+     },
+     "mag_pipeline/qc.py": {
+      "sha256": "0769c836a01eb305eec1723feaeb8d163dc4aaf61c810fcda72aafb975e5b693",
+      "git_status": ""
+     },
+     "mag_pipeline/recruit.py": {
+      "sha256": "aaf8c1b7f0bac58c8f6a9860a97c17f9579a984fef6e778261723351acfd0a18",
+      "git_status": ""
+     },
+     "mag_pipeline/refdb.py": {
+      "sha256": "0afcee456dc525f3c66dfda99b3c6e6413b5202d077702b132883eb7ac85e1f2",
+      "git_status": ""
+     },
+     "mag_pipeline/refine.py": {
+      "sha256": "44457f2353a95833f72f16ea0dfb374ede74adc647d0b68b97672da73a6be951",
+      "git_status": ""
+     },
+     "mag_pipeline/refs.py": {
+      "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063",
+      "git_status": ""
+     },
+     "mag_pipeline/rfmerge.py": {
+      "sha256": "1260fd006eb666b29b19bb9cdc12c9fc56a87390b786cda823317dc1b12650e1",
+      "git_status": ""
+     },
+     "mag_pipeline/runs.py": {
+      "sha256": "ba8f142062de334844e36d88b9322328d1addeb05cfc81fb671105150f2ec0de",
+      "git_status": ""
+     },
+     "mag_pipeline/synth.py": {
+      "sha256": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+      "git_status": ""
+     },
+     "mag_pipeline/taxfold.py": {
+      "sha256": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60",
+      "git_status": ""
+     },
+     "mag_skani_hits.py": {
+      "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87",
+      "git_status": ""
+     },
+     "select_references.py": {
+      "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+      "git_status": ""
+     },
+     "build_synthetic_genomes.py": {
+      "sha256": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+      "git_status": ""
+     },
+     "prefetch_gene_families.py": {
+      "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+      "git_status": ""
+     },
+     "mag_read_lca.py": {
+      "sha256": "93f3067b55fbd80274fe6c0ca9be65a6d3678b4682ebf747ab7bfbb923cc86c1",
+      "git_status": ""
+     },
+     "pfunc_estimator.py": {
+      "sha256": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+      "git_status": ""
+     }
+    },
+    "external_modules": {
+     "bvbrc_to_kbase_genome": {
+      "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+      "sha256": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+     }
+    },
+    "recorded": "2026-12-27 00:31:16 CST"
+   }
+  },
+  {
+   "started": "2026-12-27 00:39:54 CST",
+   "argv": [
+    "pipeline",
+    "run",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--rule",
+    "combined",
+    "--threads",
+    "8",
+    "--until",
+    "recruit-qc",
+    "--no-reads"
+   ],
+   "plan": [
+    [
+     "refine",
+     "skip (done)"
+    ],
+    [
+     "checkm1-final",
+     "skip (done)"
+    ],
+    [
+     "checkm1-fixed",
+     "skip (done)"
+    ],
+    [
+     "recruit",
+     "skip (done)"
+    ],
+    [
+     "recruit-qc",
+     "skip (done)"
+    ]
+   ],
+   "code": {
+    "git_head": "10a85468a9de21d2b4cb8f3e09db80763d222a69",
+    "dirty": false,
+    "files": {
+     "mag_pipeline/__init__.py": {
+      "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38",
+      "git_status": ""
+     },
+     "mag_pipeline/__main__.py": {
+      "sha256": "e71fb4d1d7a1ed6dee8d053b19dced60ec1237d26d19e0206017bf23ad5cc237",
+      "git_status": ""
+     },
+     "mag_pipeline/a1_bar.py": {
+      "sha256": "4a2cb798eaad4a8bc728ba7964e65e857353c802690181c897fcc1764303db44",
+      "git_status": ""
+     },
+     "mag_pipeline/clearinghouse.py": {
+      "sha256": "0e3ebb4f471609d68a37f3dc777a91d320c53c3521fcffd0edfba7be29bc1e66",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster.py": {
+      "sha256": "519f82ffe97076500c94e799513f97fb0f03c8d15cdb3b4cc72b6956a04257aa",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_merge.py": {
+      "sha256": "37219e9fd0dad53f2dd36d58f92a708faa0016da39d314ec56bf5ebef8bcf4f7",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pgenome.py": {
+      "sha256": "90ce3bb0a875852f32adbb30dbf5022ec7a70a54810a0d6fe99836f30a680618",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pool.py": {
+      "sha256": "65710e1b5d041c79ae4d19145006c911753fdb17aea5b81a6c429ce8e1bfb1a9",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_reads.py": {
+      "sha256": "58d7952a87b0e65e3deda4a61065be04c8bb0f6046ce0523502263da315d565b",
+      "git_status": ""
+     },
+     "mag_pipeline/common.py": {
+      "sha256": "9fe4a2f86a8e90b6be5e5e95874b176d343f31cf4b6bfc500b22d30bbaf3f750",
+      "git_status": ""
+     },
+     "mag_pipeline/contig_audit.py": {
+      "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_algos.py": {
+      "sha256": "a8c5cb74c69ec46b2866788b2688843d33ca138eec8032c27ef1a287cc14cfe8",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_assign.py": {
+      "sha256": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_hits.py": {
+      "sha256": "338338113c7ed38cdd464c6a88ef10106ef87d0ea21ad2d12f88d1f49924563d",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_pool.py": {
+      "sha256": "a8a113a685a93042098acd1aadd3f103c53dabea677d4f221b8fd824752c32cb",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_prod.py": {
+      "sha256": "bf7a74503907c25545b62c8d2a8783477b39f5e6ddb8f12deef1388350627add",
+      "git_status": ""
+     },
+     "mag_pipeline/fragments.py": {
+      "sha256": "96f2280e77a1a6507fd007fa82bf139300675f2458abc5c2fc86aa8139ae2fcd",
+      "git_status": ""
+     },
+     "mag_pipeline/fragsearch.py": {
+      "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+      "git_status": ""
+     },
+     "mag_pipeline/gene_seqs.py": {
+      "sha256": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy.py": {
+      "sha256": "819ab855a5fd82bdc90d141614640ddd6581086f1b28f761717cdfd2207ef228",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy_fold.py": {
+      "sha256": "d4f8511c9987f92009f409c99fd335c4b5ecfd997274a44dcb5c47e0cdde16d5",
+      "git_status": ""
+     },
+     "mag_pipeline/novel_db.py": {
+      "sha256": "cafaa362c9b5195f8cd7042f0dd4067988ef1223b2d1231b42fb3816efaf8177",
+      "git_status": ""
+     },
+     "mag_pipeline/pipeline.py": {
+      "sha256": "7c64362f954a5b2360386c35aa81f350eaee5117e3bada6f3cbf51487f6dc9f5",
+      "git_status": ""
+     },
+     "mag_pipeline/qc.py": {
+      "sha256": "0769c836a01eb305eec1723feaeb8d163dc4aaf61c810fcda72aafb975e5b693",
+      "git_status": ""
+     },
+     "mag_pipeline/recruit.py": {
+      "sha256": "aaf8c1b7f0bac58c8f6a9860a97c17f9579a984fef6e778261723351acfd0a18",
+      "git_status": ""
+     },
+     "mag_pipeline/refdb.py": {
+      "sha256": "0afcee456dc525f3c66dfda99b3c6e6413b5202d077702b132883eb7ac85e1f2",
+      "git_status": ""
+     },
+     "mag_pipeline/refine.py": {
+      "sha256": "44457f2353a95833f72f16ea0dfb374ede74adc647d0b68b97672da73a6be951",
+      "git_status": ""
+     },
+     "mag_pipeline/refs.py": {
+      "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063",
+      "git_status": ""
+     },
+     "mag_pipeline/rfmerge.py": {
+      "sha256": "1260fd006eb666b29b19bb9cdc12c9fc56a87390b786cda823317dc1b12650e1",
+      "git_status": ""
+     },
+     "mag_pipeline/runs.py": {
+      "sha256": "ba8f142062de334844e36d88b9322328d1addeb05cfc81fb671105150f2ec0de",
+      "git_status": ""
+     },
+     "mag_pipeline/synth.py": {
+      "sha256": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+      "git_status": ""
+     },
+     "mag_pipeline/taxfold.py": {
+      "sha256": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60",
+      "git_status": ""
+     },
+     "mag_skani_hits.py": {
+      "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87",
+      "git_status": ""
+     },
+     "select_references.py": {
+      "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+      "git_status": ""
+     },
+     "build_synthetic_genomes.py": {
+      "sha256": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+      "git_status": ""
+     },
+     "prefetch_gene_families.py": {
+      "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+      "git_status": ""
+     },
+     "mag_read_lca.py": {
+      "sha256": "93f3067b55fbd80274fe6c0ca9be65a6d3678b4682ebf747ab7bfbb923cc86c1",
+      "git_status": ""
+     },
+     "pfunc_estimator.py": {
+      "sha256": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+      "git_status": ""
+     }
+    },
+    "external_modules": {
+     "bvbrc_to_kbase_genome": {
+      "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+      "sha256": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+     }
+    },
+    "recorded": "2026-12-27 00:39:54 CST"
+   }
+  },
+  {
+   "started": "2026-12-27 00:48:30 CST",
+   "argv": [
+    "pipeline",
+    "run",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--rule",
+    "combined",
+    "--threads",
+    "8",
+    "--until",
+    "clearinghouse"
+   ],
+   "plan": [
+    [
+     "refine",
+     "skip (done)"
+    ],
+    [
+     "checkm1-final",
+     "skip (done)"
+    ],
+    [
+     "checkm1-fixed",
+     "skip (done)"
+    ],
+    [
+     "recruit",
+     "skip (done)"
+    ],
+    [
+     "recruit-qc",
+     "skip (done)"
+    ],
+    [
+     "fragments",
+     "run"
+    ],
+    [
+     "cluster",
+     "run"
+    ],
+    [
+     "greedy",
+     "run"
+    ],
+    [
+     "cluster-pool",
+     "run"
+    ],
+    [
+     "clearinghouse",
+     "run"
+    ]
+   ],
+   "code": {
+    "git_head": "10a85468a9de21d2b4cb8f3e09db80763d222a69",
+    "dirty": false,
+    "files": {
+     "mag_pipeline/__init__.py": {
+      "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38",
+      "git_status": ""
+     },
+     "mag_pipeline/__main__.py": {
+      "sha256": "e71fb4d1d7a1ed6dee8d053b19dced60ec1237d26d19e0206017bf23ad5cc237",
+      "git_status": ""
+     },
+     "mag_pipeline/a1_bar.py": {
+      "sha256": "4a2cb798eaad4a8bc728ba7964e65e857353c802690181c897fcc1764303db44",
+      "git_status": ""
+     },
+     "mag_pipeline/clearinghouse.py": {
+      "sha256": "0e3ebb4f471609d68a37f3dc777a91d320c53c3521fcffd0edfba7be29bc1e66",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster.py": {
+      "sha256": "519f82ffe97076500c94e799513f97fb0f03c8d15cdb3b4cc72b6956a04257aa",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_merge.py": {
+      "sha256": "37219e9fd0dad53f2dd36d58f92a708faa0016da39d314ec56bf5ebef8bcf4f7",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pgenome.py": {
+      "sha256": "90ce3bb0a875852f32adbb30dbf5022ec7a70a54810a0d6fe99836f30a680618",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_pool.py": {
+      "sha256": "65710e1b5d041c79ae4d19145006c911753fdb17aea5b81a6c429ce8e1bfb1a9",
+      "git_status": ""
+     },
+     "mag_pipeline/cluster_reads.py": {
+      "sha256": "58d7952a87b0e65e3deda4a61065be04c8bb0f6046ce0523502263da315d565b",
+      "git_status": ""
+     },
+     "mag_pipeline/common.py": {
+      "sha256": "9fe4a2f86a8e90b6be5e5e95874b176d343f31cf4b6bfc500b22d30bbaf3f750",
+      "git_status": ""
+     },
+     "mag_pipeline/contig_audit.py": {
+      "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_algos.py": {
+      "sha256": "a8c5cb74c69ec46b2866788b2688843d33ca138eec8032c27ef1a287cc14cfe8",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_assign.py": {
+      "sha256": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_hits.py": {
+      "sha256": "338338113c7ed38cdd464c6a88ef10106ef87d0ea21ad2d12f88d1f49924563d",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_pool.py": {
+      "sha256": "a8a113a685a93042098acd1aadd3f103c53dabea677d4f221b8fd824752c32cb",
+      "git_status": ""
+     },
+     "mag_pipeline/cpg_prod.py": {
+      "sha256": "bf7a74503907c25545b62c8d2a8783477b39f5e6ddb8f12deef1388350627add",
+      "git_status": ""
+     },
+     "mag_pipeline/fragments.py": {
+      "sha256": "96f2280e77a1a6507fd007fa82bf139300675f2458abc5c2fc86aa8139ae2fcd",
+      "git_status": ""
+     },
+     "mag_pipeline/fragsearch.py": {
+      "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+      "git_status": ""
+     },
+     "mag_pipeline/gene_seqs.py": {
+      "sha256": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy.py": {
+      "sha256": "819ab855a5fd82bdc90d141614640ddd6581086f1b28f761717cdfd2207ef228",
+      "git_status": ""
+     },
+     "mag_pipeline/greedy_fold.py": {
+      "sha256": "d4f8511c9987f92009f409c99fd335c4b5ecfd997274a44dcb5c47e0cdde16d5",
+      "git_status": ""
+     },
+     "mag_pipeline/novel_db.py": {
+      "sha256": "cafaa362c9b5195f8cd7042f0dd4067988ef1223b2d1231b42fb3816efaf8177",
+      "git_status": ""
+     },
+     "mag_pipeline/pipeline.py": {
+      "sha256": "7c64362f954a5b2360386c35aa81f350eaee5117e3bada6f3cbf51487f6dc9f5",
+      "git_status": ""
+     },
+     "mag_pipeline/qc.py": {
+      "sha256": "0769c836a01eb305eec1723feaeb8d163dc4aaf61c810fcda72aafb975e5b693",
+      "git_status": ""
+     },
+     "mag_pipeline/recruit.py": {
+      "sha256": "aaf8c1b7f0bac58c8f6a9860a97c17f9579a984fef6e778261723351acfd0a18",
+      "git_status": ""
+     },
+     "mag_pipeline/refdb.py": {
+      "sha256": "0afcee456dc525f3c66dfda99b3c6e6413b5202d077702b132883eb7ac85e1f2",
+      "git_status": ""
+     },
+     "mag_pipeline/refine.py": {
+      "sha256": "44457f2353a95833f72f16ea0dfb374ede74adc647d0b68b97672da73a6be951",
+      "git_status": ""
+     },
+     "mag_pipeline/refs.py": {
+      "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063",
+      "git_status": ""
+     },
+     "mag_pipeline/rfmerge.py": {
+      "sha256": "1260fd006eb666b29b19bb9cdc12c9fc56a87390b786cda823317dc1b12650e1",
+      "git_status": ""
+     },
+     "mag_pipeline/runs.py": {
+      "sha256": "ba8f142062de334844e36d88b9322328d1addeb05cfc81fb671105150f2ec0de",
+      "git_status": ""
+     },
+     "mag_pipeline/synth.py": {
+      "sha256": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+      "git_status": ""
+     },
+     "mag_pipeline/taxfold.py": {
+      "sha256": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60",
+      "git_status": ""
+     },
+     "mag_skani_hits.py": {
+      "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87",
+      "git_status": ""
+     },
+     "select_references.py": {
+      "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+      "git_status": ""
+     },
+     "build_synthetic_genomes.py": {
+      "sha256": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+      "git_status": ""
+     },
+     "prefetch_gene_families.py": {
+      "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+      "git_status": ""
+     },
+     "mag_read_lca.py": {
+      "sha256": "93f3067b55fbd80274fe6c0ca9be65a6d3678b4682ebf747ab7bfbb923cc86c1",
+      "git_status": ""
+     },
+     "pfunc_estimator.py": {
+      "sha256": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+      "git_status": ""
+     }
+    },
+    "external_modules": {
+     "bvbrc_to_kbase_genome": {
+      "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+      "sha256": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+     }
+    },
+    "recorded": "2026-12-27 00:48:30 CST"
+   },
+   "notes": [
+    "fragments: gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "cluster: gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "greedy: cluster, fragments runs before it in this plan, so step 8 is checked when greedy starts",
+    "greedy: gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records"
+   ]
+  }
+ ],
+ "stages": {
+  "refine": {
+   "status": "done",
+   "merged": "2026-12-26 23:17:49 CST",
+   "argv": null,
+   "exit": null,
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/merge.json",
+   "note": "made by rfmerge.build (merge.json), not by the stage"
+  },
+  "checkm1-final": {
+   "status": "done",
+   "merged": "2026-12-26 23:17:49 CST",
+   "argv": null,
+   "exit": null,
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/merge.json",
+   "note": "made by rfmerge.build (merge.json), not by the stage"
+  },
+  "checkm1-fixed": {
+   "status": "done",
+   "merged": "2026-12-26 23:17:49 CST",
+   "argv": null,
+   "exit": null,
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/merge.json",
+   "note": "made by rfmerge.build (merge.json), not by the stage"
+  },
+  "recruit": {
+   "argv": [
+    "recruit",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8"
+   ],
+   "status": "done",
+   "started": "2026-12-26 23:17:56 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/recruit.log",
+   "exit": 0,
+   "finished": "2026-12-26 23:18:50 CST",
+   "wall_s": 53.6,
+   "max_rss_gb": 4.23
+  },
+  "recruit-qc": {
+   "argv": [
+    "recruit-qc",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8"
+   ],
+   "status": "done",
+   "started": "2026-12-26 23:18:50 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/recruit-qc.log",
+   "exit": 0,
+   "finished": "2026-12-26 23:42:05 CST",
+   "wall_s": 1395.8,
+   "max_rss_gb": 9.5
+  },
+  "fragments": {
+   "argv": [
+    "fragments",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--skip-reads"
+   ],
+   "status": "done",
+   "started": "2026-12-27 00:48:30 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/fragments.log",
+   "exit": 0,
+   "finished": "2026-12-27 01:16:23 CST",
+   "wall_s": 1673.5,
+   "max_rss_gb": 37.06,
+   "decisions": {
+    "--skip-reads": "reads stay out of step 7 and go to step 8 unrouted (DESIGN 8.3, decision 2026-12-03 CST): routing reads in step 7 is not implemented and the sr read path has no measured floor; fragments/summary.json 'reads' records the gate's outcome (status 'eligible_skipped' when a read pair could reach a floor)"
+   },
+   "gate": {
+    "ok": true,
+    "stage": "fragments",
+    "state": "applied",
+    "reason": "gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "created": "2026-12-26 23:42:05 CST",
+    "accepted": [
+     "R2_restored_D_shore__concoct.bin.011_sub",
+     "R2_restored_D_shore__concoct.bin.015_sub",
+     "R2_restored_D_shore__concoct.bin.056_sub",
+     "R2_restored_D_shore__maxbin2.Bin.031",
+     "R2_restored_D_shore__maxbin2.Bin.051",
+     "R2_restored_D_shore__metabat2.bin.005",
+     "R2_restored_D_shore__metabat2.bin.006_sub",
+     "R2_restored_D_shore__metabat2.bin.017_sub",
+     "R2_restored_D_shore__metabat2.bin.023_sub",
+     "R2_restored_D_shore__metabat2.bin.031_sub",
+     "R2_restored_D_shore__metabat2.bin.038",
+     "R2_restored_D_shore__metabat2.bin.045_sub",
+     "R2_restored_D_shore__metabat2.bin.053_sub",
+     "R2_restored_D_shore__metabat2.bin.059"
+    ],
+    "reverted": [
+     "R2_restored_D_shore__maxbin2.Bin.024",
+     "R2_restored_D_shore__metabat2.bin.015",
+     "R2_restored_D_shore__metabat2.bin.018",
+     "R2_restored_D_shore__metabat2.bin.022"
+    ],
+    "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "n_recruited_pregate": 1727,
+    "n_gate_reverted": 823
+   }
+  },
+  "cluster": {
+   "argv": [
+    "cluster",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--stop-after",
+    "tophits"
+   ],
+   "status": "done",
+   "started": "2026-12-27 01:16:23 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/cluster.log",
+   "exit": 0,
+   "finished": "2026-12-27 02:22:13 CST",
+   "wall_s": 3949.2,
+   "max_rss_gb": 53.67,
+   "gate": {
+    "ok": true,
+    "stage": "cluster",
+    "state": "applied",
+    "reason": "gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "created": "2026-12-26 23:42:05 CST",
+    "accepted": [
+     "R2_restored_D_shore__concoct.bin.011_sub",
+     "R2_restored_D_shore__concoct.bin.015_sub",
+     "R2_restored_D_shore__concoct.bin.056_sub",
+     "R2_restored_D_shore__maxbin2.Bin.031",
+     "R2_restored_D_shore__maxbin2.Bin.051",
+     "R2_restored_D_shore__metabat2.bin.005",
+     "R2_restored_D_shore__metabat2.bin.006_sub",
+     "R2_restored_D_shore__metabat2.bin.017_sub",
+     "R2_restored_D_shore__metabat2.bin.023_sub",
+     "R2_restored_D_shore__metabat2.bin.031_sub",
+     "R2_restored_D_shore__metabat2.bin.038",
+     "R2_restored_D_shore__metabat2.bin.045_sub",
+     "R2_restored_D_shore__metabat2.bin.053_sub",
+     "R2_restored_D_shore__metabat2.bin.059"
+    ],
+    "reverted": [
+     "R2_restored_D_shore__maxbin2.Bin.024",
+     "R2_restored_D_shore__metabat2.bin.015",
+     "R2_restored_D_shore__metabat2.bin.018",
+     "R2_restored_D_shore__metabat2.bin.022"
+    ],
+    "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "n_recruited_pregate": 1727,
+    "n_gate_reverted": 823,
+    "fragments_pool_step6_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe"
+   }
+  },
+  "greedy": {
+   "argv": [
+    "greedy",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8"
+   ],
+   "status": "done",
+   "started": "2026-12-27 02:22:13 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/greedy.log",
+   "exit": 0,
+   "finished": "2026-12-27 02:37:02 CST",
+   "wall_s": 888.8,
+   "max_rss_gb": 8.12,
+   "gate": {
+    "ok": true,
+    "stage": "greedy",
+    "state": "applied",
+    "reason": "gate applied (gate.json created 2026-12-26 23:42:05 CST: 14 MAGs accepted, 4 reverted; 823 RECRUITED rows -> GATE_REVERTED); contig_assignments.tsv is the gated table it records",
+    "created": "2026-12-26 23:42:05 CST",
+    "accepted": [
+     "R2_restored_D_shore__concoct.bin.011_sub",
+     "R2_restored_D_shore__concoct.bin.015_sub",
+     "R2_restored_D_shore__concoct.bin.056_sub",
+     "R2_restored_D_shore__maxbin2.Bin.031",
+     "R2_restored_D_shore__maxbin2.Bin.051",
+     "R2_restored_D_shore__metabat2.bin.005",
+     "R2_restored_D_shore__metabat2.bin.006_sub",
+     "R2_restored_D_shore__metabat2.bin.017_sub",
+     "R2_restored_D_shore__metabat2.bin.023_sub",
+     "R2_restored_D_shore__metabat2.bin.031_sub",
+     "R2_restored_D_shore__metabat2.bin.038",
+     "R2_restored_D_shore__metabat2.bin.045_sub",
+     "R2_restored_D_shore__metabat2.bin.053_sub",
+     "R2_restored_D_shore__metabat2.bin.059"
+    ],
+    "reverted": [
+     "R2_restored_D_shore__maxbin2.Bin.024",
+     "R2_restored_D_shore__metabat2.bin.015",
+     "R2_restored_D_shore__metabat2.bin.018",
+     "R2_restored_D_shore__metabat2.bin.022"
+    ],
+    "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "n_recruited_pregate": 1727,
+    "n_gate_reverted": 823,
+    "fragments_pool_step6_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+    "step8": "ok"
+   }
+  },
+  "cluster-pool": {
+   "argv": [
+    "cluster-pool",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--clusters-subdir",
+    "greedy"
+   ],
+   "status": "done",
+   "started": "2026-12-27 02:37:02 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/cluster-pool.log",
+   "exit": 0,
+   "finished": "2026-12-27 02:57:10 CST",
+   "wall_s": 1208.3,
+   "max_rss_gb": 8.91
+  },
+  "clearinghouse": {
+   "argv": [
+    "clearinghouse",
+    "local",
+    "--run-dir",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+    "--threads",
+    "8",
+    "--clusters-subdir",
+    "greedy"
+   ],
+   "status": "done",
+   "started": "2026-12-27 02:57:10 CST",
+   "log": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/logs/clearinghouse.log",
+   "exit": 0,
+   "finished": "2026-12-27 03:05:53 CST",
+   "wall_s": 522.6,
+   "max_rss_gb": 11.05
+  }
+ }
+}

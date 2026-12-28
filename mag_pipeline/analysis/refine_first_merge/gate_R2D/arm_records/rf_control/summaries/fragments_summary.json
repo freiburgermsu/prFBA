@@ -1,0 +1,603 @@
+{
+ "stage": "mag_pipeline step 7 (fragments)",
+ "created": "2026-12-27 01:16:22 CST",
+ "run_dir": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control",
+ "sample": "R2_restored_D_shore",
+ "stages_run_now": [
+  "pool",
+  "e1",
+  "e2",
+  "build"
+ ],
+ "pilot": false,
+ "pilot_restrictions": {
+  "max_fragments": null,
+  "refdb_subset_n": null
+ },
+ "floors": {
+  "e1": {
+   "min_len": 150,
+   "source": "panel_length_study",
+   "detail": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/validation/length_study/work/full/report.json: deciding.e1.l_star = 150 (excl_v4 exclusion, common genome set, n 920 genomes); for comparison, not a floor: engines.e1.primary.l_star = 150 (literal exclusion, all genomes; common set 150)"
+  },
+  "e2": {
+   "min_len": 2000,
+   "source": "panel_length_study",
+   "detail": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/validation/length_study/work/full/report.json: deciding.e2.l_star = 2000 (excl_v4 exclusion, common genome set, n 920 genomes); for comparison, not a floor: engines.e2.primary.l_star = 1000 (literal exclusion, all genomes; common set 1000)"
+  }
+ },
+ "floor_source": "panel_length_study",
+ "study_report": {
+  "path": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/mag_pipeline/validation/length_study/work/full/report.json",
+  "exists": true,
+  "sha256": "5e630b7a3ce33e40c84b0eac67a3f93eec56d2d28a44a7e7e94f58f5e3a0d7bb",
+  "pilot": false,
+  "rule": "deciding.<engine>.l_star under excl_v4 exclusion on the common genome set (DESIGN.md 8.1, decision 2026-12-03)",
+  "deciding": {
+   "e1": {
+    "variant": "excl_v4",
+    "view": "common",
+    "l_star": 150,
+    "n_genomes": 920
+   },
+   "e2": {
+    "variant": "excl_v4",
+    "view": "common",
+    "l_star": 2000,
+    "n_genomes": 920
+   }
+  },
+  "primary": {
+   "e1": {
+    "variant": "primary",
+    "l_star": 150,
+    "common_l_star": 150
+   },
+   "e2": {
+    "variant": "primary",
+    "l_star": 1000,
+    "common_l_star": 1000
+   }
+  },
+  "l_star": {
+   "e1": 150,
+   "e2": 2000
+  },
+  "used_for": [
+   "e1",
+   "e2"
+  ]
+ },
+ "transfer_assumption": "L* is measured against the 9,997-genome panel and applied against GTDB r226 (E2) and REFDB (E1), whose reference density differs (DESIGN.md 8.1)",
+ "knobs": {
+  "cov_min": 0.5,
+  "t_species": 0.95,
+  "t_genus": 0.85,
+  "t_family": 0.8,
+  "family_floor": 0.8,
+  "select_all": true,
+  "select_all_window": 0.0,
+  "select_all_species_dedup": true,
+  "tie_on": "score"
+ },
+ "knob_overrides": {},
+ "reads": {
+  "considered": false,
+  "status": "eligible_skipped",
+  "read_platform": "illumina_pe151",
+  "max_read_len": 151,
+  "max_fragment_len": 302,
+  "lowest_floor": 150,
+  "routing_reads_implemented": false,
+  "paired": true,
+  "reason": "a read pair spans up to 302 bp >= the lowest floor 150 bp, so by length reads could be routed, but routing reads is not implemented and --skip-reads was given: the unbinned reads go to step 8 unrouted (DESIGN.md 8.3, decisions 2026-12-03 CST: reads stay out of step 7. The first ground was the engine (L* was measured on single windows mapped with map-ont, production reads are sr pairs); the length study's read arm (2 x 150 sr pairs, validation/length_study/read_arm.py, 8:36 PM CST) then found resolved pairs non-inferior to V4 (excl_v4: +0.038 [+0.015, +0.060], 333 genomes), so that ground has fallen away. They stay out because routing read pairs is not implemented and would change the step-8 pool that the cluster rule tuning and validation use; whether resolved reads get per-reference-set genomes (step 7) or are clustered (steps 8-9) is the user's call)"
+ },
+ "pool": {
+  "pool_basis": "final/bins+recruit/bins_gated",
+  "step6_present": true,
+  "recruit_gate": {
+   "state": "applied",
+   "gate_json": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/recruit/qc/gate.json",
+   "created": "2026-12-26 23:42:05 CST",
+   "accepted": [
+    "R2_restored_D_shore__concoct.bin.011_sub",
+    "R2_restored_D_shore__concoct.bin.015_sub",
+    "R2_restored_D_shore__concoct.bin.056_sub",
+    "R2_restored_D_shore__maxbin2.Bin.031",
+    "R2_restored_D_shore__maxbin2.Bin.051",
+    "R2_restored_D_shore__metabat2.bin.005",
+    "R2_restored_D_shore__metabat2.bin.006_sub",
+    "R2_restored_D_shore__metabat2.bin.017_sub",
+    "R2_restored_D_shore__metabat2.bin.023_sub",
+    "R2_restored_D_shore__metabat2.bin.031_sub",
+    "R2_restored_D_shore__metabat2.bin.038",
+    "R2_restored_D_shore__metabat2.bin.045_sub",
+    "R2_restored_D_shore__metabat2.bin.053_sub",
+    "R2_restored_D_shore__metabat2.bin.059"
+   ],
+   "reverted": [
+    "R2_restored_D_shore__maxbin2.Bin.024",
+    "R2_restored_D_shore__metabat2.bin.015",
+    "R2_restored_D_shore__metabat2.bin.018",
+    "R2_restored_D_shore__metabat2.bin.022"
+   ],
+   "table_sha256": "13fbaaefc7d831065331690ca3539d72ecab61cc19a56c6c791888d40a1a5ffe",
+   "pregate_sha256": "89bc281ded8685fa1b7a47c9909380e9930f61dc2f168872caedd709e7ce8025",
+   "n_recruited_pregate": 1727,
+   "n_gate_reverted": 823,
+   "changed_by_mag": {
+    "R2_restored_D_shore__maxbin2.Bin.024": 362,
+    "R2_restored_D_shore__metabat2.bin.015": 373,
+    "R2_restored_D_shore__metabat2.bin.018": 76,
+    "R2_restored_D_shore__metabat2.bin.022": 12
+   }
+  },
+  "n_gate_reverted_step6": 823,
+  "n_mags": 38,
+  "n_assembly_contigs": 101488,
+  "n_assembly_ge_1kb": 101488,
+  "n_binned": 17384,
+  "n_binned_not_in_assembly": 0,
+  "n_step6_rows_binned": 904,
+  "n_credited_step6": {
+   "CLUSTER_CREDIT": 97
+  },
+  "n_pool": 84007,
+  "bp_pool": 178109491,
+  "n_pool_not_in_step6": 0,
+  "pool_bands": {
+   "e1": 62386,
+   "e2": 21621
+  },
+  "pool_by_origin": {
+   "unbinned": 83493,
+   "removed_by_refine": 514
+  },
+  "pool_step6_status": {
+   "UNCLASSIFIED": 72583,
+   "LOW_IDENTITY": 8632,
+   "COMP_COV_OUTLIER": 399,
+   "LOW_COVERAGE": 428,
+   "DECOY": 1097,
+   "GATE_REVERTED": 823,
+   "AMBIGUOUS": 43,
+   "REMOVED_RETURN_BLOCKED": 2
+  },
+  "strata": null,
+  "n_sampled": 84007,
+  "sampled_bands": {
+   "e1": 62386,
+   "e2": 21621
+  }
+ },
+ "routing": {
+  "n": 84007,
+  "by_route": {
+   "own_genome": 14853,
+   "pool": 69154
+  },
+  "by_engine": {
+   "e1": {
+    "resolved": 14191,
+    "route_own_genome": 14191,
+    "unresolved": 48195,
+    "route_pool": 48195
+   },
+   "e2": {
+    "unresolved": 20959,
+    "route_pool": 20959,
+    "resolved": 662,
+    "route_own_genome": 662
+   }
+  },
+  "outcomes": {
+   "e1:low_coverage": 7159,
+   "e1:low_identity": 5260,
+   "e1:no_hit": 35776,
+   "e1:resolved": 14191,
+   "e2:low_coverage": 253,
+   "e2:no_hit": 20706,
+   "e2:resolved": 662
+  },
+  "reasons": {
+   "e1_low_coverage": 7159,
+   "e1_low_identity": 5260,
+   "e1_no_hit": 35776,
+   "e1_resolved": 14191,
+   "e2_low_coverage": 253,
+   "e2_no_hit": 20706,
+   "e2_resolved": 662
+  },
+  "tiers_resolved": {
+   "e1:family": 7853,
+   "e1:genus": 4576,
+   "e1:species": 1762,
+   "e2:genus": 127,
+   "e2:species": 535
+  },
+  "n_selected_resolved": {
+   "e1:1": 13872,
+   "e1:2": 314,
+   "e1:3": 5,
+   "e2:1": 656,
+   "e2:2": 6
+  }
+ },
+ "genomes": {
+  "n_keys": 1279,
+  "built": 1279,
+  "partial": [],
+  "failed": [],
+  "partial_missing_refs": {},
+  "quarantined": [],
+  "members_per_key": {
+   "1": 687,
+   "2": 172,
+   "3": 109,
+   "4": 55,
+   "5": 43,
+   "6": 26,
+   "7": 17,
+   "8": 14,
+   "9": 10,
+   "10": 7,
+   "11": 6,
+   "12": 10,
+   "13": 8,
+   "14": 6,
+   "15": 5,
+   "16": 7,
+   "17": 5,
+   "18": 5,
+   "19": 1,
+   "20": 5,
+   "21": 2,
+   "22": 2,
+   "23": 1,
+   "25": 3,
+   "26": 3,
+   "27": 1,
+   "29": 2,
+   "30": 1,
+   "31": 2,
+   "33": 1,
+   "34": 4,
+   "35": 2,
+   "36": 2,
+   "38": 1,
+   "39": 2,
+   "40": 2,
+   "44": 1,
+   "48": 1,
+   "52": 2,
+   "55": 1,
+   "56": 1,
+   "62": 1,
+   "65": 1,
+   "72": 1,
+   "80": 1,
+   "82": 1,
+   "85": 2,
+   "86": 1,
+   "87": 2,
+   "90": 2,
+   "91": 1,
+   "94": 1,
+   "95": 1,
+   "98": 1,
+   "100": 1,
+   "103": 1,
+   "121": 1,
+   "122": 1,
+   "130": 1,
+   "131": 1,
+   "134": 1,
+   "159": 2,
+   "173": 1,
+   "190": 1,
+   "203": 1,
+   "212": 1,
+   "219": 1,
+   "226": 1,
+   "271": 1,
+   "326": 1,
+   "341": 1,
+   "367": 1,
+   "406": 1,
+   "442": 1,
+   "490": 1,
+   "500": 1,
+   "531": 1,
+   "536": 1,
+   "634": 1,
+   "895": 1,
+   "935": 1
+  },
+  "bp_own_genome": 22438655
+ },
+ "e2_translation": {
+  "n_fragments_with_hits": 915,
+  "n_accession_hits": 10025,
+  "n_unmapped_hits": 12,
+  "n_best_hit_unmapped": 0,
+  "gid_collisions": 0
+ },
+ "lineage_systems": {
+  "e1": "ncbi (refdb.lineage)",
+  "e2": "gtdb_r226 (refs.gtdb_lineage)"
+ },
+ "engines": {
+  "e1": {
+   "key": "08e0cd713ed59811",
+   "n_queries": 62386,
+   "cmd": [
+    "/home/freiburger/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2",
+    "-x",
+    "map-ont",
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.2",
+    "-t",
+    "8",
+    "-I",
+    "4G",
+    "--split-prefix",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/e1/.mm2split.4090827/part",
+    "-",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/queries_e1.fa"
+   ],
+   "preset": "map-ont",
+   "extra": [
+    "-c",
+    "-N",
+    "1000",
+    "-p",
+    "0.2"
+   ],
+   "threads": 8,
+   "split_index": "4G",
+   "n_target_files": 12845,
+   "target_bytes": 44811471970,
+   "target_records": 1490328,
+   "target_records_renamed": 415609,
+   "paf_lines": 1583333,
+   "seconds": 979.5,
+   "peak_child_rss_gb": 33.71,
+   "minimap2": "2.28-r1209",
+   "out": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/e1/hits.paf.gz",
+   "finished": "2026-12-27 01:04:56 CST",
+   "refdb": {
+    "n_targets": 12845,
+    "target_bp": 44324274735,
+    "subset": false,
+    "n_excluded_gids": 0,
+    "targets_digest": "e69d518e828c8d1e8b390c81c38fd7ef142cc53ea28eba1cdb14850680a55ad3",
+    "targets_listing": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/e1/targets.tsv",
+    "manifest_n_genomes": 12845,
+    "manifest_total_bp": 44324274735,
+    "manifest_created": "2026-12-27 00:44:37 CST",
+    "manifest_stamp_sha256": "15d39efef101ef2aa137a5542fb2e3cc1d17021d89992d8740de9e533c980e17",
+    "precedence": [
+     "panel",
+     "cache",
+     "sludge"
+    ]
+   },
+   "targets_digest": "e69d518e828c8d1e8b390c81c38fd7ef142cc53ea28eba1cdb14850680a55ad3",
+   "expected_peak_rss_gb": 29.2,
+   "mem_available_gb_at_start": 182.7,
+   "hits": {
+    "size": 75332862,
+    "sha256": "8aacdcfc11b32a70fb231158920311352f9e34a30f6126527dbcfdd04971a5ab"
+   }
+  },
+  "e2": {
+   "key": "4eb2d3e5d213d786",
+   "n_queries": 21621,
+   "cmd": [
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-27b/prFBA/bin/skani",
+    "search",
+    "-d",
+    "/home/freiburger/Documents/prFBA/skani_db/skani_gtdb_r226-v0.3",
+    "--qi",
+    "--short-header",
+    "-q",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/queries_e2.fa",
+    "-o",
+    "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/e2/hits.tsv.gz.raw.4090827",
+    "-t",
+    "8",
+    "--min-af",
+    "0"
+   ],
+   "seconds": 117.6,
+   "rows": 10025,
+   "skani": "skani 0.3.2",
+   "peak_child_rss_gb": 37.06,
+   "finished": "2026-12-27 01:06:54 CST",
+   "db": "/home/freiburger/Documents/prFBA/skani_db/skani_gtdb_r226-v0.3",
+   "mem_available_gb_at_start": 219.5,
+   "hits": {
+    "size": 266513,
+    "sha256": "a31e24e9a056f68dbb6bdc7897761b64b8993b9bf878fc3eead5a43e3129fa1a"
+   }
+  }
+ },
+ "warnings": [
+  "reads could reach the floor by length (302 bp >= 150 bp) but routing reads is not implemented (--skip-reads): the unbinned reads go to step 8 unrouted (DESIGN.md 8.3, decisions 2026-12-03 CST: reads stay out of step 7. The first ground was the engine (L* was measured on single windows mapped with map-ont, production reads are sr pairs); the length study's read arm (2 x 150 sr pairs, validation/length_study/read_arm.py, 8:36 PM CST) then found resolved pairs non-inferior to V4 (excl_v4: +0.038 [+0.015, +0.060], 333 genomes), so that ground has fallen away. They stay out because routing read pairs is not implemented and would change the step-8 pool that the cluster rule tuning and validation use; whether resolved reads get per-reference-set genomes (step 7) or are clustered (steps 8-9) is the user's call)"
+ ],
+ "outputs": {
+  "routing": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/routing.tsv",
+  "pool_tsv": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/pool.tsv",
+  "pool_fa": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/pool.fa",
+  "selection": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/selection.json.gz",
+  "manifest": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_control/fragments/synth/manifest.json"
+ },
+ "code": {
+  "git_head": "10a85468a9de21d2b4cb8f3e09db80763d222a69",
+  "dirty": false,
+  "files": {
+   "mag_pipeline/__init__.py": {
+    "sha256": "44f8abccaa91d7651f6092a229b596ccb3e95fb5722d7c477abedcdfea1caf38",
+    "git_status": ""
+   },
+   "mag_pipeline/__main__.py": {
+    "sha256": "e71fb4d1d7a1ed6dee8d053b19dced60ec1237d26d19e0206017bf23ad5cc237",
+    "git_status": ""
+   },
+   "mag_pipeline/a1_bar.py": {
+    "sha256": "4a2cb798eaad4a8bc728ba7964e65e857353c802690181c897fcc1764303db44",
+    "git_status": ""
+   },
+   "mag_pipeline/clearinghouse.py": {
+    "sha256": "0e3ebb4f471609d68a37f3dc777a91d320c53c3521fcffd0edfba7be29bc1e66",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster.py": {
+    "sha256": "519f82ffe97076500c94e799513f97fb0f03c8d15cdb3b4cc72b6956a04257aa",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster_merge.py": {
+    "sha256": "37219e9fd0dad53f2dd36d58f92a708faa0016da39d314ec56bf5ebef8bcf4f7",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster_pgenome.py": {
+    "sha256": "90ce3bb0a875852f32adbb30dbf5022ec7a70a54810a0d6fe99836f30a680618",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster_pool.py": {
+    "sha256": "65710e1b5d041c79ae4d19145006c911753fdb17aea5b81a6c429ce8e1bfb1a9",
+    "git_status": ""
+   },
+   "mag_pipeline/cluster_reads.py": {
+    "sha256": "58d7952a87b0e65e3deda4a61065be04c8bb0f6046ce0523502263da315d565b",
+    "git_status": ""
+   },
+   "mag_pipeline/common.py": {
+    "sha256": "9fe4a2f86a8e90b6be5e5e95874b176d343f31cf4b6bfc500b22d30bbaf3f750",
+    "git_status": ""
+   },
+   "mag_pipeline/contig_audit.py": {
+    "sha256": "c6899b32c342ac1143bc47154e8e1a5fefc14f1b819d8b4705d62eb401f7d308",
+    "git_status": ""
+   },
+   "mag_pipeline/cpg_algos.py": {
+    "sha256": "a8c5cb74c69ec46b2866788b2688843d33ca138eec8032c27ef1a287cc14cfe8",
+    "git_status": ""
+   },
+   "mag_pipeline/cpg_assign.py": {
+    "sha256": "ef918276cc250c4e5d02c82a90ea9a2610cc6ead86ff4231a729d13c3686cf4c",
+    "git_status": ""
+   },
+   "mag_pipeline/cpg_hits.py": {
+    "sha256": "338338113c7ed38cdd464c6a88ef10106ef87d0ea21ad2d12f88d1f49924563d",
+    "git_status": ""
+   },
+   "mag_pipeline/cpg_pool.py": {
+    "sha256": "a8a113a685a93042098acd1aadd3f103c53dabea677d4f221b8fd824752c32cb",
+    "git_status": ""
+   },
+   "mag_pipeline/cpg_prod.py": {
+    "sha256": "bf7a74503907c25545b62c8d2a8783477b39f5e6ddb8f12deef1388350627add",
+    "git_status": ""
+   },
+   "mag_pipeline/fragments.py": {
+    "sha256": "96f2280e77a1a6507fd007fa82bf139300675f2458abc5c2fc86aa8139ae2fcd",
+    "git_status": ""
+   },
+   "mag_pipeline/fragsearch.py": {
+    "sha256": "82bf79ff2383afe2a6e28ce342cf6249d57161067217ff8a414ed9f59dca4864",
+    "git_status": ""
+   },
+   "mag_pipeline/gene_seqs.py": {
+    "sha256": "d7189d89c9c3d665417b7d1f4515433135b7cd1ce969911577b4eb13efd69dc1",
+    "git_status": ""
+   },
+   "mag_pipeline/greedy.py": {
+    "sha256": "819ab855a5fd82bdc90d141614640ddd6581086f1b28f761717cdfd2207ef228",
+    "git_status": ""
+   },
+   "mag_pipeline/greedy_fold.py": {
+    "sha256": "d4f8511c9987f92009f409c99fd335c4b5ecfd997274a44dcb5c47e0cdde16d5",
+    "git_status": ""
+   },
+   "mag_pipeline/novel_db.py": {
+    "sha256": "cafaa362c9b5195f8cd7042f0dd4067988ef1223b2d1231b42fb3816efaf8177",
+    "git_status": ""
+   },
+   "mag_pipeline/pipeline.py": {
+    "sha256": "7c64362f954a5b2360386c35aa81f350eaee5117e3bada6f3cbf51487f6dc9f5",
+    "git_status": ""
+   },
+   "mag_pipeline/qc.py": {
+    "sha256": "0769c836a01eb305eec1723feaeb8d163dc4aaf61c810fcda72aafb975e5b693",
+    "git_status": ""
+   },
+   "mag_pipeline/recruit.py": {
+    "sha256": "aaf8c1b7f0bac58c8f6a9860a97c17f9579a984fef6e778261723351acfd0a18",
+    "git_status": ""
+   },
+   "mag_pipeline/refdb.py": {
+    "sha256": "0afcee456dc525f3c66dfda99b3c6e6413b5202d077702b132883eb7ac85e1f2",
+    "git_status": ""
+   },
+   "mag_pipeline/refine.py": {
+    "sha256": "44457f2353a95833f72f16ea0dfb374ede74adc647d0b68b97672da73a6be951",
+    "git_status": ""
+   },
+   "mag_pipeline/refs.py": {
+    "sha256": "540e2dc10806492f827a3563ab2c570a6c8facdf80990710aea05bb146476063",
+    "git_status": ""
+   },
+   "mag_pipeline/rfmerge.py": {
+    "sha256": "1260fd006eb666b29b19bb9cdc12c9fc56a87390b786cda823317dc1b12650e1",
+    "git_status": ""
+   },
+   "mag_pipeline/runs.py": {
+    "sha256": "ba8f142062de334844e36d88b9322328d1addeb05cfc81fb671105150f2ec0de",
+    "git_status": ""
+   },
+   "mag_pipeline/synth.py": {
+    "sha256": "1cc343704915a2d5440e4f6abcfd26de236c593f498f6cb41132d417331ebe52",
+    "git_status": ""
+   },
+   "mag_pipeline/taxfold.py": {
+    "sha256": "347f7bcb526979a9356743d227ad6d198955c00edb0a9a15c11bace51d9bde60",
+    "git_status": ""
+   },
+   "mag_skani_hits.py": {
+    "sha256": "5d2b78341bab547034b22c751ee4b59a44426d488068191da0409db4d1d62c87",
+    "git_status": ""
+   },
+   "select_references.py": {
+    "sha256": "a767b9d649bfee32dc57b9f9e7b66c0fc41b68c9b6ea324af34cb4cc33222203",
+    "git_status": ""
+   },
+   "build_synthetic_genomes.py": {
+    "sha256": "2bbe81303cbb29aa8fdecdb1380855834d8ea1868c0f7fb4e76f2c90c9b00bfb",
+    "git_status": ""
+   },
+   "prefetch_gene_families.py": {
+    "sha256": "8cbdad35b79826991b9486b3b5965159e8fe8dcfd20a33f7ba1773e50364ed38",
+    "git_status": ""
+   },
+   "mag_read_lca.py": {
+    "sha256": "93f3067b55fbd80274fe6c0ca9be65a6d3678b4682ebf747ab7bfbb923cc86c1",
+    "git_status": ""
+   },
+   "pfunc_estimator.py": {
+    "sha256": "8af4333b2d6600bd6000cf5409003bd2140db8273f150dd17614e216902dfade",
+    "git_status": ""
+   }
+  },
+  "external_modules": {
+   "bvbrc_to_kbase_genome": {
+    "path": "/home/freiburger/Documents/codiffusion_bioreactor/bvbrc_to_kbase_genome.py",
+    "sha256": "f6740bc0a5104a2c3d0cba6a4452a3da84d4cae3d364ccac9043305c44b50cb4"
+   }
+  },
+  "recorded": "2026-12-27 01:16:23 CST"
+ }
+}

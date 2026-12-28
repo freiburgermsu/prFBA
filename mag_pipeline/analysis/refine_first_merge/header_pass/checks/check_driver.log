@@ -1,0 +1,79 @@
+[2026-12-28 01:24:08 CST] R2A_C_D2.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1818} 130.0 s   code same
+[2026-12-28 01:26:20 CST] R2_A_D1.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1490, 'skipped': 1} 95.6 s {'gene DNA of 1914328.10 written since the build': 1}  code same
+[2026-12-28 01:27:58 CST] R2_A_H2O.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 817} 40.2 s   code same
+[2026-12-28 01:28:39 CST] R2_B_D1.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1521, 'skipped': 1} 97.7 s {'gene DNA of 1202962.13 written since the build': 1}  code same
+[2026-12-28 01:30:19 CST] R2_B_D2.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 2184, 'skipped': 1} 151.1 s {'gene DNA of 1048336.13 written since the build': 1}  code same
+[2026-12-28 01:32:53 CST] R2_B_H2O.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 804} 40.0 s   code same
+[2026-12-28 01:33:34 CST] R2_C_D1.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1596, 'skipped': 1} 105.5 s {'gene DNA of 1042.232 written since the build': 1}  code same
+[2026-12-28 01:35:21 CST] R2_C_H2O.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 815, 'skipped': 1} 46.3 s {'gene DNA of 1245458.3 written since the build': 1}  code same
+[2026-12-28 01:36:09 CST] R2_restored_C_black.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1431, 'skipped': 1} 102.2 s {'gene DNA of 1121318.3 written since the build': 1}  code same
+[2026-12-28 01:37:53 CST] R2_restored_D_shore.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1280, 'skipped': 1} 75.6 s {'gene DNA of 1121016.3 written since the build': 1}  code same
+[2026-12-28 01:39:10 CST] R2_restored_H2O.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 96, 'skipped': 1} 8.4 s {'gene DNA of 1885344.3 written since the build': 1}  code same
+[2026-12-28 01:39:19 CST] SF2_A_D1.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 586, 'skipped': 1} 36.5 s {'gene DNA of 1544741.3 written since the build': 1}  code same
+[2026-12-28 01:39:56 CST] SF2_A_D2.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1051} 67.7 s   code same
+[2026-12-28 01:41:05 CST] SF2_B_D1.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 901} 54.3 s   code same
+[2026-12-28 01:42:01 CST] SF2_B_D2.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1247, 'skipped': 1} 69.6 s {'gene DNA of 1565461.10 written since the build': 1}  code same
+[2026-12-28 01:43:12 CST] SF2_B_H2O.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 795, 'skipped': 2} 34.7 s {'gene DNA of 1667051.1296 written since the build': 1, 'gene DNA of 1667051.2013 written since the build': 1}  code same
+[2026-12-28 01:43:48 CST] SF2_C_D1.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 557, 'skipped': 1} 32.9 s {'gene DNA of 1872435.14 written since the build': 1}  code same
+[2026-12-28 01:44:22 CST] SF2_C_D2.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 1030} 69.6 s   code same
+[2026-12-28 01:45:33 CST] SF2_C_H2O.combined_031 (/mnt/hot, 16 workers)
+  {'equal': 777} 52.3 s   code same
+[2026-12-28 01:46:27 CST] R1_A_D1.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1545} 157.5 s   code same
+[2026-12-28 01:49:07 CST] R1_A_D2.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1386, 'skipped': 2} 153.8 s {'gene DNA of 1008392.4 written since the build': 1, 'gene DNA of 321267.11 written since the build': 1}  code same
+[2026-12-28 01:51:43 CST] R1_A_H2O.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 363} 34.8 s   code same
+[2026-12-28 01:52:19 CST] R1_B_D1.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1917, 'skipped': 1} 202.6 s {'gene DNA of 1042.322 written since the build': 1}  code same
+[2026-12-28 01:55:44 CST] R1_B_D2.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1497} 143.9 s   code same
+[2026-12-28 01:58:10 CST] R1_B_H2O.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 542} 39.4 s   code same
+[2026-12-28 01:58:50 CST] R1_C_D1.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1559} 147.4 s   code same
+[2026-12-28 02:01:19 CST] R1_C_D2.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1585} 165.0 s   code same
+[2026-12-28 02:04:06 CST] R1_C_H2O.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 686, 'skipped': 1} 72.3 s {'gene DNA of 1343891.3 written since the build': 1}  code same
+[2026-12-28 02:05:20 CST] R2A_A_D1.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1520, 'skipped': 2} 229.1 s {'gene DNA of 1003195.29 written since the build': 1, 'gene DNA of 2529032.3 written since the build': 1}  code same
+[2026-12-28 02:09:11 CST] R2A_A_D2.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1486, 'skipped': 1} 198.8 s {'gene DNA of 101571.280 written since the build': 1}  code same
+[2026-12-28 02:12:32 CST] R2A_A_H2O.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 950, 'skipped': 1} 102.4 s {'gene DNA of 651086.3 written since the build': 1}  code same
+[2026-12-28 02:14:16 CST] R2A_B_D1.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1176, 'skipped': 1} 158.3 s {'gene DNA of 1197720.3 written since the build': 1}  code same
+[2026-12-28 02:16:56 CST] R2A_B_D2.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1289, 'skipped': 1} 179.3 s {'gene DNA of 103721.19 written since the build': 1}  code same
+[2026-12-28 02:19:57 CST] R2A_B_H2O.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 715} 71.9 s   code same
+[2026-12-28 02:21:10 CST] R2A_C_D1.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1502} 228.4 s   code same
+[2026-12-28 02:25:00 CST] R2A_C_H2O.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 895} 92.9 s   code same
+[2026-12-28 02:26:35 CST] R2_A_D2.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1217, 'skipped': 3} 123.5 s {'gene DNA of 1227452.3 written since the build': 3}  code same
+[2026-12-28 02:28:41 CST] R2_C_D2.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 1019} 115.4 s   code same
+[2026-12-28 02:30:38 CST] SF2_A_H2O.combined_031 (/mnt/cold, 12 workers)
+  {'equal': 954, 'skipped': 1} 90.4 s {'gene DNA of 1564516.4 written since the build': 1}  code same
+[2026-12-28 02:32:10 CST] all done (failed: 0)

@@ -1007,7 +1007,7 @@ def mark_weak_rasttk(genome, rep_dicts):
 
 
 def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES_DEFAULT,
-                 near_empty=NEAR_EMPTY_DEFAULT):
+                 near_empty=NEAR_EMPTY_DEFAULT, rep_ids=None):
     """The string/role vote for one answered ASV, up to its features (no genome object, no
     pricing). Same stage 0, neighbours, weights and threshold as the PGFam vote; a relative is
     kept when `sets` (a function_strings KeyView) has a non-empty value set for it; no donor walk
@@ -1036,7 +1036,11 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
     # a record carrying no value of this key, would leave the genome built from relatives alone
     # (or from nothing), which no stamp distinguishes from a rep that honestly has these genes.
     # A relative is a different matter: keep_filter drops one without a record and counts it.
-    rep_ids = [d["id"] for d in rep_dicts or () if (d or {}).get("id")]
+    # the caller's own list of what it built wins (ContentContext.apply passes built_ids): a rep
+    # dict without an 'id' would otherwise leave the exempt set here while staying in the
+    # pricing's, and the two would stop exempting the same genomes
+    rep_ids = ([str(g) for g in rep_ids] if rep_ids is not None
+               else [d["id"] for d in rep_dicts or () if (d or {}).get("id")])
     store.require(rep_ids, key, what="built rep", sources=allow)
     near_empty_reps = ([] if nempty == NEAR_EMPTY_DEFAULT
                        else store.near_empty(rep_ids))

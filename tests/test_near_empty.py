@@ -301,7 +301,11 @@ def test_the_stamp_names_the_rule_and_the_records_it_left_out(w):
     # this world reads no RASTtk (local) record, so the reason sentence must NOT claim the
     # records left out are the ones the re-annotation could not rescue
     assert "does not read the local RASTtk re-annotation" in ne["decision"]
-    assert "BUILT REFERENCE" in ne["records_refused_note"]
+    assert "exempt" in ne["records_refused_note"]
+    # the world's audit selects 7.1 for asv_rep, so the stamp must say the rule did NOT take it
+    # out of that ASV's vote, and name it on the right side of the split
+    assert ne["records_matched_but_a_selected_reference"] == ["7.1"]
+    assert ne["records_refused_as_a_relative_only"] == []
     _c0, meta0 = BSG.prepare_content(w["audit"], str(w["tmp"]), mode="vote", key="role", log=None,
                                      function_dirs=[w["records"]], function_index=w["index"])
     assert "near_empty" not in meta0                     # every build that does not ask for it

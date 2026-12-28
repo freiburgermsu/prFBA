@@ -1585,11 +1585,20 @@ class ContentContext:
             donor_dicts = [res["donor_dicts"][g] for g in donor_ids]
         else:
             res = CV.vote_strings(rec, sources, self.sets, self.store, self.key, self.fetched,
-                                  sources=self.sources, near_empty=self.near_empty)
+                                  sources=self.sources, near_empty=self.near_empty,
+                                  rep_ids=built_ids)
             items = res["items"]
             if not items:
-                raise CV.NoUsableNeighbour(f"the vote produced no feature (no {self.key} value "
+                exc = CV.NoUsableNeighbour(f"the vote produced no feature (no {self.key} value "
                                            f"reached q >= {CV.THR})")
+                # the vote ran, so its near-empty counts exist: carry them to the entry, as
+                # vote_strings does when it is the one that raises
+                d = res["diag"]
+                if "n_refused_near_empty" in d:
+                    exc.near_empty_counts = {k: d[k] for k in (
+                        "near_empty", "n_refused_near_empty", "refused_near_empty",
+                        "n_near_empty_reps", "near_empty_reps") if k in d}
+                raise exc
             donor_ids, donor_dicts = [], []
         CV.rewrite_features(synth, asv, items, res["weights"])
         route = res["route"]
@@ -1824,6 +1833,12 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
                              f"(content_preflight)")
         rtl = rasttk_local_meta(store, steps)
     rep = store.ensure(sorted(need)) if need else {}
+    # the records the rule matches in this run's scope, and which of them an ASV selects (those
+    # are exempt in their own vote): both are named in the stamp
+    _ne_matched = (store.near_empty(sorted(need))
+                   if (need and nempty != CONTENT_NEAR_EMPTY_DEFAULT) else [])
+    _selected_ids = {str(x["genome_id"]) for r in (records or {}).values()
+                     if isinstance(r, dict) for x in (r.get("selected") or ())}
     ctx = ContentContext("vote", store=store, fetched=frozenset(), fetch_donors=False,
                          key=key, price=price, sources=sources, rasttk_steps=rasttk_steps,
                          near_empty=nempty)
@@ -1918,11 +1933,17 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
             "sources_judged": list(sources),
             # which records of the ones this run needs the rule leaves out, named in full
             "n_records_in_scope": len(need),
-            "records_refused": store.near_empty(sorted(need)) if need else [],
-            "records_refused_note": "the records of this run's scope that the predicate matches. "
-                                    "One of them that is also a BUILT REFERENCE of an ASV still "
-                                    "votes for that ASV (exempt), and is counted there as "
-                                    "'n_near_empty_reps'",
+            "records_refused": _ne_matched,
+            # the exemption, named: a matched record that some ASV of this run SELECTS is kept
+            # for that ASV's vote. Both lists are here so the stamp is exact, not approximate.
+            "records_refused_as_a_relative_only": [g for g in _ne_matched
+                                                   if g not in _selected_ids],
+            "records_matched_but_a_selected_reference": [g for g in _ne_matched
+                                                         if g in _selected_ids],
+            "records_refused_note": "'records_refused' are the records of this run's scope that "
+                                    "the predicate matches. One that an ASV SELECTS is exempt "
+                                    "there (the genome is made of it) and counted as "
+                                    "'n_near_empty_reps'; the two lists below split them",
         }} if nempty != CONTENT_NEAR_EMPTY_DEFAULT else {}),
         "annotation_sources": {
             "accepted": list(sources),

@@ -210,6 +210,9 @@ def gap_ci_d100(path=None, out="default"):
 
 CONS_JSON = os.path.join(REPO, "presentations", "consensus_constants.json")
 UPD_JSON = os.path.join(REPO, "presentations", "update_constants_2026-12-23.json")
+# the species-count domain filter on the controlled benchmark (2026-12-25), written by
+# domain_filter_constants.py
+DFV_JSON = os.path.join(REPO, "presentations", "domain_filter_constants.json")
 
 
 def load():
@@ -319,6 +322,7 @@ def load():
         # the slides of 2026-12-22 and 12-23: the snapshot update_constants.py writes, and the
         # 10,000-genome flux panel's own summary
         "upd": j(UPD_JSON),
+        "dfv": j(DFV_JSON),
         "p10k": j(os.path.join(REPO, "gem_flux_validation", "data", "panel10k", "summary.json")),
         # new since the deck of 2026-11-01; see since_1101_inputs()
         **since_1101_inputs(j),
@@ -1086,12 +1090,13 @@ def background(slide, color):
     slide.background.fill.fore_color.rgb = color
 
 
-# Slides whose content is new in the December revision (2026-12-22 and 12-23) carry the amber NEW
-# chip; the policy lives here, not in each slide function (main() sets CURRENT_SLIDE). The previous
-# revisions' sets are kept for the record.
+# Slides whose content is new in the December revision (2026-12-22 and 12-23, and the domain filter
+# of 12-28) carry the amber NEW chip; the policy lives here, not in each slide function (main() sets
+# CURRENT_SLIDE). The previous revisions' sets are kept for the record.
 NEW_SLIDES = {"s09d_classifiers", "s16j_venues", "s16m_rast_table", "s16k_borrow", "s16l_string_vote",
               "s16n_string_models", "s18h_panel10k", "s18i_gapfill_screen", "s18m_split_strings",
-              "s16h_blend", "s16i_vote_mag_n1", "s18j_fragment_fates", "s18k_rebin", "s18l_rescue"}
+              "s16h_blend", "s16i_vote_mag_n1", "s18j_fragment_fates", "s18k_rebin", "s18l_rescue",
+              "s16o_domain_filter"}
 NEW_SLIDES_2026_12_16 = {
               "s18c_gem_design", "s18d_gem_result",
               # the post-hoc consensus vote (2026-12-11)
@@ -1450,6 +1455,8 @@ REGIME = {
                                 "one: agreement, not accuracy"),
     "s16k_borrow": ("anno", "BV-BRC's own annotation of 60 genomes, copied from relatives instead: "
                             "agreement, not accuracy"),
+    "s16o_domain_filter": ("genus", "63,871 controlled-benchmark cells, the query's genus held out of one "
+                                    "shared reference; deployments: notes only"),
     "s16l_string_vote": ("genus", "2,035 holdout groups the pilot had not used: the query's genus "
                                   "held out of one shared reference"),
     "s16n_string_models": ("mixed", "models: 200 organisms, source and hits ≥ 0.987 removed · flux "
@@ -1761,7 +1768,7 @@ def s01_title(prs, D):
         "content more accurately than PrGR over all queries, mostly because PrGR abstains; on "
         "the queries PrGR answers, its vote comes within the effect size that counts as "
         "meaningful, slightly below PICRUSt2. "
-        "New in this revision (2026-12-22 and 12-23), marked NEW. The relatives' vote became PrGR's default "
+        "New in this revision (2026-12-22 to 12-28), marked NEW. The relatives' vote became PrGR's default "
         f"gene content on {VOTE_DEFAULT_ISO}, passed both launch gates, and both real-ASV "
         "deployments are rebuilt with it in KBase. On 2026-12-23 it was decided that the vote will "
         "count function strings instead of gene families, after a full comparison of gene content, "
@@ -1775,7 +1782,10 @@ def s01_title(prs, D):
         "taxonomy was compared with the leading 16S classifiers. Three pilots ask "
         "whether genomes that BV-BRC never annotated can be used: annotation by SEED's pipeline, "
         "an existing RAST annotation of GTDB proteins, and genes borrowed from relatives (since decided: "
-        "only a backup to SEED's annotation, for close matches within one species). In the salterns samples "
+        "only a backup to SEED's annotation, for close matches within one species). A filter that keeps "
+        "each 16S's hits of the domain with more species was scored on the benchmark: it removes nearly "
+        "every bacterial answer holding a genome of the wrong domain but adds no gene content, so it is "
+        "not the default, and the deployments keep it (decided 2026-12-28). In the salterns samples "
         "the MAG pipeline has now run on all 39, refining bins before choosing them, in a second binning round, passed a ten-sample pilot, and "
         "the bins that DAS Tool dropped were checked again. "
         f"From the earlier decks: every amplicon keeps its {k2} best hits; E3 is a better "
@@ -2188,8 +2198,9 @@ def s06_synthetic(prs, D):
         "it, and family D stays out although only the closest relative has it. Each family then "
         "brings the function names of its carrier's genes, and functions that the selected "
         "references carry only on genes without a family are added unvoted. On 2026-12-23 it was "
-        "decided that the vote will count function strings instead of families (slide at the end of "
-        "the vote's section); the released code and both deployments still use families. E3 gives every "
+        "decided that the vote will count function strings instead of families (the function-string "
+        "slide of the vote's section); the released code still counts families, and of the two "
+        "deployments' function-string builds of 2026-12-24 only one is uploaded. E3 gives every "
         "function that has a gene family its probability, at every selection size: the identity-weighted share of "
         "the hit list that carries it, shrunk toward its prevalence in the query's taxonomic "
         "family. Each function enters the ModelSEED draft as a "
@@ -3163,9 +3174,12 @@ def s15_next(prs, D):
         f"#{REVERSALS_PR} (gapfill reversals) and #{MSPROB_PR} (the single-model prFBA call) were "
         f"merged into the fork on 2026-11-17; the collaborators gave permission to use the {n_real} "
         "real MAGs. " + integration_sentence(D) + " "
-        "Open. The code: the released vote still counts families, and both deployments in KBase still "
-        "carry the family vote; rebuilding them with function strings was approved on 2026-12-23 and is "
-        "not done. The flux panel: its first models were built with both faults; "
+        "Open. The code: the released vote still counts families. Both deployments were rebuilt with "
+        "function strings and the domain filter on 2026-12-24; the codiffusion build is in KBase since "
+        "25 December, and the EmilyKin build is not uploaded yet. The filter, still on a development "
+        "branch, is not made the default (benchmark outcome harm: no gene gain, Archaea not fixed) and "
+        "stays on in both deployments (Andrew, 28 December). The flux "
+        "panel: its first models were built with both faults; "
         f"{PANEL_REBUILD}. {GAPFILL_FIXES}. "
         "Genomes from outside BV-BRC: letting them vote is the main argument for function strings, and "
         "no test has included one. SEED's full pipeline reproduces "
@@ -7323,7 +7337,7 @@ def s16m_rast_table(prs, D):
         "accuracy, and genomes found only in GTDB have nothing to compare with. Matching is by exact "
         "sequence, so a protein called one residue longer or shorter counts as missing. Only "
         "function names were read, so it could feed a vote on function strings (decided on 2026-12-23, "
-        "the last slide of the vote's section), not today's vote on gene families. The routes marked * were run after the pilot's results were "
+        "the function-string slide of the vote's section), not today's vote on gene families. The routes marked * were run after the pilot's results were "
         "known. "
         "Status: not adopted; how closely a source outside BV-BRC must agree is undecided. CPU only: "
         "one read of the table and string comparisons, which have no GPU path. "
@@ -7511,14 +7525,155 @@ def s16l_string_vote(prs, D):
         f"{rd(abs(u['vs_picrust2_groups']))} behind with every group weighted equally; abstention is "
         "unchanged, so PICRUSt2 keeps its lead over all queries. "
         "Decision (Andrew, 2026-12-23): function strings replace gene families in PrGR's vote. The "
-        "released code still counts families, and both deployments in KBase still carry the family "
-        "vote; rebuilding them was approved the same day and is not done. "
+        "released code still counts families. Both deployments were rebuilt with the function-string "
+        "vote on 24 December, with the domain filter of the next slide; the codiffusion build is in "
+        "KBase since 25 December, and the EmilyKin build is not uploaded yet, so EmilyKin still "
+        "carries the family vote there. "
         "Not tested: every genome of the benchmark is BV-BRC's, so nothing here measures votes from "
         "genomes BV-BRC never annotated, the main argument for the switch. Function-based E3 "
         f"probabilities scored better than family-based ones on the pilot cases (Brier {u['brier'][0]:.3f} "
         f"against {u['brier'][1]:.3f}), but no model has used them. Models and flux are on a later "
         "slide, in the Flux section. CPU only: counting votes has no GPU version here. "
         f"Source: {u['source']}."))
+    return s
+
+
+def s16o_domain_filter(prs, D):
+    """The species-count domain filter on the controlled benchmark: it removes nearly every bacterial
+    answer holding a genome of the wrong domain, not the archaeal ones, and population gene content
+    does not move (pre-declared outcome: harm, so it is not the default; the deployments keep it on,
+    decided 2026-12-28)."""
+    f = D["dfv"]
+    dom, pop, mt, ps = f["domain"], f["population"], f["matched"], f["posthoc_split"]
+    rg = f["posthoc_removed_genome"]
+    B, A = dom["Bacteria"], dom["Archaea"]
+    fix, abst = ps["Bacteria"]["fixed_answered_right"], ps["Bacteria"]["fixed_by_abstention"]
+    pa, pr = pop["all"]["pgfam"], pop["all"]["role"]
+    arg, brg, wbs = rg["archaeal_ec"], rg["bacterial_ec"], rg["wrong_both_sources"]
+    for ok, claim in (
+            (f["outcome"] == f["outcome_d200"] == "harm" and not f["default_changes"],
+             "the pre-declared outcome is harm at both depths and the default stays off"),
+            (B["wrong"]["with"] < B["wrong"]["without"] and B["harms"] == 0,
+             "bacterial wrong-domain answers fall with no rank-1 harm"),
+            (A["wrong"]["with"] >= A["wrong"]["without"], "archaeal wrong-domain answers do not fall"),
+            (all(c["ci"][0] < 0 < c["ci"][1] for c in (pa, pr)),
+             "gene content changes by no measurable amount in either arm"),
+            (fix["pgfam"]["with"] > fix["pgfam"]["without"] and abst["pgfam"]["with"] == 0,
+             "corrected cells gain where they answer and score 0 where they abstain"),
+            (fix["wrong_vote_weight"]["mean"] < 0.5 and abst["wrong_vote_weight"]["mean"] == 1,
+             "the wrong domain held under half the vote in cells that still answer, all of it in those that abstain"),
+            (arg["pgfam"]["answered_with"] > arg["pgfam"]["answered_without"]
+             and brg["pgfam"]["answered_with"] < brg["pgfam"]["answered_without"],
+             "removing archaeal gene content gains, removing a mislabelled bacterium does not")):
+        if not ok:
+            raise SystemExit("s16o_domain_filter: no longer true: " + claim)
+    s = blank(prs)
+    title(s, "The domain filter fixes taxonomy, not gene content",
+          sub="Each 16S keeps only the hits of the domain with more species among them")
+    status_chip(s, "DEFAULT: OFF · DEPLOYMENTS: ON (28 DEC)")
+    method_flow(s, [
+        (f"{f['cells']:,} cases", "genus held out"),
+        ("Without vs with the filter", "same 100-hit records"),
+        ("Score domain and genes", "rule fixed in advance")])
+    box = (M, BODY_TOP + 0.95, 8.5, 4.35)
+    ch = vbar(s, *box, ["Bacteria", "Archaea"],
+              [("Without filter", [B["wrong"]["without"], A["wrong"]["without"]]),
+               ("With filter", [B["wrong"]["with"], A["wrong"]["with"]])],
+              fmt="0", vmin=0, vmax=280, gap=80, colors=[MUTED, TEAL], cat_size=14)
+    chart_title(ch, "Answers holding a genome of the wrong domain (cells)")
+    x2 = 9.35
+    w2 = W - M - x2
+    stat(s, x2, BODY_TOP + 1.0, w2, sg(pa["mean"], 5),
+         "change in EC F1, all cases: none measurable", color=MUTED, h=1.4)
+    stat(s, x2, BODY_TOP + 2.55, w2, f"{sg(fix['pgfam']['with'] - fix['pgfam']['without'])} / "
+                                     f"{sg(-abst['pgfam']['without'])}",
+         f"EC F1 of corrected answers: {fix['cells']} now right / {abst['cells']} now abstain", h=1.4)
+    ac = f["archaea_cause"]
+    stat(s, x2, BODY_TOP + 4.1, w2, f"{ac['mismatched_archaeal_genomes']} of {ac['archaeal_genomes']:,}",
+         "archaeal-labelled genomes with a bacterial-like 16S", color=AMBER_TXT, h=1.2)
+    footer(s, "Wrong domain: at least one selected genome of the other domain · middle and last cards "
+              f"post hoc · {f['source']}; post-hoc splits: presentations/domain_filter_constants.py")
+    g = lambda c: f"{sg(c['mean'], 5)} ({sg(c['ci'][0], 5)} to {sg(c['ci'][1], 5)})"  # noqa: E731
+    lo = min(pop["Archaea"][a]["ci"][0] for a in ("pgfam", "role"))
+    notes(s, (
+        "What the domain filter does. For each 16S query it counts the distinct NCBI species of each "
+        "domain among the hits and drops the hits of the domain with fewer species, before selection, "
+        "the vote, its pricing and abstention; equal counts drop nothing. A species count, not a "
+        "weighted vote, because one contaminated genome with a near-perfect match can outweigh dozens "
+        "of true relatives. It is an option on a development branch of the code, not yet in the "
+        "release. The function-string builds of both deployments use it (approved 24 December). "
+        "Andrew then asked for it to be scored on the benchmark and made the default only if it "
+        "outperformed. "
+        f"Method: the controlled benchmark, the query's genus held out of one shared reference, all "
+        f"{f['cells']:,} cases ({f['queries']:,} sequences, {f['groups']:,} holdout groups), each record "
+        "cut to its first 100 hits; both conditions recomputed from the same records, and the run "
+        "without the filter reproduces the stored benchmark in every case. Gene content: the family "
+        "vote (the package default) and the function-string vote (the deployed form), EC F1 against "
+        "the benchmark's family-derived key, an abstention scoring 0; intervals: bootstrap over "
+        "holdout groups, 2,000 draws. "
+        "The rule, written on 24 December before any F1 was computed: the default changes only if EC F1 "
+        "rises with an interval clear of 0 in both votes (R1), the interval's lower bound stays at or "
+        "above -0.005 in each domain and vote (R2), and in each domain fewer answers hold a "
+        "wrong-domain genome and more queries lose a wrong-domain best hit than a right-domain one (R3). "
+        "A failure of R2 or R3 is named harm; a failure of R1 alone, no measurable gain in gene content. "
+        f"Taxonomy, the chart: answers holding a genome of the wrong domain fall from "
+        f"{f['wrong_all']['without']} to {f['wrong_all']['with']}; in Bacteria from "
+        f"{B['wrong']['without']} to {B['wrong']['with']}, with {B['corrections']} wrong-domain best "
+        f"hits removed and {B['harms']} right-domain ones; in Archaea they rise from "
+        f"{A['wrong']['without']} to {A['wrong']['with']} (most stay wrong, a few leave by abstaining, "
+        f"a few enter), with {A['corrections']} wrong-domain best hits removed and {A['harms']} "
+        "right-domain ones: that part of R3 holds there, the cell count fails it. "
+        f"Genes, the first card: EC F1 changes by {g(pa)} with the family vote and {g(pr)} with the "
+        f"function-string vote, so R1 fails; Archaea lose {rd(-pop['Archaea']['pgfam']['mean'], 4)} "
+        f"with an interval wholly below 0 but no lower than {sg(lo, 5)}, so R2 holds. Verdict under "
+        "the rule: harm, through R3 in Archaea, so the filter is not made the default (the chip). "
+        "200 hits give the same outcome, but by construction: the selections are identical. The label "
+        f"is fragile: all newly wrong archaeal answers belong to {ac['fragile_genomes']} "
+        "archaeal-labelled genomes whose own 16S, the query, is bacterial-like, and without either the "
+        "outcome would read no measurable gain; the default would stay off either way. "
+        "Why taxonomy and genes part, the middle card, computed after the verdict: of the "
+        f"{fix['cells'] + abst['cells']} bacterial answers whose wrong-domain genome the filter removes, "
+        f"{fix['cells']} now answer with a right-domain genome and their EC F1 rises from "
+        f"{rd(fix['pgfam']['without'])} to {rd(fix['pgfam']['with'])}; {abst['cells']} now abstain and "
+        f"lose the {rd(abst['pgfam']['without'])} they had. Summed over cases the two nearly cancel. "
+        f"The {fix['cells']} kept most of their credit because the vote, not the selected genome "
+        f"alone, sets the gene content: wrong-domain relatives held a mean "
+        f"{rd(fix['wrong_vote_weight']['mean'], 2)} of their vote weight. The {abst['cells']} had no "
+        f"right-domain relative in the vote and still scored {rd(abst['pgfam']['without'])}: "
+        f"{brg['abstained']} of them held a likely mislabelled bacterium "
+        f"({rd(brg['pgfam']['abstained_without'])}), and the other {arg['abstained']}, holding archaeal "
+        f"gene content, scored {rd(arg['pgfam']['abstained_without'])}, as many EC numbers are shared "
+        "across the domains. Both are readings of the data, not tested causes. "
+        f"The removed genomes are the faulty ones of the last card: in {rg['cells_removing_flagged_16s']} "
+        f"of the {rg['cells']} cases the removed genome carries a bacterial-like 16S. Where its EC "
+        f"numbers are archaeal ({arg['cells']} cases), the answers that remain rise from "
+        f"{rd(arg['pgfam']['answered_without'])} to {rd(arg['pgfam']['answered_with'])}; where they are "
+        f"bacterial ({brg['cells']} cases, a mislabelled bacterium), the filter corrects only a label "
+        f"and the answers fall from {rd(brg['pgfam']['answered_without'])} to "
+        f"{rd(brg['pgfam']['answered_with'])}. Where both conditions answer ({mt['cells']:,} cases) "
+        f"the filter gains {sg(mt['pgfam']['mean'], 4)}, far below what counts, and the "
+        f"{mt['newly_abstained']} cases that newly abstain take it back. "
+        "Archaea, the last card, also post hoc: most wrong-domain answers there are wrong with or "
+        f"without the filter. {ac['mismatched_archaeal_genomes']} of the panel's "
+        f"{ac['archaeal_genomes']:,} archaeal-labelled genomes carry a bacterial-like 16S (one "
+        f"exhaustive search). Of the {wbs['genomes']} genomes whose cases are wrong in both conditions, "
+        f"{wbs['flagged_16s']} carry one: {wbs['flagged_archaeal_ec']} have archaeal EC content, so "
+        f"their 16S is likely a contaminant, and {wbs['flagged_bacterial_ec']} bacterial, so their "
+        f"label is likely wrong; the other {wbs['unflagged']} has an archaeal 16S. The filter follows "
+        f"the 16S. {round(100 * ac['abstain_share_of_loss'])}% of the small archaeal loss comes from "
+        "five cases that drop a bacterial genome carrying an archaeal-like 16S and then fall below the "
+        "family floor, four of them because the genus hold-out removed the closer archaeal relative. "
+        "Deployments, real data with no gene-content truth: a check against the projects' own 16S "
+        "classification (also a sequence classifier, so agreement is not truth) found every harm route "
+        "negligible in both, and in one of them the larger change ran in the correction direction: "
+        "ASVs that the classification places in one domain no longer hold a genome of the other. "
+        "The rule decided only the default. The test's report recommended keeping the filter in the "
+        "deployments (no gene change on the benchmark, bacterial wrong-domain answers "
+        f"{B['wrong']['without']} to {B['wrong']['with']}, harm routes negligible), and on 28 December Andrew decided to keep it on in both; one of the two "
+        "builds is not yet uploaded. "
+        "CPU only: selection and set arithmetic have no GPU path. "
+        f"Source: {f['source']} (pre-declared in PREDECLARE.md); post-hoc splits: "
+        "presentations/domain_filter_constants.py."))
     return s
 
 
@@ -7582,7 +7737,7 @@ def s16n_string_models(prs, D):
     am = u["amplicons_move"]
     notes(s, (
         "The second half of the comparison that decided the vote's unit (its gene content is the "
-        "last slide of the vote's section). "
+        "function-string slide of the vote's section). "
         "Models, method: for the 200 organisms of the flux comparison, the families' vote and the "
         "function strings' vote are each built into a model from the full-length 16S and the V4 "
         "record, with the source genome, its taxon and every hit at 0.987 identity or more removed, and "
@@ -8427,7 +8582,7 @@ SECTIONS = (
     ("The vote", "Can relatives vote on gene content?",
      "Yes: the default, close to PICRUSt2 where it answers; function strings come next",
      (s16b_vote_method, s16c_vote_result, s16d_vote_tiers, s16e_vote_calibration,
-      s16f_vote_extensions, s16f2_vote_trees, s16l_string_vote)),
+      s16f_vote_extensions, s16f2_vote_trees, s16l_string_vote, s16o_domain_filter)),
     ("Beyond BV-BRC", "Can genomes without BV-BRC annotation join?",
      "SEED comes closest, even by its fast route; borrowing works only within a species",
      (s18b_accession_map, s16j_venues, s16m_rast_table, s16k_borrow)),

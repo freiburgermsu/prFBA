@@ -914,7 +914,36 @@ def s2c_selection(prs, D):
              "the cells both answer, within the 0.02 effect size fixed in advance and slightly "
              "below PICRUSt2; PICRUSt2 still leads in population F1, mostly because the vote "
              "abstains where the old rule did. Answering below the floor and the tree kernel "
-             "remain open decisions (CONSENSUS_RESULTS.md, Decisions for Andrew).")
+             "remain open decisions (CONSENSUS_RESULTS.md, Decisions for Andrew). "
+             + domain_filter_sentence(D))
+
+
+def domain_filter_sentence(D):
+    """The species-count domain filter as one notes paragraph (the full deck's s16o_domain_filter
+    has the slide): a right domain adds no gene content overall, which is the vote's point."""
+    f = D["dfv"]
+    B, A = f["domain"]["Bacteria"]["wrong"], f["domain"]["Archaea"]["wrong"]
+    pa = f["population"]["all"]["pgfam"]
+    fix = f["posthoc_split"]["Bacteria"]["fixed_answered_right"]
+    abst = f["posthoc_split"]["Bacteria"]["fixed_by_abstention"]
+    if not (B["with"] < B["without"] and A["with"] >= A["without"] and pa["ci"][0] < 0 < pa["ci"][1]
+            and f["outcome"] == "harm" and fix["wrong_vote_weight"]["mean"] < 0.5):
+        raise SystemExit("s2c_selection: the domain filter's result changed")
+    return ("If asked whether a wrong-domain relative spoils the vote: the species-count domain "
+            "filter drops each 16S's hits of the domain with fewer species among them. On the same "
+            f"benchmark the answers that hold a genome of the wrong domain go from "
+            f"{f['wrong_all']['without']} to {f['wrong_all']['with']} (Bacteria {B['without']} to "
+            f"{B['with']}, Archaea {A['without']} to {A['with']}, where some panel genomes' 16S "
+            f"contradicts their domain label), yet EC F1 does not change measurably ({sg(pa['mean'], 5)}, "
+            f"CI {sg(pa['ci'][0], 5)} to {sg(pa['ci'][1], 5)}). Computed after the verdict: of the "
+            f"bacterial answers whose wrong-domain genome it removes, the {fix['cells']} that now answer "
+            f"in the right domain gain {sg(fix['pgfam']['with'] - fix['pgfam']['without'])} on average, "
+            f"the vote having already given them mostly relatives of the right domain (the wrong one "
+            f"held {MD.rd(fix['wrong_vote_weight']['mean'], 2)} of the weight), and the {abst['cells']} "
+            f"that newly abstain lose {MD.rd(abst['pgfam']['without'])}. A right domain adds no gene "
+            "content overall. By the rule fixed in advance the outcome is harm, because archaeal "
+            "wrong-domain answers do not fall, so the filter is not made the default; on 28 December "
+            f"Andrew decided to keep it on in both deployments ({f['source']}).")
 
 
 def s_mag_loop(prs, D):

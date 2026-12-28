@@ -67,7 +67,7 @@ REGIME_CONDENSED = {
     "c_space": ("out", MD.SE987),
     "c_estobj": ("genus", "controlled benchmark, the query's genus held out of one shared "
                           "reference; tuned on half, tested on half"),
-    "c_new": ("mixed", "rows 1, 7: source removed · rows 2, 3: genus held out · row 4: pipeline "
+    "c_new": ("mixed", "rows 1, 7: source removed · rows 2, 3, 8: genus held out · row 4: pipeline "
                        "check · rows 5, 6: real-data counts"),
     "c_close": ("mixed", "cards: source removed (≥ 0.987) · like for like = genus held out "
                          "of one shared reference"),
@@ -616,6 +616,8 @@ def c_new(prs, D, F):
     if D["cons"] is None:
         raise SystemExit("consensus_constants.json absent: the vote row needs it")
     vote = D["cons"]["fp"]["all"]
+    dfv = D["dfv"]                              # the species-count domain filter (2026-12-25)
+    dwa, dpa = dfv["wrong_all"], dfv["population"]["all"]["pgfam"]
     if gf:
         gmed = gf["med"]
         gfl = {m: (gmed("s16_fl_excl", m), gmed("null_family", m))
@@ -629,12 +631,14 @@ def c_new(prs, D, F):
              "the seven-reaction fix gates no row and every gapfilled model grows"),
             (t7["leak_after"] < t7["leak_before"], "fewer drafts leak"),
             (kb["failed"] == 0, "no BV-BRC-only depth-100 KBase upload failed"),
-            (mag["has_ssu"] < 0.3, "under 30% of real MAGs carry any 16S")):
+            (mag["has_ssu"] < 0.3, "under 30% of real MAGs carry any 16S"),
+            (dwa["with"] < dwa["without"] and dpa["ci"][0] < 0 < dpa["ci"][1],
+             "the domain filter cuts wrong-domain answers and leaves gene content unchanged")):
         if not ok:
             raise SystemExit("c_new: no longer true: " + claim)
     s = blank(prs)
     title(s, "New since Nov 1",
-          sub=("Seven" if gf else "Six") + " results since the last update; details in the full deck")
+          sub=("Eight" if gf else "Seven") + " results since the last update; details in the full deck")
     rows = [
         ["Result", "Headline number"],
         ["Self-exclusion at 0.995 beside 0.987",
@@ -656,11 +660,18 @@ def c_new(prs, D, F):
     ] + ([["GEMs vs the true genome (provisional)",
            f"16S vs same family: growth {rd(gfl['biolog_jaccard'][0], 2)} vs "
            f"{rd(gfl['biolog_jaccard'][1], 2)} · flux {rd(gfl['flux_glc_internal'][0], 2)} vs "
-           f"{rd(gfl['flux_glc_internal'][1], 2)}"]] if gf else [])
+           f"{rd(gfl['flux_glc_internal'][1], 2)}"]] if gf else []) + [
+        ["Domain filter, kept in deployments",
+         f"Wrong domain: Bact. {dfv['domain']['Bacteria']['wrong']['without']} → "
+         f"{dfv['domain']['Bacteria']['wrong']['with']}, Arch. "
+         f"{dfv['domain']['Archaea']['wrong']['without']} → {dfv['domain']['Archaea']['wrong']['with']}"
+         f" · EC F1 {MD.sg(dpa['mean'], 5)}"]]
+    dfr = len(rows) - 1                          # the domain filter's row number
     table(s, M, BODY_TOP + 0.15, W - 2 * M, rows, col_w=[4.9, W - 2 * M - 4.9], size=18,
-          row_h=0.58, emph_col=1)
+          row_h=0.58 if len(rows) <= 8 else 0.52, emph_col=1)
     footer(s, "Full update deck: presentations/prFBA_updates_2026-12.pptx · depth-100 records, "
-              "exact-tie union except the vote row · 16S: full length")
+              f"exact-tie union except the vote rows (2, {dfr}) · 16S: full length except rows 2 and "
+              f"{dfr} (all eight regions)")
     kc, ke = kb["codif"], kb["emilykin"]
     hd = f["hd"]
     notes(s, (
@@ -729,7 +740,21 @@ def c_new(prs, D, F):
             "models were gapfilled with a ModelSEEDpy version whose screen for energy loops did "
             "not work, so the values are provisional and are being rebuilt (reports/ATP from "
             "nothing in panel models.pdf).")
-           if gf else "")))
+           if gf else "")
+        + (" " + ("Eighth" if gf else "Seventh") + ", the species-count domain filter, which drops "
+           "each 16S's hits of the domain with fewer species among them: on the controlled benchmark "
+           f"(genus held out, {dfv['cells']:,} cases) answers holding a genome of the wrong domain fall "
+           f"from {dwa['without']} to {dwa['with']} (Bacteria {dfv['domain']['Bacteria']['wrong']['without']} "
+           f"to {dfv['domain']['Bacteria']['wrong']['with']}, Archaea "
+           f"{dfv['domain']['Archaea']['wrong']['without']} to {dfv['domain']['Archaea']['wrong']['with']}), "
+           f"while EC F1 does not change ({MD.sg(dpa['mean'], 5)}, 95% CI {MD.sg(dpa['ci'][0], 5)} to "
+           f"{MD.sg(dpa['ci'][1], 5)}): a right domain adds no gene content overall. Under the rule fixed "
+           "in advance the outcome is harm, because archaeal wrong-domain answers do not fall, so the "
+           "filter, an option on a development branch of the code, is not made the default; the "
+           "deployments, which had used it since their function-string builds of 24 December, keep it "
+           "on, as Andrew decided on 28 December (the codiffusion build is in KBase since 25 December, "
+           "the EmilyKin one is not uploaded yet). Details on the domain-filter slide of the full deck; "
+           f"source {dfv['source']}.")))
     return s
 
 

@@ -1,0 +1,369 @@
+{
+ "source": "funcvote_rast/deploy_fv/validate/bench2/RESULT.md",
+ "predeclared": "PREDECLARE.md, 2026-12-24 ~10:15 PM CST, amendments 1 (10:25 PM) and 2 (12-25 ~9:20 AM)",
+ "scored": "2026-12-25",
+ "decided_deployments": "2026-12-28",
+ "cells": 63871,
+ "queries": 57304,
+ "groups": 2376,
+ "outcome": "harm",
+ "outcome_d200": "harm",
+ "default_changes": false,
+ "population": {
+  "all": {
+   "pgfam": {
+    "mean": -2.4857749514987038e-05,
+    "ci": [
+     -0.00021668671905462016,
+     0.00017566763012579007
+    ],
+    "n": 63871
+   },
+   "role": {
+    "mean": -0.00010578616030673994,
+    "ci": [
+     -0.00030688288420697827,
+     7.746144404781963e-05
+    ],
+    "n": 63871
+   }
+  },
+  "Bacteria": {
+   "pgfam": {
+    "mean": 2.566853401402472e-06,
+    "ci": [
+     -0.00019386099777362698,
+     0.00022682650843478048
+    ],
+    "n": 59721
+   },
+   "role": {
+    "mean": -8.427019281219301e-05,
+    "ci": [
+     -0.0002928788904532322,
+     0.00011471399292151813
+    ],
+    "n": 59721
+   }
+  },
+  "Archaea": {
+   "pgfam": {
+    "mean": -0.0004195143063269623,
+    "ci": [
+     -0.0012477463301835104,
+     -1.4455073875841716e-05
+    ],
+    "n": 4150
+   },
+   "role": {
+    "mean": -0.0004154138939794713,
+    "ci": [
+     -0.0012498500903776045,
+     -2.5911469311967092e-05
+    ],
+    "n": 4150
+   }
+  }
+ },
+ "population_level": {
+  "pgfam": {
+   "without": 0.7063368041354515,
+   "with": 0.7063119463859365
+  },
+  "role": {
+   "without": 0.7128839960102525,
+   "with": 0.7127782098499458
+  }
+ },
+ "matched": {
+  "cells": 56982,
+  "newly_abstained": 39,
+  "newly_answered": 0,
+  "pgfam": {
+   "mean": 0.0002634039849269377,
+   "ci": [
+    0.00010485537827942854,
+    0.0004898689000599769
+   ],
+   "n": 56982
+  },
+  "role": {
+   "mean": 0.00017269150509681506,
+   "ci": [
+    1.2920642025456983e-06,
+    0.0003705653750467067
+   ],
+   "n": 56982
+  }
+ },
+ "domain": {
+  "Bacteria": {
+   "cells": 59721,
+   "wrong": {
+    "without": 235,
+    "with": 3,
+    "fixed_by_new_abstention": 34,
+    "fixed_answered_right_domain": 198,
+    "still_wrong": 3,
+    "newly_wrong": 0
+   },
+   "corrections": 286,
+   "harms": 0
+  },
+  "Archaea": {
+   "cells": 4150,
+   "wrong": {
+    "without": 216,
+    "with": 219,
+    "fixed_by_new_abstention": 5,
+    "fixed_answered_right_domain": 0,
+    "still_wrong": 211,
+    "newly_wrong": 8
+   },
+   "corrections": 12,
+   "harms": 11
+  }
+ },
+ "wrong_all": {
+  "without": 451,
+  "with": 222,
+  "fixed_by_new_abstention": 39,
+  "fixed_answered_right_domain": 198,
+  "still_wrong": 214,
+  "newly_wrong": 8
+ },
+ "posthoc_split": {
+  "Bacteria": {
+   "fixed_by_abstention": {
+    "cells": 34,
+    "wrong_vote_weight": {
+     "mean": 1.0,
+     "median": 1.0
+    },
+    "pgfam": {
+     "without": 0.44448821216169554,
+     "with": 0.0,
+     "sum_change": -15.11259921349765
+    },
+    "role": {
+     "without": 0.44448821216169554,
+     "with": 0.0,
+     "sum_change": -15.11259921349765
+    }
+   },
+   "fixed_answered_right": {
+    "cells": 198,
+    "wrong_vote_weight": {
+     "mean": 0.36152198566249044,
+     "median": 0.3497007877144349
+    },
+    "pgfam": {
+     "without": 0.6527109536232572,
+     "with": 0.7190451370331145,
+     "sum_change": 13.134168315151792
+    },
+    "role": {
+     "without": 0.670882572269476,
+     "with": 0.7271036845523786,
+     "sum_change": 11.131780232014687
+    }
+   },
+   "still_wrong": {
+    "cells": 3,
+    "wrong_vote_weight": {
+     "mean": 1.0,
+     "median": 1.0
+    },
+    "pgfam": {
+     "without": 0.3373495991713844,
+     "with": 0.3373495991713844,
+     "sum_change": 0.0
+    },
+    "role": {
+     "without": 0.3365359239577092,
+     "with": 0.3365359239577092,
+     "sum_change": 0.0
+    }
+   },
+   "newly_wrong": {
+    "cells": 0,
+    "wrong_vote_weight": {
+     "mean": null,
+     "median": null
+    },
+    "pgfam": {
+     "without": null,
+     "with": null,
+     "sum_change": 0.0
+    },
+    "role": {
+     "without": null,
+     "with": null,
+     "sum_change": 0.0
+    }
+   },
+   "rest": {
+    "cells": 59486,
+    "wrong_vote_weight": {
+     "mean": 0.001908567097979242,
+     "median": 0.0
+    },
+    "pgfam": {
+     "without": 0.7037557286012225,
+     "with": 0.703791564360062,
+     "sum_change": 2.1317259503310164
+    },
+    "role": {
+     "without": 0.710157683841292,
+     "with": 0.7101400010049363,
+     "sum_change": -1.051881203454019
+    }
+   },
+   "wrong_vote_weight_in_wrong_cells": {
+    "mean": 0.4620483113241409,
+    "median": 0.42351554134259933
+   }
+  },
+  "Archaea": {
+   "fixed_by_abstention": {
+    "cells": 5,
+    "wrong_vote_weight": {
+     "mean": 1.0,
+     "median": 1.0
+    },
+    "pgfam": {
+     "without": 0.2968751949761705,
+     "with": 0.0,
+     "sum_change": -1.4843759748808525
+    },
+    "role": {
+     "without": 0.2968751949761705,
+     "with": 0.0,
+     "sum_change": -1.4843759748808525
+    }
+   },
+   "fixed_answered_right": {
+    "cells": 0,
+    "wrong_vote_weight": {
+     "mean": null,
+     "median": null
+    },
+    "pgfam": {
+     "without": null,
+     "with": null,
+     "sum_change": 0.0
+    },
+    "role": {
+     "without": null,
+     "with": null,
+     "sum_change": 0.0
+    }
+   },
+   "still_wrong": {
+    "cells": 211,
+    "wrong_vote_weight": {
+     "mean": 0.993674471351155,
+     "median": 1.0
+    },
+    "pgfam": {
+     "without": 0.470404129663354,
+     "with": 0.47040331224337073,
+     "sum_change": -0.00017247561646918652
+    },
+    "role": {
+     "without": 0.47484944951383673,
+     "with": 0.4746596788658616,
+     "sum_change": -0.04004160672277707
+    }
+   },
+   "newly_wrong": {
+    "cells": 8,
+    "wrong_vote_weight": {
+     "mean": 0.8737282624210527,
+     "median": 0.9145737325036267
+    },
+    "pgfam": {
+     "without": 0.511819896915705,
+     "with": 0.4799723519575992,
+     "sum_change": -0.2547803596648463
+    },
+    "role": {
+     "without": 0.5145144439589544,
+     "with": 0.49377492932122075,
+     "sum_change": -0.16591611710186926
+    }
+   },
+   "rest": {
+    "cells": 3926,
+    "wrong_vote_weight": {
+     "mean": 1.9852824207969516e-05,
+     "median": 0.0
+    },
+    "pgfam": {
+     "without": 0.7642967707655405,
+     "with": 0.7642963490739727,
+     "sum_change": -0.0016555610947255328
+    },
+    "role": {
+     "without": 0.7726497826080095,
+     "with": 0.7726412156285625,
+     "sum_change": -0.03363396130930718
+    }
+   },
+   "wrong_vote_weight_in_wrong_cells": {
+    "mean": 0.9938208956254339,
+    "median": 1.0
+   }
+  }
+ },
+ "posthoc_removed_genome": {
+  "cells": 232,
+  "distinct_removed_genomes": 25,
+  "removed_genomes_among_wrong_both_sources": 25,
+  "cells_removing_flagged_16s": 229,
+  "archaeal_ec": {
+   "cells": 182,
+   "answered": 156,
+   "abstained": 26,
+   "pgfam": {
+    "answered_without": 0.6373450060707422,
+    "answered_with": 0.7277866270304841,
+    "abstained_without": 0.3850009204134351
+   },
+   "role": {
+    "answered_without": 0.6579044790287241,
+    "answered_with": 0.7364975894644189,
+    "abstained_without": 0.3850009204134351
+   }
+  },
+  "bacterial_ec": {
+   "cells": 50,
+   "answered": 42,
+   "abstained": 8,
+   "pgfam": {
+    "answered_without": 0.7097844731040267,
+    "answered_with": 0.6865767456143134,
+    "abstained_without": 0.6378219103435423
+   },
+   "role": {
+    "answered_without": 0.7190869185922691,
+    "answered_with": 0.6922120377362285,
+    "abstained_without": 0.6378219103435423
+   }
+  },
+  "wrong_both_sources": {
+   "genomes": 37,
+   "flagged_16s": 36,
+   "flagged_archaeal_ec": 30,
+   "flagged_bacterial_ec": 6,
+   "unflagged": 1,
+   "cells_from_flagged": 210
+  }
+ },
+ "archaea_cause": {
+  "fragile_genomes": 2,
+  "mismatched_archaeal_genomes": 40,
+  "archaeal_genomes": 1113,
+  "abstain_share_of_loss": 0.85
+ }
+}

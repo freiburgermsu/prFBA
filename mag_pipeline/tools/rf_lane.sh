@@ -10,10 +10,11 @@
 #   FILE (step 8), e.g. production's fragments/e1/targets.tsv gids and clusters/work/targets.tsv: REFDB grows
 #   whenever a refine run fetches a reference, and one added genome changes the split index of both maps.
 #   CLUSTER_EXTRA: more cluster arguments, e.g. --allow-partial-step7, which a REFDB_GIDS step 7 needs.)
-#   The converter bvbrc_to_kbase_genome is imported from its live path (build_synthetic_genomes._MERGE_DIR), and a
-#   code snapshot links the top-level prFBA modules (build_synthetic_genomes.py, pfunc_estimator.py, ...) to the
-#   live tree: so the sha256 of the converter and of those modules (PINNED) is taken at the start and checked
-#   before and after every step; a change stops the lane (rc 6), since its outputs would mix two code versions.
+#   The converter bvbrc_to_kbase_genome is imported from its live path (build_synthetic_genomes._MERGE_DIR), and
+#   snapshots made before 2026-12-28 link the top-level prFBA modules (build_synthetic_genomes.py,
+#   pfunc_estimator.py, ...) to the live tree (code_snapshot.sh copies them since): so the sha256 of the converter
+#   and of those modules (PINNED) is taken at the start and checked before and after every step; a change stops the
+#   lane (rc 6), since its outputs would mix two code versions.
 #   1. pipeline run --until recruit-qc --no-reads: step 6's contig stage and recruit-qc (gate must read 'applied');
 #   2. step 6's reads on FM's GPU, as production (/mnt/hot/magp_reads_gpu_fm/fm_route.sh), one read job on the card
 #      at a time ($HOT/.gpu.lock) and only once it has GPU_FREE_MB free (default 5000; waits up to GPU_WAIT_S,

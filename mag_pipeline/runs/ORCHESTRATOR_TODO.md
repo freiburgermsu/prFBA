@@ -1926,3 +1926,23 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Plan after Andrew: code (separate prep ref cache, header pass in place with stamps/mtime/table, restore test)
     ~3-4 h; header pass all 39 ~30 min; 37 preps ~3 h at 6 parallel; gate redo 2.7 h; 37 lanes ~1.7 days at 4 FM
     lanes (pins REFDB_GIDS/TARGETS_LIST, CLUSTER_EXTRA=--allow-partial-step7, REUSE_FROM + 4 accepted modules).
+- 12-28 1:15 AM CST: ANDREW DECIDED (taxfold transcript 3952e96b, origin human, "3) sure yes" to taxfold's item 3,
+  verified 1:33 AM): labels corrected in place; production's 12,844 reference genomes kept, new fetches in a separate
+  folder; withdraw a failing bin when the added genomes hold >= 0.5 of its bp, else trim. Earlier the same night (my
+  session, 1:09 AM): "yes proceed with the rewrite, after demonstrating that it exactly reproduces the results as if
+  the samples were rebuilt"; "parallel versions of matches must be collapsed into a single set of matches"
+  (-> one later rebuild with one reference set); raw validation files may be deleted once the manuscript and slides
+  document them and their residue is stored for later sessions. Spot check approved (1:15 AM, "2) yes").
+  - Code pushed: 834bedb (fetch store MAGP_REF_CONTIGS_FETCH, step7_headers check/apply/restore/verify/spot),
+    af81d2a (rf_queue.sh, rf_lane heavy slots + spot step, code_snapshot copies top-level modules), 24913c9
+    (rf-merge prep --run, ACTIONS_APPROVAL, rf_prep_all.sh, header_vs_rebuild.py). Snapshot rf_2026-12-28 (remade
+    1:43 AM at 24913c9; BUILD_CODE == the check's).
+  - 1914406.3 moved to cache/ref_contigs_fetched (1:35 AM); REFDB manifest = production's 12,844 again. 3242694.3
+    (same prep, same minute) left in cache/ref_contigs: a duplicate of a panel genome, REFDB unchanged.
+  - Header check (unit magp-step7hdr-check, from 1:24 AM): every finished sample only 'equal' + 0-2 'skipped'
+    (gene DNA rewritten since the build; lane rebuilds those). R2D: apply 1,280 written (400 s), verify ok; vs the
+    pinned full rebuild (rf_control_pinned, same build code) 1,280/1,281 byte-identical (genome, object,
+    taxonomy; provenance equal as JSON: its key order follows PYTHONHASHSEED, shown with seeds 1-3), the 1 left is
+    the skipped key (identical apart from the header). Restore test running.
+  - Preps (unit magp-rfprep-all, 1:44 AM, 4 at once, snapshot code): R2D's new plan == the 12-26 plan.
+  - Queue dir runs/salterns_rf/queue_2026-12-28 (list.tsv, lane.env), pins in runs/salterns_rf/pins_2026-12-28.

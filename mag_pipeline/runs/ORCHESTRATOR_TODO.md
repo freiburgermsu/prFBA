@@ -1914,3 +1914,15 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
     + --refdb-gids 12,844): 1,270/1,279 linked, 9 built, 0.61 GB new, 20 min; 83/83,084 routing rows differ from
     the unpinned merged run (40 genome changes). Report updated (free space re-measured 11:15 AM: / 306, hot 153,
     cold 229 GB; shared-cache question added as decision 4).
+- 12-27 11:35 PM CST: HOLD continues (taxfold and job-status: start nothing before Andrew answers; re-measure
+  free space first). Free now: / 290, hot 146, cold 219 GB.
+  - rf_lane.sh 647d6f6 (pushed): STEP8_OUT puts clusters/ (and greedy/pool/clearinghouse via
+    runs.place_beside_clusters, reads_route, ch_search) on another disk than step 7; GPU_LOCK is one fixed file
+    (/mnt/hot/magp_rf/.gpu.lock; it used to sit under $HOT). Not yet exercised on a real sample.
+  - Disk with STEP8_OUT=/mnt/hot for the 20 cold samples and the read-db copy deleted: hot ~337 GB, cold ~14, / ~80.
+    Job-status's wetland move to FF should leave ~950 GB free on hot (2-3 AM CST 12-28): disk decision goes away.
+  - FF: peak ~56 GB per lane (step 8 54 GB) -> one lane; no step-7 hard links across machines, needs REFDB 45 GB +
+    caches + DBs + path shims + a concordance run: not worth it for ~7 h gain. Told job-status.
+  - Plan after Andrew: code (separate prep ref cache, header pass in place with stamps/mtime/table, restore test)
+    ~3-4 h; header pass all 39 ~30 min; 37 preps ~3 h at 6 parallel; gate redo 2.7 h; 37 lanes ~1.7 days at 4 FM
+    lanes (pins REFDB_GIDS/TARGETS_LIST, CLUSTER_EXTRA=--allow-partial-step7, REUSE_FROM + 4 accepted modules).

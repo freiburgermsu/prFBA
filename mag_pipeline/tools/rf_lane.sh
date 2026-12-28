@@ -26,8 +26,9 @@
 #      holds it), today's tree with 93f3067b, so the control's read calls test whether today's classifier
 #      reproduces production's (first attempt 2026-12-27 00:38 refused: job made by CODE, classifier from the 12-05
 #      snapshot);
-#   3. fragments/ and clusters/ placed on $HOT/<run>/ (symlinks, as production's); greedy/, pool/ and
-#      clearinghouse/ follow clusters/ (runs.place_beside_clusters). With REUSE_FROM, $HOT defaults to
+#   3. fragments/ placed on $HOT/<run>/, clusters/ on $STEP8_OUT/<run>/ (symlinks, as production's; STEP8_OUT
+#      defaults to $HOT); greedy/, pool/ and clearinghouse/ follow clusters/ (runs.place_beside_clusters), and the
+#      step-6 read work and the clearinghouse search copy go beside them. With REUSE_FROM, $HOT defaults to
 #      <the filesystem of REUSE_FROM's fragments>/magp_rf, so step 7 can hard-link its unchanged genomes;
 #   4. pipeline run --until clearinghouse (cluster maps the reads too); with REUSE_FROM, step 7 runs with
 #      --reuse-from REUSE_FROM (fragments.py, Reuse: hits searched again, unchanged genomes linked);
@@ -52,6 +53,11 @@ if [ -z "${HOT:-}" ]; then
   if [ -n "$REUSE_FROM" ]; then HOT=$(df --output=target "$(readlink -f "$REUSE_FROM/fragments")" | tail -1)/magp_rf
   else HOT=/mnt/hot/magp_rf; fi
 fi
+# step 8 and later may live on another disk than step 7 (whose linked genomes must stay on production's): e.g. a
+# sample whose production step 7 is on /mnt/cold, with STEP8_OUT=/mnt/hot/magp_rf
+STEP8_OUT=${STEP8_OUT:-$HOT}
+# one card lock for every lane, whatever disk its outputs are on
+GPU_LOCK=${GPU_LOCK:-/mnt/hot/magp_rf/.gpu.lock}
 SAVED=${SAVED:-/mnt/hot/magp_greedyB/hits_saved}
 PRFBA=$HOME/Documents/prFBA
 CODE=${CODE:-$PRFBA}
@@ -63,7 +69,7 @@ PINNED=("$CONVERTER")
 for f in mag_skani_hits.py select_references.py build_synthetic_genomes.py prefetch_gene_families.py mag_read_lca.py \
          pfunc_estimator.py; do PINNED+=("$(readlink -f "$CODE/$f")"); done
 PIN_SHA=$(sha256sum "${PINNED[@]}")
-L=$RUN/logs; W=$HOT/$NAME/reads_route
+L=$RUN/logs; W=$STEP8_OUT/$NAME/reads_route
 mkdir -p "$L" "$W"
 TIMING=$L/rf_lane.timing.tsv
 [ -e "$TIMING" ] || printf 'step\tstart\tend\twall_s\tmaxrss_kb\trc\tload_start\tload_end\n' > "$TIMING"
@@ -85,10 +91,10 @@ step() {   # step <name> cmd...
   conv_check "during $name"
   [ $rc -eq 0 ] || { log "FAILED $name rc=$rc (see $L/rf_lane.$name.log)"; exit $rc; }
 }
-gpu_wait() {     # hold $HOT/.gpu.lock (fd 9) and wait for GPU_FREE_MB free on the card; the wait is a timing row
+gpu_wait() {     # hold $GPU_LOCK (fd 9) and wait for GPU_FREE_MB free on the card; the wait is a timing row
   local need=${GPU_FREE_MB:-5000} cap=${GPU_WAIT_S:-21600} t0 s0 l0 f
   s0=$(date '+%F %T %Z'); l0=$(load); t0=$(date +%s)
-  exec 9>"$HOT/.gpu.lock"; flock 9
+  mkdir -p "$(dirname "$GPU_LOCK")"; exec 9>"$GPU_LOCK"; flock 9
   while :; do
     f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1 | tr -d ' ')
     [ "${f:-0}" -ge "$need" ] && break
@@ -102,7 +108,7 @@ gpu_wait() {     # hold $HOT/.gpu.lock (fd 9) and wait for GPU_FREE_MB free on t
 gate() { $PY -m mag_pipeline pipeline gate-check --run-dir "$RUN" > "$L/gate_$1.log" 2>&1 || return 1
   awk '/"state": *"/ && !f {f=1; print}' "$L/gate_$1.log" | grep -Eq '"state": *"applied"'; }
 cd "$CODE" || exit 1
-log "code $CODE; HOT $HOT; REUSE_FROM ${REUSE_FROM:-none}; accept ${REUSE_ACCEPT_CODE:-none}"
+log "code $CODE; HOT $HOT; STEP8_OUT $STEP8_OUT; REUSE_FROM ${REUSE_FROM:-none}; accept ${REUSE_ACCEPT_CODE:-none}"
 log "pinned: $(echo "$PIN_SHA" | awk '{printf "%s %s; ", substr($1,1,12), $2}')"
 
 # 1. step 6 contigs + recruit-qc
@@ -140,9 +146,10 @@ PY
   log "reads imported and verified (removed the job's copy of the recruit database)"
 fi
 
-# 3. heavy outputs on $HOT
+# 3. heavy outputs: step 7 on $HOT, step 8 (and, following it, greedy, pool, clearinghouse) on $STEP8_OUT
 for d in fragments clusters; do
-  if [ ! -e "$RUN/$d" ]; then mkdir -p "$HOT/$NAME/$d" && ln -s "$HOT/$NAME/$d" "$RUN/$d"; fi
+  base=$HOT; [ "$d" = clusters ] && base=$STEP8_OUT
+  if [ ! -e "$RUN/$d" ]; then mkdir -p "$base/$NAME/$d" && ln -s "$base/$NAME/$d" "$RUN/$d"; fi
 done
 
 # 4. steps 7 to the clearinghouse
@@ -182,9 +189,9 @@ else
   done
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' ch_poplar_skani "$s0" "$(date '+%F %T %Z')" "$(( $(date +%s) - t0 ))" \
     "" 0 "$l0" "$(load)" >> "$TIMING"
-  mkdir -p "$HOT/$NAME/ch_search"
-  rsync -a "poplar:$PD/" "$HOT/$NAME/ch_search/" || { log "FAILED: rsync from poplar"; exit 5; }
-  step ch_import $PY -m mag_pipeline clearinghouse import-hits --run-dir "$RUN" --from "$HOT/$NAME/ch_search"
+  mkdir -p "$STEP8_OUT/$NAME/ch_search"
+  rsync -a "poplar:$PD/" "$STEP8_OUT/$NAME/ch_search/" || { log "FAILED: rsync from poplar"; exit 5; }
+  step ch_import $PY -m mag_pipeline clearinghouse import-hits --run-dir "$RUN" --from "$STEP8_OUT/$NAME/ch_search"
 fi
 step ch_summarize $PY -m mag_pipeline clearinghouse summarize --run-dir "$RUN"
 
@@ -192,7 +199,7 @@ step ch_summarize $PY -m mag_pipeline clearinghouse summarize --run-dir "$RUN"
 # call, so the second line of `du -sk <production's> <ours>` is what this run adds)
 { printf 'what\tbytes\tnew_kb\n'
   printf '%s\t%s\t%s\n' "$RUN" "$(du -sb "$RUN" 2>/dev/null | cut -f1)" "$(du -sk "$RUN" 2>/dev/null | cut -f1)"
-  for d in "$HOT/$NAME"/*; do
+  for d in $(ls -d "$HOT/$NAME"/* "$STEP8_OUT/$NAME"/* 2>/dev/null | sort -u); do
     b=$(du -sb "$d" 2>/dev/null | cut -f1); k=$(du -sk "$d" 2>/dev/null | cut -f1)
     p=$([ -n "$REUSE_FROM" ] && readlink -f "$REUSE_FROM/$(basename "$d")" 2>/dev/null)
     [ -n "$p" ] && [ -d "$p" ] && k=$(du -sk "$p" "$d" 2>/dev/null | sed -n 2p | cut -f1)

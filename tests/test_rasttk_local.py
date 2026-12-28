@@ -29,6 +29,7 @@ ANNOTATOR = {"image": {"tag": "docker.io/kbase/rast_base:1.9.1", "digest": "sha2
              "sent": {"scientific_name": "Unknown", "domain": "Bacteria", "genetic_code": 11,
                       "pooled": True},
              "tables": {}, "patched_files": {}, "run_folder": "/scratch/x", "result": {}}
+BOTH = ("bvbrc", "rasttk_local")
 SOURCE = {"fetched_at": "2026-12-28 01:20:59 CST", "queries": ["genome_feature: ..."]}
 
 
@@ -223,18 +224,18 @@ def test_records_out_of_their_directory_kind_are_bad(dirs, tmp_path):
         F.FunctionStore([str(stray)], None, log=None).keys(GID, "string")
     shutil.copy(F.record_path(plain, "562.78"), F.record_path(rtl, "562.78"))   # fv1 in an overlay
     with pytest.raises(F.BadRecord, match="does not go there"):
-        F.FunctionStore([rtl], None, log=None).keys("562.78", "string")
+        F.FunctionStore([rtl], None, log=None, accept=BOTH).keys("562.78", "string")
 
 
 def test_index_keys_overlay_rows_apart_from_the_path(dirs, tmp_path):
     rtl, plain = dirs
     ix = str(tmp_path / "ix.sqlite")
-    st = F.FunctionStore([rtl, plain], ix, log=None)
+    st = F.FunctionStore([rtl, plain], ix, log=None, accept=BOTH)
     st.ensure([GID, "562.78"])
     con = sqlite3.connect(ix)
     rows = dict(con.execute("SELECT dir, count(*) FROM record GROUP BY dir").fetchall())
     assert rows == {os.path.realpath(rtl) + "#schema=fv1-rasttk-local": 1, os.path.realpath(plain): 1}
-    st2 = F.FunctionStore([rtl, plain], ix, log=None)        # reused, not parsed again
+    st2 = F.FunctionStore([rtl, plain], ix, log=None, accept=BOTH)        # reused, not parsed again
     assert st2.ensure([GID])["reused"] == 1 and st2.provenance(GID)["source"] == "rasttk_local"
 
 
@@ -271,7 +272,7 @@ def test_source_of_a_record_checks_its_schema():
 
 def test_seed_and_rasttk_genes_of_one_genome_differ_by_alias_only(dirs):
     rtl, plain = dirs
-    st = F.FunctionStore([rtl, plain], None, log=None)
+    st = F.FunctionStore([rtl, plain], None, log=None, accept=BOTH)
     ft = CV.store_feature(st.source(GID, "Enzyme B", "string"))
     assert ft["aliases"] == [["RASTtk_local_id", f"{GID}.peg.10"]] and ft["function_stage"] == "kmer_v2"
     seed = {"aliases": [["feature_id", f"{GID}.peg.10"]]}
@@ -284,7 +285,7 @@ def test_seed_and_rasttk_genes_of_one_genome_differ_by_alias_only(dirs):
 # ----------------------------------------------------------------------------- vote and E3 gates
 def test_kmer_v1_names_carry_the_warning_and_nothing_else_does(dirs):
     rtl, plain = dirs
-    st = F.FunctionStore([rtl, plain], None, log=None)
+    st = F.FunctionStore([rtl, plain], None, log=None, accept=BOTH)
     weak = CV.store_feature(st.source(GID, "Only weak / Second role", "string"))
     f, cds = CV._new_feature("A1", 1, weak, "Only weak / Second role")[:2]
     assert f["warnings"] == [F.WEAK_FUNCTION_WARNING] == cds["warnings"]
@@ -298,7 +299,7 @@ def test_kmer_v1_names_carry_the_warning_and_nothing_else_does(dirs):
 
 def test_source_gates_refuse_rasttk_unless_declared_and_fail_closed(dirs, monkeypatch):
     rtl, plain = dirs
-    st = F.FunctionStore([rtl, plain], None, log=None)
+    st = F.FunctionStore([rtl, plain], None, log=None, accept=BOTH)
     nb = [(GID, 1.0), ("562.78", 0.5), ("1.1", 0.2)]           # 1.1 has no record
     ok, refused = CV.split_by_source(nb, st, ("bvbrc",))
     assert ok == [("562.78", 0.5), ("1.1", 0.2)] and refused == [(GID, 1.0, "rasttk_local")]

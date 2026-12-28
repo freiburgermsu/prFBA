@@ -209,7 +209,8 @@ def main():
                                     allow_stale=args.pfunc_allow_stale_catalogue)
     BSG.content_outdir_guard(out_dir, args.content, key=args.content_key,
                              sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
-                             pricing=args.content_pricing, selection_key=args.selection_key)
+                             pricing=args.content_pricing, selection_key=args.selection_key,
+                             rasttk_steps=BSG.content_rasttk_steps(args))
     dom = S.domain_filter_from_args(args)        # None without --domain-filter species
     if not args.selection:                       # (a --selection audit's mode is checked once read)
         BSG.domain_outdir_guard(out_dir, args.domain_filter)
@@ -220,7 +221,8 @@ def main():
                                         function_index=args.content_function_index,
                                         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                                         pricing=args.content_pricing,
-                                        catalogue=args.content_catalogue)
+                                        catalogue=args.content_catalogue,
+                                        rasttk_steps=BSG.content_rasttk_steps(args))
     # the hit records, read (and domain-filtered) ONCE: the dry run, the tied-genome records and
     # the selection all read these
     hits = BSG.selection_hits(args, dom) if args.hits else None
@@ -231,7 +233,8 @@ def main():
     sel_provider = BSG.selection_provider(
         args.selection_key, function_dirs=args.content_function_dir,
         function_index=args.content_function_index, hypothetical=args.selection_hypothetical,
-        strict=not args.selection_no_strict)
+        strict=not args.selection_no_strict,
+        accept=BSG.CONTENT_SOURCE_SETS[args.content_sources])
     if args.selection:
         # ---- 1'. a prebuilt audit (no selection run) ----
         selection_out = os.path.abspath(args.selection)
@@ -242,7 +245,7 @@ def main():
         if gene_data == "estimated" and not args.allow_estimated:
             raise SystemExit("[build] refusing to build from an ESTIMATED selection audit "
                              "(pass --hits for the exact pipeline, or --allow-estimated)")
-        BSG.check_selection_gene_data(gene_data, args.selection_key)
+        BSG.check_selection_gene_data(gene_data, args.selection_key, *BSG.selection_overlay(args))
         BSG.check_audit_domain_filter(sel_meta, audit, source=selection_out)
         BSG.domain_outdir_guard(out_dir, S.domain_filter_mode(sel_meta))
         if args.limit:
@@ -252,7 +255,9 @@ def main():
     else:
         selection_out = os.path.abspath(args.selection_out) if args.selection_out else (
             os.path.join(os.path.dirname(os.path.abspath(args.hits)), "asv_reference_selection.json"))
-        gene_data = BSG.selection_gene_data(args.selection_key, args.selection_hypothetical)
+        gene_data = BSG.selection_gene_data(args.selection_key, args.selection_hypothetical,
+                                            *BSG.selection_overlay(args))
+        BSG.check_provider_overlay(sel_provider, args)
         sel_stamp = None      # set once the audit is written (a --limit run writes none)
 
     # ---- 1. exact selection ----
@@ -331,7 +336,7 @@ def main():
         function_dirs=args.content_function_dir, function_index=args.content_function_index,
         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
         content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
-        records_fetched=prep is not None)
+        records_fetched=prep is not None, rasttk_steps=BSG.content_rasttk_steps(args))
     if content.vote and content.key == BSG.CONTENT_KEY_DEFAULT:
         # ---- 2'. --content vote: store -> vote/donors -> warm (reps + expected donors) ----
         # the expected donor of a voted family is its rank-0 carrier (the benchmark fetched only

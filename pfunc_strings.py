@@ -60,6 +60,7 @@ Public API
   estimator_id(key) ; estimator_metadata(key=..., dedup=..., mode=..., min_n=..., content=...)
   neighbours_from_decisions / neighbours_from_hits / stage0_hits / prior_anchor  (PE's own)
   store_digest(dirs, gids=None) ; build_clade_catalogue(...) ; load_clade_catalogue(path)
+  plain_dirs(dirs): the unmarked record directories, the only ones a catalogue is built from
   catalogue_meta(path) ; catalogue_is_current(cat_or_meta, dirs) ; catalogue_drift(cat, dirs)
   catalogue_rebuild_command(...)
   CladeCatalogue ; clade_members(anchor, catalogue, ...)
@@ -197,8 +198,11 @@ def store_digest(dirs=None, gids=None, store=None):
     sha256 is over the lines '<genome_id> <size> <mtime_ns>\\n' of every record file, in the
     order (directory as given, then genome id), so adding, removing or rewriting one record
     changes it. `gids` restricts the digest to a genome list (an explicit build list);
-    `store` (a FunctionStore) supplies the directories."""
-    dirs = [os.path.realpath(d) for d in (dirs or (store.dirs if store else F.DEFAULT_DIRS))]
+    `store` (a FunctionStore) supplies the directories. A directory marked for RASTtk (local)
+    records (function_strings.DIR_MARKER) is left out: the catalogue is built over the BV-BRC
+    records alone (build_clade_catalogue), so a build that also reads such a directory still
+    finds its catalogue current."""
+    dirs = plain_dirs(dirs or (store.dirs if store else F.DEFAULT_DIRS))
     want = None if gids is None else {str(g) for g in gids}
     h = hashlib.sha256()
     by_dir, n, newest = {}, 0, 0
@@ -335,7 +339,12 @@ def build_clade_catalogue(store=None, dirs=None, index=F.DEFAULT_INDEX, out_path
     """
     t0 = time.time()
     _note_default(out_path)
-    st = store or F.FunctionStore(dirs or F.DEFAULT_DIRS, index, log=log)
+    st = store or F.FunctionStore(dirs or F.DEFAULT_DIRS, index, log=log, accept=("bvbrc",))
+    if st.overlay_sources or st.skipped_dirs:
+        raise ValueError(f"the clade catalogue is built over BV-BRC (and SEED) record directories "
+                         f"only; this store lists marked ones ({st.overlay_sources or 'skipped'}: "
+                         f"{[d for d in st.dirs if F.dir_schema(d)] or st.skipped_dirs}), whose "
+                         f"records store_digest leaves out. Build it without them")
     ids = sorted({str(g) for g in gids} if gids is not None else st.available())
     part_path = out_path + ".partial.json"
     genomes, taxa, done, empty = {}, {}, set(), []
@@ -484,6 +493,12 @@ def catalogue_is_current(cat_or_meta, dirs=None, gids=None):
     return bool(old.get("sha256")) and old["sha256"] == now["sha256"]
 
 
+def plain_dirs(dirs):
+    """The real paths of the record directories that carry no DIR_MARKER (the BV-BRC and SEED
+    record directories), in order: what the clade catalogue is built from and compared with."""
+    return [os.path.realpath(d) for d in dirs if F.dir_schema(d) is None]
+
+
 def catalogue_drift(cat, dirs):
     """How the record files in `dirs` differ from those a loaded catalogue was built from:
     {current (catalogue_is_current), n_records_then, n_records_now, n_added (records of genomes the
@@ -492,7 +507,7 @@ def catalogue_drift(cat, dirs):
     rewritten. A record without a function string that the catalogue excluded and does not name (it
     names 1,000 at most) counts as added."""
     known = set(cat.genomes) | set(cat.meta.get("records_without_function_string") or ())
-    now = {f[:-8] for d in dirs for f in os.listdir(d) if f.endswith(".json.gz")}
+    now = {f[:-8] for d in plain_dirs(dirs) for f in os.listdir(d) if f.endswith(".json.gz")}
     added, removed = sorted(now - known), sorted(set(cat.genomes) - now)
     return {"current": catalogue_is_current(cat, dirs),
             "n_records_then": (cat.meta.get("store") or {}).get("n_records"), "n_records_now": len(now),
@@ -503,7 +518,7 @@ def catalogue_rebuild_command(out_path=DEFAULT_CATALOGUE, dirs=None, index=F.DEF
     """The one command that (re)builds this catalogue once the fetch is complete. Resumable:
     it reuses <out>.partial.json, so a second run only resolves the records added since."""
     py = os.path.expanduser("~/Documents/py_venv/bin/python")
-    ds = " ".join(f"--dir {d}" for d in (dirs or ()))
+    ds = " ".join(f"--dir {d}" for d in plain_dirs(dirs or ()))     # never a marked directory
     return (f"systemd-run --user --unit=prgr-fvb-catalogue -p Nice=10 -p MemoryMax=24G "
             f"-p WorkingDirectory={ROOT} --collect --wait --pipe {py} "
             f"{os.path.join(ROOT, 'pfunc_strings.py')} build-catalogue "

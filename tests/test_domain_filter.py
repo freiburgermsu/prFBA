@@ -322,6 +322,32 @@ def test_the_same_taxdump_through_a_symlink_is_accepted(tmp_path):
     assert res(9) == (ARC, 9) and res.n_from_cache == len(TABLE)
 
 
+def test_a_run_that_only_reads_the_map_leaves_the_file_alone(tmp_path):
+    """save_if_changed (the builders' call): a map the run only read is not rewritten (bytes and
+    mtime unchanged, so a shared map stays as it was); a newly resolved taxid, or a map without
+    the stamp of this machine's dump, is written."""
+    n, m = _dumps(tmp_path)
+    p = domain_map(tmp_path / "map.json")
+    S.TaxdumpDomains(nodes=n, names=m, cache=p, log=None).save()      # stamped, as a build leaves it
+    before = (open(p, "rb").read(), os.stat(p).st_mtime_ns)
+    res = S.TaxdumpDomains(nodes=n, names=m, cache=p, log=None)
+    res._taxdb = lambda: pytest.fail("the taxdump was loaded")
+    assert res(9) == (ARC, 9) and res(1) == (BAC, 1)
+    assert res.save_if_changed() is None
+    assert (open(p, "rb").read(), os.stat(p).st_mtime_ns) == before
+    res._resolve = lambda t: [BAC, t]                                 # a taxid the map lacks
+    assert res(12345) == (BAC, 12345) and res.save_if_changed() == p
+    assert json.load(open(p))["taxids"]["12345"] == [BAC, 12345]
+    q = domain_map(tmp_path / "unstamped.json")                       # no taxdump stamp yet
+    assert S.TaxdumpDomains(nodes=n, names=m, cache=q, log=None).save_if_changed() == q
+    assert json.load(open(q))["_meta"]["taxdump"]["nodes"]["path"] == n
+    r = tmp_path / "new.json"                                         # no map file yet
+    fresh = S.TaxdumpDomains(nodes=n, names=m, cache=str(r), log=None)
+    fresh._resolve = lambda t: [ARC, t]
+    fresh(7)
+    assert fresh.save_if_changed() == str(r) and os.path.exists(r)
+
+
 def test_an_unknown_taxid_is_resolved_once(tmp_path):
     n, m = _dumps(tmp_path)
     res = S.TaxdumpDomains(nodes=n, names=m, cache=None, log=None)

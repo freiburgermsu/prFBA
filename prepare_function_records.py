@@ -124,10 +124,14 @@ class RecordPrep:
     there is one, and it is added to `dirs` (read last) when it is another. Without `fetch` (a dry
     run) an existing one is read, so that an earlier fetch's records are not listed as missing, and
     nothing is written to it. strict_ties: a tied genome that stays without a record stops the run
-    (the selection would)."""
+    (the selection would). accept: the build's content sources, so the store reads (or skips) a
+    marked RASTtk (local) directory exactly as the build's own stores do (FunctionStore(accept=)):
+    a re-annotated genome counts as answered by its RASTtk (local) record only when the build reads
+    that record."""
 
     def __init__(self, *, dirs=None, index=None, catalogue=None, key=PGFAM, selection_key=PGFAM,
-                 pricing="q", fetch=False, fetch_dir=None, workers=2, strict_ties=True, log=print):
+                 pricing="q", fetch=False, fetch_dir=None, workers=2, strict_ties=True, log=print,
+                 accept=("bvbrc",)):
         if key == PGFAM and selection_key == PGFAM:
             raise SystemExit("[records] --content-function-fetch / --content-function-dry-run need "
                              "--content-key or --selection-key role or string: this run reads no "
@@ -162,6 +166,7 @@ class RecordPrep:
                      f"records); nothing is written there")
         self._store = self._catalogue = None
         self._cat_path = catalogue
+        self.accept = tuple(accept)
         self.kinds = {k: set() for k in KINDS}
         self.missing_before, self.absent, self.empty = set(), set(), set()
         self.reasons, self.fetched, self._seen = {}, set(), set()
@@ -170,7 +175,8 @@ class RecordPrep:
     @property
     def store(self):
         if self._store is None:
-            self._store = F.FunctionStore(self.dirs, self.index, fetch_dir=self.fetch_dir, log=self.log)
+            self._store = F.FunctionStore(self.dirs, self.index, fetch_dir=self.fetch_dir, log=self.log,
+                                          accept=self.accept)
         return self._store
 
     @property
@@ -458,15 +464,19 @@ def status(dirs=None, index=None, catalogue=None):
             continue
         files[d] = {e.name[:-8]: e.stat() for e in os.scandir(d) if e.name.endswith(".json.gz")}
         out["records"].append({"dir": d, "n_records": len(files[d]),
+                               **({"marked": F.dir_schema(d)} if F.dir_schema(d) else {}),
                                "gb_on_disk": round(sum(s.st_blocks for s in files[d].values()) * 512e-9, 2)})
     ix, cat = (os.path.realpath(at[k]) for k in ("index", "catalogue"))
     out["index"] = {"path": ix, "exists": os.path.exists(ix)}
     if out["index"]["exists"]:
         con = sqlite3.connect(f"file:{ix}?mode=ro", uri=True, timeout=600)
         try:
+            # a marked directory's rows are keyed '<dir>#schema=<schema>' (FunctionStore)
             n = sum((s := files[d].get(g)) is not None and (s.st_size, s.st_mtime_ns) == (size, mt)
                     for d in files
-                    for g, size, mt in con.execute("SELECT gid, size, mtime_ns FROM record WHERE dir=?", (d,)))
+                    for g, size, mt in con.execute(
+                        "SELECT gid, size, mtime_ns FROM record WHERE dir=?",
+                        (d if F.dir_schema(d) is None else f"{d}#schema={F.dir_schema(d)}",)))
         finally:
             con.close()
         out["index"].update(gb=round(os.path.getsize(ix) / 1e9, 2), n_records_current=n,
@@ -475,7 +485,7 @@ def status(dirs=None, index=None, catalogue=None):
     if out["catalogue"]["exists"] and len(files) == len(dirs):
         c = PS.load_clade_catalogue(cat)
         out["catalogue"].update(n_genomes=len(c.genomes), generated=c.meta.get("generated"),
-                                **PS.catalogue_drift(c, dirs))
+                                **PS.catalogue_drift(c, dirs))      # unmarked directories only
     if not out["catalogue"]["current"]:
         out["catalogue"]["rebuild"] = PS.catalogue_rebuild_command(cat, dirs, ix)
     return out

@@ -48,6 +48,8 @@ PIPELINE_SCRIPTS = [
     "reweight_build_e3.py", "consensus_vote.py",
     # the function-string vote, its pricing and its records (2026-12-23)
     "function_strings.py", "pfunc_strings.py", "genome_source.py", "prepare_function_records.py",
+    # the RASTtk (local) records of the near-empty BV-BRC genomes (2026-12-28)
+    "rasttk_local_records.py",
 ]
 
 

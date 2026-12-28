@@ -840,6 +840,60 @@ def store_feature(sf):
     return out
 
 
+def rasttk_rep_dict(genome, store):
+    """A built rep's genome dict as its RASTtk (local) record names it: the header (id,
+    scientific_name, taxonomy, gc_content ...) of the BV-BRC dict as loaded, and one feature per
+    gene whose name votes (function_strings.rasttk_local_named: the record's vote steps), in gene
+    order, in store_feature's shape -- the RASTtk (local) gene id under RASTtk_local_id, its
+    naming step, no PGFam (that record has none) and no sequence, as in every fast build. A gene
+    RASTtk left blank gets no feature, as fast_build_genome drops a CDS without a product.
+
+    So a rep whose record the build reads as RASTtk (local) is that record everywhere in the
+    build: the vote's first occurrences, the union merge, the prevalence tags and the provenance
+    read the same names the vote counted. BV-BRC's own names of these genes are not used
+    (n_bvbrc_named_not_used counts them). Returns a new dict; the genome cache is not touched,
+    and the caller digests the dict as loaded."""
+    F = _fs()
+    gid = str(genome.get("id") or "")
+    p = store.provenance(gid)
+    if p["source"] != "rasttk_local":
+        raise ValueError(f"{gid}: its record is {p['source']!r}, not RASTtk (local)")
+    feats = []
+    for fid, fn, step in F.rasttk_local_named(store.record(gid)):
+        feats.append({"type": "CDS", "functions": [fn],
+                      "aliases": [[STORE_FEATURE_ALIAS["rasttk_local"], fid]],
+                      "pgfam_id": None, "gene": None, "dna_sequence": "",
+                      "protein_translation": "", "function_stage": step})
+    if not feats:
+        raise ValueError(f"{gid}: its RASTtk (local) record names no gene that votes")
+    out = {k: v for k, v in genome.items() if k not in ("features", "cdss", "non_coding_features",
+                                                        "mrnas")}
+    out["features"] = feats
+    return out
+
+
+def mark_weak_rasttk(genome, rep_dicts):
+    """Add the kmer_v1 warning (function_strings.WEAK_FUNCTION_WARNING) to every feature and CDS
+    of a MERGED genome that carries the RASTtk (local) gene id of a kmer_v1-named gene of the
+    re-annotated reps (`rep_dicts`, rasttk_rep_dict's): the union merge copies a source feature's
+    aliases but not its naming step, so the union genome of such reps would otherwise lose the
+    warning the vote genome carries. In place; returns the number of features marked."""
+    F = _fs()
+    alias = STORE_FEATURE_ALIAS["rasttk_local"]
+    weak = {a[1] for d in rep_dicts for ft in d.get("features") or ()
+            if ft.get("function_stage") in F.WEAK_STEPS
+            for a in ft.get("aliases") or () if a and a[0] == alias}
+    n = 0
+    for coll in ("features", "cdss"):
+        for ft in genome.get(coll) or ():
+            if any(a and a[0] == alias and a[1] in weak for a in ft.get("aliases") or ()):
+                w = ft.setdefault("warnings", [])
+                if F.WEAK_FUNCTION_WARNING not in w:
+                    w.append(F.WEAK_FUNCTION_WARNING)
+                n += coll == "features"
+    return n
+
+
 def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES_DEFAULT):
     """The string/role vote for one answered ASV, up to its features (no genome object, no
     pricing). Same stage 0, neighbours, weights and threshold as the PGFam vote; a relative is
@@ -922,6 +976,11 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
             # RASTtk (local) builds only, so every other build's entries stay as they were
             **({"n_values_from_rasttk_local_relatives": sum(
                     1 for t in rel_of_text if src_of.get(rel_of_text[t]) == "rasttk_local"),
+                # values whose feature is a re-annotated rep's (rasttk_rep_dict): its RASTtk id
+                "n_values_from_rasttk_local_reps": sum(
+                    1 for v in from_reps
+                    if any(a[0] == STORE_FEATURE_ALIAS["rasttk_local"]
+                           for a in first[v].get("aliases") or ())),
                 "n_values_kmer_v1": sum(1 for _t, ft in items
                                         if ft.get("function_stage") in F.WEAK_STEPS)}
                if "rasttk_local" in allow else {}),
@@ -938,7 +997,7 @@ _SUMMARY_KEYS = ("applied", "reason", "rule_id", "content_key", "n_built", "n_ra
                  "n_voted_values", "n_values_from_relatives", "n_voted_hypothetical_wide",
                  "n_refused_source", "n_kept_by_source", "source_relatives_by_source",
                  "n_values_from_seed_relatives", "n_values_from_rasttk_local_relatives",
-                 "n_values_kmer_v1",
+                 "n_values_from_rasttk_local_reps", "n_values_kmer_v1", "rasttk_local_reps",
                  "n_no_donor", "n_fallthrough", "n_f2", "n_functions", "n_donor_genomes",
                  "pricing", "pricing_error")
 
@@ -977,13 +1036,16 @@ def counts(entries):
             rel_src.update(c.get("source_relatives_by_source") or {})
             nref += int(c.get("n_refused_source") or 0)
             nseed += int(c.get("n_values_from_seed_relatives") or 0)
-            for k in ("n_values_from_rasttk_local_relatives", "n_values_kmer_v1"):
+            for k in ("n_values_from_rasttk_local_relatives", "n_values_from_rasttk_local_reps",
+                      "n_values_kmer_v1"):
                 if k in c:
                     rtl[k] += int(c[k] or 0)
         else:
             r = str(c.get("reason"))
             reasons["error" if r.startswith("error:") else
                     ("no usable neighbour" if r.startswith("no usable neighbour") else r)] += 1
+        if "rasttk_local_reps" in c:        # applied or not: the union genome reads them too
+            rtl["n_rasttk_local_reps"] += len(c["rasttk_local_reps"])
         if c.get("content_key"):
             nkeys[c["content_key"]] += 1
     out = {"n_applied": applied, "not_applied_by_reason": dict(reasons),
@@ -1002,5 +1064,10 @@ def counts(entries):
         if rtl:
             out.update({"n_values_sourced_from_rasttk_local_relatives":
                         rtl["n_values_from_rasttk_local_relatives"],
-                        "n_values_kmer_v1": rtl["n_values_kmer_v1"]})
+                        "n_values_sourced_from_rasttk_local_reps":
+                        rtl["n_values_from_rasttk_local_reps"],
+                        "n_values_kmer_v1": rtl["n_values_kmer_v1"],
+                        # built reps read as their RASTtk (local) record (rasttk_rep_dict), per
+                        # (ASV, rep)
+                        "n_rasttk_local_reps": rtl["n_rasttk_local_reps"]})
     return out

@@ -56,7 +56,9 @@ and extra fields; every reader goes through that table and refuses a schema not 
       These records live in a directory of their own, marked by DIR_MARKER ('.fv_schema'), never
       in STORE_HOME or a fetch directory. Listed before the BV-BRC record directories, they
       replace the fv1 records of the same genomes; FunctionStore(accept=...) skips the directory
-      for a caller that does not accept 'rasttk_local'.
+      for a caller that does not accept 'rasttk_local', and a store opened without accept refuses
+      a marked directory outright, so no caller reads or skips one without naming its sources.
+      rasttk_local_named(record) lists the genes whose names vote, in gene order.
 
 FunctionStore reads records from directories given in order (the first one holding a genome wins)
 through a compact SQLite index, so a record is parsed once, not once per run. The index holds no
@@ -89,7 +91,8 @@ NOTHING FALLS BACK SILENTLY
 API
   normalize_role(s) ; split_role(s) ; search_role(s) ; roles(s) -> [Role(key, raw)]
   ecs(s) -> [EC] ; is_hypothetical(s, wide=False) ; protein_sha256(aa)
-  FunctionStore(dirs=DEFAULT_DIRS, index=DEFAULT_INDEX, fetch_dir=None, log=print)
+  FunctionStore(dirs=DEFAULT_DIRS, index=DEFAULT_INDEX, fetch_dir=None, log=print, accept=None)
+    .overlay_sources ; .overlay_vote_steps() -> {steps: n records}
     .ensure(gids, fetch=False, workers=2, parse_workers=1, strict=False) -> report dict
     .keys(gid, key) -> frozenset[str]             .ids(gid, key) -> sorted int32 array
     .to_names(key, ids) ; .to_ids(key, values)    .view(key) -> KeyView
@@ -591,6 +594,22 @@ def _rtl_fn(by_function):
         out[fn] = {"n": len(genes), "fid": fid, "fid_pg": None, "pgfam": None, "pgfams": [],
                    "figfam": None, "plfam": None, "gene": None,
                    "n_by_step": {s: steps[s] for s in RASTTK_STEPS if steps[s]}}
+    return out
+
+
+def rasttk_local_named(record):
+    """[(gene id, function, step)] of a 'fv1-rasttk-local' record's genes whose names vote (step
+    in its vote_steps), in gene order: exactly the genes its fn map counts (ValueError if not)."""
+    if record.get("schema") != SCHEMA_RASTTK_LOCAL:
+        raise ValueError(f"not a {SCHEMA_RASTTK_LOCAL} record (schema {record.get('schema')!r})")
+    steps = set(record["vote_steps"])
+    out = [(fid, g["function"], g["step"]) for fid, g in record["genes"].items()
+           if g.get("step") in steps and g.get("function")]
+    have = Counter(fn for _f, fn, _s in out)
+    want = {fn: e["n"] for fn, e in record["fn"].items()}
+    if dict(have) != want:
+        raise ValueError(f"{record.get('genome_id')}: the named genes ({sum(have.values())}) are not "
+                         f"those its fn map counts ({sum(want.values())})")
     return out
 
 
@@ -1218,10 +1237,12 @@ class FunctionStore:
                Never a directory marked for RASTtk (local) records (DIR_MARKER).
     set_cache, source_cache   genomes whose string sets / source features stay in memory. The
                integer arrays of every genome used stay (about 6 kB per genome and key).
-    accept     None (read every directory), or the annotation sources the caller reads: a
-               directory marked for records of another source is skipped (self.skipped_dirs,
-               report()). With 'rasttk_local' accepted, its marked directories must come before
-               every unmarked one, since they replace the BV-BRC records of the same genomes.
+    accept     the annotation sources the caller reads: a directory marked for records of
+               another source is skipped (self.skipped_dirs, report()), and the marked
+               directories it reads must come before every unmarked one, since they replace the
+               BV-BRC records of the same genomes. None (every caller written before the marker)
+               refuses a marked directory: ValueError, so a call site that was not taught the
+               marker stops instead of reading or skipping it unannounced.
                Unmarked directories are read whatever their records' source; the vote's source
                gate judges those (consensus_vote.split_by_source).
     The index keys the rows of a marked directory apart from the directory's own path, so code
@@ -1257,7 +1278,17 @@ class FunctionStore:
         if bad:
             raise ValueError(f"record directories marked for unknown schemas: {bad}")
         self.skipped_dirs = []
-        if accept is not None:
+        if accept is None:
+            # a caller that names no source predates the marked directories: it must not read one
+            # (or skip one) without saying so, so a missed call site stops instead of mixing
+            marked = [d for d in self.dirs if self.markers[d] is not None]
+            if marked:
+                raise ValueError(f"record directories {marked} are marked for "
+                                 f"{sorted({self.markers[d] for d in marked})} records "
+                                 f"({DIR_MARKER}): open the store with accept=(sources), which "
+                                 f"reads them when their source is accepted and skips them "
+                                 f"otherwise")
+        else:
             accept = tuple(sorted(set([accept] if isinstance(accept, str) else accept)))
             if not accept or any(a not in SOURCE_SCHEMA for a in accept):
                 raise ValueError(f"accept must name sources of {sorted(SOURCE_SCHEMA)}, not {accept!r}")
@@ -1269,13 +1300,12 @@ class FunctionStore:
             if not self.dirs:
                 raise ValueError(f"no record directory of the accepted sources {accept} "
                                  f"(skipped {self.skipped_dirs})")
-            if RASTTK_LOCAL in accept:
-                first_plain = next((i for i, d in enumerate(self.dirs) if self.markers[d] is None), None)
-                late = [d for d in self.dirs[first_plain or 0:] if self.markers[d] is not None] \
-                    if first_plain is not None else []
-                if late:
-                    raise ValueError(f"RASTtk (local) record directories {late} come after a BV-BRC "
-                                     f"record directory: list them first, they replace its records")
+            first_plain = next((i for i, d in enumerate(self.dirs) if self.markers[d] is None), None)
+            late = ([d for d in self.dirs[first_plain:] if self.markers[d] is not None]
+                    if first_plain is not None else [])
+            if late:
+                raise ValueError(f"RASTtk (local) record directories {late} come after a BV-BRC "
+                                 f"record directory: list them first, they replace its records")
         self.accept = accept
         # the index key of each directory: a marked one apart from its path (class docstring)
         self._dkey = {d: d if m is None else f"{d}#schema={m}" for d, m in self.markers.items()}
@@ -1318,6 +1348,24 @@ class FunctionStore:
         caller must name in its stamps, since those records replace BV-BRC's."""
         return tuple(sorted({SCHEMAS[self.markers[d]].source for d in self.dirs
                              if self.markers.get(d) is not None}))
+
+    def overlay_vote_steps(self):
+        """{vote steps (tuple): number of records} over every record in the marked RASTtk (local)
+        directories this store reads (each indexed on the way): what a build compares with the
+        steps it declares, since the records, not the build, decide which names vote."""
+        gids = sorted({f[:-8] for d in self.dirs if self.markers.get(d) == SCHEMA_RASTTK_LOCAL
+                       for f in os.listdir(d) if f.endswith(".json.gz")})
+        if not gids:
+            return {}
+        self.ensure(gids, strict=True)
+        out = Counter()
+        for g in gids:
+            p = self.provenance(g)
+            if p["source"] != RASTTK_LOCAL:
+                raise FunctionStoreError(f"{g}: a record in a RASTtk (local) directory reads as "
+                                         f"{p['source']!r}")
+            out[tuple(p["rasttk_local"]["vote_steps"])] += 1
+        return dict(out)
 
     # ----------------------------------------------------------------------- plumbing
     def _runtime(self):
@@ -1792,6 +1840,9 @@ def main(argv=None):
         p = sub.add_parser(name, help=hlp)
         p.add_argument("--dir", action="append", help=f"record directory, repeatable (default {DEFAULT_DIRS})")
         p.add_argument("--index", default=DEFAULT_INDEX, help="index file (default %(default)s)")
+        p.add_argument("--accept", action="append", choices=sorted(SOURCE_SCHEMA),
+                       help="annotation source read from marked directories (repeatable; needed "
+                            "when a --dir is marked, e.g. --accept bvbrc --accept rasttk_local)")
         if name == "show":
             p.add_argument("gid")
             continue
@@ -1807,7 +1858,7 @@ def main(argv=None):
         if len(dirs) > 1:
             ap.error(f"--fetch with {len(dirs)} record directories needs --fetch-dir")
         fetch_dir = dirs[0]
-    st = FunctionStore(dirs, a.index, fetch_dir)
+    st = FunctionStore(dirs, a.index, fetch_dir, accept=a.accept)
     if a.cmd == "show":
         p = st.provenance(a.gid)
         p["keys"] = {k: len(st.keys(a.gid, k)) for k in KEYS if k != "pgfam" or p["pgfams_available"]}

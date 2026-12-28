@@ -89,6 +89,8 @@ push() {
   info "$1"; log "push $NAME ($S): production step 7 $PF"
   ensure_ff
   if [ "$SPLIT" = 1 ]; then   # a fresh FF copy of the run: nothing left from an earlier attempt or the first check
+    case "$RUN" in "$PKG"/runs/salterns_rf/?*.rf_*) ;; *) die "refusing to clean FF's copy of '$RUN'" 2 ;; esac
+    [ -n "$NAME" ] && [ "$NAME" = "$(basename "$RUN")" ] || die "refusing to clean FF's copy: run name '$NAME'" 2
     ssh "$FF" "rm -rf fm_mirror/home/${RUN#/home/freiburger/} fm_mirror/*/magp_rf/$NAME" || die "clean FF's copy of $NAME" 3
   fi
   send "$RUN"

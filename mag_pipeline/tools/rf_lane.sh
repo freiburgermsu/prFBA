@@ -35,6 +35,14 @@
 #   5. the clearinghouse contig search: production's saved tables (SAVED/<sample>) when this run's queries are the
 #      same set (clearinghouse import-hits' checks), else the export's contigs/run_skani.sh on poplar (~5 min,
 #      8 threads, nice 10), imported with the same checks; then summarize.
+#   Steps 7 and 8 refuse rather than wait when memory is short (their guards keep 20 GB free), so a lane holds one of
+#   HEAVY_SLOTS (default 3) slot locks in $LOCKDIR (default /mnt/hot/magp_rf/.locks) from step 7 to the end of step 8
+#   and starts only once MemAvailable >= HEAVY_NEED_GB (default 76: step 8's 54 GB peak + the 20 GB floor + margin);
+#   the wait is a timing row (heavy_wait). With REUSE_FROM, step 7 is followed by the spot check (step7_headers
+#   spot, SPOT_N linked genomes, default 20, rebuilt in scratch and compared byte for byte; Andrew 2026-12-28 1:15 AM
+#   CST via taxfold): a mismatch stops the lane. References fetched by any stage go to REF_FETCH (default
+#   mag_pipeline/cache/ref_contigs_fetched, exported as MAGP_REF_CONTIGS_FETCH), never into the shared cache, so the
+#   reference set stays the pinned one (Andrew 2026-12-28).
 # Every step's wall time, peak RSS and FM's load average at its start and end go to <run>/logs/rf_lane.timing.tsv;
 # disk use at the end to rf_lane.du.tsv (new_kb: blocks not shared with REUSE_FROM's files, du counting each
 # hard-linked inode once). Touch <run>/STOP to stop before the next step. Exit 0 only when every step finished.
@@ -64,7 +72,11 @@ CODE=${CODE:-$PRFBA}
 SNAP_READS=${READS_CODE:-$CODE}
 PY=$HOME/Documents/py_venv/bin/python
 MM2=$HOME/Documents/EmilyKin/meta/mag_gene_ab/tools/minimap2-2.28_x64-linux/minimap2
+REF_FETCH=${REF_FETCH:-$PRFBA/mag_pipeline/cache/ref_contigs_fetched}
+HEAVY_SLOTS=${HEAVY_SLOTS:-3}; HEAVY_NEED_GB=${HEAVY_NEED_GB:-76}; LOCKDIR=${LOCKDIR:-/mnt/hot/magp_rf/.locks}
+SPOT_N=${SPOT_N:-20}
 export MAGP_GTDB_SKANI_DB=$PRFBA/skani_db/skani_gtdb_r226-v0.3 GIT_OPTIONAL_LOCKS=0
+export MAGP_REF_CONTIGS_FETCH=$REF_FETCH
 PINNED=("$CONVERTER")
 for f in mag_skani_hits.py select_references.py build_synthetic_genomes.py prefetch_gene_families.py mag_read_lca.py \
          pfunc_estimator.py; do PINNED+=("$(readlink -f "$CODE/$f")"); done
@@ -105,10 +117,32 @@ gpu_wait() {     # hold $GPU_LOCK (fd 9) and wait for GPU_FREE_MB free on the ca
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' gpu_wait "$s0" "$(date '+%F %T %Z')" "$(( $(date +%s) - t0 ))" "" 0 \
     "$l0" "$(load)" >> "$TIMING"
   log "gpu: ${f} MiB free (need $need), after $(( $(date +%s) - t0 )) s"; }
+heavy_acquire() {   # hold one of HEAVY_SLOTS slot locks (fd 8) and wait for HEAVY_NEED_GB available; a timing row
+  local t0 s0 l0 i got=0 avail cap=${HEAVY_WAIT_S:-86400}
+  s0=$(date '+%F %T %Z'); l0=$(load); t0=$(date +%s); mkdir -p "$LOCKDIR"
+  while :; do
+    for i in $(seq 1 "$HEAVY_SLOTS"); do
+      exec 8>"$LOCKDIR/heavy.$i"
+      if flock -n 8; then got=$i; break; fi
+      exec 8>&-
+    done
+    if [ "$got" -gt 0 ]; then
+      avail=$(awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo)
+      [ "$avail" -ge "$HEAVY_NEED_GB" ] && break
+      exec 8>&-; got=0                       # give the slot back while memory is short
+    fi
+    [ $(( $(date +%s) - t0 )) -gt "$cap" ] && { log "FAILED: no heavy slot with ${HEAVY_NEED_GB} GB after ${cap} s"; exit 7; }
+    [ -e "$RUN/STOP" ] && { log "STOP file: stopping while waiting for a heavy slot"; exit 4; }
+    sleep 60
+  done
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' heavy_wait "$s0" "$(date '+%F %T %Z')" "$(( $(date +%s) - t0 ))" "" 0 \
+    "$l0" "$(load)" >> "$TIMING"
+  log "heavy slot $got of $HEAVY_SLOTS, ${avail} GB available, after $(( $(date +%s) - t0 )) s"; }
 gate() { $PY -m mag_pipeline pipeline gate-check --run-dir "$RUN" > "$L/gate_$1.log" 2>&1 || return 1
   awk '/"state": *"/ && !f {f=1; print}' "$L/gate_$1.log" | grep -Eq '"state": *"applied"'; }
 cd "$CODE" || exit 1
 log "code $CODE; HOT $HOT; STEP8_OUT $STEP8_OUT; REUSE_FROM ${REUSE_FROM:-none}; accept ${REUSE_ACCEPT_CODE:-none}"
+log "REFDB_GIDS ${REFDB_GIDS:-none}; TARGETS_LIST ${TARGETS_LIST:-none}; REF_FETCH $REF_FETCH; heavy slots $HEAVY_SLOTS (need ${HEAVY_NEED_GB} GB); spot $SPOT_N"
 log "pinned: $(echo "$PIN_SHA" | awk '{printf "%s %s; ", substr($1,1,12), $2}')"
 
 # 1. step 6 contigs + recruit-qc
@@ -165,7 +199,17 @@ FARGS=()
 # --allow-partial-step7 (recorded in its summary): give it in CLUSTER_EXTRA when the gids list is a whole pinned REFDB
 CA="${TARGETS_LIST:+--targets-list $TARGETS_LIST}${CLUSTER_EXTRA:+ $CLUSTER_EXTRA}"
 [ -n "$CA" ] && FARGS+=(--args "cluster=${CA# }")
-step steps7_ch $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
+heavy_acquire
+step fragments $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
+  --until fragments "${FARGS[@]}"
+if [ -n "$REUSE_FROM" ] && [ "$SPOT_N" -gt 0 ]; then
+  step spot $PY -m mag_pipeline.step7_headers spot --run-dir "$RUN" --n "$SPOT_N" --out "$L/spot.json"
+  log "spot check: $($PY -c "import json,sys; r=json.load(open(sys.argv[1])); print(r['n'], 'linked genomes rebuilt,', sum(x['status']=='equal' for x in r['keys']), 'byte-identical of', r['n_linked'], 'linked')" "$L/spot.json")"
+fi
+step cluster $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
+  --until cluster "${FARGS[@]}"
+exec 8>&-                                    # the heavy slot is free for the next lane
+step post8 $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
   --until clearinghouse "${FARGS[@]}"
 
 # 5. the clearinghouse contig search

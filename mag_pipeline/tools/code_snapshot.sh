@@ -8,8 +8,8 @@
 #                   are links to the live ones, and so are the data files the code reads by a
 #                   package-relative path (cluster_sim/CALIBRATION.json), so results land in the
 #                   live run directories and the snapshot sees calibrations made after it.
-#   everything else at the top of prFBA (the prFBA modules, references, shared caches) as links to
-#                   the live entries.
+#   the prFBA modules at the top of prFBA (*.py) as real copies; everything else there (references,
+#                   shared caches, data) as links to the live entries.
 #   SHA256SUMS      sha256 of every copied code file.
 # Run from it:
 #   cd mag_pipeline/runs/code_snapshots/<tag>/prFBA && ~/Documents/py_venv/bin/python -m mag_pipeline \
@@ -25,7 +25,9 @@ mkdir -p "$DEST"
 for e in "$REAL"/* "$REAL"/.[!.]*; do
   n=$(basename "$e")
   case "$n" in mag_pipeline|.git) continue ;; esac
-  ln -s "$e" "$DEST/$n"
+  # the prFBA modules the stages import (build_synthetic_genomes, pfunc_estimator, select_references, ...) are code:
+  # real copies, so an edit to the live tree after the snapshot cannot reach a later stage
+  if [ -f "$e" ] && [ ! -L "$e" ] && [[ "$n" == *.py ]]; then cp -p "$e" "$DEST/$n"; else ln -s "$e" "$DEST/$n"; fi
 done
 rsync -a --exclude '__pycache__' --exclude '.pytest_cache' --exclude '/runs' --exclude '/cache' \
       --exclude 'work/' "$PKG/" "$DEST/mag_pipeline/"
@@ -38,6 +40,7 @@ done
 cal=validation/cluster_sim/CALIBRATION.json
 rm -f "$DEST/mag_pipeline/$cal"
 ln -s "$PKG/$cal" "$DEST/mag_pipeline/$cal"
-(cd "$DEST/mag_pipeline" && find . -type f -name '*.py' -print0 | sort -z | xargs -0 sha256sum) \
+{ (cd "$DEST/mag_pipeline" && find . -type f -name '*.py' -print0 | sort -z | xargs -0 sha256sum)
+  (cd "$DEST" && find . -maxdepth 1 -type f -name '*.py' -print0 | sort -z | xargs -0 sha256sum | sed 's#  \./#  ../#'); } \
   > "$DEST/../SHA256SUMS"
 echo "$DEST"

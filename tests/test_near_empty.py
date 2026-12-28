@@ -143,7 +143,7 @@ def test_the_split_drops_only_near_empty_records_with_one_reason_each(w):
 
 
 # =========================================================================== the vote
-def test_the_vote_drops_counts_and_renormalises(w, tmp_path):
+def test_the_vote_drops_counts_and_renormalizes(w, tmp_path):
     keep = TV.build_one(w, str(tmp_path / "k"), "asv_ne", ctx_of(w))
     drop = TV.build_one(w, str(tmp_path / "d"), "asv_ne", ctx_of(w, "drop"))
     ck, cd = keep["content"], drop["content"]

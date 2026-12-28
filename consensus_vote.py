@@ -18,7 +18,7 @@ and flux_gem.py (genome build, stages hoods + genomes), Andrew's decisions of 20
      reps_first=False) on the raw hit record; build_for_asv holds the audit, and the two are
      equal on the d100 record shape (tests/test_consensus_vote.py T2).
   2. Keep filter: neighbours absent from the PGFam store or with an empty PGFam set are dropped
-     and q is renormalised over the kept ones (flux_gem.py:98-99; ec_run.py:343). The dropped
+     and q is renormalized over the kept ones (flux_gem.py:98-99; ec_run.py:343). The dropped
      weight share is recorded, and the share of the kept weight whose PGFam set was fetched
      from BV-BRC for this run (D4: missing sets are fetched unless --pfunc-no-fetch).
   3. Vote: q_p = sum_j w_j 1[p in PGF(j)] / sum_j w_j over the kept neighbours (no prior, no
@@ -150,7 +150,7 @@ Q_PRICING_ID = "p=q(n>=1)"
 # unchanged.
 SOURCES_DEFAULT = ("bvbrc",)
 # What a vote does with a relative whose record is near-empty (function_strings.is_near_empty):
-# 'keep' = count it as any other relative (the shipped behaviour, so every build so far is
+# 'keep' = count it as any other relative (the shipped behavior, so every build so far is
 # unchanged), 'drop' = leave it out of the vote and the pricing, dropped and counted. Named in the
 # rule id only when it is 'drop'.
 NEAR_EMPTY_MODES = ("keep", "drop")
@@ -1048,7 +1048,7 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
     nb = vote_neighbours(rec, info=info)
     nb, refused = split_by_source(nb, store, allow)
     # the near-empty rule runs on what the source gate let through, so a relative is counted under
-    # one reason only, and before the keep filter, whose q is renormalised over what is left. The
+    # one reason only, and before the keep filter, whose q is renormalized over what is left. The
     # BUILT REPS are exempt: the genome is made of them (split_near_empty, `exempt`).
     nb, nempty_dropped = split_near_empty(nb, store, nempty, exempt=rep_ids)
     w_all = (sum(float(w) for _g, w in nb) + sum(float(w) for _g, w, _s in refused)

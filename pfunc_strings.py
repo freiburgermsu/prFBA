@@ -17,7 +17,7 @@ KEYS (function_strings.KEYS)
             into their constituent function strings"): each single function of a feature's product
             text, split with ModelSEED's rule and matched on normalize_role. EC digits stay in the
             key, so 'X (EC 1.2.3.4)' and 'X' are different keys (the model builder's own
-            behaviour; function_strings docstring).
+            behavior; function_strings docstring).
   'string'  the whole product text: a comparison arm only.
   'pgfam'   PE's key. reweight_asv(key='pgfam') and estimator_metadata(key='pgfam') delegate to PE
             unchanged, so ONE flag switches a builder between the namespaces and the shipped

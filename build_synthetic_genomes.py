@@ -810,13 +810,13 @@ CONTENT_RASTTK_STEPS_DEFAULT = "kmer_v2+kmer_v1"
 # What the vote and its pricing do with a relative whose record is NEAR-EMPTY (no PGFam row and
 # under function_strings.NEAR_EMPTY_MAX_FUNCTIONS distinct functions: a record that votes "absent"
 # on nearly every function because BV-BRC named almost none of its genes). 'keep' is the shipped
-# behaviour, so no build changes unless it asks for 'drop', which the content stamp then names
+# behavior, so no build changes unless it asks for 'drop', which the content stamp then names
 # (consensus_vote.rule_id 'near_empty=drop'). Andrew, 2026-12-28: the BV-BRC genomes still
 # near-empty after the local RASTtk re-annotation are left out of the vote.
 CONTENT_NEAR_EMPTY = ("keep", "drop")
 CONTENT_NEAR_EMPTY_DEFAULT = "keep"
 # How a function-string vote's features are priced: 'q' (the vote's q everywhere, the shipped
-# behaviour of the key) or 'e3' (pfunc_strings.reweight_asv, E3 in the function namespace, wired
+# behavior of the key) or 'e3' (pfunc_strings.reweight_asv, E3 in the function namespace, wired
 # as the ContentContext pricing hook). The PGFam key is priced by --pfunc, as before.
 CONTENT_PRICINGS = ("q", "e3")
 CONTENT_PRICING_DEFAULT = "q"
@@ -916,7 +916,7 @@ def add_content_args(ap, default=None):
                    default=CONTENT_NEAR_EMPTY_DEFAULT,
                    help="(--content-key role/string) what the vote does with a relative whose "
                         f"record is near-empty (default {CONTENT_NEAR_EMPTY_DEFAULT}, the shipped "
-                        "behaviour): a record with no PGFam row and fewer than "
+                        "behavior): a record with no PGFam row and fewer than "
                         "function_strings.NEAR_EMPTY_MAX_FUNCTIONS distinct functions, which votes "
                         "'absent' on nearly every function because BV-BRC named almost none of its "
                         "genes. drop = leave it out of the vote and of the E3 pricing, dropped and "
@@ -1866,7 +1866,7 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         "neighbours": "pfunc_estimator.neighbours_from_decisions(rec, dedup='species', "
                       "reps_first=False) over the first 100 audit decisions",
         "keep_filter": f"a relative without a record in the function store, or with no {key} "
-                       f"value, is dropped and counted; q renormalised over the kept ones. "
+                       f"value, is dropped and counted; q renormalized over the kept ones. "
                        + ("The records BV-BRC has were fetched before the build "
                           "(_meta.function_records)" if records_fetched else
                           "No record is fetched for this run")
@@ -1917,7 +1917,7 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
                           f"counts of the record this build reads",
             "applies_to": "a voting relative and, with --content-pricing e3, an E3 neighbour or "
                           "clade member: it is dropped and counted (content "
-                          "'n_refused_near_empty'), and q is renormalised over the relatives left. "
+                          "'n_refused_near_empty'), and q is renormalized over the relatives left. "
                           "A BUILT REFERENCE is exempt and only counted ('n_near_empty_reps'): "
                           "the genome is made of it and the selector chose it",
             # the reason sentence has to match what this build reads: without the RASTtk (local)
@@ -2079,7 +2079,7 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
         "neighbours": "pfunc_estimator.neighbours_from_decisions(rec, dedup='species', "
                       "reps_first=False) over the first 100 audit decisions",
         "keep_filter": "neighbours absent from the PGFam store or with an empty set are dropped; "
-                       "q renormalised over the kept ones",
+                       "q renormalized over the kept ones",
         "donor_rule": "first carrier (weight order, <= TOPC) whose BV-BRC PATRIC dict has a feature "
                       "with the family's pgfam_id; all its function strings in that family; "
                       "carriers missing from the genome cache are "
@@ -2392,7 +2392,7 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
         if content.key != CONTENT_KEY_DEFAULT and not (synth.get("features") or ()):
             # an empty genome is never a build: the vote found nothing AND the union genome it
             # fell back to has no feature either. Leave nothing of it behind, and fail the ASV
-            # (the pgfam path keeps its own behaviour, which released runs depend on).
+            # (the pgfam path keeps its own behavior, which released runs depend on).
             _discard_partial(asv)
             raise RuntimeError(
                 f"{asv}: the {content.key}-keyed build has no feature (vote: "

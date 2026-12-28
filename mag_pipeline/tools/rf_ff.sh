@@ -13,6 +13,12 @@
 #                                 FFDIR/ff_lanes) at once, while at least 2 unstarted ready rows stand before the one
 #                                 claimed (rf_queue.sh starts rows from the front, so the two never meet); exits when
 #                                 none is left to claim and none of its lanes runs. FFDIR/STOP: no new claim.
+#                                 Only rows of the type the check covered: raw reads from run.json (no READS_ON_FM)
+#                                 and production's step 7 on /mnt/hot (FF_ALLOW_FMREADS=1, FF_ALLOW_COLD=1 widen it).
+#                                 Brake: a lane that ends without success writes FFDIR/STOP; if it died before its
+#                                 pull (no FFDIR/pulling.<run>) its unit is reset so rf_queue.sh can start the row on
+#                                 FM, otherwise the unit stays failed (FM cannot start it) until someone looks.
+#                                 FFDIR/NOT_VALIDATED acts as STOP.
 #   rf_ff.sh push|ffrun|pull|finish RUN   the parts, by hand
 # The shared inputs (code snapshot, pins, reference sources, caches, envs, databases) were copied once by
 # runs/salterns_rf/ff_2026-12-28/sync_shared.sh. A sample's own inputs are pushed here: its merged run, plan and prep,
@@ -103,7 +109,7 @@ ffrun() {   # the FF part as unit magp-rfFF-<run> on FF; waits for it
   info "$1"
   local envs=() kv cmd st rc res t0
   while IFS= read -r kv; do envs+=("--setenv=$kv"); done < <(lane_env)
-  envs+=("--setenv=LANE_PART=ff" "--setenv=HEAVY_SLOTS=1" "--setenv=HEAVY_NEED_GB=${FF_HEAVY_NEED_GB:-50}")
+  envs+=("--setenv=LANE_PART=ff" "--setenv=HEAVY_SLOTS=1" "--setenv=HEAVY_NEED_GB=${FF_HEAVY_NEED_GB:-60}")
   cmd=(/home/andrew/fm_mirror/ff_bwrap.sh)
   if [ "${FF_STRACE:-0}" = 1 ]; then
     cmd+=(strace -f -Z --seccomp-bpf -e trace=%file -o "/home/freiburger/strace_$NAME.txt")
@@ -169,6 +175,7 @@ lane() {
     [ -e "$FFDIR/NOT_VALIDATED" ] && die "FF check failed ($FFDIR/NOT_VALIDATED): $NAME stays on FF only" 5
     sleep 120
   done
+  touch "$FFDIR/pulling.$NAME"
   pull "$RUN"
   finish "$RUN"
   ssh "$FF" "rm -rf fm_mirror/home/${RUN#/home/freiburger/} fm_mirror/*/magp_rf/$NAME fm_mirror/$PFS/${PF#/mnt/$PFS/}" \
@@ -179,19 +186,37 @@ driver() {
   local q=$1 rows i s run ready unstarted_before st n_ff
   mapfile -t rows < <(grep -v '^#' "$q/list.tsv" | awk 'NF')
   log "driver start: ${#rows[@]} rows in $q/list.tsv; FF_LANES ${FF_LANES:-1}"
-  declare -A mine=()
+  declare -A mine=() runof=()
+  for ((i = 0; i < ${#rows[@]}; i++)); do   # a restarted driver adopts the FF lanes still running (unit runs rf_ff.sh)
+    IFS=$'\t' read -r s run _ <<< "${rows[$i]}"
+    st=$(systemctl --user show -p ActiveState --value "magp-rfL-$s" 2>/dev/null)
+    if { [ "$st" = active ] || [ "$st" = activating ]; } && systemctl --user show -p ExecStart --value "magp-rfL-$s" | grep -q 'rf_ff\.sh lane'; then
+      mine[$s]=run; runof[$s]=$run; log "driver: adopted running FF lane $s"
+    fi
+  done
   while :; do
     n_ff=0
     for s in "${!mine[@]}"; do
       st=$(systemctl --user show -p ActiveState --value "magp-rfL-$s" 2>/dev/null)
       case "$st" in active|activating) n_ff=$((n_ff + 1)) ;; *)
         if [ "${mine[$s]}" = run ]; then
-          mine[$s]=ended; log "driver: $s ended ($(systemctl --user show -p Result --value "magp-rfL-$s"))"
+          local res; res=$(systemctl --user show -p Result --value "magp-rfL-$s"); mine[$s]=ended
+          if [ "$res" = success ]; then log "driver: $s ended (success)"
+          else
+            touch "$FFDIR/STOP"
+            local nm; nm=$(basename "${runof[$s]}")
+            if [ -e "$FFDIR/pulling.$nm" ] || grep -q "\] pull $nm\( \|$\)" "$FFDIR/rf_ff.log"; then
+              log "driver: STOP written: $s FAILED ($res) during or after its pull: unit left failed, FM's queue cannot start it; needs a look"
+            else
+              systemctl --user reset-failed "magp-rfL-$s" 2>/dev/null
+              log "driver: STOP written: $s FAILED ($res) before its pull: unit reset, the row goes back to FM's queue"
+            fi
+          fi
         fi ;; esac
     done
     local max=${FF_LANES:-1}; [ -s "$FFDIR/ff_lanes" ] && max=$(tr -dc 0-9 < "$FFDIR/ff_lanes")
     local cand=""
-    if [ ! -e "$FFDIR/STOP" ] && [ "$n_ff" -lt "$max" ]; then
+    if [ ! -e "$FFDIR/STOP" ] && [ ! -e "$FFDIR/NOT_VALIDATED" ] && [ "$n_ff" -lt "$max" ]; then
       for ((i = ${#rows[@]} - 1; i >= 0; i--)); do
         IFS=$'\t' read -r s run _ <<< "${rows[$i]}"
         [ -n "${mine[$s]:-}" ] && continue
@@ -199,6 +224,7 @@ driver() {
         st=$(systemctl --user show -p ActiveState --value "magp-rfL-$s" 2>/dev/null)
         [ "$st" = active ] || [ "$st" = activating ] && continue
         [ -s "$run/logs/rf_lane.log" ] && continue          # started on FM before (its lane resumes there)
+        ff_type_ok "$s" || continue
         is_ready "$s" "$run" || continue
         # at least 2 unstarted, ready rows before it: rf_queue.sh takes those first
         local j c=0
@@ -217,18 +243,19 @@ driver() {
       IFS=$'\t' read -r s run _ <<< "${rows[$cand]}"
       if systemd-run --user --unit "magp-rfL-$s" -p LimitNOFILE=1048576 --working-directory="$PRFBA" \
            /usr/bin/bash "$FFDIR/rf_ff.sh" lane "$run" > /dev/null 2>&1; then
-        mine[$s]=run; log "driver: claimed $s for FF (unit magp-rfL-$s)"
+        mine[$s]=run; runof[$s]=$run; log "driver: claimed $s for FF (unit magp-rfL-$s)"
       else
         mine[$s]=skip; log "driver: could not start magp-rfL-$s (taken by the FM queue?): skipped"
       fi
       continue
     fi
-    if [ "$n_ff" -eq 0 ] && { [ -e "$FFDIR/STOP" ] || [ -z "$cand" ]; }; then
+    if [ "$n_ff" -eq 0 ] && { [ -e "$FFDIR/STOP" ] || [ -e "$FFDIR/NOT_VALIDATED" ] || [ -z "$cand" ]; }; then
       # nothing of ours runs and nothing to claim: end (the claim rule is re-checked once more after a pause)
       sleep "${POLL_S:-60}"
-      [ -e "$FFDIR/STOP" ] && break
+      [ -e "$FFDIR/STOP" ] || [ -e "$FFDIR/NOT_VALIDATED" ] && break
       local again=""; for ((i = ${#rows[@]} - 1; i >= 0; i--)); do
         IFS=$'\t' read -r s run _ <<< "${rows[$i]}"; [ -n "${mine[$s]:-}" ] && continue
+        ff_type_ok "$s" || continue
         tail -1 "$run/logs/rf_lane.log" 2>/dev/null | grep -q '\] DONE$' && continue
         [ -s "$run/logs/rf_lane.log" ] && continue; again=y; break; done
       [ -z "$again" ] && break
@@ -237,6 +264,12 @@ driver() {
     sleep "${POLL_S:-60}"
   done
   log "driver end: $(printf '%s ' "${!mine[@]}")"
+}
+ff_type_ok() {   # the row type the FF check covered (see the header)
+  local s=$1 pf
+  if [ "${FF_ALLOW_FMREADS:-0}" != 1 ] && [ -e "/home/freiburger/Documents/salterns_rollout_local/rollout_poplar/$s/READS_ON_FM" ]; then return 1; fi
+  pf=$(readlink -f "$PROD_ROOT/$s.combined_031/fragments") || return 1
+  [ "${FF_ALLOW_COLD:-0}" = 1 ] || [ "$(df --output=target "$pf" | tail -1)" = /mnt/hot ]
 }
 is_ready() {   # rf_queue.sh's rule: merged run built and production's step-7 labels corrected
   local s=$1 run=$2 pf

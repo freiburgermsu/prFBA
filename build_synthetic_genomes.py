@@ -849,13 +849,31 @@ CONTENT_MODES = ("union", "vote")
 CONTENT_KEY_DEFAULT = "pgfam"
 CONTENT_KEYS = ("pgfam", "string", "role")
 # Which annotation sources a function-string vote accepts among its relatives
-# (consensus_vote.SOURCES_DEFAULT / genome_source.SOURCES). BV-BRC only is the shipped set, so a
-# record store that also holds SEED-annotated genomes changes nothing unless --content-sources
-# asks for them; the PGFam key accepts no other source (the PGFam cache holds none).
+# (consensus_vote.SOURCES_DEFAULT / genome_source.SOURCES). BV-BRC only is the shipped set: a
+# SEED-annotated relative is refused (counted, n_refused_source) unless --content-sources asks
+# for it, and a built rep whose winning record is not of an accepted source stops the vote, which
+# keeps the union genome with the reason (consensus_vote.vote_strings, FunctionStore.require(
+# sources=)); a BV-BRC record store holds no other record, so the shipped builds never meet it.
+# A marked RASTtk (local) directory is skipped unless the sources accept it. The PGFam key
+# accepts no other source (the PGFam cache holds none).
 CONTENT_SOURCES_DEFAULT = ("bvbrc",)
-CONTENT_SOURCE_SETS = {"bvbrc": ("bvbrc",), "bvbrc+seed": ("bvbrc", "seed")}
+CONTENT_SOURCE_SETS = {"bvbrc": ("bvbrc",), "bvbrc+seed": ("bvbrc", "seed"),
+                       "bvbrc+rasttk_local": ("bvbrc", "rasttk_local")}
+# Which naming steps of the RASTtk (local) records vote (--content-rasttk-steps; the records'
+# vote_steps, which the build checks rather than sets). Both is the default and is not named in
+# the content stamp; 'kmer_v2' is (consensus_vote.rule_id). Only with bvbrc+rasttk_local.
+CONTENT_RASTTK_STEP_SETS = {"kmer_v2+kmer_v1": ("kmer_v2", "kmer_v1"), "kmer_v2": ("kmer_v2",)}
+CONTENT_RASTTK_STEPS_DEFAULT = "kmer_v2+kmer_v1"
+# What the vote and its pricing do with a relative whose record is NEAR-EMPTY (no PGFam row and
+# under function_strings.NEAR_EMPTY_MAX_FUNCTIONS distinct functions: a record that votes "absent"
+# on nearly every function because BV-BRC named almost none of its genes). 'keep' is the shipped
+# behavior, so no build changes unless it asks for 'drop', which the content stamp then names
+# (consensus_vote.rule_id 'near_empty=drop'). Andrew, 2026-12-28: the BV-BRC genomes still
+# near-empty after the local RASTtk re-annotation are left out of the vote.
+CONTENT_NEAR_EMPTY = ("keep", "drop")
+CONTENT_NEAR_EMPTY_DEFAULT = "keep"
 # How a function-string vote's features are priced: 'q' (the vote's q everywhere, the shipped
-# behaviour of the key) or 'e3' (pfunc_strings.reweight_asv, E3 in the function namespace, wired
+# behavior of the key) or 'e3' (pfunc_strings.reweight_asv, E3 in the function namespace, wired
 # as the ContentContext pricing hook). The PGFam key is priced by --pfunc, as before.
 CONTENT_PRICINGS = ("q", "e3")
 CONTENT_PRICING_DEFAULT = "q"
@@ -936,7 +954,32 @@ def add_content_args(ap, default=None):
                         "bvbrc+seed = also genomes annotated by the SEED server (seed_annotate.py "
                         "'fv1-seed' records). bvbrc+seed stamps the mixed annotation, which "
                         "upload_kbase_genomes.py accepts for such a build and the BV-BRC-only "
-                        "tools (genome_source.GATES) refuse")
+                        "tools (genome_source.GATES) refuse. bvbrc+rasttk_local = BV-BRC records, "
+                        "except the BV-BRC genomes whose genes RASTtk (local) named again: their "
+                        "'fv1-rasttk-local' records (rasttk_local_records.py), in a directory "
+                        "marked for them and listed FIRST in --content-function-dir, replace "
+                        "BV-BRC's, for the vote, the E3 pricing, a function-string selection "
+                        "(--selection-key role/string) and a built rep's own genes. Without it a "
+                        "marked directory is skipped (and said so)")
+    g.add_argument("--content-rasttk-steps", choices=list(CONTENT_RASTTK_STEP_SETS),
+                   default=CONTENT_RASTTK_STEPS_DEFAULT,
+                   help="(--content-sources bvbrc+rasttk_local) the RASTtk (local) naming steps "
+                        "whose names vote (default %(default)s; kmer_v2 leaves out the weaker "
+                        "kmer_v1 names). The records decide it (their vote_steps, set by "
+                        "rasttk_local_records.py --vote-steps): every record read must carry "
+                        "these steps, or the run stops. A kmer_v1 name is warned about on its "
+                        "feature ('function_stage:kmer_v1')")
+    g.add_argument("--content-near-empty", choices=list(CONTENT_NEAR_EMPTY),
+                   default=CONTENT_NEAR_EMPTY_DEFAULT,
+                   help="(--content-key role/string) what the vote does with a relative whose "
+                        f"record is near-empty (default {CONTENT_NEAR_EMPTY_DEFAULT}, the shipped "
+                        "behavior): a record with no PGFam row and fewer than "
+                        "function_strings.NEAR_EMPTY_MAX_FUNCTIONS distinct functions, which votes "
+                        "'absent' on nearly every function because BV-BRC named almost none of its "
+                        "genes. drop = leave it out of the vote and of the E3 pricing, dropped and "
+                        "counted (content 'n_refused_near_empty'); the content stamp then carries "
+                        "'near_empty=drop'. A built reference that is near-empty is EXEMPT "
+                        "and only counted ('n_near_empty_reps'): the genome is made of it")
     g.add_argument("--content-pricing", choices=list(CONTENT_PRICINGS),
                    default=CONTENT_PRICING_DEFAULT,
                    help=f"(--content-key role/string) how its features are priced (default "
@@ -950,6 +993,29 @@ def add_content_args(ap, default=None):
                         "(pfunc_strings.py build-catalogue); default "
                         "pfunc_strings.DEFAULT_CATALOGUE (env PRGR_FUNCTION_CATALOGUE)")
     return g
+
+
+def content_rasttk_steps(args):
+    """--content-rasttk-steps as a tuple (CONTENT_RASTTK_STEP_SETS); the default for a namespace
+    without the option."""
+    return CONTENT_RASTTK_STEP_SETS[getattr(args, "content_rasttk_steps", None)
+                                    or CONTENT_RASTTK_STEPS_DEFAULT]
+
+
+def content_near_empty(args):
+    """--content-near-empty (CONTENT_NEAR_EMPTY); the default for a namespace without it."""
+    return getattr(args, "content_near_empty", None) or CONTENT_NEAR_EMPTY_DEFAULT
+
+
+def selection_overlay(args):
+    """(overlay sources, RASTtk steps or None): what a function-string selection of this run
+    reads besides the BV-BRC records -- ('rasttk_local',) and the steps when the run's content
+    sources accept it, else ((), None). The PGFam selection reads no record, so nothing."""
+    if getattr(args, "selection_key", SELECTION_KEY_DEFAULT) == SELECTION_KEY_DEFAULT:
+        return (), None
+    if "rasttk_local" in CONTENT_SOURCE_SETS[getattr(args, "content_sources", None) or "bvbrc"]:
+        return ("rasttk_local",), content_rasttk_steps(args)
+    return (), None
 
 
 def function_record_prep(args):
@@ -969,7 +1035,8 @@ def function_record_prep(args):
         catalogue=args.content_catalogue, key=args.content_key, selection_key=args.selection_key,
         pricing=args.content_pricing, fetch=args.content_function_fetch and not dry,
         fetch_dir=args.content_function_fetch_dir, workers=args.content_function_fetch_workers,
-        strict_ties=not args.selection_no_strict)
+        strict_ties=not args.selection_no_strict,
+        accept=CONTENT_SOURCE_SETS[args.content_sources])
     if len(prep.dirs) > len(args.content_function_dir or prep.dirs[:1]):
         args.content_function_dir = prep.dirs
     return prep
@@ -1048,11 +1115,12 @@ def selection_hits(args, domain_filter=None):
     --domain-filter species, `domain_filter` (select_references.DomainFilter). A builder calls
     this ONCE and hands the records to the record preparation, the dry run and the selection, so
     all three see the same hit lists, and the report to get_selection (lineage_report=), which
-    writes it into the audit's _meta.lineage_repair. The domain map is saved after the filter."""
+    writes it into the audit's _meta.lineage_repair. The domain map is saved after the filter when
+    the run changed it (TaxdumpDomains.save_if_changed: a taxid newly resolved, or a new stamp)."""
     hits, lineage_report = repair_hit_lineages(args, limited_hits(args))
     if domain_filter is not None:
         hits = domain_filter.filter_hits(hits)
-        domain_filter.resolver.save()
+        domain_filter.resolver.save_if_changed()
     return hits, lineage_report
 
 
@@ -1309,7 +1377,8 @@ def _outdir_selection_key(meta):
 
 
 def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT_SOURCES_DEFAULT,
-                         pricing=CONTENT_PRICING_DEFAULT, selection_key=SELECTION_KEY_DEFAULT):
+                         pricing=CONTENT_PRICING_DEFAULT, selection_key=SELECTION_KEY_DEFAULT,
+                         rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
     """Refuse, before anything is written, to build into an out_dir whose existing
     synthetic_genome_manifest.json was written with other gene-content settings than this run
     asks for. The builders write into an existing out_dir file by file, so without this a second
@@ -1321,6 +1390,10 @@ def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT
       --content-sources  its 'sources=' field (content_sources_of), the annotation sources the
                          vote accepted among its relatives;
       --content-pricing  its 'p=' field (content_pricing_of), 'q' or the pricing hook's id;
+      --content-rasttk-steps  its 'rasttk_steps=' field (content_rasttk_steps_of), with
+                         bvbrc+rasttk_local only;
+      --content-near-empty  its 'near_empty=' field (content_near_empty_of), what the vote did
+                         with a near-empty relative;
       --selection-key    _meta.selection_key, else the audit word _meta.gene_data.
     The source and pricing fields exist only for a function-string key, so a pgfam build is
     compared on the content mode, the key and the selection key alone. A missing or unreadable
@@ -1362,6 +1435,22 @@ def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT
                     f"[content] refusing --content-sources {'+'.join(want_src)} into {out_dir}: "
                     f"its manifest is a vote over {'+'.join(have_src)} relatives (_meta.content "
                     f"{stamp!r}), so the two runs vote with different relatives. {tail}")
+            if "rasttk_local" in want_src:
+                have_steps = CV.content_rasttk_steps_of(stamp)
+                want_steps = CV.check_rasttk_steps(rasttk_steps, want_src)
+                if have_steps != want_steps:
+                    raise SystemExit(
+                        f"[content] refusing --content-rasttk-steps {'+'.join(want_steps)} into "
+                        f"{out_dir}: its manifest's vote counted the RASTtk (local) names of "
+                        f"{'+'.join(have_steps)} (_meta.content {stamp!r}). {tail}")
+            have_nempty = CV.content_near_empty_of(stamp)
+            want_nempty = CV.check_near_empty(near_empty, key=key)
+            if have_nempty != want_nempty:
+                raise SystemExit(
+                    f"[content] refusing --content-near-empty {want_nempty} into {out_dir}: its "
+                    f"manifest's vote {'left out' if have_nempty == 'drop' else 'counted'} the "
+                    f"relatives with a near-empty record (_meta.content {stamp!r}), so the two runs "
+                    f"vote with different relatives. {tail}")
             have_pricing = CV.content_pricing_of(stamp)
             want_pricing = content_pricing_id(key, pricing)
             if have_pricing != want_pricing:
@@ -1398,14 +1487,21 @@ def fv_catalogue_taxonomy_check(meta, catalogue=None, dirs=None, index=None):
 def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_KEY_DEFAULT,
                       pfunc_mode=None, function_dirs=None, function_index=None,
                       sources=CONTENT_SOURCES_DEFAULT, pricing=CONTENT_PRICING_DEFAULT,
-                      catalogue=None):
+                      catalogue=None, rasttk_steps=None,
+                      near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
     """Check, BEFORE selection, that a vote run can prepare its store: for the pgfam key the
     PGFam cache exists, and the builder is 'fast' (donor detection reads each feature's pgfam_id,
     which the fast builder's dicts carry); for a function-string key every record directory
     exists, the run is not asking for E3 on the PGFam path (which prices PGFam features;
     `pfunc_mode` is the run's --pfunc), and, with --content-pricing e3, the function-namespace
     clade catalogue exists and its taxonomy was made with merged.dmp
-    (fv_catalogue_taxonomy_check). None for union."""
+    (fv_catalogue_taxonomy_check). None for union.
+
+    RASTtk (local) records (function_strings' marked directories): with 'rasttk_local' among
+    `sources` at least one record directory must be marked for them and come before every
+    unmarked one, and every record in them must vote the `rasttk_steps` (default both): the
+    records' vote_steps decide which names vote, so a run declaring other steps would stamp what
+    it did not do. Without it a marked directory is skipped, and the log says so."""
     if mode not in CONTENT_MODES:
         raise SystemExit(f"[content] --content must be one of {CONTENT_MODES}, not {mode!r}")
     if key not in CONTENT_KEYS:
@@ -1415,8 +1511,11 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
                          f"{pricing!r}")
     try:
         sources = check_sources(sources)
+        steps = _cv().check_rasttk_steps(rasttk_steps, sources)
+        nempty = _cv().check_near_empty(near_empty, key=key if mode == "vote" else None)
     except ValueError as exc:
-        raise SystemExit(f"[content] --content-sources: {exc}")
+        raise SystemExit(f"[content] --content-sources / --content-rasttk-steps / "
+                         f"--content-near-empty: {exc}")
     if mode != "vote":
         if key != CONTENT_KEY_DEFAULT:
             raise SystemExit(f"[content] --content-key {key} needs --content vote: a union build "
@@ -1424,6 +1523,9 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
         if sources != tuple(sorted(CONTENT_SOURCES_DEFAULT)) or pricing != CONTENT_PRICING_DEFAULT:
             raise SystemExit("[content] --content-sources / --content-pricing need --content "
                              "vote: a union build has no vote to key or to price")
+        if nempty != CONTENT_NEAR_EMPTY_DEFAULT:
+            raise SystemExit("[content] --content-near-empty needs --content vote: a union build "
+                             "has no vote to leave a record out of")
         return None
     if builder != "fast":
         raise SystemExit("[content] --content vote needs --builder fast: the donor rule reads each "
@@ -1436,6 +1538,10 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
         if pricing != CONTENT_PRICING_DEFAULT:
             raise SystemExit(f"[content] --content-pricing {pricing} needs --content-key role or "
                              f"string: the pgfam key is priced by --pfunc ({pfunc_mode!r} here)")
+        if nempty != CONTENT_NEAR_EMPTY_DEFAULT:
+            raise SystemExit(f"[content] --content-near-empty {nempty} needs --content-key role or "
+                             f"string: the PGFam vote reads the BV-BRC PGFam cache, which holds no "
+                             f"annotation record to judge as near-empty")
         if not pgfam_cache or not os.path.exists(pgfam_cache):
             raise SystemExit(f"[content] PGFam cache {pgfam_cache} not found (--pfunc-pgfam-cache); "
                              f"--content vote cannot run")
@@ -1455,6 +1561,9 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
         raise SystemExit(f"[content] function-record directory not found: {missing} "
                          f"(--content-function-dir, or env PRGR_FUNCTION_DIRS)")
     index = os.path.abspath(F.or_default(function_index, "index"))
+    marked = {d: F.dir_schema(d) for d in dirs if F.dir_schema(d) is not None}
+    # the e3 catalogue gate runs BEFORE the store: a run refused for a catalogue built before the
+    # merged.dmp fix must leave nothing behind, and opening a store creates the index file
     cat = None
     if pricing == "e3":
         import pfunc_strings as PS
@@ -1468,13 +1577,50 @@ def content_preflight(mode, pgfam_cache, builder="fast", log=print, key=CONTENT_
                 f"[content] or pass --content-pricing q (every feature keeps the vote's q). "
                 f"Nothing was written.")
         fv_catalogue_taxonomy_check(PS.catalogue_meta(cat), cat, dirs, index)
+    overlay = None
+    try:
+        st = F.FunctionStore(dirs=dirs, index=index, log=None, accept=sources)
+    except (ValueError, F.FunctionStoreError) as exc:
+        raise SystemExit(f"[content] the record directories cannot be read as --content-sources "
+                         f"{'+'.join(sources)}: {exc}. Nothing was written.")
+    if "rasttk_local" in sources:
+        if "rasttk_local" not in st.overlay_sources:
+            raise SystemExit(
+                f"[content] --content-sources {'+'.join(sources)} reads RASTtk (local) records, "
+                f"but no record directory given is marked for them ({F.DIR_MARKER}; "
+                f"--content-function-dir, env PRGR_FUNCTION_DIRS: {dirs}). List the directory "
+                f"rasttk_local_records.py wrote FIRST, or pass --content-sources bvbrc. Nothing was "
+                f"written.")
+        got = st.overlay_vote_steps()
+        if set(got) != {steps}:
+            raise SystemExit(
+                f"[content] --content-rasttk-steps {'+'.join(steps)}, but the RASTtk (local) "
+                f"records vote {', '.join(f'{n} with ' + '+'.join(k) for k, n in got.items())}: "
+                f"the records decide which names vote (rasttk_local_records.py --vote-steps). "
+                f"Give the directory whose records match, or the steps they carry. Nothing was "
+                f"written.")
+        overlay = {"dirs": [d for d in st.dirs if d in marked], "n_records": sum(got.values()),
+                   "vote_steps": list(steps)}
+    elif marked and log:
+        log(f"[content] skipping {sorted(marked)} (marked for {sorted(set(marked.values()))} "
+            f"records): --content-sources {'+'.join(sources)} does not read them")
+    if nempty != CONTENT_NEAR_EMPTY_DEFAULT and log:
+        log(f"[content] near-empty relatives are left out of the vote and the pricing "
+            f"(--content-near-empty {nempty}: no PGFam row and under "
+            f"{F.NEAR_EMPTY_MAX_FUNCTIONS} functions); which records those are is counted per ASV "
+            f"and over the run (content_meta 'near_empty')")
     if log:
         log(f"[content] preflight: consensus vote on the {key} key, records {dirs}, index {index}, "
             f"sources {'+'.join(sources)}, pricing {pricing}"
-            + (f", catalogue {cat}" if cat else ""))
-    return {"content_key": key, "function_dirs": dirs, "function_index": index,
-            "content_sources": list(sources), "content_pricing": pricing,
-            "content_catalogue": cat}
+            + (f", catalogue {cat}" if cat else "")
+            + (f"; RASTtk (local) records {overlay['n_records']} in {overlay['dirs']}, voting "
+               f"{'+'.join(steps)}" if overlay else ""))
+    out = {"content_key": key, "function_dirs": dirs, "function_index": index,
+           "content_sources": list(sources), "content_pricing": pricing,
+           "content_catalogue": cat, "content_near_empty": nempty}
+    if overlay:
+        out["rasttk_local"] = overlay
+    return out
 
 
 def content_required_genomes(records, key=CONTENT_KEY_DEFAULT, catalogue=None, taxdb="auto"):
@@ -1578,7 +1724,8 @@ class ContentContext:
 
     def __init__(self, mode="union", store=None, fetched=frozenset(), fetch_donors=True,
                  pricing="e3", min_n=P.MIN_N, dedup="species", key=CONTENT_KEY_DEFAULT,
-                 price=None, sources=CONTENT_SOURCES_DEFAULT):
+                 price=None, sources=CONTENT_SOURCES_DEFAULT, rasttk_steps=None,
+                 near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
         if mode not in CONTENT_MODES:
             raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
         if mode == "vote" and store is None:
@@ -1589,6 +1736,19 @@ class ContentContext:
             raise ValueError(f"content pricing must be 'e3' or 'kn', not {pricing!r}")
         check_price(price, mode, key)
         self.sources = check_sources(sources)
+        # the RASTtk (local) steps that vote (named in the rule id when not both); with a store
+        # that reads RASTtk (local) records exactly when the sources accept them, so the stamp
+        # never claims records the vote did not read, or the reverse
+        self.rasttk_steps = _cv().check_rasttk_steps(rasttk_steps, self.sources)
+        # what the vote does with a near-empty relative (CONTENT_NEAR_EMPTY); 'drop' needs a
+        # function-string key, since the PGFam vote reads no annotation record
+        self.near_empty = _cv().check_near_empty(near_empty, key=key)
+        overlay = getattr(store, "overlay_sources", ())
+        if key != CONTENT_KEY_DEFAULT and store is not None and \
+                ("rasttk_local" in self.sources) != ("rasttk_local" in overlay):
+            raise ValueError(f"content sources {self.sources} and a store reading the marked "
+                             f"directories of {overlay or 'no source'}: the vote would not read "
+                             f"what its stamp says")
         if self.sources != tuple(sorted(CONTENT_SOURCES_DEFAULT)) and key == CONTENT_KEY_DEFAULT:
             raise ValueError(f"content sources {self.sources} need a function-string key: the "
                              f"PGFam vote reads the BV-BRC PGFam cache, which holds no "
@@ -1611,7 +1771,29 @@ class ContentContext:
     @property
     def rule_id(self):
         return (_cv().rule_id(self.pricing, min_n=self.min_n, dedup=self.dedup, key=self.key,
-                              sources=self.sources) if self.vote else "union")
+                              sources=self.sources, rasttk_steps=self.rasttk_steps,
+                              near_empty=self.near_empty)
+                if self.vote else "union")
+
+    @property
+    def reads_rasttk_local(self):
+        """True when a built rep may be a genome whose RASTtk (local) record this vote reads
+        (rasttk_reps)."""
+        return self.vote and self.key != CONTENT_KEY_DEFAULT and "rasttk_local" in self.sources
+
+    def rasttk_reps(self, ids, dicts):
+        """Replace, in place, the dict of each built rep whose record is RASTtk (local) by that
+        record's genome (consensus_vote.rasttk_rep_dict), so the vote, the merge and the
+        prevalence read the names the vote counted. `ids` and `dicts` are aligned (build order).
+        Returns the ids replaced, in order (None for a context that reads no such record)."""
+        if not self.reads_rasttk_local:
+            return None
+        CV, out = _cv(), []
+        for i, g in enumerate(ids):
+            if self.store.provenance(g)["source"] == "rasttk_local":
+                dicts[i] = CV.rasttk_rep_dict(dicts[i], self.store, steps=self.rasttk_steps)
+                out.append(g)
+        return out
 
     @property
     def annotation_stamp(self):
@@ -1660,11 +1842,20 @@ class ContentContext:
             donor_dicts = [res["donor_dicts"][g] for g in donor_ids]
         else:
             res = CV.vote_strings(rec, sources, self.sets, self.store, self.key, self.fetched,
-                                  sources=self.sources)
+                                  sources=self.sources, near_empty=self.near_empty,
+                                  rep_ids=built_ids)
             items = res["items"]
             if not items:
-                raise CV.NoUsableNeighbour(f"the vote produced no feature (no {self.key} value "
+                exc = CV.NoUsableNeighbour(f"the vote produced no feature (no {self.key} value "
                                            f"reached q >= {CV.THR})")
+                # the vote ran, so its near-empty counts exist: carry them to the entry, as
+                # vote_strings does when it is the one that raises
+                d = res["diag"]
+                if "n_refused_near_empty" in d:
+                    exc.near_empty_counts = {k: d[k] for k in (
+                        "near_empty", "n_refused_near_empty", "refused_near_empty",
+                        "n_near_empty_reps", "near_empty_reps") if k in d}
+                raise exc
             donor_ids, donor_dicts = [], []
         CV.rewrite_features(synth, asv, items, res["weights"])
         route = res["route"]
@@ -1768,7 +1959,8 @@ def string_vote_gating_rule(key, pricing="q"):
 
 
 def function_price_hook(key, catalogue, *, min_n=P.MIN_N, dedup="species", taxdb=None,
-                        strict=False, sources=CONTENT_SOURCES_DEFAULT):
+                        strict=False, sources=CONTENT_SOURCES_DEFAULT,
+                        near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
     """The ContentContext pricing hook for a function-string key: pfunc_strings.reweight_asv (E3
     in the function namespace, keyed on the same `key`) in the hook's argument order, carrying
     `pricing_id` (the short token the rule id names: 'E3[role]') and `estimator_id` /
@@ -1784,7 +1976,8 @@ def function_price_hook(key, catalogue, *, min_n=P.MIN_N, dedup="species", taxdb
     SystemExit), so every e3 hook, _prepare_content_strings' included, is built on a catalogue
     whose clades map retired taxon ids to their current ids.
     `sources` are the build's accepted annotation sources: the hook drops the neighbours and
-    clade members of any other source, so it prices from the relatives the vote voted with."""
+    clade members of any other source, so it prices from the relatives the vote voted with, and
+    `near_empty` does the same for the relatives whose record is near-empty."""
     import pfunc_strings as PS
     cat = (PS.load_clade_catalogue(catalogue) if isinstance(catalogue, str)
            else PS._as_catalogue(catalogue))
@@ -1794,27 +1987,70 @@ def function_price_hook(key, catalogue, *, min_n=P.MIN_N, dedup="species", taxdb
     fv_catalogue_taxonomy_check(cmeta, cat.path, (cmeta.get("store") or {}).get("dirs"),
                                 cmeta.get("index"))
     allow = check_sources(sources)
+    nempty = _cv().check_near_empty(near_empty, key=key)
 
     def price(genome_obj, rec, src_dicts, n_built, *, key=key, store, sets, weights, built_ids,
               source_digests, **_kw):
         return PS.reweight_asv(genome_obj, rec, src_dicts, store, cat, n_built, key=key,
                                mode="e3", min_n=min_n, dedup=dedup, taxdb=taxdb,
                                built_ids=built_ids, digests=source_digests, strict=strict,
-                               sources_allowed=allow)
+                               sources_allowed=allow, near_empty=nempty)
 
     price.pricing_id = content_pricing_id(key, "e3")
     price.estimator_id = PS.estimator_id(key)
     price.key, price.catalogue, price.min_n, price.dedup = key, cat, int(min_n), dedup
     price.sources = allow
+    price.near_empty = nempty
     price.metadata = lambda content=None, store=None: PS.estimator_metadata(
         key=key, dedup=dedup, mode="e3", min_n=min_n, catalogue=cat, store=store, content=content)
     return price
 
 
+RASTTK_LOCAL_RULE = (
+    ". A BV-BRC genome whose genes RASTtk (local) named again is read as its 'fv1-rasttk-local' "
+    "record (function_strings; the marked directory comes first, so it replaces the BV-BRC "
+    "record), as a voting relative, a source relative, an E3 neighbour or clade member, and as a "
+    "built rep: such a rep's genome is that record's named genes on BV-BRC's own CDS "
+    "(consensus_vote.rasttk_rep_dict; provenance 'rasttk_local_reps'), never BV-BRC's names of "
+    "them. A kmer_v1 name carries the warning 'function_stage:kmer_v1'")
+
+
+def rasttk_local_meta(store, steps):
+    """The manifest content_meta['rasttk_local'] block: where the RASTtk (local) records are,
+    how many, which steps vote, and the run that named them (every value the records carry, so
+    two runs mixed in one directory show as two)."""
+    F = _fs()
+    gids = sorted({f[:-8] for d in store.dirs if F.dir_schema(d) == F.SCHEMA_RASTTK_LOCAL
+                   for f in os.listdir(d) if f.endswith(".json.gz")})
+    seen = {k: Counter() for k in ("image", "annotator_sha256", "run_folder")}
+    vals = {}
+    fetched = []
+    for g in gids:
+        r = store.provenance(g)["rasttk_local"]
+        for k in seen:
+            v = r.get(k)
+            s = json.dumps(v, sort_keys=True)
+            vals[s] = v
+            seen[k][s] += 1
+        fetched.append(str(r.get("genes_fetched_at")))
+    fetched.sort()
+    return {"dirs": [d for d in store.dirs if F.dir_schema(d) == F.SCHEMA_RASTTK_LOCAL],
+            "n_records": len(gids), "vote_steps": list(steps),
+            "annotator": "RASTtk k-mer stages in a local offline container on BV-BRC's own "
+                         "PATRIC CDS proteins (no PGFams); BV-BRC's names of these genes are not "
+                         "used",
+            # every distinct value the records carry, with how many records carry it
+            **{k: [{"value": vals[s], "n_records": n} for s, n in sorted(v.items())]
+               for k, v in seen.items()},
+            "genes_fetched_at": ({"earliest": fetched[0], "latest": fetched[-1],
+                                  "n_records": len(fetched)} if fetched else None)}
+
+
 def _prepare_content_strings(records, key, *, need=None, function_dirs=None, function_index=None,
                              price=None, code_files=None, log=print,
                              sources=CONTENT_SOURCES_DEFAULT, pricing=CONTENT_PRICING_DEFAULT,
-                             catalogue=None, min_n=P.MIN_N, dedup="species", records_fetched=False):
+                             catalogue=None, min_n=P.MIN_N, dedup="species", records_fetched=False,
+                             rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
     """prepare_content for a function-string key: ONE function_strings.FunctionStore for the run
     (records read-only, never fetched here: a genome without a record is counted and dropped by
     the vote's keep filter), the ContentContext holding it, and the manifest stamp. The store is
@@ -1826,12 +2062,18 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
     clade catalogue, which refuses one built before the merged.dmp fix; the stamp's catalogue
     record carries its _meta.taxdump) and widens the single ensure() pass to the genomes E3
     reads, so the workers fork with every record already in the store. `sources` is the vote's
-    accepted annotation sources (CONTENT_SOURCES_DEFAULT = BV-BRC only, the shipped set)."""
+    accepted annotation sources (CONTENT_SOURCES_DEFAULT = BV-BRC only, the shipped set).
+    The store reads a marked
+    RASTtk (local) directory only when `sources` accept 'rasttk_local' (FunctionStore(accept=)),
+    and then its records must vote `rasttk_steps` (default both). `near_empty` 'drop' leaves the
+    relatives with a near-empty record out of the vote AND out of the pricing (the hook is built
+    with it), and the stamp names which records those were."""
     CV, F = _cv(), _fs()
     t0 = time.time()
     if pricing not in CONTENT_PRICINGS:
         raise ValueError(f"content pricing must be one of {CONTENT_PRICINGS}, not {pricing!r}")
     sources = check_sources(sources)
+    nempty = CV.check_near_empty(near_empty, key=key)
     dirs = [os.path.abspath(d) for d in F.or_default(function_dirs, "records")]
     index = os.path.abspath(F.or_default(function_index, "index"))
     cat = None
@@ -1847,13 +2089,29 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         # this run's rebuild command (function_price_hook checks it again, for its own callers)
         fv_catalogue_taxonomy_check(cat.meta, cat.path, dirs, index)
         price = function_price_hook(key, cat, min_n=min_n, dedup=dedup, taxdb="auto",
-                                    sources=sources)
+                                    sources=sources, near_empty=nempty)
     if need is None:
         need = content_required_genomes(records, key=key, catalogue=cat)
-    store = F.FunctionStore(dirs=dirs, index=index, log=log)      # log=None: quiet (FunctionStore)
+    store = F.FunctionStore(dirs=dirs, index=index, log=log,      # log=None: quiet (FunctionStore)
+                            accept=sources)
+    rtl = None
+    if "rasttk_local" in sources:
+        steps = CV.check_rasttk_steps(rasttk_steps, sources)
+        got = store.overlay_vote_steps()
+        if set(got) != {steps}:
+            raise ValueError(f"the RASTtk (local) records vote {got}, not {steps} "
+                             f"(content_preflight)")
+        rtl = rasttk_local_meta(store, steps)
     rep = store.ensure(sorted(need)) if need else {}
+    # the records the rule matches in this run's scope, and which of them an ASV selects (those
+    # are exempt in their own vote): both are named in the stamp
+    _ne_matched = (store.near_empty(sorted(need))
+                   if (need and nempty != CONTENT_NEAR_EMPTY_DEFAULT) else [])
+    _selected_ids = {str(x["genome_id"]) for r in (records or {}).values()
+                     if isinstance(r, dict) for x in (r.get("selected") or ())}
     ctx = ContentContext("vote", store=store, fetched=frozenset(), fetch_donors=False,
-                         key=key, price=price, sources=sources)
+                         key=key, price=price, sources=sources, rasttk_steps=rasttk_steps,
+                         near_empty=nempty)
     files = list(code_files or PFUNC_PROVENANCE_FILES)
     mods = [CV, F, NT]           # NT: the selection's lineage repair, the catalogue's taxonomy
     if cat is not None:
@@ -1878,7 +2136,7 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         "neighbours": "pfunc_estimator.neighbours_from_decisions(rec, dedup='species', "
                       "reps_first=False) over the first 100 audit decisions",
         "keep_filter": f"a relative without a record in the function store, or with no {key} "
-                       f"value, is dropped and counted; q renormalised over the kept ones. "
+                       f"value, is dropped and counted; q renormalized over the kept ones. "
                        + ("The records BV-BRC has were fetched before the build "
                           "(_meta.function_records)" if records_fetched else
                           "No record is fetched for this run")
@@ -1915,7 +2173,48 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
             "ensure": {k: (v if not isinstance(v, (list, dict)) else len(v))
                        for k, v in rep.items()},
             "n_empty_records": len(rep.get("empty") or ()),
-            "n_shadowed_records": len(rep.get("shadowed") or ())},
+            "n_shadowed_records": len(rep.get("shadowed") or ()),
+            # only when a marked directory is listed, so other builds' stamps are unchanged
+            **({"accept": list(sources), "overlay_sources": list(store.overlay_sources),
+                "skipped_dirs": list(store.skipped_dirs)}
+               if store.overlay_sources or store.skipped_dirs else {})},
+        # only when the rule is asked for, so every other build's stamp is unchanged
+        **({"near_empty": {
+            "rule": nempty,
+            "definition": f"a record with no PGFam row and fewer than "
+                          f"{F.NEAR_EMPTY_MAX_FUNCTIONS} distinct function strings "
+                          f"(function_strings.NEAR_EMPTY_MAX_FUNCTIONS), judged on the indexed "
+                          f"counts of the record this build reads",
+            "applies_to": "a voting relative and, with --content-pricing e3, an E3 neighbour or "
+                          "clade member: it is dropped and counted (content "
+                          "'n_refused_near_empty'), and q is renormalized over the relatives left. "
+                          "A BUILT REFERENCE is exempt and only counted ('n_near_empty_reps'): "
+                          "the genome is made of it and the selector chose it",
+            # the reason sentence has to match what this build reads: without the RASTtk (local)
+            # records the rule judges BV-BRC's own annotation, so the records it leaves out are
+            # NOT "the ones still near-empty after the re-annotation"
+            "decision": ("Andrew, 2026-12-28: the BV-BRC genomes still near-empty after the "
+                         "local RASTtk re-annotation are left out of the vote"
+                         if "rasttk_local" in sources else
+                         "Andrew, 2026-12-28: a genome whose annotation record is near-empty is "
+                         "left out of the vote. This build does not read the local RASTtk "
+                         "re-annotation, so the rule judges BV-BRC's own records: the genomes it "
+                         "leaves out are not only the ones the re-annotation could not rescue"),
+            "sources_judged": list(sources),
+            # which records of the ones this run needs the rule leaves out, named in full
+            "n_records_in_scope": len(need),
+            "records_refused": _ne_matched,
+            # the exemption, named: a matched record that some ASV of this run SELECTS is kept
+            # for that ASV's vote. Both lists are here so the stamp is exact, not approximate.
+            "records_refused_as_a_relative_only": [g for g in _ne_matched
+                                                   if g not in _selected_ids],
+            "records_matched_but_a_selected_reference": [g for g in _ne_matched
+                                                         if g in _selected_ids],
+            "records_refused_note": "'records_refused' are the records of this run's scope that "
+                                    "the predicate matches. One that an ASV SELECTS is exempt "
+                                    "there (the genome is made of it) and counted as "
+                                    "'n_near_empty_reps'; the two lists below split them",
+        }} if nempty != CONTENT_NEAR_EMPTY_DEFAULT else {}),
         "annotation_sources": {
             "accepted": list(sources),
             "rule": ("relatives annotated by BV-BRC only (the shipped set): a SEED record in the "
@@ -1923,11 +2222,14 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
                      "'n_refused_source')" if sources == tuple(sorted(CONTENT_SOURCES_DEFAULT))
                      else "relatives annotated by " + " or ".join(sources) +
                           " (genome_source.source_of on each record's provenance); a relative "
-                          "from any other source is dropped and counted ('n_refused_source')"),
+                          "from any other source is dropped and counted ('n_refused_source')"
+                          + (RASTTK_LOCAL_RULE if "rasttk_local" in sources else "")),
             "annotation_stamp": ctx.annotation_stamp},
         "n_asvs_in_scope": sum(1 for r in records.values() if r.get("selected")),
         "seconds_prepare": round(time.time() - t0, 1),
     }
+    if rtl is not None:
+        meta["rasttk_local"] = rtl
     if cat is not None:
         import pfunc_strings as PS
         meta["pricing_estimator"] = price.metadata(content=ctx.rule_id, store=store)
@@ -1964,7 +2266,8 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
                     fetch=True, fetch_donors=True, fetch_workers=8, need=None, code_files=None,
                     log=print, key=CONTENT_KEY_DEFAULT, function_dirs=None, function_index=None,
                     price=None, sources=CONTENT_SOURCES_DEFAULT,
-                    pricing=CONTENT_PRICING_DEFAULT, content_catalogue=None, records_fetched=False):
+                    pricing=CONTENT_PRICING_DEFAULT, content_catalogue=None, records_fetched=False,
+                    rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
     """Build the ContentContext for a run, ONCE, before any merge. union -> (ContentContext
     ('union'), None): nothing is read or written. vote -> the PGFam store: the e3 run's store
     (prepare_pfunc already filled it with content_required_genomes through extra_genomes), else
@@ -1987,6 +2290,13 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
         raise ValueError(f"content key must be one of {CONTENT_KEYS}, not {key!r}")
     check_price(price, mode, key)
     sources = check_sources(sources)
+    _cv().check_rasttk_steps(rasttk_steps, sources)
+    near_empty = _cv().check_near_empty(near_empty, key=key if mode == "vote" else None)
+    if mode == "vote" and key == CONTENT_KEY_DEFAULT and near_empty != CONTENT_NEAR_EMPTY_DEFAULT:
+        raise ValueError(f"near_empty {near_empty!r} needs a function-string key: the pgfam vote "
+                         f"reads the BV-BRC PGFam cache, which holds no annotation record")
+    if mode != "vote" and near_empty != CONTENT_NEAR_EMPTY_DEFAULT:
+        raise ValueError(f"near_empty {near_empty!r} needs mode 'vote'")
     if key == CONTENT_KEY_DEFAULT and (sources != tuple(sorted(CONTENT_SOURCES_DEFAULT))
                                        or pricing != CONTENT_PRICING_DEFAULT):
         raise ValueError(f"content sources {sources} / pricing {pricing!r} need a function-string "
@@ -2003,6 +2313,7 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
         return _prepare_content_strings(records, key, need=need, function_dirs=function_dirs,
                                         function_index=function_index, price=price,
                                         code_files=code_files, log=log, sources=sources,
+                                        rasttk_steps=rasttk_steps, near_empty=near_empty,
                                         pricing=pricing, catalogue=content_catalogue,
                                         records_fetched=records_fetched)
     CV = _cv()
@@ -2046,7 +2357,7 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
         "neighbours": "pfunc_estimator.neighbours_from_decisions(rec, dedup='species', "
                       "reps_first=False) over the first 100 audit decisions",
         "keep_filter": "neighbours absent from the PGFam store or with an empty set are dropped; "
-                       "q renormalised over the kept ones",
+                       "q renormalized over the kept ones",
         "donor_rule": "first carrier (weight order, <= TOPC) whose BV-BRC PATRIC dict has a feature "
                       "with the family's pgfam_id; all its function strings in that family; "
                       "carriers missing from the genome cache are "
@@ -2125,8 +2436,9 @@ def selection_stamp(man_meta, key=SELECTION_KEY_DEFAULT, provider=None):
     if key == SELECTION_KEY_DEFAULT:
         return man_meta
     rep = provider.report() if provider is not None else {}
+    marks = {k: rep.pop(k) for k in ("overlay", "skipped_dirs") if k in rep}
     man_meta["selection_key"] = {
-        "key": key, **{k: v for k, v in rep.items() if not isinstance(v, list)},
+        "key": key, **{k: v for k, v in rep.items() if not isinstance(v, list)}, **marks,
         "unanswered_genomes": {k: len(v) for k, v in rep.items() if isinstance(v, list)},
         "store": ({"dirs": provider.store.dirs, "index": provider.store.index}
                   if provider is not None else None),
@@ -2284,7 +2596,12 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
     (FunctionStore.require), and a build that ends with no feature at all -- the vote found
     nothing and the union genome it fell back to has none either -- is abandoned too, with what
     the converter wrote removed (_discard_partial). Both raise, so the caller records the ASV as
-    'failed'; neither can happen quietly as an empty genome."""
+    'failed'; neither can happen quietly as an empty genome.
+
+    A vote that reads RASTtk (local) records (--content-sources bvbrc+rasttk_local) builds a rep
+    whose record is one of them from that record (ContentContext.rasttk_reps), after the digests
+    of the dicts as loaded are taken: the merge, the vote and the prevalence then read the names
+    the vote counted; provenance and the entry's content name those reps ('rasttk_local_reps')."""
     gids = [str(s["genome_id"]) for s in rec["selected"]]
     sources, ok, failed = [], [], []
     for g in gids:
@@ -2304,6 +2621,11 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
         content.store.require(ok, content.key, what=f"{asv} built rep")
     # what the retro tool compares against the genome cache later (the dicts as loaded)
     dig = P.source_digests(ok, sources) if digests is not None else None
+    loaded_dig = None
+    rtl_reps = None
+    if content is not None and content.reads_rasttk_local:
+        loaded_dig = dig if dig is not None else P.source_digests(ok, sources)
+        rtl_reps = content.rasttk_reps(ok, sources)      # in place, after the digests
 
     conv = KB.LocalGenomeConverter()
     synth = conv.create_synthetic_genome(
@@ -2311,13 +2633,21 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
         taxonomy_output_dir="taxonomies", genome_output_dir="genome_objects", verbose=False)
 
     ct_diag, ct_extra = None, None
+    n_weak_union = 0
+    if rtl_reps:
+        # the merge drops a feature's naming step: put the kmer_v1 warning back on the union
+        # genome (the vote genome's features carry their own), and keep genome_objects/ in step
+        n_weak_union = _cv().mark_weak_rasttk(synth, [sources[ok.index(g)] for g in rtl_reps])
+        if n_weak_union:
+            _dump_json(synth, os.path.join("genome_objects", f"{asv}.json"))
     if content is not None and content.vote:
         CV = _cv()
         whole = json.loads(json.dumps(synth))       # the union genome, to restore (D6)
         try:
             ct_diag, ct_extra = content.apply(
                 asv, synth, rec, sources, ok, genome_cache_dir=genome_cache_dir, builder=builder,
-                pfunc=pfunc, digests=P.source_digests(ok, sources))
+                pfunc=pfunc, digests=(loaded_dig if loaded_dig is not None
+                                      else P.source_digests(ok, sources)))
             _dump_json(synth, os.path.join("genome_objects", f"{asv}.json"))
         except Exception as exc:
             synth.clear()
@@ -2328,10 +2658,19 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
             ct_diag, ct_extra = {"rule_id": content.rule_id, "applied": False, "reason": why}, None
             if content.key != CONTENT_KEY_DEFAULT:
                 ct_diag["content_key"] = content.key
+            # what the near-empty rule did on an ASV whose vote died, so the run totals see it
+            # too (consensus_vote.counts); absent for every build that did not ask for the rule
+            ct_diag.update(getattr(exc, "near_empty_counts", None) or {})
+        if rtl_reps is not None:        # applied or not: the union genome was merged from them too
+            ct_diag["rasttk_local_reps"] = list(rtl_reps)
+            if not ct_diag.get("applied"):
+                # the union genome kept: the features mark_weak_rasttk warned, which the
+                # uploader's feature gate checks as it checks a vote genome's count
+                ct_diag["n_values_kmer_v1"] = n_weak_union
         if content.key != CONTENT_KEY_DEFAULT and not (synth.get("features") or ()):
             # an empty genome is never a build: the vote found nothing AND the union genome it
             # fell back to has no feature either. Leave nothing of it behind, and fail the ASV
-            # (the pgfam path keeps its own behaviour, which released runs depend on).
+            # (the pgfam path keeps its own behavior, which released runs depend on).
             _discard_partial(asv)
             raise RuntimeError(
                 f"{asv}: the {content.key}-keyed build has no feature (vote: "
@@ -2384,6 +2723,8 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
                                      if c >= max(1, (len(ok) + 1) // 2)),
             "accessory_functions": sorted(fn for fn, c in prevalence.items() if c == 1),
             "function_prevalence": dict(prevalence)}
+    if rtl_reps is not None:
+        prov["rasttk_local_reps"] = list(rtl_reps)
     if vote_applied:
         prov["donor_genomes"] = ct_extra["donor_genomes"]
         if "source_relatives" in ct_extra:    # a function-string key: no donors, see ContentContext
@@ -2438,33 +2779,60 @@ def exact_selection(hits, gene_cache, *, workers=12, prefetch=True, knobs=None, 
 
 
 def selection_provider(key=SELECTION_KEY_DEFAULT, *, function_dirs=None, function_index=None,
-                       hypothetical="keep", strict=True, store=None, log=print):
+                       hypothetical="keep", strict=True, store=None, log=print,
+                       accept=CONTENT_SOURCES_DEFAULT):
     """The SELECTION's gene provider for `key`, or None for the shipped 'pgfam' key (whose
     provider is built by exact_selection from the PGFam cache, as before).
 
     'role' / 'string' give select_references.function_gene_provider over the function-record
     store: a candidate genome without a record raises (strict) instead of being read as
     gene-less. It carries `.key` (which select_references turns into the audit's gene_data word,
-    'functions:role') and `.report()`, which the builder writes into the audit's _meta."""
+    'functions:role') and `.report()`, which the builder writes into the audit's _meta.
+    accept: the run's content sources (FunctionStore(accept=)): with 'rasttk_local' the
+    re-annotated genomes are selected on their RASTtk (local) gene sets (`.overlay`), otherwise a
+    marked directory is skipped."""
     if key == SELECTION_KEY_DEFAULT:
         return None
     if key not in SELECTION_KEYS:
         raise ValueError(f"selection key must be one of {SELECTION_KEYS}, not {key!r}")
     return S.function_gene_provider(key, store=store, dirs=function_dirs, index=function_index,
-                                    hypothetical=hypothetical, strict=strict, log=log)
+                                    hypothetical=hypothetical, strict=strict, log=log,
+                                    accept=tuple(accept))
 
 
-def selection_gene_data(key=SELECTION_KEY_DEFAULT, hypothetical="keep"):
+def selection_gene_data(key=SELECTION_KEY_DEFAULT, hypothetical="keep", overlay=(), steps=None):
     """The audit _meta['gene_data'] word of an exact selection on `key`: 'bvbrc' for the shipped
     PGFam provider (what every released audit carries), else select_references' own word for the
-    function provider ('functions:role', plus the hypothetical mode when it is not the default).
-    The per-record gene_data select_references writes is the same word without that suffix."""
+    function provider ('functions:role', plus the hypothetical mode when it is not the default,
+    '+overlay=rasttk_local' when the store read RASTtk (local) records (`overlay`: the provider's
+    .overlay), and '+rasttk_steps=kmer_v2' when those voted other steps than both). The
+    per-record gene_data select_references writes is the same word without these suffixes."""
     if key == SELECTION_KEY_DEFAULT:
         return "bvbrc"
-    return f"functions:{key}" + ("" if hypothetical == "keep" else f"+hypothetical={hypothetical}")
+    word = f"functions:{key}" + ("" if hypothetical == "keep" else f"+hypothetical={hypothetical}")
+    if overlay:
+        word += "+overlay=" + ",".join(sorted(overlay))
+        st = _cv().check_rasttk_steps(steps, ("bvbrc", *overlay))
+        if st != _cv().RASTTK_STEPS_DEFAULT:
+            word += "+rasttk_steps=" + ",".join(st)
+    return word
 
 
-def check_selection_gene_data(gd, key=SELECTION_KEY_DEFAULT):
+def gene_data_overlay(gd):
+    """(overlay sources, RASTtk steps or None) a gene_data word names (selection_gene_data):
+    ((), None) for every word without an overlay, which is every word written before it."""
+    toks = str(gd).split("+")[1:]
+    ov = [t[len("overlay="):] for t in toks if t.startswith("overlay=")]
+    st = [t[len("rasttk_steps="):] for t in toks if t.startswith("rasttk_steps=")]
+    if len(ov) > 1 or len(st) > 1 or (st and not ov):
+        raise ValueError(f"gene_data {gd!r}: malformed overlay tokens")
+    if not ov:
+        return (), None
+    overlay = tuple(sorted(ov[0].split(",")))
+    return overlay, _cv().check_rasttk_steps(st[0].split(",") if st else None, ("bvbrc", *overlay))
+
+
+def check_selection_gene_data(gd, key=SELECTION_KEY_DEFAULT, overlay=(), steps=None):
     """SystemExit when a PREBUILT audit's gene_data does not match --selection-key: a role-keyed
     run would otherwise build from PGFam-keyed decisions (or the reverse) and stamp the key it
     was asked for. 'estimated' is handled by its own refusal; 'unknown' (an audit written before
@@ -2480,7 +2848,38 @@ def check_selection_gene_data(gd, key=SELECTION_KEY_DEFAULT):
             f"Pass --hits to redo the selection on this key, or --selection-key "
             f"{'pgfam' if key != SELECTION_KEY_DEFAULT else 'role'} to build what the audit is. "
             f"Nothing was written.")
+    if key != SELECTION_KEY_DEFAULT:
+        try:
+            have = gene_data_overlay(gd)
+        except ValueError as exc:
+            raise SystemExit(f"[build] refusing the audit: {exc}. Nothing was written.")
+        want = ((tuple(sorted(overlay)), _cv().check_rasttk_steps(steps, ("bvbrc", *overlay)))
+                if overlay else ((), None))
+        if have != want:
+            raise SystemExit(
+                f"[build] refusing the audit whose _meta.gene_data is {gd!r}: its selection read "
+                f"{'RASTtk (local) records ' + str(have) if have[0] else 'BV-BRC records only'}, "
+                f"and this run reads "
+                f"{'RASTtk (local) records ' + str(want) if want[0] else 'BV-BRC records only'} "
+                f"(--content-sources, --content-rasttk-steps): its novelty and tie-break were "
+                f"decided on other gene sets. Pass --hits to redo the selection, or the content "
+                f"sources it was made with. Nothing was written.")
     return gd
+
+
+def check_provider_overlay(provider, args):
+    """SystemExit unless a function-string selection's store reads exactly the overlay the run
+    declares (selection_overlay): the gene_data word is written from the declaration, so the
+    store must agree with it."""
+    if provider is None:
+        return
+    want = selection_overlay(args)[0]
+    if tuple(sorted(getattr(provider, "overlay", ()))) != tuple(sorted(want)):
+        raise SystemExit(f"[select] the selection's record store reads the marked directories of "
+                         f"{provider.overlay or 'no source'}, this run declares "
+                         f"{want or 'none'} (--content-sources): list the RASTtk (local) "
+                         f"directory first in --content-function-dir, or drop it. Nothing was "
+                         f"written.")
 
 
 def get_selection(args, *, gene_cache, selection_out, provider=None, hits=None,
@@ -2525,7 +2924,8 @@ def get_selection(args, *, gene_cache, selection_out, provider=None, hits=None,
                      f"({key} keys, function-record store {provider.store.index})"))
             audit, summary = exact_selection(hits, gene_cache, workers=args.workers,
                                              prefetch=not args.no_prefetch, provider=provider)
-            gene_data = selection_gene_data(key, hyp)
+            gene_data = selection_gene_data(key, hyp, *selection_overlay(args))
+            check_provider_overlay(provider, args)
         meta = {"gene_data": gene_data, "generated_from": os.path.abspath(args.hits),
                 "summary": summary}
         if provider is not None:
@@ -2547,7 +2947,7 @@ def get_selection(args, *, gene_cache, selection_out, provider=None, hits=None,
         raise SystemExit(
             "[build] refusing to build from an ESTIMATED selection (estimate errors). "
             "Pass --hits HITS to (re)generate the exact selection, or --allow-estimated to override.")
-    check_selection_gene_data(gd, key)
+    check_selection_gene_data(gd, key, *selection_overlay(args))
     check_audit_domain_filter(meta, data, source=os.path.abspath(args.selection))
     # refused when selected from unrepaired lineages; the verdict (accepted_lineage) is the
     # caller's to stamp, and meta_out keeps the audit's own record
@@ -2613,7 +3013,9 @@ def main():
     lineage_outdir_guard(out_dir)
     content_outdir_guard(out_dir, args.content, key=args.content_key,
                          sources=CONTENT_SOURCE_SETS[args.content_sources],
-                         pricing=args.content_pricing, selection_key=args.selection_key)
+                         pricing=args.content_pricing, selection_key=args.selection_key,
+                         rasttk_steps=content_rasttk_steps(args),
+                         near_empty=content_near_empty(args))
     dom = S.domain_filter_from_args(args)        # None without --domain-filter species
     if args.hits:                                # (a --selection audit's mode is checked once read)
         domain_outdir_guard(out_dir, args.domain_filter)
@@ -2624,7 +3026,9 @@ def main():
                                    function_index=args.content_function_index,
                                    sources=CONTENT_SOURCE_SETS[args.content_sources],
                                    pricing=args.content_pricing,
-                                   catalogue=args.content_catalogue)
+                                   catalogue=args.content_catalogue,
+                                   rasttk_steps=content_rasttk_steps(args),
+                                   near_empty=content_near_empty(args))
     # the hit records, read (lineage-repaired, then domain-filtered) ONCE: the dry run, the
     # tied-genome records and the selection all read these; the repair's report goes into the
     # audit's and the manifest's _meta.lineage_repair
@@ -2639,7 +3043,7 @@ def main():
     sel_provider = selection_provider(
         args.selection_key, function_dirs=args.content_function_dir,
         function_index=args.content_function_index, hypothetical=args.selection_hypothetical,
-        strict=not args.selection_no_strict)
+        strict=not args.selection_no_strict, accept=CONTENT_SOURCE_SETS[args.content_sources])
     sel_meta = {}
     audit, gene_data = get_selection(args, gene_cache=gene_cache, selection_out=selection_out,
                                      provider=sel_provider, hits=hits,
@@ -2675,7 +3079,8 @@ def main():
         function_index=args.content_function_index,
         sources=CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
         content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
-        records_fetched=prep is not None)
+        records_fetched=prep is not None, rasttk_steps=content_rasttk_steps(args),
+        near_empty=content_near_empty(args))
     # Nothing reads the NCBI taxdump past this point. E3 and the function-namespace pricing
     # released it when they were prepared; this also covers a --pfunc kn run whose lineage repair
     # loaded it (a hit under a retired taxon id), which ncbi_taxdump.load_taxdb's cache would
@@ -2692,6 +3097,10 @@ def main():
              if args.content_pricing != CONTENT_PRICING_DEFAULT else "")
           + (f" | content-sources={args.content_sources}"
              if args.content_sources != "bvbrc" else "")
+          + (f" | content-rasttk-steps={args.content_rasttk_steps}"
+             if args.content_rasttk_steps != CONTENT_RASTTK_STEPS_DEFAULT else "")
+          + (f" | content-near-empty={content_near_empty(args)}"
+             if content_near_empty(args) != CONTENT_NEAR_EMPTY_DEFAULT else "")
           + (f" | selection-key={args.selection_key}"
              if args.selection_key != SELECTION_KEY_DEFAULT else "")
           + f" | out={out_dir}")

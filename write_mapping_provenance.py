@@ -65,6 +65,8 @@ PIPELINE_SCRIPTS = [
     "function_strings.py", "pfunc_strings.py", "genome_source.py", "prepare_function_records.py",
     # the NCBI taxdump trio, retired taxon ids and the hit-lineage format and repair (2026-12-28)
     "ncbi_taxdump.py",
+    # the RASTtk (local) records of the near-empty BV-BRC genomes (2026-12-28)
+    "rasttk_local_records.py",
 ]
 
 

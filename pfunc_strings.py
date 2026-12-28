@@ -17,7 +17,7 @@ KEYS (function_strings.KEYS)
             into their constituent function strings"): each single function of a feature's product
             text, split with ModelSEED's rule and matched on normalize_role. EC digits stay in the
             key, so 'X (EC 1.2.3.4)' and 'X' are different keys (the model builder's own
-            behaviour; function_strings docstring).
+            behavior; function_strings docstring).
   'string'  the whole product text: a comparison arm only.
   'pgfam'   PE's key. reweight_asv(key='pgfam') and estimator_metadata(key='pgfam') delegate to PE
             unchanged, so ONE flag switches a builder between the namespaces and the shipped
@@ -64,6 +64,7 @@ Public API
   estimator_id(key) ; estimator_metadata(key=..., dedup=..., mode=..., min_n=..., content=...)
   neighbours_from_decisions / neighbours_from_hits / stage0_hits / prior_anchor  (PE's own)
   store_digest(dirs, gids=None) ; build_clade_catalogue(...) ; load_clade_catalogue(path)
+  plain_dirs(dirs): the unmarked record directories, the only ones a catalogue is built from
   catalogue_meta(path) ; catalogue_is_current(cat_or_meta, dirs) ; catalogue_drift(cat, dirs)
   catalogue_taxonomy_ok(meta) ; catalogue_taxonomy_message(...) ; catalogue_rebuild_command(...)
   taxdump_paths() ; load_taxdb(...) ; resolve_taxid(taxid, taxdb)
@@ -210,8 +211,11 @@ def store_digest(dirs=None, gids=None, store=None):
     sha256 is over the lines '<genome_id> <size> <mtime_ns>\\n' of every record file, in the
     order (directory as given, then genome id), so adding, removing or rewriting one record
     changes it. `gids` restricts the digest to a genome list (an explicit build list);
-    `store` (a FunctionStore) supplies the directories."""
-    dirs = [os.path.realpath(d) for d in (dirs or (store.dirs if store else F.DEFAULT_DIRS))]
+    `store` (a FunctionStore) supplies the directories. A directory marked for RASTtk (local)
+    records (function_strings.DIR_MARKER) is left out: the catalogue is built over the BV-BRC
+    records alone (build_clade_catalogue), so a build that also reads such a directory still
+    finds its catalogue current."""
+    dirs = plain_dirs(dirs or (store.dirs if store else F.DEFAULT_DIRS))
     want = None if gids is None else {str(g) for g in gids}
     h = hashlib.sha256()
     by_dir, n, newest = {}, 0, 0
@@ -407,7 +411,12 @@ def build_clade_catalogue(store=None, dirs=None, index=F.DEFAULT_INDEX, out_path
     _note_default(out_path)
     dump = P.taxdump_of(taxdb, default=taxdump_paths)    # before anything is read or written
     stamp = NT.taxdump_stamp(dump)
-    st = store or F.FunctionStore(dirs or F.DEFAULT_DIRS, index, log=log)
+    st = store or F.FunctionStore(dirs or F.DEFAULT_DIRS, index, log=log, accept=("bvbrc",))
+    if st.overlay_sources or st.skipped_dirs:
+        raise ValueError(f"the clade catalogue is built over BV-BRC (and SEED) record directories "
+                         f"only; this store lists marked ones ({st.overlay_sources or 'skipped'}: "
+                         f"{[d for d in st.dirs if F.dir_schema(d)] or st.skipped_dirs}), whose "
+                         f"records store_digest leaves out. Build it without them")
     ids = sorted({str(g) for g in gids} if gids is not None else st.available())
     part_path = out_path + ".partial.json"
     genomes, taxa, done, empty = {}, {}, set(), []
@@ -606,6 +615,12 @@ def catalogue_is_current(cat_or_meta, dirs=None, gids=None):
     return bool(old.get("sha256")) and old["sha256"] == now["sha256"]
 
 
+def plain_dirs(dirs):
+    """The real paths of the record directories that carry no DIR_MARKER (the BV-BRC and SEED
+    record directories), in order: what the clade catalogue is built from and compared with."""
+    return [os.path.realpath(d) for d in dirs if F.dir_schema(d) is None]
+
+
 def catalogue_drift(cat, dirs):
     """How the record files in `dirs` differ from those a loaded catalogue was built from:
     {current (catalogue_is_current), n_records_then, n_records_now, n_added (records of genomes the
@@ -614,7 +629,7 @@ def catalogue_drift(cat, dirs):
     rewritten. A record without a function string that the catalogue excluded and does not name (it
     names 1,000 at most) counts as added."""
     known = set(cat.genomes) | set(cat.meta.get("records_without_function_string") or ())
-    now = {f[:-8] for d in dirs for f in os.listdir(d) if f.endswith(".json.gz")}
+    now = {f[:-8] for d in plain_dirs(dirs) for f in os.listdir(d) if f.endswith(".json.gz")}
     added, removed = sorted(now - known), sorted(set(cat.genomes) - now)
     return {"current": catalogue_is_current(cat, dirs),
             "n_records_then": (cat.meta.get("store") or {}).get("n_records"), "n_records_now": len(now),
@@ -629,7 +644,7 @@ def catalogue_rebuild_command(out_path=DEFAULT_CATALOGUE, dirs=None, index=F.DEF
     again regardless."""
     from shlex import quote as q
     py = os.path.expanduser("~/Documents/py_venv/bin/python")
-    ds = "".join(f"--dir {q(d)} " for d in (dirs or ()))
+    ds = "".join(f"--dir {q(d)} " for d in plain_dirs(dirs or ()))   # never a marked directory
     return (f"systemd-run --user --unit=prgr-fvb-catalogue -p Nice=10 -p MemoryMax=24G "
             f"-p {q('WorkingDirectory=' + ROOT)} {P.taxdump_env_flag()}--collect --wait --pipe "
             f"{q(py)} {q(os.path.join(ROOT, 'pfunc_strings.py'))} build-catalogue "
@@ -646,15 +661,18 @@ def key_sets(store, key=KEY_DEFAULT):
     return store
 
 
-def require_records(store, gids, key=KEY_DEFAULT, what="built rep"):
+def require_records(store, gids, key=KEY_DEFAULT, what="built rep", sources=None):
     """Raise for a genome whose CONTENT a build is made of and that the key source cannot answer
     for: FunctionStore.require (MissingGenome with no record, KeyNotCarried with a record that
     carries no value of `key`), or the same two errors over a KeyView or a {gid: set} mapping.
     The built reps of a function-keyed build go through this before it is priced, so an absent
-    record is never priced as a genome with no genes."""
+    record is never priced as a genome with no genes. sources: the annotation sources the build
+    accepts; a FunctionStore then also refuses a rep whose record is of another source
+    (SourceNotAccepted)."""
     req = getattr(store, "require", None)
     if callable(req):
-        return req(gids, key, what=what)
+        return req(gids, key, what=what) if sources is None else req(gids, key, what=what,
+                                                                    sources=tuple(sources))
     sets = key_sets(store, key)
     out = {}
     for gid in dict.fromkeys(str(g) for g in gids):
@@ -724,10 +742,12 @@ def filter_by_source(neighbours, members, store, sources_allowed):
     read: without this a run with the shipped --content-sources bvbrc would refuse a
     SEED-annotated relative in the vote and still price from its key set (measured, 2026-12-22).
 
-    Returns (kept neighbours, kept members, diagnostics). A genome whose source cannot be read
-    (no record, a bad record) is KEPT here and counted: e3_probabilities already counts and
-    reports the genomes it cannot read, and refusing one for a source we could not determine
-    would hide a missing record behind a source refusal. Nothing is dropped silently.
+    Returns (kept neighbours, kept members, diagnostics). A genome with no record or a bad
+    record is KEPT here and counted: e3_probabilities already counts and reports the genomes it
+    cannot read, and refusing one for a source we could not determine would hide a missing
+    record behind a source refusal. A record whose source genome_source cannot name
+    (GenomeSourceError) is refused as 'unknown': the filter fails closed. Nothing is dropped
+    silently.
     """
     import genome_source as GS
     allow = tuple(sorted(sources_allowed))
@@ -740,9 +760,12 @@ def filter_by_source(neighbours, members, store, sources_allowed):
     def ok(gid, counter):
         try:
             src = GS.source_of(str(gid), store=store)
-        except (F.MissingGenome, F.BadRecord, GS.GenomeSourceError):
+        except (F.MissingGenome, F.BadRecord):
             unknown.append(str(gid))
             return True
+        except GS.GenomeSourceError:
+            counter["unknown"] += 1
+            return False
         if src in allow:
             return True
         counter[src] += 1
@@ -769,6 +792,57 @@ def filter_by_source(neighbours, members, store, sources_allowed):
 
 
 # =========================================================================== genome objects
+def filter_near_empty(neighbours, members, store, near_empty=None, exempt=()):
+    """Drop the neighbours and clade members whose record is near-empty
+    (function_strings.is_near_empty), so the pricing reads the relatives the vote voted with:
+    without this a build with --content-near-empty drop would leave a near-empty relative out of
+    the vote and still price from its key set, as the source gate's absence once did
+    (filter_by_source, measured 2026-12-22).
+
+    Returns (kept neighbours, kept members, diagnostics). near_empty None or 'keep' drops nothing
+    and adds no diagnostics, so every build that does not ask for the rule is unchanged. A genome
+    with no record, or one whose record cannot be read, is KEPT and counted here
+    (n_near_empty_unknown_kept): e3_probabilities already reports the genomes it cannot read, and
+    refusing one for a record we could not judge would hide a missing record behind this rule.
+
+    `exempt`: ids this rule must never drop -- the BUILT REPS, exactly as the vote exempts them
+    (consensus_vote.split_near_empty). A rep is in its own neighbour list and may hold its own
+    species slot, so dropping it here would price the genome from fewer relatives than the vote
+    voted with, which is the opposite of what this filter is for.
+
+    'refused_near_empty_weight_share' here is the share of THIS pricing's neighbour weight (E3's
+    reps_first=True list, after the source gate); the vote's field of the same name is the share
+    of the vote's own neighbour weight before any filter. The two lists differ, so the two numbers
+    are not expected to be equal. 'n_members_refused_near_empty' counts what this filter took out
+    of the clade list, before E3's own check for members with an empty key set.
+    """
+    import consensus_vote as CV
+    if CV.check_near_empty(near_empty) == "keep":
+        return list(neighbours), list(members or ()), {}
+    unknown = []
+    keep_always = {str(g) for g in exempt or ()}
+
+    def ok(gid):
+        if str(gid) in keep_always:
+            return True
+        try:
+            return not store.is_near_empty(str(gid))
+        except (F.MissingGenome, F.BadRecord):
+            unknown.append(str(gid))
+            return True
+    nb = [(g, w) for g, w in neighbours if ok(g)]
+    mem = [g for g in (members or ()) if ok(g)]
+    wt = sum(float(w) for _g, w in neighbours)
+    w_ref = wt - sum(float(w) for _g, w in nb)
+    return nb, mem, {
+        "near_empty": "drop",
+        "n_neighbours_refused_near_empty": len(neighbours) - len(nb),
+        "n_members_refused_near_empty": len(members or ()) - len(mem),
+        "refused_near_empty_weight_share": (w_ref / wt) if wt else 0.0,
+        "n_near_empty_unknown_kept": len(unknown),
+    }
+
+
 def resolve_feature_keys(genome_obj, key=KEY_DEFAULT, wide_hypothetical=False):
     """{fid: frozenset of key values} for a built genome's features, and the counts.
 
@@ -861,7 +935,7 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
                  min_n=MIN_N, dedup="species", K=K, tau=TAU, alpha=ALPHA, taxdb=None,
                  built_ids=None, hits_used=HITS_USED, digests=None, strict=False,
                  exclude_species=None, exclude_genomes=None, exclude_genus=None,
-                 sources_allowed=None):
+                 sources_allowed=None, near_empty=None):
     """Price one built genome with E3 in the function namespace, in place: PE.reweight_asv's
     contract and diagnostics, with the feature's own function strings as the key.
 
@@ -878,6 +952,10 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
     clade members whose annotation source the build does not accept, so the pricing reads the
     relatives the vote read (filter_by_source; counted in the diagnostics). None (every caller
     before the switch existed) filters nothing.
+
+    near_empty (the build's --content-near-empty) does the same for the relatives whose record is
+    near-empty (filter_near_empty); None or 'keep' filters nothing. A built REP that is
+    near-empty is left alone, as in the vote: the genome is made of it.
 
     Returns (diagnostics, replaced) -- replaced = {fid: the probability E3 overwrote}. Raises
     function_strings.MissingGenome / KeyNotCarried for a built rep the key source cannot answer
@@ -912,7 +990,7 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
         reps_not_built, anchor_built = None, None
     # the reps this genome's content came from must be in the key source (see require_records):
     # pricing a genome whose own record is absent would read it as a genome with no genes
-    require_records(store, built, key, what="built rep")
+    require_records(store, built, key, what="built rep", sources=sources_allowed)
     anchor = prior_anchor(rec, built_ids)
     cat = _as_catalogue(catalogue)
     rank, mem = clade_members(anchor, cat, taxdb=taxdb, exclude_species=exclude_species,
@@ -921,6 +999,8 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
     sdiag = {}
     if sources_allowed is not None:
         nb, mem, sdiag = filter_by_source(nb, mem, store, sources_allowed)
+    nb, mem, ndiag = filter_near_empty(nb, mem, store, near_empty, exempt=built)
+    sdiag = {**sdiag, **ndiag}
     fk, counts = resolve_feature_keys(genome_obj, key=key)
     q, ediag = e3_probabilities(fk, nb, mem, store, key=key, alpha=alpha, strict=strict)
     diag = {**base, **sdiag, "dedup": dedup, "K": K, "tau": tau, "alpha": alpha,

@@ -537,6 +537,25 @@ class TaxdumpDomains:
             return None
         return have or (self._cache_meta or {}).get("taxdump")
 
+    def _meta_out(self):
+        """The _meta save() writes, which save_if_changed compares with the loaded map's: the
+        rule, the stamp _map_stamp reports (the merged.dmp marker included) and the map's size."""
+        return {"rule": DOMAIN_FILTER_RULE,
+                "taxdump": self._map_stamp(),
+                "n_taxids": len(self._map)}
+
+    def save_if_changed(self, path=None):
+        """save(), unless the map file would come out as it is: the run read the map it loaded
+        (no taxid newly resolved) and its _meta (rule, taxdump stamp, size) is unchanged. A build
+        that only reads a shared map then leaves the file, and its mtime, as they were. Returns
+        the path written, or None."""
+        path = path or self.cache_path
+        if (path and self.n_resolved == 0 and self._cache_meta is not None
+                and os.path.abspath(path) == os.path.abspath(self.cache_path or "")
+                and os.path.exists(path) and self._meta_out() == self._cache_meta):
+            return None
+        return self.save(path)
+
     def save(self, path=None):
         """Write the taxid -> (domain, species) map (atomically). Returns the path."""
         path = path or self.cache_path
@@ -549,9 +568,7 @@ class TaxdumpDomains:
         # here, so each entry written under the marker was resolved with merged.dmp in this run,
         # comes from a map that carries the marker, or is of a taxid that is not retired. A map
         # with no stamp read where no dump was keeps no stamp.
-        out = {"_meta": {"rule": DOMAIN_FILTER_RULE,
-                         "taxdump": self._map_stamp(),
-                         "n_taxids": len(self._map)},
+        out = {"_meta": self._meta_out(),
                "taxids": {k: self._map[k] for k in sorted(self._map, key=int)}}
         tmp = f"{path}.tmp.{os.getpid()}"
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
@@ -1412,7 +1429,8 @@ def _hyp_key(value, key, wide):
 
 
 def function_gene_provider(key="role", store=None, *, dirs=None, index=None, strict=True,
-                           hypothetical="keep", wide=True, fetch_dir=None, log=None):
+                           hypothetical="keep", wide=True, fetch_dir=None, log=None,
+                           accept=("bvbrc",)):
     """Return a ``genome_id -> frozenset(function-string keys)`` gene_provider over the fv1
     function-string store (``function_strings.FunctionStore``), for selection runs keyed on
     function strings instead of PGFams.
@@ -1441,8 +1459,14 @@ def function_gene_provider(key="role", store=None, *, dirs=None, index=None, str
     wide          with 'drop' / 'split', use the pilot's wider rule (anything ending in
                   'hypothetical protein', incl. 'FIG00438003: hypothetical protein'); False =
                   function_maps' exact rule.
+    accept        the annotation sources of the marked record directories the store reads
+                  (function_strings.FunctionStore(accept=...)): the default ('bvbrc',) skips a
+                  RASTtk (local) directory, so a selection is the BV-BRC one unless the build
+                  accepts 'rasttk_local' among its content sources, when the re-annotated genomes
+                  are selected on their RASTtk (local) gene sets. An open `store` is used as it is.
 
-    The returned provider carries ``.key``, ``.store``, ``.count`` (genome_id -> len, or None for
+    The returned provider carries ``.key``, ``.overlay`` (store.overlay_sources: the sources of
+    the marked directories it reads, () for none), ``.store``, ``.count`` (genome_id -> len, or None for
     a genome it could not answer, which gene_count_from_provider picks up), ``.cache``
     ({gid: frozenset, or None for such a genome}) and ``.report()`` (the keys, the hypothetical
     mode, how many genomes were answered, and the missing / empty / unavailable genome ids).
@@ -1468,7 +1492,7 @@ def function_gene_provider(key="role", store=None, *, dirs=None, index=None, str
     st = store if store is not None else _F.FunctionStore(
         dirs if dirs is not None else _F.DEFAULT_DIRS,
         index if index is not None else _F.DEFAULT_INDEX,
-        fetch_dir=fetch_dir, log=(log if log is not None else (lambda *_a: None)))
+        fetch_dir=fetch_dir, log=(log if log is not None else (lambda *_a: None)), accept=accept)
     cache, unknown = {}, {"missing": set(), "empty": set(), "unavailable": set()}
 
     def _keys(gid):
@@ -1517,11 +1541,15 @@ def function_gene_provider(key="role", store=None, *, dirs=None, index=None, str
         return None if v is None else len(v)
 
     def report():
-        return {"key": key, "hypothetical": hypothetical, "wide": bool(wide), "strict": bool(strict),
-                "genomes_answered": sum(1 for v in cache.values() if v is not None),
-                **{k: sorted(v) for k, v in unknown.items()}}
+        out = {"key": key, "hypothetical": hypothetical, "wide": bool(wide), "strict": bool(strict),
+               "genomes_answered": sum(1 for v in cache.values() if v is not None),
+               **{k: sorted(v) for k, v in unknown.items()}}
+        if st.overlay_sources or st.skipped_dirs:       # only when a marked directory is listed
+            out.update(overlay=list(st.overlay_sources), skipped_dirs=list(st.skipped_dirs))
+        return out
 
     provider.key = key
+    provider.overlay = st.overlay_sources
     provider.store = st
     provider.cache = cache
     provider.count = count
@@ -1667,7 +1695,7 @@ def main():
     _dedup_merged_from(repair.paths[2])
     if dom is not None:
         hits = dom.filter_hits(hits)
-        dom.resolver.save()
+        dom.resolver.save_if_changed()
     gene_data, fn_meta = "estimated", None
     if args.gene_provider == "functions":
         gp = function_gene_provider(

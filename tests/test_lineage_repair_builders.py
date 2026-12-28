@@ -174,7 +174,7 @@ def test_the_repair_runs_before_the_domain_filter(tmp_path):
     class Filter:
         class resolver:
             @staticmethod
-            def save():
+            def save_if_changed():
                 seen.append("saved")
 
         @staticmethod

@@ -1,0 +1,264 @@
+{
+ "a": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged",
+ "b": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_ffcheck",
+ "results": [
+  {
+   "table": "recruit/contig_assignments.pregate.tsv",
+   "status": "equal",
+   "n_a": 84085,
+   "n_b": 84085,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/contig_assignments.tsv",
+   "status": "differ",
+   "n_a": 84085,
+   "n_b": 84085,
+   "only_a": 835,
+   "only_b": 835,
+   "header_equal": true,
+   "examples_only_a": [
+    "R2_restored_D_shore__unbinned|NODE_2451_length_13456_cov_1.626379\t13456\tR2_restored_D_shore__maxbin2.Bin.024\t0.99412\t0.995764\t\t-0.674669\t0.482522\tGATE_REVERTED\trecruit-qc gate reverted R2_restored_D_shore__maxbin2.Bin.024: contamination +2.20 > 1.0 (step 6: RECRUITED via grouped reference 2497613.48",
+    "R2_restored_D_shore__unbinned|NODE_2498_length_13204_cov_2.771278\t13204\tR2_restored_D_shore__rf.cc1000_Q.cc.77\t0.998872\t0.893896\t\t-1.409527\t0.114072\tGATE_REVERTED\trecruit-qc gate reverted R2_restored_D_shore__rf.cc1000_Q.cc.77: contamination +1.31 > 1.0 (step 6: RECRUITED via grouped reference 18692",
+    "R2_restored_D_shore__unbinned|NODE_2921_length_11580_cov_3.992404\t11580\tR2_restored_D_shore__maxbin2.Bin.024\t0.98353\t0.855009\t\t-0.173039\t2.27643\tGATE_REVERTED\trecruit-qc gate reverted R2_restored_D_shore__maxbin2.Bin.024: contamination +2.20 > 1.0 (step 6: RECRUITED via grouped reference 2497613.48:"
+   ],
+   "examples_only_b": [
+    "R2_restored_D_shore__unbinned|NODE_2451_length_13456_cov_1.626379\t13456\tR2_restored_D_shore__maxbin2.Bin.024\t0.99412\t0.995764\t\t-0.674669\t0.482522\tGATE_REVERTED\trecruit-qc gate reverted R2_restored_D_shore__maxbin2.Bin.024: contamination +1.74 > 1.0 (step 6: RECRUITED via grouped reference 2497613.48",
+    "R2_restored_D_shore__unbinned|NODE_2498_length_13204_cov_2.771278\t13204\tR2_restored_D_shore__rf.cc1000_Q.cc.77\t0.998872\t0.893896\t\t-1.409527\t0.114072\tGATE_REVERTED\trecruit-qc gate reverted R2_restored_D_shore__rf.cc1000_Q.cc.77: contamination +1.05 > 1.0 (step 6: RECRUITED via grouped reference 18692",
+    "R2_restored_D_shore__unbinned|NODE_2921_length_11580_cov_3.992404\t11580\tR2_restored_D_shore__maxbin2.Bin.024\t0.98353\t0.855009\t\t-0.173039\t2.27643\tGATE_REVERTED\trecruit-qc gate reverted R2_restored_D_shore__maxbin2.Bin.024: contamination +1.74 > 1.0 (step 6: RECRUITED via grouped reference 2497613.48:"
+   ]
+  },
+  {
+   "table": "recruit/membership_gated.tsv",
+   "status": "equal",
+   "n_a": 18307,
+   "n_b": 18307,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/call_evidence.tsv",
+   "status": "equal",
+   "n_a": 12636,
+   "n_b": 12636,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/read_assignments.parquet",
+   "status": "equal",
+   "n_a": 13848699,
+   "n_b": 13848699,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/pool.tsv",
+   "status": "equal",
+   "n_a": 83084,
+   "n_b": 83084,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/e1/hits.paf.gz",
+   "status": "equal",
+   "n_a": 1572329,
+   "n_b": 1572329,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/e2/hits.tsv.gz",
+   "status": "equal",
+   "n_a": 9906,
+   "n_b": 9906,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/routing.tsv",
+   "status": "equal",
+   "n_a": 83084,
+   "n_b": 83084,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clusters/work/contigs.paf.gz",
+   "status": "equal",
+   "n_a": 1425008,
+   "n_b": 1425008,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clusters/work/targets.tsv",
+   "status": "equal",
+   "n_a": 12844,
+   "n_b": 12844,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/mag_credit.tsv",
+   "status": "equal",
+   "n_a": 41,
+   "n_b": 41,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/clusters.tsv",
+   "status": "equal",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/greedy_map.tsv",
+   "status": "equal",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/fragment_clusters.parquet",
+   "status": "equal",
+   "n_a": 13735741,
+   "n_b": 13735741,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/a1_fragments.parquet",
+   "status": "equal",
+   "n_a": 100080,
+   "n_b": 100080,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/b1_fragments.parquet",
+   "status": "equal",
+   "n_a": 367,
+   "n_b": 367,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "pool/cluster_qc.tsv",
+   "status": "differ",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 5,
+   "only_b": 5,
+   "header_equal": true,
+   "examples_only_a": [
+    "44\tR2_restored_D_shore__greedy.0044\tgenus\t4171\t142\t344565\t4029\tFAILED_QC\tcluster_genome;tier:genus\t\t\t3034171.37\tspecific\t8.53\t0.13\t1\t0.13\t0\t0\t2350",
+    "61\tR2_restored_D_shore__greedy.0061\tgenus\t2629\t17\t40229\t2612\tFAILED_QC\tcluster_genome;tier:genus\t\t\t1383812.3\tspecific\t2.87\t0.0\t0\t1.0\t0\t0\t2439",
+    "138\tR2_restored_D_shore__greedy.0138\tgenus\t1678\t16\t53813\t1662\tFAILED_QC\tcluster_genome;tier:genus\t\t\t3108497.4\tspecific\t4.28\t0.0\t1\t0.13\t0\t0\t3826"
+   ],
+   "examples_only_b": [
+    "44\tR2_restored_D_shore__greedy.0044\tgenus\t4171\t142\t344565\t4029\tFAILED_QC\tcluster_genome;tier:genus\t\t\t3034171.37\tspecific\t8.6\t0.13\t1\t0.13\t0\t0\t2350",
+    "61\tR2_restored_D_shore__greedy.0061\tgenus\t2629\t17\t40229\t2612\tFAILED_QC\tcluster_genome;tier:genus\t\t\t1383812.3\tspecific\t2.86\t0.0\t0\t1.0\t0\t0\t2439",
+    "138\tR2_restored_D_shore__greedy.0138\tgenus\t1678\t16\t53813\t1662\tFAILED_QC\tcluster_genome;tier:genus\t\t\t3108497.4\tspecific\t4.34\t0.0\t1\t0.13\t0\t0\t3826"
+   ]
+  },
+  {
+   "table": "pool/greedy_fold.tsv",
+   "status": "equal",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clearinghouse/contig_calls.tsv",
+   "status": "missing",
+   "in_a": true,
+   "in_b": false
+  },
+  {
+   "table": "clearinghouse/reads/profile_joint.tsv",
+   "status": "equal",
+   "n_a": 158,
+   "n_b": 158,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clearinghouse/reads/read_taxonomy.tsv",
+   "status": "equal",
+   "n_a": 256,
+   "n_b": 256,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clusters/work/reads.paf.gz",
+   "status": "equal",
+   "n_a": 48476603,
+   "n_b": 48476603,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/synth genomes",
+   "status": "differ",
+   "n_a": 1279,
+   "n_b": 1279,
+   "only_a": 0,
+   "only_b": 0,
+   "both": 1279,
+   "both_files_equal": 1161,
+   "both_differ": 118,
+   "examples_differ": [
+    "R2_restored_D_shore__frag.1094.9",
+    "R2_restored_D_shore__frag.1121016.3",
+    "R2_restored_D_shore__frag.113395.3",
+    "R2_restored_D_shore__frag.1168035.3",
+    "R2_restored_D_shore__frag.1219356.5"
+   ],
+   "files_linked": 4644,
+   "b_reused": 1161,
+   "b_status": {
+    "built": 1279
+   },
+   "masked": {
+    "n": 118,
+    "masked_equal": 118,
+    "content_differ": 0,
+    "taxonomies_differ": 0,
+    "domain_changes": {},
+    "scientific_name_changed": 0,
+    "taxonomy_changed": 0,
+    "examples_content_differ": [],
+    "content_differ_files": {}
+   }
+  }
+ ]
+}

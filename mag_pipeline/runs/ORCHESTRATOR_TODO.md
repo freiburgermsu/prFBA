@@ -2014,3 +2014,26 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - 11:01 AM: FF part of R2_restored_H2O done (66 min, rc 0); its pull waits for VALIDATED. ff_lanes 1 -> 2 (FF load 1.9/32, 88 GB available) so FF runs a second row's FF part meanwhile; nothing of FF enters FM before VALIDATED.
 - ~11:45 AM: second check wf_d5dde128-a17 (closure 17/21 closed, the rest = the commit + wording; numbers all reproduced; deletion plan safe) and recount wf_b8600df3-c73. NEW: "12% of the step-8 contig map" counts lines renamed by pool index; by contig name 1.9% (29,903 of 1,555,973), 2,071 of 23,511 contigs with hits in both change some line (part J, recomputed twice independently). Manuscript (prFBA.tex 3011, 3038) and slides (slide 75, contig_map_share) sessions told ~11:45 AM. Kept the control's clusters/work/{contigs.paf.gz,pool.npz} (313 MB, hard links) at /mnt/hot/magp_rf/gate_R2D_kept/ so part J stays reproducible. Next: commit + push records, then delete the four runs.
 - 12-28 11:43-11:45 AM CST: the FOUR covered test runs DELETED (Andrew 1:09 AM item 5): rf_control_e1pinned, rf_control_pinned, rf_pinned_reuse, rf_control (run folder, then /mnt/hot folder; a /proc + ps check before each rm; a peer's part-J recount held rf_control until ~11:42). Records were committed first (a266241). After: 8 paths gone, kept runs present, no broken symlink in production/.rf_merged/.rf/.rf_ffcheck, gate_R2D_kept sha256 = manifest. df: +4.8 GB on /, +46.0 GB on /mnt/hot (lanes writing meanwhile). Manuscript fc1df4e (11:41 AM, replaces f5be498) and slide 75 now give 1.9% by contig name; both recounted part J independently. Slides' rf_merge_constants.py reads gate_R2D/raw_run_residue_more.json + rf_merge_constants_2026-12-28.json (both tracked). STILL waiting on Andrew: R2D.rf, .headerC, .rfprep/.plan, poplar rf_control copy (83 MiB).
+
+### 2026-12-28 ~2:15 PM CST: FM network outage, poplar down, FF check NOT VALIDATED (MAG pipeline session)
+- 12:11-12:15 PM: FM's network dropped (tailscale/DERP timeouts); every ssh master died. poplar's login needs Andrew
+  (tmux poplar-conn on FM: Enter, password + Duo); batch-mode ssh is refused until then. Pushed to Andrew 2:05 PM.
+- Lanes reaching the poplar contig search stop with "FAILED: poplar mkdir" (rc 5) after steps 6 to the pool are done:
+  SF2_A_H2O 12:29, R1_A_H2O 13:08, R1_B_D1 13:31, R2A_A_D1 13:49 (HANDLED=bad in the running queue). PAUSE removed by
+  the "FM contact" session ~1:41 PM and by me 1:51 PM. Since 2:09 PM unit magp-rfpoplar-pause
+  (runs/salterns_rf/queue_2026-12-28/poplar_pause.sh, log poplar_pause.log) removes PAUSE only after a lane whose own
+  last line is "FAILED: poplar mkdir"; any other failure keeps PAUSE and ends it; it ends when poplar answers.
+  WHEN POPLAR IS BACK: stop magp-rfqueue (running lanes are their own units and are taken over), restart
+  `systemd-run --user --unit magp-rfqueue -p LimitNOFILE=1048576 --working-directory=$HOME/Documents/prFBA bash
+  mag_pipeline/tools/rf_queue.sh mag_pipeline/runs/salterns_rf/queue_2026-12-28` (rf_queue.sh unchanged since 1:59 AM);
+  the failed rows resume with finished stages skipped (each still waits for a heavy slot).
+- FF check (R2_restored_D_shore.rf_ffcheck): pull redone 1:44 PM, compared 1:46-1:59 PM. NOT_VALIDATED written 2:03 PM.
+  Criterion 1 fails only on CheckM2 tables (recruit/contig_assignments.tsv reason text, 835 rows; pool/cluster_qc.tsv,
+  5 completeness values): CheckM2 1.1.0 lists its protein files with os.listdir, ext4 order differs per file system,
+  DIAMOND chunks of 250 differ (0/13 equal). Criterion 4 fails: snapshot links behind cache/genomes dangled on FF (109
+  extra rebuilds, equal output). Note: analysis/refine_first_merge/FF_CHECK_RESULT.md/.pdf; records gate_R2D/ff_check/.
+  R2_B_H2O and R2_restored_H2O ended before their pull (2:04/2:05 PM), units reset, rows back to FM's queue (not yet
+  reached by it), driver ended 2:06 PM; FF idle. ff_2026-12-28/{STOP,NOT_VALIDATED} stay.
+- NEXT (FF): FF runs only CheckM2-free stages (steps 7, 8, greedy); FM runs step 6, pool, clearinghouse. Needs the
+  mirror fix (snapshot links), the gap-script fix and a new dated check folder with criteria declared first.
+- Open for Andrew: poplar login; delete .rf (24 GB hot + 1.6 GB /), .headerC, .rfprep/.plan, poplar rf_control copy?

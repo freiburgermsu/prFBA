@@ -1,0 +1,8 @@
+FF check of 2026-12-28 (gate sample R2_restored_D_shore.rf_ffcheck vs FM's R2_restored_D_shore.rf_merged): NOT VALIDATED.
+Written 2026-12-28, 2:03 PM CST, by the MAG pipeline session, under the criteria declared at about 10:20 AM (VALIDATION_CRITERIA.md).
+Criterion 1 fails: recruit/contig_assignments.tsv (835 rows, reason text of three gate-reverted MAGs) and pool/cluster_qc.tsv (5 clusters, completeness) differ.
+Both are CheckM2 numbers. CheckM2 1.1.0 takes its protein files in os.listdir order, which on ext4 differs between FF's disk and FM's, and DIAMOND's hits depend on which genomes share a chunk.
+Every other table, every step-7 genome and the 48-million-line read map are equal.
+Criterion 4 fails as declared: FF lacked the older-snapshot links behind mag_pipeline/cache/genomes (109 extra rebuilds, equal output) and the snapshot paths in the production target list (same files by fallback).
+Consequence: nothing of FF enters FM's runs; the FF lanes waiting for the pull end before it, and their rows go back to FM's queue.
+Evidence and proposal: mag_pipeline/analysis/refine_first_merge/FF_CHECK_RESULT.md (records in gate_R2D/ff_check/ there).

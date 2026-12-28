@@ -224,7 +224,7 @@ def test_records_out_of_their_directory_kind_are_bad(dirs, tmp_path):
         F.FunctionStore([str(stray)], None, log=None).keys(GID, "string")
     shutil.copy(F.record_path(plain, "562.78"), F.record_path(rtl, "562.78"))   # fv1 in an overlay
     with pytest.raises(F.BadRecord, match="does not go there"):
-        F.FunctionStore([rtl], None, log=None, accept=BOTH).keys("562.78", "string")
+        F.FunctionStore([rtl], None, log=None, accept=("rasttk_local",)).keys("562.78", "string")
 
 
 def test_index_keys_overlay_rows_apart_from_the_path(dirs, tmp_path):

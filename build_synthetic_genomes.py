@@ -792,9 +792,13 @@ CONTENT_MODES = ("union", "vote")
 CONTENT_KEY_DEFAULT = "pgfam"
 CONTENT_KEYS = ("pgfam", "string", "role")
 # Which annotation sources a function-string vote accepts among its relatives
-# (consensus_vote.SOURCES_DEFAULT / genome_source.SOURCES). BV-BRC only is the shipped set, so a
-# record store that also holds SEED-annotated genomes changes nothing unless --content-sources
-# asks for them; the PGFam key accepts no other source (the PGFam cache holds none).
+# (consensus_vote.SOURCES_DEFAULT / genome_source.SOURCES). BV-BRC only is the shipped set: a
+# SEED-annotated relative is refused (counted, n_refused_source) unless --content-sources asks
+# for it, and a built rep whose winning record is not of an accepted source stops the vote, which
+# keeps the union genome with the reason (consensus_vote.vote_strings, FunctionStore.require(
+# sources=)); a BV-BRC record store holds no other record, so the shipped builds never meet it.
+# A marked RASTtk (local) directory is skipped unless the sources accept it. The PGFam key
+# accepts no other source (the PGFam cache holds none).
 CONTENT_SOURCES_DEFAULT = ("bvbrc",)
 CONTENT_SOURCE_SETS = {"bvbrc": ("bvbrc",), "bvbrc+seed": ("bvbrc", "seed"),
                        "bvbrc+rasttk_local": ("bvbrc", "rasttk_local")}
@@ -1476,7 +1480,7 @@ class ContentContext:
         CV, out = _cv(), []
         for i, g in enumerate(ids):
             if self.store.provenance(g)["source"] == "rasttk_local":
-                dicts[i] = CV.rasttk_rep_dict(dicts[i], self.store)
+                dicts[i] = CV.rasttk_rep_dict(dicts[i], self.store, steps=self.rasttk_steps)
                 out.append(g)
         return out
 
@@ -2231,10 +2235,12 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
         taxonomy_output_dir="taxonomies", genome_output_dir="genome_objects", verbose=False)
 
     ct_diag, ct_extra = None, None
+    n_weak_union = 0
     if rtl_reps:
         # the merge drops a feature's naming step: put the kmer_v1 warning back on the union
         # genome (the vote genome's features carry their own), and keep genome_objects/ in step
-        if _cv().mark_weak_rasttk(synth, [sources[ok.index(g)] for g in rtl_reps]):
+        n_weak_union = _cv().mark_weak_rasttk(synth, [sources[ok.index(g)] for g in rtl_reps])
+        if n_weak_union:
             _dump_json(synth, os.path.join("genome_objects", f"{asv}.json"))
     if content is not None and content.vote:
         CV = _cv()
@@ -2256,6 +2262,10 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
                 ct_diag["content_key"] = content.key
         if rtl_reps is not None:        # applied or not: the union genome was merged from them too
             ct_diag["rasttk_local_reps"] = list(rtl_reps)
+            if not ct_diag.get("applied"):
+                # the union genome kept: the features mark_weak_rasttk warned, which the
+                # uploader's feature gate checks as it checks a vote genome's count
+                ct_diag["n_values_kmer_v1"] = n_weak_union
         if content.key != CONTENT_KEY_DEFAULT and not (synth.get("features") or ()):
             # an empty genome is never a build: the vote found nothing AND the union genome it
             # fell back to has no feature either. Leave nothing of it behind, and fail the ASV

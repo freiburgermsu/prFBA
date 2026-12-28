@@ -302,33 +302,42 @@ def vote_applied(entry_content):
     return bool((entry_content or {}).get("applied"))
 
 
-def genome_sources(content, entry_content=None):
+def genome_sources(content, entry_content=None, genomes=None):
     """The annotation sources behind ONE genome of a function-string build, from its manifest entry
     'content' (or the sources the build declares, without one): its references' BV-BRC
     annotation, 'seed' when a SEED-annotated relative voted on it, and 'rasttk_local' when a
     RASTtk (local)-named relative voted on it or a reference was read as its RASTtk (local)
-    record."""
+    record. `genomes`: its built references (manifest entry 'genomes'); when every one of them was
+    read as its RASTtk (local) record and no BV-BRC-annotated neighbour voted, the genome holds no
+    BV-BRC name and 'bvbrc' is not among its sources (without `genomes` it always is)."""
     if entry_content is None:
         return CV.content_sources_of(content)
     kept = entry_content["n_kept_by_source"] if vote_applied(entry_content) else {}
     # a reference read as its RASTtk (local) record gives its genes under that annotation, in the
     # vote genome and in the union genome alike
-    own = {"rasttk_local"} if rasttk_reps_of(entry_content) else set()
-    return tuple(sorted({"bvbrc", *own, *(s for s, n in kept.items() if n)}))
+    reps = set(rasttk_reps_of(entry_content))
+    own = {"rasttk_local"} if reps else set()
+    all_rtl = bool(reps) and genomes is not None and {str(g) for g in genomes} <= reps
+    return tuple(sorted({*(() if all_rtl else ("bvbrc",)), *own,
+                         *(s for s, n in kept.items() if n)}))
 
 
-def string_functions_text(content, entry_content=None):
+def string_functions_text(content, entry_content=None, genomes=None):
     """P.functions_description for a function-string build (or one of its genomes, with its
-    entry 'content'): the annotations the functions come from, and what a feature holds. The
-    union genome of such a build is made of its references' BV-BRC dicts, whole strings."""
+    entry 'content' and built references `genomes`): the annotations the functions come from
+    (genome_sources), and what a feature holds. The union genome of such a build is made of its
+    references' whole strings: their BV-BRC dicts, or the names of a reference read as its RASTtk
+    (local) record."""
+    srcs = genome_sources(content, entry_content, genomes)
+    if "bvbrc" in srcs:
+        out = P.FUNCTIONS_BVBRC + "".join(
+            f"; and {t}" for s, t in (("seed", FUNCTIONS_SEED), ("rasttk_local", FUNCTIONS_RASTTK_LOCAL))
+            if s in srcs)
+    else:       # every reference read as its RASTtk (local) record, and no BV-BRC voter
+        out = f"RASTtk (local) names only: {FUNCTIONS_RASTTK_LOCAL}" + (
+            f"; and {FUNCTIONS_SEED}" if "seed" in srcs else "")
     if entry_content is not None and not vote_applied(entry_content):
-        return P.FUNCTIONS_BVBRC + (f"; and {FUNCTIONS_RASTTK_LOCAL}"
-                                    if rasttk_reps_of(entry_content) else "")
-    out = P.FUNCTIONS_BVBRC
-    if "seed" in genome_sources(content, entry_content):
-        out += f"; and {FUNCTIONS_SEED}"
-    if "rasttk_local" in genome_sources(content, entry_content):
-        out += f"; and {FUNCTIONS_RASTTK_LOCAL}"
+        return out
     return out + ("; a string that names several functions is split into its single functions, "
                   f"one feature each, {SPELLING}" if CV.content_key_of(content) == "role" else
                   "; one feature per string")
@@ -365,14 +374,15 @@ def string_estimator_tag(content, entry_pfunc, entry_content):
     return f"the vote's q ({pricing} not applied: {(entry_pfunc or {}).get('reason')})"[:200]
 
 
-def function_annotation_text(content, entry_content):
+def function_annotation_text(content, entry_content, genomes=None):
     """ws metadata 'function_annotation' of one genome of a function-string build: whose
-    annotation its functions come from, with the SEED-annotated share when it has one."""
+    annotation its functions come from, with the SEED-annotated share when it has one.
+    `genomes`: its built references (manifest entry 'genomes'), for genome_sources."""
     only = "BV-BRC PATRIC (RASTtk) only"
     if CV.content_sources_of(content) == ("bvbrc",):
         return only
     if "rasttk_local" in CV.content_sources_of(content):
-        return rasttk_annotation_text(entry_content, only)
+        return rasttk_annotation_text(entry_content, only, genomes, content)
     if not vote_applied(entry_content):
         return f"{only} (union genome: the vote was not applied)"
     kept = entry_content["n_kept_by_source"]
@@ -383,19 +393,21 @@ def function_annotation_text(content, entry_content):
             f"{entry_content['n_values_from_seed_relatives']} of {entry_content['n_functions']}")
 
 
-def rasttk_annotation_text(entry_content, only):
+def rasttk_annotation_text(entry_content, only, genomes=None, content=None):
     """function_annotation_text for a build that reads RASTtk (local) records."""
     reps = rasttk_reps_of(entry_content)
     rep_text = (f"; references read as their RASTtk (local) names: {len(reps)}" if reps else "")
+    both = ("BV-BRC PATRIC (RASTtk) and RASTtk (local)"
+            if "bvbrc" in genome_sources(content, entry_content, genomes) else "RASTtk (local) only")
     if not vote_applied(entry_content):
-        return (f"{only if not reps else 'BV-BRC PATRIC (RASTtk) and RASTtk (local)'} (union "
-                f"genome: the vote was not applied){rep_text}")
+        return (f"{only if not reps else both} (union genome: the vote was not applied)"
+                f"{rep_text}")
     kept = entry_content["n_kept_by_source"]
     n_rtl = (entry_content["n_values_from_rasttk_local_relatives"]
              + entry_content["n_values_from_rasttk_local_reps"])
     if not kept.get("rasttk_local") and not reps:
         return f"{only} (no RASTtk (local)-named genome among this ASV's voting neighbours)"
-    return (f"BV-BRC PATRIC (RASTtk) and RASTtk (local); RASTtk (local)-named voting neighbours: "
+    return (f"{both}; RASTtk (local)-named voting neighbours: "
             f"{kept.get('rasttk_local', 0)} of {sum(kept.values())}{rep_text}; functions with a "
             f"RASTtk (local) gene id: {n_rtl} of {entry_content['n_functions']}, "
             f"{entry_content['n_values_kmer_v1']} of them kmer_v1 names")
@@ -500,7 +512,8 @@ def to_kbase_genome(g, *, asv, sel, man, commit, keep_extra_keys=True, pfunc_met
     m_content = (man or {}).get("content")
     vote_on = is_vote_build(content) and vote_applied(m_content)
     strings = is_string_build(content)
-    fdesc = (string_functions_text(content, m_content or {}) if strings else
+    fdesc = (string_functions_text(content, m_content or {}, (man or {}).get("genomes"))
+             if strings else
              P.functions_description(annotation_meta(annotation)))
     if not g.get("ontology_events"):
         if strings:
@@ -652,7 +665,8 @@ def ws_meta(asv, sel, man, commit, rel_ab, pfunc_meta=None, annotation=None, con
         m["gene_content"] = (f"consensus vote ({content})" if mc.get("applied") else
                              f"union (vote not applied: {mc.get('reason')})")[:800]
     if strings:
-        m["function_annotation"] = function_annotation_text(content, (man or {}).get("content"))
+        m["function_annotation"] = function_annotation_text(content, (man or {}).get("content"),
+                                                            (man or {}).get("genomes"))
     elif P.is_bvbrc_only_build(annotation_meta(annotation)):   # stamped builds only
         m["function_annotation"] = "BV-BRC PATRIC (RASTtk) only"
     return {k: v for k, v in m.items() if v not in (None, "None")}
@@ -693,7 +707,7 @@ def relative_external_data(gid, source):
 
 def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=None,
                   annotation=None, content=None, entry_content=None, donor_genomes=None,
-                  relatives=None, gene_data="bvbrc"):
+                  relatives=None, gene_data="bvbrc", genomes=None):
     """pfunc_meta: the manifest _meta['pfunc']; for an E3 build it is recorded as
     method_params[0]['feature_probability'] (estimator, parameters, gating rule, code sha256
     and git state, counts). A k/n build's provenance is unchanged. annotation: the manifest
@@ -797,8 +811,9 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
                        for g in donors if g not in reps)
     if strings:                 # this genome's own sources, not every one the build declares
         out[0]["method_params"][0]["function_annotation"] = GS.annotation_stamp(
-            genome_sources(content, entry_content or {}))
-        out[0]["description"] += "; functions: " + string_functions_text(content, entry_content or {})
+            genome_sources(content, entry_content or {}, genomes))
+        out[0]["description"] += "; functions: " + string_functions_text(content, entry_content or {},
+                                                                         genomes)
     elif P.is_bvbrc_only_build(annotation_meta(annotation)):
         out[0]["method_params"][0]["function_annotation"] = annotation
         out[0]["description"] += "; functions: " + P.FUNCTIONS_BVBRC
@@ -987,9 +1002,12 @@ def check_entry_content(content, entry_content):
         # a build that reads RASTtk (local) records counts what they gave, and names the
         # references it read as such a record (applied or not: the union genome is theirs too)
         absent += [k for k, t in (("n_values_from_rasttk_local_relatives", int),
-                                  ("n_values_from_rasttk_local_reps", int),
-                                  ("n_values_kmer_v1", int))
+                                  ("n_values_from_rasttk_local_reps", int))
                    if c["applied"] and not isinstance(c.get(k), t)]
+        # the features warned as kmer_v1 names: the vote's count, or the union genome's
+        # (mark_weak_rasttk), which the feature gate compares with the genome
+        if not isinstance(c.get("n_values_kmer_v1"), int):
+            absent.append("n_values_kmer_v1")
         reps = c.get("rasttk_local_reps")
         if not (isinstance(reps, list) and all(isinstance(g, str) and g for g in reps)):
             absent.append("rasttk_local_reps")
@@ -1012,8 +1030,12 @@ def gene_id_violations(genome, genomes, relatives, sources, rasttk_reps=()):
     Returns patric_id_violations' fields plus undeclared {source: n} and, as {genome id: number
     of 'features' that carry one of its genes}, bvbrc_genomes (BV-BRC genes), seed_relatives
     (SEED genes) and rasttk_local_genomes (RASTtk (local) genes), and kmer_v1_warned, the
-    'features' carrying the kmer_v1 warning."""
+    'features' carrying the kmer_v1 warning. The warning (WEAK_WARNING) is a violation on an
+    entry that names no RASTtk (local) gene of a listed genome (only such a name can be a kmer_v1
+    one), and on a CDS whose feature (parent_gene) does not carry it, or the reverse."""
     rtl = set(rasttk_reps)
+    warned = {ft.get("id"): WEAK_WARNING in (ft.get("warnings") or ())
+              for ft in genome.get("features") or ()}
     listed = {"bvbrc": {*(set(genomes) - rtl), *relatives}, "seed": set(relatives),
               "rasttk_local": {*rtl, *relatives}}
     held = {s: Counter() for s in GS.SOURCES}
@@ -1022,7 +1044,8 @@ def gene_id_violations(genome, genomes, relatives, sources, rasttk_reps=()):
     for coll in GATE_COLLECTIONS:
         for f in genome.get(coll) or ():
             n_checked += 1
-            if coll == "features" and WEAK_WARNING in (f.get("warnings") or ()):
+            is_weak = WEAK_WARNING in (f.get("warnings") or ())
+            if coll == "features" and is_weak:
                 weak += 1
             ids, why, owners = GS.gene_ids(f), [], set()
             if not ids:
@@ -1046,6 +1069,12 @@ def gene_id_violations(genome, genomes, relatives, sources, rasttk_reps=()):
             if coll == "features":
                 for source, own in owners:
                     held[source][own] += 1
+            if is_weak and not any(src == "rasttk_local" for src, _own in owners):
+                why.append("the kmer_v1 warning on an entry with no RASTtk (local) gene id")
+            parent = f.get("parent_gene") if coll == "cdss" else None
+            if parent is not None and parent in warned and warned[parent] != is_weak:
+                why.append(f"the kmer_v1 warning {'only' if is_weak else 'not'} on the CDS of "
+                           f"feature {parent}")
             if why:
                 n_bad += 1
                 if len(examples) < GATE_EXAMPLES:
@@ -1164,14 +1193,19 @@ def check_string_genome(genome, genomes, relatives, sources, entry_content):
                                                    rtl_reps)
         except ValueError as exc:
             return {"error": str(exc)}
-    elif not res["n_bad"] and res["rasttk_local_genomes"]:
+    elif not res["n_bad"] and "rasttk_local" in sources:
         # the union genome: RASTtk (local) genes only of the references read as such records
-        # (gene_id_violations' lists) and none of their BV-BRC genes; which of its names are
-        # kmer_v1 only the records know, so the builder's own mark (mark_weak_rasttk) stands
+        # (gene_id_violations' lists) and none of their BV-BRC genes, and as many features warned
+        # as kmer_v1 names as the builder's mark_weak_rasttk counted (which of them, only the
+        # records know; gene_id_violations refuses a warning on any other gene)
         mixed = sorted(g for g in res["rasttk_local_genomes"] if g in res["bvbrc_genomes"])
         if mixed:
             return {"error": f"it holds BV-BRC and RASTtk (local) genes of the same genome(s) "
                              f"{', '.join(mixed[:3])}"}
+        want = entry_content.get("n_values_kmer_v1")
+        if res["kmer_v1_warned"] != want:
+            return {"error": f"{res['kmer_v1_warned']} features carry the kmer_v1 warning, the "
+                             f"manifest counts {want} (union genome)"}
     return res
 
 
@@ -1615,7 +1649,8 @@ def main():
                                            pfunc_meta=pfunc_meta, annotation=annotation,
                                            content=content, entry_content=m.get("content"),
                                            donor_genomes=_donor_genomes(gdir, asv, content, m),
-                                           relatives=relatives.get(asv), gene_data=gene_data)}
+                                           relatives=relatives.get(asv), gene_data=gene_data,
+                                           genomes=m.get("genomes"))}
         if nv:
             d = hashlib.sha256(b).hexdigest()
             if d != digests[asv]:           # the file changed after the gate read it

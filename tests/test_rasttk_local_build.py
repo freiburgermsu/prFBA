@@ -57,10 +57,10 @@ def rtl_record(gid, table, vote_steps=F.RASTTK_STEPS):
                                  vote_steps=vote_steps)
 
 
-def make_rtl_world(tmp_path, name="rw", vote_steps=F.RASTTK_STEPS):
+def make_rtl_world(tmp_path, name="rw", vote_steps=F.RASTTK_STEPS, table=None):
     w = TV.make_world(tmp_path, name=name)
     d = w["tmp"] / "rasttk_records"
-    for g, t in RTL.items():
+    for g, t in (table or RTL).items():
         F.write_rasttk_local_record(rtl_record(g, t, vote_steps), str(d))
     w["overlay"] = str(d)
     return w
@@ -150,9 +150,9 @@ def test_a_rasttk_rep_is_its_record_everywhere(rw):
     assert {k: d[k] for k in ("id", "scientific_name", "taxonomy", "gc_content")} == \
         {k: loaded[k] for k in ("id", "scientific_name", "taxonomy", "gc_content")}
     assert [(f["functions"][0], alias(f, "RASTtk_local_id"), f["function_stage"])
-            for f in d["features"]] == [(AB, ["2.1.peg.1"], "kmer_v2"),
-                                        ("Kappa", ["2.1.peg.2"], "kmer_v1"),
-                                        (TV.GD, ["2.1.peg.5"], "kmer_v2")]
+            for f in d["features"]] == [(AB, ["2.1.peg.1"], "kmer_v2"),     # kmer_v2's genes,
+                                        (TV.GD, ["2.1.peg.5"], "kmer_v2"),  # then kmer_v1's
+                                        ("Kappa", ["2.1.peg.2"], "kmer_v1")]
     assert all(not alias(f, "PATRIC_id") and not alias(f, "PGFAM") for f in d["features"])
     assert loaded["features"][0]["aliases"][0][0] == "PATRIC_id"      # the input is untouched
     with pytest.raises(ValueError, match="not RASTtk"):
@@ -332,7 +332,9 @@ def test_the_uploader_gate_passes_the_build_and_reads_its_sources(rw, monkeypatc
     assert "RASTtk (local)" in txt and "1 of 4" not in txt and "2 of them kmer_v1" in txt
     u = man["asv_d6"]["content"]
     assert UP.union_genome_ontology_event("abc", UP.rasttk_reps_of(u))[0].count("6.1") == 1
-    assert "RASTtk" in UP.string_functions_text(man["_meta"]["content"], u)
+    assert UP.FUNCTIONS_RASTTK_LOCAL in UP.string_functions_text(man["_meta"]["content"], u)
+    assert UP.FUNCTIONS_RASTTK_LOCAL not in UP.string_functions_text(       # P.FUNCTIONS_BVBRC
+        man["_meta"]["content"], {**u, "rasttk_local_reps": []})            # says 'RASTtk' too
     assert UP.WEAK_WARNING == F.WEAK_FUNCTION_WARNING
     assert "--content-sources bvbrc+rasttk_local" in UP.string_builder_options(
         man["_meta"]["content"], "functions:role")
@@ -351,19 +353,53 @@ def _tamper(out, asv, fn):
         json.dump(g, fh)
 
 
-@pytest.mark.parametrize("what", ["bvbrc_gene_of_rtl_rep", "warning_dropped", "rep_not_listed",
-                                  "counts", "prov"])
+def _set_warnings(asv, which, colls=("features", "cdss")):
+    """A _tamper function: the kmer_v1 warning exactly on the entries `which(entry)` picks."""
+    def fn(g):
+        for coll in colls:
+            for f in g.get(coll) or ():
+                f["warnings"] = [UP.WEAK_WARNING] if which(f) else []
+    return fn
+
+
+GATE_CASES = {
+    "bvbrc_gene_of_rtl_rep": r"another genome's id fig\|2\.1\.",
+    "warning_dropped": "0 features carry the kmer_v1 warning, the manifest counts 2",
+    "warning_moved_to_bvbrc": "the kmer_v1 warning on an entry with no RASTtk",
+    "warning_on_a_cds_only": "the kmer_v1 warning only on the CDS of feature",
+    "union_warning_dropped": r"0 features carry the kmer_v1 warning, the manifest counts 1 \(union",
+    "union_warning_added": r"3 features carry the kmer_v1 warning, the manifest counts 1 \(union",
+    "union_count_absent": "no usable n_values_kmer_v1",
+    "rep_not_listed": "'rasttk_local_reps' \\['2.1'\\] differs from the manifest entry's",
+    "counts": r"features carry a RASTtk \(local\) gene id of a relative \+ a reference",
+    "prov": r"no list of references read as RASTtk \(local\) records",
+}
+
+
+@pytest.mark.parametrize("what", sorted(GATE_CASES))
 def test_the_uploader_gate_refuses_what_does_not_add_up(rw, monkeypatch, tmp_path, what):
     out = tmp_path / what
     man = run(rw, out, monkeypatch, sources="bvbrc+rasttk_local")
+    is_rtl = lambda f: bool(alias(f, "RASTtk_local_id"))                  # noqa: E731
     if what == "bvbrc_gene_of_rtl_rep":
         _tamper(out, "asv_n2", lambda g: g["features"][0]["aliases"].append(
             ["PATRIC_id", "fig|2.1.peg.1"]))
     elif what == "warning_dropped":
-        def drop(g):
-            for f in g["features"]:
-                f["warnings"] = []
-        _tamper(out, "asv_n2", drop)
+        _tamper(out, "asv_n2", _set_warnings("asv_n2", lambda f: False))
+    elif what == "warning_moved_to_bvbrc":       # as many warnings, on BV-BRC-named features
+        _tamper(out, "asv_n2", _set_warnings("asv_n2", lambda f: not is_rtl(f)
+                                             and f["functions"][0] in ("Beta", "Alpha (EC 1.1.1.1)")))
+    elif what == "warning_on_a_cds_only":
+        def cds_only(g):
+            for f in g["cdss"]:
+                f["warnings"] = [UP.WEAK_WARNING]
+        _tamper(out, "asv_n2", cds_only)
+    elif what == "union_warning_dropped":
+        _tamper(out, "asv_d6", _set_warnings("asv_d6", lambda f: False))
+    elif what == "union_warning_added":
+        _tamper(out, "asv_d6", _set_warnings("asv_d6", lambda f: True))
+    elif what == "union_count_absent":
+        del man["asv_d6"]["content"]["n_values_kmer_v1"]
     elif what == "rep_not_listed":
         man["asv_n2"]["content"]["rasttk_local_reps"] = []
     elif what == "counts":
@@ -374,8 +410,10 @@ def test_the_uploader_gate_refuses_what_does_not_add_up(rw, monkeypatch, tmp_pat
         del prov["rasttk_local_reps"]
         with open(p, "w") as fh:
             json.dump(prov, fh)
-    with pytest.raises(SystemExit, match="REFUSED"):
+    with pytest.raises(SystemExit, match="REFUSED") as ei:
         UP.require_own_patric_ids(str(out), man, workers=1, log=lambda *_: None)
+    import re
+    assert re.search(GATE_CASES[what], ei.value.code), ei.value.code
 
 
 def test_a_bvbrc_build_refuses_a_rasttk_gene(rw, monkeypatch, tmp_path):
@@ -385,3 +423,117 @@ def test_a_bvbrc_build_refuses_a_rasttk_gene(rw, monkeypatch, tmp_path):
         ["RASTtk_local_id", "2.1.peg.1"]))
     with pytest.raises(SystemExit, match="REFUSED"):
         UP.require_own_patric_ids(str(out), man, workers=1, log=lambda *_: None)
+
+
+# =========================================================================== the step a name comes from
+# 2.1 names Kappa by kmer_v1 on gene 2 and by kmer_v2 on genes 6 and 10 (as text, 'peg.10' sorts
+# before 'peg.2' and 'peg.6'); 6.1 names Eta by kmer_v1 on gene 3 and by kmer_v2 on gene 4
+MIX = {"2.1": {1: (AB, "kmer_v2"), 2: ("Kappa", "kmer_v1"), 3: None, 4: "noseq",
+               5: (TV.GD, "kmer_v2"), 6: ("Kappa", "kmer_v2"), 10: ("Kappa", "kmer_v2")},
+       "6.1": {1: ("Alpha", "kmer_v2"), 2: ("Kappa", "kmer_v2"), 3: (TV.ETA, "kmer_v1"),
+               4: (TV.ETA, "kmer_v2")}}
+
+
+@pytest.fixture
+def mw(tmp_path):
+    return make_rtl_world(tmp_path, name="mw", table=MIX)
+
+
+def test_the_named_genes_come_in_gene_order_from_disk(mw):
+    st = F.FunctionStore(dirs_of(mw), mw["index"], log=None, accept=BOTH)
+    rec = st.record("2.1")
+    assert list(rec["genes"])[:3] == ["2.1.peg.1", "2.1.peg.10", "2.1.peg.2"]   # the file: as text
+    assert [g for g, _f, _s in F.rasttk_local_named(rec)] == \
+        ["2.1.peg.1", "2.1.peg.2", "2.1.peg.5", "2.1.peg.6", "2.1.peg.10"]
+    assert rec["fn"]["Kappa"]["fid"] == "2.1.peg.6"            # the first gene of the strongest step
+
+
+def test_a_function_kmer_v2_also_names_comes_from_kmer_v2(mw, tmp_path):
+    """Rep and relative alike: a function the stronger step names anywhere in the genome comes
+    from that step's first gene (the record's fid, FunctionStore.source's), with no warning; only
+    a function named by kmer_v1 alone would carry it."""
+    st = F.FunctionStore(dirs_of(mw), mw["index"], log=None, accept=BOTH)
+    d = CV.rasttk_rep_dict(TV.src("2.1", TV.FEATS["2.1"]), st)
+    first = {}
+    for f in d["features"]:
+        first.setdefault(f["functions"][0], (alias(f, "RASTtk_local_id"), f["function_stage"]))
+    assert first["Kappa"] == (["2.1.peg.6"], "kmer_v2")
+    assert st.source("2.1", "Kappa", "string").fid == "2.1.peg.6"
+    eta = CV.value_keys(TV.ETA, "role")[0]
+    assert (st.source("6.1", eta, "role").fid, st.source("6.1", eta, "role").step) == \
+        ("6.1.peg.4", "kmer_v2")
+    ctx, _m = ctx_for(mw, BOTH)
+    e = TV.build_one(mw, str(tmp_path / "o"), "asv_n2", ctx)
+    assert e["content"]["n_values_kmer_v1"] == 0
+    g = by_fn(genome(tmp_path / "o", "asv_n2"))
+    assert alias(g["Kappa"], "RASTtk_local_id") == ["2.1.peg.6"] and g["Kappa"]["warnings"] == []
+    assert alias(g[TV.ETA], "RASTtk_local_id") == ["6.1.peg.4"] and g[TV.ETA]["warnings"] == []
+    u = TV.build_one(mw, str(tmp_path / "u"), "asv_d6", ctx)          # the union genome of 6.1
+    assert not u["content"]["applied"] and u["content"]["n_values_kmer_v1"] == 0
+    gu = by_fn(genome(tmp_path / "u", "asv_d6"))
+    assert alias(gu[TV.ETA], "RASTtk_local_id") == ["6.1.peg.4"] and gu[TV.ETA]["warnings"] == []
+
+
+def test_a_role_the_stronger_step_names_in_any_string_is_not_weak(tmp_path):
+    """Keyed on roles, a role carried by a kmer_v2 string (several functions) and by a kmer_v1
+    string (that role alone) comes from the kmer_v2 string, as a rep and as a relative."""
+    table = {"2.1": RTL["2.1"],
+             "6.1": {1: ("Alpha", "kmer_v2"), 2: ("Kappa", "kmer_v2"), 3: (TV.ETA, "kmer_v1"),
+                     4: (f"Zeta / {TV.ETA}", "kmer_v2")}}
+    w = make_rtl_world(tmp_path, name="rl", table=table)
+    st = F.FunctionStore(dirs_of(w), w["index"], log=None, accept=BOTH)
+    eta = CV.value_keys(TV.ETA, "role")[0]
+    src = st.source("6.1", eta, "role")
+    assert (src.fid, src.step, src.function) == ("6.1.peg.4", "kmer_v2", f"Zeta / {TV.ETA}")
+    d = CV.rasttk_rep_dict(TV.src("6.1", TV.FEATS["6.1"]), st)
+    carriers = [f for f in d["features"] if eta in CV.value_keys(f["functions"][0], "role")]
+    assert carriers[0]["function_stage"] == "kmer_v2"
+
+
+def test_a_record_replaced_during_the_run_is_not_read(rw):
+    st = F.FunctionStore(dirs_of(rw), rw["index"], log=None, accept=BOTH)
+    st.ensure(["2.1", "6.1"])
+    loaded = TV.src("2.1", TV.FEATS["2.1"])
+    CV.rasttk_rep_dict(loaded, st, steps=("kmer_v2", "kmer_v1"))
+    with pytest.raises(ValueError, match="votes"):                   # not the steps it votes
+        CV.rasttk_rep_dict(loaded, st, steps=("kmer_v2",))
+    F.write_rasttk_local_record(rtl_record("2.1", RTL["2.1"], vote_steps=("kmer_v2",)),
+                                rw["overlay"], overwrite=True)
+    with pytest.raises(F.FunctionStoreError, match="changed on disk"):
+        CV.rasttk_rep_dict(loaded, st)
+
+
+def test_a_rasttk_store_needs_a_bvbrc_directory(rw):
+    with pytest.raises(ValueError, match="no BV-BRC record directory"):
+        F.FunctionStore([rw["overlay"]], rw["index"], log=None, accept=BOTH)
+    with pytest.raises((ValueError, SystemExit), match="no BV-BRC record directory"):
+        BSG.prepare_content(rw["audit"], str(rw["tmp"]), mode="vote", key="role", log=None,
+                            function_dirs=[rw["overlay"]], function_index=rw["index"],
+                            sources=BOTH)
+    with pytest.raises(SystemExit, match="no BV-BRC record directory"):
+        BSG.content_preflight("vote", None, log=None, key="role", function_dirs=[rw["overlay"]],
+                              function_index=rw["index"], sources=BOTH, pricing="q")
+
+
+def test_a_genome_of_rasttk_names_only_does_not_claim_bvbrc(rw, monkeypatch, tmp_path):
+    """asv_d6 keeps the union genome of its one reference, 6.1, read as its RASTtk (local)
+    record: its texts and stamp name that annotation only."""
+    out = tmp_path / "t"
+    man = run(rw, out, monkeypatch, sources="bvbrc+rasttk_local")
+    c, m = man["_meta"]["content"], man["asv_d6"]
+    assert m["genomes"] == ["6.1"] and m["content"]["rasttk_local_reps"] == ["6.1"]
+    assert UP.genome_sources(c, m["content"], m["genomes"]) == ("rasttk_local",)
+    assert UP.genome_sources(c, m["content"]) == BOTH                  # without its references
+    txt = UP.string_functions_text(c, m["content"], m["genomes"])
+    assert txt.startswith("RASTtk (local) names only") and UP.P.FUNCTIONS_BVBRC not in txt
+    assert UP.function_annotation_text(c, m["content"], m["genomes"]).startswith(
+        "RASTtk (local) only (union genome")
+    pm = UP.pricing_meta(man["_meta"])
+    p = UP.ws_provenance("asv_d6", {"selected": []}, {}, "c", "h", "s", str(out), pfunc_meta=pm,
+                         content=c, entry_content=m["content"], genomes=m["genomes"])[0]
+    assert p["method_params"][0]["function_annotation"] == GS.annotation_stamp(("rasttk_local",))
+    meta = UP.ws_meta("asv_d6", {"selected": []}, m, "c", None, pfunc_meta=pm, content=c)
+    assert meta["function_annotation"].startswith("RASTtk (local) only")
+    # asv_n2 has a BV-BRC reference too: both
+    n2 = man["asv_n2"]
+    assert UP.genome_sources(c, n2["content"], n2["genomes"]) == BOTH

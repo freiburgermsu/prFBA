@@ -840,13 +840,25 @@ def store_feature(sf):
     return out
 
 
-def rasttk_rep_dict(genome, store):
+def rasttk_rep_dict(genome, store, steps=None):
     """A built rep's genome dict as its RASTtk (local) record names it: the header (id,
     scientific_name, taxonomy, gc_content ...) of the BV-BRC dict as loaded, and one feature per
-    gene whose name votes (function_strings.rasttk_local_named: the record's vote steps), in gene
-    order, in store_feature's shape -- the RASTtk (local) gene id under RASTtk_local_id, its
-    naming step, no PGFam (that record has none) and no sequence, as in every fast build. A gene
-    RASTtk left blank gets no feature, as fast_build_genome drops a CDS without a product.
+    gene whose name votes (function_strings.rasttk_local_named: the record's vote steps), in
+    store_feature's shape -- the RASTtk (local) gene id under RASTtk_local_id, its naming step,
+    no PGFam (that record has none) and no sequence, as in every fast build. A gene RASTtk left
+    blank gets no feature, as fast_build_genome drops a CDS without a product.
+
+    The features come strongest step first, in gene order within a step (kmer_v2's genes, then
+    kmer_v1's): the vote's first occurrences and the union merge take a function's FIRST feature,
+    so a function (or, keyed on roles, a function inside any string) that kmer_v2 names anywhere
+    in the genome comes from kmer_v2's first gene of it -- the gene the record's fn map gives
+    (fid: the first gene of the strongest step) and FunctionStore.source gives when the same
+    genome is a relative -- and only a function named by kmer_v1 alone comes from a kmer_v1 gene
+    and carries the kmer_v1 warning.
+
+    The record is read as the store indexed it (FunctionStore.record(verify=True): a record
+    replaced on disk during the run stops the ASV), and `steps`, when given, must be the steps its
+    names vote (the build's --content-rasttk-steps, checked once in the preflight).
 
     So a rep whose record the build reads as RASTtk (local) is that record everywhere in the
     build: the vote's first occurrences, the union merge, the prevalence tags and the provenance
@@ -858,8 +870,13 @@ def rasttk_rep_dict(genome, store):
     p = store.provenance(gid)
     if p["source"] != "rasttk_local":
         raise ValueError(f"{gid}: its record is {p['source']!r}, not RASTtk (local)")
+    rec = store.record(gid, verify=True)
+    if steps is not None and tuple(rec.get("vote_steps") or ()) != tuple(steps):
+        raise ValueError(f"{gid}: its RASTtk (local) record votes {rec.get('vote_steps')}, the build "
+                         f"reads {list(steps)}")
     feats = []
-    for fid, fn, step in F.rasttk_local_named(store.record(gid)):
+    for fid, fn, step in sorted(F.rasttk_local_named(rec),
+                                key=lambda t: (F.RASTTK_STEPS.index(t[2]), F._natural(t[0]))):
         feats.append({"type": "CDS", "functions": [fn],
                       "aliases": [[STORE_FEATURE_ALIAS["rasttk_local"], fid]],
                       "pgfam_id": None, "gene": None, "dna_sequence": "",

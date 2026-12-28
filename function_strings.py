@@ -599,11 +599,14 @@ def _rtl_fn(by_function):
 
 def rasttk_local_named(record):
     """[(gene id, function, step)] of a 'fv1-rasttk-local' record's genes whose names vote (step
-    in its vote_steps), in gene order: exactly the genes its fn map counts (ValueError if not)."""
+    in its vote_steps), in gene order ('peg.2' before 'peg.10', whatever the order of the record's
+    keys: write_record sorts them as text): exactly the genes its fn map counts (ValueError if
+    not)."""
     if record.get("schema") != SCHEMA_RASTTK_LOCAL:
         raise ValueError(f"not a {SCHEMA_RASTTK_LOCAL} record (schema {record.get('schema')!r})")
     steps = set(record["vote_steps"])
-    out = [(fid, g["function"], g["step"]) for fid, g in record["genes"].items()
+    out = [(fid, g["function"], g["step"])
+           for fid, g in sorted(record["genes"].items(), key=lambda kv: _natural(kv[0]))
            if g.get("step") in steps and g.get("function")]
     have = Counter(fn for _f, fn, _s in out)
     want = {fn: e["n"] for fn, e in record["fn"].items()}
@@ -1142,8 +1145,10 @@ class _Sources:
             return None
         if len(ix) == 1:
             return self.feature(ix[0])
-        rank = (lambda f, i: (f.pgfam is None, len(self.parts[i]) > 1)) if key == "role" else \
-            (lambda f, i: (f.pgfam != value,))
+        # role: a PGFam first, then (RASTtk (local) records) a string the stronger step named,
+        # then the function alone; step is None for every other record, so their rank is as before
+        rank = (lambda f, i: (f.pgfam is None, f.step in WEAK_STEPS, len(self.parts[i]) > 1)) \
+            if key == "role" else (lambda f, i: (f.pgfam != value,))
         return min(((rank(f, i), _natural(f.feature_id), f.function, f)
                     for i, f in ((i, self.feature(i)) for i in ix)), key=lambda x: x[:3])[3]
 
@@ -1300,6 +1305,12 @@ class FunctionStore:
             if not self.dirs:
                 raise ValueError(f"no record directory of the accepted sources {accept} "
                                  f"(skipped {self.skipped_dirs})")
+            if "bvbrc" in accept and all(self.markers[d] is not None for d in self.dirs):
+                # only marked directories: every BV-BRC genome would read as having no record, and
+                # a vote would drop its BV-BRC neighbours under a stamp that says it read them
+                raise ValueError(f"no BV-BRC record directory among {self.dirs}: accept {accept} "
+                                 f"reads BV-BRC records, so list their directory too (after the "
+                                 f"marked ones)")
             first_plain = next((i for i, d in enumerate(self.dirs) if self.markers[d] is None), None)
             late = ([d for d in self.dirs[first_plain:] if self.markers[d] is not None]
                     if first_plain is not None else [])
@@ -1764,7 +1775,8 @@ class FunctionStore:
     def source(self, gid, value, key):
         """The SourceFeature a genome contributes for a key it carries; KeyNotCarried otherwise.
           string  fv1's source feature: the first one with a PGFam, else the first.
-          role    among the strings holding the function: one with a PGFam first, then one that is
+          role    among the strings holding the function: one with a PGFam first, then (a RASTtk
+                  (local) record) one not named by a weak step (WEAK_STEPS), then one that is
                   this function alone, then the lowest feature number, then the string.
           pgfam   among the strings on features of that PGFam: one whose source feature has it,
                   then the lowest feature number. (A PGFam found only on features without a
@@ -1806,11 +1818,23 @@ class FunctionStore:
         return {"genome_id": str(gid), "source": schema_of(rec.meta["schema"]).source,
                 "path": record_path(rec.dir, gid), **rec.meta}
 
-    def record(self, gid):
-        """The whole JSON record, read from disk (a SEED record's gene list is only here)."""
+    def record(self, gid, verify=False):
+        """The whole JSON record, read from disk (a SEED record's gene list is only here).
+        verify: the file must still be the one this store indexed (its sha256): a record replaced
+        on disk while a run is going raises FunctionStoreError instead of being read, so a run that
+        builds content from the record (consensus_vote.rasttk_rep_dict) reads one version only."""
         rec = self._resolve(gid)
-        with gzip.open(record_path(rec.dir, gid)) as fh:
-            return json.load(fh)
+        path = record_path(rec.dir, gid)
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        if verify:
+            want, got = rec.meta.get("sha256"), hashlib.sha256(raw).hexdigest()
+            if got != want:
+                raise FunctionStoreError(
+                    f"genome {gid}: the record {path} changed on disk after this store indexed it "
+                    f"(sha256 {got[:12]}, indexed {str(want)[:12]}); a run reads one version of "
+                    f"each record")
+        return json.loads(gzip.decompress(raw))
 
     def available(self):
         """Every genome id with a record file in the store's directories, now."""

@@ -520,15 +520,18 @@ def key_sets(store, key=KEY_DEFAULT):
     return store
 
 
-def require_records(store, gids, key=KEY_DEFAULT, what="built rep"):
+def require_records(store, gids, key=KEY_DEFAULT, what="built rep", sources=None):
     """Raise for a genome whose CONTENT a build is made of and that the key source cannot answer
     for: FunctionStore.require (MissingGenome with no record, KeyNotCarried with a record that
     carries no value of `key`), or the same two errors over a KeyView or a {gid: set} mapping.
     The built reps of a function-keyed build go through this before it is priced, so an absent
-    record is never priced as a genome with no genes."""
+    record is never priced as a genome with no genes. sources: the annotation sources the build
+    accepts; a FunctionStore then also refuses a rep whose record is of another source
+    (SourceNotAccepted)."""
     req = getattr(store, "require", None)
     if callable(req):
-        return req(gids, key, what=what)
+        return req(gids, key, what=what) if sources is None else req(gids, key, what=what,
+                                                                    sources=tuple(sources))
     sets = key_sets(store, key)
     out = {}
     for gid in dict.fromkeys(str(g) for g in gids):
@@ -598,10 +601,12 @@ def filter_by_source(neighbours, members, store, sources_allowed):
     read: without this a run with the shipped --content-sources bvbrc would refuse a
     SEED-annotated relative in the vote and still price from its key set (measured, 2026-12-22).
 
-    Returns (kept neighbours, kept members, diagnostics). A genome whose source cannot be read
-    (no record, a bad record) is KEPT here and counted: e3_probabilities already counts and
-    reports the genomes it cannot read, and refusing one for a source we could not determine
-    would hide a missing record behind a source refusal. Nothing is dropped silently.
+    Returns (kept neighbours, kept members, diagnostics). A genome with no record or a bad
+    record is KEPT here and counted: e3_probabilities already counts and reports the genomes it
+    cannot read, and refusing one for a source we could not determine would hide a missing
+    record behind a source refusal. A record whose source genome_source cannot name
+    (GenomeSourceError) is refused as 'unknown': the filter fails closed. Nothing is dropped
+    silently.
     """
     import genome_source as GS
     allow = tuple(sorted(sources_allowed))
@@ -614,9 +619,12 @@ def filter_by_source(neighbours, members, store, sources_allowed):
     def ok(gid, counter):
         try:
             src = GS.source_of(str(gid), store=store)
-        except (F.MissingGenome, F.BadRecord, GS.GenomeSourceError):
+        except (F.MissingGenome, F.BadRecord):
             unknown.append(str(gid))
             return True
+        except GS.GenomeSourceError:
+            counter["unknown"] += 1
+            return False
         if src in allow:
             return True
         counter[src] += 1
@@ -786,7 +794,7 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
         reps_not_built, anchor_built = None, None
     # the reps this genome's content came from must be in the key source (see require_records):
     # pricing a genome whose own record is absent would read it as a genome with no genes
-    require_records(store, built, key, what="built rep")
+    require_records(store, built, key, what="built rep", sources=sources_allowed)
     anchor = prior_anchor(rec, built_ids)
     cat = _as_catalogue(catalogue)
     rank, mem = clade_members(anchor, cat, taxdb=taxdb, exclude_species=exclude_species,

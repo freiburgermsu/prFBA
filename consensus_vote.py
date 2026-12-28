@@ -214,18 +214,22 @@ def split_by_source(neighbours, store, sources=SOURCES_DEFAULT):
     """Split a neighbour list by the annotation source of each genome's record:
     (accepted [(gid, w)], refused [(gid, w, source)]). A genome with NO record is accepted here
     and counted by keep_filter as missing (one place counts one thing); a record whose source
-    the build does not accept is refused and named. With the shipped SOURCES_DEFAULT and a
-    BV-BRC-only store nothing is ever refused."""
+    the build does not accept is refused and named. A record whose source genome_source cannot
+    name (GenomeSourceError) is refused as 'unknown': the gate fails closed. With the shipped
+    SOURCES_DEFAULT and a BV-BRC-only store nothing is ever refused."""
     allow, F = check_sources(sources), _fs()
     GS = _gs()
     ok, refused = [], []
     for g, w in neighbours:
         try:
             src = GS.source_of(str(g), store=store)
-        except (F.MissingGenome, F.BadRecord, GS.GenomeSourceError):
-            # no record (keep_filter counts it) or a record whose source cannot be read: the
-            # latter would raise again in the vote itself, so it is not swallowed here
+        except (F.MissingGenome, F.BadRecord):
+            # no record (keep_filter counts it) or an unreadable one, which raises again in the
+            # vote itself, so it is not swallowed here
             ok.append((g, w))
+            continue
+        except GS.GenomeSourceError:
+            refused.append((g, w, "unknown"))       # a source this code cannot name: never used
             continue
         if src in allow:
             ok.append((g, w))
@@ -305,6 +309,9 @@ assert rule_id("q", key="role", sources=("bvbrc",)) == rule_id("q", key="role")
 assert content_sources_of(RULE_ID) == ("bvbrc",) and content_sources_of("union") is None
 assert all(content_sources_of(rule_id("q", key=k, sources=s)) == tuple(sorted(s))
            for k in STRING_KEYS for s in (("bvbrc",), ("bvbrc", "seed"), ("seed",)))
+assert all(content_sources_of(rule_id("q", key=k, sources=s)) == tuple(sorted(s))
+           for k in STRING_KEYS for s in (("bvbrc", "rasttk_local"), ("rasttk_local",),
+                                          ("bvbrc", "rasttk_local", "seed")))
 assert content_key_of(rule_id("q", key="role", sources=("bvbrc", "seed"))) == "role"
 # every stamp also reads back as the pricing it was built with (the out-dir guard compares it)
 assert content_pricing_of(RULE_ID) == "E3" and content_pricing_of(rule_id("kn")) == "initial"
@@ -525,7 +532,11 @@ def _new_feature(asv, idx, source_feature, function):
         "protein_translation_length": len(protein_seq),
         "warnings": [],
     }
+    stage = source_feature.get("function_stage")       # store_feature's, RASTtk (local) only
+    if stage and stage in _fs().WEAK_STEPS:
+        feat["warnings"] = [_fs().WEAK_FUNCTION_WARNING]
     cds = dict(feat)
+    cds["warnings"] = list(feat["warnings"])
     del cds["cdss"]
     cds["id"] = f"{feature_id}.CDS"
     cds["type"] = "CDS"
@@ -757,20 +768,33 @@ def relative_sources(values, kept, sets):
     return out
 
 
+# The gene-id alias store_feature writes per record source; each reads back as its source
+# (genome_source.GENE_ID_ALIASES). A SEED gene keeps 'feature_id', so SEED builds stay the same.
+STORE_FEATURE_ALIAS = {"bvbrc": "PATRIC_id", "seed": "feature_id", "rasttk_local": "RASTtk_local_id"}
+
+
 def store_feature(sf):
     """A source feature in the fast builder's shape (fast_build_genome) from a FunctionStore
     SourceFeature, so _new_feature builds the same fields from a relative that no genome dict was
     loaded for. The aliases are fv1's row: the feature id (PATRIC_id for a BV-BRC record,
-    feature_id for a SEED one) then FIGFAM / PGFAM / PLFAM when the row has them, the order
-    fast_build_genome writes. No sequences, as in every fast build."""
-    src = "PATRIC_id" if sf.origin == "bvbrc" else "feature_id"
+    feature_id for a SEED one, RASTtk_local_id for a RASTtk (local) one) then FIGFAM / PGFAM /
+    PLFAM when the row has them, the order fast_build_genome writes. No sequences, as in every
+    fast build. A RASTtk (local) feature also carries its naming step ('function_stage'), from
+    which _new_feature warns about a kmer_v1 name."""
+    try:
+        src = STORE_FEATURE_ALIAS[sf.origin]
+    except KeyError:
+        raise ValueError(f"source feature of {sf.genome_id}: unknown record source {sf.origin!r}") from None
     aliases = [[src, sf.feature_id]]
     for value, tag in ((sf.figfam, "FIGFAM"), (sf.pgfam, "PGFAM"), (sf.plfam, "PLFAM")):
         if value:
             aliases.append([tag, value])
-    return {"type": "CDS", "functions": [sf.function], "aliases": aliases,
-            "pgfam_id": sf.pgfam, "gene": sf.gene,
-            "dna_sequence": "", "protein_translation": ""}
+    out = {"type": "CDS", "functions": [sf.function], "aliases": aliases,
+           "pgfam_id": sf.pgfam, "gene": sf.gene,
+           "dna_sequence": "", "protein_translation": ""}
+    if getattr(sf, "step", None) is not None:
+        out["function_stage"] = sf.step
+    return out
 
 
 def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES_DEFAULT):
@@ -799,7 +823,7 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
     # (or from nothing), which no stamp distinguishes from a rep that honestly has these genes.
     # A relative is a different matter: keep_filter drops one without a record and counts it.
     store.require([d["id"] for d in rep_dicts or () if (d or {}).get("id")], key,
-                  what="built rep")
+                  what="built rep", sources=allow)
     info = {}
     nb = vote_neighbours(rec, info=info)
     nb, refused = split_by_source(nb, store, allow)
@@ -852,6 +876,12 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
             "source_relatives_by_source": dict(Counter(src_of.values())),
             "n_values_from_seed_relatives": sum(1 for t in rel_of_text
                                                 if src_of.get(rel_of_text[t]) == "seed"),
+            # RASTtk (local) builds only, so every other build's entries stay as they were
+            **({"n_values_from_rasttk_local_relatives": sum(
+                    1 for t in rel_of_text if src_of.get(rel_of_text[t]) == "rasttk_local"),
+                "n_values_kmer_v1": sum(1 for _t, ft in items
+                                        if ft.get("function_stage") in F.WEAK_STEPS)}
+               if "rasttk_local" in allow else {}),
             "n_voted_hypothetical_wide": sum(1 for t in values if F.is_hypothetical(t, wide=True)),
             "n_functions": len(weights),
             "n_functions_by_route": dict(Counter(route.values()))}
@@ -864,7 +894,8 @@ _SUMMARY_KEYS = ("applied", "reason", "rule_id", "content_key", "n_built", "n_ra
                  "excluded_weight_share", "fetched_weight_share", "n_voted_families",
                  "n_voted_values", "n_values_from_relatives", "n_voted_hypothetical_wide",
                  "n_refused_source", "n_kept_by_source", "source_relatives_by_source",
-                 "n_values_from_seed_relatives",
+                 "n_values_from_seed_relatives", "n_values_from_rasttk_local_relatives",
+                 "n_values_kmer_v1",
                  "n_no_donor", "n_fallthrough", "n_f2", "n_functions", "n_donor_genomes",
                  "pricing", "pricing_error")
 
@@ -885,6 +916,7 @@ def counts(entries):
     applied, reasons, nd, nf, nfa, npe = 0, Counter(), 0, 0, 0, 0
     pricing, nkeys, nrel, nhyp = Counter(), Counter(), 0, 0
     by_src, rel_src, nref, nseed = Counter(), Counter(), 0, 0
+    rtl = Counter()                 # RASTtk (local) counts, written only when entries carry them
     for e in entries:
         c = (e or {}).get("content")
         if not c:
@@ -902,6 +934,9 @@ def counts(entries):
             rel_src.update(c.get("source_relatives_by_source") or {})
             nref += int(c.get("n_refused_source") or 0)
             nseed += int(c.get("n_values_from_seed_relatives") or 0)
+            for k in ("n_values_from_rasttk_local_relatives", "n_values_kmer_v1"):
+                if k in c:
+                    rtl[k] += int(c[k] or 0)
         else:
             r = str(c.get("reason"))
             reasons["error" if r.startswith("error:") else
@@ -921,4 +956,8 @@ def counts(entries):
                     "source_relatives_by_source": dict(rel_src),
                     "n_relatives_refused_by_source": nref,
                     "n_values_sourced_from_seed_relatives": nseed})
+        if rtl:
+            out.update({"n_values_sourced_from_rasttk_local_relatives":
+                        rtl["n_values_from_rasttk_local_relatives"],
+                        "n_values_kmer_v1": rtl["n_values_kmer_v1"]})
     return out

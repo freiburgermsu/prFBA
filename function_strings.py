@@ -13,7 +13,9 @@ KEYS (KEYS = ("pgfam", "string", "role"))
 The rules are copies of function_maps.py (split_role, convert_to_search_role, EC_RE) and
 ModelSEEDpy (normalize_role); tests/test_function_strings.py asserts they stay equal to both.
 
-RECORDS: one gzipped JSON file per genome, <dir>/<genome_id>.json.gz, in one of two schemas.
+RECORDS: one gzipped JSON file per genome, <dir>/<genome_id>.json.gz, in one of three schemas
+(SCHEMAS: each schema's source tag, allowed 'source' values, own feature-id prefix, fn fields
+and extra fields; every reader goes through that table and refuses a schema not in it).
   'fv1'       a BV-BRC genome: its own PATRIC CDS rows, read from the API. Written by the fv1
               fetcher and, for missing genomes, by FunctionStore.ensure(fetch=True), whose code is
               the fetcher's: the same query, paging and completeness checks, the same fields.
@@ -37,6 +39,24 @@ RECORDS: one gzipped JSON file per genome, <dir>/<genome_id>.json.gz, in one of 
       annotate_families_patric), n_blank, and
       genes: {gene id: {sha256, function}}   sha256 of the protein (protein_sha256); function
              null where the server returned none.
+  'fv1-rasttk-local' (source: 'rasttk_local') a BV-BRC genome whose own PATRIC CDS proteins were
+      named again by RASTtk's k-mer stages in a local, offline container (rasttk_local_record +
+      write_rasttk_local_record; rasttk_local_records.py writes them from the run's table). The
+      genome id is BV-BRC's; gene ids are '<gid>.peg.<n>', the patric_id without 'fig|', so no
+      gene of it passes for one with BV-BRC's own function. No PGFam (pgfams_available false,
+      pgfams_all []). n_rows = n_rows_own (the genome's own rows; n_rows_not_own 0). Adds
+      annotated_at, annotator (the run's facts: image tag and digest, workflow, what was sent,
+      checksums), gene_source (when and how the genes were read), vote_steps (the steps whose
+      names are in fn: kmer_v2, and kmer_v1 unless left out), n_no_sequence (rows without a
+      protein, not sent), n_blank (sent, no name), n_kmer_v1, n_bvbrc_named_not_used (genes
+      BV-BRC names with something other than a hypothetical; BV-BRC's names never vote), and
+      genes: {gene id: {patric_id, sha256 (null: no protein), function, step, hits,
+             bvbrc_product}}; each fn entry adds n_by_step {step: n}, and its fid is the first
+             gene of the strongest step (kmer_v2) that carries the string.
+      These records live in a directory of their own, marked by DIR_MARKER ('.fv_schema'), never
+      in STORE_HOME or a fetch directory. Listed before the BV-BRC record directories, they
+      replace the fv1 records of the same genomes; FunctionStore(accept=...) skips the directory
+      for a caller that does not accept 'rasttk_local'.
 
 FunctionStore reads records from directories given in order (the first one holding a genome wins)
 through a compact SQLite index, so a record is parsed once, not once per run. The index holds no
@@ -80,6 +100,7 @@ API
     .report() -> dict
   store_paths(home) -> {records, index, catalogue} ; or_default(value, kind)
   seed_genes(features, proteins) ; seed_record(...) ; write_record(record, directory)
+  rasttk_local_record(...) ; write_rasttk_local_record(record, directory) ; dir_schema(directory)
   fetch_record(gid, snapshot=None)
 CLI
   function_strings.py index [--dir D ...] [--index I] [--ids F] [--parse-workers N]
@@ -118,7 +139,20 @@ import orjson
 KEYS = ("pgfam", "string", "role")
 SCHEMA_BVBRC = "fv1"
 SCHEMA_SEED = "fv1-seed"
+SCHEMA_RASTTK_LOCAL = "fv1-rasttk-local"
+RASTTK_LOCAL = "rasttk_local"                 # the source tag of SCHEMA_RASTTK_LOCAL records
 FAMILY_STAGE = "annotate_families_patric"     # the SEED / BV-BRC stage that assigns PGFams
+# The naming steps of the local RASTtk run, strongest first: kmer_v2 names what it can, kmer_v1
+# (Release70 k-mers, annotate_null_only) only fills what kmer_v2 left blank. A built feature whose
+# function comes from a WEAK step carries WEAK_FUNCTION_WARNING (mag_pipeline novel_db's wording).
+RASTTK_STEPS = ("kmer_v2", "kmer_v1")
+WEAK_STEPS = frozenset({"kmer_v1"})
+WEAK_FUNCTION_WARNING = ("function_stage:kmer_v1: named only by RASTtk's older k-mer set "
+                         "(annotate_proteins_kmer_v1), the weaker step; leave it out to use the "
+                         "stronger names only")
+# A directory of SCHEMA_RASTTK_LOCAL records holds this file, whose text is the schema. Such a
+# directory holds no other record, and those records live in no other directory (DIRECTORIES).
+DIR_MARKER = ".fv_schema"
 
 # ---- where the store is (module docstring). Decided once, at import.
 def store_paths(home):
@@ -206,6 +240,10 @@ class BadRecord(FunctionStoreError, ValueError):
 
 class IncompleteFetch(FunctionStoreError):
     """A BV-BRC fetch whose rows cannot be shown to be complete, or are none. Nothing is stored."""
+
+
+class SourceNotAccepted(FunctionStoreError):
+    """A genome whose winning record is of an annotation source the caller does not accept."""
 
 
 class NoUsableRows(IncompleteFetch):
@@ -315,6 +353,52 @@ _FN_FIELDS = {"n", "fid", "fid_pg", "pgfam", "pgfams", "figfam", "plfam", "gene"
 _COUNTS = ("n_rows", "n_rows_not_own", "n_rows_with_product", "n_rows_with_pgfam")
 _SEED_FIELDS = ("annotated_at", "server_url", "organism_name", "genetic_code", "stages",
                 "pgfams_available", "n_blank")
+_RTL_FIELDS = ("annotated_at", "annotator", "gene_source", "pgfams_available", "vote_steps",
+               "n_rows_own", "n_no_sequence", "n_blank", "n_kmer_v1", "n_bvbrc_named_not_used")
+_RTL_GENE_FIELDS = {"patric_id", "sha256", "function", "step", "hits", "bvbrc_product"}
+# the run's facts (its run_facts.json): these parts at least, under these names
+_RTL_ANNOTATOR = ("image", "workflow", "sent", "tables", "patched_files", "run_folder", "result")
+_RTL_GENE = re.compile(r"peg\.[1-9][0-9]*")       # what follows '<genome id>.' in a gene id
+
+
+def _fv1_source(s):
+    return s == "fetched" or (isinstance(s, str) and s.startswith("converted:") and len(s) > 10)
+
+
+class Schema(NamedTuple):
+    """What a record schema is: the source tag readers report (genome_source.SOURCES), the
+    record 'source' values it allows, the prefix every own feature id starts with (a function of
+    the genome id), whether the index strips that prefix, its fn field set, the extra top-level
+    fields it requires, and the field that holds its fetch / annotation time."""
+    source: str
+    record_source: object
+    own_prefix: object
+    strip: bool
+    fn_fields: frozenset
+    extra: tuple
+    at: str
+
+
+# Every reader goes through this table; a schema not in it is a BadRecord / FunctionStoreError.
+SCHEMAS = {
+    SCHEMA_BVBRC: Schema("bvbrc", _fv1_source, lambda g: f"fig|{g}.", True,
+                         frozenset(_FN_FIELDS), (), "fetched_at"),
+    SCHEMA_SEED: Schema("seed", lambda s: s == "seed", lambda g: "", False,
+                        frozenset(_FN_FIELDS), _SEED_FIELDS + ("genes",), "annotated_at"),
+    SCHEMA_RASTTK_LOCAL: Schema(RASTTK_LOCAL, lambda s: s == RASTTK_LOCAL, lambda g: f"{g}.", False,
+                                frozenset(_FN_FIELDS | {"n_by_step"}), _RTL_FIELDS + ("genes",),
+                                "annotated_at"),
+}
+SOURCE_SCHEMA = {s.source: k for k, s in SCHEMAS.items()}       # {'bvbrc': 'fv1', ...}
+assert len(SOURCE_SCHEMA) == len(SCHEMAS)
+
+
+def schema_of(name):
+    """The Schema of a schema name; FunctionStoreError for one this code does not know."""
+    try:
+        return SCHEMAS[name]
+    except (KeyError, TypeError):
+        raise FunctionStoreError(f"unknown record schema {name!r} (known: {sorted(SCHEMAS)})") from None
 
 
 def _check_gid(gid):
@@ -374,11 +458,14 @@ def validate_record(rec, gid=None):
     g, schema = rec.get("genome_id"), rec.get("schema")
     if gid is not None and g != str(gid):
         bad(f"it is not genome {gid!r}'s")
-    if schema not in (SCHEMA_BVBRC, SCHEMA_SEED):
+    if schema not in SCHEMAS:
         bad(f"unknown schema {schema!r}")
+    sch = SCHEMAS[schema]
     seed = schema == SCHEMA_SEED
-    if seed != (rec.get("source") == "seed"):
+    if not sch.record_source(rec.get("source")):
         bad(f"source {rec.get('source')!r} does not go with schema {schema!r}")
+    if not isinstance(g, str) or not _GID.fullmatch(g):
+        bad(f"genome id {g!r} cannot name a record")
     if not rec.get("snapshot"):
         bad("no snapshot")
     for c in _COUNTS:
@@ -391,12 +478,12 @@ def validate_record(rec, gid=None):
         _pgf_ints(allpg)
     except ValueError as e:
         bad(str(e))
-    pre, total = "" if seed else f"fig|{g}.", 0
+    pre, total = sch.own_prefix(g), 0
     for s, e in rec["fn"].items():
         if not s or s != s.strip():
             bad(f"function string {s!r} is empty or not stripped")
-        if e.keys() != _FN_FIELDS:
-            bad(f"{s!r}: fields {sorted(e)}")
+        if not isinstance(e, dict) or e.keys() != sch.fn_fields:
+            bad(f"{s!r}: fields {sorted(e) if isinstance(e, dict) else e!r}")
         if not isinstance(e["fid"], str) or not e["fid"].startswith(pre):
             bad(f"{s!r}: feature {e['fid']!r} is not the genome's own")
         if (e["fid_pg"] is None) != (e["pgfam"] is None) or bool(e["pgfams"]) != bool(e["pgfam"]):
@@ -404,26 +491,140 @@ def validate_record(rec, gid=None):
         if e["pgfam"] and (not e["fid_pg"].startswith(pre) or e["pgfam"] not in e["pgfams"]
                            or not allpg.issuperset(e["pgfams"])):
             bad(f"{s!r}: PGFam fields disagree with each other or with pgfams_all")
+        if not isinstance(e["n"], int) or e["n"] < 1:
+            bad(f"{s!r}: n is {e['n']!r}")
         total += e["n"]
     if total != rec["n_rows_with_product"]:
         bad(f"{total} features under fn, but n_rows_with_product = {rec['n_rows_with_product']}")
-    if seed:
-        for k in _SEED_FIELDS + ("genes",):
-            if k not in rec:
-                bad(f"{k} missing")
-        if allpg and not rec["pgfams_available"]:
-            bad(f"PGFams present, but the stages do not include {FAMILY_STAGE}")
+    for k in sch.extra:
+        if k not in rec:
+            bad(f"{k} missing")
+    if seed and allpg and not rec["pgfams_available"]:
+        bad(f"PGFams present, but the stages do not include {FAMILY_STAGE}")
+    if schema == SCHEMA_RASTTK_LOCAL:
+        try:
+            _check_rasttk_local(rec)
+        except ValueError as exc:
+            bad(str(exc))
     return rec
+
+
+def _step_order(step):
+    return RASTTK_STEPS.index(step)
+
+
+def _check_rasttk_local(rec):
+    """The SCHEMA_RASTTK_LOCAL part of validate_record: ValueError naming the first thing that is
+    not so. Every count is recomputed from `genes`, and `fn` must be exactly what
+    rasttk_local_record makes of them."""
+    g = rec["genome_id"]
+    if not _BVBRC_GID.fullmatch(g):
+        raise ValueError("a RASTtk (local) record re-annotates a BV-BRC genome: its id must be "
+                         "<digits>.<digits>")
+    if rec["pgfams_available"] is not False or rec["pgfams_all"] or rec["n_rows_with_pgfam"]:
+        raise ValueError("a RASTtk (local) record holds no PGFam (pgfams_available false, "
+                         "pgfams_all [], n_rows_with_pgfam 0)")
+    steps = rec["vote_steps"]
+    if (not isinstance(steps, list) or not steps or "kmer_v2" not in steps
+            or any(s not in RASTTK_STEPS for s in steps) or steps != sorted(set(steps), key=_step_order)):
+        raise ValueError(f"vote_steps {steps!r}: a non-empty subset of {list(RASTTK_STEPS)} in that "
+                         f"order, with kmer_v2")
+    ann, src = rec["annotator"], rec["gene_source"]
+    if not isinstance(ann, dict) or any(k not in ann for k in _RTL_ANNOTATOR):
+        raise ValueError(f"annotator must hold {list(_RTL_ANNOTATOR)}")
+    if not isinstance(src, dict) or not src.get("fetched_at") or not src.get("queries"):
+        raise ValueError("gene_source must say when (fetched_at) and how (queries) the genes were read")
+    if rec["n_rows_not_own"] != 0 or rec["n_rows"] != rec["n_rows_own"]:
+        raise ValueError("n_rows counts the genome's own PATRIC CDS rows (n_rows_own), "
+                         "n_rows_not_own is 0")
+    genes = rec["genes"]
+    if not isinstance(genes, dict) or len(genes) != rec["n_rows_own"]:
+        raise ValueError(f"{len(genes) if isinstance(genes, dict) else genes!r} genes, "
+                         f"n_rows_own {rec['n_rows_own']}")
+    pre, want, n = f"{g}.", {}, Counter()
+    for fid in sorted(genes, key=_natural):
+        x = genes[fid]
+        if not isinstance(fid, str) or not fid.startswith(pre) or not _RTL_GENE.fullmatch(fid[len(pre):]):
+            raise ValueError(f"gene id {fid!r} is not '{pre}peg.<n>'")
+        if not isinstance(x, dict) or x.keys() != _RTL_GENE_FIELDS:
+            raise ValueError(f"gene {fid}: fields {sorted(x) if isinstance(x, dict) else x!r}")
+        if x["patric_id"] != "fig|" + fid:
+            raise ValueError(f"gene {fid}: patric_id {x['patric_id']!r} is not 'fig|{fid}'")
+        sha, fn, step = x["sha256"], x["function"], x["step"]
+        if sha is not None and not (isinstance(sha, str) and _SHA.fullmatch(sha)):
+            raise ValueError(f"gene {fid}: sha256 {sha!r}")
+        if fn is not None and (not isinstance(fn, str) or not fn or fn != fn.strip()):
+            raise ValueError(f"gene {fid}: function {fn!r} is empty or not stripped")
+        if (fn is None) != (step is None) or (step is not None and step not in RASTTK_STEPS):
+            raise ValueError(f"gene {fid}: function {fn!r} with step {step!r}")
+        if sha is None and fn is not None:
+            raise ValueError(f"gene {fid}: a name, but no protein was sent")
+        if x["hits"] is not None and not isinstance(x["hits"], int):
+            raise ValueError(f"gene {fid}: hits {x['hits']!r}")
+        if x["bvbrc_product"] is not None and not isinstance(x["bvbrc_product"], str):
+            raise ValueError(f"gene {fid}: bvbrc_product {x['bvbrc_product']!r}")
+        n["no_sequence"] += sha is None
+        n["blank"] += sha is not None and fn is None
+        n["kmer_v1"] += step == "kmer_v1"
+        n["bvbrc_named"] += bool((x["bvbrc_product"] or "").strip()) and not is_hypothetical(
+            x["bvbrc_product"], wide=True)
+        if step in steps:
+            want.setdefault(fn, []).append((fid, step))
+    for k, c in (("n_no_sequence", "no_sequence"), ("n_blank", "blank"), ("n_kmer_v1", "kmer_v1"),
+                 ("n_bvbrc_named_not_used", "bvbrc_named")):
+        if rec[k] != n[c]:
+            raise ValueError(f"{k} = {rec[k]!r}, the genes give {n[c]}")
+    fn_map, exp = rec["fn"], _rtl_fn(want)
+    if fn_map != exp:
+        diff = sorted(set(fn_map) ^ set(exp))[:3] or [s for s in exp if fn_map[s] != exp[s]][:3]
+        raise ValueError(f"fn is not what the genes and vote_steps give, e.g. {diff}")
+
+
+def _rtl_fn(by_function):
+    """The fn map of a RASTtk (local) record: {function: [(gene id, step)] in gene order} ->
+    {function: fn entry}. fid: the first gene of the strongest step; no PGFam, family or gene
+    symbol (BV-BRC's are not this annotation's)."""
+    out = {}
+    for fn, genes in by_function.items():
+        steps = Counter(s for _f, s in genes)
+        fid = min(genes, key=lambda t: _step_order(t[1]))[0]        # min is stable: first of it
+        out[fn] = {"n": len(genes), "fid": fid, "fid_pg": None, "pgfam": None, "pgfams": [],
+                   "figfam": None, "plfam": None, "gene": None,
+                   "n_by_step": {s: steps[s] for s in RASTTK_STEPS if steps[s]}}
+    return out
 
 
 def record_path(directory, gid):
     return os.path.join(directory, f"{_check_gid(gid)}.json.gz")
 
 
+def dir_schema(directory):
+    """The schema a record directory's DIR_MARKER names ('' for an empty marker), or None when it
+    has none (a directory of fv1 / fv1-seed records, or no directory)."""
+    try:
+        with open(os.path.join(directory, DIR_MARKER)) as fh:
+            return fh.read().strip()
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+
+
+def _check_dir_for(schema, directory):
+    """ValueError unless a record of `schema` belongs in `directory`: a SCHEMA_RASTTK_LOCAL record
+    only in a directory marked for it, and no other record in a marked directory."""
+    marked = dir_schema(directory)
+    if schema == SCHEMA_RASTTK_LOCAL and marked != schema:
+        raise ValueError(f"{directory}: a {schema} record goes only into a directory marked for "
+                         f"it ({DIR_MARKER}); write it with write_rasttk_local_record")
+    if marked is not None and marked != schema:
+        raise ValueError(f"{directory} is marked for {marked!r} records ({DIR_MARKER}); a {schema} "
+                         f"record does not go there")
+
+
 def write_record(record, directory, overwrite=False):
     """Validate a record and write it to <directory>/<genome_id>.json.gz (temporary file, then
     rename). Refuses to replace an existing record unless overwrite=True. Returns the path."""
     validate_record(record)
+    _check_dir_for(record["schema"], directory)
     p = record_path(directory, record["genome_id"])
     if not overwrite and os.path.exists(p):
         raise FileExistsError(f"{p} exists (pass overwrite=True to replace it)")
@@ -525,6 +726,140 @@ def seed_record(genome_id, genes, *, organism_name, genetic_code, stages, server
             "n_rows": len(out), "n_rows_not_own": 0, "n_rows_with_product": len(feats),
             "n_rows_with_pgfam": n_pg, "n_blank": len(out) - len(feats),
             "pgfams_all": sorted(pgs), "fn": _collect_fn(feats), "genes": out}
+
+
+# --------------------------------------------------------------------------- RASTtk (local) records
+def rasttk_local_record(genome_id, genes, *, returned, annotator, gene_source, annotated_at,
+                        vote_steps=RASTTK_STEPS, snapshot=None):
+    """The 'fv1-rasttk-local' record of one BV-BRC genome whose own PATRIC CDS proteins were named
+    again by the local RASTtk run (write it with write_rasttk_local_record).
+
+    genome_id    the BV-BRC genome id ('<digits>.<digits>').
+    genes        every own PATRIC CDS row of the genome, each {patric_id ('fig|<gid>.peg.<n>'),
+                 sha256 (protein_sha256 of the protein sent; None when the row has no protein, so
+                 nothing was sent), function (the run's name; None or '' = blank), step ('kmer_v2'
+                 or 'kmer_v1' for a name, None for a blank), hits (the k-mer hit count or None),
+                 bvbrc_product (BV-BRC's own product, kept for tracing; it never votes)}. Missing
+                 optional keys are None. The record's gene ids are '<gid>.peg.<n>' (the patric_id
+                 without 'fig|'), so no gene of this annotation passes for BV-BRC's own.
+    returned     the protein sha256s the run returned a row for (blank rows included): every
+                 protein sent must be among them, or the genome is incomplete (ValueError).
+    annotator    the run's facts (run_facts.json): image (tag and digest), workflow, sent, tables,
+                 patched_files, run_folder, result at least. Every step that named a gene must be
+                 a stage of the workflow ('annotate_proteins_<step>').
+    gene_source  how the genes were read from BV-BRC: fetched_at and queries (the queries' text) at
+                 least.
+    annotated_at the run's time (Central); snapshot: a date tag (default: its day).
+    vote_steps   the steps whose names go into fn (and so vote): kmer_v2, and kmer_v1 unless left
+                 out. Every gene keeps its name and step in `genes` either way.
+    A thin result is stored as it is; ValueError only for unusable input, an incomplete genome, or
+    no name at all from the voting steps."""
+    gid = _check_gid(genome_id)
+    if not _BVBRC_GID.fullmatch(gid):
+        raise ValueError(f"{gid!r} is not a BV-BRC genome id")
+    steps = [s for s in RASTTK_STEPS if s in set(vote_steps)]
+    if "kmer_v2" not in steps or len(steps) != len(set(vote_steps)):
+        raise ValueError(f"vote_steps {vote_steps!r}: kmer_v2, and kmer_v1 or not ({RASTTK_STEPS})")
+    if not (annotated_at or "").strip():
+        raise ValueError(f"{gid}: annotated_at (the run's time) is required")
+    pre, out, used = f"fig|{gid}.peg.", {}, set()
+    for x in genes:
+        if set(x) - _RTL_GENE_FIELDS:
+            raise ValueError(f"{gid}: gene {x.get('patric_id')!r}: unknown fields "
+                             f"{sorted(set(x) - _RTL_GENE_FIELDS)}")
+        pid = x.get("patric_id")
+        if not isinstance(pid, str) or not pid.startswith(pre) or not _RTL_GENE.fullmatch(pid[len(pre) - 4:]):
+            raise ValueError(f"{gid}: {pid!r} is not one of its own PATRIC ids ('{pre}<n>')")
+        fid = pid[4:]
+        if fid in out:
+            raise ValueError(f"{gid}: gene {pid} twice")
+        sha = x.get("sha256") or None
+        if sha is not None and not (isinstance(sha, str) and _SHA.fullmatch(sha)):
+            raise ValueError(f"{gid}: gene {pid}: bad sha256 {sha!r}")
+        if sha is not None and sha not in returned:
+            raise ValueError(f"{gid}: gene {pid}: its protein has no result row: the run is "
+                             f"incomplete for this genome")
+        fn = x.get("function")
+        fn = fn.strip() or None if isinstance(fn, str) else fn
+        step = x.get("step") or None
+        if fn is not None and not isinstance(fn, str):
+            raise ValueError(f"{gid}: gene {pid}: function {fn!r}")
+        if (fn is None) != (step is None) or (step is not None and step not in RASTTK_STEPS):
+            raise ValueError(f"{gid}: gene {pid}: function {fn!r} with step {step!r}")
+        if sha is None and fn is not None:
+            raise ValueError(f"{gid}: gene {pid}: a name, but no protein")
+        hits = x.get("hits")
+        if hits is not None and (isinstance(hits, bool) or not isinstance(hits, int)):
+            raise ValueError(f"{gid}: gene {pid}: hits {hits!r}")
+        prod = x.get("bvbrc_product")
+        prod = prod.strip() or None if isinstance(prod, str) else prod
+        if step:
+            used.add(step)
+        out[fid] = {"patric_id": pid, "sha256": sha, "function": fn, "step": step, "hits": hits,
+                    "bvbrc_product": prod}
+    if not out:
+        raise ValueError(f"{gid}: no genes")
+    stages = {s.get("name") for s in (annotator.get("workflow") or {}).get("stages") or ()
+              if isinstance(s, dict)} if isinstance(annotator, dict) else set()
+    lost = sorted(s for s in used if f"annotate_proteins_{s}" not in stages)
+    if lost:
+        raise ValueError(f"{gid}: genes named by {lost}, which the annotator's workflow does not run")
+    order = sorted(out, key=_natural)
+    want = {}
+    for fid in order:
+        x = out[fid]
+        if x["step"] in steps:
+            want.setdefault(x["function"], []).append((fid, x["step"]))
+    if not want:
+        raise ValueError(f"{gid}: {len(out)} genes and no name from {steps}: nothing to store")
+    hyp = lambda p: not p or is_hypothetical(p, wide=True)      # noqa: E731
+    rec = {"genome_id": gid, "schema": SCHEMA_RASTTK_LOCAL, "source": RASTTK_LOCAL,
+           "snapshot": snapshot or annotated_at.strip()[:10], "annotated_at": annotated_at.strip(),
+           "annotator": annotator, "gene_source": gene_source, "pgfams_available": False,
+           "vote_steps": steps, "n_rows": len(out), "n_rows_not_own": 0, "n_rows_own": len(out),
+           "n_rows_with_product": sum(len(v) for v in want.values()), "n_rows_with_pgfam": 0,
+           "n_no_sequence": sum(1 for x in out.values() if x["sha256"] is None),
+           "n_blank": sum(1 for x in out.values() if x["sha256"] and x["function"] is None),
+           "n_kmer_v1": sum(1 for x in out.values() if x["step"] == "kmer_v1"),
+           "n_bvbrc_named_not_used": sum(1 for x in out.values() if not hyp(x["bvbrc_product"])),
+           "pgfams_all": [], "fn": _rtl_fn(want), "genes": {f: out[f] for f in order}}
+    return validate_record(rec)
+
+
+def _inside(path, top):
+    """True when `path` is `top` or inside it (both real paths)."""
+    return path == top or path.startswith(top.rstrip(os.sep) + os.sep)
+
+
+def write_rasttk_local_record(record, directory, overwrite=False):
+    """Write a 'fv1-rasttk-local' record into `directory`, which is (or becomes) a directory of
+    such records only: DIR_MARKER is written into it first. Refused: the repository's store
+    (STORE_HOME and below), the scratch store (SCRATCH_PATHS), the default record directories,
+    a directory marked for another schema, and one that already holds records but no marker
+    (fv1 or SEED records: a store reads the first record of a genome it finds, so the two must
+    never share a directory). Returns the path."""
+    if record.get("schema") != SCHEMA_RASTTK_LOCAL:
+        raise ValueError(f"not a {SCHEMA_RASTTK_LOCAL} record (schema {record.get('schema')!r})")
+    validate_record(record)
+    d = os.path.realpath(directory)
+    # (not DEFAULT_DIRS: PRGR_FUNCTION_DIRS may list this very directory for a build)
+    for top in (STORE_HOME, os.path.dirname(os.path.dirname(SCRATCH_PATHS["records"]))):
+        if _inside(d, os.path.realpath(top)):
+            raise ValueError(f"{d} is inside the BV-BRC record store {top}: give RASTtk (local) "
+                             f"records their own directory")
+    marked = dir_schema(d)
+    if marked is None and os.path.isdir(d):
+        with os.scandir(d) as it:
+            if any(e.name.endswith(".json.gz") for e in it):
+                raise ValueError(f"{d} holds records and no {DIR_MARKER}: not a RASTtk (local) "
+                                 f"record directory")
+    if marked is None:
+        os.makedirs(d, exist_ok=True)
+        tmp = os.path.join(d, f"{DIR_MARKER}.tmp{os.getpid()}-{threading.get_ident()}")
+        with open(tmp, "w") as fh:
+            fh.write(SCHEMA_RASTTK_LOCAL + "\n")
+        os.replace(tmp, os.path.join(d, DIR_MARKER))
+    return write_record(record, d, overwrite=overwrite)
 
 
 # --------------------------------------------------------------------------- BV-BRC fetch
@@ -674,17 +1009,30 @@ def _parse_record(job):
         raise BadRecord(f"{path}: {e}") from None
     except (OSError, EOFError, ValueError, zlib.error) as e:
         raise BadRecord(f"{path}: unreadable ({type(e).__name__}: {e})") from None
-    seed = rec["schema"] == SCHEMA_SEED
+    sch = SCHEMAS[rec["schema"]]
+    try:
+        _check_dir_for(rec["schema"], d)
+    except ValueError as e:
+        raise BadRecord(f"{path}: {e}") from None
     fn = rec["fn"]
     meta = {"schema": rec["schema"], "record_source": rec["source"], "snapshot": rec["snapshot"],
-            "at": rec["annotated_at"] if seed else rec.get("fetched_at"),
+            "at": rec.get(sch.at),
             "sha256": hashlib.sha256(raw).hexdigest(), "n_functions": len(fn),
             "n_functions_with_pgfam": sum(1 for e in fn.values() if e["pgfams"]),
-            "pgfams_available": rec["pgfams_available"] if seed else True}
+            "pgfams_available": rec["pgfams_available"] if "pgfams_available" in sch.extra else True}
     meta.update({c: rec[c] for c in _COUNTS})
-    if seed:
+    if rec["schema"] == SCHEMA_SEED:
         meta["seed"] = {k: rec[k] for k in _SEED_FIELDS}
-    n = 0 if seed else len(f"fig|{gid}.")        # feature ids without the genome's own prefix
+    elif rec["schema"] == SCHEMA_RASTTK_LOCAL:
+        ann = rec["annotator"]
+        meta[RASTTK_LOCAL] = {
+            **{k: rec[k] for k in ("vote_steps", "n_rows_own", "n_no_sequence", "n_blank",
+                                   "n_kmer_v1", "n_bvbrc_named_not_used")},
+            "n_functions_kmer_v1_only": sum(1 for e in fn.values() if "kmer_v2" not in e["n_by_step"]),
+            "image": ann.get("image"), "run_folder": ann.get("run_folder"),
+            "annotator_sha256": hashlib.sha256(json.dumps(ann, sort_keys=True).encode()).hexdigest(),
+            "genes_fetched_at": rec["gene_source"].get("fetched_at")}
+    n = len(sch.own_prefix(gid)) if sch.strip else 0   # feature ids without the genome's own prefix
     V = list(fn.values())
     pgs = sorted(set(rec["pgfams_all"]))
     pgf = np.array(_pgf_ints(pgs), dtype=np.int32)      # 8 digits: sorted as strings and as numbers
@@ -694,6 +1042,9 @@ def _parse_record(job):
             [None if e["pgfam"] is None else num[e["pgfam"]] for e in V],
             [0 if len(e["pgfams"]) < 2 else [num[p] for p in e["pgfams"]] for e in V],
             [e["figfam"] for e in V], [e["plfam"] for e in V], [e["gene"] for e in V]]
+    if rec["schema"] == SCHEMA_RASTTK_LOCAL:            # a 9th column: the step of each fid
+        genes = rec["genes"]
+        cols.append([genes[e["fid"]]["step"] for e in V])
     return (d, gid, st.st_size, st.st_mtime_ns, json.dumps(meta, separators=(",", ":")), list(fn),
             _pack(np.diff(pgf, prepend=np.int32(0))),
             zlib.compress(orjson.dumps(cols), 6))
@@ -701,9 +1052,10 @@ def _parse_record(job):
 
 class SourceFeature(NamedTuple):
     """The feature a genome contributes for a key. `function` is the whole string on the feature
-    (for a role, the string the single function was split from). The other fields are fv1's."""
+    (for a role, the string the single function was split from). The other fields are fv1's;
+    `step` is the naming step of fid in a RASTtk (local) record ('kmer_v2' / 'kmer_v1'), else None."""
     genome_id: str
-    origin: str                 # 'bvbrc' or 'seed'
+    origin: str                 # the record's source: 'bvbrc', 'seed' or 'rasttk_local'
     function: str
     n: int
     fid: str
@@ -713,6 +1065,7 @@ class SourceFeature(NamedTuple):
     figfam: Optional[str]
     plfam: Optional[str]
     gene: Optional[str]
+    step: Optional[str] = None
 
     @property
     def feature_id(self):
@@ -732,16 +1085,20 @@ class _Sources:
     def __init__(self, gid, origin, strings, cols, parts):
         """parts: a function that returns, per string, the role keys of its single functions."""
         self.gid, self.origin, self.strings, self.cols, self._parts = gid, origin, strings, cols, parts
-        self.pre = f"fig|{gid}." if origin == "bvbrc" else ""
+        sch = SCHEMAS[SOURCE_SCHEMA[origin]]            # the prefix _parse_record stripped, if any
+        self.pre = sch.own_prefix(gid) if sch.strip else ""
+        if len(cols) not in (8, 9):
+            raise FunctionStoreError(f"genome {gid}: {len(cols)} source columns in the index")
         self._where = {"string": {s: [i] for i, s in enumerate(strings)}}
 
     def feature(self, i):
-        n, fid, fpg, pg, pgs, figfam, plfam, gene = (c[i] for c in self.cols)
+        n, fid, fpg, pg, pgs, figfam, plfam, gene = (c[i] for c in self.cols[:8])
         fid, pg = self.pre + fid, None if pg is None else _pgf_name(pg)
         return SourceFeature(
             self.gid, self.origin, self.strings[i], n, fid,
             None if fpg is None else fid if fpg == 0 else self.pre + fpg, pg,
-            tuple(map(_pgf_name, pgs)) if pgs else (pg,) if pg else (), figfam, plfam, gene)
+            tuple(map(_pgf_name, pgs)) if pgs else (pg,) if pg else (), figfam, plfam, gene,
+            self.cols[8][i] if len(self.cols) > 8 else None)
 
     def where(self, key):
         """{key value: [indices of the strings that carry it]}, built on first use."""
@@ -858,8 +1215,18 @@ class FunctionStore:
     index      the SQLite index file, created when absent and shared between runs and processes;
                None: a private temporary one, deleted with the store.
     fetch_dir  where ensure(fetch=True) writes records. Appended to dirs (last) if not among them.
+               Never a directory marked for RASTtk (local) records (DIR_MARKER).
     set_cache, source_cache   genomes whose string sets / source features stay in memory. The
                integer arrays of every genome used stay (about 6 kB per genome and key).
+    accept     None (read every directory), or the annotation sources the caller reads: a
+               directory marked for records of another source is skipped (self.skipped_dirs,
+               report()). With 'rasttk_local' accepted, its marked directories must come before
+               every unmarked one, since they replace the BV-BRC records of the same genomes.
+               Unmarked directories are read whatever their records' source; the vote's source
+               gate judges those (consensus_vote.split_by_source).
+    The index keys the rows of a marked directory apart from the directory's own path, so code
+    that does not know the marker never finds such a row and parses the file itself (and refuses
+    it: an unknown schema).
 
     Call ensure() once per batch with every genome the batch needs. Lookups also work without it,
     one record at a time. Within one store a genome is read once: a record replaced on disk while
@@ -868,7 +1235,7 @@ class FunctionStore:
     that uses it, not between two index files."""
 
     def __init__(self, dirs=DEFAULT_DIRS, index=DEFAULT_INDEX, fetch_dir=None, log=print,
-                 set_cache=1024, source_cache=128):
+                 set_cache=1024, source_cache=128, accept=None):
         note_scratch(*(k for k, v, d in (("records", dirs, DEFAULT_DIRS), ("index", index, DEFAULT_INDEX))
                        if v is d))
         dirs = [dirs] if isinstance(dirs, (str, os.PathLike)) else list(dirs)
@@ -877,11 +1244,41 @@ class FunctionStore:
             if not os.path.isdir(d):
                 raise FileNotFoundError(f"record directory {d} does not exist")
         self.fetch_dir = None if fetch_dir is None else os.path.realpath(fetch_dir)
+        if self.fetch_dir and dir_schema(self.fetch_dir) is not None:
+            raise ValueError(f"{self.fetch_dir} is marked for {dir_schema(self.fetch_dir)!r} records "
+                             f"({DIR_MARKER}): BV-BRC records are never fetched into it")
         if self.fetch_dir and self.fetch_dir not in self.dirs:
             os.makedirs(self.fetch_dir, exist_ok=True)
             self.dirs.append(self.fetch_dir)
         if not self.dirs:
             raise ValueError("no record directory")
+        self.markers = {d: dir_schema(d) for d in self.dirs}
+        bad = {d: m for d, m in self.markers.items() if m is not None and m not in SCHEMAS}
+        if bad:
+            raise ValueError(f"record directories marked for unknown schemas: {bad}")
+        self.skipped_dirs = []
+        if accept is not None:
+            accept = tuple(sorted(set([accept] if isinstance(accept, str) else accept)))
+            if not accept or any(a not in SOURCE_SCHEMA for a in accept):
+                raise ValueError(f"accept must name sources of {sorted(SOURCE_SCHEMA)}, not {accept!r}")
+            keep = []
+            for d in self.dirs:
+                m = self.markers[d]
+                (keep if m is None or SCHEMAS[m].source in accept else self.skipped_dirs).append(d)
+            self.dirs = keep
+            if not self.dirs:
+                raise ValueError(f"no record directory of the accepted sources {accept} "
+                                 f"(skipped {self.skipped_dirs})")
+            if RASTTK_LOCAL in accept:
+                first_plain = next((i for i, d in enumerate(self.dirs) if self.markers[d] is None), None)
+                late = [d for d in self.dirs[first_plain or 0:] if self.markers[d] is not None] \
+                    if first_plain is not None else []
+                if late:
+                    raise ValueError(f"RASTtk (local) record directories {late} come after a BV-BRC "
+                                     f"record directory: list them first, they replace its records")
+        self.accept = accept
+        # the index key of each directory: a marked one apart from its path (class docstring)
+        self._dkey = {d: d if m is None else f"{d}#schema={m}" for d, m in self.markers.items()}
         self.log = log or (lambda *a: None)
         if index is None:
             tmp = tempfile.mkdtemp(prefix="fv_index_")
@@ -967,11 +1364,12 @@ class FunctionStore:
                             i = self._nid[s] = len(self._names)
                             self._names.append(s)
                         sids.append(i)
-                    old = con.execute("SELECT rid FROM record WHERE dir=? AND gid=?", (d, gid)).fetchone()
+                    dk = self._dkey[d]
+                    old = con.execute("SELECT rid FROM record WHERE dir=? AND gid=?", (dk, gid)).fetchone()
                     for tab in ("record", "content", "source") if old else ():
                         con.execute(f"DELETE FROM {tab} WHERE rid=?", old)
                     rid = con.execute("INSERT INTO record(dir, gid, size, mtime_ns, meta) VALUES(?,?,?,?,?)",
-                                      (d, gid, size, mt, meta)).lastrowid
+                                      (dk, gid, size, mt, meta)).lastrowid
                     con.execute("INSERT INTO content VALUES(?,?,?)", (rid, _pack(sids), pgf))
                     con.execute("INSERT INTO source VALUES(?,?)", (rid, src))
                 con.executemany("INSERT INTO string VALUES(?,?)", enumerate(self._names[n0:], n0))
@@ -995,7 +1393,7 @@ class FunctionStore:
         """{gid: (rid, size, mtime_ns, meta)} of the index rows of directory d."""
         return {g: (rid, size, mt, meta) for g, rid, size, mt, meta in self._con().execute(
             "SELECT gid, rid, size, mtime_ns, meta FROM record WHERE dir=? AND gid IN "
-            "(SELECT value FROM json_each(?))", (d, json.dumps(list(gids))))}
+            "(SELECT value FROM json_each(?))", (self._dkey[d], json.dumps(list(gids))))}
 
     def _scan(self, gids):
         """Which directory provides each genome, and whether the index row is current.
@@ -1197,8 +1595,9 @@ class FunctionStore:
         rec = self._resolve(gid)
         if key == "pgfam" and not rec.meta["pgfams_available"]:
             self.unavailable.add(str(gid))
-            raise KeyUnavailable(f"genome {gid}: its SEED annotation did not run {FAMILY_STAGE}, so "
-                                 f"its PGFams are unknown (not absent)")
+            why = (f"its SEED annotation did not run {FAMILY_STAGE}" if rec.meta["schema"] == SCHEMA_SEED
+                   else "its RASTtk (local) annotation (k-mer stages only) assigns no PGFam")
+            raise KeyUnavailable(f"genome {gid}: {why}, so its PGFams are unknown (not absent)")
         a = self._array(rec, key)
         if not len(a):
             self.empty[key].add(str(gid))
@@ -1238,10 +1637,11 @@ class FunctionStore:
         """A KeyView: this store, one key, PGFamStore's reading interface."""
         return KeyView(self, key)
 
-    def require(self, gids, key, what="genome"):
+    def require(self, gids, key, what="genome", sources=None):
         """The genomes' key sets, {gid: frozenset}, or an error naming the first one this store
         cannot answer for: MissingGenome (no record in any directory) or KeyNotCarried (a record
-        that carries no value of `key`). For the genomes whose CONTENT a build is made of -- the
+        that carries no value of `key`), or, with `sources`, SourceNotAccepted (a record of an
+        annotation source not in `sources`). For the genomes whose CONTENT a build is made of -- the
         built reps of a function-keyed vote -- where an absent or empty record must never pass
         as 'this genome has no genes': the build would be made of relatives alone, or of
         nothing. A relative is a different matter: the vote's keep filter drops one without a
@@ -1249,6 +1649,10 @@ class FunctionStore:
         out = {}
         for gid in dict.fromkeys(str(g) for g in gids):
             got = self.keys(gid, key)            # MissingGenome when there is no record
+            src = self.provenance(gid)["source"]
+            if sources is not None and src not in sources:
+                raise SourceNotAccepted(f"the record of {what} {gid} is a {src} annotation, and this "
+                                        f"build accepts {tuple(sources)}")
             if not got:
                 raise KeyNotCarried(
                     f"the record of {what} {gid} carries no {key} value (n_rows "
@@ -1298,7 +1702,7 @@ class FunctionStore:
             def parts():
                 self._gather(rec)                               # its strings are split now
                 return [[self._role_names[self._raw_role[r]] for r in self._parts[i]] for i in sids.tolist()]
-            return _Sources(str(gid), "seed" if rec.meta["schema"] == SCHEMA_SEED else "bvbrc",
+            return _Sources(str(gid), schema_of(rec.meta["schema"]).source,
                             self.to_names("string", sids), orjson.loads(zlib.decompress(blob)), parts)
         return self._srcs.get(str(gid), make)
 
@@ -1336,12 +1740,15 @@ class FunctionStore:
         return m[f[0]] / m[f[1]] if m[f[1]] else float("nan")
 
     def provenance(self, gid):
-        """Where the genome's annotation comes from: genome_id, source ('bvbrc' | 'seed'), schema,
-        record_source, snapshot, at (fetch or annotation time, Central), path, sha256 (of the
-        record file), pgfams_available, the row counts, n_functions, n_functions_with_pgfam; for
-        'seed' also seed: {server_url, organism_name, genetic_code, stages, ...}."""
+        """Where the genome's annotation comes from: genome_id, source ('bvbrc' | 'seed' |
+        'rasttk_local', from the schema: SCHEMAS), schema, record_source, snapshot, at (fetch or
+        annotation time, Central), path, sha256 (of the record file), pgfams_available, the row
+        counts, n_functions, n_functions_with_pgfam; for 'seed' also seed: {server_url,
+        organism_name, genetic_code, stages, ...}; for 'rasttk_local' also rasttk_local:
+        {vote_steps, n_rows_own, n_no_sequence, n_blank, n_kmer_v1, n_bvbrc_named_not_used,
+        n_functions_kmer_v1_only, image, run_folder, annotator_sha256, genes_fetched_at}."""
         rec = self._resolve(gid)
-        return {"genome_id": str(gid), "source": "seed" if rec.meta["schema"] == SCHEMA_SEED else "bvbrc",
+        return {"genome_id": str(gid), "source": schema_of(rec.meta["schema"]).source,
                 "path": record_path(rec.dir, gid), **rec.meta}
 
     def record(self, gid):
@@ -1359,6 +1766,8 @@ class FunctionStore:
         metas = [r.meta for r in self._recs.values()]
         return {
             "dirs": self.dirs, "index": self.index, "genomes": len(metas),
+            "accept": list(self.accept) if self.accept is not None else None,
+            "skipped_dirs": list(self.skipped_dirs),
             "by_schema": dict(Counter(m["schema"] for m in metas)),
             "by_snapshot": dict(Counter(m["snapshot"] for m in metas)),
             "missing": sorted(self.missing), "fetch_failed": dict(self.fetch_failed),

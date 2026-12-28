@@ -10,14 +10,21 @@ strings or single functions (roles). The live code's gates read the BV-BRC shape
 SEED genome is refused by them -- usually with a message about BV-BRC ids, which is right for
 today's builds and wrong for a function-string build.
 
-This module is the one place that answers the question for both sources, so that the callers do
+A third source re-annotates BV-BRC genomes: 'rasttk_local' (function_strings' 'fv1-rasttk-local'
+record), BV-BRC's own PATRIC CDS proteins named again by RASTtk's k-mer stages in a local,
+offline container. Its genome id is the BV-BRC one, its genes are BV-BRC's own CDS, and its
+gene ids follow the SEED convention ('<genome id>.peg.N', the patric_id without 'fig|'), under
+their own alias name, so a gene named by it never passes for one named by BV-BRC.
+
+This module is the one place that answers the question for every source, so that the callers do
 not each grow their own test:
 
-  SOURCES = ("bvbrc", "seed")
+  SOURCES = ("bvbrc", "seed", "rasttk_local")
   is_bvbrc_id(gid)                    '<digits>.<digits>' (mag_pipeline.refs.NUMERIC_GID's rule)
   check_id(gid, source)               the id is usable as a record / file name for that source
-  alias_key(source)                   'PATRIC_id' for BV-BRC, 'SEED_id' for SEED
-  feature_prefix(gid, source)         'fig|<gid>.' for BV-BRC, '<gid>.' for SEED
+  alias_key(source)                   'PATRIC_id' for BV-BRC, 'SEED_id' for SEED,
+                                      'RASTtk_local_id' for RASTtk (local)
+  feature_prefix(gid, source)         'fig|<gid>.' for BV-BRC, '<gid>.' for SEED and RASTtk (local)
   is_own_feature_id(fid, gid, source) the feature is that genome's own
   gene_owner(fid, source)             the genome a gene id belongs to, or None
   gene_ids(feature)                   [(source, gene id)] of a built feature's gene-id aliases
@@ -31,10 +38,13 @@ not each grow their own test:
 
 The SEED feature-id convention is this module's choice and nothing else's: '<genome id>.peg.N'
 (and '<genome id>.rna.N'), i.e. a PATRIC id without the 'fig|'. function_strings.seed_record
-refuses an id that starts with 'fig|', so a SEED gene can never pass for BV-BRC's, and a gate
-that greps for 'fig|' tells the two apart with no extra data. That also holds for a genome
-BV-BRC has and the SEED server annotated again (seed_annotate.check_record_id allows it): both
-annotations are filed under the same numeric id, and only the 'fig|' tells their genes apart.
+refuses an id that starts with 'fig|', so a SEED gene can never pass for BV-BRC's. That also
+holds for a genome BV-BRC has and the SEED server annotated again (seed_annotate.check_record_id
+allows it), and for every RASTtk (local) record: all of them file a numeric genome id, and a
+'fig|' id always names a gene with BV-BRC's own function. Which non-BV-BRC annotation a gene id
+belongs to is said by its ALIAS NAME (GENE_ID_ALIASES), never by its shape: a SEED gene and a
+RASTtk (local) gene of the same BV-BRC genome can have the same '<gid>.peg.N'.
+The id's shape alone never shows a RASTtk (local) genome: its id is BV-BRC's (classify).
 
 GATES lists the places that admitted BV-BRC genomes only in prFBA b7cdabc and what each needs
 to accept a source='seed' record. One of them reads this module: upload_kbase_genomes.py, whose
@@ -52,14 +62,19 @@ import re
 import sys
 from typing import NamedTuple, Optional
 
-SOURCES = ("bvbrc", "seed")
+SOURCES = ("bvbrc", "seed", "rasttk_local")
 BVBRC_ID = re.compile(r"\d+\.\d+")              # mag_pipeline/refs.py:28 NUMERIC_GID
 RECORD_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*")   # function_strings._GID (a file name)
-ALIAS_KEYS = {"bvbrc": "PATRIC_id", "seed": "SEED_id"}
+ALIAS_KEYS = {"bvbrc": "PATRIC_id", "seed": "SEED_id", "rasttk_local": "RASTtk_local_id"}
 # Feature alias name -> the source whose gene id it holds, for READING a built genome (gene_ids).
 # 'feature_id' is the name consensus_vote.store_feature writes for a SEED gene; 'SEED_id' is
 # alias_key's. BV-BRC's own dicts carry neither.
-GENE_ID_ALIASES = {"PATRIC_id": "bvbrc", "SEED_id": "seed", "feature_id": "seed"}
+GENE_ID_ALIASES = {"PATRIC_id": "bvbrc", "SEED_id": "seed", "feature_id": "seed",
+                   "RASTtk_local_id": "rasttk_local"}
+# The record schema of each source (function_strings.SCHEMAS; a test keeps the two equal).
+RECORD_SCHEMAS = {"bvbrc": "fv1", "seed": "fv1-seed", "rasttk_local": "fv1-rasttk-local"}
+# Sources that annotate BV-BRC genomes (numeric ids) under the '<gid>.<type>.<n>' gene-id rule.
+REANNOTATES_BVBRC = ("rasttk_local",)
 FIG = "fig|"
 SEED_GENE = re.compile(r"[A-Za-z_]+\.\d+")       # what follows '<genome id>.': 'peg.12', 'rna.3'
 
@@ -91,11 +106,12 @@ def is_bvbrc_id(gid):
 
 def check_id(gid, source):
     """The genome id, checked for `source`; GenomeSourceError otherwise. A BV-BRC id must be
-    numeric; a SEED id must be a usable record / file name and must NOT be numeric, so that one
-    of ours is never taken for a BV-BRC genome (and never sent to the BV-BRC API)."""
+    numeric, and so must a RASTtk (local) one (a BV-BRC genome re-annotated); a SEED id must be a
+    usable record / file name and must NOT be numeric, so that one of ours is never taken for a
+    BV-BRC genome (and never sent to the BV-BRC API)."""
     check_source(source)
     gid = str(gid)
-    if source == "bvbrc":
+    if source == "bvbrc" or source in REANNOTATES_BVBRC:
         if not is_bvbrc_id(gid):
             raise GenomeSourceError(f"{gid!r} is not a BV-BRC genome id (<digits>.<digits>)")
         return gid
@@ -122,7 +138,7 @@ def feature_prefix(gid, source):
     one of ours that way, which is a different question), so its SEED genes are '<gid>.peg.N'."""
     if check_source(source) == "seed" and is_bvbrc_id(gid):
         return f"{gid}."
-    return (FIG if source == "bvbrc" else "") + f"{check_id(gid, source)}."
+    return (FIG if source == "bvbrc" else "") + f"{check_id(gid, source)}."    # rasttk_local: '<gid>.'
 
 
 def is_own_feature_id(fid, gid, source):
@@ -145,6 +161,8 @@ def gene_owner(fid, source):
         return gid if len(parts) == 3 and parts[2] and is_bvbrc_id(gid) else None
     parts = fid.rsplit(".", 2) if isinstance(fid, str) else ()
     ok = len(parts) == 3 and RECORD_ID.fullmatch(parts[0]) and SEED_GENE.fullmatch(".".join(parts[1:]))
+    if ok and source in REANNOTATES_BVBRC and not is_bvbrc_id(parts[0]):
+        ok = False                       # a re-annotated BV-BRC genome has a numeric id
     return parts[0] if ok else None
 
 
@@ -157,9 +175,10 @@ def gene_ids(feature):
 
 
 def source_of(gid, *, store=None, record=None):
-    """Which source a genome's annotation record comes from, 'bvbrc' or 'seed'.
+    """Which source a genome's annotation record comes from: 'bvbrc', 'seed' or 'rasttk_local'.
 
-    record   an fv1 / fv1-seed record dict: its 'source' field decides.
+    record   a record dict: its 'source' field decides, and its 'schema' must be that source's
+             (RECORD_SCHEMAS; a record without one is read as before only for 'bvbrc' / 'seed').
     store    a function_strings.FunctionStore: its provenance decides (MissingGenome propagates:
              a genome with no record has no source).
     With neither, UnknownGenomeSource -- the id's shape says what a genome is NOT (a numeric id
@@ -167,12 +186,18 @@ def source_of(gid, *, store=None, record=None):
     by the SEED server, and only the record says which annotation is in hand."""
     gid = str(gid)
     if record is not None:
-        src = record.get("source")
+        src, schema = record.get("source"), record.get("schema")
         if src == "seed":
-            return "seed"
-        if src in ("fetched",) or str(src).startswith("converted:"):
-            return "bvbrc"
-        raise UnknownGenomeSource(f"record of {gid}: source {src!r} is neither BV-BRC's nor SEED's")
+            got = "seed"
+        elif src == "fetched" or (isinstance(src, str) and src.startswith("converted:")):
+            got = "bvbrc"
+        elif src == "rasttk_local":
+            got = "rasttk_local"
+        else:
+            raise UnknownGenomeSource(f"record of {gid}: source {src!r} is not one of {SOURCES}")
+        if (schema is not None or got in REANNOTATES_BVBRC) and schema != RECORD_SCHEMAS[got]:
+            raise UnknownGenomeSource(f"record of {gid}: source {src!r} with schema {schema!r}")
+        return got
     if store is not None:
         return check_source(store.provenance(gid)["source"])
     raise UnknownGenomeSource(f"{gid}: pass the record or a FunctionStore to say where its "
@@ -197,7 +222,9 @@ def classify(gid, *, allow=("bvbrc",), store=None, record=None):
     With no store and no record, only the id's shape is read: a numeric id is BV-BRC's and is
     accepted when 'bvbrc' is allowed; any other id cannot be a BV-BRC genome, so it is accepted
     only when 'seed' is allowed, and its source is then reported as None (unconfirmed) rather
-    than guessed. Pass `record` or `store` to have the source read from the annotation itself."""
+    than guessed. The shape never shows a RASTtk (local) genome (its id is BV-BRC's): a caller
+    that must know whose annotation it has passes `record` or `store`, which read the source
+    from the annotation itself."""
     allow = tuple(allow)
     for a in allow:
         check_source(a)
@@ -240,6 +267,8 @@ ANNOTATION_STAMPS = {
     "bvbrc": "BV-BRC PATRIC only (eq(annotation,PATRIC); cached dicts filtered on read)",
     "seed": ("SEED server (tutorial.theseed.org GenomeAnnotation.run_pipeline, protein route with "
              "the real organism name)"),
+    "rasttk_local": ("RASTtk (local offline container, k-mer stages kmer_v2 and kmer_v1 only, no "
+                     "PGFams) on BV-BRC's own PATRIC CDS proteins; not BV-BRC's annotation"),
 }
 
 
@@ -461,7 +490,7 @@ def main(argv=None):
     if cmd == "check":
         bad = 0
         for gid in argv[1:]:
-            for allow in (("bvbrc",), ("bvbrc", "seed")):
+            for allow in (("bvbrc",), ("bvbrc", "seed"), ("bvbrc", "rasttk_local")):
                 a = classify(gid, allow=allow)
                 print(f"{gid}\tallow={','.join(allow)}\t{'ok' if a.ok else 'refused'}\t"
                       f"source={a.source}\t{a.reason or ''}")

@@ -666,7 +666,7 @@ def filter_by_source(neighbours, members, store, sources_allowed):
 
 
 # =========================================================================== genome objects
-def filter_near_empty(neighbours, members, store, near_empty=None):
+def filter_near_empty(neighbours, members, store, near_empty=None, exempt=()):
     """Drop the neighbours and clade members whose record is near-empty
     (function_strings.is_near_empty), so the pricing reads the relatives the vote voted with:
     without this a build with --content-near-empty drop would leave a near-empty relative out of
@@ -678,13 +678,27 @@ def filter_near_empty(neighbours, members, store, near_empty=None):
     with no record, or one whose record cannot be read, is KEPT and counted here
     (n_near_empty_unknown_kept): e3_probabilities already reports the genomes it cannot read, and
     refusing one for a record we could not judge would hide a missing record behind this rule.
+
+    `exempt`: ids this rule must never drop -- the BUILT REPS, exactly as the vote exempts them
+    (consensus_vote.split_near_empty). A rep is in its own neighbour list and may hold its own
+    species slot, so dropping it here would price the genome from fewer relatives than the vote
+    voted with, which is the opposite of what this filter is for.
+
+    'refused_near_empty_weight_share' here is the share of THIS pricing's neighbour weight (E3's
+    reps_first=True list, after the source gate); the vote's field of the same name is the share
+    of the vote's own neighbour weight before any filter. The two lists differ, so the two numbers
+    are not expected to be equal. 'n_members_refused_near_empty' counts what this filter took out
+    of the clade list, before E3's own check for members with an empty key set.
     """
     import consensus_vote as CV
     if CV.check_near_empty(near_empty) == "keep":
         return list(neighbours), list(members or ()), {}
     unknown = []
+    keep_always = {str(g) for g in exempt or ()}
 
     def ok(gid):
+        if str(gid) in keep_always:
+            return True
         try:
             return not store.is_near_empty(str(gid))
         except (F.MissingGenome, F.BadRecord):
@@ -859,7 +873,7 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
     sdiag = {}
     if sources_allowed is not None:
         nb, mem, sdiag = filter_by_source(nb, mem, store, sources_allowed)
-    nb, mem, ndiag = filter_near_empty(nb, mem, store, near_empty)
+    nb, mem, ndiag = filter_near_empty(nb, mem, store, near_empty, exempt=built)
     sdiag = {**sdiag, **ndiag}
     fk, counts = resolve_feature_keys(genome_obj, key=key)
     q, ediag = e3_probabilities(fk, nb, mem, store, key=key, alpha=alpha, strict=strict)

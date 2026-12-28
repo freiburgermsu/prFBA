@@ -1853,8 +1853,9 @@ class FunctionStore:
         filter already counts the first.
 
         A record of a re-annotated genome (RASTtk (local)) carries no PGFam either, so what
-        decides it there is the name count: the 312 genomes the local RASTtk named hold a median
-        1,106 names and pass, and the one it could not name (160 genes) does not."""
+        decides it there is the name count: of the 312 records the local RASTtk run wrote, 311
+        pass (81 to 2,884 names, median 1,106) and one does not, 2841811.3, whose 160 genes gave
+        81 names."""
         m = self._resolve(gid).meta
         return not m["n_rows_with_pgfam"] and m["n_functions"] < int(max_functions)
 

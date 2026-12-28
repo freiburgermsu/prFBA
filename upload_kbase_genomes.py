@@ -288,12 +288,23 @@ def annotated_by_text(sources):
 
 
 def string_sources_text(content):
-    """VOTE_SOURCES_TEXT for a function-string build: the key and the annotation sources."""
+    """VOTE_SOURCES_TEXT for a function-string build: the key, the annotation sources and, when
+    the build asked for it, the near-empty rule. A reader of the description learns in words
+    which neighbours were left out, not only from the rule id the text quotes."""
+    near = ("" if CV.content_near_empty_of(content) == CV.NEAR_EMPTY_DEFAULT else
+            f"; a neighbour whose annotation record is near-empty (no PGFam family and fewer "
+            f"than {_cv_near_empty_max()} distinct function names) is left out of the vote and q "
+            f"is shared over the neighbours left")
     return (f"the consensus vote (identity-weighted vote on the "
             f"{STRING_UNITS[CV.content_key_of(content)]} of the ASV's 16S neighbours, as annotated "
-            f"by {annotated_by_text(CV.content_sources_of(content))}, q >= 0.5; no donor genomes "
-            f"and no unvoted additions; consensus_vote.py) anchored on the exact-tie de-duplicated "
-            f"selection (+P3 tie-break) of BV-BRC 16S-matched reference genomes")
+            f"by {annotated_by_text(CV.content_sources_of(content))}, q >= 0.5{near}; no donor "
+            f"genomes and no unvoted additions; consensus_vote.py) anchored on the exact-tie "
+            f"de-duplicated selection (+P3 tie-break) of BV-BRC 16S-matched reference genomes")
+
+
+def _cv_near_empty_max():
+    import function_strings as F
+    return F.NEAR_EMPTY_MAX_FUNCTIONS
 
 
 def vote_applied(entry_content):

@@ -67,8 +67,10 @@ nearly every function, which says something about BV-BRC's annotation and nothin
 genome. With near_empty='drop' such a relative is DROPPED AND COUNTED before the keep filter
 (split_near_empty; diag n_refused_near_empty, its weight share and up to 20 ids), exactly as the
 source gate drops a relative of a refused source. The default keeps them, so no build changes
-unless it asks; the rule id names the choice ('near_empty=drop'), and a built REP is only counted
-(diag n_near_empty_reps), never dropped: a rep is the selector's call and its genes are its own.
+unless it asks; the rule id names the choice ('near_empty=drop'), and a built REP is EXEMPT from
+the drop (split_near_empty's `exempt`) and only counted (diag n_near_empty_reps): a rep is in its
+own neighbour list, and without the exemption the rule would take a genome's own reference out of
+the vote it anchors, leaving the genome without the functions only that reference carries.
 Andrew, 2026-12-28: the BV-BRC genomes that are still near-empty after the local RASTtk
 re-annotation are left out of the vote.
 
@@ -283,17 +285,27 @@ def content_near_empty_of(content):
 
 
 def split_near_empty(neighbours, store, near_empty=NEAR_EMPTY_DEFAULT,
-                     max_functions=None):
+                     max_functions=None, exempt=()):
     """Split a neighbour list by whether each genome's record is near-empty:
     (kept [(gid, w)], dropped [(gid, w)]). With near_empty='keep' nothing is dropped. A genome
     with NO record is kept here and counted by keep_filter as missing (one place counts one
-    thing), and so is one whose record cannot be read, which raises again in the vote itself."""
+    thing), and so is one whose record cannot be read, which raises again in the vote itself.
+
+    `exempt`: genome ids this rule must never drop, whatever their record holds -- the BUILT
+    REFERENCES. A rep is in its own neighbour list (its rank-1 decision), so without this the
+    rule would take the genome's own reference out of the vote it anchors: its own functions
+    would then carry only the other relatives' weight, and the ones only it holds would fall
+    below THR and vanish from a genome stamped as built from it."""
     if check_near_empty(near_empty) == "keep":
         return list(neighbours), []
     F = _fs()
+    keep_always = {str(g) for g in exempt or ()}
     kw = {} if max_functions is None else {"max_functions": max_functions}
     ok, dropped = [], []
     for g, w in neighbours:
+        if str(g) in keep_always:
+            ok.append((g, w))
+            continue
         try:
             near = store.is_near_empty(str(g), **kw)
         except (F.MissingGenome, F.BadRecord):
@@ -1032,17 +1044,32 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
     nb = vote_neighbours(rec, info=info)
     nb, refused = split_by_source(nb, store, allow)
     # the near-empty rule runs on what the source gate let through, so a relative is counted under
-    # one reason only, and before the keep filter, whose q is renormalised over what is left
-    nb, nempty_dropped = split_near_empty(nb, store, nempty)
+    # one reason only, and before the keep filter, whose q is renormalised over what is left. The
+    # BUILT REPS are exempt: the genome is made of them (split_near_empty, `exempt`).
+    nb, nempty_dropped = split_near_empty(nb, store, nempty, exempt=rep_ids)
     w_all = (sum(float(w) for _g, w in nb) + sum(float(w) for _g, w, _s in refused)
              + sum(float(w) for _g, w in nempty_dropped))
     kept, kd = keep_filter(nb, sets, fetched)
     if not kept:
-        raise NoUsableNeighbour(
+        # the near-empty clause only when the rule was asked for: a default build's reason text
+        # is the one it had before the rule existed, byte for byte
+        tail = ("" if nempty == NEAR_EMPTY_DEFAULT
+                else f", {len(nempty_dropped)} with a near-empty record")
+        exc = NoUsableNeighbour(
             f"no usable neighbour ({kd['n_raw'] + len(refused) + len(nempty_dropped)} neighbours, "
             f"{kd['n_missing']} without a {key} record, {kd['n_empty']} with an empty {key} set, "
             f"{len(refused)} from an annotation source this build does not accept "
-            f"({', '.join(allow)}), {len(nempty_dropped)} with a near-empty record)")
+            f"({', '.join(allow)}){tail})")
+        # what the rule did on an ASV whose vote dies: the caller puts these in the manifest
+        # entry, so counts() sees them for a not-applied ASV too
+        if nempty != NEAR_EMPTY_DEFAULT:
+            exc.near_empty_counts = {
+                "near_empty": nempty,
+                "n_refused_near_empty": len(nempty_dropped),
+                "refused_near_empty": sorted({str(g) for g, _w in nempty_dropped})[:20],
+                "n_near_empty_reps": len(near_empty_reps),
+                "near_empty_reps": list(near_empty_reps)}
+        raise exc
     q, voted = vote(kept, sets)
     # the function text of each voted value: the most frequent raw spelling among the kept
     # relatives (FunctionStore.spell; for 'string' the value itself). A voted value is carried by
@@ -1163,12 +1190,6 @@ def counts(entries):
             rel_src.update(c.get("source_relatives_by_source") or {})
             nref += int(c.get("n_refused_source") or 0)
             nseed += int(c.get("n_values_from_seed_relatives") or 0)
-            if "n_refused_near_empty" in c:
-                nempty["n_relatives_refused_near_empty"] += int(c["n_refused_near_empty"] or 0)
-                nempty["n_asvs_with_a_refused_near_empty_relative"] += \
-                    1 if c["n_refused_near_empty"] else 0
-                nempty["n_near_empty_reps"] += int(c.get("n_near_empty_reps") or 0)
-                nempty["n_asvs_with_a_near_empty_rep"] += 1 if c.get("n_near_empty_reps") else 0
             for k in ("n_values_from_rasttk_local_relatives", "n_values_from_rasttk_local_reps",
                       "n_values_kmer_v1"):
                 if k in c:
@@ -1177,6 +1198,18 @@ def counts(entries):
             r = str(c.get("reason"))
             reasons["error" if r.startswith("error:") else
                     ("no usable neighbour" if r.startswith("no usable neighbour") else r)] += 1
+        # the near-empty rule: APPLIED OR NOT. An ASV whose vote died because the rule left it
+        # without a usable relative is exactly where the rule changed the outcome most, so its
+        # refusals belong in the run total too (vote_strings puts them on NoUsableNeighbour).
+        if "n_refused_near_empty" in c:
+            nempty["n_relatives_refused_near_empty"] += int(c["n_refused_near_empty"] or 0)
+            nempty["n_asvs_with_a_refused_near_empty_relative"] += \
+                1 if c["n_refused_near_empty"] else 0
+            nempty["n_near_empty_reps"] += int(c.get("n_near_empty_reps") or 0)
+            nempty["n_asvs_with_a_near_empty_rep"] += 1 if c.get("n_near_empty_reps") else 0
+            if not c.get("applied"):
+                nempty["n_asvs_not_voted_with_a_refused_near_empty_relative"] += \
+                    1 if c["n_refused_near_empty"] else 0
         if "rasttk_local_reps" in c:        # applied or not: the union genome reads them too
             rtl["n_rasttk_local_reps"] += len(c["rasttk_local_reps"])
         if c.get("content_key"):

@@ -167,15 +167,89 @@ def test_the_vote_drops_counts_and_renormalises(w, tmp_path):
     assert TV.GD not in gk and gd[TV.GD] == pytest.approx(2 / 4)
 
 
-def test_a_near_empty_built_rep_is_counted_not_dropped(w, tmp_path):
-    e = TV.build_one(w, str(tmp_path / "r"), "asv_rep", ctx_of(w, "drop"))
-    c = e["content"]
+def test_a_near_empty_built_rep_is_exempt_and_keeps_its_own_functions(w, tmp_path):
+    """The genome is MADE OF its built references, so the rule must never take one out of the
+    vote it anchors: a rep is its own rank-1 neighbour, and dropping it would leave the genome
+    without the functions only that reference carries, under a stamp that names it as a source."""
+    k = TV.build_one(w, str(tmp_path / "rk"), "asv_rep", ctx_of(w, "keep"))
+    d = TV.build_one(w, str(tmp_path / "rd"), "asv_rep", ctx_of(w, "drop"))
+    c = d["content"]
     assert c["applied"] and c["n_near_empty_reps"] == 1 and c["near_empty_reps"] == ["7.1"]
-    # the rep itself still votes as a rep (its weight is a rep's), and its own names are in the
-    # genome when they win; only its row as a RELATIVE is dropped
+    # exempt: the rep is NOT among the relatives the rule refused
+    assert c["n_refused_near_empty"] == 0 and c["refused_near_empty"] == []
+    fk = {f["functions"][0]: f["probability"]
+          for f in genome(tmp_path / "rk", "asv_rep")["features"]}
+    fd = {f["functions"][0]: f["probability"]
+          for f in genome(tmp_path / "rd", "asv_rep")["features"]}
+    # 7.1's own names (it is the only genome that carries them) survive, and the genome is the
+    # one the default build makes: the rule has nothing else to drop here
+    assert THETA in fd and IOTA in fd
+    assert fd == fk
+
+
+def test_a_default_builds_abstention_text_is_the_one_it_had_before_the_rule(tmp_path):
+    """The reason text goes into the manifest entry and from there into the uploaded object, so
+    a build that did not ask for the rule must not mention it."""
+    audit = {"asv_none": TV.record([TV.sel("1.1", 0.99, "Sp one", 1)],
+                                   [TV.dec(1, "9.9", 0.99, "Sp nine")])}
+    w2 = TV.make_world(tmp_path, feats=FEATS, audit=audit, name="plain")
+    st = store_of(w2)
+    msgs = {}
+    for ne in ("keep", "drop"):
+        with pytest.raises(CV.NoUsableNeighbour) as e:
+            CV.vote_strings(copy.deepcopy(audit["asv_none"]), [TV.src("1.1", FEATS["1.1"])],
+                            st.view("role"), st, "role", near_empty=ne)
+        msgs[ne] = str(e.value)
+    assert msgs["keep"].endswith("this build does not accept (bvbrc))")
+    assert "near-empty" not in msgs["keep"]
+    assert msgs["drop"] == msgs["keep"][:-1] + ", 0 with a near-empty record)"
+
+
+def test_the_run_counts_see_an_asv_whose_vote_the_rule_killed(tmp_path):
+    """The ASVs where the rule changed the outcome most are the ones it left without a usable
+    relative: their refusals have to reach the run total, not only the reason prose."""
+    audit = {"asv_dead": TV.record([TV.sel("1.1", 0.99, "Sp one", 1)],
+                                   [TV.dec(1, "7.1", 0.99, "Sp seven")])}
+    w2 = TV.make_world(tmp_path, feats=FEATS, audit=audit, name="dead")
+    ctx = BSG.ContentContext("vote", store=store_of(w2), key="role", near_empty="drop")
+    e = TV.build_one(w2, str(tmp_path / "dd"), "asv_dead", ctx)
+    c = e["content"]
+    assert not c["applied"] and "1 with a near-empty record" in c["reason"]
     assert c["n_refused_near_empty"] == 1 and c["refused_near_empty"] == ["7.1"]
-    fns = {f["functions"][0] for f in genome(tmp_path / "r", "asv_rep")["features"]}
-    assert fns and fns <= {THETA, IOTA, "Alpha", "Beta", TV.ETA}
+    out = CV.counts([e])
+    assert out["n_relatives_refused_near_empty"] == 1
+    assert out["n_asvs_with_a_refused_near_empty_relative"] == 1
+    assert out["n_asvs_not_voted_with_a_refused_near_empty_relative"] == 1
+
+
+def test_the_rule_reaches_the_e3_price_hook_through_the_cli(w, monkeypatch, tmp_path):
+    """A build may stamp 'near_empty=drop' only if its PRICING dropped them too: without this
+    the hook would price a genome from the very relatives the vote refused."""
+    seen = {}
+    real = PS.reweight_asv
+
+    def spy(*a, **kw):
+        seen["near_empty"] = kw.get("near_empty")
+        return real(*a, **kw)
+    monkeypatch.setattr(PS, "reweight_asv", spy)
+    man = TV.run_cli(w, tmp_path / "e3", monkeypatch, key="role", pfunc="kn",
+                     extra=["--content-near-empty", "drop", "--content-pricing", "e3",
+                            "--content-catalogue", fn_catalogue(w)])
+    assert CV.content_near_empty_of(man["_meta"]["content"]) == "drop"
+    assert seen["near_empty"] == "drop"
+    pf = TV.jl(tmp_path / "e3" / "provenance" / "asv_ne.json")["pfunc"]
+    assert pf["near_empty"] == "drop" and pf["n_neighbours_refused_near_empty"] == 1
+
+
+def test_the_pricing_exempts_a_built_rep(w):
+    """filter_near_empty must leave a built rep alone, exactly as the vote does: otherwise E3
+    would price the genome from fewer relatives than the vote voted with."""
+    st = store_of(w)
+    nb, mem, diag = PS.filter_near_empty([("7.1", 1.0), ("6.1", 1.0)], ["7.1", "8.1"], st,
+                                         "drop", exempt=["7.1"])
+    assert nb == [("7.1", 1.0), ("6.1", 1.0)] and mem == ["7.1", "8.1"]
+    assert diag["n_neighbours_refused_near_empty"] == 0
+    assert diag["n_members_refused_near_empty"] == 0
 
 
 def test_every_relative_dropped_is_no_usable_neighbour(tmp_path):
@@ -222,7 +296,12 @@ def test_the_stamp_names_the_rule_and_the_records_it_left_out(w):
     assert ne["rule"] == "drop" and ne["records_refused"] == ["7.1"]
     assert ne["n_records_in_scope"] == len(BSG.content_required_genomes(w["audit"], key="role"))
     assert str(F.NEAR_EMPTY_MAX_FUNCTIONS) in ne["definition"]
-    assert "never dropped" in ne["applies_to"] and "2026-12-28" in ne["decision"]
+    assert "exempt" in ne["applies_to"] and "2026-12-28" in ne["decision"]
+    assert ne["sources_judged"] == ["bvbrc"]
+    # this world reads no RASTtk (local) record, so the reason sentence must NOT claim the
+    # records left out are the ones the re-annotation could not rescue
+    assert "does not read the local RASTtk re-annotation" in ne["decision"]
+    assert "BUILT REFERENCE" in ne["records_refused_note"]
     _c0, meta0 = BSG.prepare_content(w["audit"], str(w["tmp"]), mode="vote", key="role", log=None,
                                      function_dirs=[w["records"]], function_index=w["index"])
     assert "near_empty" not in meta0                     # every build that does not ask for it
@@ -232,8 +311,10 @@ def test_the_run_counts_sum_the_rule(w, tmp_path):
     entries = [TV.build_one(w, str(tmp_path / "c"), a, ctx_of(w, "drop"))
                for a in ("asv_ne", "asv_rep")]
     out = CV.counts(entries)
-    assert out["n_relatives_refused_near_empty"] == 2
-    assert out["n_asvs_with_a_refused_near_empty_relative"] == 2
+    # asv_ne refuses 7.1 as a relative; asv_rep has 7.1 as its BUILT REP, which is exempt and
+    # only counted, so it adds to the rep counts and not to the refusals
+    assert out["n_relatives_refused_near_empty"] == 1
+    assert out["n_asvs_with_a_refused_near_empty_relative"] == 1
     assert out["n_near_empty_reps"] == 1 and out["n_asvs_with_a_near_empty_rep"] == 1
     assert "n_relatives_refused_near_empty" not in CV.counts(
         [TV.build_one(w, str(tmp_path / "c2"), "asv_ne", ctx_of(w))])
@@ -286,6 +367,31 @@ def test_the_uploader_names_the_flag_and_checks_the_counts():
     UP.check_entry_content(keep, {**{k: v for k, v in ok.items()
                                      if k not in ("n_refused_near_empty", "n_near_empty_reps")},
                                   "rule_id": keep})
+
+
+def test_the_descriptions_say_in_words_that_a_relative_was_left_out():
+    """The GenomeSet description and the mapping provenance are what a reader of the uploaded
+    objects sees: the rule has to be in their prose, not only inside the rule id they quote."""
+    # by PATH, not by name: another test in the suite puts the LIVE tree on sys.path, and this
+    # test is about THIS tree's text
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "wmp_under_test", os.path.join(ROOT, "write_mapping_provenance.py"))
+    WMP = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(WMP)
+    assert os.path.dirname(os.path.abspath(WMP.__file__)) == ROOT
+    drop = CV.rule_id("q", key="role", near_empty="drop")
+    keep = CV.rule_id("q", key="role")
+    td = UP.string_sources_text(drop)
+    tk = UP.string_sources_text(keep)
+    assert "near-empty" in td and "left out of the vote" in td
+    assert str(F.NEAR_EMPTY_MAX_FUNCTIONS) in td
+    assert "near-empty" not in tk                      # the default build's text is unchanged
+    # and the same sentence reaches mapping_provenance.json, which quotes this helper
+    man = {"content": drop, "gene_data": "functions:role", "pfunc": {"estimator": "q"}}
+    assert "near-empty" in WMP.build_method_text(man)
+    man_keep = {**man, "content": keep}
+    assert "near-empty" not in WMP.build_method_text(man_keep)
 
 
 # =========================================================================== end to end

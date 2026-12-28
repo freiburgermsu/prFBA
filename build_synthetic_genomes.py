@@ -921,8 +921,8 @@ def add_content_args(ap, default=None):
                         "'absent' on nearly every function because BV-BRC named almost none of its "
                         "genes. drop = leave it out of the vote and of the E3 pricing, dropped and "
                         "counted (content 'n_refused_near_empty'); the content stamp then carries "
-                        "'near_empty=drop'. A built reference that is near-empty is only counted "
-                        "('n_near_empty_reps'), never dropped")
+                        "'near_empty=drop'. A built reference that is near-empty is EXEMPT "
+                        "and only counted ('n_near_empty_reps'): the genome is made of it")
     g.add_argument("--content-pricing", choices=list(CONTENT_PRICINGS),
                    default=CONTENT_PRICING_DEFAULT,
                    help=f"(--content-key role/string) how its features are priced (default "
@@ -1903,13 +1903,26 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
             "applies_to": "a voting relative and, with --content-pricing e3, an E3 neighbour or "
                           "clade member: it is dropped and counted (content "
                           "'n_refused_near_empty'), and q is renormalised over the relatives left. "
-                          "A BUILT REFERENCE is only counted ('n_near_empty_reps'), never dropped: "
+                          "A BUILT REFERENCE is exempt and only counted ('n_near_empty_reps'): "
                           "the genome is made of it and the selector chose it",
-            "decision": "Andrew, 2026-12-28: the BV-BRC genomes still near-empty after the local "
-                        "RASTtk re-annotation are left out of the vote",
+            # the reason sentence has to match what this build reads: without the RASTtk (local)
+            # records the rule judges BV-BRC's own annotation, so the records it leaves out are
+            # NOT "the ones still near-empty after the re-annotation"
+            "decision": ("Andrew, 2026-12-28: the BV-BRC genomes still near-empty after the "
+                         "local RASTtk re-annotation are left out of the vote"
+                         if "rasttk_local" in sources else
+                         "Andrew, 2026-12-28: a genome whose annotation record is near-empty is "
+                         "left out of the vote. This build does not read the local RASTtk "
+                         "re-annotation, so the rule judges BV-BRC's own records: the genomes it "
+                         "leaves out are not only the ones the re-annotation could not rescue"),
+            "sources_judged": list(sources),
             # which records of the ones this run needs the rule leaves out, named in full
             "n_records_in_scope": len(need),
             "records_refused": store.near_empty(sorted(need)) if need else [],
+            "records_refused_note": "the records of this run's scope that the predicate matches. "
+                                    "One of them that is also a BUILT REFERENCE of an ASV still "
+                                    "votes for that ASV (exempt), and is counted there as "
+                                    "'n_near_empty_reps'",
         }} if nempty != CONTENT_NEAR_EMPTY_DEFAULT else {}),
         "annotation_sources": {
             "accepted": list(sources),
@@ -2346,6 +2359,9 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
             ct_diag, ct_extra = {"rule_id": content.rule_id, "applied": False, "reason": why}, None
             if content.key != CONTENT_KEY_DEFAULT:
                 ct_diag["content_key"] = content.key
+            # what the near-empty rule did on an ASV whose vote died, so the run totals see it
+            # too (consensus_vote.counts); absent for every build that did not ask for the rule
+            ct_diag.update(getattr(exc, "near_empty_counts", None) or {})
         if rtl_reps is not None:        # applied or not: the union genome was merged from them too
             ct_diag["rasttk_local_reps"] = list(rtl_reps)
             if not ct_diag.get("applied"):

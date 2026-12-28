@@ -83,6 +83,10 @@ FINAL_TABLES = ("refine_summary.tsv", "membership.tsv", "removed_contigs.tsv", "
                 "unapplied_removals.tsv")
 MERGE_VERSION = 1
 WITHDRAW_MIN_FRAC = 0.5
+# the withdraw / trim rule above, and production's reference set kept (new fetches in a separate folder): Andrew
+# 2026-12-28 1:15 AM CST, "3) sure yes" to taxfold's three refine-first decisions (transcript 3952e96b)
+ACTIONS_APPROVAL = ("Andrew 2026-12-28 1:15 AM CST via taxfold (transcript 3952e96b): withdraw when the added "
+                    f"genomes hold >= {WITHDRAW_MIN_FRAC} of the bin's bp, else trim")
 NO_WRITE = (PROD_ROOT, RF_ROOT, os.path.join(HOME, "Documents", "prFBA-taxfold"))
 
 
@@ -256,6 +260,7 @@ def plan(sample, out_dir, *, table=KEEP_TABLE, actions=None):
            "keep_table": _stamp(table), "rf_prefix": RF_PREFIX, "swap": swap, "added": added,
            "actions": {r["mag"]: r["action"] for r in rows}, "actions_source": actions or
            f"proposed: withdraw when added genomes hold >= {WITHDRAW_MIN_FRAC} of the bin's bp, else trim",
+           "actions_approval": None if actions else ACTIONS_APPROVAL,
            "trimmed": trimmed, "code": C.code_provenance()}
     C.write_json(_guard(os.path.join(out_dir, "plan.json")), rec)
     C.log(f"{sample}: {len(added)} added; production bins sharing contigs: "
@@ -264,19 +269,34 @@ def plan(sample, out_dir, *, table=KEEP_TABLE, actions=None):
 
 
 # ------------------------------------------------------------------------------ prep
-def prep(plan_dir, prep_run):
+def prep(plan_dir, prep_run, *, run=False):
     """init the prep run (<S>.rfprep) from plan_dir/bins_src with production's other inputs (not its baseline QC,
-    which is keyed by production's bin names). Returns the pipeline command that finishes it."""
+    which is keyed by production's bin names). Returns the pipeline command that finishes it; run: also run it
+    (python -m mag_pipeline <command>; a prep run already initialized is not initialized again, and `pipeline run`
+    skips its finished stages) and raise if it fails."""
     p = C.read_json(os.path.join(plan_dir, "plan.json"))
     prun = p["production_run"]
-    pj = RU.load_run(prun)
-    inputs = dict(pj["inputs"])
-    for k in ("baseline_bins_tsv", "baseline_qc_dir"):
-        inputs.pop(k, None)
-    inputs.update(bins_src=os.path.join(os.path.abspath(plan_dir), "bins_src"),
-                  contig2bin=os.path.join(os.path.abspath(plan_dir), "contig2bin.tsv"))
-    _guard(os.path.join(prep_run, "run.json"))
-    RU.init_run(prep_run, inputs)
+    if not (run and os.path.isfile(os.path.join(prep_run, "run.json"))):
+        pj = RU.load_run(prun)
+        inputs = dict(pj["inputs"])
+        for k in ("baseline_bins_tsv", "baseline_qc_dir"):
+            inputs.pop(k, None)
+        inputs.update(bins_src=os.path.join(os.path.abspath(plan_dir), "bins_src"),
+                      contig2bin=os.path.join(os.path.abspath(plan_dir), "contig2bin.tsv"))
+        _guard(os.path.join(prep_run, "run.json"))
+        RU.init_run(prep_run, inputs)
+    cmd = prep_command(prun, prep_run)
+    if run:
+        import subprocess
+        import sys
+        rc = subprocess.call([sys.executable, "-m", "mag_pipeline"] + cmd)
+        if rc:
+            raise RuntimeError(f"prep run {prep_run}: pipeline exited {rc}")
+    return cmd
+
+
+def prep_command(prun, prep_run):
+    """The pipeline command that finishes a prep run: production's refine rule and parameters, --max-iter 0."""
     st = C.read_json(os.path.join(prun, "pipeline.json"))
     argv = st["stages"]["refine"]["argv"]
     rule = argv[argv.index("--rule") + 1]
@@ -570,7 +590,8 @@ def _merge_meta(p, prep_run, wd, trim, floor, control):
             "plan": p.get("created"), "rf_prefix": RF_PREFIX, "prep_iteration": PREP_ITER,
             "withdrawn": sorted(wd), "trimmed": sorted(trim), "actions_source": p.get("actions_source"),
             "checkm1_floor": bool(floor),
-            "approval": "Andrew 2026-12-26 10:44 PM CST via taxfold (transcript 3952e96b)"}
+            "approval": "Andrew 2026-12-26 10:44 PM CST via taxfold (transcript 3952e96b)",
+            "actions_approval": p.get("actions_approval")}
 
 
 # ------------------------------------------------------------------------------ CLI
@@ -588,7 +609,8 @@ def add_cli(sub):
     b = s.add_parser("prep")
     b.add_argument("--plan", required=True)
     b.add_argument("--run-dir", required=True)
-    b.set_defaults(fn=lambda x: print(" ".join(prep(x.plan, x.run_dir))))
+    b.add_argument("--run", action="store_true", help="also run the pipeline command (exit nonzero if it fails)")
+    b.set_defaults(fn=lambda x: print(json.dumps(prep(x.plan, x.run_dir, run=x.run))))
     c = s.add_parser("build")
     c.add_argument("--plan", required=True)
     c.add_argument("--prep-run", required=True)

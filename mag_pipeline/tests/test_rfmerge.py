@@ -119,6 +119,7 @@ def test_plan_prefixes_ids_and_proposes_withdraw_or_trim(world):
     trimmed = {n for n, _, _ in C.read_fasta(str(world["tmp"] / "plan" / "bins_src" / "bin.D.fa"))}
     assert trimmed == {"d2", "d3"}
     assert sorted(os.listdir(world["tmp"] / "plan" / "bins_src")) == ["bin.D.fa", "rf.x.1.fa", "rf.x.2_sub.fa"]
+    assert p["actions_approval"] == M.ACTIONS_APPROVAL                       # the rule Andrew approved
     with pytest.raises(FileExistsError):
         _plan(world)
 
@@ -129,6 +130,7 @@ def test_plan_takes_given_actions_and_refuses_partial_ones(world):
                             {"sample": S, "mag": world["D"], "action": "withdraw"}], ("sample", "mag", "action"))
     p = _plan(world, actions=str(acts))
     assert p["actions"] == {world["B"]: "trim", world["D"]: "withdraw"}
+    assert p["actions_approval"] is None                                    # given actions: not the rule
     C.write_tsv(str(acts), [{"sample": S, "mag": world["B"], "action": "trim"}], ("sample", "mag", "action"))
     with pytest.raises(ValueError, match="exactly the touched"):
         M.plan(S, str(world["tmp"] / "plan2"), table=world["table"], actions=str(acts))
@@ -170,6 +172,7 @@ def test_build_merges_records_iterations_and_removals(world):
     prep = _prep(world, p)
     out = world["tmp"] / "merged"
     rec = M.build(str(world["tmp"] / "plan"), prep, str(out))
+    assert C.read_json(str(out / "merge.json"))["actions_approval"] == M.ACTIONS_APPROVAL
     assert rec["final_mags"] == {world["A"]: "production", world["E"]: "production", world["D"]: "trimmed",
                                  world["rf1"]: "added", world["rf2"]: "added"}
     fin = out / "final"
@@ -199,6 +202,22 @@ def test_build_merges_records_iterations_and_removals(world):
     assert len(owners) == len(set(owners))
     with pytest.raises(FileExistsError):
         M.build(str(world["tmp"] / "plan"), prep, str(out))
+
+
+def test_prep_runs_its_command_and_does_not_init_twice(world, monkeypatch):
+    _plan(world)
+    plan_dir, prep_run = str(world["tmp"] / "plan"), str(world["tmp"] / "prep")
+    calls, inits = [], []
+    monkeypatch.setattr("subprocess.call", lambda argv: calls.append(argv) or 0)
+    real_init = M.RU.init_run
+    monkeypatch.setattr(M.RU, "init_run", lambda run, inputs: inits.append(run) or real_init(run, inputs))
+    cmd = M.prep(plan_dir, prep_run, run=True)
+    assert inits == [prep_run] and calls[-1][-len(cmd):] == cmd and calls[-1][1:3] == ["-m", "mag_pipeline"]
+    assert cmd[cmd.index("--until") + 1] == "checkm1-final" and "--max-iter 0" in cmd[cmd.index("--args") + 1]
+    assert M.prep(plan_dir, prep_run, run=True) == cmd and inits == [prep_run]   # a rerun: no second init
+    monkeypatch.setattr("subprocess.call", lambda argv: 3)
+    with pytest.raises(RuntimeError, match="exited 3"):
+        M.prep(plan_dir, prep_run, run=True)
 
 
 def test_build_refuses_a_prep_bin_that_changed(world):

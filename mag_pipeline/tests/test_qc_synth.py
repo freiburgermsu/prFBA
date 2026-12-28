@@ -79,6 +79,7 @@ def hermetic(monkeypatch, tmp_path):
         monkeypatch.setattr(R, name, forbidden(f"refs.{name}"))
     monkeypatch.setattr(C, "GENOME_CACHE", str(tmp_path / "_cache" / "genomes"))
     monkeypatch.setattr(C, "REF_CONTIGS", str(tmp_path / "_cache" / "ref_contigs"))
+    monkeypatch.setattr(C, "REF_CONTIGS_FETCH", "")
 
 
 def _pilot(*parts):

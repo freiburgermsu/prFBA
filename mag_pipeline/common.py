@@ -67,6 +67,11 @@ SHARED_GENOME_CACHE = os.path.join(PRFBA, "bvbrc_cache/kbase_genome_cache")  # r
 CACHE_ROOT = _env("CACHE", os.path.join(PKG, "cache"))
 GENOME_CACHE = os.path.join(CACHE_ROOT, "genomes")        # {gid}.json source genome dicts
 REF_CONTIGS = os.path.join(CACHE_ROOT, "ref_contigs")      # {gid}.fna + {gid}.json stamp
+# a second reference DNA store, off unless MAGP_REF_CONTIGS_FETCH names a directory: refs.ensure_ref_contig reads
+# REF_CONTIGS first, then this store, and writes the genomes it fetches here instead of into REF_CONTIGS. It is no
+# REFDB source (refdb.SOURCES), so fetching a reference does not change the set steps 7-9 search (refine-first
+# merge, Andrew 2026-12-28: new fetches go to a separate folder; one reference set for every sample).
+REF_CONTIGS_FETCH = _env("REF_CONTIGS_FETCH", "")
 RUNS_ROOT = _env("RUNS", os.path.join(PKG, "runs"))
 # gene DNA and proteins of the source genomes (gene_seqs.py store, one per machine): every probabilistic
 # genome the pipeline builds carries its genes' DNA (Andrew, 2026-12-10: "yes, add DNA to all generated

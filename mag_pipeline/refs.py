@@ -9,7 +9,9 @@
     already in prFBA's shared bvbrc_cache is linked (that cache is read-only here); any other
     is fetched with the fast builder (BV-BRC PATRIC annotation only) and written atomically.
   * ensure_ref_contigs(): the reference DNA store (cache/ref_contigs/{gid}.fna, contigs named
-    '<gid>|<accession>'), fetched from BV-BRC genome_sequence with completeness checks. The
+    '<gid>|<accession>'), fetched from BV-BRC genome_sequence with completeness checks; with
+    MAGP_REF_CONTIGS_FETCH set, genomes the store lacks are read from and fetched into that
+    directory instead (common.REF_CONTIGS_FETCH; not a REFDB source). The
     synthetic genomes hold no DNA, so these contigs are the nucleotide stand-in for "the
     synthetic genome" in every alignment step (DESIGN.md section 4.1).
   * gtdb_lineage(): GTDB r226 lineage of any accession (for competitor taxonomy).
@@ -178,16 +180,32 @@ def ensure_genomes(gids, *, builder="fast", workers=4):
 
 # ------------------------------------------------------------------ reference DNA store
 def ref_contigs_path(gid):
-    return os.path.join(C.REF_CONTIGS, f"{gid}.fna")
+    """cache/ref_contigs/{gid}.fna; when C.REF_CONTIGS_FETCH is set and the shared store has no copy but that store
+    has one, that copy. A gid neither store has gets the path a fetch writes (fetch_dir)."""
+    p = os.path.join(C.REF_CONTIGS, f"{gid}.fna")
+    if C.REF_CONTIGS_FETCH and not os.path.exists(p):
+        return os.path.join(C.REF_CONTIGS_FETCH, f"{gid}.fna")
+    return p
+
+
+def ref_contigs_side(gid):
+    """The {gid}.json sidecar beside ref_contigs_path(gid) (n_contigs, bp, sha256, fetched)."""
+    return ref_contigs_path(gid)[:-len(".fna")] + ".json"
+
+
+def fetch_dir():
+    """Where ensure_ref_contig writes a genome no store has: C.REF_CONTIGS_FETCH when set, else C.REF_CONTIGS."""
+    return C.REF_CONTIGS_FETCH or C.REF_CONTIGS
 
 
 def ensure_ref_contig(gid):
     """Path of cache/ref_contigs/{gid}.fna (contigs '<gid>|<accession>'), fetched when absent.
-    A sidecar {gid}.json records n_contigs, bp, sha256 and the fetch time."""
+    A sidecar {gid}.json records n_contigs, bp, sha256 and the fetch time. With C.REF_CONTIGS_FETCH set, a genome
+    the shared store lacks is read from, or fetched into, that store instead (common.REF_CONTIGS_FETCH)."""
     if not NUMERIC_GID.match(str(gid)):
         raise ValueError(f"not a BV-BRC genome id: {gid!r}")
     p = ref_contigs_path(gid)
-    side = os.path.join(C.REF_CONTIGS, f"{gid}.json")
+    side = ref_contigs_side(gid)
     if os.path.exists(p):
         if not os.path.exists(side):       # file written before sidecars existed
             lens = C.fasta_lengths(p)
@@ -201,6 +219,7 @@ def ensure_ref_contig(gid):
         raise RuntimeError(f"BV-BRC returned no genome_sequence rows for {gid}")
     recs = [(f"{gid}{C.SEP}{r.get('accession') or r['sequence_id']}", r["sequence"].upper())
             for r in rows]
+    os.makedirs(os.path.dirname(p), exist_ok=True)
     C.write_fasta(p, recs)
     C.write_json(side,
                  {"genome_id": str(gid), "n_contigs": len(recs),

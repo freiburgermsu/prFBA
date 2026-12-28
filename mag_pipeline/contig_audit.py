@@ -820,7 +820,7 @@ def audit_iteration(run_dir, k, *, mags=None, rule=DEFAULT_RULE, params=None, th
     owners = {g: v["roles"] for g, v in panel.items()}
     prow = []
     for g in sorted(panel):
-        side = C.read_json(os.path.join(C.REF_CONTIGS, f"{g}.json"))
+        side = C.read_json(R.ref_contigs_side(g))
         roles = panel[g]["roles"]
         prow.append({"gid": g, "role": ";".join(sorted(set(roles.values()))),
                      "owner_mags": ";".join(f"{m}:{rl}" for m, rl in sorted(roles.items())),

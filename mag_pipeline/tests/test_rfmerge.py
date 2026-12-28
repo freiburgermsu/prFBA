@@ -124,6 +124,22 @@ def test_plan_prefixes_ids_and_proposes_withdraw_or_trim(world):
         _plan(world)
 
 
+def test_plan_names_the_arm_bin_when_two_hold_a_trimmed_genome(world):
+    """R2_A_H2O 2026-12-28: a second arm's larger bin also holds every contig of x.2_sub; DAS Tool's name decides."""
+    arm = world["tmp"] / "rf" / "out" / S / "run" / "F1.y"
+    big = C.mag_id(S, "y.7")
+    _run(str(arm), {big: ["d1", "n2", "n3", "q1", "q2"]}, [_row(big, "1")])
+    p = _plan(world)
+    a = p["added"][world["rf2"]]
+    assert (a["arm_mag"], a["arm_relation"]) == (C.mag_id(S, "x.2"), "das_subset")
+    assert a["arm_run"].endswith(os.path.join("run", "F1.x"))
+    C.write_tsv(world["table"], [{"sample": S, "bin": "x.2_sub", "hash": "h2", "keep": "True", "cls": "new"}],
+                ("sample", "bin", "hash", "keep", "cls"))
+    os.rename(arm / "final" / "bins" / f"{big}.fa", arm / "final" / "bins" / f"{C.mag_id(S, 'x.2')}.fa")
+    with pytest.raises(LookupError, match="or one named after x.2_sub"):  # two bins named x.2: refused
+        M.plan(S, str(world["tmp"] / "plan2"), table=world["table"])
+
+
 def test_plan_takes_given_actions_and_refuses_partial_ones(world):
     acts = world["tmp"] / "acts.tsv"
     C.write_tsv(str(acts), [{"sample": S, "mag": world["B"], "action": "trim"},

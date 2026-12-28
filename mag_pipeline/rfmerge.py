@@ -139,9 +139,13 @@ def _added_fasta(sample, row):
     raise FileNotFoundError(f"{sample} {row['bin']}: no eval/fa/{row['hash']}.fa under {RF_BASES}")
 
 
-def arm_source(sample, contigs):
+def arm_source(sample, contigs, name=None):
     """The refine-first arm MAG an added genome came from: (run dir, mag, 'identical'|'das_subset') for the arm
-    final bin with exactly its contigs, else the one holding all of them (DAS Tool trimmed the refined MAG)."""
+    final bin with exactly its contigs, else the one holding all of them (DAS Tool trimmed the refined MAG). When
+    several arm bins hold all of them, the one DAS Tool named it after: name (the keep table's bin) without its
+    '_sub' suffix, which DAS Tool adds to a bin it trimmed. R2_A_H2O, 2026-12-28: maxbin2.Bin.035_sub (125 contigs)
+    is in maxbin2.Bin.035 (126 contigs, arm F1.mx1000_prod) and in mx1000_Q.Bin.017 (445, arm F1.mx1000_Q); in the
+    other 37 samples' plans every added genome's arm bin already had its keep-table name."""
     want = set(contigs)
     sub = []
     for base in RF_BASES:
@@ -156,7 +160,13 @@ def arm_source(sample, contigs):
                 sub.append((len(have), run, C.fasta_stem(f)))
     if len(sub) == 1:
         return sub[0][1], sub[0][2], "das_subset"
-    raise LookupError(f"{sample}: {len(sub)} arm bins hold the genome's {len(want)} contigs (want exactly one)")
+    if name and len(sub) > 1:
+        base = name[:-len("_sub")] if name.endswith("_sub") else name
+        named = [x for x in sub if x[2] == C.mag_id(sample, base)]
+        if len(named) == 1:
+            return named[0][1], named[0][2], "das_subset"
+    raise LookupError(f"{sample}: {len(sub)} arm bins hold the genome's {len(want)} contigs (want exactly one"
+                      + (f", or one named after {name}" if name and len(sub) > 1 else "") + ")")
 
 
 # ------------------------------------------------------------------------------ plan
@@ -196,7 +206,7 @@ def plan(sample, out_dir, *, table=KEEP_TABLE, actions=None):
             if c in seen_contig:
                 raise ValueError(f"{sample}: contig {c} in two added genomes ({seen_contig[c]}, {mag})")
             seen_contig[c] = mag
-        run, arm_mag, how = arm_source(sample, cs)
+        run, arm_mag, how = arm_source(sample, cs, name=b)
         shared = collections.Counter(m for c in cs for m in owner.get(c, ()))
         added[mag] = {"bin": b, "swapped_from": swapped, "fasta": _stamp(fa), "n_contigs": len(cs),
                       "bp": sum(cs.values()), "contig_set_sha256": _sha_set(cs), "keep_row": r,

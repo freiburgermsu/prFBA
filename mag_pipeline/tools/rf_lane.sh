@@ -16,6 +16,7 @@
 #   and of those modules (PINNED) is taken at the start and checked before and after every step; a change stops the
 #   lane (rc 6), since its outputs would mix two code versions.
 #   1. pipeline run --until recruit-qc --no-reads: step 6's contig stage and recruit-qc (gate must read 'applied');
+#      then the raw reads: run.json's, or the md5-checked FM copy READS_ON_FM lists (the R1/SF2 samples, below);
 #   2. step 6's reads on FM's GPU, as production (/mnt/hot/magp_reads_gpu_fm/fm_route.sh), one read job on the card
 #      at a time ($HOT/.gpu.lock) and only once it has GPU_FREE_MB free (default 5000; waits up to GPU_WAIT_S,
 #      default 6 h, logged as step gpu_wait): recruit-reads-job,
@@ -151,10 +152,39 @@ step recruit_contigs $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule co
   --until recruit-qc --no-reads
 gate before || { log "FAILED: gate not applied after recruit-qc"; exit 1; }
 
+# raw reads: run.json's, or, when those are missing, the FM copy that <rollout>/<sample>/READS_ON_FM lists. The 18
+# R1/SF2 samples: their reads were copied from poplar to /mnt/hot/salterns_reads_poplar on 2026-12-16 (md5-checked)
+# and run.json still names <rollout>/reads/<sample>/, which does not exist; production ran their step-6 read job on
+# poplar and their step 8 with cluster --reads1/--reads2 on the FM copy (clusters/work/pool.json params). run.json
+# is not changed (step 7 probes run.json's read files for the read length and must see what production's step 7
+# saw). The copy is checked against READS_ON_FM's size and md5 first (step reads_md5); the paths then go to
+# recruit-reads-job (job.json, which reads_job_remote.py reads) and to cluster (--reads1/--reads2).
+read -r RJ1 RJ2 < <($PY -c "import json,sys; i=json.load(open(sys.argv[1]))['inputs']; print(i['reads1'], i['reads2'])" \
+  "$RUN/run.json")
+READS_JOB_ARGS=(); READS_CLUSTER=""
+if [ -f "$RJ1" ] && [ -f "$RJ2" ]; then
+  log "raw reads: run.json's ($RJ1, $RJ2)"
+else
+  RSAMPLE=$($PY -c "import json,sys; print(json.load(open(sys.argv[1]))['sample'])" "$RUN/run.json")
+  MARK=$(dirname "$(dirname "$(dirname "$RJ1")")")/$RSAMPLE/READS_ON_FM
+  [ -s "$MARK" ] || { log "FAILED: raw reads $RJ1 / $RJ2 missing, and no $MARK"; exit 8; }
+  F1=$(awk 'NF == 3 && $3 ~ /\/map_1\.fq\.gz$/ {print $3}' "$MARK"); F2=$(awk 'NF == 3 && $3 ~ /\/map_2\.fq\.gz$/ {print $3}' "$MARK")
+  [ -n "$F1" ] && [ -n "$F2" ] && [ "$(awk 'NF' "$MARK" | wc -l)" = 2 ] \
+    || { log "FAILED: $MARK does not list one map_1.fq.gz and one map_2.fq.gz"; exit 8; }
+  while read -r md5 size f; do
+    [ -f "$f" ] && [ "$(stat -c %s "$f")" = "$size" ] \
+      || { log "FAILED: $f is missing or not ${size} bytes ($MARK)"; exit 8; }
+  done < <(awk 'NF' "$MARK")
+  awk 'NF {print $1 "  " $3}' "$MARK" > "$L/reads_on_fm.md5"
+  step reads_md5 md5sum -c --strict "$L/reads_on_fm.md5"
+  READS_JOB_ARGS=(--reads1 "$F1" --reads2 "$F2"); READS_CLUSTER=" --reads1 $F1 --reads2 $F2"
+  log "raw reads: run.json's are missing ($RJ1); the FM copy $MARK lists ($F1, $F2), size and md5 checked"
+fi
+
 # 2. step 6 reads on the GPU
 if ! grep -q '"backend": "gpu"' "$RUN/recruit/summary.json" 2>/dev/null; then
   DBH=$($PY -c "import json,sys; print(json.load(open(sys.argv[1]))['hash'])" "$RUN/recruit/db/build_key.json")
-  step reads_job $PY -m mag_pipeline recruit-reads-job --run-dir "$RUN"
+  step reads_job $PY -m mag_pipeline recruit-reads-job --run-dir "$RUN" "${READS_JOB_ARGS[@]}"
   rsync -a --exclude '*.mmi' "$RUN/recruit/db/" "$W/db/"
   gpu_wait
   step reads_gpu env OMP_NUM_THREADS=2 nice -n 10 $PY "$SNAP_READS/mag_pipeline/tools/reads_job_remote.py" \
@@ -198,7 +228,7 @@ FARGS=()
 [ -n "$FA" ] && FARGS+=(--args "fragments=$FA")
 # a REFDB_GIDS step 7 records itself as a pilot (summary refdb_subset_n), which cluster refuses unless
 # --allow-partial-step7 (recorded in its summary): give it in CLUSTER_EXTRA when the gids list is a whole pinned REFDB
-CA="${TARGETS_LIST:+--targets-list $TARGETS_LIST}${CLUSTER_EXTRA:+ $CLUSTER_EXTRA}"
+CA="${TARGETS_LIST:+--targets-list $TARGETS_LIST}${CLUSTER_EXTRA:+ $CLUSTER_EXTRA}$READS_CLUSTER"
 [ -n "$CA" ] && FARGS+=(--args "cluster=${CA# }")
 heavy_acquire
 step fragments $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \

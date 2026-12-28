@@ -2020,12 +2020,14 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   (tmux poplar-conn on FM: Enter, password + Duo); batch-mode ssh is refused until then. Pushed to Andrew 2:05 PM.
 - Lanes reaching the poplar contig search stop with "FAILED: poplar mkdir" (rc 5) after steps 6 to the pool are done:
   SF2_A_H2O 12:29, R1_A_H2O 13:08, R1_B_D1 13:31, R2A_A_D1 13:49 (HANDLED=bad in the running queue). PAUSE removed by
-  the "FM contact" session ~1:41 PM and by me 1:51 PM. Since 2:09 PM unit magp-rfpoplar-pause
-  (runs/salterns_rf/queue_2026-12-28/poplar_pause.sh, log poplar_pause.log) removes PAUSE only after a lane whose own
-  last line is "FAILED: poplar mkdir"; any other failure keeps PAUSE and ends it; it ends when poplar answers.
+  the "FM contact" session ~1:41 PM and by me 1:51 PM. Since 2:09 PM a helper unit (2:25 PM on: magp-rfpoplar-pause2,
+  runs/salterns_rf/queue_2026-12-28/poplar_pause2.sh, log poplar_pause.log; v2 probes poplar through the local master
+  socket only, so no failed gateway login every minute) removes PAUSE only after a lane whose own last line is
+  "FAILED: poplar mkdir"; any other failure keeps PAUSE and ends it; it ends when poplar answers.
   WHEN POPLAR IS BACK: stop magp-rfqueue (running lanes are their own units and are taken over), restart
   `systemd-run --user --unit magp-rfqueue -p LimitNOFILE=1048576 --working-directory=$HOME/Documents/prFBA bash
-  mag_pipeline/tools/rf_queue.sh mag_pipeline/runs/salterns_rf/queue_2026-12-28` (rf_queue.sh unchanged since 1:59 AM);
+  mag_pipeline/tools/rf_queue.sh mag_pipeline/runs/salterns_rf/queue_2026-12-28` with --setenv=POLL_S=30 (the running
+  unit's settings: queue_2026-12-28/queue_unit_2026-12-28.txt; rf_queue.sh unchanged since 1:59 AM);
   the failed rows resume with finished stages skipped (each still waits for a heavy slot).
 - FF check (R2_restored_D_shore.rf_ffcheck): pull redone 1:44 PM, compared 1:46-1:59 PM. NOT_VALIDATED written 2:03 PM.
   Criterion 1 fails only on CheckM2 tables (recruit/contig_assignments.tsv reason text, 835 rows; pool/cluster_qc.tsv,
@@ -2037,3 +2039,21 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - NEXT (FF): FF runs only CheckM2-free stages (steps 7, 8, greedy); FM runs step 6, pool, clearinghouse. Needs the
   mirror fix (snapshot links), the gap-script fix and a new dated check folder with criteria declared first.
 - Open for Andrew: poplar login; delete .rf (24 GB hot + 1.6 GB /), .headerC, .rfprep/.plan, poplar rf_control copy?
+
+### 2026-12-28 ~2:50 PM CST: poplar back, queue restarted, FF split check declared (MAG pipeline session)
+- 2:28 PM: poplar master up again (Andrew's login); helper magp-rfpoplar-pause2 ended by itself. 2:29 PM queue restarted
+  (unit settings saved in queue_2026-12-28/queue_unit_2026-12-28.txt, POLL_S=30): SF2_A_H2O, R1_A_H2O, R1_B_D1,
+  R2A_A_D1 resumed (finished stages skipped; each waits for a heavy slot, then the poplar search). max_lanes 9 for
+  that minute only, back to 5.
+- FF split (next step after the NOT_VALIDATED check): tools/rf_lane.sh parts fm6 (FM: step 6 + reads), ffmid (FF: steps
+  7 to greedy, refuses unless step 6 is recorded done), finish8 (FM: pool + clearinghouse + poplar + DONE, refuses
+  unless steps 6 to greedy are recorded done); tools/rf_ff.sh split mode (FFDIR/SPLIT): fm6 on FM, push (fresh FF
+  copy, cache/genomes, salterns_all/<S>), FF part in bwrap with envs/checkm2 + envs/bt_gunc mounted empty, pull only
+  steps 7 to greedy (refused if FF has pool/clearinghouse, recruit/ differs, or cache/genomes changed), finish8; a
+  "FAILED: poplar mkdir" lane does not brake the driver; FFDIR/skip_rows (R2_B_H2O, R2_restored_H2O: their first-check
+  FF outputs stay on FF as evidence). Mirror fixed: 5 older code snapshots copied to FF, cache/genomes reset (0
+  dangling links), all 12,844 pinned target paths present. Gap script v2 (ff_strace_gaps2.sh): counts paths FM had
+  before the FF part's start, whatever FF did later; only the call's own path.
+- Criteria declared 2:40 PM before the build: runs/salterns_rf/ff_split_2026-12-28/VALIDATION_CRITERIA.md (tracked copy
+  analysis/refine_first_merge/gate_R2D/ff_split_check/). Check run R2_restored_D_shore.rf_splitcheck built 2:46 PM
+  (equal to .rf_merged's final/ + iter* by md5; only names, times, git head differ).

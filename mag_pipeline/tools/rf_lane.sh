@@ -50,6 +50,13 @@
 #   DONE line): FF cannot reach poplar. finish (on FM, once the FF part's outputs are copied back to the same paths):
 #   no step 6-9 stage runs; the pinned code must be the FF part's (its "pinned:" line), every pipeline stage must be
 #   recorded done (pipeline run --dry-run), the spot check runs again on FM (spot_fm.json), then step 5, du, DONE.
+#   The split of 2026-12-28 (the first FF check failed only on CheckM2 numbers, which depend on the file system's
+#   listing order: analysis/refine_first_merge/FF_CHECK_RESULT.md) keeps every CheckM2 stage (recruit-qc, cluster-pool)
+#   on FM: fm6 (FM): steps 1-2 (step 6 with its gate, the reads), then exit 0 with "FM step-6 part done"; ffmid (FF):
+#   refuses unless steps 6 are recorded done (pipeline dry run up to recruit-qc) and the reads were imported, then
+#   steps 3-4 up to greedy (step 7, spot check, step 8, greedy), exit 0 with "FF part done (LANE_PART=ffmid";
+#   finish8 (FM, once the FF part's outputs are copied back): same pinned code, every stage up to greedy recorded done,
+#   then pool and the local clearinghouse stage here (post8), every stage recorded done, spot check again, step 5.
 # Every step's wall time, peak RSS and FM's load average at its start and end go to <run>/logs/rf_lane.timing.tsv;
 # disk use at the end to rf_lane.du.tsv (new_kb: blocks not shared with REUSE_FROM's files, du counting each
 # hard-linked inode once). Touch <run>/STOP to stop before the next step. Exit 0 only when every step finished.
@@ -83,7 +90,8 @@ REF_FETCH=${REF_FETCH:-$PRFBA/mag_pipeline/cache/ref_contigs_fetched}
 HEAVY_SLOTS=${HEAVY_SLOTS:-3}; HEAVY_NEED_GB=${HEAVY_NEED_GB:-76}; LOCKDIR=${LOCKDIR:-/mnt/hot/magp_rf/.locks}
 SPOT_N=${SPOT_N:-20}
 LANE_PART=${LANE_PART:-all}
-case "$LANE_PART" in all|ff|finish) ;; *) echo "LANE_PART must be all, ff or finish: $LANE_PART" >&2; exit 2 ;; esac
+case "$LANE_PART" in all|ff|finish|fm6|ffmid|finish8) ;;
+  *) echo "LANE_PART must be all, ff, finish, fm6, ffmid or finish8: $LANE_PART" >&2; exit 2 ;; esac
 export MAGP_GTDB_SKANI_DB=$PRFBA/skani_db/skani_gtdb_r226-v0.3 GIT_OPTIONAL_LOCKS=0
 export MAGP_REF_CONTIGS_FETCH=$REF_FETCH
 PINNED=("$CONVERTER")
@@ -156,20 +164,40 @@ log "code $CODE; HOT $HOT; STEP8_OUT $STEP8_OUT; REUSE_FROM ${REUSE_FROM:-none};
 log "REFDB_GIDS ${REFDB_GIDS:-none}; TARGETS_LIST ${TARGETS_LIST:-none}; REF_FETCH $REF_FETCH; heavy slots $HEAVY_SLOTS (need ${HEAVY_NEED_GB} GB); spot $SPOT_N; part $LANE_PART on $(hostname)"
 log "pinned: $PIN_LINE"
 
-if [ "$LANE_PART" = finish ]; then
+all_done() {   # all_done UNTIL TAG: every stage up to UNTIL recorded done (pipeline dry run), else FAILED (rc 9)
+  $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" --until "$1" \
+    --dry-run > "$L/rf_lane.$2.log" 2>&1 || { log "FAILED: pipeline dry run (see $L/rf_lane.$2.log)"; exit 9; }
+  local nd; nd=$(grep -cvE '^[a-z0-9-]+ +skip \(done\)' "$L/rf_lane.$2.log")
+  [ "$nd" = 0 ] || { log "FAILED: $nd plan lines up to $1 are not 'skip (done)' (see $L/rf_lane.$2.log)"; exit 9; }
+}
+if [ "$LANE_PART" = finish ] || [ "$LANE_PART" = finish8 ]; then
   # the FF part's outputs, copied back: same pinned code, every stage recorded done, spot check again here
   [ "$PREV_PIN" = "$PIN_LINE" ] || { log "FAILED: pinned code differs from the FF part's (${PREV_PIN:-no pinned line})"; exit 6; }
-  grep -q 'FF part done' "$L/rf_lane.log" || { log "FAILED: no 'FF part done' line in the lane log"; exit 9; }
-  $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" --until clearinghouse \
-    --dry-run > "$L/rf_lane.finish_plan.log" 2>&1 || { log "FAILED: pipeline dry run (see $L/rf_lane.finish_plan.log)"; exit 9; }
-  nd=$(grep -cvE '^[a-z0-9-]+ +skip \(done\)' "$L/rf_lane.finish_plan.log")
-  [ "$nd" = 0 ] || { log "FAILED: $nd plan lines are not 'skip (done)' (see $L/rf_lane.finish_plan.log)"; exit 9; }
+  if [ "$LANE_PART" = finish8 ]; then
+    grep -q 'FF part done (LANE_PART=ffmid' "$L/rf_lane.log" || { log "FAILED: no 'FF part done (LANE_PART=ffmid' line in the lane log"; exit 9; }
+    all_done greedy finish8_plan        # nothing before the pool may run here (step 8 outside a heavy slot)
+    log "finish8: steps 6 to greedy recorded done (pipeline dry run); pool and the local clearinghouse stage run on $(hostname)"
+    step post8 $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
+      --until clearinghouse
+  else
+    grep -q 'FF part done' "$L/rf_lane.log" || { log "FAILED: no 'FF part done' line in the lane log"; exit 9; }
+  fi
+  all_done clearinghouse finish_plan
   log "finish: every stage recorded done (pipeline dry run), pinned code the FF part's"
   if [ -n "$REUSE_FROM" ] && [ "$SPOT_N" -gt 0 ]; then
     step spot_fm $PY -m mag_pipeline.step7_headers spot --run-dir "$RUN" --n "$SPOT_N" --out "$L/spot_fm.json"
     log "spot check on $(hostname): $($PY -c "import json,sys; r=json.load(open(sys.argv[1])); print(r['n'], 'linked genomes rebuilt,', sum(x['status']=='equal' for x in r['keys']), 'byte-identical of', r['n_linked'], 'linked')" "$L/spot_fm.json")"
   fi
 else
+
+if [ "$LANE_PART" = ffmid ]; then
+  # step 6 belongs to FM (its gate runs CheckM2): it must be recorded done, its reads imported on FM's GPU
+  grep -q 'FM step-6 part done' "$L/rf_lane.log" || { log "FAILED: no 'FM step-6 part done' line in the lane log"; exit 9; }
+  all_done recruit-qc ffmid_plan
+  grep -q '"backend": "gpu"' "$RUN/recruit/summary.json" 2>/dev/null \
+    || { log "FAILED: step 6's reads are not imported (recruit/summary.json backend gpu)"; exit 9; }
+  log "ffmid: step 6 recorded done on FM (pipeline dry run up to recruit-qc, reads imported); steps 7 to greedy run on $(hostname)"
+fi
 
 # 1. step 6 contigs + recruit-qc
 step recruit_contigs $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
@@ -235,6 +263,11 @@ PY
   log "reads imported and verified (removed the job's copy of the recruit database)"
 fi
 
+if [ "$LANE_PART" = fm6 ]; then
+  log "FM step-6 part done (LANE_PART=fm6 on $(hostname)): step 6 and its reads; steps 7 to greedy follow on FF (LANE_PART=ffmid), the pool, the clearinghouse and DONE on FM (LANE_PART=finish8)"
+  exit 0
+fi
+
 # 3. heavy outputs: step 7 on $HOT, step 8 (and, following it, greedy, pool, clearinghouse) on $STEP8_OUT
 for d in fragments clusters; do
   base=$HOT; [ "$d" = clusters ] && base=$STEP8_OUT
@@ -264,6 +297,13 @@ fi
 step cluster $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
   --until cluster "${FARGS[@]}"
 exec 8>&-                                    # the heavy slot is free for the next lane
+if [ "$LANE_PART" = ffmid ]; then
+  step greedy $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
+    --until greedy "${FARGS[@]}"
+  [ -e "$RUN/pool" ] && { log "FAILED: pool/ exists after the FF part (the pool belongs to FM)"; exit 9; }
+  log "FF part done (LANE_PART=ffmid on $(hostname)): steps 7 to greedy; the pool, the clearinghouse and DONE follow on FM (LANE_PART=finish8)"
+  exit 0
+fi
 step post8 $PY -m mag_pipeline pipeline run --run-dir "$RUN" --rule combined --threads "$THREADS" \
   --until clearinghouse "${FARGS[@]}"
 if [ "$LANE_PART" = ff ]; then

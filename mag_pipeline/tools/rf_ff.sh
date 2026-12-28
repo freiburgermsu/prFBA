@@ -20,6 +20,13 @@
 #                                 FM, otherwise the unit stays failed (FM cannot start it) until someone looks.
 #                                 FFDIR/NOT_VALIDATED acts as STOP.
 #   rf_ff.sh push|ffrun|pull|finish RUN   the parts, by hand
+# Split mode (FFDIR/SPLIT exists; the first check, ff_2026-12-28, failed only on CheckM2 numbers, which depend on the
+# file system's listing order: analysis/refine_first_merge/FF_CHECK_RESULT.md): every CheckM2 stage stays on FM. The
+# lane runs step 6 on FM first (rf_lane.sh LANE_PART=fm6, FM's GPU), pushes, runs steps 7 to greedy on FF
+# (LANE_PART=ffmid, in bubblewrap with CheckM2's and GUNC's environments mounted empty, so a call fails), pulls only
+# steps 7 to greedy (refused if FF changed step 6, made a pool or clearinghouse, or fetched or changed a genome cache
+# file), then the pool, the clearinghouse and DONE on FM (LANE_PART=finish8). A lane stopped only by an unreachable
+# poplar ("FAILED: poplar mkdir") does not brake the driver: its unit is reset and FM's queue resumes it.
 # The shared inputs (code snapshot, pins, reference sources, caches, envs, databases) were copied once by
 # runs/salterns_rf/ff_2026-12-28/sync_shared.sh. A sample's own inputs are pushed here: its merged run, plan and prep,
 # production's run folder and step 7 (for --reuse-from: linked on FF, re-linked to production's files on FM by
@@ -30,7 +37,10 @@
 set -uo pipefail
 PRFBA=/home/freiburger/Documents/prFBA
 PKG=$PRFBA/mag_pipeline
-FFDIR=${FFDIR:-$PKG/runs/salterns_rf/ff_2026-12-28}
+SELF_DIR=$(cd "$(dirname "$(realpath "$0")")" && pwd)
+case "$SELF_DIR" in */runs/salterns_rf/ff_*) FFDIR=${FFDIR:-$SELF_DIR} ;;    # a frozen copy: its own folder
+  *) FFDIR=${FFDIR:-$PKG/runs/salterns_rf/ff_2026-12-28} ;; esac
+SPLIT=0; [ -e "$FFDIR/SPLIT" ] && SPLIT=1
 QDIR=${QDIR:-$PKG/runs/salterns_rf/queue_2026-12-28}
 PROD_ROOT=${PROD_ROOT:-$PKG/runs/salterns_all}
 FF=${FF_HOST:-FF}
@@ -68,15 +78,26 @@ exec bwrap --dev-bind / / --tmpfs /home --bind /home/andrew /home/andrew --bind 
   --tmpfs /mnt --bind "$M/hot" /mnt/hot --bind "$M/cold" /mnt/cold --bind "$M/warm" /mnt/warm \
   --dev-bind /dev /dev --proc /proc --setenv HOME /home/freiburger --chdir /home/freiburger -- "$@"
 EOF
+  if [ "$SPLIT" = 1 ]; then   # the same, with CheckM2's and GUNC's environments empty: a call on FF fails
+    ssh "$FF" 'cd ~/fm_mirror && sed "s#--chdir /home/freiburger --#--tmpfs /home/freiburger/Documents/salterns_rollout_local/envs/checkm2 --tmpfs /home/freiburger/Documents/salterns_rollout_local/envs/bt_gunc --chdir /home/freiburger --#" ff_bwrap.sh > ff_bwrap_split.sh && chmod +x ff_bwrap_split.sh && grep -q "envs/checkm2" ff_bwrap_split.sh' \
+      || die "ff_bwrap_split.sh on FF" 3
+  fi
   send "$LANE"; send "$FFDIR/lane.env"
 }
 
 push() {
   info "$1"; log "push $NAME ($S): production step 7 $PF"
   ensure_ff
+  if [ "$SPLIT" = 1 ]; then   # a fresh FF copy of the run: nothing left from an earlier attempt or the first check
+    ssh "$FF" "rm -rf fm_mirror/home/${RUN#/home/freiburger/} fm_mirror/*/magp_rf/$NAME" || die "clean FF's copy of $NAME" 3
+  fi
   send "$RUN"
-  for d in "$PKG/runs/salterns_rf/$S.rf_plan" "$PKG/runs/salterns_rf/$S.rf_prep" "$PROD"; do [ -e "$d" ] && send "$d"; done
+  # production's older run folder of the sample too: genome records name files under it (the first check probed them)
+  for d in "$PKG/runs/salterns_rf/$S.rf_plan" "$PKG/runs/salterns_rf/$S.rf_prep" "$PROD" "$PROD_ROOT/$S"; do [ -e "$d" ] && send "$d"; done
   send "$PF"
+  if [ "$SPLIT" = 1 ]; then   # FM's genome cache as it is now (mtimes kept: step 7's reuse guard reads them)
+    R "$(rel "$PKG/cache/genomes")" "$FF:fm_mirror/home/" || die "push cache/genomes" 3
+  fi
   # every input run.json names that exists (the reads: or the READS_ON_FM copy)
   local p t
   while read -r p; do
@@ -105,12 +126,23 @@ PY
   log "push $NAME done"
 }
 
+fm6() {   # split mode, on FM: step 6 and its reads (rf_lane.sh LANE_PART=fm6), in this unit
+  info "$1"
+  local kv args=()
+  while IFS= read -r kv; do args+=("$kv"); done < <(lane_env)
+  log "step 6 of $NAME on FM"
+  env "${args[@]}" LANE_PART=fm6 /usr/bin/bash "$LANE" "$RUN" || die "step 6 of $NAME on FM" 6
+  tail -1 "$RUN/logs/rf_lane.log" | grep -q 'FM step-6 part done' || die "step 6 of $NAME: no 'FM step-6 part done' line" 6
+  log "step 6 of $NAME on FM done"
+}
+
 ffrun() {   # the FF part as unit magp-rfFF-<run> on FF; waits for it
   info "$1"
-  local envs=() kv cmd st rc res t0
+  local envs=() kv cmd st rc res t0 part=ff wrap=ff_bwrap.sh
+  if [ "$SPLIT" = 1 ]; then part=ffmid; wrap=ff_bwrap_split.sh; fi
   while IFS= read -r kv; do envs+=("--setenv=$kv"); done < <(lane_env)
-  envs+=("--setenv=LANE_PART=ff" "--setenv=HEAVY_SLOTS=1" "--setenv=HEAVY_NEED_GB=${FF_HEAVY_NEED_GB:-60}")
-  cmd=(/home/andrew/fm_mirror/ff_bwrap.sh)
+  envs+=("--setenv=LANE_PART=$part" "--setenv=HEAVY_SLOTS=1" "--setenv=HEAVY_NEED_GB=${FF_HEAVY_NEED_GB:-60}")
+  cmd=(/home/andrew/fm_mirror/$wrap)
   if [ "${FF_STRACE:-0}" = 1 ]; then
     cmd+=(strace -f -Z --seccomp-bpf -e trace=%file -o "/home/freiburger/strace_$NAME.txt")
   fi
@@ -128,7 +160,7 @@ ffrun() {   # the FF part as unit magp-rfFF-<run> on FF; waits for it
   done
   local last; last=$(ssh "$FF" "tail -1 fm_mirror/home/${RUN#/home/freiburger/}/logs/rf_lane.log")
   log "FF part of $NAME ended after $(( ($(date +%s) - t0) / 60 )) min: rc=$rc result=$res; $last"
-  [ "$rc" = 0 ] && [ "$res" = success ] && grep -q 'FF part done' <<< "$last" || die "FF part of $NAME (rc=$rc)" 4
+  [ "$rc" = 0 ] && [ "$res" = success ] && grep -q "FF part done (LANE_PART=$part" <<< "$last" || die "FF part of $NAME (rc=$rc)" 4
 }
 
 pull() {   # FF's outputs back to the same paths on FM; production's unchanged step-7 genomes re-linked
@@ -137,6 +169,21 @@ pull() {   # FF's outputs back to the same paths on FM; production's unchanged s
     || die "no $FFDIR/VALIDATED: nothing of FF is copied into FM's runs before the check passes" 5
   local fr=fm_mirror/home/${RUN#/home/freiburger/} m8; m8=$(mirror_of "$FF_STEP8/x")
   log "pull $NAME"
+  local rx=()
+  if [ "$SPLIT" = 1 ]; then   # only steps 7 to greedy come back: refuse anything else FF made or changed
+    local rr=home/${RUN#/home/freiburger/}
+    ssh "$FF" "cd fm_mirror && ! ls -d $rr/pool $rr/clearinghouse $m8/magp_rf/$NAME/pool $m8/magp_rf/$NAME/clearinghouse 2>/dev/null | grep -q ." \
+      || die "pull of $NAME: FF has a pool or clearinghouse (they belong to FM)" 5
+    local d6; d6=$(rsync -rlcn -i --delete "$FF:$fr/recruit/" "$RUN/recruit/" | grep -vE '^\.d' | wc -l)
+    [ "$d6" = 0 ] || die "pull of $NAME: step 6 (recruit/) differs on FF in $d6 items" 5
+    local gc; gc=$(rsync -rlcn -i "$FF:fm_mirror/home/Documents/prFBA/mag_pipeline/cache/genomes/" "$PKG/cache/genomes/" | grep -vE '^(\.|cd)')
+    if [ -n "$gc" ]; then
+      printf '%s\n' "$gc" > "$FFDIR/genome_cache_diff.$NAME.txt"
+      die "pull of $NAME: FF fetched or changed $(wc -l <<< "$gc") genome cache files ($FFDIR/genome_cache_diff.$NAME.txt)" 5
+    fi
+    rx=(--exclude recruit/)
+    log "pull $NAME: no pool or clearinghouse on FF, step 6 equal, genome cache unchanged"
+  fi
   mkdir -p "$FRAG_HOT/$NAME" "$FF_STEP8/$NAME"
   # step 7 beside production's (hard links need the same file system); identical files linked to production's
   ionice -c3 rsync -aH --numeric-ids --link-dest="$PF/" "$FF:fm_mirror/$(mirror_of "$FRAG_HOT/x")/magp_rf/$NAME/fragments/" \
@@ -147,12 +194,12 @@ pull() {   # FF's outputs back to the same paths on FM; production's unchanged s
   ionice -c3 rsync -a --ignore-existing "$FF:fm_mirror/home/Documents/prFBA/mag_pipeline/cache/ref_contigs_fetched/" \
     "$PKG/cache/ref_contigs_fetched/" || die "pull fetched references" 3
   # the run folder last (its symlinks point at the two folders above)
-  ionice -c3 rsync -aH --numeric-ids --delete "$FF:$fr/" "$RUN/" || die "pull run folder" 3
+  ionice -c3 rsync -aH --numeric-ids --delete "${rx[@]}" "$FF:$fr/" "$RUN/" || die "pull run folder" 3
   # nothing left to copy: a second pass must find no difference (size and mtime)
   local left
   left=$( { rsync -aHn -i --numeric-ids --link-dest="$PF/" "$FF:fm_mirror/$(mirror_of "$FRAG_HOT/x")/magp_rf/$NAME/fragments/" "$FRAG_HOT/$NAME/fragments/"
             rsync -aHn -i --numeric-ids --exclude fragments "$FF:fm_mirror/$m8/magp_rf/$NAME/" "$FF_STEP8/$NAME/"
-            rsync -aHn -i --numeric-ids --delete "$FF:$fr/" "$RUN/"; } | grep -vE '^\.d' | wc -l)
+            rsync -aHn -i --numeric-ids --delete "${rx[@]}" "$FF:$fr/" "$RUN/"; } | grep -vE '^\.d' | wc -l)
   [ "$left" = 0 ] || die "pull of $NAME: $left items still differ after the copy" 3
   log "pull $NAME done: step-7 new blocks $(du -sk "$PF" "$FRAG_HOT/$NAME/fragments" | sed -n 2p | cut -f1) kB (the rest linked to production's)"
 }
@@ -161,8 +208,9 @@ finish() {   # on FM: rf_lane.sh LANE_PART=finish (checks, spot check on FM, pop
   info "$1"
   local kv args=()
   while IFS= read -r kv; do args+=("$kv"); done < <(lane_env)
-  log "finish $NAME on FM"
-  env "${args[@]}" LANE_PART=finish /usr/bin/bash "$LANE" "$RUN" || die "finish of $NAME" 6
+  local part=finish; [ "$SPLIT" = 1 ] && part=finish8
+  log "finish $NAME on FM ($part)"
+  env "${args[@]}" LANE_PART=$part /usr/bin/bash "$LANE" "$RUN" || die "finish of $NAME" 6
   tail -1 "$RUN/logs/rf_lane.log" | grep -q '\] DONE$' || die "finish of $NAME: no DONE line" 6
   log "finish $NAME done"
 }
@@ -170,6 +218,7 @@ finish() {   # on FM: rf_lane.sh LANE_PART=finish (checks, spot check on FM, pop
 lane() {
   info "$1"; log "lane $NAME ($S) on FF"
   [ -e "$FFDIR/VALIDATED" ] || [ "${FF_CHECK:-0}" = 1 ] || log "not validated yet: the FF part runs, the pull waits for $FFDIR/VALIDATED"
+  [ "$SPLIT" = 1 ] && fm6 "$RUN"
   push "$RUN"; ffrun "$RUN"
   while [ ! -e "$FFDIR/VALIDATED" ] && [ "${FF_CHECK:-0}" != 1 ]; do
     [ -e "$FFDIR/NOT_VALIDATED" ] && die "FF check failed ($FFDIR/NOT_VALIDATED): $NAME stays on FF only" 5
@@ -203,9 +252,11 @@ driver() {
           local res; res=$(systemctl --user show -p Result --value "magp-rfL-$s"); mine[$s]=ended
           if [ "$res" = success ]; then log "driver: $s ended (success)"
           else
-            touch "$FFDIR/STOP"
             local nm; nm=$(basename "${runof[$s]}")
-            if [ -e "$FFDIR/pulling.$nm" ] || grep -q "\] pull $nm\( \|$\)" "$FFDIR/rf_ff.log"; then
+            if [ "$SPLIT" = 1 ] && tail -1 "${runof[$s]}/logs/rf_lane.log" 2>/dev/null | grep -q '\] FAILED: poplar mkdir$'; then
+              systemctl --user reset-failed "magp-rfL-$s" 2>/dev/null
+              log "driver: $s stopped at the poplar contig search only (poplar unreachable): unit reset, FM's queue resumes it; no brake"
+            elif touch "$FFDIR/STOP" && { [ -e "$FFDIR/pulling.$nm" ] || grep -q "\] pull $nm\( \|$\)" "$FFDIR/rf_ff.log"; }; then
               log "driver: STOP written: $s FAILED ($res) during or after its pull: unit left failed, FM's queue cannot start it; needs a look"
             else
               systemctl --user reset-failed "magp-rfL-$s" 2>/dev/null
@@ -220,6 +271,7 @@ driver() {
       for ((i = ${#rows[@]} - 1; i >= 0; i--)); do
         IFS=$'\t' read -r s run _ <<< "${rows[$i]}"
         [ -n "${mine[$s]:-}" ] && continue
+        grep -qx "$s" "$FFDIR/skip_rows" 2>/dev/null && continue   # samples kept off FF (one per line)
         tail -1 "$run/logs/rf_lane.log" 2>/dev/null | grep -q '\] DONE$' && continue
         st=$(systemctl --user show -p ActiveState --value "magp-rfL-$s" 2>/dev/null)
         [ "$st" = active ] || [ "$st" = activating ] && continue
@@ -255,6 +307,7 @@ driver() {
       [ -e "$FFDIR/STOP" ] || [ -e "$FFDIR/NOT_VALIDATED" ] && break
       local again=""; for ((i = ${#rows[@]} - 1; i >= 0; i--)); do
         IFS=$'\t' read -r s run _ <<< "${rows[$i]}"; [ -n "${mine[$s]:-}" ] && continue
+        grep -qx "$s" "$FFDIR/skip_rows" 2>/dev/null && continue
         ff_type_ok "$s" || continue
         tail -1 "$run/logs/rf_lane.log" 2>/dev/null | grep -q '\] DONE$' && continue
         [ -s "$run/logs/rf_lane.log" ] && continue; again=y; break; done

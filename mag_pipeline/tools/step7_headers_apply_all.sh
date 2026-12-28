@@ -5,7 +5,7 @@
 # 1,280 of 1,281 keys byte-identical to a full pipeline rebuild with the same reference set).
 #   step7_headers_apply_all.sh [RUN ...]      (default: every runs/salterns_all/*.combined_031)
 # A run is applied when CHECK/<name>.check.json exists (its check finished), counts only equal and skipped keys
-# with the build code unchanged during the check, and its synth/header_fix.json does not exist; then verified.
+# with the build code unchanged during the check, and its synth/header_fix.json records no apply pass; then verified.
 # At most HOT_JOBS (default 6) runs on /mnt/hot and COLD_JOBS (default 3) on /mnt/cold at once.
 # Journals in JOURNAL/<name>.journal.jsonl (restore undoes a run). One line per run in OUT/apply.status;
 # OUT/STOP: no new start. Exit 0 when every run is applied and verified.
@@ -41,7 +41,7 @@ while :; do
   left=()
   for r in "${todo[@]}"; do
     n=$(basename "$r"); synth=$(readlink -f "$r/fragments")/synth
-    if [ -e "$synth/header_fix.json" ]; then log "already applied: $n"; ok=$((ok + 1)); continue; fi
+    if grep -q '"pass": "apply"' "$synth/header_fix.json" 2>/dev/null; then log "already applied: $n"; ok=$((ok + 1)); continue; fi
     if [ ! -s "$CHECK/$n.check.json" ] || [ -e "$OUT/STOP" ]; then left+=("$r"); continue; fi
     if ! $PY -c 'import json,sys; c=json.load(open(sys.argv[1]))["counts"]; sys.exit(0 if set(c) <= {"equal", "skipped"} and json.load(open(sys.argv[1])).get("build_code_same_at_end", True) else 1)' "$CHECK/$n.check.json"; then
       log "NOT applied $n: its check has keys other than equal/skipped, or the build code changed during it (review)"

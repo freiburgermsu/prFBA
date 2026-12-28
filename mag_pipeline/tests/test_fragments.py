@@ -1381,3 +1381,59 @@ def test_run_with_fragments_dir_symlinked_to_another_disk(toy, fakes, tmp_path):
     retried = [str(c) for c in fakes["calls"]["build"][n_build:]]
     assert retried and all("200.1" in c for c in retried)          # resumed: only the failed key again
     assert _routes(P) and summ["routing"]["by_route"] == again["routing"]["by_route"] == {"own_genome": 3, "pool": 4}
+
+
+# refdb's own ensure_lineages / lineage, captured at import (the `fakes` fixture replaces them)
+_REAL_ENSURE_LINEAGES, _REAL_LINEAGE = RD.ensure_lineages, RD.lineage
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def test_step7_refuses_a_stale_lineage_table_before_writing_selection(toy, fakes, monkeypatch,
+                                                                       tmp_path):
+    """select_e1 resolves its hits' genomes through the real refdb.ensure_lineages: a lineage
+    table whose stamp is not current (here the shape of the live table of 2026-12-27: version 1,
+    taxdump nodes.dmp + names.dmp only) stops step 7 with LineageTableStale after E1/E2 were
+    mapped and before selection.json is written; the table is left as it was and nothing is
+    resolved. Every lineage input is a tmp file; the resolver must not be reached."""
+    for m in (RD, Fr):
+        assert os.path.abspath(m.__file__).startswith(_REPO + os.sep), m.__file__
+    monkeypatch.setattr(RD, "ensure_lineages", _REAL_ENSURE_LINEAGES)
+    monkeypatch.setattr(RD, "lineage", _REAL_LINEAGE)
+    lin = tmp_path / "lineage_inputs"
+    lin.mkdir()
+    dump = tuple(str(lin / f) for f in ("nodes.dmp", "names.dmp", "merged.dmp"))
+    for f in dump:
+        with open(f, "w") as fh:
+            fh.write(os.path.basename(f) + "\n")
+    (lin / "truth.json").write_text("{}")
+    (lin / "sludge_gtdb.json").write_text("{}")
+    monkeypatch.setattr(RD, "REFDB_DIR", str(tmp_path / "refdb"))
+    monkeypatch.setattr(RD, "TAXDUMP", dump)
+    monkeypatch.setattr(RD, "PANEL_TRUTH", str(lin / "truth.json"))
+    monkeypatch.setattr(RD, "SLUDGE_GTDB_TAXONOMY", str(lin / "sludge_gtdb.json"))
+    monkeypatch.setattr(RD, "_SERVED_CHECK", {"checked": set(), "logged": False})
+
+    def no_resolver(taxa):
+        raise AssertionError(f"a stale table was resolved into: {sorted(taxa)}")
+    monkeypatch.setattr(RD, "NCBI_RESOLVER", no_resolver)
+    P = RD._paths()
+    assert P["lineages"].startswith(str(tmp_path) + os.sep)
+    os.makedirs(RD.REFDB_DIR)
+    C.write_tsv(P["lineages"], [{"gid": g, "taxon_id": int(g.split(".")[0]), "source": "taxopy",
+                                 "organism": NCBI[g]["Species"], **NCBI[g]} for g in NCBI],
+                RD.LINEAGE_COLUMNS)
+    inputs = RD._lineage_inputs()
+    inputs.update(version=1, taxdump=inputs["taxdump"][:2])
+    C.write_json(P["lineages_stamp"], {"inputs": inputs, "created": "2026-12-27 01:03:29 CST"})
+    before = tuple(open(P[k], "rb").read() for k in ("lineages", "lineages_stamp"))
+    kw = dict(min_len_e1=2000, min_len_e2=5000, mem_guard=False, builder=fakes["builder"])
+    with pytest.raises(RD.LineageTableStale) as e:
+        Fr.run(toy["rd"], **kw)
+    msg = str(e.value)
+    assert f"version (table 1, now {RD.LINEAGE_VERSION})" in msg and "Nothing was written." in msg
+    assert "taxdump (table: nodes.dmp, names.dmp; now: nodes.dmp, names.dmp, merged.dmp)" in msg
+    Pr = Fr.paths(toy["rd"])
+    assert fakes["calls"]["map"] == 1 and os.path.isfile(Pr["e1_paf"])   # E1 was mapped
+    assert not os.path.exists(Pr["selection"]) and not os.path.exists(Pr["routing"])
+    assert fakes["calls"]["build"] == []
+    assert tuple(open(P[k], "rb").read() for k in ("lineages", "lineages_stamp")) == before

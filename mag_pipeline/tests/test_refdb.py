@@ -1,16 +1,22 @@
 """refdb (REFDB manifest, lineage table, map wrapper, poplar launcher) on toy data. Every test
 points refdb's configuration (sources, exclusions, cache dir, lookup tables) at tmp_path and
-replaces the NCBI resolver, the GTDB acc map and the GTDB taxonomy with fakes: no real REFDB
-file, no taxopy, no network. The map test runs the real minimap2 (common.MINIMAP2) on ~0.3 Mbp
-of toy genomes with 2 threads.
+replaces the GTDB acc map and the GTDB taxonomy with fakes: no real REFDB file, no network.
+Most tests replace the NCBI resolver with a fake too; the real-resolver tests (the end of this
+file) run the real one, in process and in its child interpreter, with taxopy on the tests'
+mini taxdump (tests/fixtures/taxdump_mini, never the 2.7 GB dump), and load the resolver's
+_common under an os.makedirs that refuses to create any directory outside tmp_path. The map
+test runs the real minimap2 (common.MINIMAP2) on ~0.3 Mbp of toy genomes with 2 threads.
 
 Run from prFBA/:
     ~/Documents/py_venv/bin/python -m pytest -q mag_pipeline/tests/test_refdb.py
 """
+import errno
 import json
 import os
 import random
+import shutil
 import subprocess
+import sys
 
 import pytest
 
@@ -92,7 +98,11 @@ def db(tmp_path, monkeypatch):
     monkeypatch.setattr(RD, "PANEL_COUNTS", str(counts))
     monkeypatch.setattr(RD, "PANEL_TRUTH", str(truth))
     monkeypatch.setattr(RD, "SLUDGE_GTDB_TAXONOMY", str(sludge_tax))
-    monkeypatch.setattr(RD, "TAXDUMP", (str(tmp_path / "nodes.dmp"),))
+    for f in ("nodes.dmp", "names.dmp", "merged.dmp"):   # the stamp's taxdump: three real
+        (tmp_path / f).write_text(f"{f} (fixture)\n")     # files (a stamp needs merged.dmp)
+    monkeypatch.setattr(RD, "TAXDUMP", tuple(str(tmp_path / f)
+                                             for f in ("nodes.dmp", "names.dmp", "merged.dmp")))
+    monkeypatch.setattr(RD, "_SERVED_CHECK", {"checked": set(), "logged": False})
     calls = []
 
     def resolver(taxa):
@@ -580,3 +590,627 @@ def test_filestats_and_lineage_rows_cut_short_are_counted_or_resolved_again(db):
     assert RD.ensure_lineages(gids) == 1                 # resolved again, alone
     assert db["resolver_calls"][n_calls:] == [[400]]
     assert RD.lineage("400.1") == before
+
+
+# ---------------- the lineage table's stamp: merged.dmp, LINEAGE_VERSION, a stale table (2026-12-28)
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TAXDUMP_FILES = ("nodes.dmp", "names.dmp", "merged.dmp")
+assert os.path.abspath(RD.__file__).startswith(_REPO + os.sep), RD.__file__   # this tree's
+
+
+def _toy_taxdump(db, monkeypatch):
+    """Three real (tiny) dump files for TAXDUMP, so their stamps carry sizes (the fixture's
+    nonexistent path stamps as None and would prove nothing)."""
+    d = db["tmp"] / "taxdump"
+    d.mkdir()
+    for f in TAXDUMP_FILES:
+        (d / f).write_text(f"{f}\n")
+    monkeypatch.setattr(RD, "TAXDUMP", tuple(str(d / f) for f in TAXDUMP_FILES))
+    return d
+
+
+def _table_bytes():
+    P = RD._paths()
+    return tuple(open(P[k], "rb").read() for k in ("lineages", "lineages_stamp"))
+
+
+@pytest.fixture
+def guarded_resolver_load(monkeypatch, tmp_path):
+    """The resolver's _common is loaded afresh in the test (the cached _RESOLVER_MODULE is
+    dropped, and whatever was cached is put back after) under an os.makedirs that refuses
+    (PermissionError) any directory outside tmp_path that does not exist yet: importing _common
+    runs its ensure_dirs(), a makedirs of the live tree's region_validation/data, figures and
+    data/hits, which a test may find (a no-op) but never creates. Yields the refused paths."""
+    name = RD._RESOLVER_MODULE
+    cached = sys.modules.pop(name, None)
+    real, refused, root = os.makedirs, [], str(tmp_path)
+
+    def guarded(path, *args, **kwargs):
+        p = os.path.abspath(os.fspath(path))
+        if p != root and not p.startswith(root + os.sep) and not os.path.exists(p):
+            refused.append(p)
+            raise PermissionError(errno.EACCES, "makedirs outside tmp_path refused by the test", p)
+        return real(path, *args, **kwargs)
+    monkeypatch.setattr(os, "makedirs", guarded)
+    yield refused
+    sys.modules.pop(name, None)
+    if cached is not None:
+        sys.modules[name] = cached
+
+
+def test_taxdump_names_merged_dmp_and_lineage_version_marks_the_fix(guarded_resolver_load):
+    """The module under test is this tree's; by default (TAXDUMP None) its lineage stamp names
+    the three dump files the resolver opens, read from the resolver's own _common (this tree's
+    region_validation/scripts/_common.py, loaded by path), and LINEAGE_VERSION is past the tables
+    made without merged.dmp (version 1, e.g. the table of 2026-12-27)."""
+    assert os.path.abspath(RD.__file__).startswith(_REPO + os.sep)
+    assert RD.TAXDUMP is None
+    com = RD._resolver_common()
+    assert guarded_resolver_load == []                     # nothing outside tmp_path created
+    assert os.path.realpath(com.__file__) == os.path.realpath(
+        os.path.join(_REPO, "region_validation", "scripts", "_common.py"))
+    assert RD._resolver_common() is com and "_common" not in {
+        n for n, m in sys.modules.items() if m is com}
+    files = RD._taxdump_files()
+    assert files == (com.TAXDUMP_NODES, com.TAXDUMP_NAMES, com.TAXDUMP_MERGED)
+    assert [os.path.basename(p) for p in files] == list(TAXDUMP_FILES)
+    assert RD.LINEAGE_VERSION == 2
+
+
+def test_lineage_stamp_names_merged_dmp_and_a_changed_merged_dmp_is_refused(db, monkeypatch):
+    d = _toy_taxdump(db, monkeypatch)
+    RD.build_lineages(["100.1", "200.1"])
+    inputs = C.read_json(RD._paths()["lineages_stamp"])["inputs"]
+    assert [os.path.basename(s["path"]) for s in inputs["taxdump"]] == list(TAXDUMP_FILES)
+    assert inputs["taxdump"][2]["size"] == os.path.getsize(d / "merged.dmp")
+    assert inputs["version"] == RD.LINEAGE_VERSION and inputs == RD._lineage_inputs()
+    # a matching stamp works as before: nothing missing, or only the missing genome resolved
+    assert RD.ensure_lineages(["100.1", "200.1"]) == 0
+    assert RD.ensure_lineages(["100.1", "300.1"]) == 1
+    assert db["resolver_calls"][-1] == [300]
+    before, n_calls = _table_bytes(), len(db["resolver_calls"])
+    (d / "merged.dmp").write_text("merged.dmp\n1\t|\t2\t|\n")        # another dump's merged.dmp
+    for gids in (["100.1", "200.1", "300.1"], ["100.1", "400.1"]):   # nothing / one missing
+        with pytest.raises(RD.LineageTableStale) as e:
+            RD.ensure_lineages(gids)
+        msg = str(e.value)
+        assert "taxdump (size or mtime changed)" in msg
+        assert f"`{RD.LINEAGE_REBUILD_COMMAND}`" in msg and "Nothing was written." in msg
+    assert _table_bytes() == before and len(db["resolver_calls"]) == n_calls
+    assert RD.lineage("400.1")["source"] == "missing"
+
+
+def test_ensure_lineages_refuses_another_version_and_a_version_1_stamp_without_merged(
+        db, monkeypatch):
+    _toy_taxdump(db, monkeypatch)
+    RD.build_lineages(["100.1", "200.1"])
+    P = RD._paths()
+    before, n_calls = _table_bytes(), len(db["resolver_calls"])
+    v = RD.LINEAGE_VERSION
+    monkeypatch.setattr(RD, "LINEAGE_VERSION", v + 1)
+    with pytest.raises(RD.LineageTableStale, match=rf"version \(table {v}, now {v + 1}\)"):
+        RD.ensure_lineages(["100.1", "200.1"])
+    # the build ensure_lineages calls refuses on its own too (a stamp changed between the two)
+    with pytest.raises(RD.LineageTableStale):
+        RD.build_lineages(["300.1"], refuse_changed=True)
+    assert _table_bytes() == before and len(db["resolver_calls"]) == n_calls
+    monkeypatch.setattr(RD, "LINEAGE_VERSION", v)
+    # the shape of the live table of 2026-12-27: version 1, taxdump nodes.dmp + names.dmp only
+    rec = C.read_json(P["lineages_stamp"])
+    rec["inputs"]["version"] = 1
+    rec["inputs"]["taxdump"] = rec["inputs"]["taxdump"][:2]
+    C.write_json(P["lineages_stamp"], rec)
+    before = _table_bytes()
+    with pytest.raises(RD.LineageTableStale) as e:
+        RD.ensure_lineages(["100.1", "300.1"])
+    msg = str(e.value)
+    assert f"version (table 1, now {v})" in msg
+    assert ("taxdump (table: nodes.dmp, names.dmp; now: nodes.dmp, names.dmp, merged.dmp)"
+            in msg)
+    assert _table_bytes() == before and len(db["resolver_calls"]) == n_calls
+
+
+@pytest.mark.parametrize("how", ["missing", "cut_short", "no_inputs"])
+def test_a_table_without_a_readable_stamp_is_refused(db, how):
+    RD.build_lineages(["100.1", "200.1"])
+    P = RD._paths()
+    if how == "missing":
+        os.remove(P["lineages_stamp"])
+    elif how == "cut_short":
+        _cut_file(P["lineages_stamp"], "at_a_line")
+    else:
+        C.write_json(P["lineages_stamp"], {"created": "2026-12-28 00:00:00 CST"})
+    table, n_calls = open(P["lineages"], "rb").read(), len(db["resolver_calls"])
+    for gids in (["100.1", "200.1"], ["100.1", "300.1"]):
+        with pytest.raises(RD.LineageTableStale, match="no readable stamp"):
+            RD.ensure_lineages(gids)
+    assert open(P["lineages"], "rb").read() == table and len(db["resolver_calls"]) == n_calls
+
+
+def test_ensure_lineages_builds_a_new_table_when_there_is_none(db):
+    P = RD._paths()
+    assert not os.path.exists(P["lineages"])
+    assert RD.ensure_lineages(["100.1", "300.1"]) == 2
+    assert C.read_json(P["lineages_stamp"])["inputs"] == RD._lineage_inputs()
+    assert RD.lineage("300.1")["Family"] == "Fam2"
+
+
+def test_the_rebuild_command_named_by_the_refusal_is_the_cli_and_clears_it(db, monkeypatch):
+    """LINEAGE_REBUILD_COMMAND parses with the real CLI wiring (refdb registered through
+    fragments.add_cli, as `python -m mag_pipeline` does) to build_lineages(rebuild=True), which
+    re-resolves every REFDB genome and stamps the current inputs."""
+    import argparse
+    from mag_pipeline import fragments as FR
+    ap = argparse.ArgumentParser()
+    FR.add_cli(ap.add_subparsers(dest="cmd", required=True))
+    argv = RD.LINEAGE_REBUILD_COMMAND.split()
+    assert argv[:3] == ["python", "-m", "mag_pipeline"]
+    a = ap.parse_args(argv[3:])
+    assert (a.cmd, a.refdb_cmd, a.rebuild) == ("refdb", "lineages", True)
+    _toy_taxdump(db, monkeypatch)
+    RD.build_lineages(["100.1", "200.1"])
+    monkeypatch.setattr(RD, "LINEAGE_VERSION", RD.LINEAGE_VERSION + 1)
+    with pytest.raises(RD.LineageTableStale):
+        RD.ensure_lineages(["100.1"])
+    a.fn(a)                                          # what the owner runs
+    assert db["resolver_calls"][-1] == [100, 200, 300, 400, 800]
+    stamp = C.read_json(RD._paths()["lineages_stamp"])["inputs"]
+    assert stamp == RD._lineage_inputs() and stamp["version"] == RD.LINEAGE_VERSION
+    assert RD.ensure_lineages(["100.1", "200.1", "300.1", "400.1", "800.1"]) == 0
+
+
+def test_a_snapshot_reaching_the_same_files_through_symlinks_shares_the_table(db, monkeypatch):
+    """The stamp is compared by content (file names, sizes, mtimes), never by path: a code
+    snapshot whose dumps and lookup files are symlinks to the live tree's uses the table made
+    from the live tree, in ensure_lineages AND in build_lineages (one missing genome is resolved
+    alone, no whole-table rebuild). A real change of a file behind the link is refused."""
+    live = _toy_taxdump(db, monkeypatch)
+    RD.build_lineages(["100.1", "200.1"])
+    snap = db["tmp"] / "snapshot"
+    snap.mkdir()
+    for f in TAXDUMP_FILES:
+        (snap / f).symlink_to(live / f)
+    (snap / "truth.json").symlink_to(db["tmp"] / "truth.json")
+    monkeypatch.setattr(RD, "TAXDUMP", tuple(str(snap / f) for f in TAXDUMP_FILES))
+    monkeypatch.setattr(RD, "PANEL_TRUTH", str(snap / "truth.json"))
+    P = RD._paths()
+    stored = C.read_json(P["lineages_stamp"])["inputs"]
+    assert stored != RD._lineage_inputs()                    # the paths differ ...
+    assert RD._lineage_stamp_differences(stored, RD._lineage_inputs()) == []   # ... not content
+    n_calls = len(db["resolver_calls"])
+    assert RD.ensure_lineages(["100.1", "200.1"]) == 0
+    assert RD.ensure_lineages(["100.1", "300.1"]) == 1
+    assert db["resolver_calls"][n_calls:] == [[300]]          # not [100, 200, 300]
+    assert RD.lineage("300.1")["Family"] == "Fam2"
+    # the stamp now records where the files were read (the snapshot), and the live tree's own
+    # paths still match it
+    stamp = C.read_json(P["lineages_stamp"])["inputs"]
+    assert [s["path"] for s in stamp["taxdump"]] == [str(snap / f) for f in TAXDUMP_FILES]
+    monkeypatch.setattr(RD, "TAXDUMP", tuple(str(live / f) for f in TAXDUMP_FILES))
+    assert RD.ensure_lineages(["100.1", "200.1", "300.1"]) == 0
+    monkeypatch.setattr(RD, "TAXDUMP", tuple(str(snap / f) for f in TAXDUMP_FILES))
+    before, n_calls = _table_bytes(), len(db["resolver_calls"])
+    (live / "merged.dmp").write_text("merged.dmp of another dump\n1\t|\t2\t|\n")
+    for gids in (["100.1", "200.1"], ["100.1", "400.1"]):
+        with pytest.raises(RD.LineageTableStale, match=r"taxdump \(size or mtime changed\)"):
+            RD.ensure_lineages(gids)
+    assert _table_bytes() == before and len(db["resolver_calls"]) == n_calls
+
+
+def test_a_stamp_differing_only_by_which_keys_it_holds_names_those_keys(db, monkeypatch):
+    """A key present on one side only (even with the value None) is a reason, never an empty
+    one: the refusal always says why."""
+    RD.build_lineages(["100.1", "200.1"])
+    P = RD._paths()
+    rec = C.read_json(P["lineages_stamp"])
+    rec["inputs"]["old_key"] = None
+    C.write_json(P["lineages_stamp"], rec)
+    with pytest.raises(RD.LineageTableStale) as e:
+        RD.ensure_lineages(["100.1"])
+    assert f"current ones of {C.PRFBA}: old_key (only in the table's stamp)" in str(e.value)
+    assert ": ." not in str(e.value)
+    del rec["inputs"]["old_key"]
+    C.write_json(P["lineages_stamp"], rec)
+    assert RD.ensure_lineages(["100.1"]) == 0
+    real = RD._lineage_inputs
+    monkeypatch.setattr(RD, "_lineage_inputs", lambda: {**real(), "new_key": None})
+    with pytest.raises(RD.LineageTableStale, match=r"new_key \(not in the table's stamp\)"):
+        RD.ensure_lineages(["100.1"])
+
+
+@pytest.mark.parametrize("how", ["two_files", "merged_absent"])
+def test_a_stamp_that_names_no_merged_dmp_is_never_current(db, monkeypatch, how):
+    """A table stamped without merged.dmp (two dump files, or a merged.dmp that did not exist)
+    is refused even when the current inputs name none either, and build_lineages treats it the
+    same way (it rebuilds the whole table rather than adding rows to it)."""
+    if how == "two_files":
+        monkeypatch.setattr(RD, "TAXDUMP", RD.TAXDUMP[:2])
+    else:
+        monkeypatch.setattr(RD, "TAXDUMP", (*RD.TAXDUMP[:2], str(db["tmp"] / "no" / "merged.dmp")))
+    RD.build_lineages(["100.1", "200.1"])                # the fake resolver builds it
+    stamp = C.read_json(RD._paths()["lineages_stamp"])["inputs"]
+    assert not RD._names_merged(stamp)
+    before, n_calls = _table_bytes(), len(db["resolver_calls"])
+    for gids in (["100.1", "200.1"], ["100.1", "300.1"]):
+        with pytest.raises(RD.LineageTableStale, match="names no merged.dmp"):
+            RD.ensure_lineages(gids)
+    assert _table_bytes() == before and len(db["resolver_calls"]) == n_calls
+    RD.build_lineages(["300.1"])                          # the CLI without --rebuild
+    assert db["resolver_calls"][n_calls:] == [[100, 200, 300]]
+
+
+def test_ensure_lineages_with_no_gids_returns_0_before_the_refusal(db, monkeypatch):
+    RD.build_lineages(["100.1", "200.1"])
+    monkeypatch.setattr(RD, "LINEAGE_VERSION", RD.LINEAGE_VERSION + 1)
+    assert RD.ensure_lineages(set()) == 0 and RD.ensure_lineages([]) == 0
+    with pytest.raises(RD.LineageTableStale):
+        RD.ensure_lineages(["100.1"])
+
+
+def test_subset_refuses_a_stale_table(db, monkeypatch):
+    RD.build_lineages()
+    monkeypatch.setattr(RD, "LINEAGE_VERSION", RD.LINEAGE_VERSION + 1)
+    before, n_calls = _table_bytes(), len(db["resolver_calls"])
+    with pytest.raises(RD.LineageTableStale, match="Nothing was written."):
+        RD.subset(["100.1"], rank="Family", max_bp=10**9)
+    assert _table_bytes() == before and len(db["resolver_calls"]) == n_calls
+
+
+def _new_table_state(path):
+    """Move a table's mtime on by 1 s: a new (path, mtime_ns, size), as a rewrite of the table
+    by build_lineages (which writes the table and its stamp together) would give."""
+    st = os.stat(path)
+    os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns + 10**9))
+
+
+def test_lineage_serves_a_stale_table_and_logs_it_once_per_process(db, capsys):
+    """lineage() never refuses (cluster_merge and the analysis scripts read through it), but a
+    table whose stamp is not current is said to be so once per process, on stderr."""
+    RD.build_lineages(["100.1", "200.1"])
+    capsys.readouterr()
+    assert RD.lineage("100.1")["Family"] == "Fam1"
+    assert "lineage: serving" not in capsys.readouterr().err        # current: no line
+    P = RD._paths()
+    rec = C.read_json(P["lineages_stamp"])
+    rec["inputs"]["version"] = 1                                      # the live table's shape
+    C.write_json(P["lineages_stamp"], rec)
+    _new_table_state(P["lineages"])                     # table and stamp change together
+    a = RD.lineage("100.1")
+    b = RD.lineage("200.1")
+    err = capsys.readouterr().err
+    assert err.count("lineage: serving") == 1
+    assert f"version (table 1, now {RD.LINEAGE_VERSION})" in err
+    assert f"`{RD.LINEAGE_REBUILD_COMMAND}`" in err
+    assert (a["Family"], b["Genus"]) == ("Fam1", "Gen2")             # served as stored
+    os.remove(P["lineages_stamp"])                                    # another stale state
+    RD.lineage("100.1")
+    assert "lineage: serving" not in capsys.readouterr().err        # once per process
+
+
+def test_lineage_checks_the_stamp_once_per_table_state_not_per_call(db, monkeypatch, capsys):
+    """lineage() runs once per hit: while the table's (path, mtime_ns, size) is unchanged, its
+    stamp check costs a set lookup and no stat of lineages.stamp.json. A stamp changed alone is
+    not read again; a new table state (build_lineages writes table and stamp together) is."""
+    RD.build_lineages(["100.1", "200.1"])
+    P = RD._paths()
+    stamp_stats, real_stat = [], os.stat
+
+    def counting_stat(path, *args, **kwargs):
+        if path == P["lineages_stamp"]:
+            stamp_stats.append(path)
+        return real_stat(path, *args, **kwargs)
+    monkeypatch.setattr(os, "stat", counting_stat)
+    capsys.readouterr()
+    assert RD.lineage("100.1")["Family"] == "Fam1"            # the first call checks the stamp
+    n = len(stamp_stats)
+    assert n >= 1
+    for _ in range(100):
+        RD.lineage("100.1")
+        RD.lineage("200.1")
+    assert len(stamp_stats) == n                                # no stat while unchanged
+    rec = C.read_json(P["lineages_stamp"])
+    rec["inputs"]["version"] = 1
+    C.write_json(P["lineages_stamp"], rec)
+    n = len(stamp_stats)
+    assert RD.lineage("100.1")["Family"] == "Fam1"
+    assert len(stamp_stats) == n and "lineage: serving" not in capsys.readouterr().err
+    _new_table_state(P["lineages"])
+    assert RD.lineage("100.1")["Family"] == "Fam1"
+    assert len(stamp_stats) > n
+    assert capsys.readouterr().err.count("lineage: serving") == 1
+    n = len(stamp_stats)
+    RD.lineage("200.1")
+    assert len(stamp_stats) == n                                # logged: no further checks
+
+
+def _failing_common(tmp_path, how):
+    """A GENECAP_SCRIPTS directory whose _common.py cannot be loaded: absent ('no_file'), or its
+    import fails as on a host where its ensure_dirs() cannot create the live tree's
+    region_validation/data ('import_fails')."""
+    d = tmp_path / f"scripts_{how}"
+    d.mkdir()
+    if how == "import_fails":
+        (d / "_common.py").write_text(
+            "raise PermissionError(13, 'Permission denied', "
+            "'/home/freiburger/Documents/prFBA/region_validation/data')\n")
+    return str(d)
+
+
+def test_lineage_logs_a_stamp_it_could_not_check_as_such(db, guarded_resolver_load, monkeypatch,
+                                                          capsys):
+    """When lineage()'s stamp check itself fails (here the resolver's _common cannot be
+    imported), the log says it could not check the stamp and that the rows are served as they
+    are; it never calls a current table stale or says ensure_lineages refuses it."""
+    RD.build_lineages(["100.1", "200.1"])
+    assert RD.ensure_lineages(["100.1", "200.1"]) == 0          # a current table
+    monkeypatch.setattr(RD, "TAXDUMP", None)
+    monkeypatch.setattr(RD, "GENECAP_SCRIPTS", _failing_common(db["tmp"], "import_fails"))
+    capsys.readouterr()
+    a = RD.lineage("100.1")
+    b = RD.lineage("200.1")
+    err = capsys.readouterr().err
+    path = RD._paths()["lineages"]
+    assert err.count("lineage: could not check the stamp of") == 1
+    assert (f"lineage: could not check the stamp of {path} (LineageResolverUnavailable: "
+            in err)
+    assert "PermissionError" in err and "its rows are served as they are" in err
+    assert "lineage: serving" not in err and "ensure_lineages refuses" not in err
+    assert (a["Family"], b["Genus"]) == ("Fam1", "Gen2")
+    assert RD._RESOLVER_MODULE not in sys.modules               # nothing half-loaded is kept
+
+
+@pytest.mark.parametrize("how", ["import_fails", "no_file"])
+def test_a_resolver_common_that_cannot_be_loaded_is_one_refdb_error(db, guarded_resolver_load,
+                                                                     monkeypatch, how):
+    """ensure_lineages (even with nothing missing) and build_lineages stop with
+    LineageResolverUnavailable, a LineageResolverNotMergedAware, that names the cause and ends
+    'Nothing was written.': never a bare OSError from _common's import."""
+    RD.build_lineages(["100.1", "200.1"])
+    before, n_calls = _table_bytes(), len(db["resolver_calls"])
+    monkeypatch.setattr(RD, "TAXDUMP", None)
+    monkeypatch.setattr(RD, "GENECAP_SCRIPTS", _failing_common(db["tmp"], how))
+    cause = "PermissionError" if how == "import_fails" else "no NCBI lineage resolver"
+    for call in (lambda: RD.ensure_lineages(["100.1", "200.1"]),
+                 lambda: RD.ensure_lineages(["100.1", "300.1"]),
+                 lambda: RD.build_lineages(["300.1"])):
+        with pytest.raises(RD.LineageResolverUnavailable, match="Nothing was written.$") as e:
+            call()
+        assert isinstance(e.value, RD.LineageResolverNotMergedAware)
+        assert cause in str(e.value) and RD.GENECAP_SCRIPTS in str(e.value)
+        assert RD._RESOLVER_MODULE not in sys.modules
+    assert _table_bytes() == before and len(db["resolver_calls"]) == n_calls
+
+
+def test_a_resolver_reporting_other_taxdump_files_is_refused_and_agreeing_ones_are_stamped(
+        db, monkeypatch):
+    """A resolver whose result reports the taxdump files it opened (ResolvedLineages.taxdump,
+    as the real resolvers' do) is checked against the files the stamp would name, by content:
+    other files are refused before anything is written; the same files reached by another path
+    are stamped as the resolver reports them."""
+    live = _toy_taxdump(db, monkeypatch)
+    other = db["tmp"] / "other_dump"
+    links = db["tmp"] / "linked_dump"
+    other.mkdir()
+    links.mkdir()
+    for f in TAXDUMP_FILES:
+        (other / f).write_text(f"{f} of another dump\n")
+        (links / f).symlink_to(live / f)
+    reported = {}
+
+    def reporting(taxa):
+        out = RD.ResolvedLineages({int(t): dict(NCBI[int(t)]) for t in taxa if int(t) in NCBI})
+        out.taxdump = [RD._file_sig(str(reported["dir"] / f)) for f in TAXDUMP_FILES]
+        out.common = "fake resolver"
+        return out
+    P = RD._paths()
+    reported["dir"] = other
+    with pytest.raises(RD.LineageResolverNotMergedAware, match="Nothing was written.$") as e:
+        RD.build_lineages(["100.1", "200.1"], resolver=reporting)
+    assert f"opened {other / 'nodes.dmp'}" in str(e.value) and str(live / "merged.dmp") in str(
+        e.value)
+    assert not os.path.exists(P["lineages"]) and not os.path.exists(P["lineages_stamp"])
+    reported["dir"] = links
+    RD.build_lineages(["100.1", "200.1"], resolver=reporting)
+    stamp = C.read_json(P["lineages_stamp"])["inputs"]
+    assert [s["path"] for s in stamp["taxdump"]] == [str(links / f) for f in TAXDUMP_FILES]
+    assert RD.ensure_lineages(["100.1", "200.1"]) == 0          # same content: current
+
+
+# ---------------- the real resolver chain on the tests' mini taxdump (never the 2.7 GB dump)
+MINI_TAXDUMP = os.path.join(_REPO, "tests", "fixtures", "taxdump_mini")
+MINI_FILES = tuple(os.path.join(MINI_TAXDUMP, f) for f in TAXDUMP_FILES)
+
+
+@pytest.fixture
+def mini_resolver(guarded_resolver_load, monkeypatch):
+    """The resolver's own _common (this tree's region_validation/scripts/_common.py, loaded by
+    _resolver_common) loaded afresh with PRGR_TAXDUMP_DIR = tests/fixtures/taxdump_mini, so it
+    opens the mini dump; a fresh module holds no TaxDb or lineage yet, and it is dropped after
+    the test, so the mini TaxDb does not leak."""
+    pytest.importorskip("taxopy")
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI_TAXDUMP)
+    com = RD._resolver_common()
+    assert os.path.realpath(com.__file__) == os.path.realpath(
+        os.path.join(_REPO, "region_validation", "scripts", "_common.py"))
+    assert RD._resolver_taxdump() == MINI_FILES and com._TAXDB is None
+    assert guarded_resolver_load == []
+    return com
+
+
+def test_the_real_resolver_gives_a_retired_id_its_current_ids_lineage(mini_resolver):
+    got = RD._ncbi_lineages_inproc([900001, 562, 900003, 900099, 1280])
+    assert isinstance(got, RD.ResolvedLineages) and got.common == mini_resolver.__file__
+    assert got.taxdump == [RD._file_sig(p) for p in MINI_FILES]   # the files it opened
+    assert (got[562]["Species"], got[562]["Genus"]) == ("Escherichia coli", "Escherichia")
+    assert got[900001] == got[562]                             # retired species id -> 562
+    assert (got[900003]["Genus"], got[900003]["Species"]) == ("Escherichia", None)
+    assert all(v is None for v in got[900099].values())        # deleted: neither file
+    assert all(v is None for v in got[1280].values())          # not in the mini dump
+
+
+def test_a_table_built_by_the_real_resolver_stamps_the_files_it_opens(db, mini_resolver,
+                                                                       monkeypatch):
+    monkeypatch.setattr(RD, "TAXDUMP", None)                   # production: read from _common
+    RD.build_lineages(["900001.5", "562.7"], resolver=RD._ncbi_lineages_inproc)
+    stamp = C.read_json(RD._paths()["lineages_stamp"])["inputs"]
+    assert stamp["taxdump"] == [RD._file_sig(p) for p in MINI_FILES]
+    assert stamp["version"] == RD.LINEAGE_VERSION and RD._names_merged(stamp)
+    r = RD.lineage("900001.5")
+    assert (r["source"], r["Species"], r["taxon_id"]) == ("taxopy", "Escherichia coli", 900001)
+    assert RD.ensure_lineages(["900001.5", "562.7"]) == 0
+
+
+@pytest.mark.parametrize("how", ["no_merged_attr", "no_current_taxid", "merged_absent",
+                                 "stamp_names_other_files"])
+def test_the_real_resolver_refuses_to_build_unless_it_reads_merged_dmp(db, mini_resolver,
+                                                                         monkeypatch, how):
+    """No version-2 table from a _common that does not read merged.dmp (from before the fix, or
+    its merged.dmp absent), nor one whose stamp would name other dump files than it opens:
+    refused before any id is resolved; nothing is written. The child's own entry point,
+    _ncbi_lineages_inproc, refuses too."""
+    com = mini_resolver
+    monkeypatch.setattr(RD, "TAXDUMP", None)
+    if how == "no_merged_attr":
+        monkeypatch.delattr(com, "TAXDUMP_MERGED")
+    elif how == "no_current_taxid":
+        monkeypatch.delattr(com, "current_taxid")
+    elif how == "merged_absent":
+        monkeypatch.setattr(com, "TAXDUMP_MERGED", str(db["tmp"] / "no" / "merged.dmp"))
+    else:
+        monkeypatch.setattr(RD, "TAXDUMP", tuple(str(db["tmp"] / f) for f in TAXDUMP_FILES))
+    P = RD._paths()
+    with pytest.raises(RD.LineageResolverNotMergedAware, match="Nothing was written.$"):
+        RD.build_lineages(["900001.5", "562.7"], resolver=RD._ncbi_lineages_inproc)
+    assert not os.path.exists(P["lineages"]) and not os.path.exists(P["lineages_stamp"])
+    assert getattr(com, "_TAXDB") is None                      # nothing was resolved
+    if how != "stamp_names_other_files":
+        with pytest.raises(RD.LineageResolverNotMergedAware):
+            RD._ncbi_lineages_inproc([900001])
+
+
+# ------------- the default resolver: its child interpreter, on the mini dump (never the 2.7 GB)
+def _child_ready(com, refused):
+    """The parent's guarded load of _common created nothing and found _common's output
+    directories, so the child's own import of _common (its ensure_dirs(), which a test cannot
+    guard in another process) creates nothing either."""
+    assert refused == []
+    assert all(os.path.isdir(d) for d in (com.DATA, com.FIGS, com.PATHS.hits_dir))
+
+
+def test_the_default_resolver_child_resolves_on_the_mini_dump_and_stamps_it(
+        db, guarded_resolver_load, monkeypatch):
+    """The production path: NCBI_RESOLVER is _ncbi_lineages_subprocess and TAXDUMP None. Its
+    child (C.PYTHON -c, run from C.PRFBA: this tree) loads this tree's _common, which reads the
+    inherited PRGR_TAXDUMP_DIR: the retired 900001 resolves like 562, the deleted 900099 to
+    nothing, and the stamp names the three mini files the child opened."""
+    pytest.importorskip("taxopy")
+    assert os.path.realpath(C.PRFBA) == os.path.realpath(_REPO)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI_TAXDUMP)
+    monkeypatch.setattr(RD, "TAXDUMP", None)
+    monkeypatch.setattr(RD, "NCBI_RESOLVER", RD._ncbi_lineages_subprocess)
+    com = RD._resolver_common()                    # the parent's _common: the stamp's files
+    _child_ready(com, guarded_resolver_load)
+    assert RD._taxdump_files() == MINI_FILES
+    got = RD._ncbi_lineages_subprocess([900001, 562, 900099])
+    assert os.path.realpath(got.common) == os.path.realpath(
+        os.path.join(_REPO, "region_validation", "scripts", "_common.py"))
+    assert got.taxdump == [RD._file_sig(p) for p in MINI_FILES]
+    assert got[900001] == got[562] and got[562]["Species"] == "Escherichia coli"
+    assert all(v is None for v in got[900099].values())
+    P = RD._paths()
+    assert P["lineages"].startswith(str(db["tmp"]) + os.sep)
+    RD.build_lineages(["900001.5", "562.7", "900099.1"])          # the default resolver
+    assert com._TAXDB is None                                      # resolved in the child
+    stamp = C.read_json(P["lineages_stamp"])["inputs"]
+    assert stamp["taxdump"] == [RD._file_sig(p) for p in MINI_FILES]
+    assert stamp["version"] == RD.LINEAGE_VERSION and RD._names_merged(stamp)
+    a, b, z = (RD.lineage(g) for g in ("900001.5", "562.7", "900099.1"))
+    assert (a["source"], a["Species"], a["taxon_id"]) == ("taxopy", "Escherichia coli", 900001)
+    assert {r: a[r] for r in RD.NCBI_RANKS} == {r: b[r] for r in RD.NCBI_RANKS}
+    assert z["source"] == "unresolved" and all(z[r] is None for r in RD.NCBI_RANKS)
+    assert z["organism"] == "900099.1"
+    assert RD.ensure_lineages(["900001.5", "562.7", "900099.1"]) == 0
+
+
+@pytest.mark.parametrize("parent", ["copied", "linked"])
+def test_the_child_opening_another_dump_than_the_stamp_names_is_refused(
+        db, guarded_resolver_load, monkeypatch, parent):
+    """The child loads its own _common, which reads PRGR_TAXDUMP_DIR at its own import; here the
+    variable changes between the parent's load (whose files the stamp would name) and the child.
+    'copied': the parent's dump is a copy of the mini dump with other mtimes, so the child
+    opened other files by content: refused, nothing written. 'linked': the parent's dump is
+    symlinks to the mini files, the same content: built, and the stamp names the files the
+    child opened."""
+    pytest.importorskip("taxopy")
+    d = db["tmp"] / f"parent_dump_{parent}"
+    d.mkdir()
+    for f, src in zip(TAXDUMP_FILES, MINI_FILES):
+        if parent == "linked":
+            (d / f).symlink_to(src)
+        else:
+            shutil.copyfile(src, d / f)
+            st = os.stat(src)
+            os.utime(d / f, ns=(st.st_atime_ns, st.st_mtime_ns + 10**9))
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(d))
+    monkeypatch.setattr(RD, "TAXDUMP", None)
+    monkeypatch.setattr(RD, "NCBI_RESOLVER", RD._ncbi_lineages_subprocess)
+    com = RD._resolver_common()
+    _child_ready(com, guarded_resolver_load)
+    assert RD._taxdump_files() == tuple(str(d / f) for f in TAXDUMP_FILES)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI_TAXDUMP)          # what the child reads
+    P = RD._paths()
+    if parent == "copied":
+        with pytest.raises(RD.LineageResolverNotMergedAware, match="Nothing was written.$") as e:
+            RD.build_lineages(["900001.5", "562.7"])
+        msg = str(e.value)
+        assert f"opened {MINI_FILES[0]} (" in msg and str(d / "merged.dmp") in msg
+        assert not os.path.exists(P["lineages"]) and not os.path.exists(P["lineages_stamp"])
+        return
+    RD.build_lineages(["900001.5", "562.7"])
+    stamp = C.read_json(P["lineages_stamp"])["inputs"]
+    assert [s["path"] for s in stamp["taxdump"]] == list(MINI_FILES)    # the child's files
+    assert RD.ensure_lineages(["900001.5", "562.7"]) == 0       # the parent's links: same files
+    assert RD.lineage("900001.5")["Species"] == "Escherichia coli"
+
+
+def test_a_refusal_raised_in_the_child_reaches_the_parent_as_the_same_class(
+        db, guarded_resolver_load, monkeypatch):
+    """The child's own refusal (here: PRGR_TAXDUMP_DIR changes between the parent's load and the
+    child, to a dump without merged.dmp) is written back by name and raised in the parent as the
+    refdb class, not as the RuntimeError kept for a child that crashed; nothing is written."""
+    pytest.importorskip("taxopy")
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI_TAXDUMP)
+    monkeypatch.setattr(RD, "TAXDUMP", None)
+    monkeypatch.setattr(RD, "NCBI_RESOLVER", RD._ncbi_lineages_subprocess)
+    com = RD._resolver_common()
+    _child_ready(com, guarded_resolver_load)
+    nomerged = db["tmp"] / "no_merged_dump"
+    nomerged.mkdir()
+    for f in ("nodes.dmp", "names.dmp"):
+        shutil.copyfile(os.path.join(MINI_TAXDUMP, f), nomerged / f)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(nomerged))           # what the child reads
+    with pytest.raises(RD.LineageResolverNotMergedAware) as e:
+        RD._ncbi_lineages_subprocess([562])
+    assert type(e.value) in (RD.LineageResolverNotMergedAware, RD.LineageResolverUnavailable)
+    assert "taxopy child failed" not in str(e.value)
+    P = RD._paths()
+    with pytest.raises(RD.LineageResolverNotMergedAware):
+        RD.build_lineages(["562.7"])
+    assert not os.path.exists(P["lineages"]) and not os.path.exists(P["lineages_stamp"])
+
+
+def test_a_real_resolver_that_reports_no_taxdump_files_is_refused(db, monkeypatch):
+    """A resolver counted as real (_REAL_RESOLVERS) whose result does not say which taxdump files
+    it opened (a plain dict) is refused before anything is written: the stamp could not name the
+    dump its rows come from."""
+    _toy_taxdump(db, monkeypatch)
+
+    def silent(taxa):
+        return {int(t): dict(NCBI[int(t)]) for t in taxa if int(t) in NCBI}
+    monkeypatch.setattr(RD, "_REAL_RESOLVERS", RD._REAL_RESOLVERS + (silent,))
+    monkeypatch.setattr(RD, "_require_merged_resolver", lambda **k: None)
+    P = RD._paths()
+    with pytest.raises(RD.LineageResolverNotMergedAware,
+                       match="reported no taxdump files.*Nothing was written.$"):
+        RD.build_lineages(["100.1", "200.1"], resolver=silent)
+    assert not os.path.exists(P["lineages"]) and not os.path.exists(P["lineages_stamp"])

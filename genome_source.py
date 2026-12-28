@@ -84,8 +84,8 @@ def check_source(source):
 
 def is_bvbrc_id(gid):
     """True for a BV-BRC genome id: digits, a dot, digits ('562.1234'). The live pipeline's own
-    test (mag_pipeline/refs.py:28,142,187; fragsearch.py:150; refdb.py:118; novel_db.py:53;
-    select_references.py:145; build_gtdb_bvbrc_map.py:178)."""
+    test (mag_pipeline/refs.py:28,142,187; fragsearch.py:150; refdb.py:146; novel_db.py:53;
+    select_references.py:148; build_gtdb_bvbrc_map.py:178)."""
     return bool(BVBRC_ID.fullmatch(str(gid)))
 
 
@@ -246,7 +246,7 @@ ANNOTATION_STAMPS = {
 def annotation_stamp(sources):
     """The manifest _meta['annotation'] text for a build whose source genomes come from
     `sources`. One source gives that source's stamp, so a BV-BRC-only build keeps the exact
-    string pfunc_estimator.is_bvbrc_only_build (pfunc_estimator.py:1199) tests for; a mixed
+    string pfunc_estimator.is_bvbrc_only_build (pfunc_estimator.py:1524) tests for; a mixed
     build gets a new stamp, which that test then refuses, as it should until the gates below
     have learned about SEED records."""
     got = sorted({check_source(s) for s in sources})
@@ -303,10 +303,10 @@ GATES = (
     Gate("mag_pipeline/fragsearch.py", 158, "taxon_of", "bvbrc",
          "the taxon id of a reference is the integer before the dot of its BV-BRC id",
          "take the taxon from the reference's lineage record when its id is not numeric"),
-    Gate("mag_pipeline/refdb.py", 218, "_scan", "bvbrc",
+    Gate("mag_pipeline/refdb.py", 252, "_scan", "bvbrc",
          "REFDB skips a FASTA whose file stem is not a numeric BV-BRC id",
          "index clearinghouse FASTAs under their accession, with the source recorded"),
-    Gate("mag_pipeline/refdb.py", 723, "lineage", "bvbrc",
+    Gate("mag_pipeline/refdb.py", 1129, "lineage", "bvbrc",
          "a reference's taxon id comes from its numeric id",
          "as fragsearch.taxon_of"),
     Gate("mag_pipeline/novel_db.py", 228, "classify_hits", "bvbrc",
@@ -319,14 +319,14 @@ GATES = (
     Gate("build_synthetic_genomes.py", 181, "bvbrc_only", "bvbrc",
          "every source genome dict, cached or fresh, is filtered to its own PATRIC features",
          "a source-aware own_features() that applies the same rule per source"),
-    Gate("build_synthetic_genomes.py", 298, "fast_build_genome", "bvbrc",
+    Gate("build_synthetic_genomes.py", 323, "fast_build_genome", "bvbrc",
          "builds each feature's aliases from the BV-BRC row (PATRIC_id, FIGFAM, PGFAM, PLFAM)",
          "a builder that makes the same dict from a function record's genes (SEED ids, no PGFam "
          "unless the family stage ran)"),
-    Gate("pfunc_estimator.py", 1204, "patric_id_prefix", "bvbrc",
+    Gate("pfunc_estimator.py", 1529, "patric_id_prefix", "bvbrc",
          "'fig|<genome id>.', the prefix the feature gates compare against",
          "genome_source.feature_prefix(gid, source)"),
-    Gate("pfunc_estimator.py", 1199, "is_bvbrc_only_build", "bvbrc",
+    Gate("pfunc_estimator.py", 1524, "is_bvbrc_only_build", "bvbrc",
          "a build is usable only when its manifest carries the PATRIC-only stamp",
          "accept the mixed stamp (genome_source.annotation_stamp) once the gates below do"),
     # The stamp is the gate that protects re-weighting and upload, and in b7cdabc EVERY builder
@@ -340,7 +340,7 @@ GATES = (
     Gate("build_synthetic_genomes.py", 1489, "main", "bvbrc",
          "writes _meta['annotation'] = ANNOTATION_STAMP (BV-BRC PATRIC only) on every build",
          "done after b7cdabc: ContentContext.annotation_stamp"),
-    Gate("build_synthetic_genomes_parallel.py", 315, "main", "bvbrc",
+    Gate("build_synthetic_genomes_parallel.py", 348, "main", "bvbrc",
          "writes the same BV-BRC-only stamp on a parallel build",
          "done after b7cdabc: ContentContext.annotation_stamp"),
     Gate("mag_pipeline/synth.py", 390, "run_step1", "bvbrc",
@@ -355,24 +355,24 @@ GATES = (
          "step 9's manifest carries the BV-BRC-only stamp",
          "true while its genomes are unions of BV-BRC dicts; stamp the sources the build really "
          "used as soon as they can be anything else"),
-    Gate("reweight_build_e3.py", 630, "main", "bvbrc",
+    Gate("reweight_build_e3.py", 686, "main", "bvbrc",
          "the re-weighted build is stamped BV-BRC-only again, whatever it was built from",
          "carry the source build's stamp through instead of rewriting it"),
-    Gate("pfunc_estimator.py", 1215, "functions_description", "bvbrc",
+    Gate("pfunc_estimator.py", 1540, "functions_description", "bvbrc",
          "the provenance text a build's features get names BV-BRC's PATRIC annotation",
          "name the annotation of each source (upload_kbase_genomes, write_mapping_provenance "
          "print this text)"),
-    Gate("pfunc_estimator.py", 608, "PGFamStore", "bvbrc",
+    Gate("pfunc_estimator.py", 933, "PGFamStore", "bvbrc",
          "E3's gene-content store is a set of PGFam ids per genome, fetched from BV-BRC",
          "the role-keyed counterpart (function_strings.FunctionStore.view('role'), which has "
          "PGFamStore's reading interface)"),
-    Gate("pfunc_estimator.py", 348, "build_clade_catalogue", "bvbrc",
+    Gate("pfunc_estimator.py", 404, "build_clade_catalogue", "bvbrc",
          "the clade catalogue (E3's family prior) counts PGFams per clade from the PGFam cache",
          "a role-keyed catalogue built from the function store"),
-    Gate("pfunc_estimator.py", 873, "resolve_feature_pgfams", "bvbrc",
+    Gate("pfunc_estimator.py", 1198, "resolve_feature_pgfams", "bvbrc",
          "a built feature is priced only when its PGFam resolves from the source genomes",
          "resolve a feature's role keys from its function string, which needs no family"),
-    Gate("pfunc_estimator.py", 749, "e3_probabilities", "bvbrc",
+    Gate("pfunc_estimator.py", 1074, "e3_probabilities", "bvbrc",
          "E3 prices PGFam ids",
          "the same estimator over role keys"),
     Gate("consensus_vote.py", 144, "keep_filter", "bvbrc",
@@ -396,7 +396,7 @@ GATES = (
          "gene-set novelty and the P3 tie-break compare PGFam sets from the BV-BRC cache",
          "a role-keyed gene provider over the function store (the novelty and tie-break then "
          "compare single functions)"),
-    Gate("reweight_build_e3.py", 156, "check_annotation", "bvbrc",
+    Gate("reweight_build_e3.py", 197, "check_annotation", "bvbrc",
          "refuses to re-weight a build without the PATRIC-only stamp",
          "accept the mixed stamp"),
     Gate("upload_kbase_genomes.py", 481, "require_bvbrc_only_build", "bvbrc",

@@ -96,10 +96,31 @@ Lists to use before working with the names: `results/leave_out_candidates.tsv`, 
 
 ## Not in the repository
 
-- **The list of 85,121 representatives** with their KBDL archive ids (`worklist.parquet`, 16 MB, input of `jobs.py`), and the scripts that built it.
+- **The scripts that built the list of 85,121 representatives.** The list itself is in `worklist/` (below).
 - **The separate extraction** that `check.py`, `followup.py`, `i_checks.py`, `j_code425.py` and `extract_cmp.py` read (`scale_plan/verify1/`).
 - **The result tables** (17 GB on FM), all sequences, and the tables per gene of the 335 MAGs.
 - **A comparison with an existing RAST annotation of GTDB proteins.** It was left out of `check.py`, `check2.py`, `i_checks.py`, `scan.py` and `quality.py`.
 - **The scripts that tested failures** (stopped containers, damaged files). Run such tests only inside a container.
 
 **Two paths to add by hand:** `mag335/build_input.py` and `test_compare.py` read a copy of `run/` at `~/prfba_funcvote/scale_plan/run`, and `full_check/ambig.py` reads `$RASTTK_ROOT/plan/recheck/diff.tsv` (staged here as part of `full_check/`).
+
+## The list of genomes
+
+`worklist/worklist_public.tsv.gz` is the list of the 85,121 representatives (one row per genome, 57 columns): source collection, size, taxonomy and its source, genetic code and how it was chosen, gene-call counts, and annotated relatives. `jobs.py` reads it directly:
+
+    python run/jobs.py worklist/worklist_public.tsv.gz RUN/jobs.parquet      # from funcvote_rast/scripts/rasttk/
+
+It gives the job list of the full run exactly: the same 84,741 genomes with the same genetic code, gene-call route, expected size and expected gene count.
+
+Changed from the working copy:
+- **Archive columns:** the ids and names of the internal genome archives are replaced by labels (`archive_0001`, `companion_0001`, ...). Each label stands for one archive, so the grouping and the empty values (56 genomes downloaded from NCBI) are unchanged. `archive_bytes` is empty.
+- **Three descriptions are reworded:** `f3_gene_count_source` for the AllTheBacteria and GTDB genomes, and the re-call route in `genes_from`.
+- **116 annotated relatives** that were named by a bin name only are given by their BV-BRC genome id, as the other BV-BRC-only relatives already were.
+- `archive_bytes` being empty, the archive route of `extract.py` does not run from this list; it needs the archives anyway.
+
+The archives themselves are not public. The run took all genomes but 56 from them, and the archive's gene calls for 84,336; it called genes with pyrodigal for the other 405. Without the archives:
+- download each genome from its source collection (GTDB / NCBI, SPIRE, AllTheBacteria, MGnify) by `genome_id` into `RUN/local_fasta/<genome_id>.fna`;
+- empty the `archive_oid` column and set `genecall_status` to `local` for every row, so that `jobs.py` sends every genome down the local route and calls its genes with pyrodigal;
+- expect small differences, because pyrodigal's gene calls are not the archive's.
+
+`genome_hash_v2` is the genome checksum from the archive's gene-call tables; the run used it only to find identical genomes.

@@ -35,6 +35,10 @@ assert (sub.row_id.to_numpy() == meta.row_id.to_numpy()).all(), "projection row 
 
 tids = sorted({int(x) for x in sub.taxon_id.dropna().unique()})
 log("resolving %d distinct taxa through the same lineage gate ..." % len(tids))
+# SK.lineage is the frozen panel gate (_common._get_taxdb(merged=False): the shipped taxdump
+# without merged.dmp the panel was drawn with, whatever PRGR_TAXDUMP_DIR says); the default
+# merged TaxDb would admit retired-id taxa and the count asserted below would no longer
+# reproduce the clustering input.
 ok = {t for t in tids if SK.lineage(t) is not None}
 clust = (sub.taxon_id.notna() & sub.taxon_id.astype("Int64").isin(ok)).to_numpy()
 

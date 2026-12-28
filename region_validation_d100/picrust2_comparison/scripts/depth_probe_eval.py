@@ -4,7 +4,9 @@
 Takes the sampled amplicons whose entire retained top-20 was deleted by the
 self-exclusion filter, re-aligned with ``--k2 500``, and re-runs the SAME
 post-processing the benchmark uses -- ``score_genecap.exclude_self_record`` then
-``select_references.select_representatives`` -- on the deeper record.
+``select_references.select_representatives`` -- on the deeper record (whose hits
+under retired NCBI taxon ids first get their current id's lineage,
+``_common.repair_hit_lineages``, as in score_genecap.load_hits).
 
 Reports, per region and overall: how many now answer, at what tier, how deep the
 first surviving (non-self, < tau) hit sits (i.e. what k2 would have sufficed), the
@@ -34,6 +36,24 @@ DEPTH_BINS = [(20, "<=20 (shipped)"), (50, "21-50"), (100, "51-100"),
               (200, "101-200"), (500, "201-500")]
 
 
+def first_survivor_rank(top, src, src_tid, tau):
+    """1-based rank, in the ORIGINAL ranking ``top``, of the first hit the self-exclusion
+    keeps, or None: the same rule as ``score_genecap.exclude_self_record`` (not the source
+    genome, not of the source's taxon, identity < tau). Taxon ids compare as current NCBI
+    ids on both sides (``_common.current_taxid``: a retired id maps through merged.dmp);
+    ``src_tid`` is one id or a set of ids."""
+    src_set = C.taxid_set(src_tid)
+    for i, h in enumerate(top or [], 1):
+        hid = str(h.get("genome_id")) if h.get("genome_id") is not None else None
+        htid = h.get("taxon_id")
+        ident = h.get("identity") or 0.0
+        if hid == src or (src_set and htid is not None and C.current_taxid(htid) in src_set) \
+                or ident >= tau:
+            continue
+        return i
+    return None
+
+
 def depth_bin(rank):
     if rank is None:
         return "none in 500"
@@ -59,6 +79,11 @@ def main():
     md5_of = {k: m for m, ks in fanout.items() for k in ks}
     hits = orjson.loads(open(args.hits, "rb").read())
     hits = {k: v for k, v in hits.items() if k != "_meta" and isinstance(v, dict)}
+    # hits under retired NCBI taxon ids get their current id's lineage before the
+    # re-selection reads them (the benchmark's rule: score_genecap.load_hits)
+    n_repaired = C.repair_hit_lineages(hits)
+    print(f"[depth_probe] {n_repaired} hits under retired taxon ids given their current "
+          f"id's lineage (_common.repair_hit_lineages)", flush=True)
 
     cache = orjson.loads(open(PATHS.pgfam_cache, "rb").read())
 
@@ -79,16 +104,7 @@ def main():
         excl_rec, n_removed = SG.exclude_self_record(hr, src, src_tid, SG.TAU)
         survivors = excl_rec.get("top20") or []
         # depth of the first survivor in the ORIGINAL ranking = the k2 that suffices
-        first_rank = None
-        for i, h in enumerate(hr.get("top20") or [], 1):
-            hid = str(h.get("genome_id")) if h.get("genome_id") is not None else None
-            htid = h.get("taxon_id")
-            ident = h.get("identity") or 0.0
-            if hid == src or (src_tid is not None and htid is not None and int(htid) == src_tid) \
-                    or ident >= SG.TAU:
-                continue
-            first_rank = i
-            break
+        first_rank = first_survivor_rank(hr.get("top20"), src, src_tid, SG.TAU)
         sel = SR.select_representatives(excl_rec, gene_provider=provider, gene_count_fn=gcf)
         answered = (sel.get("n_selected") or 0) > 0
         row = {"amplicon": key, "region": region, "n_hits_retained": n_hits,

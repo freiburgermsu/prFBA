@@ -58,12 +58,22 @@ def lineage(taxon_id):
     NOT _common.lineage_for(): that maps Kingdom to the modern NCBI superkingdom
     ('Pseudomonadati', 'Bacillati'), which is not the Bacteria/Archaea label that
     insilico_pcr.py reads to choose bacterial vs archaeal primers.
+
+    FROZEN PANEL: the TaxDb is _common._get_taxdb(merged=False), the taxdump WITHOUT
+    merged.dmp that the shipped selection_kmeans.json was drawn with: the shipped dump's
+    nodes.dmp + names.dmp (_common.FROZEN_TAXDUMP_NODES / NAMES), never the dump
+    PRGR_TAXDUMP_DIR names. Since the 2026-12-28 merged.dmp fix the default TaxDb maps
+    retired taxon ids, which would make taxa filed under retired ids admissible (and
+    another dump admits other taxa): a different clustering pool, a different panel,
+    and a clusterable count that no longer matches the recorded one
+    (two_panel/figdata_space.py and knn_density.py assert it through this function).
     """
     if taxon_id in _LIN:
         return _LIN[taxon_id]
     import taxopy
+    taxdb = _common._get_taxdb(merged=False)   # frozen gate (see above); a missing dump raises
     try:
-        rd = taxopy.Taxon(int(taxon_id), _common._get_taxdb()).rank_name_dictionary
+        rd = taxopy.Taxon(int(taxon_id), taxdb).rank_name_dictionary
     except Exception:
         _LIN[taxon_id] = None
         return None

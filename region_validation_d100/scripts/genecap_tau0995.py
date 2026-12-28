@@ -5,8 +5,17 @@ score_taxacc.py already reports exclude_0.995; score_genecap.py reports only
 exclude_0.987. This driver scores both thresholds in one pass by calling
 score_genecap's own functions (exclude_self_record, select_representatives via
 score_amplicon, score_one, summarize and the writers) unchanged, so the rule is
-identical: drop hits with genome_id == source OR taxon_id == source OR
-identity >= tau, re-rank, re-select.
+identical: drop hits with genome_id == source OR current NCBI taxid (merged.dmp)
+of the hit == current taxid of the source prefix OR identity >= tau, re-rank,
+re-select.  Every streamed hit record first gets the lineage repair of
+score_genecap.load_hits (_common.repair_record_lineages: a hit under a retired
+NCBI taxon id gets its current id's lineage), so the 0.987 cells still reproduce
+score_genecap's.
+
+Like score_genecap.run(), it refuses a selection.json made before the merged.dmp
+fix, or repaired from another dump than the one _common reads
+(_common.selection_repair_refusal on its _meta, the file's first item), before
+anything is written: re-make the selection with select_references first.
 
 What differs from score_genecap.run() is only how the inputs are held in memory,
 because the machine is shared and run() loads three multi-GB JSONs whole:
@@ -97,6 +106,14 @@ def slim_selection(rec):
     return out
 
 
+def selection_meta(path):
+    """The selection's _meta, read from its FIRST item (every selection writer puts _meta first,
+    so this reads a few KB of the 3.3 GB file); None when the first item is not _meta."""
+    for k, v in stream_items(path):
+        return v if k == "_meta" else None
+    return None
+
+
 def load_selection_slim():
     sel = {}
     for k, v in stream_items(PATHS.selection_out):
@@ -109,6 +126,7 @@ LIMIT_KEYS = None   # --limit: restrict to the first N hit records (smoke test)
 
 
 def stream_hits():
+    """The hit records (lineage-repaired as score_genecap.load_hits repairs them)."""
     n = 0
     for k, v in stream_items(PATHS.hits_json):
         if k != "_meta" and isinstance(v, dict):
@@ -116,7 +134,7 @@ def stream_hits():
                 if k not in LIMIT_KEYS:
                     continue
                 n += 1
-            yield k, v
+            yield k, C.repair_record_lineages(v)[0]
             if LIMIT_KEYS is not None and n >= len(LIMIT_KEYS):
                 return
 
@@ -366,10 +384,19 @@ def main():
         OUT_SUMMARY = os.path.join(WORK, "gene_capture_by_region_tau0995.json")
         OUT_COMPARE = os.path.join(WORK, "gene_capture_tau_compare.json")
         OUT_META = os.path.join(WORK, "run_meta.json")
-    os.makedirs(REPRO, exist_ok=True)
     if args.merge_supplement:
+        os.makedirs(REPRO, exist_ok=True)
         merge_supplement()
         return
+    # the include cells score the selection's stored representatives while the exclude cells
+    # re-select from repaired hits: a selection made before the merged.dmp fix (or repaired from
+    # another dump) would put two lineage rules in one table, so it is refused here, as
+    # score_genecap.run refuses it, before anything is written
+    refusal = C.selection_repair_refusal(selection_meta(PATHS.selection_out),
+                                         PATHS.selection_out, "genecap_tau0995")
+    if refusal:
+        raise SystemExit(refusal)
+    os.makedirs(REPRO, exist_ok=True)
     t0 = time.time()
     meta = {"started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "taus": TAUS,
             "select_mode": "legacy" if S.LEGACY_SELECT else "default_union",

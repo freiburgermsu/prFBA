@@ -10,6 +10,11 @@ PGFam cache) to the amplicon's top-20 alignment hits, under two regimes:
 * ``exclude_0.987``  ``score_genecap.exclude_self_record`` first drops hits that are
                      the source genome/taxon or >= 0.987 identity, then re-selects
 
+Both regimes select from the hits as loaded by ``load_hits``: a hit under a retired
+NCBI taxon id gets its current id's lineage (``_common.repair_hit_lineages``, the rule
+of the select_references CLI and of score_genecap.load_hits since the merged.dmp fix,
+2026-12-28), so one species is not counted twice in the species dedup.
+
 These are the reference sets whose union forms prFBA's synthetic genome. The
 committed manuscript tables used the legacy reducer; ``--legacy`` reproduces that.
 No network access: gene counts come from the local PGFam cache and the gene
@@ -54,6 +59,17 @@ def _cache_only_provider(cache):
         return v
     provider.cache = cache
     return provider
+
+
+def load_hits(path):
+    """``(hits, n_repaired)``: the hit records of ``path`` (ampliconKey -> record; ``_meta``
+    and values that are not records dropped), with the lineages of hits under retired NCBI
+    taxon ids repaired in memory (``_common.repair_hit_lineages``; every other hit as
+    stored), and the number of hits repaired.  Called in the parent, before the workers
+    fork, so both regimes of every amplicon select from the repaired records."""
+    hits = orjson.loads(open(path, "rb").read())
+    hits = {k: v for k, v in hits.items() if k != "_meta" and isinstance(v, dict)}
+    return hits, C.repair_hit_lineages(hits)
 
 
 def _reps(sel):
@@ -102,9 +118,10 @@ def main():
 
     t0 = time.time()
     truth = orjson.loads(open(PATHS.truth_json, "rb").read())
-    hits = orjson.loads(open(PATHS.hits_json, "rb").read())
-    hits = {k: v for k, v in hits.items() if k != "_meta" and isinstance(v, dict)}
+    hits, n_repaired = load_hits(PATHS.hits_json)
     print(f"[prfba_selection] truth={len(truth)} hits={len(hits)} ({time.time()-t0:.0f}s)")
+    print(f"[prfba_selection] {n_repaired} hits under retired taxon ids given their current "
+          f"id's lineage (_common.repair_hit_lineages)")
     cache = orjson.loads(open(PATHS.pgfam_cache, "rb").read())
     print(f"[prfba_selection] PGFam cache: {len(cache)} genomes ({time.time()-t0:.0f}s)")
     provider = _cache_only_provider(cache)

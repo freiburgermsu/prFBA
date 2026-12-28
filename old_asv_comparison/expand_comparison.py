@@ -5,6 +5,7 @@ expand_comparison.py — extend the old-vs-embedding comparison.
 PART 1 (fast): agreement of the embedding mapping with the prior ASV_genomeIDs.json mapping at cosine
   cutoffs k in {1,5,20,50,100} (embedding hits expanded to all genomes sharing each matched insert),
   at genome / taxon / genus level. Answers "what % of ASVs are captured by the top-k cosine hits?".
+  Taxon level = genome-id prefixes as current NCBI ids (a retired id maps through merged.dmp).
 
 PART 2 (alignment): for each ASV, the true % sequence identity of the TOP-5 hits of
   (a) the prior all-vs-all method (its 5 most-frequent assigned genomes) and
@@ -36,6 +37,41 @@ def pid(a, b):
 def gid_of(fid):
     p = str(fid).split("."); return ".".join(p[:2]) if len(p) >= 2 else str(fid)
 
+
+def load_taxdb(prfba=PRFBA):
+    """taxopy TaxDb from prFBA's nodes.dmp + names.dmp + merged.dmp (ONE NCBI dump).
+
+    A missing file is a refusal (SystemExit): without merged.dmp a genome filed under a
+    retired taxon id has no genus, and taxopy's own fallback (downloading a current dump
+    into the working directory) would silently swap in another taxonomy release."""
+    files = [Path(prfba) / n for n in ("nodes.dmp", "names.dmp", "merged.dmp")]
+    missing = [str(p) for p in files if not p.exists()]
+    if missing:
+        raise SystemExit(f"refusing: {', '.join(missing)} not found. The genus and taxon "
+                         f"levels need nodes.dmp, names.dmp and merged.dmp of one NCBI dump "
+                         f"(merged.dmp maps retired taxon ids to their current ids). "
+                         f"Nothing was written.")
+    return taxopy.TaxDb(nodes_dmp=str(files[0]), names_dmp=str(files[1]), merged_dmp=str(files[2]))
+
+
+def current_prefix(prefix, db):
+    """A genome-id prefix (str) as its current NCBI taxon id (str): a retired id maps through
+    the TaxDb's merged.dmp table (db.oldtaxid2newtaxid); a current id or a prefix that is not
+    an integer comes back unchanged. Taxon-level agreement intersects these, so an old and a
+    current id of one taxon count as one taxon."""
+    try:
+        t = int(prefix)
+    except (TypeError, ValueError):
+        return prefix
+    m = getattr(db, "oldtaxid2newtaxid", None) or {}
+    if t not in m:
+        return prefix
+    seen = set()
+    while t in m and t not in seen:     # no chains in the 2026-06-05 dump; followed anyway
+        seen.add(t)
+        t = m[t]
+    return str(t)
+
 def read_fasta(p):
     out, nm, cur = {}, None, []
     for ln in Path(p).read_text().splitlines():
@@ -54,8 +90,7 @@ def main():
     mem = pd.read_parquet(STORE / "members.parquet"); mem["genome"] = mem["feature_id"].map(gid_of)
     row2genomes = mem.groupby("row_id")["genome"].agg(set).to_dict()
     feat2row = dict(zip(mem["feature_id"], mem["row_id"]))
-    nd, na, mg = PRFBA / "nodes.dmp", PRFBA / "names.dmp", PRFBA / "merged.dmp"
-    db = taxopy.TaxDb(nodes_dmp=str(nd), names_dmp=str(na), merged_dmp=str(mg) if mg.exists() else None)
+    db = load_taxdb()
     gcache = {}
     def genus(t):
         if t not in gcache:
@@ -67,7 +102,7 @@ def main():
     mapped = [a for a in old if a in hits]
     rows = []
     for asv in mapped:
-        old_g = set(map(str, old[asv])); old_t = {g.split(".")[0] for g in old_g}
+        old_g = set(map(str, old[asv])); old_t = {current_prefix(g.split(".")[0], db) for g in old_g}
         old_gen = {genus(t) for t in old_t} - {""}
         top = hits[asv]["top100"]
         gacc = set(); r = {"asv": asv, "best_cosine": hits[asv]["best_cosine"], "n_old_genomes": len(old_g)}
@@ -76,7 +111,7 @@ def main():
             for h in top[prev:k]:
                 rr = feat2row.get(h["feature_id"]); gacc |= row2genomes.get(rr, {h["genome_id"]}) if rr is not None else {h["genome_id"]}
             prev = k
-            tacc = {g.split(".")[0] for g in gacc}; genacc = {genus(t) for t in tacc} - {""}
+            tacc = {current_prefix(g.split(".")[0], db) for g in gacc}; genacc = {genus(t) for t in tacc} - {""}
             r[f"genome_top{k}"] = bool(old_g & gacc)
             r[f"taxon_top{k}"] = bool(old_t & tacc)
             r[f"genus_top{k}"] = (bool(old_gen & genacc) if old_gen else None)

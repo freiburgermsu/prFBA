@@ -388,8 +388,21 @@ def select(n, force):
     print("[step2/3] lineage + species dedup", file=sys.stderr)
     import taxopy
 
+    # FROZEN PANEL: this TaxDb deliberately has NO merged.dmp, unlike
+    # _common._get_taxdb(), which loads it since the 2026-12-28 merged.dmp fix.
+    # selection_10k.json is a frozen input: the d100 trees never rebuild it, and a
+    # forced rebuild in the depth-20 trees (run_validation.sh's select_10k stage with
+    # --force) must reproduce it.  With merged.dmp, candidates whose genome-id prefix
+    # is a retired taxon id would resolve instead of being dropped here, join species
+    # bins and shift the allocation and the RNG draws: a different panel.  For the
+    # same reason it reads the SHIPPED dump the panel was drawn from
+    # (_common.FROZEN_TAXDUMP_NODES / NAMES, the live tree's files), never
+    # PRGR_TAXDUMP_DIR's (_common.TAXDUMP_*): another dump draws another panel, and
+    # nothing here records which dump drew it.  So a rerun reproduces the shipped
+    # panel for as long as the live tree's nodes.dmp and names.dmp are the ones it
+    # was drawn from.
     taxdb = taxopy.TaxDb(
-        nodes_dmp=_common.TAXDUMP_NODES, names_dmp=_common.TAXDUMP_NAMES
+        nodes_dmp=_common.FROZEN_TAXDUMP_NODES, names_dmp=_common.FROZEN_TAXDUMP_NAMES
     )
     lin_cache: dict = {}
 

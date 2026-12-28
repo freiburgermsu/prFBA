@@ -29,6 +29,9 @@ Regimes:
   exclude    -- drop any hit that is the source genome, shares the source taxon,
                 or sits at ANI >= TAU_ANI (95, the ANI species boundary and the
                 structural analogue of the amplicon arm's 0.987 identity).
+                "Shares the source taxon" compares current NCBI ids on both sides
+                (_common.current_taxid: a retired id maps through merged.dmp), the
+                rule of score_genecap.exclude_self_record.
 """
 import argparse, collections, csv, json, math, os, sys
 
@@ -112,11 +115,15 @@ def build_record(mag, hits, mag_bp):
 
 
 def exclude_hits(hits, src_gid, src_tid):
+    """The exclude regime's hits: not the source genome, not of the source's taxon (current
+    NCBI ids on both sides, in lockstep with score_genecap.exclude_self_record; src_tid is
+    one id or a set of ids), ANI < TAU_ANI."""
+    src_set = _common.taxid_set(src_tid)
     out = []
     for h in hits:
         if h["ref"] == src_gid:
             continue
-        if src_tid is not None and src_taxon(h["ref"]) == src_tid:
+        if src_set and _common.current_taxid(src_taxon(h["ref"])) in src_set:
             continue
         if h["ani"] >= TAU_ANI:
             continue

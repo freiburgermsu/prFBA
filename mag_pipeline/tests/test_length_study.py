@@ -12,6 +12,7 @@ import gzip
 import importlib.util
 import json
 import os
+import sys
 
 import numpy as np
 import pytest
@@ -23,6 +24,48 @@ from mag_pipeline.validation.length_study import scorer as S
 from mag_pipeline.validation.length_study import study as ST
 
 FIXTURE = os.path.join(os.path.dirname(S.__file__), "fixtures", "v4_fidelity.json.gz")
+TREE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# the tests' tiny NCBI dump (nodes.dmp, names.dmp, merged.dmp): never the live 2.7 GB one
+MINI_TAXDUMP = os.path.join(TREE, "tests", "fixtures", "taxdump_mini")
+
+# the bare module names scorer.genecap() binds (region_validation/scripts' score_genecap and _common)
+_GENECAP_BARE = ("_common", "score_genecap")
+
+
+@pytest.fixture(autouse=True)
+def _this_trees_score_genecap(monkeypatch):
+    """scorer.genecap() must bind THIS tree's region_validation/scripts score_genecap and _common.
+    It imports them by bare name, so in a full run an earlier test can hand it other copies:
+    tests/test_af_gate_levels.py loads mag_validation/af_gate_counterfactual.py, which imports
+    the LIVE tree's mag_validation/score_mag and through it the live _common, and leaves the live
+    region_validation/scripts on sys.path. For each test here those two sys.modules entries are
+    hidden, this tree's directory goes first on sys.path and scorer._SG is reset; all three are
+    restored afterwards. PRGR_TAXDUMP_DIR names tests/fixtures/taxdump_mini before that fresh
+    import (_common reads it at import), so no test here reads the live tree's dump (this
+    directory has no conftest that pins it). select_references' process-wide map of retired ids
+    (_DEDUP_MERGED, which score_genecap's selection fills from the dump it finds) starts unloaded
+    and is restored afterwards, so the mini dump's four entries never serve a later test.
+    Test isolation only: the scorer's code is unchanged."""
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI_TAXDUMP)
+    saved = {k: sys.modules.pop(k) for k in _GENECAP_BARE if k in sys.modules}
+    sr = sys.modules.get("select_references")
+    if sr is not None and hasattr(sr, "_DEDUP_MERGED"):
+        monkeypatch.setattr(sr, "_DEDUP_MERGED", None)
+    monkeypatch.setattr(S, "_SG", None)
+    monkeypatch.syspath_prepend(S.GENECAP_SCRIPTS)
+    try:
+        yield
+    finally:
+        for k in _GENECAP_BARE:
+            sys.modules.pop(k, None)
+        sys.modules.update(saved)
+        now = sys.modules.get("select_references")
+        if now is not None and now is not sr and hasattr(now, "_DEDUP_MERGED"):
+            now._DEDUP_MERGED = None      # first imported here: its map came from the mini dump
+
+
+def _under_tree(path):
+    return os.path.realpath(path).startswith(os.path.realpath(TREE) + os.sep)
 
 
 # --------------------------------------------------------------------------- exclusion
@@ -134,6 +177,13 @@ def test_scorer_reproduces_real_v4_exclude_cells():
     published field must come back exactly."""
     import select_references as SR
     SG = S.genecap()
+    # this tree's score_genecap and _common, whatever an earlier test left in sys.modules
+    assert _under_tree(SG.__file__) and _under_tree(SG.C.__file__), (SG.__file__, SG.C.__file__)
+    assert os.path.realpath(SG.C.__file__) == os.path.realpath(
+        os.path.join(S.GENECAP_SCRIPTS, "_common.py"))
+    # imported under the fixture's PRGR_TAXDUMP_DIR: the mini dump, never the live one
+    assert (SG.C.TAXDUMP_NODES, SG.C.TAXDUMP_NAMES, SG.C.TAXDUMP_MERGED) == tuple(
+        os.path.join(MINI_TAXDUMP, f) for f in ("nodes.dmp", "names.dmp", "merged.dmp"))
     with gzip.open(FIXTURE, "rt") as fh:
         fx = json.load(fh)
     pgf = {g: frozenset(v) for g, v in fx["pgfams"].items()}

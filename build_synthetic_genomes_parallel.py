@@ -210,7 +210,8 @@ def main():
     BSG.content_outdir_guard(out_dir, args.content, key=args.content_key,
                              sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                              pricing=args.content_pricing, selection_key=args.selection_key,
-                             rasttk_steps=BSG.content_rasttk_steps(args))
+                             rasttk_steps=BSG.content_rasttk_steps(args),
+                             near_empty=BSG.content_near_empty(args))
     dom = S.domain_filter_from_args(args)        # None without --domain-filter species
     if not args.selection:                       # (a --selection audit's mode is checked once read)
         BSG.domain_outdir_guard(out_dir, args.domain_filter)
@@ -222,7 +223,8 @@ def main():
                                         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                                         pricing=args.content_pricing,
                                         catalogue=args.content_catalogue,
-                                        rasttk_steps=BSG.content_rasttk_steps(args))
+                                        rasttk_steps=BSG.content_rasttk_steps(args),
+                                        near_empty=BSG.content_near_empty(args))
     # the hit records, read (and domain-filtered) ONCE: the dry run, the tied-genome records and
     # the selection all read these
     hits = BSG.selection_hits(args, dom) if args.hits else None
@@ -336,7 +338,8 @@ def main():
         function_dirs=args.content_function_dir, function_index=args.content_function_index,
         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
         content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
-        records_fetched=prep is not None, rasttk_steps=BSG.content_rasttk_steps(args))
+        records_fetched=prep is not None, rasttk_steps=BSG.content_rasttk_steps(args),
+        near_empty=BSG.content_near_empty(args))
     if content.vote and content.key == BSG.CONTENT_KEY_DEFAULT:
         # ---- 2'. --content vote: store -> vote/donors -> warm (reps + expected donors) ----
         # the expected donor of a voted family is its rank-0 carrier (the benchmark fetched only

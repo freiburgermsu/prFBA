@@ -149,6 +149,15 @@ FAMILY_STAGE = "annotate_families_patric"     # the SEED / BV-BRC stage that ass
 # (Release70 k-mers, annotate_null_only) only fills what kmer_v2 left blank. A built feature whose
 # function comes from a WEAK step carries WEAK_FUNCTION_WARNING (mag_pipeline novel_db's wording).
 RASTTK_STEPS = ("kmer_v2", "kmer_v1")
+# A record is NEAR-EMPTY when BV-BRC gave its genes no protein family at all and fewer than
+# NEAR_EMPTY_MAX_FUNCTIONS distinct function names: the shape of the 321 BV-BRC records found on
+# 2026-12-27 whose genes carry almost no name although many hold thousands of genes (Andrew,
+# 2026-12-28: re-annotate them with the local RASTtk, and leave the ones still near-empty out of
+# the vote). Such a record votes "absent" on nearly every function it is asked about, which is a
+# statement about BV-BRC's annotation, not about the genome. The test is on the INDEXED counts, so
+# it costs no record read; it is never applied on its own -- a build asks for it
+# (--content-near-empty drop) and stamps it (consensus_vote.rule_id 'near_empty=drop').
+NEAR_EMPTY_MAX_FUNCTIONS = 100
 WEAK_STEPS = frozenset({"kmer_v1"})
 WEAK_FUNCTION_WARNING = ("function_stage:kmer_v1: named only by RASTtk's older k-mer set "
                          "(annotate_proteins_kmer_v1), the weaker step; leave it out to use the "
@@ -1835,6 +1844,31 @@ class FunctionStore:
                     f"(sha256 {got[:12]}, indexed {str(want)[:12]}); a run reads one version of "
                     f"each record")
         return json.loads(gzip.decompress(raw))
+
+    def is_near_empty(self, gid, max_functions=NEAR_EMPTY_MAX_FUNCTIONS):
+        """True when this genome's record is near-empty (NEAR_EMPTY_MAX_FUNCTIONS): no PGFam row
+        at all and fewer than `max_functions` distinct function strings. Read from the index row,
+        so no record file is opened. MissingGenome when the store has no record for it -- "no
+        record" and "a record that says almost nothing" are different things, and the vote's keep
+        filter already counts the first.
+
+        A record of a re-annotated genome (RASTtk (local)) carries no PGFam either, so what
+        decides it there is the name count: the 312 genomes the local RASTtk named hold a median
+        1,106 names and pass, and the one it could not name (160 genes) does not."""
+        m = self._resolve(gid).meta
+        return not m["n_rows_with_pgfam"] and m["n_functions"] < int(max_functions)
+
+    def near_empty(self, gids, max_functions=NEAR_EMPTY_MAX_FUNCTIONS):
+        """The near-empty genomes among `gids`, sorted (is_near_empty); a genome with no record
+        is left out, since it is not a record this store can judge."""
+        out = []
+        for g in dict.fromkeys(str(x) for x in gids):
+            try:
+                if self.is_near_empty(g, max_functions):
+                    out.append(g)
+            except MissingGenome:
+                continue
+        return sorted(out)
 
     def available(self):
         """Every genome id with a record file in the store's directories, now."""

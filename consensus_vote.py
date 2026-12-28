@@ -61,6 +61,17 @@ nothing changes unless another key is asked for.
           function -- the key Andrew named for the vote, the pricing and the selection.
   string  the whole raw product string, one vote per string: a comparison arm only.
 
+NEAR-EMPTY RECORDS (`near_empty`, NEAR_EMPTY_DEFAULT = 'keep'). A BV-BRC record with no PGFam
+row and almost no function name (function_strings.NEAR_EMPTY_MAX_FUNCTIONS) votes "absent" on
+nearly every function, which says something about BV-BRC's annotation and nothing about the
+genome. With near_empty='drop' such a relative is DROPPED AND COUNTED before the keep filter
+(split_near_empty; diag n_refused_near_empty, its weight share and up to 20 ids), exactly as the
+source gate drops a relative of a refused source. The default keeps them, so no build changes
+unless it asks; the rule id names the choice ('near_empty=drop'), and a built REP is only counted
+(diag n_near_empty_reps), never dropped: a rep is the selector's call and its genes are its own.
+Andrew, 2026-12-28: the BV-BRC genomes that are still near-empty after the local RASTtk
+re-annotation are left out of the vote.
+
 A string/role vote keeps stage 0, the neighbours, the weights and the threshold of the PGFam
 vote, and differs in exactly what the units force (vote_strings):
   * keep filter: a relative is kept when the FunctionStore has a record for it with at least one
@@ -136,6 +147,12 @@ Q_PRICING_ID = "p=q(n>=1)"
 # appears in the rule id only when it is not the default, so every stamp written so far is
 # unchanged.
 SOURCES_DEFAULT = ("bvbrc",)
+# What a vote does with a relative whose record is near-empty (function_strings.is_near_empty):
+# 'keep' = count it as any other relative (the shipped behaviour, so every build so far is
+# unchanged), 'drop' = leave it out of the vote and the pricing, dropped and counted. Named in the
+# rule id only when it is 'drop'.
+NEAR_EMPTY_MODES = ("keep", "drop")
+NEAR_EMPTY_DEFAULT = "keep"
 _FS = None
 _GS = None
 
@@ -238,6 +255,54 @@ def split_by_source(neighbours, store, sources=SOURCES_DEFAULT):
     return ok, refused
 
 
+def check_near_empty(mode, key=None, sources=None):
+    """The near-empty rule of a vote, or ValueError: NEAR_EMPTY_MODES, and 'drop' only for a
+    function-string key, since the PGFam vote reads PGFam sets and no record at all. `sources` is
+    accepted for symmetry with check_rasttk_steps and is not restricted: a near-empty record of
+    any accepted source is judged the same way."""
+    if mode is None:
+        return NEAR_EMPTY_DEFAULT
+    if mode not in NEAR_EMPTY_MODES:
+        raise ValueError(f"the near-empty rule must be one of {NEAR_EMPTY_MODES}, not {mode!r}")
+    if mode == "drop" and key is not None and check_key(key) == "pgfam":
+        raise ValueError("near_empty='drop' needs a function-string key: the PGFam vote reads the "
+                         "BV-BRC PGFam cache, which holds no annotation record to judge")
+    return mode
+
+
+def content_near_empty_of(content):
+    """The near-empty rule a vote stamp was built with: NEAR_EMPTY_DEFAULT for every stamp
+    without a 'near_empty=' field (each one written before 2026-12-28), else the rule it names.
+    None when `content` is not a vote stamp."""
+    if not is_vote_content(content):
+        return None
+    got = [f[len("near_empty="):] for f in content.split("|") if f.startswith("near_empty=")]
+    if len(got) > 1:
+        raise ValueError(f"content stamp {content!r} names {len(got)} near-empty rules")
+    return check_near_empty(got[0]) if got else NEAR_EMPTY_DEFAULT
+
+
+def split_near_empty(neighbours, store, near_empty=NEAR_EMPTY_DEFAULT,
+                     max_functions=None):
+    """Split a neighbour list by whether each genome's record is near-empty:
+    (kept [(gid, w)], dropped [(gid, w)]). With near_empty='keep' nothing is dropped. A genome
+    with NO record is kept here and counted by keep_filter as missing (one place counts one
+    thing), and so is one whose record cannot be read, which raises again in the vote itself."""
+    if check_near_empty(near_empty) == "keep":
+        return list(neighbours), []
+    F = _fs()
+    kw = {} if max_functions is None else {"max_functions": max_functions}
+    ok, dropped = [], []
+    for g, w in neighbours:
+        try:
+            near = store.is_near_empty(str(g), **kw)
+        except (F.MissingGenome, F.BadRecord):
+            ok.append((g, w))
+            continue
+        (dropped if near else ok).append((g, w))
+    return ok, dropped
+
+
 def pricing_id(pricing="e3", min_n=P.MIN_N, dedup="species"):
     """The pricing tail of the rule id, from the run's settings: --pfunc ('e3' or 'kn'), and for
     e3 its --pfunc-min-n and --pfunc-dedup. The released settings (min_n 1, species dedup) give
@@ -288,7 +353,7 @@ def content_rasttk_steps_of(content):
 
 
 def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
-            sources=SOURCES_DEFAULT, rasttk_steps=None):
+            sources=SOURCES_DEFAULT, rasttk_steps=None, near_empty=NEAR_EMPTY_DEFAULT):
     """The manifest _meta.content stamp of a vote build. pricing: the build's --pfunc ('e3', the
     default: E3 on the vote genome at every n; 'kn': the vote's initial p at every n); min_n,
     dedup: the e3 run's --pfunc-min-n and --pfunc-dedup (pricing_id). key: the content key
@@ -298,9 +363,11 @@ def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
     annotation sources the vote accepted among its relatives; the shipped default adds no field,
     so a role build whose relatives are BV-BRC's carries the stamp it carried before this
     option existed. rasttk_steps: the RASTtk (local) naming steps that vote (check_rasttk_steps;
-    named only when not both)."""
+    named only when not both). near_empty: what the vote does with a relative whose record is
+    near-empty (check_near_empty; named only when 'drop')."""
     head = f"{RULE_NAME}|K={K}|tau={TAU}|{DEDUP}|reps_first={REPS_FIRST}|THR=0.5-1e-12"
     steps = check_rasttk_steps(rasttk_steps, sources)
+    nempty = check_near_empty(near_empty, key=key)
     if check_key(key) == "pgfam":
         if check_sources(sources) != tuple(sorted(SOURCES_DEFAULT)):
             raise ValueError(f"the PGFam vote reads BV-BRC PGFam sets only, so it cannot accept "
@@ -314,6 +381,8 @@ def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
     src = sources_token(sources)
     if steps != RASTTK_STEPS_DEFAULT:
         src += "|rasttk_steps=" + "+".join(steps)
+    if nempty != NEAR_EMPTY_DEFAULT:
+        src = (src + "|" if src else "") + f"near_empty={nempty}"
     return (f"{head}|{KEY_TOKENS[key]}|donors=none|F2=none" + (f"|{src}" if src else "")
             + f"|{tail}")
 
@@ -354,6 +423,20 @@ assert content_rasttk_steps_of(rule_id("q", key="role", sources=("bvbrc", "rastt
     RASTTK_STEPS_DEFAULT and content_rasttk_steps_of(RULE_ID) is None
 assert content_rasttk_steps_of(rule_id("q", key="role", sources=("bvbrc", "rasttk_local"),
                                        rasttk_steps=("kmer_v2",))) == ("kmer_v2",)
+# the near-empty rule: 'keep' adds no field, so every stamp written before 2026-12-28 reads back
+# as the rule it was built with, and 'drop' is named whatever else the stamp carries
+assert rule_id("q", key="role", near_empty="keep") == rule_id("q", key="role")
+assert content_near_empty_of(RULE_ID) == "keep" and content_near_empty_of("union") is None
+assert all(content_near_empty_of(rule_id("q", key=k, sources=s, near_empty=m)) == m
+           for k in STRING_KEYS for s in (("bvbrc",), ("bvbrc", "rasttk_local"))
+           for m in NEAR_EMPTY_MODES)
+assert content_near_empty_of(rule_id("q", key="role", sources=("bvbrc", "rasttk_local"),
+                                     rasttk_steps=("kmer_v2",), near_empty="drop")) == "drop"
+assert content_rasttk_steps_of(rule_id("q", key="role", sources=("bvbrc", "rasttk_local"),
+                                       rasttk_steps=("kmer_v2",), near_empty="drop")) == ("kmer_v2",)
+assert content_sources_of(rule_id("q", key="role", near_empty="drop")) == ("bvbrc",)
+assert content_pricing_of(rule_id("q", key="role", near_empty="drop")) == "q"
+assert content_key_of(rule_id("q", key="role", near_empty="drop")) == "role"
 assert rule_id("q", key="role", sources=("bvbrc", "rasttk_local"), rasttk_steps=("kmer_v2", "kmer_v1")) \
     == rule_id("q", key="role", sources=("bvbrc", "rasttk_local"))
 # every stamp also reads back as the pricing it was built with (the out-dir guard compares it)
@@ -911,7 +994,8 @@ def mark_weak_rasttk(genome, rep_dicts):
     return n
 
 
-def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES_DEFAULT):
+def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES_DEFAULT,
+                 near_empty=NEAR_EMPTY_DEFAULT):
     """The string/role vote for one answered ASV, up to its features (no genome object, no
     pricing). Same stage 0, neighbours, weights and threshold as the PGFam vote; a relative is
     kept when `sets` (a function_strings KeyView) has a non-empty value set for it; no donor walk
@@ -922,6 +1006,9 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
     'string' or 'role'; fetched: ids whose record came from BV-BRC for this run; sources: the
     annotation sources accepted among the relatives (SOURCES_DEFAULT = BV-BRC only, the shipped
     set: a relative whose record is a SEED one is then dropped and counted, never used quietly).
+    near_empty: 'drop' leaves a relative whose record is near-empty out of the vote,
+    dropped and counted (module docstring, NEAR-EMPTY RECORDS); 'keep' (the default) counts it as
+    any other relative. A built REP that is near-empty is only counted, never dropped.
     Returns {'weights': {function text: q}, 'route': {text: 'vote'}, 'items': [(text, source
     feature)] in genome order, 'values': {text: key value}, 'relatives': {text: gid} for the
     texts a relative sourced, 'diag': {...}}. Raises NoUsableNeighbour (D6), or
@@ -931,23 +1018,31 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
         raise ValueError("vote_strings is for the function-string keys; the PGFam vote is "
                          "vote_content()")
     allow = check_sources(sources)
+    nempty = check_near_empty(near_empty, key=key)
     F = _fs()
     # The genomes this content is MADE OF must be answerable: a built rep with no record, or with
     # a record carrying no value of this key, would leave the genome built from relatives alone
     # (or from nothing), which no stamp distinguishes from a rep that honestly has these genes.
     # A relative is a different matter: keep_filter drops one without a record and counts it.
-    store.require([d["id"] for d in rep_dicts or () if (d or {}).get("id")], key,
-                  what="built rep", sources=allow)
+    rep_ids = [d["id"] for d in rep_dicts or () if (d or {}).get("id")]
+    store.require(rep_ids, key, what="built rep", sources=allow)
+    near_empty_reps = ([] if nempty == NEAR_EMPTY_DEFAULT
+                       else store.near_empty(rep_ids))
     info = {}
     nb = vote_neighbours(rec, info=info)
     nb, refused = split_by_source(nb, store, allow)
-    w_all = sum(float(w) for _g, w in nb) + sum(float(w) for _g, w, _s in refused)
+    # the near-empty rule runs on what the source gate let through, so a relative is counted under
+    # one reason only, and before the keep filter, whose q is renormalised over what is left
+    nb, nempty_dropped = split_near_empty(nb, store, nempty)
+    w_all = (sum(float(w) for _g, w in nb) + sum(float(w) for _g, w, _s in refused)
+             + sum(float(w) for _g, w in nempty_dropped))
     kept, kd = keep_filter(nb, sets, fetched)
     if not kept:
         raise NoUsableNeighbour(
-            f"no usable neighbour ({kd['n_raw'] + len(refused)} neighbours, {kd['n_missing']} "
-            f"without a {key} record, {kd['n_empty']} with an empty {key} set, {len(refused)} "
-            f"from an annotation source this build does not accept ({', '.join(allow)}))")
+            f"no usable neighbour ({kd['n_raw'] + len(refused) + len(nempty_dropped)} neighbours, "
+            f"{kd['n_missing']} without a {key} record, {kd['n_empty']} with an empty {key} set, "
+            f"{len(refused)} from an annotation source this build does not accept "
+            f"({', '.join(allow)}), {len(nempty_dropped)} with a near-empty record)")
     q, voted = vote(kept, sets)
     # the function text of each voted value: the most frequent raw spelling among the kept
     # relatives (FunctionStore.spell; for 'string' the value itself). A voted value is carried by
@@ -977,13 +1072,25 @@ def vote_strings(rec, rep_dicts, sets, store, key, fetched=None, sources=SOURCES
             "neighbours": [[g, w] for g, w in kept],
             # the source gate (SOURCES_DEFAULT: BV-BRC only), before the keep filter
             "content_sources": list(allow),
-            "n_raw_before_source_filter": kd["n_raw"] + len(refused),
+            "n_raw_before_source_filter": kd["n_raw"] + len(refused) + len(nempty_dropped),
             "n_refused_source": len(refused),
             "refused_source_counts": dict(Counter(s for _g, _w, s in refused)),
             "refused_source_weight_share": (sum(float(w) for _g, w, _s in refused) / w_all
                                             if w_all else 0.0),
             "refused_source_examples": [[g, s] for g, _w, s in refused[:20]],
             "n_kept_by_source": dict(Counter(store.provenance(g)["source"] for g, _w in kept)),
+            # the near-empty rule (module docstring): its fields appear only when a build asks for
+            # it, so every other build's entry is the one it was before the rule existed
+            **({"near_empty": nempty,
+                "n_refused_near_empty": len(nempty_dropped),
+                "refused_near_empty_weight_share": (
+                    sum(float(w) for _g, w in nempty_dropped) / w_all if w_all else 0.0),
+                "refused_near_empty": sorted(str(g) for g, _w in nempty_dropped)[:20],
+                # a built rep whose own record is near-empty: counted, never dropped (its genes
+                # are its own, and the selector chose it)
+                "n_near_empty_reps": len(near_empty_reps),
+                "near_empty_reps": near_empty_reps}
+               if nempty != NEAR_EMPTY_DEFAULT else {}),
             "n_values_seen": len(q), "n_voted_values": len(voted),
             "n_values_from_reps": len(from_reps), "n_values_from_relatives": len(rest),
             "source_relatives": sorted(set(relatives.values())),
@@ -1013,6 +1120,8 @@ _SUMMARY_KEYS = ("applied", "reason", "rule_id", "content_key", "n_built", "n_ra
                  "excluded_weight_share", "fetched_weight_share", "n_voted_families",
                  "n_voted_values", "n_values_from_relatives", "n_voted_hypothetical_wide",
                  "n_refused_source", "n_kept_by_source", "source_relatives_by_source",
+                 "near_empty", "n_refused_near_empty", "refused_near_empty",
+                 "refused_near_empty_weight_share", "n_near_empty_reps", "near_empty_reps",
                  "n_values_from_seed_relatives", "n_values_from_rasttk_local_relatives",
                  "n_values_from_rasttk_local_reps", "n_values_kmer_v1", "rasttk_local_reps",
                  "n_no_donor", "n_fallthrough", "n_f2", "n_functions", "n_donor_genomes",
@@ -1035,6 +1144,7 @@ def counts(entries):
     applied, reasons, nd, nf, nfa, npe = 0, Counter(), 0, 0, 0, 0
     pricing, nkeys, nrel, nhyp = Counter(), Counter(), 0, 0
     by_src, rel_src, nref, nseed = Counter(), Counter(), 0, 0
+    nempty = Counter()              # the near-empty rule's counts, only when entries carry them
     rtl = Counter()                 # RASTtk (local) counts, written only when entries carry them
     for e in entries:
         c = (e or {}).get("content")
@@ -1053,6 +1163,12 @@ def counts(entries):
             rel_src.update(c.get("source_relatives_by_source") or {})
             nref += int(c.get("n_refused_source") or 0)
             nseed += int(c.get("n_values_from_seed_relatives") or 0)
+            if "n_refused_near_empty" in c:
+                nempty["n_relatives_refused_near_empty"] += int(c["n_refused_near_empty"] or 0)
+                nempty["n_asvs_with_a_refused_near_empty_relative"] += \
+                    1 if c["n_refused_near_empty"] else 0
+                nempty["n_near_empty_reps"] += int(c.get("n_near_empty_reps") or 0)
+                nempty["n_asvs_with_a_near_empty_rep"] += 1 if c.get("n_near_empty_reps") else 0
             for k in ("n_values_from_rasttk_local_relatives", "n_values_from_rasttk_local_reps",
                       "n_values_kmer_v1"):
                 if k in c:
@@ -1078,6 +1194,8 @@ def counts(entries):
                     "source_relatives_by_source": dict(rel_src),
                     "n_relatives_refused_by_source": nref,
                     "n_values_sourced_from_seed_relatives": nseed})
+        if nempty:
+            out.update(dict(nempty))
         if rtl:
             out.update({"n_values_sourced_from_rasttk_local_relatives":
                         rtl["n_values_from_rasttk_local_relatives"],

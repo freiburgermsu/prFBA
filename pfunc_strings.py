@@ -666,6 +666,43 @@ def filter_by_source(neighbours, members, store, sources_allowed):
 
 
 # =========================================================================== genome objects
+def filter_near_empty(neighbours, members, store, near_empty=None):
+    """Drop the neighbours and clade members whose record is near-empty
+    (function_strings.is_near_empty), so the pricing reads the relatives the vote voted with:
+    without this a build with --content-near-empty drop would leave a near-empty relative out of
+    the vote and still price from its key set, as the source gate's absence once did
+    (filter_by_source, measured 2026-12-22).
+
+    Returns (kept neighbours, kept members, diagnostics). near_empty None or 'keep' drops nothing
+    and adds no diagnostics, so every build that does not ask for the rule is unchanged. A genome
+    with no record, or one whose record cannot be read, is KEPT and counted here
+    (n_near_empty_unknown_kept): e3_probabilities already reports the genomes it cannot read, and
+    refusing one for a record we could not judge would hide a missing record behind this rule.
+    """
+    import consensus_vote as CV
+    if CV.check_near_empty(near_empty) == "keep":
+        return list(neighbours), list(members or ()), {}
+    unknown = []
+
+    def ok(gid):
+        try:
+            return not store.is_near_empty(str(gid))
+        except (F.MissingGenome, F.BadRecord):
+            unknown.append(str(gid))
+            return True
+    nb = [(g, w) for g, w in neighbours if ok(g)]
+    mem = [g for g in (members or ()) if ok(g)]
+    wt = sum(float(w) for _g, w in neighbours)
+    w_ref = wt - sum(float(w) for _g, w in nb)
+    return nb, mem, {
+        "near_empty": "drop",
+        "n_neighbours_refused_near_empty": len(neighbours) - len(nb),
+        "n_members_refused_near_empty": len(members or ()) - len(mem),
+        "refused_near_empty_weight_share": (w_ref / wt) if wt else 0.0,
+        "n_near_empty_unknown_kept": len(unknown),
+    }
+
+
 def resolve_feature_keys(genome_obj, key=KEY_DEFAULT, wide_hypothetical=False):
     """{fid: frozenset of key values} for a built genome's features, and the counts.
 
@@ -758,7 +795,7 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
                  min_n=MIN_N, dedup="species", K=K, tau=TAU, alpha=ALPHA, taxdb=None,
                  built_ids=None, hits_used=HITS_USED, digests=None, strict=False,
                  exclude_species=None, exclude_genomes=None, exclude_genus=None,
-                 sources_allowed=None):
+                 sources_allowed=None, near_empty=None):
     """Price one built genome with E3 in the function namespace, in place: PE.reweight_asv's
     contract and diagnostics, with the feature's own function strings as the key.
 
@@ -775,6 +812,10 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
     clade members whose annotation source the build does not accept, so the pricing reads the
     relatives the vote read (filter_by_source; counted in the diagnostics). None (every caller
     before the switch existed) filters nothing.
+
+    near_empty (the build's --content-near-empty) does the same for the relatives whose record is
+    near-empty (filter_near_empty); None or 'keep' filters nothing. A built REP that is
+    near-empty is left alone, as in the vote: the genome is made of it.
 
     Returns (diagnostics, replaced) -- replaced = {fid: the probability E3 overwrote}. Raises
     function_strings.MissingGenome / KeyNotCarried for a built rep the key source cannot answer
@@ -818,6 +859,8 @@ def reweight_asv(genome_obj, rec, sources, store, catalogue, n_built, key=KEY_DE
     sdiag = {}
     if sources_allowed is not None:
         nb, mem, sdiag = filter_by_source(nb, mem, store, sources_allowed)
+    nb, mem, ndiag = filter_near_empty(nb, mem, store, near_empty)
+    sdiag = {**sdiag, **ndiag}
     fk, counts = resolve_feature_keys(genome_obj, key=key)
     q, ediag = e3_probabilities(fk, nb, mem, store, key=key, alpha=alpha, strict=strict)
     diag = {**base, **sdiag, "dedup": dedup, "K": K, "tau": tau, "alpha": alpha,

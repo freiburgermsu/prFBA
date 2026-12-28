@@ -681,6 +681,8 @@ def string_builder_options(content, gene_data):
     steps = CV.content_rasttk_steps_of(content)
     if steps is not None and steps != CV.RASTTK_STEPS_DEFAULT:
         out += f" --content-rasttk-steps {'+'.join(steps)}"
+    if CV.content_near_empty_of(content) != CV.NEAR_EMPTY_DEFAULT:
+        out += f" --content-near-empty {CV.content_near_empty_of(content)}"
     if CV.content_pricing_of(content) != "q":
         out += " --content-pricing e3"
     if selection_key_text(gene_data):
@@ -1004,6 +1006,7 @@ def check_entry_content(content, entry_content):
         absent += [k for k, t in (("n_values_from_rasttk_local_relatives", int),
                                   ("n_values_from_rasttk_local_reps", int))
                    if c["applied"] and not isinstance(c.get(k), t)]
+    if "rasttk_local" in (CV.content_sources_of(content) or ()):
         # the features warned as kmer_v1 names: the vote's count, or the union genome's
         # (mark_weak_rasttk), which the feature gate compares with the genome
         if not isinstance(c.get("n_values_kmer_v1"), int):
@@ -1011,6 +1014,11 @@ def check_entry_content(content, entry_content):
         reps = c.get("rasttk_local_reps")
         if not (isinstance(reps, list) and all(isinstance(g, str) and g for g in reps)):
             absent.append("rasttk_local_reps")
+    if CV.content_near_empty_of(content) == "drop":
+        # a build that leaves near-empty relatives out counts what it left out, so the per-genome
+        # texts and the run report cannot be written from a build that did not record it
+        absent += [k for k, t in (("n_refused_near_empty", int), ("n_near_empty_reps", int))
+                   if c["applied"] and not isinstance(c.get(k), t)]
     if absent:
         raise ValueError(f"the manifest entry's 'content' does not count its source relatives by "
                          f"annotation source (no usable {', '.join(absent)})")

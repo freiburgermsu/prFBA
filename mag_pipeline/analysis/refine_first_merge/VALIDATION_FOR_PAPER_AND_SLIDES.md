@@ -2,8 +2,8 @@
 
 2026-12-28, MAG pipeline session. All times US Central (CST).
 
-Andrew, 2026-12-28 1:09 AM: the raw files of these validations may be deleted "as long as the results from those test are thoroughly documented in the manuscript and slides for this project, and the residue of their methods and results are stored for reference by future claude sessions".
-This note is the hand-off for that: the results, sentences the manuscript can adapt, a slide proposal, the records that stay, and the raw runs that go once both sessions confirm.
+Andrew, 2026-12-28 1:09 AM: answering "may I remove my four test runs of the sample", the raw files of these validations may be deleted "as long as the results from those test are thoroughly documented in the manuscript and slides for this project, and the residue of their methods and results are stored for reference by future claude sessions".
+This note is the hand-off for that: the results, sentences the manuscript can adapt, a slide proposal, the records that stay, and which raw runs may go once both sessions confirm (his answer covers the four test runs; the other four wait on him).
 Naming: the step-7 genomes are probabilistic genomes of PrGR; nothing here is a prFBA (flux) result.
 
 ## What the validations show
@@ -66,9 +66,13 @@ Speaker notes: why the reference set is pinned (one genome shifts 12% of the con
 - The label journals on /mnt/hot (`/mnt/hot/magp_rf/step7_headers`, 191 MB: the old bytes of every changed file) stay: they are what a restore needs.
 - Memory: `refine-first-pilot.md`.
 
-## Raw runs to delete once the manuscript and slides sessions confirm
+## Raw runs: what may be deleted, and when
 
 All in `mag_pipeline/runs/salterns_rf/` (run folders on /) with their outputs in `/mnt/hot/magp_rf/<run>/`; sizes are apparent (files linked to production free nothing).
+No run is deleted before both the manuscript and the slides sessions confirm that these results are documented (the manuscript session also asked that all of them stay until it has re-derived the numbers from them).
+
+**Covered by Andrew's 1:09 AM answer.**
+His question 5 asked "may I remove my four test runs of the sample (about 49 GB on /mnt/hot)", so his yes covers these four only:
 
 | Run | What it was | / | /mnt/hot |
 |---|---|---|---|
@@ -76,8 +80,13 @@ All in `mag_pipeline/runs/salterns_rf/` (run folders on /) with their outputs in
 | `R2_restored_D_shore.rf_control_pinned` | test 1 (pinned) | 1.5 GB | 22 GB |
 | `R2_restored_D_shore.rf_control_e1pinned` | step-7-only arm of test 1 | 0.2 MB | 0.4 GB |
 | `R2_restored_D_shore.rf_pinned_reuse` | reuse with the pinned set (test 4's reference) | 1.6 GB | 0.7 GB |
+
+**Not covered: kept until Andrew answers a separate question.**
+
+| Run | What it was | / | /mnt/hot |
+|---|---|---|---|
 | `R2_restored_D_shore.rf` | the 12-27 unpinned merged run (test 2/3) | 1.6 GB | 24 GB |
 | `R2_restored_D_shore.headerC` (hot only) | label-rewrite trial of 12-27 | - | 5 MB |
 | `R2_restored_D_shore.rfprep`, `R2_restored_D_shore.plan` | the 12-27 prep and plan, superseded by `.rf_prep`, `.rf_plan` | 0.2 GB | - |
 
-Not deleted: production (`salterns_all/*`), every `*.rf_merged`, `*.rf_plan`, `*.rf_prep`, the label journals, and the FF check run (`R2_restored_D_shore.rf_ffcheck`) until its comparison is recorded.
+Never deleted under this note: production (`salterns_all/*`), every `*.rf_merged`, `*.rf_plan`, `*.rf_prep`, the label journals, and the FF check run (`R2_restored_D_shore.rf_ffcheck`).

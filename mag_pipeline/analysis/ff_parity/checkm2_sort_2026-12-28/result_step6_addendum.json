@@ -1,0 +1,83 @@
+{
+ "what": "Step-6 CheckM2 parity: comparisons added after the result (2026-12-28 ~11:20 PM CST), not criteria.",
+ "pairs": [
+  {
+   "a": "S3",
+   "b": "FF_stock",
+   "n": 18,
+   "rows_differ_any_column": 0,
+   "rows_differ_by_column": {},
+   "mags_differ_in_used_values": 0,
+   "mags": []
+  },
+  {
+   "a": "FF_stock",
+   "b": "FM_stock",
+   "n": 18,
+   "rows_differ_any_column": 12,
+   "rows_differ_by_column": {
+    "Completeness_General": 5,
+    "Contamination": 5,
+    "Completeness_Specific": 12
+   },
+   "mags_differ_in_used_values": 8,
+   "mags": [
+    "concoct.bin.015_sub",
+    "concoct.bin.056_sub",
+    "maxbin2.Bin.024",
+    "maxbin2.Bin.051",
+    "metabat2.bin.006_sub",
+    "metabat2.bin.015",
+    "metabat2.bin.038",
+    "rf.cc1000_Q.cc.77"
+   ]
+  },
+  {
+   "a": "S3",
+   "b": "S1",
+   "n": 18,
+   "rows_differ_any_column": 11,
+   "rows_differ_by_column": {
+    "Completeness_General": 5,
+    "Contamination": 5,
+    "Completeness_Specific": 11
+   },
+   "mags_differ_in_used_values": 8,
+   "mags": [
+    "concoct.bin.015_sub",
+    "concoct.bin.056_sub",
+    "maxbin2.Bin.024",
+    "maxbin2.Bin.051",
+    "metabat2.bin.006_sub",
+    "metabat2.bin.015",
+    "metabat2.bin.038",
+    "rf.cc1000_Q.cc.77"
+   ]
+  },
+  {
+   "a": "S1",
+   "b": "FM_stock",
+   "n": 18,
+   "rows_differ_any_column": 1,
+   "rows_differ_by_column": {
+    "Completeness_Specific": 1
+   },
+   "mags_differ_in_used_values": 0,
+   "mags": []
+  },
+  {
+   "a": "S1",
+   "b": "S2",
+   "n": 18,
+   "rows_differ_any_column": 0,
+   "rows_differ_by_column": {},
+   "mags_differ_in_used_values": 0,
+   "mags": []
+  }
+ ],
+ "stock_diamond_sha256": {
+  "FM_stock": "2cd0524481269b723283db350f8907883a2219c2abfc84af346271a1bb6079a0",
+  "FF_stock": "a61f27889bb15fa3450a109c85fa098a49415e0798e9f284114d53566e87c4ae"
+ },
+ "note": "S3's DIAMOND file was deleted with the raw outputs before this comparison, so S3 = FF_stock is shown on the reports only. The criteria's background line '4 of the 18 reports differ' (stock FF vs stock FM) was read off the first hunk of a truncated diff; the full count is the FF_stock/FM_stock pair here."
+}

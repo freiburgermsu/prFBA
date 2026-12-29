@@ -3,6 +3,8 @@ summary.json and pre_tiefix/summary.json. Writes effect.tsv and effect.json next
 
   ~/Documents/py_venv/bin/python tabulate.py
 """
+import collections
+import csv
 import json
 import math
 import os
@@ -50,6 +52,16 @@ def main():
                gtdb_profile_moves=sum(x["gtdb_profile_moves"] for x in rows),
                other_kind_of_move=sum(x["other_kind_of_move"] for x in rows),
                above_1pct=[x["sample"] for x in rows if x["share_moved_pct"] > 1.0])
+    comp = collections.Counter()                     # what the tie groups are made of (kind, canonical db, dbs, size)
+    for x in rows:
+        ch = os.path.realpath(os.path.join(MP, "runs", "salterns_rf" if x["run"].endswith(".rf_merged") else "salterns_all",
+                                           x["run"], "clearinghouse"))
+        for t in csv.DictReader(open(os.path.join(ch, "reads", "ties.tsv")), delimiter="\t"):
+            if t["kind"] in ("kept_canonical", "moved", "canonical_present"):
+                mem = t["group"].split(",")
+                comp[f"{t['profile']}|{t['kind']}|canonical {t['to_db']}|"
+                     f"{'+'.join(sorted({m.split(':')[0] for m in mem}))}|{len(mem)} members"] += 1
+    tot["tie_group_composition"] = dict(sorted(comp.items()))
     moves = []
     for f in sorted(os.listdir(os.path.join(HERE, "runs"))):
         r = json.load(open(os.path.join(HERE, "runs", f)))

@@ -67,6 +67,9 @@ Both runs of the pair were copied to scratch, and nothing in their run folders w
   - Reruns `rf_splitcheck.1` and `.2` named the GTDB twins where that lane had named MGnify ones.
   - With the rule, all four give their lane's rows exactly.
 
+- **The query itself is reproducible.** On R2_restored_D_shore.rf_merged's sketch, the run's `query_joint.tsv` (1:12 PM CST) and an earlier separate query (12:46 PM CST) give the same 200 rows, sorted, apart from the Sample_file column.
+- **`gate.py` cannot be rerun as written:** rf_merged now holds the fix and rf_splitcheck does not. `gate/gate.json` is the record.
+
 ## All samples (E3, E5): `effect.tsv`, `effect.json`, `runs/<S>.json`
 
 The 10 samples with a move. Shares are percent of the sample's no-hit read pairs.
@@ -86,6 +89,8 @@ The 10 samples with a move. Shares are percent of the sample's no-hit read pairs
 
 **Totals over the 39 samples:**
 - 217 tie-group rows: 202 already canonical, 15 moved, 0 canonical present.
+  - Every one of the 217 is a two-member group of one GTDB r232 genome and one novel rep, with the GTDB genome canonical (`effect.json`, `tie_group_composition`).
+  - So in 202 rows sylph had named the GTDB twin itself.
 - 0 rows without a query row, and 0 moves in the GTDB-only profile.
 - Summed over samples, the GTDB r232 share goes from 195.32 to 195.79 points, and the share of novel reps with an r232 twin from 28.92 to 28.45.
 - Each sample's total joint share (`share_pct`) is unchanged, so `per_sample_totals` (`ch_reads_share_pct`) is unaffected.

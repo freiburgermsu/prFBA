@@ -12,7 +12,11 @@
   "mean_share_moved_pct": 0.0122,
   "gtdb_profile_moves": 0,
   "other_kind_of_move": 0,
-  "above_1pct": []
+  "above_1pct": [],
+  "tie_group_composition": {
+   "joint|kept_canonical|canonical gtdb_r232|gtdb_r232+novel_reps|2 members": 202,
+   "joint|moved|canonical gtdb_r232|gtdb_r232+novel_reps|2 members": 15
+  }
  },
  "moves": [
   {

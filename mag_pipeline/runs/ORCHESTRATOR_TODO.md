@@ -2075,3 +2075,22 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - Open for Andrew: accept FF's steps 7 to greedy on this evidence, or keep FF out. Side finding: read_taxonomy.tsv is
   not reproducible on FM for twin genomes (65 of 2,667 joint-profile rows in 11 lanes; 12 went to the MGnify copy and
   lost their GTDB lineage); a tie rule like the contigs' would fix it, after the pinned lanes (his call).
+
+### 2026-12-28 ~9:15 PM CST: Andrew waives the FF split check; widening trials; 12-27 leftovers deleted (MAG pipeline session)
+- Andrew (~9:00 PM):
+  - "1) sure": FF is accepted anyway. Waiver recorded at 9:01 PM in a NEW folder, runs/salterns_rf/ff_split_accepted_2026-12-28/VALIDATED (it quotes him and cites ../ff_split_2026-12-28/NOT_VALIDATED, which stays).
+  - Read-tie fix approved: reads get the contigs' tie rule. Apply it after the pinned lanes, then rerun the reads profile for all samples.
+  - Deletion of recorded leftovers with no planned reuse approved.
+- FF:
+  - Driver magp-rfFF-driver3 runs from the accepted folder (frozen rf_ff.sh/rf_lane.sh, ff_lanes=2, skip_rows R2_B_H2O + R2_restored_H2O, covered type only: raw reads, step 7 on /mnt/hot). It claimed R2_restored_C_black and R2_C_D1 at 9:00 PM.
+  - R2_C_H2O: pulled at 9:01 PM (guards passed); finish8 runs as unit magp-rfL-R2_C_H2O.
+- Widening trials (criteria declared 9:01 PM in runs/salterns_rf/ff_widen_2026-12-28/VALIDATION_CRITERIA.md, before the runs):
+  - rows: R2_C_D2 (step 7 on /mnt/cold) and SF2_A_D1 (READS_ON_FM); units magp-rfL-<sample>, FF_STRACE=1;
+  - their pulls wait for ff_widen_2026-12-28/VALIDATED;
+  - pass = part lines + FF spot.json 20/20 + ff_strace_gaps2.sh without GAP, for both;
+  - after both reach DONE: restart the driver with FF_ALLOW_COLD=1 and FF_ALLOW_FMREADS=1. A failure writes NOT_VALIDATED and returns the row to FM.
+- Deleted 9:10-9:11 PM: R2_restored_D_shore.rf (run folder + /mnt/hot), .headerC, .rfprep, .plan, and poplar's .rf and .rf_control contig-search copies.
+  - Manifests came first (analysis/refine_first_merge/gate_R2D/hash_manifests/*_1227*, poplar_contig_search_copies). The manuscript session prfba-paper-e7 confirmed.
+  - Freed 1.1 GB on /, 23.9 GB on /mnt/hot, 169 MB on poplar. Record in VALIDATION_FOR_PAPER_AND_SLIDES.md; commit 568f660.
+  - Kept: .rf_ffcheck and .rf_splitcheck (and FF's copies) until the FF lessons (CheckM2 order, read ties) are in the manuscript and slides.
+- CheckM2 cause corrected: checkm2/fileManager.py:182 (unsorted os.listdir in verify_prodigal_output), not predictQuality.py:97.

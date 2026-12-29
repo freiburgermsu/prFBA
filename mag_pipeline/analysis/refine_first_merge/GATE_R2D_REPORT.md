@@ -46,7 +46,7 @@ No other sample has started.
 | merged (`salterns_rf/R2_restored_D_shore.rf`) | the merge, step-7 genomes linked from production (option A) | 12,845 | rf_2026-12-27b |
 | pinned arm (`salterns_rf/R2_restored_D_shore.rf_control_pinned`) | the control again, with production's reference set from step 7 on | 12,844 | rf_2026-12-27b |
 
-The control, the pinned arm and the two other test runs of this sample (`rf_control_e1pinned`, `rf_pinned_reuse`) were deleted on 2026-12-28 between 11:43 and 11:45 AM CST, as Andrew approved at 1:09 AM. Their hash manifests, their residue (`raw_run_residue*`) and the control's step-8 contig map and pool (`/mnt/hot/magp_rf/gate_R2D_kept/`) remain; see "Deleted 2026-12-28" in `VALIDATION_FOR_PAPER_AND_SLIDES.md`.
+The control, the pinned arm and the two other test runs of this sample (`rf_control_e1pinned`, `rf_pinned_reuse`) were deleted on 2026-12-28 between 11:43 and 11:45 AM CST, as Andrew approved at 1:09 AM. The merged run (`.rf`), the label-rewrite trial (`.headerC`) and the 12-27 prep and plan were deleted at 9:10 PM CST the same day, as Andrew approved at about 9:00 PM; their manifests are in `gate_R2D/hash_manifests/` (`rf_1227*` and others). Their hash manifests, their residue (`raw_run_residue*`) and the control's step-8 contig map and pool (`/mnt/hot/magp_rf/gate_R2D_kept/`) remain; see "Deleted 2026-12-28" in `VALIDATION_FOR_PAPER_AND_SLIDES.md`.
 
 The control and the merged run searched one genome more than production: 1914406.3 (4.6 Mbp).
 The refine step for one of the added MAGs fetched it into the shared reference cache at 12-26 11:30 PM CST.

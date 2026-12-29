@@ -1,0 +1,164 @@
+{
+ "label": "gate: FM (double-indexed) vs FF (query-indexed)",
+ "queries_a": 32698,
+ "queries_b": 32714,
+ "queries_differing": 132,
+ "classes": {
+  "score": 102,
+  "only_b": 16,
+  "tie": 14
+ },
+ "per_genome": {
+  "R2_restored_D_shore__metabat2.bin.015": 16,
+  "R2_restored_D_shore__metabat2.bin.031_sub": 15,
+  "R2_restored_D_shore__concoct.bin.015_sub": 14,
+  "R2_restored_D_shore__rf.cc1000_Q.cc.77": 12,
+  "R2_restored_D_shore__maxbin2.Bin.051": 11,
+  "R2_restored_D_shore__metabat2.bin.053_sub": 10,
+  "R2_restored_D_shore__metabat2.bin.005": 9,
+  "R2_restored_D_shore__concoct.bin.011_sub": 7,
+  "R2_restored_D_shore__metabat2.bin.022": 6,
+  "R2_restored_D_shore__metabat2.bin.059": 5,
+  "R2_restored_D_shore__maxbin2.Bin.024": 5,
+  "R2_restored_D_shore__metabat2.bin.038": 4,
+  "R2_restored_D_shore__concoct.bin.056_sub": 4,
+  "R2_restored_D_shore__rf.mx1000_Q.Bin.046": 4,
+  "R2_restored_D_shore__maxbin2.Bin.031": 3,
+  "R2_restored_D_shore__metabat2.bin.006_sub": 3,
+  "R2_restored_D_shore__metabat2.bin.023_sub": 2,
+  "R2_restored_D_shore__metabat2.bin.045_sub": 2
+ },
+ "examples": {
+  "score": [
+   {
+    "query": "R2_restored_D_shore__concoct.bin.011_sub\u03a9NODE_109_length_112564_cov_6.193219_104",
+    "a": [
+     "UniRef100_A0A0B6S1Y5~K12132 bits 178"
+    ],
+    "b": [
+     "UniRef100_A0A0M4PWP1~K12132 bits 189"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.011_sub\u03a9NODE_1418_length_21510_cov_2.942384_7",
+    "a": [
+     "UniRef100_A0A0K2SG33~K11956 bits 191"
+    ],
+    "b": [
+     "UniRef100_G2MLZ3~K11956 bits 203"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.011_sub\u03a9NODE_2552_length_12973_cov_2.973688_5",
+    "a": [
+     "UniRef100_A0A191UTQ6~K02484 bits 112"
+    ],
+    "b": [
+     "UniRef100_D3F659~K07654 bits 127"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.011_sub\u03a9NODE_2633_length_12641_cov_2.930398_6",
+    "a": [
+     "UniRef100_G2J4I8~K00311 bits 830"
+    ],
+    "b": [
+     "UniRef100_A0A1U9JRE7~K00311 bits 832"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.011_sub\u03a9NODE_610_length_38935_cov_3.127783_10",
+    "a": [
+     "UniRef100_Q0HPX0~K03406 bits 251"
+    ],
+    "b": [
+     "UniRef100_W5YSP8~K03406 bits 265"
+    ]
+   }
+  ],
+  "only_b": [
+   {
+    "query": "R2_restored_D_shore__concoct.bin.011_sub\u03a9NODE_828_length_31757_cov_3.400158_7",
+    "a": [],
+    "b": [
+     "UniRef100_A0A193FN28~K21023 bits 240"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.015_sub\u03a9NODE_9326_length_4658_cov_2.003090_6",
+    "a": [],
+    "b": [
+     "UniRef100_R4M1D7~K02115 bits 94.0"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.056_sub\u03a9NODE_895_length_30455_cov_8.728798_16",
+    "a": [],
+    "b": [
+     "UniRef100_A0A1L5LQC7~K02484 bits 146"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__maxbin2.Bin.024\u03a9NODE_4581_length_7975_cov_1.739934_6",
+    "a": [],
+    "b": [
+     "UniRef100_F8LHA8~K15738 bits 144"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__maxbin2.Bin.024\u03a9NODE_48957_length_1573_cov_2.101660_3",
+    "a": [],
+    "b": [
+     "UniRef100_A0A0E3PSJ9~K01990 bits 65.9"
+    ]
+   }
+  ],
+  "tie": [
+   {
+    "query": "R2_restored_D_shore__concoct.bin.015_sub\u03a9NODE_13499_length_3601_cov_2.256477_4",
+    "a": [
+     "UniRef100_Q0VL48~K03978 bits 223"
+    ],
+    "b": [
+     "UniRef100_F9ZYQ5~K03978 bits 223"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.015_sub\u03a9NODE_4758_length_7740_cov_2.004466_9",
+    "a": [
+     "UniRef100_H2FY41~K07042 bits 173"
+    ],
+    "b": [
+     "UniRef100_A0A172U539~K07042 bits 173"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__concoct.bin.015_sub\u03a9NODE_6711_length_5939_cov_1.411562_4",
+    "a": [
+     "UniRef100_A0A0M3UF90~K02558 bits 617"
+    ],
+    "b": [
+     "UniRef100_A0A0A7JPN9~K02558 bits 617"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__metabat2.bin.005\u03a9NODE_140_length_99243_cov_6.636355_56",
+    "a": [
+     "UniRef100_A0A089WY57~K06179 bits 288"
+    ],
+    "b": [
+     "UniRef100_Q1ICZ5~K06179 bits 288"
+    ]
+   },
+   {
+    "query": "R2_restored_D_shore__metabat2.bin.005\u03a9NODE_14_length_252255_cov_6.713265_195",
+    "a": [
+     "UniRef100_A0A0F7JVD7~K02653 bits 468"
+    ],
+    "b": [
+     "UniRef100_A0A167A088~K02653 bits 468"
+    ]
+   }
+  ]
+ }
+}

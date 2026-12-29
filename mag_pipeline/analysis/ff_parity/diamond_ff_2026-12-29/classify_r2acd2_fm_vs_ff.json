@@ -1,0 +1,162 @@
+{
+ "label": "R2A_C_D2: FM vs FF",
+ "queries_a": 28316,
+ "queries_b": 28339,
+ "queries_differing": 149,
+ "classes": {
+  "only_b": 23,
+  "score": 112,
+  "tie": 14
+ },
+ "per_genome": {
+  "R2A_C_D2__metabat2.bin.022_sub": 17,
+  "R2A_C_D2__metabat2.bin.033": 15,
+  "R2A_C_D2__metabat2.bin.062": 15,
+  "R2A_C_D2__maxbin2.Bin.095": 15,
+  "R2A_C_D2__concoct.bin.034": 14,
+  "R2A_C_D2__metabat2.bin.001_sub": 12,
+  "R2A_C_D2__metabat2.bin.023": 11,
+  "R2A_C_D2__concoct.bin.091": 10,
+  "R2A_C_D2__concoct.bin.027": 8,
+  "R2A_C_D2__metabat2.bin.036": 7,
+  "R2A_C_D2__metabat2.bin.052_sub": 6,
+  "R2A_C_D2__maxbin2.Bin.079": 6,
+  "R2A_C_D2__metabat2.bin.027": 6,
+  "R2A_C_D2__concoct.bin.068": 3,
+  "R2A_C_D2__metabat2.bin.026": 3,
+  "R2A_C_D2__rf.mb1500_Q.bin.41": 1
+ },
+ "examples": {
+  "only_b": [
+   {
+    "query": "R2A_C_D2__concoct.bin.027\u03a9NODE_20_length_211802_cov_18.674477_109",
+    "a": [],
+    "b": [
+     "UniRef100_A0A060DHR1~K07716 bits 128"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__concoct.bin.034\u03a9NODE_2863_length_11528_cov_4.887027_9",
+    "a": [],
+    "b": [
+     "UniRef100_Q0S2K0~K00568 bits 142"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__concoct.bin.034\u03a9NODE_350_length_53457_cov_4.359441_47",
+    "a": [],
+    "b": [
+     "UniRef100_A0A1L3GGF5~K11383 bits 107"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__maxbin2.Bin.079\u03a9NODE_2032_length_15276_cov_2.907651_13",
+    "a": [],
+    "b": [
+     "UniRef100_A0A0G3W6K2~K20344 bits 186"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__maxbin2.Bin.095\u03a9NODE_37422_length_2298_cov_1.601566_1",
+    "a": [],
+    "b": [
+     "UniRef100_A0A1B2HTF2~K07642 bits 126"
+    ]
+   }
+  ],
+  "score": [
+   {
+    "query": "R2A_C_D2__concoct.bin.027\u03a9NODE_47_length_135142_cov_17.539044_50",
+    "a": [
+     "UniRef100_B5EIZ9~K07636 bits 252"
+    ],
+    "b": [
+     "UniRef100_B3E3A4~K07636 bits 238"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__concoct.bin.027\u03a9NODE_4_length_382796_cov_16.654994_162",
+    "a": [
+     "UniRef100_A0A0F6YJF7~K07056 bits 208"
+    ],
+    "b": [
+     "UniRef100_A0A0K1PDU1~K07056 bits 222"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__concoct.bin.027\u03a9NODE_4_length_382796_cov_16.654994_19",
+    "a": [
+     "UniRef100_G2SK26~K01990 bits 163"
+    ],
+    "b": [
+     "UniRef100_F0M341~K01990 bits 141"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__concoct.bin.027\u03a9NODE_4_length_382796_cov_16.654994_240",
+    "a": [
+     "UniRef100_Q72B41~K02528 bits 168"
+    ],
+    "b": [
+     "UniRef100_W0RIQ7~K02528 bits 184"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__concoct.bin.027\u03a9NODE_4_length_382796_cov_16.654994_94",
+    "a": [
+     "UniRef100_W0RHS7~K08483 bits 441"
+    ],
+    "b": [
+     "UniRef100_F8A848~K08483 bits 376"
+    ]
+   }
+  ],
+  "tie": [
+   {
+    "query": "R2A_C_D2__concoct.bin.034\u03a9NODE_1199_length_23184_cov_4.988203_23",
+    "a": [
+     "UniRef100_A0A0K2H5P2~K00249 bits 448"
+    ],
+    "b": [
+     "UniRef100_A0A142CYZ2~K00249 bits 448"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__concoct.bin.091\u03a9NODE_449_length_46206_cov_4.048135_45",
+    "a": [
+     "UniRef100_A0A0G3EMY5~K05539 bits 385"
+    ],
+    "b": [
+     "UniRef100_A0A0J6C857~K05539 bits 385"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__maxbin2.Bin.095\u03a9NODE_1096_length_24695_cov_2.340687_20",
+    "a": [
+     "UniRef100_D1C562~K00325 bits 462"
+    ],
+    "b": [
+     "UniRef100_A0A0H5CD72~K00325 bits 462"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__metabat2.bin.001_sub\u03a9NODE_30396_length_2574_cov_2.035554_2",
+    "a": [
+     "UniRef100_I1XH34~K07689 bits 159"
+    ],
+    "b": [
+     "UniRef100_I1YI16~K07689 bits 159"
+    ]
+   },
+   {
+    "query": "R2A_C_D2__metabat2.bin.022_sub\u03a9NODE_6036_length_6553_cov_1.852319_5",
+    "a": [
+     "UniRef100_D6Z6W2~K01990 bits 117"
+    ],
+    "b": [
+     "UniRef100_F6BJW2~K20490 bits 117"
+    ]
+   }
+  ]
+ }
+}

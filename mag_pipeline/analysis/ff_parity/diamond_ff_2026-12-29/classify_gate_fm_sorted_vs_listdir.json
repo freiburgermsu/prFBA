@@ -1,0 +1,23 @@
+{
+ "label": "gate: FM sorted vs FM listdir order",
+ "queries_a": 32698,
+ "queries_b": 32697,
+ "queries_differing": 1,
+ "classes": {
+  "only_a": 1
+ },
+ "per_genome": {
+  "R2_restored_D_shore__metabat2.bin.023_sub": 1
+ },
+ "examples": {
+  "only_a": [
+   {
+    "query": "R2_restored_D_shore__metabat2.bin.023_sub\u03a9NODE_247_length_73099_cov_8.272269_22",
+    "a": [
+     "UniRef100_G2SDW0~K07040 bits 53.5"
+    ],
+    "b": []
+   }
+  ]
+ }
+}

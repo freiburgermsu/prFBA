@@ -1,0 +1,67 @@
+[probe 2026-12-29 00:42:37 CST] queries from /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged/recruit/qc/checkm2/out/protein_files
+listdir	18 files	R2_restored_D_shore__concoct.bin.015_sub.faa .. R2_restored_D_shore__maxbin2.Bin.051.faa	67467 proteins	sha256 d995a36654c78cd18b182ad04eafe5b0c52c35ca908156c832a482beb080a9ac
+sorted	18 files	R2_restored_D_shore__concoct.bin.011_sub.faa .. R2_restored_D_shore__rf.mx1000_Q.Bin.046.faa	67467 proteins	sha256 86750bbf7a7838f5ebfe8c7e3b376c36e6a0bbbb0c175520be27468a42fde56f
+FF copy sha256 86750bbf7a7838f5
+[probe 2026-12-29 00:42:38 CST] arm H1_fm_listdir on FM: query gate_listdir 
+[probe 2026-12-29 00:45:53 CST] arm H1_fm_listdir done: rc=0, 32697 lines, sha256 2cd0524481269b72
+[probe 2026-12-29 00:45:53 CST] H1: FM listdir vs stock .rf_merged DIAMOND_RESULTS.tsv: byte-equal
+[probe 2026-12-29 00:45:53 CST] arm H2_fm_sorted on FM: query gate_sorted 
+[probe 2026-12-29 00:49:31 CST] arm H2_fm_sorted done: rc=0, 32698 lines, sha256 3d707ee8a40b5534
+[probe 2026-12-29 00:49:31 CST] arm H2_ff_sorted on FF: query gate_sorted 
+[probe 2026-12-29 00:50:44 CST] arm H2_ff_sorted done: rc=0, 32714 lines, sha256 4618134eb26b1c46
+[probe 2026-12-29 00:50:44 CST] H2: FM sorted vs FF sorted: 248 differing lines (diff < and >)
+[probe 2026-12-29 00:50:44 CST] arm S1v_fm_sorted on FM: query gate_sorted --verbose --log
+[probe 2026-12-29 00:54:57 CST] arm S1v_fm_sorted done: rc=0, 32698 lines, sha256 3d707ee8a40b5534
+[probe 2026-12-29 00:54:57 CST] arm S1v_ff_sorted on FF: query gate_sorted --verbose --log
+[probe 2026-12-29 00:56:10 CST] arm S1v_ff_sorted done: rc=0, 32714 lines, sha256 4618134eb26b1c46
+[probe 2026-12-29 00:56:10 CST] verbose runs equal to the anchor runs: FM yes, FF yes
+[probe 2026-12-29 00:56:10 CST] anchors done
+sorted	10 files	R2_C_H2O__concoct.bin.038.faa .. R2_C_H2O__rf.mb1500_Q.bin.13.faa	30223 proteins	sha256 21503f87eac94c5796401730f8c8f3f6e61073734df3f477aab1033d45817ff1
+sorted	250 files	R2A_C_D2__greedy.0000.faa .. R2A_C_D2__greedy.0259.faa	50125 proteins	sha256 743102ee5c805b5d0767c3d39cf49d3d5b2d83a86fc963f16b8babe6290cb5e4
+[probe 2026-12-29 00:57:38 CST] arm C1_ff_L3_16 on FF: query gate_sorted --verbose --log
+[probe 2026-12-29 00:59:24 CST] arm C1_ff_L3_16 done: rc=0, 32698 lines, sha256 3d707ee8a40b5534
+[probe 2026-12-29 00:59:24 CST] arm C2_fm_L3_32 on FM: query gate_sorted --verbose --log
+[probe 2026-12-29 01:02:28 CST] arm C2_fm_L3_32 done: rc=0, 32714 lines, sha256 4618134eb26b1c46
+[probe 2026-12-29 01:02:28 CST] arm F1_ff_algo0 on FF: query gate_sorted --algo 0
+[probe 2026-12-29 01:04:10 CST] arm F1_ff_algo0 done: rc=0, 32698 lines, sha256 3d707ee8a40b5534
+[probe 2026-12-29 01:04:10 CST] arm F2_fm_algo0 on FM: query gate_sorted --algo 0
+[probe 2026-12-29 01:07:21 CST] arm F2_fm_algo0 done: rc=0, 32698 lines, sha256 3d707ee8a40b5534
+[probe 2026-12-29 01:07:21 CST] arm C3_fm_algo1 on FM: query gate_sorted --algo 1
+[probe 2026-12-29 01:10:14 CST] arm C3_fm_algo1 done: rc=0, 32714 lines, sha256 4618134eb26b1c46
+[steps 2026-12-29 01:10:14 CST] C1 (FF, L3 16 MB) vs FM: byte-equal; L3 cache size: 16777216 Algorithm: Double-indexed 
+[steps 2026-12-29 01:10:14 CST] C2 (FM, L3 32 MB) vs FF: byte-equal; L3 cache size: 33554432 Algorithm: Query-indexed 
+[steps 2026-12-29 01:10:14 CST] F1 (FF, --algo 0) vs FM: byte-equal
+[steps 2026-12-29 01:10:14 CST] F2 (FM, --algo 0) vs FM: byte-equal
+[steps 2026-12-29 01:10:14 CST] C3 (FM, --algo 1) vs FF: byte-equal
+[probe 2026-12-29 01:10:14 CST] arm R1_fm on FM: query r2ch_sorted --verbose --log
+[probe 2026-12-29 01:11:12 CST] arm R1_fm done: rc=0, 13545 lines, sha256 1389bb6c9e0afa5a
+[probe 2026-12-29 01:11:12 CST] arm R2_ff on FF: query r2ch_sorted --verbose --log
+[probe 2026-12-29 01:11:41 CST] arm R2_ff done: rc=0, 13545 lines, sha256 1389bb6c9e0afa5a
+[probe 2026-12-29 01:11:41 CST] arm R3_ff_L3_16 on FF: query r2ch_sorted --verbose --log
+[probe 2026-12-29 01:12:11 CST] arm R3_ff_L3_16 done: rc=0, 13545 lines, sha256 1389bb6c9e0afa5a
+[probe 2026-12-29 01:12:11 CST] arm R4_fm_algo0 on FM: query r2ch_sorted --algo 0
+[probe 2026-12-29 01:14:13 CST] arm R4_fm_algo0 done: rc=0, 13543 lines, sha256 a7535c3f567c0e0d
+[probe 2026-12-29 01:14:13 CST] arm R5_ff_algo0 on FF: query r2ch_sorted --algo 0
+[probe 2026-12-29 01:15:28 CST] arm R5_ff_algo0 done: rc=0, 13543 lines, sha256 a7535c3f567c0e0d
+[steps 2026-12-29 01:15:28 CST] R1 FM: L3 cache size: 16777216 Algorithm: Query-indexed ; R2 FF: L3 cache size: 33554432 Algorithm: Query-indexed ; R1 vs R2: byte-equal
+[steps 2026-12-29 01:15:28 CST] R3 (FF, L3 16 MB) vs R1: byte-equal; L3 cache size: 16777216 Algorithm: Query-indexed 
+[steps 2026-12-29 01:15:28 CST] R4 vs R5 (--algo 0 both): byte-equal; R4 vs R1: DIFFERENT (30 lines)
+[probe 2026-12-29 01:15:28 CST] arm P1_fm on FM: query pool_sorted250 --verbose --log
+[probe 2026-12-29 01:17:09 CST] arm P1_fm done: rc=0, 19508 lines, sha256 b7039b49e256457d
+[probe 2026-12-29 01:17:09 CST] arm P2_ff on FF: query pool_sorted250 --verbose --log
+[probe 2026-12-29 01:17:54 CST] arm P2_ff done: rc=0, 19508 lines, sha256 b7039b49e256457d
+[steps 2026-12-29 01:17:54 CST] P1 FM: L3 cache size: 16777216 Algorithm: Query-indexed ; P2 FF: L3 cache size: 33554432 Algorithm: Query-indexed ; P1 vs P2: byte-equal
+[steps 2026-12-29 01:17:54 CST] steps done
+sorted	16 files	R2A_C_D2__concoct.bin.027.faa .. R2A_C_D2__rf.mb1500_Q.bin.41.faa	55450 proteins	sha256 3b948582385f5e9b38afcd981ce2bcf3e32ce43768327990ff361170ab631e26
+[probe 2026-12-29 01:20:10 CST] arm R6_fm on FM: query r2acd2_sorted --verbose --log
+[probe 2026-12-29 01:22:55 CST] arm R6_fm done: rc=0, 28316 lines, sha256 a86c1dee8a1b2579
+[probe 2026-12-29 01:22:55 CST] arm R7_ff on FF: query r2acd2_sorted --verbose --log
+[probe 2026-12-29 01:24:03 CST] arm R7_ff done: rc=0, 28339 lines, sha256 9e0f9104f3d10553
+[probe 2026-12-29 01:24:03 CST] arm R8_ff_L3_16 on FF: query r2acd2_sorted --verbose --log
+[probe 2026-12-29 01:25:44 CST] arm R8_ff_L3_16 done: rc=0, 28316 lines, sha256 a86c1dee8a1b2579
+[steps2 2026-12-29 01:25:44 CST] R6 FM: L3 cache size: 16777216 Shape=0 Hash_table_size=33554432 load=0.404669 Shape=1 Hash_table_size=33554432 load=0.404024 Algorithm: Double-indexed ; R7 FF: L3 cache size: 33554432 Shape=0 Hash_table_size=33554432 load=0.404669 Shape=1 Hash_table_size=33554432 load=0.404024 Algorithm: Query-indexed ; R6 vs R7: DIFFERENT (275 lines)
+[steps2 2026-12-29 01:25:44 CST] R8 (FF, L3 16 MB) vs R6: byte-equal; L3 cache size: 16777216 Shape=0 Hash_table_size=33554432 load=0.404669 Shape=1 Hash_table_size=33554432 load=0.404024 Algorithm: Double-indexed 
+[steps2 2026-12-29 01:25:45 CST] E1 on FF: inputs aa1e005b0ee1ace7 vs FM aa1e005b0ee1ace7
+[steps2 2026-12-29 01:31:48 CST] E1_ff: same rows as S1; DIAMOND byte-equal to H2_fm_sorted; end=2026-12-29 01:28:02 CST rc=0
+[steps2 2026-12-29 01:31:48 CST] E2_fm: same rows as S1; DIAMOND byte-equal to H2_fm_sorted; end=2026-12-29 01:31:48 CST rc=0
+[steps2 2026-12-29 01:31:48 CST] steps2 done

@@ -1,0 +1,2 @@
+arm=E1_ff mode=sorted input=/home/andrew/runs/diamond_ff_2026-12-29/gate_input start=2026-12-29 01:25:45 CST env=TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2 L3SHIM_BYTES=16777216 LD_PRELOAD=/home/andrew/runs/diamond_ff_2026-12-29/l3shim.so
+end=2026-12-29 01:28:02 CST rc=0

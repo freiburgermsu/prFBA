@@ -1,0 +1,442 @@
+/home/freiburger/Documents/salterns_rollout_local/envs/checkm2/bin/diamond blastp --outfmt 6 --max-target-seqs 1 --query /mnt/hot/magp_diamond_ff_2026-12-29/q/gate_sorted.faa -o /mnt/hot/magp_diamond_ff_2026-12-29/arms/S1v_fm_sorted/out.tsv --threads 8 --db /home/freiburger/Documents/salterns_rollout_local/refdata/checkm2/CheckM2_database/uniref100.KO.1.dmnd --query-cover 80 --subject-cover 80 --id 30 --evalue 1e-05 --block-size 2.0 --tmpdir /mnt/hot/magp_diamond_ff_2026-12-29/arms/S1v_fm_sorted/tmp --verbose --log
+#CPU threads: 8
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+CPU features detected: ssse3 popcnt sse4.1 avx2
+L3 cache size: 16777216
+MAX_SHAPE_LEN=19 SEQ_MASK STRICT_BAND
+Temporary directory: /mnt/hot/magp_diamond_ff_2026-12-29/arms/S1v_fm_sorted/tmp
+#Target sequences to report alignments for: 1
+DP fields: 510
+Opening the database...  [0.119s]
+Database: /home/freiburger/Documents/salterns_rollout_local/refdata/checkm2/CheckM2_database/uniref100.KO.1.dmnd (type: Diamond database, sequences: 6518230, letters: 2584051404)
+Block size = 2000000000
+Current RSS: 71.0 MB, Peak RSS: 71.0 MB
+Opening the input file...  [0.029s]
+Opening the output file...  [0s]
+Current RSS: 95.4 MB, Peak RSS: 95.0 MB
+Loading query sequences... Sequences = 67467, letters = 19965343, average length = 295
+ [0.181s]
+Sequences = 67467, letters = 19965343, average length = 295
+Length sorting queries...  [0.051s]
+Masking queries...  [0.16s]
+Current RSS: 137.8 MB, Peak RSS: 150.8 MB
+Building query seed set... Shape=0 Hash_table_size=33554432 load=0.472214
+Shape=1 Hash_table_size=33554432 load=0.472013
+ [4.427s]
+Seed partition bits = 8
+Algorithm: Double-indexed
+Shape configuration: 111101110111,111011010010111
+Building query histograms...  [0.076s]
+Current RSS: 137.9 MB, Peak RSS: 199.9 MB
+Seeking in database...  [0s]
+Loading reference sequences... Sequences = 5046710, letters = 2000000244, average length = 396
+ [3.702s]
+Current RSS: 2.4 GB, Peak RSS: 2.4 GB
+Length sorting reference...  [4.283s]
+Masking reference...  [14.773s]
+Masked letters: 0
+Initializing dictionary...  [0.003s]
+Initializing temporary storage... Async_buffer() 67467
+ [0s]
+Building reference histograms...  [11.442s]
+Allocating buffers...  [0s]
+Current RSS: 2.5 GB, Peak RSS: 4.7 GB
+Processing query block 1, reference block 1/2, shape 1/2, index chunk 1/4.
+Building reference seed array...  [6.465s]
+Current RSS: 8.2 GB, Peak RSS: 8.2 GB
+Building query seed array...  [0.055s]
+Current RSS: 8.3 GB, Peak RSS: 8.3 GB
+Indexed query seeds = 4716253/19965343 (23.62%), reference seeds = 474035266/2000000244 (23.70%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.385s]
+Current RSS: 8.3 GB, Peak RSS: 8.7 GB
+Masking low complexity seeds...  [0.06s]
+Masked seeds: 1816/2605889 (0.07%)
+Masked positions (query): 8259/19965343 (0.04%)
+Masked positions (target): 672534/2000000244 (0.03%)
+Current RSS: 8.3 GB, Peak RSS: 8.7 GB
+Searching alignments...  [2.78s]
+Current RSS: 8.6 GB, Peak RSS: 8.7 GB
+Deallocating memory...  [0s]
+Current RSS: 8.6 GB, Peak RSS: 8.7 GB
+Processing query block 1, reference block 1/2, shape 1/2, index chunk 2/4.
+Building reference seed array...  [6.742s]
+Current RSS: 8.6 GB, Peak RSS: 8.7 GB
+Building query seed array...  [0.078s]
+Current RSS: 8.6 GB, Peak RSS: 8.7 GB
+Indexed query seeds = 4710453/19965343 (23.59%), reference seeds = 473084301/2000000244 (23.65%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.366s]
+Current RSS: 8.6 GB, Peak RSS: 9.0 GB
+Masking low complexity seeds...  [0.065s]
+Masked seeds: 1864/2602987 (0.07%)
+Masked positions (query): 8416/19965343 (0.04%)
+Masked positions (target): 681958/2000000244 (0.03%)
+Current RSS: 8.6 GB, Peak RSS: 9.0 GB
+Searching alignments...  [2.385s]
+Current RSS: 8.7 GB, Peak RSS: 9.0 GB
+Deallocating memory...  [0s]
+Current RSS: 8.7 GB, Peak RSS: 9.0 GB
+Processing query block 1, reference block 1/2, shape 1/2, index chunk 3/4.
+Building reference seed array...  [6.027s]
+Current RSS: 8.7 GB, Peak RSS: 9.0 GB
+Building query seed array...  [0.065s]
+Current RSS: 8.7 GB, Peak RSS: 9.0 GB
+Indexed query seeds = 4726295/19965343 (23.67%), reference seeds = 474984539/2000000244 (23.75%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.546s]
+Current RSS: 8.7 GB, Peak RSS: 9.2 GB
+Masking low complexity seeds...  [0.069s]
+Masked seeds: 2168/2609753 (0.08%)
+Masked positions (query): 11483/19965343 (0.06%)
+Masked positions (target): 926007/2000000244 (0.05%)
+Current RSS: 8.7 GB, Peak RSS: 9.2 GB
+Searching alignments...  [2.118s]
+Current RSS: 8.8 GB, Peak RSS: 9.2 GB
+Deallocating memory...  [0s]
+Current RSS: 8.8 GB, Peak RSS: 9.2 GB
+Processing query block 1, reference block 1/2, shape 1/2, index chunk 4/4.
+Building reference seed array...  [5.775s]
+Current RSS: 8.8 GB, Peak RSS: 9.2 GB
+Building query seed array...  [0.063s]
+Current RSS: 8.8 GB, Peak RSS: 9.2 GB
+Indexed query seeds = 4704727/19965343 (23.56%), reference seeds = 473016747/2000000244 (23.65%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.849s]
+Current RSS: 8.8 GB, Peak RSS: 9.3 GB
+Masking low complexity seeds...  [0.082s]
+Masked seeds: 1759/2601554 (0.07%)
+Masked positions (query): 8280/19965343 (0.04%)
+Masked positions (target): 677109/2000000244 (0.03%)
+Current RSS: 8.8 GB, Peak RSS: 9.3 GB
+Searching alignments...  [2.521s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Deallocating memory...  [0s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Processing query block 1, reference block 1/2, shape 2/2, index chunk 1/4.
+Building reference seed array...  [7.278s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Building query seed array...  [0.066s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Indexed query seeds = 4657349/19965343 (23.33%), reference seeds = 469003997/2000000244 (23.45%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.94s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Masking low complexity seeds...  [0.092s]
+Masked seeds: 1704/2590560 (0.07%)
+Masked positions (query): 6842/19965343 (0.03%)
+Masked positions (target): 583572/2000000244 (0.03%)
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Searching alignments...  [2.682s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Deallocating memory...  [0s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Processing query block 1, reference block 1/2, shape 2/2, index chunk 2/4.
+Building reference seed array...  [8.87s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Building query seed array...  [0.095s]
+Current RSS: 8.9 GB, Peak RSS: 9.3 GB
+Indexed query seeds = 4652918/19965343 (23.30%), reference seeds = 468641771/2000000244 (23.43%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.915s]
+Current RSS: 8.9 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.084s]
+Masked seeds: 1728/2585868 (0.07%)
+Masked positions (query): 7111/19965343 (0.04%)
+Masked positions (target): 611313/2000000244 (0.03%)
+Current RSS: 8.9 GB, Peak RSS: 9.4 GB
+Searching alignments...  [2.445s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 1/2, shape 2/2, index chunk 3/4.
+Building reference seed array...  [6.804s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.075s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4661286/19965343 (23.35%), reference seeds = 469016381/2000000244 (23.45%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.567s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.069s]
+Masked seeds: 2022/2590011 (0.08%)
+Masked positions (query): 8976/19965343 (0.04%)
+Masked positions (target): 767319/2000000244 (0.04%)
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Searching alignments...  [2.225s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 1/2, shape 2/2, index chunk 4/4.
+Building reference seed array...  [6.194s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.081s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4659125/19965343 (23.34%), reference seeds = 469242273/2000000244 (23.46%)
+Soft masked letters = 20251/19965343 (0.10%), 2791579/2000000244 (0.14%)
+Computing hash join...  [1.86s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.085s]
+Masked seeds: 1735/2588250 (0.07%)
+Masked positions (query): 6931/19965343 (0.03%)
+Masked positions (target): 591753/2000000244 (0.03%)
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Searching alignments...  [2.468s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Current RSS: 9.0 GB, Peak RSS: 9.4 GB
+Deallocating buffers...  [1.215s]
+Clearing query masking...  [0.002s]
+Current RSS: 3.2 GB, Peak RSS: 9.4 GB
+Opening temporary output file...  [0s]
+Computing alignments... Async_buffer.load() 129084072(1.80328 GB, 0.759463 GB on disk)
+Loading trace points...  [4.265s]
+Sorting trace points...  [0.615s]
+Computing partition...  [0.558s]
+Computing alignments...  [43.865s]
+Deallocating buffers...  [1.967s]
+Loading trace points...  [0s]
+ [53.576s]
+Deallocating reference...  [2.257s]
+Loading reference sequences... Sequences = 1471520, letters = 584051160, average length = 396
+ [1.589s]
+Current RSS: 901.6 MB, Peak RSS: 9.4 GB
+Length sorting reference...  [2.389s]
+Masking reference...  [4.224s]
+Masked letters: 0
+Initializing dictionary...  [0.001s]
+Initializing temporary storage... Async_buffer() 67467
+ [0s]
+Building reference histograms...  [4.506s]
+Allocating buffers...  [0s]
+Current RSS: 951.4 MB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 1/2, index chunk 1/4.
+Building reference seed array...  [2.805s]
+Current RSS: 2.6 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.099s]
+Current RSS: 2.7 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4716253/19965343 (23.62%), reference seeds = 138635780/584051160 (23.74%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.661s]
+Current RSS: 2.7 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.051s]
+Masked seeds: 1782/1958301 (0.09%)
+Masked positions (query): 8219/19965343 (0.04%)
+Masked positions (target): 204782/584051160 (0.04%)
+Current RSS: 2.7 GB, Peak RSS: 9.4 GB
+Searching alignments...  [1.082s]
+Current RSS: 2.8 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 2.8 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 1/2, index chunk 2/4.
+Building reference seed array...  [2.438s]
+Current RSS: 2.8 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.093s]
+Current RSS: 2.8 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4710453/19965343 (23.59%), reference seeds = 138335440/584051160 (23.69%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.571s]
+Current RSS: 2.8 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.054s]
+Masked seeds: 1824/1953978 (0.09%)
+Masked positions (query): 8371/19965343 (0.04%)
+Masked positions (target): 213968/584051160 (0.04%)
+Current RSS: 2.8 GB, Peak RSS: 9.4 GB
+Searching alignments...  [0.942s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 1/2, index chunk 3/4.
+Building reference seed array...  [2.607s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.081s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4726295/19965343 (23.67%), reference seeds = 138841783/584051160 (23.77%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.594s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.053s]
+Masked seeds: 2136/1959682 (0.11%)
+Masked positions (query): 11449/19965343 (0.06%)
+Masked positions (target): 290048/584051160 (0.05%)
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Searching alignments...  [0.941s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 1/2, index chunk 4/4.
+Building reference seed array...  [2.458s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.07s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4704727/19965343 (23.56%), reference seeds = 138392795/584051160 (23.70%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.502s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.054s]
+Masked seeds: 1713/1952855 (0.09%)
+Masked positions (query): 8232/19965343 (0.04%)
+Masked positions (target): 210932/584051160 (0.04%)
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Searching alignments...  [0.748s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 2/2, index chunk 1/4.
+Building reference seed array...  [2.264s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.081s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4657349/19965343 (23.33%), reference seeds = 137151848/584051160 (23.48%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.563s]
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.057s]
+Masked seeds: 1669/1935488 (0.09%)
+Masked positions (query): 6802/19965343 (0.03%)
+Masked positions (target): 178785/584051160 (0.03%)
+Current RSS: 2.9 GB, Peak RSS: 9.4 GB
+Searching alignments...  [0.824s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 2/2, index chunk 2/4.
+Building reference seed array...  [2.726s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.081s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4652918/19965343 (23.30%), reference seeds = 137094803/584051160 (23.47%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.477s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.049s]
+Masked seeds: 1704/1931682 (0.09%)
+Masked positions (query): 7078/19965343 (0.04%)
+Masked positions (target): 189721/584051160 (0.03%)
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Searching alignments...  [0.737s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 2/2, index chunk 3/4.
+Building reference seed array...  [2.464s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.076s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4661286/19965343 (23.35%), reference seeds = 137200409/584051160 (23.49%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.53s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.044s]
+Masked seeds: 1980/1932998 (0.10%)
+Masked positions (query): 8931/19965343 (0.04%)
+Masked positions (target): 238678/584051160 (0.04%)
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Searching alignments...  [0.693s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Processing query block 1, reference block 2/2, shape 2/2, index chunk 4/4.
+Building reference seed array...  [2.508s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Building query seed array...  [0.077s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Indexed query seeds = 4659125/19965343 (23.34%), reference seeds = 137249647/584051160 (23.50%)
+Soft masked letters = 20251/19965343 (0.10%), 914106/584051160 (0.16%)
+Computing hash join...  [0.469s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Masking low complexity seeds...  [0.047s]
+Masked seeds: 1688/1933740 (0.09%)
+Masked positions (query): 6881/19965343 (0.03%)
+Masked positions (target): 181738/584051160 (0.03%)
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Searching alignments...  [0.653s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Deallocating memory...  [0s]
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Current RSS: 3.0 GB, Peak RSS: 9.4 GB
+Deallocating buffers...  [0.413s]
+Clearing query masking...  [0.002s]
+Current RSS: 1.3 GB, Peak RSS: 9.4 GB
+Opening temporary output file...  [0s]
+Computing alignments... Async_buffer.load() 40111955(0.560358 GB, 0.250595 GB on disk)
+Loading trace points...  [1.438s]
+Sorting trace points...  [0.182s]
+Computing partition...  [0.133s]
+Computing alignments...  [18.788s]
+Deallocating buffers...  [0.105s]
+Loading trace points...  [0s]
+ [22.278s]
+Deallocating reference...  [0.148s]
+Loading reference sequences... Current RSS: 323.2 MB, Peak RSS: 9.4 GB
+ [0s]
+Deallocating buffers...  [0s]
+Current RSS: 323.2 MB, Peak RSS: 9.4 GB
+Joining output blocks... Loading dictionary...  [0.009s]
+Joining output blocks...  [0.229s]
+ [0.238s]
+Deallocating queries...  [0.003s]
+Current RSS: 304.7 MB, Peak RSS: 9.4 GB
+Loading query sequences...  [0s]
+Closing the input file...  [0.004s]
+Closing the output file...  [0.016s]
+Closing the database...  [0.012s]
+Cleaning up...  [0s]
+Current RSS: 216.5 MB, Peak RSS: 9.4 GB
+Total time = 252.913s
+Hits (filter stage 0) = 1695038635
+Hits (filter stage 1) = 843914152 (49.7873 %)
+Hits (filter stage 2) = 835969098 (99.0585 %)
+Hits (filter stage 3) = 169196027 (20.2395 %)
+Target hits (stage 0) = 62132686
+Target hits (stage 1) = 0
+Target hits (stage 2) = 24289153
+Target hits (stage 3) = 24289153 (0 (0%) with CBS)
+Target hits (stage 4) = 22795048
+Target hits (stage 5) = 22795048
+Target hits (stage 6) = 2540946
+Swipe realignments    = 0
+Matrix adjusts        = 0
+Extensions (8 bit)    = 7303323
+Extensions (16 bit)   = 21981662
+Extensions (32 bit)   = 0
+Overflows (8 bit)     = 0
+Wasted (16 bit)       = 0
+Effort (Extension)    = 51266647
+Effort (Cells)        = 0
+Cells (8 bit)         = 0
+Cells (16 bit)        = 0
+SWIPE tasks           = 507089
+SWIPE tasks (async)   = 3
+Trivial aln           = 0
+Hard queries          = 0
+Gapped filter (targets) = 0
+Gapped filter (hits) stage 1 = 0
+Gapped filter (hits) stage 2 = 0
+Time (Load seed hit targets) = 34.4052s (CPU)
+Time (Sort targets by score) = 3.46508s (CPU)
+Time (Gapped filter)         = 0s (CPU)
+Time (Matrix adjust)         = 0.435996s (CPU)
+Time (Chaining)              = 67.766s (CPU)
+Time (DP target sorting)     = 0s (CPU)
+Time (Query profiles)        = 0s (CPU)
+Time (Smith Waterman)        = 347.775s (CPU)
+Time (Anchored SWIPE Alloc)  = 0s (CPU)
+Time (Anchored SWIPE Sort)   = 0s (CPU)
+Time (Anchored SWIPE Add)    = 0s (CPU)
+Time (Anchored SWIPE Output) = 0s (CPU)
+Time (Anchored SWIPE)        = 0s (CPU)
+Time (Smith Waterman TB)     = 0s (CPU)
+Time (Smith Waterman-32)     = 0s (CPU)
+Time (Traceback)             = 25.9321s (CPU)
+Time (Target parallel)       = 0s (wall)
+Time (Load seed hits)        = 5.70424s (wall)
+Time (Sort seed hits)        = 0.797193s (wall)
+Time (Extension)             = 62.6547s (wall)
+Temporary disk space used (search): 0.759463 GB
+Reported 32698 pairwise alignments, 32698 HSPs.
+32698 queries aligned.
+Current RSS: 216.5 MB, Peak RSS: 9.4 GB

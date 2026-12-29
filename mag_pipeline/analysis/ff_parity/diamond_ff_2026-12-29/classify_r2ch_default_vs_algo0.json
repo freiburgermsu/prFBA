@@ -1,0 +1,86 @@
+{
+ "label": "R2_C_H2O: FM default (query-indexed) vs --algo 0",
+ "queries_a": 13545,
+ "queries_b": 13543,
+ "queries_differing": 16,
+ "classes": {
+  "score": 14,
+  "only_a": 2
+ },
+ "per_genome": {
+  "R2_C_H2O__concoct.bin.058_sub": 3,
+  "R2_C_H2O__concoct.bin.041": 3,
+  "R2_C_H2O__metabat2.bin.041_sub": 2,
+  "R2_C_H2O__metabat2.bin.020_sub": 2,
+  "R2_C_H2O__maxbin2.Bin.025_sub": 2,
+  "R2_C_H2O__metabat2.bin.040": 1,
+  "R2_C_H2O__concoct.bin.079": 1,
+  "R2_C_H2O__concoct.bin.038": 1,
+  "R2_C_H2O__rf.mb1500_Q.bin.13": 1
+ },
+ "examples": {
+  "score": [
+   {
+    "query": "R2_C_H2O__concoct.bin.038\u03a9NODE_95_length_67851_cov_12.148308_25",
+    "a": [
+     "UniRef100_F7PFW4~K02950 bits 271"
+    ],
+    "b": [
+     "UniRef100_B0R8D1~K02950 bits 272"
+    ]
+   },
+   {
+    "query": "R2_C_H2O__concoct.bin.041\u03a9NODE_144_length_57659_cov_19.271032_4",
+    "a": [
+     "UniRef100_A0A0D6BEY6~K00059 bits 132"
+    ],
+    "b": [
+     "UniRef100_A0A0S3P5Z7~K00059 bits 130"
+    ]
+   },
+   {
+    "query": "R2_C_H2O__concoct.bin.041\u03a9NODE_16_length_160546_cov_19.867771_84",
+    "a": [
+     "UniRef100_C7P000~K00611 bits 445"
+    ],
+    "b": [
+     "UniRef100_A0A1U7EZJ6~K00611 bits 425"
+    ]
+   },
+   {
+    "query": "R2_C_H2O__concoct.bin.041\u03a9NODE_66_length_77635_cov_20.777275_22",
+    "a": [
+     "UniRef100_C7NW57~K00640 bits 200"
+    ],
+    "b": [
+     "UniRef100_D2RRZ2~K00640 bits 202"
+    ]
+   },
+   {
+    "query": "R2_C_H2O__concoct.bin.058_sub\u03a9NODE_102_length_66614_cov_7.207815_1",
+    "a": [
+     "UniRef100_K0FSK5~K00175 bits 149"
+    ],
+    "b": [
+     "UniRef100_L0IL13~K00175 bits 140"
+    ]
+   }
+  ],
+  "only_a": [
+   {
+    "query": "R2_C_H2O__metabat2.bin.020_sub\u03a9NODE_4834_length_7110_cov_8.239009_6",
+    "a": [
+     "UniRef100_Q5V0B0~K22221 bits 57.8"
+    ],
+    "b": []
+   },
+   {
+    "query": "R2_C_H2O__metabat2.bin.020_sub\u03a9NODE_5274_length_6671_cov_7.673747_4",
+    "a": [
+     "UniRef100_B1ZT44~K07636 bits 106"
+    ],
+    "b": []
+   }
+  ]
+ }
+}

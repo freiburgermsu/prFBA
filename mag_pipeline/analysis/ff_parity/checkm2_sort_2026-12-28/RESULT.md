@@ -5,6 +5,13 @@ Criteria: `VALIDATION_CRITERIA.md`, committed at 9:21 PM (31cfbbb) before any ar
 Replication: `VALIDATION_CRITERIA_REPLICATION.md`, committed at 9:53 PM (484b988) before it ran.
 Step 6's call: `VALIDATION_CRITERIA_STEP6.md`, committed at 10:22 PM (001d4bb) before it ran.
 
+## Update 2026-12-29 (1:32 AM CST): step 6's difference explained and fixed
+
+See `../diamond_ff_2026-12-29/RESULT.md`.
+- **Cause.** DIAMOND picks its seed search from the CPU's L3 cache size: 16 MB on FM, 32 MB on FF. That changes the search for query tables of exactly 32 MB, which covers the step-6 call below.
+- **Fix.** Pinning the L3 value DIAMOND sees to FM's 16 MB, together with this note's recipe, gives FM's step-6 report and DIAMOND file on FF (E1); on FM it changes nothing.
+- **What is superseded.** The bottom line below, written before that test, still says step 6 differs on FF. That is now true only without the pin.
+
 ## Bottom line
 
 **CheckM2 cannot move to FF for work that must match FM's numbers:** the pinned refine-first lanes, and anything compared with production.

@@ -60,3 +60,20 @@ For each detected genome G in a profile (joint, and the GTDB-only profile, where
 5. Report: `RESULT.md` + `.pdf`. Tell the manuscript session whether pool, greedy, A1 credit or clearinghouse contigs searched changed, and give the new read-profile numbers.
 
 If E1 or E2 fails, nothing is written into any run, and the result goes to Andrew.
+
+## Amendment 1 (2026-12-29 CST, while writing the tests, before the gate ran and before any result)
+
+The plan contradicts itself.
+- "Where it applies" declares a `sylph_pick` column in `read_taxonomy.tsv` and a `tie_rule` block in reads.joint, with rows moved and share moved.
+- These record which twin sylph picked, and that pick is the arbitrary part.
+- So between the gate pair they must differ whenever sylph picked differently, and E1 as written ("identical ... apart from times and paths") could not pass.
+
+The design stays as declared. E1 and E2 are made exact about what must match:
+- **E1:** `read_taxonomy.tsv` of the two runs is equal on every column except `sylph_pick`. reads.joint is equal apart from times, paths and `tie_rule`.
+  - Inside `tie_rule`, both runs have the same rule, `applied` and `rows`.
+  - The same tie groups, with the same canonical genomes, take part in each run.
+  - Only how they split between `moved`, `kept_canonical` and `canonical_present` may differ.
+  - `ties.tsv` is provenance: it may differ in the same way, and in nothing else.
+- **E2:** "the same canonical rows" means every `read_taxonomy.tsv` column except `sylph_pick`.
+
+The plan's step 5 says every counted case is recorded. So `ties.tsv` lists every row of both profiles, one event per row: moved, kept_canonical, canonical_present, no_query_row or no_tie. `tie_rule` counts each kind.

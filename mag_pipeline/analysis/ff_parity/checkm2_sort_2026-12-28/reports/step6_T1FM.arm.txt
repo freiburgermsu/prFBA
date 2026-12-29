@@ -1,0 +1,2 @@
+arm=T1FM mode=sorted input=/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged/recruit/qc/input start=2026-12-28 22:32:35 CST env=TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2
+end=2026-12-28 22:53:13 CST rc=0

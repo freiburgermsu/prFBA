@@ -1,0 +1,23 @@
+criterion S-L: PASS
+criterion S-C: FAIL
+
+S1 vs S2 (S-L): same rows True (bytes True); rows differing 0; DIAMOND file equal True
+  max |diff|: 
+
+S3 vs S1 (S-C): same rows False (bytes False); rows differing 11; DIAMOND file equal False
+  max |diff|: Completeness_General 0.65, Contamination 0.46, Completeness_Specific 0.39, completeness_used 0.65
+
+S1 vs FM_stock (recipe vs production (FM stock)): same rows False (bytes False); rows differing 1; DIAMOND file equal False
+  max |diff|: Completeness_Specific 0.07
+
+FF_stock vs FM_stock (the known difference): same rows False (bytes False); rows differing 12; DIAMOND file equal False
+  max |diff|: Completeness_General 0.65, Contamination 0.46, Completeness_Specific 0.39, completeness_used 0.65
+
+step-6 gate, MAGs reverted under each report: S1: ['R2_restored_D_shore__maxbin2.Bin.024', 'R2_restored_D_shore__metabat2.bin.015', 'R2_restored_D_shore__metabat2.bin.022', 'R2_restored_D_shore__rf.cc1000_Q.cc.77']; S2: ['R2_restored_D_shore__maxbin2.Bin.024', 'R2_restored_D_shore__metabat2.bin.015', 'R2_restored_D_shore__metabat2.bin.022', 'R2_restored_D_shore__rf.cc1000_Q.cc.77']; S3: ['R2_restored_D_shore__maxbin2.Bin.024', 'R2_restored_D_shore__metabat2.bin.015', 'R2_restored_D_shore__metabat2.bin.022', 'R2_restored_D_shore__rf.cc1000_Q.cc.77']; FM_stock: ['R2_restored_D_shore__maxbin2.Bin.024', 'R2_restored_D_shore__metabat2.bin.015', 'R2_restored_D_shore__metabat2.bin.022', 'R2_restored_D_shore__rf.cc1000_Q.cc.77']; FF_stock: ['R2_restored_D_shore__maxbin2.Bin.024', 'R2_restored_D_shore__metabat2.bin.015', 'R2_restored_D_shore__metabat2.bin.022', 'R2_restored_D_shore__rf.cc1000_Q.cc.77']
+gate decisions that differ from FM stock (production): {"S1": [], "S2": [], "S3": [], "FM_stock": [], "FF_stock": []}
+
+contamination rise per reverted-or-close MAG (d_contamination by report):
+  R2_restored_D_shore__maxbin2.Bin.024: S1 +2.20, S2 +2.20, S3 +1.74, FM_stock +2.20, FF_stock +1.74
+  R2_restored_D_shore__metabat2.bin.015: S1 +19.33, S2 +19.33, S3 +19.54, FM_stock +19.33, FF_stock +19.54
+  R2_restored_D_shore__metabat2.bin.022: S1 +1.62, S2 +1.62, S3 +1.62, FM_stock +1.62, FF_stock +1.62
+  R2_restored_D_shore__rf.cc1000_Q.cc.77: S1 +1.31, S2 +1.31, S3 +1.05, FM_stock +1.31, FF_stock +1.05

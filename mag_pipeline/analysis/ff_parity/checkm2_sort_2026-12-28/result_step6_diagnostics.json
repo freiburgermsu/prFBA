@@ -1,0 +1,37 @@
+{
+ "what": "step-6 diagnostics (not criteria): T1* = recipe at 1 thread; LMFF = FF recipe arm with FM's libm.so.6 (glibc 2.39-0ubuntu8.12) via LD_LIBRARY_PATH; FF's own is 8.14",
+ "results": {
+  "T1FM_vs_S1": {
+   "same_rows": true,
+   "diamond_bytes_equal": true,
+   "rows_differ": 0
+  },
+  "T1FF_vs_S3": {
+   "same_rows": true,
+   "diamond_bytes_equal": true,
+   "rows_differ": 0
+  },
+  "T1FF_vs_T1FM": {
+   "same_rows": false,
+   "diamond_bytes_equal": false,
+   "rows_differ": 11
+  },
+  "LMFF_vs_S3": {
+   "same_rows": true,
+   "diamond_bytes_equal": true,
+   "rows_differ": 0
+  },
+  "LMFF_vs_S1": {
+   "same_rows": false,
+   "diamond_bytes_equal": false,
+   "rows_differ": 11
+  }
+ },
+ "diamond_lines_differing_FM_vs_FF": 248,
+ "diamond_lines_total_FM": 32698,
+ "protein_files_equal_FM_FF": true,
+ "diamond_binary_simd_paths": [
+  "SSE4.1",
+  "AVX2"
+ ]
+}

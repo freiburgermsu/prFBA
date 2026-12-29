@@ -116,7 +116,7 @@ Checked before the deletion:
 - Recorded where it is used:
   - Of the manuscript's numbers, only row 3 of tab:mergechecks comes from `.rf` ("1,274 ... equal apart from labels, 1,263 of them linked", in `gate_R2D/merged_vs_control.{json,txt}`). Row 4 ("Steps 6 and 7 equal an earlier run of the same design apart from labels") rests on `lane_vs_pinned_reuse.txt`; against `.rf`, step 7 differs through 1914406.3 (`lane_vs_rf1227.txt`).
   - The manuscript session (prfba-paper-e7) answered at about 9:10 PM that it needs nothing re-derived from `.rf`.
-  - The slides read only `gate_R2D/merged_vs_control.json`, not the run (`presentations/rf_merge_constants.py`).
+  - The slides read only `gate_R2D/merged_vs_control.json`, not the run (`presentations/rf_merge_constants.py`, checked by this session). Unlike the first round, the slides session did not confirm: after the 12-28 session restart it could not be identified among the peers. The rule above (both sessions confirm) was therefore met only for the manuscript, and the slides check rests on the code.
   - The label-rewrite trial is in `HEADER_PASS_REPORT.md` and `gate_R2D/headerC_vs_control.json`; the 12-27 prep and plan were superseded by `.rf_prep` and `.rf_plan`.
 - Hash manifests of every file, written at 9:09 PM (`gate_R2D/hash_manifests/`):
   - `rf_1227.tsv.gz` (24,638 files; it follows the run folder's links into /mnt/hot);

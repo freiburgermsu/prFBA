@@ -1,0 +1,9 @@
+{
+ "S1": "/mnt/hot/magp_checkm2_parity_s6_2026-12-28/S1/out",
+ "S2": "/home/freiburger/magp_scratch/checkm2_parity_s6_2026-12-28/S2/out",
+ "S3": "/mnt/hot/magp_checkm2_parity_s6_2026-12-28/FF_S3/out",
+ "FM_stock": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged/recruit/qc/checkm2/out",
+ "FF_stock": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_ffcheck/recruit/qc/checkm2/out",
+ "before_after": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged/recruit/qc/before_after.tsv",
+ "gate": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged/recruit/qc/gate.json"
+}

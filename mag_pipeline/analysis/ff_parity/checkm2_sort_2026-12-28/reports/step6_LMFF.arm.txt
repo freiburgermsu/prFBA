@@ -1,0 +1,2 @@
+arm=LMFF mode=sorted input=/home/andrew/runs/checkm2_parity_s6_2026-12-28/bins start=2026-12-28 22:54:18 CST env=TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2 LD_LIBRARY_PATH=/home/andrew/runs/checkm2_parity_s6_2026-12-28/fmlib
+end=2026-12-28 22:56:05 CST rc=0

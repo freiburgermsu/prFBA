@@ -1,0 +1,937 @@
+{
+ "arms": {
+  "S1": "/mnt/hot/magp_checkm2_parity_s6_2026-12-28/S1/out",
+  "S2": "/home/freiburger/magp_scratch/checkm2_parity_s6_2026-12-28/S2/out",
+  "S3": "/mnt/hot/magp_checkm2_parity_s6_2026-12-28/FF_S3/out",
+  "FM_stock": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged/recruit/qc/checkm2/out",
+  "FF_stock": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_ffcheck/recruit/qc/checkm2/out"
+ },
+ "gate_limits": {
+  "max_completeness_drop": 2.0,
+  "max_contamination_rise": 1.0,
+  "q_weight": 5.0
+ },
+ "pairs": [
+  {
+   "a": "S1",
+   "b": "S2",
+   "bytes_equal": true,
+   "content_equal": true,
+   "n_a": 18,
+   "n_b": 18,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 0,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.0,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.0
+   },
+   "threshold_crossings": [],
+   "examples": [],
+   "chunks": {
+    "n_a": 1,
+    "n_b": 1,
+    "genome_sets_equal": [
+     true
+    ],
+    "files_equal": [
+     true
+    ]
+   },
+   "what": "S-L"
+  },
+  {
+   "a": "S3",
+   "b": "S1",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 18,
+   "n_b": 18,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 11,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.6500000000000057,
+    "Contamination": 0.45999999999999996,
+    "Completeness_Specific": 0.39000000000000057,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.6500000000000057
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2_restored_D_shore__concoct.bin.011_sub",
+     "Completeness_Specific": [
+      "82.91",
+      "82.93"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__concoct.bin.015_sub",
+     "Completeness_General": [
+      "90.76",
+      "90.11"
+     ],
+     "Completeness_Specific": [
+      "88.8",
+      "88.82"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__concoct.bin.056_sub",
+     "Completeness_General": [
+      "61.83",
+      "61.97"
+     ],
+     "Completeness_Specific": [
+      "70.39",
+      "70.29"
+     ],
+     "Contamination": [
+      "11.64",
+      "11.66"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__maxbin2.Bin.024",
+     "Completeness_Specific": [
+      "94.36",
+      "93.97"
+     ],
+     "Contamination": [
+      "5.57",
+      "6.03"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__maxbin2.Bin.051",
+     "Completeness_General": [
+      "99.06",
+      "98.98"
+     ],
+     "Completeness_Specific": [
+      "99.92",
+      "99.93"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 1,
+    "n_b": 1,
+    "genome_sets_equal": [
+     true
+    ],
+    "files_equal": [
+     false
+    ]
+   },
+   "what": "S-C"
+  },
+  {
+   "a": "S1",
+   "b": "FM_stock",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 18,
+   "n_b": 18,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 1,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.07000000000000028,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.0
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2_restored_D_shore__metabat2.bin.023_sub",
+     "Completeness_Specific": [
+      "56.09",
+      "56.02"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 1,
+    "n_b": 1,
+    "genome_sets_equal": [
+     true
+    ],
+    "files_equal": [
+     false
+    ]
+   },
+   "what": "recipe vs production (FM stock)"
+  },
+  {
+   "a": "FF_stock",
+   "b": "FM_stock",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 18,
+   "n_b": 18,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 12,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.6500000000000057,
+    "Contamination": 0.45999999999999996,
+    "Completeness_Specific": 0.39000000000000057,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.6500000000000057
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2_restored_D_shore__concoct.bin.011_sub",
+     "Completeness_Specific": [
+      "82.91",
+      "82.93"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__concoct.bin.015_sub",
+     "Completeness_General": [
+      "90.76",
+      "90.11"
+     ],
+     "Completeness_Specific": [
+      "88.8",
+      "88.82"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__concoct.bin.056_sub",
+     "Completeness_General": [
+      "61.83",
+      "61.97"
+     ],
+     "Completeness_Specific": [
+      "70.39",
+      "70.29"
+     ],
+     "Contamination": [
+      "11.64",
+      "11.66"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__maxbin2.Bin.024",
+     "Completeness_Specific": [
+      "94.36",
+      "93.97"
+     ],
+     "Contamination": [
+      "5.57",
+      "6.03"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__maxbin2.Bin.051",
+     "Completeness_General": [
+      "99.06",
+      "98.98"
+     ],
+     "Completeness_Specific": [
+      "99.92",
+      "99.93"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 1,
+    "n_b": 1,
+    "genome_sets_equal": [
+     true
+    ],
+    "files_equal": [
+     false
+    ]
+   },
+   "what": "the known difference"
+  }
+ ],
+ "criteria": {
+  "S-L": true,
+  "S-C": false
+ },
+ "gate": {
+  "S1": {
+   "R2_restored_D_shore__concoct.bin.011_sub": {
+    "completeness_after": 77.42,
+    "contamination_after": 9.7,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.015_sub": {
+    "completeness_after": 90.11,
+    "contamination_after": 17.05,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.056_sub": {
+    "completeness_after": 61.97,
+    "contamination_after": 11.66,
+    "d_completeness": 0.14,
+    "d_contamination": 0.02,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.024": {
+    "completeness_after": 90.34,
+    "contamination_after": 6.03,
+    "d_completeness": 16.99,
+    "d_contamination": 2.2,
+    "reverted": true
+   },
+   "R2_restored_D_shore__maxbin2.Bin.031": {
+    "completeness_after": 97.69,
+    "contamination_after": 0.96,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.051": {
+    "completeness_after": 98.98,
+    "contamination_after": 0.68,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.005": {
+    "completeness_after": 99.04,
+    "contamination_after": 0.48,
+    "d_completeness": 4.82,
+    "d_contamination": 0.25,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.006_sub": {
+    "completeness_after": 100.0,
+    "contamination_after": 3.37,
+    "d_completeness": 0.0,
+    "d_contamination": -0.17,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.015": {
+    "completeness_after": 87.87,
+    "contamination_after": 22.19,
+    "d_completeness": 17.18,
+    "d_contamination": 19.33,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.022": {
+    "completeness_after": 96.44,
+    "contamination_after": 3.21,
+    "d_completeness": 1.38,
+    "d_contamination": 1.62,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.023_sub": {
+    "completeness_after": 51.18,
+    "contamination_after": 0.1,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.031_sub": {
+    "completeness_after": 95.52,
+    "contamination_after": 27.44,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.038": {
+    "completeness_after": 88.0,
+    "contamination_after": 3.09,
+    "d_completeness": 1.47,
+    "d_contamination": 0.15,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.045_sub": {
+    "completeness_after": 82.88,
+    "contamination_after": 0.99,
+    "d_completeness": 22.79,
+    "d_contamination": 0.37,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.053_sub": {
+    "completeness_after": 99.96,
+    "contamination_after": 4.42,
+    "d_completeness": 0.51,
+    "d_contamination": 0.23,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.059": {
+    "completeness_after": 99.9,
+    "contamination_after": 11.01,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__rf.cc1000_Q.cc.77": {
+    "completeness_after": 90.8,
+    "contamination_after": 8.35,
+    "d_completeness": 1.85,
+    "d_contamination": 1.31,
+    "reverted": true
+   },
+   "R2_restored_D_shore__rf.mx1000_Q.Bin.046": {
+    "completeness_after": 90.48,
+    "contamination_after": 1.28,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   }
+  },
+  "S2": {
+   "R2_restored_D_shore__concoct.bin.011_sub": {
+    "completeness_after": 77.42,
+    "contamination_after": 9.7,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.015_sub": {
+    "completeness_after": 90.11,
+    "contamination_after": 17.05,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.056_sub": {
+    "completeness_after": 61.97,
+    "contamination_after": 11.66,
+    "d_completeness": 0.14,
+    "d_contamination": 0.02,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.024": {
+    "completeness_after": 90.34,
+    "contamination_after": 6.03,
+    "d_completeness": 16.99,
+    "d_contamination": 2.2,
+    "reverted": true
+   },
+   "R2_restored_D_shore__maxbin2.Bin.031": {
+    "completeness_after": 97.69,
+    "contamination_after": 0.96,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.051": {
+    "completeness_after": 98.98,
+    "contamination_after": 0.68,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.005": {
+    "completeness_after": 99.04,
+    "contamination_after": 0.48,
+    "d_completeness": 4.82,
+    "d_contamination": 0.25,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.006_sub": {
+    "completeness_after": 100.0,
+    "contamination_after": 3.37,
+    "d_completeness": 0.0,
+    "d_contamination": -0.17,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.015": {
+    "completeness_after": 87.87,
+    "contamination_after": 22.19,
+    "d_completeness": 17.18,
+    "d_contamination": 19.33,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.022": {
+    "completeness_after": 96.44,
+    "contamination_after": 3.21,
+    "d_completeness": 1.38,
+    "d_contamination": 1.62,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.023_sub": {
+    "completeness_after": 51.18,
+    "contamination_after": 0.1,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.031_sub": {
+    "completeness_after": 95.52,
+    "contamination_after": 27.44,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.038": {
+    "completeness_after": 88.0,
+    "contamination_after": 3.09,
+    "d_completeness": 1.47,
+    "d_contamination": 0.15,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.045_sub": {
+    "completeness_after": 82.88,
+    "contamination_after": 0.99,
+    "d_completeness": 22.79,
+    "d_contamination": 0.37,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.053_sub": {
+    "completeness_after": 99.96,
+    "contamination_after": 4.42,
+    "d_completeness": 0.51,
+    "d_contamination": 0.23,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.059": {
+    "completeness_after": 99.9,
+    "contamination_after": 11.01,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__rf.cc1000_Q.cc.77": {
+    "completeness_after": 90.8,
+    "contamination_after": 8.35,
+    "d_completeness": 1.85,
+    "d_contamination": 1.31,
+    "reverted": true
+   },
+   "R2_restored_D_shore__rf.mx1000_Q.Bin.046": {
+    "completeness_after": 90.48,
+    "contamination_after": 1.28,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   }
+  },
+  "S3": {
+   "R2_restored_D_shore__concoct.bin.011_sub": {
+    "completeness_after": 77.42,
+    "contamination_after": 9.7,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.015_sub": {
+    "completeness_after": 90.76,
+    "contamination_after": 17.05,
+    "d_completeness": 0.65,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.056_sub": {
+    "completeness_after": 61.83,
+    "contamination_after": 11.64,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.024": {
+    "completeness_after": 90.34,
+    "contamination_after": 5.57,
+    "d_completeness": 16.99,
+    "d_contamination": 1.74,
+    "reverted": true
+   },
+   "R2_restored_D_shore__maxbin2.Bin.031": {
+    "completeness_after": 97.69,
+    "contamination_after": 0.96,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.051": {
+    "completeness_after": 99.06,
+    "contamination_after": 0.68,
+    "d_completeness": 0.08,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.005": {
+    "completeness_after": 99.04,
+    "contamination_after": 0.48,
+    "d_completeness": 4.82,
+    "d_contamination": 0.25,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.006_sub": {
+    "completeness_after": 100.0,
+    "contamination_after": 3.4,
+    "d_completeness": 0.0,
+    "d_contamination": -0.14,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.015": {
+    "completeness_after": 87.87,
+    "contamination_after": 22.4,
+    "d_completeness": 17.18,
+    "d_contamination": 19.54,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.022": {
+    "completeness_after": 96.44,
+    "contamination_after": 3.21,
+    "d_completeness": 1.38,
+    "d_contamination": 1.62,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.023_sub": {
+    "completeness_after": 51.18,
+    "contamination_after": 0.1,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.031_sub": {
+    "completeness_after": 95.52,
+    "contamination_after": 27.44,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.038": {
+    "completeness_after": 88.22,
+    "contamination_after": 3.09,
+    "d_completeness": 1.69,
+    "d_contamination": 0.15,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.045_sub": {
+    "completeness_after": 82.88,
+    "contamination_after": 0.99,
+    "d_completeness": 22.79,
+    "d_contamination": 0.37,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.053_sub": {
+    "completeness_after": 99.96,
+    "contamination_after": 4.42,
+    "d_completeness": 0.51,
+    "d_contamination": 0.23,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.059": {
+    "completeness_after": 99.9,
+    "contamination_after": 11.01,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__rf.cc1000_Q.cc.77": {
+    "completeness_after": 90.72,
+    "contamination_after": 8.09,
+    "d_completeness": 1.77,
+    "d_contamination": 1.05,
+    "reverted": true
+   },
+   "R2_restored_D_shore__rf.mx1000_Q.Bin.046": {
+    "completeness_after": 90.48,
+    "contamination_after": 1.28,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   }
+  },
+  "FM_stock": {
+   "R2_restored_D_shore__concoct.bin.011_sub": {
+    "completeness_after": 77.42,
+    "contamination_after": 9.7,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.015_sub": {
+    "completeness_after": 90.11,
+    "contamination_after": 17.05,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.056_sub": {
+    "completeness_after": 61.97,
+    "contamination_after": 11.66,
+    "d_completeness": 0.14,
+    "d_contamination": 0.02,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.024": {
+    "completeness_after": 90.34,
+    "contamination_after": 6.03,
+    "d_completeness": 16.99,
+    "d_contamination": 2.2,
+    "reverted": true
+   },
+   "R2_restored_D_shore__maxbin2.Bin.031": {
+    "completeness_after": 97.69,
+    "contamination_after": 0.96,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.051": {
+    "completeness_after": 98.98,
+    "contamination_after": 0.68,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.005": {
+    "completeness_after": 99.04,
+    "contamination_after": 0.48,
+    "d_completeness": 4.82,
+    "d_contamination": 0.25,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.006_sub": {
+    "completeness_after": 100.0,
+    "contamination_after": 3.37,
+    "d_completeness": 0.0,
+    "d_contamination": -0.17,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.015": {
+    "completeness_after": 87.87,
+    "contamination_after": 22.19,
+    "d_completeness": 17.18,
+    "d_contamination": 19.33,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.022": {
+    "completeness_after": 96.44,
+    "contamination_after": 3.21,
+    "d_completeness": 1.38,
+    "d_contamination": 1.62,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.023_sub": {
+    "completeness_after": 51.18,
+    "contamination_after": 0.1,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.031_sub": {
+    "completeness_after": 95.52,
+    "contamination_after": 27.44,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.038": {
+    "completeness_after": 88.0,
+    "contamination_after": 3.09,
+    "d_completeness": 1.47,
+    "d_contamination": 0.15,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.045_sub": {
+    "completeness_after": 82.88,
+    "contamination_after": 0.99,
+    "d_completeness": 22.79,
+    "d_contamination": 0.37,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.053_sub": {
+    "completeness_after": 99.96,
+    "contamination_after": 4.42,
+    "d_completeness": 0.51,
+    "d_contamination": 0.23,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.059": {
+    "completeness_after": 99.9,
+    "contamination_after": 11.01,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__rf.cc1000_Q.cc.77": {
+    "completeness_after": 90.8,
+    "contamination_after": 8.35,
+    "d_completeness": 1.85,
+    "d_contamination": 1.31,
+    "reverted": true
+   },
+   "R2_restored_D_shore__rf.mx1000_Q.Bin.046": {
+    "completeness_after": 90.48,
+    "contamination_after": 1.28,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   }
+  },
+  "FF_stock": {
+   "R2_restored_D_shore__concoct.bin.011_sub": {
+    "completeness_after": 77.42,
+    "contamination_after": 9.7,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.015_sub": {
+    "completeness_after": 90.76,
+    "contamination_after": 17.05,
+    "d_completeness": 0.65,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__concoct.bin.056_sub": {
+    "completeness_after": 61.83,
+    "contamination_after": 11.64,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.024": {
+    "completeness_after": 90.34,
+    "contamination_after": 5.57,
+    "d_completeness": 16.99,
+    "d_contamination": 1.74,
+    "reverted": true
+   },
+   "R2_restored_D_shore__maxbin2.Bin.031": {
+    "completeness_after": 97.69,
+    "contamination_after": 0.96,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__maxbin2.Bin.051": {
+    "completeness_after": 99.06,
+    "contamination_after": 0.68,
+    "d_completeness": 0.08,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.005": {
+    "completeness_after": 99.04,
+    "contamination_after": 0.48,
+    "d_completeness": 4.82,
+    "d_contamination": 0.25,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.006_sub": {
+    "completeness_after": 100.0,
+    "contamination_after": 3.4,
+    "d_completeness": 0.0,
+    "d_contamination": -0.14,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.015": {
+    "completeness_after": 87.87,
+    "contamination_after": 22.4,
+    "d_completeness": 17.18,
+    "d_contamination": 19.54,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.022": {
+    "completeness_after": 96.44,
+    "contamination_after": 3.21,
+    "d_completeness": 1.38,
+    "d_contamination": 1.62,
+    "reverted": true
+   },
+   "R2_restored_D_shore__metabat2.bin.023_sub": {
+    "completeness_after": 51.18,
+    "contamination_after": 0.1,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.031_sub": {
+    "completeness_after": 95.52,
+    "contamination_after": 27.44,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.038": {
+    "completeness_after": 88.22,
+    "contamination_after": 3.09,
+    "d_completeness": 1.69,
+    "d_contamination": 0.15,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.045_sub": {
+    "completeness_after": 82.88,
+    "contamination_after": 0.99,
+    "d_completeness": 22.79,
+    "d_contamination": 0.37,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.053_sub": {
+    "completeness_after": 99.96,
+    "contamination_after": 4.42,
+    "d_completeness": 0.51,
+    "d_contamination": 0.23,
+    "reverted": false
+   },
+   "R2_restored_D_shore__metabat2.bin.059": {
+    "completeness_after": 99.9,
+    "contamination_after": 11.01,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   },
+   "R2_restored_D_shore__rf.cc1000_Q.cc.77": {
+    "completeness_after": 90.72,
+    "contamination_after": 8.09,
+    "d_completeness": 1.77,
+    "d_contamination": 1.05,
+    "reverted": true
+   },
+   "R2_restored_D_shore__rf.mx1000_Q.Bin.046": {
+    "completeness_after": 90.48,
+    "contamination_after": 1.28,
+    "d_completeness": 0.0,
+    "d_contamination": 0.0,
+    "reverted": false
+   }
+  }
+ },
+ "gate_decisions_differ_from_FM_stock": {
+  "S1": [],
+  "S2": [],
+  "S3": [],
+  "FM_stock": [],
+  "FF_stock": []
+ }
+}

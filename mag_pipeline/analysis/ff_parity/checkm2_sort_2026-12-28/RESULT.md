@@ -1,8 +1,17 @@
 # CheckM2 parity between FM and FF: result
 
-Test run 2026-12-28, 9:21 to 9:52 PM CST, by the MAG pipeline session.
+Tests run 2026-12-28 by the MAG pipeline session: the first from 9:21 to 9:52 PM CST, the replication from 9:54 to 10:15 PM, step 6's call from 10:22 to 10:31 PM and its diagnostics until 10:56 PM.
 Criteria: `VALIDATION_CRITERIA.md`, committed at 9:21 PM (31cfbbb) before any arm ran.
-Replication: `VALIDATION_CRITERIA_REPLICATION.md`, committed at 9:53 PM (484b988) before it ran; result below.
+Replication: `VALIDATION_CRITERIA_REPLICATION.md`, committed at 9:53 PM (484b988) before it ran.
+Step 6's call: `VALIDATION_CRITERIA_STEP6.md`, committed at 10:22 PM (001d4bb) before it ran.
+
+## Bottom line
+
+**CheckM2 still cannot move to FF.**
+- **Pool QC (many small bins).** The recipe gives FF exactly FM's numbers; replication passed.
+- **Step 6's call (MAG-sized genomes, one DIAMOND chunk).** FF still differs from FM with the recipe (S-C FAIL): DIAMOND returns different hits on FF from the same protein files, in the same order, at 1 thread as at 8. The cause is not found.
+- **So the FF split stays as it is:** CheckM2 and GUNC on FM.
+- **What the recipe does fix** is FM's own dependence on the file system: with it, FM's two file systems gave the same values on all three inputs (byte-equal reports except for row order). Whether to adopt it for that reason alone is Andrew's call.
 
 ## Verdict
 
@@ -21,6 +30,12 @@ The verdict stands as declared. The replication on a second sample declared "sam
 - FF and FM give the same rows (all 4,010 bins with values, every value equal);
 - FM's two file systems give the same rows;
 - the 17 DIAMOND chunk files are byte-equal in both pairs.
+
+**Step 6's call (gate sample, 18 MAGs, one DIAMOND chunk), 10:22 to 10:31 PM: S-L PASS, S-C FAIL.**
+- FM on its two file systems gives the same rows and a byte-equal DIAMOND file.
+- FF with the recipe differs from FM in 11 of the 18 reports (contamination by up to 0.46, completeness by up to 0.65) and in 248 of 32,698 DIAMOND lines.
+- FF's recipe run gives exactly the values of FF's own stock run (`.rf_ffcheck`).
+- Guard deviation: FF's arm was started with a 30 GB memory guard, not the declared 75 GB; FF had 88 GB available, so the declared guard would also have passed.
 
 ## First test: results
 
@@ -58,13 +73,31 @@ Against the lane's stock report, the recipe changes 8 of 4,010 bins:
 
 Times: R1 10.4 min and R2 10.3 min on FM, R3 6.7 min on FF (with four FF lanes running there).
 
+## Step 6's call: results
+
+| Report | Contamination rise, `maxbin2.Bin.024` | `rf.cc1000_Q.cc.77` | `metabat2.bin.015` | MAGs reverted by the gate |
+|---|---|---|---|---|
+| FM stock (production), S1 and S2 (recipe, FM) | +2.20 | +1.31 | +19.33 | the same 4 |
+| FF stock and S3 (recipe, FF) | +1.74 | +1.05 | +19.54 | the same 4 |
+
+The gate reverts at a contamination rise above 1.0 or a completeness drop above 2.0. No decision changes in this sample, but `rf.cc1000_Q.cc.77` comes within 0.05 of the limit on FF, so a decision can flip elsewhere.
+
+**Diagnostics** (after the verdict, not criteria; `result_step6_diagnostics.json`):
+- The 18 protein files that Prodigal writes are byte-equal on FM and FF.
+- With 1 thread instead of 8, each machine reproduces its own 8-thread result exactly, and FM and FF still differ by the same 248 DIAMOND lines.
+- FF run with FM's `libm.so.6` (glibc 2.39-0ubuntu8.12; FF's own is 8.14) gives FF's result unchanged.
+- The DIAMOND 2.1.11 binary has only SSE4.1 and AVX2 code paths, and both CPUs take AVX2.
+
+Untested candidates are machine properties that DIAMOND reads itself, such as the number of CPUs (64 on FM against 32 on FF) or the memory size, or differences in the CPUs' instruction behavior.
+Pool bins, by contrast, gave byte-equal DIAMOND files on both machines (30 chunks over two samples). Whatever differs shows up on MAG-sized genomes and not on the small pool bins.
+
 ## What this shows
 
 1. **The listing order is the main cause, even on FM alone.**
    - Stock CheckM2 run on FM's / (A0) and on FM's /mnt/hot (production) builds different chunks, and 3 bins change.
    - With the listing sorted (A1, A2), both file systems build the same chunks, the DIAMOND output is byte-equal, and every value matches.
    - Production is consistent today only because every refine-first lane writes its pool on /mnt/hot. ext4 orders a directory by a hash of the file names that is seeded per file system, so the same names in another folder of the same file system come out in the same order.
-2. **DIAMOND is machine-independent.** Given the same chunks, all 13 DIAMOND result files are byte-equal between FF's 7950X and FM's 3970X (B1 and B2 against A1 and A3).
+2. **DIAMOND is machine-independent on pool bins, but not on MAGs.** Given the same chunks of pool bins, every DIAMOND result file is byte-equal between FF's 7950X and FM's 3970X (13 chunks here, 17 in the replication). On step 6's MAGs it is not (above).
 3. **The rest is TensorFlow.**
    - With the listing sorted but TensorFlow left as is, FF differs from FM in one bin by 0.01: the same bin and values as in the 1:56 PM test.
    - On FF's Zen 4, TensorFlow 2.17 turns on its oneDNN custom operations by default and oneDNN runs at AVX-512. On FM's Zen 2 neither happens: oneDNN runs at AVX2 (checked with `ONEDNN_VERBOSE=1` at 9:19 PM).
@@ -72,30 +105,32 @@ Times: R1 10.4 min and R2 10.3 min on FM, R3 6.7 min on FF (with four FF lanes r
 4. **Cost against production's numbers (for Andrew's decision).**
    - Sorting changes 5 of 3,154 bins of the gate sample by at most 0.16 completeness points (general model 0.29, specific 0.11), and 8 of 4,010 bins of R2A_C_D2 by at most 0.73. Contamination does not change in either.
    - No bin crosses KEEP (completeness >= 50, contamination < 10) or HQ (>= 90, < 5).
-   - Only pool bins were tested. GUNC is not part of this test: it was equal between FM and FF in the first FF check. The step-6 gate (contamination change above 1.0) was not measured.
+   - Only pool bins were tested. GUNC is not part of this test: it was equal between FM and FF in the first FF check. Step 6's gate was measured in its own test (above): the recipe changes none of its decisions on the gate sample.
 
 **Times:** FM arms took 7.5 to 8.3 min each, with FM's load at about 58 on 64 threads. FF arms took 4.4 to 4.6 min. CheckM2 has no GPU path; every arm ran on CPU.
 
 ## What adopting the recipe would mean (Andrew's decision)
 
 - **Change.** `qc.run_checkm2` would call CheckM2 through a sorted listing (this folder's wrapper, or a sort at `fileManager.py:182` and the two other listings) and set `TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2` on every machine.
-- **Gain.** CheckM2, and with it the pool QC and the refine steps, could run on FF and give FM's numbers. FF could then run whole lanes rather than only steps 7 to greedy. It also removes the hidden dependence on /mnt/hot.
+- **Gain.** It removes CheckM2's hidden dependence on the file system: today two FM file systems give different numbers (A0), and only the fact that every pool is written on /mnt/hot keeps production consistent. Pool QC alone could also run on FF, but step 6's call could not, so FF still cannot run whole lanes.
 - **Cost.**
   - Numbers made the new way differ slightly from those already in production (above: 5 of 3,154 and 8 of 4,010 bins, at most 0.73 points, no threshold crossed). Mixing old and new runs would need either a CheckM2 rerun of the old ones (about 8 min per sample on FM) or acceptance of differences of that size.
   - It is not proposed for the running refine-first lanes, which are pinned.
 
 ## Records (this folder)
 
-- `VALIDATION_CRITERIA.md` and `VALIDATION_CRITERIA_REPLICATION.md`: the declared criteria.
+- `VALIDATION_CRITERIA.md`, `VALIDATION_CRITERIA_REPLICATION.md` and `VALIDATION_CRITERIA_STEP6.md`: the declared criteria.
 - Scripts:
   - `checkm2_sorted.py`, the wrapper;
   - `run_arm.sh` and `run_machine.sh`, the arm runners;
   - `compare.py` and `compare_rep.py`, the comparisons;
   - `arms.json` and `arms_replication.json`, where the outputs were, all of them now deleted.
-- `result.{json,txt}` and `result_replication.{json,txt}`: every comparison.
+- `result.{json,txt}`, `result_replication.{json,txt}` and `result_step6.{json,txt}`: every comparison; `result_step6_diagnostics.json`: the diagnostics.
+- `compare_step6.py`, `arms_step6.json`, `run_arm_threads.sh`: the step-6 test and its 1-thread diagnostic.
+- `reports/step6_*`: the step-6 arms' reports and run records.
 - `reports/`:
   - every arm's `quality_report.tsv.gz`, plus both stock reports of the gate sample;
   - each arm's run record (`*.arm.txt`) and CheckM2 log lines (`*.checkm2_info.log`).
 - `chunks.json.gz`: per arm, every DIAMOND chunk's genome list and sha256.
 - `chunks_replication.json.gz`: the same for the replication.
-- The raw outputs (protein files, DIAMOND results, FF's copies of the bins) were deleted after the records were written: 261 MB for the first test and 268 MB for the replication. Nothing was written into a run folder or into `fm_mirror`'s run and cache paths.
+- The raw outputs (protein files, DIAMOND results, FF's copies of the bins) were deleted after the records were written: 261 MB for the first test, 268 MB for the replication and 282 MB for the step-6 test. Nothing was written into a run folder or into `fm_mirror`'s run and cache paths.

@@ -1,0 +1,10 @@
+{
+ "A0": "/home/freiburger/magp_scratch/checkm2_parity_2026-12-28/A0/out",
+ "A1": "/mnt/hot/magp_checkm2_parity_2026-12-28/A1/out",
+ "A2": "/home/freiburger/magp_scratch/checkm2_parity_2026-12-28/A2/out",
+ "A3": "/mnt/hot/magp_checkm2_parity_2026-12-28/A3/out",
+ "B1": "/mnt/hot/magp_checkm2_parity_2026-12-28/FF_B1/out",
+ "B2": "/mnt/hot/magp_checkm2_parity_2026-12-28/FF_B2/out",
+ "FM_stock": "/mnt/hot/magp_rf/R2_restored_D_shore.rf_merged/pool/qc/checkm2/out",
+ "FF_stock": "/mnt/hot/magp_rf/R2_restored_D_shore.rf_ffcheck/pool/qc/checkm2/out"
+}

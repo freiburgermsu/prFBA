@@ -1,0 +1,2 @@
+arm=A0 mode=stock input=/mnt/hot/magp_rf/R2_restored_D_shore.rf_merged/pool/cluster_bins start=2026-12-28 21:45:14 CST env=
+end=2026-12-28 21:52:43 CST rc=0

@@ -1,0 +1,2 @@
+arm=R2 mode=sorted input=/mnt/hot/magp_rf/R2A_C_D2.rf_merged/pool/cluster_bins start=2026-12-28 22:04:25 CST env=TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2
+end=2026-12-28 22:14:41 CST rc=0

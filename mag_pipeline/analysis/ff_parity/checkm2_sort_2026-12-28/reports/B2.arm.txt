@@ -1,0 +1,2 @@
+arm=B2 mode=sorted input=/home/andrew/runs/checkm2_parity_2026-12-28/bins start=2026-12-28 21:26:17 CST env=TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2
+end=2026-12-28 21:30:55 CST rc=0

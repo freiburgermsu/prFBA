@@ -1,0 +1,262 @@
+{
+ "arms": {
+  "R1": "/mnt/hot/magp_checkm2_parity_rep_2026-12-28/R1/out",
+  "R2": "/home/freiburger/magp_scratch/checkm2_parity_rep_2026-12-28/R2/out",
+  "R3": "/mnt/hot/magp_checkm2_parity_rep_2026-12-28/FF_R3/out",
+  "stock": "/mnt/hot/magp_rf/R2A_C_D2.rf_merged/pool/qc/checkm2/out"
+ },
+ "pairs": [
+  {
+   "a": "R1",
+   "b": "R2",
+   "bytes_equal": false,
+   "content_equal": true,
+   "n_a": 4010,
+   "n_b": 4010,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 0,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.0,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.0
+   },
+   "threshold_crossings": [],
+   "examples": [],
+   "chunks": {
+    "n_a": 17,
+    "n_b": 17,
+    "genome_sets_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "files_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "what": "R-L: listing order fixed (FM, two file systems)"
+  },
+  {
+   "a": "R3",
+   "b": "R1",
+   "bytes_equal": false,
+   "content_equal": true,
+   "n_a": 4010,
+   "n_b": 4010,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 0,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.0,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.0
+   },
+   "threshold_crossings": [],
+   "examples": [],
+   "chunks": {
+    "n_a": 17,
+    "n_b": 17,
+    "genome_sets_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "files_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "what": "R-C: machine-independent with the recipe (FF against FM)"
+  },
+  {
+   "a": "R1",
+   "b": "stock",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 4010,
+   "n_b": 4010,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 8,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.28000000000000025,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.7299999999999969,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.7299999999999969
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2A_C_D2__greedy.0036",
+     "Completeness_Specific": [
+      "3.27",
+      "3.33"
+     ]
+    },
+    {
+     "name": "R2A_C_D2__greedy.0145",
+     "Completeness_Specific": [
+      "19.74",
+      "19.01"
+     ]
+    },
+    {
+     "name": "R2A_C_D2__greedy.0334",
+     "Completeness_General": [
+      "4.78",
+      "4.55"
+     ],
+     "Completeness_Specific": [
+      "6.41",
+      "6.36"
+     ]
+    },
+    {
+     "name": "R2A_C_D2__greedy.0430",
+     "Completeness_Specific": [
+      "5.53",
+      "5.49"
+     ]
+    },
+    {
+     "name": "R2A_C_D2__greedy.0560",
+     "Completeness_Specific": [
+      "2.64",
+      "2.68"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 17,
+    "n_b": 17,
+    "genome_sets_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "files_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "what": "descriptive: the recipe against the lane's stock report (production's settings)"
+  }
+ ],
+ "criteria": {
+  "R-L": true,
+  "R-C": true
+ },
+ "machine_independent_on_this_sample": true
+}

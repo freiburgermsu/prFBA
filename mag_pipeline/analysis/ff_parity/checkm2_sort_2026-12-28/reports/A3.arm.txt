@@ -1,0 +1,2 @@
+arm=A3 mode=sorted input=/mnt/hot/magp_rf/R2_restored_D_shore.rf_merged/pool/cluster_bins start=2026-12-28 21:37:45 CST env=TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2
+end=2026-12-28 21:45:14 CST rc=0

@@ -1,0 +1,35 @@
+criterion 1_L: FAIL
+criterion 2_C: FAIL
+criterion 3_P: FAIL
+criterion 4_patch: PASS
+machine-independent with the recipe (as declared, byte-equal): False
+descriptive, same rows in any order: 1_L yes, 2_C yes, 3_P yes
+chunks: sorted arms share chunks True; 13 chunks differ from FM stock
+
+A1 vs A2 (criterion 1 (L): listing order fixed): bytes equal False; same rows in any order True; rows 3154/3154; rows differing 0; model changed 0; chunk files equal 13/13, chunk genome sets equal 13/13
+  max |diff|: 
+  threshold crossings: 0
+
+A0 vs FM_stock (criterion 1 positive control (descriptive)): bytes equal False; same rows in any order False; rows 3154/3154; rows differing 3; model changed 0; chunk files equal 0/13, chunk genome sets equal 0/13
+  max |diff|: Completeness_General 0.37, Completeness_Specific 0.07, completeness_used 0.16
+  threshold crossings: 0
+
+B2 vs A3 (criterion 2 (C): machine-independent with the recipe): bytes equal False; same rows in any order True; rows 3154/3154; rows differing 0; model changed 0; chunk files equal 13/13, chunk genome sets equal 13/13
+  max |diff|: 
+  threshold crossings: 0
+
+A3 vs A1 (criterion 3 (P): the switches leave FM unchanged): bytes equal False; same rows in any order True; rows 3154/3154; rows differing 0; model changed 0; chunk files equal 13/13, chunk genome sets equal 13/13
+  max |diff|: 
+  threshold crossings: 0
+
+B1 vs A1 (descriptive: CPU path with the listing sorted only): bytes equal False; same rows in any order False; rows 3154/3154; rows differing 1; model changed 0; chunk files equal 13/13, chunk genome sets equal 13/13
+  max |diff|: Completeness_Specific 0.01, completeness_used 0.01
+  threshold crossings: 0
+
+FF_stock vs FM_stock (descriptive: the known difference): bytes equal False; same rows in any order False; rows 3154/3154; rows differing 7; model changed 0; chunk files equal 0/13, chunk genome sets equal 0/13
+  max |diff|: Completeness_General 1.38, Completeness_Specific 0.37, completeness_used 0.11
+  threshold crossings: 0
+
+A1 vs FM_stock (for Andrew: sorted against production's numbers): bytes equal False; same rows in any order False; rows 3154/3154; rows differing 5; model changed 0; chunk files equal 0/13, chunk genome sets equal 0/13
+  max |diff|: Completeness_General 0.29, Completeness_Specific 0.11, completeness_used 0.16
+  threshold crossings: 0

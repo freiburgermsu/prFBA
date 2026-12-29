@@ -1,0 +1,15 @@
+criterion R-L: PASS
+criterion R-C: PASS
+machine-independent on this sample: True
+
+R1 vs R2 (R-L: listing order fixed (FM, two file systems)): same rows True (bytes False); rows 4010/4010; rows differing 0; model changed 0; chunk files equal 17/17, chunk genome sets equal 17/17
+  max |diff|: 
+  threshold crossings: 0
+
+R3 vs R1 (R-C: machine-independent with the recipe (FF against FM)): same rows True (bytes False); rows 4010/4010; rows differing 0; model changed 0; chunk files equal 17/17, chunk genome sets equal 17/17
+  max |diff|: 
+  threshold crossings: 0
+
+R1 vs stock (descriptive: the recipe against the lane's stock report (production's settings)): same rows False (bytes False); rows 4010/4010; rows differing 8; model changed 0; chunk files equal 0/17, chunk genome sets equal 0/17
+  max |diff|: Completeness_General 0.28, Completeness_Specific 0.73, completeness_used 0.73
+  threshold crossings: 0

@@ -1,0 +1,600 @@
+{
+ "arms": {
+  "A0": "/home/freiburger/magp_scratch/checkm2_parity_2026-12-28/A0/out",
+  "A1": "/mnt/hot/magp_checkm2_parity_2026-12-28/A1/out",
+  "A2": "/home/freiburger/magp_scratch/checkm2_parity_2026-12-28/A2/out",
+  "A3": "/mnt/hot/magp_checkm2_parity_2026-12-28/A3/out",
+  "B1": "/mnt/hot/magp_checkm2_parity_2026-12-28/FF_B1/out",
+  "B2": "/mnt/hot/magp_checkm2_parity_2026-12-28/FF_B2/out",
+  "FM_stock": "/mnt/hot/magp_rf/R2_restored_D_shore.rf_merged/pool/qc/checkm2/out",
+  "FF_stock": "/mnt/hot/magp_rf/R2_restored_D_shore.rf_ffcheck/pool/qc/checkm2/out"
+ },
+ "pairs": [
+  {
+   "a": "A1",
+   "b": "A2",
+   "bytes_equal": false,
+   "content_equal": true,
+   "n_a": 3154,
+   "n_b": 3154,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 0,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.0,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.0
+   },
+   "threshold_crossings": [],
+   "examples": [],
+   "chunks": {
+    "n_a": 13,
+    "n_b": 13,
+    "genome_sets_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "files_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "what": "criterion 1 (L): listing order fixed"
+  },
+  {
+   "a": "A0",
+   "b": "FM_stock",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 3154,
+   "n_b": 3154,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 3,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.3700000000000001,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.07000000000000028,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.15999999999999925
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2_restored_D_shore__greedy.0044",
+     "Completeness_General": [
+      "12.38",
+      "12.09"
+     ],
+     "Completeness_Specific": [
+      "8.6",
+      "8.53"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0293",
+     "Completeness_General": [
+      "6.08",
+      "5.71"
+     ],
+     "Completeness_Specific": [
+      "2.43",
+      "2.42"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0719",
+     "Completeness_General": [
+      "5.94",
+      "6.1"
+     ],
+     "Completeness_Specific": [
+      "2.67",
+      "2.7"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 13,
+    "n_b": 13,
+    "genome_sets_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "files_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "what": "criterion 1 positive control (descriptive)"
+  },
+  {
+   "a": "B2",
+   "b": "A3",
+   "bytes_equal": false,
+   "content_equal": true,
+   "n_a": 3154,
+   "n_b": 3154,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 0,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.0,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.0
+   },
+   "threshold_crossings": [],
+   "examples": [],
+   "chunks": {
+    "n_a": 13,
+    "n_b": 13,
+    "genome_sets_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "files_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "what": "criterion 2 (C): machine-independent with the recipe"
+  },
+  {
+   "a": "A3",
+   "b": "A1",
+   "bytes_equal": false,
+   "content_equal": true,
+   "n_a": 3154,
+   "n_b": 3154,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 0,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.0,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.0
+   },
+   "threshold_crossings": [],
+   "examples": [],
+   "chunks": {
+    "n_a": 13,
+    "n_b": 13,
+    "genome_sets_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "files_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "what": "criterion 3 (P): the switches leave FM unchanged"
+  },
+  {
+   "a": "B1",
+   "b": "A1",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 3154,
+   "n_b": 3154,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 1,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.0,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.010000000000000675,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.010000000000000675
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2_restored_D_shore__greedy.0138",
+     "Completeness_Specific": [
+      "4.27",
+      "4.28"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 13,
+    "n_b": 13,
+    "genome_sets_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "files_equal": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "what": "descriptive: CPU path with the listing sorted only"
+  },
+  {
+   "a": "FF_stock",
+   "b": "FM_stock",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 3154,
+   "n_b": 3154,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 7,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 1.3800000000000003,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.3700000000000001,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.10999999999999943
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2_restored_D_shore__greedy.0004",
+     "Completeness_Specific": [
+      "53.18",
+      "53.13"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0044",
+     "Completeness_General": [
+      "12.38",
+      "12.09"
+     ],
+     "Completeness_Specific": [
+      "8.6",
+      "8.53"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0061",
+     "Completeness_General": [
+      "3.06",
+      "4.44"
+     ],
+     "Completeness_Specific": [
+      "2.86",
+      "2.87"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0138",
+     "Completeness_General": [
+      "5.43",
+      "5.4"
+     ],
+     "Completeness_Specific": [
+      "4.34",
+      "4.28"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0293",
+     "Completeness_General": [
+      "6.08",
+      "5.71"
+     ],
+     "Completeness_Specific": [
+      "2.43",
+      "2.42"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 13,
+    "n_b": 13,
+    "genome_sets_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "files_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "what": "descriptive: the known difference"
+  },
+  {
+   "a": "A1",
+   "b": "FM_stock",
+   "bytes_equal": false,
+   "content_equal": false,
+   "n_a": 3154,
+   "n_b": 3154,
+   "only_a": [],
+   "only_b": [],
+   "rows_differ": 5,
+   "model_changed": 0,
+   "max_abs_diff": {
+    "Completeness_General": 0.2900000000000009,
+    "Contamination": 0.0,
+    "Completeness_Specific": 0.10999999999999943,
+    "Coding_Density": 0.0,
+    "Contig_N50": 0.0,
+    "Average_Gene_Length": 0.0,
+    "Genome_Size": 0.0,
+    "GC_Content": 0.0,
+    "Total_Coding_Sequences": 0.0,
+    "completeness_used": 0.15999999999999925
+   },
+   "threshold_crossings": [],
+   "examples": [
+    {
+     "name": "R2_restored_D_shore__greedy.0004",
+     "Completeness_Specific": [
+      "53.18",
+      "53.13"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0044",
+     "Completeness_General": [
+      "12.38",
+      "12.09"
+     ],
+     "Completeness_Specific": [
+      "8.6",
+      "8.53"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0111",
+     "Completeness_Specific": [
+      "7.1",
+      "7.01"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0719",
+     "Completeness_General": [
+      "5.94",
+      "6.1"
+     ],
+     "Completeness_Specific": [
+      "2.67",
+      "2.7"
+     ]
+    },
+    {
+     "name": "R2_restored_D_shore__greedy.0888",
+     "Completeness_General": [
+      "6.73",
+      "6.7"
+     ],
+     "Completeness_Specific": [
+      "5.84",
+      "5.73"
+     ]
+    }
+   ],
+   "chunks": {
+    "n_a": 13,
+    "n_b": 13,
+    "genome_sets_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "files_equal": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "what": "for Andrew: sorted against production's numbers"
+  }
+ ],
+ "criterion4": {
+  "sorted_arms_same_chunks": true,
+  "differs_from_fm_stock": true,
+  "chunks_differing_from_fm_stock": 13
+ },
+ "criteria": {
+  "1_L": false,
+  "2_C": false,
+  "3_P": false,
+  "4_patch": true
+ },
+ "machine_independent": false,
+ "content_only": {
+  "1_L": true,
+  "2_C": true,
+  "3_P": true
+ }
+}

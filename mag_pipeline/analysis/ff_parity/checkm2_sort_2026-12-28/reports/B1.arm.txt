@@ -1,0 +1,2 @@
+arm=B1 mode=sorted input=/home/andrew/runs/checkm2_parity_2026-12-28/bins start=2026-12-28 21:21:55 CST env=
+end=2026-12-28 21:26:17 CST rc=0

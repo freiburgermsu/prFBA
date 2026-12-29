@@ -2094,3 +2094,8 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Freed 1.1 GB on /, 23.9 GB on /mnt/hot, 169 MB on poplar. Record in VALIDATION_FOR_PAPER_AND_SLIDES.md; commit 568f660.
   - Kept: .rf_ffcheck and .rf_splitcheck (and FF's copies) until the FF lessons (CheckM2 order, read ties) are in the manuscript and slides.
 - CheckM2 cause corrected: checkm2/fileManager.py:182 (unsorted os.listdir in verify_prodigal_output), not predictQuality.py:97.
+- 10:15 PM: CheckM2 parity test (analysis/ff_parity/checkm2_sort_2026-12-28/RESULT.md + .pdf).
+  - Recipe: sorted listing (checkm2_sorted.py) plus TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2.
+  - First test FAILED as declared, on row order only (a byte-equal bar; CheckM2's row order is not reproducible even on FM).
+  - The replication on R2A_C_D2 (bar: same rows, declared first) PASSED: FF gives FM's values exactly.
+  - Open for Andrew: adopt it in qc.run_checkm2 (FF could then run whole lanes). Production-setting numbers would move by at most 0.73 completeness, with no threshold crossed in two samples.

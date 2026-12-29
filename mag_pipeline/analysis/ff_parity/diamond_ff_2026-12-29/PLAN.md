@@ -52,3 +52,29 @@ If no step explains it, the result says so and lists what was tried.
 ## Records
 
 The query files are not kept (they hold unpublished MAG proteins). Kept: their hashes, every DIAMOND log (checked for host names before any commit), line counts, and the differing lines' query and subject ids.
+
+## Addendum: step-5 arms and their expected outcomes (written 2026-12-29 ~1:00 AM CST, after steps 1-2, before these arms)
+
+**Found so far.**
+- H1 and H2 pass: FM reproduces stock byte for byte, and with the sorted query FM and FF differ in 248 lines.
+- The verbose logs differ in two lines:
+  - `L3 cache size`: 16,777,216 on FM, 33,554,432 on FF.
+  - `Algorithm`: Double-indexed on FM, Query-indexed on FF.
+- Both report the same query hash table (33,554,432) and the same CPU features (ssse3 popcnt sse4.1 avx2).
+- In the source (`run/double_indexed.cpp`), `--algo` auto takes the query index when that table is at most max(8 MB, L3 size), as read by `sysconf(_SC_LEVEL3_CACHE_SIZE)`.
+
+**Arms.** All use the sorted query. `l3shim.so` is a preload library that makes that one `sysconf` call return `L3SHIM_BYTES`.
+
+| Arm | Change | Expected if the L3 size explains it |
+|---|---|---|
+| C1 | FF, L3 seen as 16 MB | byte-equal to FM (H2_fm_sorted) |
+| C2 | FM, L3 seen as 32 MB | byte-equal to FF (H2_ff_sorted) |
+| F1 | FF, `--algo 0` | byte-equal to FM |
+| F2 | FM, `--algo 0` | byte-equal to FM (FM already chooses double-indexed) |
+| C3 | FM, `--algo 1` | byte-equal to FF |
+| R1, R2 | R2_C_H2O step-6 MAGs, FM and FF, defaults | the logs say which algorithm each machine chose |
+| R3 | the same, FF with L3 seen as 16 MB | byte-equal to R1 |
+| R4, R5 | the same, `--algo 0` on FM and on FF | equal to each other |
+| P1, P2 | 250 pool bins of R2A_C_D2, FM and FF, defaults | byte-equal; logs say Double-indexed on both (query over 32M letters) |
+
+C1 and C2 together are the "cause" test of the plan. F1 with F2 is a "fix" that leaves FM's output on this query unchanged. R3, R4 and R5 are the second sample.

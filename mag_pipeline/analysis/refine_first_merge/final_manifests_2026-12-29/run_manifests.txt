@@ -1,0 +1,153 @@
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged: 24658 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_D_shore.tsv.gz
+/mnt/hot/magp_rf/R2_restored_D_shore.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_D_shore_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_restored_D_shore.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_D_shore_hot_reads_route.tsv.gz
+done R2_restored_D_shore 12:19:57
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_C_H2O.rf_merged: 13868 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_C_H2O.tsv.gz
+/mnt/hot/magp_rf/SF2_C_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_C_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_C_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_C_H2O_hot_reads_route.tsv.gz
+done SF2_C_H2O 12:20:53
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_B_D2.rf_merged: 32688 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_D2.tsv.gz
+/mnt/hot/magp_rf/R2_B_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_B_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_D2_hot_reads_route.tsv.gz
+done R2_B_D2 12:21:08
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_A_H2O.rf_merged: 5448 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_H2O.tsv.gz
+/mnt/hot/magp_rf/R1_A_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_H2O_hot_ch_search.tsv.gz
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_C_D2.rf_merged: 32001 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_D2.tsv.gz
+/mnt/hot/magp_rf/R2A_C_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_A_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_H2O_hot_reads_route.tsv.gz
+done R1_A_H2O 12:21:57
+/mnt/hot/magp_rf/R2A_C_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_D2_hot_reads_route.tsv.gz
+done R2A_C_D2 12:22:01
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_A_H2O.rf_merged: 15568 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_H2O.tsv.gz
+/mnt/hot/magp_rf/R2A_A_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2A_A_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_H2O_hot_reads_route.tsv.gz
+done R2A_A_H2O 12:23:31
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_C_H2O.rf_merged: 13918 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_H2O.tsv.gz
+/mnt/hot/magp_rf/R2A_C_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2A_C_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_H2O_hot_reads_route.tsv.gz
+done R2A_C_H2O 12:23:45
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_A_H2O.rf_merged: 14862 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_H2O.tsv.gz
+/mnt/hot/magp_rf/SF2_A_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_A_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_H2O_hot_reads_route.tsv.gz
+done SF2_A_H2O 12:23:52
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_A_D1.rf_merged: 26496 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_D1.tsv.gz
+/mnt/hot/magp_rf/R2_A_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_A_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_D1_hot_reads_route.tsv.gz
+done R2_A_D1 12:24:12
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_A_D2.rf_merged: 11926 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_D2.tsv.gz
+/mnt/hot/magp_rf/R2_A_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_A_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_D2_hot_reads_route.tsv.gz
+done R2_A_D2 12:24:36
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_C_D2.rf_merged: 20536 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_D2.tsv.gz
+/mnt/hot/magp_rf/R1_C_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_C_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_D2_hot_reads_route.tsv.gz
+done R1_C_D2 12:25:04
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_A_D2.rf_merged: 25645 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_D2.tsv.gz
+/mnt/hot/magp_rf/R2A_A_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2A_A_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_D2_hot_reads_route.tsv.gz
+done R2A_A_D2 12:25:21
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_B_H2O.rf_merged: 10748 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_H2O.tsv.gz
+/mnt/hot/magp_rf/R2A_B_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_H2O_hot_ch_search.tsv.gz
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_A_D1.rf_merged: 25533 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_D1.tsv.gz
+/mnt/hot/magp_rf/R2A_A_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2A_B_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_H2O_hot_reads_route.tsv.gz
+done R2A_B_H2O 12:25:29
+/mnt/hot/magp_rf/R2A_A_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_A_D1_hot_reads_route.tsv.gz
+done R2A_A_D1 12:25:30
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_B_D1.rf_merged: 23593 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_D1.tsv.gz
+/mnt/hot/magp_rf/R2_B_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_B_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_D1_hot_reads_route.tsv.gz
+done R2_B_D1 12:25:40
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_B_H2O.rf_merged: 13397 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_H2O.tsv.gz
+/mnt/hot/magp_rf/SF2_B_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_B_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_H2O_hot_reads_route.tsv.gz
+done SF2_B_H2O 12:25:46
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_B_D1.rf_merged: 27824 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_D1.tsv.gz
+/mnt/hot/magp_rf/R1_B_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_B_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_D1_hot_reads_route.tsv.gz
+done R1_B_D1 12:26:17
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_A_D1.rf_merged: 23234 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_D1.tsv.gz
+/mnt/hot/magp_rf/R1_A_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_D1_hot_ch_search.tsv.gz
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_C_H2O.rf_merged: 10860 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_H2O.tsv.gz
+/mnt/hot/magp_rf/R1_C_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_A_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_D1_hot_reads_route.tsv.gz
+done R1_A_D1 12:26:23
+/mnt/hot/magp_rf/R1_C_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_H2O_hot_reads_route.tsv.gz
+done R1_C_H2O 12:26:23
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_C_D1.rf_merged: 21337 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_D1.tsv.gz
+/mnt/hot/magp_rf/R1_C_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_C_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_C_D1_hot_reads_route.tsv.gz
+done R1_C_D1 12:26:46
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_A_H2O.rf_merged: 7467 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_H2O.tsv.gz
+/mnt/hot/magp_rf/R2_A_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_A_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_A_H2O_hot_reads_route.tsv.gz
+done R2_A_H2O 12:26:52
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_C_black.rf_merged: 25310 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_C_black.tsv.gz
+/mnt/hot/magp_rf/R2_restored_C_black.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_C_black_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_restored_C_black.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_C_black_hot_reads_route.tsv.gz
+done R2_restored_C_black 12:27:30
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_C_D1.rf_merged: 24546 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_D1.tsv.gz
+/mnt/hot/magp_rf/R2_C_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_C_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_D1_hot_reads_route.tsv.gz
+done R2_C_D1 12:27:33
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_B_H2O.rf_merged: 8777 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_H2O.tsv.gz
+/mnt/hot/magp_rf/R1_B_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_B_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_H2O_hot_reads_route.tsv.gz
+done R1_B_H2O 12:27:45
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_C_H2O.rf_merged: 7256 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_H2O.tsv.gz
+/mnt/hot/magp_rf/R2_C_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_C_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_H2O_hot_reads_route.tsv.gz
+done R2_C_H2O 12:27:58
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_B_D2.rf_merged: 19934 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_D2.tsv.gz
+/mnt/hot/magp_rf/SF2_B_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_B_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_D2_hot_reads_route.tsv.gz
+done SF2_B_D2 12:28:06
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_C_D2.rf_merged: 17695 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_C_D2.tsv.gz
+/mnt/hot/magp_rf/SF2_C_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_C_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_C_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_C_D2_hot_reads_route.tsv.gz
+done SF2_C_D2 12:28:14
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_B_D2.rf_merged: 22832 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_D2.tsv.gz
+/mnt/hot/magp_rf/R1_B_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_B_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_B_D2_hot_reads_route.tsv.gz
+done R1_B_D2 12:28:46
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_B_H2O.rf_merged: 7301 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_H2O.tsv.gz
+/mnt/hot/magp_rf/R2_B_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_H2O_hot_ch_search.tsv.gz
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_H2O.rf_merged: 4190 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_H2O.tsv.gz
+/mnt/hot/magp_rf/R2_restored_H2O.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_H2O_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_B_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_B_H2O_hot_reads_route.tsv.gz
+done R2_B_H2O 12:28:52
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_B_D1.rf_merged: 18986 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_D1.tsv.gz
+/mnt/hot/magp_rf/R2A_B_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_restored_H2O.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_restored_H2O_hot_reads_route.tsv.gz
+done R2_restored_H2O 12:28:52
+/mnt/hot/magp_rf/R2A_B_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_D1_hot_reads_route.tsv.gz
+done R2A_B_D1 12:28:54
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_A_D2.rf_merged: 19548 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_D2.tsv.gz
+/mnt/hot/magp_rf/SF2_A_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_A_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_D2_hot_reads_route.tsv.gz
+done SF2_A_D2 12:29:09
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R1_A_D2.rf_merged: 21918 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_D2.tsv.gz
+/mnt/hot/magp_rf/R1_A_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R1_A_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R1_A_D2_hot_reads_route.tsv.gz
+done R1_A_D2 12:29:12
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_B_D1.rf_merged: 18353 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_D1.tsv.gz
+/mnt/hot/magp_rf/SF2_B_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_B_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_B_D1_hot_reads_route.tsv.gz
+done SF2_B_D1 12:29:16
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_C_D2.rf_merged: 16955 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_D2.tsv.gz
+/mnt/hot/magp_rf/R2_C_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2_C_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2_C_D2_hot_reads_route.tsv.gz
+done R2_C_D2 12:29:20
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/SF2_A_D1.rf_merged: 10929 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_D1.tsv.gz
+/mnt/hot/magp_rf/SF2_A_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/SF2_A_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/SF2_A_D1_hot_reads_route.tsv.gz
+done SF2_A_D1 12:29:28
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_C_D1.rf_merged: 23827 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_D1.tsv.gz
+/mnt/hot/magp_rf/R2A_C_D1.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_D1_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2A_C_D1.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_C_D1_hot_reads_route.tsv.gz
+done R2A_C_D1 12:29:50
+/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2A_B_D2.rf_merged: 21437 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_D2.tsv.gz
+/mnt/hot/magp_rf/R2A_B_D2.rf_merged/ch_search: 9 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_D2_hot_ch_search.tsv.gz
+/mnt/hot/magp_rf/R2A_B_D2.rf_merged/reads_route: 10 files -> /home/freiburger/Documents/prFBA/mag_pipeline/analysis/refine_first_merge/final_manifests_2026-12-29/R2A_B_D2_hot_reads_route.tsv.gz
+done R2A_B_D2 12:29:57
+ALL DONE 2026-12-29 12:29:57 CST

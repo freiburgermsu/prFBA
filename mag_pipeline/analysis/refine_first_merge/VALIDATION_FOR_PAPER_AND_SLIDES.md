@@ -124,7 +124,7 @@ Checked before the deletion:
   - `headerC_1227_hot.tsv.gz` (1,281 files), `rfprep_1227.tsv.gz` (395) and `plan_1227.tsv.gz` (12);
   - `poplar_contig_search_copies.tsv.gz` (both poplar copies, each equal to FM's `ch_search` manifest).
 
-**Deleted 2026-12-28, 9:10:55 to 9:11:01 PM CST**, in this order: `.rf` (the run folder, then its /mnt/hot folder), `.headerC`, `.rfprep`, `.plan`, then the two poplar copies. Each deletion came right after a check that no process had a working directory, root, open file or argument in them.
+**Deleted 2026-12-28, 9:10:55 to 9:11:01 PM CST**, in this order: `.rf` (the run folder, then its /mnt/hot folder), `.headerC`, `.rfprep`, `.plan`, then the two poplar copies. Each FM deletion came right after a check that no FM process had a working directory, root, open file or argument in them. The poplar copies were deleted without such a check on poplar: they were outputs of finished contig searches, which no lane reads back.
 
 Afterward:
 - the kept runs were present: `.rf_merged` (both halves), `.rf_ffcheck`, `.rf_splitcheck`, `.rf_plan`, `.rf_prep`, production, the pins, `gate_R2D_kept` and `step7_headers`;

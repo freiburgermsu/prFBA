@@ -78,3 +78,24 @@ The query files are not kept (they hold unpublished MAG proteins). Kept: their h
 | P1, P2 | 250 pool bins of R2A_C_D2, FM and FF, defaults | byte-equal; logs say Double-indexed on both (query over 32M letters) |
 
 C1 and C2 together are the "cause" test of the plan. F1 with F2 is a "fix" that leaves FM's output on this query unchanged. R3, R4 and R5 are the second sample.
+
+## Addendum 2: results of step 5, then a second sample in the 32 MB band and a CheckM2 retest (written 2026-12-29 ~1:25 AM CST, before these arms)
+
+**Step-5 results.** C1, C2, F1, F2 and C3 came out as expected (all byte-equal), and so did R3, R4 and R5.
+- R2_C_H2O's step-6 query (8.0M residues) is query-indexed on both machines, so it shows no FM/FF difference and does not test the cause.
+- `--algo 0` changes FM's own output on R2_C_H2O (30 lines).
+- **P1/P2: my expectation was wrong.** The pool chunk is query-indexed on both machines, not double-indexed. It is byte-equal, as expected.
+- So the choice depends on the machine only when the query's hash table is exactly 32 MB: above FM's L3 of 16 MB, at or below FF's 32 MB.
+
+**Arms.**
+
+| Arm | What | Expected |
+|---|---|---|
+| R6, R7 | R2A_C_D2's step-6 MAGs (16 MAGs, 16.8M residues), FM and FF, defaults | if its table is 32 MB: double-indexed on FM, query-indexed on FF, different outputs |
+| R8 | the same, FF with L3 seen as 16 MB | byte-equal to R6 |
+| E1 | CheckM2 end to end on FF: the gate sample's 18 step-6 MAGs, the recipe (sorted listing, `TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2`), plus `LD_PRELOAD=l3shim.so L3SHIM_BYTES=16777216` | the same set of report rows as S1 (FM, recipe; `../checkm2_sort_2026-12-28/reports/step6_S1`), and a DIAMOND file byte-equal to H2_fm_sorted |
+| E2 | the same on FM, where the shim returns FM's own value | equal to S1 and to H2_fm_sorted |
+
+**If R6 and R7 do not differ** (another table size), the second-sample test is reported as not exercised, and a sample in the band is looked for in the same way.
+
+**E1 is last night's failed criterion S-C,** rerun with the L3 value pinned. If E1 and E2 pass, the step-6 call is machine-independent under the recipe plus the pin, on this sample.

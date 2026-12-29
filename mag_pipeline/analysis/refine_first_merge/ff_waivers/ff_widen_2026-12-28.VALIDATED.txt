@@ -1,0 +1,5 @@
+Written 2026-12-29 ~12:50 AM CST by the MAG pipeline session, as a waiver by Andrew, not a pass of the declared criteria.
+The declared trial failed (R2_C_D2, the /mnt/cold type: staging gap; analysis/refine_first_merge/FF_WIDEN_TRIAL_RESULT.md).
+SF2_A_D1 (raw reads only in READS_ON_FM, production's step 7 on /mnt/hot) passed all three criteria.
+Andrew, 12-29 ~12:45 AM CST: "i think accepting the SF2 work on FF makes sense".
+Covered: the READS_ON_FM type (FF_ALLOW_FMREADS=1). Not covered: the /mnt/cold type (FF_ALLOW_COLD stays unset).

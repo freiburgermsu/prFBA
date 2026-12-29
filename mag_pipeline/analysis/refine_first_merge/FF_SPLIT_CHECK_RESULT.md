@@ -39,7 +39,7 @@ The first check (`FF_CHECK_RESULT.md`, NOT VALIDATED at 2:03 PM) failed on Check
 The tie is FM's and falls by chance:
 
 - **Same inputs.** Both runs had the same reads (sha256), sylph 1.0.0, the same two databases (path, size, sidecar sha256) and 8 threads.
-  Their read sketches differ only by 4 bytes: the run name stored inside.
+  Their read sketches, both made on FM, differ in the reads' path stored inside and in 705 other bytes of 104 MB: sylph's sketch of the same reads is not byte-identical from run to run either.
 - **Reruns on FM** (`sylph_tie_rerun_FM/`): each sketch was profiled twice more.
   - All four reruns picked the GTDB copies for these two rows.
   - One rerun of `.rf_merged`'s own sketch picked the MGnify copy (MGYG000495493) for a third twin pair, where `.rf_merged`'s table has the GTDB copy (CAWANF010000001.1). So the same sketch on the same machine gives different picks.
@@ -49,8 +49,9 @@ The tie is FM's and falls by chance:
 ## What it means beyond FF
 
 - **On FM alone, a rerun of any lane can change these two tables.** It can flip which copy of a twin a share of the no-hit reads is credited to, and a flip to the MGnify copy drops the GTDB lineage in `read_taxonomy.tsv`.
-- **Exposure in the 11 finished lanes:** 65 of 2,667 joint-profile rows (2.4%) are genomes with a twin in the other database.
-  - Together they hold 1.7% of the no-hit read pairs summed over the 11 samples, about 0.15% per sample.
+- **Exposure in the 11 lanes finished at 7:48 PM:** 65 of 2,667 joint-profile rows (2.4%) are genomes with a twin in the other database.
+  - Per sample they hold 0 to 0.37% of the no-hit read pairs (mean 0.15%; `Sequence_abundance` is a percent of all no-hit pairs: R2_restored_D_shore's 158 rows sum to 7.89, the detected share in sylph's log).
+  - These are upper bounds: a row can flip only when its twin scores exactly the same.
   - 12 of these rows went to the MGnify copy, and all 12 have no lineage.
 - **Scope of "exactly reproduces".** The qualification applies to `read_taxonomy.tsv` only. The contig calls break ties by a fixed rule (an exact tie goes to `gtdb_r232`, then the smallest reference id), and `contig_calls.tsv` was equal.
 - **A possible fix, not made:** use the contigs' tie rule for reads too, or give an MGnify twin its GTDB twin's lineage in `read_taxonomy.tsv`. It would be a code change, so it waits until the lanes on pinned code have finished, and it is Andrew's call.
@@ -59,8 +60,9 @@ The tie is FM's and falls by chance:
 
 Should FF's steps 7 to greedy be accepted on this evidence, although criterion 1 fails as written, or should FF stay out of the refine-first lanes?
 
-- **If accepted:** R2_C_H2O's steps 7 to greedy, done on FF at 4:17 PM, can be copied back and finished on FM. The FF driver can then claim rows again: one lane at a time, about 72 minutes for steps 7 to greedy once FF's heavy slot is free.
-- **If not:** FM runs every remaining row (5 lanes at a time). R2_C_H2O is redone on FM from step 7, and FF's copy is then compared with FM's as further evidence.
+- **If accepted:** record it as Andrew's waiver in a new FF folder whose `VALIDATED` quotes him and cites this verdict (`NOT_VALIDATED` stays). R2_C_H2O is an ordinary row of FM's queue now (near its end): its steps 7 to greedy, done on FF at 4:17 PM, can be copied back only if FM has not started it. The FF driver can then claim rows again: one lane at a time, about 72 minutes for steps 7 to greedy once FF's heavy slot is free.
+- **If not:** FM runs every remaining row (5 lanes at a time).
+- **Either way**, three more comparisons arrive on their own as FM's lanes pass greedy: R2_C_H2O, R2_B_H2O and R2_restored_H2O, whose steps 7 to greedy were also built on FF (R2_C_H2O in this split, the other two in the first check). They are the "few finished units" that Andrew's rule for mixing machines asks for; this check had one.
 
 ## Events
 

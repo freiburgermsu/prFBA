@@ -58,6 +58,14 @@ and the novel reps in one call, each row flagged by database, source and self_de
 a genome only at ANI >= 95 and above its detection limit). Each profile assigns every read on its own: shares are
 never added across profiles.
 
+Read-tie rule (2026-12-29, analysis/read_tie_2026-12-29/PLAN.md; Andrew 2026-12-28: make the methods consistent across
+data types): sylph's profile picks arbitrarily, from run to run, between genomes it cannot tell apart (a GTDB r232
+representative and its novel-rep twin). `reads` (or `reads-query` on a finished run) adds one `sylph query` of the same
+sketch against both databases (reads/query_joint.tsv, every genome scored on its own); a profile row whose genome
+equals another on every TIE_COLUMNS value is an exact tie and is credited to the gtdb_r232 member, then the smallest
+genome id, as the contig calls break exact ties. profile_*.tsv stay sylph's output; read_taxonomy.tsv (column
+sylph_pick), reads/ties.tsv and summary.reads.joint.tie_rule carry the rule. Without a query nothing is moved.
+
 Reference tables (reference_maps/, read by ref_table, the one loader): clearinghouse_self_derived.tsv.gz (every
 genome of both sylph databases: db, source, self_derived 1 / 0 / unchecked = binned from one of the 39 salterns
 metagenomes) and clearinghouse_r232_twins.tsv.gz (per novel rep, its GTDB r232 twin: the best GTDB r232 genome at
@@ -124,6 +132,16 @@ R232_SPLIT_NOTE = ("amendment 4's three buckets (gtdb_r232, novel_reps_with_r232
                    "buckets hold every row; r232_split_sum_pct is their sum before rounding and equals share_pct; "
                    "each bucket's share_pct is rounded on its own, so the printed parts may miss it by 0.001")
 HIT_DBS = ("gtdb_r232", "novel_reps")
+#: the read-tie rule (2026-12-29, analysis/read_tie_2026-12-29/PLAN.md; Andrew 2026-12-28 ~9:00 PM CST: make the methods
+#: consistent across data types): one `sylph query` of the sketch against both databases (QUERY_DBS) scores every
+#: genome on its own; a profile row whose genome equals another genome of the profile's databases on every TIE_COLUMNS
+#: value is an exact tie, credited to the gtdb_r232 member, then the smallest genome id (the contig calls' rule)
+QUERY_NAME = "query_joint"
+QUERY_DBS = ("gtdb_r232", "novel_reps")
+TIE_COLUMNS = ("Adjusted_ANI", "Eff_cov", "ANI_5-95_percentile", "Eff_lambda", "Lambda_5-95_percentile", "Median_cov",
+               "Mean_cov_geq1", "Containment_ind", "Naive_ANI")
+TIE_RULE = ("an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to "
+            "gtdb_r232, then the smallest genome id, as in the contig calls")
 POPLAR_DBS = {"gtdb_r232": "/scratch1/afreiburger/kbdl_refs/gtdb_r232_skani",
               "novel_reps": "/scratch1/chenry/kbdl/skani_dbs/ad1c32979e1b4cc897c5f32631e2cc9e"}
 POPLAR_SKANI = "/scratch1/afreiburger/clearinghouse_capture/bin/skani"
@@ -294,11 +312,13 @@ def _write_hits_searched(od, queries_sha256, n, source, imported=None):
 
 
 def _remove_profiles(rdir):
-    """Every reads/profile_* file and read_taxonomy.tsv: they belong to the no-hit pairs they were made from."""
+    """Every reads/profile_* and query_* file, read_taxonomy.tsv and ties.tsv: they belong to the no-hit pairs they
+    were made from."""
     if not os.path.isdir(rdir):
         return
     for f in os.listdir(rdir):
-        if (f.startswith("profile_") and os.path.isfile(os.path.join(rdir, f))) or f == "read_taxonomy.tsv":
+        if ((f.startswith(("profile_", "query_")) and os.path.isfile(os.path.join(rdir, f)))
+                or f in ("read_taxonomy.tsv", "ties.tsv", "sylph_query_joint.log")):
             os.remove(os.path.join(rdir, f))
 
 
@@ -671,7 +691,72 @@ def reads(run_dir, sylph_db=SYLPH_DB, threads=8, novel_db=SYLPH_NOVEL_DB):
     sketch = C.file_stamp(sp[0])
     for name, dbs in profiles.items():
         _profile(rdir, name, {k: paths[k] for k in dbs}, sp[0], sketch, threads, ex)
-    return {name: os.path.join(rdir, f"profile_{name}.tsv") for name in profiles}
+    out = {name: os.path.join(rdir, f"profile_{name}.tsv") for name in profiles}
+    if version >= 2:                           # the read-tie rule's evidence (2026-12-29), on the same sketch
+        out[QUERY_NAME] = _query(rdir, {k: paths[k] for k in QUERY_DBS}, sp[0], sketch, threads)
+    return out
+
+
+def _sketch_of(rdir):
+    """The one sample sketch in reads/sketch/ (path), or None."""
+    sk = os.path.join(rdir, "sketch")
+    sp = [os.path.join(sk, f) for f in sorted(os.listdir(sk)) if f.endswith(".sylsp")] if os.path.isdir(sk) else []
+    return sp[0] if len(sp) == 1 else None
+
+
+def _query(rdir, dbs, sp, sketch, threads):
+    """reads/query_joint.tsv: `sylph query` of the sketch sp against dbs ({db name: path}) at -m 95, the profiles'
+    detection floor (every genome scored on its own, no reassignment of k-mers), sylph's stdout written atomically;
+    reads/query_joint.json records argv, databases, the sketch and sylph's version; its log reads/sylph_query_joint.log.
+    Refused (nothing written) unless sylph loaded exactly EXPECTED_LOADED summed over dbs."""
+    out = os.path.join(rdir, f"{QUERY_NAME}.tsv")
+    log_p = os.path.join(rdir, f"sylph_{QUERY_NAME}.log")
+    argv = [SYLPH, "query", sp, "-d", *dbs.values(), "-m", "95", "-t", str(threads)]
+    want = tuple(sum(EXPECTED_LOADED[k][i] for k in dbs) for i in range(3))
+    C.log(f"run: {' '.join(argv)}", STAGE)
+    with C.atomic_open(out) as fh:
+        with open(log_p, "w") as lg:
+            r = subprocess.run(argv, stdout=fh, stderr=lg)
+        if r.returncode:
+            raise RuntimeError(f"sylph query failed ({r.returncode}); see {log_p}")
+        m = LOADED_RE.search(open(log_p).read())
+        got = tuple(int(x) for x in m.groups()) if m else None
+        if got != want:
+            raise RuntimeError(f"sylph query: loaded (two-stage dbs, their genomes, plain sketches) = {got}, expected "
+                               f"{want} for {list(dbs)}; see {log_p}")
+    C.write_json(os.path.join(rdir, f"{QUERY_NAME}.json"),
+                 dict(query=QUERY_NAME, databases=list(dbs), dbs={k: _db_stamp(p) for k, p in dbs.items()},
+                      argv=argv[1:], threads=threads, sketch=sketch, loaded=dict(zip(("two_stage_dbs",
+                      "two_stage_genomes", "plain"), got)), purpose=TIE_RULE,
+                      sylph=C.tool_version(SYLPH, "--version"), created=C.now_ct()))
+    return out
+
+
+def reads_query(run_dir, sylph_db=SYLPH_DB, threads=8, novel_db=SYLPH_NOVEL_DB):
+    """Add the read-tie rule's query (_query) to a run whose profiles exist, without profiling again: refused unless
+    the run has one sample sketch whose sha256 equals the one both profiles recorded. Then `summarize` applies it."""
+    rdir = _out(run_dir, "reads")
+    ex = C.read_json(_out(run_dir, "export.json"))
+    if not ex["read_pairs"]["n"]:
+        C.log("no no-hit read pairs: nothing to query", STAGE)
+        return None
+    if (ex.get("export_version") or 1) < 2:
+        raise ValueError("a version-1 export has no joint profile: the read-tie rule does not apply")
+    sp = _sketch_of(rdir)
+    if sp is None:
+        raise FileNotFoundError(f"no single sample sketch in {os.path.join(rdir, 'sketch')}: run reads")
+    sketch = C.file_stamp(sp)
+    for name in PROFILES:
+        js = os.path.join(rdir, f"profile_{name}.json")
+        rec = (C.read_json(js).get("sketch") or {}).get("sha256") if os.path.isfile(js) else None
+        if rec != sketch.get("sha256"):
+            raise ValueError(f"{os.path.basename(js)} records sketch sha256 {rec}, the sketch in place is "
+                             f"{sketch.get('sha256')}: run reads again (nothing written)")
+    paths = {"gtdb_r232": sylph_db, "novel_reps": novel_db}
+    missing = [paths[k] for k in QUERY_DBS if not os.path.isfile(paths[k])]
+    if missing:
+        raise FileNotFoundError(f"reads-query needs {missing}")
+    return _query(rdir, {k: paths[k] for k in QUERY_DBS}, sp, sketch, threads)
 
 
 # ------------------------------------------------------------------------- reference tables, taxonomy
@@ -776,6 +861,91 @@ def profile_rows(tsv, ref, lineages):
                         seq_abundance=float(r["Sequence_abundance"]), ani=float(r["Adjusted_ANI"])))
     out.sort(key=lambda x: (-x["seq_abundance"], x["db"], x["genome"]))
     return out
+
+
+def query_table(rdir):
+    """(table, reason): table = {(db, genome): tuple of TIE_COLUMNS values as sylph wrote them} of reads/query_joint.tsv
+    when it exists and was made from the sketch both profiles recorded; else (None, why the rule is not applied)."""
+    tsv, js = os.path.join(rdir, f"{QUERY_NAME}.tsv"), os.path.join(rdir, f"{QUERY_NAME}.json")
+    if not (os.path.isfile(tsv) and os.path.isfile(js)):
+        return None, "not applied (no query)"
+    qsk = (C.read_json(js).get("sketch") or {}).get("sha256")
+    for name in PROFILES:
+        pj = os.path.join(rdir, f"profile_{name}.json")
+        psk = (C.read_json(pj).get("sketch") or {}).get("sha256") if os.path.isfile(pj) else None
+        if psk != qsk:
+            return None, f"not applied (the query's sketch {qsk} is not profile_{name}'s {psk}: run reads-query)"
+    table = {}
+    for r in C.read_tsv(tsv):
+        table[sylph_genome(r["Genome_file"])] = tuple(r[c] for c in TIE_COLUMNS)
+    return table, None
+
+
+def canonical_rows(rows, qt, dbs, ref, lineages):
+    """The read-tie rule (TIE_RULE) on one profile's tagged rows (profile_rows): (rows, events). A row whose genome
+    G ties exactly (query table qt: every TIE_COLUMNS value equal) with genomes of dbs is credited to the group's
+    canonical genome (gtdb_r232 first, then the smallest id) unless that genome is G or already a row; db, genome,
+    source, self_derived and lineage become the canonical genome's, seq_abundance and ani stay, sylph_pick = G.
+    events: one dict per row: moved, kept_canonical (G is the group's canonical genome), canonical_present,
+    no_query_row or no_tie. qt None: rows unchanged, no events."""
+    if qt is None:
+        return [dict(x, sylph_pick="") for x in rows], []
+    groups = collections.defaultdict(list)
+    for (db, g), key in qt.items():
+        if db in dbs:
+            groups[key].append((db, g))
+    present = {(x["db"], x["genome"]) for x in rows}
+    out, events = [], []
+    for x in sorted(rows, key=lambda x: (-x["seq_abundance"], x["db"], x["genome"])):   # input order never matters
+        me = (x["db"], x["genome"])
+        key = qt.get(me)
+        if key is None:
+            events.append(dict(kind="no_query_row", db=me[0], genome=me[1], to_db="", to_genome="",
+                               seq_abundance=x["seq_abundance"], group=""))
+            out.append(dict(x, sylph_pick=""))
+            continue
+        group = sorted(groups[key], key=lambda d: (d[0] != "gtdb_r232", d[1]))
+        if len(group) < 2:
+            events.append(dict(kind="no_tie", db=me[0], genome=me[1], to_db="", to_genome="",
+                               seq_abundance=x["seq_abundance"], group=""))
+            out.append(dict(x, sylph_pick=""))
+            continue
+        canon = group[0]
+        gtxt = ",".join(f"{d}:{g}" for d, g in group)
+        ev = dict(db=me[0], genome=me[1], to_db=canon[0], to_genome=canon[1], seq_abundance=x["seq_abundance"],
+                  group=gtxt)
+        if canon == me:
+            events.append(dict(ev, kind="kept_canonical"))
+            out.append(dict(x, sylph_pick=""))
+        elif canon in present:
+            events.append(dict(ev, kind="canonical_present"))
+            out.append(dict(x, sylph_pick=""))
+        else:
+            t = ref.get(canon)
+            if t is None:
+                raise ValueError(f"tie rule: {canon[0]} genome {canon[1]} is not in the reference table")
+            tax, status = taxonomy_of(canon[0], canon[1], ref, lineages, twin_lineage=False)
+            present.add(canon)
+            events.append(dict(ev, kind="moved"))
+            out.append(dict(x, db=canon[0], genome=canon[1], source=t["source"], self_derived=_tri(t["self_derived"]),
+                            gtdb_taxonomy=tax, taxonomy_status=status, r232_twin_status=t.get("r232_twin_status"),
+                            sylph_pick=me[1]))
+    out.sort(key=lambda x: (-x["seq_abundance"], x["db"], x["genome"]))
+    return out, events
+
+
+def tie_block(events, n_rows, reason=None):
+    """summary's record of the read-tie rule for one profile."""
+    if reason:
+        return dict(rule=TIE_RULE, applied=False, reason=reason)
+    kinds = collections.Counter(e["kind"] for e in events)
+    moved = [e for e in events if e["kind"] == "moved"]
+    return dict(rule=TIE_RULE, applied=True, rows=n_rows, rows_moved=len(moved),
+                share_moved_pct=round(math.fsum(e["seq_abundance"] for e in moved), 4),
+                kept_canonical=kinds["kept_canonical"], canonical_present=kinds["canonical_present"],
+                no_query_row=kinds["no_query_row"], no_tie=kinds["no_tie"],
+                moved=[dict(sylph_pick=f"{e['db']}:{e['genome']}", credited=f"{e['to_db']}:{e['to_genome']}",
+                            seq_abundance=e["seq_abundance"]) for e in moved])
 
 
 def _part(rows):
@@ -952,11 +1122,14 @@ def _joint_summary(run_dir, ex, ref, lineages, stamps):
     if meta.get("reads_sha256") != ex.get("reads_sha256") or (meta.get("sketch") or {}).get("sha256") != gsk:
         return dict(n_pairs=n, pending="mismatch: the joint profile is not of this export's no-hit pairs and the GTDB "
                                        "profile's sketch: run reads again")
+    dbs = meta.get("databases") or list(PROFILES["joint"])
     try:
-        rows = profile_rows(tsv, ref, lineages)
+        qt, why = query_table(rdir)
+        rows, events = canonical_rows(profile_rows(tsv, ref, lineages), qt, dbs, ref, lineages)
     except ValueError as exc:
         return dict(n_pairs=n, pending=f"mismatch: {exc}")
-    out = joint_block(rows, n, meta.get("databases") or list(PROFILES["joint"]))
+    out = joint_block(rows, n, dbs)
+    out["tie_rule"] = tie_block(events, len(rows), why)
     out["profile_json"] = dict(dbs=meta.get("dbs"), sketch=meta.get("sketch"), loaded=meta.get("loaded"),
                                created=meta.get("created"))
     out["tables"] = stamps
@@ -967,36 +1140,47 @@ def _joint_summary(run_dir, ex, ref, lineages, stamps):
 
 
 READ_TAXONOMY_COLUMNS = ("profile", "db", "genome", "source", "self_derived", "gtdb_taxonomy", "taxonomy_status",
-                         "seq_abundance", "ani")
+                         "seq_abundance", "ani", "sylph_pick")
+TIES_COLUMNS = ("profile", "kind", "db", "genome", "to_db", "to_genome", "seq_abundance", "group")
 
 
 def _write_read_taxonomy(run_dir, ex, ref, lineages):
-    """reads/read_taxonomy.tsv: one row per detected genome per profile, plus one 'unassigned' row per profile
-    (taxonomy_status no_hit, the share no genome took). Removed (not written) when a profile is missing or cannot be
-    tagged, or the reference tables are unavailable."""
+    """reads/read_taxonomy.tsv: one row per detected genome per profile after the read-tie rule (canonical_rows;
+    sylph_pick names sylph's genome when the rule credited the row to another), plus one 'unassigned' row per profile
+    (taxonomy_status no_hit, the share no genome took); reads/ties.tsv: the rule's events (canonical_rows), written
+    only when the query is in place. Both removed (not written) when a profile is missing or cannot be tagged, or the
+    reference tables are unavailable."""
     rdir = _out(run_dir, "reads")
-    path = os.path.join(rdir, "read_taxonomy.tsv")
-    rows = []
+    path, tpath = os.path.join(rdir, "read_taxonomy.tsv"), os.path.join(rdir, "ties.tsv")
+    rows, ties = [], []
     try:
         if ref is None or not ex["read_pairs"]["n"]:
             raise ValueError("nothing to tag")
-        for name in PROFILES:
+        qt, _why = query_table(rdir)
+        for name, dbs in PROFILES.items():
             tsv = os.path.join(rdir, f"profile_{name}.tsv")
             if not os.path.isfile(tsv):
                 raise ValueError(f"no profile_{name}.tsv")
-            pr = profile_rows(tsv, ref, lineages)
+            pr, events = canonical_rows(profile_rows(tsv, ref, lineages), qt, dbs, ref, lineages)
+            ties += [dict(e, profile=name) for e in events]
             for x in pr:
                 row = {k: x[k] for k in READ_TAXONOMY_COLUMNS[1:]}
                 row.update(profile=name, self_derived={True: "1", False: "0", None: "unchecked"}[x["self_derived"]])
                 rows.append(row)
             rows.append(dict(profile=name, db="", genome="unassigned", source="", self_derived="", gtdb_taxonomy="",
                              taxonomy_status="no_hit",
-                             seq_abundance=round(100.0 - math.fsum(x["seq_abundance"] for x in pr), 4), ani=""))
+                             seq_abundance=round(100.0 - math.fsum(x["seq_abundance"] for x in pr), 4), ani="",
+                             sylph_pick=""))
     except ValueError:
-        if os.path.isfile(path):
-            os.remove(path)
+        for p in (path, tpath):
+            if os.path.isfile(p):
+                os.remove(p)
         return None
     C.write_tsv(path, rows, READ_TAXONOMY_COLUMNS)
+    if qt is not None:
+        C.write_tsv(tpath, ties, TIES_COLUMNS)
+    elif os.path.isfile(tpath):
+        os.remove(tpath)
     return path
 
 
@@ -1052,6 +1236,13 @@ def add_cli(sub):
     r.add_argument("--novel-db", default=SYLPH_NOVEL_DB, help=NOVEL_HELP)
     r.add_argument("--threads", type=int, default=8)
     r.set_defaults(fn=lambda a: reads(a.run_dir, a.sylph_db, a.threads, a.novel_db))
+    rq = sp.add_parser("reads-query", help="add the read-tie rule's sylph query to a run whose profiles exist (same "
+                                           "sketch, checked); then run summarize")
+    rq.add_argument("--run-dir", required=True)
+    rq.add_argument("--sylph-db", default=SYLPH_DB)
+    rq.add_argument("--novel-db", default=SYLPH_NOVEL_DB, help=NOVEL_HELP)
+    rq.add_argument("--threads", type=int, default=8)
+    rq.set_defaults(fn=lambda a: reads_query(a.run_dir, a.sylph_db, a.threads, a.novel_db))
     lo = sp.add_parser("local", help="export + reads + summarize (what runs on FM; the driver's stage)")
     lo.add_argument("--run-dir", required=True)
     lo.add_argument("--sylph-db", default=SYLPH_DB)

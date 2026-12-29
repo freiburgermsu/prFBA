@@ -360,7 +360,7 @@ def test_reexport_keeps_hits_only_for_the_same_queries(route_run):
     rd = fake_run / "clearinghouse" / "reads"
     (od / "hits_gtdb_r232.tsv.gz").write_bytes(b"x")
     for f in ("profile_gtdb_r232.tsv", "profile_gtdb_r232.json", "profile_joint.tsv", "profile_joint.json",
-              "read_taxonomy.tsv"):
+              "read_taxonomy.tsv", "query_joint.tsv", "query_joint.json", "ties.tsv"):
         (rd / f).write_text("x")
     (fake_run / "clearinghouse" / "contig_calls.tsv").write_text("x")
     info = CH.export(str(fake_run))
@@ -387,7 +387,8 @@ def test_reexport_keeps_hits_only_for_the_same_queries(route_run):
     t["nohit_route"] = ["residual"] * 5
     pq.write_table(pa.table(t), str(fake_run / "clusters" / "fragment_clusters.parquet"))
     CH.export(str(fake_run))
-    assert not [f for f in os.listdir(rd) if f.startswith("profile_") or f == "read_taxonomy.tsv"]
+    assert not [f for f in os.listdir(rd) if f.startswith(("profile_", "query_")) or f in ("read_taxonomy.tsv",
+                                                                                            "ties.tsv")]
 
 
 def test_a_subset_reexport_keeps_the_tables_whole(v2_run):
@@ -866,6 +867,165 @@ def test_joint_block_pending_never_blocks_the_contig_summary(route_run, case):
     assert (rd / "read_taxonomy.tsv").exists() == (case in ("other_reads", "other_sketch"))
 
 
+# --------------------------------------------------------------------------------- read-tie rule
+QUERY_HEAD = ("Sample_file\tGenome_file\tAdjusted_ANI\tEff_cov\tANI_5-95_percentile\tEff_lambda\tLambda_5-95_percentile\t"
+              "Median_cov\tMean_cov_geq1\tContainment_ind\tNaive_ANI\tContig_name\n")
+NOV = {"spire_mag_1": f"{POP}/spire_novel_1/spire_mag_1.fa.gz", "spire_mag_2": f"{POP}/spire_novel_1/spire_mag_2.fa.gz",
+       "SAMN9": f"{POP}/novel_all_atbbvbrc_src_1/SAMN9.fa.gz", "12.3": f"{POP}/novel_all_atbbvbrc_src_1/12.3.fa.gz",
+       "MGYG1": f"{POP}/mgnify_novel_src_1/MGYG1.fa.gz"}
+
+
+def _qrow(path, ani, cov, cont):
+    return f"s.sylsp\t{path}\t{ani}\t{cov}\tNA-NA\tHIGH\tNA-NA\t1\t{cov}\t{cont}\t{ani}\tk141_9 header\n"
+
+
+# exact-tie groups: {GCA 1, GCA 2}, {GCA 3, 12.3}, {spire_mag_1, spire_mag_2}; SAMN9 alone; MGYG1 has no query row.
+# GCA 2 and spire_mag_2 differ from a partner in one column only (Containment_ind / Eff_cov) in NEAR.
+TIES = [_qrow(_gt(1), 98.5, "2.000", "90/100"), _qrow(_gt(2), 98.5, "2.000", "90/100"),
+        _qrow(_gt(3), 95.5, "0.300", "40/100"), _qrow(NOV["12.3"], 95.5, "0.300", "40/100"),
+        _qrow(NOV["spire_mag_1"], 99.0, "1.000", "80/100"), _qrow(NOV["spire_mag_2"], 99.0, "1.000", "80/100"),
+        _qrow(NOV["SAMN9"], 96.0, "0.500", "50/100")]
+NEAR = [_qrow(_gt(1), 98.5, "2.000", "90/100"), _qrow(_gt(2), 98.5, "2.000", "91/100"),
+        _qrow(_gt(3), 95.5, "0.300", "40/100"), _qrow(NOV["12.3"], 95.5, "0.300", "40/100"),
+        _qrow(NOV["spire_mag_1"], 99.0, "1.000", "80/100"), _qrow(NOV["spire_mag_2"], 99.0, "1.001", "80/100"),
+        _qrow(NOV["SAMN9"], 96.0, "0.500", "50/100")]
+
+
+def _query(rd, rows, sketch="k" * 64):
+    (rd / "query_joint.tsv").write_text(QUERY_HEAD + "".join(rows))
+    C.write_json(str(rd / "query_joint.json"), {"query": "query_joint", "databases": ["gtdb_r232", "novel_reps"],
+                                                "sketch": {"sha256": sketch}})
+
+
+def _rt(rd):
+    return C.read_tsv(str(rd / "read_taxonomy.tsv"))
+
+
+def test_tie_rule_moves_ties_to_the_canonical_genome(route_run):
+    """The read-tie rule (PLAN.md): a novel pick tied exactly with a GTDB r232 genome is credited to it (12.3 ->
+    GCA 3, with GCA 3's db, source, self_derived and lineage; seq_abundance and ani stay); a tie inside one database
+    goes to the smallest id (GTDB profile: GCA 2 -> GCA 1), limited to the profile's databases (GCA 3 stays in the
+    GTDB profile: its twin 12.3 is not a GTDB genome); a canonical genome already in the profile keeps both rows; no
+    tie, no query row: unchanged. profile_*.tsv are not touched; the (seq_abundance, ani) multiset is unchanged."""
+    fake_run = route_run
+    CH.export(str(fake_run))
+    rd = fake_run / "clearinghouse" / "reads"
+    _profiles(rd, JOINT, gtdb_rows=[_prow(_gt(2), 1.5, 98.5), _prow(_gt(3), 0.5, 95.5)])
+    before = {f: (rd / f).read_bytes() for f in ("profile_joint.tsv", "profile_gtdb_r232.tsv")}
+    CH.summarize(str(fake_run))
+    pre = _rt(rd)
+    assert {r["sylph_pick"] for r in pre} == {""} and not (rd / "ties.tsv").exists()
+    _query(rd, TIES)
+    s = CH.summarize(str(fake_run))
+    assert {f: (rd / f).read_bytes() for f in before} == before
+    rt = _rt(rd)
+    assert list(rt[0]) == list(CH.READ_TAXONOMY_COLUMNS) and list(CH.READ_TAXONOMY_COLUMNS)[-1] == "sylph_pick"
+    got = [(r["profile"], r["db"], r["genome"], r["seq_abundance"], r["ani"], r["sylph_pick"]) for r in rt]
+    assert got == [("gtdb_r232", "gtdb_r232", "GCA_000000001.1", "1.5", "98.5", "GCA_000000002.1"),
+                   ("gtdb_r232", "gtdb_r232", "GCA_000000003.1", "0.5", "95.5", ""),
+                   ("gtdb_r232", "", "unassigned", "98.0", "", ""),
+                   ("joint", "gtdb_r232", "GCA_000000001.1", "2.0", "98.5", ""),
+                   ("joint", "gtdb_r232", "GCA_000000002.1", "1.0", "97.0", ""),
+                   ("joint", "novel_reps", "spire_mag_1", "0.5", "99.0", ""),
+                   ("joint", "novel_reps", "spire_mag_2", "0.5", "96.0", ""),
+                   ("joint", "novel_reps", "SAMN9", "0.25", "96.0", ""),
+                   ("joint", "gtdb_r232", "GCA_000000003.1", "0.125", "95.5", "12.3"),
+                   ("joint", "novel_reps", "MGYG1", "0.125", "98.0", ""),
+                   ("joint", "", "unassigned", "95.5", "", "")]
+    for a, b in zip(pre, rt):                                       # the multiset of (profile, seq_abundance, ani)
+        assert (a["profile"], a["seq_abundance"], a["ani"]) == (b["profile"], b["seq_abundance"], b["ani"])
+    moved = next(r for r in rt if r["sylph_pick"] == "12.3")
+    assert (moved["source"], moved["self_derived"], moved["gtdb_taxonomy"], moved["taxonomy_status"]) == (
+        "GTDB", "0", LIN.format(f=3, g=3, s="gamma"), CH.ST_GTDB)
+    g1 = next(r for r in rt if r["sylph_pick"] == "GCA_000000002.1")
+    assert (g1["self_derived"], g1["gtdb_taxonomy"]) == ("unchecked", LIN.format(f=1, g=1, s="alpha"))
+    ties = C.read_tsv(str(rd / "ties.tsv"))
+    assert list(ties[0]) == list(CH.TIES_COLUMNS)
+    assert [(t["profile"], t["kind"], t["genome"], t["to_genome"]) for t in ties] == [
+        ("gtdb_r232", "moved", "GCA_000000002.1", "GCA_000000001.1"), ("gtdb_r232", "no_tie", "GCA_000000003.1", ""),
+        ("joint", "kept_canonical", "GCA_000000001.1", "GCA_000000001.1"),
+        ("joint", "canonical_present", "GCA_000000002.1", "GCA_000000001.1"),
+        ("joint", "kept_canonical", "spire_mag_1", "spire_mag_1"),
+        ("joint", "canonical_present", "spire_mag_2", "spire_mag_1"), ("joint", "no_tie", "SAMN9", ""),
+        ("joint", "moved", "12.3", "GCA_000000003.1"), ("joint", "no_query_row", "MGYG1", "")]
+    assert next(t for t in ties if t["genome"] == "12.3")["group"] == "gtdb_r232:GCA_000000003.1,novel_reps:12.3"
+    j = s["reads"]["joint"]
+    assert j["tie_rule"] == dict(rule=CH.TIE_RULE, applied=True, rows=7, rows_moved=1, share_moved_pct=0.125,
+                                 kept_canonical=2, canonical_present=2, no_query_row=1, no_tie=1,
+                                 moved=[dict(sylph_pick="novel_reps:12.3", credited="gtdb_r232:GCA_000000003.1",
+                                             seq_abundance=0.125)])
+    assert j["genomes"] == 7 and j["share_pct"] == 4.5 and j["median_ani"] == 97.0
+    assert j["by_db"]["gtdb_r232"] == {"genomes": 3, "share_pct": 3.125, "median_ani": 97.0}
+    assert j["by_db"]["novel_reps"]["by_source"]["BV-BRC"] == {"genomes": 0, "share_pct": 0.0}
+    assert j["r232_split"] == {"gtdb_r232": {"genomes": 3, "share_pct": 3.125},
+                               "novel_reps_with_r232_twin": {"genomes": 1, "share_pct": 0.5},
+                               "novel_reps_beyond_r232": {"genomes": 2, "share_pct": 0.75},
+                               "novel_reps_twin_unresolved": {"genomes": 1, "share_pct": 0.125}}
+    assert j["r232_split_sum_pct"] == j["share_pct"]
+    assert j["self_derived"]["gtdb_r232"]["false"] == {"genomes": 1, "share_pct": 0.125}
+    top = {t["genome"]: t for t in j["top"]}
+    assert "12.3" not in top and top["GCA_000000003.1"]["gtdb_taxonomy"] == LIN.format(f=3, g=3, s="gamma")
+    assert s["reads"]["species_detected"] == 2                      # the GTDB keys stay sylph's (summarize_reads)
+    # sylph picks the other twin (as on another run): the same rows, apart from sylph_pick
+    other = [_prow(_gt(3), 0.125, 95.5) if "12.3" in r else r for r in JOINT]
+    _profiles(rd, other, gtdb_rows=[_prow(_gt(1), 1.5, 98.5), _prow(_gt(3), 0.5, 95.5)])
+    s2 = CH.summarize(str(fake_run))
+    drop = lambda rows: [{k: v for k, v in r.items() if k != "sylph_pick"} for r in rows]   # noqa: E731
+    assert drop(_rt(rd)) == drop(rt) and {r["sylph_pick"] for r in _rt(rd)} == {""}
+    j2 = s2["reads"]["joint"]
+    assert {k: v for k, v in j2.items() if k != "tie_rule"} == {k: v for k, v in j.items() if k != "tie_rule"}
+    assert (j2["tie_rule"]["rows_moved"], j2["tie_rule"]["kept_canonical"]) == (0, 3)
+
+
+def test_tie_rule_needs_an_exact_tie_and_the_profiles_sketch(route_run):
+    """One column apart is no tie (nothing moves inside {GCA 1, GCA 2} or {spire 1, spire 2}); a query of another
+    sketch, or none, is not applied: rows as sylph wrote them, tie_rule says why, no ties.tsv."""
+    fake_run = route_run
+    CH.export(str(fake_run))
+    rd = fake_run / "clearinghouse" / "reads"
+    _profiles(rd, JOINT, gtdb_rows=[_prow(_gt(2), 1.5, 98.5)])
+    _query(rd, NEAR)
+    s = CH.summarize(str(fake_run))
+    rt = _rt(rd)
+    assert [r["genome"] for r in rt if r["sylph_pick"]] == ["GCA_000000003.1"]     # only 12.3 -> GCA 3 is exact
+    tr = s["reads"]["joint"]["tie_rule"]
+    assert (tr["rows_moved"], tr["kept_canonical"], tr["canonical_present"], tr["no_tie"]) == (1, 0, 0, 5)
+    assert next(t for t in C.read_tsv(str(rd / "ties.tsv")) if t["profile"] == "gtdb_r232")["kind"] == "no_tie"
+    _query(rd, TIES, sketch="z" * 64)
+    s = CH.summarize(str(fake_run))
+    tr = s["reads"]["joint"]["tie_rule"]
+    assert tr["applied"] is False and "sketch" in tr["reason"] and set(tr) == {"rule", "applied", "reason"}
+    assert {r["sylph_pick"] for r in _rt(rd)} == {""} and not (rd / "ties.tsv").exists()
+    assert [r["genome"] for r in _rt(rd) if r["profile"] == "gtdb_r232"] == ["GCA_000000002.1", "unassigned"]
+    for f in ("query_joint.tsv", "query_joint.json"):
+        os.remove(rd / f)
+    assert CH.summarize(str(fake_run))["reads"]["joint"]["tie_rule"] == dict(
+        rule=CH.TIE_RULE, applied=False, reason="not applied (no query)")
+
+
+def test_canonical_rows_rules():
+    """canonical_rows on its own: gtdb_r232 wins a mixed group, then the smallest id; the order of the query rows and
+    of the profile rows does not matter; two picks of one group credited once (the second stays)."""
+    ref = CH.ref_table()
+    lin = CH.gtdb_lineages()
+    row = lambda db, g, ab: dict(db=db, genome=g, source="x", self_derived=None, gtdb_taxonomy=None,   # noqa: E731
+                                 taxonomy_status="s", r232_twin_status=None, seq_abundance=ab, ani=96.0)
+    qt = {("novel_reps", "SAMN9"): ("a",), ("novel_reps", "12.3"): ("a",), ("gtdb_r232", "GCA_000000003.1"): ("a",),
+          ("novel_reps", "MGYG1"): ("b",), ("novel_reps", "spire_mag_2"): ("b",)}
+    rows = [row("novel_reps", "SAMN9", 1.0), row("novel_reps", "12.3", 0.5), row("novel_reps", "spire_mag_2", 0.25)]
+    out, ev = CH.canonical_rows(rows, qt, ("gtdb_r232", "novel_reps"), ref, lin)
+    assert [(x["db"], x["genome"], x["sylph_pick"]) for x in out] == [
+        ("gtdb_r232", "GCA_000000003.1", "SAMN9"), ("novel_reps", "12.3", ""), ("novel_reps", "MGYG1", "spire_mag_2")]
+    assert [e["kind"] for e in ev] == ["moved", "canonical_present", "moved"]
+    out2, _ = CH.canonical_rows(list(reversed(rows)), dict(reversed(list(qt.items()))), ("gtdb_r232", "novel_reps"),
+                                ref, lin)
+    assert sorted(map(str, out2)) == sorted(map(str, out))
+    only_novel, _ = CH.canonical_rows(rows, qt, ("novel_reps",), ref, lin)        # GCA 3 is not this profile's
+    assert [(x["genome"], x["sylph_pick"]) for x in only_novel] == [("SAMN9", ""), ("12.3", ""), ("MGYG1", "spire_mag_2")]
+    same, ev = CH.canonical_rows(rows, None, ("gtdb_r232", "novel_reps"), ref, lin)
+    assert [x["genome"] for x in same] == ["SAMN9", "12.3", "spire_mag_2"] and ev == []
+
+
 # ----------------------------------------------------------------- reads: real sylph on toy databases
 @pytest.fixture
 def toy_sylph(tmp_path, monkeypatch):
@@ -948,6 +1108,48 @@ def test_reads_makes_both_profiles_from_one_sketch(toy_sylph, monkeypatch):
     assert jb["by_db"]["novel_reps"]["genomes"] == 2 and jb["self_derived"]["novel_reps"]["true"]["genomes"] == 1
     assert jb["r232_split"]["novel_reps_beyond_r232"]["genomes"] == 1
     assert jb["r232_split"]["novel_reps_twin_unresolved"]["genomes"] == 1
+    # the read-tie rule's query (2026-12-29): the same sketch against both databases, every genome scored on its own
+    q = C.read_json(str(r / "query_joint.json"))
+    assert q["databases"] == ["gtdb_r232", "novel_reps"] and q["sketch"]["sha256"] == j["sketch"]["sha256"]
+    assert q["argv"][:2] == ["query", str(sp)] and q["argv"][-4:] == ["-m", "95", "-t", "1"] and q["purpose"] == CH.TIE_RULE
+    assert q["loaded"] == {"two_stage_dbs": 1, "two_stage_genomes": 1, "plain": 2}
+    assert {CH.sylph_genome(x["Genome_file"]) for x in C.read_tsv(str(r / "query_joint.tsv"))} == rows
+    assert jb["tie_rule"] == dict(rule=CH.TIE_RULE, applied=True, rows=3, rows_moved=0, share_moved_pct=0.0,
+                                  kept_canonical=0, canonical_present=0, no_query_row=0, no_tie=3, moved=[])
+    assert {t["kind"] for t in C.read_tsv(str(r / "ties.tsv"))} == {"no_tie"}
+
+
+def test_reads_query_adds_the_query_to_a_finished_run(toy_sylph, tmp_path):
+    """reads-query on a run whose profiles exist: the same query as reads makes; refused (nothing written) when the
+    profiles recorded another sketch, for a version-1 export or a missing database; nothing to do without pairs."""
+    rd, gt, nov, _ = toy_sylph
+    r = rd / "clearinghouse" / "reads"
+    CH.reads(str(rd), str(gt), threads=1, novel_db=str(nov))
+    want = sorted(open(r / "query_joint.tsv").read().splitlines())
+    profiles = {f: (r / f).read_bytes() for f in os.listdir(r) if f.startswith("profile_")}
+    for f in ("query_joint.tsv", "query_joint.json"):
+        os.remove(r / f)
+    assert CH.summarize(str(rd))["reads"]["joint"]["tie_rule"]["applied"] is False
+    assert CH.reads_query(str(rd), str(gt), threads=1, novel_db=str(nov)) == str(r / "query_joint.tsv")
+    assert sorted(open(r / "query_joint.tsv").read().splitlines()) == want
+    assert {f: (r / f).read_bytes() for f in profiles} == profiles                  # the profiles are not touched
+    assert CH.summarize(str(rd))["reads"]["joint"]["tie_rule"]["applied"] is True
+    for f in ("query_joint.tsv", "query_joint.json"):
+        os.remove(r / f)
+    pj = C.read_json(str(r / "profile_joint.json"))
+    C.write_json(str(r / "profile_joint.json"), dict(pj, sketch={"sha256": "z" * 64}))
+    with pytest.raises(ValueError, match="sketch"):
+        CH.reads_query(str(rd), str(gt), threads=1, novel_db=str(nov))
+    C.write_json(str(r / "profile_joint.json"), pj)
+    with pytest.raises(FileNotFoundError):
+        CH.reads_query(str(rd), str(gt), threads=1, novel_db=str(tmp_path / "missing.syldb"))
+    ex = C.read_json(str(rd / "clearinghouse" / "export.json"))
+    C.write_json(str(rd / "clearinghouse" / "export.json"), dict(ex, export_version=1))
+    with pytest.raises(ValueError, match="version-1"):
+        CH.reads_query(str(rd), str(gt), threads=1, novel_db=str(nov))
+    C.write_json(str(rd / "clearinghouse" / "export.json"), dict(ex, read_pairs={"n": 0}))
+    assert CH.reads_query(str(rd), str(gt), threads=1, novel_db=str(nov)) is None
+    assert not [f for f in os.listdir(r) if f.startswith("query_")]
 
 
 def test_reads_refusals(toy_sylph, monkeypatch, tmp_path):

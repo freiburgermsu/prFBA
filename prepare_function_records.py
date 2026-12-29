@@ -183,7 +183,6 @@ class RecordPrep:
             self.log(f"[records] reading {os.path.abspath(fetch_dir)} too (an earlier fetch's "
                      f"records); nothing is written there")
         self._store = self._catalogue = None
-        self._cat_path = catalogue
         self.accept = tuple(accept)
         self.kinds = {k: set() for k in KINDS}
         self.missing_before, self.absent, self.empty = set(), set(), set()

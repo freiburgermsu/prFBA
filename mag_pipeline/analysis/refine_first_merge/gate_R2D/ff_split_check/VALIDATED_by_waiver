@@ -1,0 +1,17 @@
+VALIDATED by Andrew's decision (a waiver), recorded 2026-12-28 at 9:01 PM CST by the MAG pipeline session.
+
+Andrew, about 8:55 PM CST: "the FF plan seems reasonable, why was it not validated?  validate it, since the long-term
+intention is to use FF as much as FM so it's environments and files should be set-up now for the jobs in these projects
+that are coming its way". Andrew, about 9:00 PM CST, on accepting FF despite the check: "1)  sure".
+
+What it waives: the pre-declared split check (../ff_split_2026-12-28/VALIDATION_CRITERIA.md) ended NOT_VALIDATED at
+7:49 PM CST, which stands as written (../ff_split_2026-12-28/NOT_VALIDATED; mag_pipeline/analysis/refine_first_merge/
+FF_SPLIT_CHECK_RESULT.md). Only criterion 1 failed, on two read-profile tables that FM made in both runs
+(clearinghouse/reads/profile_joint.tsv, read_taxonomy.tsv: a sylph tie between twin genomes that falls by chance on FM);
+everything FF made was equal and criteria 2 to 5 passed.
+
+What it covers: the split as checked (FM: step 6 and its reads, the pool, the clearinghouse, the poplar search, DONE;
+FF: steps 7 to greedy, with CheckM2's and GUNC's environments mounted empty), run with the frozen rf_ff.sh and
+rf_lane.sh in this folder (byte-identical to the checked copies, sha256 90d5bdf6a4f8e937 and 84a02ceed06520df), on the
+row type the check covered: raw reads from run.json (no READS_ON_FM) and production's step 7 on /mnt/hot (ff_type_ok).
+Other row types (READS_ON_FM reads, step 7 on /mnt/cold) are tried one traced row at a time in their own folder first.

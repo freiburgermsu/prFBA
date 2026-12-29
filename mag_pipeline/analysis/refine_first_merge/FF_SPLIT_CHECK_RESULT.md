@@ -64,6 +64,14 @@ Should FF's steps 7 to greedy be accepted on this evidence, although criterion 1
 - **If not:** FM runs every remaining row (5 lanes at a time).
 - **Either way**, three more comparisons arrive on their own as FM's lanes pass greedy: R2_C_H2O, R2_B_H2O and R2_restored_H2O, whose steps 7 to greedy were also built on FF (R2_C_H2O in this split, the other two in the first check). They are the "few finished units" that Andrew's rule for mixing machines asks for; this check had one.
 
+## After the verdict: Andrew's waiver (about 8:55 PM CST)
+
+- Andrew: "the FF plan seems reasonable, why was it not validated?  validate it, since the long-term intention is to use FF as much as FM so it's environments and files should be set-up now for the jobs in these projects that are coming its way"; then "1)  sure".
+- Recorded at 9:01 PM CST as `runs/salterns_rf/ff_split_accepted_2026-12-28/VALIDATED` (a waiver that quotes him and cites this verdict; `NOT_VALIDATED` stays). It covers the split as checked, with the same frozen scripts, on the row type the check covered (raw reads from run.json, production's step 7 on /mnt/hot).
+- 9:00 PM: R2_C_H2O's steps 7 to greedy, built on FF, were pulled (guards passed) and finished on FM under its lane unit. 9:00 PM: the FF driver restarted from the accepted folder (2 lanes) and claimed R2_restored_C_black and R2_C_D1.
+- The two other row types (raw reads only in FM's READS_ON_FM copy; production's step 7 on /mnt/cold) cover 12 of the 15 rows not started at 9 PM. One traced row of each (SF2_A_D1, R2_C_D2) runs in `runs/salterns_rf/ff_widen_2026-12-28/` under criteria declared at 9:01 PM, before either started; the driver takes those types only if both pass.
+- Correction to "three more comparisons" above: R2_C_H2O was pulled, so only R2_B_H2O and R2_restored_H2O remain, and their FF copies come from the first check, where step 6 (with CheckM2's gate) also ran on FF. Their `recruit/` is compared with FM's first; only an equal step 6 makes them a test of the split.
+
 ## Events
 
 - 2:46 PM: the check run was built (a fresh `rf-merge build` of the gate sample). At 3:08 PM step 6 was done on FM and the run was pushed to FF.

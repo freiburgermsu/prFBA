@@ -41,7 +41,7 @@ Criterion 3 holds for the FF part (spot check 20/20); the finish's spot check on
 
 ### Cause: CheckM2 depends on the order of its input files
 
-CheckM2 1.1.0 lists its protein files with `os.listdir` (unsorted; `checkm2/predictQuality.py` line 97).
+CheckM2 1.1.0 lists the protein files it wrote with `os.listdir` (unsorted; `checkm2/fileManager.py` line 182, `verify_prodigal_output`, called from `predictQuality.py` line 105; corrected 2026-12-28 9:10 PM CST: this note first cited line 97, a branch used only with `--resume`, which the pipeline does not pass).
 It then runs DIAMOND 2.1.11 (`--max-target-seqs 1`, block size 2) on chunks of 250 genomes, taken in that order.
 On ext4 the listing order follows a hash of the file names that is seeded per file system.
 So FM's /mnt/hot and FF's disk make different chunks: none of the pool QC's 13 chunks holds the same genomes on both machines.

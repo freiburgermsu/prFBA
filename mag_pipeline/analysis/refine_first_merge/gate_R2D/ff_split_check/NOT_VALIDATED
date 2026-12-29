@@ -1,0 +1,9 @@
+NOT VALIDATED, written 2026-12-28 7:49 PM CST by the MAG pipeline session, from the criteria declared at 2:40 PM CST (VALIDATION_CRITERIA.md).
+
+Criterion 1 fails: two tables differ between R2_restored_D_shore.rf_splitcheck and R2_restored_D_shore.rf_merged,
+clearinghouse/reads/profile_joint.tsv and clearinghouse/reads/read_taxonomy.tsv (2 rows each of 158 and 256;
+split_vs_merged.txt). Both runs made these tables on FM: sylph 1.0.0 picks one of two identical copies of a genome
+(a GTDB r232 genome and its MGnify twin, ANI 99.99-100) with equal scores, and the pick varies from run to run on FM
+(sylph_tie_rerun_FM/: the same sketch profiled twice gave different picks). Everything FF made is equal; criteria 2 to 5
+pass. The criteria are not changed after the result: nothing of FF enters FM's runs.
+Result note: mag_pipeline/analysis/refine_first_merge/FF_SPLIT_CHECK_RESULT.md

@@ -2057,3 +2057,21 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
 - Criteria declared 2:40 PM before the build: runs/salterns_rf/ff_split_2026-12-28/VALIDATION_CRITERIA.md (tracked copy
   analysis/refine_first_merge/gate_R2D/ff_split_check/). Check run R2_restored_D_shore.rf_splitcheck built 2:46 PM
   (equal to .rf_merged's final/ + iter* by md5; only names, times, git head differ).
+
+### 2026-12-28 ~7:50 PM CST: FF split check NOT VALIDATED (sylph tie on FM); poplar back, 9 stalled rows done (MAG pipeline session)
+- poplar down again from before 3:44 PM to 7:27 PM. Helper magp-rfpoplar-pause2 (SEEN0=5) lifted PAUSE after each
+  "FAILED: poplar mkdir" (R2_B_D2 by hand at 3:47 PM, then R2A_A_D1, SF2_A_H2O, R1_A_H2O, R1_B_D1, R1_C_D2, R2A_A_D2,
+  R2_A_D2), so FM kept starting rows; it ended by itself at 7:27 PM ("poplar answers again"). 7:30 PM queue restarted
+  (max_lanes 13 for the restart only, back to 5): the 8 rows resumed, all DONE by 7:44 PM, with R2A_C_H2O.
+- Split check: FF part 3:08-5:10 PM; pull broke at 5:16 PM (connection closed after 3.9 GB) and was redone at 6:40 PM
+  (unit magp-rfFF-splitfinish; zero-difference second pass); finish8 stopped at poplar at 7:08 PM, rerun 7:31 PM
+  (magp-rfFF-splitfinish2), DONE 7:36 PM. Verdict 7:49 PM: NOT VALIDATED on criterion 1 only:
+  clearinghouse/reads/profile_joint.tsv and read_taxonomy.tsv differ in 2 rows (both made on FM; sylph 1.0.0 picks
+  one of two identical copies, a GTDB r232 genome or its MGnify twin, by chance: reruns of one sketch on FM disagree).
+  Everything FF made is equal (pool/cluster_qc.tsv and contig_calls.tsv included; 9 rebuilt genomes meet the rule);
+  criteria 2-5 pass. Note: analysis/refine_first_merge/FF_SPLIT_CHECK_RESULT.md (+ .pdf); records in
+  gate_R2D/ff_split_check/. The driver stopped (STOP) and returned R2_C_H2O to FM's queue (driver ended 7:50 PM);
+  FF's copies of R2_C_H2O and of the check run stay on FF until Andrew decides.
+- Open for Andrew: accept FF's steps 7 to greedy on this evidence, or keep FF out. Side finding: read_taxonomy.tsv is
+  not reproducible on FM for twin genomes (65 of 2,667 joint-profile rows in 11 lanes; 12 went to the MGnify copy and
+  lost their GTDB lineage); a tie rule like the contigs' would fix it, after the pinned lanes (his call).

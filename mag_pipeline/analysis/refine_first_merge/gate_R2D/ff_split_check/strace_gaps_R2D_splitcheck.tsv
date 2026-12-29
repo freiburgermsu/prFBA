@@ -1,0 +1,12 @@
+# R2_restored_D_shore.rf_splitcheck (FF part start 2026-12-28 15:08:58 CST): 56538 failed calls (ENOENT), 5584 absolute paths under FM roots, 5216 under the run outputs, 11 on FM before the start; 3042 relative-path ENOENT not resolved
+EXEMPT_git_config	/home/freiburger/.config/git/ignore
+EXEMPT_pycache	/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-28/prFBA/__pycache__
+EXEMPT_pycache	/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-28/prFBA/__pycache__/build_synthetic_genomes.cpython-312.pyc
+EXEMPT_pycache	/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-28/prFBA/__pycache__/mag_skani_hits.cpython-312.pyc
+EXEMPT_pycache	/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-28/prFBA/__pycache__/pfunc_estimator.cpython-312.pyc
+EXEMPT_pycache	/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-28/prFBA/__pycache__/prefetch_gene_families.cpython-312.pyc
+EXEMPT_pycache	/home/freiburger/Documents/prFBA/mag_pipeline/runs/code_snapshots/rf_2026-12-28/prFBA/__pycache__/select_references.cpython-312.pyc
+EXEMPT_forbidden_write_root	/home/freiburger/Documents/salterns
+EXEMPT_forbidden_write_root	/home/freiburger/Documents/salterns/reassembly_2026
+EXEMPT_git_config	/home/freiburger/.gitconfig
+EXEMPT_lane_status	/mnt/hot/magp_s78/lane.status

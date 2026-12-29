@@ -1,0 +1,88 @@
+{
+ "n_not_linked": 9,
+ "n_rule_met": 9,
+ "expected_from_compare": 9,
+ "keys": [
+  {
+   "key": "R2_restored_D_shore__frag.1121016.3",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.113395.3",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.1869227.7059",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.2053492.154",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.2099376.6",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.2099678.96",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.2678685.3",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.2724193.3",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  },
+  {
+   "key": "R2_restored_D_shore__frag.421628.6",
+   "genome": "bytes_equal",
+   "genome_objects": "bytes_equal",
+   "taxonomies": "bytes_equal",
+   "provenance": "json_equal",
+   "provenance_bytes_equal": false,
+   "rule_met": true
+  }
+ ]
+}

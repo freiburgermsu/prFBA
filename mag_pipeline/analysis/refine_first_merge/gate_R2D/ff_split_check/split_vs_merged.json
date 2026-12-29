@@ -1,0 +1,263 @@
+{
+ "a": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged",
+ "b": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_splitcheck",
+ "results": [
+  {
+   "table": "recruit/contig_assignments.pregate.tsv",
+   "status": "equal",
+   "n_a": 84085,
+   "n_b": 84085,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/contig_assignments.tsv",
+   "status": "equal",
+   "n_a": 84085,
+   "n_b": 84085,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/membership_gated.tsv",
+   "status": "equal",
+   "n_a": 18307,
+   "n_b": 18307,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/call_evidence.tsv",
+   "status": "equal",
+   "n_a": 12636,
+   "n_b": 12636,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "recruit/read_assignments.parquet",
+   "status": "equal",
+   "n_a": 13848699,
+   "n_b": 13848699,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/pool.tsv",
+   "status": "equal",
+   "n_a": 83084,
+   "n_b": 83084,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/e1/hits.paf.gz",
+   "status": "equal",
+   "n_a": 1572329,
+   "n_b": 1572329,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/e2/hits.tsv.gz",
+   "status": "equal",
+   "n_a": 9906,
+   "n_b": 9906,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/routing.tsv",
+   "status": "equal",
+   "n_a": 83084,
+   "n_b": 83084,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clusters/work/contigs.paf.gz",
+   "status": "equal",
+   "n_a": 1425008,
+   "n_b": 1425008,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clusters/work/targets.tsv",
+   "status": "equal",
+   "n_a": 12844,
+   "n_b": 12844,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/mag_credit.tsv",
+   "status": "equal",
+   "n_a": 41,
+   "n_b": 41,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/clusters.tsv",
+   "status": "equal",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/greedy_map.tsv",
+   "status": "equal",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/fragment_clusters.parquet",
+   "status": "equal",
+   "n_a": 13735741,
+   "n_b": 13735741,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/a1_fragments.parquet",
+   "status": "equal",
+   "n_a": 100080,
+   "n_b": 100080,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "greedy/b1_fragments.parquet",
+   "status": "equal",
+   "n_a": 367,
+   "n_b": 367,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "pool/cluster_qc.tsv",
+   "status": "equal",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "pool/greedy_fold.tsv",
+   "status": "equal",
+   "n_a": 6798,
+   "n_b": 6798,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clearinghouse/contig_calls.tsv",
+   "status": "equal",
+   "n_a": 43218,
+   "n_b": 43218,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "clearinghouse/reads/profile_joint.tsv",
+   "status": "differ",
+   "n_a": 158,
+   "n_b": 158,
+   "only_a": 2,
+   "only_b": 2,
+   "header_equal": true,
+   "examples_only_a": [
+    "1.3250\t0.0672\t95.89\t1.131\t95.62-96.17\t0.772\t0.67-0.86\t1\t1.537\t1207/8256\t93.99\t4\tCAVYYP010000001.1 MAG: Candidatus Bathyarchaeota archaeon isolate MFD02923.bin.1.72 genome assembly, contig: contig_18037, whole genome shotgun sequence",
+    "0.6162\t0.0847\t96.08\t0.526\t95.81-96.41\t0.359\t0.31-0.39\t1\t1.219\t1894/21717\t92.43\t0\tCAVYYK010000001.1 MAG: uncultured Alphaproteobacteria bacterium isolate MFD05684.bin.2.180 genome assembly, contig: contig_100129, whole genome shotgun sequence"
+   ],
+   "examples_only_b": [
+    "1.3250\t0.0672\t95.89\t1.131\t95.62-96.17\t0.772\t0.67-0.86\t1\t1.537\t1207/8256\t93.99\t4\tMGYG000494839_1",
+    "0.6162\t0.0847\t96.08\t0.526\t95.81-96.41\t0.359\t0.31-0.39\t1\t1.219\t1894/21717\t92.43\t0\tMGYG000494838_1"
+   ]
+  },
+  {
+   "table": "clearinghouse/reads/read_taxonomy.tsv",
+   "status": "differ",
+   "n_a": 256,
+   "n_b": 256,
+   "only_a": 2,
+   "only_b": 2,
+   "header_equal": true,
+   "examples_only_a": [
+    "joint\tgtdb_r232\tGCA_963772635.1\tGTDB\tunchecked\td__Bacteria;p__Pseudomonadota;c__Alphaproteobacteria;o__Rhodospirillales;f__Defluviicoccaceae;g__JAUXFS01;s__JAUXFS01 sp963772635\tgtdb_r232\t0.0847\t96.08",
+    "joint\tgtdb_r232\tGCA_963772765.1\tGTDB\tunchecked\td__Archaea;p__Thermoproteota;c__Bathyarchaeia;o__Bathyarchaeales;f__Bathyarchaeaceae;g__Bathyarchaeum;s__Bathyarchaeum sp963772765\tgtdb_r232\t0.0672\t95.89"
+   ],
+   "examples_only_b": [
+    "joint\tnovel_reps\tMGYG000494838\tMGnify\tunchecked\t\tnovel_rep:lineage_unavailable\t0.0847\t96.08",
+    "joint\tnovel_reps\tMGYG000494839\tMGnify\tunchecked\t\tnovel_rep:lineage_unavailable\t0.0672\t95.89"
+   ]
+  },
+  {
+   "table": "clusters/work/reads.paf.gz",
+   "status": "equal",
+   "n_a": 48476603,
+   "n_b": 48476603,
+   "only_a": 0,
+   "only_b": 0,
+   "header_equal": true
+  },
+  {
+   "table": "fragments/synth genomes",
+   "status": "differ",
+   "n_a": 1279,
+   "n_b": 1279,
+   "only_a": 0,
+   "only_b": 0,
+   "both": 1279,
+   "both_files_equal": 1270,
+   "both_differ": 9,
+   "examples_differ": [
+    "R2_restored_D_shore__frag.1121016.3",
+    "R2_restored_D_shore__frag.113395.3",
+    "R2_restored_D_shore__frag.1869227.7059",
+    "R2_restored_D_shore__frag.2053492.154",
+    "R2_restored_D_shore__frag.2099376.6"
+   ],
+   "files_linked": 5080,
+   "b_reused": 1270,
+   "b_status": {
+    "built": 1279
+   },
+   "masked": {
+    "n": 9,
+    "masked_equal": 9,
+    "content_differ": 0,
+    "taxonomies_differ": 0,
+    "domain_changes": {},
+    "scientific_name_changed": 0,
+    "taxonomy_changed": 0,
+    "examples_content_differ": [],
+    "content_differ_files": {}
+   }
+  }
+ ]
+}

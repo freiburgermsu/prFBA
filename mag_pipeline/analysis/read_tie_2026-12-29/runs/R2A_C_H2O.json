@@ -1,0 +1,64 @@
+{
+ "sample": "R2A_C_H2O",
+ "run": "runs/salterns_rf/R2A_C_H2O.rf_merged",
+ "code": "runs/code_snapshots/tiefix_2026-12-29/prFBA",
+ "started": "2026-12-29 13:14:02 CST",
+ "ok": true,
+ "e3": {
+  "profiles_unchanged": true,
+  "rows": 822,
+  "rows_before": 822,
+  "multiset_unchanged": true,
+  "rows_with_sylph_pick": 0,
+  "moved_events": 0,
+  "every_pick_was_a_row_before": true,
+  "every_other_row_unchanged": true,
+  "moves": [],
+  "other_kind_of_move": [],
+  "ties_kinds": {
+   "gtdb_r232:no_tie": 360,
+   "joint:kept_canonical": 8,
+   "joint:no_tie": 452
+  }
+ },
+ "e4": {
+  "contig_calls_equal": true,
+  "summary_outside_reads_differs_at": [],
+  "gtdb_reads_keys_changed": [],
+  "joint_differs_at": [
+   "tables.ref_table.path",
+   "tables.twin_table.path",
+   "tie_rule"
+  ]
+ },
+ "e5": {
+  "joint_share_moved_pct": 0.0,
+  "joint_rows_moved": 0,
+  "share_moved_pct_by_profile": {},
+  "above_1pct": false
+ },
+ "tie_rule": {
+  "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+  "applied": true,
+  "rows": 460,
+  "rows_moved": 0,
+  "share_moved_pct": 0.0,
+  "kept_canonical": 8,
+  "canonical_present": 0,
+  "no_query_row": 0,
+  "no_tie": 452
+ },
+ "query": {
+  "two_stage_dbs": 1,
+  "two_stage_genomes": 199923,
+  "plain": 78132
+ },
+ "finished": "2026-12-29 13:14:24 CST",
+ "checked": "2026-12-29 13:17:02 CST",
+ "rechecks": [
+  {
+   "at": "2026-12-29 13:17:02 CST",
+   "ok": true
+  }
+ ]
+}

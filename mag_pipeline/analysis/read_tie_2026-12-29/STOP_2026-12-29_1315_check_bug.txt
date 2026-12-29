@@ -1,0 +1,2 @@
+SF2_B_H2O: a check failed
+1:15 PM CST: the first E3 row check compared rows by position; SF2_B_H2O's one move (MGYG000519959 -> GCA_965603065.1, 0.0066%) re-sorted two rows of equal abundance, so the check counted 2 changed rows for 1 move and stopped the driver as designed. Not a data fault: diff of the 9 old columns shows exactly that one row replaced. Check corrected to compare full rows as multisets (rerun_runs.check), shown to fail on 3 planted faults, re-applied to all 23 finished runs (all ok); the 15 unstarted runs then resumed.

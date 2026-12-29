@@ -1,0 +1,93 @@
+{
+ "sample": "R2A_A_H2O",
+ "run": "runs/salterns_rf/R2A_A_H2O.rf_merged",
+ "code": "runs/code_snapshots/tiefix_2026-12-29/prFBA",
+ "started": "2026-12-29 13:13:17 CST",
+ "ok": true,
+ "e3": {
+  "profiles_unchanged": true,
+  "rows": 754,
+  "rows_before": 754,
+  "multiset_unchanged": true,
+  "rows_with_sylph_pick": 1,
+  "moved_events": 1,
+  "every_pick_was_a_row_before": true,
+  "every_other_row_unchanged": true,
+  "moves": [
+   {
+    "profile": "joint",
+    "sylph_pick": "novel_reps:MGYG000525375",
+    "credited": "gtdb_r232:GCA_039591855.1",
+    "seq_abundance": 0.0035,
+    "expected_kind": true,
+    "twin_status": "r232_twin",
+    "to_twin_species_rep": true
+   }
+  ],
+  "other_kind_of_move": [],
+  "ties_kinds": {
+   "gtdb_r232:no_tie": 333,
+   "joint:kept_canonical": 3,
+   "joint:moved": 1,
+   "joint:no_tie": 415
+  }
+ },
+ "e4": {
+  "contig_calls_equal": true,
+  "summary_outside_reads_differs_at": [],
+  "gtdb_reads_keys_changed": [],
+  "joint_differs_at": [
+   "by_db.gtdb_r232.genomes",
+   "by_db.gtdb_r232.median_ani",
+   "by_db.gtdb_r232.share_pct",
+   "by_db.novel_reps.by_source.MGnify.genomes",
+   "by_db.novel_reps.by_source.MGnify.share_pct",
+   "by_db.novel_reps.genomes",
+   "by_db.novel_reps.median_ani",
+   "by_db.novel_reps.share_pct",
+   "r232_split.gtdb_r232.genomes",
+   "r232_split.gtdb_r232.share_pct",
+   "r232_split.novel_reps_with_r232_twin.genomes",
+   "r232_split.novel_reps_with_r232_twin.share_pct",
+   "self_derived.gtdb_r232.unchecked.genomes",
+   "self_derived.gtdb_r232.unchecked.share_pct",
+   "self_derived.novel_reps.unchecked.genomes",
+   "self_derived.novel_reps.unchecked.share_pct",
+   "tables.ref_table.path",
+   "tables.twin_table.path",
+   "tie_rule"
+  ]
+ },
+ "e5": {
+  "joint_share_moved_pct": 0.0035,
+  "joint_rows_moved": 1,
+  "share_moved_pct_by_profile": {
+   "joint": 0.0035
+  },
+  "above_1pct": false
+ },
+ "tie_rule": {
+  "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+  "applied": true,
+  "rows": 419,
+  "rows_moved": 1,
+  "share_moved_pct": 0.0035,
+  "kept_canonical": 3,
+  "canonical_present": 0,
+  "no_query_row": 0,
+  "no_tie": 415
+ },
+ "query": {
+  "two_stage_dbs": 1,
+  "two_stage_genomes": 199923,
+  "plain": 78132
+ },
+ "finished": "2026-12-29 13:13:39 CST",
+ "checked": "2026-12-29 13:17:00 CST",
+ "rechecks": [
+  {
+   "at": "2026-12-29 13:17:00 CST",
+   "ok": true
+  }
+ ]
+}

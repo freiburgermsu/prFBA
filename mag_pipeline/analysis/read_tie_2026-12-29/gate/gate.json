@@ -1,0 +1,365 @@
+{
+ "created": "2026-12-29 13:03:14 CST",
+ "code": {
+  "clearinghouse_sha256": "5fcaea670d9385a3e418758efc9fe001747659351caed599b77aac6e61828625"
+ },
+ "runs": {
+  "R2_restored_D_shore.rf_merged": {
+   "query": "R2_restored_D_shore.rf_merged/clearinghouse/reads/query_joint.tsv",
+   "query_rows": 200,
+   "query_json": {
+    "databases": [
+     "gtdb_r232",
+     "novel_reps"
+    ],
+    "threads": 8,
+    "loaded": {
+     "two_stage_dbs": 1,
+     "two_stage_genomes": 199923,
+     "plain": 78132
+    },
+    "sylph": "sylph 1.0.0"
+   },
+   "tie_rule": {
+    "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+    "applied": true,
+    "rows": 158,
+    "rows_moved": 0,
+    "share_moved_pct": 0.0,
+    "kept_canonical": 8,
+    "canonical_present": 0,
+    "no_query_row": 0,
+    "no_tie": 150,
+    "moved": []
+   },
+   "ties_kinds": {
+    "gtdb_r232:no_tie": 96,
+    "joint:kept_canonical": 8,
+    "joint:no_tie": 150
+   },
+   "moves": [],
+   "e3_profiles_equal": {
+    "profile_gtdb_r232.tsv": true,
+    "profile_joint.tsv": true
+   },
+   "e3_multiset_equal": true,
+   "e3_rows_changed": 0,
+   "e3_rows": 256,
+   "e3_rows_before": 256,
+   "e4_contig_calls_equal": true,
+   "e4_summary_outside_reads": [],
+   "reads_gtdb_keys_changed": [],
+   "joint_keys_changed": [
+    "tables.ref_table.path",
+    "tables.twin_table.path",
+    "tie_rule"
+   ]
+  },
+  "R2_restored_D_shore.rf_splitcheck": {
+   "query": "R2_restored_D_shore.rf_splitcheck/clearinghouse/reads/query_joint.tsv",
+   "query_rows": 200,
+   "query_json": {
+    "databases": [
+     "gtdb_r232",
+     "novel_reps"
+    ],
+    "threads": 8,
+    "loaded": {
+     "two_stage_dbs": 1,
+     "two_stage_genomes": 199923,
+     "plain": 78132
+    },
+    "sylph": "sylph 1.0.0"
+   },
+   "tie_rule": {
+    "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+    "applied": true,
+    "rows": 158,
+    "rows_moved": 2,
+    "share_moved_pct": 0.1519,
+    "kept_canonical": 6,
+    "canonical_present": 0,
+    "no_query_row": 0,
+    "no_tie": 150,
+    "moved": [
+     {
+      "sylph_pick": "novel_reps:MGYG000494838",
+      "credited": "gtdb_r232:GCA_963772635.1",
+      "seq_abundance": 0.0847
+     },
+     {
+      "sylph_pick": "novel_reps:MGYG000494839",
+      "credited": "gtdb_r232:GCA_963772765.1",
+      "seq_abundance": 0.0672
+     }
+    ]
+   },
+   "ties_kinds": {
+    "gtdb_r232:no_tie": 96,
+    "joint:kept_canonical": 6,
+    "joint:moved": 2,
+    "joint:no_tie": 150
+   },
+   "moves": [
+    {
+     "profile": "joint",
+     "sylph_pick": "novel_reps:MGYG000494838",
+     "credited": "gtdb_r232:GCA_963772635.1",
+     "seq_abundance": "0.0847",
+     "pick_r232_twin_status": "r232_twin",
+     "credited_is_twin_genome": true,
+     "credited_is_twin_species_rep": true
+    },
+    {
+     "profile": "joint",
+     "sylph_pick": "novel_reps:MGYG000494839",
+     "credited": "gtdb_r232:GCA_963772765.1",
+     "seq_abundance": "0.0672",
+     "pick_r232_twin_status": "r232_twin",
+     "credited_is_twin_genome": true,
+     "credited_is_twin_species_rep": true
+    }
+   ],
+   "e3_profiles_equal": {
+    "profile_gtdb_r232.tsv": true,
+    "profile_joint.tsv": true
+   },
+   "e3_multiset_equal": true,
+   "e3_rows_changed": 2,
+   "e3_rows": 256,
+   "e3_rows_before": 256,
+   "e4_contig_calls_equal": true,
+   "e4_summary_outside_reads": [],
+   "reads_gtdb_keys_changed": [],
+   "joint_keys_changed": [
+    "by_db.gtdb_r232.genomes",
+    "by_db.gtdb_r232.median_ani",
+    "by_db.gtdb_r232.share_pct",
+    "by_db.novel_reps.by_source.MGnify.genomes",
+    "by_db.novel_reps.by_source.MGnify.share_pct",
+    "by_db.novel_reps.genomes",
+    "by_db.novel_reps.median_ani",
+    "by_db.novel_reps.share_pct",
+    "r232_split.gtdb_r232.genomes",
+    "r232_split.gtdb_r232.share_pct",
+    "r232_split.novel_reps_with_r232_twin.genomes",
+    "r232_split.novel_reps_with_r232_twin.share_pct",
+    "self_derived.gtdb_r232.unchecked.genomes",
+    "self_derived.gtdb_r232.unchecked.share_pct",
+    "self_derived.novel_reps.unchecked.genomes",
+    "self_derived.novel_reps.unchecked.share_pct",
+    "tables.ref_table.path",
+    "tables.twin_table.path",
+    "tie_rule"
+   ]
+  }
+ },
+ "e1": {
+  "lane_read_taxonomy_rows_differing": 2,
+  "read_taxonomy_equal_without_sylph_pick": true,
+  "read_taxonomy_rows_differing_without_sylph_pick": 0,
+  "joint_differs_at": [
+   "profile_json.sketch.path",
+   "profile_json.sketch.sha256",
+   "profile_json.sketch.size",
+   "tie_rule.kept_canonical",
+   "tie_rule.moved",
+   "tie_rule.rows_moved",
+   "tie_rule.share_moved_pct"
+  ],
+  "tie_rule_same_rule_applied_rows": true,
+  "tie_groups_equal": true,
+  "tie_groups": [
+   [
+    "joint",
+    "gtdb_r232:GCA_963713445.1,novel_reps:MGYG000491528",
+    "gtdb_r232",
+    "GCA_963713445.1"
+   ],
+   [
+    "joint",
+    "gtdb_r232:GCA_963772635.1,novel_reps:MGYG000494838",
+    "gtdb_r232",
+    "GCA_963772635.1"
+   ],
+   [
+    "joint",
+    "gtdb_r232:GCA_963772765.1,novel_reps:MGYG000494839",
+    "gtdb_r232",
+    "GCA_963772765.1"
+   ],
+   [
+    "joint",
+    "gtdb_r232:GCA_963783355.1,novel_reps:MGYG000495493",
+    "gtdb_r232",
+    "GCA_963783355.1"
+   ],
+   [
+    "joint",
+    "gtdb_r232:GCA_964390045.1,novel_reps:MGYG000528791",
+    "gtdb_r232",
+    "GCA_964390045.1"
+   ],
+   [
+    "joint",
+    "gtdb_r232:GCA_965602375.1,novel_reps:MGYG000519908",
+    "gtdb_r232",
+    "GCA_965602375.1"
+   ],
+   [
+    "joint",
+    "gtdb_r232:GCA_965602785.1,novel_reps:MGYG000519931",
+    "gtdb_r232",
+    "GCA_965602785.1"
+   ],
+   [
+    "joint",
+    "gtdb_r232:GCA_965602795.1,novel_reps:MGYG000519917",
+    "gtdb_r232",
+    "GCA_965602795.1"
+   ]
+  ],
+  "ties_equal_but_the_split": true,
+  "joint_differs_outside_tie_rule_and_profile_json": [],
+  "profile_json_differs_at": [
+   "profile_json.sketch.path",
+   "profile_json.sketch.sha256",
+   "profile_json.sketch.size"
+  ],
+  "same_no_hit_pairs": true,
+  "PASS": true
+ },
+ "e2": {
+  "reruns": {
+   "rf_merged.1": {
+    "sketch_run": "R2_restored_D_shore.rf_merged",
+    "raw_genomes_differing_from_lane": [],
+    "canonical_equal": true,
+    "rows_differing": 0,
+    "tie_rule": {
+     "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+     "applied": true,
+     "rows": 158,
+     "rows_moved": 0,
+     "share_moved_pct": 0.0,
+     "kept_canonical": 8,
+     "canonical_present": 0,
+     "no_query_row": 0,
+     "no_tie": 150,
+     "moved": []
+    }
+   },
+   "rf_merged.2": {
+    "sketch_run": "R2_restored_D_shore.rf_merged",
+    "raw_genomes_differing_from_lane": [
+     [
+      "gtdb_r232",
+      "GCA_963783355.1"
+     ],
+     [
+      "novel_reps",
+      "MGYG000495493"
+     ]
+    ],
+    "canonical_equal": true,
+    "rows_differing": 0,
+    "tie_rule": {
+     "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+     "applied": true,
+     "rows": 158,
+     "rows_moved": 1,
+     "share_moved_pct": 0.0346,
+     "kept_canonical": 7,
+     "canonical_present": 0,
+     "no_query_row": 0,
+     "no_tie": 150,
+     "moved": [
+      {
+       "sylph_pick": "novel_reps:MGYG000495493",
+       "credited": "gtdb_r232:GCA_963783355.1",
+       "seq_abundance": 0.0346
+      }
+     ]
+    }
+   },
+   "rf_splitcheck.1": {
+    "sketch_run": "R2_restored_D_shore.rf_splitcheck",
+    "raw_genomes_differing_from_lane": [
+     [
+      "gtdb_r232",
+      "GCA_963772635.1"
+     ],
+     [
+      "gtdb_r232",
+      "GCA_963772765.1"
+     ],
+     [
+      "novel_reps",
+      "MGYG000494838"
+     ],
+     [
+      "novel_reps",
+      "MGYG000494839"
+     ]
+    ],
+    "canonical_equal": true,
+    "rows_differing": 0,
+    "tie_rule": {
+     "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+     "applied": true,
+     "rows": 158,
+     "rows_moved": 0,
+     "share_moved_pct": 0.0,
+     "kept_canonical": 8,
+     "canonical_present": 0,
+     "no_query_row": 0,
+     "no_tie": 150,
+     "moved": []
+    }
+   },
+   "rf_splitcheck.2": {
+    "sketch_run": "R2_restored_D_shore.rf_splitcheck",
+    "raw_genomes_differing_from_lane": [
+     [
+      "gtdb_r232",
+      "GCA_963772635.1"
+     ],
+     [
+      "gtdb_r232",
+      "GCA_963772765.1"
+     ],
+     [
+      "novel_reps",
+      "MGYG000494838"
+     ],
+     [
+      "novel_reps",
+      "MGYG000494839"
+     ]
+    ],
+    "canonical_equal": true,
+    "rows_differing": 0,
+    "tie_rule": {
+     "rule": "an exact tie (two genomes equal on every numeric column of one sylph query of the sketch) goes to gtdb_r232, then the smallest genome id, as in the contig calls",
+     "applied": true,
+     "rows": 158,
+     "rows_moved": 0,
+     "share_moved_pct": 0.0,
+     "kept_canonical": 8,
+     "canonical_present": 0,
+     "no_query_row": 0,
+     "no_tie": 150,
+     "moved": []
+    }
+   }
+  },
+  "PASS": true
+ },
+ "checks": {
+  "runs_unchanged": true,
+  "files_hashed": {
+   "R2_restored_D_shore.rf_merged": 22,
+   "R2_restored_D_shore.rf_splitcheck": 22
+  }
+ }
+}

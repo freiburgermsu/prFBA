@@ -1,0 +1,1831 @@
+{
+ "manifests": 114,
+ "ok": 114,
+ "failed": [],
+ "per_manifest": {
+  "R1_A_D1": {
+   "files_before": 23234,
+   "files_after": 23241,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_A_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_A_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_A_D2": {
+   "files_before": 21918,
+   "files_after": 21925,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_A_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_A_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_A_H2O": {
+   "files_before": 5448,
+   "files_after": 5455,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_A_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_A_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_B_D1": {
+   "files_before": 27824,
+   "files_after": 27831,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_B_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_B_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_B_D2": {
+   "files_before": 22832,
+   "files_after": 22839,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_B_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_B_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_B_H2O": {
+   "files_before": 8777,
+   "files_after": 8784,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_B_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_B_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_C_D1": {
+   "files_before": 21337,
+   "files_after": 21344,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_C_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_C_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_C_D2": {
+   "files_before": 20536,
+   "files_after": 20543,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_C_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_C_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_C_H2O": {
+   "files_before": 10860,
+   "files_after": 10867,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R1_C_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R1_C_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_A_D1": {
+   "files_before": 25533,
+   "files_after": 25540,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_A_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_A_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_A_D2": {
+   "files_before": 25645,
+   "files_after": 25652,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_A_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_A_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_A_H2O": {
+   "files_before": 15568,
+   "files_after": 15575,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_A_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_A_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_B_D1": {
+   "files_before": 18986,
+   "files_after": 18993,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_B_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_B_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_B_D2": {
+   "files_before": 21437,
+   "files_after": 21444,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_B_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_B_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_B_H2O": {
+   "files_before": 10748,
+   "files_after": 10755,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_B_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_B_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_C_D1": {
+   "files_before": 23827,
+   "files_after": 23834,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_C_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_C_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_C_D2": {
+   "files_before": 32001,
+   "files_after": 32008,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_C_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_C_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_C_H2O": {
+   "files_before": 13918,
+   "files_after": 13925,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2A_C_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2A_C_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_A_D1": {
+   "files_before": 26496,
+   "files_after": 26503,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_A_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_A_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_A_D2": {
+   "files_before": 11926,
+   "files_after": 11933,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_A_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_A_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_A_H2O": {
+   "files_before": 7467,
+   "files_after": 7474,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_A_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_A_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_B_D1": {
+   "files_before": 23593,
+   "files_after": 23600,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_B_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_B_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_B_D2": {
+   "files_before": 32688,
+   "files_after": 32695,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_B_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_B_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_B_H2O": {
+   "files_before": 7301,
+   "files_after": 7308,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_B_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_B_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_C_D1": {
+   "files_before": 24546,
+   "files_after": 24553,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_C_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_C_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_C_D2": {
+   "files_before": 16955,
+   "files_after": 16962,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_C_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_C_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_C_H2O": {
+   "files_before": 7256,
+   "files_after": 7263,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_C_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_C_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_restored_C_black": {
+   "files_before": 25310,
+   "files_after": 25317,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_restored_C_black_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_restored_C_black_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_restored_D_shore": {
+   "files_before": 24658,
+   "files_after": 24665,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_restored_D_shore_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_restored_D_shore_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_restored_H2O": {
+   "files_before": 4190,
+   "files_after": 4197,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "R2_restored_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "R2_restored_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_A_D1": {
+   "files_before": 10929,
+   "files_after": 10936,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_A_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_A_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_A_D2": {
+   "files_before": 19548,
+   "files_after": 19555,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_A_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_A_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_A_H2O": {
+   "files_before": 14862,
+   "files_after": 14869,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_A_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_A_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_B_D1": {
+   "files_before": 18353,
+   "files_after": 18360,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_B_D1_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_B_D1_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_B_D2": {
+   "files_before": 19934,
+   "files_after": 19941,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_B_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_B_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_B_H2O": {
+   "files_before": 13397,
+   "files_after": 13404,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_B_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_B_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_C_D2": {
+   "files_before": 17695,
+   "files_after": 17702,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_C_D2_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_C_D2_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_C_H2O": {
+   "files_before": 13868,
+   "files_after": 13875,
+   "removed": [],
+   "added": [
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv",
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv",
+    "clearinghouse/reads/pre_tiefix/summary.json",
+    "clearinghouse/reads/query_joint.json",
+    "clearinghouse/reads/query_joint.tsv",
+    "clearinghouse/reads/sylph_query_joint.log",
+    "clearinghouse/reads/ties.tsv"
+   ],
+   "changed": [
+    "clearinghouse/reads/read_taxonomy.tsv",
+    "clearinghouse/summary.json"
+   ],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {
+    "clearinghouse/reads/pre_tiefix/read_taxonomy.tsv": true,
+    "clearinghouse/reads/pre_tiefix/summary.json": true,
+    "clearinghouse/reads/pre_tiefix/contig_calls.tsv": true
+   },
+   "ok": true
+  },
+  "SF2_C_H2O_hot_ch_search": {
+   "files_before": 9,
+   "files_after": 9,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  },
+  "SF2_C_H2O_hot_reads_route": {
+   "files_before": 10,
+   "files_after": 10,
+   "removed": [],
+   "added": [],
+   "changed": [],
+   "bad_added": [],
+   "bad_changed": [],
+   "backup_equal_to_final": {},
+   "ok": true
+  }
+ }
+}

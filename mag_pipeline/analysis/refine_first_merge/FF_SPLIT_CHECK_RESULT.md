@@ -78,6 +78,6 @@ In `gate_R2D/ff_split_check/`:
 - `VALIDATION_CRITERIA.md` and `NOT_VALIDATED`;
 - `split_vs_merged.txt` and `.json` (the final comparison), and `compare_prelim_before_poplar.txt` and `.json` (the same comparison before the poplar search, without `contig_calls.tsv`);
 - `nine_keys_rule.json` and the script that made it, `check_nine_keys.py`;
-- `final_iter_md5.diff`, `strace_gaps_R2D_splitcheck.tsv`, and `sylph_tie_rerun_FM/` (the four rerun profiles and their logs).
+- `final_iter_md5.diff`, `strace_gaps_R2D_splitcheck.tsv`, and `sylph_tie_rerun_FM/` (the four rerun profiles; their sylph logs, which git ignores, are in `runs/salterns_rf/ff_split_2026-12-28/sylph_tie_rerun_FM/`).
 
 The run folder `runs/salterns_rf/R2_restored_D_shore.rf_splitcheck`, the FF trace (on FF, `~/fm_mirror/home/strace_R2_restored_D_shore.rf_splitcheck.txt`) and FF's copies of the check run and of R2_C_H2O are kept until Andrew's decision.

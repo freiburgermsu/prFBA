@@ -1288,7 +1288,15 @@ def test_d100_pipeline_default_e3_and_refuses_any_existing_syn(tmp_path):
     stub = d / "pipe_stub.sh"
     txt = open(PIPE).read()
     assert txt.count("\nPY=/home/freiburger/Documents/py_venv/bin/python\n") == 1
-    stub.write_text(txt.replace("\nPY=/home/freiburger/Documents/py_venv/bin/python\n", "\nPY=echo\n"))
+    # the shared tree is a stand-in too (CACHE_ROOT falls back to its bvbrc_cache: tmp_path has
+    # none), so the catalog default below does not depend on the live tree's files
+    shared = tmp_path / "shared"
+    (shared / "bvbrc_cache").mkdir(parents=True)
+    (shared / "bvbrc_cache" / "e3_clade_catalogue.json").write_text("x")
+    assert txt.count("\nSHARED_TREE=/home/freiburger/Documents/prFBA ") == 1
+    stub.write_text(txt.replace("\nPY=/home/freiburger/Documents/py_venv/bin/python\n", "\nPY=echo\n")
+                    .replace("\nSHARED_TREE=/home/freiburger/Documents/prFBA ",
+                             f"\nSHARED_TREE={shared} "))
     dumps = ("nodes.dmp", "names.dmp", "merged.dmp")
     for n_ in dumps:                                  # non-empty: the guard tests -s
         (tmp_path / n_).write_text("x")
@@ -1306,9 +1314,18 @@ def test_d100_pipeline_default_e3_and_refuses_any_existing_syn(tmp_path):
         assert f"--selection-out {new}/asv_reference_selection_d100.json" in b
         assert f"--out {new}/deployment_stats_d100.json" in r.stdout
         assert f"{out}/asv_reference_selection_d100.json" not in r.stdout
-        # the union build is given the shared E3 inputs, as the vote build is
+        # the union build is given the shared E3 inputs, as the vote build is (no catalog rebuilt
+        # with merged.dmp in this shared tree: the old default, which the builder would refuse)
         assert " --pfunc-pgfam-cache " in b and b.split(" --pfunc-catalogue ")[1].split()[0] \
-            .endswith("/bvbrc_cache/e3_clade_catalogue.json"), b
+            == f"{shared}/bvbrc_cache/e3_clade_catalogue.json", b
+    # with the rebuilt catalog beside it, that one is the default (review 2026-12-30, F2)
+    (shared / "bvbrc_cache" / "e3_clade_catalogue.ncbi-merged-v1.json").write_text("x")
+    new = tmp_path / "syn_rebuilt_d100"
+    r = run_pipe(tmp_path, {"OUT": str(out), "SYN": str(new)}, script=str(stub))
+    assert r.returncode == 0, r.stdout + r.stderr
+    b = [ln for ln in r.stdout.splitlines() if "build_d100.py" in ln and "--tieset" in ln][-1]
+    assert f" --pfunc-catalogue {shared}/bvbrc_cache/e3_clade_catalogue.ncbi-merged-v1.json " in b, b
+    assert "(default: rebuilt with merged.dmp)" in r.stdout
     # CATALOGUE, else PRGR_PGFAM_CATALOGUE, reaches the union build (e.g. the file rebuilt after a
     # merged.dmp refusal)
     for env_cat, want in (({"PRGR_PGFAM_CATALOGUE": "/r/new.json"}, "/r/new.json"),

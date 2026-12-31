@@ -54,3 +54,21 @@ Two candidates. I'm deleting neither without his word.
   - The adopted runs' records point to them, so I recommend keeping them.
 
 The 12-27 raw test runs (R2D.rf, .headerC, the controls) were already deleted on 12-28 (568f660), with their residue in `refine_first_merge/gate_R2D/raw_run_residue*.json`.
+
+## Pass 1 done (2026-12-31, 10:10 AM CST)
+
+- Both conditions held: the cold-link trial had its verdict (NOT VALIDATED, `../ff_parity/cold_link_2026-12-30/RESULT.md`)
+  and the GUNC parity check had passed (`../ff_parity/gunc_runqc_2026-12-31/RESULT.md`).
+- Before deleting: no symlink in the 39 adopted runs, production's run folders or the cold drive pointed into any of
+  these copies. The step-7 files they shared with the adopted runs are hard links, so the adopted runs keep them.
+  `adopted verify` passed afterwards (39 runs; 1,316 / 514 / 7 / 0).
+- Deleted, each path with its size in `DELETED_2026-12-31.tsv`: the first FF check and the split check (FM and FF
+  sides), the CheckM2 recipe and GUNC order runs (FM and FF sides), and 4 of the 5 FF strace files.
+  - FM's `/mnt/hot` gained about 15 GB, because most of the step-8 outputs were hard links.
+- **Held back:** the cold-link trial's copies (FM `runs/salterns_rf/R2_C_D2.rf_coldcheck`,
+  `/mnt/hot/magp_rf/R2_C_D2.rf_coldcheck`; FF's mirror copies and `strace_R2_C_D2.rf_coldcheck.txt`) and the GUNC
+  parity runs of 12-31 (`/mnt/hot/magp_gunc_runqc_2026-12-31`, FF `~/fm_mirror/home/magp_gunc_runqc_2026-12-31`).
+  - Their results are only hours old. Andrew's 12-28 rule asks that the manuscript and the slides carry them first;
+    both sessions were asked to say when they do.
+  - The cold trial's strace gap list is saved in `../ff_parity/cold_link_2026-12-30/strace_gaps_attempt2.tsv.gz`.
+- "Raw merged runs" is still Andrew's question (above). Nothing of (a) or (b) was deleted.

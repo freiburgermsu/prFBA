@@ -1,0 +1,17 @@
+time	machine	path	size_du	result	record
+2026-12-31 10:10:00 CST	FM	/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_ffcheck	1.6G	deleted	refine_first_merge/FF_CHECK_RESULT.md, gate_R2D/ff_check/
+2026-12-31 10:10:00 CST	FM	/mnt/hot/magp_rf/R2_restored_D_shore.rf_ffcheck	23G	deleted	refine_first_merge/FF_CHECK_RESULT.md, gate_R2D/ff_check/
+2026-12-31 10:10:00 CST	FM	/home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_splitcheck	1.6G	deleted	refine_first_merge/FF_SPLIT_CHECK_RESULT.md, gate_R2D/ff_split_check/, ff_waivers/
+2026-12-31 10:10:01 CST	FM	/mnt/hot/magp_rf/R2_restored_D_shore.rf_splitcheck	23G	deleted	refine_first_merge/FF_SPLIT_CHECK_RESULT.md, gate_R2D/ff_split_check/, ff_waivers/
+2026-12-31 10:10:01 CST	FM	/mnt/hot/magp_checkm2_impl_2026-12-30	36M	deleted	ff_parity/checkm2_recipe_impl_2026-12-30/RESULT.md
+2026-12-31 10:10:01 CST	FM	/mnt/hot/magp_gunc_order_2026-12-30	119M	deleted	ff_parity/gunc_order_2026-12-30/RESULT.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/hot/magp_rf/R2_restored_D_shore.rf_ffcheck	23G	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/hot/magp_rf/R2_restored_D_shore.rf_splitcheck	21G	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_ffcheck	1.6G	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_splitcheck	1.6G	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/magp_checkm2_impl_2026-12-30	103M	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/magp_gunc_order_2026-12-30	118M	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/strace_R2_C_D2.rf_merged.txt	2.2M	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/strace_R2_restored_D_shore.rf_ffcheck.txt	52M	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/strace_R2_restored_D_shore.rf_splitcheck.txt	9.7M	deleted	as in DELETION_LIST.md
+2026-12-31 10:10:13 CST	FF	~/fm_mirror/home/strace_SF2_A_D1.rf_merged.txt	8.4M	deleted	as in DELETION_LIST.md

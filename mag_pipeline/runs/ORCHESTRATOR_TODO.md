@@ -2138,3 +2138,11 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - On R2_restored_D_shore's 18 step-6 MAGs, both machines gave E2's report exactly, and DIAMOND output byte-equal to E2's. Tests: +6 (suite 1583 passed, 1 skipped).
   - QC reuse is unchanged: a finished output stays current by its input stamp (QC_STAMP), not by code hashes, so no stored run is restaged by this change.
   - GUNC is not covered and needs none for the L3 question: its DIAMOND call passes --algo 0. Its FM/FF difference (greedy.0308 CSS 0.43 vs 0.42) has another cause; that test comes next.
+- 2026-12-30 7:57 PM CST: GUNC FM/FF test (analysis/ff_parity/gunc_order_2026-12-30/RESULT.md + .pdf; criteria in PLAN.md before the runs): C1, C2 and C3 all PASS.
+  - GUNC is repeatable on FM and on FF. With glob.glob sorted (gunc_sorted.py), FF = FM in all 2,365 compared files. So the greedy.0308 CSS 0.43 vs 0.42 came from GUNC's file-system listing order: it joins its gene calls into one DIAMOND query, run with --max-target-seqs 1.
+  - FM sorted = FM stored on this sample. GUNC needs no L3 pin (it passes --algo 0).
+  - A sorted GUNC listing in qc.run_gunc is Andrew's call: his 12-29 approval named CheckM2. qc.run_gunc is unchanged.
+- 2026-12-30 ~7:55 PM CST: CheckM2 inventory (analysis/checkm2_rescore_2026-12-30/INVENTORY.md + .pdf, inventory.py/.tsv/.json, read only): all 283 stored CheckM2 outputs behind the 39 adopted runs were made on FM with the stock launcher.
+  - The 283: 167 production refine iterations, 38 rf_prep iterations, 38 step-6 and 38 pool QC of the merged runs, plus SF2_C_D1's two.
+  - The L3 pin and the TF switches change none of them. Only the sorted listing can move a stored number. The FF-touched samples were cross-checked by log times.
+  - Next: the rescore PLAN (a measurement into new folders; flips go to Andrew).

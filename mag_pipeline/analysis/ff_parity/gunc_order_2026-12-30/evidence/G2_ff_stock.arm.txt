@@ -1,0 +1,2 @@
+arm=G2_ff_stock mode=stock input=/mnt/hot/magp_rf/R2_B_H2O.rf_merged/pool/cluster_bins start=2026-12-30 19:48:03 CST
+end=2026-12-30 19:53:54 CST rc=0

@@ -6,6 +6,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
 from mag_pipeline import novel_db as N  # noqa: E402
+from mag_pipeline import common as C  # noqa: E402
+
+import pytest  # noqa: E402
+
+ND = N
 
 AMAP = {"GCA_000000001.1": {"bvbrc_genome_id": "123.4"}, "GCA_000000002.1": {"bvbrc_genome_id": ""}}
 
@@ -238,3 +243,54 @@ def test_keep_rows_ids_match_ingest_full(tmp_path):
     assert rows[0]["ANI"] == "97.0" and rows[0]["Align_fraction_query"] == "40.0"
     assert rows[1]["source_file"] == "kbasemag.Salterns.group_003/bin.1.fa"
     assert "clearinghouse_keep" in N.CH_CACHES
+
+
+def _adopted_run(root, rel, abstained, other, k=2):
+    rd = os.path.join(root, rel)
+    for i in range(k + 1):
+        os.makedirs(os.path.join(rd, f"iter{i}"), exist_ok=True)
+    bins = os.path.join(rd, "final", "bins")
+    os.makedirs(bins)
+    man, rs = {"_meta": {}}, []
+    for j, m in enumerate(abstained + other):
+        C.write_fasta(os.path.join(bins, f"{m}.fa"), [(f"{m}|c{i}", "ACGT" * (50 + j + i)) for i in range(2)])
+        man[m] = {"status": "abstained" if m in abstained else "built"}
+        rs.append(dict(mag=m, keep_final="1" if j % 2 == 0 else "0", hq_final="0",
+                       checkm2_completeness_final=str(60.0 + j), checkm2_contamination_final=str(1.0 + j)))
+    C.write_json(os.path.join(rd, "final", "manifest.json"), man)
+    C.write_tsv(os.path.join(rd, "final", "refine_summary.tsv"), rs,
+                ["mag", "keep_final", "hq_final", "checkm2_completeness_final", "checkm2_contamination_final"])
+    return rd
+
+
+def test_collect_adopted_reads_the_adopted_runs_and_writes_only_its_out(tmp_path):
+    root = str(tmp_path / "pkg")
+    a = _adopted_run(root, "runs/salterns_rf/S2.rf_merged", ["S2__m.1", "S2__m.3"], ["S2__m.2"], k=3)
+    b = _adopted_run(root, "runs/salterns_all/S1.combined_031", ["S1__x.9"], [], k=1)
+    rows = [{"sample": "S2", "run": "runs/salterns_rf/S2.rf_merged"},
+            {"sample": "S1", "run": "runs/salterns_all/S1.combined_031"}]
+
+    def tree(d):
+        return {os.path.relpath(os.path.join(p, f), d): C.sha256_file(os.path.join(p, f))
+                for p, _, fs in os.walk(d) for f in fs}
+    before = tree(root)
+    out = str(tmp_path / "novel_mag_db_adopted")
+    got = ND.collect_adopted(out, root=root, rows=rows, check=False)
+    assert tree(root) == before                                     # nothing written into the runs
+    assert [(r["sample"], r["mag"], r["iteration"]) for r in got] == \
+        [("S1", "S1__x.9", 1), ("S2", "S2__m.1", 3), ("S2", "S2__m.3", 3)]
+    q = C.read_tsv(os.path.join(out, "final", "queries.tsv"))
+    assert [r["mag"] for r in q] == ["S1__x.9", "S2__m.1", "S2__m.3"] and tuple(q[0]) == ND.Q_COLS
+    r = {x["mag"]: x for x in q}["S2__m.3"]
+    fa = os.path.join(a, "final", "bins", "S2__m.3.fa")
+    assert (r["run_dir"], r["fasta"], r["sha256"]) == (a, fa, C.sha256_file(fa))
+    assert (r["keep"], r["checkm2_completeness"], r["checkm2_contamination"]) == ("0", "61.0", "2.0")
+    assert int(r["bp"]) == sum(C.fasta_lengths(fa).values()) and r["n_contigs"] == "2"
+    rec = C.read_json(os.path.join(out, "final", "adopted.json"))
+    assert rec["runs"] == {"S1": b, "S2": a} and rec["n_queries"] == 3 and rec["verify"] is None
+    with pytest.raises(ValueError, match="never"):
+        ND.collect_adopted(ND.OUT, root=root, rows=rows, check=False)
+    os.remove(os.path.join(a, "final", "refine_summary.tsv"))
+    C.write_tsv(os.path.join(a, "final", "refine_summary.tsv"), [], ["mag"])
+    with pytest.raises(ValueError, match="no final/refine_summary.tsv row"):
+        ND.collect_adopted(out, root=root, rows=rows, check=False)

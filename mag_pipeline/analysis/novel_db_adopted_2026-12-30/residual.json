@@ -1,0 +1,12 @@
+{
+ "iter0_bins": 1394,
+ "iter0_contig_sequences": 631914,
+ "queries": 553,
+ "residual_positive": 99,
+ "residual_positive_carried": 0,
+ "residual_positive_new": 99,
+ "residual_positive_keep": 99,
+ "residual_bp_total": 146082960,
+ "residual_frac_max": 1.0,
+ "created": "2026-12-30 23:25:24 CST"
+}

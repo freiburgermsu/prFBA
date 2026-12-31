@@ -144,6 +144,53 @@ def collect(stage, root=ROOT, out=OUT, tag=TAG):
     return rows
 
 
+def collect_adopted(out, root=None, rows=None, check=True):
+    """The abstained MAGs of the adopted runs (adopted.runs: the cut-over table, 38 salterns_rf/<S>.rf_merged and
+    production's SF2_C_D1.combined_031), as stage 'final' -> <out>/final/queries.tsv (Q_COLS) and
+    <out>/final/adopted.json. adopted.verify must pass first (check=False only in tests): the table's lane status
+    files do not exist in salterns_rf, and the pinned fingerprints stand in for them. Per run: the 'abstained'
+    entries of final/manifest.json, their FASTAs in final/bins, keep / hq / CheckM2 from final/refine_summary.tsv
+    (columns _final), the last iteration. Nothing is written into the runs and no status file anywhere. The default
+    out (runs/novel_mag_db, the 12-08 record) is refused: analysis/novel_db_adopted_2026-12-30/PLAN.md."""
+    from . import adopted as AD
+    out = os.path.abspath(out)
+    if out == os.path.abspath(OUT):
+        raise ValueError(f"collect_adopted writes a new database folder, never {OUT} (the 12-08 record): pass --out")
+    root = AD.PKG if root is None else root
+    checked = AD.verify(root, rows) if check else None
+    runs = AD.runs(root, rows)
+    out_rows = []
+    for s in sorted(runs):
+        rd = runs[s]
+        k = _last_iter(rd)
+        man = C.read_json(os.path.join(rd, "final", "manifest.json"))
+        ab = sorted(m for m, e in man.items() if not m.startswith("_") and e.get("status") == "abstained")
+        bins = os.path.join(rd, "final", "bins")
+        rs = {r["mag"]: r for r in C.read_tsv(os.path.join(rd, "final", "refine_summary.tsv"))}
+        for m in ab:
+            if m not in rs:
+                raise ValueError(f"{rd}: abstained MAG {m} has no final/refine_summary.tsv row")
+            fa = os.path.join(bins, f"{m}.fa")
+            lens = C.fasta_lengths(fa)
+            r = rs[m]
+            out_rows.append(dict(stage="final", sample=s, mag=m, run_dir=rd, iteration=k, fasta=fa,
+                                 sha256=C.sha256_file(fa), bp=sum(lens.values()), n_contigs=len(lens),
+                                 keep=r["keep_final"], hq=r["hq_final"],
+                                 checkm2_completeness=r["checkm2_completeness_final"],
+                                 checkm2_contamination=r["checkm2_contamination_final"]))
+    d = _p(out, "final")
+    os.makedirs(d, exist_ok=True)
+    C.write_tsv(os.path.join(d, "queries.tsv"), out_rows, Q_COLS)
+    with C.atomic_open(os.path.join(d, "pending.txt")) as fh:
+        fh.write("")
+    C.write_json(os.path.join(d, "adopted.json"), dict(
+        source="adopted runs (mag_pipeline/adopted.py)", plan="analysis/novel_db_adopted_2026-12-30/PLAN.md",
+        verify=checked, runs={s: runs[s] for s in sorted(runs)}, n_queries=len(out_rows), created=C.now_ct()))
+    C.log(f"final (adopted runs): {len(out_rows)} abstained MAGs in {len({r['sample'] for r in out_rows})} samples",
+          STAGE)
+    return out_rows
+
+
 # -------------------------------------------------------------------------------- search
 def _check_db(name, path):
     for f, n in DB_SIZES.get(name, {}).items():
@@ -918,7 +965,11 @@ def add_cli(sub):
     c = common(sp.add_parser("collect"))
     c.add_argument("--root", default=ROOT)
     c.add_argument("--tag", default=TAG)
-    c.set_defaults(fn=lambda a: collect(a.stage, a.root, a.out, a.tag))
+    c.add_argument("--adopted", action="store_true",
+                   help="the adopted runs (adopted.py) instead of --root/--tag; --stage final and a new --out only")
+    c.set_defaults(fn=lambda a: (collect_adopted(a.out) if a.stage == "final" else
+                                 sys.exit("collect --adopted: --stage final only")) if a.adopted
+                   else collect(a.stage, a.root, a.out, a.tag))
     s = common(sp.add_parser("search"))
     s.add_argument("--db", action="append", help="name[=path] (default: both)")
     s.add_argument("--threads", type=int, default=8)

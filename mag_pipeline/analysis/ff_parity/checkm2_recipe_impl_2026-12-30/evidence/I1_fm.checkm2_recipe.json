@@ -1,0 +1,29 @@
+{
+ "recipe": 1,
+ "wrapper": {
+  "path": "/mnt/hot/magp_checkm2_impl_2026-12-30/code/prFBA/mag_pipeline/tools/checkm2_sorted.py",
+  "sha256": "9c696d731972de6aa419b4b889fb28f5974df703142289f70cb5dca44d815488"
+ },
+ "l3shim": {
+  "source": "/mnt/hot/magp_checkm2_impl_2026-12-30/code/prFBA/mag_pipeline/tools/l3shim.c",
+  "sha256": "17cfc0c713995c03bf9fa2b8bb2729dee2f9cec93e05201fdf4e4628fee5d0d3",
+  "library": "/home/freiburger/.cache/mag_pipeline/l3shim-17cfc0c713995c03-x86_64.so",
+  "pinned_bytes": 16777216
+ },
+ "env": {
+  "TF_ENABLE_ONEDNN_OPTS": "0",
+  "ONEDNN_MAX_CPU_ISA": "AVX2",
+  "L3SHIM_BYTES": "16777216",
+  "LD_PRELOAD": "/home/freiburger/.cache/mag_pipeline/l3shim-17cfc0c713995c03-x86_64.so",
+  "OMP_NUM_THREADS": "8",
+  "CUDA_VISIBLE_DEVICES": "-1"
+ },
+ "machine": {
+  "cpu_model": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+  "l3_bytes": 16777216,
+  "arch": "x86_64"
+ },
+ "rows_sorted": true,
+ "rows": 18,
+ "recorded": "2026-12-30 19:42:34 CST"
+}

@@ -1,0 +1,3 @@
+[magp 2026-12-30 19:38:55 CST run] run: /home/freiburger/Documents/salterns_rollout_local/envs/checkm2/bin/python /mnt/hot/magp_checkm2_impl_2026-12-30/code/prFBA/mag_pipeline/tools/checkm2_sorted.py predict --input /home/freiburger/Documents/prFBA/mag_pipeline/runs/salterns_rf/R2_restored_D_shore.rf_merged/recruit/qc/input -x fa --output-directory /mnt/hot/magp_checkm2_impl_2026-12-30/I1_fm/out --threads 8 --database_path /home/freiburger/Documents/salterns_rollout_local/refdata/checkm2/CheckM2_database/uniref100.KO.1.dmnd --tmpdir /tmp/ro_d88f356781 --allmodels --force
+/mnt/hot/magp_checkm2_impl_2026-12-30/I1_fm/out/quality_report.tsv
+rc=0

@@ -2125,3 +2125,16 @@ normalisation [60] (one-sided TNF only if free: count REMOVE_COMP_COV with tnf_z
   - Slip: my first E3 row check compared by position; SF2_B_H2O's one move re-sorted equal-abundance rows, so the driver stopped at 1:15 PM (STOP_2026-12-29_1315_check_bug.txt). Check corrected (multisets, planted-fault test), all 23 finished rechecked, 15 resumed.
   - Full E4 re-hash (unit magp-tiefix-man, after_manifests.sh, 1:19-1:31 PM) -> compare_manifests.py: 114/114 manifests PASS (only the 7 read-tie files added per run; only read_taxonomy.tsv + summary.json changed; 76 step-8 folders unchanged); SF2_C_D1 PASS against its own before-manifest. Result pushed 0ac1459. All 217 tie rows are 2-member GTDB+novel groups (GTDB canonical); sylph query reproducible on a repeat. Scratch /mnt/hot/magp_tiegate_2026-12-29 deleted; no units left. Manuscript session told (message delivered 1:36 PM, not yet read).
   - Left pre-fix on purpose: production's other 38 runs (salterns_all/*.combined_031, superseded by .rf_merged), .rf_splitcheck/.rf_ffcheck check copies, FF's mirror copies.
+- 2026-12-30 7:07 PM CST: Andrew answered row 7 of prfba-80's decision list ("7) yes proceed."; verified as a human turn in prfba-80's transcript, line 5297). The row read: adopt the L3 cache fix and whether to rerun stored samples with it; how the 38 merged runs replace production (no plan recorded); merging duplicate matches; deleting the check copies. Order of work (advisor's scope, acting on that sentence only):
+  1. land the recipe in qc.run_checkm2;
+  2. inventory, read only: which host made each stored CheckM2 output of the 39;
+  3. rescore as a measurement into new folders; any decision flip goes to Andrew before anything is stored;
+  4. cut-over plan, recorded before it is executed (a tracked table + a resolver; no moves, renames or deletes; novel_db, mags_kept and KBase are questions for Andrew);
+  5. check copies deleted last, after the FF lessons are verified in the paper and the deck;
+  6. rf_ff.sh cold-link fix + trial.
+  "Merging duplicate matches" needs no work: answered 12-28 as one reference set, and all 39 used the pinned REFDB_GIDS.
+- 2026-12-30 7:42 PM CST: CHECKM2 RECIPE IN qc.run_checkm2, implementation parity PASS on FM and FF (analysis/ff_parity/checkm2_recipe_impl_2026-12-30/RESULT.md + .pdf; criteria in PLAN.md before the runs).
+  - Recipe: the tools/checkm2_sorted.py launcher, TF_ENABLE_ONEDNN_OPTS=0 ONEDNN_MAX_CPU_ISA=AVX2, and tools/l3shim.c preloaded into the whole process (L3SHIM_BYTES=16777216). The shim is built per machine into ~/.cache/mag_pipeline and checked with getconf before each run; CheckM2 refuses to run without it. Report rows are sorted by Name, and checkm2_recipe.json is written beside out/.
+  - On R2_restored_D_shore's 18 step-6 MAGs, both machines gave E2's report exactly, and DIAMOND output byte-equal to E2's. Tests: +6 (suite 1583 passed, 1 skipped).
+  - QC reuse is unchanged: a finished output stays current by its input stamp (QC_STAMP), not by code hashes, so no stored run is restaged by this change.
+  - GUNC is not covered and needs none for the L3 question: its DIAMOND call passes --algo 0. Its FM/FF difference (greedy.0308 CSS 0.43 vs 0.42) has another cause; that test comes next.

@@ -239,6 +239,114 @@ def test_parse_checkm2_synthetic_report(tmp_path):
                  "general_completeness": 60.0, "specific_completeness": 71.5}}
 
 
+# ------------------------------------------------------------- the CheckM2 recipe (2026-12-30)
+# qc.run_checkm2 runs CheckM2 through tools/checkm2_sorted.py with the TensorFlow switches and
+# tools/l3shim.c preloaded into the whole process, sorts the report's rows by Name and records
+# checkm2_recipe.json (Andrew 2026-12-29 and 2026-12-30; analysis/ff_parity/diamond_ff_2026-12-29)
+def test_sort_checkm2_report_sorts_rows_by_name_and_keeps_the_header(tmp_path):
+    rep = str(tmp_path / "quality_report.tsv")
+    _write_checkm2(rep, [("S__c", 50.0, 40.0, 1.0, "general"), ("S__a", 92.5, 80.25, 3.5, "general"),
+                         ("S__b", 60.0, 71.5, 12.0, "specific")])
+    before = Q.parse_checkm2(rep)
+    assert Q.sort_checkm2_report(rep) == 3
+    lines = open(rep).read().splitlines()
+    assert lines[0] == "\t".join(CHECKM2_ALLMODELS_HEADER)
+    assert [r.split("\t")[0] for r in lines[1:]] == ["S__a", "S__b", "S__c"]
+    assert Q.parse_checkm2(rep) == before                      # only the order changed
+    assert Q.sort_checkm2_report(rep) == 3 and open(rep).read().splitlines() == lines
+
+
+def test_run_checkm2_runs_the_recipe_on_the_whole_process(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_run(cmd, *, log_path=None, env=None, **kw):
+        calls.append((list(map(str, cmd)), dict(env)))
+        out = cmd[cmd.index("--output-directory") + 1]
+        _write_checkm2(os.path.join(out, "quality_report.tsv"),
+                       [("m2", 50.0, 40.0, 1.0, "general"), ("m1", 92.5, 80.25, 3.5, "general")])
+        return 0
+    monkeypatch.setattr(C, "run", fake_run)
+    monkeypatch.setattr(Q, "l3shim_library", lambda cache_dir=None: "/x/l3shim.so")
+    monkeypatch.setattr(Q, "_getconf_l3", lambda env=None: 33554432)
+    monkeypatch.setenv("LD_PRELOAD", "/y/other.so")
+    out = str(tmp_path / "checkm2")
+    rep = Q.run_checkm2(str(tmp_path / "input"), out, threads=8)
+    assert rep == os.path.join(out, "out", "quality_report.tsv")
+    (cmd, env), = calls
+    assert cmd[:3] == [os.path.join(C.CHECKM2_ENV, "bin", "python"), Q.CHECKM2_WRAPPER, "predict"]
+    assert os.path.basename(Q.CHECKM2_WRAPPER) == "checkm2_sorted.py" and os.path.isfile(Q.CHECKM2_WRAPPER)
+    assert {"--allmodels", "--force"} <= set(cmd) and cmd[cmd.index("--threads") + 1] == "8"
+    assert (env["TF_ENABLE_ONEDNN_OPTS"], env["ONEDNN_MAX_CPU_ISA"], env["L3SHIM_BYTES"]) == \
+        ("0", "AVX2", "16777216")
+    assert env["LD_PRELOAD"] == "/x/l3shim.so:/y/other.so"     # the shim first; nothing dropped
+    assert (env["OMP_NUM_THREADS"], env["CUDA_VISIBLE_DEVICES"]) == ("8", "-1")
+    assert [r.split("\t")[0] for r in open(rep).read().splitlines()[1:]] == ["m1", "m2"]
+    rec = json.load(open(os.path.join(out, Q.CHECKM2_RECIPE_FILE)))
+    assert rec["recipe"] == Q.CHECKM2_RECIPE and rec["rows_sorted"] is True and rec["rows"] == 2
+    assert rec["l3shim"]["library"] == "/x/l3shim.so" and rec["l3shim"]["pinned_bytes"] == 16777216
+    assert rec["l3shim"]["sha256"] == C.sha256_file(Q.L3SHIM_SOURCE)
+    assert rec["wrapper"]["sha256"] == C.sha256_file(Q.CHECKM2_WRAPPER)
+    assert rec["machine"]["l3_bytes"] == 33554432 and rec["env"]["LD_PRELOAD"] == env["LD_PRELOAD"]
+
+
+def test_run_checkm2_does_not_run_without_the_shim(tmp_path, monkeypatch):
+    def no_shim(cache_dir=None):
+        raise RuntimeError("no C compiler")
+    monkeypatch.setattr(Q, "l3shim_library", no_shim)          # C.run stays forbidden (hermetic)
+    with pytest.raises(RuntimeError, match="no C compiler"):
+        Q.run_checkm2(str(tmp_path / "input"), str(tmp_path / "checkm2"))
+
+
+@pytest.mark.skipif(not (shutil.which("gcc") or shutil.which("cc")) or not shutil.which("getconf"),
+                    reason="needs a C compiler and getconf")
+def test_l3shim_library_builds_once_and_pins_the_l3_size(tmp_path, monkeypatch):
+    monkeypatch.setattr(Q, "_L3SHIM", {})
+    so = Q.l3shim_library(cache_dir=str(tmp_path))
+    assert os.path.dirname(so) == str(tmp_path) and os.path.isfile(so)
+    assert C.sha256_file(Q.L3SHIM_SOURCE)[:16] in os.path.basename(so)
+    assert Q._getconf_l3(dict(os.environ, LD_PRELOAD=so, L3SHIM_BYTES="777")) == 777
+    real = Q._getconf_l3()
+    assert Q._getconf_l3(dict(os.environ, LD_PRELOAD=so)) == real   # unset: libc's own answer
+    st = os.stat(so).st_mtime_ns
+    monkeypatch.setattr(Q, "_L3SHIM", {})
+    assert Q.l3shim_library(cache_dir=str(tmp_path)) == so and os.stat(so).st_mtime_ns == st
+    assert not [f for f in os.listdir(tmp_path) if ".tmp." in f]
+
+
+def test_l3shim_library_refuses_a_shim_that_does_not_take_effect(tmp_path, monkeypatch):
+    monkeypatch.setattr(Q, "_L3SHIM", {})
+    so = tmp_path / f"l3shim-{C.sha256_file(Q.L3SHIM_SOURCE)[:16]}-{os.uname().machine}.so"
+    so.write_bytes(b"")                                         # a cached file that is no shim
+    monkeypatch.setattr(Q, "_getconf_l3", lambda env=None: 16777216)
+    with pytest.raises(RuntimeError, match="does not take effect"):
+        Q.l3shim_library(cache_dir=str(tmp_path))
+
+
+def test_checkm2_wrapper_sorts_every_listing_and_names_itself_checkm2(tmp_path):
+    """tools/checkm2_sorted.py against a stand-in checkm2 package (the real one lives in the
+    CheckM2 env): its main() sees os.listdir sorted and argv[0] 'checkm2'."""
+    import subprocess
+    import sys
+    pkg = tmp_path / "fake" / "checkm2"
+    pkg.mkdir(parents=True)
+    (pkg / "__init__.py").write_text("")
+    (pkg / "main.py").write_text(
+        "import json, os, sys\n"
+        "def main():\n"
+        "    print(json.dumps([sys.argv, os.listdir(sys.argv[2])]))\n"
+        "    return 0\n")
+    d = tmp_path / "bins"
+    d.mkdir()
+    names = [f"b{i:03d}.fa" for i in (7, 1, 42, 3, 19, 100, 0, 55)]
+    for n in names:
+        (d / n).write_text(">c\nA\n")
+    r = subprocess.run([sys.executable, Q.CHECKM2_WRAPPER, "predict", str(d)], capture_output=True,
+                       text=True, env=dict(os.environ, PYTHONPATH=str(tmp_path / "fake")), check=True)
+    argv, listing = json.loads(r.stdout)
+    assert argv[0] == "checkm2" and argv[1:] == ["predict", str(d)]
+    assert listing == sorted(names)
+
+
 # fixed 2026-12-03 (review item 20): the fallback for a report without --allmodels read
 # 'Completeness' only when the model was unknown, but CheckM2's default report also has
 # Completeness_Model_Used (e.g. the rollout's own qc/new/<S>/checkm2 report), so completeness

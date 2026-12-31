@@ -1,0 +1,10 @@
+[impl 2026-12-30 19:38:53 CST] code copy: 51 files, qc.py d527dbe22993801c
+[impl 2026-12-30 19:38:54 CST] input: 18 MAGs, aa1e005b0ee1ace7
+[impl 2026-12-30 19:38:55 CST] FF copy: input aa1e005b0ee1ace7, code same
+[impl 2026-12-30 19:38:55 CST] I1 FM start
+[impl 2026-12-30 19:42:34 CST] I1 FM end: rc=0
+[impl 2026-12-30 19:42:34 CST] I2 FF end: rc=0
+I1_fm: P1 True, P2 True, P3 True, DIAMOND = E2 True, l3 16777216 -> PASS
+I2_ff: P1 True, P2 True, P3 True, DIAMOND = E2 True, l3 33554432 -> PASS
+ALL PASS
+exit=0

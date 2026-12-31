@@ -13,11 +13,14 @@
 #   E3_N1=off|on (default off = the builders' --e3-n1 default since 2026-12-30, Andrew's
 #   decision 5): off gives a genome built from ONE source genome p = 1 on every feature instead
 #   of E3 (PFUNC=e3, or CONTENT_PRICING=e3 on a function-string key); on = E3 at n = 1 too, the
-#   builds of 2026-12-17 to 2026-12-30 (run_codif_vote_d100.sh / run_emilykin_vote_d100.sh pin it).
+#   rule of the builds of 2026-12-17 to 2026-12-30 (run_codif_vote_d100.sh /
+#   run_emilykin_vote_d100.sh pin it).
 #   CONTENT_KEY=role|string|pgfam (CONTENT=vote only; default $CONTENT_KEY_VOTE_DEFAULT =
 #   build_synthetic_genomes.CONTENT_KEY_VOTE_DEFAULT, role since 2026-12-30): the vote's
-#   --content-key. CONTENT_KEY=pgfam is the PGFam vote of 2026-12-18 (run_codif_vote_d100.sh /
-#   run_emilykin_vote_d100.sh pin it). CONTENT_PRICING=e3|q (function-string keys; default e3, the
+#   --content-key. CONTENT_KEY=pgfam (with E3_N1=on) is the PGFam vote rule of 2026-12-18
+#   (run_codif_vote_d100.sh / run_emilykin_vote_d100.sh pin both); it reproduces the rule, not
+#   those builds: their 2026-11-13 SELECTION_IN is refused by the merged.dmp lineage check, and a
+#   post-fix selection and catalog give other genomes. CONTENT_PRICING=e3|q (function-string keys; default e3, the
 #   builders' default for them; q for pgfam, which --pfunc prices): the vote's --content-pricing.
 #   FUNCTION_DIRS (':'-separated), FUNCTION_INDEX, CONTENT_CATALOGUE: the function-string store and
 #   its clade catalog (--content-function-dir / -index, --content-catalogue). All three unset

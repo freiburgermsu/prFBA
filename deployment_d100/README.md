@@ -385,7 +385,8 @@ description. What it means for these deployments:
   builds described here. **Since 2026-12-30 (Andrew's decision 5, after the pre-declared n = 1 flux
   test found E3 worse than p = 1 on full-length 16S) the builders' `--e3-n1 off` gives a genome built
   from one source genome p = 1 on every feature, with no E3** (`E3_N1`, section 12); n >= 2 is
-  unchanged, and `--e3-n1 on` reproduces the 2026-12-17 to 2026-12-30 builds.
+  unchanged, and `--e3-n1 on` reproduces the pricing rule of the 2026-12-17 to 2026-12-30 builds (the
+  builds themselves also need their pre-fix selection and catalog, which the merged.dmp checks refuse).
 * **Gate.** The production estimator on the 10k panel (exclude_0.987, n >= 2), E3(species) minus
   k/n: Brier -0.0530 [-0.0547, -0.0513] and AUROC +0.0538 [+0.0517, +0.0560]
   (`region_validation_d100/data/pfunc_e3_gate.json`).
@@ -677,7 +678,12 @@ Both depth-100 deployments are rebuilt with it. The rule and the fallbacks are i
 **The vote's key (2026-12-30).** `CONTENT_KEY` is the vote's `--content-key`: `role` (the
 function strings) by default since 2026-12-30, when Andrew made the function-string vote the
 default; `pgfam` is the PGFam vote this section was written for, and `run_codif_vote_d100.sh` /
-`run_emilykin_vote_d100.sh` pin `CONTENT_KEY=pgfam`. The script resolves `CONTENT_KEY`,
+`run_emilykin_vote_d100.sh` pin `CONTENT_KEY=pgfam` (with `E3_N1=on`). The pins reproduce the PGFam vote
+rule of 2026-12-18, not those builds: the wrappers' `SELECTION_IN` (the 2026-11-13 union audits) is
+refused by the merged.dmp lineage check (codiffusion: 2,559 entries of 1,223 records, EmilyKin: 3,502
+of 1,747 name genomes filed under retired taxon ids; checked 2026-12-30), so a vote build through them
+needs a post-fix union audit first, and with it and the rebuilt catalog its genomes differ from the
+uploaded ones. The script resolves `CONTENT_KEY`,
 `CONTENT_PRICING` and `PFUNC` as the builders do (`build_synthetic_genomes.resolve_content_defaults`):
 a role vote is `CONTENT_PRICING=e3 PFUNC=kn`, a PGFam vote `CONTENT_PRICING=q PFUNC=e3`, and passes
 all three to the builder. `FUNCTION_DIRS` (':'-separated), `FUNCTION_INDEX` and `CONTENT_CATALOGUE`

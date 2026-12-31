@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deployment B, consensus-vote gene content, at the depth-100 standard: the 3,950 EmilyKin ASVs.
 # Adopted 2026-12-16 (the vote is the official gene-content rule); E3 prices every selection size,
-# a single source genome included (released 2026-12-17).
+# a single source genome included (released 2026-12-17; the E3_N1=on pin below keeps that rule).
 #
 # It runs ONLY the build stage of d100_pipeline.sh (CONTENT=vote): the alignment and the
 # selection are the union build's, read from
@@ -42,11 +42,17 @@ EK=/home/freiburger/Documents/EmilyKin
 export NAME=emilykin_vote_d100
 export STAGE=build
 export CONTENT=vote
-# the PGFam vote of 2026-12-18: CONTENT_KEY pinned since the role key became the vote's default
-# (2026-12-30; d100_pipeline.sh CONTENT_KEY)
+# The PGFam vote RULE of 2026-12-18 (the key, and E3 at n = 1 as it was priced), pinned since the
+# role key (2026-12-30; d100_pipeline.sh CONTENT_KEY) and --e3-n1 off (2026-12-30, Andrew's
+# decision 5; d100_pipeline.sh E3_N1) became the defaults. These pins reproduce the rule, NOT
+# the 2026-12-18 builds or uploads, and this wrapper does not build as it stands (review
+# 2026-12-30): SELECTION_IN below, the 2026-11-13 union audit, is refused by the builders'
+# merged.dmp lineage check (it names genomes filed under retired NCBI taxon ids), so a vote
+# build needs a post-fix union audit first, and with it and the catalog rebuilt with merged.dmp
+# the genomes differ from 2026-12-18's. A new deployment build under decision 5 drops E3_N1=on
+# (and CONTENT_KEY=pgfam if the role key is chosen); that waits on Andrew's call on the
+# selection key, and kbase_upload_vote_d100.sh accepts only the 'p=E3(n>=1)' tail until then.
 export CONTENT_KEY=pgfam
-# ... and E3 at n = 1, as it was priced (pinned since --e3-n1 off became the default,
-# 2026-12-30; d100_pipeline.sh E3_N1)
 export E3_N1=on
 export FASTA=$EK/asvs.fasta
 export TAXCSV=$EK/bvbrc_embedding_hits/inputs/taxonomy.csv

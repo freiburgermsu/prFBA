@@ -639,10 +639,13 @@ RAST product text (multi-function strings split), priced by E3 in the function n
 together (`build_synthetic_genomes.resolve_content_defaults`) right after reading the arguments, and never
 change a value given on the command line: `--content-key role --pfunc e3` is still refused (the PGFam E3 prices
 PGFam features). A union build resolves to the `pgfam` key and `--pfunc e3`, as before.
-- **Reproducing a PGFam vote build** (2026-12-20 to 2026-12-30): add `--content-key pgfam --e3-n1 on`
+- **The PGFam vote rule** (the default vote of 2026-12-20 to 2026-12-30): add `--content-key pgfam --e3-n1 on`
   (`d100_pipeline.sh`: `CONTENT_KEY=pgfam E3_N1=on`, which `run_codif_vote_d100.sh` and
-  `run_emilykin_vote_d100.sh` set; `--e3-n1 on` because those builds priced n = 1 with E3, see the single
-  source genome rule above). A function-string build made before the switch with no `--content-pricing` was
+  `run_emilykin_vote_d100.sh` pin; `--e3-n1 on` because those builds priced n = 1 with E3, see the single
+  source genome rule above). The flags reproduce the rule, not the builds of that period: a build made now
+  reads the merged.dmp-repaired lineages and catalog, so its genomes differ, and the two wrappers do not
+  build as they stand, because their `SELECTION_IN` (the 2026-11-13 union audits) is refused by the lineage
+  check: they need a post-fix union audit first. A function-string build made before the switch with no `--content-pricing` was
   priced `q`: pass `--content-pricing q`; one priced `e3` (the 2026-12-24/25 deployments) also needs `--e3-n1 on`.
 - **Not changed:** the selection key stays `pgfam` (`--selection-key`), the record sources stay BV-BRC
   (`--content-sources bvbrc`), `--content-near-empty` stays `keep`, and no record is fetched unless

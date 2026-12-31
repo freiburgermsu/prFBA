@@ -1,0 +1,97 @@
+{
+ "A0": {
+  "result": "PASS",
+  "members": 101,
+  "archives": 6,
+  "set_equals_new_minus_12_08": true,
+  "none_in_12_08_plan": true,
+  "fasta_sha256_ok": true,
+  "default_plan_reproduces_12_08_byte_for_byte": true
+ },
+ "A1": {
+  "result": "PASS",
+  "archives": {
+   "salterns_novel_add20261231_Bself_keep_01": {
+    "state": "verified",
+    "members": 23,
+    "bytes": 13586296,
+    "cls": "B-self",
+    "verified": "2026-12-31 10:18:50 CST"
+   },
+   "salterns_novel_add20261231_Bself_keep_02": {
+    "state": "verified",
+    "members": 22,
+    "bytes": 13787008,
+    "cls": "B-self",
+    "verified": "2026-12-31 10:19:52 CST"
+   },
+   "salterns_novel_add20261231_Bself_low_01": {
+    "state": "verified",
+    "members": 6,
+    "bytes": 3552644,
+    "cls": "B-self",
+    "verified": "2026-12-31 10:20:25 CST"
+   },
+   "salterns_novel_add20261231_C_keep_01": {
+    "state": "verified",
+    "members": 18,
+    "bytes": 11042952,
+    "cls": "C",
+    "verified": "2026-12-31 10:16:15 CST"
+   },
+   "salterns_novel_add20261231_C_keep_02": {
+    "state": "verified",
+    "members": 18,
+    "bytes": 10985168,
+    "cls": "C",
+    "verified": "2026-12-31 10:17:08 CST"
+   },
+   "salterns_novel_add20261231_C_low_01": {
+    "state": "verified",
+    "members": 14,
+    "bytes": 7746708,
+    "cls": "C",
+    "verified": "2026-12-31 10:17:50 CST"
+   }
+  }
+ },
+ "A2": {
+  "result": "PASS",
+  "remote": {
+   "n": 15,
+   "n_ok": 15,
+   "checked": "2026-12-31 10:22:19 CST"
+  },
+  "local_old_kbdl_folder_sha256_unchanged": true,
+  "local_files": 20
+ },
+ "A3": {
+  "reported": true,
+  "already_built": 0,
+  "probed": 101,
+  "status_codes": {
+   "404": 101
+  }
+ },
+ "A4": {
+  "result": "PASS",
+  "token_in_outputs": false,
+  "outputs_only_in": [
+   "runs/novel_mag_db_adopted/kbdl/",
+   "analysis/kbdl_addendum_2026-12-31/"
+  ],
+  "code_changed": [
+   "tools/kbdl_novel_upload.py",
+   "tests/test_kbdl_novel_upload.py"
+  ],
+  "scratch": "the A0 reproduction wrote only into this session's scratchpad"
+ },
+ "superseded": {
+  "rows": 48,
+  "changes": {
+   "keep 1 -> 0 (-)": 2,
+   "not a member now (trim)": 17,
+   "not a member now (withdraw)": 29
+  }
+ }
+}

@@ -23,7 +23,11 @@ Token: read from stdin, never written anywhere. KBDL is reached through an ssh t
   review  -> <out>/kbdl/review_manifest.tsv for Chris: class, quality, GTDB-Tk R232, species cluster, closest relative
              (B-self: the self-derived genome), and what a KBDL build against GTDB R232 would name it (KBDL's rule: top
              skani hit at ANI > 95, no AF gate, else 'unk').
-Usage: kbdl_novel_upload.py plan [--out O]
+  supersede -> <out>/kbdl/superseded.tsv: members of an earlier plan that left the database or changed class or tier
+             (an addendum leaves the earlier archives as they are, so this table is what tells the reviewer).
+Addendum (2026-12-31, Andrew's Q2 "upload an addendum"): plan --exclude-plan <old archive_plan.tsv> --prefix <new prefix>
+plans only the members that the earlier archives lack; the earlier archives are never deleted or rewritten.
+Usage: kbdl_novel_upload.py plan [--out O] [--exclude-plan OLD_PLAN --prefix P]
        kbdl_novel_upload.py upload [--out O] [--base http://localhost:18791] [--only NAME ...] < ~/.kbase/token
 Pattern and checks follow MicrobiomeNotebooks/wetland/kbdl_build/kbdl_build_driver.py (pack_archive, ensure_uploaded,
 verify_object).
@@ -76,12 +80,17 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def plan(out):
+def plan(out, exclude_plan=None, prefix="salterns_novel"):
     rows = list(csv.DictReader(open(os.path.join(out, "final", "classes.tsv")), delimiter="\t"))
     rows = [r for r in rows if r["class"] in CLASSES]
     by = {}
     for r in rows:
         by.setdefault(r["sha256"], r)
+    if exclude_plan:                                     # an addendum: leave out members uploaded in an earlier plan
+        done = {r["sha256"] for r in csv.DictReader(open(exclude_plan), delimiter="\t")}
+        by = {s: r for s, r in by.items() if s not in done}
+        if not by:
+            raise SystemExit(f"every member is already in {exclude_plan}")
     plan_rows = []
     for cls, keep in ((c, k) for c in CLASSES for k in ("1", "0")):
         mem = sorted((r for r in by.values() if r["class"] == cls and r["keep"] == keep), key=lambda r: r["sha256"][:16])
@@ -90,7 +99,7 @@ def plan(out):
         n_arch = -(-len(mem) // PER_ARCHIVE)
         size = -(-len(mem) // n_arch)                    # even split, <= PER_ARCHIVE each
         for k in range(n_arch):
-            name = f"salterns_novel_{TAG[cls]}_{'keep' if keep == '1' else 'low'}_{k + 1:02d}"
+            name = f"{prefix}_{TAG[cls]}_{'keep' if keep == '1' else 'low'}_{k + 1:02d}"
             for r in mem[k * size:(k + 1) * size]:
                 fa = os.path.join(out, "query_fasta", f"{r['sha256']}.fa")
                 if sha256_file(fa) != r["sha256"]:
@@ -239,6 +248,43 @@ def upload(out, base, only):
           f"built in KBDL", flush=True)
 
 
+def supersede(out, old_plan, merge_actions=None):
+    """<out>/kbdl/superseded.tsv: the members of an earlier plan that are no longer members, or whose class or quality
+    tier changed. Their archives are left as they are (no DELETE); this table is what tells a reviewer (no HTTP)."""
+    now_rows = {}
+    for r in csv.DictReader(open(os.path.join(out, "final", "classes.tsv")), delimiter="\t"):
+        now_rows.setdefault(r["sha256"], r)
+    act = {}
+    if merge_actions:                                    # genome_id -> merge action (e.g. withdraw, trim)
+        act = {r["genome_id"]: r["merge_action"] for r in csv.DictReader(open(merge_actions), delimiter="\t")}
+    rows = []
+    for p in csv.DictReader(open(old_plan), delimiter="\t"):
+        n = now_rows.get(p["sha256"])
+        member = n is not None and n["class"] in CLASSES
+        if member and n["class"] == p["cls"] and n["keep"] == p["keep"]:
+            continue
+        change = ("not a member now" if not member else
+                  "; ".join(x for x in ((f"class {p['cls']} -> {n['class']}" if n["class"] != p["cls"] else ""),
+                                        (f"keep {p['keep']} -> {n['keep']}" if n["keep"] != p["keep"] else "")) if x))
+        rows.append(dict(genome_id=p["genome_id"], old_archive=p["archive_name"], sample=p["sample"], mag=p["mag"],
+                         old_cls=p["cls"], old_keep=p["keep"], old_hq=p["hq"],
+                         now_class=(n["class"] if n else ""), now_keep=(n["keep"] if n else ""),
+                         now_hq=(n["hq"] if n else ""), merge_action=act.get(p["genome_id"], ""), change=change))
+    d = os.path.join(out, "kbdl")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, "superseded.tsv")
+    fields = ["genome_id", "old_archive", "sample", "mag", "old_cls", "old_keep", "old_hq", "now_class", "now_keep",
+              "now_hq", "merge_action", "change"]
+    with open(path + ".tmp", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    os.replace(path + ".tmp", path)
+    n_out = sum(r["change"] == "not a member now" for r in rows)
+    print(f"[{now()}] {path}: {len(rows)} rows ({n_out} no longer members, {len(rows) - n_out} changed)")
+    return rows
+
+
 def review(out):
     """<out>/kbdl/review_manifest.tsv: one row per uploaded member, for Chris's review (no HTTP)."""
     import glob
@@ -296,14 +342,22 @@ def review(out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("action", choices=("plan", "upload", "review"))
+    ap.add_argument("action", choices=("plan", "upload", "review", "supersede"))
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--base", default="http://localhost:18791")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--exclude-plan", help="plan: leave out the members of this earlier archive_plan.tsv (an addendum)")
+    ap.add_argument("--prefix", default="salterns_novel", help="plan: archive name prefix")
+    ap.add_argument("--old-plan", help="supersede: the earlier archive_plan.tsv")
+    ap.add_argument("--merge-actions", help="supersede: TSV with genome_id and merge_action columns")
     a = ap.parse_args()
     if a.action == "plan":
-        plan(a.out)
+        plan(a.out, a.exclude_plan, a.prefix)
     elif a.action == "upload":
         upload(a.out, a.base, set(a.only or ()))
+    elif a.action == "supersede":
+        if not a.old_plan:
+            raise SystemExit("supersede needs --old-plan")
+        supersede(a.out, a.old_plan, a.merge_actions)
     else:
         review(a.out)

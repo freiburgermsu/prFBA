@@ -1,0 +1,158 @@
+{
+ "checked": "2026-12-31 10:22:19 CST",
+ "n": 15,
+ "n_ok": 15,
+ "result": "PASS",
+ "rows": [
+  {
+   "archive": "salterns_novel_Bself_keep_01",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_02",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_03",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_04",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_05",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_06",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_07",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_08",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 25,
+   "n_plan": 25,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_keep_09",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 18,
+   "n_plan": 18,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_low_01",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 20,
+   "n_plan": 20,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_Bself_low_02",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 20,
+   "n_plan": 20,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_C_keep_01",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 22,
+   "n_plan": 22,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_C_keep_02",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 21,
+   "n_plan": 21,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_C_low_01",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 17,
+   "n_plan": 17,
+   "files_equal": true,
+   "ok": true
+  },
+  {
+   "archive": "salterns_novel_C_low_02",
+   "status": 200,
+   "object_type": "GenomeArchive",
+   "visibility": "private",
+   "n_files": 17,
+   "n_plan": 17,
+   "files_equal": true,
+   "ok": true
+  }
+ ]
+}

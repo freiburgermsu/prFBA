@@ -1,0 +1,273 @@
+[
+ {
+  "sample": "R1_A_H2O",
+  "missing": [
+   {
+    "bin": "R1_A_H2O__greedy.0257",
+    "bp": 2435,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R1_A_H2O__greedy.1055",
+    "bp": 1557,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R1_A_H2O__greedy.1653",
+    "bp": 1264,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R1_A_H2O__greedy.1734",
+    "bp": 1558,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R1_A_H2O__greedy.2360",
+    "bp": 1085,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 5
+ },
+ {
+  "sample": "R1_B_H2O",
+  "missing": [
+   {
+    "bin": "R1_B_H2O__greedy.0064",
+    "bp": 1364,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R1_B_H2O__greedy.0687",
+    "bp": 1526,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 2
+ },
+ {
+  "sample": "R1_C_D1",
+  "missing": [
+   {
+    "bin": "R1_C_D1__greedy.3340",
+    "bp": 1070,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "R2A_A_D2",
+  "missing": [
+   {
+    "bin": "R2A_A_D2__greedy.6993",
+    "bp": 1179,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "R2A_A_H2O",
+  "missing": [
+   {
+    "bin": "R2A_A_H2O__greedy.2803",
+    "bp": 1102,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R2A_A_H2O__greedy.4480",
+    "bp": 1257,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 2
+ },
+ {
+  "sample": "R2A_B_H2O",
+  "missing": [
+   {
+    "bin": "R2A_B_H2O__greedy.3818",
+    "bp": 1128,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R2A_B_H2O__greedy.4581",
+    "bp": 2592,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "R2A_B_H2O__greedy.5453",
+    "bp": 1432,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 3
+ },
+ {
+  "sample": "R2A_C_D2",
+  "missing": [
+   {
+    "bin": "R2A_C_D2__greedy.3275",
+    "bp": 1092,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "R2_A_D1",
+  "missing": [
+   {
+    "bin": "R2_A_D1__greedy.6912",
+    "bp": 1378,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "R2_A_D2",
+  "missing": [
+   {
+    "bin": "R2_A_D2__greedy.0502",
+    "bp": 1177,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "R2_A_H2O",
+  "missing": [
+   {
+    "bin": "R2_A_H2O__greedy.1094",
+    "bp": 2198,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "R2_C_H2O",
+  "missing": [
+   {
+    "bin": "R2_C_H2O__greedy.0738",
+    "bp": 1223,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "R2_restored_C_black",
+  "missing": [
+   {
+    "bin": "R2_restored_C_black__greedy.1180",
+    "bp": 1250,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "SF2_A_D2",
+  "missing": [
+   {
+    "bin": "SF2_A_D2__greedy.0963",
+    "bp": 2130,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "SF2_A_H2O",
+  "missing": [
+   {
+    "bin": "SF2_A_H2O__greedy.0153",
+    "bp": 1023,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "SF2_B_D2",
+  "missing": [
+   {
+    "bin": "SF2_B_D2__greedy.1889",
+    "bp": 2245,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 1
+ },
+ {
+  "sample": "SF2_C_D2",
+  "missing": [
+   {
+    "bin": "SF2_C_D2__greedy.1698",
+    "bp": 1221,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "SF2_C_D2__greedy.5873",
+    "bp": 1061,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 2
+ },
+ {
+  "sample": "SF2_C_H2O",
+  "missing": [
+   {
+    "bin": "SF2_C_H2O__greedy.2316",
+    "bp": 1142,
+    "protein_file_bytes": 0
+   },
+   {
+    "bin": "SF2_C_H2O__greedy.4673",
+    "bp": 1400,
+    "protein_file_bytes": 0
+   }
+  ],
+  "names_not_in_input": [],
+  "inputs_newer_than_report": 0,
+  "empty_mean_warnings_in_log": 2
+ }
+]

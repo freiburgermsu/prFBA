@@ -31,8 +31,14 @@ Each merged run reads 3 to 7 refine iterations (the production ones plus `iter10
 **Checks.**
 - Every output exists, has a report, and has its input folder.
 - Iteration QC: each stamp's MAG count equals its report's row count.
-- In 17 pool QC runs, the report has 1 to 5 fewer rows than the input has FASTAs (27 in all). CheckM2 skips bins in
-  which Prodigal finds no gene; this is the stock behavior, not a loss.
+- In 17 pool QC runs, the report has 1 to 5 fewer rows than the input has FASTAs (27 in all). Checked on all 27, by
+  `missing_rows.py` (output `missing_rows.json`):
+  - every missing bin is tiny (1,023 to 2,592 bp);
+  - its stored protein file in `out/protein_files` is empty (0 bytes), and the log shows one empty-mean warning per such
+    bin;
+  - no input FASTA is newer than its report.
+
+  So CheckM2 dropped bins with no called gene from its report. The inputs were not changed after the run.
 - Step-6 and pool QC have no `qc_input_stamp.json`: those stages call `qc.run_checkm2` directly.
 - Production's iteration 0 is hard-linked from the base run `<S>/iter0`, where its log is kept.
 

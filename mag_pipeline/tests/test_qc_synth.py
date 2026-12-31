@@ -289,6 +289,80 @@ def test_run_checkm2_runs_the_recipe_on_the_whole_process(tmp_path, monkeypatch)
     assert rec["machine"]["l3_bytes"] == 33554432 and rec["env"]["LD_PRELOAD"] == env["LD_PRELOAD"]
 
 
+def test_checkm2_recipe_state_reads_only_the_recipe_number(tmp_path):
+    d = str(tmp_path / "checkm2")
+    os.makedirs(d)
+    ok, why = Q.checkm2_recipe_state(d)
+    assert not ok and "made before the CheckM2 recipe" in why
+    p = os.path.join(d, Q.CHECKM2_RECIPE_FILE)
+    open(p, "w").write("{not json")
+    ok, why = Q.checkm2_recipe_state(d)
+    assert not ok and "unreadable" in why
+    C.write_json(p, {"recipe": Q.CHECKM2_RECIPE + 1})
+    assert not Q.checkm2_recipe_state(d)[0]
+    C.write_json(p, ["recipe", Q.CHECKM2_RECIPE])
+    assert not Q.checkm2_recipe_state(d)[0]
+    # a rescore record: other paths (a code snapshot), FF's own L3 size: the same recipe
+    C.write_json(p, {"recipe": Q.CHECKM2_RECIPE, "wrapper": {"path": "/snap/tools/checkm2_sorted.py"},
+                     "machine": {"l3_bytes": 33554432}, "l3shim": {"library": "/elsewhere/l3shim.so"}})
+    assert Q.checkm2_recipe_state(d) == (True, f"made under CheckM2 recipe {Q.CHECKM2_RECIPE}")
+
+
+def test_run_gunc_runs_the_sorted_wrapper_and_records_it(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_run(cmd, *, log_path=None, env=None, **kw):
+        calls.append((list(map(str, cmd)), dict(env)))
+        out = cmd[cmd.index("--out_dir") + 1]
+        assert os.path.isdir(cmd[cmd.index("--temp_dir") + 1])
+        open(os.path.join(out, "GUNC.progenomes_2.1.maxCSS_level.tsv"), "w").close()
+        return 0
+    monkeypatch.setattr(C, "run", fake_run)
+    out = str(tmp_path / "gunc")
+    assert Q.run_gunc(str(tmp_path / "input"), out, threads=8) == out
+    (cmd, env), = calls
+    assert cmd[:3] == [os.path.join(C.GUNC_ENV, "bin", "python"), Q.GUNC_WRAPPER, "run"]
+    assert os.path.basename(Q.GUNC_WRAPPER) == "gunc_sorted.py" and os.path.isfile(Q.GUNC_WRAPPER)
+    assert {"--contig_taxonomy_output", "--detailed_output"} <= set(cmd)
+    assert cmd[cmd.index("--threads") + 1] == "8" and cmd[cmd.index("--file_suffix") + 1] == ".fa"
+    assert env["PATH"].startswith(f"{C.GUNC_ENV}/bin:")
+    assert not os.path.exists(os.path.join(out, "tmp"))
+    rec = json.load(open(os.path.join(out, Q.GUNC_RECIPE_FILE)))
+    assert rec["recipe"] == Q.GUNC_RECIPE and rec["listing_sorted"] is True and rec["threads"] == 8
+    assert rec["wrapper"]["sha256"] == C.sha256_file(Q.GUNC_WRAPPER)
+    assert Q._gunc_table(out).endswith(".maxCSS_level.tsv")     # the record is no result table
+
+
+def test_gunc_wrapper_sorts_glob_and_runs_gunc_main(tmp_path, monkeypatch):
+    """tools/gunc_sorted.py patches glob.glob to sort, then runs gunc.gunc.main (a stand-in here:
+    GUNC is not installed in this venv) as the `gunc` launcher would."""
+    import glob
+    import runpy
+    import sys
+    import types
+    d = tmp_path / "in"
+    d.mkdir()
+    for n in ("c.fa", "a.fa", "b.fa", "x.txt"):
+        (d / n).write_text(">s\nA\n")
+    seen = {}
+
+    def main():
+        seen["argv0"] = sys.argv[0]
+        seen["files"] = glob.glob(os.path.join(str(d), "*.fa"))
+        return 0
+    pkg, mod = types.ModuleType("gunc"), types.ModuleType("gunc.gunc")
+    mod.main = main
+    pkg.gunc = mod
+    monkeypatch.setitem(sys.modules, "gunc", pkg)
+    monkeypatch.setitem(sys.modules, "gunc.gunc", mod)
+    monkeypatch.setattr(glob, "glob", glob.glob)             # undone after the test
+    monkeypatch.setattr(sys, "argv", [Q.GUNC_WRAPPER, "run"])
+    with pytest.raises(SystemExit) as ex:
+        runpy.run_path(Q.GUNC_WRAPPER, run_name="__main__")
+    assert ex.value.code == 0 and seen["argv0"] == "gunc"
+    assert seen["files"] == sorted(os.path.join(str(d), n) for n in ("a.fa", "b.fa", "c.fa"))
+
+
 def test_run_checkm2_does_not_run_without_the_shim(tmp_path, monkeypatch):
     def no_shim(cache_dir=None):
         raise RuntimeError("no C compiler")
@@ -1634,6 +1708,7 @@ class FakeQCTools:
                          "Completeness_Specific": 60.0 + c,
                          "Completeness_Model_Used": CHECKM2_MODEL_USED["general"],
                          "Contamination": c / 10} for m, c in n.items()], cols)
+        C.write_json(os.path.join(out_dir, Q.CHECKM2_RECIPE_FILE), {"recipe": Q.CHECKM2_RECIPE})
         return p
 
     def gunc(self, input_dir, out_dir, threads=16):
@@ -1727,6 +1802,57 @@ def test_run_qc_reuses_a_stamped_output_only_for_the_same_staged_content(qc_run,
     assert rows["S__X"]["checkm2_completeness"] == 52.0 and rows["S__X"]["n_contigs"] == 2
     assert "its input stamp differs from the staged inputs (content changed: S__X.fa)" in \
         capsys.readouterr().err
+
+
+def _tree(root):
+    """{relative path: sha256, or 'link:<target>' for a symlink} of every file under root."""
+    out = {}
+    for dp, dns, fns in os.walk(root):
+        for n in dns + fns:
+            p = os.path.join(dp, n)
+            rel = os.path.relpath(p, root)
+            if os.path.islink(p):
+                out[rel] = f"link:{os.readlink(p)}"
+            elif os.path.isfile(p):
+                out[rel] = C.sha256_file(p)
+    return out
+
+
+def test_run_qc_reruns_checkm2_made_before_the_recipe(qc_run, monkeypatch, capsys):
+    """A CheckM2 output of the same staging but without checkm2_recipe.json (every output made
+    before 1c4c896) is rerun when no record used qc/; GUNC, recipe or not, is reused."""
+    rd, qd = qc_run
+    tools = FakeQCTools().install(monkeypatch)
+    first = Q.run_qc(rd, 0)
+    os.remove(os.path.join(qd, "checkm2", Q.CHECKM2_RECIPE_FILE))
+    capsys.readouterr()
+    assert Q.run_qc(rd, 0) == first
+    assert [t for t, _ in tools.calls] == ["checkm2", "gunc", "checkm2"]
+    assert Q.checkm2_recipe_state(os.path.join(qd, "checkm2"))[0]
+    err = capsys.readouterr().err
+    assert "checkm2: rerun (its input stamp matches the staged inputs, but no checkm2_recipe.json" in err
+    assert "gunc: reused (its input stamp matches the staged inputs)" in err
+    C.write_json(os.path.join(qd, "checkm2", Q.CHECKM2_RECIPE_FILE), {"recipe": 0})   # another recipe
+    Q.run_qc(rd, 0)
+    assert [t for t, _ in tools.calls][3:] == ["checkm2"]
+
+
+@pytest.mark.parametrize("record", [r for r, _ in Q.QC_USED_BY])
+def test_run_qc_refuses_checkm2_of_another_recipe_once_a_record_used_it(qc_run, monkeypatch, record):
+    """Once the gate, the audit or the pruning ran on qc/, a pre-recipe CheckM2 output is neither
+    reused nor removed: run_qc raises before anything is touched (GUNC stale or not)."""
+    rd, qd = qc_run
+    tools = FakeQCTools().install(monkeypatch)
+    Q.run_qc(rd, 0)
+    it = RU.iter_dir(rd, 0)
+    os.makedirs(os.path.dirname(os.path.join(it, record)), exist_ok=True)
+    C.write_json(os.path.join(it, record), {})
+    os.remove(os.path.join(qd, "checkm2", Q.CHECKM2_RECIPE_FILE))
+    os.remove(os.path.join(qd, "gunc", Q.QC_STAMP))          # a stale GUNC output must survive too
+    before = _tree(rd)
+    with pytest.raises(Q.CheckM2RecipeError, match="neither reused nor removed"):
+        Q.run_qc(rd, 0)
+    assert _tree(rd) == before and len(tools.calls) == 2
 
 
 def test_run_qc_reuses_a_stampless_output_only_for_the_staged_set_and_content(qc_run,

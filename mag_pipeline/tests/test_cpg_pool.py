@@ -244,6 +244,7 @@ def test_b1_cluster_pool_run_with_an_emptied_genome(tmp_path, monkeypatch):
                     [dict(Name=n, Completeness_General="20", Completeness_Specific="20",
                           Completeness_Model_Used="Gradient Boost (General Model)", Contamination="1") for n in names],
                     ("Name", "Completeness_General", "Completeness_Specific", "Completeness_Model_Used", "Contamination"))
+        C.write_json(os.path.join(out, Q.CHECKM2_RECIPE_FILE), {"recipe": Q.CHECKM2_RECIPE})
 
     def fake_gunc(inp, out, threads=16):
         names = sorted(f[:-3] for f in os.listdir(inp))

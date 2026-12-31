@@ -344,15 +344,34 @@ def run(run_dir, *, threads=8, dry_run=False, force=False, clusters_subdir="clus
           f"({sum(1 for v in by_key.values() if v['on_mag_reference']):,} on a MAG's reference)", STAGE)
     if dry_run:
         return by_key
-    from .runs import place_beside_clusters
-    place_beside_clusters(run_dir, "pool")
-    _remove_labels(out)                          # labels of an earlier pool never outlive it
     bins = os.path.join(out, "cluster_bins")
     qd = os.path.join(out, "qc")
     done = os.path.join(qd, "DONE.json")
     digest = members_digest(members)
     stale = os.path.isfile(done) and C.read_json(done).get("members_sha256") != digest
-    if force or stale or not os.path.isfile(done):
+    # CheckM2 of these bins made under another recipe (or before it): rerun, unless the pool already used it
+    # (manifest.json / cluster_qc.tsv): then refused before anything is touched; force reruns it on purpose
+    old_recipe = None
+    if not force and not stale and os.path.isfile(done) and os.path.isdir(bins):
+        ok, rwhy = Q.checkm2_recipe_state(os.path.join(qd, "checkm2"))
+        if not ok:
+            old_recipe = rwhy
+            used = [n for n in ("manifest.json", "cluster_qc.tsv") if os.path.exists(os.path.join(out, n))]
+            if used:
+                raise Q.CheckM2RecipeError(
+                    f"{os.path.join(qd, 'checkm2')} is of these cluster bins but {rwhy}, and the pool used it "
+                    f"({', '.join(f'pool/{n}' for n in used)}): neither reused nor removed. Rerun with force to "
+                    f"rescore it (rewrites the pool), or put a rescored output in its place "
+                    f"(analysis/checkm2_rescore_2026-12-30)")
+    from .runs import place_beside_clusters
+    place_beside_clusters(run_dir, "pool")
+    _remove_labels(out)                          # labels of an earlier pool never outlive it
+    if old_recipe:                               # only CheckM2 again: GUNC of these bins stays
+        C.log(f"{os.path.join(qd, 'checkm2')}: {old_recipe}: CheckM2 rerun under the recipe", STAGE)
+        shutil.rmtree(os.path.join(qd, "checkm2"), ignore_errors=True)
+        Q.run_checkm2(bins, os.path.join(qd, "checkm2"), threads=threads)
+        C.write_json(done, dict(C.read_json(done), checkm2_rerun=dict(at=C.now_ct(), why=old_recipe)))
+    elif force or stale or not os.path.isfile(done):
         if stale:
             C.log(f"{done}: made for other cluster bins (the clusters changed): QC rerun", STAGE)
         for d in (bins, qd):                     # stale bins or QC of another cluster set must not survive

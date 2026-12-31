@@ -199,19 +199,59 @@ def run_checkm2(input_dir, out_dir, threads=16):
     return report
 
 
+def checkm2_recipe_state(out_dir):
+    """(ok, why) of a CheckM2 output dir: ok when its checkm2_recipe.json records the current
+    CHECKM2_RECIPE. Only the recipe number is compared, never paths, the shim's library location
+    or machine.* (a record made from a code snapshot, or on a machine whose own L3 differs, is the
+    same recipe). Outputs made before the recipe (1c4c896, 2026-12-30) have no record."""
+    p = os.path.join(out_dir, CHECKM2_RECIPE_FILE)
+    if not os.path.isfile(p):
+        return False, f"no {CHECKM2_RECIPE_FILE} (made before the CheckM2 recipe)"
+    try:
+        rec = C.read_json(p)
+    except (OSError, ValueError) as exc:
+        return False, f"its {CHECKM2_RECIPE_FILE} is unreadable ({exc!r})"
+    got = rec.get("recipe") if isinstance(rec, dict) else None
+    if got != CHECKM2_RECIPE:
+        return False, f"its {CHECKM2_RECIPE_FILE} records recipe {got!r}, not {CHECKM2_RECIPE}"
+    return True, f"made under CheckM2 recipe {CHECKM2_RECIPE}"
+
+
+class CheckM2RecipeError(RuntimeError):
+    """A CheckM2 output made under another recipe (or before the recipe) that a record already used:
+    it is neither reused (its numbers are not the recipe's) nor removed (it is that record's input)."""
+
+
+# GUNC 1.1.1 joins all gene calls into one DIAMOND query in glob.glob(<input>/*.fa) order, which depends on the
+# file system, and DIAMOND keeps one of two equal hits by query position (--max-target-seqs 1). tools/gunc_sorted.py
+# runs GUNC's own main() with glob.glob sorted, so the order is the same everywhere (Andrew, 2026-12-30 10:51 PM CST,
+# "7) yes"; analysis/ff_parity/gunc_order_2026-12-30/RESULT.md). GUNC passes DIAMOND --algo 0, so no L3 pin.
+# gunc_recipe.json beside the output records it. It is recorded, not required on reuse: the stored GUNC outputs of
+# runs made before it are in stock order, and whether to rescore them is a separate decision.
+GUNC_RECIPE = 1
+GUNC_WRAPPER = os.path.join(C.PKG, "tools", "gunc_sorted.py")
+GUNC_RECIPE_FILE = "gunc_recipe.json"
+
+
 def run_gunc(input_dir, out_dir, threads=16):
-    """GUNC run with per-contig taxonomy (--contig_taxonomy_output --detailed_output)."""
+    """GUNC run with per-contig taxonomy (--contig_taxonomy_output --detailed_output), its input
+    listing sorted (tools/gunc_sorted.py); out_dir/gunc_recipe.json records the recipe."""
     os.makedirs(out_dir, exist_ok=True)
     tmp = os.path.join(out_dir, "tmp")
     os.makedirs(tmp, exist_ok=True)
     env = dict(os.environ, PATH=f"{C.GUNC_ENV}/bin:{os.environ['PATH']}")
     try:
-        C.run(["gunc", "run", "--input_dir", input_dir, "--file_suffix", ".fa", "--db_file",
-               C.GUNC_DB, "--threads", threads, "--out_dir", out_dir, "--temp_dir", tmp,
-               "--contig_taxonomy_output", "--detailed_output"],
+        C.run([os.path.join(C.GUNC_ENV, "bin", "python"), GUNC_WRAPPER, "run", "--input_dir",
+               input_dir, "--file_suffix", ".fa", "--db_file", C.GUNC_DB, "--threads", threads,
+               "--out_dir", out_dir, "--temp_dir", tmp, "--contig_taxonomy_output",
+               "--detailed_output"],
               log_path=os.path.join(out_dir, "gunc.log"), env=env)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    C.write_json(os.path.join(out_dir, GUNC_RECIPE_FILE), {
+        "recipe": GUNC_RECIPE,
+        "wrapper": {"path": GUNC_WRAPPER, "sha256": C.sha256_file(GUNC_WRAPPER)},
+        "listing_sorted": True, "threads": int(threads), "recorded": C.now_ct()})
     return out_dir
 
 
@@ -665,7 +705,13 @@ def run_qc(run_dir, k, *, mags=None, threads=16, gunc=True, checkm1=False):
     refine.json), a call that would restage (other bins content, or another MAG set) raises
     RuntimeError before anything is touched. A call with the same staging goes on as above: an
     output that does not match it (stamp, MAG set, unreadable table) is still removed, and
-    rerun when asked for."""
+    rerun when asked for.
+
+    CheckM2 outputs must also be of the current recipe (checkm2_recipe_state: its
+    checkm2_recipe.json records CHECKM2_RECIPE). One that matches the staging but not the recipe
+    is removed and rerun, unless a QC_USED_BY record exists: then CheckM2RecipeError is raised
+    before anything is touched (the record decided on its numbers). GUNC's recipe record
+    (gunc_recipe.json) is not required."""
     it = RU.iter_dir(run_dir, k)
     bins, qd = RU.bins_dir(run_dir, k), os.path.join(it, "qc")
     mags = sorted(set(RU.list_mags(bins) if mags is None else mags))
@@ -698,7 +744,8 @@ def run_qc(run_dir, k, *, mags=None, threads=16, gunc=True, checkm1=False):
         C.log(f"iter{k}: QC inputs restaged ({_brief(restaged)})", "qc")
     os.makedirs(inp, exist_ok=True)
     digest = None
-    for t in QC_TOOLS:
+    states = {}
+    for t in QC_TOOLS:          # every state first: a refusal below must come before any removal
         d = os.path.join(qd, t)
         if not os.path.lexists(d):
             continue
@@ -708,9 +755,22 @@ def run_qc(run_dir, k, *, mags=None, threads=16, gunc=True, checkm1=False):
             current, why = _stamped_state(qd, t, mags, digest)
         else:
             current, why = _stampless_state(qd, t, mags, [])
+        if current and t == "checkm2":
+            ok, rwhy = checkm2_recipe_state(d)
+            if not ok:
+                if used:
+                    raise CheckM2RecipeError(
+                        f"iter{k}: qc/checkm2 matches the staged inputs but {rwhy}, and "
+                        f"{' and '.join(f'{what} has run' for _, what in used)} "
+                        f"({', '.join(f'iter{k}/{rel}' for rel, _ in used)}) on its numbers: it is "
+                        f"neither reused nor removed. To move this run to the recipe, put a rescored "
+                        f"output in its place (analysis/checkm2_rescore_2026-12-30)")
+                current, why = False, f"{why}, but {rwhy}"
+        states[t] = (current, why)
+    for t, (current, why) in states.items():
         note(t, current, why)
         if not current:
-            _remove_output(d)
+            _remove_output(os.path.join(qd, t))
     for t in QC_TOOLS:
         d = os.path.join(qd, t)
         if not asked[t] or os.path.lexists(d):

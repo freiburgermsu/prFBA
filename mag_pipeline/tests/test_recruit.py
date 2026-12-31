@@ -761,6 +761,8 @@ def _fake_tool(calls, name, marker):
         calls.append((name, sorted(os.listdir(inp))) if name == "checkm2" else (name,))
         os.makedirs(os.path.dirname(os.path.join(out, marker)), exist_ok=True)
         open(os.path.join(out, marker), "w").close()
+        if name == "checkm2":                       # the real run_checkm2 records its recipe
+            C.write_json(os.path.join(out, Q.CHECKM2_RECIPE_FILE), {"recipe": Q.CHECKM2_RECIPE})
     return run
 
 
@@ -848,6 +850,48 @@ def test_recruit_qc_tables(toy, tmp_path, monkeypatch):
     RC.recruit_qc(toy["run"], out_dir=out, threads=2)
     assert [c[0] for c in calls] == ["checkm2", "gunc", "checkm2", "gunc"]
     C.write_fasta(fa, recs)
+
+
+def _tree(root):
+    """{relative path: sha256, or 'link:<target>'} of every file under root."""
+    out = {}
+    for dp, dns, fns in os.walk(root):
+        for n in dns + fns:
+            p = os.path.join(dp, n)
+            if os.path.islink(p):
+                out[os.path.relpath(p, root)] = f"link:{os.readlink(p)}"
+            elif os.path.isfile(p):
+                out[os.path.relpath(p, root)] = C.sha256_file(p)
+    return out
+
+
+def test_recruit_qc_and_checkm2_made_before_the_recipe(toy, tmp_path, monkeypatch):
+    """CheckM2 of the recruited FASTAs without checkm2_recipe.json (made before 1c4c896): refused,
+    nothing touched, once qc/gate.json exists; rerun alone (GUNC reused) before the gate ran."""
+    calls = _fake_qc(monkeypatch, {A: 2.5, E: 3.5})
+    out = _recruit_copy(toy, str(tmp_path / "rq"))
+    RC.recruit_qc(toy["run"], out_dir=out, threads=2)
+    os.remove(os.path.join(out, "qc", "checkm2", Q.CHECKM2_RECIPE_FILE))
+    before = _tree(out)
+    with pytest.raises(Q.CheckM2RecipeError, match="the gate decided on it"):
+        RC.recruit_qc(toy["run"], out_dir=out, threads=2)
+    assert _tree(out) == before and len(calls) == 2
+    # a recruit-qc cut short after CheckM2 and GUNC (no gate.json yet): CheckM2 alone again
+    out2 = _recruit_copy(toy, str(tmp_path / "rq2"))
+    real_qc_rows = Q.qc_rows
+
+    def crash(*a, **kw):
+        raise RuntimeError("cut short")
+    monkeypatch.setattr(Q, "qc_rows", crash)
+    with pytest.raises(RuntimeError, match="cut short"):
+        RC.recruit_qc(toy["run"], out_dir=out2, threads=2)
+    monkeypatch.setattr(Q, "qc_rows", real_qc_rows)
+    assert not os.path.exists(os.path.join(out2, "qc", "gate.json"))
+    os.remove(os.path.join(out2, "qc", "checkm2", Q.CHECKM2_RECIPE_FILE))
+    RC.recruit_qc(toy["run"], out_dir=out2, threads=2)
+    assert [c[0] for c in calls] == ["checkm2", "gunc", "checkm2", "gunc", "checkm2"]
+    assert Q.checkm2_recipe_state(os.path.join(out2, "qc", "checkm2"))[0]
+    assert os.path.exists(os.path.join(out2, "qc", "gate.json"))
 
 
 def _gate_outputs(out):

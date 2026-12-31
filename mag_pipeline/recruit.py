@@ -2306,7 +2306,9 @@ def recruit_qc(run_dir, *, out_dir=None, threads=16, gunc=True, mags=None, gate_
     a recruit-qc that fails in CheckM2 or GUNC leaves the gate state as it was. summary.json is
     never changed (its per_mag n_recruited, the changed MAGs, stays the contig stage's). CheckM2 /
     GUNC outputs present in qc/ are reused while qc/input_digest.json matches the recruited
-    FASTAs. gate_params: qc.GATE overrides (an unknown key is a ValueError)."""
+    FASTAs, CheckM2 only when it is of the current recipe (qc.checkm2_recipe_state): another is
+    rerun, or, once qc/gate.json exists, refused (qc.CheckM2RecipeError) before anything is
+    touched. gate_params: qc.GATE overrides (an unknown key is a ValueError)."""
     from . import qc as Q
     bad = sorted(set(gate_params or {}) - set(Q.GATE))
     if bad:
@@ -2328,6 +2330,17 @@ def recruit_qc(run_dir, *, out_dir=None, threads=16, gunc=True, mags=None, gate_
                 shutil.rmtree(os.path.join(qd, sub))
         os.makedirs(qd, exist_ok=True)
         C.write_json(dpath, digest)
+    c2 = os.path.join(qd, "checkm2")
+    if changed and os.path.exists(os.path.join(c2, "out", "quality_report.tsv")):
+        ok, rwhy = Q.checkm2_recipe_state(c2)       # of these FASTAs, but made under another recipe
+        if not ok:
+            if os.path.exists(os.path.join(qd, "gate.json")):
+                raise Q.CheckM2RecipeError(
+                    f"{c2} is of the recruited FASTAs but {rwhy}, and the gate decided on it (qc/gate.json): "
+                    f"neither reused nor removed. Put a rescored output in its place "
+                    f"(analysis/checkm2_rescore_2026-12-30)")
+            C.log(f"{c2}: {rwhy}: CheckM2 rerun under the recipe", "recruit")
+            shutil.rmtree(c2)
     rows = []
     if changed:
         inp = os.path.join(qd, "input")

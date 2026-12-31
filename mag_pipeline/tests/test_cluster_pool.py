@@ -121,6 +121,7 @@ def test_run_end_to_end(fake_run, monkeypatch):
              [dict(Name=n, Completeness_General=res[n][0], Completeness_Specific=res[n][1],
                    Completeness_Model_Used=res[n][2], Contamination=res[n][3]) for n in names],
              ["Name", "Completeness_General", "Completeness_Specific", "Completeness_Model_Used", "Contamination"])
+        C.write_json(os.path.join(out, Q.CHECKM2_RECIPE_FILE), {"recipe": Q.CHECKM2_RECIPE})
 
     def fake_gunc(inp, out, threads=16):
         names = sorted(f[:-3] for f in os.listdir(inp))
@@ -279,6 +280,7 @@ def _fake_qc(monkeypatch, calls=None):
              [dict(Name=n, Completeness_General=res[n][0], Completeness_Specific=res[n][1],
                    Completeness_Model_Used=res[n][2], Contamination=res[n][3]) for n in names],
              ["Name", "Completeness_General", "Completeness_Specific", "Completeness_Model_Used", "Contamination"])
+        C.write_json(os.path.join(out, Q.CHECKM2_RECIPE_FILE), {"recipe": Q.CHECKM2_RECIPE})
 
     def fake_gunc(inp, out, threads=16):
         names = sorted(f[:-3] for f in os.listdir(inp))
@@ -292,6 +294,54 @@ def _fake_qc(monkeypatch, calls=None):
     monkeypatch.setattr(Q, "run_gunc", fake_gunc)
     monkeypatch.setattr(C, "code_provenance", lambda extra=(): {"stub": True})
     return calls
+
+
+def _tree(root):
+    """{relative path: sha256, or 'link:<target>'} of every file under root."""
+    out = {}
+    for dp, dns, fns in os.walk(root):
+        for n in dns + fns:
+            p = os.path.join(dp, n)
+            if os.path.islink(p):
+                out[os.path.relpath(p, root)] = f"link:{os.readlink(p)}"
+            elif os.path.isfile(p):
+                out[os.path.relpath(p, root)] = C.sha256_file(p)
+    return out
+
+
+def test_pool_qc_made_before_the_checkm2_recipe(fake_run, monkeypatch):
+    """Pool CheckM2 of the same cluster bins without checkm2_recipe.json (every pool made before
+    1c4c896): refused, nothing touched, while pool/manifest.json or cluster_qc.tsv used it; rerun
+    alone (GUNC kept, DONE.json notes it) when the pool has not used it; force reruns both."""
+    calls = _fake_qc(monkeypatch)
+    gunc = []
+    fake_gunc = Q.run_gunc
+    monkeypatch.setattr(Q, "run_gunc", lambda inp, out, threads=16: (gunc.append(out), fake_gunc(inp, out, threads))[1])
+    CP.run(str(fake_run), threads=1)
+    pool = fake_run / "pool"
+    rec = pool / "qc" / "checkm2" / Q.CHECKM2_RECIPE_FILE
+    os.remove(rec)
+    saved = {n: (pool / n).read_bytes() for n in ("manifest.json", "cluster_qc.tsv")}
+    for used, other in (("manifest.json", "cluster_qc.tsv"), ("cluster_qc.tsv", "manifest.json")):
+        (pool / used).write_bytes(saved[used])
+        os.remove(pool / other)                                      # each record alone suffices
+        before = _tree(str(fake_run))
+        with pytest.raises(Q.CheckM2RecipeError, match="the pool used it"):
+            CP.run(str(fake_run), threads=1)
+        assert _tree(str(fake_run)) == before and (len(calls), len(gunc)) == (1, 1)
+    os.remove(pool / "cluster_qc.tsv")                               # a pool cut short after its QC
+    gunc_before = _tree(str(pool / "qc" / "gunc"))
+    CP.run(str(fake_run), threads=1)
+    assert (len(calls), len(gunc)) == (2, 1) and _tree(str(pool / "qc" / "gunc")) == gunc_before
+    assert Q.checkm2_recipe_state(str(pool / "qc" / "checkm2"))[0]
+    done = C.read_json(str(pool / "qc" / "DONE.json"))
+    assert "made before the CheckM2 recipe" in done["checkm2_rerun"]["why"] and done["members_sha256"]
+    assert (pool / "manifest.json").exists() and (pool / "cluster_qc.tsv").exists()
+    CP.run(str(fake_run), threads=1)                                 # now of the recipe: reused
+    assert (len(calls), len(gunc)) == (2, 1)
+    os.remove(rec)
+    CP.run(str(fake_run), threads=1, force=True)                     # force: both again, on purpose
+    assert (len(calls), len(gunc)) == (3, 2)
 
 
 def _gm(key, fo="fold", targets="M1", refs="g1", n_c="1", n_r="2"):

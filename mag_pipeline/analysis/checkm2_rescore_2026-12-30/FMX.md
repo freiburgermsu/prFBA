@@ -1,4 +1,6 @@
-# Added check FMX: FM reruns the 217 rescored reports that FF made (declared 2026-12-30 at about 10:05 PM CST, before the first FMX job)
+# Added check FMX: FM reruns the 217 rescored reports that FF made (declared in commit f58b2d4 at 9:59:24 PM CST on 2026-12-30, before the first FMX job)
+
+*Correction, 11:20 PM CST: this title first said "about 10:05 PM". The plan was committed in f58b2d4 at 9:59:24 PM CST, and the first FMX job started at 9:59:30 PM CST (`fmx.log`). Only the time in the title changed.*
 
 ## Why
 

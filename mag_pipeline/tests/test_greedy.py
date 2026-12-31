@@ -1852,6 +1852,7 @@ def _fake_qc(monkeypatch, calls):
              [dict(Name=n, Completeness_General=res[n][0], Completeness_Specific=res[n][1],
                    Completeness_Model_Used=res[n][2], Contamination=res[n][3]) for n in names],
              ["Name", "Completeness_General", "Completeness_Specific", "Completeness_Model_Used", "Contamination"])
+        C.write_json(os.path.join(out, Q.CHECKM2_RECIPE_FILE), {"recipe": Q.CHECKM2_RECIPE})
 
     def fake_gunc(inp, out, threads=16):
         names = sorted(f[:-3] for f in os.listdir(inp))
@@ -2557,6 +2558,7 @@ def _toy_fake_qc(monkeypatch):
              [dict(Name=n, Completeness_General="60.0", Completeness_Specific="55.0",
                    Completeness_Model_Used="Gradient Boost (General Model)", Contamination="2.0") for n in names],
              ["Name", "Completeness_General", "Completeness_Specific", "Completeness_Model_Used", "Contamination"])
+        C.write_json(os.path.join(out, Q.CHECKM2_RECIPE_FILE), {"recipe": Q.CHECKM2_RECIPE})
 
     def fake_gunc(inp, out, threads=16):
         names = sorted(f[:-3] for f in os.listdir(inp))

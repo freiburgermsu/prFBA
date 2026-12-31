@@ -25,6 +25,7 @@ CODE = os.path.abspath(os.path.join(HERE, "..", "..", "runs", "code_snapshots", 
 PY = "/home/freiburger/Documents/py_venv/bin/python"
 KEEP_FREE_GB, JOB_GB = 20, 16
 LOCK = threading.Lock()
+REVERSE = False
 
 
 def log(msg):
@@ -68,15 +69,21 @@ def avail_gb():
 
 
 def claim(jobs, host):
+    """The next unclaimed job, claimed by creating W/jobs/<id>/claim with O_EXCL (atomic across dispatcher processes).
+    With REVERSE set (a second dispatcher for FF's slots) the queue is taken from its end, smallest jobs first."""
     with LOCK:
         if os.path.exists(os.path.join(W, "STOP")):
             return None
-        for j in jobs:
+        for j in (reversed(jobs) if REVERSE else jobs):
             d = os.path.join(W, "jobs", j["id"])
             if os.path.exists(os.path.join(d, "claim")):
                 continue
             os.makedirs(d, exist_ok=True)
-            with open(os.path.join(d, "claim"), "w") as fh:
+            try:
+                fd = os.open(os.path.join(d, "claim"), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+            except FileExistsError:
+                continue
+            with os.fdopen(fd, "w") as fh:
                 fh.write(f"{host} {time.strftime('%Y-%m-%d %H:%M:%S %Z')}\n")
             return j
     return None
@@ -178,5 +185,7 @@ if __name__ == "__main__":
     r = sub.add_parser("run")
     r.add_argument("--fm", type=int, default=5)
     r.add_argument("--ff", type=int, default=0)
+    r.add_argument("--reverse", action="store_true", help="take the queue from its end (a second dispatcher)")
     a = ap.parse_args()
+    REVERSE = getattr(a, "reverse", False)
     cmd_jobs() if a.cmd == "jobs" else cmd_run(a)

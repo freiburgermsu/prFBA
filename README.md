@@ -349,6 +349,10 @@ secondary means favored E3. Andrew's rule (2026-12-30, decision 5): "if E3 has a
   the union builds of 2026-11-13 (`--pfunc-min-n 2`); with `--e3-n1 on` at the default `--pfunc-min-n 1` it had E3
   values instead (20 n = 1 union genomes of the codiffusion audit: 21,771 of 25,763 features below 1.0, mean
   0.71). A vote genome's initial p (the vote's q) is kept in provenance `probability_initial`;
+- n is the number of BUILT reps, as for E3's `--pfunc-min-n` gate: a selection whose other reps fail to build
+  is priced as n = 1 (p = 1), while the flux test took n from the selection size. No deployed genome has a
+  failed rep today (0 in the codiffusion vote build's 3,276 records and in the three EmilyKin d100 builds'
+  3,950; review 2026-12-30);
 - n >= 2, `q` and `kn` pricing (no E3), and the MAG pipeline (it passes no `pfunc` and no content) are unchanged;
 - stamps: `_meta.pfunc.e3_n1 = "off"` (absent = on), and the vote's rule id ends `p=E3(n>=2)/1(n=1)` or
   `p=E3[role](n>=2)/1(n=1)`; the out-dir guard refuses mixing the two settings in one directory;

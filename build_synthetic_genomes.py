@@ -96,7 +96,9 @@ content key that E3 prices (the pgfam key with --pfunc e3: union genomes, vote g
 union genomes a vote falls back to; role/string with --content-pricing e3). A union genome's k/n
 is already 1.0 there, so an n = 1 union genome is the one --pfunc kn builds (with --e3-n1 on at
 --pfunc-min-n 1 it had E3 values); a vote genome's initial p (the vote's q) goes to provenance
-'probability_initial'. n >= 2 is priced as before, and q / kn pricing, which runs no
+'probability_initial'. n = built reps, as for --pfunc-min-n: a selection whose other reps fail
+to build is priced as n = 1 (the flux test took n from the selection size; no deployed genome has a
+failed rep, review 2026-12-30). n >= 2 is priced as before, and q / kn pricing, which runs no
 E3, is unchanged. `--e3-n1 on` restores E3 at n = 1 (the builds of 2026-12-17 to 2026-12-30, byte
 for byte). The stamps name it: _meta.pfunc 'e3_n1': 'off' (absent = on) and the vote tail
 'p=E3(n>=2)/1(n=1)' or 'p=E3[role](n>=2)/1(n=1)'. The library default stays on

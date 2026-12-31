@@ -351,8 +351,8 @@ secondary means favored E3. Andrew's rule (2026-12-30, decision 5): "if E3 has a
   0.71). A vote genome's initial p (the vote's q) is kept in provenance `probability_initial`;
 - n is the number of BUILT reps, as for E3's `--pfunc-min-n` gate: a selection whose other reps fail to build
   is priced as n = 1 (p = 1), while the flux test took n from the selection size. No deployed genome has a
-  failed rep today (0 in the codiffusion vote build's 3,276 records and in the three EmilyKin d100 builds'
-  3,950; review 2026-12-30);
+  failed rep today (0 in all six d100 builds, the shipped, the BV-BRC-only union and the PGFam vote build of
+  each deployment: 3,276 codiffusion and 3,950 EmilyKin records each; checked 2026-12-30);
 - n >= 2, `q` and `kn` pricing (no E3), and the MAG pipeline (it passes no `pfunc` and no content) are unchanged;
 - stamps: `_meta.pfunc.e3_n1 = "off"` (absent = on), and the vote's rule id ends `p=E3(n>=2)/1(n=1)` or
   `p=E3[role](n>=2)/1(n=1)`; the out-dir guard refuses mixing the two settings in one directory;
@@ -672,7 +672,7 @@ records, 51 s), with its clade catalogue rebuilt there with merged.dmp (`--no-re
 What that wrote (measured 2026-12-30): `records/` (168,367 files, 11 GB, real copies with one link each),
 `fv_index.sqlite` (4.6 GB) and `e3_clade_catalogue_fv.json` (14 MB), plus the PGFam catalog rebuilt with
 merged.dmp beside the old one, `bvbrc_cache/e3_clade_catalogue.ncbi-merged-v1.json` (11 MB): 168,370 files,
-about 15.4 GiB (16.5 GB). The filesystem had 123 GB free afterwards.
+about 15.4 GiB (16.5 GB). The filesystem that holds `bvbrc_cache` had 598 GB free at 10:04 PM CST that day.
 A git worktree has no `bvbrc_cache`, so its builds and tests name the store with the three `PRGR_FUNCTION_*`
 variables (without them a builder falls back to the scratch store, whose catalog predates merged.dmp and is
 refused). `deployment_d100/d100_pipeline.sh` does this itself: in a tree without the store it passes the live

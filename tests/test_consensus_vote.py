@@ -2034,7 +2034,7 @@ def test_d100_pipeline_prefers_the_catalogue_rebuilt_with_merged_dmp(tmp_path):
         return b.split("--pfunc-catalogue ", 1)[1].split()[0]
     for name, rebuilt, extra, want, why in (
             ("rebuilt", True, {}, "e3_clade_catalogue.ncbi-merged-v1.json", "rebuilt with merged.dmp"),
-            ("old", False, {}, "e3_clade_catalogue.json", "no rebuilt catalogue"),
+            ("old", False, {}, "e3_clade_catalogue.json", "no rebuilt catalog"),
             ("given", True, {"CATALOGUE": "GIVEN"}, "GIVEN", "(CATALOGUE)"),
             ("env", True, {"PRGR_PGFAM_CATALOGUE": "ENV"}, "ENV", "(PRGR_PGFAM_CATALOGUE)")):
         d = tmp_path / name

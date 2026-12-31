@@ -524,10 +524,10 @@ def required_genomes(rec, key=KEY_DEFAULT):
     rep's species slot (pfunc_estimator.required_genomes(..., reps_first=False) is the same
     neighbour set plus clade members). [] for a record without reps.
 
-    A function-string key needs the vote's neighbours alone here: the PGFam E3 does not price
+    A function-string key needs the vote's neighbors alone here: the PGFam E3 does not price
     it, so its reps_first=True list is not looked up. A function-string vote priced by E3 in the
     function namespace (--content-pricing e3, the CLI default for role / string since 2026-12-30)
-    reads that estimator's own neighbours and clade members, which
+    reads that estimator's own neighbors and clade members, which
     build_synthetic_genomes.content_required_genomes adds (pfunc_strings.required_genomes)."""
     if not rec or not rec.get("selected"):
         return set()

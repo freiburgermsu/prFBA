@@ -393,7 +393,7 @@ description. What it means for these deployments:
 * **Inputs an e3 build needs.**
   * The shared PGFam cache `bvbrc_cache/genome_gene_families.json` (`--pfunc-pgfam-cache`). It is
     streamed and never written. It is NOT the tie-set `--gene-cache`.
-  * The clade catalogue (`CATALOGUE`, else `PRGR_PGFAM_CATALOGUE`, else
+  * The clade catalog (`CATALOGUE`, else `PRGR_PGFAM_CATALOGUE`, else
     `bvbrc_cache/e3_clade_catalogue.ncbi-merged-v1.json` when it exists, else
     `bvbrc_cache/e3_clade_catalogue.json`; the pipeline passes it to both the union and the vote
     build, and its START line names the file and why). It must match the cache. Otherwise the run

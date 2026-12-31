@@ -154,8 +154,8 @@ cd "$PRFBA" || exit 2
 STAGE=${STAGE:-all}; WORKERS=${WORKERS:-12}; PROCS=${PROCS:-8}; IOW=${IOW:-8}; MIN_AVAIL_GB=${MIN_AVAIL_GB:-32}
 GENOME_CACHE_DIR=${GENOME_CACHE_DIR:-$CACHE_ROOT/kbase_genome_cache}
 PGFAM_CACHE=${PGFAM_CACHE:-$CACHE_ROOT/genome_gene_families.json}
-# the PGFam clade catalogue of both the union and the vote build: CATALOGUE, else
-# PRGR_PGFAM_CATALOGUE (read by pfunc_estimator.py too), else the catalogue rebuilt with merged.dmp
+# the PGFam clade catalog of both the union and the vote build: CATALOGUE, else
+# PRGR_PGFAM_CATALOGUE (read by pfunc_estimator.py too), else the catalog rebuilt with merged.dmp
 # beside the old one when it exists (pfunc_estimator.rebuilt_catalogue_path: the builders refuse
 # the 2026-11-13 e3_clade_catalogue.json, built before the fix; review 2026-12-30), else that old
 # file (refused by the builders' preflight with the command that rebuilds it). The START line
@@ -164,7 +164,7 @@ CATALOGUE_REBUILT=$CACHE_ROOT/e3_clade_catalogue.ncbi-merged-v1.json
 if [ -n "${CATALOGUE:-}" ]; then CATALOGUE_FROM=CATALOGUE
 elif [ -n "${PRGR_PGFAM_CATALOGUE:-}" ]; then CATALOGUE=$PRGR_PGFAM_CATALOGUE; CATALOGUE_FROM=PRGR_PGFAM_CATALOGUE
 elif [ -s "$CATALOGUE_REBUILT" ]; then CATALOGUE=$CATALOGUE_REBUILT; CATALOGUE_FROM="default: rebuilt with merged.dmp"
-else CATALOGUE=$CACHE_ROOT/e3_clade_catalogue.json; CATALOGUE_FROM="default: no rebuilt catalogue at $CATALOGUE_REBUILT"
+else CATALOGUE=$CACHE_ROOT/e3_clade_catalogue.json; CATALOGUE_FROM="default: no rebuilt catalog at $CATALOGUE_REBUILT"
 fi
 CONTENT_DEFAULT=vote         # build_synthetic_genomes.CONTENT_DEFAULT (tests assert they agree)
 CONTENT=${CONTENT:-$CONTENT_DEFAULT}

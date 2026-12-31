@@ -1,6 +1,8 @@
 # Does the pipeline's own sorted GUNC reproduce the sorted test run? (plan, 2026-12-31)
 
-Written about 12:05 AM CST on 2026-12-31, before any run.
+Written at 8:58 AM CST on 2026-12-31 (file time 8:58:37 AM), before any run; arm R1 started at 8:59:27 AM CST.
+
+*Correction, 9:02 AM CST: this line first said "about 12:05 AM", and commit adf560b repeated it. The session had lost track of about 9 hours. Only the time changed.*
 
 **Why.** On 2026-12-30 at 10:51 PM CST Andrew answered "7) yes" to sorting GUNC's file list in the pipeline, like CheckM2's.
 - Commit 5e47360 does it: `qc.run_gunc` now launches GUNC through `tools/gunc_sorted.py`.

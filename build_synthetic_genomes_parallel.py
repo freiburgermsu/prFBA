@@ -74,7 +74,7 @@ through the fork-context pool initializer, as E3's do. Serial and parallel build
 byte-identical (tests/test_consensus_vote.py).
 
 --content-key role / string (role is the DEFAULT of a vote build since 2026-12-30, priced by
---content-pricing e3 with --pfunc kn; --content-key pgfam reproduces the earlier default;
+--content-pricing e3 with --pfunc kn; --content-key pgfam --e3-n1 on reproduces the earlier default;
 build_synthetic_genomes.py CONTENT KEY, resolve_content_defaults) votes on
 function strings instead of PGFam ids: the parent builds ONE function_strings store (records,
 read-only) before the pool forks, and because that vote has no donor walk the warm step is the

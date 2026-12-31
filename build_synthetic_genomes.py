@@ -131,7 +131,8 @@ What one vote is about. `role` votes on the single functions of the RAST product
 function-string vote the default; 2026-12-22: function strings are to reach the PGFam standard and
 replace it, and multi-function proteins are split, so `role` is THE key and `string`, the whole
 string, a comparison arm). `pgfam` is the PGFam vote above, the default up to 2026-12-30:
---content-key pgfam reproduces those builds (with its --pfunc e3 default). A vote build with no
+--content-key pgfam --e3-n1 on reproduces that vote (with its --pfunc e3 default; --content-key
+pgfam alone gives a genome built from one source genome p = 1, SINGLE SOURCE GENOME). A vote build with no
 --content-key resolves (resolve_content_defaults, right after the arguments are read) to
 --content-key role --content-pricing e3 --pfunc kn: E3 in the function namespace, as the approved
 2026-12-24 deployment builds were priced; an explicit flag is never overridden, so --content-key
@@ -918,7 +919,8 @@ CONTENT_MODES = ("union", "vote")
 # hundred branches compare with it) and the keyword default of the library functions, whose
 # importers (port_check, the region-validation gates, mag_pipeline's build_for_asv) keep what
 # they did. The CLI default of a vote build is CONTENT_KEY_VOTE_DEFAULT, applied by
-# resolve_content_defaults; --content-key pgfam reproduces the builds made before the switch.
+# resolve_content_defaults; --content-key pgfam --e3-n1 on reproduces the vote of the builds made
+# before the switch.
 CONTENT_KEY_DEFAULT = "pgfam"
 CONTENT_KEY_VOTE_DEFAULT = "role"
 CONTENT_KEYS = ("pgfam", "string", "role")
@@ -990,7 +992,8 @@ def resolve_content_defaults(args):
       --pfunc            None -> 'kn' for a vote on a function-string key (--pfunc prices PGFam
                          features, which such a genome has none of), else 'e3'.
     So a vote build with no key is --content-key role --content-pricing e3 --pfunc kn, and
-    --content-key pgfam alone reproduces the PGFam vote default of 2026-12-20 to 2026-12-30.
+    --content-key pgfam --e3-n1 on reproduces the PGFam vote default of 2026-12-20 to 2026-12-30
+    (--content-key pgfam alone prices a genome built from one source genome at p = 1).
     A namespace without one of the options (another script's parser) is left alone there.
     Returns args."""
     content = getattr(args, "content", None)
@@ -1030,7 +1033,7 @@ def add_content_args(ap, default=None):
                         "RAST product text (split_role + normalize_role, EC digits kept), one "
                         "feature per single function; string = the whole product string (a "
                         "comparison arm); pgfam = BV-BRC PGFam ids, the default up to 2026-12-30 "
-                        "(--content-key pgfam reproduces those builds). role/string read the "
+                        "(--content-key pgfam --e3-n1 on reproduces their vote). role/string read the "
                         "function_strings store, have no donor walk and no F2, are priced by "
                         "--content-pricing and need --pfunc kn (their default)")
     g.add_argument("--content-function-dir", action="append", default=None, metavar="DIR",

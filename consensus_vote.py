@@ -55,10 +55,15 @@ Pricing (D1) is done by the builder (build_synthetic_genomes.ContentContext.appl
 
 CONTENT KEY (Andrew, 2026-12-22: function strings are to reach the PGFam standard, "yes split
 multi-function proteins into their constituent function strings"). The vote is keyed on one of
-function_strings.KEYS, with `--content-key pgfam` the SHIPPED DEFAULT: nothing below runs and
-nothing changes unless another key is asked for.
+function_strings.KEYS. `pgfam` is the library default (KEY_DEFAULT: code that builds the vote
+itself, e.g. port_check, the region-validation gates and mag_pipeline, keeps steps 1-7 unchanged);
+the builders' CLI default of a vote build is `role` since 2026-12-30 (Andrew: "yes" to making the
+function-string vote the default; build_synthetic_genomes.CONTENT_KEY_VOTE_DEFAULT), and
+`--content-key pgfam` asks for the PGFam vote there.
 
-  pgfam   steps 1-7 above, on BV-BRC PGFam ids (every production build).
+  pgfam   steps 1-7 above, on BV-BRC PGFam ids (the CLI default vote of 2026-12-20 to 2026-12-30,
+          and the PGFam vote deployments of 2026-12-18; the codiffusion deployment uploaded on
+          2026-12-25 is a role vote).
   role    the single functions of the RAST product text (function_strings.roles: split_role,
           then normalize_role as the key, EC digits kept), one voted feature per single
           function -- the key Andrew named for the vote, the pricing and the selection.
@@ -131,7 +136,10 @@ RULE_NAME = "VOTE"
 # The released pricing tails (Andrew, 2026-12-17 "proceed with E3 even for n=1"): E3 prices the
 # vote genome at EVERY selection size, n = 1 included, and --pfunc kn leaves the vote's initial p
 # everywhere. Up to that decision the tails were 'p=E3(n>=2)/1(n=1)' and 'p=initial(n>=2)/1(n=1)'.
-PRICING_IDS = {"e3": "p=E3(n>=1)", "kn": "p=initial(n>=1)"}   # the defaults
+# These are the tails of --e3-n1 on (the library default, pfunc_estimator.E3_N1_DEFAULT) and of
+# every kn build; the builders' CLI default since 2026-12-30 is --e3-n1 off, whose e3 tail is
+# 'p=E3(n>=2)/1(n=1)' (N1_TAIL below; pricing_id).
+PRICING_IDS = {"e3": "p=E3(n>=1)", "kn": "p=initial(n>=1)"}
 # The tail of an e3 build with --e3-n1 off (the builders' default since 2026-12-30): no E3 on a
 # genome built from one rep, whose features all have p = 1. The same text as the tail stamped
 # before 2026-12-17, which meant the same thing at n = 1.
@@ -516,8 +524,11 @@ def required_genomes(rec, key=KEY_DEFAULT):
     rep's species slot (pfunc_estimator.required_genomes(..., reps_first=False) is the same
     neighbour set plus clade members). [] for a record without reps.
 
-    A function-string key needs the vote's neighbours alone: E3 does not price it, so the
-    reps_first=True list (E3's) is not looked up."""
+    A function-string key needs the vote's neighbours alone here: the PGFam E3 does not price
+    it, so its reps_first=True list is not looked up. A function-string vote priced by E3 in the
+    function namespace (--content-pricing e3, the CLI default for role / string since 2026-12-30)
+    reads that estimator's own neighbours and clade members, which
+    build_synthetic_genomes.content_required_genomes adds (pfunc_strings.required_genomes)."""
     if not rec or not rec.get("selected"):
         return set()
     out = {g for g, _ in vote_neighbours(rec)}

@@ -1,0 +1,9 @@
+{
+ "jobs": 217,
+ "done": 217,
+ "report_equal": 217,
+ "diamond_equal": 217,
+ "proteins_equal": 217,
+ "not_equal": [],
+ "verdict": "PASS"
+}

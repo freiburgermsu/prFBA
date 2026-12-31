@@ -1,0 +1,4 @@
+VALIDATED 2026-12-31 12:00 AM CST
+FMX (FMX.md, declared in f58b2d4): FM reran all 217 CheckM2 reports that FF made, with the same frozen code, input and stamp.
+fmx.json: 217 of 217 done; rc 0, quality_report.tsv and protein files byte-equal, I1 passed (or no stamp) for all 217; DIAMOND outputs also equal (217, not a criterion).
+FF's 217 rescored reports count as validated for storing (the storing itself waits on Andrew's Q4 answer).

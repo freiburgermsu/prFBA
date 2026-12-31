@@ -1,4 +1,4 @@
-# Rescoring the 39 adopted runs' CheckM2 outputs with the recipe: a measurement (declared 2026-12-30 ~8:25 PM CST, before any run)
+# Rescoring the 39 adopted runs' CheckM2 outputs with the recipe: a measurement (declared 2026-12-30, committed 7356105 at 8:07 PM CST, before the first job started at 8:07:32 PM)
 
 ## Why
 

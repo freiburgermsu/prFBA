@@ -234,7 +234,10 @@ def test_the_whole_cli_builds_a_priced_role_set(world, monkeypatch, tmp_path):
                                pfunc="kn", extra=["--content-pricing", "e3",
                                                   "--content-catalogue", cat]))
         meta = mans[-1]["_meta"]
-        assert meta["content"].endswith("|p=E3[role](n>=1)")
+        # --e3-n1 off, the default since 2026-12-30: E3[role] from n = 2, p = 1 at n = 1
+        assert meta["content"].endswith("|p=E3[role](n>=2)/1(n=1)")
+        assert meta["content_meta"]["e3_n1"] == "off"
+        assert meta["content_meta"]["pricing_estimator"]["e3_n1"] == "off"
         assert meta["content_meta"]["pricing_estimator"]["key"] == "role"
         assert meta["annotation"] == P.ANNOTATION_STAMP       # BV-BRC relatives only
         assert "E3[role]" in meta["pfunc"]["gating_rule"]
@@ -442,7 +445,7 @@ def test_both_builders_accept_the_three_switches_together(world, monkeypatch, tm
                      extra=["--content-pricing", "e3", "--content-catalogue", cat,
                             "--content-sources", "bvbrc+seed"])
     meta = man["_meta"]
-    assert meta["content"].endswith("|sources=bvbrc+seed|p=E3[role](n>=1)")
+    assert meta["content"].endswith("|sources=bvbrc+seed|p=E3[role](n>=2)/1(n=1)")
     assert meta["annotation"] == GS.annotation_stamp(("bvbrc", "seed"))
     assert meta["content_meta"]["annotation_sources"]["accepted"] == ["bvbrc", "seed"]
     assert meta["content_meta"]["pricing_estimator"]["key"] == "role"

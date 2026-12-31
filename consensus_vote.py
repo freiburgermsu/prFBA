@@ -42,6 +42,9 @@ and flux_gem.py (genome build, stages hoods + genomes), Andrew's decisions of 20
      The released E3 then overrides it wherever E3 is nonzero, at EVERY selection size, n = 1
      included (Andrew, 2026-12-17 "proceed with E3 even for n=1"; pfunc_estimator.MIN_N = 1).
      A feature with no PGFam, no estimate or an E3 of 0 keeps its initial probability.
+     The builders' --e3-n1 off (their default since 2026-12-30, Andrew's decision 5) runs no E3
+     on a genome built from ONE rep: every feature of it has p = 1 (arm A of the n = 1 flux
+     test), stamped 'p=E3(n>=2)/1(n=1)' (pricing_id), the tail stamped before 2026-12-17.
 
 The genome object (rewrite_features) keeps the union merge's header (scientific_name, taxonomy,
 source_id ...: the reps' taxonomic call) and replaces its features: one feature per function
@@ -129,6 +132,10 @@ RULE_NAME = "VOTE"
 # vote genome at EVERY selection size, n = 1 included, and --pfunc kn leaves the vote's initial p
 # everywhere. Up to that decision the tails were 'p=E3(n>=2)/1(n=1)' and 'p=initial(n>=2)/1(n=1)'.
 PRICING_IDS = {"e3": "p=E3(n>=1)", "kn": "p=initial(n>=1)"}   # the defaults
+# The tail of an e3 build with --e3-n1 off (the builders' default since 2026-12-30): no E3 on a
+# genome built from one rep, whose features all have p = 1. The same text as the tail stamped
+# before 2026-12-17, which meant the same thing at n = 1.
+N1_TAIL = "/1(n=1)"
 
 # --------------------------------------------------------------------------- the content key
 # What one vote is about (function_strings.KEYS). 'role' and 'string' are the function-string keys
@@ -318,20 +325,38 @@ def split_near_empty(neighbours, store, near_empty=NEAR_EMPTY_DEFAULT,
     return ok, dropped
 
 
-def pricing_id(pricing="e3", min_n=P.MIN_N, dedup="species"):
+def pricing_id(pricing="e3", min_n=P.MIN_N, dedup="species", e3_n1=P.E3_N1_DEFAULT):
     """The pricing tail of the rule id, from the run's settings: --pfunc ('e3' or 'kn'), and for
-    e3 its --pfunc-min-n and --pfunc-dedup. The released settings (min_n 1, species dedup) give
-    PRICING_IDS exactly; E3 with min_n m > 1 leaves n < m at the initial p; a non-species
-    E3 dedup is named."""
+    e3 its --pfunc-min-n, --pfunc-dedup and --e3-n1. The released settings (min_n 1, species
+    dedup, e3_n1 'on', the library default) give PRICING_IDS exactly; E3 with min_n m > 1 leaves
+    n < m at the initial p; a non-species E3 dedup is named. e3_n1 'off': p = 1 at n = 1
+    ('p=E3(n>=2)/1(n=1)'; with min_n m > 2 'p=E3(n>=m)/initial(2<=n<m)/1(n=1)')."""
     if pricing not in PRICING_IDS:
         raise ValueError(f"pricing must be one of {sorted(PRICING_IDS)}, not {pricing!r}")
     if pricing == "kn":
         return PRICING_IDS["kn"]
     m = max(1, int(min_n))
     e3 = "E3" if dedup == "species" else f"E3[dedup={dedup}]"
+    if P.check_e3_n1(e3_n1) == "off":
+        if m <= 2:
+            return f"p={e3}(n>=2){N1_TAIL}"
+        return f"p={e3}(n>={m})/initial(2<=n<{m}){N1_TAIL}"
     if m == 1:
         return f"p={e3}(n>=1)"
     return f"p={e3}(n>={m})/initial(n<{m})"
+
+
+def content_e3_n1_of(content):
+    """The --e3-n1 a vote stamp was built with: 'off' when its 'p=' field ends with N1_TAIL (p = 1
+    at n = 1; also every stamp written before 2026-12-17, which meant the same), 'on' otherwise
+    (q- and initial-priced stamps included: no E3, so nothing at n = 1 differs). None when
+    `content` is not a vote stamp."""
+    if not is_vote_content(content):
+        return None
+    got = [f[len("p="):] for f in content.split("|") if f.startswith("p=")]
+    if len(got) != 1:
+        raise ValueError(f"content stamp {content!r} names {len(got)} pricings")
+    return "off" if got[0].endswith(N1_TAIL) else "on"
 
 
 # Which naming steps of the RASTtk (local) records vote (function_strings.RASTTK_STEPS; the
@@ -368,7 +393,8 @@ def content_rasttk_steps_of(content):
 
 
 def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
-            sources=SOURCES_DEFAULT, rasttk_steps=None, near_empty=NEAR_EMPTY_DEFAULT):
+            sources=SOURCES_DEFAULT, rasttk_steps=None, near_empty=NEAR_EMPTY_DEFAULT,
+            e3_n1=P.E3_N1_DEFAULT):
     """The manifest _meta.content stamp of a vote build. pricing: the build's --pfunc ('e3', the
     default: E3 on the vote genome at every n; 'kn': the vote's initial p at every n); min_n,
     dedup: the e3 run's --pfunc-min-n and --pfunc-dedup (pricing_id). key: the content key
@@ -379,7 +405,10 @@ def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
     so a role build whose relatives are BV-BRC's carries the stamp it carried before this
     option existed. rasttk_steps: the RASTtk (local) naming steps that vote (check_rasttk_steps;
     named only when not both). near_empty: what the vote does with a relative whose record is
-    near-empty (check_near_empty; named only when 'drop')."""
+    near-empty (check_near_empty; named only when 'drop'). e3_n1: 'off' = no E3 (no pricing
+    callable) on a genome built from one rep, p = 1 there; named in the tail of an E3-priced stamp
+    only (pricing_id; 'p=E3[role](n>=2)/1(n=1)'), so 'on' and every q / kn stamp are unchanged."""
+    P.check_e3_n1(e3_n1)
     head = f"{RULE_NAME}|K={K}|tau={TAU}|{DEDUP}|reps_first={REPS_FIRST}|THR=0.5-1e-12"
     steps = check_rasttk_steps(rasttk_steps, sources)
     nempty = check_near_empty(near_empty, key=key)
@@ -387,12 +416,13 @@ def rule_id(pricing="e3", min_n=P.MIN_N, dedup="species", key=KEY_DEFAULT,
         if check_sources(sources) != tuple(sorted(SOURCES_DEFAULT)):
             raise ValueError(f"the PGFam vote reads BV-BRC PGFam sets only, so it cannot accept "
                              f"{sources!r}: a SEED-annotated genome has no PGFam cache entry")
-        return f"{head}|PGFam|TOPC={TOPC}|F2=reps|{pricing_id(pricing, min_n, dedup)}"
+        return f"{head}|PGFam|TOPC={TOPC}|F2=reps|{pricing_id(pricing, min_n, dedup, e3_n1)}"
     if pricing not in (None, "q") and ("|" in str(pricing) or not str(pricing).strip()):
         # the stamp's fields are '|'-separated, as is pfunc_strings.estimator_id: a pricing
         # callable names itself with a short token here and keeps its full id in _meta.pfunc
         raise ValueError(f"a pricing id must be a short token without '|', not {pricing!r}")
-    tail = Q_PRICING_ID if pricing in (None, "q") else f"p={pricing}(n>=1)"
+    tail = (Q_PRICING_ID if pricing in (None, "q") else
+            f"p={pricing}(n>=2){N1_TAIL}" if e3_n1 == "off" else f"p={pricing}(n>=1)")
     src = sources_token(sources)
     if steps != RASTTK_STEPS_DEFAULT:
         src += "|rasttk_steps=" + "+".join(steps)
@@ -456,6 +486,16 @@ assert rule_id("q", key="role", sources=("bvbrc", "rasttk_local"), rasttk_steps=
     == rule_id("q", key="role", sources=("bvbrc", "rasttk_local"))
 # every stamp also reads back as the pricing it was built with (the out-dir guard compares it)
 assert content_pricing_of(RULE_ID) == "E3" and content_pricing_of(rule_id("kn")) == "initial"
+# --e3-n1: 'on' (the library default) stamps what was stamped before it existed; 'off' names p = 1
+# at n = 1 in an E3-priced tail only, and every stamp reads back as the setting it was built with
+assert rule_id("e3", e3_n1="on") == RULE_ID and rule_id("kn", e3_n1="off") == rule_id("kn")
+assert rule_id("e3", e3_n1="off").endswith("|p=E3(n>=2)/1(n=1)")
+assert rule_id("E3[role]", key="role", e3_n1="off").endswith("|p=E3[role](n>=2)/1(n=1)")
+assert rule_id("q", key="role", e3_n1="off") == rule_id("q", key="role")
+assert content_e3_n1_of(rule_id("e3", e3_n1="off")) == "off" and content_e3_n1_of(RULE_ID) == "on"
+assert content_e3_n1_of("union") is None
+assert content_pricing_of(rule_id("e3", e3_n1="off")) == "E3"
+assert content_pricing_of(rule_id("E3[role]", key="role", e3_n1="off")) == "E3[role]"
 assert content_pricing_of(rule_id("e3", min_n=2)) == "E3"
 assert all(content_pricing_of(rule_id("q", key=k)) == "q" for k in STRING_KEYS)
 assert content_pricing_of(rule_id("E3[role]", key="role")) == "E3[role]"
@@ -1159,7 +1199,7 @@ _SUMMARY_KEYS = ("applied", "reason", "rule_id", "content_key", "n_built", "n_ra
                  "n_values_from_seed_relatives", "n_values_from_rasttk_local_relatives",
                  "n_values_from_rasttk_local_reps", "n_values_kmer_v1", "rasttk_local_reps",
                  "n_no_donor", "n_fallthrough", "n_f2", "n_functions", "n_donor_genomes",
-                 "pricing", "pricing_error")
+                 "pricing", "pricing_error", "e3_n1")
 
 
 def summary(diag):

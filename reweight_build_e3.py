@@ -404,8 +404,10 @@ def reweight_one(asv, entry, rec, build_dir, out_dir, cache_dir, ctx, forced_rea
         copy_all()
         return {**base, "applied": False,
                 "reason": f"n mismatch: manifest n_genomes {n}, provenance genomes {len(gids)}"}
-    if not ctx.e3 or n < ctx.min_n:
-        diag, _ = ctx.reweight(None, rec, None, n)       # returns before touching the genome
+    if not ctx.e3 or n < ctx.min_n or (n == 1 and ctx.n1_uniform):
+        # returns before touching the genome; under --e3-n1 off an n = 1 genome of a k/n build
+        # is already at p = 1 (k/n = 1/1) on every feature, so it is copied unchanged
+        diag, _ = ctx.reweight(None, rec, None, n)
         copy_all()
         return BSG.pfunc_summary(diag)
     reason, sources, info = check_inputs(entry, rec, prov, cache_dir, src_check)
@@ -609,7 +611,8 @@ def main(argv=None):
         catalogue=os.path.abspath(args.pfunc_catalogue), fetch=not args.pfunc_no_fetch,
         fetch_workers=args.pfunc_fetch_workers, n_by_asv=n_by_asv, built_by_asv=built_by_asv,
         allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight,
-        code_files=BSG.PFUNC_PROVENANCE_FILES + [os.path.abspath(__file__)])
+        code_files=BSG.PFUNC_PROVENANCE_FILES + [os.path.abspath(__file__)],
+        e3_n1=args.e3_n1)
 
     tasks = [(a, src_manifest[a], recs.get(a)) for a in built_scope]
     results, errors, unusable = {}, {}, {}

@@ -46,7 +46,9 @@ up to git 3ce12d0 also merged the imported RefSeq CDSs and are reproducible only
 before 3ce12d0.
 
 --pfunc e3 (the DEFAULT, kn for a function-string vote) replaces k/n by E3 for ASVs with >= --pfunc-min-n built source genomes
-(1 since 2026-12-17: every selection size; see build_synthetic_genomes.py); --pfunc kn keeps k/n everywhere (genome, provenance and taxonomy
+(1 since 2026-12-17: every selection size; see build_synthetic_genomes.py), except a genome built from ONE source genome,
+which has p = 1 on every feature under --e3-n1 off (the default since 2026-12-30; --e3-n1 on prices it by E3 as from
+2026-12-17 to 2026-12-30); --pfunc kn keeps k/n everywhere (genome, provenance and taxonomy
 files byte-identical to the same code's build without E3; the manifest _meta gains a minimal
 'pfunc' key). In every
 mode the manifest _meta also gains 'selection_stamp' (sha256/size/mtime_ns of the audit; None
@@ -241,7 +243,8 @@ def main():
                              sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
                              pricing=args.content_pricing, selection_key=args.selection_key,
                              rasttk_steps=BSG.content_rasttk_steps(args),
-                             near_empty=BSG.content_near_empty(args))
+                             near_empty=BSG.content_near_empty(args), pfunc=args.pfunc,
+                             e3_n1=args.e3_n1)
     dom = S.domain_filter_from_args(args)        # None without --domain-filter species
     if not args.selection:                       # (a --selection audit's mode is checked once read)
         BSG.domain_outdir_guard(out_dir, args.domain_filter)
@@ -365,7 +368,8 @@ def main():
         allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight,
         code_files=code_files,
         # a function-string vote looks up no PGFam set, so E3's store stays E3's
-        extra_genomes=content_need if args.content_key == BSG.CONTENT_KEY_DEFAULT else None)
+        extra_genomes=content_need if args.content_key == BSG.CONTENT_KEY_DEFAULT else None,
+        e3_n1=args.e3_n1)
     content, content_meta = BSG.prepare_content(
         dict(tasks), out_dir, mode=args.content, pfunc=pfunc,
         pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache), fetch=not args.pfunc_no_fetch,
@@ -375,7 +379,7 @@ def main():
         sources=BSG.CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
         content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
         records_fetched=prep is not None, rasttk_steps=BSG.content_rasttk_steps(args),
-        near_empty=BSG.content_near_empty(args))
+        near_empty=BSG.content_near_empty(args), e3_n1=args.e3_n1)
     # Nothing reads the NCBI taxdump past this point, in the parent or in a worker. E3 and the
     # function-namespace pricing released it when they were prepared; this also covers a
     # --pfunc kn run whose lineage repair loaded it (a hit under a retired taxon id): the pool
@@ -395,7 +399,7 @@ def main():
         warm_cache(sorted(set(gids) | (donors0 if not args.content_no_fetch else set())),
                    cache_dir, args.io_workers)
     print(f"[build] {len(tasks)} ASVs to build | {len(abstains)} abstain | "
-          f"procs={args.procs} | pfunc={args.pfunc} | content={args.content}"
+          f"procs={args.procs} | pfunc={args.pfunc} | e3-n1={args.e3_n1} | content={args.content}"
           + (f" | content-key={args.content_key} | content-pricing={args.content_pricing}"
              if args.content == "vote" else "")
           + (f" | content-sources={args.content_sources}" if args.content_sources != "bvbrc" else "")

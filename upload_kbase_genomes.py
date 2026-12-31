@@ -398,6 +398,8 @@ def string_estimator_tag(content, entry_pfunc, entry_content):
     pricing = CV.content_pricing_of(content)
     if pricing == "q":
         return "the vote's q"
+    if (entry_pfunc or {}).get("n1_uniform"):
+        return f"1.0 (n = 1: no {pricing}, --e3-n1 off)"
     if (entry_pfunc or {}).get("applied"):
         return pricing
     return f"the vote's q ({pricing} not applied: {(entry_pfunc or {}).get('reason')})"[:200]
@@ -687,8 +689,11 @@ def probability_estimator_tag(entry_pfunc, entry_content=None):
     """Short ws-metadata value: which estimator set THIS genome's feature probabilities.
     entry_content: the ASV's manifest 'content' summary in a vote build (None otherwise). E3
     prices every selection size since 2026-12-17, so a vote genome E3 did not price kept the
-    vote's initial p (no '1.0 (n = 1)' case any more)."""
+    vote's initial p. Since 2026-12-30 (--e3-n1 off, the builders' default) a genome built from
+    one source genome is not priced by E3: '1.0 (n = 1)' again."""
     pf = entry_pfunc or {}
+    if pf.get("n1_uniform"):
+        return "1.0 (n = 1: no E3, --e3-n1 off)"
     if pf.get("applied"):
         return "E3"
     if entry_content and entry_content.get("applied"):
@@ -776,6 +781,9 @@ def string_builder_options(content, gene_data):
     # always named: the builders' default for a function-string key is e3 since 2026-12-30 and
     # was q before, so a flag left out would describe another build to a reader of either era
     out += f" --content-pricing {'q' if CV.content_pricing_of(content) == 'q' else 'e3'}"
+    if CV.content_pricing_of(content) != "q":
+        # always named for an E3-priced build: the default is off since 2026-12-30, on before
+        out += f" --e3-n1 {CV.content_e3_n1_of(content)}"
     if selection_key_text(gene_data):
         out += f" --selection-key {gene_data[len('functions:'):].split('+')[0]}"
     return out
@@ -880,7 +888,7 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
             # provenance carries the union gating rule, not the run's vote one (a copy: the
             # run-level pfunc_meta is shared by every object; review 2026-12-17)
             fp = {**pfunc_meta, "gating_rule": P.gating_rule_text(
-                pfunc_meta.get("min_n", P.MIN_N), None)}
+                pfunc_meta.get("min_n", P.MIN_N), None, P.e3_n1_of(pfunc_meta))}
         out[0]["method_params"][0]["feature_probability"] = fp
     if is_vote_build(content):
         out[0]["method"] += (f" --content vote {string_builder_options(content, gene_data)}"

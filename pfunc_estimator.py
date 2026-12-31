@@ -34,6 +34,11 @@ What E3 does, for one ASV:
      kept k/n = 1.0. `--pfunc-min-n 2` restores that, and every build records the min_n it ran
      with (manifest _meta.pfunc.min_n, per-ASV 'pfunc' diagnostics), so the shipped n >= 2 builds
      and their texts are unchanged.
+     The BUILDERS' CLI (since 2026-12-30, Andrew's decision 5) does not run E3 on a genome built
+     from ONE source genome: --e3-n1 off (the default) gives every feature of it p = 1
+     (N1_UNIFORM_REASON), arm A of gem_flux_validation/E3_N1_FLUX_PREDECLARE.md, whose test found
+     E3 at n = 1 worse on full-length 16S. The library keeps E3_N1_DEFAULT 'on' (every caller
+     that builds the contexts itself is unchanged); the stamps name 'off' (E3_N1_MODES).
 
 Memory / IO contract. The shared PGFam cache (bvbrc_cache/genome_gene_families.json, ~5 GB,
 genome_id -> sorted PGFam list) is NEVER json.load-ed and NEVER rewritten here. PGFamStore
@@ -116,6 +121,16 @@ MIN_N = 1               # E3 prices EVERY selection size, n = 1 included (Andrew
 #                         established only at n >= 2) and n = 1 kept k/n = 1.0. A build still
 #                         records its own min_n (manifest _meta.pfunc.min_n, per-ASV diagnostics),
 #                         and --pfunc-min-n 2 reproduces the earlier released behaviour exactly.
+# E3 on a genome built from ONE source genome (n = 1). 'on' = E3 prices it like any other n
+# (2026-12-17 to 2026-12-30, the library default, so every caller that builds the contexts itself
+# keeps that); 'off' = no E3 at n = 1: every feature of such a genome has p = 1 (arm A of
+# gem_flux_validation/E3_N1_FLUX_PREDECLARE.md). The builders' --e3-n1 defaults to 'off' since
+# 2026-12-30 (Andrew's decision 5: the test found E3 at n = 1 worse on full-length 16S, BH q 0.0006,
+# and no arm better). A manifest without _meta.pfunc 'e3_n1' was built 'on'.
+E3_N1_MODES = ("off", "on")
+E3_N1_DEFAULT = "on"
+N1_UNIFORM_REASON = ("single source genome: p = 1 on every feature, E3 not applied at n = 1 "
+                     "(--e3-n1 off)")
 HITS_USED = 100         # first 100 hits (PE:129 HITS_USED); d100 records hold exactly 100
 MAX_CLADE_SPECIES = 100  # production prior: at most 100 member species (sha1-ordered cap)
 CLADE_RANKS = ("family", "order")   # Stage E start = family, back off to order (PE:569-583)
@@ -1443,13 +1458,48 @@ KN_VOTE_GATING_RULE = ("no E3 (--pfunc kn): every feature keeps the consensus vo
                        + VOTE_FALLBACK_CLAUSE)
 
 
+def check_e3_n1(e3_n1):
+    """The --e3-n1 setting ('off' or 'on'), or ValueError (no silent default)."""
+    if e3_n1 not in E3_N1_MODES:
+        raise ValueError(f"e3_n1 must be one of {E3_N1_MODES}, not {e3_n1!r}")
+    return e3_n1
+
+
+def e3_n1_of(pfunc_meta):
+    """The e3_n1 a manifest _meta.pfunc (or per-ASV diagnostics) was built with: its 'e3_n1',
+    'on' when absent (every build before 2026-12-30)."""
+    return check_e3_n1((pfunc_meta or {}).get("e3_n1", E3_N1_DEFAULT))
+
+
+def n1_uniform(genome_obj):
+    """Give every feature (and its '{fid}.CDS') p = 1.0, in place: the --e3-n1 off rule for a
+    genome built from one source genome. Returns {fid: the feature probability it replaced},
+    for every feature (apply_to_genome's contract). {} for genome_obj None."""
+    if genome_obj is None:
+        return {}
+    return apply_to_genome(genome_obj, {f.get("id"): 1.0
+                                        for f in genome_obj.get("features") or ()})
+
+
+def n1_uniform_diag(n_built, min_n=MIN_N, estimator=None, replaced=None):
+    """The not-applied diagnostics of a genome the --e3-n1 off rule set to p = 1 (n = 1).
+    n_features_changed: how many features were not already at 1.0 (0 for a union genome, whose
+    k/n at n = 1 is 1.0)."""
+    replaced = replaced or {}
+    return {"estimator": estimator or ESTIMATOR_NAME, "mode": "e3", "n_built": int(n_built),
+            "min_n": int(min_n), "e3_n1": "off", "n1_uniform": True, "applied": False,
+            "reason": N1_UNIFORM_REASON,
+            "n_features_changed": sum(1 for v in replaced.values()
+                                      if v is None or abs(float(v) - 1.0) > 1e-12)}
+
+
 def vote_e3_reason(reason):
     """reweight_asv's not-applied reason as it reads on a consensus-vote genome: the one reason
     that names k/n (E3_ALL_ZERO_REASON) names the vote's initial p instead; others unchanged."""
     return E3_ALL_ZERO_REASON_VOTE if reason == E3_ALL_ZERO_REASON else reason
 
 
-def gating_rule_text(min_n=MIN_N, content=None):
+def gating_rule_text(min_n=MIN_N, content=None, e3_n1=E3_N1_DEFAULT):
     """The manifest _meta.pfunc 'gating_rule' sentence: when E3 replaces the build's base
     probability and what a feature E3 does not price keeps.
 
@@ -1461,8 +1511,23 @@ def gating_rule_text(min_n=MIN_N, content=None):
     not say k/n (critic's minor item, 2026-12-17) for the vote genomes; it names the union
     genomes of a vote build (vote not applied: base k/n) in VOTE_FALLBACK_CLAUSE, since this one
     stamp is uploaded as every object's provenance 'feature_probability' (upload_kbase_genomes.
-    ws_provenance gives a fallback genome the union text, gating_rule_text(min_n, None))."""
+    ws_provenance gives a fallback genome the union text, gating_rule_text(min_n, None)).
+    e3_n1 'off' (the builders' default since 2026-12-30): a genome built from one source genome
+    has p = 1 on every feature, so E3 prices from n = 2 (or min_n, when larger); 'on' gives the
+    texts above unchanged."""
     base = "the vote's initial probability" if is_vote_content(content) else "k/n"
+    if check_e3_n1(e3_n1) == "off":
+        m = max(2, int(min_n))
+        mid = ("" if m == 2 else
+               f"; 2 <= n < {m} (--pfunc-min-n {int(min_n)}): probability = {base}")
+        if is_vote_content(content):
+            return (f"E3 prices the consensus vote's genome when >= {m} source genomes were "
+                    f"built; a genome built from ONE source genome has p = 1 on every feature "
+                    f"(no E3 at n = 1, --e3-n1 off){mid}; a feature E3 does not price "
+                    f"({UNPRICED}) keeps {base} (consensus_vote.py step 7){VOTE_FALLBACK_CLAUSE}")
+        return (f"E3 replaces k/n when >= {m} source genomes were built; a genome built from ONE "
+                f"source genome has p = 1 on every feature (no E3 at n = 1, --e3-n1 off){mid}; "
+                f"{UNPRICED} keep k/n")
     if int(min_n) >= 2:
         if is_vote_content(content):
             return (f"E3 prices the consensus vote's genome only when >= {min_n} source genomes "
@@ -1477,17 +1542,22 @@ def gating_rule_text(min_n=MIN_N, content=None):
     return (f"E3 replaces k/n at every selection size (n >= 1); {UNPRICED} keep k/n")
 
 
-def estimator_metadata(dedup="species", mode="e3", min_n=MIN_N, content=None):
+def estimator_metadata(dedup="species", mode="e3", min_n=MIN_N, content=None,
+                       e3_n1=E3_N1_DEFAULT):
     """The dict a build stamps into its manifest _meta (spec decision 5). mode 'kn' gives
     only {estimator, estimator_id, gating_rule}: a k/n build carries no E3 parameters.
-    content: the build's gene-content stamp, for the gating rule (gating_rule_text)."""
+    content: the build's gene-content stamp, for the gating rule (gating_rule_text).
+    e3_n1 'off' adds 'e3_n1': 'off' (absent = 'on', so an 'on' stamp is the one written before
+    the setting existed)."""
     if mode != "e3":
         return {"estimator": "kn", "estimator_id": "k/n",
                 "gating_rule": "k/n everywhere (--pfunc kn)"}
+    off = {"e3_n1": "off"} if check_e3_n1(e3_n1) == "off" else {}
     return {
         "estimator": ESTIMATOR_NAME,
         "estimator_id": ESTIMATOR_ID,
-        "gating_rule": gating_rule_text(min_n, content),
+        "gating_rule": gating_rule_text(min_n, content, e3_n1),
+        **off,
         "K": K, "tau": TAU, "alpha": ALPHA, "min_clade_species": MIN_CLADE,
         "clade_ranks": list(CLADE_RANKS), "max_clade_species": MAX_CLADE_SPECIES,
         "hits_used": HITS_USED,
@@ -1550,6 +1620,11 @@ def is_vote_content(content):
     return isinstance(content, str) and content.startswith("VOTE|")
 
 
+# What Feature.probability is on a genome the --e3-n1 off rule priced (n = 1)
+N1_UNIFORM_DESCRIPTION = ("1.0 on every feature: the genome was built from a single source genome "
+                          "(n = 1), which E3 does not price (--e3-n1 off, the builders' default "
+                          "since 2026-12-30)")
+
 VOTE_INITIAL_DESCRIPTION = (
     "the consensus vote's initial probability (a voted function: the largest identity-weighted "
     "share q of the ASV's 16S neighbours whose BV-BRC PGFam set holds a family that donates it; "
@@ -1569,6 +1644,15 @@ def _vote_probability_description(pfunc_meta, entry_pfunc, entry_content):
         return None                     # the union genome: the union text applies
     if not e3:
         return f"{VOTE_INITIAL_DESCRIPTION}, at every selection size (--pfunc kn)"
+    if e3_n1_of(pfunc_meta) == "off":
+        if (entry_pfunc or {}).get("n1_uniform"):
+            return N1_UNIFORM_DESCRIPTION
+        min_n = max(2, min_n)
+        below = (f"; a genome built from ONE source genome has p = 1 on every feature (no E3 at "
+                 f"n = 1, --e3-n1 off)"
+                 + ("" if min_n == 2 else
+                    f"; genomes built from 2 to {min_n - 1} source genomes keep that initial "
+                    f"probability (--pfunc-min-n {min_n})"))
     est = (f"E3 estimate ({pfunc_meta.get('estimator_id', ESTIMATOR_ID)}) applied to the "
            f"vote genome's features")
     if entry_pfunc is None:
@@ -1593,7 +1677,8 @@ def probability_description(pfunc_meta=None, entry_pfunc=None, content=None, ent
     above unchanged; a consensus-vote stamp describes the vote's pricing (E3 on the vote genome
     at every selection size, else the vote's initial p), per genome when `entry_content` (the
     ASV's manifest 'content' summary) is given; a genome where the vote fell back to the union
-    gets the union text."""
+    gets the union text. A build stamped e3_n1 'off' (the builders' default since 2026-12-30)
+    says that a genome built from one source genome has p = 1 on every feature."""
     if is_vote_content(content):
         v = _vote_probability_description(pfunc_meta, entry_pfunc, entry_content)
         if v is not None:
@@ -1601,6 +1686,9 @@ def probability_description(pfunc_meta=None, entry_pfunc=None, content=None, ent
     if not pfunc_meta or pfunc_meta.get("estimator") != ESTIMATOR_NAME:
         return KN_DESCRIPTION
     min_n = pfunc_meta.get("min_n", MIN_N)
+    off = e3_n1_of(pfunc_meta) == "off"
+    if off and (entry_pfunc or {}).get("n1_uniform"):
+        return N1_UNIFORM_DESCRIPTION
     e3 = (f"E3 estimate ({pfunc_meta.get('estimator_id', ESTIMATOR_ID)}, neighbour dedup "
           f"{pfunc_meta.get('neighbour_dedup')}): the identity-weighted share of the ASV's 16S "
           f"neighbours (selected references, then stage-0 hits; w = exp(-(id1 - id)/"
@@ -1608,6 +1696,13 @@ def probability_description(pfunc_meta=None, entry_pfunc=None, content=None, ent
           f"shrunk toward the anchor's NCBI family (else order) PGFam prevalence "
           f"(alpha = {pfunc_meta.get('alpha', ALPHA)})")
     kn = f"{KN_DESCRIPTION} (k/n)"
+    if entry_pfunc is None and off:
+        m = max(2, int(min_n))
+        return (f"{e3}, for genomes built from >= {m} source genomes; a genome built from ONE "
+                f"source genome has p = 1 on every feature (no E3 at n = 1, --e3-n1 off)"
+                + ("" if m == 2 else f", genomes built from 2 to {m - 1} keep the {kn}")
+                + f"; features without a PGFam keep the {kn}; replaced k/n values are kept in "
+                  f"provenance/{{asv}}.json 'probability_kn'")
     if entry_pfunc is None:
         if int(min_n) >= 2:
             return (f"{e3}, for genomes built from >= {min_n} source genomes; features without a "

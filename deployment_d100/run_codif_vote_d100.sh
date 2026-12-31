@@ -41,6 +41,9 @@ export CONTENT=vote
 # the PGFam vote of 2026-12-18: CONTENT_KEY pinned since the role key became the vote's default
 # (2026-12-30; d100_pipeline.sh CONTENT_KEY)
 export CONTENT_KEY=pgfam
+# ... and E3 at n = 1, as it was priced (pinned since --e3-n1 off became the default,
+# 2026-12-30; d100_pipeline.sh E3_N1)
+export E3_N1=on
 export FASTA=$CODIF/new_data/dna-sequences_codif_all.fasta
 export TAXCSV=$CODIF/new_data/taxonomy_codif_all.csv
 export OUT=$CODIF/bvbrc_alignment_hits_d100                       # read only (hits for the stats)

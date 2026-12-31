@@ -87,6 +87,22 @@ gating_rule, min_n}. It does not reproduce the shipped k/n builds: they mix RefS
 (see BV-BRC ANNOTATION ONLY above).
 reweight_build_e3.py applies E3 to an existing k/n build (copy-on-write) with the same code.
 
+SINGLE SOURCE GENOME (--e3-n1, default off since 2026-12-30: Andrew's decision 5, "if E3 has a
+demonstrable negative impact on 16S then omit it for 16S"; the pre-declared flux test,
+gem_flux_validation/E3_N1_FLUX_PREDECLARE.md, found E3 at n = 1 worse on full-length 16S, mean
+Ruzicka -0.0150, BH q 0.0006, V4 inconclusive, and no arm better). A genome built from ONE source
+genome is not priced by E3: every feature and CDS of it has p = 1 (arm A of that test), in every
+content key that E3 prices (the pgfam key with --pfunc e3: union genomes, vote genomes and the
+union genomes a vote falls back to; role/string with --content-pricing e3). A union genome's k/n
+is already 1.0 there, so only vote genomes change: their initial p (the vote's q) goes to
+provenance 'probability_initial'. n >= 2 is priced as before, and q / kn pricing, which runs no
+E3, is unchanged. `--e3-n1 on` restores E3 at n = 1 (the builds of 2026-12-17 to 2026-12-30, byte
+for byte). The stamps name it: _meta.pfunc 'e3_n1': 'off' (absent = on) and the vote tail
+'p=E3(n>=2)/1(n=1)' or 'p=E3[role](n>=2)/1(n=1)'. The library default stays on
+(PfuncContext, ContentContext, prepare_pfunc, prepare_content, the stamp functions), so callers
+that build the contexts themselves (port_check, the harnesses, the MAG pipeline, which passes
+pfunc=None and no content) are unchanged.
+
 GENE CONTENT (--content, default vote = CONTENT_DEFAULT since 2026-12-20: Andrew, "use the
 consensus as the default for probabilistic genome reconstruction, given its matched performance
 compared with PICRUSt"). `--content union` is the merge above, byte-identical to this code before
@@ -98,9 +114,11 @@ strings of their first carrier (weight order, <= 8) whose BV-BRC PATRIC dict hol
 (carriers missing from the genome cache are fetched with an atomic write unless
 --content-no-fetch), plus the built reps' PGFam-less functions (F2). Abstention, the reps, and the
 taxonomy (the merge of the reps) are unchanged; provenance 'genomes' stays the reps and
-'donor_genomes' lists the donors. Pricing, at EVERY n (n = 1 included, Andrew 2026-12-17): E3 on
-the vote genome (--pfunc e3; features E3 does not price keep the vote's initial p) or the initial p
-(--pfunc kn); an E3 failure keeps the vote genome at its initial p (content 'pricing_error').
+'donor_genomes' lists the donors. Pricing, at n >= 2 (at every n, n = 1 included, from 2026-12-17
+to 2026-12-30; since then a vote genome built from one rep has p = 1 under --e3-n1 off, see SINGLE
+SOURCE GENOME): E3 on the vote genome (--pfunc e3; features E3 does not price keep the vote's
+initial p) or the initial p (--pfunc kn); an E3 failure keeps the vote genome at its initial p
+(content 'pricing_error').
 The PGFam store covers both neighbour orders for every answered ASV (one pass, shared with E3); an
 ASV with no usable neighbour, an empty vote or an error in the vote keeps the union genome
 (manifest 'content' applied false). --content vote needs --builder fast. reweight_build_e3.py
@@ -529,7 +547,8 @@ class PfuncContext:
     pfunc_estimator.PGFamStore (or {gid: set}) and `catalogue` a CladeCatalogue, both
     read-only during the build (shared with fork-started workers)."""
 
-    def __init__(self, mode="kn", min_n=P.MIN_N, dedup="species", store=None, catalogue=None):
+    def __init__(self, mode="kn", min_n=P.MIN_N, dedup="species", store=None, catalogue=None,
+                 e3_n1=P.E3_N1_DEFAULT):
         if mode not in ("kn", "e3"):
             raise ValueError(f"pfunc mode must be 'kn' or 'e3', not {mode!r}")
         if dedup not in ("species", "genome"):
@@ -538,15 +557,31 @@ class PfuncContext:
             raise ValueError("pfunc mode 'e3' needs a PGFam store and a clade catalogue")
         self.mode, self.min_n, self.dedup = mode, int(min_n), dedup
         self.store, self.catalogue = store, catalogue
+        # --e3-n1 (SINGLE SOURCE GENOME in the module docstring); the library default is 'on'
+        self.e3_n1 = P.check_e3_n1(e3_n1)
 
     @property
     def e3(self):
         return self.mode == "e3"
 
+    @property
+    def n1_uniform(self):
+        """True when a genome built from ONE source genome gets p = 1 instead of E3."""
+        return self.e3 and self.e3_n1 == "off"
+
     def reweight(self, genome_obj, rec, sources, n_built, built_ids=None, source_digests=None):
         """pfunc_estimator.reweight_asv with this context's settings (in place). built_ids:
         the genome ids of `sources` (the clade prior is anchored on the first built rep);
-        source_digests: their digests when the caller already has them (else computed)."""
+        source_digests: their digests when the caller already has them (else computed).
+
+        e3_n1 'off' and n_built == 1: E3 is not run. Every feature gets p = 1 (a union genome
+        is already at k/n = 1.0, so nothing changes); returns (P.n1_uniform_diag, {fid: the
+        value replaced} for the features that were not at 1.0 -- normally {}). genome_obj None
+        (reweight_build_e3's not-in-scope call) touches nothing."""
+        if self.n1_uniform and int(n_built) == 1:
+            old = P.n1_uniform(genome_obj)
+            changed = {f: v for f, v in old.items() if v is None or abs(float(v) - 1.0) > 1e-12}
+            return P.n1_uniform_diag(1, self.min_n, replaced=old), changed
         return P.reweight_asv(genome_obj, rec, sources, self.store, self.catalogue, n_built,
                               mode=self.mode, min_n=self.min_n, dedup=self.dedup,
                               built_ids=built_ids, digests=source_digests)
@@ -557,7 +592,9 @@ def add_pfunc_args(ap, default="e3"):
     (which forwards them) and reweight_build_e3.py. Default e3 (the 10k-panel gate passed,
     2026-11-12); --pfunc kn keeps k/n everywhere (it does not reproduce builds made at or
     before 3ce12d0, which also merged RefSeq features). The builders pass default=None:
-    resolve_content_defaults then gives e3, or kn for a vote on a function-string key."""
+    resolve_content_defaults then gives e3, or kn for a vote on a function-string key.
+    --e3-n1 (default off since 2026-12-30): no E3 on a genome built from one source genome, p = 1
+    (SINGLE SOURCE GENOME in the module docstring); 'on' = E3 at n = 1 too."""
     g = ap.add_argument_group("feature probability (--pfunc)")
     shown = default or "e3; kn for a function-string vote (--content-key role/string)"
     g.add_argument("--pfunc", choices=["kn", "e3"], default=default,
@@ -573,6 +610,13 @@ def add_pfunc_args(ap, default="e3"):
                         "gain being established only at n >= 2, and reproduces those builds)")
     g.add_argument("--pfunc-dedup", choices=["species", "genome"], default="species",
                    help="E3 neighbour dedup (default species: one neighbour per BV-BRC species)")
+    g.add_argument("--e3-n1", choices=list(P.E3_N1_MODES), default="off",
+                   help="E3 on a genome built from ONE source genome (default off since "
+                        "2026-12-30, Andrew's decision 5 after the n = 1 flux test: every feature "
+                        "of such a genome has p = 1, arm A of gem_flux_validation/"
+                        "E3_N1_FLUX_PREDECLARE.md, whichever key E3 prices: --pfunc e3, "
+                        "--content-pricing e3). on = E3 at n = 1 too, the builds of 2026-12-17 to "
+                        "2026-12-30. n >= 2 and q / kn pricing are the same either way")
     g.add_argument("--pfunc-pgfam-cache", default=P.DEFAULT_PGFAM_CACHE,
                    help="shared PGFam cache streamed (never loaded or written) for the E3 store "
                         "(default the shared bvbrc_cache/genome_gene_families.json; NOT --gene-cache, "
@@ -721,7 +765,8 @@ def anchor_candidates(rec, built_ids=None):
 def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species",
                   pgfam_cache=P.DEFAULT_PGFAM_CACHE, catalogue=P.DEFAULT_CATALOGUE, fetch=True,
                   fetch_workers=8, n_by_asv=None, built_by_asv=None, allow_stale=False,
-                  preflight=None, code_files=None, taxdb="auto", log=print, extra_genomes=None):
+                  preflight=None, code_files=None, taxdb="auto", log=print, extra_genomes=None,
+                  e3_n1=P.E3_N1_DEFAULT):
     """Build the PfuncContext for a run, ONCE, before any merge (spec: one PGFam pass per run).
 
     records: {asv: selection-audit record} of the ASVs the run builds. An ASV is in E3 scope
@@ -749,14 +794,19 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
     passes consensus_vote.required_genomes of every answered ASV, so E3 and the vote share one
     store); None (every other caller) leaves the store and the stamp exactly as before.
 
+    e3_n1: --e3-n1 (the library default 'on'). 'off' prices no genome built from one source
+    genome (PfuncContext.reweight) and stamps _meta.pfunc 'e3_n1': 'off'; the store's scope is
+    unchanged (n >= min_n), so the store, and every genome at n >= 2, are what an 'on' run makes.
+
     Returns (PfuncContext, meta) -- meta is the manifest _meta['pfunc'] stamp. kn: only
     {estimator, estimator_id, gating_rule, min_n}. e3: estimator, parameters, gating rule,
     code provenance (sha256 + git state of `code_files`, default PFUNC_PROVENANCE_FILES),
     catalogue/store provenance; the caller adds the counts (pfunc_counts).
     """
-    meta = {**P.estimator_metadata(dedup=dedup, mode=mode, min_n=min_n), "min_n": int(min_n)}
+    meta = {**P.estimator_metadata(dedup=dedup, mode=mode, min_n=min_n, e3_n1=e3_n1),
+            "min_n": int(min_n)}
     if mode == "kn":
-        return PfuncContext("kn", min_n=min_n, dedup=dedup), meta
+        return PfuncContext("kn", min_n=min_n, dedup=dedup, e3_n1=e3_n1), meta
     meta["mode"] = mode
     t0 = time.time()
     cat_path = (os.path.abspath(catalogue) if isinstance(catalogue, str)
@@ -846,7 +896,8 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
     if log:
         log(f"[pfunc] E3 store: {len(store)}/{len(need)} genomes for {n_scope} in-scope ASVs "
             f"({len(store.missing)} absent; {st.get('fetched', 0)} fetched) in {time.time() - t0:.0f}s")
-    return PfuncContext("e3", min_n=min_n, dedup=dedup, store=store, catalogue=cat), meta
+    return PfuncContext("e3", min_n=min_n, dedup=dedup, store=store, catalogue=cat,
+                        e3_n1=e3_n1), meta
 
 
 # --------------------------------------------------------------------------- content (--content)
@@ -1436,7 +1487,8 @@ def _outdir_selection_key(meta):
 
 def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT_SOURCES_DEFAULT,
                          pricing=CONTENT_PRICING_DEFAULT, selection_key=SELECTION_KEY_DEFAULT,
-                         rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
+                         rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT, pfunc=None,
+                         e3_n1=None):
     """Refuse, before anything is written, to build into an out_dir whose existing
     synthetic_genome_manifest.json was written with other gene-content settings than this run
     asks for. The builders write into an existing out_dir file by file, so without this a second
@@ -1452,10 +1504,14 @@ def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT
                          bvbrc+rasttk_local only;
       --content-near-empty  its 'near_empty=' field (content_near_empty_of), what the vote did
                          with a near-empty relative;
-      --selection-key    _meta.selection_key, else the audit word _meta.gene_data.
+      --selection-key    _meta.selection_key, else the audit word _meta.gene_data;
+      --e3-n1            when given (`e3_n1`; the builders pass it, with `pfunc` = --pfunc) and
+                         both the directory and this run are priced by E3: a vote stamp's tail
+                         (consensus_vote.content_e3_n1_of), a union build's _meta.pfunc 'e3_n1'
+                         (absent = on).
     The source and pricing fields exist only for a function-string key, so a pgfam build is
-    compared on the content mode, the key and the selection key alone. A missing or unreadable
-    manifest passes (a new or partial directory). Returns the content mode found."""
+    compared on the content mode, the key, the selection key and --e3-n1 alone. A missing or
+    unreadable manifest passes (a new or partial directory). Returns the content mode found."""
     meta = _outdir_manifest_meta(out_dir)
     tail = ("Pass the settings that directory was built with to continue that build, or give a "
             "NEW --out-dir. Nothing was written.")
@@ -1517,6 +1573,26 @@ def content_outdir_guard(out_dir, mode, key=CONTENT_KEY_DEFAULT, sources=CONTENT
                     f"{out_dir}: its manifest prices the vote with {have_pricing} (_meta.content "
                     f"{stamp!r}), so the directory would hold genomes whose probabilities mean "
                     f"two different things. {tail}")
+    if e3_n1 is not None:
+        P.check_e3_n1(e3_n1)
+        if have == "vote":
+            stamp = meta.get("content")
+            have_e3 = str(_cv().content_pricing_of(stamp) or "").startswith("E3")
+            want_e3 = (pfunc == "e3") if key == CONTENT_KEY_DEFAULT else pricing == "e3"
+            have_n1 = _cv().content_e3_n1_of(stamp)
+            where = f"_meta.content {stamp!r}"
+        else:
+            pf = meta.get("pfunc") if isinstance(meta.get("pfunc"), dict) else {}
+            have_e3 = pf.get("estimator") == P.ESTIMATOR_NAME
+            want_e3 = pfunc == "e3"
+            have_n1 = P.e3_n1_of(pf) if have_e3 else None
+            where = f"_meta.pfunc e3_n1 {pf.get('e3_n1', 'absent: on')!r}"
+        if have_e3 and want_e3 and have_n1 != e3_n1:
+            raise SystemExit(
+                f"[content] refusing --e3-n1 {e3_n1} into {out_dir}: its manifest was built with "
+                f"--e3-n1 {have_n1} ({where}), so its genomes built from one source genome are "
+                f"priced {'by E3' if have_n1 == 'on' else 'at p = 1'} and this run's would not "
+                f"be. {tail}")
     return have
 
 
@@ -1783,9 +1859,12 @@ class ContentContext:
     def __init__(self, mode="union", store=None, fetched=frozenset(), fetch_donors=True,
                  pricing="e3", min_n=P.MIN_N, dedup="species", key=CONTENT_KEY_DEFAULT,
                  price=None, sources=CONTENT_SOURCES_DEFAULT, rasttk_steps=None,
-                 near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
+                 near_empty=CONTENT_NEAR_EMPTY_DEFAULT, e3_n1=P.E3_N1_DEFAULT):
         if mode not in CONTENT_MODES:
             raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
+        # --e3-n1: 'off' = no E3 (no pricing hook) on a vote genome built from one rep, p = 1 on
+        # every feature (SINGLE SOURCE GENOME in the module docstring); library default 'on'
+        self.e3_n1 = P.check_e3_n1(e3_n1)
         if mode == "vote" and store is None:
             raise ValueError("content mode 'vote' needs a PGFam store")
         if key not in CONTENT_KEYS:
@@ -1830,8 +1909,15 @@ class ContentContext:
     def rule_id(self):
         return (_cv().rule_id(self.pricing, min_n=self.min_n, dedup=self.dedup, key=self.key,
                               sources=self.sources, rasttk_steps=self.rasttk_steps,
-                              near_empty=self.near_empty)
+                              near_empty=self.near_empty, e3_n1=self.e3_n1)
                 if self.vote else "union")
+
+    def e3_priced(self, pfunc=None):
+        """True when E3 prices this vote's genome: the pgfam key with an e3 `pfunc`, or a
+        function-string key with a pricing hook (--content-pricing e3)."""
+        if self.key == CONTENT_KEY_DEFAULT:
+            return pfunc is not None and pfunc.e3
+        return self.price is not None
 
     @property
     def reads_rasttk_local(self):
@@ -1868,7 +1954,8 @@ class ContentContext:
         """The vote on one merged genome, in place (consensus_vote; spec D1-D7). `synth` is the
         union merge of the built reps (`sources`, ids `built_ids`): its header (taxonomy,
         scientific_name, source_id ...) is kept and its features are replaced by the vote's.
-        Pricing (D1, Andrew 2026-12-17), n = len(built_ids), at EVERY n (n = 1 included):
+        Pricing (D1, Andrew 2026-12-17), n = len(built_ids), at EVERY n (n = 1 included; but see
+        e3_n1 'off' below, the builders' default since 2026-12-30):
           pfunc e3     PE.reweight_asv (the released E3: reps_first=True neighbours, clade
                        prior, this store) on the vote genome with sources = reps + donors; a
                        feature E3 does not price (no PGFam, E3 = 0, no estimate, or
@@ -1884,7 +1971,12 @@ class ContentContext:
         With a function-string key the vote is consensus_vote.vote_strings (no donor walk, no F2,
         so no donor genome and no donor digest) and the pricing is `self.price`, called with the
         same failure rule; with no hook every feature keeps the vote's q and `extra` names the
-        relatives that sourced a function ('source_relatives')."""
+        relatives that sourced a function ('source_relatives').
+
+        e3_n1 'off' and n == 1 on a genome E3 prices (e3_priced): neither E3 nor the hook runs;
+        every feature and CDS gets p = 1 (pfunc_estimator.n1_uniform), the vote's initial values
+        go to extra 'probability_initial' (all features), pfunc_diag is P.n1_uniform_diag and the
+        pricing counter {'n1_uniform': N}. kn / q pricing is untouched."""
         CV = _cv()
         n = len(built_ids)
         log = lambda m: print(f"[{asv}] {m}", flush=True)       # noqa: E731
@@ -1918,7 +2010,14 @@ class ContentContext:
         CV.rewrite_features(synth, asv, items, res["weights"])
         route = res["route"]
         pf_diag, replaced, pricing_error = None, {}, False
-        if self.key != CONTENT_KEY_DEFAULT and self.price is not None:
+        n1 = self.e3_n1 == "off" and n == 1 and self.e3_priced(pfunc)
+        if n1:
+            replaced = P.n1_uniform(synth)
+            pf_diag = P.n1_uniform_diag(
+                1, pfunc.min_n if self.key == CONTENT_KEY_DEFAULT else self.min_n,
+                estimator=(P.ESTIMATOR_NAME if self.key == CONTENT_KEY_DEFAULT
+                           else self.pricing), replaced=replaced)
+        elif self.key != CONTENT_KEY_DEFAULT and self.price is not None:
             rep_dig = digests if digests is not None else P.source_digests(built_ids, sources)
             snap = _snapshot_probabilities(synth)
             try:
@@ -1954,7 +2053,9 @@ class ContentContext:
         priced = "e3" if self.key == CONTENT_KEY_DEFAULT else self.pricing
         fn_of = {f["id"]: f["functions"][0] for f in synth.get("features") or ()}
         for fid, fn in fn_of.items():
-            if fid in replaced:
+            if n1:
+                pricing["n1_uniform"] += 1
+            elif fid in replaced:
                 pricing[priced] += 1
             else:
                 pricing[f"initial_{route[fn].replace('+', '_')}"] += 1
@@ -1962,6 +2063,8 @@ class ContentContext:
                 "n_built": n, "pricing": dict(pricing), "pricing_error": pricing_error,
                 "pricing_e3_zero_kept_initial": (pf_diag or {}).get("n_zero_kept_kn"),
                 "n_features": len(fn_of)}
+        if n1:
+            diag["e3_n1"] = "off"
         extra = {"pfunc_diag": pf_diag, "probability_initial": replaced,
                  "donor_genomes": donor_ids,
                  "donor_digests": P.source_digests(donor_ids, donor_dicts)}
@@ -1972,12 +2075,24 @@ class ContentContext:
         return diag, extra
 
 
+N1_PRICING_RULE = (" A genome built from ONE rep (n = 1) is not priced: every feature has p = 1 "
+                   "(--e3-n1 off, the builders' default since 2026-12-30; arm A of "
+                   "gem_flux_validation/E3_N1_FLUX_PREDECLARE.md); its initial values are kept in "
+                   "provenance 'probability_initial'.")
+
+
 def content_pricing_rule(min_n=P.MIN_N, dedup="species", key=CONTENT_KEY_DEFAULT,
-                         pricing=None):
+                         pricing=None, e3_n1=P.E3_N1_DEFAULT):
     """The manifest content_meta.pricing_rule text, with the e3 run's --pfunc-min-n and
     --pfunc-dedup (the released 1 and species give CONTENT_PRICING_RULE). For a function-string
     key the text names the vote's q and the pricing hook (`pricing`: ContentContext.pricing, 'q'
-    with no hook)."""
+    with no hook). e3_n1 'off' (an E3-priced vote) adds N1_PRICING_RULE and prices from n = 2;
+    'on' gives the texts written before the setting existed."""
+    off = P.check_e3_n1(e3_n1) == "off"
+    if key != CONTENT_KEY_DEFAULT and off and pricing not in (None, "q"):
+        return (f"n = built reps. Initial p: the vote's q for the feature's {key} value. "
+                f"{pricing} then prices the genome at n >= 2; a feature it does not price keeps "
+                f"q, and a pricing failure keeps q everywhere ('pricing_error')." + N1_PRICING_RULE)
     if key != CONTENT_KEY_DEFAULT:
         if pricing in (None, "q"):
             return (f"n = built reps. Every feature's probability is the vote's q for its {key} "
@@ -1990,9 +2105,17 @@ def content_pricing_rule(min_n=P.MIN_N, dedup="species", key=CONTENT_KEY_DEFAULT
                 f"{pricing} then prices the genome at every n; a feature it does not price keeps "
                 f"q, and a pricing failure keeps q everywhere ('pricing_error').")
     m = max(1, int(min_n))
-    e3_scope = ("every n (n >= 1, a single source genome included) with --pfunc e3" if m == 1 else
-                f"n >= {m} (--pfunc-min-n {int(min_n)}) with --pfunc e3")
-    below = "" if m == 1 else f" n < {m} with --pfunc e3: the initial p (E3 not applied)."
+    if off:
+        m = max(2, m)
+        e3_scope = (f"n >= 2 with --pfunc e3" if m == 2 else
+                    f"n >= {m} (--pfunc-min-n {int(min_n)}) with --pfunc e3")
+        below = (N1_PRICING_RULE.replace(" is not priced", " with --pfunc e3 is not priced")
+                 + ("" if m == 2 else f" 2 <= n < {m} with --pfunc e3: the initial p (E3 not "
+                                      f"applied)."))
+    else:
+        e3_scope = ("every n (n >= 1, a single source genome included) with --pfunc e3" if m == 1
+                    else f"n >= {m} (--pfunc-min-n {int(min_n)}) with --pfunc e3")
+        below = "" if m == 1 else f" n < {m} with --pfunc e3: the initial p (E3 not applied)."
     return ("n = built reps. Initial p: a voted function = max q over the families that donate "
             "it; an F2 function = k/n over the built reps; both = the max. "
             f"{e3_scope}: the released E3 (pfunc_estimator.reweight_asv: reps_first=True "
@@ -2005,13 +2128,19 @@ def content_pricing_rule(min_n=P.MIN_N, dedup="species", key=CONTENT_KEY_DEFAULT
 CONTENT_PRICING_RULE = content_pricing_rule()
 
 
-def string_vote_gating_rule(key, pricing="q"):
+def string_vote_gating_rule(key, pricing="q", e3_n1=P.E3_N1_DEFAULT):
     """The manifest _meta.pfunc 'gating_rule' sentence of a function-string vote build (it is
     uploaded as each object's provenance 'feature_probability'): what every feature's probability
-    is. P.KN_VOTE_GATING_RULE's 'the vote's initial p (step 7)' is the PGFam rule's wording."""
+    is. P.KN_VOTE_GATING_RULE's 'the vote's initial p (step 7)' is the PGFam rule's wording.
+    e3_n1 'off' (a priced build): a genome built from one source genome has p = 1."""
     if pricing in (None, "q"):
         return (f"no E3 (it prices PGFam features): every feature keeps the consensus vote's q "
                 f"for its {key} value, at every selection size" + P.VOTE_FALLBACK_CLAUSE)
+    if P.check_e3_n1(e3_n1) == "off":
+        return (f"{pricing} prices the consensus vote's {key}-keyed genome when >= 2 source "
+                f"genomes were built; a genome built from ONE source genome has p = 1 on every "
+                f"feature (no E3 at n = 1, --e3-n1 off); a feature it does not price keeps the "
+                f"vote's q" + P.VOTE_FALLBACK_CLAUSE)
     return (f"{pricing} prices the consensus vote's {key}-keyed genome at every selection size; a "
             f"feature it does not price keeps the vote's q" + P.VOTE_FALLBACK_CLAUSE)
 
@@ -2059,8 +2188,9 @@ def function_price_hook(key, catalogue, *, min_n=P.MIN_N, dedup="species", taxdb
     price.key, price.catalogue, price.min_n, price.dedup = key, cat, int(min_n), dedup
     price.sources = allow
     price.near_empty = nempty
-    price.metadata = lambda content=None, store=None: PS.estimator_metadata(
-        key=key, dedup=dedup, mode="e3", min_n=min_n, catalogue=cat, store=store, content=content)
+    price.metadata = lambda content=None, store=None, e3_n1=P.E3_N1_DEFAULT: PS.estimator_metadata(
+        key=key, dedup=dedup, mode="e3", min_n=min_n, catalogue=cat, store=store, content=content,
+        e3_n1=e3_n1)
     return price
 
 
@@ -2108,7 +2238,8 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
                              price=None, code_files=None, log=print,
                              sources=CONTENT_SOURCES_DEFAULT, pricing=CONTENT_PRICING_DEFAULT,
                              catalogue=None, min_n=P.MIN_N, dedup="species", records_fetched=False,
-                             rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
+                             rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT,
+                             e3_n1=P.E3_N1_DEFAULT):
     """prepare_content for a function-string key: ONE function_strings.FunctionStore for the run
     (records read-only, never fetched here: a genome without a record is counted and dropped by
     the vote's keep filter), the ContentContext holding it, and the manifest stamp. The store is
@@ -2169,7 +2300,9 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
                      if isinstance(r, dict) for x in (r.get("selected") or ())}
     ctx = ContentContext("vote", store=store, fetched=frozenset(), fetch_donors=False,
                          key=key, price=price, sources=sources, rasttk_steps=rasttk_steps,
-                         near_empty=nempty)
+                         near_empty=nempty, e3_n1=e3_n1)
+    # the n = 1 rule matters only where E3 prices (a hook): a q build stamps what it stamped
+    n1_off = ctx.e3_n1 == "off" and ctx.price is not None
     files = list(code_files or PFUNC_PROVENANCE_FILES)
     mods = [CV, F, NT]           # NT: the selection's lineage repair, the catalogue's taxonomy
     if cat is not None:
@@ -2207,8 +2340,10 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         "spelling_rule": ("the string itself" if key == "string" else
                           "the raw spelling carried by the most kept relatives (one vote per "
                           "genome; ties by sorted order), FunctionStore.spell"),
-        "pricing_rule": content_pricing_rule(key=key, pricing=ctx.pricing),
+        "pricing_rule": content_pricing_rule(key=key, pricing=ctx.pricing,
+                                             e3_n1="off" if n1_off else "on"),
         "pricing": ctx.pricing,
+        **({"e3_n1": "off"} if n1_off else {}),
         "abstention": "the selector's (n_selected == 0), unchanged",
         "fallback": "an answered ASV with no usable neighbour (no kept relative), a vote with no "
                     "value above the threshold, or any error in the vote path keeps the union "
@@ -2290,7 +2425,8 @@ def _prepare_content_strings(records, key, *, need=None, function_dirs=None, fun
         meta["rasttk_local"] = rtl
     if cat is not None:
         import pfunc_strings as PS
-        meta["pricing_estimator"] = price.metadata(content=ctx.rule_id, store=store)
+        meta["pricing_estimator"] = price.metadata(content=ctx.rule_id, store=store,
+                                                   e3_n1=ctx.e3_n1)
         meta["catalogue"] = {
             "path": cat.path, "n_genomes": len(cat.genomes),
             "generated": (cat.meta or {}).get("generated"),
@@ -2325,7 +2461,8 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
                     log=print, key=CONTENT_KEY_DEFAULT, function_dirs=None, function_index=None,
                     price=None, sources=CONTENT_SOURCES_DEFAULT,
                     pricing=CONTENT_PRICING_DEFAULT, content_catalogue=None, records_fetched=False,
-                    rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT):
+                    rasttk_steps=None, near_empty=CONTENT_NEAR_EMPTY_DEFAULT,
+                    e3_n1=P.E3_N1_DEFAULT):
     """Build the ContentContext for a run, ONCE, before any merge. union -> (ContentContext
     ('union'), None): nothing is read or written. vote -> the PGFam store: the e3 run's store
     (prepare_pfunc already filled it with content_required_genomes through extra_genomes), else
@@ -2341,9 +2478,16 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
     (--content-pricing: 'q' = the vote's q, 'e3' = pfunc_strings on `content_catalogue`). Both
     need a function-string key, and `pricing` 'e3' builds the hook, so `price` stays None.
     content_catalogue: a path, or the loaded catalogue. records_fetched: see
-    _prepare_content_strings."""
+    _prepare_content_strings. e3_n1: --e3-n1 (library default 'on'); for the pgfam key it must
+    be the e3 `pfunc`'s own setting (ValueError otherwise), since that PfuncContext prices the
+    union genomes the vote falls back to."""
     if mode not in CONTENT_MODES:
         raise ValueError(f"content mode must be one of {CONTENT_MODES}, not {mode!r}")
+    P.check_e3_n1(e3_n1)
+    if pfunc is not None and pfunc.e3 and pfunc.e3_n1 != e3_n1:
+        raise ValueError(f"e3_n1 {e3_n1!r} differs from the E3 context's {pfunc.e3_n1!r}: the vote "
+                         f"genomes and the union genomes of one build would be priced two ways at "
+                         f"n = 1")
     if key not in CONTENT_KEYS:
         raise ValueError(f"content key must be one of {CONTENT_KEYS}, not {key!r}")
     check_price(price, mode, key)
@@ -2373,7 +2517,7 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
                                         code_files=code_files, log=log, sources=sources,
                                         rasttk_steps=rasttk_steps, near_empty=near_empty,
                                         pricing=pricing, catalogue=content_catalogue,
-                                        records_fetched=records_fetched)
+                                        records_fetched=records_fetched, e3_n1=e3_n1)
     CV = _cv()
     t0 = time.time()
     if need is None:
@@ -2402,7 +2546,9 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
     e3_min_n = pfunc.min_n if pricing == "e3" else P.MIN_N
     e3_dedup = pfunc.dedup if pricing == "e3" else "species"
     ctx = ContentContext("vote", store=store, fetched=fetched, fetch_donors=fetch_donors,
-                         pricing=pricing, min_n=e3_min_n, dedup=e3_dedup)
+                         pricing=pricing, min_n=e3_min_n, dedup=e3_dedup, e3_n1=e3_n1)
+    # the n = 1 rule matters only where E3 prices: a kn build stamps what it stamped
+    n1_off = e3_n1 == "off" and pricing == "e3"
     files = list(code_files or PFUNC_PROVENANCE_FILES)
     cvf = os.path.abspath(CV.__file__)
     if cvf not in [os.path.abspath(f) for f in files]:
@@ -2421,7 +2567,9 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
                       "carriers missing from the genome cache are "
                       + ("fetched (atomic write)" if fetch_donors else "skipped (--content-no-fetch)")
                       + "; no donor -> the family is dropped and counted",
-        "pricing_rule": content_pricing_rule(e3_min_n, e3_dedup), "pricing": pricing,
+        "pricing_rule": content_pricing_rule(e3_min_n, e3_dedup,
+                                             e3_n1="off" if n1_off else "on"),
+        "pricing": pricing, **({"e3_n1": "off"} if n1_off else {}),
         "abstention": "the selector's (n_selected == 0), unchanged",
         "fallback": "an answered ASV with no usable neighbour, a vote with no feature (no voted "
                     "family with a donor AND no F2 function: D6 extended to the empty vote, "
@@ -2435,8 +2583,9 @@ def prepare_content(records, out_dir, *, mode="union", pfunc=None, pgfam_cache=P
                            "over the built reps as in a union build; donor-only functions are "
                            "tagged 'unknown' (source_genome_count 0)",
         "provenance_keys": "provenance/{asv}.json: genomes = built reps, donor_genomes, content "
-                           "(diagnostics), probability_initial ({fid: initial p} E3 replaced), "
-                           "pfunc (E3 pricing diagnostics)",
+                           "(diagnostics), probability_initial ({fid: initial p} E3 replaced"
+                           + (", or every feature's at n = 1, set to 1" if n1_off else "")
+                           + "), pfunc (E3 pricing diagnostics)",
         "code_provenance": code_provenance(files),
         "merge_module": _external_file_provenance(KB.__file__),
         "pgfam_cache": os.path.abspath(pgfam_cache) if pgfam_cache else None,
@@ -2477,9 +2626,11 @@ def content_stamp(man_meta, content, content_meta, entries):
         # a function-string build is never an E3 build (prepare_content refuses it): what every
         # feature keeps is the vote's q for its key value, not k/n and not 'step 7'
         if isinstance(pf, dict):
-            pf["gating_rule"] = string_vote_gating_rule(content.key, content.pricing)
+            pf["gating_rule"] = string_vote_gating_rule(content.key, content.pricing,
+                                                        content.e3_n1)
     elif isinstance(pf, dict) and pf.get("estimator") == P.ESTIMATOR_NAME:
-        pf["gating_rule"] = P.gating_rule_text(pf.get("min_n", P.MIN_N), man_meta["content"])
+        pf["gating_rule"] = P.gating_rule_text(pf.get("min_n", P.MIN_N), man_meta["content"],
+                                               P.e3_n1_of(pf))
     elif isinstance(pf, dict) and pf.get("estimator") == "kn":
         pf["gating_rule"] = P.KN_VOTE_GATING_RULE
     return man_meta
@@ -2512,7 +2663,7 @@ _PFUNC_SUMMARY_KEYS = ("applied", "reason", "estimator", "n_built", "clade_rank"
                        "n_neighbours_used", "n_neighbours_missing", "n_neighbours_empty",
                        "weight_missing", "weight_total", "n_members", "n_members_used",
                        "feature_resolution", "n_features_estimated", "n_features_changed",
-                       "mean_kn", "mean_e3")
+                       "mean_kn", "mean_e3", "e3_n1", "n1_uniform")
 
 
 def pfunc_summary(diag):
@@ -2632,7 +2783,9 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
     An e3 PfuncContext ->
     after the merge (and BEFORE the core/accessory annotation, so the genome_objects copy keeps
     exactly its keys) E3 replaces k/n when >= pfunc.min_n source genomes were built (prior
-    anchored on the first built rep); then the converter's genome_objects/{asv}.json is
+    anchored on the first built rep; under pfunc.e3_n1 'off' a genome built from one source
+    genome is left at k/n = 1.0, every feature, and records the n1_uniform diagnostics); then the
+    converter's genome_objects/{asv}.json is
     re-dumped, {asv}.json carries the same values, the provenance sidecar gains
     'probability_kn' and 'pfunc' (full diagnostics, incl. the per-source digests), the
     manifest entry a 'pfunc' summary. If E3 raises, the genome keeps k/n (every probability is
@@ -2641,7 +2794,9 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
 
     content: None or a union ContentContext -> the union build above, byte-identical. A vote
     ContentContext -> after the merge (and BEFORE the core/accessory annotation) the merged
-    genome's features are replaced by the consensus vote's and priced (ContentContext.apply);
+    genome's features are replaced by the consensus vote's and priced (ContentContext.apply; at
+    n = 1 under e3_n1 'off', p = 1 everywhere, provenance 'probability_initial' then holds every
+    feature's initial p);
     genome_objects/{asv}.json is re-dumped; the provenance gains 'donor_genomes', 'content',
     and (E3 pricing) 'probability_initial' / 'pfunc'; the entry a 'content' summary (and the
     'pfunc' one); the donors' digests join `digests`. If the ASV has no usable neighbour, the
@@ -2660,6 +2815,10 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
     whose record is one of them from that record (ContentContext.rasttk_reps), after the digests
     of the dicts as loaded are taken: the merge, the vote and the prevalence then read the names
     the vote counted; provenance and the entry's content name those reps ('rasttk_local_reps')."""
+    if (content is not None and content.vote and content.key == CONTENT_KEY_DEFAULT
+            and pfunc is not None and pfunc.e3 and pfunc.e3_n1 != content.e3_n1):
+        raise ValueError(f"{asv}: --e3-n1 differs between the E3 context ({pfunc.e3_n1}) and the "
+                         f"vote ({content.e3_n1}); nothing was written")
     gids = [str(s["genome_id"]) for s in rec["selected"]]
     sources, ok, failed = [], [], []
     for g in gids:
@@ -2744,7 +2903,9 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
         try:
             pf_diag, pf_kn = pfunc.reweight(synth, rec, sources, len(ok), built_ids=ok,
                                             source_digests=dig)
-            if pf_diag.get("applied"):
+            if pf_diag.get("applied") or pf_kn:
+                # (pf_kn non-empty without 'applied': the --e3-n1 off rule set a feature that was
+                # not at 1.0 to 1, which a union genome built from one source genome never has)
                 # the converter already wrote genome_objects/{asv}.json with k/n: rewrite it.
                 # synth is still exactly that object (annotate_and_summarize has not run), so
                 # the copy differs from a k/n build only in feature/CDS probability values.
@@ -2788,12 +2949,13 @@ def build_for_asv(asv, rec, *, genome_cache_dir, builder, pfunc=None, digests=No
         if "source_relatives" in ct_extra:    # a function-string key: no donors, see ContentContext
             prov["source_relatives"] = ct_extra["source_relatives"]
         prov["content"] = ct_diag
-        if pf_diag is not None and pf_diag.get("applied"):
-            prov["probability_initial"] = ct_extra["probability_initial"]   # {fid: initial p}
+        if pf_diag is not None and (pf_diag.get("applied") or pf_diag.get("n1_uniform")):
+            # {fid: initial p}; at n = 1 under --e3-n1 off every feature's, all now 1
+            prov["probability_initial"] = ct_extra["probability_initial"]
             prov["pfunc"] = pf_diag
     elif ct_diag is not None:
         prov["content"] = ct_diag
-    if not vote_applied and pf_diag is not None and pf_diag.get("applied"):
+    if not vote_applied and pf_diag is not None and (pf_diag.get("applied") or pf_kn):
         prov["probability_kn"] = pf_kn       # {fid: the k/n E3 replaced}
         prov["pfunc"] = pf_diag
     with open(f"{asv}.json", "w") as f:
@@ -3073,7 +3235,8 @@ def main():
                          sources=CONTENT_SOURCE_SETS[args.content_sources],
                          pricing=args.content_pricing, selection_key=args.selection_key,
                          rasttk_steps=content_rasttk_steps(args),
-                         near_empty=content_near_empty(args))
+                         near_empty=content_near_empty(args), pfunc=args.pfunc,
+                         e3_n1=args.e3_n1)
     dom = S.domain_filter_from_args(args)        # None without --domain-filter species
     if args.hits:                                # (a --selection audit's mode is checked once read)
         domain_outdir_guard(out_dir, args.domain_filter)
@@ -3128,7 +3291,8 @@ def main():
         fetch_workers=args.pfunc_fetch_workers,
         allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight,
         # a function-string vote looks up no PGFam set, so E3's store stays E3's
-        extra_genomes=content_need if args.content_key == CONTENT_KEY_DEFAULT else None)
+        extra_genomes=content_need if args.content_key == CONTENT_KEY_DEFAULT else None,
+        e3_n1=args.e3_n1)
     content, content_meta = prepare_content(
         run_recs, out_dir, mode=args.content, pfunc=pfunc,
         pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache), fetch=not args.pfunc_no_fetch,
@@ -3138,7 +3302,7 @@ def main():
         sources=CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
         content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
         records_fetched=prep is not None, rasttk_steps=content_rasttk_steps(args),
-        near_empty=content_near_empty(args))
+        near_empty=content_near_empty(args), e3_n1=args.e3_n1)
     # Nothing reads the NCBI taxdump past this point. E3 and the function-namespace pricing
     # released it when they were prepared; this also covers a --pfunc kn run whose lineage repair
     # loaded it (a hit under a retired taxon id), which ncbi_taxdump.load_taxdb's cache would
@@ -3149,7 +3313,7 @@ def main():
     for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
         os.makedirs(d, exist_ok=True)
     print(f"[build] {len(asvs)} ASVs | builder={args.builder} | pfunc={args.pfunc} | "
-          f"content={args.content}"
+          f"e3-n1={args.e3_n1} | content={args.content}"
           + (f" | content-key={args.content_key} | content-pricing={args.content_pricing}"
              if args.content == "vote" else "")
           + (f" | content-sources={args.content_sources}"

@@ -1046,15 +1046,24 @@ UNPRICED = ("features without a function string, or whose estimate is 0 although
 VOTE_BASE = "the consensus vote's initial probability (consensus_vote.py step 7)"
 
 
-def gating_rule_text(key=KEY_DEFAULT, min_n=MIN_N, base="k/n", content=None):
+def gating_rule_text(key=KEY_DEFAULT, min_n=MIN_N, base="k/n", content=None,
+                     e3_n1=P.E3_N1_DEFAULT):
     """The manifest _meta.pfunc 'gating_rule' sentence for a function-keyed build. `content` is
     the build's _meta['content'] stamp: a consensus-vote stamp names the vote's initial
     probability as the base and ends with PE's VOTE_FALLBACK_CLAUSE (the union genomes of a vote
-    build), as PE.gating_rule_text does; an explicit `base` wins over both."""
+    build), as PE.gating_rule_text does; an explicit `base` wins over both. e3_n1 'off' (the
+    builders' default since 2026-12-30): a genome built from one source genome has p = 1 on
+    every feature and E3 prices from n = 2."""
     vote = P.is_vote_content(content)
     if vote and base == "k/n":
         base = VOTE_BASE
     tail = P.VOTE_FALLBACK_CLAUSE if vote else ""
+    if P.check_e3_n1(e3_n1) == "off":
+        m = max(2, int(min_n))
+        mid = "" if m == 2 else f"; 2 <= n < {m}: probability = {base}"
+        return (f"E3 ({key}) replaces {base} when >= {m} source genomes were built; a genome "
+                f"built from ONE source genome has p = 1 on every feature (no E3 at n = 1, "
+                f"--e3-n1 off){mid}; a feature it does not price ({UNPRICED}) keeps {base}{tail}")
     if int(min_n) >= 2:
         return (f"E3 ({key}) replaces {base} only when >= {min_n} source genomes were built; "
                 f"otherwise, and for {UNPRICED}, probability = {base}{tail}")
@@ -1063,14 +1072,16 @@ def gating_rule_text(key=KEY_DEFAULT, min_n=MIN_N, base="k/n", content=None):
 
 
 def estimator_metadata(key=KEY_DEFAULT, dedup="species", mode="e3", min_n=MIN_N, base="k/n",
-                       catalogue=None, store=None, content=None):
+                       catalogue=None, store=None, content=None, e3_n1=P.E3_N1_DEFAULT):
     """The dict a build stamps into its manifest _meta, PE.estimator_metadata's shape with the
     key named and the function-namespace provenance added. key='pgfam' returns
     PE.estimator_metadata(...) unchanged, so a build that does not set the key flag stamps
     exactly what it stamps today -- `content` included, or a vote build's stamp would lose its
-    gating rule (PE.gating_rule_text(min_n, content))."""
+    gating rule (PE.gating_rule_text(min_n, content)). e3_n1 'off' adds 'e3_n1': 'off' (absent
+    = 'on', the stamp written before the setting existed)."""
     if key == "pgfam":
-        return P.estimator_metadata(dedup=dedup, mode=mode, min_n=min_n, content=content)
+        return P.estimator_metadata(dedup=dedup, mode=mode, min_n=min_n, content=content,
+                                    e3_n1=e3_n1)
     _check_function_key(key)
     if mode != "e3":                   # a k/n build carries no E3 parameters and no key; PE's own
         return P.estimator_metadata(dedup=dedup, mode=mode, min_n=min_n, content=content)
@@ -1081,7 +1092,8 @@ def estimator_metadata(key=KEY_DEFAULT, dedup="species", mode="e3", min_n=MIN_N,
         "estimator": ESTIMATOR_NAME,
         "estimator_id": estimator_id(key),
         "key": key,
-        "gating_rule": gating_rule_text(key, min_n, base, content),
+        "gating_rule": gating_rule_text(key, min_n, base, content, e3_n1),
+        **({"e3_n1": "off"} if P.check_e3_n1(e3_n1) == "off" else {}),
         "K": K, "tau": TAU, "alpha": ALPHA, "min_clade_species": MIN_CLADE,
         "clade_ranks": list(CLADE_RANKS), "max_clade_species": MAX_CLADE_SPECIES,
         "hits_used": HITS_USED, "neighbour_dedup": dedup, "min_n": int(min_n),
@@ -1128,6 +1140,14 @@ def probability_description(pfunc_meta=None, entry_pfunc=None, base_description=
           f"(selected references, then stage-0 hits; w = exp(-(id1 - id)/{m.get('tau', TAU)})) "
           f"whose annotation carries the feature's {key}, shrunk toward the anchor's NCBI family "
           f"(else order) prevalence of that {key} (alpha = {m.get('alpha', ALPHA)})")
+    off = P.e3_n1_of(m) == "off"
+    if off and (entry_pfunc or {}).get("n1_uniform"):
+        return P.N1_UNIFORM_DESCRIPTION
+    if entry_pfunc is None and off:
+        return (f"{e3}, for every genome built from >= {max(2, int(m.get('min_n', MIN_N)))} "
+                f"source genomes; a genome built from ONE source genome has p = 1 on every "
+                f"feature (no E3 at n = 1, --e3-n1 off); {UNPRICED} keep the {base}; replaced "
+                f"values are kept in provenance/{{asv}}.json")
     if entry_pfunc is None:
         return (f"{e3}, for every genome (n >= {m.get('min_n', MIN_N)}); {UNPRICED} keep the "
                 f"{base}; replaced values are kept in provenance/{{asv}}.json")

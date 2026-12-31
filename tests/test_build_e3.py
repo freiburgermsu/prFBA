@@ -366,22 +366,32 @@ def test_pfunc_context_validation():
 
 
 # =========================================================================== CLIs
-def run_serial(world, out, mode, monkeypatch):
+# The CLI tests below test E3 itself, at every n: they pass --e3-n1 on (E3 at n = 1 too, the
+# builders' default from 2026-12-17 to 2026-12-30). The default since then, --e3-n1 off (p = 1 at
+# n = 1), is tested in tests/test_e3_n1.py on this same world.
+E3_N1_ON = ["--e3-n1", "on"]
+
+
+def run_serial(world, out, mode, monkeypatch, e3_n1="on"):
     argv = ["build_synthetic_genomes.py", "--selection", world["selection"], "--out-dir", str(out),
             "--genome-cache-dir", world["cache"], "--pfunc", mode,
             "--pfunc-pgfam-cache", world["pgfam"], "--pfunc-catalogue", world["catalogue"],
             "--pfunc-no-fetch", "--content", "union"]     # E3 on the union (vote: test_consensus_vote)
+    if e3_n1 is not None:
+        argv += ["--e3-n1", e3_n1]
     monkeypatch.setattr(sys, "argv", argv)
     monkeypatch.chdir(world["tmp"])
     BSG.main()
     return jl(out / "synthetic_genome_manifest.json")
 
 
-def run_parallel(world, out, mode, monkeypatch, procs=2):
+def run_parallel(world, out, mode, monkeypatch, procs=2, e3_n1="on"):
     argv = ["build_synthetic_genomes_parallel.py", "--selection", world["selection"],
             "--out-dir", str(out), "--genome-cache-dir", world["cache"], "--procs", str(procs),
             "--io-workers", "2", "--pfunc", mode, "--pfunc-pgfam-cache", world["pgfam"],
             "--pfunc-catalogue", world["catalogue"], "--pfunc-no-fetch", "--content", "union"]
+    if e3_n1 is not None:
+        argv += ["--e3-n1", e3_n1]
     monkeypatch.setattr(sys, "argv", argv)
     monkeypatch.chdir(world["tmp"])
     BSGP.main()
@@ -423,7 +433,7 @@ def test_retro_cli_matches_build_time_e3_and_never_touches_source(world, monkeyp
     before = tree_digest(src_dir)
     common = ["--build-dir", str(src_dir), "--genome-cache-dir", world["cache"],
               "--pfunc-pgfam-cache", world["pgfam"], "--pfunc-catalogue", world["catalogue"],
-              "--pfunc-no-fetch"]
+              "--pfunc-no-fetch"] + E3_N1_ON
     for procs in (1, 2):
         out = world["tmp"] / f"r{procs}"
         assert R.main(common + ["--out-dir", str(out), "--procs", str(procs)]) == 0
@@ -580,7 +590,8 @@ def offline(monkeypatch):
 def cli(world, out, extra, monkeypatch, parallel=False, pgfam=None, catalogue=None,
         cache=None, selection=None):
     """Run a builder CLI on the fixture world; `extra` is appended verbatim (no --pfunc
-    unless the test passes one, so the default is exercised)."""
+    unless the test passes one, so the default is exercised). --e3-n1 on is added unless
+    `extra` names --e3-n1 (E3_N1_ON above)."""
     if parallel:
         argv = ["build_synthetic_genomes_parallel.py", "--procs", "2", "--io-workers", "2"]
     else:
@@ -589,6 +600,8 @@ def cli(world, out, extra, monkeypatch, parallel=False, pgfam=None, catalogue=No
              "--genome-cache-dir", cache or world["cache"],
              "--pfunc-pgfam-cache", pgfam or world["pgfam"],
              "--pfunc-catalogue", catalogue or world["catalogue"]] + list(extra)
+    if not any(a == "--e3-n1" or a.startswith("--e3-n1=") for a in extra):
+        argv += E3_N1_ON
     if not any(a == "--content" or a.startswith("--content=") for a in extra):
         argv += ["--content", "union"]     # these tests are E3 on the union build (default vote since 12-20)
     monkeypatch.setattr(sys, "argv", argv)
@@ -845,6 +858,8 @@ def retro(world, src, out, monkeypatch=None, cache=None, selection=None, extra=(
             "--pfunc-catalogue", world["catalogue"], "--pfunc-no-fetch"]
     if selection:
         argv += ["--selection", selection]
+    if not any(a == "--e3-n1" for a in extra):
+        argv += E3_N1_ON
     rc = R.main(argv + list(extra))
     return rc, jl(out / "synthetic_genome_manifest.json")
 

@@ -39,8 +39,9 @@ including --selection AUDIT (build from a prebuilt audit, no selection run) and 
 feature-probability flags --pfunc {kn,e3} (default e3 since the 10k-panel gate passed,
 2026-11-12; --pfunc kn keeps k/n everywhere), --pfunc-min-n, --pfunc-dedup,
 --pfunc-pgfam-cache (the SHARED PGFam cache, not the --gene-cache tie-set file),
---pfunc-catalogue, --pfunc-allow-stale-catalogue, --pfunc-no-fetch, --pfunc-fetch-workers.
-In e3 mode the E3 store is built in the parent before the merge pool forks, so patch 3's
+--pfunc-catalogue, --pfunc-allow-stale-catalogue, --pfunc-no-fetch, --pfunc-fetch-workers, and
+--e3-n1 {off,on} (default off since 2026-12-30: a genome built from one source genome has p = 1 on
+every feature, no E3; on = E3 at n = 1 too, as from 2026-12-17 to 2026-12-30). In e3 mode the E3 store is built in the parent before the merge pool forks, so patch 3's
 gc.freeze() also covers it; this file's sha256 joins the manifest's _meta.pfunc code record.
 
 Gene content: --content {union,vote} (default vote since 2026-12-20, build_synthetic_genomes.

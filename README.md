@@ -336,6 +336,26 @@ replicate, and the 10k gate below is an n >= 2 setting. A flux test at n = 1 was
 2026-12-17, before any n = 1 E3-weighted solution was computed
 (`gem_flux_validation/E3_N1_FLUX_PREDECLARE.md`, written by the taxfold session, uncommitted).
 
+**A single source genome is not priced by E3 since 2026-12-30 (`--e3-n1 off`, the default).** That
+pre-declared test ran (result: `gem_flux_validation/e3_n1/RESULT.md` in the `prFBA-votemag` worktree, on the
+2026-12-17 PGFam vote content). E3 at n = 1 was worse than uniform p = 1 on full-length 16S (internal-flux
+Ruzicka, mean -0.0150, BH q = 0.0006), inconclusive on V4 (-0.0031), and none of the eight primary or
+secondary means favored E3. Andrew's rule (2026-12-30, decision 5): "if E3 has a demonstrable negative impact on
+16S then omit it for 16S". So a genome built from ONE source genome now has p = 1 on every feature and CDS
+(arm A of the test):
+- in every key E3 prices: the `pgfam` key with `--pfunc e3` (union genomes, vote genomes, and the union genome a
+  vote falls back to) and `role` / `string` with `--content-pricing e3`;
+- a union genome's k/n is already 1.0 at n = 1, so only vote genomes change; their initial p (the vote's q) is
+  kept in provenance `probability_initial`;
+- n >= 2, `q` and `kn` pricing (no E3), and the MAG pipeline (it passes no `pfunc` and no content) are unchanged;
+- stamps: `_meta.pfunc.e3_n1 = "off"` (absent = on), and the vote's rule id ends `p=E3(n>=2)/1(n=1)` or
+  `p=E3[role](n>=2)/1(n=1)`; the out-dir guard refuses mixing the two settings in one directory;
+- `--e3-n1 on` restores E3 at n = 1, the builds of 2026-12-17 to 2026-12-30, byte for byte
+  (`d100_pipeline.sh`: `E3_N1=on`). The library default stays on (`PfuncContext`, `ContentContext`,
+  `prepare_pfunc`, `prepare_content`, the stamp functions), so code that builds the contexts itself is unchanged.
+The test used PGFam-key vote content; role-key E3 at n = 1 was never tested in flux, and the rule covers it by
+Andrew's "omit it for 16S".
+
 Practical consequence: the anchor set grows, so the shared PGFam store and the clade catalogue work
 grow with it (genomes in the E3 store: EmilyKin 30,807 at min_n 1 vs 21,026 at min_n 2; codiffusion
 29,782 vs 20,823).
@@ -376,6 +396,7 @@ warns.
 |---|---|
 | `--pfunc {e3,kn}` | default **e3**; `kn` keeps k/n everywhere: the genome, provenance and taxonomy files and the manifest entries are byte-identical to the same code's build without E3. The manifest `_meta` gains `pfunc: {estimator: kn, estimator_id: k/n, gating_rule, min_n}` plus the two input stamps below. Neither mode reproduces a build made at or before `3ce12d0`, because those mix RefSeq features |
 | `--pfunc-min-n 2` | E3 only for ASVs with at least this many built source genomes |
+| `--e3-n1 {off,on}` | default **off** since 2026-12-30: a genome built from one source genome has p = 1 on every feature, no E3; `on` = E3 at n = 1 too (2026-12-17 to 2026-12-30) |
 | `--pfunc-dedup {species,genome}` | neighbour dedup (default species) |
 | `--pfunc-pgfam-cache` | shared PGFam cache `bvbrc_cache/genome_gene_families.json`, streamed with ijson, never loaded whole or written (not `--gene-cache`, which a d100 build points at its small tie-set file) |
 | `--pfunc-catalogue` | E3 clade catalogue `bvbrc_cache/e3_clade_catalogue.json`; `PRGR_PGFAM_CATALOGUE` changes this default for every step that reads it |
@@ -616,10 +637,11 @@ RAST product text (multi-function strings split), priced by E3 in the function n
 together (`build_synthetic_genomes.resolve_content_defaults`) right after reading the arguments, and never
 change a value given on the command line: `--content-key role --pfunc e3` is still refused (the PGFam E3 prices
 PGFam features). A union build resolves to the `pgfam` key and `--pfunc e3`, as before.
-- **Reproducing a PGFam vote build** (2026-12-20 to 2026-12-30): add `--content-key pgfam`
-  (`d100_pipeline.sh`: `CONTENT_KEY=pgfam`, which `run_codif_vote_d100.sh` and `run_emilykin_vote_d100.sh`
-  set). A function-string build made before the switch with no `--content-pricing` was priced `q`: pass
-  `--content-pricing q`.
+- **Reproducing a PGFam vote build** (2026-12-20 to 2026-12-30): add `--content-key pgfam --e3-n1 on`
+  (`d100_pipeline.sh`: `CONTENT_KEY=pgfam E3_N1=on`, which `run_codif_vote_d100.sh` and
+  `run_emilykin_vote_d100.sh` set; `--e3-n1 on` because those builds priced n = 1 with E3, see the single
+  source genome rule above). A function-string build made before the switch with no `--content-pricing` was
+  priced `q`: pass `--content-pricing q`; one priced `e3` (the 2026-12-24/25 deployments) also needs `--e3-n1 on`.
 - **Not changed:** the selection key stays `pgfam` (`--selection-key`), the record sources stay BV-BRC
   (`--content-sources bvbrc`), `--content-near-empty` stays `keep`, and no record is fetched unless
   `--content-function-fetch` asks. The approved 2026-12-24 role builds also passed `--selection-key role`,

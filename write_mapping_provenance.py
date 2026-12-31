@@ -101,8 +101,11 @@ def build_method_text(man_meta):
     if P.is_vote_content(content):
         # the key and --pfunc are named: since 2026-12-30 a vote build with no --content-key is
         # the function-string (role) vote, so the PGFam vote is no longer the bare default
-        pf = ((man_meta or {}).get("pfunc") or {}).get("estimator")
-        pf = {"E3": " --pfunc e3", "kn": " --pfunc kn"}.get(pf, "")
+        pfm = (man_meta or {}).get("pfunc") or {}
+        pf = {"E3": " --pfunc e3", "kn": " --pfunc kn"}.get(pfm.get("estimator"), "")
+        if pfm.get("estimator") == P.ESTIMATOR_NAME:
+            # named: the builders' --e3-n1 default is off since 2026-12-30 (on before)
+            pf += f" --e3-n1 {P.e3_n1_of(pfm)}"
         return ("build_synthetic_genomes_parallel.py --content vote --content-key pgfam"
                 f"{pf}: per-ASV consensus vote "
                 f"({content}; consensus_vote.py): the identity-weighted share q of the ASV's 16S "

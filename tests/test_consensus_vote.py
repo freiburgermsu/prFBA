@@ -235,13 +235,16 @@ def vote_ctx(w, out_dir, pfunc=None, fetch_donors=False):
 
 
 def run_cli(world, out, monkeypatch, *, parallel=False, pfunc="e3", content=None, procs=2,
-            extra=(), key="pgfam"):
+            extra=(), key="pgfam", e3_n1="on"):
     """key: the --content-key passed, default pgfam (the vote's default key up to 2026-12-30,
-    the PGFam vote these tests are about); None passes none."""
+    the PGFam vote these tests are about); None passes none. e3_n1: the --e3-n1 passed, default
+    on (E3 at n = 1 too, as these tests price the vote; the builders' default is off since
+    2026-12-30, tests/test_e3_n1.py); None passes none."""
     common = ["--selection", world["selection"], "--out-dir", str(out),
               "--genome-cache-dir", world["cache"], "--pfunc", pfunc,
               "--pfunc-pgfam-cache", world["pgfam"], "--pfunc-catalogue", world["catalogue"],
-              "--pfunc-no-fetch", *extra, *(["--content-key", key] if key else [])]
+              "--pfunc-no-fetch", *extra, *(["--content-key", key] if key else []),
+              *(["--e3-n1", e3_n1] if e3_n1 else [])]
     if content:
         common += ["--content", content]
     if parallel:
@@ -1020,7 +1023,7 @@ def test_T17_d100_pipeline_content_guards(tmp_path):
     assert os.listdir(syn) == ["synthetic_genome_manifest.json"] and os.listdir(out) == []
     # the union build line passes --content, and the default follows the builders' own
     txt = open(PIPE).read()
-    assert '--pfunc "$PFUNC" --content "$CONTENT"' in txt
+    assert '--pfunc "$PFUNC" --e3-n1 "$E3_N1" --content "$CONTENT"' in txt
     assert f"CONTENT_DEFAULT={BSG.CONTENT_DEFAULT}" in txt
     assert "CONTENT=${CONTENT:-$CONTENT_DEFAULT}" in txt
     # the vote's key follows the builders' too (role since 2026-12-30)
@@ -1621,11 +1624,18 @@ def test_build_d100_vote_end_to_end_and_code_provenance(world, tmp_path):
     assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-4000:]
     m = jl(out / "synthetic_genome_manifest.json")
     meta = m["_meta"]
-    assert meta["content"] == CV.RULE_ID and meta["content"].endswith("|p=E3(n>=1)")
+    # the released pricing since 2026-12-30 (--e3-n1 off, the default): E3 from n = 2, p = 1 at
+    # n = 1; --e3-n1 on, the 2026-12-17 to 2026-12-30 default, is the run_cli tests' setting
+    assert meta["content"] == CV.rule_id("e3", e3_n1="off")
+    assert meta["content"].endswith("|p=E3(n>=2)/1(n=1)")
     assert meta["pfunc"]["min_n"] == 1 and meta["pfunc"]["estimator"] == "E3"
+    assert meta["pfunc"]["e3_n1"] == "off"
     assert meta["built"] == 3 and meta["abstain"] == 1 and meta["failed"] == 0
-    assert m["asv_n1"]["content"]["applied"] and m["asv_n1"]["pfunc"]["applied"]   # n = 1: priced
-    assert m["asv_n1"]["content"]["pricing"].get("e3")
+    assert m["asv_n1"]["content"]["applied"] and not m["asv_n1"]["pfunc"]["applied"]
+    assert m["asv_n1"]["pfunc"]["n1_uniform"] and m["asv_n1"]["content"]["e3_n1"] == "off"
+    assert set(m["asv_n1"]["content"]["pricing"]) == {"n1_uniform"}       # n = 1: p = 1
+    assert {f["probability"] for f in jl(out / "asv_n1.json")["features"]} == {1.0}
+    assert m["asv_n2"]["pfunc"]["applied"] and m["asv_n2"]["content"]["pricing"].get("e3")
     for key in ("pfunc", "content_meta"):
         prov = meta[key]["code_provenance"]["files"]
         need_files = ["deployment_d100/build_d100.py", "build_synthetic_genomes_parallel.py",

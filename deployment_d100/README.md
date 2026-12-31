@@ -13,7 +13,8 @@ uses BV-BRC (PATRIC) annotation only (section 10).
   `SYN`, and refuses to write into an existing one.
 
 **Status (2026-12-17): consensus-vote builds prepared, not yet run.** The vote is the official
-gene-content rule since 2026-12-16 and E3 now prices every selection size, n = 1 included. Section 12
+gene-content rule since 2026-12-16 and E3 prices every selection size from 2026-12-17 to 2026-12-30;
+since 2026-12-30 a genome built from one source genome has p = 1 instead (`E3_N1=off`). Section 12
 has the two `CONTENT=vote` entry points, their guards, resources and upload. The union builds and
 their KBase objects are untouched by them.
 
@@ -381,7 +382,10 @@ description. What it means for these deployments:
   2026-11-13 recorded in this section were therefore made at `--pfunc-min-n 2`. **Since 2026-12-17
   (Andrew's decision) the default is `--pfunc-min-n 1`: E3 prices every selection size.** The
   deployment builds that use it are the vote builds of section 12; `--pfunc-min-n 2` reproduces the
-  builds described here.
+  builds described here. **Since 2026-12-30 (Andrew's decision 5, after the pre-declared n = 1 flux
+  test found E3 worse than p = 1 on full-length 16S) the builders' `--e3-n1 off` gives a genome built
+  from one source genome p = 1 on every feature, with no E3** (`E3_N1`, section 12); n >= 2 is
+  unchanged, and `--e3-n1 on` reproduces the 2026-12-17 to 2026-12-30 builds.
 * **Gate.** The production estimator on the 10k panel (exclude_0.987, n >= 2), E3(species) minus
   k/n: Brier -0.0530 [-0.0547, -0.0513] and AUROC +0.0538 [+0.0517, +0.0560]
   (`region_validation_d100/data/pfunc_e3_gate.json`).
@@ -678,6 +682,15 @@ name the function-string store (default: the builders', i.e. the installed
 catalogue are not checked here: the builder checks the store before anything is written. The dataset
 name then says "function-string (role) consensus-vote gene content". `kbase_upload_vote_d100.sh` still
 accepts only PGFam vote builds.
+
+**A single source genome (2026-12-30).** `E3_N1` is the builders' `--e3-n1`: `off` by default
+(`E3_N1_DEFAULT`, the builders' default since 2026-12-30, Andrew's decision 5) gives a genome built
+from one source genome p = 1 on every feature instead of E3, in either key E3 prices (`PFUNC=e3` on
+the PGFam key, `CONTENT_PRICING=e3` on a function-string key); `on` keeps E3 at n = 1, as the builds
+of 2026-12-17 to 2026-12-30 did, and `run_codif_vote_d100.sh` / `run_emilykin_vote_d100.sh` pin
+`E3_N1=on` with `CONTENT_KEY=pgfam`. Both build stages pass it. The stamp of an `off` build ends
+`p=E3(n>=2)/1(n=1)` (or `p=E3[role](n>=2)/1(n=1)`), which `kbase_upload_vote_d100.sh` (it requires
+`p=E3(n>=1)`) does not accept yet.
 
 **What is rebuilt and what is not.** Only the build stage runs. The alignment and the selection stay
 the union builds': the vote build reads their audit, so gene content is the only difference.

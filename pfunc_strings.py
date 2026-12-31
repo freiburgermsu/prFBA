@@ -1142,7 +1142,7 @@ def probability_description(pfunc_meta=None, entry_pfunc=None, base_description=
           f"(else order) prevalence of that {key} (alpha = {m.get('alpha', ALPHA)})")
     off = P.e3_n1_of(m) == "off"
     if off and (entry_pfunc or {}).get("n1_uniform"):
-        return P.N1_UNIFORM_DESCRIPTION
+        return P.N1_UNIFORM_VOTE_DESCRIPTION if vote else P.N1_UNIFORM_DESCRIPTION
     if entry_pfunc is None and off:
         return (f"{e3}, for every genome built from >= {max(2, int(m.get('min_n', MIN_N)))} "
                 f"source genomes; a genome built from ONE source genome has p = 1 on every "

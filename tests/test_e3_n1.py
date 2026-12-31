@@ -142,10 +142,22 @@ def test_the_texts_say_p_1_at_n_1_and_never_the_vote_initial_p_there():
     meta = P.estimator_metadata(e3_n1="off")
     n1 = P.n1_uniform_diag(1)
     for d in (P.probability_description(meta, n1),
-              P.probability_description(meta, n1, content=vote_off, entry_content={"applied": True}),
               PS.probability_description(PS.estimator_metadata("role", e3_n1="off"), n1)):
         assert d == P.N1_UNIFORM_DESCRIPTION
     assert "initial" not in P.N1_UNIFORM_DESCRIPTION and "1.0" in P.N1_UNIFORM_DESCRIPTION
+    # a vote genome's text also says where the values p = 1 replaced are (review 2026-12-30,
+    # N1-4): its provenance keeps every feature's in 'probability_initial'; the union text does
+    # not, as a union genome's k/n at n = 1 is already 1.0
+    role_off_c = CV.rule_id("E3[role]", key="role", e3_n1="off")
+    for d in (P.probability_description(meta, n1, content=vote_off, entry_content={"applied": True}),
+              PS.probability_description(PS.estimator_metadata("role", e3_n1="off"), n1,
+                                         content=role_off_c, entry_content={"applied": True})):
+        assert d == P.N1_UNIFORM_VOTE_DESCRIPTION, d
+    assert P.N1_UNIFORM_VOTE_DESCRIPTION.startswith(P.N1_UNIFORM_DESCRIPTION + "; ")
+    assert "'probability_initial'" in P.N1_UNIFORM_VOTE_DESCRIPTION
+    # the union genome a vote falls back to keeps the union text
+    assert P.probability_description(meta, n1, content=vote_off,
+                                     entry_content={"applied": False}) == P.N1_UNIFORM_DESCRIPTION
     for d in (P.probability_description(meta), P.probability_description(meta, content=vote_off)):
         assert "p = 1 on every feature" in d and "n = 1" in d
     assert U.probability_estimator_tag(n1, {"applied": True}).startswith("1.0 (n = 1")

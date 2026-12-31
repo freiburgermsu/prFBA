@@ -1624,6 +1624,11 @@ def is_vote_content(content):
 N1_UNIFORM_DESCRIPTION = ("1.0 on every feature: the genome was built from a single source genome "
                           "(n = 1), which E3 does not price (--e3-n1 off, the builders' default "
                           "since 2026-12-30)")
+# ... and on a consensus-vote genome, whose provenance keeps the values p = 1 replaced (every
+# feature's, build_synthetic_genomes.build_for_asv); a union genome's k/n at n = 1 is already 1.0,
+# so the union text names no such field (review 2026-12-30)
+N1_UNIFORM_VOTE_DESCRIPTION = (N1_UNIFORM_DESCRIPTION + "; the consensus vote's initial values are "
+                               "kept in provenance 'probability_initial'")
 
 VOTE_INITIAL_DESCRIPTION = (
     "the consensus vote's initial probability (a voted function: the largest identity-weighted "
@@ -1646,7 +1651,7 @@ def _vote_probability_description(pfunc_meta, entry_pfunc, entry_content):
         return f"{VOTE_INITIAL_DESCRIPTION}, at every selection size (--pfunc kn)"
     if e3_n1_of(pfunc_meta) == "off":
         if (entry_pfunc or {}).get("n1_uniform"):
-            return N1_UNIFORM_DESCRIPTION
+            return N1_UNIFORM_VOTE_DESCRIPTION
         min_n = max(2, min_n)
         below = (f"; a genome built from ONE source genome has p = 1 on every feature (no E3 at "
                  f"n = 1, --e3-n1 off)"

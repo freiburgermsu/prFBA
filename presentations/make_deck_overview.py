@@ -1250,7 +1250,7 @@ def s3_results(prs, D):
              f"removed answers for {100 * ar['mag_c100_excl']:.0f}%, because removing the source's species (95% ANI) leaves most "
              "MAGs without a reference; its kept bar is a ceiling by construction. Its lead over 16S may rest partly on a looser "
              "rule: 95% ANI removes only the source's species, while 16S at 0.987 often removes neighboring species too. "
-             "Checks: every number was recomputed with independent code; the steps hold when whole families are resampled; a flux vector that does not depend on solver ties "
+             "Checks: the masked scores, the steps, the baselines and the vote's weights were recomputed with independent code (the scores without a mask on 25 December); the steps hold when whole families are resampled; a flux vector that does not depend on solver ties "
              "(minimum L2) gives the same order (full-length "
              + ", ".join(f"{L[f's16_fl_{r}']['mean']:.2f}" for _, r in regimes) + "; V4 "
              + ", ".join(f"{L[f's16_v4_{r}']['mean']:.2f}" for _, r in regimes) + "). "

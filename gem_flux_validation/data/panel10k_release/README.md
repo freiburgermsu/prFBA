@@ -57,7 +57,8 @@ export PYTHONPATH=$GF_DOCS/ModelSEEDpy-p10kfix P10K_SPLIT=1 P10K_TEMPLATES=curat
    `data/panel10k_fix/scores_gtdb`, then
    `$P10K_PYTHON scripts/p10k_release.py compare data/panel10k_fix/scores_gtdb`. Its exit code is about `cells.csv` only. For the masks
    before: `p10k_finish.sh mm` and `compare data/panel10k_fix/scores_mm --masks mm`. With both scored,
-   `P10K_GTDB=$PWD/data/panel10k_gtdb/gtdb_names.json $P10K_PYTHON scripts/p10k_gtdb_compare.py` writes `against_ncbi_masks.json`.
+   `PRGR_TAXDUMP_DIR=/path/to/taxdump P10K_GTDB=$PWD/data/panel10k_gtdb/gtdb_names.json $P10K_PYTHON scripts/p10k_gtdb_compare.py` writes
+   `against_ncbi_masks.json`; the folder it names holds NCBI's `nodes.dmp`, `names.dmp` and `merged.dmp`.
    Expected differences: in `against_ncbi_masks.json` two shares of the first masks by 0.0002 (weights are stored here to nine decimals, and one organism's
    last voter lies exactly on the limit); elsewhere bootstrap intervals by about 0.001, and up to 0.002 for the archaea in `context.json` (they depend on the order in
    which the processes finish); in `summary.json` the identity control, which needs the models of the first 200-organism run (not here);

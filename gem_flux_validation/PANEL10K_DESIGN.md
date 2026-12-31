@@ -640,7 +640,8 @@ baseline follows the same rule as the masks; both versions are given.
 
 **Verified** with independent code (2026-12-31): the 818,405 GTDB names, no leak in 26,344 masked arms, the reason for every voter that vanished, all 26,338 masked fluxes with their means and n, the changes, the steps,
 both sets of random genomes and the weights above. The drop grows with the weight removed, is about 0 where no voter was lost, does not come from worse voters, shows in minimum L2 and in the overlap of reactions, and
-all 626 new models built on both FF and poplar are identical. Not repeated: building models from their function sets. The corrections of that check are in the text above.
+all 626 new models built on both FF and poplar are identical. Not repeated: building models from their function sets, and the
+scores of the source-kept arms, which were checked on 2026-12-25 and taken as they stand. The corrections of that check are in the text above.
 
 Scores: `data/panel10k_release/gtdb` (on FM `data/panel10k_fix/scores_gtdb`); the comparison: `scripts/p10k_gtdb_compare.py`, `against_ncbi_masks.json` there.
 

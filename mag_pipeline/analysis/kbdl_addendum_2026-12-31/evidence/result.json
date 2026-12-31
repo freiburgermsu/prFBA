@@ -74,17 +74,29 @@
   }
  },
  "A4": {
-  "result": "PASS",
+  "result": "token PASS; write clause FAILS AS WRITTEN (no data folder written)",
   "token_in_outputs": false,
   "outputs_only_in": [
    "runs/novel_mag_db_adopted/kbdl/",
    "analysis/kbdl_addendum_2026-12-31/"
   ],
-  "code_changed": [
+  "also_written": [
    "tools/kbdl_novel_upload.py",
-   "tests/test_kbdl_novel_upload.py"
+   "tests/test_kbdl_novel_upload.py",
+   "two notes in this session's project memory",
+   "the A0 copy of the 12-08 inputs in the session scratchpad"
   ],
-  "scratch": "the A0 reproduction wrote only into this session's scratchpad"
+  "uncut_scan": {
+   "window": "10:13 AM CST to the RESULT draft (about 10:26 AM CST)",
+   "files": 19,
+   "attributed": {
+    "tools and tests (this job)": 2,
+    "prfba-80 xc09_dunaliella_control_2026-12-30/followup_identify": 11,
+    "prfba-80 xc04_hidden_contamination_2026-12-30/followup_exposure_screen": 4,
+    "prfba-80 cross_sample_credit_2026-12-30/followup_production_credit": 2
+   }
+  },
+  "corrected": "2026-12-31: first recorded as PASS; corrected after review"
  },
  "superseded": {
   "rows": 48,
@@ -93,5 +105,10 @@
    "not a member now (trim)": 17,
    "not a member now (withdraw)": 29
   }
+ },
+ "successors": {
+  "trimmed_with_successor_among_101": 17,
+  "of_trimmed": 17,
+  "withdrawn_with_successor": 0
  }
 }

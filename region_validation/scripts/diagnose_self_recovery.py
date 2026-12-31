@@ -23,6 +23,12 @@ reads : PATHS.selection_out   (selection.json — the include-self audit w/ deci
 writes: DATA/self_recovery_diagnosis.json   (aggregate cause breakdown)
         DATA/self_recovery_failures.csv      (one row per failure, fully attributed)
 
+The audit's stored anchor ranks are compared with the truth lineage and its genome
+ids matched by current NCBI ids (merged.dmp), so an audit without the lineage-repair
+stamp of the merged.dmp fix, or stamped with another dump, is refused before anything
+is written (``_common.selection_repair_refusal``): an anchor under a retired taxon id
+would keep empty ranks and count as 'lost'.
+
 Interpreter: /home/freiburger/Documents/py_venv/bin/python
 """
 from __future__ import annotations
@@ -62,7 +68,10 @@ def _taxon(gid):
 
 
 def _is_self(gid, src_gid, src_taxon):
-    return str(gid) == str(src_gid) or (src_taxon is not None and _taxon(gid) == src_taxon)
+    """The source genome, or a genome of the source's taxon: taxon ids compared as
+    current NCBI ids (``C.current_taxid``: a retired id maps through merged.dmp)."""
+    return str(gid) == str(src_gid) or (
+        src_taxon is not None and C.current_taxid(_taxon(gid)) == C.current_taxid(src_taxon))
 
 
 def salvage_level(anchor, truth_lin):
@@ -84,6 +93,10 @@ def run():
     print("[diag] loading truth + audit (selection.json ~700MB) ...", flush=True)
     truth = json.load(open(PATHS.truth_json))
     audit = json.load(open(PATHS.selection_out))
+    # the stored anchor ranks must follow the merged.dmp rule of the truth and of _is_self
+    refusal = C.selection_repair_refusal(audit.get("_meta"), PATHS.selection_out, "diag")
+    if refusal:
+        raise SystemExit(refusal)
     audit.pop("_meta", None)
 
     # aggregate counters

@@ -294,7 +294,12 @@ def _taxon(g):
 
 
 def exclude_hits(hits, gid, tau=95.0):
-    """score_mag.exclude_hits: drop the source, same-taxon references and hits at ANI >= tau."""
+    """score_mag.exclude_hits as it was before the NCBI merged.dmp fix (2026-12-28): drop the
+    source, same-taxon references and hits at ANI >= tau, comparing RAW genome-id prefixes.
+    score_mag.exclude_hits now compares current NCBI ids on both sides (a reference filed under
+    a retired id of the source's taxon is excluded too). This copy is left as it was, so the
+    numbers derived here still reproduce the published ones; re-deriving them under the fixed
+    rule is part of the rescoring, not of the fix."""
     t = _taxon(gid)
     return [h for h in hits if h["ref"] != gid and (t is None or _taxon(h["ref"]) != t)
             and h["ani"] < tau]

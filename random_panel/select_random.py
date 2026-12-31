@@ -54,12 +54,20 @@ _LIN = {}
 def lineage(taxon_id):
     """select_kmeans.py's lineage rule, verbatim, so the admissible pool is identical
     across the two alternative panels and any difference between them is the sampling
-    scheme alone."""
+    scheme alone.
+
+    FROZEN PANEL: like select_kmeans.lineage, the TaxDb is
+    _common._get_taxdb(merged=False), the taxdump WITHOUT merged.dmp that the shipped
+    selection_random.json was drawn with (the shipped dump's nodes.dmp + names.dmp,
+    _common.FROZEN_TAXDUMP_NODES / NAMES, never PRGR_TAXDUMP_DIR's); the default TaxDb
+    (merged.dmp, since the 2026-12-28 fix) would admit taxa filed under retired ids, and
+    another dump other taxa, and draw a different panel."""
     if taxon_id in _LIN:
         return _LIN[taxon_id]
     import taxopy
+    taxdb = _common._get_taxdb(merged=False)   # frozen gate (see above); a missing dump raises
     try:
-        rd = taxopy.Taxon(int(taxon_id), _common._get_taxdb()).rank_name_dictionary
+        rd = taxopy.Taxon(int(taxon_id), taxdb).rank_name_dictionary
     except Exception:
         _LIN[taxon_id] = None
         return None

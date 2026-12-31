@@ -83,6 +83,22 @@ SHORTLIST CACHE (--save-shortlist / --shortlist-in DIR; CUDA path only; both off
 Outputs (in --outdir): asv_top20_alignment_hits.json + asv_alignment_summary.csv (same
 schema as before) + method_selection.json (probe, decision, run stats).
 
+TAXDUMP STAMP (2026-12-28)
+  The hit lineages come from P.enrich_and_write on the NCBI taxdump trio P.TAXDUMP_NODES /
+  P.TAXDUMP_NAMES / P.TAXDUMP_MERGED (merged.dmp maps retired taxon ids to current ones; see
+  edlib_biopython_hits). The trio is checked before any alignment starts and before --outdir is
+  created or its method_selection.json written (exit 2, 'No alignment was run.', when a file is
+  missing or merged.dmp is not the one beside nodes.dmp), so hours of GPU work never end in a
+  failed enrichment and a refused rerun into a finished run's outdir leaves its files as they
+  were. After the run, method_selection.json gets two TOP-LEVEL keys (never inside
+  'params', never in the hits JSON, whose every top-level key is a query):
+    taxdump             ncbi_taxdump.taxdump_stamp of the dump the lineage used (path, size,
+                        mtime_ns of nodes/names/merged + the taxid_rule marker), so a hit file
+                        made with merged.dmp can be told from one made before the fix;
+    lineage_unresolved  {n_taxids, taxids}: the taxon ids in neither nodes.dmp nor merged.dmp
+                        (taxa NCBI deleted), whose hits keep an all-None lineage.
+  --explain writes neither (no lineage is resolved).
+
 Interpreter: ~/Documents/py_venv/bin/python
 """
 from __future__ import annotations
@@ -494,6 +510,10 @@ def main():
     if args.shortlist_in and not os.path.isdir(args.shortlist_in):
         print(f"[abort] --shortlist-in {args.shortlist_in}: not a directory", file=sys.stderr, flush=True)
         raise SystemExit(2)
+    # the taxdump trio the lineage will use: refuse now (exit 2), before --outdir is created or
+    # its method_selection.json rewritten, so a refused rerun leaves a finished run's files as
+    # they were. --explain resolves no lineage and is not checked.
+    taxdump_paths = None if args.explain else P.require_taxdump_files()
 
     print("=" * 80)
     print(f"[hardware] cuda={hw.cuda} metal={hw.metal} cores={hw.n_cores} free_disk={hw.free_disk_gb:.0f}GB")
@@ -549,6 +569,14 @@ def main():
     sel["run_stats"] = run_stats
     sel["wall_seconds_total"] = round(time.perf_counter() - wall0, 1)
     sel["n_asvs"] = len(asv_ids); sel["n_unique_refs"] = len(md5s)
+    # top-level, never inside 'params' (its key list is fixed) nor in the hits JSON
+    used = P.LAST_LINEAGE or {}
+    if tuple(used.get("taxdump") or ()) != tuple(taxdump_paths):
+        raise SystemExit(f"[abort] the enrichment resolved lineages with {used.get('taxdump')}, not "
+                         f"the checked taxdump {taxdump_paths}: method_selection.json would "
+                         f"misstate the dump; the hits in {args.outdir} must not be used")
+    sel["taxdump"] = P.NT.taxdump_stamp(used["taxdump"])
+    sel["lineage_unresolved"] = {"n_taxids": len(used["unresolved"]), "taxids": used["unresolved"]}
     with open(os.path.join(args.outdir, "method_selection.json"), "w") as fh:
         json.dump(sel, fh, indent=2)
     print(f"[done] backend={effective} prefilter=top-{args.prefilter_k} "

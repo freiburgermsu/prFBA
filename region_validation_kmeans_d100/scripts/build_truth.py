@@ -113,14 +113,17 @@ def _domain_for(taxon_id):
     ``Kingdom`` slot, which is NOT the domain — so the Bacteria/Archaea
     stratification key (DESIGN §1, §6) is read straight off the ``domain`` rank
     (``superkingdom`` fallback, mirroring select_10k §2).  Reuses the cached
-    TaxDb singleton; any failure / None id -> None.
+    TaxDb singleton (with merged.dmp: a retired id resolves to its current id);
+    an id taxopy does not know / None id -> None.  A missing taxdump file raises
+    (it is loaded outside the guard), so it can never pass as domain None.
     """
     if taxon_id is None:
         return None
-    try:
-        import taxopy
+    import taxopy
 
-        rd = taxopy.Taxon(int(taxon_id), C._get_taxdb()).rank_name_dictionary
+    taxdb = C._get_taxdb()
+    try:
+        rd = taxopy.Taxon(int(taxon_id), taxdb).rank_name_dictionary
         return rd.get("domain") or rd.get("superkingdom")
     except Exception:
         return None

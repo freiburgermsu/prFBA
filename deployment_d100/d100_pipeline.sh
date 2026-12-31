@@ -70,7 +70,10 @@
 #               holds up to 100 hits; the name is the pipeline's fixed schema). A crash after
 #               stage 1/2 resumes from the saved shortlist (--shortlist-in $OUT).
 #   2 tieset    tieset_gene_cache.py: NEW small PGFam cache $OUT/gene_families_tieset.json,
-#               streamed read-only from the shared bvbrc_cache/genome_gene_families.json
+#               streamed read-only from the shared bvbrc_cache/genome_gene_families.json; the
+#               tie set is computed from the hits after the build's lineage repair (retired
+#               taxon ids, merged.dmp), whose report goes into the side file
+#               $OUT/gene_families_tieset.json.tieset.json (key lineage_repair)
 #   3 prefetch  prefetch_gene_families.py --cache <that small cache> (BV-BRC read-only GETs)
 #   4 build     build_d100.py == build_synthetic_genomes_parallel.py + BV-BRC User-Agent fix + atomic genome-cache writes +
 #               tie-set guard + gc.freeze, --pfunc $PFUNC -> $SYN (synthetic genomes, BV-BRC PATRIC annotation only)
@@ -81,12 +84,30 @@
 # bvbrc_cache/kbase_genome_cache (the build's additive genome cache). A CONTENT=vote build writes
 # nothing outside $SYN and $OVERLAY, and nothing at all in bvbrc_cache (see above).
 #
-# E3 and the taxdump: with PFUNC=e3 the store covers every ASV in scope, and an anchor genome that
-# the clade catalogue does not hold is resolved with taxopy on $PRFBA/{nodes.dmp,names.dmp}
-# (several GB of RAM, about a minute, loaded only if such an anchor occurs). At --pfunc-min-n 1
-# every answered ASV is in scope, so this is reached where --pfunc-min-n 2 never was (measured
-# 2026-12-17 on the two d100 audits: codiffusion 0 such anchors, EmilyKin 2). deployment_stats.py
-# reads the same two files. The build stage checks they are readable before it starts.
+# The NCBI taxdump: nodes.dmp, names.dmp AND merged.dmp of ONE dump (merged.dmp maps the taxon ids
+# NCBI retired to their current ids; without it a genome filed under a retired id gets an empty
+# lineage, counts as its own species and is missed by E3 and the domain filter -- the fault fixed
+# 2026-12-28, ncbi_taxdump.py). Every build stage (both CONTENT values, both PFUNC values) finds it
+# with ncbi_taxdump.taxdump_paths() of this tree ($PRFBA/ncbi_taxdump.py): PRGR_TAXDUMP_DIR when
+# set, else $PRFBA's root (else the live tree). That is where the tie set (tieset_gene_cache.py,
+# CONTENT=union: the same lineage repair as the selection, before the tie set), the selection
+# (build_d100.py -> select_references: the lineage repair of stored hits with a retired taxon id,
+# the domain filter), E3 (an anchor genome that the clade catalogue does not hold is resolved
+# with taxopy; several GB of RAM, about a minute, loaded only if such an anchor occurs: at
+# --pfunc-min-n 1 every answered ASV is in scope, measured 2026-12-17 on the two d100 audits:
+# codiffusion 0 such anchors, EmilyKin 2), deployment_stats.py (the cross-phylum census, stamped
+# into its stats JSON) and write_mapping_provenance.py (the current anchor taxon id) all read it,
+# so they read ONE dump. taxdump_guard runs at the start of the build stage for every PFUNC: it
+# links the three files from $SHARED_TREE into a worktree root that lacks them, and refuses (rc 2)
+# any trio that would mix this tree's own files with the shared tree's: own nodes.dmp/names.dmp
+# with a missing merged.dmp, or all three present with one of them a link into $SHARED_TREE (or
+# resolving into it) and another not the shared tree's file. Three files of this tree's own (no
+# link into $SHARED_TREE) are taken as one dump and not checked further, and three links to the
+# shared tree's files pass: nothing is linked then. It does not look at PRGR_TAXDUMP_DIR: with
+# that set, the build stages read that directory instead of $PRFBA's root. The align stage
+# needs no link: align_hits.py reads the trio at edlib_biopython_hits' absolute paths (the
+# shared tree's; PRGR_TAXDUMP_DIR does not change them), checks it before it aligns and stamps
+# it into $OUT/method_selection.json.
 set -uo pipefail
 # git status/log below only read; never take the optional index lock in the repos they inspect
 export GIT_OPTIONAL_LOCKS=0
@@ -103,7 +124,10 @@ cd "$PRFBA" || exit 2
 STAGE=${STAGE:-all}; WORKERS=${WORKERS:-12}; PROCS=${PROCS:-8}; IOW=${IOW:-8}; MIN_AVAIL_GB=${MIN_AVAIL_GB:-32}
 GENOME_CACHE_DIR=${GENOME_CACHE_DIR:-$CACHE_ROOT/kbase_genome_cache}
 PGFAM_CACHE=${PGFAM_CACHE:-$CACHE_ROOT/genome_gene_families.json}
-CATALOGUE=${CATALOGUE:-$CACHE_ROOT/e3_clade_catalogue.json}
+# the PGFam clade catalogue of both the union and the vote build; PRGR_PGFAM_CATALOGUE (read by
+# pfunc_estimator.py too) sets it when CATALOGUE is not given, e.g. to the file rebuilt after a
+# merged.dmp refusal
+CATALOGUE=${CATALOGUE:-${PRGR_PGFAM_CATALOGUE:-$CACHE_ROOT/e3_clade_catalogue.json}}
 PFUNC=${PFUNC:-e3}
 CONTENT_DEFAULT=vote         # build_synthetic_genomes.CONTENT_DEFAULT (tests assert they agree)
 CONTENT=${CONTENT:-$CONTENT_DEFAULT}
@@ -291,20 +315,63 @@ vote_lock() {  # one vote build at a time (fd 9 stays open, so the lock is held 
   return 0
 }
 
-taxdump_guard() {  # E3 resolves an anchor outside the clade catalogue with taxopy on these
-  [ "$PFUNC" = e3 ] || return 0
-  local n
-  for n in nodes.dmp names.dmp; do
-    if [ ! -s "$PRFBA/$n" ]; then
-      if [ -s "$SHARED_TREE/$n" ] && [ "$PRFBA" != "$SHARED_TREE" ]; then
-        ln -sfn "$SHARED_TREE/$n" "$PRFBA/$n" || { log "[abort] cannot link $PRFBA/$n -> $SHARED_TREE/$n"; return 2; }
-        log "taxdump: linked $PRFBA/$n -> $SHARED_TREE/$n (read-only; E3 and deployment_stats.py read it from this tree's root)"
-      else
-        log "[abort] $PRFBA/$n is missing: E3 needs the NCBI taxdump for anchors outside the clade catalogue, and deployment_stats.py needs it for the cross-phylum census"
+same_file() {  # same_file A B: both exist and are one file (one real path, or equal size and mtime)
+  [ -e "$1" ] && [ -e "$2" ] || return 1
+  [ "$(realpath -e "$1")" = "$(realpath -e "$2")" ] && return 0
+  [ "$(stat -Lc '%s %Y' "$1")" = "$(stat -Lc '%s %Y' "$2")" ]
+}
+
+taxdump_guard() {  # every build stage: the NCBI taxdump trio of ONE dump in this tree's root
+  local n have=() miss=() real preal sreal linked=()
+  for n in nodes.dmp names.dmp merged.dmp; do
+    if [ -s "$PRFBA/$n" ]; then have+=("$n"); else miss+=("$n"); fi
+  done
+  local why="the tie set (tieset_gene_cache.py, union builds), the selection (lineage repair of retired taxon ids, domain filter), E3, deployment_stats.py and write_mapping_provenance.py read nodes.dmp, names.dmp and merged.dmp of ONE NCBI dump from this tree's root (ncbi_taxdump.taxdump_paths; PRGR_TAXDUMP_DIR, when set, replaces the root for all of them)"
+  if [ ${#miss[@]} -eq 0 ]; then                        # all three present: nothing to link
+    [ "$PRFBA" = "$SHARED_TREE" ] && return 0
+    # a file that links into $SHARED_TREE (or resolves into it, or to the shared tree's file,
+    # or is a hard link of it: the same device and inode) takes the shared tree's dump: then the
+    # other two must be the shared tree's files too. A file that is no link, or a link that stays
+    # inside this tree, is this tree's own, even when this tree sits inside $SHARED_TREE.
+    preal=$(realpath -e "$PRFBA"); sreal=$(realpath -m "$SHARED_TREE")
+    for n in "${have[@]}"; do
+      real=$(realpath -e "$PRFBA/$n")
+      if [ "$(stat -Lc '%d:%i' "$PRFBA/$n")" = "$(stat -Lc '%d:%i' "$SHARED_TREE/$n" 2>/dev/null)" ]; then
+        linked+=("$n"); continue
+      fi
+      [ "$real" = "$preal/$n" ] && continue
+      case "$real" in "$preal"/*) continue;; esac       # a link inside this tree: its own file
+      case "$real" in "$sreal"/*) linked+=("$n"); continue;; esac
+      [ "$real" = "$(realpath -e "$SHARED_TREE/$n" 2>/dev/null)" ] && { linked+=("$n"); continue; }
+      [ -L "$PRFBA/$n" ] && case "$(readlink "$PRFBA/$n")" in "$SHARED_TREE"/*) linked+=("$n");; esac
+    done
+    [ ${#linked[@]} -eq 0 ] && return 0                 # this tree's own dump: nothing linked
+    for n in "${have[@]}"; do
+      if ! same_file "$PRFBA/$n" "$SHARED_TREE/$n"; then
+        log "[abort] $PRFBA/$n is not $SHARED_TREE/$n, while $PRFBA holds the shared tree's ${linked[*]} (links into $SHARED_TREE): reading them together would pair two NCBI dumps. Put nodes.dmp, names.dmp and merged.dmp of the SAME dump in $PRFBA (or remove the three to link all of them from $SHARED_TREE): $why"
         return 2
       fi
+    done
+    return 0                                            # all three the shared tree's: nothing linked
+  fi
+  if [ "$PRFBA" = "$SHARED_TREE" ]; then
+    log "[abort] $PRFBA lacks ${miss[*]}: $why (the shared tree holds the dump itself; nothing to link from)"
+    return 2
+  fi
+  for n in "${have[@]}"; do   # never pair this tree's own dump files with the shared tree's
+    if ! same_file "$PRFBA/$n" "$SHARED_TREE/$n"; then
+      log "[abort] $PRFBA/$n is not $SHARED_TREE/$n, and ${miss[*]} missing: linking them from $SHARED_TREE would pair two NCBI dumps. Put nodes.dmp, names.dmp and merged.dmp of the SAME dump in $PRFBA (or remove $PRFBA/$n to link all three): $why"
+      return 2
     fi
   done
+  for n in "${miss[@]}"; do
+    [ -s "$SHARED_TREE/$n" ] || { log "[abort] $PRFBA/$n is missing and $SHARED_TREE/$n is not there to link: $why"; return 2; }
+  done
+  for n in "${miss[@]}"; do
+    ln -sfn "$SHARED_TREE/$n" "$PRFBA/$n" || { log "[abort] cannot link $PRFBA/$n -> $SHARED_TREE/$n"; return 2; }
+    log "taxdump: linked $PRFBA/$n -> $SHARED_TREE/$n (read-only)"
+  done
+  log "taxdump: $why"
   return 0
 }
 
@@ -391,8 +458,11 @@ build() {
   step $PY prefetch_gene_families.py --hits "$HITS" --cache "$GC" --workers "$IOW" || return $?
   wait_mem build
   mkdir -p "$(dirname "$SEL")"
+  # the shared E3 inputs are named, as in the vote build, so CATALOGUE (or PRGR_PGFAM_CATALOGUE)
+  # reaches this stage too and a worktree reads the shared cache
   step $PY $D/build_d100.py --tieset "$GC.tieset.json" --hits "$HITS" --gene-cache "$GC" \
        --genome-cache-dir "$GENOME_CACHE_DIR" --pfunc "$PFUNC" --content "$CONTENT" \
+       --pfunc-pgfam-cache "$PGFAM_CACHE" --pfunc-catalogue "$CATALOGUE" \
        --out-dir "$SYN" --selection-out "$SEL" --procs "$PROCS" --io-workers "$IOW" || return $?
   step $PY $D/deployment_stats.py --selection "$SEL" --hits "$HITS" --provenance-dir "$SYN/provenance" \
        --out "$STATS" --force

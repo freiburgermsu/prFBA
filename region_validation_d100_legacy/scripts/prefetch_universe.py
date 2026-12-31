@@ -42,18 +42,20 @@ SAVE_EVERY = 2000  # was 200; every save rewrites the whole shared cache
 
 def _filtered_hits(hits):
     """Drop each amplicon's self / same-taxon / >=TAU-identity hits, re-rank, recompute
-    best_identity (never None) — the exact record the exclude-self re-selection scores."""
+    best_identity (never None) — the exact record the exclude-self re-selection scores.
+
+    Same-taxon compares current NCBI ids on both sides (``_common.current_taxid``: a
+    retired id maps through merged.dmp), as score_genecap.exclude_self_record does, so
+    the prefetched universe holds the candidates that re-selection will consult; as
+    there, a source without a numeric taxon id drops no hit by taxon."""
     out = {}
     for key, rec in hits.items():
         src = key.split("__", 1)[0]
-        try:
-            src_tax = int(src.split(".")[0])
-        except Exception:
-            src_tax = None
+        src_tax = _common.current_taxid(src.split(".")[0])
         kept = [
             h for h in rec.get("top20", [])
             if str(h.get("genome_id")) != src
-            and h.get("taxon_id") != src_tax
+            and (src_tax is None or _common.current_taxid(h.get("taxon_id")) != src_tax)
             and (h.get("identity") or 0.0) < TAU
         ]
         if not kept:
@@ -74,6 +76,11 @@ def main():
     knobs = PF.knobs_for_select_mode(args.select_mode)
     print(f"[universe] select_mode={args.select_mode} knobs={knobs}", flush=True)
     hits = json.load(open(_common.PATHS.hits_json))
+    # hits under retired NCBI taxon ids get their current id's lineage, as score_genecap's
+    # load_hits gives the re-selection whose candidates are enumerated here
+    n_repaired = _common.repair_hit_lineages(hits)
+    print(f"[universe] {n_repaired} hits under retired taxon ids given their current id's "
+          f"lineage (_common.repair_hit_lineages)", flush=True)
     t = time.perf_counter()
     need = set(PF.candidate_genome_ids(hits, knobs=knobs))                  # include-self candidates
     n_incl = len(need)

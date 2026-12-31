@@ -1,5 +1,6 @@
 """Offline tests for pfunc_estimator (production E3). Synthetic fixtures only: no network,
-no taxdump, no shared cache. Run:
+no real taxdump (the merged.dmp tests read the tiny NCBI-format dump tests/fixtures/taxdump_mini),
+no shared cache. Run:
     ~/Documents/py_venv/bin/python -m pytest -q tests/test_pfunc_estimator.py
 """
 import copy
@@ -10,11 +11,15 @@ import sys
 
 import pytest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import ncbi_taxdump as NT  # noqa: E402
 import pfunc_estimator as P  # noqa: E402
 import select_references as S  # noqa: E402
 
 TAU = P.TAU
+MINI = os.path.join(ROOT, "tests", "fixtures", "taxdump_mini")       # README.md there
+MINI_PATHS = tuple(os.path.join(MINI, f) for f in ("nodes.dmp", "names.dmp", "merged.dmp"))
 
 
 # --------------------------------------------------------------------------- fixtures
@@ -318,6 +323,7 @@ def test_clade_exclusions_and_cap():
 
 
 def test_build_clade_catalogue_offline(tmp_path, monkeypatch):
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)     # what a taxdb passed in (object()) stamps
     cache = tmp_path / "cache.json"
     cache.write_text(json.dumps({"100.1": ["PGF_1"], "100.2": [], "abc": ["PGF_2"],
                                  "200.3": ["PGF_3", "PGF_4"]}))
@@ -330,6 +336,8 @@ def test_build_clade_catalogue_offline(tmp_path, monkeypatch):
                               "200.3": [None, None, None]}
     assert meta["n_empty_pgfam_lists_excluded"] == 1 and meta["empty_pgfam_genomes"] == ["100.2"]
     assert meta["n_genome_id_without_numeric_taxid"] == 1
+    assert NT.stamp_is_current_rule(meta["taxdump"]) and P.catalogue_taxonomy_ok(meta)
+    assert NT.same_dump(meta["taxdump"], NT.taxdump_stamp(MINI_PATHS))
     cat = P.load_clade_catalogue(str(out))
     assert cat.ranks_for("100.7") == (100, "FamA", "OrdX")     # via taxa
     assert cache.read_text().startswith('{"100.1"')             # cache untouched
@@ -630,6 +638,7 @@ def test_no_feature_resolved_reason():
 
 
 def test_catalogue_meta_currency_and_rebuild_cli(tmp_path, monkeypatch):
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
     cache = tmp_path / "cache.json"
     cache.write_text(json.dumps({"100.1": ["PGF_1"]}))
     monkeypatch.setattr(P, "resolve_taxid", lambda t, db: (100, "FamA", "OrdX"))
@@ -638,6 +647,13 @@ def test_catalogue_meta_currency_and_rebuild_cli(tmp_path, monkeypatch):
     assert P.main(["build-catalogue", "--cache", str(cache), "--out", str(out)]) == 0
     meta = P.catalogue_meta(str(out))
     assert meta["n_genomes"] == 1 and P.catalogue_meta_is_current(meta, str(cache))
+    assert P.catalogue_taxonomy_ok(meta) and meta["taxdump"]["merged"]["path"] == MINI_PATHS[2]
+    # the taxonomy test is separate from the staleness one: a catalogue stamped merged None (as
+    # every build before the fix) is refused although it is current for the cache; a _meta with
+    # no 'taxdump' key (hand-built) is accepted
+    old = {**meta, "taxdump": {"nodes": MINI_PATHS[0], "names": MINI_PATHS[1], "merged": None}}
+    assert P.catalogue_meta_is_current(old, str(cache)) and not P.catalogue_taxonomy_ok(old)
+    assert P.catalogue_taxonomy_ok({k: v for k, v in meta.items() if k != "taxdump"})
     assert P.load_clade_catalogue(str(out)).path == str(out)
     os.utime(cache, (1, 1))
     assert not P.catalogue_meta_is_current(meta, str(cache))
@@ -665,3 +681,432 @@ def test_zero_estimate_keeps_kn():
     assert fp["asv_4"] == 1.0 and cp["asv_4.CDS"] == 1.0          # k/n kept, not 0
     assert "asv_4" not in kn and fp["asv_1"] < 1.0                  # the others reweighted
     assert all(v > 0 for v in fp.values())
+
+
+# =========================================================================== merged.dmp
+def test_the_modules_are_this_worktree_s():
+    """Several scripts put the live tree on sys.path: these tests must exercise this tree."""
+    here = os.path.realpath(ROOT) + os.sep
+    for m in (P, NT, S):
+        assert os.path.realpath(m.__file__).startswith(here), m.__file__
+
+
+def test_load_taxdb_reads_merged_dmp_and_keeps_the_positional_pair(tmp_path, monkeypatch):
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    db = P.load_taxdb()
+    assert db.oldtaxid2newtaxid == {900001: 562, 900002: 83333, 900003: 561, 900004: 2173}
+    assert P.load_taxdb(*MINI_PATHS[:2]) is db                          # merged.dmp beside nodes
+    assert P.load_taxdb(nodes_dmp=MINI_PATHS[0], names_dmp=MINI_PATHS[1],
+                        merged_dmp=MINI_PATHS[2]) is db
+    assert os.path.basename(P.TAXDUMP_MERGED) == "merged.dmp"
+    bare = tmp_path / "no_merged"                    # a dump without merged.dmp is never loaded
+    bare.mkdir()
+    for f in MINI_PATHS[:2]:
+        (bare / os.path.basename(f)).write_bytes(open(f, "rb").read())
+    with pytest.raises(NT.MergedDmpMissing):
+        P.load_taxdb(str(bare / "nodes.dmp"), str(bare / "names.dmp"))
+
+
+def test_resolve_taxid_maps_a_retired_id_to_its_current_id():
+    """taxdump_mini: 900001 -> 562 (species), 900002 -> 83333 (a strain of 562), 900003 -> 561
+    (the genus Escherichia: no species), 900099 is in neither file (a deleted taxon)."""
+    import taxopy
+    db = P.load_taxdb(*MINI_PATHS)
+    coli = (562, "Enterobacteriaceae", "Enterobacterales")
+    assert P.resolve_taxid(562, db) == coli
+    assert P.resolve_taxid(900001, db) == coli and P.resolve_taxid("900001", db) == coli
+    assert P.resolve_taxid(900002, db) == coli
+    assert P.resolve_taxid(900003, db) == (None, "Enterobacteriaceae", "Enterobacterales")
+    assert taxopy.Taxon(NT.current_taxid_in(db, 900003), db).rank_name_dictionary["genus"] == \
+        "Escherichia"
+    assert P.resolve_taxid(900004, db) == (2173, "Methanobacteriaceae", "Methanobacteriales")
+    assert P.resolve_taxid(900099, db) == (None, None, None)
+    # what the mapping prevents: taxopy keeps the retired id as its own species taxid
+    assert taxopy.Taxon(900001, db).rank_taxid_dictionary["species"] == 900001
+    # a test double (no merged map) maps nothing and resolves nothing, as before
+    assert P.resolve_taxid(900001, object()) == (None, None, None)
+
+
+def test_taxdump_of_names_the_dump_a_catalogue_is_resolved_with(tmp_path, monkeypatch):
+    import taxopy
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    assert P.taxdump_of(None) == NT.taxdump_paths() == P.taxdump_of(object())
+    db = P.load_taxdb(*MINI_PATHS)
+    assert [os.path.realpath(f) for f in P.taxdump_of(db)] == [os.path.realpath(f) for f in MINI_PATHS]
+    no_merged = taxopy.TaxDb(nodes_dmp=MINI_PATHS[0], names_dmp=MINI_PATHS[1], keep_files=True)
+    with pytest.raises(ValueError, match="without merged.dmp"):
+        P.taxdump_of(no_merged)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(tmp_path))                # no dump there
+    with pytest.raises(NT.TaxdumpNotFound):
+        P.taxdump_of(object())
+    cache = tmp_path / "cache.json"
+    cache.write_text(json.dumps({"562.1": ["PGF_1"]}))
+    out = tmp_path / "cat.json"
+    with pytest.raises(NT.TaxdumpNotFound):                              # nothing is written
+        P.build_clade_catalogue(str(cache), taxdb=object(), out_path=str(out), log=None)
+    with pytest.raises(ValueError, match="Nothing was written"):
+        P.build_clade_catalogue(str(cache), taxdb=no_merged, out_path=str(out), log=None)
+    assert not out.exists()
+
+
+def test_a_catalogue_over_retired_ids_has_no_retired_species(tmp_path, monkeypatch):
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    gids = ("562.3", "900001.5", "900002.1", "900003.1", "28901.2", "2173.1", "900004.1",
+            "900099.1")
+    cache = tmp_path / "cache.json"
+    cache.write_text(json.dumps({g: ["PGF_1"] for g in gids}))
+    out = tmp_path / "cat.json"
+    meta = P.build_clade_catalogue(str(cache), out_path=str(out), log=None)    # loads the dump
+    assert NT.stamp_is_current_rule(meta["taxdump"]) and P.catalogue_taxonomy_ok(meta)
+    assert NT.stamp_is_current_rule(P.catalogue_meta(str(out))["taxdump"])
+    assert meta["n_taxa_retired"] == 4 and meta["n_genomes_retired_taxid"] == 4
+    assert meta["n_unresolved_taxid"] == 1 and meta["n_without_species_rank"] == 2   # 900099, 900003
+    cat = P.load_clade_catalogue(str(out))
+    species = {v[0] for v in cat.genomes.values()} - {None}
+    assert species == {562, 28901, 2173} and not species & set(NT.load_merged(MINI_PATHS[2]))
+    assert cat.genomes["900001.5"] == cat.genomes["900002.1"] == cat.genomes["562.3"] == \
+        (562, "Enterobacteriaceae", "Enterobacterales")
+    assert cat.genomes["900003.1"] == (None, "Enterobacteriaceae", "Enterobacterales")
+    # 562 is ONE species of the family (one member), not one per retired id; and a source of
+    # species 562 filed under a retired id excludes its own species
+    rank, mem = P.clade_members("900001.5", cat, min_clade=2)
+    assert (rank, sorted(mem)) == ("family", ["28901.2", "562.3"])
+    sp = cat.ranks_for("900002.9")[0]                                    # via 'taxa'
+    assert sp == 562 and P.clade_members("900002.9", cat, exclude_species={sp}, min_clade=1)[1] \
+        == ["28901.2"]
+
+
+def mini_copy(where, merged_lines):
+    """A copy of taxdump_mini in `where` whose merged.dmp holds `merged_lines` only: its paths."""
+    os.makedirs(where, exist_ok=True)
+    for f in MINI_PATHS[:2]:
+        with open(f, "rb") as src, open(os.path.join(where, os.path.basename(f)), "wb") as dst:
+            dst.write(src.read())
+    with open(os.path.join(where, "merged.dmp"), "w") as fh:
+        fh.writelines(f"{old}\t|\t{new}\t|\n" for old, new in merged_lines)
+    return tuple(os.path.join(where, f) for f in ("nodes.dmp", "names.dmp", "merged.dmp"))
+
+
+def test_exclude_species_maps_a_retired_id_to_the_catalogue_s_species(tmp_path, monkeypatch):
+    """A held-out caller that passes its source's RETIRED species id (900001, merged into 562)
+    excludes species 562, whose key in a catalogue of the fix is the current id."""
+    here = os.path.realpath(ROOT) + os.sep
+    assert os.path.realpath(P.__file__).startswith(here) and os.path.realpath(NT.__file__).startswith(here)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    cache = tmp_path / "cache.json"
+    cache.write_text(json.dumps({g: ["PGF_1"] for g in ("562.3", "900001.5", "28901.2", "28901.7")}))
+    out = tmp_path / "cat.json"
+    P.build_clade_catalogue(str(cache), out_path=str(out), log=None)
+    cat = P.load_clade_catalogue(str(out))
+    assert P.clade_members("28901.2", cat, min_clade=1) == ("family", ["28901.2", "562.3"])
+    for ex in ({562}, {900001}, {"900001"}):
+        assert P.clade_members("28901.2", cat, exclude_species=ex, min_clade=1) == \
+            ("family", ["28901.2"]), ex
+    # the source itself filed under the retired id, excluded by its own (raw) species id
+    assert P.clade_members("900001.5", cat, exclude_species={900001}, exclude_genomes={"900001.5"},
+                           min_clade=1) == ("family", ["28901.2"])
+    assert P.excluded_species_ids({900001, 28901}, cat.meta) == {900001, 562, 28901}
+    with pytest.raises(ValueError):                                      # not an id: as before
+        P.clade_members("28901.2", cat, exclude_species={"abc"}, min_clade=1)
+
+    # the catalogue's own stamped merged.dmp maps, not the default dump: with a default dump whose
+    # merged.dmp is empty, 900001 is still mapped ...
+    empty = mini_copy(str(tmp_path / "dump_empty_merged"), [])
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", os.path.dirname(empty[0]))
+    assert P.clade_members("28901.2", cat, exclude_species={900001}, min_clade=1)[1] == ["28901.2"]
+    # ... and a catalogue stamped with another dump maps through that dump's merged.dmp only
+    other = mini_copy(str(tmp_path / "dump_other"), [(900005, 562)])
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    stamped = P.CladeCatalogue(cat.genomes, cat.taxa, {"taxdump": NT.taxdump_stamp(other)})
+    assert P.clade_members("28901.2", stamped, exclude_species={900005}, min_clade=1)[1] == ["28901.2"]
+    assert P.clade_members("28901.2", stamped, exclude_species={900001}, min_clade=1)[1] == \
+        ["28901.2", "562.3"]
+    # the stamped merged.dmp gone: the default dump maps (said once); no default dump either: refused
+    monkeypatch.setattr(P, "_EXCLUSION_NOTICES", set())
+    os.remove(other[2])
+    assert P.clade_members("28901.2", stamped, exclude_species={900001}, min_clade=1)[1] == ["28901.2"]
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(tmp_path / "no_dump_here"))
+    with pytest.raises(NT.TaxdumpNotFound,
+                       match=r"\[clade\] exclude_species cannot be mapped.*Set PRGR_TAXDUMP_DIR"):
+        P.clade_members("28901.2", stamped, exclude_species={900001}, min_clade=1)
+    # no exclusion reads no dump at all
+    assert P.clade_members("28901.2", stamped, min_clade=1)[1] == ["28901.2", "562.3"]
+    assert P.excluded_species_ids(None, stamped.meta) == set()
+    # a catalogue built before the fix is refused for its taxonomy first, with no dump in reach
+    pre_fix = P.CladeCatalogue(cat.genomes, cat.taxa, {"taxdump": {"nodes": MINI_PATHS[0],
+                                                                   "names": MINI_PATHS[1],
+                                                                   "merged": None}})
+    with pytest.raises(P.CatalogueTaxonomyError):
+        P.clade_members("28901.2", pre_fix, exclude_species={900001}, min_clade=1)
+
+
+def no_dump_anywhere(tmp_path, monkeypatch):
+    """PRGR_TAXDUMP_DIR unset, and neither 'this tree' nor 'the live checkout' holds a dump."""
+    monkeypatch.delenv("PRGR_TAXDUMP_DIR", raising=False)
+    for attr in ("ROOT", "LIVE_TREE"):
+        d = tmp_path / f"empty_{attr.lower()}"
+        d.mkdir(exist_ok=True)
+        monkeypatch.setattr(NT, attr, str(d))
+    with pytest.raises(NT.TaxdumpNotFound):
+        NT.taxdump_paths()
+
+
+def test_exclude_species_that_are_species_keys_read_no_dump(tmp_path, monkeypatch):
+    """An id the catalogue holds as a species (a genome's, a stored taxon's, or one ranks_for looked
+    up) is excluded as it is: no dump is read, so a held-out caller that passes the source's
+    species as ranks_for gives it answers as before the fix on a machine without any dump."""
+    here = os.path.realpath(ROOT) + os.sep
+    assert os.path.realpath(P.__file__).startswith(here) and os.path.realpath(NT.__file__).startswith(here)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    cache = tmp_path / "cache.json"
+    cache.write_text(json.dumps({"562.3": ["PGF_1"], "900001.5": ["PGF_1"], "28901.2": ["PGF_1"],
+                                 "2173.1": []}))                       # 2173: a stored taxon only
+    out = tmp_path / "cat.json"
+    P.build_clade_catalogue(str(cache), out_path=str(out), log=None)
+    cat = P.load_clade_catalogue(str(out))
+    assert cat.species_keys == {562, 28901, 2173} and "2173.1" not in cat.genomes
+    want = {}                                       # the answers with the dump in reach
+    for anchor, ex in (("28901.2", {562}), ("562.3", {28901}), ("562.3", {"28901"}),
+                       ("562.3", {2173}), ("562.3", {562, 28901})):
+        want[anchor, frozenset(ex)] = P.clade_members(anchor, cat, exclude_species=ex, min_clade=1)
+    assert want["28901.2", frozenset({562})] == ("family", ["28901.2"])
+    assert want["562.3", frozenset({28901})] == ("family", ["562.3"])
+    assert want["562.3", frozenset({2173})] == ("family", ["28901.2", "562.3"])
+    no_dump_anywhere(tmp_path, monkeypatch)
+
+    def no_read(*a, **k):
+        raise AssertionError("merged.dmp was read")
+    monkeypatch.setattr(NT, "load_merged", no_read)
+    for (anchor, ex), got in want.items():
+        assert P.clade_members(anchor, cat, exclude_species=set(ex), min_clade=1) == got, ex
+    sp_src = cat.ranks_for("28901.99")[0]                               # via 'taxa', as the gate
+    assert P.clade_members("562.3", cat, exclude_species={sp_src}, exclude_genomes={"28901.99"},
+                           min_clade=1) == ("family", ["562.3"])
+    with pytest.raises(AssertionError, match="merged.dmp was read"):    # a non-key id is mapped
+        P.clade_members("562.3", cat, exclude_species={900001}, min_clade=1)
+    assert P.excluded_species_ids({562, 28901}, cat.meta, cat.species_keys) == {562, 28901}
+    # a species ranks_for looks up in a TaxDb becomes a key too
+    small = P.CladeCatalogue({g: cat.genomes[g] for g in ("562.3", "28901.2")}, {}, cat.meta)
+    assert small.species_keys == {562, 28901}
+    assert small.ranks_for("2173.9", taxdb=P.load_taxdb(*MINI_PATHS))[0] == 2173
+    assert 2173 in small.species_keys
+    assert P.clade_members("562.3", small, exclude_species={2173}, min_clade=1) == \
+        ("family", ["28901.2", "562.3"])
+
+
+def test_exclude_species_uses_the_stamped_merged_dmp_only_while_it_is_unchanged(tmp_path,
+                                                                               monkeypatch, capsys):
+    """The stamped merged.dmp is used only with the size and mtime_ns its stamp records; otherwise
+    the default dump's, said once per process naming both files; with no default dump, refused."""
+    assert os.path.realpath(P.__file__).startswith(os.path.realpath(ROOT) + os.sep)
+    monkeypatch.setattr(P, "_EXCLUSION_NOTICES", set())
+    g = {"562.3": (562, "Enterobacteriaceae", "Enterobacterales"),
+         "28901.2": (28901, "Enterobacteriaceae", "Enterobacterales")}
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)                        # 900005 is not retired here
+    mini_merged = NT.taxdump_paths()[2]
+
+    def clade(cat, ex):
+        return P.clade_members("28901.2", cat, exclude_species=ex, min_clade=1)[1]
+    # unchanged: the stamped file maps (900005 -> 562), nothing is said
+    a = mini_copy(str(tmp_path / "dump_a"), [(900005, 562)])
+    cat_a = P.CladeCatalogue(g, None, {"taxdump": NT.taxdump_stamp(a)})
+    assert clade(cat_a, {900005}) == ["28901.2"] and capsys.readouterr().err == ""
+    # replaced in place (another size): the default dump maps instead, said once with both files
+    with open(a[2], "w") as fh:
+        fh.write("900006\t|\t562\t|\n900007\t|\t562\t|\n")
+    assert clade(cat_a, {900005}) == ["28901.2", "562.3"]
+    err = capsys.readouterr().err
+    assert err.count("[clade]") == 1 and a[2] in err and mini_merged in err
+    assert "is not the file the catalogue was built with" in err and "another NCBI release" in err
+    assert clade(cat_a, {900005}) == ["28901.2", "562.3"] and capsys.readouterr().err == ""
+    # the same size, another mtime: not the stamped file either
+    b = mini_copy(str(tmp_path / "dump_b"), [(900005, 562)])
+    cat_b = P.CladeCatalogue(g, None, {"taxdump": NT.taxdump_stamp(b)})
+    st = os.stat(b[2])
+    os.utime(b[2], ns=(st.st_atime_ns, st.st_mtime_ns + 10 ** 9))
+    assert clade(cat_b, {900005}) == ["28901.2", "562.3"]
+    err = capsys.readouterr().err
+    assert err.count("[clade]") == 1 and b[2] in err and "mtime_ns" in err
+    # the dump moved (a copy that keeps size and mtime, e.g. on another machine): the default dump
+    # is the stamped file's content, and the notice says so
+    c = mini_copy(str(tmp_path / "dump_c"), [(900005, 562)])
+    cat_c = P.CladeCatalogue(g, None, {"taxdump": NT.taxdump_stamp(c)})
+    moved = tmp_path / "dump_c_moved"
+    os.rename(os.path.dirname(c[0]), moved)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(moved))
+    assert clade(cat_c, {900005}) == ["28901.2"]
+    err = capsys.readouterr().err
+    assert "is not on this machine" in err and str(moved / "merged.dmp") in err
+    assert "match the stamp" in err
+    # no default dump: refused, saying to set PRGR_TAXDUMP_DIR (set to nothing, or unset)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(tmp_path / "no_dump_here"))
+    with pytest.raises(NT.TaxdumpNotFound, match="Set PRGR_TAXDUMP_DIR"):
+        clade(cat_a, {900005})
+    no_dump_anywhere(tmp_path, monkeypatch)
+    with pytest.raises(NT.TaxdumpNotFound, match="Set PRGR_TAXDUMP_DIR"):
+        clade(cat_c, {900005})
+    assert clade(cat_c, {562}) == ["28901.2"]                           # a species key: no dump
+
+
+def test_exclude_species_on_a_hand_built_catalogue(tmp_path, monkeypatch, capsys):
+    """No 'taxdump' key. An id that is a species key is excluded as it is (also a retired id the
+    catalogue is keyed by); any other id is mapped with the default dump. With no dump found,
+    select_references._dedup_taxon's rule: PRGR_TAXDUMP_DIR set re-raises, unset keeps the raw ids
+    and says so once."""
+    assert os.path.realpath(P.__file__).startswith(os.path.realpath(ROOT) + os.sep)
+    monkeypatch.setattr(P, "_EXCLUSION_NOTICES", set())
+    fam = ("Enterobacteriaceae", "Enterobacterales")
+    keyed_raw = P.CladeCatalogue({"562.3": (562, *fam), "900001.5": (900001, *fam),
+                                  "28901.2": (28901, *fam)})
+    hand = P.CladeCatalogue({"562.3": (562, *fam), "28901.2": (28901, *fam)})
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    # species keys, as given (as before the fix), with or without a dump
+    assert P.clade_members("28901.2", keyed_raw, exclude_species={900001}, min_clade=1)[1] == \
+        ["28901.2", "562.3"]
+    assert P.clade_members("28901.2", keyed_raw, exclude_species={562}, min_clade=1)[1] == \
+        ["28901.2", "900001.5"]
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(tmp_path / "no_dump_here"))
+    assert P.clade_members("28901.2", keyed_raw, exclude_species={900001}, min_clade=1)[1] == \
+        ["28901.2", "562.3"]
+    # a non-key retired id is mapped with the default dump
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", MINI)
+    assert P.clade_members("28901.2", hand, exclude_species={900001}, min_clade=1)[1] == ["28901.2"]
+    # PRGR_TAXDUMP_DIR naming no dump is a misconfiguration: raised
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(tmp_path / "no_dump_here"))
+    with pytest.raises(NT.TaxdumpNotFound, match="PRGR_TAXDUMP_DIR"):
+        P.clade_members("28901.2", hand, exclude_species={900001}, min_clade=1)
+    assert capsys.readouterr().err == ""
+    # no dump anywhere and PRGR_TAXDUMP_DIR unset: the raw ids, said once per process
+    with monkeypatch.context() as m:
+        no_dump_anywhere(tmp_path, m)
+        for _ in range(2):
+            assert P.clade_members("28901.2", hand, exclude_species={900001}, min_clade=1)[1] == \
+                ["28901.2", "562.3"]
+        err = capsys.readouterr().err
+        assert err.count("[clade] no NCBI taxdump on this machine") == 1 and "hand-built" in err
+    # a dump found without merged.dmp is an error, not 'no dump'
+    no_merged = os.path.dirname(mini_copy(str(tmp_path / "dump_no_merged"), [])[0])
+    os.remove(os.path.join(no_merged, "merged.dmp"))
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", no_merged)
+    with pytest.raises(NT.MergedDmpMissing):
+        P.clade_members("28901.2", hand, exclude_species={900001}, min_clade=1)
+    assert P.clade_members("28901.2", hand, exclude_species={562}, min_clade=1)[1] == ["28901.2"]
+    assert sorted(P.clade_members("28901.2", keyed_raw, min_clade=1)[1]) == \
+        ["28901.2", "562.3", "900001.5"]
+
+
+def old_catalogue(tmp_path, taxdump):
+    """A catalogue JSON as made before the fix (taxdump stamped with merged None)."""
+    p = tmp_path / "old_catalogue.json"
+    p.write_text(json.dumps({"_meta": {"taxdump": taxdump}, "taxa": {"150": [150, "FamA", "OrdX"]},
+                             "genomes": {"100.1": [100, "FamA", "OrdX"], "200.1": [200, "FamA", "OrdX"],
+                                         "300.5": [300, "FamA", "OrdX"]}}))
+    return str(p)
+
+
+@pytest.mark.parametrize("stamp", [
+    {"nodes": "/x/nodes.dmp", "names": "/x/names.dmp", "merged": None},          # every old build
+    {"nodes": "/x/nodes.dmp", "names": "/x/names.dmp", "merged": "/x/merged.dmp"},  # 12-25 trial
+])
+def test_a_catalogue_built_before_the_fix_loads_but_answers_no_clade(tmp_path, stamp):
+    path = old_catalogue(tmp_path, stamp)
+    cat = P.load_clade_catalogue(path)
+    assert len(cat.genomes) == 3 and not cat.taxonomy_ok
+    rec = {"selected": [sel("100.1", 0.99)], "decisions": []}
+    for call in (lambda: P.clade_members("100.1", cat), lambda: cat.ranks_for("150.9"),
+                 lambda: P.required_genomes(rec, cat),
+                 lambda: P.reweight_asv(make_genome(), rec, make_sources(), {}, cat, n_built=2)):
+        with pytest.raises(P.CatalogueTaxonomyError, match="merged.dmp fix") as e:
+            call()
+        assert path in str(e.value) and "build-catalogue" in str(e.value)
+        assert "Nothing was written" not in str(e.value)
+        assert f"--out {P.rebuilt_catalogue_path(path)}" in str(e.value)     # a new file
+        assert f"--out {path}" not in str(e.value)
+    # the same rows without the stamp (hand-built) or with the fix's marker answer
+    hand = P.CladeCatalogue(cat.genomes, cat.taxa)
+    assert hand.taxonomy_ok and P.clade_members("100.1", hand)[0] == "family"
+    marked = P.CladeCatalogue(cat.genomes, cat.taxa, {"taxdump": NT.taxdump_stamp(MINI_PATHS)})
+    assert P.clade_members("150.9", marked)[0] == "family"
+    # the builders' preflight text (default tail) is unchanged
+    assert P.catalogue_taxonomy_message("X", "CMD").endswith(
+        "Rebuild it to a new file, keeping this one (builds made from it name it in their "
+        f"provenance), then give the run the new file ({P.GIVE_CATALOGUE}): CMD. Nothing was "
+        "written.")
+
+
+def test_rebuild_commands_write_a_new_file_and_carry_the_taxdump_variable(monkeypatch, tmp_path):
+    """A catalogue refused as made before the fix is rebuilt beside itself under
+    '<stem>.ncbi-merged-v1.json' (the old file is kept: builds name it in their provenance), and
+    both rebuild commands pass PRGR_TAXDUMP_DIR on to systemd-run, which does not inherit the
+    caller's environment."""
+    import shlex
+    import pfunc_strings as PS
+    assert P.rebuilt_catalogue_path("/a/e3_clade_catalogue.json") == \
+        "/a/e3_clade_catalogue.ncbi-merged-v1.json"
+    # a refused file that already carries the marker is never its own rebuild target
+    assert P.rebuilt_catalogue_path("/a/x.ncbi-merged-v1.json") == "/a/x.ncbi-merged-v1.2.json"
+    assert P.rebuilt_catalogue_path("/a/noext") == "/a/noext.ncbi-merged-v1.json"
+    assert P.rebuilt_catalogue_path("/a/c.json.gz") == "/a/c.ncbi-merged-v1.json.gz"
+    d = tmp_path / "a  dump"
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", str(d))
+    for cmd in (P.catalogue_rebuild_command("/c.json", "/o.json"), PS.catalogue_rebuild_command("/o.json")):
+        toks = shlex.split(cmd)
+        assert toks[toks.index("-E") + 1] == f"PRGR_TAXDUMP_DIR={d}", cmd
+        assert cmd.index("-E ") < cmd.index("--pipe")
+    # a relative variable is made absolute: the unit runs in the tree root, not the caller's cwd
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PRGR_TAXDUMP_DIR", "rel")
+    assert P.taxdump_env_flag() == f"-E {shlex.quote('PRGR_TAXDUMP_DIR=' + str(tmp_path / 'rel'))} "
+    monkeypatch.delenv("PRGR_TAXDUMP_DIR")
+    for cmd in (P.catalogue_rebuild_command("/c.json", "/o.json"), PS.catalogue_rebuild_command("/o.json")):
+        assert "PRGR_TAXDUMP_DIR" not in cmd and "  " not in cmd
+    # every path is one shell word, also with spaces
+    sp = tmp_path / "w pg"
+    toks = shlex.split(P.catalogue_rebuild_command(str(sp / "c.json"), str(sp / "o.json")))
+    assert toks[toks.index("--cache") + 1] == str(sp / "c.json")
+    assert toks[toks.index("--out") + 1] == str(sp / "o.json")
+    toks = shlex.split(PS.catalogue_rebuild_command(str(sp / "o.json"), [str(sp / "r")], str(sp / "i.db")))
+    assert toks[toks.index("--dir") + 1] == str(sp / "r")
+    assert toks[toks.index("--index") + 1] == str(sp / "i.db")
+    assert toks[toks.index("--out") + 1] == str(sp / "o.json")
+
+
+def test_a_refusal_names_how_to_give_the_run_the_new_file_and_names_it_once_built(tmp_path):
+    """The taxonomy refusal says how a run is given the rebuilt file (the option and the
+    variable, with the path), and once that file exists and passes it names the file instead of
+    printing the rebuild again."""
+    import pfunc_strings as PS
+    old = tmp_path / "cat.json"
+    new = P.rebuilt_catalogue_path(str(old))
+    cmd = P.catalogue_rebuild_command("/c.json", new)
+    msg = P.catalogue_taxonomy_message(f"the clade catalogue {old}", cmd, new_path=new)
+    assert cmd in msg and f"--pfunc-catalogue {new}" in msg and f"PRGR_PGFAM_CATALOGUE={new}" in msg
+    assert "CATALOGUE=" in msg and "already exists" not in msg
+    with open(new, "w") as fh:                       # a pre-fix file at the new path does not count
+        json.dump({"_meta": {"taxdump": {"merged": None}}, "genomes": {}}, fh)
+    assert "already exists" not in P.catalogue_taxonomy_message("x", cmd, new_path=new)
+    with open(new, "w") as fh:
+        json.dump({"_meta": {"taxdump": {"merged": {"path": "m"}, "taxid_rule": NT.TAXID_RULE}},
+                   "genomes": {}}, fh)
+    msg = P.catalogue_taxonomy_message("x", cmd, new_path=new)
+    assert "already exists" in msg and new in msg and cmd not in msg
+    assert f"--pfunc-catalogue {new}" in msg
+    fmsg = PS.catalogue_taxonomy_message("y", PS.catalogue_rebuild_command(new) + " --no-resume",
+                                         new_path=new)
+    assert "already exists" in fmsg and f"PRGR_FUNCTION_CATALOGUE={new}" in fmsg
+    assert f"--content-catalogue {new}" in fmsg
+
+
+def test_the_catalogue_variable_sets_the_default_for_every_step(tmp_path):
+    """PRGR_PGFAM_CATALOGUE replaces DEFAULT_CATALOGUE (made absolute) for a process started with
+    it, so a step without a catalogue option reads the rebuilt file too."""
+    import subprocess
+    code = "import pfunc_estimator as P; print(P.DEFAULT_CATALOGUE)"
+    env = dict(os.environ, PRGR_PGFAM_CATALOGUE="rel/new.json", PYTHONPATH=P.ROOT)
+    out = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, env=env, capture_output=True,
+                         text=True, check=True).stdout.strip()
+    assert out == str(tmp_path / "rel" / "new.json")
+    env.pop("PRGR_PGFAM_CATALOGUE")
+    out = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, env=env, capture_output=True,
+                         text=True, check=True).stdout.strip()
+    assert out == os.path.join(P.ROOT, "bvbrc_cache", "e3_clade_catalogue.json")

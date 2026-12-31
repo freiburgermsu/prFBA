@@ -10,7 +10,9 @@ RUN is never altered; exclude-self is post-hoc analysis on the SAME hits):
                              primary number.
   * ``exclude_0.987``      — generalization: from ``PATHS.hits_json`` drop every
   * ``exclude_0.995``        hit whose ``genome_id == src`` OR ``taxon_id ==
-                             src_taxon`` OR ``identity >= tau`` (tau in
+                             src_taxon`` (both as current NCBI ids: a retired id
+                             maps through merged.dmp, ``_common.current_taxid``)
+                             OR ``identity >= tau`` (tau in
                              {0.987 species threshold, 0.995}), set
                              ``best_identity = kept[0].identity if kept else 0.0``
                              (0.0 -> ``below`` tier -> clean abstain; never None),
@@ -18,6 +20,16 @@ RUN is never altered; exclude-self is post-hoc analysis on the SAME hits):
                              select_representatives`` on the filtered record and
                              score it — performance as if the source organism
                              were NOT in the reference set.
+
+One lineage rule for both scenarios (the merged.dmp fix, 2026-12-28): the hits are
+repaired in memory right after loading (``_common.repair_hit_lineages``: a hit
+under a retired NCBI taxon id gets its current id's lineage, as
+``ncbi_taxdump.LineageRepair`` does in the select_references CLI that built the
+include selection), and a ``selection.json`` whose ``_meta.lineage_repair`` is
+missing, not from the fix, or stamped with another dump than the one ``_common``
+reads (``_common.selection_repair_refusal``, shared with score_genecap) is refused.
+The taxdump (with merged.dmp) and that stamp are checked before any output is
+opened.
 
 Every per-record row AND every region aggregate carries a ``self_mode`` column
 (``include`` | ``exclude_0.987`` | ``exclude_0.995``), plus ``domain`` and
@@ -158,12 +170,18 @@ def filter_self_hits(hit_record, src_genome_id, src_taxon_id, tau):
 
     A hit is dropped iff (DESIGN decision #4):
         hit.genome_id == src_genome_id  OR
-        hit.taxon_id  == src_taxon_id   OR
+        hit.taxon_id  == src_taxon_id   OR  (current NCBI ids on BOTH sides)
         hit.identity  >= tau            (the near-identical species/near floor)
+
+    Taxon ids are compared as current NCBI ids (``_common.current_taxid``: a
+    retired id maps through merged.dmp), so a hit of the source's own taxon filed
+    under a retired id is dropped too.  ``src_taxon_id`` is one id or a set of ids
+    (``_common.taxid_set``; None -> no taxon match).
 
     Surviving hits are re-ranked 1..n (``rank`` rewritten) so the downstream
     selector sees a clean top-N.  Returns (kept_hits, removed_hits).
     """
+    src_set = C.taxid_set(src_taxon_id)
     kept, removed = [], []
     for h in hit_record.get("top20") or []:
         gid = str(h.get("genome_id"))
@@ -171,7 +189,7 @@ def filter_self_hits(hit_record, src_genome_id, src_taxon_id, tau):
         ident = h.get("identity") or 0.0
         if (
             gid == str(src_genome_id)
-            or (src_taxon_id is not None and tid == src_taxon_id)
+            or (src_set and C.current_taxid(tid) in src_set)
             or ident >= tau
         ):
             removed.append(h)
@@ -393,34 +411,42 @@ def tie_cluster_size(hit_record, eps=TIE_EPS):
 
 
 def self_in_top20(hit_record, src_genome_id, src_taxon_id):
-    """True iff the source organism appears in the top20 (by genome_id or taxon_id)."""
+    """True iff the source organism appears in the top20 (by genome_id or taxon_id).
+
+    Taxon ids compare as current NCBI ids (merged.dmp), as in ``filter_self_hits``;
+    ``src_taxon_id`` is one id or a set of ids."""
+    src_set = C.taxid_set(src_taxon_id)
     for h in hit_record.get("top20") or []:
         if str(h.get("genome_id")) == str(src_genome_id):
             return True
-        if src_taxon_id is not None and h.get("taxon_id") == src_taxon_id:
+        if src_set and C.current_taxid(h.get("taxon_id")) in src_set:
             return True
     return False
 
 
 def self_selected(sel_record, src_genome_id, src_taxon_id):
-    """True iff the source organism is among the selected reps."""
+    """True iff the source organism is among the selected reps (taxon ids as current
+    NCBI ids, as in ``self_in_top20``)."""
+    src_set = C.taxid_set(src_taxon_id)
     for g in sel_record.get("selected") or []:
         if str(g.get("genome_id")) == str(src_genome_id):
             return True
-        if src_taxon_id is not None and g.get("taxon_id") == src_taxon_id:
+        if src_set and C.current_taxid(g.get("taxon_id")) in src_set:
             return True
     return False
 
 
 def self_is_anchor(sel_record, src_genome_id, src_taxon_id):
-    """True iff the source organism is the anchor (selected[0])."""
+    """True iff the source organism is the anchor (selected[0]; taxon ids as current
+    NCBI ids, as in ``self_in_top20``)."""
     selected = sel_record.get("selected") or []
     if not selected:
         return False
     a = selected[0]
     if str(a.get("genome_id")) == str(src_genome_id):
         return True
-    return src_taxon_id is not None and a.get("taxon_id") == src_taxon_id
+    src_set = C.taxid_set(src_taxon_id)
+    return bool(src_set) and C.current_taxid(a.get("taxon_id")) in src_set
 
 
 def abstention_reason(sel_record):
@@ -534,9 +560,22 @@ def run(force: bool = False):
         if not done(p):
             raise SystemExit(f"[score_taxacc] required input missing/empty: {p}")
 
-    print("[score_taxacc] loading hits / selection / truth ...")
+    # The taxdump first (with merged.dmp: MergedDmpMissing otherwise), then the include
+    # selection's lineage-repair stamp, both before the multi-GB hits are loaded and
+    # before any output is opened, so a refusal never leaves a truncated output.
+    C._require_merged()
+    C._get_taxdb()
+    print("[score_taxacc] loading selection / hits / truth ...")
+    selection = json.load(open(PATHS.selection_out))
+    refusal = C.selection_repair_refusal(selection.get("_meta"), PATHS.selection_out,
+                                         "score_taxacc")
+    if refusal:
+        raise SystemExit(refusal)
+    selection = _strip_meta(selection)
     hits = json.load(open(PATHS.hits_json))
-    selection = _strip_meta(json.load(open(PATHS.selection_out)))
+    n_repaired = C.repair_hit_lineages(hits)
+    print(f"[score_taxacc] {n_repaired} hits under retired taxon ids given their current "
+          f"id's lineage (_common.repair_hit_lineages)")
     truth = json.load(open(PATHS.truth_json))
 
     # --- accumulators (all keyed by self_mode as the 2nd axis) ---

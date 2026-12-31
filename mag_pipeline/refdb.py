@@ -56,8 +56,10 @@ API (stable; cluster.py imports this module lazily):
       study used for the panel (benchmark_truth.json, built by _common.lineage_for; equal to
       taxopy for 300/300 sampled genomes), so production E1 selection matches the calibration
       of L*. source: 'panel_truth' (region_validation/data/benchmark_truth.json), 'taxopy'
-      (_common.lineage_for of the gid's taxon id, prFBA taxdump), 'unresolved' (taxopy knows no
-      ranks) or 'missing' (gid not in the lineage table; run `refdb lineages`). GTDB names ride
+      (_common.lineage_for of the gid's taxon id, prFBA taxdump nodes.dmp + names.dmp +
+      merged.dmp: a retired NCBI id gets its current id's ranks, while taxon_id stays the BV-BRC
+      prefix), 'unresolved' (taxopy knows no ranks) or 'missing' (gid not in the lineage table;
+      run `refdb lineages`). GTDB names ride
       along for reports only: gtdb_source 'gtdb_r226_acc_map' (reverse of
       reference_maps/gtdb_r226_acc_to_bvbrc.tsv.gz, 1:1, then the r226 taxonomy) or
       'sludge_gtdb_pre_r226' (~/Documents/sludge/gtdb_taxonomy.json). lineage() reads only the
@@ -66,7 +68,33 @@ API (stable; cluster.py imports this module lazily):
       multiprocessing pool, which hangs when the caller runs from stdin). First build (2026-12-03, 44 s,
       2.7 GB peak): 11,979 genomes, NCBI source panel_truth 9,743 / taxopy 2,186 / unresolved
       50 (panel truth = taxopy for all 9,743); GTDB names r226 5,409, pre-r226 sludge 1,164,
-      none 5,406. Later calls resolve only genomes new to the table (ensure_lineages).
+      none 5,406. The table of 2026-12-27 (LINEAGE_VERSION 1, resolver without merged.dmp) has
+      12,845 rows, 65 unresolved, all of them retired NCBI ids. Later calls resolve only genomes
+      new to the table (ensure_lineages), and only into a table whose stamp holds the current
+      inputs (LINEAGE_VERSION, the taxdump files the resolver opens with merged.dmp among them,
+      the lookup files; compared by content: file names, sizes and mtimes, never paths, so code
+      snapshots that reach the same files through symlinks share one table); otherwise
+      ensure_lineages raises LineageTableStale and writes nothing. The pipeline never rebuilds a
+      stale table itself: that is the owner's call, `python -m mag_pipeline refdb lineages
+      --rebuild` (2026-12-28), and the real resolver refuses to build one unless its _common
+      reads merged.dmp and the resolver child opened the taxdump files the stamp names
+      (compared by content; LineageResolverNotMergedAware). A _common that cannot be loaded
+      (absent, or its import fails, e.g. its import-time mkdir of the live tree's
+      region_validation directories on a host without that tree) raises
+      LineageResolverUnavailable, a subclass, in ensure_lineages and build_lineages, before
+      anything is written. Readers that check no stamp: lineage() serves a stale table as it is
+      and says so once per process (stderr; the stamp is checked once per state of the table);
+      cluster_merge and the analysis scripts step7_ncap/pilot.py and lost_mates/contig_sweep.py
+      read through it. greedy, taxfold and cpg_algos read lineages.tsv directly, GTDB columns
+      only (unchanged for retired ids); cluster_pgenome reads it directly too, NCBI columns
+      included: its fallback roots Order/Class/Phylum/Kingdom; Family/Genus/Species and the
+      `organism` column (NCBI Species, else Genus, else Family, else the gid) where a genome
+      has no GTDB name; NCBI Phylum for the mixed_phyla flag of selection.json, and NCBI Phylum
+      and Family for the n_phyla / n_families_ncbi report columns. So do
+      analysis/greedy_vs_fold/step0_distance.py and fold_inflation.py (NCBI order, class,
+      phylum; step0_distance.RANKS). A version-1 table leaves those columns empty for the
+      genomes filed under retired ids (their organism is the bare gid, and their empty Phylum
+      can add a spurious mixed_phyla flag to a group that also holds a resolved genome).
   map(query_fa, out_paf_gz, *, preset, threads, split_index='4G', exclude=None, gids=None,
       tmp_dir=None, log_path=None, extra=None, targets_listing=None) -> summary dict.
       fragsearch.map_fragments over targets() with preset_extra(preset) (PRODUCTION_MM_EXTRA
@@ -78,10 +106,10 @@ API (stable; cluster.py imports this module lazily):
   targets_digest(rows), target_rows(gids, exclude): the digest compares a mapping's targets
       with the current REFDB (fragments.py warns when E1's targets changed since it ran).
 
-Helpers: build_lineages(), ensure_lineages(), subset() (genomes sharing a rank with seeds, up
-to a bp budget), describe(), poplar_script() (read-scale mapping on poplar; refuses to start
-without an ssh master, enough memory or /scratch space, with 5 of our jobs running, or while
-this job's tmux session runs).
+Helpers: build_lineages(), ensure_lineages() (refuses a stale table), subset() (genomes sharing
+a rank with seeds, up to a bp budget), describe(), poplar_script() (read-scale mapping on
+poplar; refuses to start without an ssh master, enough memory or /scratch space, with 5 of our
+jobs running, or while this job's tmux session runs).
 
 Resources of map() (minimap2 2.28; MAP_RESOURCES, part_rss_gb()):
   * RAM: one index part at a time. With -I 4G each part holds up to 4 Gbases of targets; REFDB
@@ -117,7 +145,7 @@ from . import refs as R
 
 NUMERIC_GID = re.compile(r"^\d+\.\d+$")
 MANIFEST_VERSION = 1
-LINEAGE_VERSION = 1
+LINEAGE_VERSION = 2          # 2 (2026-12-28): resolver reads merged.dmp, retired NCBI ids resolve
 
 # ------------------------------------------------------------------------ configuration
 # Read at call time (never bound as default arguments), so tests and other machines can
@@ -136,7 +164,13 @@ REFDB_DIR = os.path.join(C.CACHE_ROOT, "refdb")
 PANEL_COUNTS = os.path.join(C.PRFBA, "mag_validation", "data", "contig_counts.tsv")
 PANEL_TRUTH = os.path.join(C.PRFBA, "region_validation", "data", "benchmark_truth.json")
 SLUDGE_GTDB_TAXONOMY = os.path.join(C.DOCS, "sludge", "gtdb_taxonomy.json")
-TAXDUMP = (os.path.join(C.PRFBA, "nodes.dmp"), os.path.join(C.PRFBA, "names.dmp"))
+#: the taxdump files whose signatures go into lineages.stamp.json. None (production): the files
+#: the resolver opens, read from this process's resolver _common (_resolver_taxdump:
+#: _common.TAXDUMP_NODES, TAXDUMP_NAMES, TAXDUMP_MERGED); a build stamps the files the resolver
+#: reports it opened (its child's), and only when they equal those by content. Tests that
+#: replace NCBI_RESOLVER name their own files here; the real resolver refuses to build while it
+#: names other files.
+TAXDUMP = None
 GENECAP_SCRIPTS = os.path.join(C.PRFBA, "region_validation", "scripts")
 
 #: minimap2 2.28 peak RSS of one index part: base_gb + rss_gb_per_gbp x part Gbp (with -I 4G a
@@ -539,26 +573,174 @@ def _fsync(path):
 
 
 # ------------------------------------------------------------------------------ lineage
+#: the name the resolver's _common is loaded under (by its path, never as a bare `_common`:
+#: another `_common` already in sys.modules, e.g. a region_validation_d100 copy or the live
+#: tree's, would otherwise be taken without a word)
+_RESOLVER_MODULE = "_magp_refdb_resolver_common"
+
+
+class LineageResolverNotMergedAware(RuntimeError):
+    """The real NCBI resolver would leave retired taxon ids without ranks: its _common has no
+    TAXDUMP_MERGED / current_taxid (from before the merged.dmp fix), its merged.dmp does not
+    exist, or the stamp would name other taxdump files than it opens. build_lineages and
+    _ncbi_lineages_inproc raise it before any id is resolved; build_lineages also raises it
+    after resolving and before writing when the resolver reports that it opened other taxdump
+    files (by content) than the stamp would name (_stamp_opened_taxdump). So no
+    LINEAGE_VERSION-2 table is made by such a resolver, and none names a dump its rows do not
+    come from."""
+
+
+class LineageResolverUnavailable(LineageResolverNotMergedAware):
+    """The resolver's _common (region_validation/scripts/_common.py under GENECAP_SCRIPTS) could
+    not be loaded: the file is absent, or importing it failed (e.g. its import-time ensure_dirs()
+    cannot create the live tree's region_validation/data, figures and data/hits on a host
+    without that tree). Then neither the taxdump files it opens (the lineage stamp's) nor whether
+    it reads merged.dmp is known, so ensure_lineages and build_lineages stop before anything is
+    resolved or written. A subclass of LineageResolverNotMergedAware, so callers handle one
+    documented resolver error; lineage() only logs it."""
+
+
+def _resolver_common():
+    """region_validation/scripts/_common.py (GENECAP_SCRIPTS), the module whose lineage_for
+    resolves NCBI taxon ids, loaded by its path under _RESOLVER_MODULE (once per file; cheap:
+    taxopy and the taxdump load only on the first lineage_for, but the import runs _common's
+    ensure_dirs(), a makedirs of its region_validation output directories). In THIS process the
+    stamp (_resolver_taxdump) and the in-process resolver (_ncbi_lineages_inproc) read this one
+    module object. The default resolver's child (_ncbi_lineages_subprocess) loads its own copy,
+    which reads PRGR_TAXDUMP_DIR again at its own import, so it can open another dump than this
+    one names (the variable changed after this load, or this module's TAXDUMP_* were
+    repointed): the child reports the files it opened (ResolvedLineages.taxdump), and
+    build_lineages stamps them only when they equal by content the files the stamp would name,
+    else refuses (_stamp_opened_taxdump). A file that is absent or whose import fails raises
+    LineageResolverUnavailable, which names the cause; nothing is cached then."""
+    path = os.path.join(GENECAP_SCRIPTS, "_common.py")
+    mod = sys.modules.get(_RESOLVER_MODULE)
+    if mod is not None and os.path.realpath(getattr(mod, "__file__", "") or "") == \
+            os.path.realpath(path):
+        return mod
+    if not os.path.isfile(path):
+        raise LineageResolverUnavailable(
+            f"{path}: no NCBI lineage resolver (region_validation/scripts/_common.py) in "
+            f"{C.PRFBA}; the lineage table's stamp names the taxdump files it opens. Nothing was "
+            f"written.")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(_RESOLVER_MODULE, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[_RESOLVER_MODULE] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except Exception as e:
+        sys.modules.pop(_RESOLVER_MODULE, None)
+        raise LineageResolverUnavailable(
+            f"{path}: the NCBI lineage resolver could not be loaded ({type(e).__name__}: {e}; "
+            f"importing it also runs its ensure_dirs(), which creates its region_validation data, "
+            f"figures and data/hits directories), so the taxdump files it opens (the lineage "
+            f"table's stamp) and whether it reads merged.dmp are not known. Nothing was "
+            f"written.") from e
+    except BaseException:
+        sys.modules.pop(_RESOLVER_MODULE, None)
+        raise
+    return mod
+
+
+def _common_taxdump(com):
+    """(nodes, names, merged) a resolver _common names now: its TAXDUMP_NODES, TAXDUMP_NAMES and
+    TAXDUMP_MERGED (lineage_for opens the files they name at call time). merged is None when
+    that _common has no TAXDUMP_MERGED (a resolver from before the fix)."""
+    return tuple(getattr(com, n, None) for n in ("TAXDUMP_NODES", "TAXDUMP_NAMES",
+                                                  "TAXDUMP_MERGED"))
+
+
+def _resolver_taxdump():
+    """(nodes, names, merged) the resolver of this process opens: _common_taxdump of
+    _resolver_common(), read now (a _common that honours PRGR_TAXDUMP_DIR may point them
+    elsewhere)."""
+    return _common_taxdump(_resolver_common())
+
+
+def _taxdump_files():
+    """The taxdump files of the lineage stamp: TAXDUMP when set (tests), else the resolver's."""
+    return tuple(TAXDUMP) if TAXDUMP is not None else _resolver_taxdump()
+
+
+def _require_merged_resolver(com=None, *, stamp_files=False):
+    """Raise LineageResolverNotMergedAware unless the resolver's _common reads merged.dmp: it has
+    TAXDUMP_MERGED and current_taxid (the merged.dmp fix of 2026-12-28) and that merged.dmp
+    exists. stamp_files (build_lineages): also unless the stamp's taxdump files (TAXDUMP, when
+    set) are the ones the resolver opens (same real paths)."""
+    com = com if com is not None else _resolver_common()
+    lacks = [n for n in ("TAXDUMP_MERGED", "current_taxid") if not hasattr(com, n)]
+    merged = getattr(com, "TAXDUMP_MERGED", None)
+    if lacks:
+        why = f"{com.__file__} has no {' / '.join(lacks)} (a resolver from before the fix)"
+    elif not merged or not os.path.isfile(merged):
+        why = f"its merged.dmp ({merged}, {com.__file__}) does not exist"
+    elif stamp_files and TAXDUMP is not None and \
+            [os.path.realpath(p) if p else None for p in TAXDUMP] != [
+                os.path.realpath(p) if p else None for p in _resolver_taxdump()]:
+        why = (f"the stamp would name {list(TAXDUMP)} (TAXDUMP), but it opens "
+               f"{list(_resolver_taxdump())}")
+    else:
+        return
+    raise LineageResolverNotMergedAware(
+        f"the NCBI lineage resolver would not resolve retired taxon ids: {why}. A lineage table "
+        f"of LINEAGE_VERSION {LINEAGE_VERSION} comes only from a resolver that reads merged.dmp "
+        f"(a retired NCBI id gets its current id's ranks), so no id was resolved. Nothing was "
+        f"written.")
+
+
+class ResolvedLineages(dict):
+    """{taxon_id: NCBI lineage} of a real resolver, with what it read: `taxdump`, the signatures
+    (_file_sig: path, size, mtime_ns; None for an absent file) of the nodes.dmp, names.dmp and
+    merged.dmp its _common named right after the ids were resolved, and `common`, the path of
+    that _common. build_lineages stamps `taxdump` when it equals by content the files the stamp
+    would name, and refuses otherwise (_stamp_opened_taxdump)."""
+    taxdump = None
+    common = None
+
+
 def _ncbi_lineages_inproc(taxa):
-    """{taxon_id: NCBI lineage} with region_validation's _common.lineage_for (taxopy, prFBA
-    taxdump): the function that built the panel truth and the length study's lineages."""
-    if GENECAP_SCRIPTS not in sys.path:
-        sys.path.insert(0, GENECAP_SCRIPTS)
-    import _common                                  # noqa: E402 (prFBA module, read-only)
-    return {int(t): dict(_common.lineage_for(int(t))) for t in taxa}
+    """ResolvedLineages {taxon_id: NCBI lineage} with region_validation's _common.lineage_for
+    (taxopy, the prFBA taxdump nodes.dmp + names.dmp + merged.dmp): the function that built the
+    panel truth and the length study's lineages. _common is _resolver_common()'s; one that does
+    not read merged.dmp is refused (LineageResolverNotMergedAware) before any id is resolved.
+    The result's taxdump is the signatures of the files that _common names once the ids are
+    resolved (lineage_for opens what TAXDUMP_* name at call time)."""
+    com = _resolver_common()
+    _require_merged_resolver(com)
+    out = ResolvedLineages({int(t): dict(com.lineage_for(int(t))) for t in taxa})
+    out.taxdump = [_file_sig(p) for p in _common_taxdump(com)]
+    out.common = os.path.abspath(com.__file__)
+    return out
 
 
 _RESOLVER_CHILD = ("import json, sys\n"
                    "from mag_pipeline import refdb as RD\n"
                    "taxa = json.load(open(sys.argv[1]))\n"
-                   "out = {str(k): v for k, v in RD._ncbi_lineages_inproc(taxa).items()}\n"
-                   "json.dump(out, open(sys.argv[2], 'w'))\n")
+                   "try:\n"
+                   "    got = RD._ncbi_lineages_inproc(taxa)\n"
+                   "except RD.LineageResolverNotMergedAware as e:\n"
+                   "    json.dump({'refused': type(e).__name__, 'message': str(e)},\n"
+                   "              open(sys.argv[2], 'w'))\n"
+                   "    sys.exit(0)\n"
+                   "json.dump({'lineages': {str(k): v for k, v in got.items()},\n"
+                   "           'taxdump': got.taxdump, 'common': got.common},\n"
+                   "          open(sys.argv[2], 'w'))\n")
+#: the refusals the child passes back by name, re-raised in the parent as the same class
+_CHILD_REFUSALS = {"LineageResolverNotMergedAware": "LineageResolverNotMergedAware",
+                   "LineageResolverUnavailable": "LineageResolverUnavailable"}
 
 
 def _ncbi_lineages_subprocess(taxa):
     """_ncbi_lineages_inproc in a child interpreter (C.PYTHON -c, run from prFBA/), so taxopy's
     ~2.7 GB TaxDb is released. A subprocess, not a multiprocessing pool: a spawned pool
-    re-imports __main__, and from a stdin script its dying workers are respawned forever."""
+    re-imports __main__, and from a stdin script its dying workers are respawned forever.
+    Returns the child's ResolvedLineages: its lineages, and the taxdump files and _common the
+    CHILD read (its _common reads PRGR_TAXDUMP_DIR at its own import), which build_lineages
+    compares with the files the stamp would name. A refusal raised in the child
+    (LineageResolverNotMergedAware or LineageResolverUnavailable, e.g. when its environment names
+    a dump without merged.dmp) is raised here as the same class; RuntimeError is kept for a
+    child that crashed."""
     import subprocess
     import tempfile
     if not taxa:
@@ -574,11 +756,23 @@ def _ncbi_lineages_subprocess(taxa):
         if r.returncode != 0 or not os.path.isfile(qout):
             raise RuntimeError(f"taxopy child failed (rc {r.returncode}): {r.stderr[-2000:]}")
         with open(qout) as fh:
-            return {int(k): v for k, v in json.load(fh).items()}
+            got = json.load(fh)
+    if isinstance(got, dict) and got.get("refused") in _CHILD_REFUSALS:
+        # the child's own refusal (e.g. its dump has no merged.dmp): the same refdb class here
+        raise globals()[_CHILD_REFUSALS[got["refused"]]](str(got.get("message") or ""))
+    lins = got.get("lineages") if isinstance(got, dict) else None
+    if not isinstance(lins, dict):
+        raise RuntimeError("taxopy child wrote no {'lineages', 'taxdump', 'common'} record (a "
+                           f"child of another refdb than {os.path.abspath(__file__)}?)")
+    out = ResolvedLineages({int(k): v for k, v in lins.items()})
+    out.taxdump, out.common = got.get("taxdump"), got.get("common")
+    return out
 
 
 #: taxon ids -> {taxon_id: {'Kingdom'..'Species'}}; tests replace it (no taxopy in tests)
 NCBI_RESOLVER = _ncbi_lineages_subprocess
+#: the resolvers that read _common (build_lineages checks it reads merged.dmp before using one)
+_REAL_RESOLVERS = (_ncbi_lineages_subprocess, _ncbi_lineages_inproc)
 
 
 def _truth_lineages(gids):
@@ -622,29 +816,191 @@ def _gtdb_lineages(gids):
 
 
 def _lineage_inputs():
+    """The input stamp of lineages.tsv: LINEAGE_VERSION and {path, size, mtime_ns} of every
+    file the rows come from, the taxdump included (_taxdump_files(): nodes.dmp, names.dmp and
+    merged.dmp as the resolver opens them; an absent file stamps as None). The paths record where
+    the files were read; stamps are compared without them (_lineage_stamp_differences)."""
     return {"version": LINEAGE_VERSION, "panel_truth": _file_sig(PANEL_TRUTH),
             "sludge_gtdb": _file_sig(SLUDGE_GTDB_TAXONOMY), "acc_map": _file_sig(C.ACC_MAP),
             "gtdb_taxonomy": [_file_sig(p) for p in C.GTDB_TAXONOMY],
-            "taxdump": [_file_sig(p) for p in TAXDUMP]}
+            "taxdump": [_file_sig(p) for p in _taxdump_files()]}
+
+
+#: the command that rebuilds cache/refdb/lineages.tsv from the current inputs (add_cli's
+#: `refdb lineages --rebuild`, registered through fragments.add_cli; run from the prFBA tree)
+LINEAGE_REBUILD_COMMAND = "python -m mag_pipeline refdb lineages --rebuild"
+
+
+class LineageTableStale(RuntimeError):
+    """cache/refdb/lineages.tsv exists but was not made from the current inputs (its stamp
+    differs from _lineage_inputs() in content, names no merged.dmp, or is missing or
+    unreadable). ensure_lineages raises it instead of rebuilding the table: a rebuild changes
+    rows that every step-7/8 selection reads (2026-12-28: the 65 genomes filed under retired NCBI
+    ids, and with them the references of ~134 long unbinned contigs), so when the shared table is
+    rebuilt is the MAG pipeline owner's decision, made by running LINEAGE_REBUILD_COMMAND."""
+
+
+def _stored_lineage_inputs(P):
+    """The 'inputs' of lineages.stamp.json, or None when the stamp is missing, cut short by a
+    crash (does not parse) or holds no inputs."""
+    if not os.path.exists(P["lineages_stamp"]):
+        return None
+    try:
+        rec = C.read_json(P["lineages_stamp"])
+    except ValueError:
+        return None
+    inputs = rec.get("inputs") if isinstance(rec, dict) else None
+    return inputs if isinstance(inputs, dict) else None
+
+
+def _sig_name(s):
+    return os.path.basename(s.get("path") or "") if isinstance(s, dict) else "absent"
+
+
+def _content_view(v):
+    """A stamp value without its paths: a file signature is (file name, size, mtime_ns), an
+    absent file None, a list keeps its order (one entry per file); anything else as it is."""
+    def one(s):
+        return (_sig_name(s), s.get("size"), s.get("mtime_ns")) if isinstance(s, dict) else s
+    return [one(s) for s in v] if isinstance(v, list) else one(v)
+
+
+def _names_merged(inputs):
+    """Whether a lineage stamp's taxdump names an existing merged.dmp."""
+    td = inputs.get("taxdump") if isinstance(inputs, dict) else None
+    return isinstance(td, list) and any(isinstance(s, dict) and _sig_name(s) == "merged.dmp"
+                                        for s in td)
+
+
+def _input_note(key, old, new):
+    """One differing key of two lineage input stamps, said briefly (table value -> now)."""
+    if key == "version":
+        return f"version (table {old!r}, now {new!r})"
+
+    def sigs(v):
+        return v if isinstance(v, list) else [v]
+    a, b = sigs(old), sigs(new)
+    if [_sig_name(s) for s in a] != [_sig_name(s) for s in b]:
+        return (f"{key} (table: {', '.join(_sig_name(s) for s in a)}; "
+                f"now: {', '.join(_sig_name(s) for s in b)})")
+    return f"{key} (size or mtime changed)"
+
+
+def _lineage_stamp_differences(stored, inputs):
+    """Why a table stamped `stored` is not one made from `inputs`: [] when it is. The one
+    comparison of _refuse_stale_lineages, build_lineages (its `same`) and lineage()'s log line,
+    so the refusal, the CLI and the log agree. It compares CONTENT, as ncbi_taxdump.same_dump
+    does: LINEAGE_VERSION, which keys the stamps hold, the file names per key (nodes + names vs
+    nodes + names + merged differs) and (size, mtime_ns) per file, never the path (code
+    snapshots reach the live tree's files through symlinks: the path is where a file was read,
+    not what it is). A stored stamp whose taxdump names no merged.dmp is never current, even
+    against inputs that name none either: it was made by a resolver that left retired NCBI ids
+    without ranks."""
+    if stored is None:
+        return ["no readable stamp"]
+    keys = list(inputs) + [k for k in stored if k not in inputs]
+    notes = []
+    for k in keys:
+        if (k in stored) != (k in inputs):
+            notes.append(f"{k} ({'only in the table' if k in stored else 'not in the table'}"
+                         f"'s stamp)")
+        elif _content_view(stored[k]) != _content_view(inputs[k]):
+            notes.append(_input_note(k, stored[k], inputs[k]))
+    if not notes and ({k: _content_view(v) for k, v in stored.items()}
+                      != {k: _content_view(v) for k, v in inputs.items()}):
+        notes.append(f"keys differ: table {sorted(stored)}, now {sorted(inputs)}")
+    if not _names_merged(stored) and not any(n.startswith("taxdump ") for n in notes):
+        notes.append("taxdump (the table's stamp names no merged.dmp: retired NCBI taxon ids "
+                     "were left without ranks)")
+    return notes
+
+
+def _refuse_stale_lineages(P, inputs):
+    """Raise LineageTableStale when lineages.tsv exists and its stamp is not current
+    (_lineage_stamp_differences: missing, unreadable, other content, or no merged.dmp). No
+    table: nothing to compare (a new cache), no refusal."""
+    if not os.path.exists(P["lineages"]):
+        return
+    stored = _stored_lineage_inputs(P)
+    notes = _lineage_stamp_differences(stored, inputs)
+    if not notes:
+        return
+    how = (f"`{LINEAGE_REBUILD_COMMAND}` (it re-resolves every REFDB genome with a resolver that "
+           f"reads merged.dmp)")
+    if stored is None:
+        raise LineageTableStale(
+            f"{P['lineages']} has no readable stamp ({P['lineages_stamp']} is missing, cut short "
+            f"or holds no inputs), so it cannot be checked against the current lineage inputs of "
+            f"{C.PRFBA}. Nothing was written. Rebuilding the table is the MAG pipeline owner's "
+            f"decision; the rebuild is {how}.")
+    raise LineageTableStale(
+        f"{P['lineages']} was made from other lineage inputs than the current ones of {C.PRFBA}: "
+        f"{'; '.join(notes)}. No genome is resolved into it and it is not rebuilt here (a rebuild "
+        f"changes rows that step-7/8 selections read, e.g. those of genomes filed under retired "
+        f"NCBI taxon ids). Nothing was written. Rebuilding the table is the MAG pipeline owner's "
+        f"decision; the rebuild is {how}.")
 
 
 def _organism(lin, gid):
     return lin.get("Species") or lin.get("Genus") or lin.get("Family") or str(gid)
 
 
-def build_lineages(gids=None, *, rebuild=False, resolver=None):
+def _sigs_text(sigs):
+    """File signatures (_file_sig) said briefly, for refusals."""
+    if not isinstance(sigs, list):
+        return repr(sigs)
+    return ", ".join(f"{s.get('path')} ({s.get('size')} B, mtime_ns {s.get('mtime_ns')})"
+                     if isinstance(s, dict) else "an absent file" for s in sigs)
+
+
+def _stamp_opened_taxdump(inputs, resolved):
+    """inputs with 'taxdump' set to the files the resolver reports it opened
+    (ResolvedLineages.taxdump, stamped as reported) when they equal by content (_content_view:
+    file names, sizes, mtimes; never paths) the files inputs['taxdump'] names. Otherwise
+    LineageResolverNotMergedAware, before anything is written: the default resolver's child
+    loads its own _common, which reads PRGR_TAXDUMP_DIR at its own import, so it can open
+    another dump than the one the parent's _common (or TAXDUMP) names, and a table's stamp
+    must name the dump its rows come from. A real resolver that reports no files is refused
+    too."""
+    opened = getattr(resolved, "taxdump", None)
+    stamped = inputs.get("taxdump")
+    if isinstance(opened, list) and _content_view(opened) == _content_view(stamped):
+        return {**inputs, "taxdump": opened}
+    said = ("reported no taxdump files" if not isinstance(opened, list) else
+            f"opened {_sigs_text(opened)} "
+            f"({getattr(resolved, 'common', None) or 'its _common'})")
+    raise LineageResolverNotMergedAware(
+        f"the NCBI lineage resolver {said}, but the lineage table's stamp would name "
+        f"{_sigs_text(stamped)} (compared by content: file names, sizes and mtimes). A table's "
+        f"stamp names the dump its rows come from, so the resolved lineages were discarded. "
+        f"Nothing was written.")
+
+
+def build_lineages(gids=None, *, rebuild=False, resolver=None, refuse_changed=False):
     """Fill cache/refdb/lineages.tsv for gids (default: every REFDB genome). Rows already in
-    the table are kept unless rebuild or the lookup inputs changed. Returns {gid: row}."""
+    the table are kept unless rebuild or the stamp is not current (_lineage_stamp_differences:
+    inputs changed in content, or no merged.dmp; then every row is resolved again).
+    refuse_changed (ensure_lineages): an existing table whose stamp is not current raises
+    LineageTableStale instead, before anything is resolved or written. The real resolver
+    (_REAL_RESOLVERS) must read merged.dmp and open the stamp's taxdump files, else
+    LineageResolverNotMergedAware before anything is resolved or written; it then reports the
+    files it opened (ResolvedLineages.taxdump: the default resolver's child loads its own
+    _common), and those are stamped when they equal by content the files the stamp would name,
+    else LineageResolverNotMergedAware before anything is written (_stamp_opened_taxdump; also
+    for any other resolver whose result reports files). A resolver _common that cannot be loaded
+    raises LineageResolverUnavailable before anything is written. Returns {gid: row}."""
     P = _paths()
+    # the inputs (and the stale-table refusal) come before manifest(), which may write the
+    # manifest files: their refusals then hold before anything is written
+    inputs = _lineage_inputs()
+    if refuse_changed and not rebuild:
+        _refuse_stale_lineages(P, inputs)
     want = sorted({str(g) for g in gids} if gids is not None
                   else {r["gid"] for r in manifest()})
-    inputs = _lineage_inputs()
     table = {}
     if not rebuild and os.path.exists(P["lineages"]) and os.path.exists(P["lineages_stamp"]):
-        try:
-            same = C.read_json(P["lineages_stamp"]).get("inputs") == inputs
-        except ValueError:                     # stamp cut short by a crash: rebuild
-            same = False
+        # a stamp cut short by a crash reads as None: not current, rebuild
+        same = not _lineage_stamp_differences(_stored_lineage_inputs(P), inputs)
         rows_now = _whole_rows(C.read_tsv(P["lineages"]))
         if same:
             table = {r["gid"]: r for r in rows_now}
@@ -654,8 +1010,14 @@ def build_lineages(gids=None, *, rebuild=False, resolver=None):
     missing = [g for g in want if g not in table]
     if not missing:
         return table
+    fn = resolver or NCBI_RESOLVER
+    real = fn in _REAL_RESOLVERS
+    if real:
+        _require_merged_resolver(stamp_files=True)
     C.log(f"lineages: resolving {len(missing)} genomes", "refdb")
-    ncbi = (resolver or NCBI_RESOLVER)(sorted({_taxon(g) for g in missing}))
+    ncbi = fn(sorted({_taxon(g) for g in missing}))
+    if real or getattr(ncbi, "taxdump", None) is not None:
+        inputs = _stamp_opened_taxdump(inputs, ncbi)
     truth = _truth_lineages(set(missing))
     gtdb = _gtdb_lineages(set(missing))
     n_truth_diff = 0
@@ -705,21 +1067,65 @@ def _lineage_table_cached(path, mtime_ns, size):
     return {r["gid"]: r for r in _whole_rows(C.read_tsv(path))}
 
 
-def _lineage_table():
+def _lineage_table(*, served=False):
+    """{gid: row} of lineages.tsv ({} when there is none). served (lineage()): check the table's
+    stamp once per table state and log once per process when it is not current."""
     path = _paths()["lineages"]
     if not os.path.exists(path):
         return {}
     st = os.stat(path)
+    if served:
+        _log_if_served_table_stale(path, st)
     return _lineage_table_cached(path, st.st_mtime_ns, st.st_size)
+
+
+#: lineage()'s stamp check: the table states ((path, mtime_ns, size) of lineages.tsv) already
+#: checked, and whether its one log line of this process was written
+_SERVED_CHECK = {"checked": set(), "logged": False}
+
+
+def _log_if_served_table_stale(path, st):
+    """Log (stderr, once per process) that lineage() serves a table whose stamp is not current
+    (_lineage_stamp_differences). No refusal: the readers through lineage() (cluster_merge, the
+    analysis scripts) read the table as it is; ensure_lineages is the gate. The check runs once
+    per state of the TABLE, (path, mtime_ns, size) from the os.stat _lineage_table already made:
+    lineage() runs once per hit, so while the table is unchanged a call costs one set lookup and
+    no stat of lineages.stamp.json. build_lineages writes the table and its stamp together, so a
+    new table state is what makes the stamp be read again; a stamp changed while the table stays
+    as it is goes unseen here until the table changes (ensure_lineages compares the stamp on
+    every call). A check that fails (e.g. LineageResolverUnavailable) is logged as such, never
+    raised, and never as a stale stamp."""
+    s = _SERVED_CHECK
+    if s["logged"]:
+        return
+    key = (path, st.st_mtime_ns, st.st_size)
+    if key in s["checked"]:
+        return
+    s["checked"].add(key)
+    try:
+        notes = _lineage_stamp_differences(_stored_lineage_inputs(_paths()), _lineage_inputs())
+    except Exception as e:                    # noqa: BLE001 (a log-only check)
+        s["logged"] = True
+        C.log(f"lineage: could not check the stamp of {path} ({type(e).__name__}: {e}); its rows "
+              f"are served as they are. Logged once per process.", "refdb")
+        return
+    if notes:
+        s["logged"] = True
+        C.log(f"lineage: serving {path} although its stamp is not that of the current lineage "
+              f"inputs ({'; '.join(notes)}); its rows are read as they are (in a version-1 "
+              f"table the genomes filed under retired NCBI taxon ids have no ranks). ensure_lineages "
+              f"refuses this table; the rebuild is `{LINEAGE_REBUILD_COMMAND}`, the MAG pipeline "
+              f"owner's decision. Logged once per process.", "refdb")
 
 
 _WARNED_MISSING = set()
 
 
 def lineage(gid):
-    """NCBI lineage record of a REFDB genome for select_references (module docstring)."""
+    """NCBI lineage record of a REFDB genome for select_references (module docstring). A table
+    whose stamp is not current is served as it is and logged once per process."""
     g = str(gid)
-    row = _lineage_table().get(g)
+    row = _lineage_table(served=True).get(g)
     tid = _taxon(g) if NUMERIC_GID.match(g) else None
     if row is None:
         if g not in _WARNED_MISSING and len(_WARNED_MISSING) < 20:
@@ -741,12 +1147,28 @@ def lineage(gid):
 
 
 def ensure_lineages(gids, *, resolver=None):
-    """Make sure the lineage table holds every gid (resolving only the missing ones).
-    Returns the number resolved now."""
+    """Make sure the lineage table holds every gid (resolving only the missing ones), in a table
+    made from the current inputs. Returns the number resolved now (0 for no gids, before any
+    check: nothing is read from the table then).
+
+    First, whether or not a gid is missing, an existing table's stamp must be current
+    (_lineage_stamp_differences, the comparison build_lineages uses: LINEAGE_VERSION, the
+    taxdump files the resolver opens with merged.dmp among them, the lookup files; by content,
+    not path): a stamp that differs, names no merged.dmp, is missing or does not parse raises
+    LineageTableStale and nothing is written. Before 2026-12-28 a changed input went unnoticed
+    until a genome was missing and then rebuilt the whole shared table silently; the rebuild is
+    now only LINEAGE_REBUILD_COMMAND, the owner's call. With no table at all (a new cache) the
+    table is built from the gids, as before. The current inputs name the taxdump files the
+    resolver's _common opens, so a _common that cannot be loaded raises
+    LineageResolverUnavailable (nothing written) even when no gid is missing."""
+    gids = {str(g) for g in gids}
+    if not gids:
+        return 0
+    _refuse_stale_lineages(_paths(), _lineage_inputs())
     table = _lineage_table()
-    missing = sorted({str(g) for g in gids} - set(table))
+    missing = sorted(gids - set(table))
     if missing:
-        build_lineages(missing, resolver=resolver)
+        build_lineages(missing, resolver=resolver, refuse_changed=True)
     return len(missing)
 
 

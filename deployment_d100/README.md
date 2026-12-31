@@ -68,7 +68,12 @@ figures, `scratchpad/v3/rerun.py`, which ran over the build's `provenance/*.json
 * cross-phylum: for each merge with >= 2 genomes, genome_id -> NCBI taxon id from
   `prFBA/index.parquet` (rows with NaN taxon_id dropped; this index holds one representative
   genome per unique 16S sequence, so a selected genome that is no sequence's representative
-  stays unresolved), lineage by taxopy on `prFBA/nodes.dmp` + `names.dmp`; a merge needs >= 2
+  stays unresolved), lineage by taxopy on `prFBA/nodes.dmp` + `names.dmp` (the published numbers
+  above; since 2026-12-28 also `merged.dmp`, so a retired taxon id resolves to its current id's
+  lineage, and the three files are those `ncbi_taxdump.taxdump_paths()` of the script's own tree
+  finds: `PRGR_TAXDUMP_DIR` when set, else that tree's root, else `prFBA/`, the same dump the
+  selection, E3 and `write_mapping_provenance.py` read, stamped into the stats JSON as
+  `taxdump`); a merge needs >= 2
   resolved members (else it leaves the denominator); it is bucketed by its full member count
   (2 vs >= 3); it spans phyla when its resolved members carry > 1 distinct non-None phylum.
   `--taxon-source selection` (the taxon_id recorded per selected genome) resolves 1,399 of
@@ -137,7 +142,15 @@ against `synthetic_genomes_54d1150/provenance`: 0 mismatches.
    for the exact-tie pool (selected + species-deduplicated genomes), a set that does not depend
    on gene counts; copying those entries verbatim gives identical answers (and None where the
    shared cache has none). `build_d100.py --tieset` re-checks it at run time and aborts on any
-   query outside the tie set (smoke: 481 and 495 queries, 0 outside).
+   query outside the tie set (smoke: 481 and 495 queries, 0 outside). Since 2026-12-28 the tie
+   set is computed from the hits after the same lineage repair the build runs
+   (`ncbi_taxdump.LineageRepair`: a stored hit under a retired NCBI taxon id with an empty lineage
+   gets its current id's lineage, in memory; the hit file is not rewritten), with the species-dedup
+   key's retired ids mapped through the same `merged.dmp`; the repair's report is the side file's
+   `lineage_repair` key. The dump is `ncbi_taxdump.taxdump_paths()` of the script's tree; no dump or
+   no `merged.dmp` stops the stage before the hits are read and before anything is written. Under
+   the shipped union the pool does not depend on lineages either, so the repair changes which
+   pool member represents a species, not the tie set.
 3. **prefetch**: `prefetch_gene_families.py --hits H --cache <small cache> --workers 8` fetches
    the selected genomes the shared cache lacks (BV-BRC read-only GETs) into the small cache.
 4. **build**: `build_d100.py --tieset ... --hits H --gene-cache <small cache> --out-dir
@@ -268,8 +281,10 @@ Fields: `answered`, `abstained` (+ `abstained_by_flag`), `n_genomes_1/2/3plus` (
 `mean_n_genomes_answered` (the paper's mean), `cross_phylum.{n=2,n>=3}.{cross_phylum,resolved}`
 (the paper's numerators/denominators), `cross_phylum.all_multi.{resolved,multi_genome_merges,
 bacteria_archaea}` (the "1,234 of 1,409" and "18"), `hits_audit` (hits per record), `selection_rule`,
-`provenance_check` (must be 0 mismatched). Compare EmilyKin d100 against `stats_d20/emilykin_gpu.json`
-(published) and codif d100 against `stats_d20/codif_gpu.54d1150.json` (KBase build). Places that
+`provenance_check` (must be 0 mismatched), and since 2026-12-28 `taxdump` (the stamp of the
+`nodes.dmp`/`names.dmp`/`merged.dmp` the cross-phylum census read, `taxid_rule` = `ncbi-merged-v1`;
+a stats file without it was counted without `merged.dmp`). Compare EmilyKin d100 against
+`stats_d20/emilykin_gpu.json` (published) and codif d100 against `stats_d20/codif_gpu.54d1150.json` (KBase build). Places that
 quote the 20-hit numbers: prFBA.tex and prFBA_andrew_voice.tex lines 211, 223, 290, 1072, 1127,
 1134; `presentations/make_deck.py` DEPLOY_N1, XPHYLUM_DEPLOY, KBASE_ASVS/BUILT/ABSTAIN/WS,
 DEPLOY_ASVS and the '20-hit records' footers/notes (lines 249-280, 815-816, 904, 1171-1190,
@@ -373,10 +388,13 @@ description. What it means for these deployments:
 * **Inputs an e3 build needs.**
   * The shared PGFam cache `bvbrc_cache/genome_gene_families.json` (`--pfunc-pgfam-cache`). It is
     streamed and never written. It is NOT the tie-set `--gene-cache`.
-  * The clade catalogue `bvbrc_cache/e3_clade_catalogue.json`. It must match the cache. Otherwise the
-    run stops before selection and prints the rebuild command:
+  * The clade catalogue `bvbrc_cache/e3_clade_catalogue.json` (`CATALOGUE`, else
+    `PRGR_PGFAM_CATALOGUE`; the pipeline passes it to both the union and the vote build). It must
+    match the cache. Otherwise the run stops before selection and prints the rebuild command:
     `/home/freiburger/Documents/py_venv/bin/python /home/freiburger/Documents/prFBA/pfunc_estimator.py rebuild-command`;
-    the rebuild takes ~45 s and 2.7 GB.
+    the rebuild takes ~45 s and 2.7 GB. A catalogue made before the NCBI merged.dmp repair is refused
+    too, and is rebuilt into a new file beside it (`e3_clade_catalogue.ncbi-merged-v1.json`, the
+    command is printed): run the pipeline with `CATALOGUE=<that file>`.
   * The pipeline's `--gene-cache` is the tie-set file, so its prefetch never stales the catalogue.
   * PGFam sets missing from the cache are fetched into `OUT/pfunc/pgfam_fetched.json`
     (`--pfunc-no-fetch` skips this). With every needed genome cached, no network is used.
@@ -716,10 +734,23 @@ $OVERLAY`, `deployment_stats.py` (on the union's audit and hits), and
   donor the vote fetches lands in the overlay and the shared cache is never written.
   `shared_cache_check` afterwards lists anything in the shared cache newer than a stamp taken at the
   start.
-- **Taxdump.** More anchors at `--pfunc-min-n 1` means more family/order fallbacks, so
-  `taxdump_guard` links `nodes.dmp` and `names.dmp` from `/home/freiburger/Documents/prFBA` into the
-  running tree first. `pfunc_estimator` never downloads a taxdump: a missing dump raises
-  `FileNotFoundError` and the build stops.
+- **Taxdump.** More anchors at `--pfunc-min-n 1` means more family/order fallbacks, and since
+  2026-12-28 every build stage (any `PFUNC`, any `CONTENT`) reads the NCBI taxdump with `merged.dmp`
+  (the selection's lineage repair and domain filter, E3, `deployment_stats.py`,
+  `write_mapping_provenance.py`, and in a union build `tieset_gene_cache.py`'s lineage repair).
+  All of them find it with `ncbi_taxdump.taxdump_paths()` of the running tree (`PRGR_TAXDUMP_DIR`
+  when set, else the tree's root), so they read one dump. `taxdump_guard` links `nodes.dmp`,
+  `names.dmp` and `merged.dmp` from `/home/freiburger/Documents/prFBA` into the running tree's
+  root first, and refuses (rc 2) a trio that mixes a tree's own files with the shared tree's: own
+  `nodes.dmp`/`names.dmp` with a missing `merged.dmp`, or all three present with one a link into
+  the shared tree (or resolving into it, or a hard link of the shared tree's file) and another not
+  the shared tree's file. Three files of the tree's own (no link into the shared tree; a link that
+  stays inside the tree counts as its own, also for a worktree nested in the shared tree) are
+  taken as one dump without further checks, and three links to the shared tree's files pass;
+  nothing is linked in either case. It does not look
+  at `PRGR_TAXDUMP_DIR`; with that set, the build stages read that directory instead.
+  `pfunc_estimator` never downloads a taxdump: a missing dump raises an error and the build stops. The align stage reads the shared tree's three files (`edlib_biopython_hits`'
+  absolute paths), checks them before it aligns and stamps them into `method_selection.json`.
 
 **Resources.** The PGFam store grows with the n = 1 anchors and the vote's carriers: about
 29,994 (codiffusion) / 31,003 (EmilyKin) genomes, computed from the union builds' audits, against the

@@ -24,6 +24,21 @@ race). Abstained ASVs (n_selected == 0) get a manifest entry, no genome.
 --selection AUDIT builds from a prebuilt exact audit instead of --hits (skips step 1; an
 'estimated' audit is refused unless --allow-estimated, as in build_synthetic_genomes.py).
 
+Retired NCBI taxon ids (2026-12-28; build_synthetic_genomes.py RETIRED NCBI TAXON IDS): with
+--hits the stored hit lineages of genomes under a retired id are repaired in memory before the
+domain filter and the selection (BSG.selection_hits), and the repair's report goes into the
+audit's and the manifest's _meta.lineage_repair (also for a --limit run, which writes no audit);
+a --selection audit selected from unrepaired lineages is refused (BSG.audit_lineage_check), and
+the manifest then carries the verdict, the audit's current lineage_repair or None, with an audit
+record that is not current kept as lineage_repair_in_audit. Checking a --selection audit without
+a current lineage_repair (every audit made before the fix) reads merged.dmp, so it needs the
+NCBI dump: PRGR_TAXDUMP_DIR when set, else this tree, else the live checkout (only merged.dmp is
+read, but nodes.dmp and names.dmp must sit beside it); without one the run stops before anything
+is written. An --out-dir that holds a build made before the fix (its manifest _meta has no
+lineage_repair), whose lineage_repair is a value the fix never writes (neither None nor a current
+record: BSG.manifest_lineage_ok), or whose manifest exists but cannot be parsed, is refused (BSG.
+lineage_outdir_guard, run before the content and domain out-dir guards): use a new --out-dir.
+
 BV-BRC PATRIC annotation only (since 2026-11-13; no option to include RefSeq): every source
 genome dict, cached or fetched by the warm step, passes through build_synthetic_genomes.
 bvbrc_only (see that module's docstring); the manifest _meta records 'annotation'. Builds made
@@ -55,6 +70,14 @@ carrier or fetches it with an atomic write. The store and the content context re
 through the fork-context pool initializer, as E3's do. Serial and parallel builds are
 byte-identical (tests/test_consensus_vote.py).
 
+--content-key role / string (default pgfam; build_synthetic_genomes.py CONTENT KEY) votes on
+function strings instead of PGFam ids: the parent builds ONE function_strings store (records,
+read-only) before the pool forks, and because that vote has no donor walk the warm step is the
+plain one (the selected genomes). Serial and parallel builds are byte-identical for these keys
+too (tests/test_consensus_vote_strings.py). Before a deployment-scale run,
+--content-function-dry-run lists the records the store lacks, and --content-function-fetch fetches
+them (prepare_function_records.py); without it none is fetched.
+
     python build_synthetic_genomes_parallel.py \
         --hits    /home/freiburger/Documents/EmilyKin/bvbrc_alignment_hits/asv_top20_alignment_hits.json \
         --out-dir /home/freiburger/Documents/EmilyKin/synthetic_genomes \
@@ -75,6 +98,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 
 import build_synthetic_genomes as BSG
+import ncbi_taxdump as NT
 import select_references as S
 
 # ---- worker globals (set per process in _winit) ----
@@ -110,11 +134,16 @@ def _wbuild(task):
         return asv, {"status": "failed", "tier": rec.get("tier"), "error": str(exc)[:300]}, {}
 
 
-def exact_select(hits, gene_cache, gene_tiebreak=True):
-    """Authoritative selection with exact gene-set novelty (BV-BRC PGFam provider)."""
-    provider = S.bvbrc_gene_provider(gene_cache)  # loads the warm 4.5k-genome PGFam cache
+def exact_select(hits, gene_cache, gene_tiebreak=True, provider=None):
+    """Authoritative selection with exact gene-set novelty (BV-BRC PGFam provider).
+
+    `provider` (BSG.selection_provider, --selection-key role/string) selects on function-string
+    keys from the function-record store instead; None keeps the PGFam provider and this run."""
+    provider = provider if provider is not None else S.bvbrc_gene_provider(gene_cache)
+    where = (f"gene cache: {gene_cache}" if getattr(provider, "key", None) is None
+             else f"{provider.key} keys, record index: {provider.store.index}")
     print(f"[select] exact gene-set novelty over {len(hits)} ASVs "
-          f"(gene cache: {gene_cache}) | P3 gene-tiebreak={'on' if gene_tiebreak else 'OFF'} ...", flush=True)
+          f"({where}) | P3 gene-tiebreak={'on' if gene_tiebreak else 'OFF'} ...", flush=True)
     t0 = time.perf_counter()
     # P3: gene-richest-conspecific species-dedup tie-break (fetch-free, from the loaded cache)
     gcf = S.gene_count_from_provider(provider) if gene_tiebreak else None
@@ -170,7 +199,14 @@ def main():
     src.add_argument("--selection", help="a prebuilt exact selection audit to build from (skips selection)")
     ap.add_argument("--allow-estimated", action="store_true",
                     help="(with --selection) permit an audit whose _meta.gene_data is 'estimated'")
-    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--out-dir", required=True,
+                    help="output directory. One that holds a build made before the NCBI "
+                         "merged.dmp fix (its manifest _meta has no lineage_repair), whose "
+                         "lineage_repair is a value the fix never writes (neither None nor a "
+                         "current record), or whose manifest exists but cannot be parsed, is "
+                         "refused: use a new --out-dir; "
+                         "so is one built with other content, selection or domain-filter "
+                         "settings")
     ap.add_argument("--gene-cache", default="bvbrc_cache/genome_gene_families.json",
                     help="warm PGFam cache from prefetch_gene_families.py (exact novelty)")
     ap.add_argument("--genome-cache-dir", default="bvbrc_cache/kbase_genome_cache")
@@ -185,6 +221,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="first N ASVs (smoke test)")
     BSG.add_pfunc_args(ap)
     BSG.add_content_args(ap)
+    BSG.add_selection_args(ap)
     args = ap.parse_args()
 
     out_dir = os.path.abspath(args.out_dir)
@@ -193,8 +230,41 @@ def main():
     # E3 (the default) needs a current clade catalogue: fail now, not after selection/warm
     preflight = BSG.pfunc_preflight(args.pfunc, args.pfunc_catalogue, args.pfunc_pgfam_cache,
                                     allow_stale=args.pfunc_allow_stale_catalogue)
-    BSG.content_outdir_guard(out_dir, args.content)
-    content_pre = BSG.content_preflight(args.content, args.pfunc_pgfam_cache, builder="fast")
+    # no build from before the merged.dmp fix in out_dir: checked FIRST, because such a folder
+    # cannot be continued under any settings (the content and domain guards below would
+    # otherwise advise passing the settings it was built with)
+    BSG.lineage_outdir_guard(out_dir)
+    BSG.content_outdir_guard(out_dir, args.content, key=args.content_key,
+                             sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
+                             pricing=args.content_pricing, selection_key=args.selection_key,
+                             rasttk_steps=BSG.content_rasttk_steps(args),
+                             near_empty=BSG.content_near_empty(args))
+    dom = S.domain_filter_from_args(args)        # None without --domain-filter species
+    if not args.selection:                       # (a --selection audit's mode is checked once read)
+        BSG.domain_outdir_guard(out_dir, args.domain_filter)
+    prep = BSG.function_record_prep(args)        # None without --content-function-fetch / -dry-run
+    content_pre = BSG.content_preflight(args.content, args.pfunc_pgfam_cache, builder="fast",
+                                        key=args.content_key, pfunc_mode=args.pfunc,
+                                        function_dirs=args.content_function_dir,
+                                        function_index=args.content_function_index,
+                                        sources=BSG.CONTENT_SOURCE_SETS[args.content_sources],
+                                        pricing=args.content_pricing,
+                                        catalogue=args.content_catalogue,
+                                        rasttk_steps=BSG.content_rasttk_steps(args),
+                                        near_empty=BSG.content_near_empty(args))
+    # the hit records, read (lineage-repaired, then domain-filtered) ONCE: the dry run, the
+    # tied-genome records and the selection all read these; the repair's report goes into the
+    # audit's and the manifest's _meta.lineage_repair
+    hits, lineage_report = BSG.selection_hits(args, dom) if args.hits else (None, None)
+    if args.content_function_dry_run is not None:
+        return BSG.function_records_dry_run(args, prep, gene_cache=gene_cache,
+                                            gene_tiebreak=not args.no_gene_tiebreak, hits=hits)
+    # the selection's gene key: None for the shipped PGFam provider (--selection-key pgfam)
+    sel_provider = BSG.selection_provider(
+        args.selection_key, function_dirs=args.content_function_dir,
+        function_index=args.content_function_index, hypothetical=args.selection_hypothetical,
+        strict=not args.selection_no_strict,
+        accept=BSG.CONTENT_SOURCE_SETS[args.content_sources])
     if args.selection:
         # ---- 1'. a prebuilt audit (no selection run) ----
         selection_out = os.path.abspath(args.selection)
@@ -205,22 +275,39 @@ def main():
         if gene_data == "estimated" and not args.allow_estimated:
             raise SystemExit("[build] refusing to build from an ESTIMATED selection audit "
                              "(pass --hits for the exact pipeline, or --allow-estimated)")
+        BSG.check_selection_gene_data(gene_data, args.selection_key, *BSG.selection_overlay(args))
+        BSG.check_audit_domain_filter(sel_meta, audit, source=selection_out)
+        # an audit selected from hit lineages made without merged.dmp is refused (whole audit,
+        # before --limit); the verdict (the audit's current repair record, or None) goes into
+        # the manifest, with a non-current audit record kept beside it (BSG.lineage_stamp)
+        lineage_report = BSG.audit_lineage_check(sel_meta, audit, source=selection_out)
+        BSG.domain_outdir_guard(out_dir, S.domain_filter_mode(sel_meta))
         if args.limit:
             audit = {a: audit[a] for a in list(audit)[:args.limit]}
         print(f"[select] prebuilt audit {selection_out} (gene_data={gene_data}, "
               f"{len(audit)} ASVs)", flush=True)
     else:
-        hits = json.load(open(os.path.abspath(args.hits)))
-        if args.limit:
-            hits = {a: hits[a] for a in list(hits)[:args.limit]}
         selection_out = os.path.abspath(args.selection_out) if args.selection_out else (
             os.path.join(os.path.dirname(os.path.abspath(args.hits)), "asv_reference_selection.json"))
-        gene_data = "bvbrc"
+        gene_data = BSG.selection_gene_data(args.selection_key, args.selection_hypothetical,
+                                            *BSG.selection_overlay(args))
+        BSG.check_provider_overlay(sel_provider, args)
         sel_stamp = None      # set once the audit is written (a --limit run writes none)
 
     # ---- 1. exact selection ----
+    if prep is not None and not args.selection and not args.no_gene_tiebreak:
+        prep.before_selection(hits)              # the tied genomes' records (their gene counts)
+    if not args.selection and dom is not None and sel_provider is None:
+        # The PGFam cache this builder reads was warmed by prefetch_gene_families.py on the
+        # UNFILTERED hits; the filter can make other genomes tie (the next hits, once a
+        # contaminant at rank 1 is gone), and the P3 tie-break reads counts from the cache
+        # without fetching. Cover the filtered candidates first, as the serial builder's
+        # exact_selection does, so the two builders select alike. Only the missing ones are fetched.
+        import prefetch_gene_families as PF
+        PF.populate_cache(hits, gene_cache, workers=args.io_workers)
     if not args.selection:
-        audit, summary = exact_select(hits, gene_cache, gene_tiebreak=not args.no_gene_tiebreak)
+        audit, summary = exact_select(hits, gene_cache, gene_tiebreak=not args.no_gene_tiebreak,
+                                      provider=sel_provider)
     if not args.selection and not args.limit:  # only persist the authoritative full audit; preserve any estimated one
         if os.path.exists(selection_out):
             try:
@@ -231,10 +318,18 @@ def main():
                     print(f"[select] backed up prior estimated audit -> {bak}", flush=True)
             except Exception:
                 pass
+        sel_file_meta = {"gene_data": gene_data,
+                         "generated_from": os.path.abspath(args.hits),
+                         "summary": summary}
+        if sel_provider is not None:
+            sel_file_meta["gene_provider"] = {**sel_provider.report(),
+                                              "dirs": sel_provider.store.dirs,
+                                              "index": sel_provider.store.index}
+        sel_file_meta["lineage_repair"] = lineage_report
+        if dom is not None:
+            sel_file_meta["domain_filter"] = dom.report()
         with open(selection_out, "w") as f:
-            json.dump({"_meta": {"gene_data": "bvbrc",
-                                 "generated_from": os.path.abspath(args.hits),
-                                 "summary": summary}, **audit}, f, indent=1)
+            json.dump({"_meta": sel_file_meta, **audit}, f, indent=1)
         sel_stamp = BSG.file_stamp(selection_out)      # the audit as written
         print(f"[select] wrote exact audit -> {selection_out}", flush=True)
 
@@ -243,29 +338,48 @@ def main():
     abstains = {a: {"status": "abstain", "tier": audit[a]["tier"], "flags": audit[a]["flags"],
                     "midas_taxonomy": audit[a].get("midas_taxonomy")}
                 for a in audit if audit[a]["n_selected"] == 0}
+    if prep is not None:                         # the selected, voting and clade genomes' records
+        prep.after_selection(dict(tasks))
     code_files = BSG.PFUNC_PROVENANCE_FILES + [os.path.abspath(__file__)]
-    if content_pre is None:
+    if content_pre is None or args.content_key != BSG.CONTENT_KEY_DEFAULT:
         # ---- 2. warm the genome cache for every selected genome (threaded) ----
+        # (a function-string vote has no donor walk, so the reps are all it reads: warm now)
         warm_cache(gids, cache_dir, args.io_workers)
     os.makedirs(out_dir, exist_ok=True)
     for d in ("genome_objects", "taxonomies", "provenance", "ASVset_taxonomies"):
         os.makedirs(os.path.join(out_dir, d), exist_ok=True)
     # ---- 3a. --pfunc e3: one PGFam store for the whole run, built before the pool forks
     #          (--content vote: the vote's genomes join the same single store pass) ----
-    content_need = BSG.content_required_genomes(dict(tasks)) if content_pre is not None else None
+    # --content-pricing e3 needs the clade members too, which takes the catalogue: prepare_content
+    # loads it once and collects them itself, so the single ensure() pass still happens pre-fork
+    content_need = (BSG.content_required_genomes(dict(tasks), key=args.content_key)
+                    if content_pre is not None and args.content_pricing == "q" else None)
     pfunc, pfunc_meta = BSG.prepare_pfunc(
         dict(tasks), out_dir, mode=args.pfunc, min_n=args.pfunc_min_n, dedup=args.pfunc_dedup,
         pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache),
         catalogue=os.path.abspath(args.pfunc_catalogue), fetch=not args.pfunc_no_fetch,
         fetch_workers=args.pfunc_fetch_workers,
         allow_stale=args.pfunc_allow_stale_catalogue, preflight=preflight,
-        code_files=code_files, extra_genomes=content_need)
+        code_files=code_files,
+        # a function-string vote looks up no PGFam set, so E3's store stays E3's
+        extra_genomes=content_need if args.content_key == BSG.CONTENT_KEY_DEFAULT else None)
     content, content_meta = BSG.prepare_content(
         dict(tasks), out_dir, mode=args.content, pfunc=pfunc,
         pgfam_cache=os.path.abspath(args.pfunc_pgfam_cache), fetch=not args.pfunc_no_fetch,
         fetch_donors=not args.content_no_fetch, fetch_workers=args.pfunc_fetch_workers,
-        need=content_need, code_files=code_files)
-    if content.vote:
+        need=content_need, code_files=code_files, key=args.content_key,
+        function_dirs=args.content_function_dir, function_index=args.content_function_index,
+        sources=BSG.CONTENT_SOURCE_SETS[args.content_sources], pricing=args.content_pricing,
+        content_catalogue=(prep and prep.catalogue) or args.content_catalogue,
+        records_fetched=prep is not None, rasttk_steps=BSG.content_rasttk_steps(args),
+        near_empty=BSG.content_near_empty(args))
+    # Nothing reads the NCBI taxdump past this point, in the parent or in a worker. E3 and the
+    # function-namespace pricing released it when they were prepared; this also covers a
+    # --pfunc kn run whose lineage repair loaded it (a hit under a retired taxon id): the pool
+    # below forks without ncbi_taxdump.load_taxdb's cache holding it (a --domain-filter species
+    # run's TaxdumpDomains keeps its own reference).
+    NT.release_taxdb()
+    if content.vote and content.key == BSG.CONTENT_KEY_DEFAULT:
         # ---- 2'. --content vote: store -> vote/donors -> warm (reps + expected donors) ----
         # the expected donor of a voted family is its rank-0 carrier (the benchmark fetched only
         # those, and every benchmark donor was rank 0); a worker that walks further down loads a
@@ -278,8 +392,15 @@ def main():
         warm_cache(sorted(set(gids) | (donors0 if not args.content_no_fetch else set())),
                    cache_dir, args.io_workers)
     print(f"[build] {len(tasks)} ASVs to build | {len(abstains)} abstain | "
-          f"procs={args.procs} | pfunc={args.pfunc} | content={args.content} | out={out_dir}",
-          flush=True)
+          f"procs={args.procs} | pfunc={args.pfunc} | content={args.content}"
+          + (f" | content-key={args.content_key}"
+             if args.content_key != BSG.CONTENT_KEY_DEFAULT else "")
+          + (f" | content-pricing={args.content_pricing}"
+             if args.content_pricing != BSG.CONTENT_PRICING_DEFAULT else "")
+          + (f" | content-sources={args.content_sources}" if args.content_sources != "bvbrc" else "")
+          + (f" | selection-key={args.selection_key}"
+             if args.selection_key != BSG.SELECTION_KEY_DEFAULT else "")
+          + f" | out={out_dir}", flush=True)
 
     manifest, built, failed = {}, 0, 0
     run_digests, dig_conflicts = {}, set()
@@ -312,12 +433,20 @@ def main():
     man_meta = {"selection": (selection_out if (args.selection or not args.limit)
                               else "(limit run)"),
                 "selection_stamp": sel_stamp,
-                "gene_data": gene_data, "annotation": BSG.ANNOTATION_STAMP,
+                "gene_data": gene_data, "annotation": content.annotation_stamp,
                 "builder": "fast",
                 "n_asvs": len(audit), "built": built,
                 "abstain": len(abstains), "failed": failed,
                 "source_digests": dig_meta, "pfunc": pfunc_meta}
+    BSG.selection_stamp(man_meta, args.selection_key, sel_provider)
+    BSG.domain_stamp(man_meta, sel_meta.get("domain_filter") if args.selection
+                     else (dom.report() if dom is not None else None))
+    # this run's repair (--hits), or the verdict on the prebuilt audit with its own record kept
+    # when that is not current (--selection)
+    BSG.lineage_stamp(man_meta, lineage_report, audit_meta=sel_meta if args.selection else None)
     BSG.content_stamp(man_meta, content, content_meta, manifest.values())
+    if prep is not None:
+        man_meta["function_records"] = prep.report()
     with open(man_path, "w") as f:
         json.dump({"_meta": man_meta, **manifest}, f, indent=1)
     dt = time.perf_counter() - t0

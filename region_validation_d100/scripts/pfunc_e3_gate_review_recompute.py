@@ -8,6 +8,16 @@ clade-prior membership (from the catalogue JSON), the E3 formula, k/n, Brier, an
 (exact midrank Mann-Whitney over all cells, no histogram). Reused (production code, not under
 review): select_references.select_representatives and _norm, score_genecap._select_knobs.
 
+Taxon ids are compared as current NCBI ids on both sides (_common.current_taxid: a retired id maps
+through merged.dmp), in the filter, the source-string detection (source_species_string) and the
+prefix-taxid assertion (n_src_prefix_taxid); the clade catalogue must carry the merged.dmp marker
+(catalogue_taxonomy_refusal) and merged.dmp must exist, or the run is refused before the gate CSV,
+the hits or the PGFam cache are read and before anything is written. Every streamed hit record is
+lineage-repaired in the parent process before a worker sees it (_common.repair_record_lineages: a
+hit under a retired id gets its current id's lineage, the rule of the select_references CLI and of
+score_genecap.load_hits), so the neighbours' species dedup and the BV-BRC species strings follow
+the scorers' lineage rule.
+
 Leakage diagnostics per amplicon: neighbours (incl. reps) that are conspecific with the source
 by NCBI species taxid (catalogue genomes, else catalogue taxa by prefix taxid) or by normalised
 BV-BRC species string; neighbours whose genome had a hit removed by the self-exclusion filter
@@ -26,6 +36,7 @@ sys.path.insert(0, "/home/freiburger/Documents/prFBA/region_validation_d100/scri
 sys.path.insert(0, "/home/freiburger/Documents/prFBA")
 import select_references as SR  # noqa
 import score_genecap as S  # noqa
+import _common as C  # noqa  (current_taxid: the scorer's own module, already imported by S)
 
 # Run 2026-11-12 by the gate's adversarial reviewer (outputs: indep_recompute.json, committed as
 # data/pfunc_e3_gate/review_recompute.json). Set PFUNC_GATE_REVIEW_OUT to a scratch dir to rerun.
@@ -33,12 +44,18 @@ OUT = os.environ.get("PFUNC_GATE_REVIEW_OUT", "/home/freiburger/Documents/prFBA/
 CSV = "/home/freiburger/Documents/prFBA/region_validation_d100/data/pfunc_e3_gate/per_amplicon.csv.gz"
 HITS = "/home/freiburger/Documents/prFBA/region_validation_d100/data/hits/asv_top20_alignment_hits.json"
 CACHE = "/home/freiburger/Documents/prFBA/bvbrc_cache/genome_gene_families.json"
-CATF = "/home/freiburger/Documents/prFBA/bvbrc_cache/e3_clade_catalogue.json"
+# PRGR_PGFAM_CATALOGUE (pfunc_estimator.DEFAULT_CATALOGUE's variable) names another catalogue,
+# e.g. the one rebuilt after catalogue_taxonomy_refusal
+CATF = os.path.abspath(os.environ.get("PRGR_PGFAM_CATALOGUE")
+                       or "/home/freiburger/Documents/prFBA/bvbrc_cache/e3_clade_catalogue.json")
 TAU_X = 0.987
 K, TAU_W, ALPHA, MIN_CLADE, MAXSP = 100, 0.02, 2.0, 3, 100
 LIMIT = int(os.environ.get("LIMIT", "0"))
 WORKERS = int(os.environ.get("WORKERS", "8"))
 VARS = ("kn", "e3s", "e3s_nocs", "e3s_nomc", "e3s_clean")
+# The positive marker of a clade catalogue built with merged.dmp and retired ids mapped
+# (ncbi_taxdump.TAXID_RULE; written out because this script imports the live tree).
+TAXID_RULE = "ncbi-merged-v1"
 
 
 def log(m):
@@ -58,6 +75,32 @@ def taxid_prefix(g):
         return int(str(g).split(".")[0])
     except ValueError:
         return None
+
+
+def rebuilt_catalogue_path(path):
+    """pfunc_estimator.rebuilt_catalogue_path, written out (this script imports the live tree):
+    the new file beside the refused one, '.<TAXID_RULE>' before '.json'."""
+    stem, ext = os.path.splitext(os.path.abspath(path))
+    tag = "." + TAXID_RULE
+    return f"{stem}.2{ext}" if stem.endswith(tag) else f"{stem}{tag}{ext or '.json'}"
+
+
+def catalogue_taxonomy_refusal(cat, path=CATF):
+    """None when the clade catalogue was built with merged.dmp and retired ids mapped (its
+    _meta.taxdump carries taxid_rule == TAXID_RULE and a non-null merged), else the refusal
+    text. A catalogue from before the fix keys a retired-id genome as its own species (or as
+    no species), so the NCBI-conspecific and prior-member counts would mix two id rules. The
+    advice rebuilds into a new file and keeps the old one, as the builders' refusals do."""
+    tx = (cat.get("_meta") or {}).get("taxdump")
+    if isinstance(tx, dict) and tx.get("taxid_rule") == TAXID_RULE and tx.get("merged"):
+        return None
+    new = rebuilt_catalogue_path(path)
+    return ("[review] refusing %s: its _meta.taxdump does not carry taxid_rule == %r with "
+            "merged.dmp (built before the NCBI merged.dmp fix). Rebuild it into a new file, "
+            "keeping this one: pfunc_estimator.py build-catalogue --cache %s --out %s (with the "
+            "fixed code; pfunc_estimator.catalogue_rebuild_command gives the systemd-run form), "
+            "then rerun with PRGR_PGFAM_CATALOGUE=%s. Nothing was written."
+            % (path, TAXID_RULE, CACHE, new, new))
 
 
 def ncbi_sp(g):
@@ -97,12 +140,35 @@ class Prov:
         return s
 
 
+def source_species_string(top, src, src_cur):
+    """The BV-BRC species string of the source: the stored Species of the first hit in
+    ``top`` that is the source genome or of the source's taxon (current NCBI ids on both
+    sides, ``src_cur`` already mapped) and carries one; None when no such hit has one."""
+    for h in top:
+        if str(h["genome_id"]) == src or (src_cur is not None and h.get("taxon_id") is not None
+                                           and C.current_taxid(h["taxon_id"]) == src_cur):
+            s = (h.get("lineage") or {}).get("Species")
+            if s:
+                return s
+    return None
+
+
+def n_src_prefix_taxid(gids, src_cur):
+    """How many genome ids in ``gids`` have a genome-id prefix taxid whose current NCBI id is
+    the source's (``src_cur``, already mapped; None counts nothing): the hard assertion that
+    no neighbour is of the source's taxon, under a retired prefix id too."""
+    return sum(1 for g in gids if src_cur is not None
+               and C.current_taxid(taxid_prefix(g)) == src_cur)
+
+
 def my_exclude(top, src, src_tid, tau):
+    src_cur = C.current_taxid(src_tid)   # both sides as current NCBI ids (merged.dmp)
     kept, removed = [], set()
     for h in top:
         g = str(h["genome_id"])
         t = h.get("taxon_id")
-        if g == src or (src_tid is not None and t is not None and int(t) == src_tid) or h["identity"] >= tau:
+        if g == src or (src_cur is not None and t is not None and C.current_taxid(t) == src_cur) \
+                or h["identity"] >= tau:
             removed.add(g)
             continue
         kept.append(h)
@@ -130,6 +196,7 @@ def work(item):
     key, hr = item
     src, region = key.split("__", 1)
     src_tid = taxid_prefix(src)
+    src_cur = C.current_taxid(src_tid)
     top = hr.get("top20") or []
     kept, removed = my_exclude(top, src, src_tid, TAU_X)
     excl, _nrem = S.exclude_self_record(hr, src, S._src_taxon_id(src), TAU_X)
@@ -196,18 +263,12 @@ def work(item):
 
     # ---- source species (NCBI and BV-BRC string)
     sp_src, fam_src, ord_src = ncbi_ranks(src)
-    src_str = None
-    for h in top:
-        if str(h["genome_id"]) == src or (src_tid is not None and h.get("taxon_id") is not None
-                                           and int(h["taxon_id"]) == src_tid):
-            src_str = (h.get("lineage") or {}).get("Species")
-            if src_str:
-                break
+    src_str = source_species_string(top, src, src_cur)
     src_key = norm_sp(src_str) if src_str else ""
     # ---- hard assertions on the neighbour list
     nb_ids = {g: x for g, x, _, _ in nb}
     hard = {"nb_is_source": sum(1 for g in nb_ids if g == src),
-            "nb_src_prefix_taxid": sum(1 for g in nb_ids if src_tid is not None and taxid_prefix(g) == src_tid),
+            "nb_src_prefix_taxid": n_src_prefix_taxid(nb_ids, src_cur),
             "nb_identity_ge_tau": sum(1 for g, x, _, _ in nb if x is not None and x >= TAU_X)}
     # ---- usable neighbours and flags
     X, Wu, f_cs, f_mc, f_rep = [], [], [], [], []
@@ -347,6 +408,12 @@ def logit_slope(q, y, eps, grid=10000):
 
 def main():
     t0 = time.time()
+    # the catalogue's id rule first: refuse before any heavy read (and before any write)
+    cat = json.load(open(CATF))
+    refusal = catalogue_taxonomy_refusal(cat)
+    if refusal:
+        sys.exit(refusal)
+    C._require_merged()   # merged.dmp of the scorers' dump (MergedDmpMissing), before any read
     # ---- target keys + gate per-amplicon values
     gate = {}
     with gzip.open(CSV, "rt") as fh:
@@ -364,7 +431,6 @@ def main():
                         break
         keys = set(first)
     log("target keys: %d" % len(keys))
-    cat = json.load(open(CATF))
     G["cat_g"] = {g: v for g, v in cat["genomes"].items()}
     G["cat_t"] = {int(t): v for t, v in cat.get("taxa", {}).items()}
     idx = {"family": {}, "order": {}}
@@ -403,11 +469,17 @@ def main():
     recs, ptr = [], 0
     sem = threading.BoundedSemaphore(WORKERS * 16)
 
+    n_repaired = [0]
+
     def feed():
+        # the lineage repair runs HERE, in the parent: a worker that repaired would load
+        # its own copy of the taxdump
         got = 0
         with open(HITS, "rb") as fh:
             for k, v in ijson.kvitems(fh, "", use_float=True):
                 if k in keys:
+                    v, n = C.repair_record_lineages(v)
+                    n_repaired[0] += n
                     sem.acquire()
                     yield (k, v)
                     got += 1
@@ -430,7 +502,8 @@ def main():
             recs.append(rec)
             if i % 2000 == 0:
                 log("%d amplicons, %d cells" % (i, ptr))
-    log("loop done: %d records, %d cells (expected %d)" % (len(recs), ptr, total))
+    log("loop done: %d records, %d cells (expected %d); %d hits under retired taxon ids given "
+        "their current id's lineage" % (len(recs), ptr, total, n_repaired[0]))
     QA, YA, CA, NA, AA = QA[:, :ptr], YA[:ptr], CA[:ptr], NA[:ptr], AA[:ptr]
     res = {"n_records": len(recs), "n_cells": int(ptr), "n_cells_expected_from_csv": total}
     res["skipped"] = [r for r in recs if "skip" in r][:20]

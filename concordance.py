@@ -10,11 +10,22 @@ ASV abundance. NCBI phylum names are normalized to their classic/MiDAS synonyms 
 
 Inputs : asv_top20_hits.json (from hit_amplicons.py), taxonomy.csv (MiDAS ranks + rel_ab)
 Outputs: concordance_by_rank.json, asv_concordance.csv
+
+NCBI taxdump (2026-12-28): the lineages come from taxopy.TaxDb(keep_files=True) on the working
+directory, which taxopy fills by downloading NCBI's taxdump (nodes.dmp, names.dmp AND merged.dmp)
+when nodes.dmp / names.dmp are not there. A working directory that holds nodes.dmp and names.dmp
+but no merged.dmp would load WITHOUT it (taxopy says nothing), and every hit whose taxon id NCBI
+retired would get an empty lineage; load_taxdb() refuses that before taxopy loads anything, and
+refuses a TaxDb loaded with no merged.dmp or an empty one, before anything is written.
+With merged.dmp, taxopy gives a retired id its current id's names. Only a taxon id the dump does
+not hold (taxopy's TaxidError) gets the empty lineage.
 """
 from __future__ import annotations
 import json
+import os
 from pathlib import Path
 import numpy as np, pandas as pd, taxopy
+from taxopy.exceptions import TaxidError
 
 REPO = Path("/home/freiburger/Documents/codiffusion_bioreactor")
 
@@ -40,6 +51,42 @@ def is_placeholder(s):
 RANKS = ["genus", "family", "order", "class", "phylum"]
 
 
+def _refused(nodes, names, cause):
+    """The refusal text of load_taxdb, worded by its cause."""
+    return (f"[concordance] REFUSED: {nodes} and {names} come with {cause}: every hit whose taxon "
+            f"id NCBI retired would get an empty lineage. Put merged.dmp of the SAME NCBI dump "
+            f"beside them, or remove nodes.dmp and names.dmp so taxopy downloads all three. "
+            f"Nothing was written.")
+
+
+def load_taxdb():
+    """taxopy.TaxDb(keep_files=True) on the working directory (downloaded there by taxopy when it
+    holds no nodes.dmp / names.dmp), refused (SystemExit, before any output is written) when it
+    would be, or was, loaded without the retired-id map, because every hit filed under a retired
+    taxon id would then get an empty lineage:
+      * the working directory holds nodes.dmp and names.dmp (so taxopy would load them and
+        download nothing) but no merged.dmp: refused BEFORE the load (taxopy's own test,
+        os.path.isfile, so the several-GB load of a real dump is not paid for a refusal);
+      * the TaxDb loaded no merged.dmp (none was found or downloaded): 'no merged.dmp';
+      * the TaxDb loaded an empty merged.dmp (its retired-id map is empty): 'an empty
+        merged.dmp'."""
+    cwd = os.getcwd()
+    nodes, names, merged = (os.path.join(cwd, f) for f in ("nodes.dmp", "names.dmp", "merged.dmp"))
+    if os.path.isfile(nodes) and os.path.isfile(names) and not os.path.isfile(merged):
+        raise SystemExit(_refused(nodes, names, f"no merged.dmp beside them (none in {cwd}; "
+                                                f"refused before taxopy loads them)"))
+    db = taxopy.TaxDb(keep_files=True)
+    got = getattr(db, "_merged_dmp", None)
+    if got is None:
+        cause = "no merged.dmp (taxopy loaded them without one)"
+    elif not getattr(db, "oldtaxid2newtaxid", None):
+        cause = f"an empty merged.dmp ({got}: no retired taxon id in it)"
+    else:
+        return db
+    raise SystemExit(_refused(getattr(db, "_nodes_dmp", "nodes.dmp"),
+                              getattr(db, "_names_dmp", "names.dmp"), cause))
+
+
 def main():
     hits = json.load(open("asv_top20_hits.json"))
     tax = pd.read_csv(REPO / "model_inputs" / "taxonomy.csv")
@@ -49,15 +96,16 @@ def main():
     for _, r in tax.drop_duplicates(subset=seqcol).iterrows():
         midas[str(r[seqcol])] = {rk: str(r.get(rk.capitalize(), "")) for rk in RANKS}
 
-    # map every top-20 taxon_id -> NCBI lineage ranks
-    db = taxopy.TaxDb(keep_files=True)
+    # map every top-20 taxon_id -> NCBI lineage ranks (WITH merged.dmp: a retired id gets its
+    # current id's names; only an id the dump does not hold gets the empty lineage)
+    db = load_taxdb()
     tids = {int(x["taxon_id"]) for h in hits.values() for x in h["top20"] if x["taxon_id"] is not None}
     lin = {}
     for t in tids:
         try:
             d = taxopy.Taxon(t, db).rank_name_dictionary
             lin[t] = {rk: d.get(rk, "") for rk in RANKS}
-        except Exception:
+        except TaxidError:
             lin[t] = {rk: "" for rk in RANKS}
 
     rows = []

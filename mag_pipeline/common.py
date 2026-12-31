@@ -343,7 +343,8 @@ def _git(*args):
 
 PRFBA_MODULES = ("mag_skani_hits.py", "select_references.py", "build_synthetic_genomes.py",
                  "prefetch_gene_families.py", "mag_read_lca.py",
-                 "pfunc_estimator.py")        # imported by build_synthetic_genomes (build_for_asv)
+                 "pfunc_estimator.py",        # imported by build_synthetic_genomes (build_for_asv)
+                 "ncbi_taxdump.py")           # taxdump + retired taxids (merged.dmp) for all of them
 
 # Modules outside prFBA that its modules import: hashed under 'external_modules' (no git status;
 # they are not in prFBA's repository, so they do not set 'dirty'). build_synthetic_genomes.py

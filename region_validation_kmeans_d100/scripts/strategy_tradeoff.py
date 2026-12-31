@@ -129,6 +129,11 @@ def build_globals():
 
     print("[tradeoff] loading hits + truth, building genus-tier exclude sets ...", flush=True)
     hits = json.load(open(PATHS.hits_json))
+    # hits under retired NCBI taxon ids get their current id's lineage before the
+    # re-selections read them (the benchmark's rule: score_genecap.load_hits)
+    n_repaired = C.repair_hit_lineages(hits)
+    print(f"[tradeoff] {n_repaired} hits under retired taxon ids given their current id's "
+          f"lineage (_common.repair_hit_lineages)", flush=True)
     truth = json.load(open(PATHS.truth_json))
     GENUS = {r: [] for r in REGIONS}
     for key, t in truth.items():

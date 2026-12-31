@@ -8,9 +8,20 @@ manifest, and writes into --genome-dir:
 
   mapping_provenance.json   pipeline commit + script hashes, every input (md5/size/mtime),
                             per-stage method + parameters (alignment scoring, selection knobs,
-                            tier thresholds, abstain rules), environment, and result summaries
+                            tier thresholds, abstain rules), environment, and result summaries;
+                            'taxdump' (ncbi_taxdump.taxdump_stamp) names the NCBI dump whose
+                            merged.dmp gave anchor_taxon_id_current, whenever it was read (any
+                            anchor with a taxon id)
   asv_mapping_summary.csv   one row per ASV (built AND abstained): tier, flags, anchor genome,
-                            every selected source genome, KBase-genome stats, abstain reason
+                            every selected source genome, KBase-genome stats, abstain reason;
+                            anchor_taxon_id is the BV-BRC taxon id as the selection recorded it,
+                            and only when some anchor's id is one NCBI retired (merged.dmp) the
+                            column anchor_taxon_id_current beside it holds every anchor's current
+                            NCBI id (ncbi_taxdump.current_taxid; merged.dmp only), so a run with
+                            no retired anchor writes the same columns as before. merged.dmp comes
+                            from ncbi_taxdump.taxdump_paths() (PRGR_TAXDUMP_DIR, else this tree's
+                            root, else the live prFBA tree); no dump or no merged.dmp refuses the
+                            run (exit 1) before anything is written
   abstained_asvs.csv        every abstained ASV: machine flags + the per-hit exclusion
   abstained_asvs.md         stage/reason evidence + a plain-English explanation
 
@@ -38,6 +49,10 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# a plain import, like P and S: with HERE first on sys.path it is this tree's, unless a process
+# already loaded ANOTHER tree's ncbi_taxdump (then that copy, and that tree's root in
+# taxdump_paths(); edlib_biopython_hits loads its own tree's by path, this script does not)
+import ncbi_taxdump as NT  # noqa: E402  the current NCBI id of a retired taxon id (merged.dmp)
 import pfunc_estimator as P  # noqa: E402
 import select_references as S  # noqa: E402
 
@@ -46,7 +61,21 @@ PIPELINE_SCRIPTS = [
     "select_references.py", "build_synthetic_genomes.py", "build_synthetic_genomes_parallel.py",
     "write_mapping_provenance.py", "upload_kbase_genomes.py", "pfunc_estimator.py",
     "reweight_build_e3.py", "consensus_vote.py",
+    # the function-string vote, its pricing and its records (2026-12-23)
+    "function_strings.py", "pfunc_strings.py", "genome_source.py", "prepare_function_records.py",
+    # the NCBI taxdump trio, retired taxon ids and the hit-lineage format and repair (2026-12-28)
+    "ncbi_taxdump.py",
+    # the RASTtk (local) records of the near-empty BV-BRC genomes (2026-12-28)
+    "rasttk_local_records.py",
 ]
+
+
+def _is_string_vote(content):
+    """True for the stamp of a consensus vote on function strings (--content-key role/string)."""
+    if not P.is_vote_content(content):
+        return False
+    import consensus_vote as CV
+    return CV.content_key_of(content) != CV.KEY_DEFAULT
 
 
 def build_method_text(man_meta):
@@ -54,9 +83,21 @@ def build_method_text(man_meta):
     manifest _meta['annotation']: BV-BRC (PATRIC) annotations for a stamped build, the mixed
     PATRIC + RefSeq text for a build made before the stamp) and the feature-probability
     estimator recorded in _meta['pfunc'] (absent or kn: the original k/n text). A consensus-vote
-    build (_meta['content'] 'VOTE|...') is described as the vote; a union build (no
-    _meta['content']) gets the text it always had."""
+    build (_meta['content'] 'VOTE|...') is described as the vote -- on function strings with the
+    uploader's own texts (upload_kbase_genomes: key, annotation sources, pricing); a union build
+    (no _meta['content']) gets the text it always had."""
     content = (man_meta or {}).get("content")
+    if _is_string_vote(content):
+        import upload_kbase_genomes as U
+        return ("build_synthetic_genomes_parallel.py --content vote "
+                f"{U.string_builder_options(content, (man_meta or {}).get('gene_data'))}: per-ASV "
+                f"{U.string_sources_text(content)} ({content}); the taxonomy, abstention and the "
+                "reps are the exact-tie selection's (bvbrc_to_kbase_genome.LocalGenomeConverter."
+                "create_synthetic_genome on the reps, features replaced), the functions being "
+                f"{U.string_functions_text(content)}, each feature tagged probability = "
+                f"{U.string_probability_text(content, U.pricing_meta(man_meta))}, "
+                "selection_provenance core/accessory over the reps (values no rep carries "
+                "'unknown'), source_genome_count")
     if P.is_vote_content(content):
         return ("build_synthetic_genomes_parallel.py --content vote: per-ASV consensus vote "
                 f"({content}; consensus_vote.py): the identity-weighted share q of the ASV's 16S "
@@ -238,22 +279,38 @@ def _explain(asv, rec, knobs):
     decisions = rec.get("decisions") or []
     stages = Counter(_reason_category(d.get("stage"), d.get("reason")) for d in decisions)
     top = next((d for d in decisions if d.get("rank") == 1), decisions[0] if decisions else {})
+    dom = rec.get("domain_filter") or {}
+    # a filtered record: its hits, best identity and top hit are the ones the filter KEPT
+    if dom.get("hits_dropped"):
+        top = min(decisions, key=lambda d: d.get("rank") or 10**9) if decisions else {}
+    kept = " among the hits the domain filter kept" if dom.get("hits_dropped") else ""
     if "abstain_below_family" in flags or rec.get("tier") == "below":
-        why = (f"Best 16S identity to any BV-BRC reference is {bi:.2%} (top hit: {top.get('organism')}, "
-               f"genome {top.get('genome_id')}), below the family threshold of {knobs['t_family']:.1%}. "
-               f"No reference genome is close enough for a genome-level model, so the pipeline abstains "
-               f"rather than inject another organism's metabolism.")
+        why = (f"Best 16S identity to any BV-BRC reference{kept} is {bi:.2%} (top hit: "
+               f"{top.get('organism')}, genome {top.get('genome_id')}), below the family threshold of "
+               f"{knobs['t_family']:.1%}. No reference genome{' of its domain' if kept else ''} is close "
+               f"enough for a genome-level model, so the pipeline abstains rather than inject another "
+               f"organism's metabolism.")
+        bb = dom.get("best_identity_before")
+        if kept and bb is not None and bb > bi:
+            why += (f" Before the filter its best hit was at {bb:.2%}, a genome of the dropped domain "
+                    f"({dom.get('dropped_domain')}).")
         cat = "below_family_threshold"
     elif "abstain_reliability" in flags:
         parts = ", ".join(f"{n} hit(s) {CATEGORY_TEXT.get(c, c)}" for c, n in stages.most_common())
         why = (f"Best identity {bi:.2%} passes the family floor ({rec.get('tier')} tier), but every one of the "
-               f"{len(decisions)} top-{RECORD_DEPTH} hits failed the reliability gate: {parts}. Top hit "
+               f"{len(decisions)} top-{RECORD_DEPTH} hits{' the domain filter kept' if kept else ''} failed "
+               f"the reliability gate: {parts}. Top hit "
                f"{top.get('organism')} ({top.get('genome_id')}): {top.get('reason')}.")
         cat = stages.most_common(1)[0][0] if stages else "reliability"
     else:
         parts = ", ".join(f"{n}x {c}" for c, n in stages.most_common())
         why = f"No reference survived selection (flags={flags}); exclusion stages: {parts}."
         cat = stages.most_common(1)[0][0] if stages else "unknown"
+    if dom.get("hits_dropped"):
+        why += (f" Before selection the domain filter dropped {dom['hits_dropped']} of its "
+                f"{dom.get('hits_in')} hits, those of {dom.get('dropped_domain')} "
+                f"({dom.get('species_bacteria')} bacterial against {dom.get('species_archaea')} "
+                f"archaeal species among the hits).")
     return cat, why, stages, top
 
 
@@ -293,6 +350,9 @@ def main():
     sel_meta = sel.pop("_meta", {})
     man_meta = manifest.get("_meta", {})
     knobs = dict(S.DEFAULT_KNOBS)
+    dom_mode = S.domain_filter_mode(sel_meta)        # 'none' for every audit made without it
+    gene_data = str(sel_meta.get("gene_data") or "")
+    strings_sel = gene_data.startswith("functions:")
 
     asvs = [a for a in sel if not a.startswith("_")]
     flag_counts = Counter(f for a in asvs for f in (sel[a].get("flags") or []))
@@ -321,6 +381,20 @@ def main():
     abst_cat = Counter(r["reason_category"] for r in abst_rows)
 
     # ---- per-ASV summary (all) ----
+    # anchor_taxon_id stays the BV-BRC id the selection recorded; anchor_taxon_id_current (merged.dmp
+    # only) is added beside it only when some anchor's id is retired, so other CSVs are unchanged
+    anchor_tids = [((sel[a].get("selected") or [{}])[0]).get("taxon_id") for a in asvs]
+    merged, taxdump = {}, None       # taxdump: the stamp of the dump whose merged.dmp was read
+    if any(t is not None for t in anchor_tids):
+        try:
+            paths = NT.taxdump_paths()
+            merged = NT.load_merged(paths[2])
+        except (NT.TaxdumpNotFound, NT.MergedDmpMissing) as exc:
+            raise SystemExit(f"[provenance] REFUSED: {gdir}: {exc}. asv_mapping_summary.csv must "
+                             f"give every anchor's current NCBI taxon id (BV-BRC still files some "
+                             f"genomes under ids NCBI retired). Nothing was written.")
+        taxdump = NT.taxdump_stamp(paths)
+    retired_anchor = any(NT.is_retired(t, merged) for t in anchor_tids)
     sum_rows = []
     for a in asvs:
         rec = sel[a]; m = manifest.get(a, {})
@@ -334,6 +408,8 @@ def main():
             "n_selected": rec.get("n_selected", 0),
             "anchor_genome_id": anchor.get("genome_id"), "anchor_organism": anchor.get("organism"),
             "anchor_identity": anchor.get("identity"), "anchor_taxon_id": anchor.get("taxon_id"),
+            **({"anchor_taxon_id_current": NT.current_taxid(anchor.get("taxon_id"), merged)}
+               if retired_anchor else {}),
             "selected_genome_ids": "|".join(str(s.get("genome_id")) for s in selected),
             "selected_roles": "|".join(str(s.get("role")) for s in selected),
             "selected_confidence": "|".join(str(s.get("confidence")) for s in selected),
@@ -347,6 +423,16 @@ def main():
             "midas_taxonomy": rec.get("midas_taxonomy"),
             "abstain_reason": next((r["explanation"] for r in abst_rows if r["asv"] == a), ""),
         }
+        if dom_mode != S.DOMAIN_FILTER_DEFAULT:      # filtered audits only: other CSVs unchanged
+            d = rec.get("domain_filter") or {}
+            row.update({
+                "domain_filter_decision": d.get("decision"), "domain": d.get("domain"),
+                "species_bacteria": d.get("species_bacteria"),
+                "species_archaea": d.get("species_archaea"),
+                "hits_dropped": d.get("hits_dropped"),
+                "dropped_genome_ids": "|".join(str(h.get("genome_id"))
+                                               for h in d.get("dropped_hits") or []),
+            })
         sum_rows.append(row)
 
     # ---- inputs ----
@@ -386,6 +472,8 @@ def main():
                                                                   "bvbrc_to_kbase_genome.py")),
                      "build_command": args.build_command},
         "inputs": inputs,
+        # the NCBI dump whose merged.dmp gave anchor_taxon_id_current (whenever it was read)
+        **({"taxdump": taxdump} if taxdump is not None else {}),
         "stages": {
             "1_alignment": {
                 "method": args.alignment_method,
@@ -395,17 +483,28 @@ def main():
                 "stats": astats,
                 "code_status_vs_head": _alignment_code_status(args.hits),
             },
-            "2_gene_family_prefetch": {
+            "2_gene_family_prefetch": ({
+                "method": f"none: the selection's gene sets are function-string keys ({gene_data}), read "
+                          "from the function-record store (select_references.function_gene_provider; "
+                          "prepare_function_records.py fetches missing records before the build), so no "
+                          "PGFam gene set is prefetched",
+                # the builders write _meta.gene_provider; select_references.py's own CLI, function_store
+                "gene_provider": sel_meta.get("gene_provider") or sel_meta.get("function_store"),
+            } if strings_sel else {
                 "method": "prefetch_gene_families.py: BV-BRC PGFam gene sets (BV-BRC PATRIC annotation; "
                           "RefSeq features carry no PGFam) for every stage-7 candidate genome "
                           "(cached in bvbrc_cache/genome_gene_families.json); genomes with an empty set are "
                           "16S-only / no assembly and are kept by the union as taxonomic reps flagged gene_set_empty",
                 "unfetchable_candidates": prefetch_gaps,
-            },
+            }),
             "3_selection": {
-                "method": "select_references.py exact-tie de-duplicated union (DEFAULT_KNOBS) with the P3 "
-                          "gene-richest-conspecific species-dedup tie-break; exact gene-set novelty from the "
-                          "BV-BRC PGFam provider (gene_data=bvbrc)",
+                "method": ("select_references.py exact-tie de-duplicated union (DEFAULT_KNOBS) with the P3 "
+                           "gene-richest-conspecific species-dedup tie-break; exact gene-set novelty from "
+                           + (f"the function-string provider (gene_data={gene_data})" if strings_sel
+                              else "the BV-BRC PGFam provider (gene_data=bvbrc)")
+                           + S.domain_filter_text(dom_mode)),
+                **({"domain_filter": sel_meta.get("domain_filter")}
+                   if dom_mode != S.DOMAIN_FILTER_DEFAULT else {}),
                 "selection_mode": "exact-tie", "p3_gene_tiebreak": True, "guarded": False,
                 "gene_data": sel_meta.get("gene_data"),
                 "knobs": knobs,
@@ -413,9 +512,14 @@ def main():
                                     "family": knobs["t_family"], "below_family_abstains": True},
                 "abstain_rules": {
                     "abstain_below_family": f"best identity < t_family ({knobs['t_family']}) -> no genome-level model",
-                    "abstain_reliability": f"every top-{RECORD_DEPTH} hit fails the reliability gate: coverage < cov_min "
+                    "abstain_reliability": f"every top-{RECORD_DEPTH} hit"
+                                           + (" the domain filter kept" if dom_mode != S.DOMAIN_FILTER_DEFAULT else "")
+                                           + " fails the reliability gate: coverage < cov_min "
                                            f"({knobs['cov_min']}) OR |SW - edlib identity| > swed_max ({knobs['swed_max']}) "
                                            f"OR identity < family_floor ({knobs['family_floor']})",
+                    **({"abstain_after_domain_filter": "flag only, beside the rule that abstained: the "
+                        "domain filter had dropped hits of the other domain, and the hits left gave "
+                        "no reference"} if dom_mode != S.DOMAIN_FILTER_DEFAULT else {}),
                 },
                 "summary": sel_meta.get("summary"),
                 "tier_counts": dict(tier_counts), "handful_size_counts": {str(k): v for k, v in sorted(handful.items())},
@@ -424,7 +528,12 @@ def main():
                 "per_asv_audit_fields": "asv_len, best_identity, midas_taxonomy, rel_ab, tier, consensus_family, "
                                         "n_selected, flags, selected[] (genome_id, identity, role, confidence, "
                                         "est_genes, gene_set_empty, equivalent_genomes[]), provenance{}, "
-                                        f"decisions[] (every top-{RECORD_DEPTH} hit: disposition, stage, reason)",
+                                        f"decisions[] (every top-{RECORD_DEPTH} hit: disposition, stage, reason)"
+                                        + ("; with the domain filter, decisions[] holds the hits it kept, and "
+                                           "domain_filter{} (decision, domain, dropped_domain, species_bacteria, "
+                                           "species_archaea, hits_in, hits_dropped, hits_other_domain, "
+                                           "hits_unknown_taxid, dropped_hits[], best_identity_before) the rest"
+                                           if dom_mode != S.DOMAIN_FILTER_DEFAULT else ""),
             },
             "4_synthetic_genome_build": {
                 "method": build_method_text(man_meta),
@@ -477,6 +586,11 @@ def main():
          f"- `abstain_reliability`: every top-{RECORD_DEPTH} hit failed the reliability gate — coverage < {knobs['cov_min']} "
          f"(partial/local alignment), |SW − edlib identity| > {knobs['swed_max']} (method-discordant / possible "
          f"chimera), or identity < family_floor = {knobs['family_floor']}.", "",
+         *([f"Every ASV's hit list went through the domain filter first: its hits of the domain "
+            f"(Bacteria or Archaea) with fewer distinct NCBI species were dropped, equal counts "
+            f"dropping nothing. `abstain_after_domain_filter` marks an abstained ASV that had lost "
+            f"hits that way ({sum(1 for a in asvs if 'abstain_after_domain_filter' in (sel[a].get('flags') or []))} "
+            f"ASVs here).", ""] if dom_mode != S.DOMAIN_FILTER_DEFAULT else []),
          "## Counts by reason", "", "| reason category | n | definition |", "|---|---:|---|"]
     for c, n in abst_cat.most_common():
         L.append(f"| {c} | {n} | {CATEGORY_TEXT.get(c, '')} |")

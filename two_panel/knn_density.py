@@ -26,6 +26,9 @@ def log(m): print("[knn] %s" % m, flush=True)
 df = pd.read_parquet(R + "/index.parquet")
 sub = df[(df.seq_len >= 1400) & (~df.atypical_len)].reset_index(drop=True)
 tids = sorted({int(x) for x in sub.taxon_id.dropna().unique()})
+# SK.lineage is the frozen panel gate (_common._get_taxdb(merged=False): the shipped taxdump
+# without merged.dmp the panel was drawn with, whatever PRGR_TAXDUMP_DIR says), so the
+# asserted count reproduces the clustering input.
 ok = {t for t in tids if SK.lineage(t) is not None}
 clust = (sub.taxon_id.notna() & sub.taxon_id.astype("Int64").isin(ok)).to_numpy()
 want = json.load(open(R + "/kmeans_panel/selection_kmeans.json"))["meta"]["n_clusterable_sequences"]

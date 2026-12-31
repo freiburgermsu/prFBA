@@ -17,7 +17,10 @@ What is scored (per amplicon of region_validation_d100, 67,991 amplicons):
     score_genecap.exclude_self_record(hit_record, src, src_taxid, tau) ->
     select_references.select_representatives(filtered, gene_provider=<slim PGFam store>,
     knobs=score_genecap._select_knobs()) -> score_genecap.score_one(...) for the outcome
-    (the domain argument is left blank so taxopy is never loaded);
+    (the domain argument is left blank, so taxopy is loaded only to repair the lineages of
+    hits under retired NCBI taxon ids: _common.repair_record_lineages, in the parent, on
+    every streamed hit record before a worker sees it, the rule of score_genecap.load_hits
+    and of the select_references CLI);
   * only outcome == 'ok' amplicons are scored (truth present and non-empty, every rep in
     the cache, >= 1 rep, non-empty union);
   * cells = the union U of the reps' PGFams (k/n's support); truth y = 1[f in PGF(source)];
@@ -67,6 +70,7 @@ import ijson
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _common as C  # noqa: E402
 from _common import PATHS  # noqa: E402
 import score_genecap as S  # noqa: E402
 
@@ -624,7 +628,11 @@ def main():
              verify_q=args.verify_q, keep_cells=keep_cells)
     sem = threading.BoundedSemaphore(max(64, args.workers * 16))
 
+    n_repaired = [0]
+
     def feed():
+        # the lineage repair runs HERE, in the parent: a worker that repaired would load
+        # its own copy of the taxdump
         n = 0
         want = set(limit_keys) if limit_keys else None
         for k, v in stream_items(PATHS.hits_json):
@@ -632,6 +640,8 @@ def main():
                 continue
             if want is not None and k not in want:
                 continue
+            v, nr = C.repair_record_lineages(v)
+            n_repaired[0] += nr
             sem.acquire()
             yield (k, v)
             n += 1
@@ -688,9 +698,11 @@ def main():
                 el = time.time() - t_loop
                 log("%d amplicons (%.1f/s), slots %s, cgroup %s"
                     % (n_done, n_done / el, {m: acc[m]["n"] for m in MODES}, cgroup_mem()))
-    log("scoring done: %d amplicons in %.0fs" % (n_done, time.time() - t_loop))
+    log("scoring done: %d amplicons in %.0fs; %d hits under retired taxon ids given their current "
+        "id's lineage" % (n_done, time.time() - t_loop, n_repaired[0]))
     meta["n_selection_keys"] = len(sel_keys)
     meta["n_amplicons_streamed"] = n_done
+    meta["n_hits_lineage_repaired"] = n_repaired[0]   # _common.repair_record_lineages
     meta["selection_keys_without_hit_record"] = len(sel_keys - seen_keys)
     meta["provider_misses"] = len(prov_misses)
     meta["reproduction_vs_gene_capture_cells"] = {"counts": dict(repro), "examples": repro_examples,
@@ -856,8 +868,9 @@ def main():
                       "first, dedup species), clade_members(anchor, exclude source species taxid "
                       "+ source genome); empty-PGFam genomes excluded (empty_as_missing)",
         "e3_genome": "as e3_species with dedup genome (the Stage E/O validated setting)",
-        "hit_exclusion": "score_genecap.exclude_self_record: genome == source OR prefix taxid == "
-                         "source prefix taxid OR identity >= tau",
+        "hit_exclusion": "score_genecap.exclude_self_record: genome == source OR current NCBI "
+                         "taxid (merged.dmp) of the hit == current taxid of the source prefix OR "
+                         "identity >= tau",
         "prior_exclusion": "every catalogue genome of the source's NCBI species taxid, and the source",
         "brier": "pooled mean (q - y)^2 over cells",
         "auroc": "pooled over cells, ties 1/2; point from a 1,000,001-bin histogram "

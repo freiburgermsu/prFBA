@@ -9,7 +9,7 @@
 >    From that single alignment we report, per amplicon, TWO numbers:
 >    - **self-inclusion (primary, realistic):** selection/scoring on the unfiltered hits (source in the DB).
 >    - **self-exclusion (generalization):** post-hoc only — drop hits that are the source organism or a
->      near-identical neighbor (`hit.genome_id == src_genome_id` OR `hit.taxon_id == src_taxon_id` OR
+>      near-identical neighbor (`hit.genome_id == src_genome_id` OR `current(hit.taxon_id) == current(src_taxon_id)` OR
 >      `hit.identity ≥ τ`, τ = 0.987 species threshold; also report τ = 0.995), then re-run the *pure*
 >      `select_references.select_representatives` on the filtered record and re-score — performance as if the
 >      source organism were NOT in the reference set (novel-organism generalization).
@@ -150,7 +150,7 @@ $PY /home/freiburger/Documents/prFBA/select_references.py \
 **Self-exclusion is a configurable cascade; report the whole leakage ladder, headline = strictest (verifiers FINDINGS 1–3,5,6):**
 1. `exact_self` — hit `genome_id == src_genome_id`, **or** hit `md5 ∈ genome_to_md5s[src_genome_id]` (drops *all* operons of the source, multi-copy-safe).
 2. `region_identical` — hit's reference is in `region_amplicon_md5_fanout[src_amplicon_md5]` (genomes byte-identical to the source **within this region's amplicon**, even if their full 16S differs — the leak unique to a hypervariable-region study).
-3. `same_taxon` — hit `taxon_id == src_taxon_id` (other assemblies of the same organism).
+3. `same_taxon` — hit `taxon_id == src_taxon_id` after both are mapped to current NCBI ids through `merged.dmp` (other assemblies of the same organism, also those filed under a retired id; rule `ncbi-merged-v1`, 2026-12-28; before that the raw ids were compared, which kept an own-taxon reference in for 150 of 67,991 sequences).
 4. `near_identical` — hit `identity ≥ τ` (τ = species threshold 0.987, also report 0.995) regardless of id/md5.
 
 For each level, drop matching hits, **re-rank 1..n**, recompute `best_identity = kept[0].identity if kept else 0.0` (0.0 → `below` tier → clean abstain; never `None`), and re-run `select_representatives`. Persist `n_removed_self` and the removed `(genome_id, md5, identity, level)` per amplicon for audit. Emit `selection_noself_<level>.json` for each level; the **headline honest number uses `near_identical`** (the strictest), with `exact_self`/`region_identical`/`same_taxon` as the leakage gradient.
@@ -171,9 +171,9 @@ $PY /home/freiburger/Documents/EmilyKin/16S_validation/scripts/select_excludesel
 
 ## 6. Accuracy metrics (definitions; include/exclude-self)
 
-**The one comparability rule.** Truth and predicted lineages are **both** resolved through the *same* `edlib_biopython_hits.lineage_for(taxon_id)` (taxopy + prFBA taxdump), which builds `Kingdom = superkingdom or kingdom or domain`. Under modern NCBI, `Kingdom→'Pseudomonadati'` for bacteria — fine, because both sides use the identical function. Never compare against hand-written name strings. Normalize both sides with `select_references._norm` (strips `Candidatus`/`Ca.`/`midas_`, casefolds) before `==`.
+**The one comparability rule.** Truth and predicted lineages are **both** resolved through the *same* `edlib_biopython_hits.lineage_resolver()` (taxopy + prFBA taxdump with merged.dmp; `_common.lineage_for` in the scorers), which builds `Kingdom = superkingdom or kingdom or domain`. Under modern NCBI, `Kingdom→'Pseudomonadati'` for bacteria — fine, because both sides use the identical function. Never compare against hand-written name strings. Normalize both sides with `select_references._norm` (strips `Candidatus`/`Ca.`/`midas_`, casefolds) before `==`.
 
-**Truth.** Per amplicon, `src_taxon_id = int(src_genome_id.split('.')[0])`, `truth = lineage_for(src_taxon_id)`. Persist `benchmark_truth.json`: `{ampliconKey: {src_genome_id, src_taxon_id, region, domain, truth_lineage{7 ranks}}}`. Non-numeric/MAG source ids → all-None lineage → **excluded from the benchmark** (unscoreable, logged, not a failure).
+**Truth.** Per amplicon, `src_taxon_id = int(src_genome_id.split('.')[0])`, `truth = lineage_for(src_taxon_id)`, with the taxdump read with `merged.dmp` so that a retired id gets the lineage of the id it was merged into (2026-12-28). The k-means and random panels' truth files take the manifest taxid instead of the prefix (109 and 113 of their sources have a retired prefix); the scorers map the prefix to its current id. Persist `benchmark_truth.json`: `{ampliconKey: {src_genome_id, src_taxon_id, region, domain, truth_lineage{7 ranks}}}`. Non-numeric/MAG source ids → all-None lineage → **excluded from the benchmark** (unscoreable, logged, not a failure).
 
 **Ranks.** `SCORED = [Phylum,Class,Order,Family,Genus,Species]`; Kingdom is a sanity gate.
 
@@ -231,7 +231,7 @@ rank_correct(truth_v, pred_v):
 Recall is reported as `100·i/t`; the other three guard against recall being gamed by selecting more genomes.
 
 **Two modes (verifier FINDING 6 — exclude at organism level, not just genome_id).**
-- **`exclude_source` (PRIMARY, honest):** `R_eff = R \ {reps with taxon_id == src_taxon_id}` (and optionally the `near_identical` set), **not** merely `genome_id == g*`. Removing only the exact genome_id leaves near-identical sisters in, inflating recall to ~1.0 and falsely labeling it generalization.
+- **`exclude_source` (PRIMARY, honest):** `R_eff = R \ {reps with current(taxon_id) == current(src_taxon_id)}` (current NCBI ids through `merged.dmp`) (and optionally the `near_identical` set), **not** merely `genome_id == g*`. Removing only the exact genome_id leaves near-identical sisters in, inflating recall to ~1.0 and falsely labeling it generalization.
 - **`include_source` (diagnostic ceiling):** `R_eff = R`.
 
 **Edge outcomes (every cell classified, never silently dropped):** `truth_empty` (T=∅, 16S-only genome) → all NaN, **excluded from means**; `no_amplicon` (region absent in this copy) → tracked separately; `abstained` (n_selected=0) → recall/F1/Jaccard=0, precision NaN; `source_only` (only rep was self) → recall 0; `pred_empty` (all reps gene-less) → recall 0; **`pgfam_missing` (any rep's fetch failed) → poison the whole cell** (flag, exclude from denominators — do not silently shrink P, which would inflate precision, verifier FINDING 6).

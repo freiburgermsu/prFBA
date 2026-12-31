@@ -1041,7 +1041,7 @@ def test_T17_d100_pipeline_vote_build_stage(tmp_path):
     for g in ("1.1", "2.1"):
         (shared / f"{g}.json").write_text("{}")
     before = {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in shared.iterdir()}
-    for n_ in ("nodes.dmp", "names.dmp"):                 # already present: nothing is linked
+    for n_ in ("nodes.dmp", "names.dmp", "merged.dmp"):   # already present: nothing is linked
         (tmp_path / n_).write_text("x")
     stub = d / "pipe_stub.sh"
     txt = open(PIPE).read()
@@ -1678,7 +1678,7 @@ def _vote_stage(tmp_path, git=False, commit_stub=True, remote=True):
     shared.mkdir()
     for g in ("1.1", "2.1"):
         (shared / f"{g}.json").write_text("{}")
-    for n_ in ("nodes.dmp", "names.dmp"):
+    for n_ in ("nodes.dmp", "names.dmp", "merged.dmp"):
         (tmp_path / n_).write_text("x")
     stub = d / "pipe_stub.sh"
     stub.write_text(open(PIPE).read().replace(

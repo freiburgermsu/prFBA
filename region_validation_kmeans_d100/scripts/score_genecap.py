@@ -11,12 +11,21 @@ cell, TWO numbers under two ``self_mode`` values:
   * ``exclude_0.987``  -- honest generalization (novel-organism).  P is rebuilt
                           from a SELF-EXCLUSION RE-SELECTION: drop top-hits whose
                           ``genome_id == src_genome_id`` OR ``taxon_id ==
-                          src_taxon_id`` OR ``identity >= tau`` (tau = 0.987, the
+                          src_taxon_id`` (both as current NCBI ids: a retired id
+                          maps through merged.dmp, ``_common.current_taxid``)
+                          OR ``identity >= tau`` (tau = 0.987, the
                           species threshold), re-rank 1..n, recompute
                           ``best_identity`` (0.0 if nothing survives -> clean
                           abstain, never None), and re-run the PURE
                           ``select_references.select_representatives`` on the
                           filtered record.  P is the union of those reps' PGFams.
+                          The hits are lineage-repaired on load (``load_hits``:
+                          a hit under a retired taxon id gets its current id's
+                          lineage, as in the include selection), and an include
+                          selection without the repair stamp, or stamped with
+                          another dump, is refused before the PGFam cache and
+                          the hits are loaded and before anything is written
+                          (``_common.selection_repair_refusal``).
 
 Every cell / long-form row carries a ``self_mode`` column, so the include->exclude
 drop is the leakage / generalization gap (figure F11 territory).
@@ -181,29 +190,42 @@ def load_cache_keys(path):
 
 
 def load_hits(path):
-    """Load the per-amplicon top-hit records (ampliconKey -> record), or {}."""
+    """Load the per-amplicon top-hit records (ampliconKey -> record), or {}.
+
+    The lineages of hits under retired NCBI taxon ids are repaired in memory as they
+    are loaded (``_common.repair_hit_lineages``, the rule of the select_references CLI
+    that built the include selection), so the exclude re-selection follows the include
+    selection's lineage rule; every other hit is returned as stored."""
     if not C.done(path):
         return {}
     with open(path) as fh:
         hits = json.load(fh)
-    return {k: v for k, v in hits.items() if k != "_meta" and isinstance(v, dict)}
+    hits = {k: v for k, v in hits.items() if k != "_meta" and isinstance(v, dict)}
+    n_repaired = C.repair_hit_lineages(hits)
+    if n_repaired:
+        print(f"[score_genecap] {n_repaired} hits under retired taxon ids given their "
+              f"current id's lineage (_common.repair_hit_lineages)", file=sys.stderr)
+    return hits
 
 
 def best_nonself_identity(hit_record, src_gid, src_tid):
     """Best identity among non-self top hits of one record, or None.
 
     'Non-self' = a hit whose ``genome_id`` differs from the source genome_id AND
-    whose ``taxon_id`` differs from the source taxon_id (organism-level).
+    whose ``taxon_id`` differs from the source taxon_id (organism-level), both
+    taxon ids as current NCBI ids (merged.dmp), the rule of ``exclude_self_record``.
+    ``src_tid`` is one id or a set of ids.
     """
     if not hit_record:
         return None
+    src_set = C.taxid_set(src_tid)
     best = None
     for h in hit_record.get("top20", []) or []:
         hid = str(h.get("genome_id")) if h.get("genome_id") is not None else None
         htid = h.get("taxon_id")
         if hid is not None and hid == src_gid:
             continue
-        if src_tid is not None and htid is not None and int(htid) == src_tid:
+        if src_set and htid is not None and C.current_taxid(htid) in src_set:
             continue
         ident = h.get("identity")
         if ident is None:
@@ -248,9 +270,10 @@ def domain_for(taxon_id):
     if taxon_id in _DOMAIN_CACHE:
         return _DOMAIN_CACHE[taxon_id]
     dom = None
+    import taxopy
+    taxdb = C._get_taxdb()   # outside the guard: a missing dump file raises, never domain None
     try:
-        import taxopy
-        rd = taxopy.Taxon(int(taxon_id), C._get_taxdb()).rank_name_dictionary
+        rd = taxopy.Taxon(int(taxon_id), taxdb).rank_name_dictionary
         dom = rd.get("domain") or rd.get("superkingdom")
     except Exception:
         dom = None
@@ -280,11 +303,18 @@ def exclude_self_record(hit_record, src_gid, src_tid, tau=TAU):
     nothing survives -> a clean 'below' abstain in select_representatives, never
     None which would crash ``_tier``).  Returns (record, n_removed).
 
+    Taxon ids are compared as current NCBI ids on BOTH sides
+    (``_common.current_taxid``: a retired id maps through merged.dmp), so a hit of
+    the source's own taxon filed under a retired id is dropped too.  ``src_tid`` is
+    one id (int, as ``_src_taxon_id`` returns it) or a set of ids; None -> no taxon
+    match.  The stored hit lineages are not touched.
+
     The pipeline RUN is never altered: this is a pure post-hoc transform of the
     SAME hits, exactly the in-memory ``exclude_self -> select_representatives``
     path mandated by DESIGN Section 5.4 (no JSON-rewriter, no re-alignment).
     """
     top = hit_record.get("top20", []) or []
+    src_set = C.taxid_set(src_tid)
     kept = []
     for h in top:
         hid = str(h.get("genome_id")) if h.get("genome_id") is not None else None
@@ -292,7 +322,7 @@ def exclude_self_record(hit_record, src_gid, src_tid, tau=TAU):
         ident = h.get("identity")
         if hid is not None and hid == src_gid:
             continue
-        if src_tid is not None and htid is not None and int(htid) == src_tid:
+        if src_set and htid is not None and C.current_taxid(htid) in src_set:
             continue
         if ident is not None and ident >= tau:
             continue
@@ -737,7 +767,17 @@ def run(force=False):
     if not C.done(PATHS.selection_out):
         raise SystemExit(f"[score_genecap] missing selection: {PATHS.selection_out}")
 
-    selection = load_selection(PATHS.selection_out)
+    # The include selection's lineage-repair stamp (and its dump), before the PGFam cache
+    # and the hits are loaded and before any output is written: include is scored from
+    # the selection as stored, exclude from hits load_hits repairs, so a selection made
+    # before the merged.dmp fix (or from another dump) would mix two lineage rules.
+    with open(PATHS.selection_out) as fh:
+        selection = json.load(fh)
+    refusal = C.selection_repair_refusal(selection.get("_meta"), PATHS.selection_out,
+                                         "score_genecap")
+    if refusal:
+        raise SystemExit(refusal)
+    selection = {k: v for k, v in selection.items() if k != "_meta"}   # = load_selection
     cache_keys = load_cache_keys(PATHS.pgfam_cache)
     # One namespace for truth + predicted reps (apples-to-apples).  We never let
     # it fetch live here: every genome we query is pre-checked against cache_keys.

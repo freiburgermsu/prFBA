@@ -789,6 +789,20 @@ def string_builder_options(content, gene_data):
     return out
 
 
+def pgfam_vote_builder_options(pfunc_meta):
+    """The builder flags of a PGFam vote build, as its manifest _meta['pfunc'] declares them:
+    '--content-key pgfam' and its --pfunc, with --e3-n1 when E3 priced it. All are named: since
+    2026-12-30 a vote build with no --content-key is the role vote and --e3-n1 defaults to off,
+    so a bare '--content vote' describes another build (write_mapping_provenance
+    .build_method_text prints the same text)."""
+    pfm = pfunc_meta or {}
+    out = "--content-key pgfam" + {P.ESTIMATOR_NAME: " --pfunc e3", "kn": " --pfunc kn"}.get(
+        pfm.get("estimator"), "")
+    if pfm.get("estimator") == P.ESTIMATOR_NAME:
+        out += f" --e3-n1 {P.e3_n1_of(pfm)}"
+    return out
+
+
 def relative_external_data(gid, source):
     """The KBase ExternalDataUnit of one source relative of a function-string genome."""
     what = "relative that carries voted functions the reference genomes do not (consensus vote): "
@@ -892,7 +906,9 @@ def ws_provenance(asv, sel, prov, commit, hits_path, sel_path, gdir, pfunc_meta=
         out[0]["method_params"][0]["feature_probability"] = fp
     if is_vote_build(content):
         out[0]["method"] += (f" --content vote {string_builder_options(content, gene_data)}"
-                             if strings else " --content vote") + " (consensus_vote.py)"
+                             if strings else
+                             f" --content vote {pgfam_vote_builder_options(pfunc_meta)}"
+                             ) + " (consensus_vote.py)"
         out[0]["method_params"][0]["gene_content"] = content
         applied = vote_applied(entry_content)
         out[0]["method_params"][0]["gene_content_applied"] = (

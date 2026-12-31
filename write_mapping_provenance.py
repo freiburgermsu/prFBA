@@ -99,15 +99,12 @@ def build_method_text(man_meta):
                 "selection_provenance core/accessory over the reps (values no rep carries "
                 "'unknown'), source_genome_count")
     if P.is_vote_content(content):
-        # the key and --pfunc are named: since 2026-12-30 a vote build with no --content-key is
-        # the function-string (role) vote, so the PGFam vote is no longer the bare default
-        pfm = (man_meta or {}).get("pfunc") or {}
-        pf = {"E3": " --pfunc e3", "kn": " --pfunc kn"}.get(pfm.get("estimator"), "")
-        if pfm.get("estimator") == P.ESTIMATOR_NAME:
-            # named: the builders' --e3-n1 default is off since 2026-12-30 (on before)
-            pf += f" --e3-n1 {P.e3_n1_of(pfm)}"
-        return ("build_synthetic_genomes_parallel.py --content vote --content-key pgfam"
-                f"{pf}: per-ASV consensus vote "
+        # the key, --pfunc and (E3) --e3-n1 are named: since 2026-12-30 a vote build with no
+        # --content-key is the function-string (role) vote and --e3-n1 defaults to off, so the
+        # PGFam vote is no longer the bare default (the uploader's provenance uses the same text)
+        import upload_kbase_genomes as U
+        return ("build_synthetic_genomes_parallel.py --content vote "
+                f"{U.pgfam_vote_builder_options((man_meta or {}).get('pfunc'))}: per-ASV consensus vote "
                 f"({content}; consensus_vote.py): the identity-weighted share q of the ASV's 16S "
                 "neighbours (first 100 hits, stage 0, one per species, w = exp(-(id1 - id)/0.02)) "
                 "whose BV-BRC PGFam set holds each family; families with q >= 0.5 enter with the "

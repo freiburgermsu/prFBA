@@ -395,3 +395,36 @@ def test_the_role_cli_default_is_the_priced_role_vote_with_p_1_at_n_1(rworld, mo
     assert set(probs(jl(rworld["tmp"] / "d" / "asv_r1.json"))) == {1.0}
     assert meta["content_meta"]["pricing_estimator"]["e3_n1"] == "off"
     assert "p = 1" in meta["pfunc"]["gating_rule"]
+
+
+def test_a_pgfam_vote_upload_names_the_flags_its_mapping_provenance_names():
+    """Review 2026-12-30 (F1): since the role key and --e3-n1 off became the defaults, a bare
+    '--content vote' in the KBase provenance 'method' describes another build. A PGFam vote
+    object names --content-key pgfam, its --pfunc and (E3) its --e3-n1, the same text
+    write_mapping_provenance.build_method_text prints for the build."""
+    UW = TCV._worktree_module("upload_kbase_genomes")
+    WMP = TCV._worktree_module("write_mapping_provenance")
+    s = {"selected": [{"genome_id": "1.1", "organism": "o", "identity": 0.99, "role": "anchor",
+                       "taxon_id": 1}], "tier": "species", "best_identity": 0.99, "flags": [],
+         "asv_len": 400}
+    prov = {"pipeline": {"git": {"commit": "c"}}}
+    ann = BSG.ANNOTATION_STAMP
+    for pm, rule, want in (
+            (P.estimator_metadata(content=CV.rule_id("e3", e3_n1="on"), e3_n1="on"),
+             CV.rule_id("e3", e3_n1="on"), "--content-key pgfam --pfunc e3 --e3-n1 on"),
+            (P.estimator_metadata(content=CV.rule_id("e3", e3_n1="off"), e3_n1="off"),
+             CV.rule_id("e3", e3_n1="off"), "--content-key pgfam --pfunc e3 --e3-n1 off"),
+            (P.estimator_metadata(mode="kn"), CV.rule_id("kn"), "--content-key pgfam --pfunc kn")):
+        assert UW.pgfam_vote_builder_options(pm) == want
+        for ec in ({"applied": True}, {"applied": False, "reason": "no usable neighbour (x)"}):
+            m = UW.ws_provenance("a", s, prov, "c", "h", "s", "/g", pfunc_meta=pm, annotation=ann,
+                                 content=rule, entry_content=ec,
+                                 donor_genomes=["1.1"] if ec["applied"] else None)[0]["method"]
+            assert m.endswith(f"build_synthetic_genomes_parallel.py --content vote {want} "
+                              "(consensus_vote.py)"), m
+        wm = WMP.build_method_text({"pfunc": pm, "annotation": ann, "content": rule})
+        assert wm.startswith(f"build_synthetic_genomes_parallel.py --content vote {want}: "), wm
+    # a union build's method is unchanged (no vote flags)
+    pu = P.estimator_metadata()
+    mu = UW.ws_provenance("a", s, prov, "c", "h", "s", "/g", pfunc_meta=pu, annotation=ann)[0]
+    assert "--content" not in mu["method"]

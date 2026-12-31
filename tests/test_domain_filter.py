@@ -1257,6 +1257,7 @@ def test_the_dry_run_lists_the_tied_genomes_of_the_filtered_hits(tmp_path, monke
             "--gene-cache", w["pgfam"], "--genome-cache-dir", w["cache"], "--pfunc", "kn",
             "--pfunc-pgfam-cache", w["pgfam"], "--pfunc-catalogue", w["catalogue"],
             "--pfunc-no-fetch", "--content", "vote", "--content-key", "role",
+            "--content-pricing", "q",
             "--selection-key", "role", "--content-function-dir", w["records"],
             "--content-function-index", w["index"], "--content-function-dry-run", str(listing),
             "--domain-filter", "species", "--domain-map", w["map"],

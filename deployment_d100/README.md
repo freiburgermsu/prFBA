@@ -666,6 +666,19 @@ pricing at **every** selection size, a single source genome included, on 2026-12
 Both depth-100 deployments are rebuilt with it. The rule and the fallbacks are in the root
 `README.md` ("Gene content of the synthetic genomes: the consensus vote").
 
+**The vote's key (2026-12-30).** `CONTENT_KEY` is the vote's `--content-key`: `role` (the
+function strings) by default since 2026-12-30, when Andrew made the function-string vote the
+default; `pgfam` is the PGFam vote this section was written for, and `run_codif_vote_d100.sh` /
+`run_emilykin_vote_d100.sh` pin `CONTENT_KEY=pgfam`. The script resolves `CONTENT_KEY`,
+`CONTENT_PRICING` and `PFUNC` as the builders do (`build_synthetic_genomes.resolve_content_defaults`):
+a role vote is `CONTENT_PRICING=e3 PFUNC=kn`, a PGFam vote `CONTENT_PRICING=q PFUNC=e3`, and passes
+all three to the builder. `FUNCTION_DIRS` (':'-separated), `FUNCTION_INDEX` and `CONTENT_CATALOGUE`
+name the function-string store (default: the builders', i.e. the installed
+`bvbrc_cache/function_strings/` of the tree that runs). With a function-string key the PGFam cache and
+catalogue are not checked here: the builder checks the store before anything is written. The dataset
+name then says "function-string (role) consensus-vote gene content". `kbase_upload_vote_d100.sh` still
+accepts only PGFam vote builds.
+
 **What is rebuilt and what is not.** Only the build stage runs. The alignment and the selection stay
 the union builds': the vote build reads their audit, so gene content is the only difference.
 
@@ -705,8 +718,9 @@ $OVERLAY`, `deployment_stats.py` (on the union's audit and hits), and
   `STAGE=all` or `align` stops with rc 2 and says to pass `CONTENT=union`; `run_codif_d100.sh` and
   `run_emilykin_d100.sh` (the union builds) export `CONTENT=union`.
 - `CONTENT=vote` is accepted **only** with `STAGE=build`, a non-empty `SELECTION_IN`, an existing
-  PGFam cache and clade catalogue, and an absolute `OVERLAY` that is neither the shared cache nor a
-  file. A non-empty `SYN` aborts, naming `PFUNC` and `CONTENT`.
+  PGFam cache and clade catalogue (`CONTENT_KEY=pgfam`), and an absolute `OVERLAY` that is neither the
+  shared cache nor a file. A non-empty `SYN` aborts, naming `PFUNC` and `CONTENT`. `CONTENT=union`
+  refuses a `CONTENT_KEY` other than `pgfam` and a `CONTENT_PRICING` other than `q`.
 - `build_d100.py` refuses `--content vote` into a non-empty `--out-dir` ("Nothing was written.") and
   refuses `--tieset` with it.
 - **The overlay is a directory of its own** (review 2026-12-17). `OVERLAY` must end in

@@ -75,7 +75,7 @@ def _is_string_vote(content):
     if not P.is_vote_content(content):
         return False
     import consensus_vote as CV
-    return CV.content_key_of(content) != CV.KEY_DEFAULT
+    return CV.content_key_of(content) in CV.STRING_KEYS
 
 
 def build_method_text(man_meta):
@@ -99,7 +99,12 @@ def build_method_text(man_meta):
                 "selection_provenance core/accessory over the reps (values no rep carries "
                 "'unknown'), source_genome_count")
     if P.is_vote_content(content):
-        return ("build_synthetic_genomes_parallel.py --content vote: per-ASV consensus vote "
+        # the key and --pfunc are named: since 2026-12-30 a vote build with no --content-key is
+        # the function-string (role) vote, so the PGFam vote is no longer the bare default
+        pf = ((man_meta or {}).get("pfunc") or {}).get("estimator")
+        pf = {"E3": " --pfunc e3", "kn": " --pfunc kn"}.get(pf, "")
+        return ("build_synthetic_genomes_parallel.py --content vote --content-key pgfam"
+                f"{pf}: per-ASV consensus vote "
                 f"({content}; consensus_vote.py): the identity-weighted share q of the ASV's 16S "
                 "neighbours (first 100 hits, stage 0, one per species, w = exp(-(id1 - id)/0.02)) "
                 "whose BV-BRC PGFam set holds each family; families with q >= 0.5 enter with the "

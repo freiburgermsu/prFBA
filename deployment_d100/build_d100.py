@@ -44,7 +44,10 @@ In e3 mode the E3 store is built in the parent before the merge pool forks, so p
 gc.freeze() also covers it; this file's sha256 joins the manifest's _meta.pfunc code record.
 
 Gene content: --content {union,vote} (default vote since 2026-12-20, build_synthetic_genomes.
-CONTENT_DEFAULT) and --content-no-fetch pass through as well. A tie-set (union) build must pass
+CONTENT_DEFAULT), --content-key (default role for a vote since 2026-12-30, priced by
+--content-pricing e3 with --pfunc kn; --content-key pgfam for the PGFam vote, priced by --pfunc;
+build_synthetic_genomes.resolve_content_defaults), the function-store flags and --content-no-fetch
+pass through as well. A tie-set (union) build must pass
 --content union explicitly: --content vote, the default included, REFUSES --tieset (the tie-set guard
 certifies the small cache only for the union build; nothing is written): build a vote set from
 the union's audit with --selection AUDIT --content vote (no selection runs, no tie-set). It also

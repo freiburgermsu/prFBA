@@ -298,7 +298,7 @@ def rasttk_reps_of(entry_content):
 def is_string_build(content):
     """True for the stamp of a consensus vote on function strings (--content-key role / string);
     False for a union build and for the PGFam vote."""
-    return is_vote_build(content) and CV.content_key_of(content) != CV.KEY_DEFAULT
+    return is_vote_build(content) and CV.content_key_of(content) in CV.STRING_KEYS
 
 
 def annotated_by_text(sources):
@@ -773,8 +773,9 @@ def string_builder_options(content, gene_data):
         out += f" --content-rasttk-steps {'+'.join(steps)}"
     if CV.content_near_empty_of(content) != CV.NEAR_EMPTY_DEFAULT:
         out += f" --content-near-empty {CV.content_near_empty_of(content)}"
-    if CV.content_pricing_of(content) != "q":
-        out += " --content-pricing e3"
+    # always named: the builders' default for a function-string key is e3 since 2026-12-30 and
+    # was q before, so a flag left out would describe another build to a reader of either era
+    out += f" --content-pricing {'q' if CV.content_pricing_of(content) == 'q' else 'e3'}"
     if selection_key_text(gene_data):
         out += f" --selection-key {gene_data[len('functions:'):].split('+')[0]}"
     return out

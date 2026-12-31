@@ -5,9 +5,20 @@
 # Required env: NAME FASTA TAXCSV OUT SYN     Optional: STAGE=all|align|build (default all),
 #   WORKERS=12 (align pool), PROCS=8 (merge pool), IOW=8 (fetch threads), MIN_AVAIL_GB=32,
 #   GENOME_CACHE_DIR (default prFBA/bvbrc_cache/kbase_genome_cache; a smoke test points it at scratch),
-#   PFUNC=e3|kn (default e3, the builders' default): the build stage's --pfunc. With e3, E3
+#   PFUNC=e3|kn (default e3, the builders' default; kn for a vote on a function-string key, which
+#   --pfunc does not price): the build stage's --pfunc. With e3, E3
 #   prices EVERY selection size, a single source genome included (--pfunc-min-n 1, released
 #   2026-12-17); PFUNC=kn keeps k/n (a union build) or the vote's initial p (a vote build).
+#   CONTENT_KEY=role|string|pgfam (CONTENT=vote only; default $CONTENT_KEY_VOTE_DEFAULT =
+#   build_synthetic_genomes.CONTENT_KEY_VOTE_DEFAULT, role since 2026-12-30): the vote's
+#   --content-key. CONTENT_KEY=pgfam is the PGFam vote of 2026-12-18 (run_codif_vote_d100.sh /
+#   run_emilykin_vote_d100.sh pin it). CONTENT_PRICING=e3|q (function-string keys; default e3, the
+#   builders' default for them; q for pgfam, which --pfunc prices): the vote's --content-pricing.
+#   FUNCTION_DIRS (':'-separated), FUNCTION_INDEX, CONTENT_CATALOGUE: the function-string store and
+#   its clade catalog (--content-function-dir / -index, --content-catalogue); unset = the
+#   builders' defaults (function_strings: PRGR_FUNCTION_* or the installed bvbrc_cache/function_strings).
+#   The three settings resolve here exactly as build_synthetic_genomes.resolve_content_defaults
+#   resolves them, and are passed to the builder explicitly.
 #   CONTENT=union|vote (default $CONTENT_DEFAULT = build_synthetic_genomes.CONTENT_DEFAULT, vote since
 #   2026-12-20): the build stage's --content. A vote build needs a union build's selection, so a
 #   from-scratch deployment is two launches: CONTENT=union (STAGE=all: align + the union build;
@@ -128,9 +139,18 @@ PGFAM_CACHE=${PGFAM_CACHE:-$CACHE_ROOT/genome_gene_families.json}
 # pfunc_estimator.py too) sets it when CATALOGUE is not given, e.g. to the file rebuilt after a
 # merged.dmp refusal
 CATALOGUE=${CATALOGUE:-${PRGR_PGFAM_CATALOGUE:-$CACHE_ROOT/e3_clade_catalogue.json}}
-PFUNC=${PFUNC:-e3}
 CONTENT_DEFAULT=vote         # build_synthetic_genomes.CONTENT_DEFAULT (tests assert they agree)
 CONTENT=${CONTENT:-$CONTENT_DEFAULT}
+CONTENT_KEY_VOTE_DEFAULT=role   # build_synthetic_genomes.CONTENT_KEY_VOTE_DEFAULT (tests assert they agree)
+# build_synthetic_genomes.resolve_content_defaults, in shell: a value given is never changed
+if [ "$CONTENT" = vote ]; then CONTENT_KEY=${CONTENT_KEY:-$CONTENT_KEY_VOTE_DEFAULT}; else CONTENT_KEY=${CONTENT_KEY:-pgfam}; fi
+if [ "$CONTENT_KEY" = pgfam ]; then
+  CONTENT_PRICING=${CONTENT_PRICING:-q}; PFUNC=${PFUNC:-e3}
+else
+  CONTENT_PRICING=${CONTENT_PRICING:-e3}
+  if [ "$CONTENT" = vote ]; then PFUNC=${PFUNC:-kn}; else PFUNC=${PFUNC:-e3}; fi
+fi
+FUNCTION_DIRS=${FUNCTION_DIRS:-}; FUNCTION_INDEX=${FUNCTION_INDEX:-}; CONTENT_CATALOGUE=${CONTENT_CATALOGUE:-}
 SELECTION_IN=${SELECTION_IN:-}   # CONTENT=vote: the union build's selection audit
 UNION=${UNION:-}                 # CONTENT=vote: the union build directory (provenance texts)
 OVERLAY=${OVERLAY:-$SYN.genome_cache_overlay}   # CONTENT=vote: the private genome-cache overlay
@@ -190,8 +210,14 @@ sys.exit(0 if ok and max(L) <= 100 and max(L) == 100 else 3)"
 
 pfunc_guard() {  # before any stage: a build never writes into an existing (e.g. shipped) build
   case "$PFUNC" in kn|e3) ;; *) log "[abort] PFUNC=$PFUNC (must be kn or e3)"; return 2;; esac
+  case "$CONTENT_KEY" in pgfam|role|string) ;; *) log "[abort] CONTENT_KEY=$CONTENT_KEY (must be role, string or pgfam)"; return 2;; esac
+  case "$CONTENT_PRICING" in q|e3) ;; *) log "[abort] CONTENT_PRICING=$CONTENT_PRICING (must be e3 or q)"; return 2;; esac
   case "$CONTENT" in
-    union) ;;
+    union)
+      if [ "$CONTENT_KEY" != pgfam ] || [ "$CONTENT_PRICING" != q ]; then
+        log "[abort] CONTENT_KEY=$CONTENT_KEY / CONTENT_PRICING=$CONTENT_PRICING need CONTENT=vote: a union build has no vote to key or to price"; return 2
+      fi
+      ;;
     vote)
       # the vote arm never selects, so it needs the union build's audit and no tie-set cache
       case "$STAGE" in
@@ -202,8 +228,21 @@ pfunc_guard() {  # before any stage: a build never writes into an existing (e.g.
         log "[abort] CONTENT=vote needs SELECTION_IN=<the union build's asv_reference_selection_d100.json> (got '${SELECTION_IN:-}'): the vote genomes must come from the SAME selection as the union build, so that the two differ in gene content only"
         return 2
       fi
-      for f in "$PGFAM_CACHE" "$CATALOGUE"; do
-        [ -s "$f" ] || { log "[abort] CONTENT=vote: shared E3/vote input $f is missing or empty (CACHE_ROOT=$CACHE_ROOT)"; return 2; }
+      # the PGFam vote reads the PGFam cache and (PFUNC=e3) the PGFam clade catalog; a
+      # function-string vote reads the function-string store, which the builder checks
+      # (content_preflight) before anything is written, and the catalog only with PFUNC=e3,
+      # which it refuses
+      if [ "$CONTENT_KEY" = pgfam ]; then
+        for f in "$PGFAM_CACHE" "$CATALOGUE"; do
+          [ -s "$f" ] || { log "[abort] CONTENT=vote: shared E3/vote input $f is missing or empty (CACHE_ROOT=$CACHE_ROOT)"; return 2; }
+        done
+      fi
+      local d
+      for d in ${FUNCTION_DIRS//:/ }; do
+        [ -d "$d" ] || { log "[abort] FUNCTION_DIRS: $d is not a directory"; return 2; }
+      done
+      for f in ${FUNCTION_INDEX:+"$FUNCTION_INDEX"} ${CONTENT_CATALOGUE:+"$CONTENT_CATALOGUE"}; do
+        [ -s "$f" ] || { log "[abort] FUNCTION_INDEX / CONTENT_CATALOGUE: $f is missing or empty"; return 2; }
       done
       case "$OVERLAY" in
         /*) ;;
@@ -425,12 +464,19 @@ build_vote() {
     dsname=$($PY -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['dataset']['name'])" "$UNION/mapping_provenance.json" 2>/dev/null)
     amethod=$($PY -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['stages']['1_alignment']['method'])" "$UNION/mapping_provenance.json" 2>/dev/null)
   fi
-  [ -n "$dsname" ] && dsname="$dsname, consensus-vote gene content"
+  local clause="consensus-vote gene content"
+  [ "$CONTENT_KEY" = pgfam ] || clause="function-string ($CONTENT_KEY) consensus-vote gene content"
+  [ -n "$dsname" ] && dsname="$dsname, $clause"
   [ -n "$dsname" ] && extra+=(--dataset-name "$dsname")
   [ -n "$amethod" ] && extra+=(--alignment-method "$amethod")
-  local bcmd="CONTENT=vote STAGE=build bash deployment_d100/d100_pipeline.sh ($NAME): $PY $D/build_d100.py --selection $SELECTION_IN --content vote --pfunc $PFUNC --pfunc-pgfam-cache $PGFAM_CACHE --pfunc-catalogue $CATALOGUE --genome-cache-dir $OVERLAY --out-dir $SYN --procs $PROCS --io-workers $IOW (gene content = the consensus vote on the union build's selection; private genome-cache overlay of symlinks to $GENOME_CACHE_DIR, which is never written; prFBA $(git -C "$PRFBA" rev-parse --short HEAD))"
+  local fargs=() d
+  for d in ${FUNCTION_DIRS//:/ }; do fargs+=(--content-function-dir "$d"); done
+  [ -n "$FUNCTION_INDEX" ] && fargs+=(--content-function-index "$FUNCTION_INDEX")
+  [ -n "$CONTENT_CATALOGUE" ] && fargs+=(--content-catalogue "$CONTENT_CATALOGUE")
+  local bcmd="CONTENT=vote STAGE=build bash deployment_d100/d100_pipeline.sh ($NAME): $PY $D/build_d100.py --selection $SELECTION_IN --content vote --content-key $CONTENT_KEY --content-pricing $CONTENT_PRICING ${fargs[*]} --pfunc $PFUNC --pfunc-pgfam-cache $PGFAM_CACHE --pfunc-catalogue $CATALOGUE --genome-cache-dir $OVERLAY --out-dir $SYN --procs $PROCS --io-workers $IOW (gene content = the consensus vote on the union build's selection; private genome-cache overlay of symlinks to $GENOME_CACHE_DIR, which is never written; prFBA $(git -C "$PRFBA" rev-parse --short HEAD))"
   step $PY $D/build_d100.py --selection "$SELECTION_IN" \
-       --content vote --pfunc "$PFUNC" \
+       --content vote --content-key "$CONTENT_KEY" --content-pricing "$CONTENT_PRICING" \
+       "${fargs[@]}" --pfunc "$PFUNC" \
        --pfunc-pgfam-cache "$PGFAM_CACHE" --pfunc-catalogue "$CATALOGUE" \
        --genome-cache-dir "$OVERLAY" \
        --out-dir "$SYN" --procs "$PROCS" --io-workers "$IOW" || { shared_cache_check "$stamp"; rm -f "$stamp"; return 1; }
@@ -468,7 +514,7 @@ build() {
        --out "$STATS" --force
 }
 
-log "START stage=$STAGE FASTA=$FASTA OUT=$OUT SYN=$SYN pfunc=$PFUNC content=$CONTENT genome_cache=$GENOME_CACHE_DIR workers=$WORKERS procs=$PROCS io=$IOW host=$(hostname) prFBA=$PRFBA@$(git -C $PRFBA rev-parse --short HEAD)"
+log "START stage=$STAGE FASTA=$FASTA OUT=$OUT SYN=$SYN pfunc=$PFUNC content=$CONTENT content_key=$CONTENT_KEY content_pricing=$CONTENT_PRICING genome_cache=$GENOME_CACHE_DIR workers=$WORKERS procs=$PROCS io=$IOW host=$(hostname) prFBA=$PRFBA@$(git -C $PRFBA rev-parse --short HEAD)"
 if [ "$CONTENT" = vote ]; then
   log "START vote: selection_in=$SELECTION_IN union=${UNION:-<unset>} overlay=$OVERLAY pgfam_cache=$PGFAM_CACHE catalogue=$CATALOGUE"
   # the align stage must never run for a vote build: it would rewrite the union build's hits

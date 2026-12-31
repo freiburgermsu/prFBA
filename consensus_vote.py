@@ -131,10 +131,13 @@ RULE_NAME = "VOTE"
 PRICING_IDS = {"e3": "p=E3(n>=1)", "kn": "p=initial(n>=1)"}   # the defaults
 
 # --------------------------------------------------------------------------- the content key
-# What one vote is about (function_strings.KEYS). 'pgfam' is the shipped default and the only key
-# of every production build; 'role' and 'string' are the function-string keys (module docstring,
-# CONTENT KEY). The rule id carries the key's token, so a manifest says which one built it and
-# the builders' out-dir guard can refuse to mix two keys in one directory.
+# What one vote is about (function_strings.KEYS). 'role' and 'string' are the function-string keys
+# (module docstring, CONTENT KEY); 'role' is the builders' CLI default of a vote since 2026-12-30
+# (build_synthetic_genomes.CONTENT_KEY_VOTE_DEFAULT; Andrew: "yes" to the function-string vote as
+# the default), as in the codiffusion deployment uploaded on 2026-12-25. KEY_DEFAULT stays 'pgfam':
+# it is the keyword default of rule_id and required_genomes, and the PGFam path's sentinel. The
+# rule id carries the key's token, so a manifest says which one built it and the builders' out-dir
+# guard can refuse to mix two keys in one directory.
 KEY_DEFAULT = "pgfam"
 KEYS = ("pgfam", "string", "role")
 STRING_KEYS = ("string", "role")

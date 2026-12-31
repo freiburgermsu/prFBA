@@ -537,12 +537,14 @@ Its part 4 also measures what dropping the RefSeq CDSs does to k/n draft models:
 
 ## Gene content of the synthetic genomes: the consensus vote (`--content vote`, since 2026-12-17)
 
-All three builders take `--content {union,vote}`. **`union` (the default,
-`build_synthetic_genomes.CONTENT_DEFAULT`) is the merge described above** and is byte-identical to
-this code without the flag: no manifest key is added. **`--content vote`** replaces each answered
+All three builders take `--content {union,vote}`. **`union` is the merge described above** (the
+default up to 2026-12-20; `vote` is `build_synthetic_genomes.CONTENT_DEFAULT` since) and is
+byte-identical to this code before the flag existed: no manifest key is added. **`--content vote`** replaces each answered
 ASV's gene content by the consensus vote that Andrew adopted on 2026-12-16 (`consensus_vote.py`,
 ported from `region_validation/shared_reference/picrust2_matching_review/consensus/`, benchmark of
-2026-12-11). The rule id goes into the manifest `_meta.content`:
+2026-12-11). Since 2026-12-30 the vote's default key is `role`, the function strings (next
+section); the PGFam vote this section describes is `--content-key pgfam`. Its rule id goes into the
+manifest `_meta.content`:
 
 ```
 VOTE|K=100|tau=0.02|species|reps_first=False|THR=0.5-1e-12|PGFam|TOPC=8|F2=reps|p=E3(n>=1)
@@ -595,21 +597,49 @@ of every feature E3 re-priced).
 
 **Status.** The vote is the default gene content since 2026-12-20 (`CONTENT_DEFAULT = "vote"`; Andrew: "use the
 consensus as the default for probabilistic genome reconstruction, given its matched performance compared with
-PICRUSt"); pass `--content union` for the merge. A builder refuses to write one content into an existing build of
+PICRUSt"); pass `--content union` for the merge. From 2026-12-20 to 2026-12-30 the default vote was this PGFam
+vote; since 2026-12-30 it is the function-string (`role`) vote, and `--content-key pgfam` reproduces the earlier
+default. A builder refuses to write one content into an existing build of
 the other. `build_for_asv` without a content argument (the MAG pipeline) stays the union. The two depth-100
 deployments are rebuilt with it into new directories — `deployment_d100/README.md` section 12 has the
 scripts, the private genome-cache overlay, the resource numbers and the upload.
 
-## Function-string records: where they are, and getting them ready (opt-in, since 2026-12-23)
+## Function-string records: where they are, and getting them ready (the default vote key since 2026-12-30)
 
 `--content-key role` / `string` and `--selection-key role` / `string` read one record per genome (its
-BV-BRC function strings, `function_strings.py`) instead of the PGFam cache. The default key is still
-`pgfam`, which reads none of this.
+BV-BRC function strings, `function_strings.py`) instead of the PGFam cache.
+
+**The default (Andrew, 2026-12-30: "yes" to making the function-string vote the default).** A vote build
+with no `--content-key` is `--content-key role --content-pricing e3 --pfunc kn`: the single functions of the
+RAST product text (multi-function strings split), priced by E3 in the function namespace
+(`pfunc_strings.py`), as the codiffusion deployment uploaded on 2026-12-25 was. The builders resolve the three
+together (`build_synthetic_genomes.resolve_content_defaults`) right after reading the arguments, and never
+change a value given on the command line: `--content-key role --pfunc e3` is still refused (the PGFam E3 prices
+PGFam features). A union build resolves to the `pgfam` key and `--pfunc e3`, as before.
+- **Reproducing a PGFam vote build** (2026-12-20 to 2026-12-30): add `--content-key pgfam`
+  (`d100_pipeline.sh`: `CONTENT_KEY=pgfam`, which `run_codif_vote_d100.sh` and `run_emilykin_vote_d100.sh`
+  set). A function-string build made before the switch with no `--content-pricing` was priced `q`: pass
+  `--content-pricing q`.
+- **Not changed:** the selection key stays `pgfam` (`--selection-key`), the record sources stay BV-BRC
+  (`--content-sources bvbrc`), `--content-near-empty` stays `keep`, and no record is fetched unless
+  `--content-function-fetch` asks. The approved 2026-12-24 role builds also passed `--selection-key role`,
+  which a default build does not.
+- A role vote prices its union-fallback genomes (a built reference without a record) with `--pfunc kn`, k/n,
+  where a PGFam vote build priced them with E3; the 2026-12-24 builds did the same.
+- The library defaults stay `pgfam` / `q` (`CONTENT_KEY_DEFAULT`, `CONTENT_PRICING_DEFAULT`,
+  `consensus_vote.KEY_DEFAULT`, the keyword defaults of `prepare_content`, `ContentContext` and the stamps), so
+  code that builds the contexts itself (`port_check.py`, the region-validation gates, `mag_pipeline`) is
+  unchanged.
 
 **Where.** `bvbrc_cache/function_strings/` (untracked): `records/`, the index `fv_index.sqlite`, and the E3
 clade catalogue `e3_clade_catalogue_fv.json`. `PRGR_FUNCTION_DIRS`, `PRGR_FUNCTION_INDEX`,
 `PRGR_FUNCTION_CATALOGUE` and the builder options override them. While `records/` is not there, the
 defaults are the scratch store the records were first fetched into, and a notice on stderr says so.
+
+**Installed 2026-12-30** in the live tree's `bvbrc_cache/function_strings/` (copy of the scratch store, 168,367
+records, 51 s), with its clade catalogue rebuilt there with merged.dmp (`--no-resume`, 36 s, 168,358 genomes).
+A git worktree has no `bvbrc_cache`, so its builds and tests name the store with the three `PRGR_FUNCTION_*`
+variables.
 
 **Install** the scratch store there, once, from the checkout that will build (`--to DIR` for another place):
 ```bash

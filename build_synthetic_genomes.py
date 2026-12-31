@@ -62,7 +62,8 @@ Building from a prebuilt --selection that is gene_data:"estimated" is refused un
     # or build from an already-exact selection audit:
     python build_synthetic_genomes.py --selection asv_reference_selection.json --out-dir OUT
 
-FEATURE PROBABILITY (--pfunc, default e3). The merge writes p = k/n (the share of the ASV's n
+FEATURE PROBABILITY (--pfunc, default e3; kn for a function-string vote, whose features --pfunc
+does not price: see CONTENT KEY). The merge writes p = k/n (the share of the ASV's n
 built source genomes carrying the feature's function string). `--pfunc e3` (the DEFAULT since
 the 10k-panel gate passed, 2026-11-12) replaces it, for ASVs with n >= --pfunc-min-n (1 since
 2026-12-17: EVERY selection size, a single source genome included, Andrew "proceed with E3 even
@@ -105,11 +106,23 @@ ASV with no usable neighbour, an empty vote or an error in the vote keeps the un
 (manifest 'content' applied false). --content vote needs --builder fast. reweight_build_e3.py
 refuses vote builds.
 
-CONTENT KEY (--content-key, default pgfam): what one vote is about. `pgfam` is the shipped rule
-above and the only key any production build has used; `role` votes on the single functions of the
-RAST product text and `string` on the whole string (Andrew, 2026-12-22: function strings are to
-reach the PGFam standard, and multi-function proteins are split, so `role` is the key of the
-function-string path and `string` a comparison arm). A function-string vote reads the annotation
+CONTENT KEY (--content-key; default role for --content vote since 2026-12-30, pgfam before).
+What one vote is about. `role` votes on the single functions of the RAST product text (split_role
++ normalize_role) and is the DEFAULT of a vote build (Andrew, 2026-12-30, "yes" to making the
+function-string vote the default; 2026-12-22: function strings are to reach the PGFam standard and
+replace it, and multi-function proteins are split, so `role` is THE key and `string`, the whole
+string, a comparison arm). `pgfam` is the PGFam vote above, the default up to 2026-12-30:
+--content-key pgfam reproduces those builds (with its --pfunc e3 default). A vote build with no
+--content-key resolves (resolve_content_defaults, right after the arguments are read) to
+--content-key role --content-pricing e3 --pfunc kn: E3 in the function namespace, as the approved
+2026-12-24 deployment builds were priced; an explicit flag is never overridden, so --content-key
+role --pfunc e3 is still refused. A union build resolves to the pgfam key (it has no vote) and
+--pfunc e3. The library defaults (CONTENT_KEY_DEFAULT, CONTENT_PRICING_DEFAULT,
+consensus_vote.KEY_DEFAULT, the keyword defaults of prepare_content, ContentContext and the stamp
+functions) stay pgfam / q: they mark the PGFam path, and code that builds the contexts itself
+keeps what it did. The selection key stays pgfam (--selection-key; see INPUT STAMPS): the approved
+2026-12-24 role builds also passed --selection-key role, which a default build does not.
+A function-string vote reads the annotation
 records of function_strings.FunctionStore (--content-function-dir / --content-function-index, or
 the module's defaults) instead of the PGFam cache. A record is never fetched unless
 --content-function-fetch asks for it: --content-function-dry-run lists the genomes whose record is
@@ -118,9 +131,11 @@ counted. The vote keeps stage 0, the neighbours, the weights and the threshold, 
 walk and no F2: a function must win the vote to enter the genome. Its features are one per voted value, sourced from the value's first occurrence among the built
 reps, else from the highest-weight relative carrying it (that relative's fv1 row becomes the
 feature's aliases; no genome dict is loaded for it), and spelled as the most frequent raw
-spelling among the kept relatives. Every feature's probability is the vote's q: E3 prices PGFam
-features, so --content-key role/string needs --pfunc kn until E3 for function strings lands
-(consensus_vote.vote_strings and ContentContext(price=...) are its hook). The out-dir guard
+spelling among the kept relatives. Its features are priced by --content-pricing: e3 (the CLI
+default of a function-string key since 2026-12-30) = pfunc_strings.reweight_asv, E3 in the
+function namespace over the same key (a feature it does not price keeps q), or q = the vote's q
+everywhere. --pfunc prices PGFam features only, so a function-string vote needs --pfunc kn (its
+resolved default). The out-dir guard
 refuses a second key, source set, pricing or selection key in a directory, as it refuses mixing
 union and vote: one directory never holds genomes built two ways.
 
@@ -541,10 +556,12 @@ def add_pfunc_args(ap, default="e3"):
     """The feature-probability flags, shared by the serial and parallel builders, build_d100
     (which forwards them) and reweight_build_e3.py. Default e3 (the 10k-panel gate passed,
     2026-11-12); --pfunc kn keeps k/n everywhere (it does not reproduce builds made at or
-    before 3ce12d0, which also merged RefSeq features)."""
+    before 3ce12d0, which also merged RefSeq features). The builders pass default=None:
+    resolve_content_defaults then gives e3, or kn for a vote on a function-string key."""
     g = ap.add_argument_group("feature probability (--pfunc)")
+    shown = default or "e3; kn for a function-string vote (--content-key role/string)"
     g.add_argument("--pfunc", choices=["kn", "e3"], default=default,
-                   help=f"feature probability estimator (default {default}): kn = share of the "
+                   help=f"feature probability estimator (default {shown}): kn = share of the "
                         "built source genomes carrying the function, everywhere; e3 = "
                         "pfunc_estimator E3 for ASVs with >= --pfunc-min-n built source genomes "
                         "(k/n elsewhere). Either way the source genomes are BV-BRC PATRIC "
@@ -842,12 +859,18 @@ def prepare_pfunc(records, out_dir, *, mode="kn", min_n=P.MIN_N, dedup="species"
 # owner's own amendment.
 CONTENT_DEFAULT = "vote"
 CONTENT_MODES = ("union", "vote")
-# The vote's content key (--content-key; consensus_vote.KEYS): 'pgfam' is the shipped default and
-# the only key any production build has used. Andrew, 2026-12-22: function strings are to reach
-# the PGFam standard and multi-function proteins are split, so 'role' is the function-string key
-# and 'string' a comparison arm. The switch exists; it is not flipped.
+# The vote's content key (--content-key; consensus_vote.KEYS). Andrew, 2026-12-22: function
+# strings are to reach the PGFam standard and multi-function proteins are split, so 'role' is the
+# function-string key and 'string' a comparison arm; 2026-12-30: "yes", the function-string vote
+# is the DEFAULT. CONTENT_KEY_DEFAULT stays 'pgfam': it is the PGFam path's sentinel (about a
+# hundred branches compare with it) and the keyword default of the library functions, whose
+# importers (port_check, the region-validation gates, mag_pipeline's build_for_asv) keep what
+# they did. The CLI default of a vote build is CONTENT_KEY_VOTE_DEFAULT, applied by
+# resolve_content_defaults; --content-key pgfam reproduces the builds made before the switch.
 CONTENT_KEY_DEFAULT = "pgfam"
+CONTENT_KEY_VOTE_DEFAULT = "role"
 CONTENT_KEYS = ("pgfam", "string", "role")
+assert CONTENT_KEY_VOTE_DEFAULT in CONTENT_KEYS and CONTENT_KEY_VOTE_DEFAULT != CONTENT_KEY_DEFAULT
 # Which annotation sources a function-string vote accepts among its relatives
 # (consensus_vote.SOURCES_DEFAULT / genome_source.SOURCES). BV-BRC only is the shipped set: a
 # SEED-annotated relative is refused (counted, n_refused_source) unless --content-sources asks
@@ -872,11 +895,15 @@ CONTENT_RASTTK_STEPS_DEFAULT = "kmer_v2+kmer_v1"
 # near-empty after the local RASTtk re-annotation are left out of the vote.
 CONTENT_NEAR_EMPTY = ("keep", "drop")
 CONTENT_NEAR_EMPTY_DEFAULT = "keep"
-# How a function-string vote's features are priced: 'q' (the vote's q everywhere, the shipped
-# behavior of the key) or 'e3' (pfunc_strings.reweight_asv, E3 in the function namespace, wired
-# as the ContentContext pricing hook). The PGFam key is priced by --pfunc, as before.
+# How a function-string vote's features are priced: 'q' (the vote's q everywhere) or 'e3'
+# (pfunc_strings.reweight_asv, E3 in the function namespace, wired as the ContentContext pricing
+# hook). The PGFam key is priced by --pfunc, as before. CONTENT_PRICING_DEFAULT ('q') is the
+# library default and the value of every build without a function-string key; the CLI default of
+# a function-string key is CONTENT_PRICING_FUNCTION_DEFAULT ('e3', since 2026-12-30: how the
+# approved 2026-12-24 role builds were priced), applied by resolve_content_defaults.
 CONTENT_PRICINGS = ("q", "e3")
 CONTENT_PRICING_DEFAULT = "q"
+CONTENT_PRICING_FUNCTION_DEFAULT = "e3"
 # What 'the same gene' means to the SELECTION (--selection-key): 'pgfam' is the shipped rule, the
 # BV-BRC PGFam cache through select_references.bvbrc_gene_provider; 'role' / 'string' read the
 # same function-string records the vote reads (select_references.function_gene_provider), so a
@@ -900,31 +927,60 @@ def _fs():
     return function_strings
 
 
+def resolve_content_defaults(args):
+    """Fill the gene-content and --pfunc defaults that depend on each other, IN PLACE, right after
+    the arguments are read (both builders' main, so build_d100 too), before any preflight or guard
+    reads them. A value given on the command line is never changed:
+      --content-key      None -> CONTENT_KEY_VOTE_DEFAULT ('role') for --content vote, else
+                         CONTENT_KEY_DEFAULT ('pgfam': a union build has no vote to key);
+      --content-pricing  None -> CONTENT_PRICING_FUNCTION_DEFAULT ('e3') for a function-string key,
+                         else CONTENT_PRICING_DEFAULT ('q', which the PGFam key requires);
+      --pfunc            None -> 'kn' for a vote on a function-string key (--pfunc prices PGFam
+                         features, which such a genome has none of), else 'e3'.
+    So a vote build with no key is --content-key role --content-pricing e3 --pfunc kn, and
+    --content-key pgfam alone reproduces the PGFam vote default of 2026-12-20 to 2026-12-30.
+    A namespace without one of the options (another script's parser) is left alone there.
+    Returns args."""
+    content = getattr(args, "content", None)
+    if getattr(args, "content_key", "") is None:
+        args.content_key = CONTENT_KEY_VOTE_DEFAULT if content == "vote" else CONTENT_KEY_DEFAULT
+    key = getattr(args, "content_key", CONTENT_KEY_DEFAULT)
+    if getattr(args, "content_pricing", "") is None:
+        args.content_pricing = (CONTENT_PRICING_FUNCTION_DEFAULT if key != CONTENT_KEY_DEFAULT
+                                else CONTENT_PRICING_DEFAULT)
+    if getattr(args, "pfunc", "") is None:
+        args.pfunc = "kn" if content == "vote" and key != CONTENT_KEY_DEFAULT else "e3"
+    return args
+
+
 def add_content_args(ap, default=None):
     """The gene-content flags, shared by the serial and parallel builders and build_d100 (which
-    forwards them)."""
+    forwards them). --content-key and --content-pricing default to None: resolve_content_defaults
+    gives them their values once --content is known."""
     default = default or CONTENT_DEFAULT
     g = ap.add_argument_group("gene content (--content)")
     g.add_argument("--content", choices=list(CONTENT_MODES), default=default,
                    help=f"gene content of each answered ASV (default {default}): union = the "
                         "exact-tie union of the selected reps' functions (the merge); vote = the "
-                        "consensus vote (consensus_vote.py: identity-weighted PGFam vote over the "
-                        "16S neighbours, q >= 0.5, donor features, F2; the reps stay the taxonomic "
-                        "call and the abstention rule). Priced by --pfunc at every selection "
-                        "size (n = 1 included): e3 = E3 on the vote genome; kn = the vote's "
-                        "initial p")
+                        "consensus vote (consensus_vote.py: identity-weighted vote over the 16S "
+                        "neighbours, q >= 0.5; the reps stay the taxonomic call and the abstention "
+                        "rule) on the key --content-key names (default role: the function strings, "
+                        "priced by --content-pricing; pgfam: the PGFam vote with donor features "
+                        "and F2, priced by --pfunc)")
     g.add_argument("--content-no-fetch", action="store_true",
                    help="(--content vote) never fetch a carrier's genome dict from BV-BRC: a "
                         "carrier missing from the genome cache is skipped in the donor walk "
                         "(PGFam sets follow --pfunc-no-fetch)")
-    g.add_argument("--content-key", choices=list(CONTENT_KEYS), default=CONTENT_KEY_DEFAULT,
+    g.add_argument("--content-key", choices=list(CONTENT_KEYS), default=None,
                    help=f"(--content vote) what the vote is about (default "
-                        f"{CONTENT_KEY_DEFAULT}, the shipped rule): pgfam = BV-BRC PGFam ids; "
-                        "role = the single functions of the RAST product text (split_role + "
-                        "normalize_role, EC digits kept), one feature per single function; "
-                        "string = the whole product string (a comparison arm). role/string read "
-                        "the function_strings store, have no donor walk and no F2, and price "
-                        "every feature at the vote's q (--pfunc kn)")
+                        f"{CONTENT_KEY_VOTE_DEFAULT} since 2026-12-30; {CONTENT_KEY_DEFAULT} for "
+                        f"--content union, which has no vote): role = the single functions of the "
+                        "RAST product text (split_role + normalize_role, EC digits kept), one "
+                        "feature per single function; string = the whole product string (a "
+                        "comparison arm); pgfam = BV-BRC PGFam ids, the default up to 2026-12-30 "
+                        "(--content-key pgfam reproduces those builds). role/string read the "
+                        "function_strings store, have no donor walk and no F2, are priced by "
+                        "--content-pricing and need --pfunc kn (their default)")
     g.add_argument("--content-function-dir", action="append", default=None, metavar="DIR",
                    help="(--content-key role/string, repeatable) a function_strings record "
                         "directory, in order; default function_strings.DEFAULT_DIRS "
@@ -981,9 +1037,11 @@ def add_content_args(ap, default=None):
                         "'near_empty=drop'. A built reference that is near-empty is EXEMPT "
                         "and only counted ('n_near_empty_reps'): the genome is made of it")
     g.add_argument("--content-pricing", choices=list(CONTENT_PRICINGS),
-                   default=CONTENT_PRICING_DEFAULT,
+                   default=None,
                    help=f"(--content-key role/string) how its features are priced (default "
-                        f"{CONTENT_PRICING_DEFAULT}): q = the vote's q at every selection size; "
+                        f"{CONTENT_PRICING_FUNCTION_DEFAULT} since 2026-12-30; it must stay "
+                        f"{CONTENT_PRICING_DEFAULT} for the pgfam key): q = the vote's q at every "
+                        "selection size; "
                         "e3 = pfunc_strings.reweight_asv, E3 in the function namespace "
                         "(identity-weighted neighbours + the clade prior over the same key), a "
                         "feature it does not price keeps q. --pfunc prices the pgfam key and must "
@@ -2980,10 +3038,10 @@ def main():
     ap.add_argument("--no-prefetch", action="store_true", help="(with --hits) don't fetch missing gene sets")
     ap.add_argument("--allow-estimated", action="store_true", help="(with --selection) permit an estimated audit")
     ap.add_argument("--limit", type=int, default=0, help="first N ASVs (smoke test)")
-    add_pfunc_args(ap)
+    add_pfunc_args(ap, default=None)
     add_content_args(ap)
     add_selection_args(ap)
-    args = ap.parse_args()
+    args = resolve_content_defaults(ap.parse_args())
     if not args.hits and not args.selection:
         ap.error("provide --hits (exact end-to-end) or --selection (prebuilt audit)")
     _patch_taxonomy_viz()
@@ -3092,17 +3150,15 @@ def main():
         os.makedirs(d, exist_ok=True)
     print(f"[build] {len(asvs)} ASVs | builder={args.builder} | pfunc={args.pfunc} | "
           f"content={args.content}"
-          + (f" | content-key={args.content_key}" if args.content_key != CONTENT_KEY_DEFAULT else "")
-          + (f" | content-pricing={args.content_pricing}"
-             if args.content_pricing != CONTENT_PRICING_DEFAULT else "")
+          + (f" | content-key={args.content_key} | content-pricing={args.content_pricing}"
+             if args.content == "vote" else "")
           + (f" | content-sources={args.content_sources}"
              if args.content_sources != "bvbrc" else "")
           + (f" | content-rasttk-steps={args.content_rasttk_steps}"
              if args.content_rasttk_steps != CONTENT_RASTTK_STEPS_DEFAULT else "")
           + (f" | content-near-empty={content_near_empty(args)}"
              if content_near_empty(args) != CONTENT_NEAR_EMPTY_DEFAULT else "")
-          + (f" | selection-key={args.selection_key}"
-             if args.selection_key != SELECTION_KEY_DEFAULT else "")
+          + f" | selection-key={args.selection_key}"
           + f" | out={out_dir}")
 
     manifest, t0 = {}, time.perf_counter()

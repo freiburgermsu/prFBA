@@ -235,11 +235,13 @@ def vote_ctx(w, out_dir, pfunc=None, fetch_donors=False):
 
 
 def run_cli(world, out, monkeypatch, *, parallel=False, pfunc="e3", content=None, procs=2,
-            extra=()):
+            extra=(), key="pgfam"):
+    """key: the --content-key passed, default pgfam (the vote's default key up to 2026-12-30,
+    the PGFam vote these tests are about); None passes none."""
     common = ["--selection", world["selection"], "--out-dir", str(out),
               "--genome-cache-dir", world["cache"], "--pfunc", pfunc,
               "--pfunc-pgfam-cache", world["pgfam"], "--pfunc-catalogue", world["catalogue"],
-              "--pfunc-no-fetch", *extra]
+              "--pfunc-no-fetch", *extra, *(["--content-key", key] if key else [])]
     if content:
         common += ["--content", content]
     if parallel:
@@ -984,7 +986,8 @@ PIPE = os.path.join(ROOT, "deployment_d100", "d100_pipeline.sh")
 
 
 def run_pipe(env_extra):
-    env = {k: v for k, v in os.environ.items() if k not in ("PFUNC", "CONTENT")}
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("PFUNC", "CONTENT", "CONTENT_KEY", "CONTENT_PRICING")}
     env.update({"NAME": "t_d100", "FASTA": "/nonexistent.fasta", "TAXCSV": "/nonexistent.csv",
                 "STAGE": "build", "MIN_AVAIL_GB": "0", **env_extra})
     return subprocess.run(["/bin/bash", PIPE], env=env, capture_output=True, text=True, timeout=120)
@@ -1020,6 +1023,9 @@ def test_T17_d100_pipeline_content_guards(tmp_path):
     assert '--pfunc "$PFUNC" --content "$CONTENT"' in txt
     assert f"CONTENT_DEFAULT={BSG.CONTENT_DEFAULT}" in txt
     assert "CONTENT=${CONTENT:-$CONTENT_DEFAULT}" in txt
+    # the vote's key follows the builders' too (role since 2026-12-30)
+    assert f"CONTENT_KEY_VOTE_DEFAULT={BSG.CONTENT_KEY_VOTE_DEFAULT}" in txt
+    assert "CONTENT_KEY=${CONTENT_KEY:-$CONTENT_KEY_VOTE_DEFAULT}" in txt
 
 
 def test_T17_d100_pipeline_vote_build_stage(tmp_path):
@@ -1047,13 +1053,15 @@ def test_T17_d100_pipeline_vote_build_stage(tmp_path):
     txt = open(PIPE).read()
     stub.write_text(txt.replace("\nPY=/home/freiburger/Documents/py_venv/bin/python\n",
                                 "\nPY=echo\n"))
-    env = {k: v for k, v in os.environ.items() if k not in ("PFUNC", "CONTENT")}
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("PFUNC", "CONTENT", "CONTENT_KEY", "CONTENT_PRICING")}
     memmax = tmp_path / "memory.max"
     memmax.write_text("max\n")
     # tmp_path is no git checkout and the test runs uncapped: the commit and cap guards are
     # overridden here (test_vote_stage_commit_cap_and_lock_guards tests them)
     env.update(NAME="t_vote", FASTA=str(tmp_path / "a.fasta"), TAXCSV=str(tmp_path / "t.csv"),
-               STAGE="build", MIN_AVAIL_GB="0", CONTENT="vote", OUT=str(out), SYN=str(syn),
+               STAGE="build", MIN_AVAIL_GB="0", CONTENT="vote", CONTENT_KEY="pgfam",
+               OUT=str(out), SYN=str(syn),
                UNION=str(union), SELECTION_IN=str(sel), GENOME_CACHE_DIR=str(shared),
                PGFAM_CACHE=str(sel), CATALOGUE=str(sel),     # any readable files will do
                ALLOW_DIRTY="1", ALLOW_UNCAPPED="1", MEMMAX_FILE=str(memmax),
@@ -1604,8 +1612,8 @@ def test_build_d100_vote_end_to_end_and_code_provenance(world, tmp_path):
               [world["pgfam"], world["catalogue"], world["selection"]]
               + [os.path.join(world["cache"], f) for f in os.listdir(world["cache"])]}
     cmd = [sys.executable, os.path.join(ROOT, "deployment_d100", "build_d100.py"),
-           "--selection", world["selection"], "--content", "vote", "--content-no-fetch",
-           "--pfunc", "e3", "--pfunc-pgfam-cache", world["pgfam"],
+           "--selection", world["selection"], "--content", "vote", "--content-key", "pgfam",
+           "--content-no-fetch", "--pfunc", "e3", "--pfunc-pgfam-cache", world["pgfam"],
            "--pfunc-catalogue", world["catalogue"], "--pfunc-no-fetch",
            "--genome-cache-dir", world["cache"], "--out-dir", str(out),
            "--procs", "2", "--io-workers", "2"]
@@ -1698,7 +1706,8 @@ def _vote_stage(tmp_path, git=False, commit_stub=True, remote=True):
            if k not in ("PFUNC", "CONTENT", "ALLOW_DIRTY", "ALLOW_UNCAPPED", "CHECK_ONLY",
                         "OVERLAY", "VOTE_LOCK", "MEMMAX_FILE", "MIN_AVAIL_GB", "CACHE_ROOT")}
     env.update(NAME="t_vote", FASTA=str(tmp_path / "a.fasta"), TAXCSV=str(tmp_path / "t.csv"),
-               STAGE="build", MIN_AVAIL_GB="0", CONTENT="vote", OUT=str(out), SYN=str(syn),
+               STAGE="build", MIN_AVAIL_GB="0", CONTENT="vote", CONTENT_KEY="pgfam",
+               OUT=str(out), SYN=str(syn),
                UNION=str(union), SELECTION_IN=str(sel), GENOME_CACHE_DIR=str(shared),
                PGFAM_CACHE=str(sel), CATALOGUE=str(sel), VOTE_LOCK=str(tmp_path / "vote.lock"),
                MEMMAX_FILE=str(memmax))
@@ -1891,3 +1900,76 @@ def test_uploader_refuses_a_real_upload_of_an_uncommitted_vote_build():
     U.require_committed_vote_build(CV.RULE_ID, dirty, "/g", dry_run=True)   # warns only
     U.require_committed_vote_build(CV.RULE_ID, clean, "/g")
     U.require_committed_vote_build(None, dirty, "/g")              # union builds: unchanged
+
+
+def _vote_stage_echo(tmp_path, **env_extra):
+    """The vote build stage with PY=echo (as test_T17_d100_pipeline_vote_build_stage), env_extra
+    on top; returns (CompletedProcess, the build_d100 line or None)."""
+    out, syn, union = tmp_path / "hits_d100", tmp_path / "syn_d100", tmp_path / "union_d100"
+    for p in (out, union, tmp_path / "deployment_d100", tmp_path / "shared_cache"):
+        p.mkdir()
+    (out / "asv_top20_alignment_hits.json").write_text("{}")
+    sel = union / "asv_reference_selection_d100.json"
+    sel.write_text("{}")
+    (union / "mapping_provenance.json").write_text(json.dumps(
+        {"dataset": {"name": "DS"}, "stages": {"1_alignment": {"method": "ALIGN"}}}))
+    (tmp_path / "shared_cache" / "1.1.json").write_text("{}")
+    for n_ in ("nodes.dmp", "names.dmp", "merged.dmp"):
+        (tmp_path / n_).write_text("x")
+    stub = tmp_path / "deployment_d100" / "pipe_stub.sh"
+    stub.write_text(open(PIPE).read().replace("\nPY=/home/freiburger/Documents/py_venv/bin/python\n",
+                                              "\nPY=echo\n"))
+    (tmp_path / "memory.max").write_text("max\n")
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("PFUNC", "CONTENT", "CONTENT_KEY", "CONTENT_PRICING", "FUNCTION_DIRS",
+                        "FUNCTION_INDEX", "CONTENT_CATALOGUE")}
+    env.update({**dict(NAME="t_vote", FASTA=str(tmp_path / "a.fasta"),
+                       TAXCSV=str(tmp_path / "t.csv"), STAGE="build", MIN_AVAIL_GB="0",
+                       CONTENT="vote", OUT=str(out), SYN=str(syn), UNION=str(union),
+                       SELECTION_IN=str(sel), GENOME_CACHE_DIR=str(tmp_path / "shared_cache"),
+                       PGFAM_CACHE=str(tmp_path / "absent_pgfam.json"),
+                       CATALOGUE=str(tmp_path / "absent_catalogue.json"),
+                       ALLOW_DIRTY="1", ALLOW_UNCAPPED="1",
+                       MEMMAX_FILE=str(tmp_path / "memory.max"),
+                       VOTE_LOCK=str(tmp_path / "vote.lock")), **env_extra})
+    r = subprocess.run(["/bin/bash", str(stub)], env=env, capture_output=True, text=True,
+                       timeout=300)
+    b = [ln for ln in r.stdout.splitlines() if "build_d100.py" in ln and "--content vote" in ln
+         and "--build-command" not in ln]
+    return r, (b[-1] if b else None)
+
+
+def test_d100_pipeline_vote_defaults_to_the_priced_role_vote(tmp_path):
+    """CONTENT=vote with no CONTENT_KEY (2026-12-30): the role vote, CONTENT_PRICING=e3 and
+    PFUNC=kn, all passed to the builder; the PGFam cache and catalogue it does not read are not
+    required; the dataset name says what the content is."""
+    r, b = _vote_stage_echo(tmp_path)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "--content vote --content-key role --content-pricing e3" in b and "--pfunc kn" in b
+    assert "content_key=role content_pricing=e3" in r.stdout and "pfunc=kn" in r.stdout
+    wp = [ln for ln in r.stdout.splitlines() if "write_mapping_provenance.py" in ln][-1]
+    # (PY=echo, so the union's dataset name is echo's output; the clause is the script's)
+    assert ", function-string (role) consensus-vote gene content" in wp
+    assert "--content-key role --content-pricing e3" in wp          # the --build-command text
+
+
+def test_d100_pipeline_vote_passes_the_function_store_and_refuses_bad_settings(tmp_path):
+    rec, ix, cat = tmp_path / "rec", tmp_path / "ix.sqlite", tmp_path / "cat.json"
+    rec.mkdir()
+    ix.write_text("x")
+    cat.write_text("x")
+    r, b = _vote_stage_echo(tmp_path, FUNCTION_DIRS=f"{rec}:{rec}", FUNCTION_INDEX=str(ix),
+                       CONTENT_CATALOGUE=str(cat))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert (f"--content-function-dir {rec} --content-function-dir {rec} "
+            f"--content-function-index {ix} --content-catalogue {cat}") in b
+    for bad, why in ((dict(CONTENT_KEY="ec"), "CONTENT_KEY=ec"),
+                     (dict(CONTENT_PRICING="kn"), "CONTENT_PRICING=kn"),
+                     (dict(FUNCTION_DIRS=str(tmp_path / "nowhere")), "is not a directory"),
+                     (dict(CONTENT_KEY="pgfam"), "is missing or empty"),          # PGFam inputs
+                     (dict(CONTENT="union", CONTENT_KEY="role"), "need CONTENT=vote")):
+        d = tmp_path / f"t{abs(hash(why))}"
+        d.mkdir()
+        r, b = _vote_stage_echo(d, **bad)
+        assert r.returncode == 2 and why in r.stdout and b is None, (bad, r.stdout[-2000:])
+

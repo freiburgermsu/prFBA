@@ -429,7 +429,7 @@ def test_texts_of_a_bvbrc_role_build(bvbrc_build, monkeypatch):
     assert meta["function_annotation"] == "BV-BRC PATRIC (RASTtk) only"
     assert meta["n_source_relatives"] == "1" and meta["source_relatives"] == "6.1"
     assert "seed_annotated_relatives" not in meta
-    assert "--content vote --content-key role (consensus_vote.py)" in prov["method"]
+    assert "--content vote --content-key role --content-pricing q (consensus_vote.py)" in prov["method"]
     mp = prov["method_params"][0]
     assert mp["gene_data"] == "bvbrc" and mp["content_key"] == "role" and mp["content_sources"] == ["bvbrc"]
     assert mp["source_relatives"] == [{"genome_id": "6.1", "annotation": "bvbrc"}]
@@ -541,7 +541,7 @@ def test_the_selection_s_gene_sets_come_from_the_manifest():
     assert U.ws_provenance("a", s, {}, "c", "h", "s", "/g")[0]["method_params"][0]["gene_data"] == "bvbrc"
     role = CV.rule_id("q", key="role")
     assert U.string_builder_options(role, "functions:role+hypothetical=split") == \
-        "--content-key role --selection-key role"
+        "--content-key role --content-pricing q --selection-key role"
 
 
 def test_genomeset_description_of_the_shipped_builds_is_unchanged():

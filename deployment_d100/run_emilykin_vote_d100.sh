@@ -42,6 +42,9 @@ EK=/home/freiburger/Documents/EmilyKin
 export NAME=emilykin_vote_d100
 export STAGE=build
 export CONTENT=vote
+# the PGFam vote of 2026-12-18: CONTENT_KEY pinned since the role key became the vote's default
+# (2026-12-30; d100_pipeline.sh CONTENT_KEY)
+export CONTENT_KEY=pgfam
 export FASTA=$EK/asvs.fasta
 export TAXCSV=$EK/bvbrc_embedding_hits/inputs/taxonomy.csv
 export OUT=$EK/bvbrc_alignment_hits_d100                          # read only (hits for the stats)

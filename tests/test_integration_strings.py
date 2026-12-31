@@ -100,7 +100,8 @@ def test_a_run_without_the_new_flags_stamps_exactly_what_it_stamped_before(world
 
 
 def test_the_cli_defaults_are_unchanged_by_the_new_flags(world, monkeypatch, tmp_path):
-    """Both builders, run as every released run is run, write a manifest with no new keys."""
+    """Both builders, run as every PGFam vote build was run (--content-key pgfam, the vote's
+    default key up to 2026-12-30), write a manifest with no new keys."""
     for parallel in (False, True):
         out = tmp_path / f"def_{int(parallel)}"
         man = TV.run_cli(world, out, monkeypatch, parallel=parallel, pfunc="kn")
@@ -652,3 +653,29 @@ def test_the_parallel_builder_exposes_the_same_flags():
                  "BSG.selection_provider", "BSG.selection_stamp", "content.annotation_stamp"):
         assert name in src, name
     assert BSGP.exact_select.__doc__ and "selection_provider" in BSGP.exact_select.__doc__
+
+
+# =========================================================================== the default (2026-12-30)
+def test_a_vote_with_no_key_is_the_priced_role_vote(world, monkeypatch, tmp_path):
+    """Andrew, 2026-12-30: the function-string vote is the default. A vote build given no
+    --content-key, --content-pricing or --pfunc is --content-key role --content-pricing e3
+    --pfunc kn, file for file, in both builders, and stamps it."""
+    cat = fn_catalogue(world)
+    for parallel in (False, True):
+        d, e = tmp_path / f"nokey_{int(parallel)}", tmp_path / f"explicit_{int(parallel)}"
+        md = TV.run_cli(world, d, monkeypatch, parallel=parallel, key=None, pfunc=None,
+                        pricing=None, extra=["--content-catalogue", cat])
+        me = TV.run_cli(world, e, monkeypatch, parallel=parallel, key="role", pfunc="kn",
+                        extra=["--content-pricing", "e3", "--content-catalogue", cat])
+        assert md["_meta"]["content"] == me["_meta"]["content"]
+        assert CV.content_key_of(md["_meta"]["content"]) == "role"
+        assert CV.content_pricing_of(md["_meta"]["content"]) == "E3[role]"
+        assert md["_meta"]["pfunc"]["estimator"] == "kn" == me["_meta"]["pfunc"]["estimator"]
+        assert md["_meta"]["gene_data"] == "bvbrc"               # the selection key stays pgfam
+        da, de = TV.tree_digest(d), TV.tree_digest(e)
+        for x in (da, de):
+            x.pop("synthetic_genome_manifest.json", None)
+        assert da == de and da
+        assert {k: v for k, v in md.items() if k != "_meta"} == \
+               {k: v for k, v in me.items() if k != "_meta"}
+

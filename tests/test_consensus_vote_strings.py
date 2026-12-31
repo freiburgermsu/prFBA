@@ -222,15 +222,24 @@ def build_one(w, out_dir, asv, content, pfunc=None, digests=None):
         os.chdir(cwd)
 
 
-def run_cli(w, out, monkeypatch, *, parallel=False, key=None, pfunc="kn", content="vote",
-            extra=(), procs=2):
+def run_cli(w, out, monkeypatch, *, parallel=False, key="pgfam", pfunc="kn", content="vote",
+            extra=(), procs=2, pricing="q"):
+    """One CLI build of the world. key: the --content-key passed, default pgfam (the vote's
+    default key up to 2026-12-30, which these tests were written for); None passes none, so the
+    builders' own default applies (role for a vote since 2026-12-30). pricing: the
+    --content-pricing passed with a function-string key (also the default one) unless `extra`
+    names one; default q, the builders' default for those keys up to 2026-12-30; None passes none.
+    pfunc None passes no --pfunc."""
     argv = ["build.py", "--selection", w["selection"], "--out-dir", str(out),
-            "--genome-cache-dir", w["cache"], "--pfunc", pfunc,
+            "--genome-cache-dir", w["cache"], *(["--pfunc", pfunc] if pfunc else []),
             "--pfunc-pgfam-cache", w["pgfam"], "--pfunc-catalogue", w["catalogue"],
             "--pfunc-no-fetch", "--content", content, *extra]
     if key:
-        argv += ["--content-key", key, "--content-function-dir", w["records"],
-                 "--content-function-index", w["index"]]
+        argv += ["--content-key", key]
+    if key in CV.STRING_KEYS or (key is None and content == "vote"):
+        argv += ["--content-function-dir", w["records"], "--content-function-index", w["index"]]
+        if pricing and "--content-pricing" not in extra:
+            argv += ["--content-pricing", pricing]
     if parallel:
         argv += ["--procs", str(procs), "--io-workers", "2"]
     monkeypatch.setattr(sys, "argv", argv)
@@ -588,18 +597,65 @@ def test_parallel_equals_serial_for_a_role_build(world, monkeypatch):
             assert _sha(os.path.join(a, rel)) == _sha(os.path.join(b, rel)), rel
 
 
-def test_the_default_key_changes_nothing(world, monkeypatch):
-    """--content-key pgfam (the default) builds exactly what no key argument builds, file for
-    file, in both builders."""
+def test_the_default_key_is_role_and_the_pgfam_vote_is_named(world, monkeypatch):
+    """Since 2026-12-30 (Andrew: the function-string vote is the default) a vote build given no
+    --content-key votes on roles: file for file what --content-key role builds, in both builders
+    (priced q here, which needs no catalogue; the default e3 pricing is tested in
+    test_integration_strings.py). The PGFam vote, the default from 2026-12-20 to 2026-12-30, is
+    --content-key pgfam and keeps its stamp."""
     for parallel in (False, True):
-        a, b = world["tmp"] / f"d{parallel}", world["tmp"] / f"k{parallel}"
-        run_cli(world, a, monkeypatch, parallel=parallel)
-        run_cli(world, b, monkeypatch, parallel=parallel, extra=["--content-key", "pgfam"])
+        a, b, c = (world["tmp"] / f"{t}{parallel}" for t in ("d", "k", "p"))
+        ma = run_cli(world, a, monkeypatch, parallel=parallel, key=None)
+        mb = run_cli(world, b, monkeypatch, parallel=parallel, key="role")
+        mc = run_cli(world, c, monkeypatch, parallel=parallel, key="pgfam")
         da, db = tree_digest(a), tree_digest(b)
         for d in (da, db):             # the manifest carries timings
             d.pop("synthetic_genome_manifest.json", None)
         assert da == db and da
-        ma, mb = jl(a / "synthetic_genome_manifest.json"), jl(b / "synthetic_genome_manifest.json")
         assert {k: v for k, v in ma.items() if k != "_meta"} == \
                {k: v for k, v in mb.items() if k != "_meta"}
-        assert ma["_meta"]["content"] == mb["_meta"]["content"] == CV.rule_id("kn")
+        assert ma["_meta"]["content"] == mb["_meta"]["content"] == CV.rule_id("q", key="role")
+        assert mc["_meta"]["content"] == CV.rule_id("kn")             # the PGFam vote, --pfunc kn
+        assert tree_digest(c) != tree_digest(a)
+
+
+# =========================================================================== the CLI defaults
+@pytest.mark.parametrize("argv,want", [
+    ([], ("vote", "role", "e3", "kn")),
+    (["--content", "union"], ("union", "pgfam", "q", "e3")),
+    (["--content-key", "pgfam"], ("vote", "pgfam", "q", "e3")),
+    (["--content-key", "string"], ("vote", "string", "e3", "kn")),
+    (["--content-pricing", "q"], ("vote", "role", "q", "kn")),
+    (["--pfunc", "e3"], ("vote", "role", "e3", "e3")),          # kept: content_preflight refuses it
+    (["--pfunc", "kn", "--content", "union"], ("union", "pgfam", "q", "kn")),
+    (["--content-key", "pgfam", "--pfunc", "kn"], ("vote", "pgfam", "q", "kn")),
+    (["--content-key", "role", "--content-pricing", "q"], ("vote", "role", "q", "kn")),
+])
+def test_resolve_content_defaults(argv, want):
+    """The builders' defaults since 2026-12-30: a vote with no key is the role vote priced by E3
+    in the function namespace (--pfunc kn); a union build keeps the pgfam key and --pfunc e3; a
+    value given is never changed."""
+    import argparse
+    ap = argparse.ArgumentParser()
+    BSG.add_pfunc_args(ap, default=None)
+    BSG.add_content_args(ap)
+    a = BSG.resolve_content_defaults(ap.parse_args(argv))
+    assert (a.content, a.content_key, a.content_pricing, a.pfunc) == want
+    # another script's namespace without the options is left alone
+    ns = BSG.resolve_content_defaults(argparse.Namespace(content="vote"))
+    assert vars(ns) == {"content": "vote"}
+    # the library defaults are the PGFam path's, unchanged
+    assert (BSG.CONTENT_KEY_DEFAULT, BSG.CONTENT_PRICING_DEFAULT, CV.KEY_DEFAULT) == ("pgfam", "q", "pgfam")
+    assert (BSG.CONTENT_KEY_VOTE_DEFAULT, BSG.CONTENT_PRICING_FUNCTION_DEFAULT) == ("role", "e3")
+
+
+@pytest.mark.parametrize("parallel", [False, True])
+def test_the_role_default_with_the_pgfam_e3_is_refused_before_anything_is_written(
+        world, monkeypatch, parallel):
+    """--pfunc e3 given with no --content-key: the key resolves to role, which the PGFam E3 cannot
+    price; the run stops before the selection and writes nothing."""
+    out = world["tmp"] / f"refused{parallel}"
+    with pytest.raises(SystemExit, match="cannot be priced by the PGFam E3"):
+        run_cli(world, out, monkeypatch, parallel=parallel, key=None, pfunc="e3")
+    assert not out.exists() or not os.listdir(out)
+

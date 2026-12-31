@@ -45,7 +45,7 @@ bvbrc_only (see that module's docstring); the manifest _meta records 'annotation
 up to git 3ce12d0 also merged the imported RefSeq CDSs and are reproducible only from git at or
 before 3ce12d0.
 
---pfunc e3 (the DEFAULT) replaces k/n by E3 for ASVs with >= --pfunc-min-n built source genomes
+--pfunc e3 (the DEFAULT, kn for a function-string vote) replaces k/n by E3 for ASVs with >= --pfunc-min-n built source genomes
 (1 since 2026-12-17: every selection size; see build_synthetic_genomes.py); --pfunc kn keeps k/n everywhere (genome, provenance and taxonomy
 files byte-identical to the same code's build without E3; the manifest _meta gains a minimal
 'pfunc' key). In every
@@ -62,7 +62,8 @@ saves the slim store to OUT/pfunc/pgfam_store.json, and hands the store to the w
 the pool initializer of a fork-context pool (inherited copy-on-write, read-only; nothing is
 re-loaded per worker).
 
---content vote (the default since 2026-12-20; --content union for the merge; see build_synthetic_genomes.py GENE CONTENT): the parent builds the
+--content vote (the default since 2026-12-20; --content union for the merge; see build_synthetic_genomes.py GENE CONTENT)
+with --content-key pgfam: the parent builds the
 PGFam store (one pass, shared with E3), then computes each answered ASV's vote up to its carriers
 and warms the genome cache for the selected genomes plus each voted family's rank-0 carrier (the
 expected donor) BEFORE the pool forks; a worker whose donor walk goes further down loads a cached
@@ -70,7 +71,9 @@ carrier or fetches it with an atomic write. The store and the content context re
 through the fork-context pool initializer, as E3's do. Serial and parallel builds are
 byte-identical (tests/test_consensus_vote.py).
 
---content-key role / string (default pgfam; build_synthetic_genomes.py CONTENT KEY) votes on
+--content-key role / string (role is the DEFAULT of a vote build since 2026-12-30, priced by
+--content-pricing e3 with --pfunc kn; --content-key pgfam reproduces the earlier default;
+build_synthetic_genomes.py CONTENT KEY, resolve_content_defaults) votes on
 function strings instead of PGFam ids: the parent builds ONE function_strings store (records,
 read-only) before the pool forks, and because that vote has no donor walk the warm step is the
 plain one (the selected genomes). Serial and parallel builds are byte-identical for these keys
@@ -219,10 +222,10 @@ def main():
                     help="disable the P3 gene-richest-conspecific species-dedup tie-break "
                          "(reproduces the pre-P3 'old' selection for comparison)")
     ap.add_argument("--limit", type=int, default=0, help="first N ASVs (smoke test)")
-    BSG.add_pfunc_args(ap)
+    BSG.add_pfunc_args(ap, default=None)
     BSG.add_content_args(ap)
     BSG.add_selection_args(ap)
-    args = ap.parse_args()
+    args = BSG.resolve_content_defaults(ap.parse_args())
 
     out_dir = os.path.abspath(args.out_dir)
     cache_dir = os.path.abspath(args.genome_cache_dir)
@@ -393,13 +396,10 @@ def main():
                    cache_dir, args.io_workers)
     print(f"[build] {len(tasks)} ASVs to build | {len(abstains)} abstain | "
           f"procs={args.procs} | pfunc={args.pfunc} | content={args.content}"
-          + (f" | content-key={args.content_key}"
-             if args.content_key != BSG.CONTENT_KEY_DEFAULT else "")
-          + (f" | content-pricing={args.content_pricing}"
-             if args.content_pricing != BSG.CONTENT_PRICING_DEFAULT else "")
+          + (f" | content-key={args.content_key} | content-pricing={args.content_pricing}"
+             if args.content == "vote" else "")
           + (f" | content-sources={args.content_sources}" if args.content_sources != "bvbrc" else "")
-          + (f" | selection-key={args.selection_key}"
-             if args.selection_key != BSG.SELECTION_KEY_DEFAULT else "")
+          + f" | selection-key={args.selection_key}"
           + f" | out={out_dir}", flush=True)
 
     manifest, built, failed = {}, 0, 0

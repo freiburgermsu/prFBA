@@ -1,0 +1,43 @@
+{
+ "wrapper_sha256_5e47360": "38bc998b8b141f19313dc04d0044d0c7a5d90e4a5eaf7ae53e09e247a09935b4",
+ "P1": {
+  "files": 2365,
+  "differing": [],
+  "gene_counts_equal": true,
+  "maxcss_equal": true,
+  "equal": true,
+  "input_hash": "daf2c650e7601cc7",
+  "start": "2026-12-31 08:59:27 CST",
+  "end": "2026-12-31 09:10:23 CST"
+ },
+ "P3_R1_fm": {
+  "recipe": 1,
+  "wrapper_path": "/home/freiburger/Documents/prFBA/mag_pipeline/tools/gunc_sorted.py",
+  "wrapper_sha256": "38bc998b8b141f19313dc04d0044d0c7a5d90e4a5eaf7ae53e09e247a09935b4",
+  "pass": true
+ },
+ "P2": {
+  "files": 2365,
+  "differing": [],
+  "gene_counts_equal": true,
+  "maxcss_equal": true,
+  "equal": true,
+  "input_hash": "daf2c650e7601cc7",
+  "start": "2026-12-31 09:03:13 CST",
+  "end": "2026-12-31 09:10:48 CST"
+ },
+ "P3_R2_ff": {
+  "recipe": 1,
+  "wrapper_path": "/home/freiburger/magp_gunc_runqc_2026-12-31/code/prFBA/mag_pipeline/tools/gunc_sorted.py",
+  "wrapper_sha256": "38bc998b8b141f19313dc04d0044d0c7a5d90e4a5eaf7ae53e09e247a09935b4",
+  "pass": true
+ },
+ "R1_vs_R2": {
+  "files": 2365,
+  "differing": [],
+  "gene_counts_equal": true,
+  "maxcss_equal": true,
+  "equal": true
+ },
+ "verdict": "PASS"
+}

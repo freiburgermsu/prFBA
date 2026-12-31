@@ -94,8 +94,9 @@ Ruzicka -0.0150, BH q 0.0006, V4 inconclusive, and no arm better). A genome buil
 genome is not priced by E3: every feature and CDS of it has p = 1 (arm A of that test), in every
 content key that E3 prices (the pgfam key with --pfunc e3: union genomes, vote genomes and the
 union genomes a vote falls back to; role/string with --content-pricing e3). A union genome's k/n
-is already 1.0 there, so only vote genomes change: their initial p (the vote's q) goes to
-provenance 'probability_initial'. n >= 2 is priced as before, and q / kn pricing, which runs no
+is already 1.0 there, so an n = 1 union genome is the one --pfunc kn builds (with --e3-n1 on at
+--pfunc-min-n 1 it had E3 values); a vote genome's initial p (the vote's q) goes to provenance
+'probability_initial'. n >= 2 is priced as before, and q / kn pricing, which runs no
 E3, is unchanged. `--e3-n1 on` restores E3 at n = 1 (the builds of 2026-12-17 to 2026-12-30, byte
 for byte). The stamps name it: _meta.pfunc 'e3_n1': 'off' (absent = on) and the vote tail
 'p=E3(n>=2)/1(n=1)' or 'p=E3[role](n>=2)/1(n=1)'. The library default stays on

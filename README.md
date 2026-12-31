@@ -345,8 +345,10 @@ secondary means favored E3. Andrew's rule (2026-12-30, decision 5): "if E3 has a
 (arm A of the test):
 - in every key E3 prices: the `pgfam` key with `--pfunc e3` (union genomes, vote genomes, and the union genome a
   vote falls back to) and `role` / `string` with `--content-pricing e3`;
-- a union genome's k/n is already 1.0 at n = 1, so only vote genomes change; their initial p (the vote's q) is
-  kept in provenance `probability_initial`;
+- a union genome's k/n is already 1.0 at n = 1, so an n = 1 union genome is the one `--pfunc kn` builds, as in
+  the union builds of 2026-11-13 (`--pfunc-min-n 2`); with `--e3-n1 on` at the default `--pfunc-min-n 1` it had E3
+  values instead (20 n = 1 union genomes of the codiffusion audit: 21,771 of 25,763 features below 1.0, mean
+  0.71). A vote genome's initial p (the vote's q) is kept in provenance `probability_initial`;
 - n >= 2, `q` and `kn` pricing (no E3), and the MAG pipeline (it passes no `pfunc` and no content) are unchanged;
 - stamps: `_meta.pfunc.e3_n1 = "off"` (absent = on), and the vote's rule id ends `p=E3(n>=2)/1(n=1)` or
   `p=E3[role](n>=2)/1(n=1)`; the out-dir guard refuses mixing the two settings in one directory;

@@ -1,0 +1,642 @@
+{
+ "random:base->basesix": {
+  "n": 260,
+  "built_with_both": 260,
+  "failed": [],
+  "backwards_glucose": [
+   83,
+   0
+  ],
+  "grow_glucose": [
+   260,
+   260
+  ],
+  "growth_change_glucose": {
+   "median": 0.0,
+   "min": -0.07093378536748696,
+   "max": 0.04292065405771983,
+   "over_1pct": 8,
+   "over_5pct": 1,
+   "over_20pct": 0
+  },
+  "backwards_complete": [
+   75,
+   0
+  ],
+  "grow_complete": [
+   260,
+   260
+  ],
+  "growth_change_complete": {
+   "median": 0.0,
+   "min": -0.07975276444969204,
+   "max": 0.12005161193450009,
+   "over_1pct": 16,
+   "over_5pct": 4,
+   "over_20pct": 0
+  },
+  "per_reaction_glucose": {
+   "rxn00606": [
+    75,
+    0
+   ],
+   "rxn09487": [
+    17,
+    0
+   ],
+   "rxn06798": [
+    0,
+    0
+   ],
+   "rxn02798": [
+    0,
+    0
+   ],
+   "rxn02444": [
+    0,
+    0
+   ],
+   "rxn00925": [
+    0,
+    0
+   ]
+  },
+  "atp_from_nothing": [
+   0,
+   0
+  ],
+  "gates_failed": [
+   0,
+   0
+  ],
+  "detours_glucose": {
+   "rxn00605": [
+    75,
+    3
+   ],
+   "rxn04020": [
+    0,
+    3
+   ],
+   "rxn00007": [
+    2,
+    5
+   ],
+   "rxn00503": [
+    79,
+    81
+   ],
+   "rxn00504": [
+    100,
+    100
+   ],
+   "rxn00359": [
+    95,
+    96
+   ]
+  },
+  "biolog": {
+   "media_per_model": [
+    13.711538461538462,
+    13.86923076923077
+   ],
+   "calls_lost": 5,
+   "calls_gained": 46,
+   "most_lost": [
+    [
+     "Carbon",
+     "Carbon-D-Mannose",
+     1
+    ],
+    [
+     "Carbon",
+     "Carbon-Formic-Acid",
+     1
+    ],
+    [
+     "Carbon",
+     "Carbon-Pyruvic-Acid",
+     1
+    ],
+    [
+     "Carbon",
+     "Carbon-Acetic-Acid",
+     1
+    ],
+    [
+     "Nitrogen",
+     "Nitrogen-Ala-Asp",
+     1
+    ]
+   ],
+   "most_gained": [
+    [
+     "Carbon",
+     "Carbon-Pyruvic-Acid",
+     7
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Aspartic-Acid",
+     4
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Fructose",
+     4
+    ],
+    [
+     "Carbon",
+     "Carbon-Fumaric-Acid",
+     2
+    ],
+    [
+     "Carbon",
+     "Carbon-Adenosine",
+     2
+    ],
+    [
+     "Carbon",
+     "Carbon-Uridine",
+     2
+    ]
+   ]
+  },
+  "gapfilled_median": [
+   104.5,
+   104.5
+  ],
+  "flux_agreement": {
+   "mean": 0.9292256597280045,
+   "median": 0.9594845711179021
+  },
+  "models_not_using_the_six": {
+   "n": 177,
+   "growth_changed_over_1pct": 4
+  }
+ },
+ "random:open->opensix": {
+  "n": 260,
+  "built_with_both": 260,
+  "failed": [],
+  "backwards_glucose": [
+   98,
+   0
+  ],
+  "grow_glucose": [
+   260,
+   260
+  ],
+  "growth_change_glucose": {
+   "median": 0.0,
+   "min": -0.6691087998368512,
+   "max": 0.026334412440662147,
+   "over_1pct": 9,
+   "over_5pct": 2,
+   "over_20pct": 1
+  },
+  "backwards_complete": [
+   86,
+   0
+  ],
+  "grow_complete": [
+   260,
+   260
+  ],
+  "growth_change_complete": {
+   "median": 0.0,
+   "min": -0.04761904761904767,
+   "max": 0.1083127687368095,
+   "over_1pct": 18,
+   "over_5pct": 2,
+   "over_20pct": 0
+  },
+  "per_reaction_glucose": {
+   "rxn00606": [
+    87,
+    0
+   ],
+   "rxn09487": [
+    22,
+    0
+   ],
+   "rxn06798": [
+    5,
+    0
+   ],
+   "rxn02798": [
+    0,
+    0
+   ],
+   "rxn02444": [
+    0,
+    0
+   ],
+   "rxn00925": [
+    0,
+    0
+   ]
+  },
+  "atp_from_nothing": [
+   0,
+   0
+  ],
+  "gates_failed": [
+   0,
+   0
+  ],
+  "detours_glucose": {
+   "rxn00605": [
+    87,
+    0
+   ],
+   "rxn12303": [
+    1,
+    1
+   ],
+   "rxn04020": [
+    1,
+    1
+   ]
+  },
+  "biolog": {
+   "media_per_model": [
+    13.426923076923076,
+    13.603846153846154
+   ],
+   "calls_lost": 15,
+   "calls_gained": 61,
+   "most_lost": [
+    [
+     "Carbon",
+     "Carbon-Glycyl-L-Proline",
+     2
+    ],
+    [
+     "Carbon",
+     "Carbon-Glycyl-L-Aspartic-Acid",
+     2
+    ],
+    [
+     "Carbon",
+     "Carbon-Pyruvic-Acid",
+     2
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Alanyl-Glycine",
+     2
+    ],
+    [
+     "Nitrogen",
+     "Nitrogen-D-Alanine",
+     1
+    ],
+    [
+     "Carbon",
+     "Carbon-Glycyl-L-Glutamic-Acid",
+     1
+    ]
+   ],
+   "most_gained": [
+    [
+     "Carbon",
+     "Carbon-Pyruvic-Acid",
+     11
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Fructose",
+     6
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Aspartic-Acid",
+     5
+    ],
+    [
+     "Carbon",
+     "Carbon-Fumaric-Acid",
+     3
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Mannose",
+     3
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Ribose",
+     2
+    ]
+   ]
+  },
+  "gapfilled_median": [
+   103.5,
+   103.0
+  ],
+  "flux_agreement": {
+   "mean": 0.9304546320525304,
+   "median": 0.9619449742943775
+  },
+  "models_not_using_the_six": {
+   "n": 162,
+   "growth_changed_over_1pct": 5
+  }
+ },
+ "users:base->basesix": {
+  "n": 100,
+  "built_with_both": 100,
+  "failed": [],
+  "backwards_glucose": [
+   92,
+   0
+  ],
+  "grow_glucose": [
+   100,
+   100
+  ],
+  "growth_change_glucose": {
+   "median": -0.00012974233801665846,
+   "min": -0.01899884721113776,
+   "max": 0.5874968912391847,
+   "over_1pct": 4,
+   "over_5pct": 1,
+   "over_20pct": 1
+  },
+  "backwards_complete": [
+   80,
+   0
+  ],
+  "grow_complete": [
+   100,
+   100
+  ],
+  "growth_change_complete": {
+   "median": -0.00029189745757751684,
+   "min": -0.1788827682721651,
+   "max": 0.21900086767072668,
+   "over_1pct": 14,
+   "over_5pct": 5,
+   "over_20pct": 1
+  },
+  "per_reaction_glucose": {
+   "rxn00606": [
+    75,
+    0
+   ],
+   "rxn09487": [
+    23,
+    0
+   ],
+   "rxn06798": [
+    0,
+    0
+   ],
+   "rxn02798": [
+    0,
+    0
+   ],
+   "rxn02444": [
+    0,
+    0
+   ],
+   "rxn00925": [
+    0,
+    0
+   ]
+  },
+  "atp_from_nothing": [
+   0,
+   0
+  ],
+  "gates_failed": [
+   0,
+   0
+  ],
+  "detours_glucose": {
+   "rxn00605": [
+    74,
+    2
+   ],
+   "rxn12303": [
+    1,
+    1
+   ],
+   "rxn04020": [
+    0,
+    3
+   ],
+   "rxn00007": [
+    3,
+    7
+   ],
+   "rxn00503": [
+    47,
+    51
+   ],
+   "rxn00504": [
+    21,
+    21
+   ],
+   "rxn00359": [
+    53,
+    54
+   ]
+  },
+  "biolog": {
+   "media_per_model": [
+    10.93,
+    11.6
+   ],
+   "calls_lost": 0,
+   "calls_gained": 67,
+   "most_lost": [],
+   "most_gained": [
+    [
+     "Carbon",
+     "Carbon-Pyruvic-Acid",
+     9
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Aspartic-Acid",
+     6
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Alanine",
+     5
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Fructose",
+     5
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Alanine",
+     4
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Ribose",
+     4
+    ]
+   ]
+  },
+  "gapfilled_median": [
+   148.0,
+   146.5
+  ],
+  "flux_agreement": {
+   "mean": 0.9132329469618317,
+   "median": 0.9574961723937352
+  },
+  "models_not_using_the_six": {
+   "n": 8,
+   "growth_changed_over_1pct": 0
+  }
+ },
+ "users:open->opensix": {
+  "n": 100,
+  "built_with_both": 100,
+  "failed": [],
+  "backwards_glucose": [
+   89,
+   0
+  ],
+  "grow_glucose": [
+   100,
+   100
+  ],
+  "growth_change_glucose": {
+   "median": -0.001974690449805805,
+   "min": -0.01724900789125583,
+   "max": 0.021891736801836315,
+   "over_1pct": 4,
+   "over_5pct": 0,
+   "over_20pct": 0
+  },
+  "backwards_complete": [
+   77,
+   0
+  ],
+  "grow_complete": [
+   100,
+   100
+  ],
+  "growth_change_complete": {
+   "median": -0.0021061637571386793,
+   "min": -0.44423344563948697,
+   "max": 0.10645591850088576,
+   "over_1pct": 16,
+   "over_5pct": 9,
+   "over_20pct": 1
+  },
+  "per_reaction_glucose": {
+   "rxn00606": [
+    74,
+    0
+   ],
+   "rxn09487": [
+    24,
+    0
+   ],
+   "rxn06798": [
+    4,
+    0
+   ],
+   "rxn02798": [
+    0,
+    0
+   ],
+   "rxn02444": [
+    0,
+    0
+   ],
+   "rxn00925": [
+    0,
+    0
+   ]
+  },
+  "atp_from_nothing": [
+   0,
+   0
+  ],
+  "gates_failed": [
+   0,
+   0
+  ],
+  "detours_glucose": {
+   "rxn00605": [
+    74,
+    0
+   ]
+  },
+  "biolog": {
+   "media_per_model": [
+    10.49,
+    11.32
+   ],
+   "calls_lost": 3,
+   "calls_gained": 86,
+   "most_lost": [
+    [
+     "Carbon",
+     "Carbon-Glycerol",
+     2
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Glutamic-Acid",
+     1
+    ]
+   ],
+   "most_gained": [
+    [
+     "Carbon",
+     "Carbon-Pyruvic-Acid",
+     12
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Fructose",
+     8
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Aspartic-Acid",
+     5
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Alanine",
+     5
+    ],
+    [
+     "Carbon",
+     "Carbon-L-Alanine",
+     5
+    ],
+    [
+     "Carbon",
+     "Carbon-D-Mannose",
+     5
+    ]
+   ]
+  },
+  "gapfilled_median": [
+   150.0,
+   151.5
+  ],
+  "flux_agreement": {
+   "mean": 0.9164760657322434,
+   "median": 0.9434078227862912
+  },
+  "models_not_using_the_six": {
+   "n": 10,
+   "growth_changed_over_1pct": 0
+  }
+ }
+}

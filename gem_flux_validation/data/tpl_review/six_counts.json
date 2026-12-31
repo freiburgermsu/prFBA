@@ -1,0 +1,116 @@
+{
+ "models with #11 only": {
+  "n": 9995,
+  "rxn00606": {
+   "in": 2792,
+   "gene": 1128,
+   "back glucose": 1966,
+   "back glucose, gene": 304,
+   "back complete": 1654,
+   "forward glucose": 1,
+   "forward complete": 645
+  },
+  "rxn09487": {
+   "in": 737,
+   "gene": 0,
+   "back glucose": 735,
+   "back glucose, gene": 0,
+   "back complete": 733,
+   "forward glucose": 0,
+   "forward complete": 0
+  },
+  "rxn06798": {
+   "in": 0,
+   "gene": 0,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 0
+  },
+  "rxn02798": {
+   "in": 2381,
+   "gene": 2381,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 1,
+   "forward complete": 1
+  },
+  "rxn02444": {
+   "in": 0,
+   "gene": 0,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 0
+  },
+  "rxn00925": {
+   "in": 0,
+   "gene": 0,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 0
+  }
+ },
+ "final panel (all PRs, nine limits)": {
+  "n": 9996,
+  "rxn00606": {
+   "in": 1128,
+   "gene": 1128,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 648
+  },
+  "rxn09487": {
+   "in": 0,
+   "gene": 0,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 0
+  },
+  "rxn06798": {
+   "in": 0,
+   "gene": 0,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 0
+  },
+  "rxn02798": {
+   "in": 2381,
+   "gene": 2381,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 1,
+   "forward complete": 1
+  },
+  "rxn02444": {
+   "in": 0,
+   "gene": 0,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 0
+  },
+  "rxn00925": {
+   "in": 0,
+   "gene": 0,
+   "back glucose": 0,
+   "back glucose, gene": 0,
+   "back complete": 0,
+   "forward glucose": 0,
+   "forward complete": 0
+  }
+ }
+}

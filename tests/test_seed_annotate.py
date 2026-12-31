@@ -1009,16 +1009,16 @@ def test_the_bvbrc_only_stamp_is_unchanged_and_a_mixed_build_gets_a_new_one():
 
 
 def test_every_listed_gate_names_a_real_line():
-    """Each Gate's file:line must exist in the live tree and sit in (or on) the symbol it
-    names, so the report's references can be followed. The line is the check itself, which is
-    often inside the function rather than on its def."""
+    """Each Gate's file:line must exist in the tree that holds genome_source.py (the checkout
+    under test, not the live tree: a worktree checks its own files) and sit in (or on) the
+    symbol it names, so the report's references can be followed. The line is the check itself,
+    which is often inside the function rather than on its def."""
     import re
-    live = os.path.expanduser("~/Documents/prFBA")
+    root = os.path.dirname(os.path.abspath(GS.__file__))
     assert GS.GATES and GS.gates("bvbrc") == GS.GATES
     for g in GS.GATES:
-        path = os.path.join(live, g.file)
-        if not os.path.isfile(path):
-            pytest.skip(f"the live tree is not at {live}")
+        path = os.path.join(root, g.file)
+        assert os.path.isfile(path), f"{g.file} is not in {root}"
         with open(path) as fh:
             lines = fh.read().splitlines()
         assert g.line <= len(lines), f"{g.file}:{g.line} is past the end of the file"

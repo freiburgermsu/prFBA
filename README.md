@@ -669,6 +669,10 @@ defaults are the scratch store the records were first fetched into, and a notice
 
 **Installed 2026-12-30** in the live tree's `bvbrc_cache/function_strings/` (copy of the scratch store, 168,367
 records, 51 s), with its clade catalogue rebuilt there with merged.dmp (`--no-resume`, 36 s, 168,358 genomes).
+What that wrote (measured 2026-12-30): `records/` (168,367 files, 11 GB, real copies with one link each),
+`fv_index.sqlite` (4.6 GB) and `e3_clade_catalogue_fv.json` (14 MB), plus the PGFam catalog rebuilt with
+merged.dmp beside the old one, `bvbrc_cache/e3_clade_catalogue.ncbi-merged-v1.json` (11 MB): 168,370 files,
+about 15.4 GiB (16.5 GB). The filesystem had 123 GB free afterwards.
 A git worktree has no `bvbrc_cache`, so its builds and tests name the store with the three `PRGR_FUNCTION_*`
 variables (without them a builder falls back to the scratch store, whose catalog predates merged.dmp and is
 refused). `deployment_d100/d100_pipeline.sh` does this itself: in a tree without the store it passes the live

@@ -294,3 +294,38 @@ def test_collect_adopted_reads_the_adopted_runs_and_writes_only_its_out(tmp_path
     C.write_tsv(os.path.join(a, "final", "refine_summary.tsv"), [], ["mag"])
     with pytest.raises(ValueError, match="no final/refine_summary.tsv row"):
         ND.collect_adopted(out, root=root, rows=rows, check=False)
+
+
+def test_extra_db_is_read_only_for_the_listed_queries(tmp_path):
+    out = str(tmp_path)
+    a, b = "aa" * 32, "bb" * 32
+    cols = ("Ref_file", "Query_file", "ANI", "Align_fraction_ref", "Align_fraction_query")
+    for db, sha, rows in (("gtdb_r232", a, []), ("gtdb_r232", b, []),
+                          ("clearinghouse_all", a, [{"Ref_file": "SAMN1", "Query_file": a, "ANI": "97.0",
+                                                     "Align_fraction_ref": "60", "Align_fraction_query": "70"}])):
+        os.makedirs(os.path.join(out, "search_cache", db), exist_ok=True)
+        C.write_tsv(os.path.join(out, "search_cache", db, f"{sha}.tsv"), rows, cols)
+    lst = tmp_path / "listed.txt"
+    lst.write_text(a + "\n")
+    extra = N.read_extra(f"clearinghouse_all={lst}")
+    assert extra == ("clearinghouse_all", frozenset({a}))
+    # listed: the extra cache is read (and its full_ref_id ids are kept as they are)
+    assert N._hits(out, a, ["gtdb_r232"], extra) == [("clearinghouse_all", "SAMN1", 97.0, 70.0, 60.0)]
+    # not listed: never read, even though no file exists for it
+    assert N._hits(out, b, ["gtdb_r232"], extra) == []
+    assert N._hits(out, a, ["gtdb_r232"]) == []
+    # a listed query without a file in the extra cache is an error, not a silent no-hit
+    lst.write_text(a + "\n" + b + "\n")
+    with pytest.raises(RuntimeError, match="not searched against clearinghouse_all"):
+        N._hits(out, b, ["gtdb_r232"], N.read_extra(f"clearinghouse_all={lst}"))
+    # a TSV with a sha256 column is read too; anything else is refused
+    tsv = tmp_path / "listed.tsv"
+    tsv.write_text("sample\tsha256\nS\t" + a + "\n")
+    assert N.read_extra(f"x={tsv}") == ("x", frozenset({a}))
+    bad = tmp_path / "bad.txt"
+    bad.write_text("not-a-sha\n")
+    with pytest.raises(ValueError):
+        N.read_extra(f"x={bad}")
+    with pytest.raises(ValueError):
+        N.read_extra("x")
+    assert N.read_extra(None) is None

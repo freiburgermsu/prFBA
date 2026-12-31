@@ -465,8 +465,31 @@ def excluded_refs(out=OUT):
     return frozenset(r["ref"] for r in C.read_tsv(p) if r["excluded"] == "1") if os.path.exists(p) else frozenset()
 
 
-def _hits(out, sha, dbs):
+def read_extra(spec):
+    """'NAME=FILE' -> (NAME, frozenset of the sha256 values listed in FILE, one per line or a 'sha256' column); None
+    -> None. The extra database is read only for those queries (Q1 rebuild: the full clearinghouse search of 2026-12-31
+    searched exactly these FASTAs, so its rows are direct hits for them and for no other query)."""
+    if not spec:
+        return None
+    name, _, path = spec.partition("=")
+    if not name or not path:
+        raise ValueError(f"--extra-db wants NAME=FILE, got {spec!r}")
+    with open(path) as fh:
+        lines = [x.strip() for x in fh if x.strip()]
+    if lines and ("\t" in lines[0] or lines[0] == "sha256"):
+        lines = [r["sha256"] for r in C.read_tsv(path)]
+    shas = frozenset(lines)
+    if not shas or any(not re.fullmatch(r"[0-9a-f]{64}", x) for x in shas):
+        raise ValueError(f"{path}: not a list of sha256 values")
+    return name, shas
+
+
+def _hits(out, sha, dbs, extra=None):
+    """Hits of one query against each database's cache; extra = (name, shas) adds that cache for the listed
+    queries only (its file must exist for each of them)."""
     hits = []
+    if extra is not None and sha in extra[1]:
+        dbs = list(dbs) + [extra[0]]
     for name in dbs:
         p = _p(out, "search_cache", name, f"{sha}.tsv")
         if not os.path.exists(p):
@@ -597,7 +620,7 @@ def provenance_of(ref, ours, archive=""):
                 cited=",".join(sorted(ids))[:400], self_derived="1" if hit else "0")
 
 
-def provenance(stage, out=OUT, dbs=tuple(DBS), redo_unknown=False):
+def provenance(stage, out=OUT, dbs=tuple(DBS), redo_unknown=False, extra=None):
     """Look up every genome with a qualifying hit to a query of this stage (cached in provenance.tsv);
     redo_unknown looks up again the cached rows that are still 'unknown'."""
     prov = read_provenance(out)
@@ -606,7 +629,7 @@ def provenance(stage, out=OUT, dbs=tuple(DBS), redo_unknown=False):
     ours = salterns_ids()
     refs_, excl = {}, excluded_refs(out)
     for r in C.read_tsv(_p(out, stage, "queries.tsv")):
-        for h in qualifying(_hits(out, r["sha256"], dbs)):
+        for h in qualifying(_hits(out, r["sha256"], dbs, extra)):
             if h[1] not in excl:
                 refs_.setdefault(h[1], h[0])
     todo = sorted(set(refs_) - set(prov))
@@ -633,14 +656,14 @@ def _archive_of(out, ref):
     return _archive_of.m.get(ref, "")
 
 
-def classify(stage, out=OUT, dbs=tuple(DBS)):
+def classify(stage, out=OUT, dbs=tuple(DBS), extra=None):
     from . import refs
     amap = refs.acc_map()
     prov = read_provenance(out)
     selfs = self_refs(prov)
     rows, missing, excl, n_excl = [], set(), excluded_refs(out), 0
     for r in C.read_tsv(_p(out, stage, "queries.tsv")):
-        allhits = _hits(out, r["sha256"], dbs)
+        allhits = _hits(out, r["sha256"], dbs, extra)
         hits = [h for h in allhits if h[1] not in excl]      # RULE amendment 2, item 2: reported, not counted
         n_excl += any(h[1] in excl for h in qualifying(allhits))
         missing |= {h[1] for h in qualifying(hits) if h[1] not in prov}
@@ -668,6 +691,8 @@ def classify(stage, out=OUT, dbs=tuple(DBS)):
     summ["excluded_refs"] = dict(n=len(excl), mags_with_qualifying_hit_to_one=n_excl)
     summ["provenance"] = dict(collections.Counter(prov[h]["self_derived"] for h in
                                                   {r["best_ref"] for r in rows if r["best_ref"]}))
+    if extra is not None:
+        summ["extra_db"] = dict(name=extra[0], queries=len(extra[1]))
     summ.update(stage=stage, dbs=list(dbs), created=C.now_ct(),
                 rule=dict(ani_min=ANI_MIN, af_query_min=AF_MIN, tiers=dict(TIERS), ch_rule=[CH_ANI, CH_AF]))
     C.write_json(_p(out, stage, "summary.json"), summ)
@@ -993,11 +1018,14 @@ def add_cli(sub):
     v = common(sp.add_parser("provenance"))
     v.add_argument("--db", action="append")
     v.add_argument("--redo-unknown", action="store_true")
-    v.set_defaults(fn=lambda a: print(json.dumps(provenance(a.stage, a.out, tuple(_dbs(a.db)), a.redo_unknown),
-                                                 indent=1)))
+    v.add_argument("--extra-db", help="NAME=FILE: also read cache NAME, for the queries whose sha256 FILE lists only")
+    v.set_defaults(fn=lambda a: print(json.dumps(provenance(a.stage, a.out, tuple(_dbs(a.db)), a.redo_unknown,
+                                                            read_extra(a.extra_db)), indent=1)))
     k = common(sp.add_parser("classify"))
     k.add_argument("--db", action="append")
-    k.set_defaults(fn=lambda a: print(json.dumps(classify(a.stage, a.out, tuple(_dbs(a.db))), indent=1)))
+    k.add_argument("--extra-db", help="NAME=FILE: also read cache NAME, for the queries whose sha256 FILE lists only")
+    k.set_defaults(fn=lambda a: print(json.dumps(classify(a.stage, a.out, tuple(_dbs(a.db)), read_extra(a.extra_db)),
+                                                 indent=1)))
     n = common(sp.add_parser("annotate"))
     n.add_argument("--threads", type=int, default=8)
     n.add_argument("--allow-public-server", action="store_true",

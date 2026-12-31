@@ -663,7 +663,9 @@ defaults are the scratch store the records were first fetched into, and a notice
 **Installed 2026-12-30** in the live tree's `bvbrc_cache/function_strings/` (copy of the scratch store, 168,367
 records, 51 s), with its clade catalogue rebuilt there with merged.dmp (`--no-resume`, 36 s, 168,358 genomes).
 A git worktree has no `bvbrc_cache`, so its builds and tests name the store with the three `PRGR_FUNCTION_*`
-variables.
+variables (without them a builder falls back to the scratch store, whose catalog predates merged.dmp and is
+refused). `deployment_d100/d100_pipeline.sh` does this itself: in a tree without the store it passes the live
+tree's records, index and catalog to the builder, unless any of them is given.
 
 **Install** the scratch store there, once, from the checkout that will build (`--to DIR` for another place):
 ```bash

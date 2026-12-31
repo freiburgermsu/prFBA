@@ -1912,9 +1912,11 @@ def test_uploader_refuses_a_real_upload_of_an_uncommitted_vote_build():
     U.require_committed_vote_build(None, dirty, "/g")              # union builds: unchanged
 
 
-def _vote_stage_echo(tmp_path, **env_extra):
+def _vote_stage_echo(tmp_path, shared_tree=None, unset=(), **env_extra):
     """The vote build stage with PY=echo (as test_T17_d100_pipeline_vote_build_stage), env_extra
-    on top; returns (CompletedProcess, the build_d100 line or None)."""
+    on top and the names in `unset` removed; returns (CompletedProcess, the build_d100 line or
+    None). The stub's SHARED_TREE is `shared_tree` (default: an empty directory), so what the
+    stage falls back to never depends on the live tree."""
     out, syn, union = tmp_path / "hits_d100", tmp_path / "syn_d100", tmp_path / "union_d100"
     for p in (out, union, tmp_path / "deployment_d100", tmp_path / "shared_cache"):
         p.mkdir()
@@ -1927,12 +1929,20 @@ def _vote_stage_echo(tmp_path, **env_extra):
     for n_ in ("nodes.dmp", "names.dmp", "merged.dmp"):
         (tmp_path / n_).write_text("x")
     stub = tmp_path / "deployment_d100" / "pipe_stub.sh"
-    stub.write_text(open(PIPE).read().replace("\nPY=/home/freiburger/Documents/py_venv/bin/python\n",
-                                              "\nPY=echo\n"))
+    if shared_tree is None:
+        shared_tree = tmp_path / "no_shared_tree"
+        shared_tree.mkdir()
+    txt = open(PIPE).read()
+    assert txt.count("\nSHARED_TREE=/home/freiburger/Documents/prFBA ") == 1
+    stub.write_text(txt.replace("\nPY=/home/freiburger/Documents/py_venv/bin/python\n", "\nPY=echo\n")
+                    .replace("\nSHARED_TREE=/home/freiburger/Documents/prFBA ",
+                             f"\nSHARED_TREE={shared_tree} "))
     (tmp_path / "memory.max").write_text("max\n")
     env = {k: v for k, v in os.environ.items()
            if k not in ("PFUNC", "CONTENT", "CONTENT_KEY", "CONTENT_PRICING", "FUNCTION_DIRS",
-                        "FUNCTION_INDEX", "CONTENT_CATALOGUE")}
+                        "FUNCTION_INDEX", "CONTENT_CATALOGUE", "PRGR_FUNCTION_DIRS",
+                        "PRGR_FUNCTION_INDEX", "PRGR_FUNCTION_CATALOGUE", "PRGR_PGFAM_CATALOGUE",
+                        "CACHE_ROOT")}
     env.update({**dict(NAME="t_vote", FASTA=str(tmp_path / "a.fasta"),
                        TAXCSV=str(tmp_path / "t.csv"), STAGE="build", MIN_AVAIL_GB="0",
                        CONTENT="vote", OUT=str(out), SYN=str(syn), UNION=str(union),
@@ -1942,6 +1952,8 @@ def _vote_stage_echo(tmp_path, **env_extra):
                        ALLOW_DIRTY="1", ALLOW_UNCAPPED="1",
                        MEMMAX_FILE=str(tmp_path / "memory.max"),
                        VOTE_LOCK=str(tmp_path / "vote.lock")), **env_extra})
+    for k in unset:
+        env.pop(k, None)
     r = subprocess.run(["/bin/bash", str(stub)], env=env, capture_output=True, text=True,
                        timeout=300)
     b = [ln for ln in r.stdout.splitlines() if "build_d100.py" in ln and "--content vote" in ln
@@ -1961,6 +1973,81 @@ def test_d100_pipeline_vote_defaults_to_the_priced_role_vote(tmp_path):
     # (PY=echo, so the union's dataset name is echo's output; the clause is the script's)
     assert ", function-string (role) consensus-vote gene content" in wp
     assert "--content-key role --content-pricing e3" in wp          # the --build-command text
+
+
+def _shared_tree(tmp_path, store=True, rebuilt=True):
+    """A stand-in for the live tree: bvbrc_cache with an installed function store and the PGFam
+    catalogs (the old one, and the one rebuilt with merged.dmp when `rebuilt`)."""
+    sh = tmp_path / "shared"
+    fs = sh / "bvbrc_cache" / "function_strings"
+    (fs / "records").mkdir(parents=True) if store else fs.mkdir(parents=True)
+    for f in ("fv_index.sqlite", "e3_clade_catalogue_fv.json"):
+        (fs / f).write_text("x")
+    (sh / "bvbrc_cache" / "e3_clade_catalogue.json").write_text("x")
+    if rebuilt:
+        (sh / "bvbrc_cache" / "e3_clade_catalogue.ncbi-merged-v1.json").write_text("x")
+    return sh
+
+
+def test_d100_pipeline_in_a_tree_without_a_store_reads_the_shared_trees(tmp_path):
+    """Review 2026-12-30 (F4): a role vote from a tree without bvbrc_cache/function_strings (a git
+    worktree) is given the shared tree's installed store, all three parts, as CACHE_ROOT falls
+    back for the PGFam inputs; the builders' own fallback is the scratch store, whose catalog is
+    refused. Anything given (FUNCTION_* or PRGR_FUNCTION_*, any one of them) turns it off, and a
+    tree with its own store, or a PGFam vote, never gets it."""
+    t = tmp_path / "a"
+    t.mkdir()
+    sh = _shared_tree(t)
+    fs = sh / "bvbrc_cache" / "function_strings"
+    r, b = _vote_stage_echo(t, shared_tree=sh)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert (f"--content-function-dir {fs}/records --content-function-index {fs}/fv_index.sqlite "
+            f"--content-catalogue {fs}/e3_clade_catalogue_fv.json") in b, b
+    assert "function store = the shared tree's installed store" in r.stdout
+    for name, extra, unset, prep in (
+            ("given", dict(FUNCTION_INDEX=str(fs / "fv_index.sqlite")), (), None),
+            ("env", dict(PRGR_FUNCTION_INDEX="/elsewhere/ix.sqlite"), (), None),
+            ("own", {}, (), lambda d: (d / "bvbrc_cache" / "function_strings" / "records").mkdir(
+                parents=True)),
+            ("pgfam", dict(CONTENT_KEY="pgfam", PGFAM_CACHE=str(fs / "fv_index.sqlite"),
+                           CATALOGUE=str(fs / "fv_index.sqlite")), (), None)):
+        d = tmp_path / name
+        d.mkdir()
+        if prep:
+            prep(d)
+        r, b = _vote_stage_echo(d, shared_tree=_shared_tree(d), unset=unset, **extra)
+        assert r.returncode == 0, (name, r.stdout + r.stderr)
+        assert "--content-function-dir" not in b, (name, b)
+        assert f"{d}/shared/bvbrc_cache/function_strings/records" not in b, (name, b)
+    # no store in the shared tree either: nothing is filled in (the builders' defaults)
+    d = tmp_path / "none"
+    d.mkdir()
+    r, b = _vote_stage_echo(d, shared_tree=_shared_tree(d, store=False))
+    assert r.returncode == 0 and "--content-function-dir" not in b, r.stdout + r.stderr
+
+
+def test_d100_pipeline_prefers_the_catalogue_rebuilt_with_merged_dmp(tmp_path):
+    """Review 2026-12-30 (F2): with no CATALOGUE and no PRGR_PGFAM_CATALOGUE, the PGFam catalog
+    is the one rebuilt with merged.dmp beside the 2026-11-13 file when it exists (the builders
+    refuse the old one), and the START line says which and why; a given value always wins."""
+    def cat_of(b):
+        return b.split("--pfunc-catalogue ", 1)[1].split()[0]
+    for name, rebuilt, extra, want, why in (
+            ("rebuilt", True, {}, "e3_clade_catalogue.ncbi-merged-v1.json", "rebuilt with merged.dmp"),
+            ("old", False, {}, "e3_clade_catalogue.json", "no rebuilt catalogue"),
+            ("given", True, {"CATALOGUE": "GIVEN"}, "GIVEN", "(CATALOGUE)"),
+            ("env", True, {"PRGR_PGFAM_CATALOGUE": "ENV"}, "ENV", "(PRGR_PGFAM_CATALOGUE)")):
+        d = tmp_path / name
+        d.mkdir()
+        sh = _shared_tree(d, rebuilt=rebuilt)
+        # CACHE_ROOT falls back to the shared tree's bvbrc_cache: this tree has none
+        r, b = _vote_stage_echo(d, shared_tree=sh, unset=() if "CATALOGUE" in extra else ("CATALOGUE",),
+                                **extra)
+        assert r.returncode == 0, (name, r.stdout + r.stderr)
+        got = cat_of(b)
+        assert got == (want if want.isupper() else str(sh / "bvbrc_cache" / want)), (name, got)
+        start = [ln for ln in r.stdout.splitlines() if "START vote: selection_in" in ln][-1]
+        assert f"catalogue={got} (" in start and why in start, (name, start)
 
 
 def test_d100_pipeline_vote_passes_the_function_store_and_refuses_bad_settings(tmp_path):

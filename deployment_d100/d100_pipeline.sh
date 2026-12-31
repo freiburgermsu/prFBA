@@ -7,8 +7,9 @@
 #   GENOME_CACHE_DIR (default prFBA/bvbrc_cache/kbase_genome_cache; a smoke test points it at scratch),
 #   PFUNC=e3|kn (default e3, the builders' default; kn for a vote on a function-string key, which
 #   --pfunc does not price): the build stage's --pfunc. With e3, E3
-#   prices EVERY selection size, a single source genome included (--pfunc-min-n 1, released
-#   2026-12-17); PFUNC=kn keeps k/n (a union build) or the vote's initial p (a vote build).
+#   prices every selection size (--pfunc-min-n 1, released 2026-12-17), except that a genome
+#   built from a single source genome follows E3_N1 below (default: p = 1, no E3); PFUNC=kn keeps
+#   k/n (a union build) or the vote's initial p (a vote build).
 #   E3_N1=off|on (default off = the builders' --e3-n1 default since 2026-12-30, Andrew's
 #   decision 5): off gives a genome built from ONE source genome p = 1 on every feature instead
 #   of E3 (PFUNC=e3, or CONTENT_PRICING=e3 on a function-string key); on = E3 at n = 1 too, the
@@ -19,10 +20,16 @@
 #   run_emilykin_vote_d100.sh pin it). CONTENT_PRICING=e3|q (function-string keys; default e3, the
 #   builders' default for them; q for pgfam, which --pfunc prices): the vote's --content-pricing.
 #   FUNCTION_DIRS (':'-separated), FUNCTION_INDEX, CONTENT_CATALOGUE: the function-string store and
-#   its clade catalog (--content-function-dir / -index, --content-catalogue); unset = the
-#   builders' defaults (function_strings: PRGR_FUNCTION_* or the installed bvbrc_cache/function_strings).
-#   The three settings resolve here exactly as build_synthetic_genomes.resolve_content_defaults
-#   resolves them, and are passed to the builder explicitly.
+#   its clade catalog (--content-function-dir / -index, --content-catalogue). All three unset
+#   (and no PRGR_FUNCTION_*): the store installed in this tree's bvbrc_cache/function_strings
+#   (the builders' default, so nothing is passed), or, in a tree without one (a git worktree),
+#   the store installed in $SHARED_TREE's, passed explicitly, as CACHE_ROOT falls back for the
+#   PGFam inputs (review 2026-12-30: the builders' own fallback is the scratch store, whose
+#   catalog predates merged.dmp and is refused). Any one of the six set: nothing is filled in
+#   here, and the builders' defaults (function_strings.default_paths) give the rest.
+#   CONTENT_KEY, CONTENT_PRICING and PFUNC resolve here exactly as
+#   build_synthetic_genomes.resolve_content_defaults resolves them, and are passed to the
+#   builder explicitly.
 #   CONTENT=union|vote (default $CONTENT_DEFAULT = build_synthetic_genomes.CONTENT_DEFAULT, vote since
 #   2026-12-20): the build stage's --content. A vote build needs a union build's selection, so a
 #   from-scratch deployment is two launches: CONTENT=union (STAGE=all: align + the union build;
@@ -97,7 +104,12 @@
 #   5 stats     deployment_stats.py -> $SYN/deployment_stats_d100.json
 # Nothing outside $OUT and $SYN is written except NEW per-genome files in
 # bvbrc_cache/kbase_genome_cache (the build's additive genome cache). A CONTENT=vote build writes
-# nothing outside $SYN and $OVERLAY, and nothing at all in bvbrc_cache (see above).
+# nothing outside $SYN and $OVERLAY, and nothing in bvbrc_cache's PGFam cache, clade catalogs or
+# genome cache (see above). A function-string (role/string) vote opens the store's SQLite index
+# (fv_index.sqlite, WAL mode) read-write, as function_strings.FunctionStore does: SQLite creates
+# the transient fv_index.sqlite-wal / -shm beside it while the build runs, and a record the index
+# does not hold yet (or whose file changed) is added to it (the index is a cache over records/,
+# which stays read-only).
 #
 # The NCBI taxdump: nodes.dmp, names.dmp AND merged.dmp of ONE dump (merged.dmp maps the taxon ids
 # NCBI retired to their current ids; without it a genome filed under a retired id gets an empty
@@ -139,10 +151,18 @@ cd "$PRFBA" || exit 2
 STAGE=${STAGE:-all}; WORKERS=${WORKERS:-12}; PROCS=${PROCS:-8}; IOW=${IOW:-8}; MIN_AVAIL_GB=${MIN_AVAIL_GB:-32}
 GENOME_CACHE_DIR=${GENOME_CACHE_DIR:-$CACHE_ROOT/kbase_genome_cache}
 PGFAM_CACHE=${PGFAM_CACHE:-$CACHE_ROOT/genome_gene_families.json}
-# the PGFam clade catalogue of both the union and the vote build; PRGR_PGFAM_CATALOGUE (read by
-# pfunc_estimator.py too) sets it when CATALOGUE is not given, e.g. to the file rebuilt after a
-# merged.dmp refusal
-CATALOGUE=${CATALOGUE:-${PRGR_PGFAM_CATALOGUE:-$CACHE_ROOT/e3_clade_catalogue.json}}
+# the PGFam clade catalogue of both the union and the vote build: CATALOGUE, else
+# PRGR_PGFAM_CATALOGUE (read by pfunc_estimator.py too), else the catalogue rebuilt with merged.dmp
+# beside the old one when it exists (pfunc_estimator.rebuilt_catalogue_path: the builders refuse
+# the 2026-11-13 e3_clade_catalogue.json, built before the fix; review 2026-12-30), else that old
+# file (refused by the builders' preflight with the command that rebuilds it). The START line
+# logs which one and why.
+CATALOGUE_REBUILT=$CACHE_ROOT/e3_clade_catalogue.ncbi-merged-v1.json
+if [ -n "${CATALOGUE:-}" ]; then CATALOGUE_FROM=CATALOGUE
+elif [ -n "${PRGR_PGFAM_CATALOGUE:-}" ]; then CATALOGUE=$PRGR_PGFAM_CATALOGUE; CATALOGUE_FROM=PRGR_PGFAM_CATALOGUE
+elif [ -s "$CATALOGUE_REBUILT" ]; then CATALOGUE=$CATALOGUE_REBUILT; CATALOGUE_FROM="default: rebuilt with merged.dmp"
+else CATALOGUE=$CACHE_ROOT/e3_clade_catalogue.json; CATALOGUE_FROM="default: no rebuilt catalogue at $CATALOGUE_REBUILT"
+fi
 CONTENT_DEFAULT=vote         # build_synthetic_genomes.CONTENT_DEFAULT (tests assert they agree)
 CONTENT=${CONTENT:-$CONTENT_DEFAULT}
 CONTENT_KEY_VOTE_DEFAULT=role   # build_synthetic_genomes.CONTENT_KEY_VOTE_DEFAULT (tests assert they agree)
@@ -157,6 +177,18 @@ fi
 E3_N1_DEFAULT=off   # build_synthetic_genomes add_pfunc_args --e3-n1 default (tests assert they agree)
 E3_N1=${E3_N1:-$E3_N1_DEFAULT}
 FUNCTION_DIRS=${FUNCTION_DIRS:-}; FUNCTION_INDEX=${FUNCTION_INDEX:-}; CONTENT_CATALOGUE=${CONTENT_CATALOGUE:-}
+FUNCTION_FROM="builders' defaults"
+# a tree without its own installed store (a git worktree) reads the shared tree's, all three parts
+# together, and only when none of them was given (see FUNCTION_DIRS above)
+SHARED_FUNCTIONS=$SHARED_TREE/bvbrc_cache/function_strings
+if [ "$CONTENT_KEY" != pgfam ] && [ ! -d "$PRFBA/bvbrc_cache/function_strings/records" ] \
+   && [ -d "$SHARED_FUNCTIONS/records" ] \
+   && [ -z "$FUNCTION_DIRS$FUNCTION_INDEX$CONTENT_CATALOGUE" ] \
+   && [ -z "${PRGR_FUNCTION_DIRS:-}${PRGR_FUNCTION_INDEX:-}${PRGR_FUNCTION_CATALOGUE:-}" ]; then
+  FUNCTION_DIRS=$SHARED_FUNCTIONS/records; FUNCTION_INDEX=$SHARED_FUNCTIONS/fv_index.sqlite
+  CONTENT_CATALOGUE=$SHARED_FUNCTIONS/e3_clade_catalogue_fv.json
+  FUNCTION_FROM="the shared tree's installed store ($PRFBA has none)"
+fi
 SELECTION_IN=${SELECTION_IN:-}   # CONTENT=vote: the union build's selection audit
 UNION=${UNION:-}                 # CONTENT=vote: the union build directory (provenance texts)
 OVERLAY=${OVERLAY:-$SYN.genome_cache_overlay}   # CONTENT=vote: the private genome-cache overlay
@@ -522,8 +554,10 @@ build() {
 }
 
 log "START stage=$STAGE FASTA=$FASTA OUT=$OUT SYN=$SYN pfunc=$PFUNC e3_n1=$E3_N1 content=$CONTENT content_key=$CONTENT_KEY content_pricing=$CONTENT_PRICING genome_cache=$GENOME_CACHE_DIR workers=$WORKERS procs=$PROCS io=$IOW host=$(hostname) prFBA=$PRFBA@$(git -C $PRFBA rev-parse --short HEAD)"
+[ "$CONTENT" = union ] && log "START union: pgfam_cache=$PGFAM_CACHE catalogue=$CATALOGUE ($CATALOGUE_FROM)"
 if [ "$CONTENT" = vote ]; then
-  log "START vote: selection_in=$SELECTION_IN union=${UNION:-<unset>} overlay=$OVERLAY pgfam_cache=$PGFAM_CACHE catalogue=$CATALOGUE"
+  log "START vote: selection_in=$SELECTION_IN union=${UNION:-<unset>} overlay=$OVERLAY pgfam_cache=$PGFAM_CACHE catalogue=$CATALOGUE ($CATALOGUE_FROM)"
+  [ "$CONTENT_KEY" = pgfam ] || log "START vote: function store = $FUNCTION_FROM: dirs=${FUNCTION_DIRS:-<default>} index=${FUNCTION_INDEX:-<default>} catalogue=${CONTENT_CATALOGUE:-<default>}"
   # the align stage must never run for a vote build: it would rewrite the union build's hits
   case "$STAGE" in
     build) ;;

@@ -392,13 +392,17 @@ description. What it means for these deployments:
 * **Inputs an e3 build needs.**
   * The shared PGFam cache `bvbrc_cache/genome_gene_families.json` (`--pfunc-pgfam-cache`). It is
     streamed and never written. It is NOT the tie-set `--gene-cache`.
-  * The clade catalogue `bvbrc_cache/e3_clade_catalogue.json` (`CATALOGUE`, else
-    `PRGR_PGFAM_CATALOGUE`; the pipeline passes it to both the union and the vote build). It must
-    match the cache. Otherwise the run stops before selection and prints the rebuild command:
+  * The clade catalogue (`CATALOGUE`, else `PRGR_PGFAM_CATALOGUE`, else
+    `bvbrc_cache/e3_clade_catalogue.ncbi-merged-v1.json` when it exists, else
+    `bvbrc_cache/e3_clade_catalogue.json`; the pipeline passes it to both the union and the vote
+    build, and its START line names the file and why). It must match the cache. Otherwise the run
+    stops before selection and prints the rebuild command:
     `/home/freiburger/Documents/py_venv/bin/python /home/freiburger/Documents/prFBA/pfunc_estimator.py rebuild-command`;
     the rebuild takes ~45 s and 2.7 GB. A catalogue made before the NCBI merged.dmp repair is refused
     too, and is rebuilt into a new file beside it (`e3_clade_catalogue.ncbi-merged-v1.json`, the
-    command is printed): run the pipeline with `CATALOGUE=<that file>`.
+    command is printed). The 2026-11-13 `e3_clade_catalogue.json` is such a file; its rebuilt
+    counterpart exists since 2026-12-30, so with no setting the pipeline takes that one (review
+    2026-12-30: before, every `PFUNC=e3` stage the four wrappers start stopped at the refusal).
   * The pipeline's `--gene-cache` is the tie-set file, so its prefetch never stales the catalogue.
   * PGFam sets missing from the cache are fetched into `OUT/pfunc/pgfam_fetched.json`
     (`--pfunc-no-fetch` skips this). With every needed genome cached, no network is used.
@@ -677,8 +681,12 @@ default; `pgfam` is the PGFam vote this section was written for, and `run_codif_
 `CONTENT_PRICING` and `PFUNC` as the builders do (`build_synthetic_genomes.resolve_content_defaults`):
 a role vote is `CONTENT_PRICING=e3 PFUNC=kn`, a PGFam vote `CONTENT_PRICING=q PFUNC=e3`, and passes
 all three to the builder. `FUNCTION_DIRS` (':'-separated), `FUNCTION_INDEX` and `CONTENT_CATALOGUE`
-name the function-string store (default: the builders', i.e. the installed
-`bvbrc_cache/function_strings/` of the tree that runs). With a function-string key the PGFam cache and
+name the function-string store. With none of them set (and no `PRGR_FUNCTION_*`), a tree that has
+its own installed `bvbrc_cache/function_strings/` uses it (the builders' default), and a tree without
+one (a git worktree) is given the live tree's three parts explicitly, as `CACHE_ROOT` falls back for
+the PGFam inputs: the builders' own fallback is the scratch store, whose catalog predates merged.dmp
+and is refused. The vote START line names the store and where it came from. Setting any one of the
+six turns this off. With a function-string key the PGFam cache and
 catalogue are not checked here: the builder checks the store before anything is written. The dataset
 name then says "function-string (role) consensus-vote gene content". `kbase_upload_vote_d100.sh` still
 accepts only PGFam vote builds.

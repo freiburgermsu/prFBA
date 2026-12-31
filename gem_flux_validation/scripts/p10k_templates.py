@@ -12,7 +12,9 @@ requests both invented: the later one gets the next free ids. Only the v7.0 file
   final `plus` with sul00002 kept in its present direction
   curated  `final` with three more sulfatases limited to forward: with rxn06798 closed, all 5 trial models that used it
         moved to rxn02798 or rxn02444. The set that the panel was rebuilt with
-  python p10k_templates.py t22|all|plus|final|curated        -> ~/Documents/ModelSEEDTemplates-panel-<set>/templates/v7.0 and edits.json"""
+  base, basesix, open, opensix   for the pull request on the six limits that no other one carries (2026-12-30): main as it is and main with all
+        open pull requests at their heads of that day (#9, #11-#23), each without and with SIX
+  python p10k_templates.py t22|all|plus|final|curated|base|basesix|open|opensix        -> ~/Documents/ModelSEEDTemplates-panel-<set>/templates/v7.0 and edits.json"""
 import collections
 import hashlib
 import json
@@ -27,7 +29,8 @@ FILES = ("ArchaeaTemplateV6.json", "GramNegModelTemplateV7.json", "GramPosModelT
 MAIN = "2294299"
 PR = {9: "e7fc410", 11: "21a8084", 12: "5516611", 13: "09f6bab", 14: "b6fe86b", 15: "627ffaa", 16: "0f6a5f6",
       17: "e57ea75", 18: "8947583", 19: "f60a292", 20: "93a0751", 21: "4773f3a", 22: "3402094"}
-SETS = {"t22": [11, 22], "all": list(PR) + ["nine"]}
+PR.update({"14b": "2877b38", "20b": "b1dc1f4", 23: "b4974cd"})            # heads of 2026-12-30
+SETS = {"t22": [11, 22], "all": [9, *range(11, 23), "nine"]}
 SETS["plus"] = SETS["final"] = SETS["curated"] = SETS["all"]
 # after the merge: reactions to remove, and reactions to set to '>' (they are '=' in the merged files); reason in the log
 PATCH = {"plus": {
@@ -45,6 +48,10 @@ PATCH["final"] = dict(PATCH["plus"], keep_direction={
 PATCH["curated"] = dict(PATCH["final"], forward=dict(PATCH["final"]["forward"], **{
     k: "a sulfate ester made from sulfate without PAPS, as rxn06798; the gapfiller moves here when that is closed"
     for k in ("rxn02798_c", "rxn02444_c", "rxn00925_c")}))
+SETS["base"] = SETS["basesix"] = []
+SETS["open"] = SETS["opensix"] = [9, 11, 12, 13, "14b", 15, 16, 17, 18, 19, "20b", 21, 22, 23]
+SIX = {k: v for k, v in PATCH["curated"]["forward"].items() if k not in ("rxn00145_c", "rxn48583_c", "rxn48586_c")}      # those are in #23
+PATCH["basesix"] = PATCH["opensix"] = {"forward": SIX}
 DIRECTION = ("direction", "GapfillDirection", "lower_bound", "upper_bound", "maxrevflux", "maxforflux")
 
 

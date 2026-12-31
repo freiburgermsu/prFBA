@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """How much of the masked arms' vote comes from genomes that NCBI leaves without a name at the masked rank, and whether the seven matched
-baseline differences hold without them and when whole families are resampled. -> RES/unnamed.json
+baseline differences hold without them and when whole families are resampled. With P10K_GTDB (p10k_gtdb_names.py) a voter counts as
+placed also when GTDB names both it and the source. -> RES/unnamed.json
   python p10k_unnamed.py RES MM_DIR"""
 import collections
 import csv
@@ -40,15 +41,24 @@ def name(g, rk):
     return memo[g, rk]
 
 
+N = PS.gtdb()
+
+
+def placed(q, g, rk):
+    """Whether either taxonomy can say if voter q belongs to source g's genus (family)."""
+    return bool(name(q, rk)) or (q in N and g in N)
+
+
 rng = np.random.default_rng(1729)
 out = {"voters": {}, "weight_unnamed": {}, "all_voters_named": {}, "by_family": {}}
 V = {g for v in H.values() for h in v.values() for g, _ in h["nb"]}
 for rk in ("Genus", "Family"):
-    out["voters"][rk] = {"n": len(V), "unnamed": round(sum(not name(g, rk) for g in V) / len(V), 4)}
+    out["voters"][rk] = {"n": len(V), "unnamed": round(sum(not name(g, rk) for g in V) / len(V), 4),
+                         **({"named_by_neither": round(sum(not name(g, rk) and g not in N for g in V) / len(V), 4)} if N else {})}
 named = {}
 for a in ("s16_fl_gmask", "s16_v4_gmask", "s16_fl_fmask", "s16_v4_fmask"):
     rk = "Genus" if a.endswith("gmask") else "Family"
-    w = {g: sum(x for q, x in h[a]["nb"] if not name(q, rk)) / sum(x for _, x in h[a]["nb"]) for g, h in H.items() if a in h and h[a]["nb"]}
+    w = {g: sum(x for q, x in h[a]["nb"] if not placed(q, g, rk)) / sum(x for _, x in h[a]["nb"]) for g, h in H.items() if a in h and h[a]["nb"]}
     out["weight_unnamed"][a] = {"mean": round(float(np.mean(list(w.values()))), 4), "arms_with_any": round(float(np.mean([x > 0 for x in w.values()])), 4)}
     named[a] = {g for g, x in w.items() if x == 0}
 

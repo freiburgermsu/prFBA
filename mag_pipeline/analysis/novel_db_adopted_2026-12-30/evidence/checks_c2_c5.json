@@ -1,0 +1,40 @@
+{
+ "C2": {
+  "old_members": 335,
+  "still_adopted": 289,
+  "same_id_and_content": 289,
+  "failures": [],
+  "n_failures": 0,
+  "other_differences": {
+   "manifest:keep": 2
+  },
+  "passed": true
+ },
+ "C3": {
+  "n": 46,
+  "by_action": {
+   "trim": 17,
+   "withdraw": 29
+  },
+  "members_now": 0,
+  "passed": true
+ },
+ "C5": {
+  "tree_entries": 8276,
+  "tree_equal": true,
+  "adopted_verify": {
+   "ok": true,
+   "result": {
+    "rows": 39,
+    "totals": {
+     "pool_mags": 1316,
+     "pool_mags_hq": 514,
+     "pooled": 7,
+     "pooled_hq": 0
+    }
+   }
+  },
+  "passed": true
+ },
+ "created": "2026-12-31 10:03:28 CST"
+}

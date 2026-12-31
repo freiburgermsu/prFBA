@@ -81,6 +81,11 @@ def test_build_genome(tmp_path):
     assert f1["warnings"] == [] and f2["warnings"] == []                 # a blank feature is not marked
     assert g["features"][2]["warnings"] is not g["cdss"][2]["warnings"]  # separate lists
     assert "1 of the 2 named features" in g["warnings"][1]
+    # GTDB-Tk's 'Unclassified Bacteria' (too few aligned amino acids): domain only, never a domain named 'Unclassified ...'
+    g, _ = N.build_genome({"sha256": sha, "mag": "S__b"}, out, rast, "Unclassified Bacteria")
+    assert (g["domain"], g["taxonomy"], g["scientific_name"]) == ("Bacteria", "Bacteria", "Bacteria")
+    g, _ = N.build_genome({"sha256": sha, "mag": "S__b"}, out, rast, "Unclassified")
+    assert (g["domain"], g["taxonomy"], g["scientific_name"]) == ("Unknown", "", "unclassified MAG")
 
 
 def test_read_rast_stages(tmp_path):

@@ -1,0 +1,221 @@
+{
+ "old_12_08": {
+  "genomes": 335,
+  "runs": 37,
+  "keep": 261,
+  "hq": 120,
+  "median_completeness": 83.8,
+  "mbp": 888,
+  "by_class": {
+   "C": {
+    "n": 77,
+    "median_completeness": 66.0,
+    "mbp": 184,
+    "keep": 43,
+    "hq": 3
+   },
+   "B-self": {
+    "n": 258,
+    "median_completeness": 90.1,
+    "mbp": 704,
+    "keep": 218,
+    "hq": 117
+   }
+  },
+  "species_clusters": 210,
+  "clusters_with_keep": 155,
+  "clusters_two_or_more_runs": 51,
+  "clusters_joining_c_and_bself": 0,
+  "genes": 929755,
+  "kinds": {
+   "blank": 300079,
+   "hypothetical": 182635,
+   "informative": 442063,
+   "uninformative": 4978
+  },
+  "share_not_hypothetical": 47.5,
+  "share_labeled_hypothetical": 20.2,
+  "share_no_function": 32.3,
+  "median_genome_not_hypothetical": 45.8,
+  "kmer_v1_genes": 36030,
+  "kmer_v1_share": 3.9,
+  "gtdbtk": {
+   "classified": 335,
+   "domains": {
+    "Bacteria": 304,
+    "Archaea": 31
+   },
+   "deepest_rank": {
+    "order": 18,
+    "genus": 144,
+    "species": 128,
+    "family": 41,
+    "class": 4
+   },
+   "species_calls_by_class": {
+    "B-self": 128
+   },
+   "distinct_species": 38,
+   "class_c_deepest_rank": {
+    "genus": 55,
+    "order": 9,
+    "family": 9,
+    "class": 4
+   }
+  },
+  "genetic_code": {
+   "genomes_code4": 1,
+   "genomes_code11": 334,
+   "code_source": {
+    "gtdbtk": 207,
+    "ani_screen": 128
+   },
+   "code11_genomes_with_contigs_read_code4": 89,
+   "code11_contigs_read_code4": 1051,
+   "code4_genomes": [
+    {
+     "genome_id": "nmag_8b96f166b86ff753",
+     "contigs": 107,
+     "contigs_read_code11": 34
+    }
+   ],
+   "genes_on_contigs_read_with_other_code": 5151
+  },
+  "paper_numbers": {
+   "genomes": 335,
+   "runs": 37,
+   "keep": 261,
+   "hq": 120,
+   "median_completeness": 83.8,
+   "mbp": 888,
+   "c": {
+    "n": 77,
+    "median_completeness": 66.0,
+    "mbp": 184
+   },
+   "bself": {
+    "n": 258,
+    "median_completeness": 90.1
+   },
+   "species_clusters": 210,
+   "clusters_with_keep": 155,
+   "clusters_two_or_more_runs": 51,
+   "clusters_joining_c_and_bself": 0,
+   "genes": 929755,
+   "share_not_hypothetical": 47.5,
+   "share_labeled_hypothetical": 20.2,
+   "share_no_function": 32.3,
+   "median_genome_not_hypothetical": 45.8,
+   "kmer_v1_genes": 36030,
+   "kmer_v1_share": 3.9,
+   "gtdb_bacterial": 304,
+   "gtdb_archaeal": 31,
+   "ranks": {
+    "species": 128,
+    "genus": 144,
+    "family": 41,
+    "order": 18,
+    "class": 4
+   },
+   "distinct_species": 38,
+   "class_c": {
+    "genus": 55,
+    "family": 9,
+    "order": 9,
+    "class": 4
+   },
+   "code11_contigs_read_code4": 1051,
+   "code11_genomes": 89,
+   "code4_contigs": 107,
+   "code4_read_code11": 34,
+   "genes_other_code": 5151
+  }
+ },
+ "adopted": {
+  "genomes": 390,
+  "runs": 37,
+  "keep": 340,
+  "hq": 123,
+  "median_completeness": 79.0,
+  "mbp": 997,
+  "by_class": {
+   "C": {
+    "n": 108,
+    "median_completeness": 65.2,
+    "mbp": 249,
+    "keep": 77,
+    "hq": 4
+   },
+   "B-self": {
+    "n": 282,
+    "median_completeness": 88.3,
+    "mbp": 748,
+    "keep": 263,
+    "hq": 119
+   }
+  },
+  "species_clusters": 249,
+  "clusters_with_keep": 205,
+  "clusters_two_or_more_runs": 56,
+  "clusters_joining_c_and_bself": 0,
+  "genes": 1061951,
+  "kinds": {
+   "blank": 342638,
+   "hypothetical": 204711,
+   "informative": 508762,
+   "uninformative": 5840
+  },
+  "share_not_hypothetical": 47.9,
+  "share_labeled_hypothetical": 19.8,
+  "share_no_function": 32.3,
+  "median_genome_not_hypothetical": 46.0,
+  "kmer_v1_genes": 42009,
+  "kmer_v1_share": 4.0,
+  "gtdbtk": {
+   "classified": 390,
+   "domains": {
+    "Bacteria": 353,
+    "Archaea": 33,
+    "Unclassified Bacteria": 4
+   },
+   "deepest_rank": {
+    "order": 19,
+    "genus": 167,
+    "species": 144,
+    "family": 51,
+    "domain": 4,
+    "class": 5
+   },
+   "species_calls_by_class": {
+    "B-self": 144
+   },
+   "distinct_species": 42,
+   "class_c_deepest_rank": {
+    "genus": 74,
+    "order": 10,
+    "family": 16,
+    "domain": 3,
+    "class": 5
+   }
+  },
+  "genetic_code": {
+   "genomes_code4": 1,
+   "genomes_code11": 389,
+   "code_source": {
+    "gtdbtk": 246,
+    "ani_screen": 144
+   },
+   "code11_genomes_with_contigs_read_code4": 110,
+   "code11_contigs_read_code4": 1472,
+   "code4_genomes": [
+    {
+     "genome_id": "nmag_8b96f166b86ff753",
+     "contigs": 107,
+     "contigs_read_code11": 34
+    }
+   ],
+   "genes_on_contigs_read_with_other_code": 6537
+  }
+ },
+ "created": "2026-12-31 10:00:36 CST"
+}

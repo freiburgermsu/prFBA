@@ -1,0 +1,19 @@
+{
+ "stage": "final",
+ "created": "2026-12-31 10:03:00 CST",
+ "classes": [
+  "C",
+  "B-self"
+ ],
+ "genomes": 390,
+ "species_clusters": 249,
+ "species_clusters_with_keep": 205,
+ "keep": 340,
+ "hq": 123,
+ "features_median": 2782,
+ "with_function_frac_median": 0.6758204956463496,
+ "n_with_function": 719313,
+ "n_function_kmer_v1": 42009,
+ "function_stages": true,
+ "gtdbtk_matched": 390
+}

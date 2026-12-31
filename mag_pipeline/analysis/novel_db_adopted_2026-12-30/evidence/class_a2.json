@@ -1,0 +1,61 @@
+{
+ "control_12_08": {
+  "queries": 485,
+  "class_b": 150,
+  "class_b_keep": 117,
+  "class_b_hq": 64,
+  "independent_refs": 163,
+  "refs_resolved": 53,
+  "bvbrc_genomes": 41,
+  "match_tiers": {
+   "biosample_len5": 39,
+   "exact": 2,
+   "content_identical_weak": 12
+  },
+  "mags_resolved": 67,
+  "keep": 52,
+  "hq": 23,
+  "expected_12_23": {
+   "mags_resolved": 67,
+   "keep": 52,
+   "hq": 23,
+   "independent_refs": 163,
+   "refs_resolved": 53,
+   "bvbrc_genomes": 41
+  },
+  "reproduced": true
+ },
+ "adopted_553": {
+  "queries": 553,
+  "class_b": 163,
+  "class_b_keep": 135,
+  "class_b_hq": 64,
+  "independent_refs": 173,
+  "refs_resolved": 59,
+  "bvbrc_genomes": 46,
+  "match_tiers": {
+   "biosample_len5": 43,
+   "exact": 3,
+   "content_identical_weak": 12,
+   "content_identical": 1
+  },
+  "mags_resolved": 76,
+  "keep": 63,
+  "hq": 23
+ },
+ "rule": "classA.py of 2026-12-23: medium_i match, same length, PATRIC CDS > 0",
+ "inputs": {
+  "per_genome": "/mnt/hot/prfba_funcvote/clearinghouse_rast/per_genome.parquet",
+  "bvbrc": "/mnt/hot/prfba_funcvote/clearinghouse_rast/inputs/bvbrc_prok_genomes.tsv"
+ },
+ "dbs": [
+  "gtdb_r232",
+  "novel_reps",
+  "clearinghouse_keep"
+ ],
+ "extra": {
+  "name": "clearinghouse_all",
+  "queries": 99
+ },
+ "created": "2026-12-31 09:41:09 CST"
+}

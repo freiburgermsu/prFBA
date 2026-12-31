@@ -1,0 +1,40 @@
+{
+ "full_copy": "/mnt/warm/clearinghouse_full_2026-12-30_adopted",
+ "ingest": {
+  "full_out": "/mnt/warm/clearinghouse_full_2026-12-30_adopted/out",
+  "manifest": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/novel_mag_db_adopted/clearinghouse_full/magdb_residual.manifest.tsv",
+  "hit_files": 59123,
+  "rows": 8645,
+  "pairs": 8007,
+  "mags_with_rows": 96,
+  "genomes": 7055,
+  "created": "2026-12-31 09:38:20 CST"
+ },
+ "screen_bare": {
+  "bare_fasta_with_rows": 7,
+  "excluded": 7,
+  "max_bp": 264699553
+ },
+ "checks": "evidence/full_checks_q1/checks.json",
+ "queries": 99,
+ "query_list": "clearinghouse_full/clearinghouse_all_queries.txt",
+ "carried_clearinghouse_all_files": 74,
+ "clearinghouse_all_files_after": 173,
+ "refs_archive": {
+  "rows_12_06": 55127,
+  "added": 4003,
+  "rows_after": 59130,
+  "conflicts_kept_12_06": 0,
+  "sha256_before": "f31a7b8d25191264193c3cf9022569ca5625e77eb7aeb7d9bc2f9779ea947a87",
+  "sha256_after": "a1f646fc47df7e2e6aafabad54eed79a1b93f0507ee14d30f72581454e4a08fd"
+ },
+ "refs_excluded": {
+  "rows_12_06": 65,
+  "added": 0,
+  "rows_after": 65,
+  "excluded_added": 0,
+  "sha256_before": "9f612b76a0a1fa9868550d16ea8c1e169406b1e8eb5f4489bf95c5edf160ba1f",
+  "sha256_after": "9f612b76a0a1fa9868550d16ea8c1e169406b1e8eb5f4489bf95c5edf160ba1f"
+ },
+ "created": "2026-12-31 09:38:22 CST"
+}

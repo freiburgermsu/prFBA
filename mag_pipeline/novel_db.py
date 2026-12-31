@@ -873,6 +873,9 @@ def build_genome(row, out, rast, taxonomy="", stages=None):
         cdss.append(dict(id=f"{fid}.CDS", parent_gene=fid, **common, warnings=list(warn)))
     gc = sum(s.count("G") + s.count("C") for s in contigs.values())
     bp = sum(len(s) for s in contigs.values())
+    unc = re.match(r"^Unclassified(?: (Bacteria|Archaea))?$", taxonomy.strip())
+    if unc:   # GTDB-Tk could not place it (too few aligned amino acids): only the domain of its marker set is known
+        taxonomy = f"d__{unc.group(1)}" if unc.group(1) else ""
     lin = [t.split("__", 1)[-1] for t in taxonomy.split(";") if t.split("__", 1)[-1]]
     domain = lin[0] if lin else "Unknown"
     g = dict(id=gid, scientific_name=lin[-1] if lin else "unclassified MAG", taxonomy="; ".join(lin),

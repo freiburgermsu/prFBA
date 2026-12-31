@@ -1,0 +1,64 @@
+{
+ "check1_all_done": {
+  "archives": 59123,
+  "done": 59123,
+  "failed": [],
+  "n_not_done": 0,
+  "not_done": [],
+  "done_not_listed": 0,
+  "archives_with_refused_files": 0,
+  "refused_examples": [],
+  "events_end": true,
+  "passed": true
+ },
+ "check2_genomes_by_source": {
+  "total_genomes": 5824533,
+  "by_source": {
+   "atb": 2786736,
+   "spire": 1121730,
+   "gtdb": 928585,
+   "mgnify": 503846,
+   "bvbrc": 292310,
+   "spire_novel": 143795,
+   "wetland": 13164,
+   "mgnify_novel": 12798,
+   "arch": 8000,
+   "novel_all_atbbvbrc": 7443,
+   "muccmag": 2494,
+   "growmag": 2093,
+   "kbasemag": 601,
+   "other:emilykin_mags291_dereplicated": 291,
+   "other:rep_mgnify_extra": 209,
+   "other:atb_test": 110,
+   "bare_fasta": 104,
+   "other:weisenhorn": 100,
+   "other:bw_probe": 100,
+   "other:mag_checkm2_test": 10,
+   "other:checkm2_badqual_test": 10,
+   "other:smoke_genome": 1,
+   "other:novel_uptest_probe": 1,
+   "other:smoke-bzip2-20260831": 1,
+   "other:smoke-dedup-20260831": 1
+  },
+  "passed": true
+ },
+ "check3_gtdb_reappear": {
+  "queries": 99,
+  "forward_qualifying_hits": 48,
+  "misses": 0,
+  "miss_reasons": {},
+  "passed": true
+ },
+ "check4_positive_control": {
+  "archives": 4,
+  "with_hits": 4,
+  "hit_rows": {
+   "kbasemag.Salterns.group_002": 10,
+   "kbasemag.Salterns.group_000": 54,
+   "kbasemag.Salterns.group_001": 45,
+   "kbasemag.Salterns.group_003": 1
+  },
+  "passed": true
+ },
+ "created": "2026-12-31 09:38:21 CST"
+}

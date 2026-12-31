@@ -1,0 +1,430 @@
+{
+ "all": {
+  "A": 0,
+  "B": 163,
+  "B-self": 282,
+  "C": 108,
+  "total": 553
+ },
+ "keep": {
+  "A": 0,
+  "B": 135,
+  "B-self": 263,
+  "C": 77,
+  "total": 475
+ },
+ "hq": {
+  "A": 0,
+  "B": 64,
+  "B-self": 119,
+  "C": 4,
+  "total": 187
+ },
+ "samples": 39,
+ "per_sample": {
+  "R1_A_D1": {
+   "B": 6,
+   "B-self": 14,
+   "C": 5
+  },
+  "R1_A_D2": {
+   "B": 8,
+   "B-self": 12,
+   "C": 4
+  },
+  "R1_A_H2O": {
+   "B": 2,
+   "B-self": 3
+  },
+  "R1_B_D1": {
+   "B-self": 9,
+   "B": 9,
+   "C": 2
+  },
+  "R1_B_D2": {
+   "B-self": 12,
+   "B": 8,
+   "C": 3
+  },
+  "R1_B_H2O": {
+   "B-self": 3,
+   "B": 2,
+   "C": 2
+  },
+  "R1_C_D1": {
+   "B-self": 9,
+   "B": 4
+  },
+  "R1_C_D2": {
+   "B-self": 10,
+   "B": 5,
+   "C": 1
+  },
+  "R1_C_H2O": {
+   "B": 5,
+   "B-self": 6
+  },
+  "R2A_A_D1": {
+   "B-self": 7,
+   "C": 6
+  },
+  "R2A_A_D2": {
+   "B-self": 7,
+   "C": 7
+  },
+  "R2A_A_H2O": {
+   "B": 6,
+   "B-self": 2,
+   "C": 3
+  },
+  "R2A_B_D1": {
+   "B-self": 4,
+   "C": 3
+  },
+  "R2A_B_D2": {
+   "C": 6,
+   "B-self": 4,
+   "B": 7
+  },
+  "R2A_B_H2O": {
+   "B": 5
+  },
+  "R2A_C_D1": {
+   "B-self": 8,
+   "C": 10,
+   "B": 6
+  },
+  "R2A_C_D2": {
+   "B-self": 10,
+   "C": 15,
+   "B": 10
+  },
+  "R2A_C_H2O": {
+   "B-self": 3,
+   "B": 3,
+   "C": 1
+  },
+  "R2_A_D1": {
+   "B": 8,
+   "B-self": 27,
+   "C": 1
+  },
+  "R2_A_D2": {
+   "B-self": 6,
+   "B": 3
+  },
+  "R2_A_H2O": {
+   "B": 4,
+   "B-self": 5
+  },
+  "R2_B_D1": {
+   "B-self": 7,
+   "B": 6
+  },
+  "R2_B_D2": {
+   "B-self": 34,
+   "C": 2,
+   "B": 7
+  },
+  "R2_B_H2O": {
+   "B": 2,
+   "B-self": 5,
+   "C": 1
+  },
+  "R2_C_D1": {
+   "B": 7,
+   "C": 7,
+   "B-self": 14
+  },
+  "R2_C_D2": {
+   "B-self": 13,
+   "B": 8,
+   "C": 2
+  },
+  "R2_C_H2O": {
+   "B": 3,
+   "B-self": 4,
+   "C": 1
+  },
+  "R2_restored_C_black": {
+   "B-self": 11,
+   "B": 7,
+   "C": 4
+  },
+  "R2_restored_D_shore": {
+   "B-self": 14,
+   "C": 7,
+   "B": 2
+  },
+  "R2_restored_H2O": {
+   "B": 3,
+   "B-self": 3
+  },
+  "SF2_A_D1": {
+   "B": 1
+  },
+  "SF2_A_D2": {
+   "C": 1,
+   "B-self": 2
+  },
+  "SF2_A_H2O": {
+   "C": 1,
+   "B": 2
+  },
+  "SF2_B_D1": {
+   "B": 4,
+   "C": 1,
+   "B-self": 1
+  },
+  "SF2_B_D2": {
+   "B-self": 4,
+   "B": 4,
+   "C": 2
+  },
+  "SF2_B_H2O": {
+   "C": 3,
+   "B": 1
+  },
+  "SF2_C_D1": {
+   "B-self": 1,
+   "B": 1
+  },
+  "SF2_C_D2": {
+   "B-self": 8,
+   "B": 3,
+   "C": 2
+  },
+  "SF2_C_H2O": {
+   "B": 1,
+   "C": 5
+  }
+ },
+ "B_by_db": {
+  "gtdb_r232": 53,
+  "novel_reps": 52,
+  "clearinghouse_keep": 58
+ },
+ "A_B_tier": {
+  "B:genus": 71,
+  "B-self:species": 281,
+  "B:species": 88,
+  "B:family": 4,
+  "B-self:genus": 1
+ },
+ "declared": {
+  "all": {
+   "A": 0,
+   "B": 445,
+   "B-self": 0,
+   "C": 108,
+   "total": 553
+  },
+  "keep": {
+   "A": 0,
+   "B": 398,
+   "B-self": 0,
+   "C": 77,
+   "total": 475
+  },
+  "hq": {
+   "A": 0,
+   "B": 183,
+   "B-self": 0,
+   "C": 4,
+   "total": 187
+  },
+  "samples": 39,
+  "per_sample": {
+   "R1_A_D1": {
+    "B": 20,
+    "C": 5
+   },
+   "R1_A_D2": {
+    "B": 20,
+    "C": 4
+   },
+   "R1_A_H2O": {
+    "B": 5
+   },
+   "R1_B_D1": {
+    "B": 18,
+    "C": 2
+   },
+   "R1_B_D2": {
+    "B": 20,
+    "C": 3
+   },
+   "R1_B_H2O": {
+    "B": 5,
+    "C": 2
+   },
+   "R1_C_D1": {
+    "B": 13
+   },
+   "R1_C_D2": {
+    "B": 15,
+    "C": 1
+   },
+   "R1_C_H2O": {
+    "B": 11
+   },
+   "R2A_A_D1": {
+    "B": 7,
+    "C": 6
+   },
+   "R2A_A_D2": {
+    "B": 7,
+    "C": 7
+   },
+   "R2A_A_H2O": {
+    "B": 8,
+    "C": 3
+   },
+   "R2A_B_D1": {
+    "B": 4,
+    "C": 3
+   },
+   "R2A_B_D2": {
+    "C": 6,
+    "B": 11
+   },
+   "R2A_B_H2O": {
+    "B": 5
+   },
+   "R2A_C_D1": {
+    "B": 14,
+    "C": 10
+   },
+   "R2A_C_D2": {
+    "B": 20,
+    "C": 15
+   },
+   "R2A_C_H2O": {
+    "B": 6,
+    "C": 1
+   },
+   "R2_A_D1": {
+    "B": 35,
+    "C": 1
+   },
+   "R2_A_D2": {
+    "B": 9
+   },
+   "R2_A_H2O": {
+    "B": 9
+   },
+   "R2_B_D1": {
+    "B": 13
+   },
+   "R2_B_D2": {
+    "B": 41,
+    "C": 2
+   },
+   "R2_B_H2O": {
+    "B": 7,
+    "C": 1
+   },
+   "R2_C_D1": {
+    "B": 21,
+    "C": 7
+   },
+   "R2_C_D2": {
+    "B": 21,
+    "C": 2
+   },
+   "R2_C_H2O": {
+    "B": 7,
+    "C": 1
+   },
+   "R2_restored_C_black": {
+    "B": 18,
+    "C": 4
+   },
+   "R2_restored_D_shore": {
+    "B": 16,
+    "C": 7
+   },
+   "R2_restored_H2O": {
+    "B": 6
+   },
+   "SF2_A_D1": {
+    "B": 1
+   },
+   "SF2_A_D2": {
+    "C": 1,
+    "B": 2
+   },
+   "SF2_A_H2O": {
+    "C": 1,
+    "B": 2
+   },
+   "SF2_B_D1": {
+    "B": 5,
+    "C": 1
+   },
+   "SF2_B_D2": {
+    "B": 8,
+    "C": 2
+   },
+   "SF2_B_H2O": {
+    "C": 3,
+    "B": 1
+   },
+   "SF2_C_D1": {
+    "B": 2
+   },
+   "SF2_C_D2": {
+    "B": 11,
+    "C": 2
+   },
+   "SF2_C_H2O": {
+    "B": 1,
+    "C": 5
+   }
+  },
+  "B_by_db": {
+   "gtdb_r232": 117,
+   "clearinghouse_keep": 211,
+   "novel_reps": 115,
+   "clearinghouse_all": 2
+  },
+  "A_B_tier": {
+   "B:genus": 72,
+   "B:species": 369,
+   "B:family": 4
+  }
+ },
+ "excluded_refs": {
+  "n": 44,
+  "mags_with_qualifying_hit_to_one": 0
+ },
+ "provenance": {
+  "1": 209,
+  "0": 71,
+  "unknown": 2
+ },
+ "extra_db": {
+  "name": "clearinghouse_all",
+  "queries": 99
+ },
+ "stage": "final",
+ "dbs": [
+  "gtdb_r232",
+  "novel_reps",
+  "clearinghouse_keep"
+ ],
+ "created": "2026-12-31 09:39:32 CST",
+ "rule": {
+  "ani_min": 83.0,
+  "af_query_min": 15.0,
+  "tiers": {
+   "species": 95.0,
+   "genus": 85.0,
+   "family": 83.0
+  },
+  "ch_rule": [
+   80.0,
+   50.0
+  ]
+ }
+}

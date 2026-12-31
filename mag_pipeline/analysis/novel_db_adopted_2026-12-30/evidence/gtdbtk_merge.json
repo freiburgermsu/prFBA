@@ -1,0 +1,33 @@
+{
+ "queries": 553,
+ "with_row": 417,
+ "members": 390,
+ "members_by_source": {
+  "12-08": 289,
+  "new": 101
+ },
+ "rows_by_source": {
+  "12-08": 289,
+  "new": 128
+ },
+ "files": {
+  "bac120": {
+   "rows": 383,
+   "sha256": "189bd5b55e36f066223ee9a847742694ee2c85cafce315bf548da9fc34476ac1"
+  },
+  "ar53": {
+   "rows": 34,
+   "sha256": "aa61d04d8b091e9299fcf1905be2118d03d6e60461fd020478facd55595f7cbc"
+  }
+ },
+ "sources": {
+  "12-08": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/novel_mag_db/gtdbtk",
+  "new": "/home/freiburger/Documents/prFBA/mag_pipeline/runs/novel_mag_db_adopted/gtdbtk_new"
+ },
+ "versions": {
+  "12-08": "2.8.0",
+  "new": "2.8.0"
+ },
+ "unclassified_members": 4,
+ "created": "2026-12-31 09:41:51 CST"
+}

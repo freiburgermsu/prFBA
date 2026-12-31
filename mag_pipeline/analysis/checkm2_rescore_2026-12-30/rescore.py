@@ -162,7 +162,7 @@ def worker(jobs, host, n):
 def cmd_run(a):
     jobs = list(csv.DictReader(open(os.path.join(HERE, "jobs.tsv")), delimiter="\t"))
     if a.ff:
-        ssh(f"mkdir -p ~/fm_mirror/home/{WFF}", check=True)
+        ssh(f"mkdir -p ~/fm_mirror/home/{WFF}/code/prFBA/mag_pipeline", check=True)   # rsync makes only the last folder
         subprocess.run(["rsync", "-a", "--delete", "--include=/*.py", "--include=/tools/", "--include=/tools/***",
                         "--exclude=*", CODE + "/mag_pipeline/", f"FF:fm_mirror/home/{WFF}/code/prFBA/mag_pipeline/"],
                        check=True)

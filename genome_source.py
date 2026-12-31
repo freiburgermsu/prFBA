@@ -345,14 +345,14 @@ GATES = (
     Gate("mag_pipeline/novel_db.py", 242, "classify_hits", "bvbrc",
          "a hit resolves to a reference only through the GTDB->BV-BRC map or a numeric id",
          "resolve a hit to a SEED-annotated genome of the novel database"),
-    Gate("build_synthetic_genomes.py", 238, "is_bvbrc_feature", "bvbrc",
+    Gate("build_synthetic_genomes.py", 241, "is_bvbrc_feature", "bvbrc",
          "a feature counts only with a ['PATRIC_id', 'fig|<gid>.*'] alias",
          "accept ['SEED_id', '<gid>.*'] for a genome whose record source is 'seed' "
          "(genome_source.is_own_feature_id)"),
-    Gate("build_synthetic_genomes.py", 259, "bvbrc_only", "bvbrc",
+    Gate("build_synthetic_genomes.py", 262, "bvbrc_only", "bvbrc",
          "every source genome dict, cached or fresh, is filtered to its own PATRIC features",
          "a source-aware own_features() that applies the same rule per source"),
-    Gate("build_synthetic_genomes.py", 376, "fast_build_genome", "bvbrc",
+    Gate("build_synthetic_genomes.py", 379, "fast_build_genome", "bvbrc",
          "builds each feature's aliases from the BV-BRC row (PATRIC_id, FIGFAM, PGFAM, PLFAM)",
          "a builder that makes the same dict from a function record's genes (SEED ids, no PGFam "
          "unless the family stage ran)"),
@@ -370,7 +370,7 @@ GATES = (
     # build_for_asv no gene-content argument, so their genomes are unions of load_source_genome
     # dicts, and the re-weighter refuses a source build without the same stamp.
     # tests/test_upload_strings.py fails when either stops holding.
-    Gate("build_synthetic_genomes.py", 3359, "main", "bvbrc",
+    Gate("build_synthetic_genomes.py", 3364, "main", "bvbrc",
          "writes _meta['annotation'] = ANNOTATION_STAMP (BV-BRC PATRIC only) on every build",
          "done after b7cdabc: ContentContext.annotation_stamp"),
     Gate("build_synthetic_genomes_parallel.py", 440, "main", "bvbrc",
@@ -408,18 +408,18 @@ GATES = (
     Gate("pfunc_estimator.py", 1089, "e3_probabilities", "bvbrc",
          "E3 prices PGFam ids",
          "the same estimator over role keys"),
-    Gate("consensus_vote.py", 537, "keep_filter", "bvbrc",
+    Gate("consensus_vote.py", 548, "keep_filter", "bvbrc",
          "a neighbour with no PGFam set is dropped from the vote",
          "keep a neighbour that has function strings (the role-keyed vote)"),
-    Gate("consensus_vote.py", 573, "vote", "bvbrc",
+    Gate("consensus_vote.py", 584, "vote", "bvbrc",
          "q is summed over PGFam sets",
          "q over role keys"),
-    Gate("consensus_vote.py", 626, "choose_donors", "bvbrc",
+    Gate("consensus_vote.py", 637, "choose_donors", "bvbrc",
          "the donor of a voted family is the first carrier whose dict has a feature with that "
          "pgfam_id",
          "the donor of a voted role is the carrier whose feature carries that role "
          "(FunctionStore.source(gid, role, 'role'))"),
-    Gate("consensus_vote.py", 800, "atomic_cache_loader", "bvbrc",
+    Gate("consensus_vote.py", 811, "atomic_cache_loader", "bvbrc",
          "donor dicts are BV-BRC PATRIC genome dicts, fetched from BV-BRC when absent",
          "load a SEED genome's dict from its function record instead of fetching"),
     Gate("select_references.py", 146, "_is_mag", "bvbrc",
@@ -432,16 +432,16 @@ GATES = (
     Gate("reweight_build_e3.py", 197, "check_annotation", "bvbrc",
          "refuses to re-weight a build without the PATRIC-only stamp",
          "accept the mixed stamp"),
-    Gate("upload_kbase_genomes.py", 999, "require_bvbrc_only_build", "bvbrc",
+    Gate("upload_kbase_genomes.py", 1015, "require_bvbrc_only_build", "bvbrc",
          "refuses to upload a build without the PATRIC-only stamp",
          "done after b7cdabc (require_declared_sources): the mixed stamp passes for a "
          "function-string build whose content stamp declares the same sources"),
-    Gate("upload_kbase_genomes.py", 1052, "patric_id_violations", "bvbrc",
+    Gate("upload_kbase_genomes.py", 1068, "patric_id_violations", "bvbrc",
          "every feature of an uploaded genome must carry a PATRIC id of one of its source "
          "genomes",
          "done after b7cdabc (gene_id_violations): a function-string build's features are checked "
          "with gene_ids and gene_owner against its genomes and source_relatives"),
-    Gate("upload_kbase_genomes.py", 1407, "require_own_patric_ids", "bvbrc",
+    Gate("upload_kbase_genomes.py", 1423, "require_own_patric_ids", "bvbrc",
          "the feature gate over the whole build, before any token or network use",
          "done after b7cdabc: it returns {relative: source} per genome, read from the gene ids "
          "and compared with the manifest's counts"),

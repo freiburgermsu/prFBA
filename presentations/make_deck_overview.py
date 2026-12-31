@@ -370,7 +370,7 @@ def s2_what(prs, D):
              "content of the 16S path since 20 December; the MAG, contig and read paths of the "
              "MAG pipeline still take the merged relatives until its port is adopted. Each kept "
              "function carries a weight p (E3: the same identity weighting over the 100-hit "
-             "neighbourhood, shrunk toward a family prior). When no relative is close enough (below the family floor of 0.865 16S "
+             "neighborhood, shrunk toward a family prior). When no relative is close enough (below the family floor of 0.865 16S "
              "identity, or ANI 83 with 15% aligned fraction for genomes) it abstains instead of "
              "guessing. Because the probabilistic genome is voted by related "
              "genomes, it is a pangenome of the input's organism, built from the input "
@@ -418,7 +418,7 @@ def label(s, x, y, w, h, text, *, size=11, color=MUTED, bold=False, align=PP_ALI
     return tf
 
 
-GREY = RGBColor(0xC9, 0xD6, 0xD8)
+GRAY = RGBColor(0xC9, 0xD6, 0xD8)
 
 
 def s2b_method(prs, D):
@@ -468,7 +468,7 @@ def s2b_method(prs, D):
     label(s, gx, vy - 0.05, gw, 0.25, "reference genomes", size=11)
     for j, off in enumerate((0.25, 0.95, 1.5)):
         gy = vy + 0.27 + j * 0.3
-        rect(s, gx, gy, gw, 0.17, GREY, adj=0.5)
+        rect(s, gx, gy, gw, 0.17, GRAY, adj=0.5)
         rect(s, gx + off, gy, 0.34, 0.17, MINT, adj=0.5)
     arrow(s, x + pw / 2 - 0.15, vy + 1.2, 0.3, 0.42, color=MUTED, shape=MSO_SHAPE.DOWN_ARROW)
     label(s, x + pw / 2 + 0.2, vy + 1.2, pw / 2 - 0.3, 0.42, "pull out\nthe 16S", size=10.5,
@@ -492,7 +492,7 @@ def s2b_method(prs, D):
         votes = j < len(VOTE3_IDS)
         label(s, x + 0.2, ry - 0.04, 0.55, 0.27, f"{idv:.3f}", size=10.5,
               color=INK if votes else MUTED, bold=votes, align=PP_ALIGN.LEFT)
-        bar = rect(s, x + 0.78, ry, 1.05 * (idv - 0.80) / 0.19, 0.19, TEAL if votes else GREY,
+        bar = rect(s, x + 0.78, ry, 1.05 * (idv - 0.80) / 0.19, 0.19, TEAL if votes else GRAY,
                    adj=0.5)
         if votes:
             alpha(bar, round(35 + 65 * w3[j]))
@@ -504,8 +504,8 @@ def s2b_method(prs, D):
     # 3: the relatives' functions as a Venn diagram; each region shows its weighted share q
     x = xs[2]
     cx, cy, r, d = x + pw / 2, vy + 1.12, 0.6, 0.34
-    centres = [(cx - d, cy - 0.2), (cx + d, cy - 0.2), (cx, cy + 0.38)]
-    for (ox, oy), wt in zip(centres, w3):
+    centers = [(cx - d, cy - 0.2), (cx + d, cy - 0.2), (cx, cy + 0.38)]
+    for (ox, oy), wt in zip(centers, w3):
         o = oval(s, ox, oy, r, TEAL, line_color=TEAL, line_w=0.75 + 2.25 * wt)
         alpha(o, round(8 + 30 * wt))                   # the closer the relative, the stronger
     for (lx, ly), k in (((cx - 0.82, cy - 0.98), 0), ((cx + 0.82, cy - 0.98), 1),
@@ -598,9 +598,9 @@ def s2b_method(prs, D):
              f"by the first two gets ({w3[0]:.2f} + {w3[1]:.2f})/{sum(w3):.2f} = "
              f"{vote_q(w3, (1, 1, 0)):.2f} and is kept; one carried by the closest relative alone "
              f"gets {vote_q(w3, (1, 0, 0)):.2f} and is not. In the Venn diagram, dark pills are the "
-             "kept regions and grey numbers the dropped ones. The next slide works one example "
+             "kept regions and gray numbers the dropped ones. The next slide works one example "
              "through in full. A kept function starts at p = q, and the shipped p is then E3, the "
-             "identity-weighted share over the 100-hit neighbourhood shrunk toward the family's "
+             "identity-weighted share over the 100-hit neighborhood shrunk toward the family's "
              "prior, which is better calibrated. "
              "Step 4, model with p: the probabilistic genome is reconstructed into a "
              "ModelSEED genome-scale model; each gene-associated reaction takes the largest p of "
@@ -768,7 +768,7 @@ def s2c_selection(prs, D):
             if on:
                 oval(s, tx, y, 0.035 + 0.065 * wt, TEAL)
             else:
-                oval(s, tx, y, 0.05, WHITE, line_color=GREY, line_w=1.25)
+                oval(s, tx, y, 0.05, WHITE, line_color=GRAY, line_w=1.25)
             label(s, x + 2.0, y - 0.13, 0.62, 0.26, f"{idv:.3f}", size=10.5,
                   color=INK if on else MUTED, align=PP_ALIGN.LEFT)
             label(s, x + 2.65, y - 0.13, 0.62, 0.26, f"{wt:.2f}" if is_new else f"{wt:.0f}",
@@ -778,7 +778,7 @@ def s2c_selection(prs, D):
                     continue
                 cx = x + grid_x0 + (j + 0.5) * grid_dx
                 if not is_new:
-                    oval(s, cx, y, 0.075, TEAL if on else GREY)
+                    oval(s, cx, y, 0.075, TEAL if on else GRAY)
                     continue
                 ex = (i, j) == (EX_REL, EX_GENE)       # the vote the worked example computes
                 d = rect(s, cx - 0.18, y - 0.105, 0.36, 0.21, TEAL, line=INK if ex else None,
@@ -794,8 +794,8 @@ def s2c_selection(prs, D):
         # the predicted genome
         ly = ry0 + nrow * rowh + 0.1
         line(s, x + 2.0, ly - 0.05, x + grid_x0 + len(SEL_FAMS) * grid_dx, ly - 0.05,
-             color=GREY, width=1)
-        # amber stays the ASV's colour only; a dashed outline marks families old and new disagree on
+             color=GRAY, width=1)
+        # amber stays the ASV's color only; a dashed outline marks families old and new disagree on
         ltf = textbox(s, x + 0.2, ly - 0.03, grid_x0 - 0.3, 0.42, anchor=MSO_ANCHOR.MIDDLE)
         para(ltf, "total q (kept at ≥ 0.5)" if is_new else "predicted genome (p)",
              size=10.5, color=INK, bold=True, align=PP_ALIGN.RIGHT, first=True, space_after=0)
@@ -806,7 +806,7 @@ def s2c_selection(prs, D):
             cx = x + grid_x0 + j * grid_dx + 0.04
             changed = f in flips["in"] or f in flips["out"]
             box = rect(s, cx, ly + 0.01, grid_dx - 0.08, 0.34, TEAL if keep else WHITE,
-                       line=INK if changed else (None if keep else GREY), adj=0.15)
+                       line=INK if changed else (None if keep else GRAY), adj=0.15)
             if changed:
                 box.line.width = Pt(1.75)
                 box.line.dash_style = MSO_LINE_DASH_STYLE.DASH
@@ -869,7 +869,7 @@ def s2c_selection(prs, D):
              "price p for functions already in a union of two or more genomes; it never decides "
              "which genes are there. "
              "New, the consensus vote: the idea is borrowed from PICRUSt2, which places a sequence "
-             "in a reference tree (EPA-ng) and infers its genes from its neighbours by ancestral-"
+             "in a reference tree (EPA-ng) and infers its genes from its neighbors by ancestral-"
              "state reconstruction, with NSTI as its distance to the nearest sequenced genome. The "
              "vote uses the first 100 hits of the record that pass the reliability gate and the "
              "0.865 family floor, one per species, each weighted by exp(−(id₁ − id)/0.02), and "
@@ -900,7 +900,7 @@ def s2c_selection(prs, D):
              "floor, EC numbers as the unit), tested after Andrew's go-ahead on 32,092 cells "
              f"outside the pilot: {sg(tmain['est'], 4)} over identity weights (CI {ci(tmain, 4)}), "
              f"confirmed, but most of it below the floor ({sg(below['est'], 4)}, CI "
-             f"{ci(below, 4)}), where the vote abstains; inside the vote's own neighbourhood it adds "
+             f"{ci(below, 4)}), where the vote abstains; inside the vote's own neighborhood it adds "
              f"nothing ({sg(inside['est'], 4)}, CI {ci(inside, 4)}). So the tree matters only if "
              "the cells below the floor are to be answered. "
              "In models the picture is mixed: in Stage O the vote's models carry less truth-absent "
@@ -1121,8 +1121,7 @@ def s3_results(prs, D):
     n_org = P["n_scoreable"]
     n_gated = P["organisms"].get("truth_gated", 0)
     title(s, check_title("Models from probabilistic genomes track the truth"),
-          sub=f"Provisional: a gapfilling bug affects these models · {n_org:,} organisms · "
-              "consensus-vote content")
+          sub=f"First run, superseded: panel rebuilt 25 Dec, new scores to follow · {n_org:,} organisms")
     cw, chh_chart = 7.25, 4.25
     series = [(lab, [mean.get(f"{g}_{r}") for _, g in groups]) for lab, r in regimes]
     ch = MD._bar_chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, M, BODY_TOP + 0.05, cw, chh_chart,
@@ -1144,7 +1143,7 @@ def s3_results(prs, D):
         dl.font.color.rgb = INK if r == "incl" else WHITE
         add_error_bars(sr, [sd.get(f"{g}_{r}") for _, g in groups])
     ky = BODY_TOP + 0.05 + chh_chart + 0.02
-    label(s, M + 0.1, ky, cw - 0.2, 0.3, "Provisional · mean ± 1 SD across organisms · dashed: source "
+    label(s, M + 0.1, ky, cw - 0.2, 0.3, "First run · mean ± 1 SD across organisms · dashed: source "
           "kept, the ceiling · MAG: no masked runs", size=10.5,
           color=MUTED, align=PP_ALIGN.LEFT)
     x2 = M + cw + 0.4
@@ -1191,7 +1190,7 @@ def s3_results(prs, D):
              "its whole genus masked; its whole family masked. Bars are means, whiskers ± 1 SD "
              f"across organisms. {n_org:,} of 10,000 truth models pass the model checks; the other "
              f"{n_gated:,} make ATP from water and protons after the glucose gapfill and are left "
-             "out. PROVISIONAL: that exclusion is a software fault, not biology. The ModelSEEDpy "
+             "out. SUPERSEDED: that exclusion is a software fault, not biology. The ModelSEEDpy "
              "version this run was pinned to has a gapfilling bug: the screen meant to keep "
              "energy loops out blocked only the ATP test reaction in all 84 models re-run, 24 of "
              "which pass the check, so the models that passed are affected too. The earlier "
@@ -1200,8 +1199,9 @@ def s3_results(prs, D):
              "four bars rebuilt keep their order; on the same organisms they move by +0.006 "
              "(full-length 16S, source kept), -0.005 (source removed), -0.031 (family masked) and "
              "-0.027 (V4, source removed). The other six bars were not rebuilt in that test; the "
-             "whole panel is now being rebuilt with the fixes and with corrected templates (next "
-             "slide), so every value will change. Values as run: "
+             "whole panel was rebuilt with the fixes, with corrected templates (next slide) and with "
+             "repaired genus and family masks, and scored on 2026-12-25; those values replace the ones here "
+             "and will be put on this slide after a last check of the masks. Values of the first run: "
              + arm_line("s16_fl", "Full-length 16S") + " " + arm_line("s16_v4", "V4 16S") + " "
              + arm_line("mag_c100", "Complete MAG") + " "
              "Full-length 16S answers for fewer organisms because 2,119 panel genomes have no "
@@ -1288,7 +1288,7 @@ def s_template_fixes(prs, D):
     b = E["biolog"]
     gr, gn = E["growth_ratio_pilot"], E["growth_nine_only"]
     pa = E["present_all"]
-    notes(s, "Why the panel is being rebuilt with corrected templates, and why nine reactions were made one-way in them. "
+    notes(s, "Why the panel was rebuilt with corrected templates, and why nine reactions were made one-way in them. "
              "ModelSEED's templates let many reactions run both ways that cells run one way only, and gapfilling, which looks "
              "for the cheapest route to growth, finds them. Thirteen of our correction proposals are open at the ModelSEED "
              "templates. With all of them in place, plus nine relatives of those reactions that we had tested earlier, "
@@ -1325,8 +1325,8 @@ def s_template_fixes(prs, D):
              "dehydrogenase), and 837 more stay reversible against the database's direction, which is not reliable enough to "
              "apply unseen. 301 of the test models have the first six limits, and none of them runs one of the last three "
              "backwards; the other 128 have all nine. The test models are built from the genomes' own annotation, so nothing "
-             "predicted is scored here. The nine limits are in our panel's templates only and have not been proposed to "
-             "ModelSEED.")
+             "predicted is scored here. Three of the nine limits (rxn00145, rxn48583, rxn48586) are in "
+             "ModelSEEDTemplates pull request #23, open since 2026-12-24; the other six are being proposed.")
     return s
 
 

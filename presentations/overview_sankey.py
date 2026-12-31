@@ -3,9 +3,9 @@ read pairs), showing every processing step and how the input is filtered and con
 probabilistic genomes (Andrew, 2026-12-17).
 
 Each Sankey conserves one unit (ASVs, MAGs, contigs or read pairs), and every unit is carried to
-the last column, so that column is the final fate of the whole input. A ribbon's colour is the final
+the last column, so that column is the final fate of the whole input. A ribbon's color is the final
 fate of the units in it (indigo: in a MAG; teal: a probabilistic genome; amber: named only by the
-clearinghouse; grey: no genome), so each column shows how much of a node ends where. The palette
+clearinghouse; gray: no genome), so each column shows how much of a node ends where. The palette
 passed the dataviz validator (validate_palette.py, light mode, all pairs) except amber's contrast,
 which every node's direct label relieves. Ribbons are native freeform shapes, so they stay editable.
 
@@ -27,11 +27,11 @@ from make_deck import (M, W, H, INK, MUTED, WHITE, LIGHT, blank, title, footer, 
 COUNTS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sankey_counts.json")
 TITLE_MAX = 55
 
-# final fates (validated: #5E4BB0, #008C9E, #E8871A; grey is the neutral "no genome")
+# final fates (validated: #5E4BB0, #008C9E, #E8871A; gray is the neutral "no genome")
 FATE = {"mag": RGBColor(0x5E, 0x4B, 0xB0), "genome": RGBColor(0x00, 0x8C, 0x9E),
         "ch": RGBColor(0xE8, 0x87, 0x1A), "none": RGBColor(0x9A, 0xA8, 0xAC)}
 FATE_ORDER = ("mag", "genome", "ch", "none")
-# MAG QC classes after refinement (the MAG slide): the same validated teal / indigo / neutral grey
+# MAG QC classes after refinement (the MAG slide): the same validated teal / indigo / neutral gray
 FATE.update(hq=FATE["genome"], mq=FATE["mag"], fail=FATE["none"])
 MID = RGBColor(0x4F, 0x62, 0x68)          # intermediate node bars
 RIBBON_ALPHA = 0.5
@@ -88,7 +88,7 @@ def ribbon(s, x0, y0a, y0b, x1, y1a, y1b, color, outline=False):
     shp.fill.solid()
     shp.fill.fore_color.rgb = color
     _alpha(shp, RIBBON_ALPHA)
-    if outline:                           # a thin white edge separates same-colour bands that cross
+    if outline:                           # a thin white edge separates same-color bands that cross
         shp.line.color.rgb = WHITE
         shp.line.width = Pt(0.5)
     else:                                 # where bands do not cross, an edge reads as a gap
@@ -150,8 +150,8 @@ def _fate_ranks(cols, colnodes, links, pos):
 
 
 def _ri(order, f):
-    """Position of fate f in a node's order; a fate that changes colour at the node (the
-    clearinghouse's amber out of a grey no-hit band) goes after the node's own fates."""
+    """Position of fate f in a node's order; a fate that changes color at the node (the
+    clearinghouse's amber out of a gray no-hit band) goes after the node's own fates."""
     return order.index(f) if f in order else len(order) + list(FATE).index(f)
 
 
@@ -170,7 +170,7 @@ def sankey(s, cols, nodes, links, headers, *, x_left=M, x_right=W - M, top=TOP, 
             raise ValueError(f"column {c} holds {got:,}, column 0 {total:,}")
     for src, tgt, fv in links:
         if set(fv) - set(FATE):
-            raise ValueError(f"link {src}->{tgt}: fates {set(fv) - set(FATE)} have no colour")
+            raise ValueError(f"link {src}->{tgt}: fates {set(fv) - set(FATE)} have no color")
         if by_id[tgt]["col"] != by_id[src]["col"] + 1:
             raise ValueError(f"link {src}->{tgt} skips a column")
     for n in nodes:
@@ -260,7 +260,7 @@ def sankey(s, cols, nodes, links, headers, *, x_left=M, x_right=W - M, top=TOP, 
 
 
 def legend(s, x, y, fates, names):
-    """One row of swatches and names; the names are text inks, the swatch carries the colour."""
+    """One row of swatches and names; the names are text inks, the swatch carries the color."""
     for f, nm in zip(fates, names):
         sw = rect(s, x, y + 0.04, 0.22, 0.14, FATE[f], adj=0.2)
         _alpha(sw, 0.75)
@@ -343,7 +343,7 @@ def s_sankey_16s(prs, D=None):
         f"({_n(C['asvs_by_deployment']['codiffusion'])} ASVs) and EmilyKin "
         f"({_n(C['asvs_by_deployment']['emilykin'])}), {_n(C['asvs'])} ASVs in all, to the "
         f"{_n(C['answered'])} probabilistic genomes now in KBase. Each band is a number of ASVs, and "
-        "its colour is where those ASVs end: teal, a probabilistic genome; grey, no genome. "
+        "its color is where those ASVs end: teal, a probabilistic genome; gray, no genome. "
         "Each ASV is aligned to all 459,301 unique BV-BRC 16S copies (an edlib prefilter on CPU, "
         "then Smith-Waterman on the GPU, checked by Biopython on CPU), and its top 100 hits are "
         f"kept: {_n(C['candidate_hits'])} candidate hits. The best hit's identity sets the tier: "
@@ -454,10 +454,10 @@ def s_sankey_mags(prs, D=None):
     notes(s, (
         f"This slide shows MAG refinement only: the same {_n(C['mags'])} MAGs of the {C['samples']} "
         "salterns samples, classed by CheckM2 and GUNC before refinement (the iteration-0 bins) and "
-        "after it (the final bins). Each band is a number of MAGs; its colour is the class after "
+        "after it (the final bins). Each band is a number of MAGs; its color is the class after "
         "refinement: dark teal, high quality (at least 90% complete, under 5% contaminated, GUNC "
         "pass); light teal, medium quality (passes QC: at least 50% complete, under 10% "
-        "contaminated, GUNC pass); grey, fails QC. "
+        "contaminated, GUNC pass); gray, fails QC. "
         f"Flows: {T['HQ|HQ']} stay high quality and {T['HQ|MQ']} drop to medium; {T['MQ|HQ']} medium "
         f"MAGs become high quality and {T['MQ|MQ']} stay medium; of the {before['fail']} that failed, "
         f"{T['fail|HQ']} become high quality, {T['fail|MQ']} medium and {T['fail|fail']} still fail. "
@@ -614,8 +614,8 @@ def s_sankey_contigs(prs, D=None):
     notes(s, (
         f"This Sankey follows every assembly contig of 1 kb or more in one salterns sample, "
         f"{C['sample']} ({_n(C['assembly_contigs'])} contigs), through the MAG pipeline. Each band is "
-        "a number of contigs; its colour is where they end: indigo, in a MAG or credited to one; "
-        "teal, in a probabilistic genome; amber, named only by the clearinghouse; grey, no genome. "
+        "a number of contigs; its color is where they end: indigo, in a MAG or credited to one; "
+        "teal, in a probabilistic genome; amber, named only by the clearinghouse; gray, no genome. "
         f"Binning and refinement (steps 1–5) put {_n(C['binned_refine'])} contigs into the 42 MAGs. "
         "Step 6 maps the unbinned contigs to the MAGs and their same-species references "
         f"(minimap2, then mag_read_lca): {_n(C['step6_recruited_pregate'])} are recruited, but the QC gate "
@@ -747,8 +747,8 @@ def s_sankey_reads(prs, D=None):
     notes(s, (
         f"This Sankey follows every read pair of one salterns sample, {C['sample']} "
         f"({C['pairs']:,} pairs), through the MAG pipeline. Each band is a number of read pairs; its "
-        "colour is where they end: indigo, in a MAG or credited to one; teal, in a probabilistic "
-        "genome; amber, named only by the clearinghouse; grey, no genome. Read pairs never change a "
+        "color is where they end: indigo, in a MAG or credited to one; teal, in a probabilistic "
+        "genome; amber, named only by the clearinghouse; gray, no genome. Read pairs never change a "
         "genome's sequence: they are abundance credit. "
         f"{_m(og['binned'])} pairs map to contigs binned into the 42 MAGs. The other {_m(notmag)} are "
         f"not on a MAG: {_m(og['unassembled'])} were never assembled and {_m(og['unbinned_contig'])} "
@@ -777,7 +777,7 @@ def s_sankey_reads(prs, D=None):
         f"representatives detects genomes holding about {syl['total']:.1f}% of them (GTDB "
         f"{syl['gtdb_r232']:.2f}%, novel {syl['novel_reps']:.2f}%). sylph estimates shares; it does not "
         "assign single pairs, so the amber band is an estimate (≈) and is not traced back to the "
-        "earlier columns, whose no-hit bands are grey. The shares come from the 12-16 profile of all "
+        "earlier columns, whose no-hit bands are gray. The shares come from the 12-16 profile of all "
         f"no-hit pairs and are applied here to the {_m(resid)} residual ones. The rest, "
         f"≈{unk / 1e6:.2f} M pairs ({_pct(unk, C['pairs'])} of the sample), have no reference "
         "anywhere we can reach. Pool QC of the greedy genomes is not in these numbers yet. "

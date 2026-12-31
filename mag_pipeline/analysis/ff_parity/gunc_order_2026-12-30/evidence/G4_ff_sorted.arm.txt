@@ -1,0 +1,2 @@
+arm=G4_ff_sorted mode=sorted input=/mnt/hot/magp_rf/R2_B_H2O.rf_merged/pool/cluster_bins start=2026-12-30 19:48:03 CST
+end=2026-12-30 19:54:04 CST rc=0

@@ -19,3 +19,4 @@ data/panel10k_mm/
 data/main_curated/*.log
 # paths of our own machines (p10k_watch.py)
 hosts.local.json
+data/panel10k_gtdb/

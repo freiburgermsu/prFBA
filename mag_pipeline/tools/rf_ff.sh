@@ -20,6 +20,7 @@
 #                                 FM, otherwise the unit stays failed (FM cannot start it) until someone looks.
 #                                 FFDIR/NOT_VALIDATED acts as STOP.
 #   rf_ff.sh push|ffrun|pull|finish RUN   the parts, by hand
+#   rf_ff.sh hops PATH            the links and end of PATH's symlink chain, as push sends them (no network)
 # Split mode (FFDIR/SPLIT exists; the first check, ff_2026-12-28, failed only on CheckM2 numbers, which depend on the
 # file system's listing order: analysis/refine_first_merge/FF_CHECK_RESULT.md): every CheckM2 stage stays on FM. The
 # lane runs step 6 on FM first (rf_lane.sh LANE_PART=fm6, FM's GPU), pushes, runs steps 7 to greedy on FF
@@ -56,6 +57,30 @@ mirror_of() { case "$1" in /home/freiburger/*) echo home ;; /mnt/hot/*) echo hot
 rel() { case "$1" in /home/freiburger/*) echo "/home/freiburger/./${1#/home/freiburger/}" ;;
   /mnt/*/*) local t=${1#/mnt/}; echo "/mnt/${t%%/*}/./${t#*/}" ;; esac; }
 send() { local p=$1 m; m=$(mirror_of "$p") || die "no mirror for $p"; R "$(rel "$p")" "$FF:fm_mirror/$m/" || die "push $p" 3; }
+# The links of a symlink chain after P, one per line, then the chain's end (a file or folder), then the end's fully
+# resolved path if a parent folder on the way is itself a link. rsync sends a link as a link, so every middle link must
+# be sent too: the widening trial of 2026-12-28 (FF_WIDEN_TRIAL_RESULT.md) sent only the two ends of
+# salterns_all/R2_C_D2.combined_031/fragments -> /mnt/hot/magp_runs/R2_C_D2/fragments -> /mnt/cold/magp_runs/...,
+# and the chain dangled on FF. Prints nothing when P is not a link. Fails on a loop (more than 40 links).
+chain_hops() {
+  local p=$1 t n=0
+  [ -L "$p" ] || return 0
+  while [ -L "$p" ]; do
+    n=$((n + 1)); [ "$n" -le 40 ] || { echo "symlink loop at $1" >&2; return 1; }
+    t=$(readlink "$p"); case "$t" in /*) ;; *) t=$(dirname "$p")/$t ;; esac
+    p=$(realpath -s -m "$t"); echo "$p"
+  done
+  t=$(readlink -f "$1"); [ "$t" = "$p" ] || echo "$t"
+}
+# send every hop of P's chain (chain_hops); strict: a hop outside the mirrors fails the push, else it is skipped.
+send_chain() {
+  local h hops; hops=$(chain_hops "$1") || die "push: $1: symlink loop" 3
+  while read -r h; do
+    [ -n "$h" ] || continue
+    if mirror_of "$h" > /dev/null; then [ -e "$h" ] || [ -L "$h" ] && send "$h"
+    elif [ "${2:-}" = strict ]; then die "push: $1 leads outside the mirrors ($h)" 3; fi
+  done <<< "$hops"
+}
 sample_of() { $PY -c "import json,sys; print(json.load(open(sys.argv[1]))['sample'])" "$1/run.json"; }
 info() {   # RUN -> globals NAME S PROD PF PFS (production's step-7 dir and its mirror)
   RUN=$(realpath "$1"); NAME=$(basename "$RUN"); S=$(sample_of "$RUN"); PROD=$PROD_ROOT/$S.combined_031
@@ -96,7 +121,7 @@ push() {
   send "$RUN"
   # production's older run folder of the sample too: genome records name files under it (the first check probed them)
   for d in "$PKG/runs/salterns_rf/$S.rf_plan" "$PKG/runs/salterns_rf/$S.rf_prep" "$PROD" "$PROD_ROOT/$S"; do [ -e "$d" ] && send "$d"; done
-  send "$PF"
+  send_chain "$PROD/fragments" strict   # its middle links too (one on /mnt/hot for samples whose step 7 is on /mnt/cold)
   if [ "$SPLIT" = 1 ]; then   # FM's genome cache as it is now (mtimes kept: step 7's reuse guard reads them)
     R "$(rel "$PKG/cache/genomes")" "$FF:fm_mirror/home/" || die "push cache/genomes" 3
   fi
@@ -105,9 +130,9 @@ push() {
   while read -r p; do
     [ -e "$p" ] || continue
     send "$p"
-    # symlinks (the input itself or inside it, e.g. rollout_poplar/reads/<S>/map_1.fq.gz -> rollout/reads/...): their targets too
-    while read -r t; do [ -e "$t" ] && mirror_of "$t" > /dev/null && send "$t"; done \
-      < <({ [ -L "$p" ] && readlink -f "$p"; [ -d "$p" ] && find "$p" -type l -exec readlink -f {} \; ; } | sort -u)
+    # symlinks (the input itself or inside it, e.g. rollout_poplar/reads/<S>/map_1.fq.gz -> rollout/reads/...): every hop
+    # of their chains too (send_chain; hops outside the mirrors are skipped, as before)
+    while read -r t; do send_chain "$t"; done < <({ [ -L "$p" ] && echo "$p"; [ -d "$p" ] && find "$p" -type l; } | sort -u)
   done < <($PY - "$RUN/run.json" <<'PY'
 import json, os, sys
 i = json.load(open(sys.argv[1]))["inputs"]
@@ -337,5 +362,6 @@ case "${1:-}" in
   lane) lane "$2" ;;
   driver) driver "$(realpath "$2")" ;;
   push|ffrun|pull|finish) "$1" "$2" ;;
+  hops) chain_hops "$2" ;;                 # no network: what send_chain would send for a path (tests)
   *) echo "usage: rf_ff.sh lane RUN | driver QDIR | push|ffrun|pull|finish RUN" >&2; exit 2 ;;
 esac

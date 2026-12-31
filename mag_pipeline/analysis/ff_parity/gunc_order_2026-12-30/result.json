@@ -1,0 +1,70 @@
+{
+ "C1_G1_eq_fm_stored": {
+  "files": 2365,
+  "differing": [],
+  "gene_counts_equal": true,
+  "equal": true
+ },
+ "C2_G2_eq_ff_stored": {
+  "files": 2365,
+  "differing": [],
+  "gene_counts_equal": true,
+  "equal": true
+ },
+ "C3_G3_eq_G4": {
+  "files": 2365,
+  "differing": [],
+  "gene_counts_equal": true,
+  "equal": true
+ },
+ "reported": {
+  "G3_vs_fm_stored": {
+   "files": 2365,
+   "differing": [],
+   "gene_counts_equal": true,
+   "equal": true
+  },
+  "G4_vs_ff_stored": {
+   "files": 2365,
+   "differing": [
+    "GUNC.progenomes_2.1.maxCSS_level.tsv",
+    "diamond_output/R2_B_H2O__greedy.0308.diamond.progenomes_2.1.out",
+    "gunc_output/R2_B_H2O__greedy.0308.contig_assignments.tsv",
+    "gunc_output/R2_B_H2O__greedy.0308.progenomes_2.1.all_levels.tsv"
+   ],
+   "gene_counts_equal": true,
+   "equal": false
+  },
+  "fm_stored_vs_ff_stored": {
+   "files": 2365,
+   "differing": [
+    "GUNC.progenomes_2.1.maxCSS_level.tsv",
+    "diamond_output/R2_B_H2O__greedy.0308.diamond.progenomes_2.1.out",
+    "gunc_output/R2_B_H2O__greedy.0308.contig_assignments.tsv",
+    "gunc_output/R2_B_H2O__greedy.0308.progenomes_2.1.all_levels.tsv"
+   ],
+   "gene_counts_equal": true,
+   "equal": false
+  },
+  "maxcss_changes_G3_vs_fm_stored": [],
+  "maxcss_changes_fm_vs_ff_stored": [
+   {
+    "genome": "R2_B_H2O__greedy.0308",
+    "fm_stored": {
+     "clade_separation_score": "0.43",
+     "contamination_portion": "0.66",
+     "pass.GUNC": "True"
+    },
+    "ff_stored": {
+     "clade_separation_score": "0.42",
+     "contamination_portion": "0.63",
+     "pass.GUNC": "True"
+    },
+    "pass_flip": false
+   }
+  ]
+ },
+ "C1": true,
+ "C2": true,
+ "C3": true
+}

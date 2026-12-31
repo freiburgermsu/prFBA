@@ -1,0 +1,7 @@
+[ffp 2026-12-30 20:07:33 CST] input FM daf2c650e7601cc7 FF daf2c650e7601cc7
+[ffp 2026-12-30 20:12:51 CST] FM rc=0; FF rc=1
+[ffp 2026-12-30 20:14:52 CST] attempt 1 FF half failed before CheckM2 (code folder missing on FF: No module named mag_pipeline); not a parity result; logs in ff_attempt1_setup_error/
+[ffp 2026-12-30 20:14:52 CST] input FM daf2c650e7601cc7 FF daf2c650e7601cc7
+[ffp 2026-12-30 20:14:52 CST] FM half reused (finished rc=0 at 2026-12-30 20:12:50)
+[ffp 2026-12-30 20:16:42 CST] FM rc=0; FF rc=0
+report equal True; DIAMOND equal True (3 files); proteins equal True; L3 FM 16777216 FF 33554432 -> PASS

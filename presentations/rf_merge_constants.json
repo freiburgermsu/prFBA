@@ -1,0 +1,377 @@
+{
+ "gate_sample": "R2_restored_D_shore",
+ "pinned": {
+  "tables": 21,
+  "equal": 21,
+  "references": 12844,
+  "contig_map": 1555973,
+  "read_map": 48824037,
+  "read_calls": 14095767,
+  "greedy_clusters": 6840,
+  "clearinghouse_calls": 44024,
+  "genomes": 1281,
+  "genomes_equal_masked": 1281
+ },
+ "one_more_reference": {
+  "references": 12845,
+  "equal": 7,
+  "tables": 20,
+  "contig_map_share": 0.01921819980166751,
+  "contigs_changed": 2071,
+  "contigs_with_hits": 23511,
+  "credit_rows": 10,
+  "credit_rows_of": 38,
+  "calls": 17,
+  "calls_of": 44024
+ },
+ "reuse": {
+  "shared": 1274,
+  "linked": 1263,
+  "equal_masked": 1274
+ },
+ "lane": {
+  "tables": 9,
+  "equal": 9,
+  "genomes": 1279,
+  "genomes_equal_masked": 1279
+ },
+ "labels": {
+  "built": 44626,
+  "equal": 44599,
+  "skipped": 27,
+  "other": 0,
+  "samples": 39,
+  "name_same": 2725,
+  "name_descendant": 36300,
+  "name_placeholder": 4762,
+  "name_other": 786,
+  "name_ancestor": 10,
+  "name_unknown": 16,
+  "domain_moves": {
+   "Bacteria -> Archaea (the old lineage already named it)": 9264,
+   "Bacteria -> Archaea": 64,
+   "Bacteria -> Unknown": 16
+  }
+ },
+ "added": {
+  "genomes": 265,
+  "samples": 38,
+  "samples_all": 39
+ },
+ "final_run": {
+  "linked": 1270,
+  "byte_identical": 1270,
+  "read_tables": {
+   "profile_gtdb_r232.tsv": {
+    "rows": 96,
+    "rows_rebuild": 96,
+    "differ": 0,
+    "differ_rebuild": 0
+   },
+   "profile_joint.tsv": {
+    "rows": 158,
+    "rows_rebuild": 158,
+    "differ": 1,
+    "differ_rebuild": 1
+   },
+   "read_taxonomy.tsv": {
+    "rows": 256,
+    "rows_rebuild": 256,
+    "differ": 1,
+    "differ_rebuild": 1
+   }
+  }
+ },
+ "mags": {
+  "before": 1051,
+  "before_hq": 505,
+  "after": 1316,
+  "after_hq": 514,
+  "added": 265,
+  "added_keep": 264,
+  "added_hq": 9,
+  "now_pass": 1,
+  "merged_samples": 38
+ },
+ "bins": {
+  "withdraw": 127,
+  "trim": 66
+ },
+ "totals": {
+  "mags": [
+   1054,
+   1316
+  ],
+  "mags_hq": [
+   505,
+   514
+  ],
+  "greedy_genomes": [
+   263761,
+   262941
+  ],
+  "pooled": [
+   9,
+   7
+  ],
+  "pooled_hq": [
+   0,
+   0
+  ],
+  "a1_contigs": [
+   30852,
+   34253
+  ],
+  "a1_pairs": [
+   3946888,
+   4148243
+  ],
+  "ch_contigs": [
+   1325803,
+   1302522
+  ],
+  "ch_contig_calls": [
+   66385,
+   62316
+  ]
+ },
+ "gate_mags": {
+  "before": 38,
+  "unchanged": 32,
+  "trimmed": 4,
+  "withdrawn": 2,
+  "added": 5,
+  "after": 41,
+  "source": "GATE_R2D_REPORT.md"
+ },
+ "spot": {
+  "R1_A_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 315,
+   "recorded": "2026-12-28 19:35:04 CST"
+  },
+  "R2A_A_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 907,
+   "recorded": "2026-12-28 08:59:20 CST"
+  },
+  "R2_restored_D_shore": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1270,
+   "recorded": "2026-12-28 02:54:28 CST"
+  },
+  "SF2_A_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 925,
+   "recorded": "2026-12-28 19:38:06 CST"
+  },
+  "R1_B_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1863,
+   "recorded": "2026-12-28 19:37:09 CST"
+  },
+  "R2A_A_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1492,
+   "recorded": "2026-12-28 19:31:00 CST"
+  },
+  "R1_A_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1481,
+   "recorded": "2026-12-28 18:46:30 CST"
+  },
+  "R1_A_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1333,
+   "recorded": "2026-12-29 02:00:37 CST"
+  },
+  "R1_B_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1432,
+   "recorded": "2026-12-29 00:29:46 CST"
+  },
+  "R1_B_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 511,
+   "recorded": "2026-12-29 01:54:50 CST"
+  },
+  "R1_C_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1490,
+   "recorded": "2026-12-28 18:51:26 CST"
+  },
+  "R1_C_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1534,
+   "recorded": "2026-12-28 19:36:06 CST"
+  },
+  "R1_C_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 658,
+   "recorded": "2026-12-28 20:48:37 CST"
+  },
+  "R2A_A_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1434,
+   "recorded": "2026-12-28 19:31:59 CST"
+  },
+  "R2A_B_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1125,
+   "recorded": "2026-12-28 22:53:46 CST"
+  },
+  "R2A_B_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1190,
+   "recorded": "2026-12-29 00:20:43 CST"
+  },
+  "R2A_B_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 697,
+   "recorded": "2026-12-28 20:30:47 CST"
+  },
+  "R2A_C_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1481,
+   "recorded": "2026-12-29 03:22:17 CST"
+  },
+  "R2A_C_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1788,
+   "recorded": "2026-12-28 17:40:39 CST"
+  },
+  "R2A_C_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 880,
+   "recorded": "2026-12-28 16:46:18 CST"
+  },
+  "R2_A_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1420,
+   "recorded": "2026-12-28 20:29:54 CST"
+  },
+  "R2_A_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1153,
+   "recorded": "2026-12-28 19:32:58 CST"
+  },
+  "R2_A_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 817,
+   "recorded": "2026-12-29 00:38:42 CST"
+  },
+  "R2_B_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1462,
+   "recorded": "2026-12-28 22:40:19 CST"
+  },
+  "R2_B_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 2103,
+   "recorded": "2026-12-28 19:34:02 CST"
+  },
+  "R2_B_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 800,
+   "recorded": "2026-12-29 04:51:56 CST"
+  },
+  "R2_C_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1516,
+   "recorded": "2026-12-28 22:37:12 CST"
+  },
+  "R2_C_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 968,
+   "recorded": "2026-12-29 03:55:09 CST"
+  },
+  "R2_C_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 815,
+   "recorded": "2026-12-28 15:18:01 CST"
+  },
+  "R2_restored_C_black": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1353,
+   "recorded": "2026-12-28 23:44:47 CST"
+  },
+  "R2_restored_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 96,
+   "recorded": "2026-12-29 03:49:36 CST"
+  },
+  "SF2_A_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 585,
+   "recorded": "2026-12-28 21:41:04 CST"
+  },
+  "SF2_A_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1044,
+   "recorded": "2026-12-29 05:09:00 CST"
+  },
+  "SF2_B_D1": {
+   "n": 20,
+   "equal": 20,
+   "linked": 896,
+   "recorded": "2026-12-29 01:19:41 CST"
+  },
+  "SF2_B_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 1210,
+   "recorded": "2026-12-29 05:02:05 CST"
+  },
+  "SF2_B_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 766,
+   "recorded": "2026-12-28 22:11:05 CST"
+  },
+  "SF2_C_D2": {
+   "n": 20,
+   "equal": 20,
+   "linked": 977,
+   "recorded": "2026-12-29 02:27:20 CST"
+  },
+  "SF2_C_H2O": {
+   "n": 20,
+   "equal": 20,
+   "linked": 732,
+   "recorded": "2026-12-28 16:11:52 CST"
+  }
+ }
+}

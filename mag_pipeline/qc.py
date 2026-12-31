@@ -70,20 +70,133 @@ def available_gb():
 
 
 # ------------------------------------------------------------------------- runners
-def run_checkm2(input_dir, out_dir, threads=16):
-    """CheckM2 predict --allmodels (CPU only). Returns the quality_report.tsv path."""
-    os.makedirs(out_dir, exist_ok=True)
-    tmp = _short_tmp()
-    env = dict(os.environ, TMPDIR=tmp, OMP_NUM_THREADS=str(threads), CUDA_VISIBLE_DEVICES="-1",
-               PATH=f"{C.CHECKM2_ENV}/bin:{os.environ['PATH']}")
+# The CheckM2 recipe: numbers that depend only on the input, not on the file system or the
+# machine. Adopted by Andrew: the sorted listing on 2026-12-29 ~12:30 AM CST ("sorting checkm2
+# results makes sense for the sake generating and storing reproducible numbers"), the L3 pin
+# with the MAG pipeline follow-ups on 2026-12-30 ~7:07 PM CST. Evidence:
+# analysis/ff_parity/checkm2_sort_2026-12-28 (listing order and TensorFlow switches) and
+# analysis/ff_parity/diamond_ff_2026-12-29 (DIAMOND's L3-dependent search mode; E1: FF with the
+# recipe = FM, E2: FM with the recipe = FM's stock run with the sorted listing).
+#  1. tools/checkm2_sorted.py runs CheckM2 with every directory listing sorted: CheckM2 sends its
+#     genomes to DIAMOND in chunks of 250 in os.listdir order, which depends on the file system.
+#  2. TF_ENABLE_ONEDNN_OPTS=0 and ONEDNN_MAX_CPU_ISA=AVX2: the same TensorFlow kernels on AVX-512
+#     and AVX2 machines.
+#  3. tools/l3shim.c, preloaded into the whole CheckM2 process, makes sysconf report an L3 cache of
+#     L3SHIM_BYTES (FM's 16 MB): DIAMOND 2.1.11 (--algo auto) picks its search mode from the L3
+#     size, and the two modes find partly different best hits. On FM the pin changes nothing.
+#  4. quality_report.tsv rows are sorted by Name, so the file itself is the same everywhere.
+# checkm2_recipe.json beside the output records what ran. GUNC is not covered: its DIAMOND call
+# passes --algo 0 already (the L3 size cannot choose its mode).
+CHECKM2_RECIPE = 1
+CHECKM2_WRAPPER = os.path.join(C.PKG, "tools", "checkm2_sorted.py")
+L3SHIM_SOURCE = os.path.join(C.PKG, "tools", "l3shim.c")
+L3SHIM_BYTES = 16 * 1024 * 1024
+CHECKM2_RECIPE_ENV = {"TF_ENABLE_ONEDNN_OPTS": "0", "ONEDNN_MAX_CPU_ISA": "AVX2",
+                      "L3SHIM_BYTES": str(L3SHIM_BYTES)}
+CHECKM2_RECIPE_FILE = "checkm2_recipe.json"
+L3SHIM_PROBE = 12345678           # a value no machine reports, to prove the shim is in effect
+L3SHIM_CACHE = C._env("L3SHIM_CACHE", os.path.join(os.path.expanduser("~"), ".cache", "mag_pipeline"))
+_L3SHIM = {}
+
+
+def _getconf_l3(env=None):
+    """sysconf(_SC_LEVEL3_CACHE_SIZE) as a dynamically linked program sees it (getconf), in
+    bytes; with LD_PRELOAD=<shim> in env this shows whether the shim takes effect."""
+    r = subprocess.run(["getconf", "LEVEL3_CACHE_SIZE"], capture_output=True, text=True,
+                       env=env, timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError(f"getconf LEVEL3_CACHE_SIZE failed ({r.returncode}): {r.stderr.strip()}")
+    return int(r.stdout.strip() or 0)
+
+
+def l3shim_library(cache_dir=None):
+    """Path of tools/l3shim.c built for this machine (cached in L3SHIM_CACHE, default
+    ~/.cache/mag_pipeline, keyed by the source's hash and the architecture), after checking that
+    it takes effect: getconf must report L3SHIM_PROBE under it. Raises when it cannot be built or
+    does not take effect, so CheckM2 never runs without the recipe."""
+    sha = C.sha256_file(L3SHIM_SOURCE)
+    d = cache_dir or L3SHIM_CACHE
+    so = os.path.join(d, f"l3shim-{sha[:16]}-{os.uname().machine}.so")
+    if _L3SHIM.get(so):
+        return so
+    if not os.path.isfile(so):
+        cc = shutil.which("gcc") or shutil.which("cc")
+        if not cc:
+            raise RuntimeError("no C compiler (gcc or cc) to build the CheckM2 L3 shim "
+                               f"{L3SHIM_SOURCE}")
+        os.makedirs(d, exist_ok=True)
+        tmp = f"{so}.tmp.{os.getpid()}"
+        r = subprocess.run([cc, "-O2", "-shared", "-fPIC", "-o", tmp, L3SHIM_SOURCE, "-ldl"],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            if os.path.lexists(tmp):
+                os.remove(tmp)
+            raise RuntimeError(f"building the L3 shim failed ({r.returncode}): {r.stderr.strip()}")
+        os.replace(tmp, so)
+    got = _getconf_l3(dict(os.environ, LD_PRELOAD=so, L3SHIM_BYTES=str(L3SHIM_PROBE)))
+    if got != L3SHIM_PROBE:
+        raise RuntimeError(f"the L3 shim {so} does not take effect: getconf reported {got} "
+                           f"under it, not {L3SHIM_PROBE}")
+    _L3SHIM[so] = True
+    return so
+
+
+def _cpu_model():
     try:
-        C.run(["checkm2", "predict", "--input", input_dir, "-x", "fa", "--output-directory",
+        with open("/proc/cpuinfo") as fh:
+            for line in fh:
+                if line.startswith("model name"):
+                    return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return None
+
+
+def sort_checkm2_report(report):
+    """Sort quality_report.tsv's rows by Name in place (header first; atomic). Returns the
+    number of rows."""
+    with open(report) as fh:
+        lines = fh.read().splitlines()
+    if not lines:
+        return 0
+    header, rows = lines[0], [r for r in lines[1:] if r]
+    name = header.split("\t").index("Name")
+    rows.sort(key=lambda r: r.split("\t")[name])
+    with C.atomic_open(report) as fh:
+        fh.write("\n".join([header, *rows]) + "\n")
+    return len(rows)
+
+
+def run_checkm2(input_dir, out_dir, threads=16):
+    """CheckM2 predict --allmodels (CPU only) under the CheckM2 recipe above. Returns the
+    quality_report.tsv path; out_dir/checkm2_recipe.json records the recipe."""
+    os.makedirs(out_dir, exist_ok=True)
+    shim = l3shim_library()
+    tmp = _short_tmp()
+    preload = ":".join(p for p in (shim, os.environ.get("LD_PRELOAD")) if p)
+    env = dict(os.environ, TMPDIR=tmp, OMP_NUM_THREADS=str(threads), CUDA_VISIBLE_DEVICES="-1",
+               PATH=f"{C.CHECKM2_ENV}/bin:{os.environ['PATH']}", LD_PRELOAD=preload,
+               **CHECKM2_RECIPE_ENV)
+    report = os.path.join(out_dir, "out", "quality_report.tsv")
+    try:
+        C.run([os.path.join(C.CHECKM2_ENV, "bin", "python"), CHECKM2_WRAPPER, "predict",
+               "--input", input_dir, "-x", "fa", "--output-directory",
                os.path.join(out_dir, "out"), "--threads", threads, "--database_path",
                C.CHECKM2_DB, "--tmpdir", tmp, "--allmodels", "--force"],
               log_path=os.path.join(out_dir, "checkm2.log"), env=env)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    return os.path.join(out_dir, "out", "quality_report.tsv")
+    n = sort_checkm2_report(report)
+    C.write_json(os.path.join(out_dir, CHECKM2_RECIPE_FILE), {
+        "recipe": CHECKM2_RECIPE,
+        "wrapper": {"path": CHECKM2_WRAPPER, "sha256": C.sha256_file(CHECKM2_WRAPPER)},
+        "l3shim": {"source": L3SHIM_SOURCE, "sha256": C.sha256_file(L3SHIM_SOURCE),
+                   "library": shim, "pinned_bytes": L3SHIM_BYTES},
+        "env": {**CHECKM2_RECIPE_ENV, "LD_PRELOAD": preload, "OMP_NUM_THREADS": str(threads),
+                "CUDA_VISIBLE_DEVICES": "-1"},
+        "machine": {"cpu_model": _cpu_model(), "l3_bytes": _getconf_l3(), "arch": os.uname().machine},
+        "rows_sorted": True, "rows": n, "recorded": C.now_ct()})
+    return report
 
 
 def run_gunc(input_dir, out_dir, threads=16):

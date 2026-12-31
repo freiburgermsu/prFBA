@@ -39,6 +39,10 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+def function_set_of(x):
+    return x, G.function_set(G.source_genome(x))
+
+
 def mag_selections(genomes, keep_audit=False):
     """MAG c100_x0 selections (include, exclude) per organism; keep_audit adds the selector's
     audit record (select_representatives' result, with decisions) under '_sel' (p10k_vote.py)."""
@@ -158,6 +162,8 @@ def main():
                     leak["rep_rank_missing"] += 1
                 elif _norm(v) == _norm(mine):
                     leak["leaks"].append([g, arm, x, v])
+                if PS.same_gtdb_taxon(x, g, rk):
+                    leak["leaks"].append([g, arm, x, "GTDB"])
     log("mask leakage audit", {k: (len(v) if isinstance(v, list) else v) for k, v in leak.items()},
         leak["leaks"][:5])
     assert not leak["leaks"], "a masked arm selected a genome of the masked taxon"
@@ -185,12 +191,12 @@ def main():
 
     fdig, nfn = {}, {}
     t = time.time()
-    for i, x in enumerate(need, 1):
-        if x in bad:
-            continue
-        fdig[x] = frozenset(sys.intern(f) for f in G.function_set(G.source_genome(x)))
-        if i % 5000 == 0:
-            log(f"function sets {i}/{len(need)} ({time.time() - t:.0f}s)")
+    import multiprocessing as mp
+    with mp.get_context("spawn").Pool(int(os.environ.get("P10K_WORKERS") or 12)) as pool:
+        for i, (x, fs) in enumerate(pool.imap_unordered(function_set_of, [x for x in need if x not in bad], chunksize=50), 1):
+            fdig[x] = frozenset(sys.intern(f) for f in fs)
+            if i % 10000 == 0:
+                log(f"function sets {i}/{len(need)} ({time.time() - t:.0f}s)")
     units = {}
     for g, o in orgs.items():
         tk = o["template"]

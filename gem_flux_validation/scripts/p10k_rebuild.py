@@ -260,7 +260,7 @@ def main():
                     help="truth: the 9,996 units that are some organism's own genome; arms: the others")
     ap.add_argument("--unitsjson", default="units_rebuild.json", help="the unit list, in data/panel10k_fix")
     ap.add_argument("--reverse", action="store_true", help="from the end of the list, to meet another host working from its start")
-    ap.add_argument("--host", choices=("TF", "FM", "poplar"), help="this host's order on the shared list (host_order)")
+    ap.add_argument("--host", choices=("FF", "TF", "FM", "poplar"), help="this host's order on the shared list (host_order)")
     a = ap.parse_args()
     G.check_pins()
     git = lambda *c: subprocess.check_output(["git", "-C", G.PINS["modelseedpy"], *c], text=True).strip()  # noqa: E731

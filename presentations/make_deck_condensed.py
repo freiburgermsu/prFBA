@@ -80,7 +80,7 @@ REGIME_CONDENSED = {
 
 
 def retarget_notes(s, old, new):
-    """Rewrite a cross-reference in a reused full-deck slide's notes whose neighbour this
+    """Rewrite a cross-reference in a reused full-deck slide's notes whose neighbor this
     deck does not carry; stop if the wording has changed, so a stale pointer cannot ship."""
     tf = s.notes_slide.notes_text_frame
     if tf.text.count(old) != 1:
@@ -354,8 +354,8 @@ def c_sankey(prs, D, F):
         f"unnamed genus and {ex['abstained']:,} ({pc(ex['abstained'])}) abstain: for "
         f"{k['abstain_emptied']:,} of them self-exclusion removed all {MD.DEPTH} hits of the "
         "record, and the rest had nothing at the family floor or past the reliability gate. "
-        "Ribbon colour is the outcome, so the change in "
-        "colour from left to right is what novelty costs, region by region. These counts "
+        "Ribbon color is the outcome, so the change in "
+        "color from left to right is what novelty costs, region by region. These counts "
         "reproduce the full deck's denominator slide (asv_region_concordance.csv and "
         "benchmark_truth.json, classified identically)."))
     return s
@@ -434,7 +434,7 @@ def c_space(prs, D, F):
     title(s, "Failures map to where the 16S space is crowded",
           sub="Original panel's sources in the BV-BRC 16S embedding · source removed")
     figure(s, "F_space.png", y=BODY_TOP + 0.1)
-    footer(s, "UMAP of 1024-d 16S embeddings; density = 21st-neighbour distance in the full "
+    footer(s, "UMAP of 1024-d 16S embeddings; density = 21st-neighbor distance in the full "
               "space · exact-tie union · 100-hit records")
     a_fl, a_v4 = sp["FullLength16S_abst_by_decile"], sp["V4_abst_by_decile"]
     c_fl, c_v4 = sp["FullLength16S_acc_by_decile"], sp["V4_acc_by_decile"]
@@ -442,8 +442,8 @@ def c_space(prs, D, F):
     notes(s, (
         f"Each dot is one of the {sp['n_located']:,} original-panel source genomes that sit on "
         "the embedding frame, placed at its representative 16S in the UMAP projection of all "
-        "clusterable BV-BRC 16S sequences, and coloured by its amplicon's genus call once the "
-        "source is removed (A full-length 16S, B V4); grey shading is local density measured in "
+        "clusterable BV-BRC 16S sequences, and colored by its amplicon's genus call once the "
+        "source is removed (A full-length 16S, B V4); gray shading is local density measured in "
         "the full 1024-dimensional embedding. Panel C bins the sources by that density. In the "
         f"sparsest decile full-length 16S still calls the right genus {c_fl[0]:.0%} of the "
         f"time and abstains {a_fl[0]:.0%}; in the densest it abstains {a_fl[-1]:.0%} "
@@ -738,8 +738,9 @@ def c_new(prs, D, F):
             "genome of another genus in the same family; one reconstruction procedure for both, "
             "so only gene content differs (gem_flux_validation/DESIGN.md and summary.json). These "
             "models were gapfilled with a ModelSEEDpy version whose screen for energy loops did "
-            "not work, so the values are provisional and are being rebuilt (reports/ATP from "
-            "nothing in panel models.pdf).")
+            "not work, so the values are provisional; the comparison was rebuilt with the fixes on 26 December, "
+            "its main conclusion holds, and its new values are not in this deck yet (reports/ATP from "
+            "nothing in panel models.pdf; gem_flux_validation/PANEL10K_DESIGN.md).")
            if gf else "")
         + (" " + ("Eighth" if gf else "Seventh") + ", the species-count domain filter, which drops "
            "each 16S's hits of the domain with fewer species among them: on the controlled benchmark "
@@ -850,8 +851,8 @@ def c_close(prs, D, F):
         f"{'passes' if c12 == 'pass' else 'fails'} after the disclosed template amendments, "
         "so the leave-genus-out run is valid; no EC number depended on it. That check ran on "
         "complete medium. Models gapfilled on glucose did make ATP from nothing in 15 to 18% of "
-        "cases, through a gapfilling bug found on 21 December; they are being rebuilt. "
-        + ((lambda g: ("Beyond these four, and provisional until that rebuild, full-length 16S "
+        "cases, through a gapfilling bug found on 21 December; they were rebuilt with the fix on 25 and 26 December. "
+        + ((lambda g: ("Beyond these four, with values from before that rebuild, full-length 16S "
                        "selections also give metabolic "
                        "models closer to the true genome's than a same-family genome does"
                        if g["fl_beats_fam"] else

@@ -54,14 +54,14 @@ $PY -m mag_pipeline refine --run-dir mag_pipeline/runs/R2A_B_H2O.combined --rule
 
 `init` refuses, before anything changes (DESIGN 2, 5.1):
 
-* an existing `run.json` without `--force` (`--force` re-initialises: iter0 is replaced whole,
+* an existing `run.json` without `--force` (`--force` re-initializes: iter0 is replaced whole,
   its `qc/` and `audit/` records included);
 * the outputs of the stages after the loop (`recruit/`, `fragments/`, `clusters/`, or a
   `pipeline.json` that records a stage other than init as done), with or without `--force` or
   `--reset`: use a new run dir or `clone-run`;
 * a refine loop's state (`refine_state.json`, `iter<k>` for k ≥ 1, `final/`) without
   `--reset`. `--reset` deletes exactly that state and replaces iter0; it does not lift the
-  `run.json` check, so an initialised run needs `--force --reset`. `logs/` and other files
+  `run.json` check, so an initialized run needs `--force --reset`. `logs/` and other files
   stay. The new iter0 is staged in a temporary sibling first, so a failed staging changes
   nothing.
 
@@ -219,6 +219,30 @@ Single stages: `step1`, `audit`, `replay` (re-decide a stored evidence table und
 or decision parameters, no realignment; `replay --param` refuses the evidence-only parameters,
 `contig_audit.EVIDENCE_ONLY_PARAMS`, DESIGN 4.4), `qc`, `refine --report-only` (rewrites
 final/ from a finished loop). `python -m mag_pipeline -h` lists everything registered.
+
+## Which salterns run is current
+
+Since the refine-first merge (Andrew, 2026-12-26 and 2026-12-30), the current run of 38 salterns samples is
+`runs/salterns_rf/<S>.rf_merged`. SF2_C_D1 gains no genome and keeps production's
+`runs/salterns_all/SF2_C_D1.combined_031`. The table and resolver are `adopted.py`; the plan is
+`analysis/cutover_2026-12-30/PLAN.md`.
+
+```
+python -m mag_pipeline adopted list      # sample, kind, run folder, pool MAGs / HQ / pooled / pooled HQ
+python -m mag_pipeline adopted verify    # folders, pinned sha256 values, counts (1,316 / 514 / 7 / 0)
+```
+
+```python
+from mag_pipeline import adopted
+adopted.run_dir("R2_C_D2")               # an unknown sample raises AdoptedError; there is no fallback
+```
+
+* Each row pins the sha256 of `final/manifest.json`, `final/refine_summary.tsv` and `pool/manifest.json` as they
+  were after the read-tie fix of 2026-12-29, so `verify` reports any later write to them.
+* Nothing was moved. `runs/salterns_all/` still holds production's 39 runs, and the builders (`rfmerge.py`,
+  `tools/rf_*.sh`, `tools/refine_lane.sh`) and `novel_db.py` still read them.
+* Don't relaunch refine, step 6 or pool QC in these folders until Andrew decides on the CheckM2 rescore. QC reuse
+  goes by input stamps, which do not record the CheckM2 recipe, so a relaunch could mix the two recipes in one run.
 
 ## Run layout
 

@@ -1,0 +1,16 @@
+[gunc-order 2026-12-30 19:48:03 CST] inputs: FM 594 files daf2c650e7601cc7; FF daf2c650e7601cc7
+[gunc-order 2026-12-30 19:48:03 CST] FM G1 + G3 start
+[gunc-order 2026-12-30 19:57:30 CST] FM done: end=2026-12-30 19:57:05 CST rc=0 end=2026-12-30 19:57:30 CST rc=0 
+[gunc-order 2026-12-30 19:57:30 CST] FF done: end=2026-12-30 19:53:54 CST rc=0 end=2026-12-30 19:54:04 CST rc=0 
+/mnt/hot/magp_rf/R2_B_H2O.rf_merged/pool/qc/gunc: 2365 files
+/mnt/hot/magp_gunc_order_2026-12-30/G1_fm_stock: 2365 files
+/mnt/hot/magp_gunc_order_2026-12-30/G3_fm_sorted: 2365 files
+/mnt/hot/magp_rf/R2_B_H2O.rf_merged/pool/qc/gunc: 2365 files
+/home/freiburger/magp_gunc_order_2026-12-30/G2_ff_stock: 2365 files
+/home/freiburger/magp_gunc_order_2026-12-30/G4_ff_sorted: 2365 files
+C1 True
+C2 True
+C3 True
+G3 vs FM stored: differing 0 files; 0 maxCSS rows changed; 0 pass flips
+FM stored vs FF stored: differing ['GUNC.progenomes_2.1.maxCSS_level.tsv', 'diamond_output/R2_B_H2O__greedy.0308.diamond.progenomes_2.1.out', 'gunc_output/R2_B_H2O__greedy.0308.contig_assignments.tsv', 'gunc_output/R2_B_H2O__greedy.0308.progenomes_2.1.all_levels.tsv']
+exit=0

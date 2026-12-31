@@ -4,20 +4,24 @@ p10k_vote_strings.py unchanged, into data/panel10k_fix/vote_strings_mm; then the
   every unmasked arm (source kept, source removed, MAG) has the selection, neighbours and voted set of the first vote, except
   the source-removed arm of a record that a repaired mask emptied: by the design's rule (p10k_deep.py) such a record is
   searched deeper for all three regimes, so that the masks stay nested in the exclusion;
-  no neighbour of a masked arm belongs to the masked genus or family, merged ids resolved."""
+  no neighbor of a masked arm belongs to the masked genus or family, merged ids resolved, by NCBI's name nor, with P10K_GTDB, by
+  GTDB's.
+  python p10k_remask_vote.py [NEW OLD NEW_VOTES OLD_VOTES]     folders in data/; default panel10k_mm panel10k vote_strings_mm vote_strings"""
 import collections
 import json
 import os
 import pickle
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import p10k_vote_strings as VS  # noqa: E402
 
 DATA = os.path.join(os.path.dirname(HERE), "data")
-MM, OLD = os.path.join(DATA, "panel10k_mm"), os.path.join(DATA, "panel10k")
-NEW_VOTES, OLD_VOTES = (os.path.join(DATA, "panel10k_fix", d) for d in ("vote_strings_mm", "vote_strings"))
+ARGS = sys.argv[1:] or ["panel10k_mm", "panel10k", "vote_strings_mm", "vote_strings"]
+MM, OLD = (os.path.join(DATA, d) for d in ARGS[:2])
+NEW_VOTES, OLD_VOTES = (os.path.join(DATA, "panel10k_fix", d) for d in ARGS[2:])
 
 
 def main():
@@ -34,11 +38,12 @@ def main():
         if not os.path.exists(idx):
             shutil.copy(VS.F.DEFAULT_INDEX, idx)
         gids = sorted({str(x) for v in H.values() for h in v.values() for x in [*h["reps"], *(g for g, _ in h["nb"])]})
-        make(index=idx, fetch_dir=new).ensure(gids, fetch=True, workers=2, parse_workers=8, strict=True, snapshot="2026-12-25")
-        VS.F.FunctionStore = lambda **k: make(index=idx, fetch_dir=new, **k)
+        dirs = (*VS.F.DEFAULT_DIRS, *(d for d in (os.path.join(DATA, "panel10k_mm", "function_records"),) if d != new and os.path.isdir(d)))
+        make(dirs=dirs, index=idx, fetch_dir=new).ensure(gids, fetch=True, workers=2, parse_workers=8, strict=True, snapshot=time.strftime("%F"))
+        VS.F.FunctionStore = lambda **k: make(dirs=dirs, index=idx, fetch_dir=new, **k)
 
         class A:
-            limit, workers = None, 24
+            limit, workers = None, int(os.environ.get("P10K_WORKERS") or 24)
         VS.cmd_vote(A)
     N, V = (json.load(open(os.path.join(d, "arms.json")))["organisms"] for d in (NEW_VOTES, OLD_VOTES))
     c, bad = collections.Counter(), []
@@ -66,7 +71,7 @@ def main():
                 mine = _norm(P[g]["lineage"][rk.lower()])
                 leak[a, "arms"] += 1
                 leak[a, "leaking"] += any(_norm(lineage_for(int(x.split(".")[0])).get(rk) or PS.rank_name({"genome_id": x}, rk)) == mine
-                                          for x, _ in h["nb"])
+                                          or PS.same_gtdb_taxon(x, g, rk) for x, _ in h["nb"])
     for k, v in sorted(c.items()):
         print(*k, v)
     print("leaks:", dict(leak))

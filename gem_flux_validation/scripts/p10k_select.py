@@ -59,6 +59,22 @@ def rank_name(h, rank_key):
     return (lineage_for(t).get(rank_key) if t else None) or ""
 
 
+_GTDB = {}
+
+
+def gtdb():
+    """{BV-BRC genome id: [GTDB genus, GTDB family, how matched]} when P10K_GTDB names that file (p10k_gtdb_names.py), else {}."""
+    if not _GTDB and os.environ.get("P10K_GTDB"):
+        _GTDB.update(json.load(open(os.environ["P10K_GTDB"])))
+    return _GTDB
+
+
+def same_gtdb_taxon(a, b, rank_key):
+    """Whether GTDB places both genomes in one genus (family); False when it does not have one of them."""
+    n, i = gtdb(), {"Genus": 0, "Family": 1}[rank_key]
+    return str(a) in n and str(b) in n and n[str(a)][i] == n[str(b)][i]
+
+
 def placeholder(x):
     return not x or str(x).startswith("unclassified_")
 
@@ -70,7 +86,7 @@ def mask_record(rec, src, tid, rank_key, src_name, norm):
         return ex
     want = norm(src_name)
     kept = [h for h in ex.get("top20") or []
-            if norm(rank_name(h, rank_key)) != want]
+            if norm(rank_name(h, rank_key)) != want and not same_gtdb_taxon(h["genome_id"], src, rank_key)]
     out = dict(ex)
     out["top20"] = [dict(h, rank=i + 1) for i, h in enumerate(kept)]
     out["best_identity"] = max((h.get("identity") or 0.0 for h in kept), default=0.0)

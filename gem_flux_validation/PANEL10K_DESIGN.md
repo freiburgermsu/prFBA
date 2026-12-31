@@ -492,7 +492,7 @@ families are resampled, a check that is in no released file, and with minimum L2
   mostly gapfilled. Leaving the 143 out changes no mean by more than 0.002.
 - **Verified** twice with independent code (2026-12-25): all 73,100 scored cells, means, steps, baselines and masks.
 
-In the repository: `data/panel10k_release` (inputs, templates and scores, with a guide to regenerating the models). On FM:
+In the repository: `data/panel10k_release` (inputs, templates and scores, with a guide to regenerating the models; the final masks in its folder `gtdb`). On FM:
 `data/panel10k_fix/scores_mm` (summary, cells, steps, baselines, context, unnamed, l2); `data/panel10k_fix/scores` holds the scores before the mask
 repair and is not to be used. Everything is recomputed by `scripts/p10k_finish.sh`.
 
@@ -578,3 +578,69 @@ models.
 **What would change a conclusion.** The statement "agreement falls at every step" is dropped for a step whose interval includes 0. If a masked arm
 no longer beats its baseline, that is said wherever the arm is shown. The new masks replace the present ones in slides and paper whatever they show;
 the present values stay in the repository and are quoted once for comparison.
+
+### Results (scored 2026-12-31, 4:45 AM CST)
+
+**The masked scores fall, as expected, and with the genus masked little is left of the lead over a random relative.** These masks replace the earlier ones.
+
+| Arm | NCBI names | NCBI and GTDB names | Change on the same organisms | Families resampled | Models that differ |
+|---|---|---|---|---|---|
+| Full-length 16S, genus masked | 0.566 | **0.548** | -0.019 (-0.022 to -0.016) | -0.019 (-0.025 to -0.014) | 1,962 of 5,616 |
+| Full-length 16S, family masked | 0.495 | **0.458** | -0.036 (-0.040 to -0.033) | -0.036 (-0.044 to -0.029) | 2,858 of 5,890 |
+| V4 16S, genus masked | 0.537 | **0.525** | -0.012 (-0.014 to -0.010) | -0.012 (-0.016 to -0.008) | 2,007 of 7,202 |
+| V4 16S, family masked | 0.479 | **0.453** | -0.026 (-0.029 to -0.024) | -0.026 (-0.033 to -0.020) | 3,597 of 7,625 |
+
+- **Checks:** all four passed. Source kept and MAG arms are identical. 100 source-removed arms were searched deeper, 82 votes among them changed, and their means moved by less than 0.001. No
+  voter shares the masked name in either taxonomy. FF repeated 36 of 36 models, and all 819 of the 8,023 new models that two machines built are identical. 9 models cannot be built or gapfilled, all of the kinds seen before.
+- **The same direction in the other readouts:** exchange fluxes fall by 0.008 to 0.029 and Biolog growth sets by 0.019 to 0.042, and minimum L2 keeps the order.
+
+**The steps get larger and stay clear of 0** (organisms that all four regimes score; n = 5,347 and 6,925 now):
+
+| Step | Full-length, NCBI | Full-length, both | V4, NCBI | V4, both |
+|---|---|---|---|---|
+| Source removed to genus masked | +0.089 (0.083 to 0.095) | +0.107 (0.101 to 0.113) | +0.061 (0.057 to 0.066) | +0.074 (0.069 to 0.079) |
+| Genus to family masked | +0.068 (0.063 to 0.073) | +0.087 (0.082 to 0.092) | +0.058 (0.054 to 0.062) | +0.071 (0.067 to 0.076) |
+
+**Against a random relative** (truth model of a random other panel genome, same template). The relatives had been drawn by NCBI names, so 166 of the 6,159 genomes "of another genus" and 69 of the
+7,788 "of another family" were in the source's own GTDB genus or family. They were drawn again (or left out where no other was available) after the first comparison had been read, so that the
+baseline follows the same rule as the masks; both versions are given.
+
+| Arm | Baseline, a random genome of | Means now | NCBI masks, draws by NCBI names | NCBI masks, draws by both | New masks, draws by NCBI names | New masks, draws by both | the same, families resampled |
+|---|---|---|---|---|---|---|---|
+| Full-length 16S, genus masked | another genus of the family | 0.557 against 0.534 | +0.039 (0.032 to 0.046) | +0.041 (0.034 to 0.048) | +0.020 (0.013 to 0.027) | +0.023 (0.016 to 0.030) | +0.023 (0.003 to 0.041) |
+| V4 16S, genus masked | another genus of the family | 0.536 against 0.529 | +0.017 (0.011 to 0.023) | +0.019 (0.013 to 0.025) | +0.005 (-0.002 to 0.011) | +0.007 (0.001 to 0.014) | +0.007 (-0.012 to 0.025) |
+| Full-length 16S, family masked | another family of the phylum | 0.459 against 0.389 | +0.106 (0.099 to 0.113) | +0.107 (0.100 to 0.114) | +0.069 (0.062 to 0.076) | +0.070 (0.063 to 0.077) | +0.070 (0.045 to 0.095) |
+| V4 16S, family masked | another family of the phylum | 0.453 against 0.388 | +0.091 (0.085 to 0.097) | +0.092 (0.086 to 0.098) | +0.065 (0.059 to 0.071) | +0.065 (0.059 to 0.071) | +0.065 (0.045 to 0.085) |
+
+- **With the genus masked, little is left of the lead over a random genome of another genus of the family.** With the same random genomes on both sides it falls from 0.041 to 0.023 for full-length 16S and
+  from 0.019 to 0.007 for V4. **V4's lead is not established:** its interval excludes 0 over organisms with one set of draws and not with the other, and includes it when families are resampled; on the sources
+  that GTDB lists, where the new mask can act, it is +0.004 (-0.003 to 0.011, n = 4,644), against +0.019 (0.006 to 0.033, n = 1,277) on the others. Full-length 16S keeps a narrow lead there too: +0.022
+  (0.014 to 0.030, n = 3,685). On the organisms whose voters can all be placed neither input leads (full-length -0.004 (-0.018 to 0.010), n = 1,325; V4 -0.014 (-0.028 to 0.000), n = 1,205). So with the
+  genus gone, the prediction is worth about one random relative of the family.
+- **With the family masked, both inputs still beat a random genome of the phylum.**
+- **Full-length 16S against V4** on shared organisms: +0.022 with the genus masked and +0.008 with the family masked (0.028 and 0.016 before).
+
+**What limits the masks now.**
+
+| Share of the vote's weight, mean over arms | Full-length, genus | Full-length, family | V4, genus | V4, family |
+|---|---|---|---|---|
+| Placed by neither taxonomy: NCBI masks | 16% | 20% | 16% | 17% |
+| Placed by neither taxonomy: new masks | 18% | 27% | 17% | 21% |
+| Without an NCBI name (the 30 to 35% quoted before): NCBI masks, new masks | 33%, 31% | 35%, 33% | 30%, 29% | 30%, 28% |
+| Not in GTDB: new masks | 36% | 53% | 33% | 44% |
+| Arms whose source is not in GTDB | 19% | 20% | 21% | 22% |
+| Arms whose voters end within 0.02 identity of the best one | 38% | 50% | 38% | 44% |
+
+- **Too lenient:** relatives that neither taxonomy can place still vote, and sources or voters that GTDB lacks are masked by NCBI's names alone. This would make the masked means too high.
+- **Too strict:** a hit goes when either taxonomy places it in the taxon, also when the other places it elsewhere. By the check below, 20 to 34% of the drop comes from arms that lost only such voters.
+- **Cut short:** only records that a mask emptied were searched deeper, so where the other lists end early the vote sees fewer relatives than a full search would give. The drop is there without these arms too
+  (-0.040 to -0.054 by the check below), so this affects the levels, not the drop.
+- **The sum of these errors is not known.** Where under 5% of the weight is unplaced, the family-masked means are lower (0.431, n = 2,282, and 0.427, n = 2,800) but the genus-masked ones higher (0.560, n = 2,404,
+  and 0.541, n = 2,695); those are other organisms, so neither is a correction.
+
+**Verified** with independent code (2026-12-31): the 818,405 GTDB names, no leak in 26,344 masked arms, the reason for every voter that vanished, all 26,338 masked fluxes with their means and n, the changes, the steps,
+both sets of random genomes and the weights above. The drop grows with the weight removed, is about 0 where no voter was lost, does not come from worse voters, shows in minimum L2 and in the overlap of reactions, and
+all 626 new models built on both FF and poplar are identical. Not repeated: building models from their function sets. The corrections of that check are in the text above.
+
+Scores: `data/panel10k_release/gtdb` (on FM `data/panel10k_fix/scores_gtdb`); the comparison: `scripts/p10k_gtdb_compare.py`, `against_ncbi_masks.json` there.
+

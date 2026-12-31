@@ -751,9 +751,10 @@ def c_new(prs, D, F):
            f"while EC F1 does not change ({MD.sg(dpa['mean'], 5)}, 95% CI {MD.sg(dpa['ci'][0], 5)} to "
            f"{MD.sg(dpa['ci'][1], 5)}): a right domain adds no gene content overall. Under the rule fixed "
            "in advance the outcome is harm, because archaeal wrong-domain answers do not fall, so the "
-           "filter, an option on a development branch of the code, is not made the default; the "
+           "test gave no reason to make the filter the default; the "
            "deployments, which had used it since their function-string builds of 24 December, keep it "
-           "on, as Andrew decided on 28 December (the codiffusion build is in KBase since 25 December, "
+           "on, as Andrew decided on 28 December, and on 30 December it was decided to make it the package's "
+           "default, which is not in the main code yet (the codiffusion build is in KBase since 25 December, "
            "the EmilyKin one is not uploaded yet). Details on the domain-filter slide of the full deck; "
            f"source {dfv['source']}.")))
     return s

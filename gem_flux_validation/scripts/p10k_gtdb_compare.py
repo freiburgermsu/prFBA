@@ -98,5 +98,36 @@ for i in ("s16_fl", "s16_v4"):
         v = {r: [NEW[f"{i}_{r}"][g].get(METRICS[0]) for g in gs] for r in ("incl", "excl", "gmask", "fmask")}
         ok = [j for j in range(len(gs)) if all(v[r][j] is not None for r in v)]
         out["steps_on_subsets"][f"{i}, {k}"] = {"n": len(ok), **{f"{x}-{y}": ci([v[x][j] - v[y][j] for j in ok]) for x, y in (("incl", "excl"), ("excl", "gmask"), ("gmask", "fmask"))}}
+# added after the independent check of 2026-12-31: both maskings by one definition, and the lead over a random relative with one set of draws
+HO = pickle.load(open(os.path.join(D, "panel10k_mm", "vote", "hoods.pkl"), "rb"))
+SEL = {k: json.load(open(os.path.join(D, k, "selections_16s_deep5000.json")))["selections"] for k in ("panel10k_mm", "panel10k_gtdb")}
+B = json.load(open(os.path.join(F, "scores_gtdb", "baseline_values.json")))
+out["vote_weight"], out["random_relative"] = {}, {}
+for a in MASKED:
+    rk, m = "Genus" if a.endswith("gmask") else "Family", METRICS[0]
+    i, r = a.rsplit("_", 1)
+    for lab, X, k in (("NCBI names", HO, "panel10k_mm"), ("NCBI and GTDB names", H, "panel10k_gtdb")):
+        t = {"placed by neither": [], "no NCBI name": [], "not in GTDB": []}
+        cut = []
+        for g, h in X.items():
+            nb = h[a]["nb"] if a in h else None
+            if not nb:
+                continue
+            tot = sum(w for _, w in nb)
+            un = [(w, not ncbi(q, rk), q not in N) for q, w in nb]
+            t["placed by neither"].append(sum(w for w, u, z in un if u and (z or g not in N)) / tot)
+            t["no NCBI name"].append(sum(w for w, u, _ in un if u) / tot)
+            t["not in GTDB"].append(sum(w for w, _, z in un if z) / tot)
+            # the record was full before the mask, and its last voter still lies within 0.02 identity of the first: the list ends early
+            rec = SEL[k][f"{g}__{'FullLength16S' if i == 's16_fl' else 'V4'}"]
+            cut.append(rec["include"]["n_hits"] >= 100 and min(w for _, w in nb) > np.exp(-1))
+        out["vote_weight"].setdefault(a, {})[lab] = {**{q: round(float(np.mean(v)), 4) for q, v in t.items()}, "list ends within 0.02 identity of the best": round(float(np.mean(cut)), 4)}
+    out["vote_weight"][a]["sources not in GTDB"] = round(float(np.mean([g not in N for g in NEW[a]])), 4)
+    b = B["family" if r == "gmask" else "phylum"]
+    for lab, X, keep in (("masks by NCBI names", OLD, lambda g: True), ("masks by both", NEW, lambda g: True),
+                         ("masks by both, source in GTDB", NEW, lambda g: g in N), ("masks by both, source not in GTDB", NEW, lambda g: g not in N)):
+        gs = sorted(g for g in X[a] if g in b and m in X[a][g] and keep(g))
+        d = [X[a][g][m] - b[g] for g in gs]
+        out["random_relative"].setdefault(a, {})[lab] = {"n": len(gs), "organisms": ci(d), "families": ci(d, [FAM[g] for g in gs])}
 json.dump(out, open(os.path.join(F, "scores_gtdb", "against_ncbi_masks.json"), "w"), indent=1)
 print(json.dumps(out, indent=1))

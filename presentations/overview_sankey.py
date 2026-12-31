@@ -461,7 +461,7 @@ def s_sankey_mags(prs, D=None):
         f"Flows: {T['HQ|HQ']} stay high quality and {T['HQ|MQ']} drop to medium; {T['MQ|HQ']} medium "
         f"MAGs become high quality and {T['MQ|MQ']} stay medium; of the {before['fail']} that failed, "
         f"{T['fail|HQ']} become high quality, {T['fail|MQ']} medium and {T['fail|fail']} still fail. "
-        "No MAG that passed QC fails afterwards. "
+        "No MAG that passed QC fails after it. "
         "How refinement works (steps 2 to 5). Step 2 aligns each contig with minimap2 (asm20) to a "
         "panel: the MAG's own selected references, plus competitors, the best hit of each other GTDB "
         "genus in the MAG's hit list (up to 8) and every other MAG's references. Step 3 calls "

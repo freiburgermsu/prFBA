@@ -1,18 +1,22 @@
 #!/usr/bin/env python
 """The released inputs of the panel-10k models and of the 200-organism models (data/panel10k_release/README.md).
 
-  unpack    lay the released files out where the scripts read them: plan, selections, neighbours, unit lists, the function set of
+  unpack    lay the released files out where the scripts read them: plans, selections, neighbors, unit lists, the function set of
             every model (each checked against its digest), the templates, the weights of the 200-organism arms. An existing file
             is never replaced.
-  vote      vote again on the released neighbours, into data/panel10k_fix/vote_strings_check, and compare every arm's set with
-            the released digest. Needs the function records of 80,336 genomes: --records DIR fetches the missing ones from BV-BRC
+  vote      vote again on the released neighbors, into data/panel10k_fix/vote_strings_check, and compare every arm's set with
+            the released digest. Needs the function records of about 81,000 genomes: --records DIR fetches the missing ones from BV-BRC
   compare   RES: scores made again (cells.csv, summary.json, steps.json there) against the released ones
   pack      write the function-set files from the working folders (our machine only: it reads the genome cache)
+  pack-gtdb write the files of the final masks, data/panel10k_release/gtdb (our machine only)
+
+--masks (vote, compare): gtdb, the final masks (NCBI and GTDB names), or mm, the ones before (NCBI names, merged ids resolved). The
+gtdb folder holds only what differs: the function sets of the models that mm does not have, and the strings that are new in them.
 
 Function-set files, all xz: function_strings.txt.xz has one function string per line, the most frequent first; its line numbers
 (from 0) are the ids. *_function_sets.bin.xz hold one set after the other, in the order of unit_order() or main200_genomes(): the
 number of ids, then the sorted ids as differences (first id, then id - previous - 1), every number as a varint (7 bits per byte,
-lowest first, the top bit set on all but the last byte)."""
+lowest first, the top bit set on all but the last byte). gtdb/function_strings_more.txt.xz continues the numbering."""
 import argparse
 import collections
 import csv
@@ -32,15 +36,18 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
-REL, OUT, RUN, MM = (os.path.join(DATA, d) for d in ("panel10k_release", "panel10k", "panel10k_fix", "panel10k_mm"))
+REL, OUT, RUN, MM, GT = (os.path.join(DATA, d) for d in ("panel10k_release", "panel10k", "panel10k_fix", "panel10k_mm", "panel10k_gtdb"))
 DOCS = os.environ.get("GF_DOCS", os.path.expanduser("~/Documents"))
 TPL = os.path.join(DOCS, "ModelSEEDTemplates-panel-curated")
 FS_COMMIT = "39f27fb"
-UNITS = "units_strings_tpl-curated_mm.json"
+UNITS, GUNITS = "units_strings_tpl-curated_mm.json", "units_strings_tpl-curated_gtdb.json"
 # released file -> where the scripts read it
 PLACES = {"plan.json.xz": (MM, "plan.json"), "selections_16s.json.xz": (MM, "selections_16s_deep5000.json"),
           "units.json.xz": (RUN, UNITS), "truth_units.json.xz": (RUN, "units_rebuild.json"),
           "vote_arms.json.xz": (RUN, "vote_strings_mm", "arms.json"),
+          "gtdb/plan.json.xz": (GT, "plan.json"), "gtdb/selections_16s.json.xz": (GT, "selections_16s_deep5000.json"),
+          "gtdb/units.json.xz": (RUN, GUNITS), "gtdb/vote_arms.json.xz": (RUN, "vote_strings_gtdb", "arms.json"),
+          "gtdb/gtdb_names.json.xz": (GT, "gtdb_names.json"),
           "first_run_plan.json.xz": (OUT, "plan.json"), "first_run_cells.csv.xz": (OUT, "cells.csv"),
           "templates_curated_edits.json.xz": (TPL, "edits.json")}
 
@@ -109,7 +116,7 @@ def decode(blob):
 
 
 def strings():
-    return released("function_strings.txt.xz").decode().split("\n")[:-1]
+    return [x for f in ("function_strings.txt.xz", "gtdb/function_strings_more.txt.xz") for x in released(f).decode().split("\n")[:-1]]
 
 
 def main200_sets():
@@ -145,13 +152,14 @@ def cmd_unpack(a):
     os.makedirs(OUT, exist_ok=True)     # the unit lists give their function sets relative to this folder
     for name, place in PLACES.items():
         print("written" if write(os.path.join(*place), released(name)) else "there  ", os.path.join(*place))
-    # neighbour lists as p10k_vote_strings.py reads them, with the digests that tie them to the plan
-    hoods, plan = json.loads(released("neighbours.json.xz")), json.loads(released("plan.json.xz"))["organisms"]
-    write(os.path.join(MM, "vote", "hoods.pkl"),
-          pickle.dumps({g: {k: {"reps": h["reps"], "nb": [(x, w) for x, w in h["nb"]]} for k, h in v.items()} for g, v in hoods.items()}))
-    write(os.path.join(MM, "vote", "arms.json"), json.dumps(
-        {"organisms": {g: {k: {"union_digest": x["fn_digest"]} for k, x in o["arms"].items() if x.get("fn_digest")}
-                       for g, o in plan.items()}}).encode())
+    # neighbor lists as p10k_vote_strings.py reads them, with the digests that tie them to the plan
+    for sub, to in (("", MM), ("gtdb/", GT)):
+        hoods, plan = json.loads(released(sub + "neighbors.json.xz")), json.loads(released(sub + "plan.json.xz"))["organisms"]
+        write(os.path.join(to, "vote", "hoods.pkl"),
+              pickle.dumps({g: {k: {"reps": h["reps"], "nb": [(x, w) for x, w in h["nb"]]} for k, h in v.items()} for g, v in hoods.items()}))
+        write(os.path.join(to, "vote", "arms.json"), json.dumps(
+            {"organisms": {g: {k: {"union_digest": x["fn_digest"]} for k, x in o["arms"].items() if x.get("fn_digest")}
+                           for g, o in plan.items()}}).encode())
     # templates, against the SHA-256 sums in edits.json
     sums = {f: x["sha256"] for f, x in json.loads(released("templates_curated_edits.json.xz"))["files"].items()}
     with tarfile.open(os.path.join(REL, "templates_curated_v7.0.tar.xz")) as t:
@@ -171,17 +179,18 @@ def cmd_unpack(a):
         else:
             print("function_strings.py is missing (needed only by `vote`): git fetch origin fv-strings, then unpack again")
     # every model's function set
-    units, _S = json.loads(released("units.json.xz")), strings()
-    order = unit_order(units)
-    sets = list(decode(released("panel_function_sets.bin.xz")))
-    assert len(sets) == len(order)
-    jobs = [(u, os.path.normpath(os.path.join(OUT, units[u]["fnset"])), units[u]["digest"], x) for u, x in zip(order, sets)]
+    units, more, _S = json.loads(released("units.json.xz")), json.loads(released("gtdb/units.json.xz")), strings()
+    order, new = unit_order(units), unit_order({u: x for u, x in more.items() if u not in units})
+    sets = dict(zip(order, decode(released("panel_function_sets.bin.xz")), strict=True))
+    sets.update(zip(new, decode(released("gtdb/panel_function_sets.bin.xz")), strict=True))
+    jobs = {os.path.normpath(os.path.join(OUT, x["fnset"])): (u, x["digest"]) for t in (units, more) for u, x in t.items()}
+    jobs = [(u, path, want, sets[u]) for path, (u, want) in jobs.items()]
     c, bad = collections.Counter(), []
     with mp.get_context("fork").Pool(a.workers) as pool:
         for u, r in pool.imap_unordered(_write_set, jobs, chunksize=100):
             c[r] += 1
             bad += [u] if r not in ("written", "there") else []
-    print("function sets:", dict(c), "of", len(order), bad[:5])
+    print("function sets:", dict(c), "of", len(jobs), "files for", len(sets), "models", bad[:5])
     sys.exit(bool(bad))
 
 
@@ -189,22 +198,22 @@ def cmd_unpack(a):
 def cmd_vote(a):
     sys.path.insert(0, HERE)
     import p10k_vote_strings as VS
-    out = os.path.join(RUN, "vote_strings_check")
+    out, home, sub = os.path.join(RUN, "vote_strings_check"), *((GT, "gtdb/") if a.masks == "gtdb" else (MM, ""))
     if os.path.exists(os.path.join(out, "arms.json")) and not a.compare_only:
         sys.exit(f"{out}/arms.json exists: move it away first, or compare it with --compare-only")
     if a.records:
         make, k = VS.F.FunctionStore, {"dirs": (os.path.abspath(a.records),), "index": os.path.join(os.path.abspath(a.records), "index.sqlite")}
         os.makedirs(a.records, exist_ok=True)
         if not a.compare_only:
-            H = pickle.load(open(os.path.join(MM, "vote", "hoods.pkl"), "rb"))
+            H = pickle.load(open(os.path.join(home, "vote", "hoods.pkl"), "rb"))
             gids = sorted({str(x) for v in H.values() for h in v.values() for x in [*h["reps"], *(g for g, _ in h["nb"])]})
             make(**k, fetch_dir=k["dirs"][0]).ensure(gids, fetch=True, workers=2, parse_workers=min(8, a.workers), strict=True)
             VS.F.FunctionStore = lambda **x: make(**{**x, **k})
     if not a.compare_only:
-        VS.VD, VS.OUT = os.path.join(MM, "vote"), out
+        VS.VD, VS.OUT = os.path.join(home, "vote"), out
         VS.cmd_vote(argparse.Namespace(limit=None, workers=a.workers))
     new = json.load(open(os.path.join(out, "arms.json")))["organisms"]
-    old = json.loads(released("vote_arms.json.xz"))["organisms"]
+    old = json.loads(released(sub + "vote_arms.json.xz"))["organisms"]
     arms = [(g, k) for g, v in old.items() for k in v]
     diff = [(g, k) for g, k in arms if (new.get(g, {}).get(k) or {}).get("digest") != old[g][k]["digest"]]
     print(f"{len(arms) - len(diff)} of {len(arms)} arms have the released function set; different: {diff[:10]}")
@@ -225,7 +234,8 @@ def flat(x, p=""):
 
 def cmd_compare(a):
     rd = lambda t: {(r["genome_id"], r["arm"]): r for r in csv.DictReader(t)}  # noqa: E731
-    new, old = rd(open(os.path.join(a.res, "cells.csv"))), rd(released("cells.csv.xz").decode().splitlines())
+    sub = "gtdb/" if a.masks == "gtdb" else ""
+    new, old = rd(open(os.path.join(a.res, "cells.csv"))), rd(released(sub + "cells.csv.xz").decode().splitlines())
     num = lambda x, y: x == y or (x and y and _close(x, y))  # noqa: E731
     bad = [k for k in old if k not in new or any(not num(new[k].get(c, ""), v) for c, v in old[k].items())]
     print(f"cells.csv: {len(old) - len(bad)} of {len(old)} cells equal; extra {len(set(new) - set(old))}; different {bad[:5]}")
@@ -234,7 +244,7 @@ def cmd_compare(a):
         if not os.path.exists(p):
             print(f"{f}: not there")
             continue
-        n, o = dict(flat(json.load(open(p)))), dict(flat(json.loads(released(f))))
+        n, o = dict(flat(json.load(open(p)))), dict(flat(json.loads(released(sub + f))))
         d = {k for k in n.keys() | o.keys() if n.get(k) != o.get(k)}
         nums = [abs(n[k] - o[k]) for k in d if all(isinstance(q.get(k), (int, float)) for q in (n, o))]
         other = [k for k in d if not all(isinstance(q.get(k), (int, float)) for q in (n, o))]
@@ -298,12 +308,53 @@ def cmd_pack(a):
             t.add(os.path.join(W, f), arcname=f"weights/{f}", filter=plain)
 
 
+def _xz(job):
+    f, b = job
+    with open(os.path.join(REL, "gtdb", f), "wb") as fh:
+        fh.write(lzma.compress(b, preset=9))
+    return f"{f} {len(b)} -> {os.path.getsize(os.path.join(REL, 'gtdb', f))}"
+
+
+def cmd_pack_gtdb(a):
+    os.makedirs(os.path.join(REL, "gtdb"), exist_ok=True)
+    raw = lambda *p: open(os.path.join(*p), "rb").read()  # noqa: E731
+    res = os.path.join(RUN, "scores_gtdb")
+    units, old = json.loads(raw(RUN, GUNITS)), json.loads(released("units.json.xz"))
+    order = unit_order({u: x for u, x in units.items() if u not in old})
+    with mp.get_context("spawn").Pool(a.workers) as pool:
+        sets = pool.map(_read, [os.path.join(OUT, units[u]["fnset"]) for u in order], chunksize=100)
+        for u, s in zip(order, sets):
+            assert digest(s) == units[u]["digest"] and len(set(s)) == len(s), u
+        rank = {x: i for i, x in enumerate(released("function_strings.txt.xz").decode().split("\n")[:-1])}
+        c = collections.Counter(x for s in sets for x in s if x not in rank)
+        names = sorted(c, key=lambda x: (-c[x], x))
+        rank.update({x: len(rank) + i for i, x in enumerate(names)})
+        hoods = pickle.loads(raw(GT, "vote", "hoods.pkl"))
+        hoods = {g: {k: {"reps": h["reps"], "nb": [[x, round(w, 9)] for x, w in h["nb"]]} for k, h in v.items()} for g, v in hoods.items()}
+        J = lambda x: json.dumps(x, separators=(",", ":")).encode()  # noqa: E731
+        jobs = [("function_strings_more.txt.xz", "".join(x + "\n" for x in names).encode()),
+                ("panel_function_sets.bin.xz", encode([rank[x] for x in s] for s in sets)), ("neighbors.json.xz", J(hoods)),
+                ("gtdb_names.json.xz", J(dict(sorted(json.loads(raw(GT, "gtdb_names.json")).items())))),
+                ("plan.json.xz", raw(GT, "plan.json")), ("selections_16s.json.xz", raw(GT, "selections_16s_deep5000.json")),
+                ("units.json.xz", raw(RUN, GUNITS)), ("vote_arms.json.xz", raw(RUN, "vote_strings_gtdb", "arms.json")),
+                ("cells.csv.xz", raw(res, "cells.csv"))]
+        print(len(order), "models that the earlier masks do not have;", len(names), "new strings")
+        for x in pool.imap_unordered(_xz, jobs):
+            print(x)
+    for f in ("summary", "steps", "baselines", "baselines_ncbi_draws", "context", "unnamed", "against_ncbi_masks"):
+        with open(os.path.join(REL, "gtdb", f + ".json"), "wb") as fh:
+            fh.write(raw(res, f + ".json"))
+    with open(os.path.join(REL, "gtdb", "unusable.txt"), "wb") as fh:
+        fh.write(raw(res, "unusable.txt"))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("unpack", "vote", "compare", "pack"))
+    ap.add_argument("cmd", choices=("unpack", "vote", "compare", "pack", "pack-gtdb"))
+    ap.add_argument("--masks", choices=("gtdb", "mm"), default="gtdb", help="vote, compare: which masks")
     ap.add_argument("res", nargs="?", help="compare: folder of the scores")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--records", help="vote: folder for the genomes' function records and their index (about 8 GB); missing ones are fetched")
     ap.add_argument("--compare-only", action="store_true", help="vote: only compare a finished vote")
     a = ap.parse_args()
-    {"unpack": cmd_unpack, "vote": cmd_vote, "compare": cmd_compare, "pack": cmd_pack}[a.cmd](a)
+    {"unpack": cmd_unpack, "vote": cmd_vote, "compare": cmd_compare, "pack": cmd_pack, "pack-gtdb": cmd_pack_gtdb}[a.cmd](a)

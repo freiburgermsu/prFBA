@@ -21,7 +21,7 @@ reps, as the builder does (ContentContext.apply), and is counted.
             ANI/100 >= 0.83), everything after stage 0 unchanged: the pre-declared MAG-arm vote
             test's rule (VOTE_MAG_ARMS_PREDECLARE.md; flux_gem_mag.py stage0/neighbours in
             ~/Documents/prFBA-votemag, copied here), which found no reason to keep MAGs on the
-            union (VOTE_MAG_ARMS_RESULT.md; neither file is in the repository yet). The shipped MAG pipeline adopts the vote as its own
+            union (VOTE_MAG_ARMS_RESULT.md). The shipped MAG pipeline adopts the vote as its own
             amendment; this panel uses the tested rule.
 Every recomputed selection must equal the stored one (stage-1 / 1b reps for 16S, plan.py's MAG
 picks): the vote reads the audit of exactly the arm the union would have built.

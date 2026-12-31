@@ -89,19 +89,19 @@ then); each arm reports its own n and answer rate. The 200 main-run organisms ar
   with PICRUSt". "Matched" means within the pre-set equivalence margin of PICRUSt2 on the cells both answer, and
   slightly below it there. PICRUSt2 still leads population F1 by 0.070, most of that from PrGR's abstentions.
   - **Code.** `scripts/p10k_vote.py` uses the shipped `consensus_vote.py` (the port, merged as 89face7).
-  - **Neighbours.** They come from each arm's selection audit, the first 100 decisions. One neighbour is kept per
+  - **Neighbors.** They come from each arm's selection audit, the first 100 decisions. One neighbor is kept per
     species, up to 100, weighted exp(−Δidentity/0.02).
-  - **Vote.** Only neighbours with a PGFam set count. A family enters at weighted share q ≥ 0.5.
+  - **Vote.** Only neighbors with a PGFam set count. A family enters at weighted share q ≥ 0.5.
   - **Function strings.** Each family's function strings come from the first carrier, in weight order, whose
     BV-BRC PATRIC genome has a feature in it. F2 adds the reps' functions that occur only on features with no PGFam.
   - **16S arms.** Stage 0 uses the 16S constants (`consensus_vote.vote_neighbours`).
   - **MAG arms.** Stage 0 uses the caller's ANI knobs (AF_query ≥ 0.15, ANI ≥ 83%), as the pre-declared MAG-arm
     vote test ran it (`VOTE_MAG_ARMS_PREDECLARE.md`). That test found no reason to keep MAGs on the union
-    (`VOTE_MAG_ARMS_RESULT.md`; neither file is in the repository yet).
-  - **Fallback.** An arm whose vote has no usable neighbour, or yields no function, falls back to the union of its
+    (`VOTE_MAG_ARMS_RESULT.md`).
+  - **Fallback.** An arm whose vote has no usable neighbor, or yields no function, falls back to the union of its
     reps, as the builder does. These arms are counted.
   - **Pricing.** E3 pricing does not enter: a model depends on the template and the function set only.
-  - **Checks.** Every recomputed selection must equal the stored one. Neighbour PGFam sets absent from the shared
+  - **Checks.** Every recomputed selection must equal the stored one. Neighbor PGFam sets absent from the shared
     cache are fetched from BV-BRC into `data/panel10k/vote/pgfam_fetched.json` (never into the shared cache).
   - **Reported per arm:** how often the vote set equals the union set, and the fallback count.
 
@@ -387,7 +387,7 @@ strings").** Session "Function-string vote and model building" ran the vote on F
 the models at 11:32 AM CST.
 
 - **The vote** (`scripts/p10k_vote_strings.py`, code pinned to `fv-strings` 39f27fb, output `data/panel10k_fix/vote_strings`).
-  Neighbours, weights and the 0.5 cut are those of the first run's PGFam vote. What is counted is a genome's function strings,
+  Neighbors, weights and the 0.5 cut are those of the first run's PGFam vote. What is counted is a genome's function strings,
   whole and in parts, matched on `normalize_role`, the key the model builder uses. All 73,142 arms were voted, none fell back
   to the union. A plain recount of 300 random arms gives the same functions in all 300.
 - **Spelling.** An entry is written in a spelling whose parts were voted in too; otherwise the builder would add functions that
@@ -448,7 +448,7 @@ the 76,622 genomes that vote. Such a genome passed every mask. Shares of arms th
 genus), 33.7% (full-length, family), 15.9% (V4, genus), 33.0% (V4, family). The first run has the same fault.
 
 - **Repair:** `p10k_select.rank_name` looks up the present number (`merged.dmp` of the same dump). Selections, deep searches, plan and
-  neighbours again (`p10k_remask.sh`, `data/panel10k_mm`), vote (`p10k_remask_vote.py`, `vote_strings_mm`), 4,574 models.
+  neighbors again (`p10k_remask.sh`, `data/panel10k_mm`), vote (`p10k_remask_vote.py`, `vote_strings_mm`), 4,574 models.
 - **Checks:** no masked arm keeps a genome that this taxonomy places in the masked taxon; source kept and MAG arms are identical to before.
   A record that a mask empties is searched deeper for source removed, genus and family alike (the rule of `p10k_deep.py`), which changed the
   vote of 215 source-removed arms and their means by less than 0.001.
@@ -496,7 +496,7 @@ In the repository: `data/panel10k_release` (inputs, templates and scores, with a
 `data/panel10k_fix/scores_mm` (summary, cells, steps, baselines, context, unnamed, l2); `data/panel10k_fix/scores` holds the scores before the mask
 repair and is not to be used. Everything is recomputed by `scripts/p10k_finish.sh`.
 
-**Open:** masks by GTDB names as well.
+**Masks by GTDB names as well:** see the last section.
 
 ## 200-organism comparison, built again (written 2026-12-26, before any of its rebuilt models was scored)
 
@@ -537,3 +537,44 @@ solves have no GPU path).
   (-0.043, -0.075 to -0.014, 31 organisms; published -0.022, -0.057 to +0.011, 26 organisms).
 
 Files: `data/main_curated` (rows, models, cells.csv, summary.json, numbers.json, table_gemflux.tex). Not yet in the paper.
+
+## Masks by GTDB names as well (declared 2026-12-30, before any selection with them)
+
+Andrew, 2026-12-30 ~9:20 PM CST, to "Should I also mask the panel by GTDB names?": "yes perform this job and then compare the results".
+
+**Why.** NCBI leaves 31% of the voting genomes without a genus and 23% without a family. They pass the masks whatever they are, and hold 30 to
+35% of the vote's weight in the masked arms. GTDB names more than half of them.
+
+**Rule.** A hit is masked when its NCBI genus (or family) is the source's, as before, **or** when its GTDB genus (or family) is the source's.
+
+- GTDB r232 taxonomy of all 901,341 genomes (`reference_maps/raw/clearinghouse_r232_twins`), joined to BV-BRC genomes by assembly number in
+  BV-BRC's genome table of 2026-12-17; GenBank and RefSeq copies and versions of one assembly count as one. GTDB names are compared exactly,
+  suffixes included. A genome that GTDB does not have, source or hit, is judged by its NCBI name alone.
+- **Same organisms as before.** An arm has a mask only where NCBI names the source's genus (family). GTDB could define 4,919 more arms, for
+  sources that NCBI leaves unnamed; they are counted here and not built, so that the two maskings can be compared on one population.
+- **Everything else is unchanged:** hits, depths, deep-search rule, selector, vote on function strings, templates `curated`, ModelSEEDpy
+  601c1ce, scoring. Only function sets that no finished model has are built.
+
+**Known when this was written:** counts only. In the present masked arms GTDB places this share of the vote's weight in the masked taxon:
+15.4% (full-length, genus), 27.5% (full-length, family), 8.2% (V4, genus), 19.3% (V4, family), over sources with a GTDB name. 1,971, 3,022,
+2,036 and 3,662 arms would lose at least one voter. No flux or gene content of the new arms has been computed.
+
+**Checks before scoring.** (1) Source kept and MAG arms: selections, neighbors and voted sets identical to the present ones. (2) Source removed:
+identical, except for records that the new masks empty, which the design searches deeper for all three regimes. (3) No neighbor of a masked arm has the
+source's masked name in either taxonomy. (4) New models built on more than one machine are identical; FF, a new machine, first repeats 36 finished
+models.
+
+**Readouts.**
+
+1. Means of the four masked arms on all organisms they score, and the paired change on the organisms both maskings score (95% interval over
+   organisms, and with whole families resampled).
+2. The steps source removed to genus to family masked, as in the table above, with pFBA and minimum L2.
+3. Each masked arm against a random genome of the same family (genus masked) or phylum (family masked), as in `baselines.json`.
+4. The vote's weight that neither taxonomy can place: a voter without an NCBI name at the masked rank and without a GTDB name on its own or the source's side.
+5. Sensitivity: only sources with a GTDB name; only arms where that unplaced weight is under 5%.
+
+**Expected:** the masked means fall, the family mask more than the genus mask and full-length more than V4, and the order of the regimes stays.
+
+**What would change a conclusion.** The statement "agreement falls at every step" is dropped for a step whose interval includes 0. If a masked arm
+no longer beats its baseline, that is said wherever the arm is shown. The new masks replace the present ones in slides and paper whatever they show;
+the present values stay in the repository and are quoted once for comparison.

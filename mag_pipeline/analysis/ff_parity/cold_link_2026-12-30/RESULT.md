@@ -1,4 +1,4 @@
-# FF cold-link trial: NOT VALIDATED (RESULT, 2026-12-31, 9:50 AM CST)
+# FF cold-link trial: NOT VALIDATED (RESULT, 2026-12-31, 9:37 AM CST)
 
 **Verdict: NOT_VALIDATED, on criteria 1 and 4.** The criteria were declared in `PLAN.md` before the trial and are not
 changed here. Every table the trial made on FF equals production's, but two declared checks failed as written.
